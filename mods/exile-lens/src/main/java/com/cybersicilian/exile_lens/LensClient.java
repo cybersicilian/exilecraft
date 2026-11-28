@@ -53,7 +53,7 @@ final class LensClient {
     private int defaultWait = 200;
     private int shotIndex;
 
-    record Stop(String name, List<String> commands, int wait) {}
+    record Stop(String name, List<String> commands, int waitTicks) {}
 
     @SubscribeEvent
     public void onRegisterCommands(RegisterClientCommandsEvent event) {
@@ -103,7 +103,7 @@ final class LensClient {
         for (String c : current.commands()) {
             send(mc, c);
         }
-        waitTicks = current.wait() > 0 ? current.wait() : defaultWait;
+        waitTicks = current.waitTicks() > 0 ? current.waitTicks() : defaultWait;
     }
 
     private void createWorld(Minecraft mc) {
