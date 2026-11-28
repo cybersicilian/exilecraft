@@ -1,7 +1,35 @@
 # Friendsgiving 2027
 
-Forge mod and compatibility workspace for Friendsgiving 2027. Intended to grow alongside a curated collection of existing mods and compatibility patches.
+A Minecraft modpack for a friend group's Friendsgiving 2027 server, on **NeoForge 1.21.1** (NeoForge 21.1.267, Java 21).
+Its heart is our own ARPG progression mod, Exile Core, tied into a physical, Create-first tech ladder that ends at an
+original cosmic final boss. The living design lives in the
+[pack plan](https://claude.ai/artifact/7JJigxn1maUtEEhHH4Jtmo).
 
-Baseline: Minecraft Java 26.3, Forge 66.1.9, Java 25. Built from the official Forge MDK.
+This repository is private and for the group's personal use only. Forks of third-party mods made for the pack are never
+published.
 
-Build with `./gradlew build`; run a development client with `./gradlew runClient`. Install Java 25 first. No modpack contents have been selected yet.
+## Layout
+
+| Path | What it is |
+|---|---|
+| `mods/exile-core/` | Exile Core: levels, stats, talents, skills, meals, the room scanner, flasks, maps |
+| `mods/exile-tinkers/` | Exile Tinkers: the Apotheosis-Tinkers bridge, spear, hammer, wings, rod, hands-on forging |
+| `mods/exile-frontier/` | Reserved for Exile Frontier (bosses, biomes, town folk), owned by the Terraria-track work |
+| `pack/` | The modpack as a packwiz manifest (third-party mods, configs) |
+| `datapacks/exile-ores/` | The one ore data pack: all ore placement, keyed to the boss ladder |
+
+Each mod is a standalone ModDevGradle 2 project made from Composite Modlab's `neoforge-mod` template; the root
+`settings.gradle` includes them all.
+
+## Build
+
+Install Java 21, then from the root:
+
+```sh
+./gradlew buildMods                       # every mod; jars land in mods/<mod>/dist/<modid>.jar
+./gradlew :exile_core:build               # one mod
+cd mods/exile-core && ../../gradlew runClient   # a dev client with that mod
+```
+
+Install into a launcher instance with Modlab (Composite): add the instance as a folder, then Install each mod, which
+links its built jar into the instance's `mods/`.

@@ -1,5 +1,17 @@
+// Friendsgiving 2027: one Gradle composite over the pack's own mods.
+// Each mod under mods/ is a standalone NeoForge 1.21.1 project (ModDevGradle 2) and can be built on its own.
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
 rootProject.name = 'friendsgiving-mc-27'
+
+includeBuild 'mods/exile-core'
+includeBuild 'mods/exile-tinkers'
+// includeBuild 'mods/exile-frontier'   // reserved for the Terraria-track mod (see mods/exile-frontier/README.md)
