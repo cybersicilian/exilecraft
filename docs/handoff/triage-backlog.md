@@ -81,3 +81,19 @@ Moved out of HANDOFF.md's Triage on 2026-11-29 (size limit); HANDOFF.md keeps th
 - Agents: [#441](https://github.com/cybersicilian/friendsgiving-mc-27/issues/441) small (client): first look at the kill cam (`../../gradlew runClient -PlensTour=killcam -PlensMods=exile-core` in `mods/exile-lens`, then real kills in the pack client with Sodium and Iris) and tune its points with Ian; done when every box on the issue is ticked.
 - Agents: [#421](https://github.com/cybersicilian/friendsgiving-mc-27/issues/421) small (client): play the Hollowed Muster in a dev client (herald, bar, sides, breachers, townspeople targeted) and tune chance and wave sizes; done when every box on the issue is ticked or has a fix.
 - Agents: [#422](https://github.com/cybersicilian/friendsgiving-mc-27/issues/422) medium (client): by hand in a dev client: live pan, turn, zoom and orders in the bird's-eye view, Sodium and Iris with the fog; done when every box on the issue is ticked or has a fix.
+
+Moved 2026-11-29 15:50 (size limit):
+
+- Human (Ian): [#473](https://github.com/cybersicilian/friendsgiving-mc-27/issues/473) small: verdicts on the SevTech wave (4 staging ideas, 6 mods); decide the shared act first (#262). Done when every row has a verdict.
+- Human (Ian): [#423](https://github.com/cybersicilian/friendsgiving-mc-27/issues/423) small: invasion and Command Post calls (more invasions per rung, who moves in after a victory, post recipe, act, height, art); done when each is answered in the design document.
+- Agents: [#234](https://github.com/cybersicilian/friendsgiving-mc-27/issues/234) small (needs the client slot free): launch the pack client once, run `keybinds.py --report <instance>/logs/exile-keys.tsv`, fix any CLASH, and try the checks on #234 (R with and without a chisel, falling, a Create seat); done when the report shows no pair outside the shared keys and each check passes.
+- Agents: [#528](https://github.com/cybersicilian/friendsgiving-mc-27/issues/528) medium: Spellcraft's Core slices (Ian said yes 2026-11-29; slice 1, the ten damage glyphs, is on main). Next: finish Core's `spellcraft/` from `wip/spellcraft-528` (GlyphSchools, StainTicks, ArsSpellcraft, IronsSpellcraft), then concentration and dual-cast GameTests, fallen stars, loot and words; done when each slice's box on #528 is ticked.
+Human (Ian), older:
+- #3 small: make the Prism instance and register it in Modlab.
+- #9 medium: Frontier's client playtest (seven checks listed on the issue; needs the Mac's client).
+- #179 small (needs the client slot free): boot a separate client test instance to a singleplayer world with every mod and exile_compat; add BOOT_CLIENT=1 to boot-test.sh; done when BOOT-TEST.md records it.
+- #178 medium: restore the Immersive Portals and Sable hooks a later overwrite discards (ChunkMap.getPlayers first); done when each is patched or recorded harmless.
+- #150 small: play-test Immersive Portals with Sable ships and Create contraptions in the first-look client (exile_compat, Immersive Portals and the spark config in the instance); done when each check in the issue is noted in BOOT-TEST.md.
+- #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
+- #58 small: review the flora, fauna and food draft.
+- #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).

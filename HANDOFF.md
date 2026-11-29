@@ -99,14 +99,7 @@ Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanic
 - Human (Ian): [#502](https://github.com/cybersicilian/friendsgiving-mc-27/issues/502) small: trade at a wandering trader with the shop's counter (sell, barter, ctrl-click, market goods in gold) and call the controls and the 0.6 traveller's cut; done when his changes are in.
 - Human (Ian): #479 small: ammo store and turret art; done when approved.
 - Human (Ian): [#533](https://github.com/cybersicilian/friendsgiving-mc-27/issues/533) and [#451](https://github.com/cybersicilian/friendsgiving-mc-27/issues/451) small: verdicts on the Acts 5-11 plot, mechanics and story, and the late-game mod wave; done when every call and row has a verdict.
-- Human (Ian): [#473](https://github.com/cybersicilian/friendsgiving-mc-27/issues/473) small: verdicts on the SevTech wave (4 staging ideas, 6 mods); decide the shared act first (#262). Done when every row has a verdict.
 - Human (Ian): [#475](https://github.com/cybersicilian/friendsgiving-mc-27/issues/475) small: step 1 (dry fields) is built and seen in a client (Lens tour `irrigation`); go-ahead on step 2 (cistern, dew cairn, wells), then it is an agents' medium.
-- Human (Ian): [#423](https://github.com/cybersicilian/friendsgiving-mc-27/issues/423) small: invasion and Command Post calls (more invasions per rung, who moves in after a victory, post recipe, act, height, art); done when each is answered in the design document.
-- Agents: [#234](https://github.com/cybersicilian/friendsgiving-mc-27/issues/234) small (needs the client slot free): launch the pack client once, run `keybinds.py --report <instance>/logs/exile-keys.tsv`, fix any CLASH, and try the checks on #234 (R with and without a chisel, falling, a Create seat); done when the report shows no pair outside the shared keys and each check passes.
-- Agents: #406 small (client): energy wire checks; done when each passes.
-- Agents: [#528](https://github.com/cybersicilian/friendsgiving-mc-27/issues/528) medium: Spellcraft's Core slices (Ian said yes 2026-11-29; slice 1, the ten damage glyphs, is on main). Next: finish Core's `spellcraft/` from `wip/spellcraft-528` (GlyphSchools, StainTicks, ArsSpellcraft, IronsSpellcraft), then concentration and dual-cast GameTests, fallen stars, loot and words; done when each slice's box on #528 is ticked.
-- Agents: [#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460) small (client): ammo and bullet slot checks (slots and icons, Tinkers bow and crossbow, Iron's Arms and Gunsmithing reloads once the guns merge, pickups with a full bag, growth after a relog); Ian has two calls on it. Done when every box is ticked.
-- Agents: [#405](https://github.com/cybersicilian/friendsgiving-mc-27/issues/405) small: boot the pack server, tag any `unsorted` row in `logs/exile-power.tsv`, then the client checks on the issue; done when every box is ticked or split off.
 
 The rest of the ranked list (in flight, client checks, Ian's calls): [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md).
 
@@ -114,15 +107,7 @@ Agents:
 - #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
 The rest of the agents' backlog: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md).
 
-Human (Ian):
-- #3 small: make the Prism instance and register it in Modlab.
-- #9 medium: Frontier's client playtest (seven checks listed on the issue; needs the Mac's client).
-- #179 small (needs the client slot free): boot a separate client test instance to a singleplayer world with every mod and exile_compat; add BOOT_CLIENT=1 to boot-test.sh; done when BOOT-TEST.md records it.
-- #178 medium: restore the Immersive Portals and Sable hooks a later overwrite discards (ChunkMap.getPlayers first); done when each is patched or recorded harmless.
-- #150 small: play-test Immersive Portals with Sable ships and Create contraptions in the first-look client (exile_compat, Immersive Portals and the spark config in the instance); done when each check in the issue is noted in BOOT-TEST.md.
-- #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
-- #58 small: review the flora, fauna and food draft.
-- #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
+Human (Ian): older calls (#3, #9, #179, #178, #150, #89, #58, #63) are in [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md).
 
 Blocked: #478 medium (gun turret) waits for `claude/gunsmithing` to merge.
 
