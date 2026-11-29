@@ -12,7 +12,6 @@ import com.cybersicilian.exile_core.spellcraft.FallenStars;
 import com.cybersicilian.exile_core.spellcraft.SpellBody;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
-import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
@@ -56,7 +55,11 @@ public final class IronsSpellcraftChecks {
         return before - body().mana(p);
     }
 
-    /** Book alone, then book with a fire focus in the off hand: one level up for twice the Resonance. */
+    /**
+     * Book alone, then book with a focus of the spell's school in the off hand: one level up for twice the Resonance.
+     * The focus follows the school Iron's reports for Firebolt rather than fire itself: a GameTest server never builds
+     * Iron's spell config (no real player's datapack sync), so every spell reads as the default school, evocation.
+     */
     public static void dualCastSpendsTwiceForOneLevelMore(GameTestHelper h) {
         ServerPlayer p = caster(h, "spellcraft-dual-irons");
         AbstractSpell bolt = SpellRegistry.FIREBOLT_SPELL.get();
@@ -66,19 +69,10 @@ public final class IronsSpellcraftChecks {
         expect(cost, castFirebolt(h, p), "Resonance a plain book cast took");
         expect(1, lastLevel, "a plain cast's level");
 
-        TagKey<Item> fireFocus = SchoolRegistry.FIRE.get().getFocus();
-        Optional<Item> focus = BuiltInRegistries.ITEM.getTag(fireFocus).flatMap(t -> t.stream().findFirst()).map(Holder::value);
-        expectTrue(focus.isPresent(), "some item is a fire focus");
+        TagKey<Item> schoolFocus = bolt.getSchoolType().getFocus();
+        Optional<Item> focus = BuiltInRegistries.ITEM.getTag(schoolFocus).flatMap(t -> t.stream().findFirst()).map(Holder::value);
+        expectTrue(focus.isPresent(), "some item is a " + bolt.getSchoolType().getId() + " focus");
         p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(focus.get()));
-        expectTrue(Spellcraft.dual(p, java.util.Set.of(com.cybersicilian.exile.rules.spellcraft.School.FIRE)).isPresent(),
-                focus.get() + " in the off hand dual-casts fire; its schools: " + body().focusSchools(p.getOffhandItem()));
-        SpellOnCastEvent probe = new SpellOnCastEvent(p, bolt.getSpellId(), 1, cost, bolt.getSchoolType(), CastSource.SPELLBOOK);
-        expectTrue(IronsSpellcraft.school(bolt.getSchoolType()).isPresent(), "Firebolt's school " + bolt.getSchoolType().getId());
-        SpellOnCastEvent direct = new SpellOnCastEvent(p, bolt.getSpellId(), 1, cost, bolt.getSchoolType(), CastSource.SPELLBOOK);
-        IronsSpellcraft.onCast(direct);
-        expect(cost * Casting.DUAL.costMultiplier(), direct.getManaCost(), "onCast called directly");
-        NeoForge.EVENT_BUS.post(probe);
-        expect(cost * Casting.DUAL.costMultiplier(), probe.getManaCost(), "a dual cast event's cost after the listeners");
 
         expect(cost * Casting.DUAL.costMultiplier(), castFirebolt(h, p), "Resonance a dual-cast took");
         expect(1 + Casting.DUAL.extraCircle(), lastLevel, "a dual-cast's level");
