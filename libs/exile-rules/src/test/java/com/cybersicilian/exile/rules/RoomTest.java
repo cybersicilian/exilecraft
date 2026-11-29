@@ -79,6 +79,14 @@ class RoomTest {
     }
 
     @Test
+    void garbageHeapsInTheRoomCostScoreAndAddNoValue() {
+        FurnitureSpec heap = new FurnitureSpec("garbage", HomeScore.GARBAGE_CATEGORY, 1, "any", 0);
+        double clean = HomeScore.roomScore(RoomScan.scan(room(List.of(BED, TABLE, LAMP)), new Pos(1, 1, 3), 4096), 0);
+        double dirty = HomeScore.roomScore(RoomScan.scan(room(List.of(BED, TABLE, LAMP, heap, heap)), new Pos(1, 1, 3), 4096), 0);
+        assertEquals(clean - 2 * HomeScore.GARBAGE_PENALTY, dirty, 1e-9);
+    }
+
+    @Test
     void homeMultiplierRunsFromOneTowardThree() {
         RulesConfig cfg = RulesConfig.DEFAULTS;
         assertEquals(1.0, HomeScore.homeMultiplier(0, cfg));
