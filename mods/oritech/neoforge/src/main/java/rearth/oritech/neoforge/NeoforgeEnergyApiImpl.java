@@ -30,35 +30,35 @@ import java.util.function.Supplier;
 
 @AutoService({BlockEnergyApi.class, ItemEnergyApi.class})
 public class NeoforgeEnergyApiImpl implements BlockEnergyApi, ItemEnergyApi {
-    
+
     private final List<Supplier<BlockEntityType<?>>> registeredBlockEntities = new ArrayList<>();
     private final List<Supplier<net.minecraft.world.item.Item>> registeredItems = new ArrayList<>();
-    
+
     @Override
     public void registerBlockEntity(Supplier<BlockEntityType<?>> typeSupplier) {
         registeredBlockEntities.add(typeSupplier);
     }
-    
+
     @Override
     public void registerForItem(Supplier<net.minecraft.world.item.Item> itemSupplier) {
         registeredItems.add(itemSupplier);
     }
-    
+
     @Override
     public DataComponentType<Long> getEnergyComponent() {
         return OritechModNeoForge.EventHandler.NEO_ENERGY_COMPONENT.get();
     }
-    
+
     public void registerEvent(RegisterCapabilitiesEvent event) {
         for (var supplied : registeredBlockEntities) {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, supplied.get(), (entity, direction) -> ContainerStorageWrapper.of(((EnergyApi.BlockProvider) entity).getEnergyStorage(direction)));
         }
-        
+
         for (var supplied : registeredItems) {
             event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ignored) -> ContainerStorageWrapper.of(((EnergyApi.ItemProvider) stack.getItem()).getEnergyStorage(stack)), supplied.get());
         }
     }
-    
+
     @Override
     public EnergyApi.EnergyStorage find(StackContext stack) {
         if (stack.getValue().getCount() > 1) return null;
@@ -67,7 +67,7 @@ public class NeoforgeEnergyApiImpl implements BlockEnergyApi, ItemEnergyApi {
         if (candidate instanceof ContainerStorageWrapper wrapper && wrapper.container instanceof SimpleEnergyItemStorage itemStorage) return itemStorage.withCallback(ignored -> stack.sync());
         return new NeoforgeStorageWrapper(candidate);
     }
-    
+
     @Override
     public EnergyApi.EnergyStorage find(Level world, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
         var candidate = world.getCapability(ILongEnergyStorage.BLOCK, pos, state, entity, direction);
@@ -76,7 +76,7 @@ public class NeoforgeEnergyApiImpl implements BlockEnergyApi, ItemEnergyApi {
         if (candidate instanceof NonLongWrapper outerWrapper && outerWrapper.storage() instanceof ContainerStorageWrapper wrapper) return wrapper.container;
         return new NeoforgeStorageWrapper(candidate);
     }
-    
+
     @Override
     public EnergyApi.EnergyStorage find(Level world, BlockPos pos, @Nullable Direction direction) {
         return find(world, pos, null, null, direction);
@@ -98,92 +98,104 @@ public class NeoforgeEnergyApiImpl implements BlockEnergyApi, ItemEnergyApi {
         if (candidate instanceof NonLongWrapper outerWrapper && outerWrapper.storage() instanceof ContainerStorageWrapper wrapper) return wrapper.container;
         return new NeoforgeStorageWrapper(candidate);
     }
-    
+
     // this is used to interact with energy storages from other mods
     public static class NeoforgeStorageWrapper extends EnergyApi.EnergyStorage {
-        
+
         public final ILongEnergyStorage storage;
-        
+
         public NeoforgeStorageWrapper(ILongEnergyStorage storage) {
             this.storage = storage;
         }
-        
+
+        // Friendsgiving fork (#8): report what the foreign storage really supports, so cables can tell a generator
+        // (extract only) from a battery (both) and don't push into blocks that never accept energy.
+        @Override
+        public boolean supportsInsertion() {
+            return storage.canReceive();
+        }
+
+        @Override
+        public boolean supportsExtraction() {
+            return storage.canExtract();
+        }
+
         @Override
         public long insert(long maxAmount, boolean simulate) {
             return storage.receive(maxAmount, simulate);
         }
-        
+
         @Override
         public long extract(long maxAmount, boolean simulate) {
             return storage.extract(maxAmount, simulate);
         }
-        
+
         @Override
         public long getAmount() {
             return storage.getAmount();
         }
-        
+
         @Override
         public long getCapacity() {
             return storage.getCapacity();
         }
-        
+
         @Override
         public void setAmount(long amount) {
         }
-        
+
         @Override
         public void update() {
         }
     }
-    
+
     // this is used by other mods to interact with the oritech energy containers (machines/items)
     public static class ContainerStorageWrapper implements ILongEnergyStorage {
-        
+
         public final EnergyApi.EnergyStorage container;
-        
+
         public static ContainerStorageWrapper of(EnergyApi.EnergyStorage container) {
             if (container == null) return null;
             return new ContainerStorageWrapper(container);
         }
-        
+
         public ContainerStorageWrapper(EnergyApi.EnergyStorage container) {
             this.container = container;
         }
-        
+
         @Override
         public long receive(long amount, boolean simulate) {
             long inserted = container.insert(amount, simulate);
             if (!simulate) container.update();
             return inserted;
         }
-        
+
         @Override
         public long extract(long amount, boolean simulate) {
             long inserted = container.extract(amount, simulate);
             if (!simulate) container.update();
             return inserted;
         }
-        
+
         @Override
         public long getAmount() {
             return container.getAmount();
         }
-        
+
         @Override
         public long getCapacity() {
             return container.getCapacity();
         }
-        
+
         @Override
         public boolean canExtract() {
             return container.supportsExtraction();
         }
-        
+
         @Override
         public boolean canReceive() {
             return container.supportsInsertion();
         }
     }
-    
+
 }

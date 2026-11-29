@@ -1,5 +1,6 @@
 package rearth.oritech.client.ui;
 
+import rearth.oritech.util.EnergyUnits;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import rearth.oritech.api.networking.NetworkManager;
@@ -117,9 +118,9 @@ public class TaintedRefineryScreen extends OritechMachineScreen<TaintedRefineryS
           Component.translatable(
             "tooltip.oritech.tainted_refinery.energy_intake.rate",
             // "%s %s %s",
-            TooltipHelper.getEnergyText(refinery.lastTickRFUsed),
-            TooltipHelper.getEnergyText(refinery.getEnergyInputMapped(refinery.lastTickRFUsed)),
-            TooltipHelper.getEnergyText(refinery.getEnergyInputMapped((long) (refinery.getArcaneEnergyMultiplier() * refinery.lastTickRFUsed))))));
+            EnergyUnits.watts(refinery.lastTickRFUsed),
+            refinery.getEnergyInputMapped(refinery.lastTickRFUsed),
+            refinery.getEnergyInputMapped((long) (refinery.getArcaneEnergyMultiplier() * refinery.lastTickRFUsed)))));
         
         var sculkFactor = refinery.sculkFactor;
         sculkBar.setTooltip(List.of(

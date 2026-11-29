@@ -148,6 +148,32 @@ public class OritechRecipe implements Recipe<RecipeInput> {
         return inputs;
     }
 
+    /** One input with how many of it the recipe takes. A recipe asks for N of an item by listing it N times. */
+    public record CountedInput(Ingredient ingredient, int count) {}
+
+    private List<CountedInput> countedInputs;
+
+    /**
+     * The inputs with equal ingredients merged, in first-seen order, for recipe viewers: a foundry recipe listing
+     * gold four times and scrap four times shows as two slots, 4 gold and 4 scrap. Matching and crafting keep
+     * using {@link #getInputs()}, which already consume one item per listed entry.
+     */
+    public List<CountedInput> getCountedInputs() {
+        if (countedInputs == null) {
+            var merged = new java.util.ArrayList<CountedInput>();
+            for (var ingredient : inputs) {
+                var index = -1;
+                for (int i = 0; i < merged.size(); i++) {
+                    if (merged.get(i).ingredient().equals(ingredient)) { index = i; break; }
+                }
+                if (index < 0) merged.add(new CountedInput(ingredient, 1));
+                else merged.set(index, new CountedInput(ingredient, merged.get(index).count() + 1));
+            }
+            countedInputs = List.copyOf(merged);
+        }
+        return countedInputs;
+    }
+
     // do not use this one, use getInputs if applicable to avoid unnecessary copy
     @Override
     public NonNullList<Ingredient> getIngredients() {
