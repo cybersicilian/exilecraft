@@ -9,5 +9,7 @@
   "drops": "friendsandfoes:entities/crab",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.friendsandfoes.crab.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.crab.behaviour"
 }

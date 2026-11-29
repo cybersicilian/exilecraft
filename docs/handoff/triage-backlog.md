@@ -2,6 +2,9 @@
 
 Moved out of HANDOFF.md's Triage on 2026-11-29 (size limit); HANDOFF.md keeps the next handful. Each line is also in Open work.
 
+- Agents: #406 small (client): energy wire checks; done when each passes.
+- Agents: [#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460) small (client): ammo and bullet slot checks (slots and icons, Tinkers bow and crossbow, Iron's Arms and Gunsmithing reloads once the guns merge, pickups with a full bag, growth after a relog); Ian has two calls on it. Done when every box is ticked.
+- Agents: [#405](https://github.com/cybersicilian/friendsgiving-mc-27/issues/405) small: boot the pack server, tag any `unsorted` row in `logs/exile-power.tsv`, then the client checks on the issue; done when every box is ticked or split off.
 - Agents: #297 medium — check the new Foundry, forge and redwood art in a client beside vanilla (and Chipped bench conversion), then draw the remaining blocks (Act 0, coin piles, #250) with `tools/textures/designs.py`; done when every block texture is a design and passes in game.
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
 - Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.

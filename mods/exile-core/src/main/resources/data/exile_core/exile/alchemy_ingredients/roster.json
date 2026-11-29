@@ -90,7 +90,8 @@
     },
     "gravebell": {
       "items": [
-        "minecraft:wither_rose"
+        "minecraft:wither_rose",
+        "quark:soul_bead"
       ],
       "path": [
         [
@@ -527,7 +528,8 @@
     },
     "armadillo_scute": {
       "items": [
-        "minecraft:armadillo_scute"
+        "minecraft:armadillo_scute",
+        "quark:crab_shell"
       ],
       "path": [
         [
@@ -790,6 +792,17 @@
         ]
       ],
       "element": "prismium"
+    },
+    "fallen_star": {
+      "items": [
+        "exile_core:fallen_star"
+      ],
+      "path": [
+        [
+          0.72,
+          0.48
+        ]
+      ]
     }
   },
   "salts": {

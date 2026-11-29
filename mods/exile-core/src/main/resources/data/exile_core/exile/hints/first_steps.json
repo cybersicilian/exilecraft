@@ -73,7 +73,7 @@
   },
   "first_copper": {
     "trigger": "pickup",
-    "match": "*:*native_copper*",
+    "match": "#c:raw_materials/copper|#exile_core:pottery/native_copper",
     "text": "exile_core.hint.first_copper",
     "delay": 10
   },

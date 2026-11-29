@@ -4464,24 +4464,18 @@
     },
     {
       "id": "oritech:energy_pipe",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:energy_pipe_connection",
-      "act": 7,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:energy_pipe_duct_block",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:exo_boots",
@@ -4584,16 +4578,13 @@
     },
     {
       "id": "oritech:framed_energy_pipe",
-      "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:framed_energy_pipe_connection",
-      "act": 7,
-      "change": "hide"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "oritech:framed_fluid_pipe",

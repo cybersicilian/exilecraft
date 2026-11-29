@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_wilderness.world.rings;
 
 import com.mojang.serialization.MapCodec;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -20,11 +21,15 @@ import net.minecraft.world.level.biome.Climate;
  *
  * <ul>
  * <li>Oceans, rivers, beaches and cave biomes always pass through, so coasts and caves follow the terrain.</li>
- * <li>A land or mountain biome that belongs to a later ring is swapped for one of this ring's biomes of the same
- * kind, chosen per Voronoi cell, so the swap reads as a region rather than noise.</li>
- * <li>Anchor cells force each ring's guaranteed biomes (the ones that gate content) to appear at least twice, so
- * everything progression needs lies within the last ring, which is the world border (about 10,000 blocks).</li>
- * <li>Beyond the last ring nothing is limited.</li>
+ * <li>A land or mountain biome that belongs to a later ring is swapped for an allowed biome of the same kind that
+ * fits its climate and ground (ClimateMatch, from niches sampled off the climate map), so the climate map's own
+ * pattern stays and only its names change; close fits vary per Voronoi cell. A biome nothing allowed fits keeps its
+ * place unless it gates content: climate wins over the act's palette, never over progression.</li>
+ * <li>Anchor cells guarantee each ring's gating biomes at least twice. They are sited in the cells whose natural
+ * ground suits the biome, and take only the columns it fits; a biome no cell suits is forced onto the nearest
+ * cell, and even then never brings snow to rain or rain to snow.</li>
+ * <li>Beyond the last ring nothing is limited, and beyond the world border chunks generate empty when the ring
+ * data sets void_beyond_border (VoidEdge, the mixin package).</li>
  * </ul>
  *
  * Terrain shape is untouched: biomes don't shape terrain in 1.21, so a mountain stays a mountain whatever it is
@@ -48,6 +53,9 @@ public final class RingBiomeSource extends BiomeSource {
     final long seed;
     private volatile RingLayout layout;
     private final Map<Holder<Biome>, Kind> kinds = new ConcurrentHashMap<>();
+    private final Map<Holder<Biome>, ClimateMatch.Niche> ownNiches = new ConcurrentHashMap<>();
+    /** (ring, biome id hash) -> its stand-ins; cleared with each new layout. */
+    private final Map<Long, List<Holder<Biome>>> standIns = new ConcurrentHashMap<>();
 
     public RingBiomeSource(BiomeSource delegate, long seed) {
         this.delegate = delegate;
@@ -68,7 +76,33 @@ public final class RingBiomeSource extends BiomeSource {
     }
 
     void setLayout(RingLayout layout) {
+        standIns.clear();
         this.layout = layout;
+    }
+
+    /** Each biome's place on the climate map (RingNiches), sampled once per start by RingInstaller. */
+    private volatile Map<Holder<Biome>, ClimateMatch.Niche> niches = Map.of();
+
+    void setNiches(Map<Holder<Biome>, ClimateMatch.Niche> niches) {
+        standIns.clear();
+        this.niches = Map.copyOf(niches);
+    }
+
+    /** Sampled niches; a biome the sample never met is missing (use RingNiches.own). */
+    public Map<Holder<Biome>, ClimateMatch.Niche> niches() {
+        return niches;
+    }
+
+    /** Radius past which chunks generate empty (VoidEdge), or 0 for none; set by RingInstaller from the ring data. */
+    private volatile int voidRadius;
+
+    void setVoidRadius(int radius) {
+        this.voidRadius = radius;
+    }
+
+    /** True for a chunk wholly beyond the world border when the ring data asks for a void there. Read by the mixins. */
+    public boolean isVoidChunk(int chunkX, int chunkZ) {
+        return VoidEdge.outside(voidRadius, chunkX, chunkZ);
     }
 
     @Override
@@ -94,23 +128,112 @@ public final class RingBiomeSource extends BiomeSource {
             return b;
         }
         long cell = l.cellAt(qx << 2, qz << 2);
-        Holder<Biome> anchor = l.anchors.get(cell);
-        if (anchor != null && kindOf(anchor) == kind) {
-            return anchor;
+        RingLayout.Anchor anchor = l.anchors.get(cell);
+        if (anchor != null && kindOf(anchor.biome()) == kind && anchorTakes(anchor, nicheOf(b))) {
+            return anchor.biome();
         }
         int ring = l.ringOf(cell);
         if (ring >= l.rings.size() || allowedIn(l, ring, b)) {
             return b;
         }
-        // Prefer this ring's own biomes of the same kind, then the nearest inner ring that has some.
-        for (int k = ring; k >= 0; k--) {
-            RingLayout.Ring r = l.rings.get(k);
-            List<Holder<Biome>> options = kind == Kind.MOUNTAIN ? r.mountain() : r.land();
-            if (!options.isEmpty()) {
-                return options.get(l.pick(cell, options.size(), 17 + k));
-            }
+        List<Holder<Biome>> options = standIns(l, ring, b, kind);
+        if (options.isEmpty()) {
+            return b;
         }
-        return b;
+        return options.get(l.pick(cell, options.size(), 17 + keyHash(b)));
+    }
+
+    /**
+     * The biomes allowed in a ring that may stand in for {@code b}: of its kind, nearest its climate and ground
+     * (ClimateMatch), up to three close fits that all fit, so neighbouring cells vary. When none fits, a biome that gates nothing
+     * keeps its place (an empty list): the climate wins over the act's palette. A gating biome is always replaced,
+     * so content never comes early.
+     */
+    private List<Holder<Biome>> standIns(RingLayout l, int ring, Holder<Biome> b, Kind kind) {
+        return standIns.computeIfAbsent(((long) ring << 32) | (keyHash(b) & 0xFFFFFFFFL), k -> {
+            List<Holder<Biome>> candidates = l.allowed.get(ring).stream()
+                    .filter(c -> kindOf(c) == kind)
+                    .sorted(Comparator.comparing(RingBiomeSource::keyName))
+                    .toList();
+            ClimateMatch.Niche own = nicheOf(b);
+            List<Holder<Biome>> near = ClimateMatch.nearest(own, candidates, this::nicheOf, 3, 0.25);
+            List<Holder<Biome>> fitting = near.stream().filter(c -> ClimateMatch.fits(own, nicheOf(c))).toList();
+            if (!fitting.isEmpty()) {
+                return fitting;
+            }
+            if (!l.gating.contains(b)) {
+                return List.of(); // nothing allowed fits and it gates nothing: it keeps its place
+            }
+            // A gating biome must give way. Prefer any biome that gates nothing and fits, even one from a later
+            // ring's palette; only when none fits does it take the nearest the ring allows.
+            List<Holder<Biome>> open = delegate.possibleBiomes().stream()
+                    .filter(c -> kindOf(c) == kind && !l.gating.contains(c))
+                    .sorted(Comparator.comparing(RingBiomeSource::keyName))
+                    .toList();
+            List<Holder<Biome>> wider = ClimateMatch.nearest(own, open, this::nicheOf, 3, 0.25).stream()
+                    .filter(c -> ClimateMatch.fits(own, nicheOf(c))).toList();
+            if (!wider.isEmpty()) {
+                return wider;
+            }
+            // Last resort: the nearest that keeps snow as snow and rain as rain, from the ring's biomes, then any.
+            for (List<Holder<Biome>> pool : List.of(candidates, open)) {
+                List<Holder<Biome>> same = pool.stream().filter(c -> nicheOf(c).snowy() == own.snowy()).toList();
+                List<Holder<Biome>> best = ClimateMatch.nearest(own, same, this::nicheOf, 1, 0);
+                if (!best.isEmpty()) {
+                    return best;
+                }
+            }
+            return near.isEmpty() ? List.of() : List.of(near.get(0));
+        });
+    }
+
+    /** The niche sampled from the climate map, or the biome's own climate when the sample never met it. */
+    ClimateMatch.Niche nicheOf(Holder<Biome> b) {
+        ClimateMatch.Niche n = niches.get(b);
+        return n != null ? n : ownNiches.computeIfAbsent(b, RingNiches::own);
+    }
+
+    /**
+     * Whether an anchor takes a column of its kind: one it fits, or, for a forced anchor (no cell suited it), any
+     * column where it doesn't bring snow to rain or rain to snow, the one break that is never allowed.
+     */
+    private boolean anchorTakes(RingLayout.Anchor anchor, ClimateMatch.Niche here) {
+        ClimateMatch.Niche want = nicheOf(anchor.biome());
+        return ClimateMatch.fits(here, want) || (anchor.forced() && here.snowy() == want.snowy());
+    }
+
+    /**
+     * How well a cell's sampled columns suit a biome, for anchor siting: each column of its kind that it fits counts
+     * 1, a near miss (up to twice the fit limit) 0.1, so a cell with any fitting column scores at least
+     * RingLayout.SUITS, and near misses only rank the cells for a forced anchor.
+     */
+    RingLayout.Suitability suitability(Map<Long, List<Holder<Biome>>> samples) {
+        return (cell, biome) -> {
+            List<Holder<Biome>> at = samples.get(cell);
+            if (at == null || at.isEmpty()) {
+                return 0;
+            }
+            Kind kind = kindOf(biome);
+            ClimateMatch.Niche want = nicheOf(biome);
+            double score = 0;
+            for (Holder<Biome> h : at) {
+                if (kindOf(h) != kind) {
+                    continue;
+                }
+                double d = ClimateMatch.distance(nicheOf(h), want);
+                score += d <= ClimateMatch.FITS ? 1 : d <= 2 * ClimateMatch.FITS ? 0.1 : 0;
+            }
+            return score / at.size();
+        };
+    }
+
+    static String keyName(Holder<Biome> b) {
+        return b.unwrapKey().map(k -> k.location().toString()).orElse("");
+    }
+
+    /** Stable across runs (a biome's id), unlike a holder's own hash, so the same seed always picks the same. */
+    static int keyHash(Holder<Biome> b) {
+        return keyName(b).hashCode();
     }
 
     private static boolean allowedIn(RingLayout l, int ring, Holder<Biome> b) {

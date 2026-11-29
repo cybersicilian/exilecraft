@@ -83,7 +83,9 @@ oritech,oritech:electrum_ingot,Electrum Ingot,item,7,Act material,,,,merge,datap
 oritech,oritech:enchanter_block,Stabilized Enchanter,block,-,none,,,,cut,datapack,apotheosis via exile:arcana_bench,Audit: one enchanting path.
 oritech,oritech:enchantment_catalyst_block,Arcane Catalyst,block,-,none,,,,cut,datapack,apotheosis via exile:arcana_bench,Audit: one enchanting path.
 oritech,oritech:endstone_platinum_ore,Endstone Platinum Ore,block,8,Mining 55; the outer End,,mining,55,hook,datapack,datapacks/exile-ores (#7),"Platinum (Sperrylite) in the End, Act 8. Oritech's End feature stays until exile-ores places it."
-oritech,oritech:energy_pipe_connection,Energy Pipe Connection,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
+oritech,oritech:energy_pipe_connection,Energy Pipe Connection,block,-,none,,,,cut,datapack,enderio:conduit (an energy wire),Technical part of a cut pipe (#407).
+oritech,oritech:energy_pipe,Energy Pipe,block,-,none,,,,cut,datapack,enderio:conduit (an energy wire),"One-mod rule (#407): the energy wires (Ender IO conduits, Act 3, 10,000 FE/t, docs/wiring-conduits.md) carry FE at the pipe's rate. The charger and the reactor energy port take an energy wire instead."
+oritech,oritech:energy_pipe_duct_block,Energy Pipe Duct,block,-,none,,,,cut,datapack,enderio:conduit (an energy wire),"One-mod rule (#407): the energy wires (Ender IO conduits, Act 3, 10,000 FE/t, docs/wiring-conduits.md) carry FE at the pipe's rate. The charger and the reactor energy port take an energy wire instead."
 oritech,oritech:exo_boots,Exo Boots,item,-,none,,,,cut,datapack,tconstruct (Tinkers gear); flight is Exile Tinkers' wings,Gear rule (audit 2026-11-28: powered gear cut). Asks gear for a drill-head and jetpack-module modifier.
 oritech,oritech:exo_chestplate,Exo Chestplate,item,-,none,,,,cut,datapack,tconstruct (Tinkers gear); flight is Exile Tinkers' wings,Gear rule (audit 2026-11-28: powered gear cut). Asks gear for a drill-head and jetpack-module modifier.
 oritech,oritech:exo_helmet,Exo Helmet,item,-,none,,,,cut,datapack,tconstruct (Tinkers gear); flight is Exile Tinkers' wings,Gear rule (audit 2026-11-28: powered gear cut). Asks gear for a drill-head and jetpack-module modifier.
@@ -99,7 +101,8 @@ oritech,oritech:fluxite_paint,Fluxite Machine Paint,item,-,none,,,,cut,datapack,
 oritech,oritech:foundry_block,Foundry,block,7,Engineering 46,exile:engineering_bench,engineering,46,gate,datapack,,A physical station: its block id is the station for its recipes.
 oritech,oritech:fragment_forge_block,Fragment Forge,block,7,Engineering 46,exile:engineering_bench,engineering,46,gate,datapack,,A physical station: its block id is the station for its recipes.
 oritech,oritech:frame_gantry_arm,Frame Gantry Arm,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
-oritech,oritech:framed_energy_pipe_connection,Framed Energy Pipe Connection,block,7,not obtainable,,,,hide,datapack,,Technical or creative block; never offered.
+oritech,oritech:framed_energy_pipe_connection,Framed Energy Pipe Connection,block,-,none,,,,cut,datapack,enderio:conduit (an energy wire),Technical part of a cut pipe (#407).
+oritech,oritech:framed_energy_pipe,Framed Energy Pipe,block,-,none,,,,cut,datapack,enderio:conduit (an energy wire),"One-mod rule (#407): the energy wires (Ender IO conduits, Act 3, 10,000 FE/t, docs/wiring-conduits.md) carry FE at the pipe's rate. The charger and the reactor energy port take an energy wire instead."
 oritech,oritech:framed_fluid_pipe,Framed Fluid Pipe,block,-,none,,,,cut,datapack,create:fluid_pipe,Audit: Create carries items and fluids; Oritech keeps only energy cables. Recipes that used these pipes now take a hopper or a copper sheet.
 oritech,oritech:framed_fluid_pipe_connection,Framed Fluid Pipe Connection,block,-,none,,,,cut,datapack,create:fluid_pipe,Technical part of a cut pipe.
 oritech,oritech:framed_item_pipe,Framed Item Pipe,block,-,none,,,,cut,datapack,"create:belt, chutes and funnels",Audit: Create carries items and fluids; Oritech keeps only energy cables. Recipes that used these pipes now take a hopper or a copper sheet.
@@ -327,7 +330,7 @@ celestech,celestech:containment_cell_2,Containment Cell II,item,9,Engineering 65
 celestech,celestech:containment_cell_3,Containment Cell III,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:containment_cell_4,Containment Cell IV,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:containment_cell_5,Containment Cell V,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
-celestech,celestech:copper_cable,Copper Cable,block,-,none,,,,cut,datapack,oritech:energy_pipe,One-mod rule: the job is already done by oritech:energy_pipe.
+celestech,celestech:copper_cable,Copper Cable,block,-,none,,,,cut,datapack,enderio:conduit (an energy wire),One-mod rule: the job is already done by enderio:conduit (an energy wire).
 celestech,celestech:copper_dust,Copper Dust,item,8,Act material,,,,merge,datapack,#c:dusts/copper (ChemLib),"One item per element or alloy (Almost Unified). CelesTech 0.1.10's own c: tags name stale Spanish ids, so materials must tag these items."
 celestech,celestech:core_iron,Core Iron,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:creative_energy_source,Creative Energy Source,block,8,not obtainable,,,,hide,datapack,,Creative or technical.
@@ -374,6 +377,7 @@ celestech,celestech:hyperadvanced_neural_visor,Hyperadvanced Neural Visor,item,9
 celestech,celestech:ilmenite,Ilmenite,item,8,Act material,,,,merge,datapack,rocketnautics:raw_titanium,Wave 2: materials' canonical table makes Cosmonautics' titanium ore and raw titanium the survivors (AU). CelesTech's ilmenite placement is off (menas_acto1 none).
 celestech,celestech:ilmenite_dust,Ilmenite Dust,item,8,Mining 55,,,,keep,none,,
 celestech,celestech:ilmenite_ore,Ilmenite Ore,block,8,Act material,,,,merge,datapack,rocketnautics:titanium_ore,Wave 2: materials' canonical table makes Cosmonautics' titanium ore and raw titanium the survivors (AU). CelesTech's ilmenite placement is off (menas_acto1 none).
+celestech,mechanic:celestech:implants_need_a_clean_room,Implants need a clean room,mechanic,9,An implant table in a room the scanner judges clean (#450),,,,hook,core-hook,,"#450: the implants are in #exile_core:clean_room_products; the implant table's hook (a mixin like AE2's inscriber one) is not written yet."
 celestech,celestech:implant_table_2,Implant Table II,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:implant_table_3,Implant Table III,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:implant_table_4,Implant Table IV,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
@@ -620,14 +624,14 @@ celestech,celestech:star_radar,Star Radar,block,9,Engineering 65; star matter (t
 celestech,celestech:star_tablet,Star Tablet,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:stardust,Stardust,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:starlight_crystal,Starlight Crystal,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
-celestech,celestech:steel_cable,Steel Cable,block,-,none,,,,cut,datapack,oritech:energy_pipe,One-mod rule: the job is already done by oritech:energy_pipe.
+celestech,celestech:steel_cable,Steel Cable,block,-,none,,,,cut,datapack,enderio:conduit (an energy wire),One-mod rule: the job is already done by enderio:conduit (an energy wire).
 celestech,celestech:steel_gas_pipe,Steel Gas Pipe,block,8,Engineering 55,,engineering,55,hook,fork,create:fluid_pipe,"Gases are fluids in sealed vessels carried by Create (materials). Stays until the fork checks CelesTech's gases are fluid stacks Create can move, and its recipes stop asking for these pipes; tank tiers II-V are stat tiers (rule 2)."
 celestech,celestech:steel_ingot,Steel Ingot,item,8,Act material,,,,merge,datapack,#c:ingots/steel,"One item per element or alloy (Almost Unified). CelesTech 0.1.10's own c: tags name stale Spanish ids, so materials must tag these items."
 celestech,celestech:steel_item_tube,Steel Item Tube,block,-,none,,,,cut,datapack,"create:belt, chutes and funnels","One-mod rule: the job is already done by create:belt, chutes and funnels."
 celestech,celestech:steel_pipe,Steel Pipe,block,8,Engineering 55,,engineering,55,hook,fork,create:fluid_pipe,"Gases are fluids in sealed vessels carried by Create (materials). Stays until the fork checks CelesTech's gases are fluid stacks Create can move, and its recipes stop asking for these pipes; tank tiers II-V are stat tiers (rule 2)."
 celestech,celestech:steel_plate,Steel Plate,item,8,Act material,,,,merge,datapack,#c:plates/steel,"One item per element or alloy (Almost Unified). CelesTech 0.1.10's own c: tags name stale Spanish ids, so materials must tag these items."
 celestech,celestech:stellar_alien_spawn_egg,Stellar Alien Spawn Egg,item,9,not obtainable,,,,hide,datapack,,
-celestech,celestech:stellar_cannon,Stellar Cannon,block,9,Engineering 65; the star radar and a star tablet,celestech:structure_assembler,engineering,65,hook,fork,the pack's Stellar Cannon (one cannon),Design call: CelesTech's cannon is the base of the Stellar Cannon; the fork adds firing the four keys (Act 11).
+celestech,celestech:stellar_cannon,Stellar Cannon,block,9,Engineering 65; the star radar and a star tablet,celestech:structure_assembler,engineering,65,hook,fork,the pack's Stellar Cannon (one cannon),Design call: CelesTech's cannon is the base of the Stellar Cannon; the fork adds firing the four keys (Act 10).
 celestech,celestech:stellar_diamond,Stellar Diamond,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:stellar_fabricator,Stellar Fabricator,block,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,
 celestech,celestech:stellar_hydrogen,Stellar Hydrogen,item,9,Engineering 65; star matter (the stellar tier),,engineering,65,gate,datapack,,

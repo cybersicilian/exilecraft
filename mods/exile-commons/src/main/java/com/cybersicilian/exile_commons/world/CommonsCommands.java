@@ -29,6 +29,16 @@ public final class CommonsCommands {
     public static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("commons")
                 .then(Commands.literal("info").executes(CommonsCommands::info))
+                .then(Commands.literal("economy").executes(CommonsCommands::economy)
+                        .then(Commands.literal("level").requires(s -> s.hasPermission(2))
+                                .then(Commands.argument("level", DoubleArgumentType.doubleArg(0.01, 100)).executes(c -> {
+                                    double v = DoubleArgumentType.getDouble(c, "level");
+                                    SettlementData data = SettlementData.get(c.getSource().getServer());
+                                    data.economy().setLevel(v);
+                                    com.cybersicilian.exile_commons.economy.Market.setPriceLevel(v);
+                                    data.setDirty();
+                                    return economy(c);
+                                }))))
                 .then(Commands.literal("found").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("name", StringArgumentType.greedyString()).executes(CommonsCommands::found)))
                 .then(Commands.literal("step").requires(s -> s.hasPermission(2)).executes(CommonsCommands::step))
@@ -58,6 +68,26 @@ public final class CommonsCommands {
                                     s.market.setStock(id, DoubleArgumentType.getDouble(ctx, "amount"));
                                     return true;
                                 })))))));
+    }
+
+    /** The server's money: price level, where it is heading, the census behind it and what forgery has passed. */
+    private static int economy(CommandContext<CommandSourceStack> ctx) {
+        CommandSourceStack src = ctx.getSource();
+        SettlementData data = SettlementData.get(src.getServer());
+        var params = com.cybersicilian.exile_commons.economy.EconomyData.inflation();
+        var e = data.economy();
+        long day = src.getServer().overworld().getDayTime() / 24000L;
+        double[] md = e.moneyAndDemand(params, data.census(DailyTick.goods.all(), params.holdDays()), day);
+        double target = com.cybersicilian.exile_commons.economy.PriceLevel.target(params, md[0], md[1]);
+        var history = e.history();
+        double weekAgo = history.size() > 7 ? history.get(history.size() - 8) : history.isEmpty() ? e.level() : history.get(0);
+        String f = "%.2f";
+        src.sendSuccess(() -> Component.translatable("command.exile_commons.economy",
+                String.format(java.util.Locale.ROOT, f, e.level()), String.format(java.util.Locale.ROOT, f, target),
+                String.format(java.util.Locale.ROOT, "%+.1f", (e.level() / weekAgo - 1) * 100),
+                Coins.format(Math.round(md[0])), Coins.format(Math.round(md[1])),
+                Coins.format(e.forgedPassed()), Coins.format(e.forgedCaught())), false);
+        return 1;
     }
 
     private static Optional<SettlementData.Town> here(CommandContext<CommandSourceStack> ctx) {

@@ -32,6 +32,7 @@ import pbr  # noqa: E402
 from designs import DESIGNS  # noqa: E402
 from designs_wild import DESIGNS as WILD_DESIGNS  # noqa: E402
 from pixel_style import clumps  # noqa: E402
+import blockdata  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DESIGNS = {**DESIGNS, **WILD_DESIGNS}
@@ -140,21 +141,6 @@ def glow_strip(canvas, sel: np.ndarray, ramps: dict, count: int = 4) -> Image.Im
 GLOW_META = json.dumps({"animation": {"frametime": 10, "interpolate": True}}, indent=2).encode() + b"\n"
 
 
-def glow_model(ns: str, tex: str) -> dict:
-    face = lambda key, d: {"texture": key, "cullface": d}  # noqa: E731
-    return {
-        "parent": "minecraft:block/block",
-        "render_type": "minecraft:cutout",
-        "textures": {"particle": f"{ns}:{tex}", "all": f"{ns}:{tex}", "glow": f"{ns}:{tex}_glow"},
-        "elements": [
-            {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: face("#all", d) for d in DIRS}},
-            {"from": [0, 0, 0], "to": [16, 16, 16], "shade": False,
-             "neoforge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": False},
-             "faces": {d: face("#glow", d) for d in DIRS}},
-        ],
-    }
-
-
 def old_texture(path: str) -> Image.Image | None:
     try:
         data = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, check=True).stdout
@@ -204,7 +190,8 @@ def build_family(jar: VanillaJar, fam: dict, ramps: dict, out: Out, sheet_rows: 
             sheet_rows.append((m["out"].split("/")[-1], [("vanilla", jar.texture(ref) if ref else None),
                                                          ("before", old_texture(path)), ("after", img)]))
     if fam.get("chipped"):
-        group, ids = fam["chipped"], [f"{ns}:{m['block']}" for m in fam["members"] if "block" in m]
+        group = fam["chipped"]
+        ids = [f"{ns}:{m['block']}" for m in fam["members"] if "block" in m and m.get("chipped", True)]
         data = os.path.join(root, "data", ns)
         out.json(os.path.join(data, "tags", "item", "chipped", group + ".json"), {"values": ids})
         out.json(os.path.join(data, "recipe", "chipped", group + ".json"), {
@@ -212,6 +199,8 @@ def build_family(jar: VanillaJar, fam: dict, ramps: dict, out: Out, sheet_rows: 
             "type": "chipped:workbench",
             "ingredients": [{"tag": f"{ns}:chipped/{group}"}],
         })
+    if "blocks" in fam:
+        blockdata.build(fam, out, tex_dir)
 
 
 def main():

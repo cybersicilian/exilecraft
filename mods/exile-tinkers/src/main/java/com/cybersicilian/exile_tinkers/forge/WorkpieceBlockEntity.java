@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile.rules.forging.ForgeQuality;
 import com.cybersicilian.exile.rules.forging.Temper;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
@@ -14,7 +15,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -27,6 +27,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -87,6 +88,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         level.playSound(null, worldPosition, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
         glance(player, now);
         sync(now);
+        glance(player, now);
         return true;
     }
 
@@ -274,10 +276,6 @@ public class WorkpieceBlockEntity extends BlockEntity {
             shownFor = work;
         }
         return shown;
-    }
-
-    static Component partName(ForgeTable.Part part) {
-        return part.result().getDescription();
     }
 
     private void sync(long now) {

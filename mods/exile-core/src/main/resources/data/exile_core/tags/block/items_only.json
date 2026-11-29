@@ -73,6 +73,8 @@
     },
     "exile_core:arrow_rack",
     "exile_core:ammo_crate",
-    "exile_core:munitions_rack"
+    "exile_core:munitions_rack",
+    "exile_core:weapon_rack",
+    "exile_core:armour_rack"
   ]
 }

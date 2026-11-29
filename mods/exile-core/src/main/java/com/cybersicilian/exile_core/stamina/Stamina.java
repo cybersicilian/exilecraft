@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.stamina;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,7 +23,6 @@ import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** Server-owned work budget. Movement integrations spend through the same API as vanilla actions. */
@@ -225,7 +225,7 @@ public final class Stamina {
         if (force || shudder || previous == null || next.enabled() != previous.enabled() || next.max() != previous.max()
                 || Math.abs(next.value() - previous.value()) >= SYNC_STEP || endpoint || low) {
             SENT.put(player.getUUID(), next);
-            PacketDistributor.sendToPlayer(player, next);
+            ToClient.send(player, next);
         }
     }
 

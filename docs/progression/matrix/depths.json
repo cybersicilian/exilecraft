@@ -1,0 +1,28 @@
+{
+  "family": "depths",
+  "mods": {
+    "aquamirae": {
+      "name": "Aquamirae",
+      "subsystems": {
+        "ice_maze": {"name": "The Ice Maze", "pillar": "explore", "act": 3,
+          "role": "The deep frozen oceans' content, Acts 3 to 5: pirate ships, outposts and their mobs, the Maze Mother and the Ghost of Captain Cornelia.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "deep frozen and cold oceans"}
+          ]}
+      }
+    },
+    "deeperdarker": {
+      "name": "Deeper and Darker",
+      "subsystems": {
+        "otherside": {"name": "The Otherside", "pillar": "explore", "act": 6,
+          "role": "The Warden's realm through the ancient city's portal (Act 6): sculk stone, gloomslate, echo wood and its mobs.",
+          "takes": [
+            {"from": "minecraft:structures", "via": "place", "what": "the ancient city's portal"}
+          ]}
+      }
+    }
+  },
+  "excluded": {
+    "fragmentum": "Library for Aquamirae."
+  }
+}

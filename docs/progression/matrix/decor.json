@@ -226,6 +226,29 @@
             {"from": "minecraft:terrain", "via": "material", "what": "glass, iron, redstone and palette stones"}
           ]}
       }
+    },
+    "mcwroofs": {
+      "name": "Macaw's Roofs",
+      "subsystems": {
+        "roofs": {"name": "Roofs", "pillar": "build", "act": 0,
+          "role": "Every roof shape for every pack wood and stone, thatch from #c:thatch: the one roofing set.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks and logs of every wood"},
+            {"from": "quark:building_blocks", "via": "material", "what": "thatch (#c:thatch)"}
+          ]}
+      }
+    },
+    "stoneworks": {
+      "name": "Stoneworks",
+      "subsystems": {
+        "stone_forms": {"name": "Stone forms", "pillar": "build", "act": 0,
+          "role": "Cobbled, bricks, tiles, pillars, shingles and pavers for the vanilla stones, with stairs, slabs and walls.",
+          "leaf": "Decor: placed blocks; nothing is made from them.",
+          "takes": [
+            {"from": "minecraft:building", "via": "material", "what": "the vanilla stones"}
+          ]}
+      }
     }
   },
   "excluded": {

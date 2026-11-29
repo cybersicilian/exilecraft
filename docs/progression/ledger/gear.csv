@@ -49,7 +49,7 @@ tconstruct,tconstruct:*frame,Item frames,item,1,By metal,exile:workbench,constru
 tconstruct,tconstruct:*_platform,Platforms,block,1,By metal,exile:workbench,construction,5,keep,,,
 tconstruct,tconstruct:pattern,Pattern,item,0,Sticks at the workbench,exile:workbench,smithing,1,keep,,,
 tconstruct,tconstruct:crafting_station,Crafting Station,block,-,A second crafting table,,,,cut,datapack,minecraft:crafting_table,wave 3: one crafting table; the crafting-table leggings modifier takes a crafting table
-tconstruct,tconstruct:part_builder,Part Builder,block,0,Patterns and planks; the early game starts here with flint and stone,exile:workbench,smithing,1,keep,,,
+tconstruct,tconstruct:part_builder,Part Builder,block,1,"Patterns and planks; removed at Act 0 (first parts are knapped, whittled and cast), back at Act 1 (Ian, 2026-11-29, #156)",exile:workbench,smithing,1,keep,,,
 tconstruct,tconstruct:tinker_station,Tinker Station,block,0,Patterns and planks; assembles every tool,exile:workbench,smithing,1,keep,,,
 tconstruct,tconstruct:tinkers_chest,Tinkers' Chest,block,0,Wood,exile:workbench,construction,1,keep,,,
 tconstruct,tconstruct:part_chest,Part Chest,block,0,Wood,exile:workbench,construction,1,keep,,,
@@ -79,21 +79,21 @@ tconstruct,recipe:tconstruct:smeltery/*coin*,Coin casting and melting,recipe,-,R
 tconstruct,tconstruct:*_red_sand_cast,Red sand casts,item,1,Red sand: single-use casts,tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:tool/fishing_rod/*,Fishing rod model variants,item,0,Display only,,,,keep,,,
 tconstruct,tconstruct:blank_*cast,Blank casts,item,1,Sand blanks; carved in the part builder,tconstruct:part_builder,smithing,5,keep,,,
-tconstruct,tconstruct:pick_head,Pick Head,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
-tconstruct,tconstruct:small_axe_head,Small Axe Head,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
-tconstruct,tconstruct:small_blade,Small Blade,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
-tconstruct,tconstruct:adze_head,Adze Head,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
-tconstruct,tconstruct:tool_handle,Tool Handle,item,0,"Whittled from a stick or carved from a bone with a knife at Act 0 (graded, #390); part builder from Act 1, or cast in the smeltery",tconstruct:part_builder,smithing,1,keep,,,
+tconstruct,tconstruct:pick_head,Pick Head,item,0,"Knapped from a hard stone at Act 0 (or cast copper in a clay mould); part builder from Act 1, or cast in the smeltery",exile_tinkers:knapping_surface,smithing,1,keep,,,
+tconstruct,tconstruct:small_axe_head,Small Axe Head,item,0,"Knapped from a hard stone at Act 0 (or cast copper in a clay mould); part builder from Act 1, or cast in the smeltery",exile_tinkers:knapping_surface,smithing,1,keep,,,
+tconstruct,tconstruct:small_blade,Small Blade,item,0,"Knapped from a hard stone at Act 0 (or cast copper in a clay mould); part builder from Act 1, or cast in the smeltery",exile_tinkers:knapping_surface,smithing,1,keep,,,
+tconstruct,tconstruct:adze_head,Adze Head,item,0,"Knapped from a hard stone at Act 0 (or cast copper in a clay mould); part builder from Act 1, or cast in the smeltery",exile_tinkers:knapping_surface,smithing,1,keep,,,
+tconstruct,tconstruct:tool_handle,Tool Handle,item,0,"Whittled from a stick or carved from a bone with a knife at Act 0 (graded, #390); part builder from Act 1, or cast in the smeltery",exile_tinkers:carving,smithing,1,keep,,,
 tconstruct,tconstruct:tool_binding,Tool Binding,item,0,"By hand on the crafting stump at Act 0: two cordage, bark strips, rawhide strips, string or vines (recipe/act0); part builder from Act 1, or cast in the smeltery",exile_core:crafting_stump,,,recipe,datapack,,"Cordage is the always-there binding (grass fibre, any biome); daggers need no binding"
 exile_tinkers,exile_tinkers:plant_fibre,Plant Fibre,item,0,"Short or tall grass and ferns broken by hand (1 in 3), or with a blade (3 in 4, one or two)",,,,keep,datapack,,"Loot modifiers exile_tinkers:plant_fibre and plant_fibre_cut (blades: #exile_tinkers:fibre_cutters); first hour step 1"
 exile_tinkers,exile_tinkers:cordage,Cordage,item,0,Three plant fibre twisted on the crafting stump,exile_core:crafting_stump,construction,1,keep,datapack,,"Two make a cordage binding (material exile_tinkers:cordage, trait retwined); in #exile_core:cordage for the bow drill, stakes and basket; first hour step 2"
-exile_tinkers,exile_tinkers:bark_strip,Bark Strip,item,0,Strip any log with an axe or a bark-bound tool,,,,keep,core-hook,,"Exile Tinkers act0/BarkStrips; two make a bark binding (material exile_tinkers:bark, trait tconstruct:stripping); first hour step 5"
-exile_tinkers,exile_tinkers:rawhide_strip,Rawhide Strip,item,0,"Adult hoofed animals drop one or two (#exile_tinkers:drops_rawhide: cows, pigs, sheep, goats, horses, llamas, camels...)",,,,keep,datapack,,"Loot modifier exile_tinkers:rawhide; two make a rawhide binding (material exile_tinkers:rawhide, trait tconstruct:hydraulic); first hour step 6"
+exile_tinkers,exile_tinkers:bark_strip,Bark Strip,item,0,Strip any log with an axe or a bark-bound tool,,,,keep,core-hook,,"Exile Tinkers act0/BarkStrips; two make a bark binding (material exile_tinkers:bark, traits tconstruct:stripping and exile_tinkers:kindling); first hour step 5"
+exile_tinkers,exile_tinkers:rawhide_strip,Rawhide Strip,item,0,"Adult hoofed animals drop one or two (#exile_tinkers:drops_rawhide: cows, pigs, sheep, goats, horses, llamas, camels...)",,,,keep,datapack,,"Loot modifier exile_tinkers:rawhide; two make a rawhide binding (material exile_tinkers:rawhide, trait exile_tinkers:shrink_tight); first hour step 6"
 exile_tinkers,mechanic:exile_tinkers:act0_first_hour,Act 0 first hour,mechanic,0,start,,,,keep,none,,"Walkthrough in docs/act0-first-hour.md: grass fibre and sticks, cordage, flint knife (no binding), stump and Tinker Station, first bound tool, bark, rawhide; the first_steps hints chain each step to the next"
-tconstruct,tconstruct:arrow_head,Arrow Head,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
-tconstruct,tconstruct:arrow_shaft,Arrow Shaft,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
-tconstruct,tconstruct:fletching,Fletching,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
-tconstruct,tconstruct:repair_kit,Repair Kit,item,0,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:part_builder,smithing,1,keep,,,
+tconstruct,tconstruct:arrow_head,Arrow Head,item,0,"Knapped from flint at Act 0; part builder from Act 1, or cast in the smeltery",exile_tinkers:knapping_surface,smithing,1,keep,,,
+tconstruct,tconstruct:arrow_shaft,Arrow Shaft,item,0,"A stick in your own grid makes two at Act 0; part builder from Act 1",exile_core:hand,smithing,1,keep,,,
+tconstruct,tconstruct:fletching,Fletching,item,0,"A feather in your own grid at Act 0; part builder from Act 1",exile_core:hand,smithing,1,keep,,,
+tconstruct,tconstruct:repair_kit,Repair Kit,item,1,"Part builder (Act 1) from a Tinkers material of the act, or cast in the smeltery",tconstruct:part_builder,smithing,1,keep,,,
 tconstruct,tconstruct:bowstring,Bowstring,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:bow_limb,Bow Limb,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:bow_grip,Bow Grip,item,1,"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1",tconstruct:smeltery_controller,smithing,5,keep,,,
@@ -361,7 +361,7 @@ apotheosis,apotheosis:timeworn_fabric,Timeworn Fabric (uncommon),item,2,Uncommon
 apotheosis,apotheosis:luminous_crystal_shard,Luminous Crystal Shard (rare),item,4,Rare rarity material: Ascent band,,,,keep,,,
 apotheosis,apotheosis:arcane_sands,Arcane Sands (epic),item,6,Epic rarity material: Summit band,,,,keep,,,
 apotheosis,apotheosis:godforged_pearl,Godforged Pearl (mythic),item,9,Mythic rarity material: Pinnacle band,,,,keep,,,
-apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,11,No rarity uses it in this build,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
+apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,10,No rarity uses it in this build,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 apotheosis,apotheosis:gem_cutting_table,Gem Cutting Table,block,1,Upgrades gems,exile:arcana_bench,arcana,5,keep,,,
 apotheosis,apotheosis:salvaging_table,Salvaging Table,block,1,Breaks affixed gear into rarity materials,exile:forge,smithing,5,keep,,,
 apotheosis,apotheosis:simple_reforging_table,Simple Reforging Table,block,1,Rerolls affixes up to rare; level cost paid in Resonance (bridge),exile:forge,smithing,5,hook,core-hook,Resonance cost via XpBridge (#81),

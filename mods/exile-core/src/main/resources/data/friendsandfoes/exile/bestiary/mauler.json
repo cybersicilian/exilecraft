@@ -9,5 +9,7 @@
   ],
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.friendsandfoes.mauler.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.mauler.behaviour"
 }

@@ -8,7 +8,7 @@ the Ledger (key J) and in tooltips. Remove text, don't restyle it.
 
 - `player.displayClientMessage(..., true)` (the action bar) in any Exile mod.
 - `sendSystemMessage` (chat) for game information. Commands (and Exile Lens, a dev capture tool) are the exception.
-- Words or numbers on the HUD.
+- Words or numbers on the HUD. One exception, at Ian's request (2026-11-29: "a location tag at the top next to a compass bar"): Exile Wilderness's compass bar and the location tag under it (`client/CompassBar`, `docs/worldgen.md` "On screen"), shown only while you carry a compass.
 - Vanilla's tutorial toasts: Exile Core sets the tutorial step to none on every start (`client/ExileClient.noTutorial`).
 - Title cards (`ClientboundSetTitleTextPacket`): the cryopod wake is its fade, hiss and frost, and a landmark rings a low bell; names go to the Ledger (#247, #348).
 - Action-bar text from any mod: Exile Core's client drops every overlay message (`mixin/ActionBarMixin`) and logs each distinct key once as `Dropped action-bar text: <key>` in `logs/latest.log`. Read that after a playthrough to find third-party messages that deserve a cue (#245).

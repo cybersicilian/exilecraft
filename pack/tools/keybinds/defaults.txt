@@ -47,6 +47,7 @@ key.jetpack.toggle_hover.description:key.keyboard.h
 key.toms_storage.open_terminal:key.keyboard.b
 key.exile_core.adrenaline_dodge:key.keyboard.x
 key.exile_core.ledger:key.keyboard.j
+key.exile_core.wiki:key.keyboard.i
 key.createbigcannons.pitch_mode:key.keyboard.c
 key.createbigcannons.fire_controlled_cannon:key.mouse.left
 mod.chiselsandbits.keys.key.modded-tool.open:key.keyboard.r

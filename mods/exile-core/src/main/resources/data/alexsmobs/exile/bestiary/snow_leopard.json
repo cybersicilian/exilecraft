@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_mountain"
   ],
-  "drops": "alexsmobs:entities/snow_leopard"
+  "drops": "alexsmobs:entities/snow_leopard",
+  "lore": "exile_core.bestiary.alexsmobs.snow_leopard.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.snow_leopard.behaviour"
 }

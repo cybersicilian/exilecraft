@@ -130,6 +130,12 @@ public final class Progress {
     public int manaBonus() { return sum(a -> a.mana); }
     public int resonanceBonus() { return sum(a -> a.resonance); }
 
+    /**
+     * What the picks add to the body's one bar (#284): mana and Resonance capacity together, since the mana bar is
+     * the Resonance the body holds (docs/progression/magic-roots.md, Hold).
+     */
+    public int focusCapacity() { return manaBonus() + resonanceBonus(); }
+
     private int sum(java.util.function.ToIntFunction<Attribute> f) {
         int total = 0;
         for (Map.Entry<Attribute, Integer> e : attributes.entrySet()) total += f.applyAsInt(e.getKey()) * e.getValue();

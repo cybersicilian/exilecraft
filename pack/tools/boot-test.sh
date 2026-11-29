@@ -52,6 +52,8 @@ for dp in "$ROOT"/datapacks/*/pack.mcmeta; do
   name="$(basename "$(dirname "$dp")")"
   rsync -a --delete "$(dirname "$dp")/" "$LEVEL/datapacks/$name/" && echo "Data pack $name -> $LEVEL/datapacks"
 done
+# One modded Minecraft per machine (tools/game-slot): wait for the slot before booting.
+"$ROOT/tools/game-slot/game-slot.sh" boot-test || exit 1
 rm -f boot.log
 mkfifo -m 600 console.fifo 2>/dev/null || true
 # Hold the console open for the whole run so no writer closing it ends the server's input; every stop goes through fd 3.

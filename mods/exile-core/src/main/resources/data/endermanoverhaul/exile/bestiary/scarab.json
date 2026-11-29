@@ -8,5 +8,7 @@
   ],
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.scarab.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.scarab.behaviour"
 }

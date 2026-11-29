@@ -38,8 +38,8 @@
     {"kind": "part", "from": "create:electron_tube", "to": "rocketnautics:magnetic_stabilizer", "why": "Rocket guidance grows from Create's valve electronics."},
     {"kind": "part", "from": "celestech:titanium_ingot", "to": "rocketnautics:titanium_alloy", "why": "The rocket hull alloy is CelesTech's arc-furnace titanium: the Act 8 space tier feeds the Act 9 rockets (#397)."},
     {"kind": "flow", "carrier": "rotation", "from": "create", "to": "createaddition", "how": "A Create shaft turns a Crafts & Additions alternator (Act 3, 88% efficient).", "issue": "#120"},
-    {"kind": "flow", "carrier": "FE", "from": "createaddition", "to": "oritech", "how": "Oritech's cables pull from Crafts & Additions accumulators and alternators (fork change), so the Act 3 grid powers the Act 7 machines.", "issue": "#120"},
-    {"kind": "flow", "carrier": "FE", "from": "oritech", "to": "ae2", "how": "AE2's energy acceptor takes FE from the Oritech cable network.", "issue": "#120"},
+    {"kind": "flow", "carrier": "FE", "from": "createaddition", "to": "oritech", "how": "The energy wires (Ender IO conduits, Act 3) pull from Crafts & Additions accumulators and alternators set to extract, so the Act 3 grid powers the Act 7 machines. Oritech's own energy pipe is cut (#407).", "issue": "#120"},
+    {"kind": "flow", "carrier": "FE", "from": "oritech", "to": "ae2", "how": "AE2's energy acceptor takes FE from Oritech's generators and storage over the energy wires.", "issue": "#120"},
     {"kind": "flow", "carrier": "fluid", "from": "oritech", "to": "createdieselgenerators", "how": "Oritech's refinery makes the heavy oil and diesel that Diesel's engines burn and its asphalt binds with (ruling R1)."},
     {"kind": "flow", "carrier": "heat", "from": "tfmg", "to": "create", "how": "TFMG's coke fires Create's Hot heat level (Act 1) and the smeltery."},
     {"kind": "flow", "carrier": "ore", "from": "create", "to": "oritech", "how": "The one ore chain: the same five steps at three tiers (by hand, Create, Oritech), each recovering more per ore. A Create line hands its crushed ore on to Oritech only once a design call says so (weave.md, open calls)."}

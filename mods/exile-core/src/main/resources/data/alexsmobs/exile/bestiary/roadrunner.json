@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/roadrunner",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.roadrunner.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.roadrunner.behaviour"
 }

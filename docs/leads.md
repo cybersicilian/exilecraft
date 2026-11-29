@@ -9,8 +9,8 @@ built to the one-mod rules: no second quest book, no expository on-screen text, 
   you mean to do next, written in your own voice.
 - **One chapter per act**: Landfall (Act 0), The Tolling Ring (1), Shards and Steam (2), First Spark (3), the
   Foundry Keeper (4), Heat and Storm (5), The Warden (6), The Wither (7), The Ender Dragon (8) and Above the Sky (9).
-  Acts 2 and 3 hold their verb leads only until the Splinter Matriarch and the Mossback Engine exist; Acts 10 and 11
-  wait on their content (#260, #434). The left page lists the chapter's leads: open ones in ink, the pinned one with a red
+  Acts 2 and 3 hold their verb leads only until the Splinter Matriarch and the Mossback Engine exist; Act 10 (the Reaches and the Dark Realm)
+  waits on its content (#260, #434). The left page lists the chapter's leads: open ones in ink, the pinned one with a red
   ribbon in the margin, closed ones struck through. Small arrows by the heading turn between chapters. A closed
   chapter gets a brass flourish and a closing line.
 - **The right page is one lead**: its title, a few lines of entry, then each step as a small sketch (the item, a

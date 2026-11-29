@@ -81,6 +81,15 @@ uniform int heldBlockLightValue;
 uniform int moonPhase;
 uniform ivec2 eyeBrightnessSmooth;
 
+// Where fog closes over the land: the vanilla render distance, or Distant Horizons' when it draws far land.
+// Iris defines DISTANT_HORIZONS only while DH is loaded and the pack has dh_ programs.
+#ifdef DISTANT_HORIZONS
+uniform int dhRenderDistance;
+float fogFar() { return max(far, float(dhRenderDistance)); }
+#else
+float fogFar() { return far; }
+#endif
+
 // Custom uniforms (shaders.properties). Smoothed 0..1 weights of the biome you stand in.
 uniform float biomeSwamp;
 uniform float biomeDry;

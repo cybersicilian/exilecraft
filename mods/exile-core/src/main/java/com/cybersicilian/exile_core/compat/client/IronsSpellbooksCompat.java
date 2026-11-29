@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.compat.client;
 
+import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
+import net.minecraft.world.entity.player.Player;
+
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.hud.client.HudGauge;
 import com.cybersicilian.exile_core.hud.client.HudGlyph;
@@ -23,6 +26,16 @@ public final class IronsSpellbooksCompat {
 
     public static void init() {
         HudPlate.vital(GAUGE, HudPlate.ORDER_MANA, IronsSpellbooksCompat::read);
+        // The local player's Resonance pool for client readers (the Ledger), from Iron's synced bar (#284).
+        ResonancePool.installClient(new ResonancePool.Body() {
+            @Override public float amount(Player player) { return (float) ClientMagicData.getPlayerMana(); }
+
+            @Override public float capacity(Player player) {
+                return (float) player.getAttributeValue(AttributeRegistry.MAX_MANA);
+            }
+
+            @Override public void set(Player player, float amount) {}
+        });
         NeoForge.EVENT_BUS.addListener((RenderGuiLayerEvent.Pre event) -> {
             if (MANA_OVERLAY.equals(event.getName())) event.setCanceled(true);
         });

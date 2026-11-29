@@ -149,7 +149,7 @@ def qcap(act):
     return 0.3 if act <= 1 else 0.55 if act == 2 else 0.75 if act <= 4 else 0.9 if act <= 6 else 1.0
 
 def coin(act):
-    return "exile_commons:" + ("copper_coin" if act <= 1 else "silver_coin" if act <= 4 else "gold_coin" if act <= 7 else "platinum_coin")
+    return "exile_commons:" + ("copper_coin" if act <= 1 else "silver_coin" if act <= 4 else "gold_coin" if act <= 7 else "diamond_chip")
 
 CUT = set()
 for p in ISS["items"]:

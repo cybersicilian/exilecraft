@@ -68,6 +68,16 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Alex's Mobs Continued | `alexs-mobs-continued` | 2.3.0+1.21.1-neoforge | GPL-3.0-only | The unofficial 1.21.1 continuation of Alex's Mobs (89 mobs). The Void Worm is a mid-boss or switched off |
 | Naturalist | `naturalist` | 2.0.7 (neoforge-1.21.1) | Custom (Starfish Studios) | 47 wild animals (Ian, 2026-11-29: take both it and Alex's). Ten duplicate spawns are removed and the capture net is cut (`docs/progression/families/fauna.md`) |
 
+## Terraria wave
+
+Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` (ideas from Terraria mods).
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| Enhanced Celestials | `enhanced-celestials` | 6.0.2.6 | LGPL-3.0-only | Lunar events. Exile Core adds three quiet nights (Moth Night, Glow Tide, Aurora: fewer monsters, more critters; #458). Its own blood and harvest moons stay until the boot test |
+| Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
+| [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Client only. Draws gilded critters gold by name (#457), and is the route for retexturing outlier mobs |
+
 ## World generation
 
 | Mod | Slug | Version | License | Notes |
@@ -93,6 +103,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Creating Space | `creating-space` | 1.7.23 | MIT | Overlaps CelesTech; a route into the one space spine |
 | Create Cosmonautics | `create-cosmonatics` | 26.08.307 (beta) | GPL-3.0-or-later | Rockets on Sable; its titanium ore is the pack's titanium (Act 8). Back 2026-11-29 (Ian) |
 | Ender IO | `enderio` | 8.2.14-beta | Unlicense | Energy conduits only: Exile Core's four wire colours share a tile (docs/wiring-conduits.md, #22). Everything else is cut by the ledger (`wiring` family) |
+| CC: Tweaked | `cc-tweaked` | 1.122.0 (beta) | CCPL / MPL-2.0 | Lua computers at Act 3, turtles and the colour tier at Act 4; reads and drives Create through Create's own peripherals; redstone output needs power (`computers` family, #534) |
 
 ## Create
 
@@ -175,6 +186,14 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Create Stuff 'N Additions | `create-stuff-additions` | 2.1.4.b | LicenseRef-All-Rights-Reserved | Its tools become Tinkers modifiers (gear rule) |
 | Create Goggles | `create-goggles` | 6.1.1 (beta) | MIT | Goggles become a Tinkers helmet modifier |
 
+## Guns (put together on the Tinkers assembly bench; docs/guns-and-brewing.md)
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| Iron's Arms 'n Artifice | `irons-artifice` | 1.21.1-1.2.0 | LicenseRef-All-Rights-Reserved | Hand guns, black powder to clockwork (Acts 1-5). Guns come from the bench (Exile Tinkers gun plans), modifiers are seated at the gunsmith's vise; its G menu is refused server-side; hats cut (gear rule). Needs Geckolib and Iron's Lib |
+| Create: Gunsmithing | `cgs` | 1.4.9 | GPL-2.0-or-later | Create-driven heavy guns: nailgun, gatling, blazegun, launcher (Acts 3-5); flintlock, revolver, shotgun and hammer cut; ores and worldgen off, materials merged; attachments at the vise (every gun's attachment screen off) |
+| NTGL | `ntgl` | 1.21.1-3.2.0 | LGPL-2.1-or-later | Create: Gunsmithing's gun runtime; its workbench and example guns cut |
+
 ## Create addons: building, decor and food
 
 | Mod | Slug | Version | License | Notes |
@@ -183,6 +202,8 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Create: Design n' Decor | `create-design-n-decor` | 2.2b | LicenseRef-MIT-Code-AND-ARR-Art |  |
 | Create: Copycats+ | `copycats` | 3.0.11+mc.1.21.1-neoforge | LicenseRef-All-Rights-Reserved |  |
 | Create: Bits 'n' Bobs | `create-bits-n-bobs` | 2.3.5 | MIT |  |
+| Create: Integrated Farming | `create-integrated-farming` | 1.4.4 | LGPL-3.0-only | The Fishing tab's trawler (#352, Act 3): keep the fishing net and the roosts, hide the lava net and vacuum harvester (rows in `docs/progression/ledger/fishing.csv`); the net should catch only river fish (no `exile_core:fishing/<water>` tag). A machine, so it trains nothing. Needs Create and Create: Dragons Plus |
+| Create: Numismatics | `numismatics` | 1.1.0+neoforge-mc1.21.1 | LGPL-3.0 | Back 2026-11-29 for its machines on the four coins (#507): Exile Compat's bridge; its own coins hidden |
 | Create: Interiors | `interiors` | 0.6.1 | GPL-3.0-or-later |  |
 | Create: Wooden Sails | `create-wooden-sails` | 1.21.1-1.0 | MIT |  |
 | Create: Harmonics | `create-harmonics` | 1.1.8 | MIT |  |
@@ -220,19 +241,19 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | RightClickHarvest | `rightclickharvest` | 4.7.2+1.21.1 | MIT | Right-click harvest and replant; Farming XP and soil rules; Quark's Simple Harvest off (#101) |
 | Tide (our fork) | — (built from `mods/tide`) | 2.1.1 (upstream 876b95f) | MPL-2.0 | The one fishing engine (#322): catch tables by biome, depth, weather, time and moon, lava and void fishing, the minigame. Fork adds catch gates (Fishing opens waters by level, Exile Core) and crate catches; journal off by config (Ledger page #350); needs Cloth Config. Ledger `fishing.csv` |
 | Farmer's Delight | `farmers-delight` | 1.21.1-1.3.4 | MIT | Comfort and Nourishment cut by config |
+| Brewin' And Chewin' | `brewin-and-chewin` | 4.5.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | The keg: fermenting drinks, cheese and preserves (needs Farmer's Delight; jar-in-jar Greenhouse Config). Ledger family `brewing`; drinks are fluids through Exile Core's beverage table |
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
 | Complicated Bees | `complicated-bees` | 1.21.1-3.6.2 | MIT | Upstream for now; private fork planned (#54) |
 | Mystical Agriculture | `mystical-agriculture` | 8.0.29 | MIT | Resource crops from Act 7 (#332): star grit from a Nether Star is the way in; grades of grist on Acts 7-8; gear, souls, mob crops, ores and stat-tier machines cut; retextured and renamed by Exile Core |
 | Bok's Banging Butterflies | `boks-butterflies` | 7.10.12 | MIT on Modrinth; its jar's mods.toml says All Rights Reserved | Bug collecting (#314): net, bottled critters as decor 2, jar_catchable for Supplementaries jars; peacemaker lair loose of gear and XP (nature ledger) |
 | Carry On | `carry-on` | 2.2.6 | LGPL-3.0-only | Blocks only (entity whitelist empty), Lootr containers forbidden; Construction gates the weight (#298) |
 | Just Mob Heads | `just-mob-heads` | 1.21.1-9.7 | ARR | Random drops off (chance 0); heads drop every 50 kills as hunt trophies that ward towns (#299) |
-| Toni's Immersive Lanterns | `immersive-lanterns` | 1.0.6 | Custom | Lanterns and the Davy lamp worn on the belt. Needs Accessories; the Accessories Compatibility Layer puts Curios items on Accessories' one screen. Loads on the server; client check open (#274) |
 
 ## Dimensions and portals
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Immersive Portals for (Neo)Forge | `immersive-portals-neoforge` | 6.0.7 | Apache-2.0 | Needs our `exile_compat` alongside Sable (#107); boots with Create; in-play checks #150 |
+| Immersive Portals - Sodium/Iris/DH Compat Fork (CurseForge 1611989) | `immersive-portals-sodium-iris-dh-compat-fork` | 6.0.7 | Apache-2.0 | The fork, not upstream 6.0.7: upstream's Sodium mixin crashes the client on joining a world with Sodium 0.8.13 (#425). Only its Sodium, Iris and Distant Horizons compat classes differ. Every way into another dimension uses it (Exile Core `compat/portals`); needs our `exile_compat` alongside Sable (#107); in-play checks #150 |
 | Deeper and Darker | `deeperdarker` | 1.4.1-neoforge-1.21.1 | AGPL-3.0-only | The Otherside, the Warden's realm at Act 6 (#328): its Ancient City portal opens with the Heart of the Deep, the Warden's drop (rung 6's Echo Heart). Resonarium and Warden gear, Sonorous Staff and Soul Elytra cut; sculk transmitters cut for Create's redstone link. Ledger: depths family |
 
 ## Multiplayer and server
@@ -294,6 +315,7 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 | Particle Rain | `particle-rain` | 4.0.4 | MIT | Rain, snow, sand and fog particles. Capped at 1000 particles (default 1500) for the budget (`config/particlerain/config.json`) |
 | ItemPhysic Lite | `itemphysic-lite` | 1.6.13 | LGPL-2.1-only | Dropped items lie flat |
 | 3D Skin Layers | `3dskinlayers` | 1.11.4 | tr7zw Protective License | Friends' skins in 3D. Same author and terms as Entity Culling: fine as a download reference |
+| [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Draws gilded critters gold by their name (#457; `assets/<ns>/etf/random/entity/`, drawn by `tools/textures/gild_critters.py`), and is the route for retexturing outlier mobs |
 
 ## Fauna (passive and wild animals, 2026-11-29)
 
@@ -312,7 +334,10 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 
 | Mod | Slug | Version | License | Needed by |
 |---|---|---|---|---|
+| MezzConfig | `mezzconfig` | 0.7.1 (1.21.1 NeoForge) | MIT | jei (required `>=0.6.10 <1.0.0`, #553) |
 | Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options; client only |
+| CorgiLib | `corgilib` | 5.0.0.10 | LGPL-3.0-only | enhanced-celestials |
+| Data Anchor | `data-anchor` | 2.0.0.18 | MPL-2.0 | enhanced-celestials |
 | Apothic-Spawners | `apothic-spawners` | 1.21.1-1.4.0 | LicenseRef-All-Rights-Reserved | apotheosis; Pulled in by Apotheosis. Spawner module cut by config (#49) |
 | Architectury API | `architectury-api` | 13.0.12+neoforge | LGPL-3.0-only | power-grid, oritech, create-cobblestone, create-goggles, critters-and-companions |
 | Athena | `athena-ctm` | 4.0.6 | MIT | oritech |
@@ -342,7 +367,6 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Runs Curios items on Accessories so there is one slot screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension` |
 | oωo (owo-lib) | `owo-lib` | 0.12.15.6-beta.1 | MIT | accessories (Modrinth does not list it; boot run 15 found it) |
 | TxniLib | `txnilib` | 1.0.24 | ? | immersive-lanterns |
-| Sodium Dynamic Lights | `sodium-dynamic-lights` | 1.0.10 | ? | immersive-lanterns; client only |
 | Searchables | `searchables` | 1.0.2 | MIT | controlling; client only |
 | CreativeCore | `creativecore` | 2.13.56 | LGPL-3.0-only | ambientsounds, itemphysic-lite; client only (its network channels are registered optional, so the server needn't carry it) |
 | Konkrete | `konkrete` | 1.9.9 | Apache-2.0 | fancymenu, drippy-loading-screen; client only |
@@ -385,7 +409,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 
 ## Not added on purpose
 
-Mekanism and Thermal (Oritech instead), Aquaculture 2 (Tide is the one fishing engine, #322), Cooking for Blockheads (our own kitchen), Create: Numismatics (our coins),
+Mekanism and Thermal (Oritech instead), Aquaculture 2 (Tide is the one fishing engine, #322), Cooking for Blockheads (our own kitchen),
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
 Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, KubeJS (data packs instead).
 - Brought back 2026-11-29 (Ian): Ars Nouveau, Botania and Modonomicon (with Neo Vitae), rooted in the one magic (docs/progression/magic-roots.md, #382).

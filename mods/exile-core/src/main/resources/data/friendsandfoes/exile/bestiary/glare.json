@@ -6,5 +6,7 @@
   "habitat": [
     "minecraft:lush_caves"
   ],
-  "drops": "friendsandfoes:entities/glare"
+  "drops": "friendsandfoes:entities/glare",
+  "lore": "exile_core.bestiary.friendsandfoes.glare.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.glare.behaviour"
 }

@@ -3,10 +3,13 @@ package com.cybersicilian.exile_command.post;
 import com.cybersicilian.exile_command.CommandConfig;
 import com.cybersicilian.exile_command.compat.CommonsPosts;
 import com.cybersicilian.exile_command.logic.Elevation;
+import com.cybersicilian.exile_command.logic.Territory;
+import com.cybersicilian.exile_command.order.Lookout;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.fml.ModList;
 
@@ -23,6 +26,22 @@ public final class PostRules {
         Optional<Component> high = elevationProblem(level, post);
         if (high.isPresent()) return high;
         return ModList.get().isLoaded("exile_commons") ? CommonsPosts.problem(level, post) : Optional.empty();
+    }
+
+    /** The ground this post may act on: its town's, with Exile Commons, else everywhere in range. */
+    public static Territory territory(ServerLevel level, BlockPos post) {
+        return ModList.get().isLoaded("exile_commons") ? CommonsPosts.territory(level, post).orElse(Territory.EVERYWHERE)
+                : Territory.EVERYWHERE;
+    }
+
+    /** False once a settlement mod says the post's town is gone (an open view then closes). */
+    public static boolean townStands(ServerLevel level, BlockPos post) {
+        return !ModList.get().isLoaded("exile_commons") || CommonsPosts.territory(level, post).isPresent();
+    }
+
+    /** What this player reaches from this post: their eye, their floor, the range and the post's territory. */
+    public static Lookout lookout(ServerLevel level, Player player, BlockPos post, int range) {
+        return Lookout.of(level, player, post, range, territory(level, post));
     }
 
     public static Optional<Component> elevationProblem(ServerLevel level, BlockPos post) {

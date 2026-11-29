@@ -46,7 +46,7 @@ from something and feeds something, or says why it doesn't.
   (blocks, decor, furniture), `make` (materials, processing, crafting), `power` (rotation, FE, heat, fuel),
   `store` (storage, logistics), `move` (vehicles, travel, traversal), `magic`, `fight` (gear, combat, mobs, bosses),
   `explore` (terrain, biomes, structures, dimensions).
-- **act**: 0 to 11, the act it first becomes reachable (the ledger's act).
+- **act**: 0 to 10, the act it first becomes reachable (the ledger's act).
 - **takes**: what it needs from elsewhere. `from` is `mod:subsystem`, or a bare mod id when that mod has exactly one
   subsystem. Declare a link once, on the consumer; the checker works out what each subsystem feeds.
 - **via** (the carrier): `part` (a part the supplier makes goes into the consumer's recipes; checked against

@@ -94,7 +94,7 @@ public final class CarvingDemo {
                 TinkersParts.part(item("tool_binding"), "tconstruct:iron"));
         return ToolPlans.plans(player.level(), parts).stream()
                 .filter(p -> p.output() == item("pickaxe"))
-                .findFirst().map(ToolPlans.Plan::build).orElse(ItemStack.EMPTY);
+                .findFirst().map(com.cybersicilian.exile_tinkers.assembly.Plan::build).orElse(ItemStack.EMPTY);
     }
 
     private static Item item(String path) {

@@ -1,0 +1,12 @@
+{
+  "_doc": "A builder's commission (#459): Exile Commons commission/Commission.java reads it.",
+  "by": "exile_frontier:builder",
+  "title": "exile_frontier.commission.town_tavern",
+  "room": "tavern",
+  "min_score": 10,
+  "furniture": {
+    "seat": 4,
+    "table": 2
+  },
+  "reward": "minecraft:flow_banner_pattern"
+}

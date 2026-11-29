@@ -9,6 +9,8 @@ source of truth; `tools/progression/build.py` turns it into the data the game re
 - `cuts.md`: every cut and merge, one line each, with what replaces it (generated).
 - `design-calls.md`: the calls that need Ian, each with the default we applied (collected from the families).
 - `families/<family>.md`: each family's notes: what was checked, what the data pack and configs change, open issues.
+- `combat-classes.md`: the four combat archetypes (Melee, Ranged, Magic, Summoning) and what each gets at every act; `magic-by-act.md` is magic's side of it.
+- `skills-30.md`: the 30-skill layout (ten per area) that replaces the 21 skills below; the table under "Skills (21)" is stale until #547.
 
 The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm), copied in
 `tools/encyclopedia/src/*.md`. Where they disagree with later decisions, the decisions in `HANDOFF.md` and the list under
@@ -22,7 +24,7 @@ The design source is the design document (https://claude.ai/artifact/JQE1ytuzYsV
 | `item` | yes | Full id (`create:brass_ingot`), a glob (`chipped:*_planks`), a tag (`#c:ingots/tin`), `mob:<id>`, `structure:<id>`, `loot:<id>`, `recipe:<id or glob>` or `mechanic:<name>` |
 | `name` | no | English name |
 | `kind` | no | item, block, mob, boss, structure, loot, recipe, mechanic, fluid, dimension, config |
-| `act` | yes | 0 to 11 (the act it first becomes reachable), or `-` for a row that is cut |
+| `act` | yes | 0 to 10 (the act it first becomes reachable), or `-` for a row that is cut |
 | `gate` | yes | Plain words: what stands between the player and it (`Smithing 20 at the Forge, brass from Act 1`) |
 | `station` | no | Where it is made (`create:mechanical_press`, `exile:forge`, `exile:workbench`...); see Stations |
 | `skill` | no | The skill whose level gates it (one of the 21 below) |
@@ -64,8 +66,7 @@ single rows wherever an item has its own place on the ladder.
 | 7 | The Wither | fortress altar | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | Gold | 46 |
 | 8 | The Ender Dragon (Hardmode) | the End | End and asteroid ores, platinum | Platinum | 55 |
 | 9 | Second wave | Second Starfall | space metals, prometheum | Platinum | 65 |
-| 10 | The four Reaches | each Reach's tech gate | Tensium, Pyrrhium, Fulgurium, Prismium | Platinum | 75 |
-| 11 | The Dark Realm | four keys from the Stellar Cannon | Nullium | Platinum | 85 |
+| 10 | The final act: the four Reaches and the Dark Realm | each Reach's tech gate; then the four keys from the Stellar Cannon | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | Platinum | 75 |
 
 Power: Create rotation for Acts 0 to 3, first electricity (Crafts and Additions) at Act 3, one FE network on the Oritech
 fork's cables from Act 7. Storage: stockpiles (0), bigger stockpiles (1), storehouses and Create vaults and Storage
@@ -109,7 +110,7 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
    another mod. One item per element (ChemLib) and per alloy. Energy in J and W, fluids in mB (`#35`); fuels come from
    the one fuel table.
 8. **No vanilla XP, no emeralds.** XP costs become Resonance; emerald trades become the four coins
-   (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `platinum_coin`).
+   (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`).
 9. **Never leave a hole.** Cut only what has a working replacement in the pack today. If the replacement is ours and
    not built yet (stations, wiring, stockpiles, the Ledger), the row is `hook` with `replaced_by` and the issue: the
    thing stays playable until the hook lands, and the ledger says what happens then.
@@ -177,6 +178,8 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
   spawner module are cut; Mending leaves the pool.
 - Farmer's Delight: Comfort and Nourishment cut by config. Supplementaries: sacks, safes, cannon, slingshot, globe and
   redstone blocks cut.
+- Eleven acts, not twelve (Ian, 29 Nov 2026): the four Reaches and the Dark Realm are one final act, Act 10 (level band
+  85-100). Act 11 is gone; its rows (the Fishing 99 legendaries, Nullium) are Act 10. The Hollow Star still ends it.
 
 ## Families
 
@@ -205,3 +208,4 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
 | `fauna` | alexsmobs, naturalist, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, hapi, yet_another_config_lib_v3; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
 | `wiring` | enderio, endercore; Ender IO is kept only for its energy conduits, as Exile Core's four wire colours (`docs/wiring-conduits.md`) |
+| `computers` | computercraft; CC: Tweaked's computers (Act 3), turtles and colour tier (Act 4); tool turtles take Tinkers tools, no crafting turtle (`families/computers.md`, #534) |

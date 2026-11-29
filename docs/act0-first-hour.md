@@ -29,10 +29,11 @@ All tier 0, no stats (bindings carry none in Tinkers 3.12), each with a trait th
 - **Cordage** (`exile_tinkers:cordage`), trait **Retwined**: the binding frays and is twisted back; the tool repairs
   at the Tinker Station with plant fibre (six to a material unit) or cordage. Tinkers' own `material_repair` module,
   as on string's Stringy.
-- **Bark** (`exile_tinkers:bark`), trait Tinkers' **Stripping**: a bark-bound tool strips logs, scrapes copper and
-  takes off wax, whatever its head, so bark brings more bark.
-- **Rawhide** (`exile_tinkers:rawhide`), trait Tinkers' **Hydraulic**: rawhide shrinks tight when wet, and the tool
-  mines faster in rain and much faster underwater.
+- **Bark** (`exile_tinkers:bark`), traits Tinkers' **Stripping** and our **Kindling**: a bark-bound tool strips
+  logs, scrapes copper and takes off wax, whatever its head, so bark brings more bark; once it breaks it burns as
+  kindling in any fire (`modifier/Kindling`, #212).
+- **Rawhide** (`exile_tinkers:rawhide`), trait **Shrink-tight** (#212): rawhide shrinks tight when wet, so a tool
+  used standing in water or out in the rain wears half as fast.
 
 ## Unverified
 

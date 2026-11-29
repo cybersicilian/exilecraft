@@ -1,0 +1,361 @@
+# The Gale Orrery
+
+**Rung / act / level band:** rung 5 / Act 5 / 36–45 (the Orrery is level 42). **Fight:** 4 minutes, 2 phases (a
+third in Dissonant). **Status:** built (#181); this plan gives it a real model and rebuilds the fight around its verb.
+**Signature verb:** find the lee: read which way the next gust will blow, and put something solid between you and it.
+
+No other boss on the ladder asks this. Bracing (crouching) is the fallback and works against most gusts, but the
+Orrery's best attacks ignore bracing. Only lee saves you then: shelter on the side of a rock, a pin, a planet or the
+boss itself that faces away from the wind. Unlike "break line of sight", lee depends on the wind's bearing and not on
+where the boss is, and the things that give it move.
+
+## Who it is
+
+We built it to keep the sky's time: three rings, two weights and a lens to read the stars by. When the stars came down
+it kept turning with nothing left to read, and the storms got into its gears. It still answers a lens held up to the
+lightning. The only test it has left for whoever calls it is whether they can stay where they stand.
+
+## Summon and arena
+
+- **Call.** A Storm Lens used on a lightning rod at y ≥ 140 in a thunderstorm, as built (`StormLensItem`). New: the
+  rod must stand on a summit. At least 60% of the columns within 12 blocks of the rod must have ground no more than 6
+  blocks below it. Otherwise the lens fizzles with `Cue.no` and the lore line "The peak is too narrow to hold it."
+- **Arrival (100 ticks, boss can't be hurt).** A visual-only bolt hits the rod. The Orrery sinks out of the clouds
+  from rod+30 to its hover height. Three more visual-only bolts drive three **storm pins** into the summit, 7 blocks
+  from the rod, 120° apart, at a random starting bearing. Its outer ring spins up with a rising roar. Then the boss bar
+  shows.
+- **Arena.** A cylinder centred on the rod: radius 20, from rod − 10 to rod + 24. The summit's own crags and boulders
+  are part of the fight, because they give lee.
+- **The storm holds.** While the Orrery lives, it keeps the thunderstorm over the arena (`Sky.summonThunder`, as the
+  Recurrence does). The built flight when the storm ends is removed: weather the players can't control must never end a
+  fight.
+- **Rim draft (the leash for players).** A band of streaming cloud particles marks radius 20. A player who is blown
+  past it, or drops below rod − 6 inside it, is **caught**. Their fall distance resets, the wind lifts them straight up
+  until they are 2 blocks above the rod, then carries them inward and sets them down on the summit. This takes about
+  40 ticks. They take a 20% buffet, and for those 40 ticks no attack can touch them. Being thrown off the peak costs
+  health and time, but it never kills from fall damage. In Standard and Dissonant, a player who walks out (not thrown)
+  passes the draft. In Hollow it seals: everyone inside is turned back.
+- **Leash for the boss.** It hovers within 10 blocks of the rod horizontally, rod + 2 to rod + 18. A low pass may carry
+  it to 18 blocks out. If no player is inside radius 36 for 400 ticks, it climbs into the cloud and leaves at full
+  health. The lens is spent.
+- **Pillars and walls.** A block a player places inside the arena during the fight cracks over 40 ticks (block-break
+  particles), then the next gust tears it loose and it drops as an item. You can't build lee. At the arrival and at every
+  Conjunction, blocks inside the arena outside the tag `#exile_frontier:summit_natural` (stone, the stone variants,
+  snow, ice, dirt, gravel, calcite, tuff and similar) are torn loose too. That covers windbreaks built before the summon.
+- **Digging in.** A player whose head has no sky above it inside the arena for 60 ticks is "under cover". Bearing drops
+  and Planet swings choose them first. A planet swinging at a covered player bores through up to 3 natural blocks to
+  reach them. The blocks drop as items, and the same 25-tick aim line shows through the rock first. A hole gives lee
+  against the wind but not against the weights.
+
+## Model
+
+**Silhouette:** a brass armillary sphere almost 6 blocks across. A spinning outer ring with eight canvas sails turns it
+into a sky windmill. A wind vane rides on top and a plumb bob hangs underneath, and both point the way the next gust
+will blow.
+
+Three entities, multipart because the bob's hitbox must follow what is drawn and the gale ring leaves the body at the
+Conjunction:
+
+1. **Body** (`GaleOrreryEntity`), hitbox 4.0 × 4.0 blocks (64 × 64 px): the lens, cage, inner and middle rings and the
+   arms. Texture 256 × 128.
+2. **Plumb bob** (a NeoForge `PartEntity` of the body), hitbox 0.5 × 1.5 blocks. It hangs below the body and shares
+   its damage ×1.0. Melee hit it while the Orrery hovers or settles, so the low target is real and not an empty corner of a box.
+3. **Gale ring** (`OrreryRingEntity`): the outer ring. It never has a hitbox and never deals damage; blows pass
+   through it to the body inside. Attached, it circles the body flat. In Ring jet it tips to face along the bearing and
+   spins up. At the Conjunction it lifts off and stands on edge upwind of the body, a windmill turning the Great Gale.
+   Its pose is synced (`RING_POSE`). Texture 128 × 64.
+
+Planets become their own entities in phase two (`OrreryPlanetEntity`, hitbox 1.0 × 1.0) and use the same boxes as
+the arm planets. One builder makes both, so nothing is rescaled.
+
+Part tree for the body. Model pixels, vanilla axes (y down), feet at y = 24. Boxes are given as size (w × h × d) at
+corner offset.
+
+| Part | Parent | Pivot | Boxes |
+| --- | --- | --- | --- |
+| `core` | root | 0, −8, 0 | none (centre of the 64-px hitbox) |
+| `lens` | core | 0, 0, 0 | 12×12×12 at (−6,−6,−6): the Storm Lens glass, **glow** |
+| `cage` | core | 0, 0, 0 | bands 16×2×16 at (−8,−8,−8) and (−8,6,−8); four struts 2×12×2 at (±7−1, −6, ±7−1) |
+| `axle` | core | 0, 0, 0 | 2×64×2 at (−1,−32,−1) |
+| `inner_ring` | core | 0, 0, 0, rest xRot 30° | 12 segments 8×2×2 on radius 14 (yaw-placed like the Tolling Ring hoop); enamel stripe **glow** |
+| `middle_ring` | core | 0, 0, 0, rest zRot −35° | 12 segments 12×3×3 on radius 22 |
+| `arm_a`, `arm_b` | core | 0, 2, 0, yRot 0° / 180° | beam 24×2×2 at (3,−1,−1); socket 4×4×4 at (26,−2,−2) |
+| `planet_a` (verdigris) | arm_a | 32, 0, 0 | 16×12×12, 12×16×12, 12×12×16, all centred (reads round), 1 block across |
+| `planet_b` (cobalt) | arm_b | 32, 0, 0 | 14×10×10, 10×14×10, 10×10×14 centred; band frame 18×1×2 ×2 and 2×1×14 ×2 at its waist |
+| `vane` | core | 0, −32, 0, yRot = synced `VANE_YAW` | shaft 2×10×2 at (−1,−10,−1); beam 1×1×20 at (−0.5,−9,−10); head 3×3×4 at (−1.5,−10.5,−14); tail fin 1×8×8 at (−0.5,−13,6) |
+| `cups` | vane | 0, −6, 0 | three arms 8×1×1 at 120°, a cup 3×3×3 on each (spins with gust wind-up) |
+| `bob` | core | 0, 32, 0 | chain links 2×4×2 at y 0, 5, 10; bob 6×6×6 at (−3,14,−3), 4×4×4 at (−2,20,−2), tip 2×3×2 at (−1,24,−1) |
+
+Gale ring entity: 16 segments 18×4×4 on radius 44, yaw-placed. Eight sails 1×10×14 on alternate segments, pitched 30°
+like windmill sails. Overall 92 px (5.75 blocks) across. Height of the whole Orrery, from the vane tip to the bob tip,
+is about 6.5 blocks.
+
+**Palette (Act 4–5 with old-order brass):** storm-tarnished brass rings with verdigris in the grooves, blackened-iron
+axle, cage and arms, sun-bleached canvas sails with tar-dark stitching, a cobalt-enamel planet_b and a copper-green
+planet_a. **Glow layer** (`GlowLayer`, soft Resonance blue-white only): the lens, always on and pulsing with the
+wind-up. The inner ring's enamel stripe, which brightens to full during Conjunction. The gale ring's inner edge, lit
+only while it throws a jet, so a lit ring always means a jet is coming.
+
+```
+            ▲ vane (points downwind)
+            |
+     .-''''-+-''''-.        <- gale ring with sails (separate entity)
+   /   .-'''''''-.   \
+  |   |  ( lens )  |  |  o  <- planet on its arm
+   \   '-._____.-'   /
+     '-.....|.....-'
+            |
+            ▼ plumb bob (part entity, melee target)
+```
+
+## Animations
+
+Entity event ids are per entity class (70 up, as on `claude/frontier-art-14`). Ring spin, vane yaw, bob swing and
+ring pose are synced data that the model reads every frame, so every client sees the same angle at the same tick.
+
+| Name | Trigger | Ticks | What moves |
+| --- | --- | --- | --- |
+| idle | synced `RING_SPIN` | loop | inner and middle rings turn opposite ways; the lens bobs 1 px; the gale ring turns its sails |
+| gust_windup | event 70 | 30 | the vane snaps to the gust bearing in 6 ticks; the cups spin up; the bob swings 25° downwind |
+| downdraft | event 71 | 25 + 10 | the bob winds up into the cage; inner rings stop, then spin backwards; slam at 25 |
+| bearing_shed | event 72 | 30 | the gale ring tips 15° toward each marked player in turn; its sails feather |
+| ring_jet | event 73, then synced `RING_POSE` | 30 + 20 | the vane snaps to the bearing; the gale ring tips to face down it, its sails spin to a blur and its inner edge lights; it blows for 20 |
+| low_pass | event 74 | 30 + pass | the body climbs 4 blocks, the lens flares, the arms fold back, then it dives |
+| arms_open | event 75 | 100 | phase change: all rings lock, the arms swing level, the planets let go with a recoil |
+| conjunction | event 76 | 60 + 40 + 40 | the rings stop dead and line up flat; the stripe glows full; it sinks to the ground; the gale ring lifts off and stands on edge upwind, its sails at full speed through the Gale |
+| retrograde | event 77 | 30 | the vane spins a full turn in 20 ticks, then points (Dissonant) |
+| lightning_call | event 78 | 10 | the lens flashes white-blue and the cups stop (Dissonant) |
+| planet aim / knockout / relaunch | planet events 70 / 71 / 72 | 25 / 20 / 40 | the planet holds and brightens / wobbles and drops / shakes in its crater, then lifts |
+| death | vanilla 3 | 80 | the rings slow and stop one by one; the vane spins loose; the gimbal (the inner ring) comes free and falls |
+
+## Attacks
+
+Damage is a share of an on-band level-42 player's health: a fixed table value, not a share of the actual player's
+health, so armour still matters. No single hit is more than 35%. Gusts themselves do no damage. They hurt through what
+they throw you into: a **wall slam** (15%, if you are moving faster than 0.8 blocks a tick when you hit a block within
+15 ticks of a shove) and the **rim draft** (20%).
+
+**Shove rules (one `WindField`):** unbraced, a gust pushes you 8–10 blocks. Braced (crouching on the ground) ×0.3,
+about 2.5 blocks. In lee ×0.1. Braced in lee, nothing. **Lee** means a ray cast upwind 3 blocks from your chest (feet
++ 0.9) hits a solid block, a storm pin, an embedded planet or the Orrery's body. During the Great Gale the ray runs 10
+blocks.
+
+**Grace (no stun-lock):** after any damaging hit, a player has 20 ticks in which no attack damages them and gusts move
+them at half strength. After the rim catch they have 40 ticks. An Adrenaline dodge (Dissonant, Hollow) also gives 20
+ticks of wind immunity.
+
+**Spacing:** only one of Downdraft, Bearing drop, Ring jet, Low pass, Planet swing and Conjunction is in its tell at a
+time per source (each planet is its own source). Crosswind and Ring jet both point the vane, so their tells never
+overlap. A gust's landing is scheduled at least 15 ticks from any other
+landing. The tell itself never stretches or shrinks: the same tell always means the same attack on the same count.
+
+### Phase 1 (100% to 50%, about 110 s)
+
+The Orrery hovers 6 blocks out from the rod and does one lap every 600 ticks. The body's bottom is 4 blocks above the
+ground, so the bob hangs 2.5 blocks up, in reach of a sword.
+
+| Attack | Tell | Effect | Counterplay | Damage |
+| --- | --- | --- | --- | --- |
+| Crosswind (every 80 ticks) | 30 ticks: the vane and bob point downwind, `gust_windup` whistles up in pitch, wind ribbons stream through each player along the bearing | a shove along the bearing | crouch on the ground, or step into lee; best both | 0 (wall slam 15%, rim 20%) |
+| Downdraft (when someone has stood within 4 blocks under it for 20 ticks; at most every 240 ticks) | 25 ticks: a 4-block ring of cloud on the ground spirals inward, the bob winds up, a falling whoosh | everyone in the ring is slammed down and pushed 3 blocks out | step out of the ring | 20% |
+| Bearing drop (every 300 ticks) | 30 ticks: a 2-block ring of sparks under each player (up to 6), ticking clicks; the brass bearings are seen falling for the last 15 | a bearing lands on each ring | leave your ring; don't stack rings | 20% each, 2-block radius |
+| Ring jet (from 75%, every 400 ticks) | 30 ticks: the vane snaps to a bearing, the gale ring tips to face down it with a grinding, its sails blur and its inner edge glows, a rising roar; a 4-block-wide lane of wind ribbons streams from the Orrery to the rim along the bearing | a 20-tick jet down the lane that ignores bracing: anyone in it and not in lee is thrown 14 blocks downwind | step sideways out of the lane, or get behind a crag, pin, planet or the boss inside it; crouching does not help | 0 (wall slam 15%, rim 20%) |
+
+**Melee and range both pay.** Downdraft punishes standing under it. Bearing drops spread everyone out. Crosswinds
+throw players near the rim off it, and ranged players stand near the rim.
+
+**Transition (at 50%): the arms open, 100 ticks, boss can't be hurt.** It climbs to rod + 14 and every ring locks.
+`arms_open` swings the arms level. A visual-only bolt hits each planet, and with a clang the planets drop away into a
+low orbit around the rod (radius 9, 1.5 to 3 blocks off the ground, one lap every 200 ticks). The arms are left
+empty. The gale ring spins back up with a roar, and the first phase-two Crosswind tell starts as the bar unlocks.
+
+### Phase 2 (50% to 0, or to 25% in Dissonant, about 125 s)
+
+While planets orbit, it takes less damage: 25% with both up, 50% with one, 100% with none. A planet has 6% of the
+Orrery's health. Knocked to 0, it is not killed. It wobbles for 20 ticks, drops and sits in a crater with its top 1.25
+blocks above the ground. There it is solid lee for 400 ticks. Then it shakes for 40 ticks and lifts back into orbit,
+with full health.
+
+| Attack | Tell | Effect | Counterplay | Damage |
+| --- | --- | --- | --- | --- |
+| Crosswind (every 70 ticks, stronger: 10–12 blocks unbraced) | as phase 1 | as phase 1; orbiting planets now give moving lee | brace, or keep a planet upwind of you | 0 (+15% / 20%) |
+| Planet swing (each planet, every 160 ticks, never within 30 ticks of the other) | 25 ticks: the planet stops in its orbit, brightens, whistles; a cloud line marks a straight path through its target's position at that moment. Planet A aims at the player farthest from the boss; B at a random one | it flies the line at 0.8 blocks a tick, 6 blocks past the mark, then returns. The line is locked and the planet does not home | sidestep the 1.5-block line | 25% and a shove along the line |
+| Low pass (every 400 ticks) | 30 ticks: it climbs 4 blocks, the lens flares, a low horn; its shadow streaks a 4-block lane through the rod | it dives across the summit 2 blocks up, through the centre | leave the lane | 30% and thrown out of the lane |
+| Settle (after every Low pass) | it stops at the far rim with its bob 0.5 blocks up and its rings slowed | 60 ticks with no Downdraft: the melee window | run in and hit the bob and body | none |
+| Ring jet | as phase 1, every 360 ticks | as phase 1; an orbiting planet crossing the lane is moving lee | as phase 1 | 0 (+15% / 20%) |
+| **The Conjunction** (first at 600 ticks into phase 2, then every 900) | 60 ticks: the rings stop dead and line up, the stripe glows full, the planets swing into line with it on one bearing (embedded planets stay put), a rising organ drone, and it sinks to the summit's centre and sits on the ground | the **Great Gale**: 40 ticks of steady wind along the line that ignores bracing. Then it sits there for 40 more ticks, taking 150% damage | get into its lee (a 4-block-wide shadow behind it, 10 deep) or behind an embedded planet or a pin; then hit its back | 10% per 10 ticks outside lee (up to 40%), plus the rim buffet 20% |
+
+No other attack lands during a Conjunction, and planets don't swing.
+
+## The memorable moment
+
+**"When the planets line up, hide behind it."** The first Conjunction comes 30 seconds into phase two. The storm's
+noise is ducked under one rising drone. The rings that have spun all fight stop dead, the stripe goes bright
+blue-white, and the boss comes down to the ground. Everyone's reflex is to crouch, because crouching has worked against every gust that filled the
+summit for two minutes, and the Great Gale ignores crouching. The Ring jet taught the answer in a single lane; now the
+whole summit is the lane. Groups who figure it out run toward the boss and pack into the shadow
+behind its body. Four players stand shoulder to shoulder while the gale tears every loose block, pin and snow layer
+off the summit around them. Then it's on the ground in front of them, taking half again the damage, for 2 seconds.
+
+Built from: the Orrery's `STATE` (CONJUNCTION) synced, `VANE_YAW` locked to the line, `WindField` with
+`ignoresBrace=true` and lee ray length 10, and the `BossArena` tear-loose pass. Storm pins are torn out at the end of
+each Gale. After it, two new pins are driven in at new bearings (visual-only bolts), so the arena is a different shape
+every time.
+
+Mastery shows here. A skilled group knocks both planets down in the 30 seconds before each Conjunction. The embedded
+planets are then extra lee during the Gale, and the boss takes full damage, ×1.5, in its window.
+
+## Difficulty and fairness
+
+- **First attempt (on-band four):** usually lost at the first Conjunction. Most of the group crouches, eats 40% from
+  the Gale plus the 20% buffet, and the next Planet swing and Crosswind finish two of them. Before that, groups lose
+  health to wall slams and to bearings dropped on stacked players.
+- **Where groups die:** stacked Bearing rings; crouching in a Ring jet lane and riding it into the rim; chasing a planet
+  to the rim during a Crosswind; the Conjunction.
+- **Mastery:** reads the vane, not the ribbons. Braces in lee by habit. Knocks planets down on the Conjunction clock.
+  Melee save their big hits for the Settle and Conjunction windows. A skilled group takes about half the damage and
+  wins in about 3 minutes instead of 4 to 5.
+- **Why each death is the player's mistake:** every damaging attack has at least 25 ticks of tell, seen and heard. The
+  vane, bob and lens are big, glowing and synced. The worst single hit is 35% (Dissonant lightning). Falls can't kill.
+  Grace windows stop juggling. Lanes and rings are fixed when marked and never track.
+- **Hardest combination (phase 2):** a Ring jet lane is marked, a planet's aim line crosses it, and the next Crosswind's
+  tell starts as the jet ends. **Way out:** step sideways out of the lane on the side the aim line doesn't cross (2
+  blocks clears it), then crouch for the Crosswind. Spacing keeps all three landings at least 15 ticks apart, and the
+  Crosswind tell can't start until the jet's has finished, so the vane never shows two bearings at once.
+- **Hardest (Dissonant phase 3):** a Retrograde gust while a lightning mark sits by a storm pin. **Way out:** brace in
+  the open, away from pins. Bracing holds against both halves of the Retrograde.
+
+## Adds
+
+The two planets are the only adds (three with six or more players: a blackened-iron planet_c with the cobalt
+planet's boxes). They are never killed, only knocked out, so their number is capped by construction. No other
+minions: the wind is the crowd.
+
+## Resonance modes
+
+- **Dissonant, phase 3 (25% to 0):** everything from phase two, plus:
+  - **Called lightning.** Every 45 ticks it marks one player's spot: a 1.5-block spark ring and a bright chime, 40
+    ticks. A real bolt then lands there for 35%. If a storm pin stands within 3 blocks of the mark, the bolt strikes
+    the pin instead and splashes 15% within 2 blocks of it, so lee posts become a risk. The mark never moves.
+  - **Retrograde gust.** A tell of its own: the vane spins a full turn and the whistle sounds twice, 30 ticks. Then
+    two gusts come 20 ticks apart, the second the opposite way. Lee only covers one side; bracing covers both.
+  - **No Settle.** Low pass becomes a double pass in an X, with both lanes shown at once in the 30-tick tell.
+  - Crosswind every 60 ticks; Conjunction every 600.
+  - **Drop:** the Dissonant-only Tinkers modifier **Updraft** (boots or wings). Crouch-jump launches you 5 blocks
+    straight up, once per 200 ticks, with no fall damage from that launch.
+- **Hollow:** the rim draft seals, and the Orrery learns **"brace too long and it aims at you"**. A player who stays
+  still on the ground for 60 ticks gets an aimed gust: a 25-tick wind line from the Orrery to them, with its own low
+  flap. The aimed gust ignores bracing but not lee. Built today with a 15-tick tell that also ignores lee; both change.
+
+## Drops
+
+- **Core:** the Orrery Gimbal (the inner ring, which kept the lens level in any wind). Every player in the arena gets
+  one on their first kill; on repeat kills, 20% each. It opens Exile Tinkers' first wings.
+- **Tinkers material: Galebrass** (binding and armour plating), 4–6 ingots each. Trait **Ballast**: the knockback you
+  take is halved, and while you crouch, wind can't move you at all (gusts, Weather2 storms). Its one role is "stay
+  put", which is the lesson of the fight, kept.
+- **Trophy part:** the Orrery Vane, a Tinkers axe head shaped like the vane's arrow, with Galebrass stats.
+- **Gems:** one Apotheosis gem each, epic rarity (level 42).
+- **Coins:** Exile Core gold, 3–5 each.
+- First kill also sets `boss/gale_orrery` (built) and `Resonance.bossFell`.
+
+## Sound
+
+All `exile_frontier:entity.gale_orrery.*` unless noted. Subtitles for every tell.
+
+| Event | Like |
+| --- | --- |
+| `ambient_turn` | a slow loop of big brass bearings grinding, with canvas flapping |
+| `gust_windup` | a 30-tick whistle rising a fifth in pitch, panned from upwind |
+| `gust` | a deep whump and a rush of air |
+| `downdraft_windup` / `downdraft` | a falling whoosh / a low thud with snow hiss |
+| `bearing_tick` / `bearing_land` | dry clock-escapement clicks / a heavy metal clunk |
+| `ring_spinup` / `ring_jet` | grinding brass as it tips, then a roar rising as the sails blur / a narrow howling blast, like air forced through a gap |
+| `low_pass_horn` | a single low horn, like a ship's |
+| `arms_open` | ratchets, then two clangs as the planets let go |
+| `conjunction_drone` | a rising organ-pipe drone that ducks the rain for its 60 ticks |
+| `great_gale` | a 40-tick roar, flapping sails at full speed |
+| `retrograde_windup` | the gust whistle twice, the second falling |
+| `strike_mark` | a bright chime (replaces the built beacon sound) |
+| `planet.swing_windup` / `planet.embed` / `planet.relaunch` | a thin whistle / a crunch of rock / a rising hum |
+| `rim_draft` | a soft rushing lift |
+| `hurt` / `death` | a brass clang / gears winding down over 4 s, ending in one bell-like ring |
+
+## Build plan
+
+**Shared boss primitives** (new, in `boss/common/`, so the Gearward's gusts, the Escapement and later bosses reuse
+them):
+
+- `WindField`: shove along a bearing with brace and lee factors, wall-slam detection, `ignoresBrace`, lee ray length and
+  an optional lane (origin, width) so a jet shoves only inside it.
+  It is a pure function plus a per-player slam tracker, independent of the Orrery.
+- `BossArena`: centre, radius, height span, boss leash, player-block tracking (`BlockEvent.EntityPlaceEvent` inside the
+  cylinder → crack and tear loose), a natural-tag tear-loose pass, cover detection, the rim catch and the Hollow seal.
+  The Slag Regent's and Keeper's `LEASH` fields move onto it.
+- `AttackClock`: per-source tells, a minimum spacing between landings, and per-player grace windows. It asserts the
+  35% cap on any hit.
+- `GroundMarks`: telegraph ring, lane and aim-line particles, sent on a fixed cadence.
+- `BossLightning`: visual-only bolts and marked strikes with a damage share (the built `Strike` moves here).
+- `RingParts.segments(radius, count, w, h)`: the Tolling Ring's yaw-placed hoop builder, extracted and shared.
+
+**Orrery classes:**
+
+- `boss/GaleOrreryEntity.java` (rework, under 400 lines): phase, `STATE`, `VANE_YAW`, `RING_SPIN` synced, orbit around
+  the arena centre instead of the target, storm held, abandonment exit, damage reduction by planets in orbit, the bob
+  `PartEntity`, entity events.
+- `boss/orrery/OrreryAttacks.java`: the phase tables above, run through `AttackClock`.
+- `boss/orrery/OrreryRingEntity.java`: attached, jet and Conjunction (lifted, on edge) poses, with `RING_POSE` synced;
+  no hitbox.
+- `boss/OrreryPlanetEntity.java` (rework): orbit the rod, a locked swing line, knock-out → embed → relaunch instead of
+  death, solid while embedded (`canBeCollidedWith`), boring through 3 blocks at covered players.
+- `boss/orrery/StormPinBlock.java`: unbreakable during the fight, cleared at the end or the abandonment exit; it has no
+  item.
+- `StormLensItem`: the summit check.
+- **Client:** `GaleOrreryModel`, `GaleOrreryAnimations`, `OrreryRingModel`, `OrreryPlanetModel` (planet builders shared
+  with the arms), renderers with `GlowLayer`. These replace `OrreryRenderer`. Textures `gale_orrery.png` 256×128 with
+  `_glow`, `orrery_ring.png` 128×64 with `_glow`, `orrery_planet_{verdigris,cobalt,iron}.png` 64×64. Posed offline with
+  `tools/model-preview` from the art branch.
+- **Data:** the `#exile_frontier:summit_natural` tag, the loot table `entities/gale_orrery`, the Galebrass Tinkers
+  material and its Materials-table row, the Updraft modifier, `sounds.json`, and updated lang lines. Today's bestiary
+  text says "Leaves when the storm ends" and "Knock them out first" (as kills), and both stop being true. A bestiary
+  sketch `textures/bestiary/gale_orrery.png`, and its row in `docs/progression/ledger/bosses.csv`.
+- **Reused:** `Sky.summonThunder`, `Cue`, `Resonance`, `FoundryData` flags, `GlowLayer`, `Keys`, Exile Core
+  Adrenaline. Exile Body routes a wall slam to the limb that hit and the rim buffet to the legs.
+
+**GameTests** (`GaleOrreryGameTest`; they run under the game slot):
+
+1. An unbraced player is shoved at least 6 blocks; braced at most 3; in lee at most 1; braced in lee 0. In a Ring jet
+   lane a braced player is thrown; one behind a pin in the lane is not; one beside the lane is not moved.
+2. A player pushed past the rim ends up back on the summit with fall distance 0 and 20% damage, alive at 25% health.
+3. A player placed in the Orrery's lee takes 0 from the Great Gale; one outside takes at most 60%.
+4. No player takes two attack hits within 20 ticks.
+5. Planet knock-out → embed (400 ticks) → relaunch, and the damage taken is 25%, 50% or 100%.
+6. A block placed in the arena is gone after the next gust, dropped as an item.
+7. The boss stays within its leash; with no player inside radius 36 for 400 ticks, it leaves.
+8. The phase changes at 50%; phase 3 starts at 25% only in Dissonant.
+9. Every attack's tell is at least 25 ticks, and no hit is above 35%.
+
+**Changes from the built code:** the orbit centre moves from the target to the rod, and hover drops from 11 to 4 blocks
+up so melee can reach the bob. The flight when the storm ends goes, replaced by the abandonment exit. The gust tell
+goes from 20 to 30 ticks, and the shove gains lee, wall slam and rim catch. Planets stop dying: a 0.2 flat damage
+multiplier becomes 0.25, 0.5 or 1, and their swing becomes a locked line instead of homing on the target's eyes. The
+Hollow aimed-gust tell goes from 15 to 25 ticks, and lee works against it. Dissonant lightning gets a 40-tick tell and
+share damage, and is drawn to pins. The arrival scene, storm pins, Downdraft, Bearing drop, Ring jet, Low pass with
+Settle, Conjunction and Retrograde are new.
+
+**Scaling:** health ×(1 + 0.75 × (players − 1)), and planets take the same scaling. **Solo:** one planet (the
+Conjunction lines it up alone), Bearing drop marks 2, all else the same. **Eight:** three planets, with damage taken
+25%, 50% or 100% by how many are in orbit (all, some, none), Bearing marks capped at 6, and Planet swings spaced 20
+ticks instead of 30.
+
+## Open questions
+
+1. **Falls.** Rim draft catches everyone (planned: thrown off costs 20% and 2 s, never a fall death), or the catch
+   only in Standard, with real, lethal falls in Dissonant and Hollow (scarier, but a death from a fall a mountain high
+   is harder to read as "my mistake")?
+2. **Phase count.** #181 says "both need three phases, with a third in Dissonant". The brief's table gives Act 5 two.
+   This plan keeps two plus Dissonant's third. Is that right, or should Standard get the Conjunction as its own third
+   phase at 25%?
+3. **The material.** Galebrass with Ballast ("stay put", binding and armour), or no new Tinkers material here, leaving
+   the Gimbal as the reward, because it opens wings (and a wing membrane material, "Sailcloth", could be the drop
+   instead)?

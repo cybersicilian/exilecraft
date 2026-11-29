@@ -10,6 +10,7 @@
     "CampfireFuelMixin",
     "CampfireStageMixin",
     "DryingRackWeatherMixin",
+    "KegFermentingMixin",
     "storage.InventoryLockMixin",
     "storage.SlotItemsOnlyMixin",
     "storage.ShulkerBoxSlotItemsOnlyMixin",
@@ -40,7 +41,9 @@
     "elytra.ArmorSlotElytraMixin",
     "elytra.ElytraItemBackWearMixin",
     "SlotPositionAccess",
-    "RetiredFurnaceMixin"
+    "RetiredFurnaceMixin",
+    "PortalGateMixin",
+    "TwilightPortalLitMixin"
   ],
   "client": [
     "ActionBarMixin",

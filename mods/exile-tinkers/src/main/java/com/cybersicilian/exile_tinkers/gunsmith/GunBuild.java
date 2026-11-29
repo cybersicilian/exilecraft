@@ -1,0 +1,82 @@
+package com.cybersicilian.exile_tinkers.gunsmith;
+
+import com.cybersicilian.exile.rules.assembly.ToolGrade;
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import com.cybersicilian.exile.rules.gunsmithing.GunStats;
+import com.cybersicilian.exile_tinkers.forge.Forged;
+import com.cybersicilian.exile_tinkers.forge.ForgedTools;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+import java.util.List;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import slimeknights.tconstruct.library.materials.MaterialRegistry;
+import slimeknights.tconstruct.library.materials.definition.MaterialId;
+import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
+import slimeknights.tconstruct.library.tools.part.IMaterialItem;
+import slimeknights.tconstruct.tools.stats.HandleMaterialStats;
+import slimeknights.tconstruct.tools.stats.HeadMaterialStats;
+
+/**
+ * Item component {@code exile_tinkers:gun_build} on a gun put together on the bench: each part's material and grade,
+ * the fit, and the gun's grade ({@link ToolGrade}: the parts' mean with the fit). Each gun mod's adapter turns it into
+ * the gun's numbers through {@link #scale()} ({@link GunStats}), so two guns of one kind never share their numbers.
+ */
+public record GunBuild(Piece barrel, Piece lock, Piece stock, ForgeQuality fit, ForgeQuality grade) {
+    /** One part: its Tinkers material ({@code tconstruct:steel}, or a variant) and its grade. */
+    public record Piece(String material, ForgeQuality grade) {
+        public static final Codec<Piece> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("material").forGetter(Piece::material),
+                Forged.QUALITY.fieldOf("grade").forGetter(Piece::grade)
+        ).apply(i, Piece::new));
+        public static final StreamCodec<ByteBuf, Piece> STREAM = StreamCodec.composite(
+                ByteBufCodecs.STRING_UTF8, Piece::material, Forged.QUALITY_STREAM, Piece::grade, Piece::new);
+
+        static Piece of(ItemStack part) {
+            return new Piece(IMaterialItem.getMaterialFromStack(part).toString(),
+                    ForgedTools.grades(List.of(part)).getFirst());
+        }
+
+        public MaterialId materialId() {
+            MaterialVariantId id = MaterialVariantId.tryParse(material);
+            return id == null ? MaterialId.UNKNOWN : id.getId();
+        }
+    }
+
+    public static final Codec<GunBuild> CODEC = RecordCodecBuilder.create(i -> i.group(
+            Piece.CODEC.fieldOf("barrel").forGetter(GunBuild::barrel),
+            Piece.CODEC.fieldOf("lock").forGetter(GunBuild::lock),
+            Piece.CODEC.fieldOf("stock").forGetter(GunBuild::stock),
+            Forged.QUALITY.fieldOf("fit").forGetter(GunBuild::fit),
+            Forged.QUALITY.fieldOf("grade").forGetter(GunBuild::grade)
+    ).apply(i, GunBuild::new));
+    public static final StreamCodec<ByteBuf, GunBuild> STREAM = StreamCodec.composite(
+            Piece.STREAM, GunBuild::barrel, Piece.STREAM, GunBuild::lock, Piece.STREAM, GunBuild::stock,
+            Forged.QUALITY_STREAM, GunBuild::fit, Forged.QUALITY_STREAM, GunBuild::grade, GunBuild::new);
+
+    /** The build of a barrel, lock and stock (in that order) fitted with this fit. */
+    public static GunBuild of(List<ItemStack> ordered, ForgeQuality fit) {
+        return new GunBuild(Piece.of(ordered.get(0)), Piece.of(ordered.get(1)), Piece.of(ordered.get(2)), fit,
+                ToolGrade.of(ForgedTools.grades(ordered), fit));
+    }
+
+    /** The gun's numbers as multipliers on its mod's own, from the parts' Tinkers stats. */
+    public GunStats.Scale scale() {
+        var registry = MaterialRegistry.getInstance();
+        GunStats.Barrel bore = registry.<HeadMaterialStats>getMaterialStats(barrel.materialId(), HeadMaterialStats.ID)
+                .map(h -> new GunStats.Barrel(h.attack(), h.miningSpeed()))
+                .orElse(new GunStats.Barrel(GunStats.REF_ATTACK, GunStats.REF_SPEED));
+        GunStats.Stock grip = registry.<HandleMaterialStats>getMaterialStats(stock.materialId(), HandleMaterialStats.ID)
+                .map(h -> new GunStats.Stock(h.meleeSpeed(), h.durability()))
+                .orElse(GunStats.Stock.PLAIN);
+        return GunStats.of(bore, lock.grade(), grip, grade);
+    }
+
+    /** The parts a gun is built from, by the order a gun plan lays them. */
+    public static List<Item> parts() {
+        return List.of(Gunsmith.BARREL.get(), Gunsmith.LOCK.get(), Gunsmith.STOCK.get());
+    }
+}

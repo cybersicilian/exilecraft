@@ -44,10 +44,16 @@ player opens a tactical view and directs their townspeople anywhere the post can
   click a role to step it (right click steps back), for every selected row when the clicked one is selected. Above
   it, the town line: idle, working and sheltering counts, repairs waiting around the post, and what the stores lack
   to make them. Role changes are checked on the server like orders (a session at a post, sight, ownership).
-- **Sight is range.** A unit can be selected and ordered, and a move target chosen, only if a block ray reaches it, up
-  to 160 blocks (`sightRange`). The ray starts at the commander's own eyes while they stand by the post, the same
+- **Sight is range, inside the town.** A unit can be selected and ordered, and a move target chosen, only if it is on
+  the post's town's land (`logic/Territory`: Commons' 96-block town circle, or everywhere without Commons) and a block
+  ray reaches it, up to 160 blocks (`sightRange`). One `order/Lookout` (eye, floor, range, territory) decides it on
+  server and client. The ray starts at the commander's own eyes while they stand by the post, the same
   point the fog is drawn from, so what is uncovered is exactly what can be ordered; the post's eye is the fallback for a commander away from it. Glass,
-  panes and bars (`#exile_command:see_through`) don't block it, so a post room can have windows. The server decides;
+  panes and bars (`#exile_command:see_through`) don't block it, so a post room can have windows. The commander's own
+  floor doesn't block it either (`logic/Footprint`): the solid blocks at their floor level joined to the one under
+  their feet, and everything beneath, within 6 blocks of the post, so any tower or keep sees past its floor to its
+  foot; never down through the floor itself. The view draws the town's edge as a gold band (`client/TerritoryLayer`,
+  T toggles it). The server decides;
   every 10 ticks it sends each open view the units it sees (role, task, health, order, waypoints, who gave it) and
   every 40 ticks the town line.
 - **First person is normal everywhere else.** Nothing changes for a player who isn't using a post, and no key or item

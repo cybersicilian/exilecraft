@@ -5,5 +5,7 @@
   "level": 30,
   "habitat": [
     "#c:is_cave"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.underminer.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.underminer.behaviour"
 }

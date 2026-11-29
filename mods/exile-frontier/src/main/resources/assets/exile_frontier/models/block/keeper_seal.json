@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "side": "minecraft:block/reinforced_deepslate_side",
-    "end": "minecraft:block/reinforced_deepslate_top"
+    "side": "exile_frontier:block/keeper_seal",
+    "end": "exile_frontier:block/keeper_seal"
   }
 }

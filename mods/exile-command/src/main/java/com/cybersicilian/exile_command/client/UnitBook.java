@@ -2,6 +2,7 @@ package com.cybersicilian.exile_command.client;
 
 import com.cybersicilian.exile_command.net.CommandNetwork;
 import com.cybersicilian.exile_command.net.UnitState;
+import com.cybersicilian.exile_command.role.RoleKind;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -22,7 +23,12 @@ public final class UnitBook {
     /** At most one alert sound this often, however many units are hurt. */
     private static final long SOUND_MS = 1500;
 
+    /** A role the commander just set shows at once, and over syncs that predate it, for at most this long. */
+    static final long PENDING_MS = 2000;
+
     private static final Map<Integer, UnitState> STATES = new HashMap<>();
+    /** Roles set from this view that the server hasn't confirmed yet, with when each stops overriding. */
+    private static final Map<Integer, Pending> PENDING = new HashMap<>();
     private static final Map<Integer, Long> ALERTS = new LinkedHashMap<>();
     private static int repairs;
     private static Map<ResourceLocation, Integer> lacking = Map.of();
@@ -34,7 +40,25 @@ public final class UnitBook {
     public static void units(CommandNetwork.Units msg) {
         if (!TacticalView.active) return;
         STATES.clear();
-        for (UnitState s : msg.units()) STATES.put(s.id(), s);
+        long now = Util.getMillis();
+        PENDING.values().removeIf(p -> p.until < now);
+        for (UnitState s : msg.units()) {
+            Pending p = PENDING.get(s.id());
+            if (p != null && p.role == s.role()) PENDING.remove(s.id());
+            STATES.put(s.id(), p == null || p.role == s.role() ? s : s.withRole(p.role));
+        }
+    }
+
+    /** The commander set these units' role: the roster shows it now, and the server's sync confirms it (#467). */
+    static void roleSet(Iterable<Integer> ids, RoleKind role) {
+        long until = Util.getMillis() + PENDING_MS;
+        for (int id : ids) {
+            PENDING.put(id, new Pending(role, until));
+            STATES.computeIfPresent(id, (k, s) -> s.withRole(role));
+        }
+    }
+
+    private record Pending(RoleKind role, long until) {
     }
 
     public static void town(CommandNetwork.Town msg) {
@@ -55,6 +79,7 @@ public final class UnitBook {
 
     static void clear() {
         STATES.clear();
+        PENDING.clear();
         ALERTS.clear();
         repairs = 0;
         lacking = Map.of();

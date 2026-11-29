@@ -6,7 +6,7 @@ import java.util.Set;
 import net.neoforged.fml.loading.LoadingModList;
 
 /**
- * One compatibility patch: the mixin of ours that carries it, the third-party mixin it replaces (if any) and the mods it
+ * One compatibility patch: the mixins of ours that carry it, the third-party mixin it replaces (if any) and the mods it
  * touches. A patch applies only when every one of those mods is loaded, so the compat jar is safe in a pack that drops
  * either side.
  */
@@ -19,15 +19,28 @@ public enum CompatPatch {
     /** Sable's stand-up check (no standing up into a ship), re-applied inside Immersive Portals' overwrite (#107). */
     SABLE_PORTAL_STANDUP("SableStandupPortalMixin", "dev.ryanhcode.sable.mixin.player_standup.PlayerMixin",
             Mods.SABLE, Mods.IMMERSIVE_PORTALS),
+    /** Sable's sub-level entity getter given Immersive Portals' entity-section accessor (client crash near a portal). */
+    SABLE_PORTAL_ENTITY_GETTER("SableEntityGetterPortalMixin", null, Mods.SABLE, Mods.IMMERSIVE_PORTALS),
     /** Sable's physics step skipped in a dimension with nothing to simulate: the idle tick lag of #203. */
-    SABLE_IDLE_PHYSICS("SableIdlePhysicsMixin", null, Mods.SABLE);
+    SABLE_IDLE_PHYSICS("SableIdlePhysicsMixin", null, Mods.SABLE),
+    /**
+     * Create: Numismatics' machines on the pack's four coins (#507): denominations in copper, payments from the Core
+     * purse, bank accounts on the Town Ledger, and none of its own coins ever made ({@code numismatics.NumismaticsBridge}).
+     */
+    NUMISMATICS(Set.of("CoinAccessor", "CoinMixin", "SliderStylePriceBehaviourMixin", "AndesiteDepositorBlockMixin",
+            "VendorBlockEntityMixin", "AbstractDepositorBlockEntityMixin", "BankAccountMixin", "GlobalBankManagerMixin",
+            "CoinBagSlotMixin", "CoinDisplaySlotMixin"), null, Mods.NUMISMATICS, Mods.EXILE_CORE, Mods.EXILE_COMMONS);
 
-    private final String mixin;
+    private final Set<String> mixins;
     private final Optional<String> replaces;
     private final Set<String> requiredMods;
 
     CompatPatch(String mixin, String replaces, String... requiredMods) {
-        this.mixin = mixin;
+        this(Set.of(mixin), replaces, requiredMods);
+    }
+
+    CompatPatch(Set<String> mixins, String replaces, String... requiredMods) {
+        this.mixins = mixins;
         this.replaces = Optional.ofNullable(replaces);
         this.requiredMods = Set.of(requiredMods);
     }
@@ -45,13 +58,16 @@ public enum CompatPatch {
     /** The patch carried by a mixin of ours, by its simple class name. */
     public static Optional<CompatPatch> forMixin(String mixinClassName) {
         String simple = mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1);
-        return Arrays.stream(values()).filter(p -> p.mixin.equals(simple)).findFirst();
+        return Arrays.stream(values()).filter(p -> p.mixins.contains(simple)).findFirst();
     }
 
     /** Mod ids, as each mod's neoforge.mods.toml declares them. */
     public static final class Mods {
         public static final String SABLE = "sable";
         public static final String IMMERSIVE_PORTALS = "immersive_portals_core";
+        public static final String NUMISMATICS = "numismatics";
+        public static final String EXILE_CORE = "exile_core";
+        public static final String EXILE_COMMONS = "exile_commons";
 
         private Mods() {
         }

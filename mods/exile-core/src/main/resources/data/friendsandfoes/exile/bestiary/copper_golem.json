@@ -6,5 +6,7 @@
   "habitat": [
     "minecraft:overworld"
   ],
-  "drops": "friendsandfoes:entities/copper_golem"
+  "drops": "friendsandfoes:entities/copper_golem",
+  "lore": "exile_core.bestiary.friendsandfoes.copper_golem.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.copper_golem.behaviour"
 }

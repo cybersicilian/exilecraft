@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.data.PlayerData;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -51,6 +52,12 @@ public final class FoodEvents {
         ItemStack eaten = event.getItem();
         Food food = FoodStacks.food(eaten);
         if (food == null) return;
+        // Farmer's Delight dishes apply these in their food components, independently of its soup config.
+        // Food completion runs after those components have been applied.
+        for (String effect : new String[] {"comfort", "nourishment"}) {
+            BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.fromNamespaceAndPath("farmersdelight", effect))
+                    .ifPresent(player::removeEffect);
+        }
         long now = player.level().getGameTime();
         FoodStamp stamp = eaten.get(ExileFood.STAMP.get());
         Spoilage.Stage stage = stamp == null ? Spoilage.Stage.FRESH : stamp.stage(FoodStacks.today(player.level()));

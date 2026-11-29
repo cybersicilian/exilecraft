@@ -22,22 +22,37 @@
   "withy_bark": ["2a1f16", "3c2d1f", "52402a", "685335", "7d6641", "937a50", "a88f62"],
   "withy": ["2a2616", "3d3720", "524a2b", "676036", "7e7746", "968f5a"],
   "hazel_leaf": ["1c331a", "27461f", "345a28", "437032", "548540", "699a4f"],
-  "redwood_wood_tone": {"stops": ["4a2420", "5d2e2a", "7c3a2e", "9a4634", "b5553c", "cb6747", "d8794f", "e28d60", "eea073"], "key": "c8674a"}
+  "redwood_wood_tone": {"stops": ["4a2420", "5d2e2a", "7c3a2e", "9a4634", "b5553c", "cb6747", "d8794f", "e28d60", "eea073"], "key": "c8674a"},
+  "moss": ["2f3b1f", "3d4c26", "4b5d2e", "5a6e36", "6b8040"]
  },
  "families": [
-  {"name": "foundry_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "foundry_stone", "members": [
-   {"out": "block/foundry_bricks", "block": "foundry_bricks", "draw": "foundry_bricks", "compare": "block/stone_bricks"},
-   {"out": "block/cracked_foundry_bricks", "block": "cracked_foundry_bricks", "draw": "cracked_foundry_bricks", "compare": "block/cracked_stone_bricks"},
-   {"out": "block/foundry_tiles", "block": "foundry_tiles", "draw": "foundry_tiles", "compare": "block/deepslate_tiles"},
+  {"name": "foundry_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "foundry_stone", "blocks": {"loot": "breaker:#exile_frontier:foundry_breakers", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["exile_frontier:foundry_stone", "minecraft:mineable/pickaxe", "minecraft:wither_immune", "minecraft:dragon_immune"], "shapes": {"cobbled_foundry_stone": "cobbled_foundry_stone", "polished_foundry_stone": "polished_foundry_stone", "foundry_bricks": "foundry_brick", "foundry_tiles": "foundry_tile"}, "drops": {"foundry_stone": "cobbled_foundry_stone"}, "smelting": {"cobbled_foundry_stone": "foundry_stone"}, "mossy": {"mossy_foundry_bricks": "foundry_bricks"}, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "foundry", "stairs_of": "foundry_brick", "chisel_variants": "chiseled_foundry_stone"}}, "members": [
+   {"out": "block/foundry_bricks", "block": "foundry_bricks", "draw": "foundry_bricks", "compare": "block/stone_bricks", "role": "bricks"},
+   {"out": "block/cracked_foundry_bricks", "block": "cracked_foundry_bricks", "draw": "cracked_foundry_bricks", "compare": "block/cracked_stone_bricks", "role": "cracked_bricks"},
+   {"out": "block/foundry_tiles", "block": "foundry_tiles", "draw": "foundry_tiles", "compare": "block/deepslate_tiles", "role": "tiles"},
    {"out": "block/cracked_foundry_tiles", "block": "cracked_foundry_tiles", "draw": "cracked_foundry_tiles", "compare": "block/cracked_deepslate_tiles"},
-   {"out": "block/polished_foundry_stone", "block": "polished_foundry_stone", "draw": "polished_foundry_stone", "compare": "block/polished_andesite"},
-   {"out": "block/chiseled_foundry_stone", "block": "chiseled_foundry_stone", "draw": "chiseled_foundry_stone", "compare": "block/chiseled_stone_bricks"}
+   {"out": "block/polished_foundry_stone", "block": "polished_foundry_stone", "draw": "polished_foundry_stone", "compare": "block/polished_andesite", "role": "polished"},
+   {"out": "block/chiseled_foundry_stone", "block": "chiseled_foundry_stone", "draw": "chiseled_foundry_stone", "compare": "block/chiseled_stone_bricks", "role": "chiseled"},
+   {"out": "block/foundry_stone", "block": "foundry_stone", "draw": "foundry_stone", "compare": "block/stone", "role": "raw"},
+   {"out": "block/cobbled_foundry_stone", "block": "cobbled_foundry_stone", "draw": "cobbled_foundry_stone", "compare": "block/cobblestone", "role": "cobbled", "chipped": false},
+   {"out": "block/mossy_foundry_bricks", "block": "mossy_foundry_bricks", "draw": "mossy_foundry_bricks", "compare": "block/mossy_stone_bricks", "role": "mossy_bricks", "chipped": false},
+   {"out": "block/foundry_pillar", "block": "foundry_pillar", "draw": "foundry_pillar", "compare": "block/quartz_pillar", "role": "pillar", "kind": "pillar", "end": "block/foundry_pillar_top"},
+   {"out": "block/foundry_pillar_top", "draw": "foundry_pillar_top", "compare": "block/quartz_pillar_top"},
+   {"out": "block/cut_foundry_stone", "block": "cut_foundry_stone", "draw": "cut_foundry_stone", "compare": "block/smooth_stone", "role": "create_cut"}
   ]},
-  {"name": "forge_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "forge_stone", "members": [
-   {"out": "block/forge_bricks", "block": "forge_bricks", "draw": "forge_bricks", "compare": "block/nether_bricks"},
-   {"out": "block/cracked_forge_bricks", "block": "cracked_forge_bricks", "draw": "cracked_forge_bricks", "compare": "block/cracked_nether_bricks"},
-   {"out": "block/forge_stone", "block": "forge_stone", "draw": "forge_stone", "compare": "block/magma"},
-   {"out": "block/chiseled_forge_stone", "block": "chiseled_forge_stone", "draw": "chiseled_forge_stone", "compare": "block/chiseled_polished_blackstone"}
+  {"name": "forge_stone", "namespace": "exile_frontier", "root": "mods/exile-frontier/src/main/resources", "pbr": "stone", "chipped": "forge_stone", "blocks": {"loot": "breaker:#exile_frontier:foundry_breakers", "java": "mods/exile-frontier/src/main/java/com/cybersicilian/exile_frontier/registry/FrontierRegistries.java", "tags": ["exile_frontier:foundry_stone", "minecraft:mineable/pickaxe", "minecraft:wither_immune", "minecraft:dragon_immune"], "shapes": {"cobbled_forge_stone": "cobbled_forge_stone", "polished_forge_stone": "polished_forge_stone", "forge_bricks": "forge_brick", "forge_tiles": "forge_tile"}, "drops": {"forge_stone": "cobbled_forge_stone"}, "smelting": {"cobbled_forge_stone": "forge_stone"}, "mossy": {"mossy_forge_bricks": "forge_bricks"}, "manifest": {"file": "mods/exile-core/src/main/resources/data/exile_core/exile/families/pack.json", "family": "stone", "variant": "forge", "stairs_of": "forge_brick", "chisel_variants": "chiseled_forge_stone"}}, "members": [
+   {"out": "block/forge_bricks", "block": "forge_bricks", "draw": "forge_bricks", "compare": "block/nether_bricks", "role": "bricks"},
+   {"out": "block/cracked_forge_bricks", "block": "cracked_forge_bricks", "draw": "cracked_forge_bricks", "compare": "block/cracked_nether_bricks", "role": "cracked_bricks"},
+   {"out": "block/forge_stone", "block": "forge_stone", "draw": "forge_stone", "compare": "block/magma", "role": "raw"},
+   {"out": "block/chiseled_forge_stone", "block": "chiseled_forge_stone", "draw": "chiseled_forge_stone", "compare": "block/chiseled_polished_blackstone", "role": "chiseled"},
+   {"out": "block/cobbled_forge_stone", "block": "cobbled_forge_stone", "draw": "cobbled_forge_stone", "compare": "block/cobbled_deepslate", "role": "cobbled", "chipped": false},
+   {"out": "block/polished_forge_stone", "block": "polished_forge_stone", "draw": "polished_forge_stone", "compare": "block/polished_blackstone", "role": "polished"},
+   {"out": "block/forge_tiles", "block": "forge_tiles", "draw": "forge_tiles", "compare": "block/deepslate_tiles", "role": "tiles"},
+   {"out": "block/cracked_forge_tiles", "block": "cracked_forge_tiles", "draw": "cracked_forge_tiles", "compare": "block/cracked_deepslate_tiles"},
+   {"out": "block/mossy_forge_bricks", "block": "mossy_forge_bricks", "draw": "mossy_forge_bricks", "compare": "block/mossy_stone_bricks", "role": "mossy_bricks", "chipped": false},
+   {"out": "block/forge_pillar", "block": "forge_pillar", "draw": "forge_pillar", "compare": "block/purpur_pillar", "role": "pillar", "kind": "pillar", "end": "block/forge_pillar_top"},
+   {"out": "block/forge_pillar_top", "draw": "forge_pillar_top", "compare": "block/purpur_pillar_top"},
+   {"out": "block/cut_forge_stone", "block": "cut_forge_stone", "draw": "cut_forge_stone", "compare": "block/smooth_stone", "role": "create_cut"}
   ]},
   {"name": "kilns", "namespace": "exile_core", "root": "mods/exile-core/src/main/resources", "pbr": "stone", "members": [
     {"out": "block/kiln_hatch_front", "draw": "kiln_hatch_front", "compare": "block/furnace_front"},

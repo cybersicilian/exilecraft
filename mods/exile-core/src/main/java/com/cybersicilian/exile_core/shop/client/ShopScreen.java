@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_core.shop.client;
 
 import com.cybersicilian.exile_core.purse.Purse;
+import com.cybersicilian.exile_core.shop.CounterTrade;
 import com.cybersicilian.exile_core.shop.Shop;
+import com.cybersicilian.exile_core.shop.ShopCounter;
 import com.cybersicilian.exile_core.shop.ShopPrice;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,10 +32,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /**
  * The shop window that replaces vanilla's trade screen. Every offer is a tile in a grid, "For sale" first and then
  * "Will buy" (offers that pay coins). Click a tile to make the trade once, shift-click to make it as many times as
- * you can; shift-click an item in your inventory that the merchant buys to sell all of it. A tile shows the item and
- * its price in coin units; barter goods (a book, a bucket) show as small icons beside the coins, and the tooltip
- * spells out the exact price, what you have, and the stock left. Inventory slots holding something the merchant
- * buys are tinted green.
+ * you can. A tile shows the item and its price in coin units; barter goods (a book, a bucket) show as small icons
+ * beside the coins, and the tooltip spells out the exact price, what you have, and the stock left.
+ *
+ * <p>Selling and barter go through the counter ({@link CounterView}, Ian 2026-11-29: "buy and sell and use coins to
+ * fill the gaps"): shift-click goods onto it and their worth shows as credit; Sell cashes it in, and clicking a tile
+ * while it holds goods sells them and buys in one deal, the purse covering the gap and taking the change.
+ * Ctrl-click sells a stack at once. Slots are tinted by what they fetch here: gold for market goods, green for
+ * goods the merchant buys.
  *
  * <p>The menu is vanilla's {@link MerchantMenu}; this screen hides its payment and result slots (the server fills
  * and empties them, {@link Shop#trade}) and moves the inventory slots under the grid. The purse panel hangs off the
@@ -51,6 +57,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     record Layout(List<Tile> tiles, List<Label> labels, int height) {}
 
     private final Slot[] originals;
+    private final CounterView counter;
     private int rows;
     private int viewH;
     private int scroll;
@@ -61,6 +68,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         super(menu, inventory, title);
         this.originals = menu.slots.toArray(new Slot[0]);
         this.imageWidth = W;
+        this.counter = new CounterView(menu);
     }
 
     /**
@@ -68,7 +76,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
      * fits the screen; the rest scrolls.
      */
     int rowsWanted() {
-        int fit = Mth.clamp((height - 131) / TILE_H, 2, 5);
+        int fit = Mth.clamp((height - 131 - CounterView.H) / TILE_H, 2, 5);
         int need = Math.max(2, (layout().height - LABEL_H + TILE_H - 1) / TILE_H);
         return Math.min(fit, need);
     }
@@ -77,10 +85,10 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     protected void init() {
         rows = rowsWanted();
         viewH = LABEL_H + rows * TILE_H;
-        imageHeight = TOP + viewH + 14 + 76 + 7;
+        imageHeight = TOP + viewH + CounterView.H + 14 + 76 + 7;
         super.init();
         inventoryLabelX = 8;
-        inventoryLabelY = TOP + viewH + 3;
+        inventoryLabelY = counterY() + CounterView.H + 3;
         placeSlots();
     }
 
@@ -88,20 +96,26 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     @Override
     protected void containerTick() {
         super.containerTick();
+        counter.tick();
         if (rowsWanted() != rows) rebuildWidgets();
     }
 
-    /** Hides the payment and result slots and lays the inventory out under the grid. */
+    /** Top of the counter strip, under the grid. */
+    int counterY() { return TOP + viewH + 3; }
+
+    /** Hides the payment and result slots, lays the counter out under the grid and the inventory under that. */
     private void placeSlots() {
         for (int i = 0; i < FIRST_INV; i++) menu.slots.set(i, new Hidden(originals[i], i));
-        int invY = TOP + viewH + 14;
-        for (int k = 0; k < INV_SLOTS; k++) {
-            Slot o = originals[FIRST_INV + k];
-            int y = k < 27 ? invY + (k / 9) * 18 : invY + 58;
-            Slot placed = new Slot(o.container, o.getContainerSlot(), 8 + (k % 9) * 18, y);
-            placed.index = FIRST_INV + k;
-            menu.slots.set(FIRST_INV + k, placed);
-        }
+        int invY = counterY() + CounterView.H + 14;
+        for (int k = 0; k < INV_SLOTS; k++) place(FIRST_INV + k, 8 + (k % 9) * 18, k < 27 ? invY + (k / 9) * 18 : invY + 58);
+        for (int k = 0; k < ShopCounter.SIZE; k++) place(ShopCounter.FIRST + k, 8 + k * 18, counterY() + CounterView.HEADER + 1);
+    }
+
+    private void place(int index, int x, int y) {
+        Slot o = originals[index];
+        Slot placed = new Slot(o.container, o.getContainerSlot(), x, y);
+        placed.index = index;
+        menu.slots.set(index, placed);
     }
 
     /** A payment or result slot: still holds what the server puts there, but never drawn or clicked. */
@@ -163,17 +177,6 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         return -1;
     }
 
-    /** The first "will buy" offer that takes this item and still has stock, or -1. */
-    int buyerFor(ItemStack stack) {
-        if (stack.isEmpty()) return -1;
-        MerchantOffers offers = menu.getOffers();
-        for (int i = 0; i < offers.size(); i++) {
-            MerchantOffer o = offers.get(i);
-            if (ShopPrice.buysFromPlayer(o) && !o.isOutOfStock() && o.getItemCostA().test(stack)) return i;
-        }
-        return -1;
-    }
-
     // ---- Drawing -------------------------------------------------------------------------------------------
 
     @Override
@@ -182,6 +185,11 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         if (hovered >= 0 && hovered < menu.getOffers().size() && menu.getCarried().isEmpty()) {
             MerchantOffer o = menu.getOffers().get(hovered);
             g.renderComponentTooltipFromElements(font, tooltip(o), mouseX, mouseY, ShopPrice.shown(o));
+        } else if (hoveredSlot != null && hoveredSlot.hasItem() && menu.getCarried().isEmpty()
+                && hoveredSlot.index >= FIRST_INV && hoveredSlot.index < ShopCounter.FIRST + ShopCounter.SIZE) {
+            g.renderComponentTooltipFromElements(font, counter.slotTooltip(minecraft, hoveredSlot), mouseX, mouseY, hoveredSlot.getItem());
+        } else if (overCounterLabel(mouseX, mouseY)) {
+            g.renderComponentTooltip(font, CounterView.help(), mouseX, mouseY);
         } else {
             renderTooltip(g, mouseX, mouseY);
         }
@@ -196,7 +204,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         scroll = Mth.clamp(scroll, 0, maxScroll(l));
         hovered = tileAt(mouseX, mouseY);
         Inventory inv = minecraft.player.getInventory();
-        long purse = Purse.ClientState.copper();
+        long purse = budget();
         g.enableScissor(x + PAD, y + TOP, x + PAD + GRID_W, y + TOP + viewH);
         for (Label lb : l.labels) g.drawString(font, lb.text, x + PAD + 2, y + TOP + lb.y - scroll + 3, ShopDraw.TEXT, false);
         for (Tile t : l.tiles) {
@@ -210,10 +218,21 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         }
         g.disableScissor();
         scrollbar(g, l);
-        for (int i = FIRST_INV; i < FIRST_INV + INV_SLOTS; i++) {
+        for (int i = FIRST_INV; i < ShopCounter.FIRST + ShopCounter.SIZE; i++) {
             Slot s = menu.slots.get(i);
-            ShopDraw.slot(g, x + s.x - 1, y + s.y - 1, 18, 18, buyerFor(s.getItem()) >= 0 ? ShopDraw.WANTED : ShopDraw.SLOT);
+            ShopDraw.slot(g, x + s.x - 1, y + s.y - 1, 18, 18, counter.tint(s));
         }
+        counter.drawHeader(g, font, x + 8, y + counterY(), W - 16, mouseX, mouseY);
+    }
+
+    /** Spendable on a tile: the purse plus what the counter's goods fetch. */
+    long budget() {
+        return Purse.ClientState.copper() + counter.credit();
+    }
+
+    boolean overCounterLabel(double mx, double my) {
+        int lx = leftPos + 8, ly = topPos + counterY();
+        return mx >= lx && mx < lx + font.width(Component.translatable("exile_core.shop.counter")) && my >= ly && my < ly + CounterView.HEADER;
     }
 
     private void tile(GuiGraphics g, MerchantOffer o, int x, int y, boolean hover, Inventory inv, long purse) {
@@ -285,7 +304,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     /** The item's own tooltip, then the price in coin icons, what you have, stock, XP and the click hints. */
     private List<Either<FormattedText, TooltipComponent>> tooltip(MerchantOffer o) {
         Inventory inv = minecraft.player.getInventory();
-        long purse = Purse.ClientState.copper();
+        long purse = Purse.ClientState.copper(), credit = counter.credit();
         boolean buys = ShopPrice.buysFromPlayer(o);
         ItemStack shown = ShopPrice.shown(o);
         List<Either<FormattedText, TooltipComponent>> out = new ArrayList<>();
@@ -296,7 +315,8 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
                     ShopPrice.payout(o), GRAY)));
         } else if (ShopPrice.coins(o) > 0) {
             out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.price"), ShopPrice.coins(o), GRAY)));
-            long spend = ShopPrice.spendable(inv, purse);
+            CounterView.barterLines(out, ShopPrice.coins(o), credit);
+            long spend = ShopPrice.spendable(inv, purse + credit);
             if (spend < ShopPrice.coins(o)) {
                 out.add(Either.right(new CoinLine(Component.translatable("exile_core.shop.purse"), spend, RED)));
             }
@@ -331,7 +351,7 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
     /** Sends the trade, or plays the merchant's "no" when it can't be made. */
     void trade(int offer, boolean batch) {
         MerchantOffer o = menu.getOffers().get(offer);
-        if (o.isOutOfStock() || !ShopPrice.affordable(o, minecraft.player.getInventory(), Purse.ClientState.copper())) {
+        if (o.isOutOfStock() || !ShopPrice.affordable(o, minecraft.player.getInventory(), budget())) {
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_NO, 1F));
             return;
         }
@@ -344,6 +364,16 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
             dragging = true;
             scrollTo(my);
             return true;
+        }
+        if (button == 0 && menu.getCarried().isEmpty()) {
+            CounterView.Button b = counter.buttonAt(mx, my, leftPos + 8, topPos + counterY(), W - 16);
+            if (b != CounterView.Button.NONE) {
+                if (!counter.empty()) {
+                    PacketDistributor.sendToServer(new CounterTrade.Settle(b == CounterView.Button.SELL));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1F));
+                }
+                return true;
+            }
         }
         int t = tileAt(mx, my);
         if (t >= 0 && (button == 0 || button == 1)) {
@@ -385,13 +415,24 @@ public final class ShopScreen extends AbstractContainerScreen<MerchantMenu> {
         scroll = Mth.clamp((int) Math.round(f * max), 0, max);
     }
 
-    /** Shift-clicking an item the merchant buys sells all of it, as in a Terraria shop. */
+    /**
+     * Shift-click moves a stack onto the counter or back off it; ctrl-click sells an inventory stack outright, when
+     * the merchant buys it. Everything else is the ordinary container click.
+     */
     @Override
     protected void slotClicked(Slot slot, int slotId, int button, ClickType type) {
-        if (type == ClickType.QUICK_MOVE && slot != null && slot.index >= FIRST_INV) {
-            int offer = buyerFor(slot.getItem());
-            if (offer >= 0) {
-                trade(offer, true);
+        if (slot != null && slot.hasItem() && slot.index >= FIRST_INV && slot.index < ShopCounter.FIRST + ShopCounter.SIZE) {
+            if (type == ClickType.QUICK_MOVE) {
+                PacketDistributor.sendToServer(new CounterTrade.Move(slot.index));
+                return;
+            }
+            if (type == ClickType.PICKUP && button == 0 && hasControlDown() && !ShopCounter.isCounter(slot.index)
+                    && menu.getCarried().isEmpty()) {
+                if (counter.quotes().kindAt(slot.index) == CounterTrade.NONE) {
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.VILLAGER_NO, 1F));
+                } else {
+                    PacketDistributor.sendToServer(new CounterTrade.SellNow(slot.index));
+                }
                 return;
             }
         }

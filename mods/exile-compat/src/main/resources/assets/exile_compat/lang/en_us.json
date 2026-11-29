@@ -1,0 +1,14 @@
+{
+  "exile_compat.numismatics.coin.spur": "Copper",
+  "exile_compat.numismatics.coin.spur.plural": "Copper",
+  "exile_compat.numismatics.coin.bevel": "Ten Copper",
+  "exile_compat.numismatics.coin.bevel.plural": "Ten Copper",
+  "exile_compat.numismatics.coin.sprocket": "Silver",
+  "exile_compat.numismatics.coin.sprocket.plural": "Silver",
+  "exile_compat.numismatics.coin.cog": "Ten Silver",
+  "exile_compat.numismatics.coin.cog.plural": "Ten Silver",
+  "exile_compat.numismatics.coin.crown": "Gold",
+  "exile_compat.numismatics.coin.crown.plural": "Gold",
+  "exile_compat.numismatics.coin.sun": "Ten Gold",
+  "exile_compat.numismatics.coin.sun.plural": "Ten Gold"
+}

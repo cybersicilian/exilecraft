@@ -2804,6 +2804,21 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:ammo_crate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:arrow_rack",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:munitions_rack",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "extendedae:active_formation_plane",
       "act": 8,
       "change": "keep",

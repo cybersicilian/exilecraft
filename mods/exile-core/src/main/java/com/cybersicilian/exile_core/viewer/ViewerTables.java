@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.viewer;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import java.io.ByteArrayInputStream;
@@ -32,7 +33,6 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
@@ -99,7 +99,7 @@ public final class ViewerTables {
         event.getRelevantPlayers().forEach((ServerPlayer p) -> {
             // The host's own client shares this JVM's tables; sending them is harmless but wasted.
             if (!server.isDedicatedServer() && server.isSingleplayerOwner(p.getGameProfile())) return;
-            PacketDistributor.sendToPlayer(p, tables);
+            ToClient.send(p, tables);
         });
     }
 

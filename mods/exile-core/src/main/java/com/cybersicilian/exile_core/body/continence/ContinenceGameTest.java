@@ -7,8 +7,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComposterBlock;
@@ -21,7 +23,7 @@ import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 /**
  * Going into a composter fills it with compost; spare waste drops as night soil; an accident soils you and drops
- * night soil at your feet; night soil and rot are compostable.
+ * night soil at your feet; night soil and rot are compostable; fed livestock leave night soil once per feeding.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -135,6 +137,24 @@ public final class ContinenceGameTest {
         helper.assertBlockProperty(rel, ToiletBlock.NIGHT_SOIL, ToiletBlock.CAPACITY - 1);
         if (com.cybersicilian.exile_core.pottery.PotteryTables.firing(new ItemStack(ExileContinence.UNFIRED_TOILET.get())) == null) {
             helper.fail("No pit kiln firing for the unfired toilet");
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** A cow fed wheat leaves one night soil; fed again while in love it takes nothing and leaves nothing (#439). */
+    @GameTest(template = "empty")
+    public static void fedLivestockLeavesNightSoilOnce(GameTestHelper helper) {
+        BlockPos rel = SPOT.north().east();
+        var cow = helper.spawn(EntityType.COW, rel);
+        ServerPlayer p = goer(helper, 0);
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT, 2));
+        p.interactOn(cow, InteractionHand.MAIN_HAND);
+        p.interactOn(cow, InteractionHand.MAIN_HAND);
+        int left = p.getMainHandItem().getCount(), soil = nightSoilNear(helper, rel);
+        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        if (left != 1 || soil != 1) {
+            helper.fail("Two feeds should take 1 wheat and leave 1 night soil; " + left + " wheat left, " + soil + " soil");
             return;
         }
         helper.succeed();

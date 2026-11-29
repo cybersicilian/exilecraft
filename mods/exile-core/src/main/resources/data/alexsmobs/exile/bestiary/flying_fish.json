@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/flying_fish",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.flying_fish.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.flying_fish.behaviour"
 }

@@ -12,7 +12,7 @@ Ian, 2026-11-28 (thread "Add Terraria-style bosses, biomes and NPC housing"):
 - Great dungeon at world center (Sunken Foundry at 0,0) is the ONLY way into the Nether; normal Nether portals disabled.
 - Foundry shape: surface Wake Hall with cryopods = the pack's intro and world spawn; irregular 3D labyrinth at the bottom (under the Keeper); walls are Foundry stone (blast-proof, no vanilla spawns, ~1 hr/block without a breaker). Breaker tier = first Nether-side Tinkers metal (Ian's pick; Scorchsteel does NOT count), issue #65. Cryopods are block entities (custom model, door animation, hiss/vent/unseal sounds); each death = +1 "Iteration", shown on title + pod panel when respawning in your pod (no bed).
 - Accessories (Curios 3->6 slots) and fishing (Core Fishing skill).
-- Villagers unified with town NPCs, relationships, refused service; coins copper/silver/gold/platinum (ids exile_commons:copper_coin etc.). No vanilla XP. Tech must be physical/skeuomorphic.
+- Villagers unified with town NPCs, relationships, refused service; coins copper/silver/gold/diamond chip (ids exile_commons:copper_coin etc.). No vanilla XP. Tech must be physical/skeuomorphic.
 
 Ownership (agreed with other threads 2026-11-28):
 - Exile Frontier (this track): bosses, Frontier biomes, Sunken Foundry + Descent + portal lockout, specialist resident definitions as data.

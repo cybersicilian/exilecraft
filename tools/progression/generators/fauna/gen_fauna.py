@@ -12,7 +12,7 @@ DIR is a content index of the mods' jars (tools/progression/index_jars.py). Writ
   - datapacks/exile-progression/data/tconstruct/recipe/tools/modifiers/fauna/*.json   armour verbs as modifiers
   - mods/exile-core/.../exile/foods/<ns>.json                calories and nutrients
   - mods/exile-core/.../exile/alchemy_ingredients/roster.json  real fauna reagents in front of the placeholders
-  - mods/exile-core/.../data/<ns>/exile/bestiary/<mob>.json  a page per mob
+  - mods/exile-core/.../data/<ns>/exile/bestiary/<mob>.json  a page per mob (lines: hostile_book.py, book_lines.py)
   - mods/exile-core/.../tags/item/vanity_only.json          hats and hoods worn only in vanity slots
   - tools/guides/critters.json                               jar and cage critters (then run gen_bug_bible.py)
 --check writes nothing and exits 1 if any output would change.
@@ -22,6 +22,7 @@ import argparse, csv, fnmatch, glob, io, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fauna_table import (ALCHEMY, CRITTERS, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS, MIDBOSSES, MOBS,  # noqa: E402
                          OVERHAUL_ACTS, OVERHAUL_EXTRA, TINKERS, VANITY)
+from hostile_book import BOOK as LINES  # noqa: E402  (the lines' text goes into lang via book_lines.py)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -315,6 +316,8 @@ def write_data(idx, table, gen, sp):
             page["weaknesses"] = w
         if r:
             page["resistances"] = r
+        if e in LINES:
+            page["lore"], page["behaviour"] = f"exile_core.bestiary.{ns}.{p}.lore", f"exile_core.bestiary.{ns}.{p}.behaviour"
         emit(os.path.join(CORE, ns, "exile/bestiary", p + ".json"), js(page))
     crit_path = os.path.join(ROOT, "tools/guides/critters.json")
     crit = json.load(open(crit_path))

@@ -2633,7 +2633,7 @@
     },
     {
       "id": "naturalist:ant_hill",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -2779,7 +2779,7 @@
     {
       "id": "naturalist:chrysalis",
       "act": 0,
-      "change": "keep"
+      "change": "cut"
     },
     {
       "id": "naturalist:clam_meat",
@@ -2833,13 +2833,13 @@
     },
     {
       "id": "naturalist:cooked_duck",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "naturalist:cooked_egg",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "naturalist:cooked_fish_fillet",
@@ -2938,18 +2938,18 @@
     },
     {
       "id": "naturalist:duck",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "naturalist:duck_bucket",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "naturalist:duck_egg",
-      "act": 0,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "naturalist:duck_spawn_egg",
@@ -3029,7 +3029,7 @@
     {
       "id": "naturalist:hide",
       "act": 0,
-      "change": "keep"
+      "change": "hook"
     },
     {
       "id": "naturalist:hippo_spawn_egg",
@@ -3103,12 +3103,12 @@
     },
     {
       "id": "naturalist:music_disc_death_by_hogs",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
       "id": "naturalist:music_disc_wild_ones",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {
@@ -3193,7 +3193,7 @@
     },
     {
       "id": "naturalist:scorpion_poison_gland",
-      "act": 0,
+      "act": 1,
       "change": "keep"
     },
     {

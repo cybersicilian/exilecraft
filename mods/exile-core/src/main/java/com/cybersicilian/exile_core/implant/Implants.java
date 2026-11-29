@@ -1,0 +1,116 @@
+package com.cybersicilian.exile_core.implant;
+
+import com.cybersicilian.exile.rules.body.BodyHealth;
+import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.implant.ImplantConfig;
+import com.cybersicilian.exile.rules.implant.ImplantLoadout;
+import com.cybersicilian.exile.rules.implant.ImplantLoadout.Fit;
+import com.cybersicilian.exile.rules.implant.ImplantSpec;
+import com.cybersicilian.exile.rules.implant.ImplantSpec.Modifier;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.body.ExileBody;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * The implant system's door for other systems (design bible: Body, movement and implants): install, remove, fit the
+ * frame, and turn what is installed into attribute modifiers. CelesTech's fork and the Oritech augment adapter call
+ * these or just ship {@link ImplantTable} data. Each modifier is transient and scaled by its part's health (a hurt
+ * limb weakens its implant); {@link #apply} runs once a second and after every change.
+ */
+public final class Implants {
+    private Implants() {}
+
+    public static ImplantData data(Player player) { return player.getData(ImplantInit.IMPLANTS); }
+
+    /** The id of the modifier for modifier {@code index} of the implant in slot {@code slot} of {@code part}. */
+    public static ResourceLocation modifierId(BodyPart part, int slot, int index) {
+        return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "implant/" + part.id() + "/" + slot + "/" + index);
+    }
+
+    /** Puts the implant in the next free slot of {@code part}; applies it at once on success. */
+    public static Fit install(ServerPlayer player, BodyPart part, ImplantSpec spec) {
+        Fit fit = data(player).loadout.install(part, spec, ImplantSettings.rules());
+        if (fit == Fit.OK) apply(player);
+        return fit;
+    }
+
+    /** Where using {@code spec} puts it (see {@link ImplantLoadout#placement}), or empty when nothing has room. */
+    public static Optional<BodyPart> placement(ServerPlayer player, ImplantSpec spec) {
+        return data(player).loadout.placement(spec, ImplantSettings.rules());
+    }
+
+    /** Takes the implant out of slot {@code slot} (0-based) of {@code part}; returns its item, or empty if none. */
+    public static ItemStack remove(ServerPlayer player, BodyPart part, int slot) {
+        Optional<String> id = data(player).loadout.remove(part, slot);
+        apply(player);
+        return id.map(s -> new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(s)))).orElse(ItemStack.EMPTY);
+    }
+
+    /** Fits the implant frame (Act 9): one more slot in every part. False if it is already fitted. */
+    public static boolean fitFrame(ServerPlayer player) {
+        boolean fitted = data(player).loadout.fitFrame();
+        if (fitted) apply(player);
+        return fitted;
+    }
+
+    /** Health share of a part, 1 when part health does not exist (no First Aid). */
+    public static double healthFraction(BodyHealth body, BodyPart part) { return body == null ? 1.0 : body.fraction(part); }
+
+    public static void apply(ServerPlayer player) { apply(player, ExileBody.health(player)); }
+
+    /** Writes every installed implant's modifiers, scaled by the part's health in {@code body} (null: full health). */
+    public static void apply(ServerPlayer player, BodyHealth body) {
+        ImplantData d = data(player);
+        if (d.loadout.isEmpty() && d.applied.isEmpty()) return;
+        ImplantConfig cfg = ImplantSettings.rules();
+        Map<ResourceLocation, Wanted> wanted = new HashMap<>();
+        for (BodyPart part : BodyPart.values()) {
+            double strength = cfg.strength(healthFraction(body, part));
+            int slot = 0;
+            for (String item : d.loadout.at(part)) {
+                ImplantSpec spec = ImplantTable.INSTANCE.spec(item);
+                if (spec != null) collect(wanted, part, slot, spec, strength);
+                slot++;
+            }
+        }
+        // Drop what is no longer wanted first (a slot may now hold a different implant on another attribute).
+        d.applied.entrySet().removeIf(e -> {
+            Wanted w = wanted.get(e.getKey());
+            if (w != null && w.attribute().equals(e.getValue())) return false;
+            AttributeInstance inst = player.getAttribute(e.getValue());
+            if (inst != null) inst.removeModifier(e.getKey());
+            return true;
+        });
+        wanted.forEach((id, w) -> {
+            AttributeInstance inst = player.getAttribute(w.attribute());
+            if (inst == null) return;
+            d.applied.put(id, w.attribute());
+            AttributeModifier old = inst.getModifier(id);
+            if (old == null || Math.abs(old.amount() - w.modifier().amount()) >= 1e-9 || old.operation() != w.modifier().operation()) {
+                inst.addOrUpdateTransientModifier(w.modifier());
+            }
+        });
+    }
+
+    private record Wanted(Holder<Attribute> attribute, AttributeModifier modifier) {}
+
+    private static void collect(Map<ResourceLocation, Wanted> wanted, BodyPart part, int slot, ImplantSpec spec, double strength) {
+        int index = 0;
+        for (Modifier m : spec.modifiersFor(part)) {
+            ResourceLocation id = modifierId(part, slot, index++);
+            BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.parse(m.attribute())).ifPresent(attribute -> wanted.put(id,
+                    new Wanted(attribute, new AttributeModifier(id, m.amount() * strength, AttributeModifier.Operation.valueOf(m.op().name())))));
+        }
+    }
+}

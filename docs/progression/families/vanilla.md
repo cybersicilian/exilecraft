@@ -63,7 +63,7 @@ templates belong to the gear family, so this ledger has no rows for them.
   - Brewed potions are removed. Water bottles stay.
   - A material from a later act is swapped for one from the table's own act. For example, diamonds become iron in
     mineshafts and lapis in desert temples. Gold becomes iron at Act 1, and obsidian becomes flint before Act 4.
-  - Structure chests get coin pools, with silver, gold and platinum chances by act.
+  - Structure chests get coin pools, with silver, gold and diamond chip chances by act.
   - The trial-chamber equipment tables are emptied.
   - Mob drops:
     - Zombie and zombie-villager rare drops give copper, not iron.
@@ -118,10 +118,13 @@ templates belong to the gear family, so this ledger has no rows for them.
    - Where: Exile Core, a spawn budget per spawner block entity.
    - Done when: a spawner stops after N spawns. #16, #21.
 4. **End portal gate**
-   - What: end portal frames take eyes of ender only after the Wither has fallen (a world flag).
-   - Why: the End is Act 8, but eyes of ender exist from Act 4.
-   - Where: Exile Frontier.
-   - Done when: an eye fails on a frame before the Wither falls.
+   - What: the only End portal frames are in the Sealed Gate (the rebuilt stronghold), and each Gate's frames take
+     eyes of ender only after that Gate's guardian has fallen. The guardian is the lock, not a world flag: the Wither
+     stays an Act 7 milestone, not a key (Ian, 2026-11-29).
+   - Why: the End is Act 8, but eyes of ender exist from Act 4; a lock fought at the door reads better than a flag set
+     by a fight somewhere else.
+   - Where: Exile Wilderness (the Sealed Gate landmark, #157) with the frame check in Exile Frontier.
+   - Done when: an eye fails on a Sealed Gate frame while its guardian lives and fits once it is dead.
 5. **Elytra in End ships**
    - What: the elytra in End ships' item frames becomes the Exile Tinkers wing membrane.
    - Why: gear cuts the elytra, and this one sits in an item frame, not in loot.
@@ -356,7 +359,7 @@ their rows.
 3. **Rails and minecarts.**
    - Options: keep at Act 1 as the track Create's cart contraptions run on; or cut them for one vehicle family (Exile
      carts, then Create trains at Act 5).
-   - Applied: keep.
+   - **Decided (Ian, 29 Nov 2026): keep.** A cut was made and undone the same day ("We like minecarts").
 4. **Ender chest.**
    - Options: Act 8 with a shulker shell; or cut it, since dimensional storage is Act 9.
    - Applied: Act 8.

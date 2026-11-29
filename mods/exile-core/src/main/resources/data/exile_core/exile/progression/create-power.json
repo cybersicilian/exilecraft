@@ -2074,7 +2074,10 @@
     {
       "id": "createaddition:digital_adapter",
       "act": 3,
-      "change": "hide"
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "createaddition:electric_motor",

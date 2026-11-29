@@ -9,5 +9,7 @@
   "drops": "creeperoverhaul:entities/bamboo_creeper",
   "weaknesses": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.bamboo_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.bamboo_creeper.behaviour"
 }

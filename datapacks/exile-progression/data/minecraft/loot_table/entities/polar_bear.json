@@ -130,63 +130,63 @@
     },
     {
       "bonus_rolls": 0.0,
+      "rolls": 1.0,
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "naturalist:fat",
           "functions": [
             {
+              "function": "minecraft:set_count",
               "add": false,
               "count": {
-                "max": 2.0,
+                "type": "minecraft:uniform",
                 "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "max": 2.0
+              }
             },
             {
-              "count": {
-                "max": 1.0,
-                "min": 0.0,
-                "type": "minecraft:uniform"
-              },
+              "function": "minecraft:enchanted_count_increase",
               "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 0.0,
+                "max": 1.0
+              }
             }
-          ],
-          "name": "naturalist:fat",
-          "type": "minecraft:item"
+          ]
         }
-      ],
-      "rolls": 1.0
+      ]
     },
     {
       "bonus_rolls": 0.0,
+      "rolls": 1.0,
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "naturalist:fur",
           "functions": [
             {
+              "function": "minecraft:set_count",
               "add": false,
               "count": {
-                "max": 2.0,
+                "type": "minecraft:uniform",
                 "min": 0.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "max": 2.0
+              }
             },
             {
-              "count": {
-                "max": 1.0,
-                "min": 0.0,
-                "type": "minecraft:uniform"
-              },
+              "function": "minecraft:enchanted_count_increase",
               "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 0.0,
+                "max": 1.0
+              }
             }
-          ],
-          "name": "naturalist:fur",
-          "type": "minecraft:item"
+          ]
         }
-      ],
-      "rolls": 1.0
+      ]
     }
   ],
   "random_sequence": "minecraft:entities/polar_bear",

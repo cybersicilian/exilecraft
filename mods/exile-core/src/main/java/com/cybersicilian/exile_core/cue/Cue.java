@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.cue;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -24,7 +25,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
@@ -143,12 +143,12 @@ public final class Cue {
         for (ItemStack s : what) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(1));
         if (items.isEmpty()) return;
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.25f, 1.6f);
-        PacketDistributor.sendToPlayer(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, items));
+        ToClient.send(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, items));
     }
 
     /** Points at a spot without a sound (a puff of dust): the gap in a kiln's lining, the open side of a pit. */
     public static void mark(ServerPlayer player, BlockPos pos) {
-        PacketDistributor.sendToPlayer(player, new Show(MARK, Vec3.atCenterOf(pos), 0, 0, List.of()));
+        ToClient.send(player, new Show(MARK, Vec3.atCenterOf(pos), 0, 0, List.of()));
     }
 
     // ---- Glances ---------------------------------------------------------------------------------------------
@@ -222,6 +222,6 @@ public final class Cue {
         if (show.kind == NO || show.kind == WANT) {
             player.playNotifySound(SoundEvents.DECORATED_POT_INSERT_FAIL, SoundSource.BLOCKS, 0.7f, 1.0f);
         }
-        PacketDistributor.sendToPlayer(player, show);
+        ToClient.send(player, show);
     }
 }

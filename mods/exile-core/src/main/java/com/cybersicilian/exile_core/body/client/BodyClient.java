@@ -6,6 +6,7 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.BodyClientState;
 import com.cybersicilian.exile_core.body.BodySync;
 import com.cybersicilian.exile_core.hud.client.Bezel;
+import java.util.function.Function;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -41,6 +42,17 @@ public final class BodyClient {
             }
         });
     }
+
+    /**
+     * What the health mod adds to the figure (#283): the part of a downed countdown still to run ({@code downed},
+     * 0..1; below 0 when not downed) and one colour per medicine or withdrawal in effect. Set by
+     * {@code body/compat/client/FirstAidStatus} when First Aid is loaded.
+     */
+    public record Status(float downed, int[] drops) {
+        public static final Status NONE = new Status(-1f, new int[0]);
+    }
+
+    public static volatile Function<Player, Status> status = p -> Status.NONE;
 
     /** Food poisoning green, lung sickness grey, infection red, Resonance sickness blue. */
     static final int[] SICK_COLOURS = {0x7AA040, 0x9A9A90, 0xB04030, 0x4A80D0};
@@ -106,17 +118,44 @@ public final class BodyClient {
      */
     public static void sickness(GuiGraphics g, int x, int y, long now) {
         int sick = BodyClientState.get().sick();
-        if (sick == 0) return;
         int a = Math.round((0.7f + 0.3f * (float) Math.sin(now / 500.0)) * 255) << 24;
         for (Sickness k : Sickness.values()) {
             if ((sick & 1 << k.ordinal()) == 0) continue;
-            int c = a | SICK_COLOURS[k.ordinal() % SICK_COLOURS.length];
-            g.fill(x + 1, y, x + 4, y + 1, c);
-            g.fill(x, y + 1, x + 5, y + 5, c);
-            g.fill(x + 1, y + 5, x + 4, y + 6, c);
-            g.fill(x + 1, y + 2, x + 2, y + 3, a | 0xFFFFFF);   // the glint
+            drop(g, x, y, a, SICK_COLOURS[k.ordinal() % SICK_COLOURS.length]);
             y += 7;
         }
+        Player p = Minecraft.getInstance().player;
+        if (p == null) return;
+        for (int c : status.apply(p).drops()) {   // then medicines in effect, in their own colours, steady
+            drop(g, x, y, 0xFF000000, c);
+            y += 7;
+        }
+    }
+
+    private static void drop(GuiGraphics g, int x, int y, int alpha, int rgb) {
+        int c = alpha | rgb;
+        g.fill(x + 1, y, x + 4, y + 1, c);
+        g.fill(x, y + 1, x + 5, y + 5, c);
+        g.fill(x + 1, y + 5, x + 4, y + 6, c);
+        g.fill(x + 1, y + 2, x + 2, y + 3, alpha | 0xFFFFFF);   // the glint
+    }
+
+    /**
+     * Downed (#283): over the figure whose top left is x, y, the torso becomes a vial of blood draining as the
+     * countdown runs, beating faster toward its end. No words or numbers; nothing when not downed.
+     */
+    public static void downed(GuiGraphics g, int x, int y, long now) {
+        Player p = Minecraft.getInstance().player;
+        float left = p == null ? -1f : status.apply(p).downed();
+        if (left < 0f) return;
+        int[] b = BOXES[BodyPart.TORSO.ordinal()];
+        int bx = x + b[0], by = y + b[1], bw = b[2], bh = b[3];
+        float period = 450f + 900f * left;   // a slowing heart: fast when little is left
+        float beat = (float) Math.pow(Math.max(0, Math.sin(now / period * Math.PI * 2)), 6);
+        g.fill(bx - 1, by - 1, bx + bw + 1, by + bh + 1, 0xFF1E120A);
+        g.fill(bx, by, bx + bw, by + bh, 0xFF3A1A14);
+        int fill = Math.round(bh * Math.min(1f, left));
+        g.fill(bx, by + bh - fill, bx + bw, by + bh, Bezel.mix(RUST, 0xF05040, beat));
     }
 
     /** The kit's health tint: sage at full, ochre at half, rust at zero (opaque ARGB). The Ledger's Body page uses it too. */

@@ -1,0 +1,18 @@
+{
+  "name": "Builder",
+  "order": 50,
+  "arrival": {
+    "items": [
+      "exposure:camera"
+    ],
+    "kind": "holding"
+  },
+  "room": "workshop",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.builder.greet.1",
+      "exile_frontier.builder.greet.2",
+      "exile_frontier.builder.greet.3"
+    ]
+  }
+}

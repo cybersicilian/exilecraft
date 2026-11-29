@@ -98,14 +98,21 @@ public final class LedgerHud {
         hud = h;
     }
 
-    static void noted() {
+    /** A place was discovered and the Places page has not been opened since. */
+    static boolean placesUnread;
+
+    static void noted(Ledger.Noted n) {
         noteUntil = System.currentTimeMillis() + NOTE_MS;
         sealed = false;
-        notesUnread = true;
+        if (n.place()) placesUnread = true;
+        else notesUnread = true;
     }
 
     /** Called when the Ledger shows its Notes page. */
     static void notesRead() { notesUnread = false; }
+
+    /** Called when the Ledger shows its Places page. */
+    static void placesRead() { placesUnread = false; }
 
     /** The Leads changed and the Leads page has not been opened since. */
     static boolean leadsUnread;

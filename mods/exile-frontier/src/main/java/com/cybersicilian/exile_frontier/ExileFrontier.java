@@ -44,6 +44,11 @@ public final class ExileFrontier {
         FrontierRegistries.register(modBus);
         modBus.addListener(this::attributes);
         modBus.addListener(this::commonSetup);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
+            e.register(com.cybersicilian.exile_frontier.boss.TollingRingGameTest.class);
+            e.register(com.cybersicilian.exile_frontier.world.PortalLockoutGameTest.class);
+            e.register(com.cybersicilian.exile_frontier.foundry.FoundryGameTest.class);
+        });
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);
         TownspersonEntity.setBoundInteraction(com.cybersicilian.exile_frontier.foundry.BoundCaptives::interact);

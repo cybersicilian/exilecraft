@@ -35,7 +35,7 @@
           "takes": [
             {"from": "tconstruct:smeltery", "via": "part", "what": "cast reinforcements and the seared worktable"},
             {"from": "tconstruct:armor", "via": "hook", "what": "armour takes modifiers and trims like a tool"},
-            {"from": "creategoggles", "via": "part", "what": "the goggle trim template (#minecraft:trim_templates)"},
+            {"from": "creategoggles", "via": "material", "what": "the goggle trim template, one of #minecraft:trim_templates for the trim modifier"},
             {"from": "apothic_enchanting:enchanting", "via": "hook", "what": "enchanted books become modifiers at the worktable"},
             {"from": "apotheosis:dungeons", "via": "drop", "what": "enchanted books from tome towers"},
             {"from": "twilightforest:bosses", "via": "drop", "what": "naga scale, a trim material for the trim modifier"},

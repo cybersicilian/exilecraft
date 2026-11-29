@@ -126,6 +126,38 @@ pack animals as the biggest one. Wolves follow the herds.
 wood, banded inside. Palette: rust, cream, opal glints. Petrified wood (new) is a stone family with a wood grain, so
 it gets the full stone set; breaking a trunk's heart can give opal or agate specimens. Vultures, lizards.
 
+## Microbiomes: small places inside the biomes
+
+Draft for Ian, 2026-11-29 ("we'll of course need microbiomes like volcanoes, calderas, basins"). A microbiome is a
+landform tens of blocks across, placed as a world-generation feature inside the biomes that suit it, not a biome of
+its own: it doesn't take a climate slot, so any number can share one biome, and the ring layout doesn't have to
+change. Terralith's volcanic peaks, volcanic crater and caldera stay as they are, whole biomes in the outer rings; the
+small cone and crater below put the same kind of place in every ring, at a walk's distance.
+
+Each is lean by the same rule as the biomes: one thing to do, through a system we already have, no new block family
+unless noted (#503). Each is named by the named-geography thread (#485) when it is found ("Ashcone", "the Kettle"), and
+counts as a place the Lens can tour.
+
+| Microbiome | Where (biome kind, ring) | Shape | The one thing it gives | Plugs into |
+|---|---|---|---|---|
+| **Cinder cone** | Dry hills and mountains, Settling outward | A cone of basalt, tuff and blackstone, 20 to 40 blocks high, a cold lava throat sealed in magma | Basalt, tuff and magma blocks above ground; heat from the throat for a forge or kiln built on it | Stations' heat, masonry |
+| **Crater lake** | Mountains and highlands, Frontier outward | A round crater rim of tuff around a still, deep lake | Clear deep water with its own fish table | Fishing (#351) |
+| **Kettle pond** | Plains, forests and the Wake | A round hollow, a pond in it, rush and clay at the edge | Clay and still water where there is no river | Act 0 pottery, fishing |
+| **Dry basin** | Deserts, savanna, badlands | A shallow bowl with a cracked mud floor, a dried spring at the low point | Dig the low point for water in dry country | Wells and water (#16) |
+| **Warm spring** | Any cold biome, Settling outward | A small steaming pool in a calcite rim, green grass round it in snow | A warm spot: Core's climate reads it warm, so a camp or a crop survives the winter there | Climate (#21), seasons |
+| **Spring head** | Hills above a named river | A spring pouring out of a rock face into the river's first stream | The source of a river, named with it | Named geography (#485), Leads |
+| **Sinkhole** | Limestone ground (Terralith karst, jungles), Frontier outward | A round shaft open to a cave below, water at the bottom | A way down into the caves without digging | Caves, archaeology |
+| **Tor** | Moors, highlands, the Downs | A stack of granite or andesite boulders on a crest | A lookout and a quarry; rockhounding specimens in the cracks | Rockhounding (#315) |
+| **Erratic** | Plains and tundra, anywhere | One huge boulder of a stone that doesn't belong there | A specimen of a stone from far off | Rockhounding (#315) |
+| **Salt lick** | Grassland and steppe | A pale patch of salty mud, trampled bare | Wild grazers gather there at dawn and dusk; a little salt | Hunting, husbandry (#330), salt (#169) |
+| **Deadfall** | Old forests, the redwood grove | A great fallen trunk, rotten, ferns and fungus on it | Forage and slugs or beetles for terrariums | Foraging, critters (#314) |
+| **Fumarole field** | Volcanic and badland biomes, Hardlands outward | Steam vents through cracked ground, yellow-crusted | A hazard and a sulphur source; new block: a vent that puffs steam | Chemistry, Create |
+
+**How they would be built:** Exile Wilderness, as the Wake biomes are: a generator script writes each one's
+configured and placed features, and a biome modifier adds it to the biome tags that suit it, so new biomes (ours or a
+mod's) pick them up by tag. Rarity is set per microbiome (about one in 40 to 200 chunks). The shapes that need more
+than vanilla features can do (the cone, the crater, the sinkhole) are small Java features, as the giant redwoods are.
+
 ## How they would be built
 
 - **Where:** Exile Frontier owns biomes (TerraBlender regions, `data/exile_frontier/worldgen/biome/`), as with the
@@ -140,6 +172,6 @@ it gets the full stone set; breaking a trunk's heart can give opal or agate spec
 
 Kinds of place in both catalogues that we already have, or that break the look: maple and autumn forests
 (Terralith, Serene Seasons' autumn), lavender and flower fields (Terralith), cherry and blossom groves (vanilla,
-Terralith), redwoods (ours), volcanoes and calderas (Terralith), floating and crystal biomes, and glowing or
+Terralith), redwoods (ours), volcanic biomes and calderas (Terralith's are whole biomes; small cones and craters are microbiomes, above), floating and crystal biomes, and glowing or
 candy-coloured forests (vanilla-plus rule). Cave biomes: Terralith already has eleven, and caves follow the terrain
 in every ring, so a cave biome of ours couldn't be tied to an act.

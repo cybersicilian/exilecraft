@@ -9,5 +9,7 @@
   "drops": "creeperoverhaul:entities/cave_creeper",
   "weaknesses": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.cave_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.cave_creeper.behaviour"
 }

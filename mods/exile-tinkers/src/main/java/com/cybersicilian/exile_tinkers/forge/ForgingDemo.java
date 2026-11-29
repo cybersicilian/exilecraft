@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.forging.DrawGrid;
 import com.cybersicilian.exile.rules.knapping.PixelMask;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
+import com.cybersicilian.exile_tinkers.assembly.Plan;
 import com.cybersicilian.exile_tinkers.assembly.ToolPlans;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.util.List;
@@ -111,7 +112,7 @@ public final class ForgingDemo {
                 TinkersParts.part(item("tool_binding"), "tconstruct:iron"));
         return ToolPlans.plans(player.level(), parts).stream()
                 .filter(p -> p.output() == item("pickaxe"))
-                .findFirst().map(ToolPlans.Plan::build).orElse(ItemStack.EMPTY);
+                .findFirst().map(Plan::build).orElse(ItemStack.EMPTY);
     }
 
     private static Item item(String path) {

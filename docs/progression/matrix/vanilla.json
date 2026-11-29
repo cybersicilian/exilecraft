@@ -69,7 +69,7 @@
             {"from": "exile_frontier:bosses", "via": "hook", "what": "arenas and summons (the Wither needs Ignitium)"}
           ]},
         "end": {"name": "The End", "pillar": "explore", "act": 8,
-          "role": "End stone, purpur, chorus, shulker shells and End cities: Hardmode, opened only after the Wither falls.",
+          "role": "End stone, purpur, chorus, shulker shells and End cities: Hardmode, opened only after the Sealed Gate's guardian falls.",
           "takes": [
             {"from": "minecraft:bosses", "via": "gate", "what": "eyes light the portal frame only after the Wither"}
           ]}

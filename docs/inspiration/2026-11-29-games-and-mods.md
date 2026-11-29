@@ -243,7 +243,7 @@ These are larger mods, each checked on Modrinth for a NeoForge 1.21.1 build. A b
 | [Ice and Fire CE](https://modrinth.com/mod/iceandfire-ce) | 2.1-beta.1, 2026-07-18 | LGPL-3.0 | Out | Dragons with their own gear and progression, still in beta. Its look clashes with the Starfall |
 | [Biomes O' Plenty](https://modrinth.com/mod/biomes-o-plenty), [Oh The Biomes We've Gone](https://modrinth.com/mod/oh-the-biomes-weve-gone) | 21.1.0.14; 2.6.4 | ARR | Hold | They overlap Terralith. Hold for the worldgen thread (#7), which may want their plant blocks only |
 | [Let's Do Farm & Charm](https://modrinth.com/mod/lets-do-farm-charm) | 1.1.30, 2026-11-22 | Custom | Borrow | Farm animals and their feeding, plus farmhouse cooking. Cooking duplicates Farmer's Delight. Borrow its feeding troughs and mincer for livestock (#21) |
-| [CC: Tweaked](https://modrinth.com/mod/cc-tweaked) | 1.122.0, 2026-11-19 | CCPL | Out | Programmable computers. Wiring replaces redstone, and Lua screens are menus |
+| [CC: Tweaked](https://modrinth.com/mod/cc-tweaked) | 1.122.0, 2026-11-19 | CCPL | In (#534) | Programmable computers. Ian asked for it later the same day: Act 3 computers, Act 4 turtles (`families/computers.md`) |
 | [Mystical Agriculture](https://modrinth.com/mod/mystical-agriculture), Ars Nouveau, Sophisticated Storage, Functional Storage, Ad Astra, Cobblemon | | | Out | Infinite resources, a second magic system, a second storage system, a second space spine, another game |
 
 **No NeoForge 1.21.1 build:** Blue Skies, Bosses of Mass Destruction, The Graveyard, Valkyrien Skies, Enigmatic Legacy.
@@ -275,6 +275,45 @@ Ian wants all three (accepted 2026-11-29: bug collecting #314, rockhounding #315
 - **Mystical Agriculture: in, late.** Resource crops from Act 7, when infinite production starts, as the top tier of agriculture and botany.
 - **Ad Astra: explore.** Compare it with CelesTech and Creating Space: there is one space spine, so one of them leads.
 - **Biome mods: inspiration.** Biomes O' Plenty and Oh The Biomes We've Gone are a catalogue for our own biome framework (Frontier's TerraBlender regions and Terralith). Use their biome ideas, plants and palettes to design biomes of our own, rather than shipping the mods.
+
+## Part 8: ideas from Terraria mods (2026-11-29)
+
+Calamity and Thorium were mined in an earlier wave, so this part looks at the other tModLoader mods: Aequus, Spirit, Fargo's, Census, Wikithis, Starlight River, Exxo Avalon, Mod of Redemption, Secrets of the Shadows and Terraria Overhaul. These are ideas only, since a Terraria mod can't be shipped. As everywhere else, we take mechanics, never names. Each row plugs into a system the pack already has.
+
+**Ian's call (2026-11-29): all five are in.** Issues: survey photos #459, quiet nights #458, gilded critters #457, who's waiting #455, look it up #456.
+
+| # | Idea | From | Proposed | Where it lands | Act | Owner |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | **Survey photos and commissions** | Aequus's Carpenter bounties: build to a brief, photograph it, hand in the photo | **In** #459 | When an Exposure print is made of a room the photographer stands in, the room scanner stamps its `RoomSummary` (room type, score, features) on the print. A builder resident posts commissions on the town notice board, such as "a kitchen with a window, scoring at least N" or "a room behind a wired door". Hand in a print that meets the brief and you get a decor piece you can't get any other way, which that resident then sells. Each commission can be done once. There's no new page: commissions are notices, and the scanner already exists | 3+ | Commons, with Core for the stamp |
+| 2 | **Quiet nights** | Spirit's ambient events (Aurora, Algae Bloom, Calm Night) | **In** #458 | Lunar events in Enhanced Celestials, each changing only spawn lists and the sky's colour, with no new mobs. **Moth Night:** moths and fireflies swarm light sources and are jar-catchable, and hostile spawns are cut. **Glow Tide:** the coasts glow and Naturalist's jellyfish come inshore. **Aurora:** snow biomes in winter, with Serene Seasons. Together they make a calm night a time for catching bugs. Check that Enhanced Celestials events can edit spawn lists | 0+ | Pack config and Core |
+| 3 | **Gilded critters** | Terraria's gold critters, which Spirit and Thorium extend | **In** #457 | About 1 in 400 natural critter spawns gets an `exile:gilded` tag. Entity Texture Features (already in) draws a gilded texture from that tag, and a Supplementaries jar keeps the mob's NBT, so a gilded critter stays gilded on the shelf (check this). A gilded critter is a museum piece, sells for gold and marks its bestiary page. The critter table already lists every jar and cage critter, so the art is one texture per row | 0+ | Core, with the resource pack |
+| 4 | **Who's waiting, on the Census Board** | Census (the town NPC checklist) | **In** #455 | The town hall's Census Board already lists the residents. Add the specialists who haven't moved in, each with its arrival condition and a tick or a cross. The text comes from a `condition_text` field in Frontier's resident data, so the board and the rule can't disagree | 1+ | Commons, with Frontier's data |
+| 5 | **Look it up** | Wikithis | **In** #456 | With a tooltip open, one key opens that item's page on the pack wiki, which is generated from the ledger CSVs, so every id has a page (check). It's a screen-context key in `exile_keys`. The Ledger stays the in-game reference | 0+ | Core (client) |
+
+**What landed (2026-11-29, branch `claude/terraria-mod-ideas`).** Everything compiles; the tests named below pass. None of it has been seen in a client yet (#487).
+
+- **Census (#455).** Commons `resident/SpecialistArrivals` holds each specialist's needs: time away, an arrival flag or a held item, a work block near the centre, and a room. The daily step uses it to decide who arrives, and the Census Board (Legends `folk/CensusWaiting`) prints the same needs with ✔ or ✘. The text is generated from the rule, so no `condition_text` field was needed.
+- **Look it up (#456).** Core `client/wiki/WikiLookup`: press W over an item in any container screen to open `…/#/id/<namespace:path>` on the wiki, after the usual link prompt. The wiki's router takes ids (items, then any id the build knows, then a name search).
+- **Gilded critters (#457).** Core `critters/Gilding`: 1 in 400 natural spawns of `#exile_core:gildable` (44 critters and every butterfly, from `tools/guides/critters.json`) is named "Gilded <species>", made persistent and marked. Test with `/exile gild`. `tools/textures/gild_critters.py` maps each critter's own texture onto vanilla's gold ramp for ETF: 216 textures. In the Systema it is the variety *aurum* (`Taxon.GILDED`), and the Bug Bible has a page on it.
+- **Gilt (#488, Ian's call: the gilt reagent).** Brush a living gilded critter, as you would an armadillo, for one `exile_core:gilt`, once a Minecraft day per critter. This costs the brush 16 durability (Core `critters/GiltBrushing`). A jarred critter can't be brushed, so you keep it alive for gilt or jar it as a trophy. At the Alchemy bench gilt adds the new **Gilded** finish (draughts only, Act 1): whoever drinks it gives its effects to every player within 6 blocks, without counting against their tolerance, and everyone's dose lasts half as long. It can't be splash or lingering. No other finish shares, so gilt has its own verb. Rules: `AlchemyFinish.GILDED` (`AlchemyRulesTest`). Game tests: `GiltGameTest` (brushing once a day; a friend 3 blocks away gets the draught, a stranger 20 away doesn't). The texture is three gold-leaf flakes on vanilla's nugget shades, drawn by `tools/textures/gild_critters.py`.
+- **Survey photos and commissions (#459).** Commons `commission/`: Exposure stamps a `Survey` (room type, score, windows, light, doors, furniture, work blocks) on a photo taken inside an enclosed room. Frontier's new Builder (arrives when someone in town holds a camera, wants a workshop) posts six briefs. Hand it a photo that meets one and it pays a rare banner pattern or pottery sherd, once per town. The check is `libs/exile-rules` `commission/Brief` (`BriefTest`), and `BuilderCommissionsGameTest` loads the Builder and its six briefs. Still to do (#486): the Builder selling rewards, since townspeople have no shop yet, and its skin.
+- **Quiet nights (#458).** Enhanced Celestials is pinned. Exile Core adds `enhancedcelestials/lunar/event/` Moth Night (monsters ×0.35; fireflies and the 16 moths), Glow Tide (monsters ×0.5; jellyfish) and Aurora (monsters ×0.5; sky only). Limits: an event's spawns can't be held to a biome, so the Aurora and Glow Tide happen anywhere; and Bok's moths spawn in their own sparse category. Enhanced Celestials' own blood and harvest moons are left as they ship until the boot test.
+- Pinned with packwiz: Enhanced Celestials (with CorgiLib and Data Anchor), Exposure, ETF (client). Rows are in `pack/ROSTER.md` under "Terraria wave".
+
+**Left out.**
+
+- Magic Storage: stockpiles and AE2 already do storage, and crafting from nearby storage is #20.
+- Recipe Browser and Boss Checklist: the recipe-card rack, the bestiary and the boss ladder already do these jobs.
+- Fargo's summon shop: summons are crafted from parts you can make again, so refights are already open, and the Recurrence is the boss rush.
+- Fargo's Souls (accessories merged into one): this is a question for Frontier's accessories, if Ian wants combining at all.
+- Starlight River's ability shrines: movement belongs to ParCool, the accessories and wings.
+- Exxo Avalon's Herbology bench: it pays in herb tokens, a second currency.
+- Aequus's Demon Siege (offer an item at an altar, survive the waves, and it upgrades): a new fight-and-upgrade system beside Tinkers modifiers and the invasions.
+- Mod of Redemption's alignment: Commons relationships are the reputation.
+- Secrets of the Shadows' void meter: the body has one meter.
+- Spirit's glyphs: socketed effects belong to Apotheosis gems.
+- Terraria Overhaul's seasons and spreading fire: Serene Seasons and Core's climate own these.
+- Critters as bait: already in, because bait is made from bugs in Create mixers.
 
 ## Where each piece lands
 

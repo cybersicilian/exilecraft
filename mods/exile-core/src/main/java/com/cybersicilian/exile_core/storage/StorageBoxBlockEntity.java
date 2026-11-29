@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A basket's, sack's or crate's contents: a row of nine of which only {@link #openSlots()} take items (see {@link StorageRules}). */
+/** A basket's, sack's, crate's or gear rack's contents: a row of nine of which only {@link #openSlots()} take items (see {@link StorageRules}). */
 public final class StorageBoxBlockEntity extends BlockEntity implements KeepsState, Container, MenuProvider, ItemsOnly {
     @Override
     public java.util.Set<String> spilledKeys() {
@@ -84,9 +84,38 @@ public final class StorageBoxBlockEntity extends BlockEntity implements KeepsSta
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
         if (slot >= open) return false;
+        // A gear rack takes what its places show: a weapon or tool, or the armour piece for that height.
+        if (getBlockState().getBlock() instanceof GearRackBlock rack) return rack.accepts(slot, stack);
         // An ammo store takes its tag and nothing else, placeable or not (CBC's shells are blocks).
         if (getBlockState().getBlock() instanceof StorageBoxBlock b && b.holds() != null) return stack.is(b.holds());
         return !StorageRules.refuses(this, stack);
+    }
+
+    /** One piece of gear to a place: a rack's places are shown, not stacked. */
+    @Override
+    public int getMaxStackSize() { return getBlockState().getBlock() instanceof GearRackBlock ? 1 : Container.super.getMaxStackSize(); }
+
+    /** A rack shows what it holds, so its changes reach the clients that draw it. */
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (level != null && !level.isClientSide() && getBlockState().getBlock() instanceof GearRackBlock) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        if (!(getBlockState().getBlock() instanceof GearRackBlock)) return super.getUpdateTag(registries);
+        CompoundTag tag = new CompoundTag();
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return getBlockState().getBlock() instanceof GearRackBlock
+                ? net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this) : null;
     }
 
     @Override

@@ -114,7 +114,7 @@ glyph; the novice book now starts with Projectile, Touch, Self and Break.
 1. **Ars mana bar becomes Iron's pool** (Resonance Bridge adapter 1)
    What: Ars' mana capability reads and writes Iron's pool. Why: one bar in the body. Where: Exile Core compat,
    `mechanic:ars_mana_bar`. Done when casting an Ars spell lowers Iron's bar and Ars draws no bar of its own.
-2. **Source jars get a Liquid Resonance face** (adapter 2)
+2. **Source jars get a Liquid Resonance face** (adapter 2). **Landed 2026-11-29** (#384, Exile Core `compat/ars/SourceJars`); restoring the costs below is #509.
    What: jars expose Source as Liquid Resonance (1 Source = 1 mB) to Create pipes, pumps, spouts and drains. Why: with
    sourcelinks, the chamber and relays cut, **nothing fills a jar today**. Until then: apparatus recipes run (the kept
    ones cost no Source), turrets, the ritual of restoration, sanctuary, gravity, fertility and containment, and

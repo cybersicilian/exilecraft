@@ -96,7 +96,25 @@ public final class Transport {
         }
     }
 
+    /** Paths wind: a link's length is the straight distance times this (until a path finder measures it). */
+    public static final double DETOUR = 1.2;
+
     private Transport() {
+    }
+
+    /**
+     * A new link between towns {@code straight} blocks apart, or null when even the best kind they could have now
+     * wouldn't reach. It starts as a worn trail ({@link Link#built}); {@link #day} builds it up.
+     */
+    public static Link open(UUID a, UUID b, double straight, Ends ends) {
+        Link link = new Link(a, b, (int) Math.round(straight * DETOUR));
+        return link.length <= best(link, ends).range ? link : null;
+    }
+
+    /** One day on a link: plan the best kind the ends now allow, and let town a's builders lay it from its market. */
+    public static double day(Link link, Ends ends, int builders, Market market) {
+        plan(link, ends);
+        return build(link, builders, 1.0, market);
     }
 
     /** The best kind these two towns could have, or the one already built if that's better. */

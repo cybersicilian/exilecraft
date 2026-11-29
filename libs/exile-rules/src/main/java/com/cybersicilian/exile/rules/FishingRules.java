@@ -86,6 +86,26 @@ public final class FishingRules {
         return level >= water.level() && (water.perk() == null || hasPerk.test(water.perk()));
     }
 
+    /** Fishing power (the {@code fishing.power} bonus, 30 at 99) per level of luck on the hook: Luck of the Sea III at 99. */
+    public static final double POWER_PER_LUCK = 10;
+    /** A typical wait for a bite, in ticks (vanilla's 100 to 600). */
+    public static final double TYPICAL_WAIT_TICKS = 350;
+    /** Ticks one level of lure speed takes off the wait (Tide's curve is about 100 per level near zero, as vanilla's Lure). */
+    public static final double TICKS_PER_LURE = 100;
+
+    /** Luck levels the hook gets at cast from {@code power}, the angler's {@code fishing.power} bonus. */
+    public static int luck(double power) {
+        return (int) Math.floor(Math.max(0, power) / POWER_PER_LUCK);
+    }
+
+    /**
+     * Lure levels the hook gets at cast from {@code biteSpeed}, the {@code fishing.bite_speed} bonus (a fraction off the
+     * typical wait: 0.3 at 99 is a wait about 30% shorter, one level of lure).
+     */
+    public static int lure(double biteSpeed) {
+        return (int) Math.round(Math.max(0, biteSpeed) * TYPICAL_WAIT_TICKS / TICKS_PER_LURE);
+    }
+
     /** The water a Tide fishing medium stands for, by its id's path ({@code lava}, {@code void}); anything else is RIVER. */
     public static Water forMedium(String path) {
         return switch (path) {

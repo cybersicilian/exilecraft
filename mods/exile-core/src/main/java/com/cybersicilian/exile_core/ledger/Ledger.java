@@ -9,6 +9,7 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.skills.SkillTable;
 import java.util.HashMap;
 import java.util.Locale;
@@ -29,14 +30,13 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
  * The Ledger (#51): Exile Core's one book, where every progression surface lives (Design tab: the Ledger holds
  * skills, meals, home score, talents; numbers you plan with are one key away). This first slice is the character,
- * the skills and their constellations, feats, meals and home, and the body; Housing, Library and Bestiary pages
- * come later in the same book. Choices made in it (perks, attribute picks, feats, a background, Legendary, buying
+ * the skills and their constellations, feats, meals and home, the body and the Artificer's Bestiary; Housing and
+ * Library pages come later in the same book. Choices made in it (perks, attribute picks, feats, a background, Legendary, buying
  * off the flaw) are checked here on the server, the same rules {@code /exile perk} and friends use.
  *
  * <p>The HUD is fed from here too: a {@link Gain} for every XP award (the ticker over the hotbar) and a small
@@ -133,10 +133,14 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: a new note was written in the Ledger (a first-steps hint); the HUD shows the quill. */
-    public record Noted() implements CustomPacketPayload {
+    /**
+     * Server to client: a new note was written in the Ledger (a first-steps hint, or with {@code place} a newly
+     * discovered place on the Places page); the HUD shows the quill.
+     */
+    public record Noted(boolean place) implements CustomPacketPayload {
         public static final Type<Noted> TYPE = new Type<>(id("ledger_noted"));
-        public static final StreamCodec<FriendlyByteBuf, Noted> CODEC = StreamCodec.unit(new Noted());
+        public static final StreamCodec<FriendlyByteBuf, Noted> CODEC = StreamCodec.of(
+                (buf, n) -> buf.writeBoolean(n.place), buf -> new Noted(buf.readBoolean()));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -159,7 +163,7 @@ public final class Ledger {
     public static volatile Consumer<Pages> onPages = p -> {};
     public static volatile Consumer<Gain> onGain = g -> {};
     public static volatile Consumer<Hud> onHud = h -> {};
-    public static volatile Runnable onNoted = () -> {};
+    public static volatile Consumer<Noted> onNoted = n -> {};
     public static volatile Consumer<Led> onLed = l -> {};
 
     private static final Map<UUID, Hud> SENT = new HashMap<>();
@@ -175,10 +179,12 @@ public final class Ledger {
                 .playToClient(Pages.TYPE, Pages.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onPages.accept(msg)))
                 .playToClient(Gain.TYPE, Gain.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onGain.accept(msg)))
                 .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg)))
-                .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.run()))
+                .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.accept(msg)))
                 .playToClient(Led.TYPE, Led.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onLed.accept(msg))));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
-            if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 40 == 0) syncHud(p, false);
+            if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0) return;
+            syncHud(p, false);
+            LedgerPlaces.watch(p);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) syncHud(p, true);
@@ -189,17 +195,22 @@ public final class Ledger {
     /** A note was written in the book: a quiet scratch of the quill, and the HUD's quill mark. */
     public static void noted(ServerPlayer player) {
         player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.35f, 1.4f);
-        PacketDistributor.sendToPlayer(player, new Noted());
+        ToClient.send(player, new Noted(false));
+    }
+
+    /** A place was discovered and written on the Places page (#348); its own bell already rang, so only the quill. */
+    public static void placed(ServerPlayer player) {
+        ToClient.send(player, new Noted(true));
     }
 
     /** The Leads changed: a quill scratch for a small change (closing has its own sound), and the HUD's quill. */
     public static void led(ServerPlayer player, boolean small) {
         if (small) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.3f, 1.6f);
-        PacketDistributor.sendToPlayer(player, new Led(small));
+        ToClient.send(player, new Led(small));
     }
 
     public static void sendPages(ServerPlayer player) {
-        PacketDistributor.sendToPlayer(player, new Pages(LedgerView.write(player)));
+        ToClient.send(player, new Pages(LedgerView.write(player)));
     }
 
     static Hud hud(ServerPlayer player) {
@@ -213,7 +224,7 @@ public final class Ledger {
         Hud now = hud(player);
         if (!force && now.sameAs(SENT.get(player.getUUID()))) return;
         SENT.put(player.getUUID(), now);
-        PacketDistributor.sendToPlayer(player, now);
+        ToClient.send(player, now);
     }
 
     /** Called by {@link ExileXp} after every award that gave something. */
@@ -224,7 +235,7 @@ public final class Ledger {
         long from = com.cybersicilian.exile.rules.XpCurve.xpForLevel(level);
         long to = level >= com.cybersicilian.exile.rules.XpCurve.MAX_LEVEL ? from : com.cybersicilian.exile.rules.XpCurve.xpForLevel(level + 1);
         float fraction = to == from ? 1f : (float) (xp - from) / (to - from);
-        PacketDistributor.sendToPlayer(player, new Gain(skill.ordinal(), amount, level, fraction, (float) d.multiplier(), leveled));
+        ToClient.send(player, new Gain(skill.ordinal(), amount, level, fraction, (float) d.multiplier(), leveled));
         if (leveled) syncHud(player, false);
     }
 

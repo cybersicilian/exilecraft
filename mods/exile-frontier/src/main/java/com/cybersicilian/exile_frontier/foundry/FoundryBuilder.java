@@ -84,7 +84,12 @@ public final class FoundryBuilder {
 
     public FoundryBuilder(ServerLevel level) {
         this.level = level;
-        this.seed = level.getSeed() ^ 0x5EED_F0DEL;
+        this.seed = labyrinthSeed(level.getSeed());
+    }
+
+    /** The Foundry's own seed (its dressing and its labyrinth) for a world seed. */
+    static long labyrinthSeed(long worldSeed) {
+        return worldSeed ^ 0x5EED_F0DEL;
     }
 
     public Layout build() {

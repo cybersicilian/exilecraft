@@ -3,7 +3,7 @@
   "entries": [
     {
       "id": "apotheosis:ancient_material",
-      "act": 11,
+      "act": 10,
       "change": "keep"
     },
     {
@@ -2117,7 +2117,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:adze_head_cast",
@@ -2274,7 +2274,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:arrow_shaft",
@@ -2282,7 +2282,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_core:hand"
     },
     {
       "id": "tconstruct:bacon",
@@ -3698,7 +3698,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_core:hand"
     },
     {
       "id": "tconstruct:flint_and_brick",
@@ -5350,7 +5350,7 @@
     },
     {
       "id": "tconstruct:part_builder",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
       "level": 1,
@@ -5378,7 +5378,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:pick_head_cast",
@@ -5675,7 +5675,7 @@
     },
     {
       "id": "tconstruct:repair_kit",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "smithing",
       "level": 1,
@@ -6763,7 +6763,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:small_axe_head_cast",
@@ -6795,7 +6795,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:knapping_surface"
     },
     {
       "id": "tconstruct:small_blade_cast",
@@ -7743,7 +7743,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 1,
-      "station": "tconstruct:part_builder"
+      "station": "exile_tinkers:carving"
     },
     {
       "id": "tconstruct:tool_handle_cast",

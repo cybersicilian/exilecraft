@@ -101,8 +101,32 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Farming"}
           ]}
       }
+    },
+    "weather2": {
+      "name": "Weather, Storms & Tornadoes",
+      "subsystems": {
+        "storms": {"name": "Storms, tornadoes, sandstorms and wind", "pillar": "survive", "act": 0,
+          "role": "The pack's one weather engine: what the weather is (storms, tornadoes, sandstorms, wind); Exile Core decides what it does.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "forms over the overworld's biomes"}
+          ]}
+      }
+    },
+    "mysticalagriculture": {
+      "name": "Mystical Agriculture",
+      "subsystems": {
+        "resource_crops": {"name": "Resource crops", "pillar": "make", "act": 7,
+          "role": "Essence seeds that grow materials on farmland: the first renewable source of ores and materials, opened at Act 7 with the other infinite sources.",
+          "leaf": "A source: its essences go back into its own seeds and the materials they make.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming"},
+            {"from": "minecraft:farming", "via": "place", "what": "farmland and crops"}
+          ]}
+      }
     }
   },
   "excluded": {
+    "coroutil": "Library for Weather, Storms & Tornadoes.",
+    "cucumber": "Library for Mystical Agriculture."
   }
 }

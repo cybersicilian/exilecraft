@@ -30,7 +30,13 @@ public enum AlchemyFinish {
     /** Pine resin: a coating lasts twice as many hits. */
     TACKY(EnumSet.of(BrewKind.COATING), 1),
     /** Resonium dust: doubles a splash or lingering brew's radius. */
-    RESONANT(EnumSet.of(BrewKind.DRAUGHT), 7);
+    RESONANT(EnumSet.of(BrewKind.DRAUGHT), 7),
+    /**
+     * Gilt, brushed from a gilded critter (#488): the draught is shared. Drinking it gives its effects to every
+     * player within {@link #SHARED_RADIUS} blocks as well, without counting against their tolerance; the dose is
+     * split, so everyone's lasts half as long. Drunk, never thrown.
+     */
+    GILDED(EnumSet.of(BrewKind.DRAUGHT), 1);
 
     public static final double SEALED_DURATION = 1.5;
     public static final double CLEAN_SEAL_DURATION = 2.0;
@@ -43,6 +49,8 @@ public enum AlchemyFinish {
     public static final double DEEP_DRINK_TIME = 1.5;
     public static final double TACKY_HITS = 2.0;
     public static final double RESONANT_RADIUS = 2.0;
+    public static final double SHARED_RADIUS = 6.0;
+    public static final double SHARED_DURATION = 0.5;
 
     private final Set<BrewKind> kinds;
     private final int act;
@@ -67,7 +75,7 @@ public enum AlchemyFinish {
     }
 
     /** Why a finish can't be added, or OK. */
-    public enum Check { OK, NO_SLOT, DUPLICATE, WRONG_KIND, NOT_THROWN, ALREADY_THROWN, SLUDGE }
+    public enum Check { OK, NO_SLOT, DUPLICATE, WRONG_KIND, NOT_THROWN, ALREADY_THROWN, SLUDGE, SHARED }
 
     /** Whether {@code finish} can go on a vial that already has {@code existing}. */
     public static Check canAdd(List<AlchemyFinish> existing, AlchemyFinish finish, BrewKind kind, boolean sludge,
@@ -79,6 +87,8 @@ public enum AlchemyFinish {
         boolean thrown = existing.contains(SPLASH) || existing.contains(LINGERING);
         if ((finish == SPLASH || finish == LINGERING) && thrown) return Check.ALREADY_THROWN;
         if (finish == RESONANT && !thrown) return Check.NOT_THROWN;
+        boolean throwing = finish == SPLASH || finish == LINGERING;
+        if ((finish == GILDED && thrown) || (throwing && existing.contains(GILDED))) return Check.SHARED;
         return Check.OK;
     }
 
@@ -87,19 +97,20 @@ public enum AlchemyFinish {
      *
      * @param drinkTimeMult   flask drinking time multiplier (Deep)
      * @param radiusMult      splash or cloud radius multiplier (Resonant)
+     * @param shared          drinking it doses every player nearby too (Gilded)
      * @param cloudSeconds    lingering cloud time, 0 when not lingering
      */
     public record Stats(double durationMult, double strengthMult, int gradeDelta, boolean thrown, boolean lingering,
                         double cloudSeconds, boolean countsTolerance, boolean instant, int chargeDelta,
-                        double hitsMult, double radiusMult, double drinkTimeMult) {
-        public static final Stats NONE = new Stats(1, 1, 0, false, false, 0, true, false, 0, 1, 1, 1);
+                        double hitsMult, double radiusMult, double drinkTimeMult, boolean shared) {
+        public static final Stats NONE = new Stats(1, 1, 0, false, false, 0, true, false, 0, 1, 1, 1, false);
     }
 
     /** Folds the finishes in order. {@code cleanSeal} is the Finisher perk that makes beeswax last 100% longer. */
     public static Stats stats(List<AlchemyFinish> finishes, boolean cleanSeal) {
         double dur = 1, str = 1, hits = 1, radius = 1, drink = 1, cloud = 0;
         int grade = 0, charges = 0;
-        boolean thrown = false, lingering = false, counts = true, instant = false;
+        boolean thrown = false, lingering = false, counts = true, instant = false, shared = false;
         for (AlchemyFinish f : finishes) {
             switch (f) {
                 case SEALED -> {
@@ -134,8 +145,12 @@ public enum AlchemyFinish {
                 }
                 case TACKY -> hits *= TACKY_HITS;
                 case RESONANT -> radius *= RESONANT_RADIUS;
+                case GILDED -> {
+                    shared = true;
+                    dur *= SHARED_DURATION;
+                }
             }
         }
-        return new Stats(dur, str, grade, thrown, lingering, cloud, counts, instant, charges, hits, radius, drink);
+        return new Stats(dur, str, grade, thrown, lingering, cloud, counts, instant, charges, hits, radius, drink, shared);
     }
 }

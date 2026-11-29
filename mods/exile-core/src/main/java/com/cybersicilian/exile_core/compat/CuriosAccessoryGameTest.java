@@ -13,19 +13,20 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 
-/** A combined accessory's parts worn in the hidden slot, written back, and taken off with it (Curios loaded). */
-@GameTestHolder(ExileCore.MODID)
+/**
+ * A combined accessory's parts worn in the hidden slot, written back, and taken off with it (Curios loaded).
+ * Registered only by ExileCompat when Curios is loaded: no {@code @GameTestHolder}, which would load it without Curios (#508).
+ */
 @PrefixGameTestTemplate(false)
 public final class CuriosAccessoryGameTest {
     private CuriosAccessoryGameTest() {}
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
     public static void combinedPartsAreWornAndWrittenBack(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         ICuriosItemHandler curios = CuriosApi.getCuriosInventory(player).orElse(null);

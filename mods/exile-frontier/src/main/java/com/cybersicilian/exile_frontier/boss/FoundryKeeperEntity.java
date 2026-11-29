@@ -18,6 +18,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -53,6 +56,17 @@ public class FoundryKeeperEntity extends Monster {
     private static final int POUR_PERIOD = 110;
     private static final int POUR_TELEGRAPH = 24;
     private static final int POUR_LENGTH = 14;
+    /** Entity events that start the client animations: vanilla's melee number, then our own. */
+    private static final byte SLAM_EVENT = 4;
+    private static final byte POUR_EVENT = 71;
+    private static final byte THROW_EVENT = 72;
+
+    // Client-side animation states, read by the model.
+    public final AnimationState idleAnimation = new AnimationState();
+    public final AnimationState slamAnimation = new AnimationState();
+    public final AnimationState pourAnimation = new AnimationState();
+    public final AnimationState throwAnimation = new AnimationState();
+    public final AnimationState deathAnimation = new AnimationState();
 
     private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(getDisplayName(),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10).setDarkenScreen(true);
@@ -104,6 +118,35 @@ public class FoundryKeeperEntity extends Monster {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) {
+            idleAnimation.startIfStopped(tickCount);
+        }
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        level().broadcastEntityEvent(this, SLAM_EVENT);
+        return super.doHurtTarget(target);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        switch (id) {
+            case SLAM_EVENT -> slamAnimation.start(tickCount);
+            case POUR_EVENT -> pourAnimation.start(tickCount);
+            case THROW_EVENT -> throwAnimation.start(tickCount);
+            default -> {
+                if (id == EntityEvent.DEATH) {
+                    deathAnimation.start(tickCount);
+                }
+                super.handleEntityEvent(id);
+            }
+        }
+    }
+
+    @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
         bossEvent.setProgress(getHealth() / getMaxHealth());
@@ -143,8 +186,13 @@ public class FoundryKeeperEntity extends Monster {
         }
 
         pourTimer++;
-        if (pourTimer == POUR_PERIOD - POUR_TELEGRAPH && pourLine.isEmpty()) {
-            planPour(target);
+        if (pourTimer == POUR_PERIOD - POUR_TELEGRAPH) {
+            if (pourLine.isEmpty()) {
+                planPour(target);
+            }
+            if (!pourLine.isEmpty()) {
+                level.broadcastEntityEvent(this, POUR_EVENT); // it tips its crucible as the line glows
+            }
         }
         if (!pourLine.isEmpty() && pourTimer < POUR_PERIOD && pourTimer % 4 == 0) {
             for (Vec3 p : pourLine) {
@@ -238,6 +286,7 @@ public class FoundryKeeperEntity extends Monster {
     }
 
     private void throwCast(ServerLevel level, LivingEntity target) {
+        level.broadcastEntityEvent(this, THROW_EVENT);
         CastCopyProjectile cast = new CastCopyProjectile(level, this);
         ItemStack held = target.getMainHandItem();
         if (!held.isEmpty()) {

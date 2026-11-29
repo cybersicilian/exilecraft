@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/froststalker",
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.froststalker.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.froststalker.behaviour"
 }

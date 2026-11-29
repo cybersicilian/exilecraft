@@ -90,7 +90,7 @@ r("mechanic:loot_modifiers", "Smelting and voiding loot modifiers", "mechanic", 
 r("mechanic:demon_realm", "The Demon Realm (Antechamber, Endless Realm)", "mechanic", 7, "the dungeon rituals (Act 7)", "loot",
   notes="Chests and demons lose cut items, gear and XP; emeralds become gold coins")
 r("mechanic:the_mines", "The Mines and the Foreman", "mechanic", 8, "Mine Entrance Key (platinum, Act 8)", "loot",
-  notes="Deepest rewards; mine entrance keys removed from Act 7 chests; emeralds become platinum coins")
+  notes="Deepest rewards; mine entrance keys removed from Act 7 chests; emeralds become diamond chips")
 r("dimension:neovitae:dungeon", "Demon Realm dimension", "dimension", 7, "dungeon rituals", "keep", mech="none")
 r("structure:neovitae:dungeon_rooms", "Demon Realm rooms, corridors and mines (placed by the dungeon)", "structure", 7,
   "dungeon rituals; the Mines need the Act 8 key", "keep", mech="none", notes="Not world generation: rooms are placed inside the dungeon dimension")
@@ -255,7 +255,7 @@ r(f"loot:{NV}:chests/simple_dungeon/*", "Antechamber chests", "loot", 7, "Demon 
   notes="Tau, gear, XP and cut items out; emeralds to gold coins")
 r(f"loot:{NV}:chests/standard_dungeon/*", "Endless Realm chests", "loot", 7, "Demon Realm", "loot",
   notes="Also lose mine entrance keys (Act 8)")
-r(f"loot:{NV}:chests/mines/*", "Mines chests", "loot", 8, "Mine Entrance Key", "loot", notes="Emeralds to platinum coins; no gear, elytra or XP")
+r(f"loot:{NV}:chests/mines/*", "Mines chests", "loot", 8, "Mine Entrance Key", "loot", notes="Emeralds to diamond chips; no gear, elytra or XP")
 r(f"loot:{NV}:chests/foreman/treasure", "Foreman treasure", "loot", 8, "the Foreman", "loot")
 r(f"loot:{NV}:entities/*", "Demon drops", "loot", 7, "Demon Realm", "loot")
 

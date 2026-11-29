@@ -30,10 +30,13 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.act0.Act0.register(modBus);
         com.cybersicilian.exile_tinkers.forge.Forge.register(modBus);
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
+        com.cybersicilian.exile_tinkers.gunsmith.Gunsmith.register(modBus);
+        com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
         modBus.addListener(TinkersModifiers::register);
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(ApothBridge.class);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
         BridgeTables.register(NeoForge.EVENT_BUS);
         LOGGER.info("Exile Tinkers loading");
     }

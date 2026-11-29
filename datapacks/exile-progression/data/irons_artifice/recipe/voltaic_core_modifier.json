@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:gunpowder"
+    },
+    "I": {
+      "tag": "c:ingots/copper"
+    },
+    "R": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "pattern": [
+    " R ",
+    "RIR",
+    "IBI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:voltaic_core_modifier"
+  }
+}

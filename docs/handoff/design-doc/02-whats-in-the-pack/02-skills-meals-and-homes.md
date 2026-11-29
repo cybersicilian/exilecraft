@@ -191,7 +191,7 @@ The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 
 | Gear (conflicts) | Stuff & Additions (tools), Protection Pixel (armor), Goggles (helmets) | The gear rule says no non-Tinkers gear: their tools and armor become Tinkers modifiers or parts, and the goggle function becomes a Tinkers helmet modifier |
 | Building and decor | Deco, Design n' Decor, Framed, Copycats+, Bits 'n' Bobs, Interiors, Wooden Sails, Harmonics, Let The Adventure Begin (structures) | Fine as they are. Let The Adventure Begin's structure loot goes into the Exile Core loot tables |
 | Food | Garnished, Confectionery, Cafe | Fine; they feed the flask recipes |
-| Economy | Numismatics | Cut. Copper, silver, gold and platinum coins replace it as trade money, and orbs stay crafting currency |
+| Economy | Numismatics | Its coins cut: copper, silver and gold coins and diamond chips are trade money, and orbs stay crafting currency. Its machines (vendors, depositors, bank cards) are back on the four coins (#507) |
 
 Not on 1.21.1, so they're out unless we port them: Destroy (1.20.1), Northstar (1.20.1), Interactive (1.20.1), Steam 'n' Rails official (1.20.1), Dynamic Village (1.20.1), Blazing Hot (1.20.1). Destroy's kinetic parts are on 1.21.1 as Petrol's Parts.
 

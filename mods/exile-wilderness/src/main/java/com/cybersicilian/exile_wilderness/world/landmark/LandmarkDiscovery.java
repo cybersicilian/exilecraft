@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.geo.Geography;
+import com.cybersicilian.exile_wilderness.geo.Region;
+import com.cybersicilian.exile_wilderness.world.places.Discoveries;
+import com.cybersicilian.exile_wilderness.world.places.Places;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -11,6 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.StructureTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -71,7 +76,7 @@ public final class LandmarkDiscovery {
         RandomSource rnd = RandomSource.create(player.serverLevel().getSeed() ^ start.getChunkPos().toLong() * 0x9E3779B97F4A7C15L ^ id.hashCode());
         String name = String.format(entry.titles().get(rnd.nextInt(entry.titles().size())), LandmarkNames.name(entry.culture(), rnd));
         record(player, all, key, name, id.toString(), at);
-        announce(player);
+        announce(player, name, Discoveries.credit(player, key, "landmark", at, Component.literal("Landmark")));
     }
 
     static void discover(ServerPlayer player, LandmarkPiece lp) {
@@ -84,13 +89,17 @@ public final class LandmarkDiscovery {
             return;
         }
         record(player, all, id, lp.name(), lp.kind().id(), lp.origin());
-        announce(player);
+        announce(player, lp.name(), Discoveries.credit(player, id, "landmark", lp.origin(), Component.literal("Landmark")));
     }
 
     /** Records a place on the player under all's key (the map's record): name, kind, position, day. */
     public static void record(ServerPlayer player, CompoundTag all, String key, String name, String kind, BlockPos at) {
         CompoundTag entry = new CompoundTag();
         entry.putString("name", name);
+        String in = regionOf(player, at);
+        if (in != null) { // places nest: a landmark or village lies in a region
+            entry.putString("in", in);
+        }
         entry.putString("kind", kind);
         entry.putInt("x", at.getX());
         entry.putInt("y", at.getY());
@@ -114,5 +123,43 @@ public final class LandmarkDiscovery {
      */
     public static void announce(ServerPlayer player, String name, Component kind) {
         announce(player);
+    }
+
+    /** The region a spot lies in, if its name is known yet (it is worked out off-thread), or null off the overworld. */
+    public static String regionOf(ServerPlayer player, BlockPos at) {
+        Geography g = Places.of(player.serverLevel());
+        return g == null ? null : g.regionNow(at.getX(), at.getZ()).map(Region::title).orElse(null);
+    }
+
+    /** The key of the found landmark or village the player stands in, innermost first, or null. */
+    public static String keyHere(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        BlockPos pos = player.blockPosition();
+        CompoundTag all = player.getPersistentData().getCompound(KEY);
+        Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        for (Structure structure : level.structureManager().getAllStructuresAt(pos).keySet()) {
+            StructureStart start = level.structureManager().getStructureWithPieceAt(pos, structure);
+            if (!start.isValid()) {
+                continue;
+            }
+            ResourceLocation id = registry.getKey(structure);
+            String adopted = id + "@" + start.getChunkPos().toLong();
+            if (all.contains(adopted)) {
+                return adopted;
+            }
+            for (StructurePiece piece : start.getPieces()) {
+                if (piece instanceof LandmarkPiece lp && all.contains(Long.toString(lp.origin().asLong()))) {
+                    return Long.toString(lp.origin().asLong());
+                }
+            }
+        }
+        StructureStart village = level.structureManager().getStructureWithPieceAt(pos, StructureTags.VILLAGE);
+        String key = village.isValid() ? "village@" + village.getChunkPos().toLong() : null;
+        return key != null && all.contains(key) ? key : null;
+    }
+
+    /** The name of {@link #keyHere}, or null. */
+    public static String nameHere(ServerPlayer player, String key) {
+        return key == null ? null : player.getPersistentData().getCompound(KEY).getCompound(key).getString("name");
     }
 }

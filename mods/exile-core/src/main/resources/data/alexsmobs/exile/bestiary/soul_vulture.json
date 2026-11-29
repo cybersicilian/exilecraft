@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.soul_vulture.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.soul_vulture.behaviour"
 }

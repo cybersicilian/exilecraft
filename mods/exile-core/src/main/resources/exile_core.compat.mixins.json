@@ -6,12 +6,16 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "astikor.UsePlowCriterionMixin",
+    "computercraft.TurtleToolDamageMixin",
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
-    "pack.TransferLockedRowsMixin"
+    "pack.TransferLockedRowsMixin",
+    "ae2.InscriberCleanRoomMixin"
   ],
   "client": [
-    "pack.client.StorageScreenBandMixin"
+    "pack.client.StorageScreenBandMixin",
+    "firstaid.client.StatusTextMixin",
+    "enderio.client.FacadeRevealMixin"
   ],
   "injectors": {
     "defaultRequire": 1

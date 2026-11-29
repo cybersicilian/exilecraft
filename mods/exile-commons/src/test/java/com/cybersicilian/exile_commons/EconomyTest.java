@@ -17,12 +17,12 @@ class EconomyTest {
         assertArrayEquals(new long[] {5, 20, 1, 0}, Coins.split(1_2005));
         assertEquals("1g 20s 5c", Coins.format(1_2005));
         assertEquals("0c", Coins.format(0));
-        assertEquals(1_000_000, Coins.PLATINUM);
+        assertEquals(1_000_000, Coins.DIAMOND);
         assertEquals(123_456_789L, Coins.total(Coins.split(123_456_789L)));
         assertEquals(Coins.Kind.COPPER, Coins.topCoinForAct(1));
         assertEquals(Coins.Kind.SILVER, Coins.topCoinForAct(2));
         assertEquals(Coins.Kind.GOLD, Coins.topCoinForAct(7));
-        assertEquals(Coins.Kind.PLATINUM, Coins.topCoinForAct(8));
+        assertEquals(Coins.Kind.DIAMOND, Coins.topCoinForAct(8));
     }
 
     @Test

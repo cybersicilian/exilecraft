@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/frilled_shark",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.frilled_shark.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.frilled_shark.behaviour"
 }

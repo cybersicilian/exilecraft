@@ -26,6 +26,15 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 5. **Terralith structures off.** #40 already says so; recorded here because it also drops Terralith's spires and glacial
    huts, which fit the look. Default applied: off; world generation may want a few back as our own ruins.
 
+## computers
+
+1. **Tool turtles take Tinkers tools.** CC makes its tool upgrades from vanilla diamond tools, which are cut (rule 6).
+   **Decided (Ian, 29 Nov 2026): "work turtles; but genericized to tinkers tools".** Five pack upgrades (mining,
+   felling, digging, farming, fighting) each take any Tinkers tool of that kind and keep the whole tool; a turtle hits
+   with the tool's attack damage (TurtleToolDamageMixin). The crafting turtle stays cut with the crafting table
+   (#170). #534
+2. **The CC terminal is an allowed menu** (#38), like AE2's terminals; monitors are the in-world surface. Default applied.
+
 ## create-core
 
 1. **Heated without a blaze.** Options: (a) a crafted coal-fired burner (empty burner + coal block); (b) a Core
@@ -54,7 +63,9 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    still works alone, without fuses, pylons and lamps.)
 2. **Wires after Act 7.** Options: CA overhead wire and the Oritech fork's cables are two carriers on one FE network
    (wire spans between buildings, cables inside them); or CA connectors stop being craftable once Oritech arrives.
-   Recommend the first. Default applied: both stay, one network.
+   Recommend the first. Default applied: both stay, one network. Since #407 the cables inside buildings are the energy wires (Ender IO
+   conduits, Act 3, `docs/wiring-conduits.md`), not Oritech's energy pipe, which is cut: CA overhead wire between
+   buildings, energy wires inside them, one FE network.
 3. **One combustion engine.** Options: Diesel Generators' engines (small, then modular) or TFMG's engine line. Recommend
    Diesel's (scales by building it longer, Create-native, burns any fuel by tag). Default applied: Diesel's kept at Act
    7; TFMG's cut by materials.
@@ -145,6 +156,11 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Oritech's reactor at Act 8, and its uranium and particle accelerator hang on it. Options: (a) both, two fuels at Act
    8 (thorium heats boilers, uranium makes FE); (b) New Age only, cut Oritech's reactor and uranium; (c) Oritech's at
    Act 9. **Applied: (a), left as is**, so nothing is cut before the coordinator rules.
+9. **Oritech's superconductor** (#407, open). With the energy pipe cut, the FE cables are the energy wires (Act 3,
+   10,000 FE/t) and Oritech's superconductor (Act 8, 4,194,304 FE/t), which the accelerator ring, core 7, the particle
+   collector and motor, the shrinker and the overcharged crystal also take as a part. Options: (a) keep it as Oritech's
+   late cable; (b) make it a faster energy wire tier (a second conduit JSON per colour); (c) keep it only as a crafting
+   part and give the late cable a new verb (rule 2 asks for a verb, not a number). **Applied: (a), left as is.**
 
 ## magic
 
@@ -320,7 +336,7 @@ have been loaded in a game yet.
 3. **Rails and minecarts.**
    - Options: keep at Act 1 as the track Create's cart contraptions run on; or cut them for one vehicle family (Exile
      carts, then Create trains at Act 5).
-   - Applied: keep.
+   - **Decided (Ian, 29 Nov 2026): keep.** A cut was made and undone the same day ("We like minecarts").
 4. **Ender chest.**
    - Options: Act 8 with a shulker shell; or cut it, since dimensional storage is Act 9.
    - Applied: Act 8.

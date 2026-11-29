@@ -14,5 +14,7 @@
   "resistances": [
     "cold",
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.snowy_enderman.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.snowy_enderman.behaviour"
 }

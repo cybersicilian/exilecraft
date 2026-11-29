@@ -60,7 +60,7 @@ in, coverage is complete and `check_holes` reports zero holes for vitae.
 - **Rewritten**: Ara Vitae (cobalt and `#c:dusts/resonium`), bloodstone brick (certus for the weak blood shard),
   master ritual stone (certus), master orb (certus block), archmage orb (platinum block).
 - **Loot** (36 tables): Demon Realm chests and demons lose every cut item, vanilla tool, weapon and armour, the
-  elytra and XP bottles; emeralds become gold coins (Act 7) or platinum coins (Mines, Act 8); mine entrance keys
+  elytra and XP bottles; emeralds become gold coins (Act 7) or diamond chips (Mines, Act 8); mine entrance keys
   leave the Act 7 chests.
 - **Data maps**: `ritual_stats` makes every ritual except Breaching the Edge and Highway to Hell unpayable
   (activation 2,147,483,647 EV, crystal level 2); `altar_rune_stats` gives the blank rune +0.2 capacity and +0.1

@@ -5006,21 +5006,6 @@
       "change": "cut"
     },
     {
-      "id": "createbb:ephedra",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createbb:ephedra_crop_block",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createbb:ephedra_seeds",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createbb:hydrogen",
       "act": -1,
       "change": "cut"
@@ -5651,41 +5636,6 @@
       "change": "cut"
     },
     {
-      "id": "createmadlab:ergot_extract_solution",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergot_extract_solution_bucket",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergot_fungus",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergot_infested_wheat",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergot_paper",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergot_powder",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:ergotamine_tartrate",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createmadlab:ethanol",
       "act": -1,
       "change": "cut"
@@ -5912,16 +5862,6 @@
     },
     {
       "id": "createmadlab:phenethylamine_bucket",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:purified_ergot_solution",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createmadlab:purified_ergot_solution_bucket",
       "act": -1,
       "change": "cut"
     },

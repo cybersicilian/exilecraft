@@ -1,0 +1,28 @@
+package com.cybersicilian.exile_tinkers.assembly;
+
+import com.cybersicilian.exile.rules.forging.ForgeQuality;
+import java.util.List;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * One thing a set of laid parts can be put together into on the bench. Plans come from {@link PlanSource}s (Tinkers'
+ * own tool recipes, gun plans); the bench only ever talks to this, so any source's plans are seated by the same
+ * hammer blows and graded by the same rule.
+ */
+public interface Plan {
+    /** Stable id the bench remembers its choice by. */
+    ResourceLocation id();
+
+    Item output();
+
+    /** The graded parts in the order the output wants them; fittings laid with them are consumed but not graded. */
+    List<ItemStack> ordered();
+
+    /** What the bench shows hanging over the parts: the output, ungraded. Empty if it can't be made of them. */
+    ItemStack build();
+
+    /** The output once the joint locks with this fit, carrying its grade; empty if it can't be made. */
+    ItemStack finish(ForgeQuality fit);
+}

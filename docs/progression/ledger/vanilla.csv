@@ -102,9 +102,9 @@ minecraft,minecraft:prismarine_shard,Prismarine Shard,item,3,"Guardians, in ocea
 minecraft,minecraft:prismarine_crystals,Prismarine Crystals,item,3,"Guardians, in ocean monuments",,,,keep,none,,
 minecraft,minecraft:terracotta,Terracotta,block,0,"Clay block fired in a pit kiln, dyed at the masonry table; glazed by a second firing; natural in badlands",exile_core:pit_kiln,construction,1,recipe,datapack,,Furnace recipe removed (#170)
 minecraft,minecraft:*_terracotta,Terracotta,block,0,"Clay fired in a furnace, dyed at the masonry table; glazed by a second firing; natural in badlands",exile:masonry_table,construction,1,keep,none,,
-minecraft,minecraft:*_glazed_terracotta,Terracotta,block,0,"Clay fired in a furnace, dyed at the masonry table; glazed by a second firing; natural in badlands",exile:masonry_table,construction,1,keep,none,,
-minecraft,minecraft:*_concrete,Concrete,block,0,Concrete powder set by water,exile:masonry_table,construction,1,keep,none,,
-minecraft,minecraft:*_concrete_powder,Concrete powder,block,0,"Sand, gravel and a dye at the masonry table",exile:masonry_table,construction,1,keep,none,,
+minecraft,minecraft:*_glazed_terracotta,Glazed terracotta,block,1,"Dyed terracotta glazed by a second firing in a built kiln (its hatch needs iron hinges)",exile_core:kiln_hatch,construction,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): built kiln only (exile/kiln/pack.json built_only)"
+minecraft,minecraft:*_concrete,Concrete,block,1,Concrete powder set by water,,construction,1,keep,none,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): follows its powder"
+minecraft,minecraft:*_concrete_powder,Concrete powder,block,1,"Four sand, four gravel and a dye in Create's mechanical mixer (its whisk is iron)",create:mechanical_mixer,construction,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): crafting off; act0_thinning.py"
 minecraft,minecraft:netherrack,Netherrack,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
 minecraft,minecraft:nether_brick*,Nether Brick,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
 minecraft,minecraft:red_nether_brick*,Red Nether Brick,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
@@ -156,14 +156,14 @@ minecraft,minecraft:waxed_*,Copper block family,block,0,"Copper ingots at the fo
 minecraft,minecraft:lightning_rod,Lightning Rod,block,0,Copper ingots at the forge,exile:forge,smithing,1,keep,none,,In-world recipe: a struck copper frame (design: Crafting)
 minecraft,minecraft:glass,Glass,block,0,Sand fired in a kiln,exile_core:kiln_hatch,construction,1,keep,none,,
 minecraft,minecraft:glass_pane,Glass Pane,block,0,Glass at the workbench,exile:workbench,construction,1,keep,none,,
-minecraft,minecraft:*_stained_glass,Stained glass,block,0,Glass and a dye at the workbench,exile:workbench,construction,1,keep,none,,
-minecraft,minecraft:*_stained_glass_pane,Stained glass pane,block,0,Stained glass at the workbench,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:*_stained_glass,Stained glass,block,1,Eight glass and a dye in Create's mechanical mixer,create:mechanical_mixer,construction,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): crafting off; act0_thinning.py"
+minecraft,minecraft:*_stained_glass_pane,Stained glass pane,block,1,Stained glass at the workbench,exile:workbench,construction,1,keep,none,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): follows its glass"
 minecraft,minecraft:tinted_glass,Tinted Glass,block,2,Glass and amethyst (Act 2),exile:workbench,construction,10,keep,none,,
 minecraft,minecraft:glass_bottle,Glass Bottle,item,0,Glass at the workbench; flask bodies are Exile Core's,exile:workbench,construction,1,keep,none,,
 minecraft,minecraft:*_wool,Wool,block,0,Sheared from sheep; dyed at the loom,exile:loom,tailoring,1,keep,none,,
 minecraft,minecraft:*_carpet,Carpet,block,0,Wool at the loom,exile:loom,tailoring,1,keep,none,,
 minecraft,minecraft:*_bed,Bed,block,0,Wool and planks at the loom,exile:loom,tailoring,1,keep,none,,A bed makes a room a bedroom (room scanner) and sets a respawn point; the world spawn is your cryopod (Frontier CryoWake)
-minecraft,minecraft:*_banner,Banner,block,0,Wool and a stick at the loom; patterns on the vanilla loom,exile:loom,tailoring,1,keep,none,,
+minecraft,minecraft:*_banner,Banner,block,1,"Wool, a stick and an iron nugget for the crossbar fitting; patterns on the vanilla loom",exile:loom,tailoring,1,recipe,datapack,,"Act 0 thinned (docs/progression/vanilla-rework.md s6, #415): the iron nugget is the gate until the exile loom weaves banners from cloth (#20); act0_thinning.py"
 minecraft,minecraft:*_dye,Dye,item,0,"From flowers and minerals; one ingredient, so your own 1x1 grid",,farming,1,keep,none,,
 minecraft,minecraft:candle,Candle,block,0,String and wax (#c:wax: honeycomb or Complicated Bees' beeswax),exile:workbench,construction,1,recipe,datapack,,
 minecraft,minecraft:*_candle,Coloured candle,block,0,A candle and a dye,exile:workbench,construction,1,keep,none,,
@@ -656,17 +656,17 @@ minecraft,minecraft:set_spawn,Respawn point set,effect,0,Not an item: a lang key
 minecraft,minecraft:sign,Sign,block,0,Not an item: a legacy lang key for signs,,,,keep,none,,
 minecraft,minecraft:smithing_template,Smithing Template,item,1,Not an item: the lang label shared by every smithing template,,,,keep,none,,The templates themselves are the gear family's
 minecraft,minecraft:written_book_tattered,Tattered book,item,0,Not a vanilla item: named by another mod's loot,,,,keep,none,,
-minecraft,mob:minecraft:pig,Pig,mob,0,Spawns: Wake ring grasslands,,,,loot,datapack,,"Livestock: feed, space and shelter (#21); pork, and lard (naturalist:fat, loot)"
-minecraft,mob:minecraft:cow,Cow,mob,0,Spawns: grasslands,,,,keep,none,,"Livestock; milk, beef, hide"
-minecraft,mob:minecraft:sheep,Sheep,mob,0,Spawns: grasslands,,,,keep,none,,"Livestock; wool, mutton"
+minecraft,mob:minecraft:pig,Pig,mob,0,Spawns: Wake ring grasslands,,,,loot,datapack,,"Livestock (feed, space and shelter, #21): pork; lard (naturalist:fat, loot); night soil when fed (Core continence)"
+minecraft,mob:minecraft:cow,Cow,mob,0,Spawns: grasslands,,,,hook,core-hook,,"Livestock: beef, hide, milk; night soil when fed (Core continence)"
+minecraft,mob:minecraft:sheep,Sheep,mob,0,Spawns: grasslands,,,,hook,core-hook,,"Livestock: mutton, wool; night soil when fed (Core continence)"
 minecraft,mob:minecraft:chicken,Chicken,mob,0,Spawns: grasslands,,,,keep,none,,"Livestock; eggs, feathers"
 minecraft,mob:minecraft:rabbit,Rabbit,mob,0,"Spawns: plains, deserts, snow",,,,keep,none,,
 minecraft,mob:minecraft:horse,Horse,mob,0,"Spawns: plains, savanna",,,,keep,none,,The Act 0-1 mount and cart puller
 minecraft,mob:minecraft:donkey,Donkey,mob,0,"Spawns: plains, savanna",,,,keep,none,,Pack animal
 minecraft,mob:minecraft:mule,Mule,mob,0,Spawns: bred,,,,keep,none,,
 minecraft,mob:minecraft:cat,Cat,mob,0,"Spawns: villages, swamp huts",,,,keep,none,,Morning gifts
-minecraft,mob:minecraft:wolf,Wolf,mob,0,"Spawns: forests, taiga",,,,keep,none,,Tamed companion
-minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,Cave life; drops nothing
+minecraft,mob:minecraft:wolf,Wolf,mob,0,"Spawns: forests, taiga",,,,loot,datapack,,"Tamed companion; wild, its fur (naturalist:fur, loot) lines cold-weather gear"
+minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,Critter: jar or cage (#314); no drop
 minecraft,mob:minecraft:squid,Squid,mob,0,Spawns: oceans and rivers,,,,keep,none,,
 minecraft,mob:minecraft:cod,Cod,mob,0,Spawns: oceans,,,,keep,none,,Fish follow water temperature (#21)
 minecraft,mob:minecraft:salmon,Salmon,mob,0,"Spawns: rivers, cold oceans",,,,keep,none,,
@@ -692,14 +692,14 @@ minecraft,mob:minecraft:parrot,Parrot,mob,3,Spawns: jungles,,,,keep,none,,
 minecraft,mob:minecraft:ocelot,Ocelot,mob,3,Spawns: jungles,,,,keep,none,,
 minecraft,mob:minecraft:camel,Camel,mob,3,Spawns: deserts and their villages,,,,keep,none,,Two-seat mount
 minecraft,mob:minecraft:panda,Panda,mob,5,Spawns: bamboo forests (Hardlands ring),,,,keep,none,,
-minecraft,mob:minecraft:polar_bear,Polar Bear,mob,5,Spawns: snow and ice (Hardlands ring),,,,loot,datapack,,"Fat for the Hearthblood draught, and fur (loot)"
+minecraft,mob:minecraft:polar_bear,Polar Bear,mob,5,Spawns: snow and ice (Hardlands ring),,,,loot,datapack,,"Fat (naturalist:fat) for the Hearthblood draught, fur (naturalist:fur) for cold-weather linings (loot)"
 minecraft,mob:minecraft:mooshroom,Mooshroom,mob,7,Spawns: mushroom fields (Reaches ring),,,,keep,none,,
 minecraft,mob:minecraft:zombie,Zombie,mob,0,Spawns: everywhere at night; level by ring (Exile Core),,,,loot,datapack,,"Rare drop is copper, not iron (loot)"
 minecraft,mob:minecraft:skeleton,Skeleton,mob,0,Spawns: everywhere at night,,,,keep,none,,Its bow is the gear family's spawn equipment
 minecraft,mob:minecraft:spider,Spider,mob,0,Spawns: everywhere at night,,,,keep,none,,
 minecraft,mob:minecraft:creeper,Creeper,mob,0,Spawns: everywhere at night,,,,keep,none,,
 minecraft,mob:minecraft:drowned,Drowned,mob,0,Spawns: oceans and rivers,,,,keep,none,,Tridents become Exile Tinkers spear parts (gear hook)
-minecraft,mob:minecraft:zombie_villager,Zombie Villager,mob,0,Spawns: everywhere at night,,,,loot,datapack,,Rare drop copper; Weakness (a rot oil coating) and a golden apple cure it; curing gives no discounts (Commons)
+minecraft,mob:minecraft:zombie_villager,Zombie Villager,mob,0,Spawns: everywhere at night,,,,loot,datapack,,"Rare drop copper; cured by a rot-oil blade (Weakness, Act 5) and a golden apple; curing gives no discounts (Commons)"
 minecraft,mob:minecraft:phantom,Phantom,mob,0,"Spawns: the sky, after nights without sleep",,,,keep,none,,Fatigue folds into the home multiplier (#16)
 minecraft,mob:minecraft:slime,Slime,mob,1,Spawns: swamps and slime chunks,,,,keep,none,,
 minecraft,mob:minecraft:witch,Witch,mob,1,Spawns: swamp huts and at night,,,,loot,datapack,,"Drops redstone, not glowstone (loot)"
@@ -714,7 +714,7 @@ minecraft,mob:minecraft:vex,Vex,mob,2,Spawns: summoned by evokers,,,,keep,none,,
 minecraft,mob:minecraft:ravager,Ravager,mob,2,Spawns: raids,,,,keep,none,,
 minecraft,mob:minecraft:illusioner,Illusioner,mob,2,Spawns: unused in survival,,,,keep,none,,
 minecraft,mob:minecraft:giant,Giant,mob,0,Spawns: unused in survival,,,,keep,none,,
-minecraft,mob:minecraft:husk,Husk,mob,3,Spawns: deserts (Frontier ring),,,,loot,datapack,,"Rare drop is copper, as the zombie's (loot)"
+minecraft,mob:minecraft:husk,Husk,mob,3,Spawns: deserts (Frontier ring),,,,loot,datapack,,"Rare drop is copper, not iron, as the zombie's (loot, #438)"
 minecraft,mob:minecraft:guardian,Guardian,mob,3,Spawns: ocean monuments,,,,keep,none,,
 minecraft,mob:minecraft:bogged,Bogged,mob,3,Spawns: swamps and trial chambers,,,,keep,none,,
 minecraft,mob:minecraft:breeze,Breeze,mob,3,Spawns: trial chambers,,,,keep,none,,Wind charges
@@ -733,7 +733,7 @@ minecraft,mob:minecraft:shulker,Shulker,mob,8,Spawns: End cities,,,,keep,none,,
 minecraft,mob:minecraft:trader_llama,Trader Llama,mob,1,Spawns: with the wandering trader,,,,keep,none,,Joins the Commons caravan (hook)
 minecraft,mob:minecraft:villager,Villager,mob,0,Villages; becomes Commons' townsperson,,,,hook,core-hook,exile_commons townsperson (#25); trading over shop counters (#26),"Vanilla trade tables, cure discounts and bread-breeding go"
 minecraft,mob:minecraft:wandering_trader,Wandering Trader,mob,1,Wanders in near players,,,,hook,core-hook,Commons caravan merchant between settlements (#29),
-minecraft,mob:minecraft:iron_golem,Iron Golem,mob,1,Villages,,,,hook,core-hook,Commons town guards; no villager-summoned golems (#25),Golem farms would be infinite iron before Act 7
+minecraft,mob:minecraft:iron_golem,Iron Golem,mob,1,Villages,,,,hook,core-hook,Commons town guards; no villager-summoned golems (#25),"Golem farms would be infinite iron before Act 7. Iron, the guard (docs/automata.md): with a charged Resonance cell each one in a town adds 5 Safety (25 at most), and any iron golem takes Command Post orders"
 minecraft,mob:minecraft:elder_guardian,Elder Guardian,boss,3,Ocean monuments (three each),,,,keep,none,,The monument's mini-boss; wet sponges and the tide trim
 minecraft,mob:minecraft:warden,The Warden,boss,6,"Ancient cities, called by a Sculk Tuning Bell",,,,hook,core-hook,"Frontier boss fight: fixed arena, boss bar, guaranteed core",The Act 6 boss
 minecraft,mob:minecraft:wither,The Wither,boss,7,The Nether fortress altar,,,,hook,core-hook,"Frontier boss fight: fixed arena, guaranteed Nether Star",The Act 7 boss
@@ -830,7 +830,7 @@ minecraft,mechanic:beacon_effects,Beacon effects,mechanic,7,Beacon pyramids,,,,k
 minecraft,mechanic:food_cooking_routes,Food cooking routes,mechanic,0,"Furnace, smoker and campfire all cook the same raw foods",,,,hook,core-hook,the exile:kitchen food table (food family),"Wave 3: one way per job per act; when the kitchen lands, the furnace food recipes go, the campfire stays the camp route and the smoker is the kitchen's oven"
 minecraft,mechanic:sleep,Sleep,mechanic,0,Sleeping skips the night,,,,keep,none,,Fatigue folds into the home multiplier (#16)
 minecraft,mechanic:villages,Villages,mechanic,0,Generated villages,,,,worldgen,datapack,,Commons-ready pools (#44): world generation's
-minecraft,mechanic:iron_golem_farms,Iron golem farms,mechanic,0,Villagers summon golems,,,,hook,core-hook,Commons guards only (#25),
+minecraft,mechanic:iron_golem_farms,Iron golem farms,mechanic,0,Villagers summon golems,,,,hook,core-hook,Commons guards only (#25),"Done: automata/NoVillagerGolems cancels the villager summon (MOB_SUMMONED)"
 minecraft,mechanic:tag_logs_that_burn,Darkwood burns,mechanic,4,#minecraft:logs_that_burn (block and item) gains #twilightforest:darkwood_logs,,,,retag,datapack,,Twilight family's request: congruency with every other overworld-style log
 minecraft,mechanic:tag_acquirable_job_site,Job sites,mechanic,0,#minecraft:acquirable_job_site replaced with vanilla's 13,,,,retag,datapack,,Drops AE2's fluix researcher (emerald trades for Act 7 certus and fluix; storage family's request); Commons owns professions
 minecraft,recipe:minecraft:*,Every other vanilla recipe,recipe,0,Unchanged; each output's row gives its station and act,,,,keep,none,,"Tool, weapon, armor, netherite-upgrade and trim recipes are the gear family's"

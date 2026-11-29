@@ -260,4 +260,14 @@ class ProgressTest {
         assertEquals(SkillRules.fellingXp(400, 4), SkillRules.fellingXp(5000, 4));
         assertTrue(SkillRules.fellingXp(5000, 4) < 4 * 100);
     }
+
+    @Test
+    void focusPicksGrowTheOneBar() {
+        Progress p = new Progress();
+        assertEquals(0, p.focusCapacity());
+        p.restoreAttribute(Attribute.FOCUS, 3);
+        p.restoreAttribute(Attribute.STAMINA, 2);
+        assertEquals(3 * (Attribute.FOCUS.mana + Attribute.FOCUS.resonance), p.focusCapacity());
+        assertEquals(p.manaBonus() + p.resonanceBonus(), p.focusCapacity());
+    }
 }

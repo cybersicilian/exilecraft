@@ -52,8 +52,12 @@ public final class ExileCore {
         com.cybersicilian.exile_core.house.Houses.init();
         com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.ledger.client.LedgerClient.init(modBus);
-        BodyInit.init(modBus);
+        BodyInit.init(modBus, container);
         com.cybersicilian.exile_core.body.continence.ExileContinence.init(modBus);
+        com.cybersicilian.exile_core.agility.Agility.init(modBus, container);
+        com.cybersicilian.exile_core.survey.Survey.init(modBus, container);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.survey.MovementAndSicknessGameTest.class));
+        com.cybersicilian.exile_core.implant.ImplantInit.init(modBus, container);
         com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(modBus, container);
@@ -68,17 +72,21 @@ public final class ExileCore {
         com.cybersicilian.exile_core.body.ExileBody.setVitalitySource(p -> p instanceof net.minecraft.server.level.ServerPlayer sp
                 ? com.cybersicilian.exile_core.data.ExileXp.of(sp).progress().attribute(com.cybersicilian.exile.rules.Attribute.VITALITY) : 0);
         ExileCompat.init(modBus);
+        com.cybersicilian.exile_core.spellcraft.Spellcraft.init(modBus);
         com.cybersicilian.exile_core.skills.Fishing.init(modBus);
         com.cybersicilian.exile_core.food.ExileFood.init(modBus);
         com.cybersicilian.exile_core.hints.ExileHints.init(modBus, container);
         com.cybersicilian.exile_core.kit.StarterKits.init(modBus);
         com.cybersicilian.exile_core.power.ExilePower.init(modBus, container);
+        com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
         com.cybersicilian.exile_core.leads.ExileLeads.init(modBus);
+        com.cybersicilian.exile_core.automata.Automata.init(modBus);
 
         com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);
         com.cybersicilian.exile_core.storage.StorageRegistry.init(modBus, container);
         com.cybersicilian.exile_core.defense.DefenseRegistry.init(modBus);
         com.cybersicilian.exile_core.storage.StockpileRegistry.init(modBus);
+        com.cybersicilian.exile_core.multiblock.MultiblockRegistry.init(modBus);
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
         com.cybersicilian.exile_core.keep.KeptState.init(modBus);
         com.cybersicilian.exile_core.world.FiniteWorld.init(modBus);
@@ -88,6 +96,11 @@ public final class ExileCore {
         com.cybersicilian.exile_core.hunt.HuntTrophies.init(modBus);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.hunt.HuntTrophyGameTest.class));
         com.cybersicilian.exile_core.world.weather.WeatherHazards.init(modBus);
+        com.cybersicilian.exile_core.compat.resonance.ResonanceNames.init(modBus);
+        com.cybersicilian.exile_core.bestiary.BestiaryInit.init(modBus, container);
+
+        com.cybersicilian.exile_core.combat.CombatInit.init(modBus, container);
+        com.cybersicilian.exile_core.pollution.PollutionRegistry.init(modBus, container);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());
@@ -99,6 +112,7 @@ public final class ExileCore {
             e.addListener(SkillXpTable.INSTANCE);
             e.addListener(FoodTable.INSTANCE);
             e.addListener(FurnitureTable.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.world.CleanRooms.INSTANCE);
             e.addListener(SkillTable.SKILLS);
             e.addListener(SkillTable.BACKGROUNDS);
             e.addListener(SkillTable.FEATS);

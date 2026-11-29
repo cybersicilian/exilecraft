@@ -68,6 +68,7 @@
   "exile_legends.folk.gift_thanks": "Oh, %s? You remembered. Thank you.",
   "exile_legends.folk.gift_enough": "You've been more than kind today. Keep it.",
   "exile_legends.folk.nobody": "Nobody lives in this town.",
+  "exile_legends.folk.titled": "%s, the %s",
   "exile_legends.folk.died": "%s is dead.",
   "exile_legends.coffin.empty": "An empty coffin.",
   "exile_legends.coffin.rests": "Here rests %s.",
@@ -168,5 +169,10 @@
   "exile_legends.relief.struck.fire": "Fire has come to %s. Its notice board asks for relief.",
   "exile_legends.relief.struck.flood": "The river has risen over %s. Its notice board asks for relief.",
   "exile_legends.relief.struck.tornado": "A whirlwind has torn through %s. Its notice board asks for relief.",
-  "exile_legends.relief.met": "The relief is marked done. %s will remember who came."
+  "exile_legends.relief.met": "The relief is marked done. %s will remember who came.",
+  "exile_legends.wanderer.ringing": "Your ears ring; the ground won't hold still.",
+  "exile_legends.census.waiting": "Waiting to move in:",
+  "exile_legends.census.waiting_line": "%s, waiting for ",
+  "exile_legends.census.ready": "%s will move in within the day.",
+  "exile_legends.census.need_sep": "; "
 }

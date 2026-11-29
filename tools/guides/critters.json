@@ -1,17 +1,19 @@
 {
-  "_comment": "Every critter in the pack that a Supplementaries jar or cage holds, besides Bok's butterflies (butterflies.json). gen_bug_bible.py writes the capture tags and the Bug Collector's Bible from this one table. holder: jar, cage or cage_baby (the young only). Add a row when a mod with small creatures joins the pack.",
+  "_comment": "Every critter in the pack that a Supplementaries jar or cage holds, besides Bok's butterflies (butterflies.json). gen_bug_bible.py writes the capture tags and the Bug Collector's Bible from this one table. holder: jar, cage or cage_baby (the young only). Add a row when a mod with small creatures joins the pack. gild: true lets one natural spawn in 400 come gilded (Exile Core #exile_core:gildable, #457); every adult butterfly and moth can too.",
   "critters": [
     {
       "id": "minecraft:bee",
       "name": "Bee",
       "holder": "jar",
-      "where": "flower meadows, near nests"
+      "where": "flower meadows, near nests",
+      "gild": true
     },
     {
       "id": "minecraft:frog",
       "name": "Frog",
       "holder": "jar",
-      "where": "swamps"
+      "where": "swamps",
+      "gild": true
     },
     {
       "id": "minecraft:tadpole",
@@ -53,7 +55,8 @@
       "id": "quark:crab",
       "name": "Crab",
       "holder": "jar",
-      "where": "warm beaches"
+      "where": "warm beaches",
+      "gild": true
     },
     {
       "id": "tconstruct:sky_slime",
@@ -83,13 +86,15 @@
       "id": "twilightforest:tiny_bird",
       "name": "Tiny Bird",
       "holder": "jar",
-      "where": "Twilight Forest"
+      "where": "Twilight Forest",
+      "gild": true
     },
     {
       "id": "twilightforest:dwarf_rabbit",
       "name": "Dwarf Rabbit",
       "holder": "jar",
-      "where": "Twilight Forest"
+      "where": "Twilight Forest",
+      "gild": true
     },
     {
       "id": "twilightforest:maze_slime",
@@ -113,13 +118,15 @@
       "id": "minecraft:bat",
       "name": "Bat",
       "holder": "cage",
-      "where": "caves"
+      "where": "caves",
+      "gild": true
     },
     {
       "id": "minecraft:rabbit",
       "name": "Rabbit",
       "holder": "cage",
-      "where": "plains, deserts, snow"
+      "where": "plains, deserts, snow",
+      "gild": true
     },
     {
       "id": "minecraft:chicken",
@@ -131,7 +138,8 @@
       "id": "minecraft:parrot",
       "name": "Parrot",
       "holder": "cage",
-      "where": "jungles"
+      "where": "jungles",
+      "gild": true
     },
     {
       "id": "minecraft:cat",
@@ -155,7 +163,8 @@
       "id": "minecraft:armadillo",
       "name": "Armadillo",
       "holder": "cage",
-      "where": "savannas, badlands"
+      "where": "savannas, badlands",
+      "gild": true
     },
     {
       "id": "quark:stoneling",
@@ -179,25 +188,29 @@
       "id": "exile_legends:rat",
       "name": "Rat",
       "holder": "cage",
-      "where": "open food stores"
+      "where": "open food stores",
+      "gild": true
     },
     {
       "id": "twilightforest:raven",
       "name": "Raven",
       "holder": "cage",
-      "where": "Twilight Forest"
+      "where": "Twilight Forest",
+      "gild": true
     },
     {
       "id": "twilightforest:squirrel",
       "name": "Squirrel",
       "holder": "cage",
-      "where": "Twilight Forest"
+      "where": "Twilight Forest",
+      "gild": true
     },
     {
       "id": "twilightforest:penguin",
       "name": "Penguin",
       "holder": "cage",
-      "where": "Twilight glaciers"
+      "where": "Twilight glaciers",
+      "gild": true
     },
     {
       "id": "twilightforest:kobold",
@@ -281,67 +294,78 @@
       "id": "naturalist:ant",
       "name": "Ant",
       "holder": "jar",
-      "where": "plains"
+      "where": "plains",
+      "gild": true
     },
     {
       "id": "naturalist:firefly",
       "name": "Firefly",
       "holder": "jar",
-      "where": "swamp"
+      "where": "swamp",
+      "gild": true
     },
     {
       "id": "naturalist:dragonfly",
       "name": "Dragonfly",
       "holder": "jar",
-      "where": "swamp"
+      "where": "swamp",
+      "gild": true
     },
     {
       "id": "naturalist:snail",
       "name": "Snail",
       "holder": "jar",
-      "where": "forest"
+      "where": "forest",
+      "gild": true
     },
     {
       "id": "alexsmobs:fly",
       "name": "Fly",
       "holder": "jar",
-      "where": "overworld"
+      "where": "overworld",
+      "gild": true
     },
     {
       "id": "alexsmobs:cockroach",
       "name": "Cockroach",
       "holder": "jar",
-      "where": "overworld"
+      "where": "overworld",
+      "gild": true
     },
     {
       "id": "alexsmobs:leafcutter_ant",
       "name": "Leafcutter Ant",
       "holder": "jar",
-      "where": "jungle"
+      "where": "jungle",
+      "gild": true
     },
     {
       "id": "alexsmobs:triops",
       "name": "Triops",
       "holder": "jar",
-      "where": "desert"
+      "where": "desert",
+      "gild": true
     },
     {
       "id": "alexsmobs:hummingbird",
       "name": "Hummingbird",
       "holder": "jar",
-      "where": "flower forest, forest"
+      "where": "flower forest, forest",
+      "gild": true
     },
     {
       "id": "alexsmobs:rain_frog",
       "name": "Rain Frog",
       "holder": "jar",
-      "where": "desert"
+      "where": "desert",
+      "gild": true
     },
     {
       "id": "alexsmobs:banana_slug",
       "name": "Banana Slug",
       "holder": "jar",
-      "where": "jungle"
+      "where": "jungle",
+      "gild": true
     },
     {
       "id": "alexsmobs:flutter",
@@ -353,91 +377,106 @@
       "id": "naturalist:hedgehog",
       "name": "Hedgehog",
       "holder": "cage",
-      "where": "forest"
+      "where": "forest",
+      "gild": true
     },
     {
       "id": "naturalist:bird",
       "name": "Bird",
       "holder": "cage",
-      "where": "forest"
+      "where": "forest",
+      "gild": true
     },
     {
       "id": "naturalist:mole",
       "name": "Mole",
       "holder": "cage",
-      "where": "plains"
+      "where": "plains",
+      "gild": true
     },
     {
       "id": "naturalist:lizard",
       "name": "Lizard",
       "holder": "cage",
-      "where": "desert"
+      "where": "desert",
+      "gild": true
     },
     {
       "id": "naturalist:snake",
       "name": "Snake",
       "holder": "cage",
-      "where": "swamp"
+      "where": "swamp",
+      "gild": true
     },
     {
       "id": "naturalist:duck",
       "name": "Duck",
       "holder": "cage",
-      "where": "river"
+      "where": "river",
+      "gild": true
     },
     {
       "id": "naturalist:tortoise",
       "name": "Tortoise",
       "holder": "cage",
-      "where": "jungle"
+      "where": "jungle",
+      "gild": true
     },
     {
       "id": "alexsmobs:jerboa",
       "name": "Jerboa",
       "holder": "cage",
-      "where": "desert"
+      "where": "desert",
+      "gild": true
     },
     {
       "id": "alexsmobs:sugar_glider",
       "name": "Sugar Glider",
       "holder": "cage",
-      "where": "forest"
+      "where": "forest",
+      "gild": true
     },
     {
       "id": "alexsmobs:potoo",
       "name": "Potoo",
       "holder": "cage",
-      "where": "jungle"
+      "where": "jungle",
+      "gild": true
     },
     {
       "id": "alexsmobs:blue_jay",
       "name": "Blue Jay",
       "holder": "cage",
-      "where": "forest"
+      "where": "forest",
+      "gild": true
     },
     {
       "id": "alexsmobs:crow",
       "name": "Crow",
       "holder": "cage",
-      "where": "plains"
+      "where": "plains",
+      "gild": true
     },
     {
       "id": "alexsmobs:toucan",
       "name": "Toucan",
       "holder": "cage",
-      "where": "jungle"
+      "where": "jungle",
+      "gild": true
     },
     {
       "id": "alexsmobs:seagull",
       "name": "Seagull",
       "holder": "cage",
-      "where": "beach"
+      "where": "beach",
+      "gild": true
     },
     {
       "id": "alexsmobs:roadrunner",
       "name": "Roadrunner",
       "holder": "cage",
-      "where": "desert"
+      "where": "desert",
+      "gild": true
     },
     {
       "id": "alexsmobs:raccoon",
@@ -455,13 +494,15 @@
       "id": "alexsmobs:platypus",
       "name": "Platypus",
       "holder": "cage",
-      "where": "river"
+      "where": "river",
+      "gild": true
     },
     {
       "id": "alexsmobs:terrapin",
       "name": "Terrapin",
       "holder": "cage",
-      "where": "river"
+      "where": "river",
+      "gild": true
     },
     {
       "id": "alexsmobs:capuchin_monkey",
@@ -479,19 +520,22 @@
       "id": "enderzoology:owl",
       "name": "Owl",
       "holder": "cage",
-      "where": "forest"
+      "where": "forest",
+      "gild": true
     },
     {
       "id": "friendsandfoes:penguin",
       "name": "Penguin",
       "holder": "cage",
-      "where": "snowy"
+      "where": "snowy",
+      "gild": true
     },
     {
       "id": "friendsandfoes:crab",
       "name": "Crab",
       "holder": "cage",
-      "where": "beach"
+      "where": "beach",
+      "gild": true
     },
     {
       "id": "friendsandfoes:glare",

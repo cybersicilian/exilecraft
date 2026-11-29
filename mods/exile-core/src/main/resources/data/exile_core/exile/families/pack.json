@@ -622,6 +622,122 @@
               ]
             }
           }
+        },
+        "foundry": {
+          "members": {
+            "raw": {
+              "item": "exile_frontier:foundry_stone"
+            },
+            "cobbled": {
+              "item": "exile_frontier:cobbled_foundry_stone"
+            },
+            "polished": {
+              "item": "exile_frontier:polished_foundry_stone"
+            },
+            "bricks": {
+              "item": "exile_frontier:foundry_bricks"
+            },
+            "cracked_bricks": {
+              "item": "exile_frontier:cracked_foundry_bricks"
+            },
+            "mossy_bricks": {
+              "item": "exile_frontier:mossy_foundry_bricks"
+            },
+            "tiles": {
+              "item": "exile_frontier:foundry_tiles"
+            },
+            "pillar": {
+              "item": "exile_frontier:foundry_pillar"
+            },
+            "chiseled": {
+              "item": "exile_frontier:chiseled_foundry_stone"
+            },
+            "stairs": {
+              "item": "exile_frontier:foundry_brick_stairs",
+              "tags": [
+                "minecraft:stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_frontier:foundry_brick_slab",
+              "tags": [
+                "minecraft:slabs"
+              ]
+            },
+            "wall": {
+              "item": "exile_frontier:foundry_brick_wall",
+              "tags": [
+                "minecraft:walls"
+              ]
+            },
+            "chisel_variants": {
+              "item": "exile_frontier:chiseled_foundry_stone",
+              "tags": [
+                "exile_frontier:chipped/foundry_stone"
+              ]
+            },
+            "create_cut": {
+              "item": "exile_frontier:cut_foundry_stone"
+            }
+          }
+        },
+        "forge": {
+          "members": {
+            "raw": {
+              "item": "exile_frontier:forge_stone"
+            },
+            "cobbled": {
+              "item": "exile_frontier:cobbled_forge_stone"
+            },
+            "polished": {
+              "item": "exile_frontier:polished_forge_stone"
+            },
+            "bricks": {
+              "item": "exile_frontier:forge_bricks"
+            },
+            "cracked_bricks": {
+              "item": "exile_frontier:cracked_forge_bricks"
+            },
+            "mossy_bricks": {
+              "item": "exile_frontier:mossy_forge_bricks"
+            },
+            "tiles": {
+              "item": "exile_frontier:forge_tiles"
+            },
+            "pillar": {
+              "item": "exile_frontier:forge_pillar"
+            },
+            "chiseled": {
+              "item": "exile_frontier:chiseled_forge_stone"
+            },
+            "stairs": {
+              "item": "exile_frontier:forge_brick_stairs",
+              "tags": [
+                "minecraft:stairs"
+              ]
+            },
+            "slab": {
+              "item": "exile_frontier:forge_brick_slab",
+              "tags": [
+                "minecraft:slabs"
+              ]
+            },
+            "wall": {
+              "item": "exile_frontier:forge_brick_wall",
+              "tags": [
+                "minecraft:walls"
+              ]
+            },
+            "chisel_variants": {
+              "item": "exile_frontier:chiseled_forge_stone",
+              "tags": [
+                "exile_frontier:chipped/forge_stone"
+              ]
+            },
+            "create_cut": {
+              "item": "exile_frontier:cut_forge_stone"
+            }
+          }
         }
       }
     },

@@ -1,0 +1,380 @@
+# The Slag Regent
+
+**Rung / act / level band:** rung 5 (beside the Gale Orrery and Mowzie's bosses) / Act 5 / levels 36–45 (the
+Regent is level 44). **Fight:** 4 minutes (3:20 for a skilled group, 6 or more for one that never chokes it), 2
+phases (3 in Dissonant). **Status:** built (stand-in fight and Blaze look, PR #196, #181); this plan replaces the
+fight's middle and gives it its real model.
+**Signature verb:** choke its draught: crank the court's four flue dampers shut while it stokes them open; starved
+of air it gutters, and only then does it really bleed.
+
+## Who it is
+
+The order set a Regent over every forge it could not staff. This one kept the Nether forges at the foot of the
+Descent: a furnace that walks, built round a coal of fallen star and fed by four great flues so it would never go
+out. When the order left they shut the dampers and banked it inside its own great furnace, and the slag set over it
+like a shell. Pour Keeper's metal into the furnace and it wakes, throws the dampers open, and keeps the forge.
+(Ledger margin, beside the flue plan: "It breathes through the stacks. Shut them and it chokes. It will not like
+that.")
+
+## Summon and arena
+
+**Where.** The Regent's Forge, a round court built with the Nether landing (`FoundryBuilder.buildNetherLanding`).
+The landing's east doorway opens onto a 9-block causeway of polished blackstone on a basalt foundation, ending at
+the court's west gate.
+
+**Summon.** Use a Kindled Crucible on the **great furnace's mouth**, a 3×3 cold opening in the furnace on the
+court's north rim. It pours (20 ticks), the furnace lights over 60 ticks (glow runs along the floor seams, all four
+stacks belch flame as their dampers bang open), and the Regent climbs out of the mouth (the emerge, 60 ticks; it
+takes no damage and deals none). The boss bar appears when it stands. This replaces the built rule (anywhere within
+48 blocks of the landing); the furnace mouth's lit state makes the gate visible.
+
+**Shape (court centre 0,0; north is −z).**
+- A disc of radius 15 (31 across) of Forge stone floor, walled 5 high. Forge stone is
+  `#exile_frontier:foundry_stone`: no tool cuts it at a useful speed until Cinderite, which this boss opens (#65), so
+  nobody digs in or out.
+- The great furnace: 9 wide, 11 tall, 5 deep, set into the north wall from x −4 to 4, with its tap hole at floor
+  level under the mouth, plugged with cast iron.
+- Four **flue stacks**, 2×2 blackened iron, 7 tall, at (±9, ±9). Each has a **damper wheel** on its inward face at
+  chest height. An open stack roars and throws a 2-block flame from its top, visible from anywhere in the court; a
+  shut one only smokes.
+- No pillars, galleries or ledges besides the stacks, which are 7 tall with sheer sides.
+
+**Arena rule (every mode).**
+- **Leash:** 22 blocks from the court centre. Past it the Regent walks home, opens every damper and heals 1% a
+  second (as built, measured from the centre instead of the summon spot).
+- **Pillaring:** anyone more than 3 blocks above the floor for 60 ticks (the top of a stack counts) gets a magma
+  column: 10 ticks of bubbling under them, then a 2×2 column to 3 blocks above them (20%, launch). This is the built
+  Hollow counter, made the standing rule.
+- **Placed blocks** inside the wall glow at once and slump to nothing after 20 ticks, with a hiss.
+- **Fire resistance doesn't trivialise it:** its hits use a new damage type `exile_frontier:slag`, not in
+  `#is_fire`; the burning a hit leaves is ordinary fire, which fire resistance does stop.
+- **Wipe or walk-off:** no player within 64 blocks for 600 ticks and it walks back into the furnace. The court
+  resets: dampers open, the tap run crusts over, clinker and crust slabs clear.
+- **Hollow** seals the west gate with a portcullis of Forge stone bars until the fight ends.
+
+## Model
+
+**Silhouette:** a hunched walking blast furnace with a crown of five chimney flues, a knuckle-dragging maul for a
+right fist and a long-handled slag ladle in the left, shelled in four slag plates.
+**Size:** 3.5 blocks wide (56 px across the pauldrons), 4.4 tall (70 px to the top of the centre flue), 3 deep.
+Hitbox 3.5 × 4.4 (the stand-in is 1.3 × 3.6); both arms and the ladle cup sit inside it. Rendered at scale 1, so one
+pixel is 1/16 block everywhere.
+
+**Part tree.** Heights are pixels above the ground (model y = 24 − h). Sizes are w × h × d; x is the model's left.
+
+| Part (parent) | Boxes | Pivot |
+| --- | --- | --- |
+| `left_leg`, `right_leg` (root) | leg 12×16×12 at h 4–20; clinker foot 14×4×16, 2 px forward | hip, x ±9, h 20 |
+| `body` (root) | pelvis 28×8×18 at h 18–26; four tuyere pipes 4×4×6 out the sides at h 22 | waist, h 26 |
+| `torso` (body) | furnace 36×30×24 at h 26–56; iron band 38×3×26 at h 40 | waist, h 26 |
+| `door` (torso) | furnace door 14×12×2 on the front, h 28–40 (glow) | left hinge, x −7, h 34, front face |
+| `plate_chest` (torso) | slag plate 30×12×3 on the front, h 43–55 | its centre |
+| `plate_back` (torso) | slag plate 30×22×3 on the back, h 30–52 | its centre |
+| `core` (torso) | star coal 8×8×2 behind the chest plate, h 45–53 (Resonance glow, seen once that plate is gone) | its centre |
+| `head` (torso) | smelter's hood 14×12×12, h 52–64, 4 px forward; visor slit 10×2×1 (glow) | neck, h 54 |
+| `flue_centre` (torso) | stack 6×14×6, h 56–70, 6 px back, cobalt rim 1 px | top of torso, h 56 |
+| `flue_1`…`flue_4` (torso) | two 4×10×4 at x ±10, two 4×7×4 at x ±15, cobalt rims; mouths glow | top of torso, h 56 |
+| `right_arm` (torso) | upper arm 12×18×12, h 34–52 | shoulder, x −22, h 52 |
+| `plate_right` (right_arm) | pauldron 16×10×16, h 50–60 | its centre |
+| `right_forearm` (right_arm) | forearm 12×16×12, h 18–34 | elbow, h 34 |
+| `maul` (right_forearm) | clinker maul 16×14×16, h 4–18 (cracks glow) | wrist, h 18 |
+| `left_arm` (torso) | upper arm 12×18×12, h 34–52 | shoulder, x 22, h 52 |
+| `plate_left` (left_arm) | pauldron 16×10×16, h 50–60 | its centre |
+| `left_forearm` (left_arm) | forearm 10×14×10, h 20–34 | elbow, h 34 |
+| `ladle` (left_forearm) | haft 3×3×14 pointing forward; cup of five boxes (floor 14×1×14, walls 1 thick, 8 tall); slag surface 12×1×12, 2 px under the rim (glow) | wrist, h 20 |
+
+About 40 boxes. **The crown reads the court:** each outer flue is tied to one court damper and its mouth glows only
+while that damper is open, so a glance at the Regent shows its draught. Each `plate_*` part hides when its bit in
+the synced `PLATES` mask clears; the base texture under it shows glowing seams.
+
+**Texture sheet:** 256 × 256, Box UV. Four images on one layout: `slag_regent.png` (base), `slag_regent_glow.png`
+(molten mask: door, seams, ladle surface, visor, maul cracks), `slag_regent_flues.png` (the four outer flue mouths,
+drawn per flue by the renderer), `slag_regent_core.png` (the star coal).
+
+**Palette (Acts 4 to 5: blackened iron, cobalt blue, molten orange, foundry soot):** slag crust #3b3431, #514641,
+highlight #6a5a50, rust #7a4a32; blackened iron #26262b, #36363d; the order's cobalt on flue rims #2c4a96, #3d63b8;
+molten #c8461a, #ff7a1a, #ffb347; white heat #fff0c8; the star coal is Resonance's soft blue-white #cfe3ff, the one
+place it shows.
+
+**Glow layers (`GlowLayer`, from `claude/frontier-art-14`):** molten, brightness 0.3 + 0.175 per open damper (1.0
+at four); flues, per flue on or off with its damper; core, 1.0 once `plate_chest` is gone, pulsing while it gutters.
+
+**Not multipart.** The waist hinge leans, kneels and crouches, the arms carry the attacks, and the plates are hidden
+parts; one hierarchy does it all, and hits land on the one box that matches the drawn body.
+
+```
+         ▐▌ ▐█▌ ▐▌          crown flues, each lit while its court damper is open
+     ▄▄▄▄▐▌▄▐█▌▄▐▌▄▄▄▄
+   ▐████▌[hood]▐████▌       pauldrons (plates)
+   ▐▓▓▌ ███chest██ ▐▓▓▌
+   ▐▓▓▌ ██[door]██ ▐▓▓▌     furnace torso; door glows
+   ▐▓▓▌ ██████████ ╞═══╗    ladle held forward
+   ███  ▐▌      ▐▌  ╚═══╝
+  ▐███▌ ██      ██          maul hangs 4 px off the floor
+```
+
+## Animations
+
+Every tell starts on the server, as an entity event (Frontier's numbers from 70) or synced state, so every client
+sees it on the same tick. Synced data: `PHASE`, `DAMPERS` (4-bit open mask), `STATE` (normal, stoking, guttering,
+backdraft, scene), `PLATES` (4-bit mask), `STOKE_TARGET` (damper index or −1).
+
+| Animation | Trigger | Ticks | What moves |
+| --- | --- | --- | --- |
+| idle | always (loop) | 80 | torso swells 2% and settles like a bellows; flues bob 1 px; ladle sways |
+| walk | limb swing | 30 (loop) | heavy stride ±22°, body rolls ±3°, maul drags |
+| emerge | event 81 | 60 | climbs out of the furnace mouth: hands on the rim, hauls up, stands |
+| maul_slam | event 70 | 30 | 18 windup (arm overhead, torso back 8°), 4 strike, 8 recover |
+| bellows | event 71 | 44 | door swings 100° open over 24, torso leans in for the 20-tick blast |
+| ladle_fling | event 72 | 36 | 24 scoop (dips to the floor or the tap run), 12 fling up and over |
+| stoke_call | event 73 | 20 | head snaps to the damper it wants, arms spread, bellow |
+| stoke_wrench | `STATE` stoking at the wheel | 30 | both hands on the wheel, torso twists 40° and back; the wheel spins |
+| gutter | `STATE` guttering, event 74 on entry | 100 | slumps to one knee over 10, flues go dark, chest heaves slowly, rises over the last 14 |
+| plate_shatter | event 75 + `PLATES` | 6 | the plate jumps 2 px out and hides; a crust slab lands beside it |
+| backdraft | event 76 | 50 | 40 drawing in (torso swells 8%, flue particles stream inward), 10 burst upright, arms out |
+| tapping | event 77 | 100 | 20 leap to the furnace, three maul strikes on the plug at 40, 60 and 80, steps back into the pour |
+| flue_barrage | event 78 | 30 | shoulders hunch, lit flue mouths flare in turn |
+| overpour | event 79 (Dissonant) | 60 | climbs into the furnace mouth, the furnace roars, it steps out |
+| crucible_rain | event 80 (Dissonant) | 60 | ladle raised high overhead, held, flicked |
+| death | vanilla death | 20 | slumps onto the maul; every glow fades to 0 |
+
+## Attacks
+
+Damage is a share of an on-band player's health after on-band armour, turned into numbers by level (see Build
+plan). No single hit is above 45%: one mistake never kills a healthy player, two can.
+
+**The verb: draught.** The Regent takes damage according to how many dampers stand open: four ×0.35, three ×0.5,
+two ×0.7, one ×0.9. **Cranking** a damper shut is a held use on its wheel: 120 crank-ticks at four players (60 solo,
+90 for two or three, 160 for seven or eight), and every player on the same wheel adds one per tick, so two on a wheel
+shut it in 60 ticks. A hit pauses cranking; progress is kept. Shutting the last open damper makes it **gutter**: the
+flues go dark and it slumps to one knee for 100 ticks, taking ×2, and one plate shatters (chest, back, right, left in
+that order) into a 3×2×1 crust slab, 2 blocks high, that stays on the floor. Then it answers with a Backdraft (below),
+which bangs every damper open again. A cranking player can't attack, so every group decides who works the wheels and
+who works the Regent.
+
+### Phase 1: Banked (100% to 50% of the bar)
+
+| Attack | Tell (visual + sound, ticks) | Effect | Counterplay | Damage |
+| --- | --- | --- | --- | --- |
+| Maul Slam | right arm rises overhead, maul cracks brighten, iron scrape `maul_raise`; 18 ticks; only when a player is within 5 blocks in front | a 3-wide, 5-long strip straight ahead (the maul's reach) | step sideways out of the strip; its 20-tick recovery is the melee window | 35%, knockback 1.5 blocks |
+| Bellows Breath | furnace door swings open, wheeze `bellows_open`; 24 ticks; embers rise from the floor inside the cone | 60° cone, 8 blocks | get beside or behind it | 30% and 3 s burning |
+| Ladle Fling | ladle dips and scrapes, slosh `ladle_scoop`; 24 ticks; it aims at a player on a wheel if there is one (that wheel rattles: `wheel_warn`), else the farthest player | three molten globs in a spread (as built), fire in a plus for 100 ticks where each lands | step off the wheel and sidestep the arc (progress is kept); the globs are visible all flight | 15% each |
+| Stoke | every 300 ticks while any damper is shut: head snaps round and it bellows (`stoke_call`, 20 ticks), the target damper's wheel glows; it walks there (2.5 blocks/s) and wrenches it open over 30 ticks (`stoke_wrench`) | that damper opens; it uses Maul Slam on anyone at the wheel when it arrives | it ignores everyone on the way, so shut the other dampers while it walks, and clear the wheel it wants; it stands still for the 30-tick wrench, a free window to hit it | (Maul Slam's) |
+| Backdraft | after every gutter: it draws breath, particles stream into it from all four stacks, the floor within 8 blocks glows orange, `backdraft_draw` rises; 40 ticks; each stack's base glows too | an 8-block blast from its feet, and a 3-block flame burst round the base of each stack as its damper bangs open | be past 8 blocks from it and 3 from any stack when it lands (a sprint covers 8 in 28 ticks) | 45% blast, 20% stack burst |
+
+**Transition, the Tapping (at 50%).** See the memorable moment. 100 ticks, during which it can be hit but its health
+can't fall below 45%, so burst damage can't skip phase 2.
+
+### Phase 2: Tapped (50% to 0; to 25% in Dissonant)
+
+The court now has the **tap run**: a 3-wide channel of molten slag from the furnace's tap hole south along x = 0 to
+a sump at the south wall. Its surface is 7/16 of a block below the floor, so anyone who steps in can walk straight
+out. It burns 20% a second (in 10-tick steps) and sets you alight. Three cast-blackstone **bridges**, 3 wide and one
+block proud of the floor with stair ends, cross at z −10, 0 and 10. Two stacks stand on each side. The Regent wades
+the run at 70% speed and walks 3.2 blocks/s elsewhere. Bellows Breath ends (the tap is the door now) and Stoke comes
+every 200 ticks.
+
+| Attack | Tell (visual + sound, ticks) | Effect | Counterplay | Damage |
+| --- | --- | --- | --- | --- |
+| Maul Slam | as P1 | as P1 | as P1 | 35% |
+| Ladle Fling | as P1; within 4 blocks of the run it scoops from it (the cup flares brighter) | five globs instead of three | as P1; spread so one arc can't catch two | 15% each |
+| Flue Barrage | shoulders hunch, each lit flue mouth flares in turn with a `flue_thoomp`; 30 ticks; each landing spot shows a 2-block ember ring on the floor from launch to landing, 40 ticks | one mortar per open damper plus one per player (8 at full draught for four); aimed where players stood at launch; each leaves a clinker block for 400 ticks; one in the run leaves a one-block crust raft for 400 ticks | step out of your ring; clinker breaks in half a second with any pickaxe; shut dampers mean fewer mortars | 20% |
+| Tap Surge | the furnace roars, the run brightens and bubbles, `surge_swell`; 40 ticks; the floor 2 blocks either side glows | for 60 ticks slag spills 2 blocks either side of the channel (7 wide); bridges stay dry | get clear of the run or onto a bridge | 20% a second |
+| Stoke and Backdraft | as P1, Stoke every 200 ticks, wading the run if it must | as P1 | as P1, now routing round clinker, slabs and the run; a bridge is the fast way across | as P1 |
+
+**The attack director** (unseen by players): at most two tells run at once, big hits (30% and up) land at least 40
+ticks apart, a Tap Surge never starts within 40 ticks of a Backdraft, and Ladle Fling never picks the same wheel
+twice running. Every combination therefore leaves a safe spot that its tells show.
+
+## The memorable moment
+
+**The Tapping**, at half health. The Regent stops mid-stride, turns to the furnace, and the furnace answers with a
+roar that shakes the screen (camera shake 10 ticks). It leaps to the tap hole: a 20-tick crouch first, and the
+landing spot glows on the floor during it. It strikes the plug three times, at ticks 40, 60 and 80, each a deep
+`tap_strike` clang across the court, the plug cracking more each time. On the third it bursts. A front of molten slag
+runs down the court at half a block a tick (`tap_burst`, a rushing pour), taking 60 ticks to cross 31 blocks, so
+anyone in its path has three seconds and a channel only 3 wide to step out of. The Nether ceiling over the court
+lights orange. The Regent steps back into the pour with its plates smoking, and phase 2 begins.
+
+It is built from parts in this plan: the event-77 animation, a 100-tick `scene` in `BossPhases` with a 45% health
+floor, and `RegentCourt.openTapRun`, which sets the slag front block by block from the tap hole as `TempBlocks`.
+
+The beat players will remember second: the **first gutter**. The last wheel spins shut, all four stacks fall quiet at
+once, the Regent's crown goes dark, it drops to one knee wheezing, and its chest plate falls away to show a
+blue-white star coal, the one Resonance light in the fight.
+
+## Difficulty and fairness
+
+**First attempt (on-band four).** Nobody cranks at first; they hit it at ×0.35 and wonder why the bar barely moves.
+Someone notices the stacks and the crown. All four rush the wheels, so nobody is on the Regent, and it walks over and
+Maul Slams the pair at the first stack it stokes. When they first make it gutter, they hit it, stay close, and the
+Backdraft catches two. A group that survives that meets the Tapping front on x = 0, then phase 2's mortars (eight at
+full draught) and surges. Expected first result: a wipe in phase 2, around 30%.
+
+**Mastery.** Two crank, two fight. The crankers shut the far pair of dampers while the Regent is busy, then the near
+pair while it walks to stoke the far ones, so it guts on the way. Fighters keep it facing away from the wheels. Every
+cycle ends in a gutter at about 300 ticks, all four plates are off by early phase 2, and with shut dampers the Flue
+Barrage fires half as many mortars. Skilled kill: about 3:20 with little damage. A group that never cranks still wins
+in about 6 minutes, if it survives that long against full-draught barrages.
+
+**Why every death is the player's own.**
+- Each attack has one tell that means only it, 18 to 60 ticks long, shown on the floor where it lands.
+- Its draught is always visible twice over: the stacks' flames and its own crown.
+- It never moves faster than a walking player (4.3 blocks/s), and nothing stuns: after a knockback, 20 ticks pass
+  before it can hit the same player again.
+- Slag damage counts in 10-tick steps and every pool can be walked out of. Burns that land on the legs through
+  Exile Core's per-limb health don't break a leg during this fight (the slow would turn one mistake into a second),
+  so burns hurt but never trap.
+- Maul and Bellows punish standing in front (melee, mostly); Ladle Fling picks a cranker or the farthest player
+  (range, mostly); the Backdraft punishes staying close. Neither melee nor range is the safe answer.
+
+**The hardest combination and its way out.** Phase 2: a Stoke walks it towards the east pair, a Ladle Fling is aimed
+at the cranker on the west wheel, eight mortar rings land, and a Tap Surge widens the run. The director has kept the
+surge clear of any Backdraft and the big hits 40 ticks apart. The way out: the west cranker steps off (progress is
+kept) and onto the middle bridge, which the surge never reaches and where no ring can sit for long; the east pair
+gives the Regent its wheel and crosses behind it while it wrenches.
+
+## Adds
+
+None. The fight is one big body and the court's machinery; adds would muddy who is cranking and who is fighting. The
+clinker from Flue Barrage and the slabs from shattered plates are the terrain that fills the court as it goes.
+
+## Resonance modes
+
+**Dissonant: the Overpour (25% to 0).** At a quarter health it climbs back into the furnace (60 ticks, health floor
+20%), the furnace surges, and every damper bangs open. Remaining plates blow off. The run stays 7 wide (no more Tap
+Surge, and the bridges are the only crossing). Dampers stiffen: cranking takes 1.5 times as long. A gutter lasts 60
+ticks. Attacks:
+- **Slag Trail:** every block it walks on turns molten for 100 ticks, so its Stoke walks draw hazards across the
+  court.
+- **Crucible Rain** (every 600 ticks): ladle raised high for 60 ticks, `crucible_rise`; the safe places are cool
+  circles of radius 3 round the base of every shut stack, shown as clear floor inside the falling embers. Everywhere
+  else takes 35%. No shut damper, no shelter.
+- **Maul Slam, Flue Barrage, Stoke and Backdraft** as in phase 2, Stoke every 160 ticks.
+
+The Adrenaline dodge (Exile Core, on in Dissonant and Hollow) passes through a Maul Slam, a Backdraft and a mortar.
+**Dissonant-only drop: the Smother modifier** (Exile Tinkers, one slot): a hit on a burning target puts its fire out
+and deals 1.5 damage for each second of fire it had left. Its one role: it turns an enemy's fire into your damage.
+
+**Hollow counter: "shut the same damper first and it learns to knock it open from range."** It remembers which damper
+the group shut first in the last cycle. Next cycle, the first time that damper shuts, it Ladle Flings it open from
+wherever it stands instead of walking (the same 24-tick tell, aimed at the wheel; the glob hitting the wheel opens
+it). That stack wears a soot ring so the group sees what it learned. Change your order and it learns nothing.
+
+## Drops
+
+| Drop | First kill | Repeat |
+| --- | --- | --- |
+| Regent's Ember (the core: opens Cinderite in the foundry and Create's superheated tier) | 1 per player present, up to 4 | 1 |
+| Cinderite ingots (Tinkers head and binding metal; its one role is breaker: it cuts Foundry and Forge stone, #65) | 8 | 2 |
+| Trophy part: the Regent's maul head, a Tinkers hammer head cast in Cinderite with its own look | 1 | 10% |
+| Apotheosis gem, epic (Act 5's rarity floor is 36) | 1 | 50% |
+| Exile Core coins | 3 gold | 1 gold |
+| Dissonant only: Smother modifier | 1 | 1 |
+
+The death sets `boss/slag_regent` and calls `Resonance.bossFell` (as built). The Stoker resident (Act 5 plan) moves
+into the landing after the first kill.
+
+## Sound
+
+All under `exile_frontier:entity.slag_regent.*`, subtitled.
+
+| Event | What it's like |
+| --- | --- |
+| `ambient` | a furnace breathing: a low draw and slow crackle, louder with more dampers open |
+| `hurt` / `hurt_bare` | iron on slag, a dull clink / a hiss with a bright ring once bare |
+| `death` | a long cooling tick and settle, like a forge left overnight |
+| `emerge` | stone grinding at the furnace mouth, then a heavy footfall |
+| `maul_raise` / `maul_land` | iron dragged on stone / a deep anvil thud |
+| `bellows_open` / `bellows_blast` | a door creak and wheeze / a flat roar of flame |
+| `ladle_scoop` / `ladle_fling` | a thick slosh / a wet whoosh |
+| `stoke_call` / `stoke_wrench` | a bellow / iron screeching round on its spindle |
+| `gutter` | flame dying in a flue, then slow wheezing |
+| `plate_shatter` | ceramic and iron breaking |
+| `backdraft_draw` / `backdraft_blast` | air sucked down four chimneys / a whump and a rush of flame |
+| `tap_strike` / `tap_burst` | a bell-like clang on cast iron / a rushing pour |
+| `surge_swell` | slag bubbling up and over |
+| `flue_thoomp` / `mortar_land` | a mortar cough / a heavy splat and sizzle |
+| `overpour` / `crucible_rise` | the furnace at full draught / a rising whistle |
+| `block.damper.crank` / `.wheel_warn` / `.open` / `.shut` | a ratcheting wheel / a hard rattle / a bang and a roar / a clank and quiet |
+
+## Build plan
+
+**Classes** (new package `boss/regent/`; the built entity is already 507 lines, so the fight splits):
+- `SlagRegentEntity`: attributes, synced data, goals, save and load, drops; hitbox `sized(3.5F, 4.4F)`.
+- `RegentDraught`: damper state, the damage multiplier, Stoke, gutter, plates, Backdraft.
+- `RegentMoves`: Maul Slam, Bellows Breath, Ladle Fling, Flue Barrage, Tap Surge, Slag Trail, Crucible Rain, each a
+  small record of tell, shape and effect run through the shared `Telegraph`.
+- `RegentCourt`: court geometry (stacks, bridges, tap run), the Tapping front, the wipe reset, and a portable kit
+  for the Recurrence (four temporary stacks at (±9, ±9) round its arena and a temporary run).
+- Blocks: `FlueStackBlock` with a `DamperWheelBlock` (OPEN, crank progress in its block entity; a held use spins it,
+  like Create's valve handle but needing no network), `MoltenSlagBlock` (not a fluid, light 15, slag damage),
+  `ClinkerBlock`, `CrustSlabBlock`, `GreatFurnaceMouthBlock` (LIT), the tap plug.
+- `KindledCrucibleItem`: used on the furnace mouth; `FoundryBuilder.buildNetherLanding` also builds causeway and
+  court.
+- Client: `SlagRegentModel`, `SlagRegentAnimations` (using `Keys`), `SlagRegentRenderer` with the three glow layers,
+  replacing the Blaze stand-in.
+- Data: damage type `exile_frontier:slag` (not `#is_fire`), loot table, sounds, lang, the existing bestiary entry
+  `data/exile_frontier/exile/bestiary/slag_regent.json` updated (habitat the Regent's Forge, level 44; drops;
+  weakness "shut its dampers"; the Ledger margin as its lore line), and its row in `bosses.csv`.
+
+**Reused:** `MoltenGlobProjectile` as is (Ladle Fling, and the Hollow glob that opens a wheel); the fire bookkeeping
+(generalised below); the leash and boss bar; the built Hollow pillar eruption (now the standing rule); `Resonance`;
+`GlowLayer`, `Keys` and server-sent animation events from `claude/frontier-art-14`; Forge stone's breaker rule;
+Exile Core's per-limb health and Adrenaline.
+
+**Shared boss primitives** (a `boss/core/` package, not this class):
+1. `BossPhases`: synced phase, health thresholds, Dissonant's extra phase, scripted scenes with a health floor.
+2. `Telegraph` and `AttackDirector`: a tell with ticks, entity event, sound and floor shape, landing on a callback;
+   the director caps concurrent tells and spaces big landings.
+3. `FloorMarker`: circle, ring, cone and strip shapes drawn on the floor (the Keeper's pour line and the Ring's toll
+   would use it).
+4. `ArenaRule`: leash with return and heal, anti-pillar eruption, placed blocks slumping, the Hollow seal, wipe reset.
+5. `TempBlocks`: blocks a boss set, with expiry, saved across reloads, cleared on death or reset (the built `fires`
+   map, generalised).
+6. `BreakableParts`: a synced bitmask with a model hook to hide parts (the Mossback Engine's moss would use it).
+7. `ArenaControl`: a held-use block with shared progress, scaled by group size and paused by damage, that a boss
+   can read and undo. The Regent's dampers are the first; any fight over machinery reuses it.
+8. `BossDamage.share(level, fraction)`: turns a health share into damage on the level curve, so every plan's table
+   means the same thing.
+
+**GameTests** (`RegentGameTest`):
+- Draught: with 4, 3, 2 and 1 dampers open the same hit deals ×0.35, ×0.5, ×0.7 and ×0.9; shutting the last one
+  gutters it for 100 ticks at ×2 and clears one plate bit.
+- Cranking scales: one player shuts a damper in 120 ticks at four in range, two players on it in 60; a hit pauses
+  progress without resetting it.
+- Stoke: 300 ticks after a damper shuts it walks to it and opens it; a player at that wheel gets the Maul Slam tell.
+- Backdraft: a player at 7 blocks takes the blast, one at 9 doesn't; a player at a stack's base takes the burst.
+- The Tapping: at 50% the scene runs 100 ticks, health stays at or above 45% during it, the run is open after it.
+- Arena rule: a placed block is gone after 20 ticks; a player on a stack top for 60 ticks gets the eruption; dragged
+  past 22 blocks it walks home, opens every damper and heals.
+- Hollow: the damper shut first last cycle is flung open at its next shutting.
+- No entry in the attack table deals more than 45% at level 44.
+- Recurrence: spawned with no court, it lays its portable kit and clears it on death.
+
+**What changes from the code as it is:**
+- The slag wave goes: jumping a ring is the Tolling Ring's verb, so the two collided. Its `Wave` code moves into
+  `FloorMarker` and `Telegraph` for others to use.
+- The phase-2 crust-shed (armour 18 to 4, speed 0.2 to 0.3) becomes the draught multiplier; armour drops to the
+  vanilla base so Apotheosis and level scaling don't stack on it.
+- The Dissonant twin waves become the Overpour; the Hollow pillar eruption becomes the rule in every mode, and Hollow
+  gets the damper counter.
+- The leash is 22 blocks from the court centre, not 32 from the summon spot.
+- Health stays 1400 as the solo base until a playtest (4550 for four, 8750 for eight); attack damage moves to
+  `BossDamage.share`.
+
+**One and eight players.** Health ×(1 + 0.75 × (players − 1)). Solo: a damper takes 60 crank-ticks, Stoke comes
+every 400 ticks in P1 (300 in P2), Flue Barrage fires one mortar per open damper and no more. Eight: 160 crank-ticks,
+so pairs are needed; Ladle Fling aims at two crankers at once; Flue Barrage fires one per open damper plus one per
+player (up to 12).
+
+## Open questions
+
+1. **Phases.** #181 says both rung-5 bosses need three phases; the Bosses table gives Acts 5 to 9 two, with
+   Dissonant adding a third. This plan follows the table. Options: (a) keep that; (b) make the Overpour a Standard
+   third phase and give Dissonant a new one.
+2. **Ember count.** (a) One Regent's Ember per player present on the first kill (this plan), so each player can open
+   Create's superheated tier in their own base; (b) one per kill, so the group shares one and refights for more.
+3. **The built slag wave.** (a) Cut it, as planned, because jumping a ring is the Tolling Ring's verb; (b) keep it in
+   phase 1 as an unjumpable wall 2 blocks high with gaps, so stepping through a gap is the answer and it no longer
+   collides.

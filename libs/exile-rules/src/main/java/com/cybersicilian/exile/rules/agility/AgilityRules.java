@@ -1,0 +1,68 @@
+package com.cybersicilian.exile.rules.agility;
+
+import com.cybersicilian.exile.rules.Attribute;
+import com.cybersicilian.exile.rules.body.BodyPenalties;
+import java.util.Locale;
+import java.util.Optional;
+
+/**
+ * Agility as a trained skill, RuneScape-style (design bible: Body, movement and implants). The movement mod (a private
+ * fork of Parkour Movement, or Simple Parkour) asks these rules instead of its own points and tree: a move is
+ * unlocked by Agility level, blocked while a leg is hurt, and paced by a stamina bar that the Stamina attribute
+ * raises and armour makes costlier.
+ */
+public final class AgilityRules {
+    private AgilityRules() {}
+
+    /** The moves the bible names, in unlock order. */
+    public enum Move {
+        ROLL, LEDGE_CLIMB, WALL_RUN, SLIDE, WALL_JUMP_CHAIN, AIR_DASH, ROPE_SWING, ROLL_CANCELS_FALL;
+
+        public String id() { return name().toLowerCase(Locale.ROOT); }
+
+        public static Optional<Move> byId(String id) {
+            try {
+                return Optional.of(valueOf(id.trim().toUpperCase(Locale.ROOT)));
+            } catch (IllegalArgumentException e) {
+                return Optional.empty();
+            }
+        }
+    }
+
+    /** Whether a move can be done now, and if not, why. */
+    public enum Verdict { ALLOWED, LOCKED, INJURED }
+
+    public static int unlockLevel(Move move, AgilityConfig cfg) {
+        return switch (move) {
+            case ROLL -> cfg.rollLevel();
+            case LEDGE_CLIMB -> cfg.ledgeClimbLevel();
+            case WALL_RUN -> cfg.wallRunLevel();
+            case SLIDE -> cfg.slideLevel();
+            case WALL_JUMP_CHAIN -> cfg.wallJumpChainLevel();
+            case AIR_DASH -> cfg.airDashLevel();
+            case ROPE_SWING -> cfg.ropeSwingLevel();
+            case ROLL_CANCELS_FALL -> cfg.rollCancelsFallLevel();
+        };
+    }
+
+    /** A hurt leg stops every move (the body's parkour limit); otherwise the Agility level decides. */
+    public static Verdict allowed(Move move, int agilityLevel, BodyPenalties body, AgilityConfig cfg) {
+        if (agilityLevel < unlockLevel(move, cfg)) return Verdict.LOCKED;
+        if (!body.parkour()) return Verdict.INJURED;
+        return Verdict.ALLOWED;
+    }
+
+    /** The bar's size: base plus Stamina picks, shrunk by a hurt torso and stamina-draining sickness. */
+    public static double maxStamina(int staminaPicks, BodyPenalties body, AgilityConfig cfg) {
+        double raw = cfg.baseStamina() + Math.max(0, staminaPicks) * Attribute.STAMINA.stamina * cfg.staminaPerPoint();
+        return raw * Math.max(0, body.stamina());
+    }
+
+    /**
+     * What a move costs: the movement mod's base cost, more in armour, less with Agility's flat bonus ({@code levelDiscount} is {@code FlatBonus.at(agility.stamina_cost, level)}, 0.3 at 99).
+     */
+    public static double staminaCost(double base, int armorPoints, double levelDiscount, AgilityConfig cfg) {
+        double cost = base * (1 + Math.max(0, armorPoints) * cfg.armorCostPerPoint());
+        return cost * (1 - Math.min(1, Math.max(0, levelDiscount)));
+    }
+}

@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/dropbear",
   "resistances": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.dropbear.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.dropbear.behaviour"
 }

@@ -10,6 +10,7 @@
     "minecraft:sparse_jungle",
     "minecraft:wooded_badlands"
   ],
+  "drops": "minecraft:entities/wolf",
   "lore": "exile_core.bestiary.minecraft.wolf.lore",
   "behaviour": "exile_core.bestiary.minecraft.wolf.behaviour"
 }

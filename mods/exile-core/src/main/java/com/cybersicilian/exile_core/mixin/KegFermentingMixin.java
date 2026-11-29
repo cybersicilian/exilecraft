@@ -1,0 +1,37 @@
+package com.cybersicilian.exile_core.mixin;
+
+import com.cybersicilian.exile_core.food.Vessels;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/**
+ * Fermenting trains Cooking (docs/guns-and-brewing.md, Brewing). Brewin' and Chewin's keg returns true from
+ * {@code processFermenting} only when a batch finishes; its {@code lastRecipeID} is that batch's recipe, whose result
+ * item (for a fluid result, the drinks a full keg pours) goes to {@link Vessels#batchDone}. Only vanilla types are
+ * named, so Exile Core needs no compile dependency. Pseudo: skipped without Brewin' and Chewin'; {@code require = 0}
+ * so a renamed method only loses the XP.
+ */
+@Pseudo
+@Mixin(targets = "umpaz.brewinandchewin.common.block.entity.KegBlockEntity")
+abstract class KegFermentingMixin extends BlockEntity {
+    @Shadow
+    private ResourceLocation lastRecipeID;
+
+    private KegFermentingMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
+
+    @Inject(method = "processFermenting", at = @At("RETURN"), require = 0)
+    private void exile$fermented(CallbackInfoReturnable<Boolean> cir) {
+        if (!cir.getReturnValueZ() || level == null || level.isClientSide() || lastRecipeID == null) return;
+        level.getRecipeManager().byKey(lastRecipeID).ifPresent(holder ->
+                Vessels.batchDone(this, holder.value().getResultItem(level.registryAccess())));
+    }
+}

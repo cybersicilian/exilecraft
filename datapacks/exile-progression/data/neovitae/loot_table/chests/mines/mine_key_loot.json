@@ -195,7 +195,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "exile_commons:platinum_coin",
+          "name": "exile_commons:diamond_chip",
           "quality": 5,
           "type": "minecraft:item",
           "weight": 5

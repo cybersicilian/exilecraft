@@ -51,6 +51,8 @@ PROGRAMS = {
     "gbuffers_hand": ("gbuffers_lit", ["PROGRAM_HAND"]),
     "gbuffers_water": ("gbuffers_water", []),
     "gbuffers_hand_water": ("gbuffers_water", ["PROGRAM_HAND"]),
+    "dh_terrain": ("gbuffers_dh", ["PROGRAM_DH", "PROGRAM_DH_TERRAIN"]),
+    "dh_water": ("gbuffers_dh", ["PROGRAM_DH", "PROGRAM_DH_WATER"]),
     "composite": ("composite", []),
     "final": ("final", []),
 }

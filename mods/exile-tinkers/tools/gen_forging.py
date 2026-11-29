@@ -24,10 +24,44 @@ METALS = {
     "iron": dict(tag="c:ingots/iron", material="tconstruct:iron", work_temp=900, anvil=1, treatment="hot_work"),
     "steel": dict(tag="c:ingots/steel", material="tconstruct:steel", work_temp=950, anvil=2, treatment="quench",
                   quench_in=["exile_tinkers:water", "exile_tinkers:brine", "exile_tinkers:oil"]),
+    # The rest of the Materials tab (#305). Soft metals are worked cold and never temper.
+    "rose_gold": dict(tag="c:ingots/rose_gold", material="tconstruct:rose_gold", work_temp=300, cold_work=True,
+                      anvil=0, treatment="work_harden"),
+    "electrum": dict(tag="c:ingots/electrum", material="tconstruct:electrum", work_temp=300, cold_work=True,
+                     anvil=0, treatment="work_harden"),
+    "lead": dict(tag="c:ingots/lead", material="tconstruct:lead", work_temp=150, cold_work=True, anvil=0,
+                 treatment="work_harden"),
+    "silver": dict(tag="c:ingots/silver", material="tconstruct:silver", work_temp=300, cold_work=True, anvil=0,
+                   treatment="work_harden"),
+    "amethyst_bronze": dict(tag="c:ingots/amethyst_bronze", material="tconstruct:amethyst_bronze", work_temp=600,
+                            cold_work=True, anvil=1, treatment="work_harden"),
+    # Bell metal is brittle: struck cold it cracks, so it is worked hot.
+    "bellbronze": dict(tag="c:ingots/bellbronze", material="exile_tinkers:bellbronze", work_temp=700, anvil=1,
+                       treatment="hot_work"),
+    "scorchsteel": dict(tag="c:ingots/scorchsteel", material="exile_tinkers:scorchsteel", work_temp=1000, anvil=2,
+                        treatment="quench", quench_in=["exile_tinkers:lava"]),
+    # Hot-worked at Blazing: their working heat is above a Hot fire's (1400 °C), so only a seething blaze reaches it.
+    "cobalt": dict(tag="c:ingots/cobalt", material="tconstruct:cobalt", work_temp=1500, anvil=2, treatment="hot_work"),
+    "manyullyn": dict(tag="c:ingots/manyullyn", material="tconstruct:manyullyn", work_temp=1500, anvil=2,
+                      treatment="hot_work"),
+    "hepatizon": dict(tag="c:ingots/hepatizon", material="tconstruct:hepatizon", work_temp=1500, anvil=2,
+                      treatment="hot_work"),
 }
+# Materials-tab metals with no row, and why (#305).
+NO_ROW = {
+    "cast iron (tconstruct:pig_iron)": "cast only, can't be hammered (Materials tab); it stays a smeltery cast",
+    "brass": "casts cleanly; not a Tinkers material in the pack",
+    "platinum": "Tinkers' platinum has no tool stats (catalysts and coins, not gear)",
+    "netherite": "no Tinkers material in this Tinkers build; add a hot-worked row (1500 °C, steel anvil) with one",
+    "verdigris alloy, starsteel, adamant, duratium, engine bronze": "not Tinkers materials yet; rows come with them",
+    "nickel, energite, biosteel, prometheum": "machine metals, not gear",
+}
+# Ingot tags the pack's own metals need (Frontier makes the ingots; Tinkers tags its own).
+INGOT_TAGS = {"bellbronze": "exile_frontier:bellbronze_ingot", "scorchsteel": "exile_frontier:scorchsteel_ingot"}
 
 # The part wheel: result, ingots in, the root (sprite pixel [x, y] where the lump is laid and drawn out from: a
-# head's eye, a blade's tang), wheel order. The pattern is the part's own sprite, read from Tinkers' jar (#409).
+# head's eye, a blade's tang), wheel order. The pattern is the part's own sprite, read from Tinkers' jar (#409);
+# a namespaced part (the gun parts) reads its sprite through Exile Tinkers' own item model.
 PARTS = [
     ("pick_head", 2, [9, 3], 10),
     ("small_axe_head", 2, [7, 5], 20),
@@ -38,10 +72,21 @@ PARTS = [
     ("broad_axe_head", 4, [5, 5], 70),
     ("broad_blade", 4, [4, 12], 80),
     ("large_plate", 4, [8, 8], 90),
+    ("exile_tinkers:gun_barrel", 3, [6, 12], 100),   # drawn from the breech
+    ("exile_tinkers:gun_lock", 1, [4, 6], 110),
+    # Plate armor (#305): ingots as Tinkers' casts take them, the lump laid at the plate's centre.
+    ("helmet_plating", 3, [7, 5], 120),
+    ("chestplate_plating", 6, [7, 7], 130),
+    ("leggings_plating", 5, [7, 6], 140),
+    ("maille", 2, [7, 8], 150),
+    # No boots plating yet: its two boots don't touch, so one lump can't be drawn into both (DrawGrid has one root).
 ]
-# Keys of the work bar this replaced, dropped from the lang file.
+# Keys of the work bar this replaced, and of the action-bar lines the cue kit replaced (#392), dropped from the lang file.
 DROPPED = ["exile_tinkers.forging.too_cold"] + [f"exile_tinkers.forging.move.{m}"
-                                                 for m in ("draw", "hit", "punch", "bend", "upset")]
+                                                 for m in ("draw", "hit", "punch", "bend", "upset")] + [
+    f"exile_tinkers.forging.{k}" for k in ("status", "status_idle", "heating", "heat_ready", "anvil_too_soft",
+                                           "needs_ingots", "no_parts", "already_worked", "done", "cooled",
+                                           "wrong_bath", "quenched", "quenched_unread", "cracked")]
 
 HEAT_SOURCES = [
     {"block": "minecraft:campfire", "state": {"lit": "true"}, "heat": "fire"},
@@ -101,20 +146,6 @@ TEMPER = {
 LANG = {
     "block.exile_tinkers.workpiece": "Workpiece",
     "block.exile_tinkers.steel_anvil": "Steel Anvil",
-    "exile_tinkers.forging.status": "%1$s: %2$s of %3$s drawn out · %4$s °C",
-    "exile_tinkers.forging.status_idle": "%1$s × %2$s at %3$s °C · sneak-use to pick a part, or strike to begin",
-    "exile_tinkers.forging.heating": "%1$s: %2$s °C (works from %3$s °C)",
-    "exile_tinkers.forging.heat_ready": "%1$s: %2$s °C, hot enough to work",
-    "exile_tinkers.forging.anvil_too_soft": "This anvil is too soft to work %1$s",
-    "exile_tinkers.forging.needs_ingots": "Needs %1$s ingots for a %2$s: add more of the same metal",
-    "exile_tinkers.forging.no_parts": "Nothing can be forged from this metal yet",
-    "exile_tinkers.forging.already_worked": "The work has begun: finish it, or lift the piece",
-    "exile_tinkers.forging.done": "Forged a %1$s %2$s",
-    "exile_tinkers.forging.cooled": "%1$s cools with a hiss",
-    "exile_tinkers.forging.wrong_bath": "%1$s doesn't harden in this bath and stays soft",
-    "exile_tinkers.forging.quenched": "%1$s quenched: %2$s",
-    "exile_tinkers.forging.quenched_unread": "%1$s quenched: %2$s (you can't read the colours yet; Smithing 45)",
-    "exile_tinkers.forging.cracked": "%1$s cracked in the quench: %2$s, a grade down",
     "exile_tinkers.forging.tooltip.heat": "%1$s °C",
     "exile_tinkers.forging.tooltip.work": "%1$s of %2$s drawn out",
     "exile_tinkers.forging.tooltip.forged": "%1$s, forged by %2$s",
@@ -173,8 +204,12 @@ def main() -> None:
             pattern = rows(z, name)
             if pattern[root[1]][root[0]] != "#":
                 raise SystemExit(f"{name}: root {root} is not on the sprite")
-            write(FORGING / "parts" / f"{name}.json", {"result": f"tconstruct:{name}", "ingots": ingots,
+            result = name if ":" in name else f"tconstruct:{name}"
+            write(FORGING / "parts" / f"{result.split(':')[1]}.json", {"result": result, "ingots": ingots,
                                                        "root": root, "order": order, "pattern": pattern})
+    for metal, item in INGOT_TAGS.items():
+        write(DATA.parent / "c" / "tags" / "item" / "ingots" / f"{metal}.json",
+              {"values": [{"id": item, "required": False}]})
     write(FORGING / "heat_sources.json", {"sources": HEAT_SOURCES})
     write(FORGING / "anvils.json", {"anvils": ANVILS})
     for name, row in QUENCH.items():

@@ -6,8 +6,12 @@ import com.cybersicilian.exile_wilderness.world.WildFeatures;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkCommands;
 import com.cybersicilian.exile_wilderness.world.landmark.LandmarkDiscovery;
 import com.cybersicilian.exile_wilderness.world.landmark.Landmarks;
+import com.cybersicilian.exile_wilderness.world.atlas.Atlases;
+import com.cybersicilian.exile_wilderness.world.places.Discoveries;
 import com.cybersicilian.exile_wilderness.world.places.PlaceCommands;
 import com.cybersicilian.exile_wilderness.world.places.PlaceDiscovery;
+import com.cybersicilian.exile_wilderness.world.places.PlaceMaps;
+import com.cybersicilian.exile_wilderness.world.places.PlaceSync;
 import com.cybersicilian.exile_wilderness.world.places.Places;
 import com.cybersicilian.exile_wilderness.world.rings.RingInstaller;
 import com.cybersicilian.exile_wilderness.world.rings.WildBiomeSources;
@@ -41,6 +45,7 @@ public final class ExileWilderness {
         Landmarks.register(modBus);
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_wilderness.world.rings.RingAudit::register);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(RingInstaller::onServerStarted);
         // Named geography (docs/worldgen.md, "Named geography"): regions, rivers, lakes and the places in them.
@@ -50,6 +55,11 @@ public final class ExileWilderness {
         NeoForge.EVENT_BUS.addListener(PlaceCommands::register);
         NeoForge.EVENT_BUS.addListener(PlaceCommands::onServerStarted);
         modBus.addListener(Places::enqueueImc);
+        modBus.addListener(Discoveries::onImc);
+        modBus.addListener(PlaceSync::register);
+        PlaceMaps.TYPES.register(modBus);
+        Atlases.register(modBus);
+        NeoForge.EVENT_BUS.addListener(PlaceMaps::onPlayerTick);
         modBus.addListener(this::commonSetup);
         modBus.addListener(this::creativeTabs);
     }

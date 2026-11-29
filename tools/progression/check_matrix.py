@@ -101,8 +101,8 @@ def main(argv):
     for k, s in subs.items():
         if s.get("pillar") not in PILLARS:
             invalid.append(f"`{k}`: pillar `{s.get('pillar')}` is not one of {', '.join(PILLARS)}")
-        if act(s) is None or not 0 <= s["act"] <= 11:
-            invalid.append(f"`{k}`: act must be 0 to 11")
+        if act(s) is None or not 0 <= s["act"] <= 10:
+            invalid.append(f"`{k}`: act must be 0 to 10")
         if not s.get("role"):
             invalid.append(f"`{k}`: no role")
         for t in s.get("takes", []):
@@ -149,8 +149,7 @@ def main(argv):
 
     declared = {(subs[c]["mod"], subs[p]["mod"]) for c, p, _ in links}
     seams = sorted(((c, s, n) for c in edges for s, n in edges[c].items()
-                    if c != s and "minecraft" not in (c, s) and n >= SEAM_MIN and c in mods and s in mods and (c, s) not in declared
-                    and not all(l.startswith("#minecraft:") for l in examples[(c, s)])),
+                    if c != s and "minecraft" not in (c, s) and n >= SEAM_MIN and c in mods and s in mods and (c, s) not in declared),
                    key=lambda x: -x[2])
 
     L = ["# The compatibility matrix", "",
@@ -203,7 +202,8 @@ def main(argv):
     L += ["", "## Known gaps (each owned by an issue)", ""] + ([f"- `{k}`: {why} ({g})" for k, why, g in gaps] or ["None."])
     L += ["", "## Seams in the recipes that no link declares", "",
           f"Recipe links ({SEAM_MIN} or more recipes) between two placed mods that the matrix doesn't name, leaving out vanilla on "
-          "either side and vanilla tags (vanilla's own items are not indexed, so `#minecraft:wool` looks like Chipped's). Not an error: "
+          "either side (the index holds Minecraft's and NeoForge's jars, `index_jars.py --vanilla`, so a vanilla or `#c:` tag is "
+          "no one mod's part). Not an error: "
           "either declare the link (it is part of the weave) or leave it (incidental, such as a shared decorative block).", "",
           "| Consumer | Supplier | Recipes | Example parts |", "| --- | --- | --- | --- |"]
     L += [f"| {c} | {s} | {n} | " + ", ".join(f"`{l}`" for l in sorted(examples[(c, s)])[:4]) + " |" for c, s, n in seams]

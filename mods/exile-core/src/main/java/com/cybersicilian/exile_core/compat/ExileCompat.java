@@ -31,6 +31,14 @@ public final class ExileCompat {
     public static final String SERENE_SEASONS = "sereneseasons";
     /** Botania: mana pools get a Liquid Resonance face (compat/botania, #384). */
     public static final String BOTANIA = "botania";
+    /** Twilight Forest: its pool becomes a see-through portal when a portal mod is present (compat/twilight). */
+    public static final String TWILIGHT = "twilightforest";
+    /** Ars Nouveau: Source jars get a Liquid Resonance face (compat/ars, #384). */
+    public static final String ARS = "ars_nouveau";
+    /** Neo Vitae: the altar speaks Liquid Resonance (compat/vitae, #384). */
+    public static final String VITAE = "neovitae";
+    /** CC: Tweaked: building computers and turtles pays Engineering (machine_xp/computercraft.json, #534). */
+    public static final String COMPUTERCRAFT = "computercraft";
 
     private ExileCompat() {}
 
@@ -45,10 +53,14 @@ public final class ExileCompat {
         if (mods.isLoaded(CREATE)) CreateCompat.init(game);
         if (mods.isLoaded(AE2)) Ae2Compat.init(game);
         if (mods.isLoaded(ORITECH)) OritechCompat.init(game);
+        if (mods.isLoaded(COMPUTERCRAFT)) MachineBuilding.watch(COMPUTERCRAFT);
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
         if (mods.isLoaded(CURIOS)) com.cybersicilian.exile_core.compat.curios.CuriosAmmo.init();
+        if (mods.isLoaded(TWILIGHT) && com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.get().isPresent()) {
+            com.cybersicilian.exile_core.compat.twilight.TwilightPools.init();
+        }
         if (mods.isLoaded(ENDERIO)) com.cybersicilian.exile_core.compat.enderio.EnergyWires.init(modBus);
         if (mods.isLoaded(CURIOS)) {
             CuriosAccessories.init();
@@ -59,9 +71,24 @@ public final class ExileCompat {
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
         if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
+        // The Resonance pool is Iron's mana bar (#284); its scroll recycling moves to the one cauldron (#216).
+        if (mods.isLoaded("irons_spellbooks")) {
+            com.cybersicilian.exile_core.compat.irons.IronsResonance.init(game);
+            com.cybersicilian.exile_core.compat.irons.IronsResonance.tests(modBus);
+            com.cybersicilian.exile_core.compat.irons.ScrollWash.init();
+        }
         // Liquid Resonance is CEI's fluid, so the faces need it too (compat/resonance).
         boolean resonance = mods.isLoaded(com.cybersicilian.exile_core.compat.resonance.LiquidResonance.MOD);
         if (resonance && mods.isLoaded(BOTANIA)) com.cybersicilian.exile_core.compat.botania.ManaPools.init(modBus);
+        // Golem automata (automata/): Friends&Foes' tuff and copper golems as bodies; Iron's mana winds cells.
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.friendsandfoes.FriendsAndFoesGolems.MODID)) {
+            com.cybersicilian.exile_core.compat.friendsandfoes.FriendsAndFoesGolems.init(modBus);
+        }
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.irons.IronsMana.MODID)) {
+            com.cybersicilian.exile_core.compat.irons.IronsMana.init();
+        }
+        if (resonance && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.SourceJars.init(modBus);
+        if (resonance && mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarFaces.init(modBus);
         ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }

@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "computercraft"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "D": {
+      "tag": "c:dyes"
+    }
+  },
+  "pattern": [
+    "III",
+    "BRB",
+    "IDI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "computercraft:printer"
+  }
+}

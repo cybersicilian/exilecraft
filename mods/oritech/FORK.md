@@ -40,6 +40,8 @@ changes what data cannot:
 3. **Cables carry any FE (late-tech hook 12).** Cables pull from pure sources (storages that can be drained but not
    filled, such as another mod's generator), and `NeoforgeEnergyApiImpl.NeoforgeStorageWrapper` reports a foreign
    storage's real `canReceive`/`canExtract`. Batteries (both) are never pulled from, so energy cannot bounce.
+   Since #407 the pack cuts the energy pipe by data (the energy wires, Ender IO conduits, carry FE between mods), so
+   this change now serves only the superconductor; the code stays so the superconductor keeps taking any FE.
 4. **Ore chain names (#8, Materials tab).** Oritech's clump-and-gem chain is the third tier of the pack's chain:
    the pulverizer crushes (dust), the fragment forge washes ("Washed Iron Grit", was Iron Clump), the centrifuge
    refines ("Iron Concentrate", was Iron Gem), the foundry reduces. English names only; item ids are unchanged.
@@ -53,3 +55,12 @@ changes what data cannot:
    mode switches click at a pitch per mode; the spawner's souls, the solar panel's output and the reactor's cooldown
    show the glance dial; the pump's state is a glance, a knock or a chime. The `message.oritech.*` lang keys stay so
    upstream merges stay clean.
+7. **Port cores (#449, the shell rule's ports).** A machine core has a port role (`util/PortRole`: plain, item in,
+   item out, fluid in, fluid out, power), stepped with any `#c:tools/wrench` (a click per role, `Cues.stepped`) and
+   saved as `port_role`. A plain core passes nothing, so the player designs where belts, pipes and wires meet the
+   shell; the controller block itself still passes everything, as upstream. Item-in ports only insert, and only what
+   one of the machine's recipes can use (`MachineBlockEntity.acceptsInput`); item-out ports only extract (the
+   machine's storage already gives out only its output slots); fluid ports likewise; power ports carry energy. The
+   one-way wrappers are `block/entity/PortStorages`. The role ids match Exile Core's shell rule
+   (`libs/exile-rules` `Shell.Role`); the fork keeps its own enum so it still builds alone. Not yet: showing a
+   port's role (Jade, or a mark on the controller's model), and the in-game check.

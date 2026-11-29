@@ -208,7 +208,9 @@ final class RosterPanel {
         RoleKind[] all = RoleKind.values();
         RoleKind next = all[Math.floorMod(role(e).ordinal() + step, all.length)];
         List<Integer> units = screen.selected.contains(e.getId()) ? List.copyOf(screen.selected) : List.of(e.getId());
-        if (Minecraft.getInstance().getConnection() != null) PacketDistributor.sendToServer(new CommandNetwork.SetRole(units, next));
+        if (Minecraft.getInstance().getConnection() == null) return;
+        PacketDistributor.sendToServer(new CommandNetwork.SetRole(units, next));
+        UnitBook.roleSet(units, next);
     }
 
     private Column columnAt(double x) {

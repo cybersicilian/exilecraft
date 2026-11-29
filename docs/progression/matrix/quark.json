@@ -34,7 +34,6 @@
           ]},
         "critters": {"name": "Crabs, shibas, stonelings, the Forgotten, foxhounds, wraiths", "pillar": "fight", "act": 0,
           "role": "Quark's fauna: crabs (crab legs to eat, shells), shibas that fetch, stonelings that carry loot, the Forgotten skeleton, foxhounds that warm a furnace they sit on, and wraiths that drop soul beads.",
-          "gap": "#428",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "beaches, mountains and caves below y 0"},
             {"from": "minecraft:nether", "via": "place", "what": "Nether wastes, basalt deltas and soul sand valleys (Act 4)"}

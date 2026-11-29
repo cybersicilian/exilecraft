@@ -68,7 +68,7 @@ public final class StockpileService implements StockpileAccess {
     }
 
     /** Takes up to {@code want} from the cell (which holds {@code h}); returns how many were taken. */
-    private static int takeFrom(Level level, BlockPos bp, BlockState s, Held h, int want) {
+    static int takeFrom(Level level, BlockPos bp, BlockState s, Held h, int want) {
         int t = Math.min(want, h.count());
         if (t <= 0) return 0;
         if (s.is(StockpileRegistry.PILE.get()) && level.getBlockEntity(bp) instanceof StockpilePileBlockEntity p) {
@@ -272,10 +272,11 @@ public final class StockpileService implements StockpileAccess {
 
         Item item = left.getItem();
         if (item instanceof BlockItem bi && !(bi.getBlock() instanceof EntityBlock)) {
-            int per = StockpileSizeTable.INSTANCE.perCell();
+            StockpileData data = StockpileData.get((ServerLevel) level);
             BlockState place = bi.getBlock().defaultBlockState();
             // Top up what is already there: piles of this block, and single blocks of it (which become piles).
             for (Stockpiles.Area area : areas(level, a, b)) {
+                int per = data.perCell(area);
                 for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
                     if (left.isEmpty() || per < 2) break;
                     BlockPos bp = StockpileData.block(p);

@@ -1,19 +1,17 @@
 package com.cybersicilian.exile_core.world;
 
 import com.cybersicilian.exile_core.world.weather.Sky;
-import com.cybersicilian.exile.rules.BlockGrid;
-import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.RoomScan;
+import com.cybersicilian.exile.rules.RoomSummary;
 import com.cybersicilian.exile_core.ExileCore;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,10 +19,14 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.common.Tags;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
  * A real room's climate (#436): the scanner's tally of what warms, chills, dampens and shelters a room, and the
  * outdoor climate where it stands. The model itself is {@link RoomClimate}, pure and tested. Outdoors reads the
- * vanilla biome (altitude included); when Core's climate (#21) lands, only {@link #outdoor} changes.
+ * vanilla biome, the season ({@link #installOutdoor}) and altitude; when Core's climate (#21) lands, only
+ * {@link #outdoor} changes.
  */
 public final class RoomClimates {
     /** Lit blocks that warm a room: the alchemy heat sources, furnaces, blaze burners. */
@@ -45,33 +47,63 @@ public final class RoomClimates {
         return RoomClimate.read(effectsAt(level, pos), outdoor(level, pos), sun);
     }
 
+    /** Ticks a station's room scan is reused ({@link #nearby}): rooms change slowly, stations ask every second. */
+    public static final long REFRESH_TICKS = 1200L;
+    private static final int CACHE_SPOTS = 512;
+    private record Spot(ResourceKey<Level> dim, long pos) {}
+    private record Scanned(RoomClimate.Effects effects, long at) {}
+    private static final Map<Spot, Scanned> SCANNED = new LinkedHashMap<>(64, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Spot, Scanned> eldest) { return size() > CACHE_SPOTS; }
+    };
+
+    /**
+     * The climate around a station at {@code pos} now: outdoors when {@code open} (under open sky), else its room,
+     * scanned at most once per {@link #REFRESH_TICKS} per spot. For blocks that ask often (racks, pans); server only.
+     */
+    public static RoomClimate.Reading nearby(Level level, BlockPos pos, boolean open) {
+        RoomClimate.Effects fx = open ? RoomClimate.Effects.NONE : cachedEffects(level, pos);
+        return RoomClimate.read(fx, outdoor(level, pos), sunNow(level));
+    }
+
+    private static synchronized RoomClimate.Effects cachedEffects(Level level, BlockPos pos) {
+        Spot spot = new Spot(level.dimension(), pos.asLong());
+        long now = level.getGameTime();
+        Scanned s = SCANNED.get(spot);
+        if (s == null || now - s.at() >= REFRESH_TICKS || now < s.at()) {
+            s = new Scanned(effectsAt(level, pos), now);
+            SCANNED.put(spot, s);
+        }
+        return s.effects();
+    }
+
     /** The climate effects of the room around {@code pos}: the cell itself, or the first open cell beside it. */
     public static RoomClimate.Effects effectsAt(Level level, BlockPos pos) {
-        LevelBlockGrid grid = new LevelBlockGrid(level);
-        BlockPos start = openCellAt(grid, pos);
-        if (start == null) return RoomClimate.Effects.NONE;
-        RoomScan.Room room = RoomScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()),
-                RoomScan.DEFAULT_MAX_VOLUME);
-        return RoomSummaries.of(level, room).climate();
+        RoomSummary room = RoomSummaries.around(level, pos);
+        return room == null ? RoomClimate.Effects.NONE : room.climate();
     }
 
-    private static BlockPos openCellAt(LevelBlockGrid grid, BlockPos pos) {
-        if (grid.kind(pos.getX(), pos.getY(), pos.getZ()) == BlockGrid.Kind.OPEN) return pos;
-        Direction[] order = {Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN};
-        for (Direction d : order) {
-            BlockPos n = pos.relative(d);
-            if (grid.kind(n.getX(), n.getY(), n.getZ()) == BlockGrid.Kind.OPEN) return n;
-        }
-        return null;
-    }
+    /** The outdoor temperature at a spot, °C. A seasons mod replaces the vanilla reading ({@link #installOutdoor}). */
+    @FunctionalInterface
+    public interface Thermometer { double celsius(Level level, BlockPos pos); }
 
-    /** The climate outside at {@code pos}: the biome's temperature (cooled by altitude) and rainfall, wetter in rain. */
+    /** Vanilla: the biome's temperature, cooled by altitude. */
+    public static final Thermometer VANILLA = (level, pos) -> RoomClimate.celsiusAt(
+            level.getBiome(pos).value().getModifiedClimateSettings().temperature(), pos.getY());
+
+    private static volatile Thermometer thermometer = VANILLA;
+
+    /** Called by the seasons compat (Serene Seasons) when its mod is loaded. */
+    public static void installOutdoor(Thermometer t) { thermometer = t; }
+
+    /**
+     * The climate outside at {@code pos}: the biome's temperature (with the season, when a seasons mod is loaded, and
+     * cooled by altitude) and its rainfall, wetter in rain.
+     */
     public static RoomClimate.Outdoor outdoor(Level level, BlockPos pos) {
-        Biome biome = level.getBiome(pos).value();
-        Biome.ClimateSettings climate = biome.getModifiedClimateSettings();
-        double humidity = climate.downfall();
+        double humidity = level.getBiome(pos).value().getModifiedClimateSettings().downfall();
         if (Sky.precipitating(level, pos)) humidity += 0.2;
-        return new RoomClimate.Outdoor(RoomClimate.celsiusAt(climate.temperature(), pos.getY()), Math.min(1.0, humidity));
+        return new RoomClimate.Outdoor(thermometer.celsius(level, pos), Math.min(1.0, humidity));
     }
 
     /** Sun on a glass roof now: 1 by day, 0 by night. */

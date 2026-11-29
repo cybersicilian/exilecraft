@@ -1,0 +1,20 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/anglers_hat"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/digging_claws"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "artifacts:inject/archaeology/ocean_ruin_cold",
+  "type": "minecraft:chest"
+}

@@ -48,7 +48,20 @@ public final class FolkRules {
      * sex Commons draws them as ({@link Looks#female}).
      */
     public static Folk create(UUID id, UUID town, TraitBook book, Random r) {
-        String given = pick(book.givenFor(Looks.female(id)), r, "Wren");
+        return create(id, town, book, r, Looks.female(id));
+    }
+
+    /**
+     * The sex Commons draws someone as, as its renderer decides it: an own skin's arms fix it ({@code ownSkinSlim}, a
+     * specialist's {@code slim}), else the layered look picked by UUID ({@link Looks#female}).
+     */
+    public static boolean drawnFemale(UUID id, Optional<Boolean> ownSkinSlim) {
+        return ownSkinSlim.orElseGet(() -> Looks.female(id));
+    }
+
+    /** As {@link #create(UUID, UUID, TraitBook, Random)}, for someone whose sex is fixed elsewhere (a specialist's skin, #454). */
+    public static Folk create(UUID id, UUID town, TraitBook book, Random r, boolean female) {
+        String given = pick(book.givenFor(female), r, "Wren");
         String family = pick(book.familyNames, r, "Ashdown");
         Folk f = new Folk(id, town, given + " " + family);
         List<Trait> pool = new ArrayList<>(book.all());

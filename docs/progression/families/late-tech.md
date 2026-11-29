@@ -22,7 +22,7 @@ Cosmonautics 26.08.307). Our fork is Oritech 1.2.15 (`mods/oritech`); the index 
 
 | Act | Gate | What opens |
 | --- | --- | --- |
-| 7 | Nickel (every Oritech machine needs a motor or magnetic coil), Engineering 46 | Oritech: pulverizer, fragment forge, foundry (adamant, energite, biosteel), centrifuge, refinery and oil, assembler, cooler, laser arm and quarry, pump, gantries, basic/lava/steam generators, energy cables, plastic and carbon fibre |
+| 7 | Nickel (every Oritech machine needs a motor or magnetic coil), Engineering 46 | Oritech: pulverizer, fragment forge, foundry (adamant, energite, biosteel), centrifuge, refinery and oil, assembler, cooler, laser arm and quarry, pump, gantries, basic/lava/steam generators, plastic (FE runs on the Act 3 energy wires; Oritech's energy pipe is cut, #407) and carbon fibre |
 | 8 | Platinum (End only now), uranium, Engineering 55 | Oritech: flux gate and superconductor, large storage, solar, bio generator, reactor (radiation), particle accelerator, atomic forge, duratium, deep drill. CelesTech's entry: structure assembler, arc furnace (titanium from ilmenite under argon, invar, lithium), fabricator tiers I-II, PEM electrolyzer, cryogenizer, rocket shipyard and uncrewed asteroid missions |
 | 9 | Star matter, titanium alloy, Engineering 65 | CelesTech's stellar tier (star radar, Stellar Cannon, nebula condenser, star generators, stellar foundry and forge, fabricator III-V), implants, combat drones (Summoning); Oritech's prometheum and core 7; Cosmonautics: crewed rockets, orbit and the Moon |
 
@@ -85,7 +85,7 @@ biofuel (Diesel's biodiesel); drone port (trains and vehicles); nukes (Big Canno
 fluix); Oritech silicon routes (AE2 silicon); emerald and Overworld platinum nodes. Merged into one item: Oritech's and
 CelesTech's steel, electrum, silicon, nickel, platinum, uranium, titanium, lithium and dusts; CelesTech's ilmenite ores
 and ilmenite into Cosmonautics' titanium ore and raw titanium. CelesTech's cables
-(Oritech cables), item tubes and junction sorter (Create), charger, thermoelectric generator, solar panel, energy bank
+(the energy wires, Ender IO conduits; #407), item tubes and junction sorter (Create), charger, thermoelectric generator, solar panel, energy bank
 (Oritech), kinetic transducers (Crafts and Additions), water pump (Create). Creating Space: everything (Cosmonautics and
 CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
 
@@ -123,7 +123,7 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
    nebula gas, enriched gas and deuterium stay CelesTech's.
 7. **Asteroid loot and multiblock costs** (CelesTech fork).
    What: mission returns become loot tables returning only what maps don't drop; multiblock build costs use Act 8-9
-   materials; the Stellar Cannon fires the four keys (Act 11). Why: missions must not short-cut the acts. Where:
+   materials; the Stellar Cannon fires the four keys (Act 10). Why: missions must not short-cut the acts. Where:
    CelesTech's mission and multiblock code. Done when missions roll our loot tables and the Cannon takes the keys.
 8. **CelesTech tags point at stale ids** (materials or CelesTech fork).
    What: 0.1.10's tag files name Spanish ids (`lingote_niquel`, `mena_ilmenita`), so every celestech `c:` tag is empty.
@@ -144,6 +144,8 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
     What: Oritech cables pull from and push to any block with an FE capability (CA alternators and accumulators, New
     Age generators). Why: one electric network after Act 7. Where: the cable network code in `mods/oritech`. Done when a
     CA alternator powers an Oritech machine through Oritech cables.
+    Since #407 the energy pipe is cut and the energy wires (Ender IO conduits) carry FE between mods; the fork change
+    now matters only for the superconductor (Act 8).
 
 13. **Sulfuric acid (closed in wave 3b).** Materials merged ChemLib's acid bucket into Oritech's acid (AU), so Oritech's
     acid is the survivor. The leach takes `#c:sulfuric_acid`, which holds both. Merging the other way would make a cycle.

@@ -46,6 +46,9 @@ public final class ExileCommons {
 
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(Workplaces.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
+                event.addListener(new com.cybersicilian.exile_commons.commission.Commissions()));
+        if (net.neoforged.fml.ModList.get().isLoaded("exposure")) com.cybersicilian.exile_commons.compat.ExposureSurveys.init();
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onJoin);
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onServerTick);
         NeoForge.EVENT_BUS.register(DailyTick.class);
@@ -53,6 +56,8 @@ public final class ExileCommons {
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
                 e.register(com.cybersicilian.exile_commons.world.TrophyWardGameTest.class));
         NeoForge.EVENT_BUS.register(CoinDrops.class);
+        // Forged coins stay items: the purse won't take them, so they must be passed at a Town Ledger.
+        com.cybersicilian.exile_core.purse.Purse.refuse(CommonsRegistries::forged);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
         com.cybersicilian.exile_core.shop.ShopValues.register(new com.cybersicilian.exile_commons.economy.MarketBuyer()); // market goods sell at any merchant
 

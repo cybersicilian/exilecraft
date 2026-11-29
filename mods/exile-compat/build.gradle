@@ -42,6 +42,11 @@ neoForge {
             server()
             programArgument '--nogui'
         }
+        // ./gradlew :exile_compat:runGameTestServer -PwithNumismatics runs the Numismatics bridge's GameTests.
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
         }
@@ -56,6 +61,8 @@ neoForge {
 
 configurations {
     sableJar
+    createJar
+    runtimeClasspath.extendsFrom localRuntime
 }
 
 // Sable nests its public API (Sable Companion) as a jar-in-jar, so pull that inner jar out to compile against it.
@@ -67,6 +74,18 @@ var extractSableCompanion = tasks.register('extractSableCompanion', Copy) {
         includeEmptyDirs = false
     }
     into layout.buildDirectory.dir('sable-companion')
+}
+
+// Create nests Flywheel and Ponder (with Catnip) as jar-in-jar; Numismatics' block entities extend their types, so pull
+// them out to compile the Numismatics bridge against (at run time Create provides them).
+var extractCreateLibraries = tasks.register('extractCreateLibraries', Copy) {
+    var createFiles = configurations.createJar
+    from({ createFiles.collect { zipTree(it) } }) {
+        include 'META-INF/jarjar/flywheel-*.jar', 'META-INF/jarjar/ponder-*.jar'
+        eachFile { it.path = it.name }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('create-libraries')
 }
 
 dependencies {
@@ -81,6 +100,22 @@ dependencies {
     annotationProcessor "com.github.bawnorton.mixinsquared:mixinsquared-common:${mixinsquared_version}"
     implementation "com.github.bawnorton.mixinsquared:mixinsquared-neoforge:${mixinsquared_version}"
     jarJar "com.github.bawnorton.mixinsquared:mixinsquared-neoforge:${mixinsquared_version}"
+
+    // The Numismatics bridge (NumismaticsCompat, mixin/numismatics): Create: Numismatics on the pack's coins, the Core
+    // purse and the Exile Commons Town Ledger. Only compiled against; each mixin applies only when all of them load.
+    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
+    compileOnly "com.cybersicilian.exile_commons:exile_commons:0.1.0"
+    compileOnly "maven.modrinth:numismatics:${numismatics_version}"
+    compileOnly "maven.modrinth:create:${create_version}"
+    createJar "maven.modrinth:create:${create_version}"
+    compileOnly fileTree(layout.buildDirectory.dir('create-libraries')) { builtBy extractCreateLibraries }
+    // In the dev run only with -PwithNumismatics (runs NumismaticsGameTest), so the Sable patches' runs stay as they were.
+    if (project.hasProperty('withNumismatics')) {
+        localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+        localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
+        localRuntime "maven.modrinth:numismatics:${numismatics_version}"
+        localRuntime "maven.modrinth:create:${create_version}"
+    }
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

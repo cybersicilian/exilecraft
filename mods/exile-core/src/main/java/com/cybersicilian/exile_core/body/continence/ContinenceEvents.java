@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.body.Continence;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.food.FoodEvents;
 import com.cybersicilian.exile_core.food.FoodStacks;
+import com.cybersicilian.exile_core.net.ToClient;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,7 +34,6 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Continence in play. Eating, drinking (anything drunk: water, milk, tea, flasks) and time fill the meter. To go,
@@ -178,7 +178,7 @@ public final class ContinenceEvents {
         float fill = (float) s.meter.fill();
         if (!(p instanceof FakePlayer) && Math.abs(fill - s.synced) >= 0.01f) {
             s.synced = fill;
-            PacketDistributor.sendToPlayer(p, new ContinenceSync(fill));
+            ToClient.send(p, new ContinenceSync(fill));
         }
     }
 }

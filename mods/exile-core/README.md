@@ -48,8 +48,22 @@ with counts (Ian: icons, not letters; the two largest coins on the tile, every c
 window shrinks to the shop's offers, up to five rows, and scrolls past that.
 
 - **Click** a tile to trade once; **shift-click** to trade as many times as the purse, goods, stock and room allow
-  (at most 64). **Shift-click an item in your inventory** that the merchant buys to sell all of it; such slots are
-  tinted green. A trade that can't be made plays the villager's "no".
+  (at most 64). A trade that can't be made plays the villager's "no".
+- **The counter** (Ian, 2026-11-29: "buy and sell and use coins to fill the gaps"): nine slots under the grid.
+  **Shift-click** a stack onto it (or back off it); the header shows what the counter's goods fetch as credit, with
+  **Sell** (cash it into the purse; goods nobody buys stay) and **Return**. **Clicking a tile while the counter holds
+  goods is a barter**: goods the offer itself asks for go back to the inventory to pay as goods, the rest is sold,
+  the purse covers any gap and takes the change; nothing is sold if the deal still can't be paid. The tile tooltip
+  shows "Counter covers / Purse pays / Change". **Ctrl-click** an inventory stack sells it at once. Whatever is on
+  the counter when the window closes goes back to the inventory.
+- **What sells** (`shop/ShopValues`): coins at face value; the merchant's "will buy" offers (by vanilla's trade, so
+  stock, demand and XP apply); then registered `ShopValues.Buyer`s. Exile Commons registers `MarketBuyer`: its
+  commodities (the market goods) **always sell, at the best rate** (Ian: "especially privileged"): each unit to the
+  town's market at its price when the player stands in a town that wants it (the Trade Post's rule: stock rises,
+  the treasury pays), else at a traveller's cut (0.6 × base value). A merchant offer that pays less than the market
+  is passed over. Market goods are tinted gold in the inventory and on the counter, with a "Market good" tooltip
+  line; goods the merchant buys are green; counter goods nobody buys are red. Quotes come from the server
+  (`CounterTrade.Ask`/`Quotes`), asked again whenever the inventory or counter changes.
 - Tiles you can't afford are dimmed; sold-out tiles turn red and say "sold". The tooltip has the item's own tooltip,
   the exact price, what you have, stock left, trader XP, and the click hints. The header keeps the trader's level and
   XP bar; hovering a tile previews the XP it would add.
@@ -58,11 +72,16 @@ window shrinks to the shop's offers, up to five rows, and scrolls past that.
   A click sends `Shop.Trade`; the server selects the offer, fills the payment from the purse and inventory
   (`MerchantPurseMixin`, plus `Shop.topUp` for demand-raised prices), takes the result exactly as vanilla's result
   slot does (so stock, demand, gossip, trader XP and `TradeWithVillagerEvent` all work), puts coin results in the
-  purse, empties the payment slots, and sends back each offer's uses (`Shop.Uses`).
-- A mod's own subclass of the trade screen, or a merchant menu with extra slots, keeps its own screen.
+  purse, empties the payment slots, and sends back each offer's uses (`Shop.Uses`). The counter is a container
+  `MerchantCounterMixin` adds to every `MerchantMenu` (slots 39–47, both sides; vanilla's shift-click ranges stop
+  at 39), driven by `shop/CounterTrade` (move, settle, sell now, barter, quotes); `shop/client/CounterView` draws it.
+- A mod's own subclass of the trade screen, or a merchant menu with other extra slots, keeps its own screen.
 - `ShopGameTest`: a click trades once, a shift-click trades until the goods or the stock run out, a barter missing
-  one good takes nothing, and the payment slots are always left empty.
-- Lens tour `mods/exile-lens/tours/shop.json` shoots it with a wandering trader's spread of offers. Villagers don't reach it in the pack: Exile Commons turns them into townspeople, whose counter trading is #26/#28 (it should open this screen).
+  one good takes nothing, and the payment slots are always left empty; the counter sells what is bought and keeps
+  the rest, Return gives it back, a buy sells the counter and hands back what the offer takes, and a buy that
+  can't be made sells nothing (a test buyer stands in for Commons' market).
+- Lens tour `mods/exile-lens/tours/shop.json` shoots it with a wandering trader's spread of offers, goods dragged
+  onto the counter, and hovers over a counter slot, a barter tile and a market good. Villagers don't reach it in the pack: Exile Commons turns them into townspeople, whose counter trading is #26/#28 (it should open this screen).
 
 ## Ammo slots ([#460](https://github.com/cybersicilian/friendsgiving-mc-27/issues/460))
 
@@ -132,6 +151,25 @@ watering a field costs water. Only crops on farmland count; cactus, cane and sap
 - `FieldWaterGameTest` (batch `field_water`) paints its plot desert or plains with `FillBiomeCommand.fill` and paints
   the old biome back before it ends.
 
+## Clean room ([#450](https://github.com/cybersicilian/friendsgiving-mc-27/issues/450), part of #447)
+
+`world/CleanRooms`, rule `libs/exile-rules` `CleanRoom` (`CleanRoomTest`). Precision parts
+(`#exile_core:clean_room_products`: AE2's logic, calculation and engineering processors; CelesTech's implants) are
+made only in a room the one room scanner judges clean. Three tests, in build order, named by `/exile scanroom`:
+
+- **Sealed:** enclosed, with at most 2 doors (an airlock).
+- **Filtered:** one air filter per 64 open blocks, at least one. A filter is Create's encased fan built into the
+  shell, or furniture with the `cleanroom` room hint inside (none yet). A fan is not a furniture row because the
+  scanner walks through furniture, so a fan in a wall would open the room.
+- **Surfaces:** no crops, and 80% of the shell (filters aside) concrete, glass, plastic, sheet metal or iron and
+  steel blocks (block path globs).
+
+Numbers, materials and the ghost each failed test shows are data: `exile/clean_room/clean_room.json`. AE2's inscriber
+(`mixin/compat/ae2/InscriberCleanRoomMixin`, by class name, applied only with AE2) gets no task for a product outside
+a clean room; the players within 8 blocks get `Cue.want` with the ghost of what the room lacks (an iron door, a fan,
+white concrete), at most once per 100 ticks, the verdict's cache life. An inscriber that went idle wakes on its next
+inventory change. CelesTech's implant table is not hooked yet. No judge call: the tests are exact.
+
 ## Vanity (2026-11-29)
 
 Cosmetic slots in the survival inventory. Four vanity places (head, chest, legs, feet) mirror the armour column to
@@ -154,6 +192,34 @@ What sits in a vanity place is drawn instead of the armour under it and gives no
   and only cloaks go on the back, and a banner plus cordage makes a cloak of its design.
 - Not checked in a client yet: the slot frames, the cloak's look (pattern side and mirroring), and how other players
   see it.
+
+## See-through portals ([#48](https://github.com/cybersicilian/friendsgiving-mc-27/issues/48))
+
+Every way into another dimension is a seamless, see-through Immersive Portals doorway: you see the far side and walk
+or fall through with no loading screen. Without Immersive Portals each keeps its old teleport.
+
+| Way in | Where | How |
+|---|---|---|
+| The Descent (Overworld to Nether) | Exile Frontier `foundry/DescentDrop` | Opening the gate after the Keeper falls breaks the dais into a 3x3 floor portal; you drop out of the Nether sky onto the landing, unhurt. The Ascent gate is still a teleport. |
+| The Twilight Forest pool | `compat/twilight/TwilightPools` (`mixin/TwilightPortalLitMixin`) | When Twilight Forest lights a pool, its own teleporter places (or finds) the far pool, then both become holes under a floor portal at the water line, turned over: look in and see the far side's sky, drop in and come up out of the far pool, and `/exile hop` lands you on the grass rim. The far pool takes the near one's outline (mirrored north-south). Twilight Forest's per-player lock (`portalUnlockedByAdvancement`, the Keeper's in this pack) is a `PortalGates` gate. |
+| The End portal | `pack/config/immersive_portals.json` | Immersive Portals' own `endPortalMode: normal`: the lit frame looks down on the End; you fall from above the main island with slow falling. |
+| Nether portals | Exile Frontier `world/NetherPortalLockout` | Never light (`netherPortalMode` stays `vanilla` so the lockout's event still fires). |
+
+- API: `compat/portals/SeeThroughPortals` (`get()` is empty without a portal mod; `open(Link)` returns the portal ids,
+  `close` removes one and its way back). A `Link` is a `Face` (a rectangle, or a set of floor cells), a destination, a
+  `Turn` (`NONE`, or `FLIP` to come up out of a floor), both ways or one, a tag and commands run on each arrival. Only
+  `ImmersivePortalsBridge` names Immersive Portals' classes.
+- `PortalGates.gate(tag, player -> ...)`: who may cross a tagged portal, checked on the server through
+  `mixin/PortalGateMixin` (a refused player is sent back; creative and spectators always pass).
+- `PortalHop` (`/exile hop`, permission 2): throws the executing entity up and onto the nearest ground with two clear
+  blocks above, within 6 blocks.
+- Builds against Immersive Portals 6.0.7 from Modrinth; the pack ships the Sodium/Iris/DH compat fork of 6.0.7 (#425),
+  whose portal classes are identical.
+- Checks: Frontier's `DescentDropGameTest` (`./gradlew :exile-frontier:runGameTestServer -PwithImmersivePortals`); the
+  Lens tour `mods/exile-lens/tours/portals.json` lights a Twilight pool in the full pack and drops through it.
+- Limits: a converted pool is permanent (breaking its rim doesn't close it); a refused player briefly sees the far
+  side before the server sends them back; two pools lit near each other share Twilight Forest's placement and may meet
+  at nearby far pools.
 
 ## Broken gear (issue #37, partial)
 
@@ -193,15 +259,43 @@ Magic's vessels expose Liquid Resonance, so Create pipes, pumps, spouts and drai
 mana = 1 Source = 1 LP, and only whole mB cross a face (a pool with 250 mana gives 2 mB; the 50 left stay for the
 spreaders), so a pump loop can never make or lose Resonance.
 
-- `compat/resonance/`: the generic part. `ResonanceStore` is a vessel in its own unit; `ResonanceFluidHandler` turns
-  any store into a one-tank `IFluidHandler`; `LiquidResonance` is the fluid, CEI's `create_enchantment_industry:experience`
-  (anything in `#c:experience` is accepted on the way in, CEI's comes out). The Ars jar and Neo Vitae altar adapters
-  still to do on #384 are one `ResonanceStore` each.
-- `compat/botania/ManaPools` (loaded only with Botania and CEI): every mana pool, diluted and fabulous included, gets the
-  face through Botania's public `ManaPool` API. The creative pool gets none: it always reads full, so it would be an
-  endless tap. A full mana pool is 10,000 mB (10 buckets); a diluted one is 100 mB.
-- Tests: exile-rules `ResonanceUnitTest`; `ResonancePoolGameTest` (a Create tank pumps 1000 mB into a pool = 100,000
-  mana and back out, whole-mB rounding, a full diluted pool refuses the rest, no face on the creative pool). Botania,
-  Patchouli, Create, Create Dragons Plus and CEI are in the dev run only with `./gradlew :exile-core:runGameTestServer
-  -PwithBotania`; without it these tests pass as skipped. The transfer uses `FluidUtil.tryFluidTransfer` between the
-  tank's and the pool's capabilities, the same capability a Create pump uses; a real pipe run is checked in the pack.
+- `compat/resonance/`: the generic part. `LiquidResonance` is the fluid, CEI's `create_enchantment_industry:experience`
+  (anything in `#c:experience` is accepted on the way in, CEI's comes out). Two ways to make a face:
+  - `ResonanceStore` + `ResonanceFluidHandler`, for a vessel that holds Resonance in its own unit and has no fluid
+    handler of its own: one tank, with the unit's rates, rounding and the store's per-transfer limits.
+  - `RelabelledFluidHandler`, for a vessel that already pipes its own fluid at 1 mB = 1 R: its own handler does the
+    work (tanks, rates), and only the fluid's name changes (Resonance in becomes its fluid; what drains is Resonance).
+- `compat/botania/ManaPools`: every mana pool, diluted and fabulous included (a store over Botania's `ManaPool` API).
+  A full pool is 10,000 mB, a diluted one 100 mB.
+- `compat/ars/SourceJars`: the Source jar (a store over Ars' `ISourceCap`), 10,000 mB. Pipes are what fills a jar
+  now that the sourcelinks are cut.
+- `compat/vitae/AltarFaces`: Neo Vitae's altar (Ara Vitae) relabelled: pipes fill its input tank with Resonance as
+  Essentia Vitae and drain its output tank as Resonance; Essentia Vitae still goes in, and comes out when asked for by
+  name. Neo Vitae registers its own fluid handler there, and NeoForge asks providers in registration order, so
+  Core's `neoforge.mods.toml` loads Core `BEFORE` Neo Vitae (an optional dependency).
+- No face on the creative pool or the creative jar: they would be endless taps. Each adapter loads only with its mod
+  and CEI (`ExileCompat`).
+- Tests: exile-rules `ResonanceUnitTest`; `compat/resonance/ResonanceFaceGameTest`, with each mod's bodies in its own
+  package (`ResonancePoolChecks`, `SourceJarChecks`, `AltarChecks`): a Create tank moves Resonance into each vessel and
+  back out at the rates (the altar after its own tick moves blood to its output tank, with nothing made or lost), the
+  pool's whole-mB rounding, full pools and jars refuse the rest, no face on either creative vessel, the altar's face is
+  Core's (the ordering works), and Essentia Vitae still goes into the altar. Run with
+  `./gradlew :exile-core:runGameTestServer -PwithMagic` (adds Botania, Ars Nouveau, Neo Vitae, Patchouli, GeckoLib,
+  Modonomicon, Create, Create Dragons Plus and CEI); without it these pass as skipped, and the congruency audit fails
+  on the magic mods' blocks by design with it. The transfers use `FluidUtil.tryFluidTransfer` between the tank's and
+  the vessel's capabilities, the capability a Create pump uses; a powered pipe run is checked in the pack.
+
+## EMI pages for hands-on verbs ([#253](https://github.com/cybersicilian/friendsgiving-mc-27/issues/253))
+
+Every hands-on process gets an EMI page in `compat/emi`, so a player can look up a verb the way they look up a
+recipe. The pattern for a new system:
+
+- Extend `ExileEmi.Page` (it draws the paper; you draw the rest with `ExileEmi`'s ink, slot and block-top helpers).
+- Read the numbers from the system's own data table, never copies of them, so the page follows a datapack change.
+- Add the page from the matching section of `ExileEmiPlugin` (or a new `category`), with the block or tool as the
+  workstation or catalyst, and its text under `exile_core.emi.*` in `en_us.json`.
+- Return `false` from `supportsRecipeTree` when the page is a verb rather than a recipe.
+
+Pages so far: stations and the crafting stump (`StationPages`, including `Inlay`, buying the outer ring),
+pottery, the camp (fire lighting, salt pan, stockpiles), kitchen, guides, and alchemy (`AlchemyPages`: brews,
+finishes and `Salt`, a salt's turn of the map).

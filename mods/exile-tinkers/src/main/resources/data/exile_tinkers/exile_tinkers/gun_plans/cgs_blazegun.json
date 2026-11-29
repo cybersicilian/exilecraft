@@ -1,0 +1,12 @@
+{
+  "output": "cgs:blazegun",
+  "act": 4,
+  "fittings": [
+    {
+      "item": "create:blaze_burner"
+    },
+    {
+      "item": "create:precision_mechanism"
+    }
+  ]
+}

@@ -26,7 +26,7 @@
     },
     {
       "id": "tide:alpha_fish",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 99
@@ -43,7 +43,7 @@
     },
     {
       "id": "tide:amber_rockfish",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -184,7 +184,7 @@
     },
     {
       "id": "tide:bedrock_bug",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -284,7 +284,7 @@
     },
     {
       "id": "tide:blue_neonfish",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -447,7 +447,7 @@
     },
     {
       "id": "tide:chorus_cod",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -469,7 +469,7 @@
     },
     {
       "id": "tide:coelacanth",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 99
@@ -568,7 +568,7 @@
     },
     {
       "id": "tide:darkness_eater",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -585,7 +585,7 @@
     },
     {
       "id": "tide:deep_blue",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -624,7 +624,7 @@
     },
     {
       "id": "tide:devils_hole_pupfish",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 99
@@ -656,7 +656,7 @@
     },
     {
       "id": "tide:dragon_fish",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 99
@@ -700,7 +700,7 @@
     },
     {
       "id": "tide:dutchman_sock",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -744,7 +744,7 @@
     },
     {
       "id": "tide:elytrout",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -793,7 +793,7 @@
     },
     {
       "id": "tide:ender_glider",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -810,7 +810,7 @@
     },
     {
       "id": "tide:enderfin",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -827,7 +827,7 @@
     },
     {
       "id": "tide:endergazer",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -1065,7 +1065,7 @@
     },
     {
       "id": "tide:incandescent_larva",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -1136,7 +1136,7 @@
     },
     {
       "id": "tide:judgment_fish",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -1327,7 +1327,7 @@
     },
     {
       "id": "tide:mantyvern",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -1361,7 +1361,7 @@
     },
     {
       "id": "tide:midas_fish",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 99
@@ -1422,7 +1422,7 @@
     },
     {
       "id": "tide:nephrosilu",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -1516,7 +1516,7 @@
     },
     {
       "id": "tide:pale_clubfish",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -1538,7 +1538,7 @@
     },
     {
       "id": "tide:pentapus",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -1637,7 +1637,7 @@
     },
     {
       "id": "tide:red_40",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -1727,7 +1727,7 @@
     },
     {
       "id": "tide:shadow_shark",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -1761,7 +1761,7 @@
     },
     {
       "id": "tide:shooting_starfish",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 99
@@ -1778,7 +1778,7 @@
     },
     {
       "id": "tide:sleepy_carp",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -1837,7 +1837,7 @@
     },
     {
       "id": "tide:snatcher_squid",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -2010,7 +2010,7 @@
     },
     {
       "id": "tide:vengeance",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -2032,7 +2032,7 @@
     },
     {
       "id": "tide:violet_carp",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 90
@@ -2054,7 +2054,7 @@
     },
     {
       "id": "tide:voidseeker",
-      "act": 11,
+      "act": 10,
       "change": "gate",
       "skill": "fishing",
       "level": 99

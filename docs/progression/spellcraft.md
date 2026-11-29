@@ -1,0 +1,365 @@
+# Spellcraft: sentences, cards and wands
+
+Ian, 2026-11-29: "I want magic to have a spellcrafting vibe to it. Skyrim, Terraria, and DnD are all source material
+for magic." On the first pass: "OK, I want to go *deep* on spells though." Then: "ooh, and bring Noita into the
+system."
+
+This is a layer on [The Resonant Art](magic-roots.md) and the Magic tab
+([archive](../handoff/design-doc/07-magic.txt)): Resonance, the one mana bar, the stations, the act ladder, foci as
+Tinkers gear and "each new item brings a verb, not a number" all stand. Tracked in #528; the Ars 'n Spells check is
+#529. Every section ends with what it costs to build, so pieces can be cut one at a time. The mechanics are borrowed;
+every name, item and look is the pack's own.
+
+## The idea
+
+Spellcraft has two levels of writing.
+
+- **A sentence** is one spell: a shape, the words that happen, and the inflections that bend them (a bolt of frost,
+  widened). You compose it in Ars Nouveau's spell book and write it onto a **card**.
+- **A deck** is the cards laid along a wand, in order, Noita-style: cards that cast two at once, cards that go off
+  where the last one hit, cards that wait. The wand's parts decide how many cards it holds, how many it draws per cast
+  and how fast it recovers.
+
+Every sentence and every deck has a **circle**, 1 to 9, like a D&D spell level. Casting trains your **school
+mastery**, Skyrim-style. Out in the world, spells and liquids leave **stains** (wet, oiled, chilled, burning) that
+react with each other and the weather.
+
+| Layer | From | Built on |
+| --- | --- | --- |
+| Sentences | Oblivion's spellmaking, D&D metamagic | Ars Nouveau's glyphs: forms, effects, augments |
+| Named spells | Skyrim's spell tomes, D&D's spell list | Iron's Spells, whole and unchanged |
+| Cards and decks | Noita's wands | New deck cards in Exile Core; Ars' spell parchment as the sentence card |
+| Circles | D&D spell levels | An Exile Core rule over both mods |
+| Wands, staves and other vessels | Noita's wand stats, Terraria's magic weapons, the Magic tab's foci | Exile Tinkers tool types; Apotheosis loot for found wands |
+| Learning and charges | Skyrim's tomes and disenchanting, D&D's spellbook copying, Noita's limited spells | Ars' known-glyph list, Iron's scrolls, loot, the scribe |
+| Mastery | Skyrim's schools and perks, D&D's arcane traditions | Exile Core; Channeling stays the one casting skill |
+| Casting feel | Skyrim's hands and charging, D&D concentration, Terraria mana stars | Exile Core rules |
+| Stains and liquids | Noita's stains and liquids, Terraria's debuffs, D&D conditions | A shared Exile Core layer, with Create fluids and Core alchemy |
+| Sanctums (optional) | Noita's mountain shrines | A structure in the deep mine |
+
+## How it weaves: one owner for every verb
+
+The Resonant Art's rule holds: each verb has one owner, and anything that repeats it is cut or folded in.
+
+| Verb | The one owner | What it replaces or folds in |
+| --- | --- | --- |
+| Compose a sentence | Ars' spell book, at Ars' screen | Nothing else composes. The book casts only within reach of a scribe's table, to try a sentence out: in the field you cast from a vessel |
+| Gate which words exist | The act: Ars' book tier and the school's reagent | Unchanged from the Ars family |
+| Gate how much you can say | Circles, from Channeling (cast) and Arcana (write) | Iron's ink rarity stays as a named spell's level, and sets its circle |
+| Hold a spell to cast | Vessels: wand, staff, tome, scroll, sentry, construct core | The Magic tab's "spell cut into its focus" becomes the wand's deck |
+| Cast in order, combine casts | The deck runtime, on wands, staves and sentries | The Codex's "pages cast in sequence" (every wand does it now) |
+| Prepare a list and choose | Tomes (Iron's spellbooks, as the Field tome, Grimoire and Codex) | Iron's spell wheel is how you turn pages |
+| Standing effects | Neo Vitae's sigils, under concentration | Unchanged; concentration is the one limit on stacking |
+| Pay for a cast | The one bar (#383, or Ars 'n Spells' mana mode) | Wands have no mana of their own |
+| Refill the bar | Rest, Resonant Soul, fallen stars, the mana flask | The mana flask is a Core alchemy flask with the Resonance property; three fallen stars or Resonium salts brew it. Its charges and finishes are alchemy's |
+| Refill a found card's charges | The scribe or a Sanctum's font, for Liquid Resonance from a jar or pipe | Ties charges to the tech side's Resonance |
+| Know a word | Ars' known-glyph list per player; Iron's learned-spell list per player | Unravelling and copying add to these two lists, nothing new |
+| Train | Channeling (casting), Arcana (writing, unravelling, copying), Summoning (summon cards); school marks are a count beside Channeling, not a skill | magic-by-act fix 6 stands |
+| Map a glyph to a school | One table, generated from `ars_data.py` into `exile_core/spellcraft/glyph_schools.json` | Used by marks, stains, scaling, crystals and dual-cast alike |
+| Preview a spell's path | The Focus lens (Act 2 accessory) | No material trait repeats it |
+| Burn, freeze | Vanilla fire ticks and freeze ticks (powder snow's) | Burning and Chilled are those, not new effects |
+| Wet, oiled, shocked, bloody, hallowed, cursed | Exile Core's stain effects | Rain and water only start Wet; the stain stays after you leave |
+| Throw a liquid | The Flask card, spending one charge of a Core alchemy flask | Coatings still go on blades and arrows, never on a focus (Magic tab) |
+
+## 1. Sentences: words, shapes and inflections
+
+Ars Nouveau already resolves a sentence: one **form** (shape), then **effects** (words), each followed by its
+**augments** (inflections), up to ten glyphs. Spellcraft keeps that engine and its spell book screen, and widens it.
+
+- **Shapes**: Projectile (a bolt), Touch, Self, Underfoot, Orbit, Rune (a trap: D&D's glyph of warding), and the zone
+  shapes Linger and Wall. Ars Elemental's Arc and Homing join them if it's adopted (Breadth, below).
+- **Words**: every utility effect the Ars family kept, plus the ten damage glyphs back (Harm, Flare, Explosion, Cold
+  Snap, Lightning, Crush, Wind Shear, Fangs, Wither, Hex). Each damage glyph opens with its Iron's school and costs
+  its reagent; Harm is a starter glyph again (the cantrip). Hex moves from blood to eldritch.
+- **Inflections** take D&D metamagic names in the lang (#385): Amplify is Empowered, Extend Time Extended, Split
+  Twinned, AOE Widened, Accelerate Hastened, Pierce Piercing, Dampen Muted, Sensitive Careful. Mechanics unchanged.
+- **Filters** (Ars Elemental, if adopted) make a word pick its target: only undead, only foes, never players.
+
+**Named spells** are Iron's Spells, unchanged: Fireball, Blizzard, Black Hole, the summons, about a hundred set pieces
+no grammar makes. You find, buy or forge them; you don't compose them.
+
+*Cost:* data only for the glyphs (`tools/progression/generators/ars/ars_data.py`: clear `CUT_DMG`); the names ride on
+#385; Ars Elemental is a roster add.
+
+## 2. Cards and decks (Noita)
+
+A **card** is one slot's worth of magic. There are three kinds:
+
+- **Sentence cards**: Ars' spell parchment, written from your spell book at the scribe's table (Ars does this now).
+  Any item can carry an Ars sentence (`SpellCasterRegistry.register`), so a card is a plain Exile item with Ars' caster.
+- **Named cards**: an Iron's spell written onto a card at the inscription table, from a scroll and a crystal chip. The
+  card carries Iron's spell container with one slot.
+- **Deck cards**: new Exile Core items that change how the cards after them are cast.
+
+| Deck card | What it does | Opens |
+| --- | --- | --- |
+| Twin cast, Triple cast | The next two (three) cards go off together | Twin 3, Triple 5 |
+| Trigger | The next card goes off from where this card's spell hits, aimed along its path | 3 |
+| Timer | The next card goes off from where this card's spell is after a beat | 3 |
+| Expiry | The next card goes off where this card's spell ends: a bolt that bursts at the end of its range | 5 |
+| Fan | The next cards spread in a fan instead of a line | 5 |
+| Flask | Throws or sprays the liquid in your belt flask (Stains and liquids, below) | 4 |
+| Echo | Casts a copy of the deck's first card (or, the Last Echo, its last) | 8 |
+| Divide | Casts the next card three times at a third of the strength each | 9 |
+
+**How a deck plays.** Each cast draws as many cards as the wand's **draw**, in order; deck cards pull in the cards
+they need. When the last card is played the wand **recharges** before it starts again from the top. A Twin cast at the
+end of a deck wraps round to the top, as in Noita. Named cards can be twinned and fanned; Trigger, Timer and Expiry on
+a named spell wait until Iron's projectiles can be followed (a check on the jar).
+
+**Why both levels.** A sentence is what one spell does. A deck is how spells are thrown: a frost zone that only opens
+where a fast bolt lands, three different bolts at once, a trap laid at the end of a beam. Most players will write
+short sentences and play with decks; the deep end is both.
+
+*Cost:* the deck runtime is the heart of Spellcraft. Exile Core reads the wand's slots, splits them into casts, and
+hands each sentence to Ars' resolver with the right origin: the caster, or a hit point through
+`SpellResolver.onResolveEffect` after Ars' `SpellResolveEvent.Post` reports where the last card landed. Named cards go
+through Iron's `AbstractSpell.attemptInitiateCast`. Checked in the jars on 2026-11-29: all of these are public API. Rules (draw, recharge, wrap, circles)
+live in `libs/exile-rules` with tests.
+
+## 3. Circles (D&D spell levels, worked out)
+
+Every sentence, named card and deck has a circle from 1 to 9.
+
+- **A sentence's circle** is its highest glyph tier, doubled, minus one (tier I is circle 1, II is 3, III is 5), plus
+  one for every two inflections, up to 9. Empowered is the upcast: each one is half a circle.
+- **A named card's circle** comes from its Iron's rarity at the level it's written: common 1 and 2, uncommon 3 and 4,
+  rare 5 and 6, epic 7 and 8, legendary 9.
+- **A deck's circle** is its highest card's circle, plus one for each Twin, Triple, Trigger, Timer or Expiry, up to 9.
+- **Channeling sets the highest circle you can cast**: circle *n* at Channeling 12*n* − 11 (1, 13, 25, 37, 49, 61, 73,
+  85, 97). **Arcana sets the highest circle you can write** onto a card, on the same steps.
+- **The act sets which words exist** (book tier and school, as the Ars family does now: tier I at Act 3, II at 5,
+  III at 8). The act gates what you can say; the skills gate how much at once.
+- Iron's ink rarities take Skyrim's tier names in the lang: Novice, Apprentice, Adept, Expert and Master.
+
+*Cost:* one pure function in `libs/exile-rules` with tests, and checks in Core on casting and on writing.
+
+## 4. Vessels: wands, staves and the rest
+
+**Wands and staves are Tinkers tools**, as the Magic tab says: a focus crystal (head), a shaft and a binding. Their
+parts carry Noita's wand stats as Tinkers material stats:
+
+| Part | Stats | |
+| --- | --- | --- |
+| Crystal | **Capacity** (slots), **draw** (cards per cast), **school** (its reagent) | A crystal may have one card **fused** in when it's grown: that card is added to every cast (Noita's always-cast) |
+| Shaft | **Cast delay** (time between casts), **spread** (how far off true a bolt flies) | |
+| Binding | **Recharge** (time after the deck runs out), **burn** (the Resonance its cards cost, as a fraction) | |
+
+A wand holds a short deck in one hand and casts quickly. A staff holds a long one in two hands, and can be held to
+charge: each second is a free Empowered on the next card, up to the staff's charge cap (Skyrim's charged spells, the
+Magic tab's charged casts at Channeling 45). There is no wand mana: every card draws on the one bar.
+
+Each material also keeps one **trait**, a verb ([material-roles.md](material-roles.md)). Examples: a copper shaft is
+*Conductive* (lightning chains once more), a silver binding *Hallowed* (holy words burn the undead), an obsidian shaft
+*Heatsink* (your fire never burns you), a starglass crystal *Bright* (bolts light the blocks they pass for a moment),
+and unstable materials like raw Resonium are *Unstable*: the deck plays in a random order (Noita's shuffle), in return for
+strong stats. The trait list goes to the gear family with the other Tinkers modifiers.
+
+**Editing a deck** happens at the Arcana bench: lay the wand on it and set cards along it in order, on a worktop with
+no menu (the Exile Tinkers fletching table's way). In the field the deck is fixed. An Expert-rank verb or a Sanctum
+lets you edit anywhere (Noita's shrine perk).
+
+**Found wands** (Noita, Terraria): wands drop as Apotheosis loot, like every Tinkers tool now (random materials,
+rarity, affixes), with a deck already in them rolled from the act's cards. A found wand is a gamble and a lesson:
+play it, or unravel it to learn what's on it.
+
+**The other vessels:**
+
+| Vessel | Holds | How it casts |
+| --- | --- | --- |
+| Tome | Pages: the Field tome 3, the Grimoire 6, the Codex 9. Each page is one card | Turn pages with the scroll wheel: D&D's prepared spells, a choice rather than a deck. Grimoire pages can be set as wards |
+| Scroll | One card, one cast | Anyone can read it, whatever their circle: how a mage hands a spell to a friend |
+| Sentry | A short deck | Ars' spell turret, reskinned: plays its deck on its own (the Magic tab's sentries) |
+| Construct core | One card | The construct casts it (the Magic tab: "the core decides what the construct does") |
+
+*Cost:* the largest build. Two tool types and five material stats in Exile Tinkers, the bench worktop, and Apotheosis
+loot entries (`tools/gen_apotheosis_loot.py` plus a loot function that rolls a deck). Check against the jars first:
+Ars' parchment and caster component, Iron's spell-container component, and whether a Tinkers tool can carry both.
+
+## 5. Learning and charges
+
+Tier I words are made at the scribe's table, as in Ars now. Everything above that, and every named spell, is
+**learned**:
+
+- **Found tomes**: glyphs and Iron's scrolls in ruin loot, echo worlds and Iron's own structures.
+- **The town scribe** sells words, scrolls and blank cards of the schools the town's act has opened.
+- **Boss loot**: every boss drops one word, scroll or deck card of the school its act opens, as the Lich does now.
+- **Unravelling** (Skyrim's disenchanting): break a found wand, card, sentry or scroll at the Arcana bench to learn
+  the words and cards in it. The item is gone; the knowledge is yours.
+- **Copying** (D&D's wizard): copy a found scroll into a tome page with charged ink. An Arcana roll decides it; a
+  failed copy spends the ink and keeps the scroll.
+- **Friends**: write any card you know onto a scroll and hand it over. In a pack for friends, spells are something
+  you trade.
+
+**Charges** (Noita's limited spells): a card you **found** but haven't learned has charges, shown on it. A spent card
+is refilled at the scribe or a Sanctum's font with Liquid Resonance, from a jar or a pipe. A card you write from words you **know** has no charges. So
+finding a Black Hole card is a few big moments; learning it makes it yours.
+
+*Cost:* loot tables and the scribe's stock are data. Unravelling, copying and charges are small Core handlers.
+
+## 6. Mastery (Skyrim's schools, D&D's traditions)
+
+Channeling stays the one casting skill. On top of it, every cast banks **marks** in its school, shown in the Ledger.
+At four thresholds you become an **Apprentice, Adept, Expert and Master** of that school, and each rank gives the
+school one new verb. A deck with cards from two schools banks marks in both.
+
+| School | Apprentice | Adept | Expert | Master |
+| --- | --- | --- | --- | --- |
+| Fire | Fire words dry what's wet | Kills by fire leave burning ground | Burning foes panic and flee | Your fire burns what can't burn (soul fire) |
+| Ice | Chilled foes' struck limb slows (First Aid) | Water you walk on freezes under you | Frozen foes shatter on a heavy hit | Your frost lingers on the ground and slows |
+| Lightning | Lightning chains to wet foes | And along metal: armour, rails, pipes | Casting charges Create batteries and Stormwire coils nearby | In a storm, call a strike anywhere you can see |
+| Holy | Light words light a dark room for a day | Heals splash onto allies near the target | Undead you hit can't heal | Raise a downed ally (First Aid) |
+| Nature | Growth words also water | Snares root a foe's legs | Poison spreads from a foe that dies of it | Call a thicket: a wall of thorns |
+| Evocation | Force words knock arrows aside | Gusts carry you: a second jump | Sculpt: your area spells skip allies | Overchannel: once a fight, a top-circle cast costs nothing |
+| Blood | With the bar empty, pay in health | A kill's blood fills the nearest altar | Bleeding foes leave a trail you can see | Bind a slain foe as a thrall for a fight |
+| Eldritch | Always sense magic nearby | Spells pass through one wall | Foes you hit lose track of you | Once a fight, rewind yourself five seconds |
+| Ender | Blinking leaves a point you can blink back to | Swap places with what you hit | Edit a wand's deck anywhere | Fold space: open your ender chest anywhere |
+
+**Tradition** (D&D's arcane tradition): at Channeling 50 you may swear to one school. Its ranks come at half the marks
+and its Master verb works twice a fight. Swearing again costs a ritual at the brazier and the marks above Adept in
+the old school.
+
+**Master spells** (Skyrim's master-level rituals): each school has one capstone, learned by a trial at the place the
+school opens with (the Nether for fire, the Warden's deep for eldritch, the End for ender). It's a named card of circle
+9, cast as a ritual: a long cast, standing still, and a component used up.
+
+*Cost:* marks and ranks are one Core store with rules tests; the 36 verbs are each small, built in waves (Apprentice
+first); traditions are one rule; master spells are nine small trials at places that exist.
+
+## 7. Casting feel
+
+- **Hands** (Skyrim): a wand in each hand, each playing its own deck. Keys are decided by situation through Exile
+  Core's `exile_keys` rules (HANDOFF Decisions, 2026-11-29).
+- **Dual-cast** (Skyrim): both hands holding the same school and cast together, and the cards go out one circle higher
+  (an Iron's level or an Empowered) for twice the Resonance.
+- **Concentration** (D&D): one sustained spell at a time, whichever kind: a switched-on Neo Vitae sigil, a Linger or
+  Wall, an Iron's self-buff tagged `exile_core:concentration`. A second ends the first. A hit for more than a quarter
+  of your health breaks it unless a Channeling roll holds; the Spellguard charm (Act 5) makes it hold.
+- **Components** (D&D): the school reagents are the components for writing. Circle 7 and up also use one up each
+  cast: a gem, a Resonium shard or a rare herb, named on the card.
+- **Overreach** (D&D's wild magic): you may cast one circle above your Channeling cap, and it may surge: a roll on the
+  surge table (it fizzles, it picks the wrong target, it turns you into a sheep for ten seconds, it goes off twice).
+  The table is data.
+- **Fallen stars** (Terraria): on a clear night, Resonium motes fall in the open and fade at dawn. One refills the bar
+  by a fixed amount. Three brew a **mana flask** (Core alchemy: a flask with the Resonance property, as the Magic tab
+  names it) that refills faster and brings **mana sickness**: spells do less for a short while, so flasks can't be
+  chained. From Act 3, Resonium salts brew it too. No permanent max-mana item: the pool grows only from
+  gear, implants and Resonant Soul.
+
+*Cost:* each rule is small, in Core with rules tests. Overreach is optional.
+
+## 8. Stains and liquids (Noita)
+
+A shared stain layer in Exile Core, used by spells, liquids, Tinkers weapons, alchemy coatings, weather and mobs. It
+is the general mechanism the Magic tab's "lightning that jumps along wet or metal foes" already assumes.
+
+**Stains** come from spells and from the world: stand in it, get hit by it, get rained on.
+
+| Stain | From | Reacts with |
+| --- | --- | --- |
+| Wet | Rain and snow outdoors (Weather 2), water, Bubble, the Rainleaf staff | Lightning chains to you and stuns; fire does half and leaves you steaming (blinded a moment); cold freezes you twice as fast. Washes off fire and oil |
+| Oiled | Oil (Create, Core alchemy), an oil flask | Fire bursts instead of burning; you slip on stone |
+| Chilled | Ice words, a cold room or biome (room climate, #436). It is vanilla's freeze ticks, the powder-snow meter | Full ticks freeze: stopped until hit or thawed |
+| Frozen | A full freeze meter | A heavy hit shatters it for a burst; fire thaws it |
+| Burning | Fire words, lava, burning ground. It is vanilla's fire ticks | Wind words spread it; water douses it |
+| Shocked | Lightning words | Metal armour and wet ground pass it on |
+| Bloody | Wounds (First Aid), blood words | Blood words cost less against you; the altar draws from the puddle you leave |
+| Hallowed | Holy words, holy water | Undead take double from everything until it ends |
+| Cursed | Eldritch and blood words | Holy words can't heal you |
+
+**Liquids are ammunition.** The Flask card throws or sprays what's in your belt flask: water to wet a crowd before a
+lightning card, oil before fire, lava, a Core alchemy brew to splash its effect, Liquid Resonance to refill an ally.
+Words that make liquid (Conjure Water, and new ones for oil and acid if the breadth pass finds them) leave real fluid
+in the world, which the pack's finite fluids keep.
+
+Reactions are one data table (`exile_core/stains/reactions.json`): a pair of stains, or a stain and a school, and what
+happens. Iron's damage carries its school; Ars' damage is mapped through the one glyph-school table. Storms make lightning mages
+strong and fire mages careful; a cold cellar is an ice mage's armoury; a flask of oil is a fire mage's best friend.
+
+*Cost:* medium. Six stains are new mob effects, and Chilled and Burning are vanilla's own meters; reactions a rules table with tests; weather and room climate already exist
+and only need to apply Wet and Chilled. The Flask card reads Core's flask item.
+
+## 9. Sanctums (optional; Noita's mountain shrines)
+
+A Sanctum is a small structure set into the deep mine (#321) every few hundred blocks down: a place to rest on the way
+down. It has an editing altar (edit decks without the bench), a scribe's shelf of cards to buy, a font that refills
+spent charges, and an offering stone that shows three random boons and lets you take one. Boons are verbs from a data
+table, drawn by act: your bolts bounce once, kills drop a fallen star, you can't be stained wet, your Twin casts cost
+nothing on a full bar. Taking one makes the stone go dark for you.
+
+*Cost:* one structure, one boon table, four block interactions. It depends on the deep mine and can wait.
+
+## 10. Breadth: addons
+
+*Being checked: which Ars Nouveau and Iron's Spells addons have NeoForge 1.21.1 builds for Ars 5.13.5 and Iron's
+3.16.4, and what they add.*
+
+## The ladder
+
+| Act | Spellcraft |
+| --- | --- |
+| 1 | Fallen stars; the first wands, each with one named card in a Starglass crystal; circles 1 and 2; marks start |
+| 2 | The Field tome (3 pages); dual-cast; concentration; scrolls between friends; ice, nature and holy marks |
+| 3 | Ars' novice book: sentences open with tier I shapes, inflections and Harm; the Arcana bench edits decks; Twin cast, Trigger and Timer; staves with charge; unravelling and copying; found wands in loot; sentries |
+| 4 | Fire; the Flask card, and stains start to matter with the Nether's burning |
+| 5 | Ars' apprentice book: tier II words (Flare, Explosion, Cold Snap, Crush, Wind Shear); Triple cast, Expiry and Fan; the Grimoire; traditions from Channeling 50 |
+| 6 | Eldritch; the first master trials (the Warden's deep) |
+| 7 | Circle 7 components; Master ranks start to land |
+| 8 | Ars' archmage book: tier III words (Lightning, Fangs, Wither, Hex); Echo; the Codex; ender |
+| 9 to 10 | Divide; implants grow the bar; Reach foci; the last master spells |
+
+## What this changes elsewhere
+
+- **magic-roots, Cast**: Ars' damage glyphs come back. Fighting has two authors, named spells and your own.
+- **Magic tab**: "Spells live in foci, not in a spellbook menu" holds: Ars' spell book is where you compose a
+  sentence; wands are what you fight with. "A wand casts the spell cut into its focus crystal" becomes "a wand plays
+  the deck laid along it, plus any card fused into its crystal". The Codex's "bound pages cast in sequence" is now
+  what every wand does, so the Codex is simply the largest tome.
+- **magic-by-act, fix 1** (crystals at Acts 1 and 2) is how Act 1 wands get made.
+
+## Building order
+
+Each slice is checked by itself and can be cut without breaking the others. The slices are listed on #528.
+
+1. Damage glyphs back, school-gated (data), and the glyph-school table. Ars 'n Spells check (#529). The jar check is
+   done (2026-11-29): Ars' caster registry, resolver and events, Iron's cast, pre-cast, damage and level events and
+   learned-spell list, and Tinkers' material stat registry are all public; Iron's projectile hooks are still to check.
+2. Circles (rules, then Core checks).
+3. Cards and the deck runtime, on a plain test wand.
+4. Wands and staves in Exile Tinkers, the bench worktop, found wands in loot.
+5. Stains and reactions, then the Flask card.
+6. Casting feel: concentration, dual-cast, fallen stars.
+7. Mastery: marks and ranks, then the Apprentice verbs; the rest in waves; traditions.
+8. Learning and charges: loot and the scribe, then unravelling, copying and charges.
+9. Master spells, overreach and Sanctums.
+
+## Built so far (2026-11-29, #528)
+
+Exile Core's `spellcraft/` package carries the rules out in the world; each mod's adapter is a thin file behind
+`ModList.isLoaded` (`compat/irons/IronsSpellcraft`, `compat/ars/ArsSpellcraft`, `compat/vitae/SigilConcentration`).
+`SpellBody` is the one seam: Iron's installs the bar, school power and focus schools, and nothing else names Iron's.
+
+- **Damage glyphs** back under their schools (slice 1, `9b0163a4`), and the glyph-school table in the progression
+  datapack, read by `GlyphSchools`.
+- **One book, one scaling**, Core's way (Ars 'n Spells was weighed on #529 and not taken: its affinity, progression,
+  "Resonance" bonus and cooldowns each duplicate a verb Spellcraft already owns). Ars' pool mirrors Iron's bar every
+  tick (Ars' own regeneration off, its maximum the bar's), and Ars damage is multiplied by Iron's spell power times the
+  school's. Ars sentences in Iron's spellbook slots wait for the deck runtime (cards on tomes, Building order 3).
+- **Concentration**: `Concentrating` holds one sustained spell per player. Self-buffs are `#exile_core:concentration`
+  (Iron's Oakskin, Evasion, Charged and the like), Neo Vitae's switched-on sigils and Ars' Linger and Wall entities
+  report through their adapters. A hit for a quarter of max health breaks it unless Channeling holds; the Spellguard
+  charm is a hook (`Concentrating.spellguard`) until the charm exists.
+- **Dual-cast**: an Iron's spellbook cast, or an Ars spell book cast, whose words are one school, with a focus of that
+  school in the off hand, goes out one level higher (Iron's) or with a free Empowered on each word (Ars), at twice the
+  Resonance (both Ars' checked and charged costs).
+- **Stains**: Wet from rain and water on every creature; spell hits from either mod react through `Reactions.DEFAULT`
+  (the `reactions.json` data file is still to come). Flask card and liquids wait for the deck runtime.
+- **Fallen stars**: `exile_core:fallen_star` falls near players on clear nights in the open and fades at dawn; using
+  one refills 40 Resonance; three make a mana flask in Core alchemy (the `fallen_star` ingredient). A mana flask's
+  Resonance (`AlchemyData.takeMana`) now reaches the bar, with Mana Sickness (spells at 75% for 10 s).
+- **Marks**: every cast banks a mark in its school (the `spell_mastery` attachment); ranks and verbs are Mastery's slice.
+- **Words**: the inflections read Empowered, Extended, Twinned, Widened, Hastened, Piercing, Muted and Careful (Core's
+  `assets/ars_nouveau/lang` override); a school's reagent says "Component: writes Fire words". Every kept boss drops one
+  word of its act (`tools/progression/generators/magic/spellcraft_words.py`: an Iron's scroll of an open school, or an
+  Ars glyph whose act has come, the newly opened school weighted three to one), and Iron's library and bookshelf chests
+  hold a tier I glyph one time in four. The town Scribe's stock waits for the town act system.

@@ -4,10 +4,12 @@ import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile_core.bestiary.client.BestiaryPage;
 import com.cybersicilian.exile_core.body.BodyClientState;
 import com.cybersicilian.exile_core.body.BodySync;
 import com.cybersicilian.exile_core.body.client.BodyClient;
 import com.cybersicilian.exile_core.ledger.Ledger;
+import com.cybersicilian.exile_core.ledger.LedgerPlaces;
 import com.cybersicilian.exile_core.ledger.LedgerView;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.purse.client.PurseClient;
@@ -35,7 +37,7 @@ import org.lwjgl.glfw.GLFW;
  * The Ledger, held open in front of you (#51; Design tab: the Ledger holds every progression surface). A leather
  * book with parchment pages and cloth ribbons, drawn over the world (no dimming, the game keeps running). Ribbons
  * or the scroll wheel turn the spreads: the character, feats, the three skill areas (click a skill for its
- * constellation of stars), meals and home, the body, the Leads (what you mean to do next) and Notes. Every number you plan with sits on one of these pages.
+ * constellation of stars), meals and home, the body, the Leads (what you mean to do next), the Places found and Notes. Every number you plan with sits on one of these pages.
  *
  * <p>Drawn with fills in the UI kit's colours until the art thread's sprites land; each surface checks for its
  * sprite first ({@code textures/gui/sprites/ledger/*.png}: cover, page_left, page_right, ribbon, star_taken,
@@ -44,13 +46,15 @@ import org.lwjgl.glfw.GLFW;
 public final class LedgerScreen extends Screen {
     // The UI kit: leather, brass, parchment, ink, and Resonance blue for what grows.
     static final int LEATHER = 0xFF4A2E1C, LEATHER_HI = 0xFF6B4A2E, BRASS = 0xFFB8913E, BRASS_DARK = 0xFF7A5A22;
-    static final int PAPER = 0xFFEADCB8, PAPER_SHADE = 0xFFD9C79E, PAPER_EDGE = 0xFFC8B488;
-    static final int INK = 0xFF3A2A1A, FADED = 0xFF8C785A, RED_INK = 0xFF8A2A1A, GOLD = 0xFFA8781A, RESONANT = 0xFF3F7FB8;
-    static final int BW = 320, BH = 200, PAGE_W = 142;
+    public static final int PAPER = 0xFFEADCB8, PAPER_SHADE = 0xFFD9C79E, PAPER_EDGE = 0xFFC8B488;
+    public static final int INK = 0xFF3A2A1A, FADED = 0xFF8C785A, RED_INK = 0xFF8A2A1A, GOLD = 0xFFA8781A, RESONANT = 0xFF3F7FB8;
+    static final int BW = 320, BH = 200;
+    public static final int PAGE_W = 142;
 
     enum Spread {
         SELF(0xFF8A2A22), FEATS(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
-        MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), NOTES(0xFF5A4A3A);
+        MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), PLACES(0xFF4A5A3A), NOTES(0xFF5A4A3A),
+        FISHING(0xFF2A5A7A), BESTIARY(0xFF2A6A5A);
 
         final int cloth;
 
@@ -86,6 +90,7 @@ public final class LedgerScreen extends Screen {
     private Skill open;
     /** The skill shown on an area's right page (hovered, or the last one hovered). */
     private Skill focus;
+    private final BestiaryPage bestiaryPage = new BestiaryPage();
     private int left, top;
     private final List<Hotspot> hotspots = new ArrayList<>();
 
@@ -211,7 +216,10 @@ public final class LedgerScreen extends Screen {
             case HOME -> home(g, mouseX, mouseY);
             case BODY -> body(g);
             case LEADS -> leads(g);
+            case PLACES -> places(g);
             case NOTES -> notes(g);
+            case FISHING -> fishing(g);
+            case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), mouseX, mouseY, lp(), rp(), pageTop(), pageBottom(), this::hot);
         }
         footer(g);
         for (Hotspot h : hotspots) {
@@ -249,17 +257,30 @@ public final class LedgerScreen extends Screen {
     }
 
     private void ribbons(GuiGraphics g, int mouseX, int mouseY) {
-        int x = left + 14;
-        for (Spread s : Spread.values()) {
+        Spread[] all = Spread.values();
+        Component[] labels = new Component[all.length];
+        int natural = 0;
+        for (int i = 0; i < all.length; i++) {
+            labels[i] = tr("tab." + all[i].name().toLowerCase(Locale.ROOT));
+            natural += Math.max(26, font.width(labels[i]) + 6);
+        }
+        // the ribbons always fit the cover: when they would run past it, every ribbon and its label narrow alike
+        int room = BW - 16 - 2 * (all.length - 1);
+        float k = Math.min(1f, room / (float) natural);
+        int x = left + (k < 1f ? 8 : 14);
+        for (int i = 0; i < all.length; i++) {
+            Spread s = all[i];
             boolean on = s == spread;
-            Component label = tr("tab." + s.name().toLowerCase(Locale.ROOT));
-            int w = Math.max(26, font.width(label) + 6);   // nine ribbons fit the cover's width
+            int w = Math.round(Math.max(26, font.width(labels[i]) + 6) * k);
             int y = top - (on ? 14 : 11);
             g.fill(x, y, x + w, top + 2, on ? s.cloth : darker(s.cloth));
             g.fill(x, y, x + w, y + 1, 0x30FFFFFF);
-            g.drawString(font, label, x + (w - font.width(label)) / 2, y + 3, on ? 0xFFF4E8C8 : 0xFFC8B898, false);
-            final Spread target = s;
-            hot(x, y, w, top + 2 - y, () -> turnTo(target, null), null);
+            g.pose().pushPose();
+            g.pose().translate(x + w / 2f, y + 3, 0);
+            g.pose().scale(k, k, 1f);
+            g.drawString(font, labels[i], -font.width(labels[i]) / 2, 0, on ? 0xFFF4E8C8 : 0xFFC8B898, false);
+            g.pose().popPose();
+            hot(x, y, w, top + 2 - y, () -> turnTo(s, null), null);
             x += w + 2;
         }
     }
@@ -818,6 +839,61 @@ public final class LedgerScreen extends Screen {
         };
     }
 
+    // ---- Places ----------------------------------------------------------------------------------------------
+
+    static final String[] COMPASS = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
+
+    /**
+     * The landmarks walked into (#348), newest first, left page then right: each place's name, then its kind, the
+     * day it was found and which way it lies from here. The coordinates are in its tooltip.
+     */
+    private void places(GuiGraphics g) {
+        LedgerClient.placesRead();
+        int x = lp(), y = pageTop();
+        header(g, tr("places"), x, y);
+        y += 20;
+        if (view.places().isEmpty()) {
+            wrap(g, tr("no_places"), x, y, PAGE_W - 6, FADED);
+            return;
+        }
+        boolean right = false;
+        int shown = 0;
+        for (LedgerPlaces.Place p : view.places()) {
+            if (y + 20 > pageBottom()) {
+                if (right) break;
+                right = true;
+                x = rp();
+                y = pageTop() + 4;
+            }
+            Component kind = placeKind(p.kind());
+            text(g, font.plainSubstrByWidth(p.name(), PAGE_W - 6), x, y, shown == 0 ? INK : 0xFF4A3A28);
+            String where = where(p).getString();
+            text(g, font.plainSubstrByWidth(tr("place_line", kind, p.day() + 1, where).getString(), PAGE_W - 10), x + 4, y + 10, FADED);
+            hot(x, y - 1, PAGE_W - 6, 20, null, List.of(lit(p.name()), kind.copy().withStyle(ChatFormatting.GRAY),
+                    tr("place_at", p.x(), p.y(), p.z()).copy().withStyle(ChatFormatting.GRAY)));
+            y += 22;
+            shown++;
+        }
+        if (shown < view.places().size()) right(g, tr("places_more", view.places().size() - shown).getString(), rp() + PAGE_W - 6, pageBottom() - 8, FADED);
+    }
+
+    /** A landmark kind ({@code observatory}) or another mod's structure id, named by the lang file or its path. */
+    static Component placeKind(String kind) {
+        String path = kind.substring(kind.indexOf(':') + 1);
+        String plain = path.isEmpty() ? "" : Character.toUpperCase(path.charAt(0)) + path.substring(1).replace('_', ' ');
+        return Component.translatableWithFallback("exile_core.ledger.place_kind." + path, plain);
+    }
+
+    /** Which way and how far a place lies from the reader, or "here"; places are in the overworld. */
+    private Component where(LedgerPlaces.Place p) {
+        var player = minecraft.player;
+        if (player == null || player.level().dimension() != net.minecraft.world.level.Level.OVERWORLD) return tr("place_far");
+        double dx = p.x() - player.getX(), dz = p.z() - player.getZ(), d = Math.sqrt(dx * dx + dz * dz);
+        if (d < 32) return tr("place_here");
+        int octant = Math.floorMod(Math.round((float) (Math.toDegrees(Math.atan2(dx, -dz)) / 45.0)), 8);
+        return tr("place_way", num(Math.round(d / 10.0) * 10.0), tr("dir." + COMPASS[octant]));
+    }
+
     // ---- Notes -----------------------------------------------------------------------------------------------
 
     /**
@@ -847,6 +923,46 @@ public final class LedgerScreen extends Screen {
             y = wrap(g, line, x, y, PAGE_W - 6, first ? INK : FADED) + 3;
             first = false;
         }
+    }
+
+    // ---- Fishing (#350): catches on the left, waters on the right; Tide's journal stays out of play -----------
+
+    private void fishing(GuiGraphics g) {
+        com.cybersicilian.exile_core.ledger.FishingPage page = com.cybersicilian.exile_core.ledger.FishingPage.latest;
+        int x = lp(), y = pageTop();
+        header(g, tr("fishing.caught", page.caught().size()), x, y);
+        y += 20;
+        if (page.caught().isEmpty()) wrap(g, tr("fishing.none"), x, y, PAGE_W - 6, FADED);
+        boolean right = false;
+        for (com.cybersicilian.exile_core.ledger.FishingPage.Caught c : page.caught()) {
+            if (y + 10 > pageBottom()) {
+                if (right) break;
+                right = true;
+                x = rp();
+                y = pageTop() + 4;
+            }
+            Component name = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(c.item())).getDescription();
+            Component water = tr("fishing.water." + c.water());
+            text(g, Component.literal("· ").append(name), x, y, INK);
+            List<Component> tip = new ArrayList<>(List.of(name, water.copy().withStyle(ChatFormatting.GRAY)));
+            if (!c.hours().isEmpty()) tip.add(tr("fishing.hours", c.hours()));
+            if (!c.weather().isEmpty()) tip.add(tr("fishing.weather", c.weather().replace(",", ", ")));
+            if (!c.moon().isEmpty()) tip.add(tr("fishing.moon", c.moon().replace(",", ", ")));
+            hot(x, y - 1, PAGE_W - 6, 10, null, tip);
+            y += 10;
+        }
+        if (right) return;
+        x = rp();
+        y = pageTop();
+        header(g, tr("fishing.waters"), x, y);
+        y += 20;
+        for (com.cybersicilian.exile_core.ledger.FishingPage.WaterLine w : page.waters()) {
+            text(g, tr("fishing.water." + w.water()), x, y, w.open() ? INK : FADED);
+            right(g, w.open() ? tr("fishing.open").getString() : w.perk().isEmpty() ? tr("fishing.at", w.level()).getString()
+                    : tr("fishing.at_node", w.level()).getString(), x + PAGE_W - 6, y, w.open() ? RESONANT : FADED);
+            y += 11;
+        }
+        if (page.reader()) wrap(g, tr("fishing.reader"), x, y + 6, PAGE_W - 6, FADED);
     }
 
     private void factor(GuiGraphics g, int x, int y, String key, double v, boolean isMult) {

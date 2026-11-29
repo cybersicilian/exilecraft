@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_legends.heat;
 
+import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -31,7 +33,8 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 /**
  * The heat hook. Event-driven only: {@link BlockEvent.NeighborNotifyEvent} fires whenever a block changes, and the
  * handler returns after one state check unless the changed block is fire or lava (a fire spreading, lava flowing).
- * Then it reads the material table for the six neighbors, and, indoors, for ice and snow within {@link #THAW_RADIUS}.
+ * Then it reads the material table for the six neighbors, and, in a room above freezing (Core's room climate, #436),
+ * for ice and snow within {@link #THAW_RADIUS}.
  * At most {@link #BUDGET} heat events are handled per level per tick, so a lava lake flowing costs a fixed amount.
  */
 public final class HeatEvents {
@@ -93,17 +96,28 @@ public final class HeatEvents {
         if (budgetUsed++ >= BUDGET) return;
         BlockPos at = event.getPos();
         HeatTable t = table;
+        Boolean warmRoom = null;
         for (Direction d : Direction.values()) {
             BlockPos n = at.relative(d);
             BlockState s = level.getBlockState(n);
             if (s.isAir()) continue;
             HeatTable.Material m = lookup.apply(s);
             if (m == null) continue;
-            HeatRules.Reaction r = HeatRules.react(m, source, t, !level.canSeeSky(n.above()));
-            apply(level, n, s, r, d.getOpposite());
+            if (m.thaws() && warmRoom == null) warmRoom = warmRoom(level, at);
+            boolean warm = m.thaws() && warmRoom && !level.canSeeSky(n.above());
+            apply(level, n, s, HeatRules.react(m, source, t, warm), d.getOpposite());
         }
         // Thawing is for heated rooms: a hearth or a lava channel indoors, not a forest fire or a lava lake.
-        if (budgetUsed <= THAW_BUDGET && !level.canSeeSky(at.above())) thawAround(level, at, source, t);
+        if (budgetUsed <= THAW_BUDGET && (warmRoom != null ? warmRoom : warmRoom(level, at))) thawAround(level, at, source, t);
+    }
+
+    /**
+     * True when the heat is in a closed room whose climate is above freezing (Core's {@link RoomClimates}, the fire
+     * itself counted): one hearth thaws a hut, but a cold room packed with ice stays frozen. Outdoors, never.
+     */
+    private static boolean warmRoom(ServerLevel level, BlockPos at) {
+        if (level.canSeeSky(at.above())) return false;
+        return RoomClimates.nearby(level, at, false).warmth() != RoomClimate.Warmth.FREEZING;
     }
 
     private static void apply(ServerLevel level, BlockPos pos, BlockState state, HeatRules.Reaction r, Direction fromHeat) {
@@ -139,6 +153,7 @@ public final class HeatEvents {
                     if (!s.is(BlockTags.ICE) && !s.is(BlockTags.SNOW)) continue;
                     HeatTable.Material mat = lookup.apply(s);
                     if (mat == null || level.random.nextFloat() > 0.25F) continue;
+                    // thawAround runs only in a warm room; an ice block poking out through the roof stays the weather's.
                     if (HeatRules.react(mat, source, t, !level.canSeeSky(m.above())) == HeatRules.Reaction.THAW) {
                         thaw(level, m.immutable(), s);
                     }

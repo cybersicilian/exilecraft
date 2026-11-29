@@ -63,6 +63,7 @@ key_key.disable_voice_chat:key.keyboard.n:NONE
 key_key.drop:key.keyboard.q:NONE
 key_key.exile_core.adrenaline_dodge:key.keyboard.x:NONE
 key_key.exile_core.ledger:key.keyboard.j:NONE
+key_key.exile_core.wiki:key.keyboard.i:NONE
 key_key.extendedae.set_amount:key.mouse.middle:NONE
 key_key.extendedae.viewpattern:key.keyboard.p:NONE
 key_key.forward:key.keyboard.w:NONE

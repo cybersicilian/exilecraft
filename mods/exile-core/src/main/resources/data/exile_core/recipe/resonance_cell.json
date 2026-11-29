@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N",
+    "F",
+    "N"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/electrum"
+    },
+    "F": {
+      "item": "exile_core:flask_body"
+    }
+  },
+  "result": {
+    "id": "exile_core:resonance_cell",
+    "count": 1
+  }
+}

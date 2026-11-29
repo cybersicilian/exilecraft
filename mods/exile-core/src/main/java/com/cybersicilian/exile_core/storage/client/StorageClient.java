@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.storage.client;
 
 import com.cybersicilian.exile_core.storage.InventoryLock;
 import com.cybersicilian.exile_core.storage.StockpileRegistry;
+import com.cybersicilian.exile_core.storage.StorageRegistry;
 import com.cybersicilian.exile_core.ui.client.BlockedSlot;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +20,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Client side of storage: stick posts (ropes, floor, tally slate), piles, and your own locked inventory rows. In play
+ * Client side of storage: stick posts (ropes, floor, tally slate), piles, gear racks, and your own locked inventory rows. In play
  * your own rows stop at one and the backpack you wear carries the rest (#16), and the inventory shows the pack's rows
  * as its own; so in any other screen your locked rows show blocked out ({@link BlockedSlot}), and pointing at one says
  * where the rest of your things are.
@@ -34,6 +35,7 @@ public final class StorageClient {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(StockpileRegistry.STICK_POST_BE.get(), PostRenderer::new);
             e.registerBlockEntityRenderer(StockpileRegistry.PILE_BE.get(), PileRenderer::new);
+            e.registerBlockEntityRenderer(StorageRegistry.STORAGE_BOX_BE.get(), GearRackRenderer::new);   // draws racks only
         });
         NeoForge.EVENT_BUS.addListener(StorageClient::drawLocks);
         NeoForge.EVENT_BUS.addListener(StorageClient::hover);

@@ -3134,6 +3134,21 @@
       "station": "create:mechanical_crafter"
     },
     {
+      "id": "exile_core:arrow_turret",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:fire_control",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "minecraft:redstone",
+      "act": 3,
+      "change": "retag"
+    },
+    {
       "id": "offroad:borehead_bearing",
       "act": 4,
       "change": "recipe",
@@ -11016,16 +11031,6 @@
       "station": "exile:masonry_table"
     },
     {
-      "id": "railwaysuntold:dead_end",
-      "act": 5,
-      "change": "hide"
-    },
-    {
-      "id": "railwaysuntold:start",
-      "act": 5,
-      "change": "hide"
-    },
-    {
       "id": "simulated:altitude_sensor",
       "act": 3,
       "change": "keep",
@@ -11265,7 +11270,7 @@
     {
       "id": "simulated:docking_connector",
       "act": 5,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 30,
       "station": "create:mechanical_crafter"
@@ -11609,7 +11614,7 @@
     {
       "id": "simulated:paired_docking_connector",
       "act": 5,
-      "change": "keep",
+      "change": "recipe",
       "skill": "engineering",
       "level": 30,
       "station": "create:mechanical_crafter"

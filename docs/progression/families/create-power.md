@@ -22,7 +22,7 @@ Five electricity addons became one line. For each job there is one system, and e
 | 0-2 | Create rotation only. Rolling mill (rods, wires) at Act 1; ethanol and plant oil by fermenting and pressing; bio-pellets | CA, Diesel, Biomass | — |
 | 3 | First electricity: alternator, electric motor, connectors and copper/gold/electrum spools, accumulator, tesla coil, capacitor. Fuses, breakers, lamps, switches, wooden utility poles, electric fence. Liquid-fuel burner, bulk fermenter | CA (bronze in every machine), Advanced Electricity, Diesel | Rotation to FE and back, wires that overheat past their rating, overload protection |
 | 4 | High voltage: steel pylons (128-block spans), transformers (2% loss), HV battery; steel doors | Advanced Electricity | A new place: long lines between bases |
-| 7 | Solar heating plate (sunlight heats a Create boiler; nickel); diesel engine and modular engine (steel pistons, plastic) on Oritech's refined diesel or Diesel's biodiesel; asphalt from Oritech heavy oil; Oritech cables join the same FE network | New Age, Diesel | A new fuel (sunlight, refined oil); free power waits for Act 7 |
+| 7 | Solar heating plate (sunlight heats a Create boiler; nickel); diesel engine and modular engine (steel pistons, plastic) on Oritech's refined diesel or Diesel's biodiesel; asphalt from Oritech heavy oil; the energy wires (Act 3) carry it to Oritech's machines | New Age, Diesel | A new fuel (sunlight, refined oil); free power waits for Act 7 |
 | 8 | Fission is Oritech's uranium reactor (late-tech; Ian 2026-11-29). New Age's thorium reactor, fuel and ore are cut | Oritech | — |
 
 Units: 1 FE = 100 J (1 FE/t = 2 kW), 1 su = 10 W. Crafts & Additions shipped free power (an alternator took 164 kW of
@@ -140,7 +140,8 @@ diesel** Oritech (late-tech, Act 7 finite wells; ruling R1); **asphalt** Diesel'
    still works alone, without fuses, pylons and lamps.)
 2. **Wires after Act 7.** Options: CA overhead wire and the Oritech fork's cables are two carriers on one FE network
    (wire spans between buildings, cables inside them); or CA connectors stop being craftable once Oritech arrives.
-   Recommend the first. Default applied: both stay, one network.
+   Recommend the first. Default applied: both stay, one network. Since #407 the cables are the energy wires (Ender IO
+   conduits, Act 3), not Oritech's energy pipe (cut).
 3. **One combustion engine.** Options: Diesel Generators' engines (small, then modular) or TFMG's engine line. Recommend
    Diesel's (scales by building it longer, Create-native, burns any fuel by tag). Default applied: Diesel's kept at Act
    7; TFMG's cut by materials.

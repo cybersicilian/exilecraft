@@ -13,12 +13,13 @@ Commons loads them on reload. It runs one arrival check at dawn per town (inside
 ```json
 {
   "name": "The Wayfinder",
-  "skin": "exile_frontier:textures/entity/specialist/wayfinder.png",
+  "order": 0,
+  "skin": "exile_frontier:textures/entity/resident/wayfinder.png",
+  "slim": true,
   "profession": "scribe",
   "room": "study",
   "work_block": "minecraft:lectern",
   "arrival": { "kind": "always" },
-  "needs": { "food": 1.0, "home": 1.0, "work": 1.0, "safety": 1.2, "community": 0.8 },
   "service": [
     { "kind": "min_relationship", "level": "friendly" },
     { "kind": "ledger_objective", "objective": "exile_frontier:map_the_reach" }
@@ -38,12 +39,13 @@ The id is the file path: `exile_frontier:wayfinder`.
 | Field | Required | Meaning |
 |---|---|---|
 | `name` | yes | Display name. A lang key also works. |
-| `skin` | yes | Texture path (see the art thread's paths). |
+| `order` | no | Arrival priority, default 100. At dawn the lowest `order` whose condition holds moves in; one specialist per town per dawn. Frontier: Wayfinder 0, Peddler 10, Mender 20, Archivist 30, Mechanist 40. |
+| `skin` | no | A 64×64 player-layout texture, e.g. `exile_frontier:textures/entity/resident/wayfinder.png`. Without one they wear the layered townsfolk look. |
+| `slim` | no | `true` draws the skin with slim (Alex) arms. Default `false`. |
 | `profession` | no | A Commons profession id. It sets what they produce and which skill they level. If it's missing, they don't work a job and only provide service. |
-| `room` | yes | The room type they need: `bedroom` plus this work room. |
+| `room` | no | The room type they need, default `bedroom`. Any other value is a Commons `RoomType` id the town must have. |
 | `work_block` | no | A block that must be in that room. It must have a block entity, because Core's `RoomSummaries` only reports those (for example a lectern or a crafter, not a smithing table). |
-| `arrival` | yes | `{"kind":"always"}`, or `{"kind":"flag","flag":"boss/foundry_keeper"}` (a world flag Frontier sets), or `{"kind":"holding","items":["minecraft:compass"]}` (any town member holds one at dawn). |
-| `needs` | no | Weights on the five needs, default 1.0. |
+| `arrival` | yes | `{"kind":"always"}`, or `{"kind":"flag","flag":"boss/foundry_keeper"}` (a world flag Frontier sets), or `{"kind":"holding","items":["minecraft:compass"]}` (an online player standing inside the town holds one at dawn). |
 | `service` | no | `ServiceGate` conditions; all must hold for them to trade or serve. Kinds: `min_relationship` (`level`), `ledger_objective` (`objective`), `town_stock` (`commodity`, `amount`), `not_hostile`. |
 | `goods` | no | Commodity ids they sell over the shop counter (#26). There are no merchant offers. |
 | `dialogue` | no | Lang keys per situation: `greet`, `refuse`, `bound`. A random line is picked. |

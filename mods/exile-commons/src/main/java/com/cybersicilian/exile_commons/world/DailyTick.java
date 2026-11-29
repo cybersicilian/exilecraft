@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.automata.Automaton;
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_core.automata.Automata;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
@@ -10,11 +12,10 @@ import com.cybersicilian.exile_commons.town.Migration;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.resident.ResidentDefinition;
 import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
+import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiPredicate;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import com.cybersicilian.exile_commons.town.Settlement;
 import java.util.ArrayList;
@@ -42,11 +43,9 @@ public final class DailyTick {
     public static CommodityRegistry goods = CommodityRegistry.defaults();
     public static Map<String, Profession> professions = Profession.defaults();
     public static int serverCap = ChunkKeeping.DEFAULT_SERVER_CAP;
-    private static BiPredicate<ServerLevel, String> arrivalFlag = (level, flag) -> false;
-
     /** Allows a content mod to supply its own progression flags without Commons depending on it. */
     public static void setArrivalFlagPredicate(BiPredicate<ServerLevel, String> predicate) {
-        arrivalFlag = java.util.Objects.requireNonNull(predicate);
+        SpecialistArrivals.setFlagPredicate(predicate);
     }
 
     private DailyTick() {
@@ -80,8 +79,9 @@ public final class DailyTick {
     public static void runDay(MinecraftServer server, SettlementData data, long day) {
         for (SettlementData.Town town : data.towns()) {
             Optional<ServerLevel> world = level(server, town.dimension);
+            world.ifPresent(l -> town.settlement.guards = guards(l, town));
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
-                    () -> world.flatMap(l -> specialistArrival(l, town)));
+                    () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
             world.ifPresent(l -> {
                 spawnPending(l, data, town);
                 report.migrant().ifPresent(id -> migrate(l, data, town, id));
@@ -92,52 +92,47 @@ public final class DailyTick {
             }
             ensureTownClaim(server, data, town, day);
         }
+        data.stepLinks();
         upkeep(server, data);
+        economyDay(server, data, day);
         data.setDirty();
     }
 
-    private static Optional<String> specialistArrival(ServerLevel level, SettlementData.Town town) {
-        if (!level.hasChunkAt(town.center)) return Optional.empty();
-        for (var entry : ResidentDefinitions.inArrivalOrder()) {
-            String id = entry.getKey().toString();
-            ResidentDefinition def = entry.getValue();
-            if (town.settlement.people.stream().anyMatch(p -> id.equals(p.specialist))
-                    || town.specialistReturnDay.getOrDefault(id, 0L) > town.settlement.day
-                    || !arrivalCondition(level, town, def.arrival()) || !hasWorkBlock(level, town.center, def)
-                    || !hasRoom(town, def)) continue;
-            return Optional.of(id);
+    /** Counts the coin in circulation, moves the server's price level and hands it to every market. */
+    static void economyDay(MinecraftServer server, SettlementData data, long day) {
+        var params = com.cybersicilian.exile_commons.economy.EconomyData.inflation();
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) see(data, p, day);
+        var report = data.economy().day(params, data.census(goods.all(), params.holdDays()), day);
+        com.cybersicilian.exile_commons.economy.Market.setPriceLevel(report.level());
+        if (Math.abs(report.inflation()) >= 0.005) {
+            ExileCommons.LOG.info("Price level {} ({}{}% today; money {}, demand {})",
+                    String.format(java.util.Locale.ROOT, "%.3f", report.level()), report.inflation() >= 0 ? "+" : "",
+                    String.format(java.util.Locale.ROOT, "%.1f", report.inflation() * 100), Coins.format(report.money()),
+                    Coins.format(Math.round(report.demand())));
         }
-        return Optional.empty();
     }
 
-    private static boolean hasRoom(SettlementData.Town town, ResidentDefinition def) {
-        if (def.room().equals("bedroom")) return true;
-        var room = com.cybersicilian.exile_commons.room.RoomType.byId(def.room());
-        return room != null && town.settlement.rooms.getOrDefault(room, 0) > 0;
+    /** Notes what a player holds, so their purse counts toward the money supply while they're offline too. */
+    static void see(SettlementData data, ServerPlayer p, long day) {
+        data.economy().see(p.getUUID(), com.cybersicilian.exile_core.purse.Purse.balance(p),
+                com.cybersicilian.exile_core.skills.ExileSkills.progress(p).characterLevel(), day);
     }
 
-    private static boolean arrivalCondition(ServerLevel level, SettlementData.Town town, ResidentDefinition.Arrival arrival) {
-        return switch (arrival.type()) {
-            case "always" -> true;
-            case "flag" -> arrival.flag().map(flag -> arrivalFlag.test(level, flag)).orElse(false);
-            case "player_has_item", "holding" -> level.getServer().getPlayerList().getPlayers().stream().anyMatch(player ->
-                    player.serverLevel() == level && town.contains(level, player.blockPosition())
-                            && player.getInventory().hasAnyMatching(stack -> arrival.items().contains(
-                            BuiltInRegistries.ITEM.getKey(stack.getItem()))));
-            default -> false;
-        };
+    @SubscribeEvent
+    public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        SettlementData data = SettlementData.get(p.getServer());
+        see(data, p, p.getServer().overworld().getDayTime() / 24000L);
+        data.setDirty();
     }
 
-    // The current ledger stores a count of bedrooms, not their positions. Check only loaded nearby blocks.
-    private static boolean hasWorkBlock(ServerLevel level, BlockPos center, ResidentDefinition def) {
-        if (def.workBlock().isEmpty()) return true;
-        ResourceLocation wanted = def.workBlock().get();
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-8, -4, -8), center.offset(8, 4, 8))) {
-            if (level.hasChunkAt(pos) && BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).equals(wanted)) {
-                return true;
-            }
-        }
-        return false;
+    /** Powered guard golems standing in town (loaded ones only; an unloaded town keeps no watch). */
+    static int guards(ServerLevel level, SettlementData.Town town) {
+        if (!level.hasChunkAt(town.center)) return 0;
+        return level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+                new net.minecraft.world.phys.AABB(town.center).inflate(SettlementData.TOWN_RADIUS),
+                m -> town.contains(level, m.blockPosition()) && Automata.powered(m)
+                        && Automata.duty(m).orElse(null) == Automaton.Duty.GUARD).size();
     }
 
     private static void spawnPending(ServerLevel level, SettlementData data, SettlementData.Town town) {
@@ -187,6 +182,7 @@ public final class DailyTick {
         }
         Migration.destination(place(from), places, Set.of()).flatMap(p -> data.town(p.id())).ifPresent(to -> {
             from.settlement.remove(id).ifPresent(person -> {
+                com.cybersicilian.exile_commons.town.TownEvents.left(from.settlement, person, "migrated");
                 to.settlement.people.add(person);
                 to.settlement.freeBedrooms--;
                 entity.setHome(to.center);

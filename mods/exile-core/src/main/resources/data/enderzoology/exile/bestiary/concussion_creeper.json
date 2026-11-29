@@ -9,5 +9,7 @@
   "drops": "enderzoology:entities/concussion_creeper",
   "weaknesses": [
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.enderzoology.concussion_creeper.lore",
+  "behaviour": "exile_core.bestiary.enderzoology.concussion_creeper.behaviour"
 }

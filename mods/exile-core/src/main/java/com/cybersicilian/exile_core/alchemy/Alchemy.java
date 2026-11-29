@@ -46,6 +46,7 @@ public final class Alchemy {
             e.accept(AlchemyRegistry.ROCK_SALT);
             e.accept(AlchemyRegistry.SALTPETER);
             e.accept(AlchemyRegistry.ALUM);
+            e.accept(AlchemyRegistry.GILT);
         }
     }
 }

@@ -5,6 +5,7 @@ import com.cybersicilian.exile.rules.FurnitureSpec;
 import com.cybersicilian.exile_core.data.FurnitureTable;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,6 +26,9 @@ public final class LevelBlockGrid implements BlockGrid {
         if (s.getBlock() instanceof DoorBlock) return Kind.DOOR;
         if (s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES)) return Kind.WINDOW;
         boolean solid = s.isCollisionShapeFullBlock(level, cursor);
+        // Chiseled blocks in a shell must remain boundaries even when their shape is partial.
+        if (BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals("chiselsandbits")
+                && FurnitureTable.INSTANCE.forBlock(s) != null) return Kind.WALL;
         // A lamp or torch is a light the fill walks through; a glowing full block is part of the wall.
         if (s.getLightEmission(level, cursor) > 0 && !solid) return Kind.LIGHT;
         if (FurnitureTable.INSTANCE.forBlock(s) != null) return Kind.OPEN;

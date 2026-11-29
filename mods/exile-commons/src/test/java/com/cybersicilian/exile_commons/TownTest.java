@@ -31,6 +31,18 @@ class TownTest {
     }
 
     @Test
+    void poweredGuardGolemsRaiseSafetyUpToACap() {
+        Settlement s = village(1);
+        assertEquals(50, s.safetyWithGuards(), 1e-9);
+        s.guards = 2;
+        assertEquals(60, s.safetyWithGuards(), 1e-9);
+        s.guards = 40;
+        assertEquals(75, s.safetyWithGuards(), 1e-9);
+        s.safety = 95;
+        assertEquals(100, s.safetyWithGuards(), 1e-9);
+    }
+
+    @Test
     void moodSetsPricesAndWork() {
         assertEquals(0.8, Mood.priceFactor(100), 1e-9);
         assertEquals(1.2, Mood.priceFactor(0), 1e-9);

@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/flutter",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.flutter.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.flutter.behaviour"
 }

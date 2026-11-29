@@ -29,6 +29,7 @@ public final class ExileClient {
         }));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init();
         com.cybersicilian.exile_core.client.keys.KeyContexts.init(modBus);
+        com.cybersicilian.exile_core.client.wiki.WikiLookup.init(modBus);
         com.cybersicilian.exile_core.cue.client.CueRenderer.init();
         com.cybersicilian.exile_core.cue.client.SpeechRenderer.init();
         com.cybersicilian.exile_core.chemistry.client.MakeupTooltips.init(modBus);
@@ -42,6 +43,9 @@ public final class ExileClient {
             com.cybersicilian.exile_core.compat.client.CuriosCompat.init();
             modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(
                     com.cybersicilian.exile_core.elytra.client.ElytraBackRenderer::register));
+        }
+        if (net.neoforged.fml.ModList.get().isLoaded("firstaid")) {
+            com.cybersicilian.exile_core.body.compat.client.FirstAidStatus.init();
         }
         if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedbackpacks")) {
             com.cybersicilian.exile_core.compat.pack.client.PackClient.init(modBus);

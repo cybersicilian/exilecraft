@@ -381,7 +381,7 @@ The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 
 | Gear (conflicts) | Stuff & Additions (tools), Protection Pixel (armor), Goggles (helmets) | The gear rule says no non-Tinkers gear: their tools and armor become Tinkers modifiers or parts, and the goggle function becomes a Tinkers helmet modifier |
 | Building and decor | Deco, Design n' Decor, Framed, Copycats+, Bits 'n' Bobs, Interiors, Wooden Sails, Harmonics, Let The Adventure Begin (structures) | Fine as they are. Let The Adventure Begin's structure loot goes into the Exile Core loot tables |
 | Food | Garnished, Confectionery, Cafe | Fine; they feed the flask recipes |
-| Economy | Numismatics | Cut. Copper, silver, gold and platinum coins replace it as trade money, and orbs stay crafting currency |
+| Economy | Numismatics | Cut. Copper, silver and gold coins and diamond chips replace it as trade money, and orbs stay crafting currency |
 
 Not on 1.21.1, so they're out unless we port them: Destroy (1.20.1), Northstar (1.20.1), Interactive (1.20.1), Steam 'n' Rails official (1.20.1), Dynamic Village (1.20.1), Blazing Hot (1.20.1). Destroy's kinetic parts are on 1.21.1 as Petrol's Parts.
 
@@ -515,7 +515,7 @@ The first nine residents:
 | Resident | Arrives when | Offers |
 | --- | --- | --- |
 | Wayfinder | The first valid room exists | Advice: shows the next Ledger step and opens its recipes in the recipe viewer |
-| Peddler | A player carries any coin (copper, silver, gold or platinum) | Torches, rope, basic Create parts, Tinkers patterns |
+| Peddler | A player carries any coin (copper, silver, gold or a diamond chip) | Torches, rope, basic Create parts, Tinkers patterns |
 | Mender | Any player owns a flask | Heals for coins, refills flasks, clears debuffs |
 | Tinker-Smith | A Tinkers smeltery is built | Casts, patterns and repairs; buys spare materials |
 | Sapper | A player holds an explosive | Mining charges and Create Big Cannons ammo |
@@ -661,7 +661,7 @@ The weaker town sets the best link a pair can have. Carts, boats and trains on t
 5. Found a town with a Charter block from the Ledger. Villagers migrate in when it has rooms, food and jobs; town folk follow by Frontier's rules.
 6. Defend it. Raids and Dissonance hit Safety, and a lost fight costs stock and people.
 
-**Money stays bounded.** Trade money is four coins: copper, silver, gold and platinum, with 100 of each worth one of the next (Ian, 28 Nov 2026). They replace Numismatics, ride in a coin purse or a chest, and merge and split on their own. Orbs stay crafting currency that villages don't buy. Each act has a top coin: copper in Acts 0 to 1, silver in 2 to 4, gold in 5 to 7, platinum from Act 8. Coins enter when a settlement buys from a player and as mob, boss and dungeon drops (mobs killed with no player nearby drop none, so farms don't mint coins), and leave through purchases, wages, rent, repairs and rerolls, so the supply can't run away. Coins that build up in a treasury are what lets a town buy more, so a well-run town is a richer customer.
+**Money stays bounded.** Trade money is four coins: copper, silver and gold coins and the diamond chip, with 100 of each worth one of the next (Ian, 28 Nov 2026). They replace Numismatics, ride in a coin purse or a chest, and merge and split on their own. Orbs stay crafting currency that villages don't buy. Each act has a top coin: copper in Acts 0 to 1, silver in 2 to 4, gold in 5 to 7, platinum from Act 8. Coins enter when a settlement buys from a player and as mob, boss and dungeon drops (mobs killed with no player nearby drop none, so farms don't mint coins), and leave through purchases, wages, rent, repairs and rerolls, so the supply can't run away. Coins that build up in a treasury are what lets a town buy more, so a well-run town is a richer customer.
 
 **Chunk loading is paid for by the economy.** Away from players, chunks stay loaded only because a settlement keeps them (Ian, 28 Nov 2026). There are no standalone chunk loaders in the pack. Settlements themselves never need loading, because their ledger simulates while unloaded; loading is for your machines and farms.
 

@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_cave"
   ],
-  "drops": "friendsandfoes:entities/rascal"
+  "drops": "friendsandfoes:entities/rascal",
+  "lore": "exile_core.bestiary.friendsandfoes.rascal.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.rascal.behaviour"
 }

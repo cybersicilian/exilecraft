@@ -42,6 +42,10 @@ public final class Settlement {
     public final Set<String> features = new HashSet<>();
     /** 0 to 100, from walls, light, guards, minus Dissonance, raids, deaths, pollution and garbage. */
     public double safety = 50;
+    /** Safety each powered guard golem adds, and the most guards can add together. */
+    public static final double SAFETY_PER_GUARD = 5, GUARD_SAFETY_CAP = 25;
+    /** Powered guard golems in town today (Exile Core automata, guard duty), counted by the world glue each day. */
+    public int guards;
     /** 0 to 100, from a market square, bell, taverns, shrines, festivals. */
     public double community = 50;
     public Tier tier = Tier.HAMLET;
@@ -57,6 +61,11 @@ public final class Settlement {
 
     public int population() {
         return people.size();
+    }
+
+    /** Safety with the guards' share: each powered guard golem adds {@link #SAFETY_PER_GUARD}, up to the cap. */
+    public double safetyWithGuards() {
+        return Needs.clamp(safety + Math.min(GUARD_SAFETY_CAP, Math.max(0, guards) * SAFETY_PER_GUARD));
     }
 
     public double averageMood() {
@@ -119,7 +128,7 @@ public final class Settlement {
         Map<String, Double> made = new HashMap<>();
         Map<String, Integer> seats = new HashMap<>();
         for (Townsperson p : people) {
-            if (p.profession == null) {
+            if (p.profession == null || Absences.away(this, p)) {
                 continue;
             }
             Profession job = professions.get(p.profession);
@@ -202,7 +211,7 @@ public final class Settlement {
             p.needs.food = smooth(p.needs.food, foodScore);
             p.needs.home = smooth(p.needs.home, home);
             p.needs.work = smooth(p.needs.work, work);
-            p.needs.safety = smooth(p.needs.safety, safety);
+            p.needs.safety = smooth(p.needs.safety, safetyWithGuards());
             p.needs.community = smooth(p.needs.community, community);
             p.needs.modifier = MoodModifiers.total(this, p);
         }

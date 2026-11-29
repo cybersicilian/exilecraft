@@ -1,0 +1,10 @@
+{
+  "tag": "c:ingots/scorchsteel",
+  "material": "exile_tinkers:scorchsteel",
+  "work_temp": 1000,
+  "anvil": 2,
+  "treatment": "quench",
+  "quench_in": [
+    "exile_tinkers:lava"
+  ]
+}

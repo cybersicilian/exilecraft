@@ -55,7 +55,7 @@ public final class Sessions {
     /** Opens the player's view at this post. Any number of players may command from one post at once. */
     public static void open(ServerPlayer player, BlockPos post) {
         Session s = track(player.getUUID(), player.level().dimension(), post, CommandConfig.sightRange());
-        PacketDistributor.sendToPlayer(player, new CommandNetwork.OpenView(post, s.range()));
+        PacketDistributor.sendToPlayer(player, new CommandNetwork.OpenView(post, s.range(), PostRules.territory(player.serverLevel(), post)));
     }
 
     /** Every open session, by player; read-only. */
@@ -108,7 +108,8 @@ public final class Sessions {
             if (p == null) {
                 OPEN.remove(id);
             } else if (p.level().dimension() != s.dimension() || !p.level().getBlockState(s.post()).is(CommandRegistries.COMMAND_POST.get())
-                    || p.distanceToSqr(s.post().getCenter()) > (REACH + 1) * (REACH + 1)) {
+                    || p.distanceToSqr(s.post().getCenter()) > (REACH + 1) * (REACH + 1)
+                    || !PostRules.townStands(p.serverLevel(), s.post())) {
                 end(p);
             }
         }

@@ -27,6 +27,9 @@
     ],
     "resonant": [
       "minecraft:amethyst_shard"
+    ],
+    "gilded": [
+      "exile_core:gilt"
     ]
   }
 }

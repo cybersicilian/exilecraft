@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/leafcutter_ant",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.leafcutter_ant.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.leafcutter_ant.behaviour"
 }

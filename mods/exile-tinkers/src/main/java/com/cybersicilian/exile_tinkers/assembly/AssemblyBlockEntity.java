@@ -33,7 +33,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 /**
  * The parts laid on a bench and the joint being made of them ({@link Fitting.Joint}). The parts, the tool they are
@@ -42,8 +41,8 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  */
 @KeepsState.Exempt("A worksite: parts laid on a bench; breaking it returns them.")
 public class AssemblyBlockEntity extends BlockEntity {
-    /** The most parts a Tinkers tool takes. */
-    public static final int MAX_PARTS = 4;
+    /** The most stacks a plan takes: a Tinkers tool's four parts, or a gun's three and its fittings. */
+    public static final int MAX_PARTS = 6;
     /** Smithing XP for a tool put together, raised by its grade; the first of each tool counts five times. */
     static final double XP_PER_TOOL = 4.0;
 
@@ -76,7 +75,7 @@ public class AssemblyBlockEntity extends BlockEntity {
 
     /** Lays another part beside the ones there; false when it won't take it (full, or the head is already seated). */
     boolean add(ServerPlayer player, ItemStack stack) {
-        if (joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.isPart(stack)) {
+        if (joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack)) {
             Cue.no(player, worldPosition);
             return false;
         }
@@ -89,7 +88,7 @@ public class AssemblyBlockEntity extends BlockEntity {
 
     /** An empty-hand use: turn to the next tool these parts make, and show its ghost. */
     void cycle(ServerPlayer player) {
-        List<ToolPlans.Plan> plans = ToolPlans.plans(level, parts);
+        List<Plan> plans = ToolPlans.plans(level, parts);
         if (joint.seated() || plans.size() < 2) {
             if (!preview.isEmpty()) {
                 Cue.show(player, worldPosition, preview);
@@ -114,7 +113,7 @@ public class AssemblyBlockEntity extends BlockEntity {
      * struck the joint (and so wears the hammer).
      */
     boolean strike(ServerPlayer player, double offset, long now) {
-        Optional<ToolPlans.Plan> chosen = plan == null ? Optional.empty() : ToolPlans.plan(level, parts, plan);
+        Optional<Plan> chosen = plan == null ? Optional.empty() : ToolPlans.plan(level, parts, plan);
         if (chosen.isEmpty()) {
             Cue.no(player, worldPosition);   // these parts don't make a tool yet
             return false;
@@ -143,20 +142,15 @@ public class AssemblyBlockEntity extends BlockEntity {
     }
 
     /** The joint is locked: build the tool, grade it, and pop it up off the bench. */
-    private void finish(ServerPlayer player, ToolPlans.Plan chosen) {
-        ItemStack tool = chosen.build();
+    private void finish(ServerPlayer player, Plan chosen) {
+        ForgeQuality fit = Fitting.grade(joint.tilt());
+        ItemStack tool = chosen.finish(fit);
         ServerLevel server = (ServerLevel) level;
         if (tool.isEmpty()) {
             Cue.no(player, worldPosition);
             joint = Fitting.Joint.fresh(parts.size());
             sync();
             return;
-        }
-        ForgeQuality fit = Fitting.grade(joint.tilt());
-        ToolStack stack = ToolStack.from(tool);
-        if (ForgedTools.apply(stack, chosen.ordered(), Optional.of(fit))) {
-            stack.rebuildStats();
-            stack.updateStack(tool);
         }
         ForgeQuality grade = ForgedTools.grade(chosen.ordered(), Optional.of(fit));
         ExileXp.awardFirst(player, Skill.SMITHING, XP_PER_TOOL * parts.size() * (1.0 + 0.25 * grade.ordinal()),
@@ -175,9 +169,9 @@ public class AssemblyBlockEntity extends BlockEntity {
     }
 
     /** Re-reads which tool the parts make: the given plan, the current one if still made, or the first. */
-    private void replan(Optional<ToolPlans.Plan> to) {
-        List<ToolPlans.Plan> plans = ToolPlans.plans(level, parts);
-        ToolPlans.Plan pick = to.orElse(null);
+    private void replan(Optional<Plan> to) {
+        List<Plan> plans = ToolPlans.plans(level, parts);
+        Plan pick = to.orElse(null);
         if (pick == null) {
             pick = plans.stream().filter(p -> p.id().equals(plan)).findFirst()
                     .orElse(plans.isEmpty() ? null : plans.getFirst());

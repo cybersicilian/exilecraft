@@ -64,7 +64,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "exile_commons:platinum_coin",
+          "name": "exile_commons:diamond_chip",
           "type": "minecraft:item",
           "weight": 2
         },
@@ -270,7 +270,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "exile_commons:platinum_coin",
+          "name": "exile_commons:diamond_chip",
           "functions": [
             {
               "function": "minecraft:set_count",

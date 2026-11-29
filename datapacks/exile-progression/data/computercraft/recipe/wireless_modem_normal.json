@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "computercraft"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "X": {
+      "tag": "c:ender_pearls"
+    }
+  },
+  "pattern": [
+    "IWI",
+    "WXW",
+    "IWI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "computercraft:wireless_modem_normal"
+  }
+}

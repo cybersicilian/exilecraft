@@ -10,5 +10,7 @@
   "weaknesses": [
     "blunt",
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.variantsandventures.murk.lore",
+  "behaviour": "exile_core.bestiary.variantsandventures.murk.behaviour"
 }

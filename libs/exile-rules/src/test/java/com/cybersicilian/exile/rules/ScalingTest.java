@@ -43,7 +43,7 @@ class ScalingTest {
         assertEquals(1_234_567, p.totalCopper());
         assertEquals("copper", Coins.topCoinForAct(0));
         assertEquals("silver", Coins.topCoinForAct(4));
-        assertEquals("platinum", Coins.topCoinForAct(11));
+        assertEquals("diamond", Coins.topCoinForAct(11));
         assertEquals(18, Inventory.slotsForAct(0));
         assertEquals(27, Inventory.slotsForAct(3));
         assertEquals(54, Inventory.slotsForAct(9));

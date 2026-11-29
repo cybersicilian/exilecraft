@@ -1,0 +1,265 @@
+# Invasions, what they leave, and base defence
+
+Ian, 2026-11-29: "Let's figure out more invasions / raid type events and flesh that out, as well as content that
+comes from it and the base defense system."
+
+This builds on [invasions-and-command.md](invasions-and-command.md) (the invasion framework, the Hollowed Muster and
+the Command Post) and [ammo-and-turrets.md](ammo-and-turrets.md) (ammo stores and the turret core). It answers the
+first two open calls on #423 (more invasions; who moves in after a victory) and gathers the per-rung events already
+sketched in [the Acts 5 onward mechanics](inspiration/2026-11-29-acts-5-onward-mechanics.md) (#533) into one roster.
+Status: **all four calls decided** (Ian, 2026-11-29); next is building it (#555, #556, #557).
+
+## What exists
+
+| Piece | Where | State |
+| --- | --- | --- |
+| Nightly bands with a named leader who escapes, comes back and learns a Trick (fire ward, climbers, shields, ranged, sappers) from how its last band died | Legends `raids/RaidManager`, `RaidDirector`, `Trick`, `DeathCause` | Built |
+| Invasions: herald at dusk, waves from different sides, a boss bar of points, breachers, victory flag, defeat at the second dawn (Safety lost) | Legends `raids/invasion/`, `legends/invasions/*.json` | Built; one roster, the Hollowed Muster (#421 playtest) |
+| Turrets: arrow turret, CBC fire control; gun turret and coin turret planned | Core `defense/` | Built (#477, #478, #505 open) |
+| Sentries for Summoning: Spark post 3, Frost spire 4, Grave bell 5, Storm coil 7, Perch crystal 8 | [combat-classes.md](progression/combat-classes.md) | Designed (#543) |
+| The watch (guards per eight people), Command Post orders and roles (mender, hauler, guard, medic) | Commons, Exile Command | Built |
+| Disaster relief: stores spoil, Safety falls, relief asks go up, helpers are remembered | Legends `relief/` ([weather.md](weather.md)) | Built |
+
+What is missing: only one invasion, attackers that only test one thing (is the wall hard?), nothing an invasion
+leaves behind but a flag, and no defence piece made for a particular threat.
+
+## Rules every invasion keeps
+
+1. **One verb each.** Like bosses and materials, each invasion asks one thing of the town's defence that no other
+   asks first: hold a hard wall, stop climbers, stop diggers, guard the stores. Two invasions with the same verb are
+   a collision. Later invasions combine verbs that came before.
+2. **Lean per piece, many pieces.** Each invasion is a data file, its mobs (most already planned elsewhere), at most
+   one new raider role, and one drop. No invasion adds a new mechanic layer.
+3. **An honest herald.** The herald at dusk names the side, the force and the roles coming ("Sappers march with
+   them"), so the day before is spent building the right answer. Nothing spawns inside the walls or in a player's
+   sight.
+4. **The drop builds its own answer.** What an invasion drops makes the piece that beats it best, so the first one
+   is hard and the repeats get easier. That is the farm loop players come back for.
+5. **They come back (Ian, 2026-11-29: "each one isn't necessarily a one and done").** An invasion is never used
+   up. Once unlocked it stays in the pool and returns on its own chance and cooldown, at any town, for the rest of
+   the game, so a late-game night can still bring the Shard Brood. Winning sets its flag the first time; every win
+   drops a banner.
+6. **Losing costs the town, not the player.** A lost invasion sacks the town through the relief system that
+   disasters use already, so friends can rally to it afterwards.
+
+## Framework additions (Legends)
+
+All of this is fields on the invasion file plus one goal per role. Nothing else changes.
+
+**Roles, shared with the bands.** Today the bands' roles pick a mob type (a spider climbs, a creeper saps) and the
+invasion's roles are just fighter and breacher. Merge them into one `RaidRole` with a behaviour goal per role that
+can go on any mob, so a Hollowed vindicator can dig and a band leader's Trick and an invasion's role are the same
+thing.
+
+| Role | What it does | First seen |
+| --- | --- | --- |
+| Fighter | Marches on the target and fights what it meets | Built |
+| Breacher | Breaks soft blocks (doors, planks, glass) in its way | Built |
+| Climber | Climbs any wall face; it can't climb past an overhang | Shard Brood, Act 2 |
+| Sapper | Digs under the wall at its lowest point, through blocks softer than stone bricks | Undermining, Act 3 |
+| Thief | Goes for the stores, takes a stack and runs for the edge of town; carries it until killed | Gleaning, Act 4 |
+| Arsonist | Throws fire at flammable blocks in range | Cinder Host, Act 5 |
+| Flier | Flies over walls; dives at whoever stands in the open | Storm Night, Act 5 |
+| Bombard | Sets up 40 to 64 blocks out behind a shield bearer and shells the walls | Starfall Muster, Act 8 |
+
+**`when`.** Beside `unlock` (a flag) and `chance`: `night` (default), `thunder` (a thunderstorm night), `new_moon`,
+`day`, `pollution` (the region above Core's pollution line), and `first_on` (a flag whose setting brings the
+first one at once: a hangar opened, a Reach key taken; after that it recurs like the rest). The world holds at most
+one invasion a night, and a town rests 5 days after one.
+
+**`target`.** What the force goes for: `centre` (default), `stores` (Commons stockpiles), `loudest` (the block
+making the most sound nearby), `polluter` (the machine adding the most pollution) or `players` (those in the
+open).
+
+**Standard-bearer.** The last wave carries one standard-bearer. Killed, it drops that invasion's war banner (below).
+
+**Sacked** (decided, Ian, 2026-11-29). A defeat fires a `sacked` town event that `relief/ReliefHooks` handles like a disaster: 15% of every
+store is taken (thieves' stolen stacks come on top), Safety falls as now, and two relief asks go up. A thief who
+reaches the edge of town teleports away and its stack is gone, counted in the sack.
+
+## The roster
+
+Thirteen designs. The first is built; the rest are data on the framework above once their mobs exist.
+
+| # | Invasion | Act | When | Who comes | Verb (what it tests) | Target |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | **The Hollowed Muster** | 1 | After the Tolling Ring, night | Hollowed: pillagers, vindicators, a witch, an evoker, a ravager | Hold a hard wall (breachers) | Centre |
+| 2 | **The Shard Brood** | 2 | After the Splinter Matriarch, night | Shardlings and brood mothers from the Dissonance | Stop climbers (a lip on the wall) | Centre |
+| 3 | **The Undermining** | 3 | After the Mossback Engine, night | Creeper kin from below: Creeper Overhaul's cave and dripstone creepers | Stop diggers (foundations, water) | Centre |
+| 4 | **The Gleaning** | 4 | After the Foundry Keeper, new moon | Endermen (Enderman Overhaul's kinds), led by an elder | Guard the stores, catch the runner | Stores |
+| 5 | **The Cinder Host** | 5 | After the Slag Regent, night | The Nether: a Wildfire (Friends&Foes) leading blazes and piglin brutes | Fire (stone roofs, water) | Centre |
+| 6 | **Storm Night** | 5 | After the Gale Orrery, thunderstorm night | Gale-riders | Fliers (roofs, anti-air) | Players |
+| 7 | **The Hush** | 6 | After the Warden, night | Blind listeners from the Otherside | Sound (quiet machines, lure them) | Loudest |
+| 8 | **Smog Night** | 7 | After the Wither, region above the pollution line | Soot wraiths | Guard the stacks, clean the air | Polluter |
+| 9 | **The Starfall Muster** | 8 | After the Ender Dragon, night | Hollowed and Starborn, with bombards | Siege from range (sortie or counter-fire) | Centre |
+| 10 | **The Eclipse** | 8 | One day in ten after the Seal breaks | Starborn elites in daylight | A hunt, not a siege: elites with one trick each | Players |
+| 11 | **Hangar crews** (three) | 9 | First when its hangar opens, then recurs | The war engine's crew | An exam: two earlier verbs at once (below) | Centre |
+| 12 | **Reach incursions** (four) | 10 | First when its key is taken, then recurs | The Reach's mobs, with its hazard over the town for the night | Defend under the Reach's hazard | Centre |
+| 13 | **The Last Muster** | 11 | First when the fourth key is taken, then recurs until the Hollow Star falls | Every Hollowed role at once; Hollowed defectors fight for the town | The final exam | Centre |
+
+Notes, one per row:
+
+1. **Hollowed Muster.** As built. Its herald now names breachers, and its last wave carries the standard.
+2. **Shard Brood.** Shardlings are the Dissonance's planned mob (Shardglass). Climbers scale any face, so the
+   answer is an overhang: a wall with a one-block lip, or barbed coping, which knocks a climber off and cuts it.
+3. **Undermining.** Creepers that learned to dig come up from the caves under a town. Sappers tunnel at the wall's
+   lowest point and blow inside. A wall with three blocks of foundation, or water or lava beneath it, stops them;
+   the listening drum, made from their rumble sacs, warns where they dig.
+4. **Gleaning.** Endermen come at new moon, lift a stack from the stores and walk for the edge of town, the stack
+   held in their arms where everyone can see it. One carrying can't teleport, so it can be caught (the fair tell).
+   Strongboxes are passed by, and a thief killed in town drops what it carried.
+5. **Cinder Host.** The Nether answers the Slag Regent's fall. A Wildfire leads; blazes are the arsonists, and fire
+   arcs over the wall at flammable roofs. Stone and tile roofs,
+   water and menders are the answer; a burnt store goes through relief like a wildfire.
+6. **Storm Night.** Gale-riders (the Orrery's weather) dive at players in the open and above the treeline. Roofed
+   walks, the storm lens and archers answer them.
+7. **The Hush.** Listeners go to the loudest block in town: a running Create machine, a bell, a fight. Dampers
+   quiet the machines, and a lure bell outside the walls, struck by wire, draws them into a killing ground. The town's
+   own alarm bell is a lure too, so ringing it calls them to it.
+8. **Smog Night.** Soot wraiths go for the worst polluter in the region. Scrubbers lower the line (canon), and
+   turrets by the stacks hold them.
+9. **Starfall Muster.** Bombards set up out of turret range behind shields and shell the walls. The town sallies
+   (a Command Post sortie) or counter-fires: the spotter's glass lets a commander call fire control's cannons on a
+   spot.
+10. **The Eclipse.** A daytime hunt, not a siege: each elite has one Resonance trick, and they drop Resonant motes,
+    the war engines' summon ingredient (canon).
+11. **Hangar crews.** Each crew combines two earlier verbs: the Loom's crew climbs and breaches (loomwire up the
+    walls), the Walker's crew bombards and breaches, the Abbot's crew digs and burns.
+12. **Reach incursions.** Taking a key brings that Reach's force home, and it keeps coming back, with its hazard over the town
+    (gusts, radiant heat, arcing, glare). The defence has to work under it: the Stormwire's arcing reaches turrets.
+13. **The Last Muster.** Every Hollowed role at once, before the Dark Realm. Hollowed townsfolk (defectors) stand
+    with the guards. It returns while the Hollow Star stands; when the Star falls the creed is broken and every
+    Hollowed invasion stops for good (the story's Hollowed arc). The others go on.
+
+The nightly bands go on between invasions. Each band now belongs to a force: it is a small detachment of one
+unlocked invasion's force (Hollowed bands after the Muster, shardling bands after the Brood), and before any
+invasion is unlocked it is the generic band that ships today. A leader's Trick picks from the same roles, so a band
+that came back with sappers digs the way the Undermining does. A town that hangs a force's war banner gets no more
+bands from that force (below).
+
+## What invasions leave behind
+
+| Invasion | Drop | What it makes | Resident after the first win |
+| --- | --- | --- | --- |
+| Hollowed Muster | Its mobs' drops (as now) | Nothing new: stone holds | **The Wallwright**, a captive freed from the muster's cage: sells portcullises and coping, and later each act's defence pieces |
+| Shard Brood | Brood barbs | **Barbed coping** (a wall-top block with a lip) | |
+| Undermining | Rumble sacs | The **listening drum**: placed under a wall, it marks digging within 24 blocks in the Command Post and rings the alarm | |
+| Gleaning | Stolen stacks; the elder's **gleaner's cowl** (a Rogue accessory: unseen while still in the dark) | The answer is the **strongbox** (steel), which thieves pass by | |
+| Cinder Host | Cinder pitch; the Wildfire's crown (as Friends&Foes ships it) | **Pitch arrows**: the arrow turret's fire round | |
+| Storm Night | Storm glass (canon) | **Storm lens**: a turret fitting that picks fliers first and arcs to one more | |
+| The Hush | Hush husks | **Damper** (machines within 4 are silent to listeners) and **lure bell** | |
+| Smog Night | Soot (canon: carbon black for rubber and ink) | | **The Hollowed defector**: from Act 7 on, any won Hollowed invasion may leave one who asks to move in; sells what the Hollowed make and tells their side |
+| Starfall Muster | Spotter's glass | Fitted to the Command Post: mark a spot and every fire control in range shells it | |
+| The Eclipse | Resonant motes (canon) | The war engines' summons | |
+| Hangar crews | Act 9 Create parts | | |
+| Reach incursions | That Reach's material, at a low rate | A second source of each key's material | |
+| The Last Muster | The broken creed (a lore item) | The Chronicle's last Hollowed line | Defectors stay |
+
+**War banners** (decided, Ian, 2026-11-29). Every invasion's standard-bearer drops its banner. Hung inside a town,
+it stops that force's nightly bands at that town: the force has been beaten there, and its small parties keep away.
+The invasion itself still comes back (rule 5). Its bestiary weaknesses also show to anyone within 16 blocks. One of
+each kind counts per town, so a town with every banner is left to the invasions alone, and a wall of banners in the
+town hall is the record of what it has beaten.
+
+**The Chronicle** already records wins and losses; each invasion gets its own lines in
+`legends/chronicle/invasions.json`.
+
+## Base defence
+
+### Each threat and its answer
+
+The defence system is this table: one answer per threat, each something built in the world.
+
+| Threat | The answer | From |
+| --- | --- | --- |
+| Fighters | Walls, light, guards, turrets | Acts 0 to 1 |
+| Breachers | Stone walls; a **portcullis** for the gate | Act 1 |
+| Climbers | A one-block lip; **barbed coping** | Act 2 |
+| Sappers | Three blocks of foundation, or water or lava under the wall; the **listening drum** warns | Act 3 |
+| Thieves | **Strongboxes**; guards posted at the stores; haulers bring back what thieves drop | Act 4 |
+| Arsonists | Stone and tile roofs, water, menders | Act 5 |
+| Fliers | Roofed walks; the **storm lens**; archers | Act 5 |
+| Listeners | **Dampers** on machines; a **lure bell** at a killing ground | Act 6 |
+| Polluter-hunters | Scrubbers; turrets at the stacks | Act 7 |
+| Bombards | A sortie from the Command Post; counter-fire with the **spotter's glass** | Act 8 |
+
+### The defence ladder, act by act
+
+What a town can field, from the existing docs plus the pieces above (new ones in bold):
+
+| Act | Walls and gates | Turrets and sentries | People |
+| --- | --- | --- | --- |
+| 0 | Palisade, light | Arrow rack | |
+| 1 | Stone walls, **portcullis**, **alarm bell** | Arrow turret, gun turret (#478) | The watch, the Command Post, **the Wallwright** |
+| 2 | **Barbed coping** | | |
+| 3 | **Listening drum** | CBC fire control, Guardian Beam, Ars turrets (#384), Spark post | Menders and haulers |
+| 4 | **Strongbox** | Frost spire | |
+| 5 | Stone roofs | **Pitch arrows**, **storm lens**, Grave bell | |
+| 6 | **Damper**, **lure bell** | Lure arrow (Trapper) | |
+| 7 | Scrubbers | Storm coil, wireless resupply | **The Hollowed defector** |
+| 8 | | **Spotter's glass**, Perch crystal | |
+
+### New pieces
+
+Ten, each small, each on something that exists:
+
+- **Alarm bell** (Act 1). The vanilla bell, inside a town. Ringing it, by hand, by a guard who sees an invader or by
+  a wired switch, sends every role but the guards home, gathers the guards at the bell and alerts anyone in a
+  Command Post. The herald rings it at dusk. (Bells call stars down in this world, and the Hush comes to them.)
+- **Portcullis** (Act 1, Core). A gate as hard as stone bricks. It opens by hand, by wire, or for a townsperson when
+  no hostile is within 16 blocks, and it drops shut when the alarm rings.
+- **Barbed coping** (Act 2). A wall-top block with a lip: climbers can't pass it, and one that touches it falls.
+- **Listening drum** (Act 3, from the Undermining's rumble sacs). Placed under a wall, it marks digging within 24 blocks in the post's view
+  and rings the alarm.
+- **Strongbox** (Act 4, Core). One more storage box on `StorageBoxBlock`: steel-banded, opened only by players and
+  townsfolk, ignored by thieves. Nearby storage reads it like the rest.
+- **Pitch arrows** and the **storm lens** (Act 5). An arrow that sets targets alight, and a turret fitting that picks
+  fliers first. Both go through the existing arrow launcher and `Turrets` rules.
+- **Damper** and **lure bell** (Act 6). The damper silences machines within 4 blocks to listeners. The lure bell,
+  struck by wire, is the loudest thing within 32 blocks for 30 seconds.
+- **Spotter's glass** (Act 8, Exile Command). Fitted to a post: right-click a spot in the view and every fire control
+  in range shells it.
+
+And one view: the Command Post gets a **weak points** layer, toggled like the town edge, that marks where the wall
+fails each role the herald named: soft blocks for breachers, faces with no lip for climbers, shallow foundations for
+sappers, flammable roofs for arsonists, stores outside strongboxes for thieves. The herald says what is coming, and
+the layer says where the town is not ready.
+
+### After the fight
+
+Already built, now joined up: menders put back what was broken from the stores, haulers bring in the drops, the
+medic tends the hurt, and a lost invasion goes to relief, where friends who bring goods are remembered.
+
+## Scaling and fairness
+
+- Group size scales the waves as now (`InvasionPlan.count`). Town tier picks the roster's size (`min_tier`), so a
+  hamlet doesn't face the Last Muster's full count.
+- An invasion only starts at a town a player is near (as now), so friends who are away don't come back to a sacked
+  town they never saw coming.
+- At most one invasion a night across the world, and 5 days' rest for a town after one.
+- **Repeats.** Each invasion keeps a record per town, like a band leader's. A repeat after a win comes one step
+  bigger (capped at three steps), and brings one Trick answering how most of its force died last time
+  (`DeathCause` to `Trick`, as the bands do): burnt last time, it comes fire-warded. So the answers built for it
+  still matter, but the town has to keep more than one. A repeat after a loss comes at the same size.
+- The answers still make repeats easier than the first: the first time is the test, and later times are the farm
+  for drops and banners.
+
+## Build plan
+
+| Piece | Owner | Issue |
+| --- | --- | --- |
+| Shared `RaidRole` with a goal per role; `when`, `target`, standard-bearer, `sacked` into relief, world spacing; heralds name roles | Exile Legends | #555 |
+| Alarm bell, portcullis, barbed coping, strongbox, pitch arrows, storm lens, damper, lure bell, listening drum | Exile Core | #556 |
+| Spotter's glass and the weak points layer | Exile Command | #556 |
+| Rosters 2 to 13 as data, war banners, the Wallwright and the defector (Frontier `residents/`) | Legends, Frontier | #557 (each roster waits on its mobs) |
+| Ian's calls below | Ian | #554 |
+
+## Open calls for Ian
+
+1. **The roster.** Decided (Ian, 2026-11-29): keep all thirteen, the Eclipse and the Reach incursions included.
+2. **Losing.** Decided (Ian, 2026-11-29): a lost invasion sacks the stores through relief, as under Sacked above.
+3. **War banners.** Decided (Ian, 2026-11-29): a banner stops that force's nightly bands at its town, not a damage
+   bonus.
+4. **How much Hollowed.** Decided (Ian, 2026-11-29: "move some"): three move. The Undermining goes to creeper kin
+   from the caves, the Gleaning to endermen, the Cinder Host to the Nether under a Wildfire. The Hollowed keep the
+   three that carry their arc: the Muster (Act 1), the Starfall Muster (8) and the Last Muster (11).

@@ -22,6 +22,11 @@
     {"id": "create:elevator_contact", "required": false},
     {"id": "create:stockpile_switch", "required": false},
     {"id": "create:content_observer", "required": false},
-    {"id": "create:track_observer", "required": false}
+    {"id": "create:track_observer", "required": false},
+    {"id": "computercraft:computer_normal", "required": false},
+    {"id": "computercraft:computer_advanced", "required": false},
+    {"id": "computercraft:turtle_normal", "required": false},
+    {"id": "computercraft:turtle_advanced", "required": false},
+    {"id": "computercraft:redstone_relay", "required": false}
   ]
 }

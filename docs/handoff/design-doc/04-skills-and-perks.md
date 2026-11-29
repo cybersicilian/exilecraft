@@ -1,3 +1,5 @@
+> **Superseded in part (Ian, 2026-11-29):** the pack now has 30 skills, ten per area. Blades, Blunt and Polearms became Warrior, Defense became Sentinel, and eleven skills were added. See [docs/progression/skills-30.md](../../progression/skills-30.md). The perk trees below are rewritten in #547. Until then, read this tab through that file.
+
 This tab maps every skill: what trains it, what its levels unlock, and its perk tree (Ian, 28 Nov 2026). It is the source for skill names, XP sources, level bonuses and unlocks, character level, feats, perk constellations and backgrounds. The XP curve and the meals × home multiplier stay in the Design tab's content spec, and this tab follows them. Exile Core owns all of it, in `libs/exile-rules` (rules and tests) and one skills JSON table.
 
 **Third draft (28 Nov 2026).** Skyrim-like in scale, with one global character level fed by every skill, and each skill's raw level giving flat bonuses to its own work. Since the second draft:
@@ -231,7 +233,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 | --- | --- | --- | --- | --- | --- |
 | Bladesmith | Forge Welding: weld two metals into one part, such as a steel edge on an iron body | Edge Sense: the shaping game shows its sweet spot | Damascus: folding can add a trait | Differential Hardening: harden only the edge, and the part gains a second trait | Maker's Mark: sign your work; marked gear can be traced and called back to you |
 | Armourer | Field Rivets: repair armour in the field with rivets | Articulation: armour joints that never block parkour moves | Layering: mail under plate stacks protection | Tempered Shell: tempered armour resists armour break | Bulwark: armour you make gets one more modifier slot |
-| Founder | Lost-Wax Casting: cast intricate parts like gears and filigree in one pour | Alloy Lore: wider tolerance on alloy ratios | Twin Cast: cast two parts at once | Slag Glass: turn slag into glass and building blocks | Bell Founding: cast bells, cannon and parts too large for any mould |
+| Founder | Lost-Wax Casting: cast intricate parts like gears and filigree in one pour | Alloy Lore: wider tolerance on alloy ratios | Twin Pour: cast two parts at once | Slag Glass: turn slag into glass and building blocks | Bell Founding: cast bells, cannon and parts too large for any mould |
 
 ### Engineering
 

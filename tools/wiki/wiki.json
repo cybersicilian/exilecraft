@@ -510,7 +510,7 @@
     {
       "slug": "guide-progression",
       "title": "Progression",
-      "blurb": "The twelve acts, each gate and what it opens.",
+      "blurb": "The eleven acts, each gate and what it opens.",
       "generated": "progression"
     },
     {
@@ -675,16 +675,18 @@
       "kind": "item",
       "ids": [
         "exile_commons:*_coin",
-        "exile_commons:*_coin_pile"
+        "exile_commons:*_coin_pile",
+        "exile_commons:diamond_chip",
+        "exile_commons:diamond_chip_pile"
       ],
       "order": [
         "copper",
         "silver",
         "gold",
-        "platinum"
+        "diamond"
       ],
       "about_heading": "Getting coins",
-      "about": "<p>There is one coin per metal: <b>copper</b>, <b>silver</b>, <b>gold</b> and <b>platinum</b>, each worth more than the last. Coins can't be crafted (no recipe or cast makes them): they come from loot chests, mob drops, trading with townsfolk and bounties. They live in the purse you carry, not in your inventory, and a stack placed in the world becomes a coin pile.</p><p>Create Deco's copper, iron and gold coins were merged into the copper, silver and gold coins; its other coins and coin stacks are cut.</p>"
+      "about": "<p>There is one coin per metal: <b>copper</b>, <b>silver</b>, <b>gold</b> coins and the <b>diamond chip</b>, each worth more than the last. Coins can't be crafted (no recipe or cast makes them): they come from loot chests, mob drops, trading with townsfolk and bounties. They live in the purse you carry, not in your inventory, and a stack placed in the world becomes a coin pile.</p><p>Create Deco's copper, iron and gold coins were merged into the copper, silver and gold coins; its other coins and coin stacks are cut.</p>"
     }
   ],
   "chart_sources": {

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "computercraft"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "1": {
+      "tag": "c:dyes/red"
+    },
+    "2": {
+      "tag": "c:dyes/green"
+    },
+    "3": {
+      "tag": "c:dyes/blue"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "M": {
+      "item": "computercraft:monitor_normal"
+    }
+  },
+  "pattern": [
+    "M1M",
+    "2P3",
+    "M M"
+  ],
+  "result": {
+    "count": 4,
+    "id": "computercraft:monitor_advanced"
+  }
+}

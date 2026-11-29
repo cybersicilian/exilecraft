@@ -107,6 +107,20 @@ dependencies {
     compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
     localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
 
+    // Guns (docs/guns-and-brewing.md): Iron's Arms 'n Artifice 1.2.0 (Modrinth yOy4oSzi, version ulTMIOdu) and NTGL
+    // 3.2.0 (5m2kV8xK, zd7xJnqO), the files pack/mods pins. Optional: only compat/irons and compat/ntgl name their
+    // classes, behind ModList checks. -PwithGuns puts Iron's Arms with Iron's Lib 2.4.0 and Geckolib 4.9.5 on the dev
+    // runtime, for the gun GameTests (they skip themselves without it).
+    // -P does not reach an included build from the root composite: ORG_GRADLE_PROJECT_withGuns=true ./gradlew ...
+    compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
+    compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
+    compileOnly 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+    if (project.findProperty('withGuns')) {
+        localRuntime 'maven.modrinth:yOy4oSzi:ulTMIOdu'
+        localRuntime 'maven.modrinth:9nfaJPtX:26w23ufT'
+        localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'
+    }
+
     // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
     // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). Resolved from the
     // composite build; Frontier needs Exile Core and Exile Commons at runtime.
@@ -115,6 +129,15 @@ dependencies {
     // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive.
     localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    // -PwithTide (dev only): the Tide fork's jar (build mods/tide first, FORK.md) and Cloth Config 15.0.140 (Modrinth
+    // izKINKFg, as pack/mods pins), for TideRodGameTest (#349). Tide is its own Gradle build, outside the composite.
+    if (project.hasProperty('withTide')) {
+        localRuntime files('../tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-2.1.1.jar')
+        localRuntime 'maven.modrinth:cloth-config:izKINKFg'
+        // Until #508: Exile Core's GameTest classes name Weather 2's, so a run with Core on it needs WS&T and CoroUtil.
+        localRuntime 'maven.modrinth:dv5SFk5T:yjf2exnB'
+        localRuntime 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
+    }
     // Exile Lens (dev only), for unattended tours of this client: only with -PlensTour, never in the jar.
     if (project.findProperty('lensTour')) localRuntime "com.cybersicilian.exile_lens:exile_lens:0.1.0"
     // Act 0 (act0/): knapping's fit rule (com.cybersicilian.exile.rules.knapping) and Smithing XP (ExileXp) come

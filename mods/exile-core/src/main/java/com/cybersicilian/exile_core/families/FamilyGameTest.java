@@ -16,6 +16,9 @@ public final class FamilyGameTest {
     @GameTest(template = "empty")
     public static void everyVariantHasItsMembersAndTags(GameTestHelper helper) {
         var gaps = FamilyTable.INSTANCE.gaps();
+        var todo = FamilyTable.INSTANCE.unlisted();
+        if (!todo.isEmpty()) ExileCore.LOGGER.info("Family inventory: {} required members not listed yet, e.g. {}", todo.size(),
+                String.join("; ", todo.stream().limit(5).toList()));
         if (gaps.isEmpty()) helper.succeed();
         else helper.fail(gaps.size() + " family gaps: " + String.join("; ", gaps.stream().limit(10).toList()));
     }

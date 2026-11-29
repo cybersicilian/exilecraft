@@ -45,6 +45,13 @@ of the view (Ian, 2026-11-29: the old always-on haze read as "screen shake... to
 - **How much:** fine ripples, at most about 2 px at 1080p at full heat with the slider at 1.0, and none within 2 blocks of the camera.
   **Heat Haze Strength** (World screen, 0.25 to 2.0) scales it; the **Heat Haze** toggle turns it off.
 
+## Distant Horizons
+
+`dh_terrain` and `dh_water` (`program/gbuffers_dh.glsl`) draw DH's far land with the shared lighting, no maps or
+shadows. Composite reads `dhDepthTex0/1` where the near world is empty and fogs far land with the same `fogFor()`;
+`fogFar()` pushes the fog's closing edge out to DH's render distance. Everything is behind Iris's `DISTANT_HORIZONS`
+macro, so the pack is unchanged without DH. Not yet compiled by Iris; fps cost not measured (#232).
+
 ## Keys
 
 The pack moves the shader keys off the letters: **F8** toggles shaders, **F7** opens the shader pack picker,

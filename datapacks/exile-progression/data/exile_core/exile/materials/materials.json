@@ -234,7 +234,7 @@
       "mineral": "Sperrylite PtAs₂, in the End",
       "act": "8",
       "frees": "Pt, As",
-      "notes": "The platinum coin, catalysts, duratium. Moves into the ore data pack"
+      "notes": "Catalysts, duratium. Moves into the ore data pack"
     },
     {
       "id": "emerald",
@@ -483,7 +483,7 @@
       "act": "8",
       "heat": "Blazing",
       "source": "Oritech",
-      "tinkers": "Catalysts, the platinum coin",
+      "tinkers": "Catalysts",
       "forging": "Soft"
     },
     {
@@ -570,7 +570,7 @@
     },
     {
       "name": "Nullium Nl",
-      "act": "11",
+      "act": "10",
       "source": "The Dark Realm",
       "materials": "None: it unmakes matter",
       "smithing": "",

@@ -1,12 +1,38 @@
 #!/usr/bin/env python3
 """Index every mod jar's content: items, blocks, entities, names, recipes, loot tables, tags, worldgen.
-Usage: python3 index_jars.py OUT_DIR JAR_OR_DIR...   Writes OUT_DIR/<jarstem>.json and OUT_DIR/index.tsv."""
-import sys, os, io, json, zipfile, re
+Usage: python3 index_jars.py OUT_DIR [--vanilla] JAR_OR_DIR...   Writes OUT_DIR/<jarstem>.json and OUT_DIR/index.tsv.
+A directory argument is a folder of jars, or a resource root (it holds assets/ or data/, as a source tree's
+src/main/resources does), indexed as if it were a jar: that is how mods we build from source enter the index.
+--vanilla also indexes Minecraft's client jar (vanilla's items, names, recipes and tags) and NeoForge's universal jar
+(the `#c:` tags it defines, such as `c:glass_blocks/colorless`), found in the Gradle caches at the versions in
+pack/pack.toml; index_pack.sh passes those jars explicitly instead. The whole pack's index: tools/progression/index_pack.sh."""
+import sys, os, io, json, zipfile, re, glob
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 try:
     import tomllib
 except ImportError:
     tomllib = None
+
+class DirZip:
+    """A resource root read like a jar."""
+    def __init__(self, root):
+        self.root = root
+        self._names = [os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/")
+                       for d, _, fs in os.walk(root) for f in fs]
+
+    def namelist(self):
+        return self._names
+
+    def read(self, n):
+        with open(os.path.join(self.root, n), "rb") as f:
+            return f.read()
+
+
+def is_resource_root(d):
+    return os.path.isdir(os.path.join(d, "assets")) or os.path.isdir(os.path.join(d, "data"))
+
 
 def mods_toml(z):
     for n in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
@@ -78,22 +104,44 @@ def index(z, out, src):
         elif len(p) >= 4 and p[0] == "data" and p[2] in ("structure", "structures") and n.endswith(".nbt"):
             out.setdefault("structures_nbt", []).append(p[1] + ":" + "/".join(p[3:])[:-4])
 
+def vanilla_jars():
+    """Minecraft's client jar and NeoForge's universal jar at the pack's versions, from the Gradle caches."""
+    pack = open(os.path.join(ROOT, "pack/pack.toml"), encoding="utf-8").read()
+    mc, neo = (re.search(rf'^{k}\s*=\s*"([^"]+)"', pack, re.M).group(1) for k in ("minecraft", "neoforge"))
+    caches = os.path.expanduser("~/.gradle/caches")
+    found = []
+    for pattern in (f"neoformruntime/artifacts/minecraft_{mc}_client.jar",
+                    f"modules-2/files-2.1/net.neoforged/neoforge/{neo}/*/neoforge-{neo}-universal.jar"):
+        hits = sorted(glob.glob(os.path.join(caches, pattern)))
+        if not hits:
+            sys.exit(f"--vanilla: no {pattern} under {caches} (build any of our mods once to fetch it)")
+        found.append(hits[0])
+    return found
+
+
 def main():
-    outdir = sys.argv[1]; os.makedirs(outdir, exist_ok=True)
+    args = sys.argv[1:]
+    outdir = args.pop(0); os.makedirs(outdir, exist_ok=True)
     jars = []
-    for a in sys.argv[2:]:
-        if os.path.isdir(a):
+    if "--vanilla" in args:
+        args.remove("--vanilla")
+        jars += vanilla_jars()
+    for a in args:
+        if os.path.isdir(a) and not is_resource_root(a):
             jars += [os.path.join(a, f) for f in sorted(os.listdir(a)) if f.endswith(".jar")]
         else:
             jars.append(a)
     rows = []
     for j in jars:
-        out = {"jar": os.path.basename(j)}
+        src = os.path.isdir(j)
+        # a resource root is named by its path below mods/ (tide/src/main/resources), so roots of one mod don't collide
+        name = re.sub(r"^.*?/mods/", "", os.path.abspath(j)) + "/" if src else os.path.basename(j)
+        out = {"jar": name}
         try:
-            index(zipfile.ZipFile(j), out, j)
+            index(DirZip(j) if src else zipfile.ZipFile(j), out, j)
         except Exception as e:
             out["errors"] = [str(e)]
-        stem = os.path.basename(j)[:-4]
+        stem = name.strip("/") if src else os.path.basename(j)[:-4]
         with open(os.path.join(outdir, re.sub(r"[^A-Za-z0-9._+-]", "_", stem) + ".json"), "w") as f:
             json.dump(out, f, separators=(",", ":"), sort_keys=True)
         ids = ",".join(m["id"] for m in out.get("mods", []) if m.get("id"))

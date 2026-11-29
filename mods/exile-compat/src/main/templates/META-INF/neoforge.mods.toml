@@ -27,3 +27,11 @@ config="${mod_id}.mixins.json"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+# After Numismatics, so the Numismatics bridge's lang lines (assets/numismatics/lang) override its own.
+[[dependencies.${mod_id}]]
+    modId="numismatics"
+    type="optional"
+    versionRange="[1.1.0,)"
+    ordering="AFTER"
+    side="BOTH"

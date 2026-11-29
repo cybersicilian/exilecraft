@@ -13,6 +13,7 @@ import com.cybersicilian.exile_core.ui.client.BlockedSlot;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -238,13 +239,22 @@ public final class PackInventoryScreen extends BackpackScreen {
         return found[0] == null ? null : Component.translatable(found[0]);
     }
 
+    /** The body's band above the backpack's top, in screen pixels. */
+    public Rect2i band() { return new Rect2i(leftPos, topPos - BAND, imageWidth, BAND); }
+
+    /** The accessory rail left of the band, in screen pixels; null with no accessories. */
+    @Nullable
+    public Rect2i rail() {
+        if (railColumns() == 0) return null;
+        return new Rect2i(leftPos + frameLeft(), topPos + railTop(), -frameLeft(), railBody(Math.min(perColumn(), pack().column().size())) + 6);
+    }
+
     /** The band and the accessory rail count as inside the screen. */
     @Override
     protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top, int button) {
-        int cols = railColumns();
-        boolean inBand = mouseX >= left && mouseX < left + imageWidth && mouseY >= top - BAND && mouseY < top;
-        boolean inRail = cols > 0 && mouseX >= left + frameLeft() && mouseX < left
-                && mouseY >= top + railTop() && mouseY < top + railTop() + railBody(Math.min(perColumn(), pack().column().size())) + 6;
-        return !inBand && !inRail && super.hasClickedOutside(mouseX, mouseY, left, top, button);
+        int mx = (int) Math.floor(mouseX), my = (int) Math.floor(mouseY);
+        Rect2i rail = rail();
+        boolean inside = band().contains(mx, my) || rail != null && rail.contains(mx, my);
+        return !inside && super.hasClickedOutside(mouseX, mouseY, left, top, button);
     }
 }

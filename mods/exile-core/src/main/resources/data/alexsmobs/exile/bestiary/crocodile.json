@@ -10,5 +10,7 @@
   "drops": "alexsmobs:entities/crocodile",
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.crocodile.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.crocodile.behaviour"
 }

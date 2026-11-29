@@ -10,5 +10,7 @@
   "weaknesses": [
     "blunt",
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.skelewag.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.skelewag.behaviour"
 }

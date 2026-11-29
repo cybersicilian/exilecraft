@@ -110,7 +110,7 @@ public final class RackScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         int i = cardAt(mouseX, mouseY);
         if (i < 0) return super.mouseClicked(mouseX, mouseY, button);
-        PacketDistributor.sendToServer(new RackPayloads.Pick(pos, cards.get(i).recipe(), hasShiftDown()));
+        PacketDistributor.sendToServer(new RackPayloads.Pick(pos, cards.get(i).recipe(), hasShiftDown(), cards.get(i).kind()));
         onClose();
         return true;
     }

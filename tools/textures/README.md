@@ -25,6 +25,7 @@ So the textures are our own designs drawn by Mojang's rules, and a family's vari
   - LabPBR `_n`/`_s` maps (`pbr.py`);
   - for glowing designs, a flickering emissive overlay and a two-element model with `neoforge_data` light 15, so the forge glows without shaders;
   - for families with `"chipped"`, an item tag `<ns>:chipped/<group>` and a `chipped:workbench` recipe, conditional on Chipped being loaded.
+- `blockdata.py` writes, for a family with `"blocks"`, everything a block needs besides its Java registration: blockstates and models (cube, pillar, stairs, slab, wall; the tables match vanilla's stone bricks), item models, loot (with a `breaker:#tag` rule and Silk Touch drops), tags, stairs/slab/wall/mossy/smelting recipes, lang, and the family's members in Exile Core's families manifest. It fails if the Java source named in `"java"` lacks a registration for any id it writes.
 - `vanilla_kit.py` reads the client jar, makes contact sheets and holds the recolour tools used for entity and item textures.
 
 ```bash
@@ -37,7 +38,11 @@ The scripts need Pillow and numpy. Output is deterministic: every design has a f
 
 ## How Chipped variants work
 
-Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone` (6 blocks) and `exile_frontier:chipped/forge_stone` (4). Redwood's Chipped variants come from Every Compat (#91).
+Chipped 4.0.2 pools every `chipped:workbench` recipe, and any Chipped bench takes the first recipe whose ingredient list matches the item. So a mod adds its own group with one item tag and one recipe over it, without overriding Chipped's `mason_table.json`. Keep each item in only one group. Chipped's art is All Rights Reserved; we never copy or recolour it. Groups now: `exile_frontier:chipped/foundry_stone` and `exile_frontier:chipped/forge_stone` (every full-block member except cobbled and mossy, which are crafted, not chiselled). Redwood's Chipped variants come from Every Compat (#91).
+
+## Logical completion
+
+Ian (2026-11-29, #297): a stone family carries every member of Exile Core's `stone` family: raw, cobbled, polished, bricks, cracked and mossy bricks, tiles, pillar, chiseled, stairs, slab, wall, Chipped variants and a Create-style cut block. Foundry and forge stone both do. Raw stone drops cobbled unless mined with Silk Touch; cobbled smelts back to raw; mossy bricks are bricks plus a moss block; stairs, slabs and walls come from cobbled, polished, bricks and tiles. All of it needs `#exile_frontier:foundry_breakers` to drop.
 
 ## Adding or changing a design
 

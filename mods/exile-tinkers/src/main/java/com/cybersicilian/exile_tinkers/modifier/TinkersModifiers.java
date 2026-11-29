@@ -14,6 +14,8 @@ public final class TinkersModifiers {
     public static final ModifierId TOLLING = new ModifierId(ExileTinkers.id("tolling"));
     /** One Apotheosis socket per level; the bridge writes it to the stack's sockets component. */
     public static final ModifierId SOCKET = new ModifierId(ExileTinkers.id("socket"));
+    /** The rawhide binding's trait: a tool used wet wears half as fast (data). */
+    public static final ModifierId SHRINK_TIGHT = new ModifierId(ExileTinkers.id("shrink_tight"));
     public static final List<ModifierId> RARITIES = List.of(
             new ModifierId(ExileTinkers.id("rarity_uncommon")),
             new ModifierId(ExileTinkers.id("rarity_rare")),
@@ -27,6 +29,8 @@ public final class TinkersModifiers {
         event.registerStatic(SMASH, new SmashModifier());
         event.registerStatic(TOLLING, new TollingModifier());
         event.registerExpected(SOCKET);
+        event.registerExpected(SHRINK_TIGHT);
+        event.registerExpected(Kindling.KINDLING);
         RARITIES.forEach(event::registerExpected);
     }
 

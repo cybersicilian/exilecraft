@@ -158,7 +158,7 @@ The first nine residents:
 | Resident | Arrives when | Offers |
 | --- | --- | --- |
 | Wayfinder | The first valid room exists | Advice: shows the next Ledger step and opens its recipes in the recipe viewer |
-| Peddler | A player carries any coin (copper, silver, gold or platinum) | Torches, rope, basic Create parts, Tinkers patterns |
+| Peddler | A player carries any coin (copper, silver, gold or a diamond chip) | Torches, rope, basic Create parts, Tinkers patterns |
 | Mender | Any player owns a flask | Heals for coins, refills flasks, clears debuffs |
 | Tinker-Smith | A Tinkers smeltery is built | Casts, patterns and repairs; buys spare materials |
 | Sapper | A player holds an explosive | Mining charges and Create Big Cannons ammo |

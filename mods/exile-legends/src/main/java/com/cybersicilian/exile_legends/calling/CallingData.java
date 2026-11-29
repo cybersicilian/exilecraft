@@ -2,6 +2,8 @@ package com.cybersicilian.exile_legends.calling;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
@@ -17,6 +19,8 @@ public final class CallingData extends SavedData {
 
     public final List<Calling> callings = new ArrayList<>();
     public long lastDay = -1;
+    /** Makers grieving a failed calling: person id to the settlement day the grief ends (#172). */
+    public final Map<UUID, Long> griefUntil = new HashMap<>();
 
     public static CallingData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -72,6 +76,14 @@ public final class CallingData extends SavedData {
             list.add(t);
         }
         tag.put("callings", list);
+        ListTag grief = new ListTag();
+        griefUntil.forEach((who, until) -> {
+            CompoundTag g = new CompoundTag();
+            g.putUUID("who", who);
+            g.putLong("until", until);
+            grief.add(g);
+        });
+        tag.put("grief", grief);
         tag.putLong("lastDay", lastDay);
         return tag;
     }
@@ -98,6 +110,10 @@ public final class CallingData extends SavedData {
             }
             for (Tag h : t.getList("helpers", Tag.TAG_COMPOUND)) c.helpers.add(((CompoundTag) h).getUUID("u"));
             d.callings.add(c);
+        }
+        for (Tag g : tag.getList("grief", Tag.TAG_COMPOUND)) {
+            CompoundTag gt = (CompoundTag) g;
+            if (gt.hasUUID("who")) d.griefUntil.put(gt.getUUID("who"), gt.getLong("until"));
         }
         d.lastDay = tag.contains("lastDay") ? tag.getLong("lastDay") : -1;
         return d;

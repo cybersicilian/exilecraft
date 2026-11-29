@@ -203,6 +203,13 @@
       "level": 10
     },
     {
+      "id": "minecraft:amethyst_bud",
+      "act": 2,
+      "change": "keep",
+      "skill": "mining",
+      "level": 10
+    },
+    {
       "id": "minecraft:amethyst_cluster",
       "act": 1,
       "change": "keep",
@@ -827,8 +834,8 @@
     },
     {
       "id": "minecraft:black_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -864,19 +871,18 @@
     },
     {
       "id": "minecraft:black_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:black_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:black_dye",
@@ -887,11 +893,11 @@
     },
     {
       "id": "minecraft:black_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:black_shulker_box",
@@ -903,15 +909,15 @@
     },
     {
       "id": "minecraft:black_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:black_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -924,6 +930,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:black_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:black_wool",
@@ -1006,8 +1020,8 @@
     },
     {
       "id": "minecraft:blue_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -1043,19 +1057,18 @@
     },
     {
       "id": "minecraft:blue_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:blue_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:blue_dye",
@@ -1066,11 +1079,11 @@
     },
     {
       "id": "minecraft:blue_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:blue_ice",
@@ -1096,15 +1109,15 @@
     },
     {
       "id": "minecraft:blue_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:blue_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -1117,6 +1130,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:blue_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:blue_wool",
@@ -1279,8 +1300,8 @@
     },
     {
       "id": "minecraft:brown_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -1316,19 +1337,18 @@
     },
     {
       "id": "minecraft:brown_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:brown_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:brown_dye",
@@ -1339,11 +1359,11 @@
     },
     {
       "id": "minecraft:brown_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:brown_mushroom",
@@ -1369,15 +1389,15 @@
     },
     {
       "id": "minecraft:brown_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:brown_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -1390,6 +1410,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:brown_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:brown_wool",
@@ -2189,11 +2217,8 @@
     },
     {
       "id": "minecraft:copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:copper_door",
@@ -2536,8 +2561,8 @@
     },
     {
       "id": "minecraft:cyan_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -2573,19 +2598,18 @@
     },
     {
       "id": "minecraft:cyan_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:cyan_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:cyan_dye",
@@ -2596,11 +2620,11 @@
     },
     {
       "id": "minecraft:cyan_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:cyan_shulker_box",
@@ -2612,15 +2636,15 @@
     },
     {
       "id": "minecraft:cyan_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:cyan_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -2633,6 +2657,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:cyan_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:cyan_wool",
@@ -3226,11 +3258,8 @@
     },
     {
       "id": "minecraft:dispenser",
-      "act": 1,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:dolphin_spawn_egg",
@@ -3288,11 +3317,8 @@
     },
     {
       "id": "minecraft:dropper",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:drowned_spawn_egg",
@@ -3496,11 +3522,8 @@
     },
     {
       "id": "minecraft:exposed_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:exposed_copper_door",
@@ -3973,8 +3996,8 @@
     },
     {
       "id": "minecraft:gray_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -4010,19 +4033,18 @@
     },
     {
       "id": "minecraft:gray_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:gray_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:gray_dye",
@@ -4033,11 +4055,11 @@
     },
     {
       "id": "minecraft:gray_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:gray_shulker_box",
@@ -4049,15 +4071,15 @@
     },
     {
       "id": "minecraft:gray_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:gray_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -4072,6 +4094,14 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "minecraft:gray_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:gray_wool",
       "act": 0,
       "change": "keep",
@@ -4081,8 +4111,8 @@
     },
     {
       "id": "minecraft:green_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -4118,19 +4148,18 @@
     },
     {
       "id": "minecraft:green_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:green_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:green_dye",
@@ -4141,11 +4170,11 @@
     },
     {
       "id": "minecraft:green_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:green_shulker_box",
@@ -4157,15 +4186,15 @@
     },
     {
       "id": "minecraft:green_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:green_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -4178,6 +4207,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:green_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:green_wool",
@@ -4788,7 +4825,10 @@
     {
       "id": "minecraft:leather",
       "act": 0,
-      "change": "keep"
+      "change": "recipe",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "twilightforest:oak_drying_rack"
     },
     {
       "id": "minecraft:lectern",
@@ -4818,8 +4858,8 @@
     },
     {
       "id": "minecraft:light_blue_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -4855,19 +4895,18 @@
     },
     {
       "id": "minecraft:light_blue_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:light_blue_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:light_blue_dye",
@@ -4878,11 +4917,11 @@
     },
     {
       "id": "minecraft:light_blue_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:light_blue_shulker_box",
@@ -4894,15 +4933,15 @@
     },
     {
       "id": "minecraft:light_blue_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:light_blue_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -4917,6 +4956,14 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "minecraft:light_blue_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:light_blue_wool",
       "act": 0,
       "change": "keep",
@@ -4926,8 +4973,8 @@
     },
     {
       "id": "minecraft:light_gray_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -4963,19 +5010,18 @@
     },
     {
       "id": "minecraft:light_gray_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:light_gray_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:light_gray_dye",
@@ -4986,11 +5032,11 @@
     },
     {
       "id": "minecraft:light_gray_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:light_gray_shulker_box",
@@ -5002,15 +5048,15 @@
     },
     {
       "id": "minecraft:light_gray_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:light_gray_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -5023,6 +5069,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:light_gray_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:light_gray_wool",
@@ -5071,8 +5125,8 @@
     },
     {
       "id": "minecraft:lime_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -5108,19 +5162,18 @@
     },
     {
       "id": "minecraft:lime_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:lime_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:lime_dye",
@@ -5131,11 +5184,11 @@
     },
     {
       "id": "minecraft:lime_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:lime_shulker_box",
@@ -5147,15 +5200,15 @@
     },
     {
       "id": "minecraft:lime_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:lime_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -5168,6 +5221,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:lime_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:lime_wool",
@@ -5213,8 +5274,8 @@
     },
     {
       "id": "minecraft:magenta_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -5250,19 +5311,18 @@
     },
     {
       "id": "minecraft:magenta_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:magenta_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:magenta_dye",
@@ -5273,11 +5333,11 @@
     },
     {
       "id": "minecraft:magenta_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:magenta_shulker_box",
@@ -5289,15 +5349,15 @@
     },
     {
       "id": "minecraft:magenta_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:magenta_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -5310,6 +5370,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:magenta_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:magenta_wool",
@@ -5672,8 +5740,8 @@
     },
     {
       "id": "minecraft:moving_piston",
-      "act": 1,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:mud",
@@ -6159,11 +6227,8 @@
     },
     {
       "id": "minecraft:observer",
-      "act": 1,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:obsidian",
@@ -6199,8 +6264,8 @@
     },
     {
       "id": "minecraft:orange_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -6236,19 +6301,18 @@
     },
     {
       "id": "minecraft:orange_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:orange_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:orange_dye",
@@ -6259,11 +6323,11 @@
     },
     {
       "id": "minecraft:orange_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:orange_shulker_box",
@@ -6275,15 +6339,15 @@
     },
     {
       "id": "minecraft:orange_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:orange_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -6303,6 +6367,14 @@
       "change": "keep",
       "skill": "farming",
       "level": 1
+    },
+    {
+      "id": "minecraft:orange_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:orange_wool",
@@ -6337,11 +6409,8 @@
     },
     {
       "id": "minecraft:oxidized_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:oxidized_copper_door",
@@ -6499,8 +6568,8 @@
     },
     {
       "id": "minecraft:pink_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -6536,19 +6605,18 @@
     },
     {
       "id": "minecraft:pink_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:pink_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:pink_dye",
@@ -6559,11 +6627,11 @@
     },
     {
       "id": "minecraft:pink_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:pink_petals",
@@ -6582,15 +6650,15 @@
     },
     {
       "id": "minecraft:pink_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:pink_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -6612,6 +6680,14 @@
       "level": 1
     },
     {
+      "id": "minecraft:pink_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:pink_wool",
       "act": 0,
       "change": "keep",
@@ -6621,16 +6697,13 @@
     },
     {
       "id": "minecraft:piston",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:piston_head",
-      "act": 1,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:pitcher_crop",
@@ -7327,8 +7400,8 @@
     },
     {
       "id": "minecraft:purple_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -7364,19 +7437,18 @@
     },
     {
       "id": "minecraft:purple_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:purple_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:purple_dye",
@@ -7387,11 +7459,11 @@
     },
     {
       "id": "minecraft:purple_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:purple_shulker_box",
@@ -7403,15 +7475,15 @@
     },
     {
       "id": "minecraft:purple_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:purple_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -7424,6 +7496,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:purple_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:purple_wool",
@@ -7614,8 +7694,8 @@
     },
     {
       "id": "minecraft:red_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -7651,19 +7731,18 @@
     },
     {
       "id": "minecraft:red_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:red_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:red_dye",
@@ -7674,11 +7753,11 @@
     },
     {
       "id": "minecraft:red_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:red_mushroom",
@@ -7776,15 +7855,15 @@
     },
     {
       "id": "minecraft:red_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:red_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -7806,6 +7885,14 @@
       "level": 1
     },
     {
+      "id": "minecraft:red_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
       "id": "minecraft:red_wool",
       "act": 0,
       "change": "keep",
@@ -7814,28 +7901,17 @@
       "station": "exile:loom"
     },
     {
-      "id": "minecraft:redstone",
-      "act": 1,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
-    },
-    {
       "id": "minecraft:redstone_block",
       "act": 1,
-      "change": "keep",
+      "change": "hook",
       "skill": "smithing",
       "level": 5,
       "station": "exile:forge"
     },
     {
       "id": "minecraft:redstone_lamp",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:redstone_ore",
@@ -8629,11 +8705,8 @@
     },
     {
       "id": "minecraft:sticky_piston",
-      "act": 1,
-      "change": "keep",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:stone",
@@ -8991,6 +9064,35 @@
       "skill": "engineering",
       "level": 5,
       "station": "exile:workbench"
+    },
+    {
+      "id": "minecraft:template_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
+      "id": "minecraft:template_bed",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
+    },
+    {
+      "id": "minecraft:template_shulker_box",
+      "act": 8,
+      "change": "keep",
+      "skill": "construction",
+      "level": 55,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "minecraft:template_spawn_egg",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "minecraft:terracotta",
@@ -9485,11 +9587,8 @@
     },
     {
       "id": "minecraft:waxed_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:waxed_copper_door",
@@ -9557,11 +9656,8 @@
     },
     {
       "id": "minecraft:waxed_exposed_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:waxed_exposed_copper_door",
@@ -9629,11 +9725,8 @@
     },
     {
       "id": "minecraft:waxed_oxidized_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:waxed_oxidized_copper_door",
@@ -9701,11 +9794,8 @@
     },
     {
       "id": "minecraft:waxed_weathered_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:waxed_weathered_copper_door",
@@ -9778,11 +9868,8 @@
     },
     {
       "id": "minecraft:weathered_copper_bulb",
-      "act": 0,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 1,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:weathered_copper_door",
@@ -9869,8 +9956,8 @@
     },
     {
       "id": "minecraft:white_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -9906,19 +9993,18 @@
     },
     {
       "id": "minecraft:white_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:white_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:white_dye",
@@ -9929,11 +10015,11 @@
     },
     {
       "id": "minecraft:white_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:white_shulker_box",
@@ -9945,15 +10031,15 @@
     },
     {
       "id": "minecraft:white_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:white_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -9973,6 +10059,14 @@
       "change": "keep",
       "skill": "farming",
       "level": 1
+    },
+    {
+      "id": "minecraft:white_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:white_wool",
@@ -10052,8 +10146,8 @@
     },
     {
       "id": "minecraft:yellow_banner",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "tailoring",
       "level": 1,
       "station": "exile:loom"
@@ -10089,19 +10183,18 @@
     },
     {
       "id": "minecraft:yellow_concrete",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
-      "level": 1,
-      "station": "exile:masonry_table"
+      "level": 1
     },
     {
       "id": "minecraft:yellow_concrete_powder",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:yellow_dye",
@@ -10112,11 +10205,11 @@
     },
     {
       "id": "minecraft:yellow_glazed_terracotta",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:masonry_table"
+      "station": "exile_core:kiln_hatch"
     },
     {
       "id": "minecraft:yellow_shulker_box",
@@ -10128,15 +10221,15 @@
     },
     {
       "id": "minecraft:yellow_stained_glass",
-      "act": 0,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:workbench"
+      "station": "create:mechanical_mixer"
     },
     {
       "id": "minecraft:yellow_stained_glass_pane",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 1,
@@ -10149,6 +10242,14 @@
       "skill": "construction",
       "level": 1,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "minecraft:yellow_wall_banner",
+      "act": 0,
+      "change": "keep",
+      "skill": "tailoring",
+      "level": 1,
+      "station": "exile:loom"
     },
     {
       "id": "minecraft:yellow_wool",

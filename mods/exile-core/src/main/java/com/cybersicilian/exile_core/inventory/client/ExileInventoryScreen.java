@@ -12,6 +12,7 @@ import com.cybersicilian.exile_core.ui.client.BlockedSlot;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
@@ -134,10 +135,18 @@ public final class ExileInventoryScreen extends AbstractContainerScreen<ExileInv
         return found[0] == null ? null : Component.translatable(found[0]);
     }
 
+    /** The accessory column left of the panel, in screen pixels; null with no column (a recipe viewer keeps clear of it). */
+    @Nullable
+    public Rect2i column() {
+        if (columns() == 0) return null;
+        int x = leftPos + columnX((columns() - 1) * COLUMN_SLOTS) - COLUMN_INSET;
+        return new Rect2i(x, topPos, leftPos - x, CAP * 2 + Math.min(COLUMN_SLOTS, menu.column().size()) * SLOT);
+    }
+
     @Override
     protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top, int button) {
-        boolean inColumn = columns() > 0 && mouseX >= left + columnX((columns() - 1) * COLUMN_SLOTS) - COLUMN_INSET
-                && mouseX < left && mouseY >= top && mouseY < top + CAP * 2 + Math.min(COLUMN_SLOTS, menu.column().size()) * SLOT;
+        Rect2i column = column();
+        boolean inColumn = column != null && column.contains((int) Math.floor(mouseX), (int) Math.floor(mouseY));
         return !inColumn && super.hasClickedOutside(mouseX, mouseY, left, top, button);
     }
 }

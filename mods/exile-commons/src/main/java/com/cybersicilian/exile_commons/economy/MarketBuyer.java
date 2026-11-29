@@ -58,7 +58,7 @@ public final class MarketBuyer implements ShopValues.Buyer {
         long treasury = market.treasury(), paid = 0, floor = travellerPrice(c);
         int n = 0;
         for (; n < units; n++, stock++) {
-            long unit = PriceRule.unitPrice(c.baseValue(), stock, target);
+            long unit = PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock, target), Market.priceLevel());
             if (unit < floor || unit > treasury) break;
             treasury -= unit;
             paid += unit;
@@ -66,8 +66,9 @@ public final class MarketBuyer implements ShopValues.Buyer {
         return new TownTake(n, paid);
     }
 
+    /** The traveller's cut, at the server's price level like every town price. */
     static long travellerPrice(Commodity c) {
-        return Math.max(1, Math.round(c.baseValue() * TRAVELLER_CUT));
+        return Math.max(1, Math.round(c.baseValue() * TRAVELLER_CUT * Market.priceLevel()));
     }
 
     /** The town the player is standing in, when it is big enough to want this commodity. */

@@ -8,6 +8,7 @@ import com.google.gson.JsonParser;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -35,6 +36,11 @@ public final class RingInstaller {
     private static final double VANILLA_BORDER = 5.0E7;
     /** world_border from the ring data, read at level load and applied once the server has started. */
     private static volatile int borderRadius;
+
+    /** The overworld border's radius round the Foundry from the ring data (0 before it's read, or with none). */
+    public static int borderRadius() {
+        return borderRadius;
+    }
 
     private RingInstaller() {
     }
@@ -73,12 +79,49 @@ public final class RingInstaller {
                         resolve(biomes, r.getAsJsonArray("guaranteed"), rings)));
             }
             borderRadius = intOr(json, "world_border", 0);
+            boolean voidBeyond = json.has("void_beyond_border") && json.get("void_beyond_border").getAsBoolean();
+            rings.setVoidRadius(voidBeyond ? borderRadius : 0);
             RingLayout layout = new RingLayout(rings.seed,
                     intOr(json, "cell_size", 320), intOr(json, "warp", 96), intOr(json, "unlisted_from", 2),
                     intOr(json, "anchors_per_biome", 2), list);
+            long t0 = System.nanoTime();
+            int sampleRadius = Math.max(borderRadius, list.isEmpty() ? 0 : list.get(list.size() - 1).outer());
+            rings.setNiches(RingNiches.sample(rings.delegate(), level.getChunkSource().randomState().sampler(),
+                    sampleRadius, 384, b -> rings.kindOf(b) != RingBiomeSource.Kind.PASS));
+            ExileWilderness.LOGGER.info("Overworld rings: {} biome niches sampled in {} ms.", rings.niches().size(),
+                    (System.nanoTime() - t0) / 1_000_000);
+            t0 = System.nanoTime();
+            List<Long> anchorCells = new ArrayList<>();
+            for (int k = 0; k < list.size(); k++) {
+                if (!list.get(k).guaranteed().isEmpty()) {
+                    anchorCells.addAll(layout.cellsInRing(k));
+                }
+            }
+            Map<Long, List<Holder<Biome>>> samples = RingNiches.cells(layout, anchorCells, rings.delegate(),
+                    level.getChunkSource().randomState().sampler());
+            layout.placeAnchors(rings.suitability(samples));
+            for (RingLayout.Anchor a : layout.forced) {
+                // The closest natural ground anywhere sampled, so the fit limit can be judged from the log.
+                ClimateMatch.Niche want = rings.nicheOf(a.biome());
+                Holder<Biome> best = null;
+                double bestD = Double.MAX_VALUE;
+                for (List<Holder<Biome>> at : samples.values()) {
+                    for (Holder<Biome> h : at) {
+                        double d = ClimateMatch.distance(rings.nicheOf(h), want);
+                        if (rings.kindOf(h) == rings.kindOf(a.biome()) && d < bestD) {
+                            bestD = d;
+                            best = h;
+                        }
+                    }
+                }
+                ExileWilderness.LOGGER.warn("Overworld rings: no cell's climate suits {} (nearest ground {} at {}, fits under {}; {}); forced onto one cell.",
+                        RingBiomeSource.keyName(a.biome()), best == null ? "none" : RingBiomeSource.keyName(best),
+                        String.format("%.2f", bestD), ClimateMatch.FITS, rings.niches().containsKey(a.biome()) ? "seen on the map" : "never seen on the map");
+            }
             rings.setLayout(layout);
-            ExileWilderness.LOGGER.info("Overworld rings: {} rings to {} blocks, {} anchor cells, cell size {}.",
-                    list.size(), list.isEmpty() ? 0 : list.get(list.size() - 1).outer(), layout.anchors.size(), layout.cellSize);
+            ExileWilderness.LOGGER.info("Overworld rings: {} rings to {} blocks, {} anchor cells ({} forced) sited from {} cells in {} ms, cell size {}.",
+                    list.size(), list.isEmpty() ? 0 : list.get(list.size() - 1).outer(), layout.anchors.size(),
+                    layout.forced.size(), anchorCells.size(), (System.nanoTime() - t0) / 1_000_000, layout.cellSize);
         } catch (Exception ex) {
             ExileWilderness.LOGGER.error("Can't read {}: the overworld has no rings.", CONFIG, ex);
         }

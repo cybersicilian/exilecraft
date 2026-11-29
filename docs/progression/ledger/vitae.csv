@@ -23,7 +23,7 @@ neovitae,mechanic:blood_mending,Blood mending (forge upgrade),mechanic,-,removed
 neovitae,mechanic:sanguine_crafter,Sanguine Crafter (autocrafting multiblock),mechanic,-,removed,,,,cut,datapack,Create mechanical crafters; AE2 autocrafting (Act 7),Repeats a machine
 neovitae,mechanic:loot_modifiers,Smelting and voiding loot modifiers,mechanic,0,inert: only fire with a cut anointment,,,,keep,none,,global_loot_modifiers.json left alone
 neovitae,mechanic:demon_realm,"The Demon Realm (Antechamber, Endless Realm)",mechanic,7,the dungeon rituals (Act 7),,,,loot,datapack,,"Chests and demons lose cut items, gear and XP; emeralds become gold coins"
-neovitae,mechanic:the_mines,The Mines and the Foreman,mechanic,8,"Mine Entrance Key (platinum, Act 8)",,,,loot,datapack,,Deepest rewards; mine entrance keys removed from Act 7 chests; emeralds become platinum coins
+neovitae,mechanic:the_mines,The Mines and the Foreman,mechanic,8,"Mine Entrance Key (platinum, Act 8)",,,,loot,datapack,,Deepest rewards; mine entrance keys removed from Act 7 chests; emeralds become diamond chips
 neovitae,dimension:neovitae:dungeon,Demon Realm dimension,dimension,7,dungeon rituals,,,,keep,none,,
 neovitae,structure:neovitae:dungeon_rooms,"Demon Realm rooms, corridors and mines (placed by the dungeon)",structure,7,dungeon rituals; the Mines need the Act 8 key,,,,keep,none,,Not world generation: rooms are placed inside the dungeon dimension
 neovitae,config:neovitae-server,Neo Vitae server config,config,0,-,,,,keep,none,,"No key changed: every lever is data (recipes, data maps, tags). sanguine_crafter and liquified_experience keys are moot"
@@ -158,7 +158,7 @@ neovitae,mob:neovitae:blood_shield,Sanguine Ward,mob,-,removed,,,,cut,datapack,T
 neovitae,mob:neovitae:throwing_dagger,Throwing daggers,mob,-,removed,,,,cut,datapack,Tinkers tools and armour + modifiers (gear family),Comes from cut content
 neovitae,loot:neovitae:chests/simple_dungeon/*,Antechamber chests,loot,7,Demon Realm,,,,loot,datapack,,"Tau, gear, XP and cut items out; emeralds to gold coins"
 neovitae,loot:neovitae:chests/standard_dungeon/*,Endless Realm chests,loot,7,Demon Realm,,,,loot,datapack,,Also lose mine entrance keys (Act 8)
-neovitae,loot:neovitae:chests/mines/*,Mines chests,loot,8,Mine Entrance Key,,,,loot,datapack,,"Emeralds to platinum coins; no gear, elytra or XP"
+neovitae,loot:neovitae:chests/mines/*,Mines chests,loot,8,Mine Entrance Key,,,,loot,datapack,,"Emeralds to diamond chips; no gear, elytra or XP"
 neovitae,loot:neovitae:chests/foreman/treasure,Foreman treasure,loot,8,the Foreman,,,,loot,datapack,,
 neovitae,loot:neovitae:entities/*,Demon drops,loot,7,Demon Realm,,,,loot,datapack,,
 neovitae,neovitae:raw_spiritus,Raw Spiritus,item,-,removed,,,,cut,datapack,Life Essence as Resonance (one currency; magic-roots.md Draw),"Runs on Spiritus (Demon Will), a second blood currency"

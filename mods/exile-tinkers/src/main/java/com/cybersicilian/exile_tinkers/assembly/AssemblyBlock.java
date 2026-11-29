@@ -81,7 +81,7 @@ public class AssemblyBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(Forge.HAMMERS) && !ToolPlans.isPart(stack)) {
+        if (!stack.is(Forge.HAMMERS) && !ToolPlans.canLay(stack)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (level.isClientSide) {

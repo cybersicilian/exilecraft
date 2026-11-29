@@ -1,0 +1,164 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_amplify"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_bounce"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_break"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_bubble"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_cut"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_delay"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_dispel"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_evaporate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_freeze"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_gust"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_harm"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_harvest"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_ignite"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_interact"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_launch"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_leap"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_light"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_pantomime"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_phantom_block"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_pickup"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_place_block"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_prestidigitation"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_projectile"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_pull"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_randomize"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_redstone_signal"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:reset"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_rotate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_rune"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_self"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_sensitive"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_snare"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_toss"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_touch"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_underfoot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:glyph_wind_burst"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ars_nouveau:wololo"
+        }
+      ]
+    }
+  ]
+}

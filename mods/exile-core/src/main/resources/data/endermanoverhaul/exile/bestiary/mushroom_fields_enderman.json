@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.mushroom_fields_enderman.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.mushroom_fields_enderman.behaviour"
 }

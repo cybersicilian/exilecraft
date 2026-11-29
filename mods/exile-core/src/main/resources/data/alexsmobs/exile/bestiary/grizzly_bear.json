@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_taiga"
   ],
-  "drops": "alexsmobs:entities/grizzly_bear"
+  "drops": "alexsmobs:entities/grizzly_bear",
+  "lore": "exile_core.bestiary.alexsmobs.grizzly_bear.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.grizzly_bear.behaviour"
 }

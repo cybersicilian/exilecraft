@@ -12,5 +12,7 @@
   ],
   "resistances": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.spectre.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.spectre.behaviour"
 }

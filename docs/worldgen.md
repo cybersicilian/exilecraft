@@ -60,7 +60,11 @@ with its own structure and terrain adaptation, and this pack keeps other structu
 (#42). Frontier places the Foundry in code on first server start and owns the exclusion in code too: a hook skips
 structure starts within 32 chunks of the origin, with the tag `exile_frontier:allowed_near_foundry` for exceptions. The Foundry itself is a labyrinth about 115 by 115
 blocks (x and z from -57 to 57, y 24 down to the Descent chamber at -28) that Frontier overwrites solid and carves, so
-ores and caves inside that box are simply replaced; the ore pack places nothing special there.
+ores and caves inside that box are simply replaced; the ore pack places nothing special there. The Wake Hall's door
+must open onto grass and trees (the first binding is plant fibre): when fewer than 12 fibre plants or 3 trunks stand
+within 32 blocks, Frontier raises a turf pad with grass, ferns and four young trees in front of it (`WakeGrove`, #213).
+The Nether landing under the Foundry is built a few seconds after first start, once its chunks have generated under
+a ticket, never on the start-up tick (#424).
 
 **Biomes.** Terralith over Tectonic, plus Frontier's three, the redwood grove, and Wilderness's three Wake biomes
 (Sedgemere, Chalk Downs, Hazel Coppice; built 2026-11-29, `tools/gen_wake.py`). The other ten candidates of our own are
@@ -139,7 +143,7 @@ structure's content stays where the ledger put it.
 | Buried treasure | Smuggler's Cache | Settler | Settling (2) | Heart of the sea | Planned (buried siting) |
 | Monument | Drowned Resonator | Artificer | Hardlands deep ocean (5) | Guardians, elder guardians | Planned |
 | Trial chambers | Proving Halls | Artificer | Frontier (3; ominous 5) | Trial spawners and vaults | Planned (underground siting) |
-| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal | Planned |
+| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal and its guardian: a boss arena, and the frames take eyes only once the guardian falls (replaces the Wither flag; Ian, 2026-11-29) | Planned |
 | Ancient city | Hushed City | Artificer | Hardlands (6) | The Warden's arena | Planned (underground siting) |
 | Mineshafts | Old Workings | Artificer | under every ring (1) | Rails, cave spiders | Planned; YUNG's mineshafts until then |
 | Villages | Settlements | Settler | by ring | Commons towns | #131 |
@@ -345,13 +349,24 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   edges. Each cell belongs to one ring, chosen from its centre's distance with a per-cell offset, so ring borders
   wander and the pattern never repeats. `tools/ring_map.py` draws it for any seed.
 - **What a ring does to a column.** Oceans, rivers, beaches and caves always pass through, so coasts and caves follow
-  the terrain. A land or mountain biome from a later ring is swapped for one of this ring's biomes of the same kind
-  (land for land, mountain for mountain), one choice per cell, so a swap reads as a region. A ring allows its own
-  biomes and every inner ring's.
+  the terrain. A land or mountain biome from a later ring is swapped for an allowed biome of the same kind that fits
+  its climate and ground (Ian, 2026-11-29: "make sure biome generation follows reasonable tectonics and
+  climatology"). A ring allows its own biomes and every inner ring's.
+- **Climate and ground decide the stand-in.** On each start Exile Wilderness samples the climate map (Tectonic's
+  terrain, Terralith's biomes, TerraBlender's regions) and learns every biome's niche: its mean temperature and
+  humidity (the climate) and continentalness, erosion and weirdness (the ground's shape), plus its own temperature,
+  rainfall and snow (`RingNiches`, `ClimateMatch`). A swapped biome becomes the allowed biome nearest its niche, one
+  of up to three close fits per cell, so the climate map's pattern stays and only its names change. Snow never
+  replaces rain or the reverse. When nothing the ring allows fits, a biome that gates nothing keeps its place (the
+  climate wins over the act's palette); a gating biome always gives way, to any fitting biome that gates nothing.
+  `/exile_wilderness rings audit` counts the breaks against the bare climate map. Seed 2027, 96-block grid over the
+  border: before, 94% of swaps did not fit and 545 snow breaks; after, see `docs/handoff/pack-state.md`.
 - **Only gating biomes are guaranteed** (Ian, 2026-11-29: "not every biome has to generate in that radius as long as
   no meaningful content is gated"). A ring's `guaranteed` list names the biomes that hold something found nowhere
-  else: a boss's or landmark's site, a wood, a creature, a material. Each gets two anchor cells round the ring's middle
-  at seed-rotated angles, where it is forced on the matching ground. Every other biome appears where the climate map
+  else: a boss's or landmark's site, a wood, a creature, a material. Each gets two anchor cells in its ring, sited in the
+  cells whose natural ground suits it best (five samples a cell) and spread apart; an anchor takes only the columns
+  it fits. A biome no cell of its ring suits is forced onto the nearest miss and logged, and even then never brings
+  snow to rain. Every other biome appears where the climate map
   puts it, and may not appear inside the border at all. The lists came from the progression ledger's gate column:
   flower and birch forest (bees, birch); dark forest, swamp, taiga and savanna (Lantern, Hedge House, Observatory,
   woods); jungle, mangrove swamp, desert, badlands, cherry grove, jagged peaks, Verdigris Wilds and redwood grove
@@ -361,6 +376,12 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
 - **World border.** On a world whose border is still vanilla's, Exile Wilderness sets a square border of
   `world_border` blocks (10,000) round the Foundry once the server has started. A border set with `/worldborder` is
   left alone. Check on the first boot what the Nether's and the End's borders come out as.
+- **Void beyond the border.** With `void_beyond_border` (on; Ian, 2026-11-29: "it should just be void beyond that
+  radius"), every overworld chunk wholly outside the border generates empty: no terrain, water, surface, caves,
+  structures, features or first mobs, so the world ends in open sky. Two mixins in Exile Wilderness
+  (`mixin/VoidEdge*Mixin`) ask the ring source (`VoidEdge`, unit-tested); a radius of 10,000 falls on a chunk edge,
+  so no chunk inside is cut. Boot-tested: chunk 624 (x up to 9,999) is whole, chunk 625 (x from 10,000) is empty.
+  A tree or building that starts inside can reach a block or two over the edge. Other dimensions are untouched.
 - **Story structures always generate.** Our landmarks are placed in code inside their ring (below), so they stand
   inside the border on every seed. Other mods' story structures (strongholds, ancient cities, monuments, Mowzie's
   Monastery, Umvuthana Grove and Wrought Chamber) use their own placement; checking that each has a copy inside the
@@ -388,7 +409,8 @@ seed: which side fell in, which panels are missing, where the moss and vines gro
 share a plan but never the same ruin. Each copy picks the highest dry ground near its spot, so ruins stand on hills.
 
 **Names and lore.** Each copy is named from its builders' culture: syllable sets for the Artificers (clipped,
-brassy, Latinate), the Starwatch (long vowels, light) and the Settlers (plain compounds). Titles read like
+brassy, Latinate), the Starwatch (long vowels, light), the Settlers (plain compounds) and the Hollowed (hard stops).
+The syllables are the same tables the land is named from (`geography/voices.json`, "Named geography" below). Titles read like
 "Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, and its
 book is assembled from them plus lines drawn from its kind's pool. The books point toward the Foundry from wherever
 they stand. Walking in for the first time shows the name as a title and records the place on the player
@@ -483,16 +505,43 @@ from the seed alone, so nothing is saved and every player sees the same map.
   - *Landmarks* take their title from their site when their kind has sited titles: "The Observatory on the Greywether
     Fells", "Harrowling Knott Observatory", "The Hedge House on the Ashbourne". Founder and keeper are drawn as
     before. The wayside keeps its own names.
+  - *Other mods' structures* on the adopted list (#158) either keep their culture title or take their place:
+    "Stronghold on the Sedge Fells", "The Sealed Gate of Aurex in Ashdale" (`landmark_titles.adopted`, with `{label}`
+    and `{own}`).
+  - *One naming table.* Landmark names and their founders and keepers come from `voices.json` too: a landmark's
+    name is its culture's `place` word, a person its `person` form ("{given} {place}"; "{given} the {epithet}" for
+    the Hollowed). `LandmarkNames` reads the file from the mod's jar, so worldgen threads need no server. A datapack's
+    copy renames the land, not the landmarks.
 - **Players see it.**
-  - Stepping into a region, onto a river or lake, or into a village for the first time shows its name as a title,
-    the same way landmark discovery does. After that, the name shows quietly above the hotbar when you come back.
+  - Stepping into a region, onto a river or lake, or into a village for the first time records it on the player and
+    rings the low arrival bell, the same way landmark discovery does; coming back rings it again (#518). There is no
+    title card (#247): the compass bar's location tag says where you are (below), and the map and the Ledger read
+    the record.
+  - Places nest. A landmark, village, peak or river lies in a region: its record keeps the region (`in`), and the
+    location tag names the innermost place first ("Hazelwyndcombe", with "Hazelwynd Fell" beneath).
+  - Climbing within 24 blocks of a region's peak finds the peak.
+  - **Discovered by.** The first player on the server to find a place is written down
+    (`world/places/Discoveries`, saved data `exile_wilderness_discoveries`). For a few seconds after you step into
+    it, the location tag says "Discovered by" them under the place's name.
+  - **Exploration XP** (Ian, 2026-11-29). Finding a place for the first time yourself trains Exploration; being first
+    on the server adds a bonus (`first_bonus`, half again). Coming back gives nothing. The XP is sized from a budget,
+    not set by hand (`geo/DiscoveryXp`, `discovery_xp` in `overworld.json`):
+    - Each kind's density per square kilometre over the area inside the border, times its weight and its ring's
+      factor (`ring_step`: each ring out is worth half again), adds up to twice the XP of level 99 (13,034,431). So
+      everyone could reach 99 by finding everything, and nobody needs to.
+    - The densities of regions, rivers, lakes and peaks were measured on the places tour; villages and landmarks are
+      estimates, to refine with a census.
+    - Exile Core does the awarding (`compat/WildernessExploration` hands its award over IMC as `exploration_xp`), so
+      meals, home and calories apply as to every XP award. Without Core, places are still named and credited.
   - Regions, rivers and lakes are recorded on the player in `exile_wilderness:places` (key: name, kind, x, y, z, day;
     the same shape as the landmark record). Villages go into `exile_wilderness:landmarks` with kind `village`.
   - The map (#130) and the survey map (#239) read these records.
 - **Checking it.** `/exile_wilderness places [radius]` lists the region and river you are on, what a village here
   would be called, every region round you with its kind, ring, voice and peak, and every river and lake. It works
   this out off the server thread and writes it to the log too. On server start, the places within 1,000 blocks of
-  spawn are logged as `Places:` lines.
+  spawn are logged as `Places:` lines, with how long the regions and the water took and the biggest trace, and
+  each first discovery logs a `Places: <player> found ...` line. The Lens tour `places` lists the places at spawn
+  and in the Settling and flies to the nearest river and through the Wake.
 
 **How it's built.**
 - The core is plain Java in `mods/exile-wilderness/.../geo/`, with no Minecraft types, and has JUnit tests
@@ -509,9 +558,53 @@ from the seed alone, so nothing is saved and every player sees the same map.
   Wilderness need Exile Core, and the Exile Lens runtime doesn't load Core. It has no Minecraft types, so it can move
   to `libs/exile-rules` when Wilderness takes Core as a dependency.
 
-**Not yet** (#485): the in-game check and tuning on the tour; drawing the records on the map; moving `LandmarkNames`'
-syllables onto `voices.json`; sited names for adopted structures (#158); and siting generated villages by fords
-(#131).
+**On screen** (Ian, 2026-11-29: "a location tag at the top next to a compass bar"). `client/CompassBar`:
+- While you carry anything tagged `exile_wilderness:shows_compass_bar` (the compasses), a strip across the top of the
+  screen shows the way you face: cardinal letters (north in red), ticks between, and pips for the villages and
+  landmarks you've found within 1,024 blocks and the Foundry. It sits under any boss bars.
+- Under it, the location tag names where you are, innermost first, with the region and the water beneath, and
+  brightens for a moment when a name changes; for a few seconds then, it also says who discovered the place first.
+  The server sends it as a `PlaceSync` payload when it changes.
+- Outside the overworld the card swings, as a compass does there, and marks nothing.
+- This is the one exception to the pack's "no words on the HUD" rule (`docs/feedback.md`), at Ian's request.
+
+## Maps and the atlas
+
+Ian (2026-11-29): the named geography goes into vanilla's own maps, improved, not a map of our own. The vanilla
+filled map is the survey map (#239). The plan and what's left is #520.
+
+- **Ink.** `mixin/MapInkMixin` wraps the call where vanilla's map drawing sets a pixel, and `world/places/MapInking`
+  re-inks it by the pure rules in `geo/MapInk`:
+  - Hill-shading is lit from the north-west, instead of vanilla's comparison with the pixel to the north.
+  - A contour is drawn every 16 blocks of height (wider on zoomed-out maps), on the upper side, one pixel wide.
+  - Region borders are dotted and ring edges solid.
+  - Contours and borders use the darkest map shade, which vanilla never uses, so they read as ink.
+  - Heights ignore leaves, so forests keep their contours; water keeps vanilla's ink.
+- **Names.** `world/places/PlaceMaps` letters an overworld map in your hand, or in your atlas, with the regions,
+  seas, peaks, rivers and lakes it covers and the villages and landmarks you've found on it:
+  - A name goes on only once the map is drawn there, and a river is lettered where it runs nearest the map's middle.
+  - They are map decorations of our own types, drawn by `client/MapLabels` in ink with a parchment halo: regions
+    brown, water blue italic, peaks, villages and landmarks with a small inked icon.
+  - Vanilla doesn't save decorations, so they are put back whenever the map is held again.
+- **Maps in the hotbar** keep drawing as you walk, as the one in your hand does.
+- **The atlas** (`world/atlas/`): a book of maps, made from a book and an empty map.
+  - Drop filled maps on it to bind them in, and paper or empty maps for blank sheets.
+  - It works anywhere in your inventory, best in its own Curios slot (`atlas`).
+  - Carried, it draws the map you're on, starts a new map from a blank sheet when you walk off every map it has, and
+    letters its maps. New maps go on vanilla's map grid at the atlas's scale (256 blocks a map), so each meets the
+    last edge to edge.
+  - It sends the maps round you to your client itself (vanilla sends only maps carried loose), as patches of what
+    changed.
+- **The minimap** (`client/Minimap`): the atlas's maps laid edge to edge round you, north up, at the bottom right, with
+  your arrow. It shows blank parchment where the atlas has no map, nothing without an atlas, and icons but no names.
+- **Checking it:** the Lens tour `atlas`.
+- **Not yet** (#520):
+  - Drawing by the drawer's skill: each pixel remembers its detail, and a more skilled drawer redraws it (the layers
+    come from Core's `SurveyRules`, #239).
+  - The atlas screen: all its maps stitched together, to pan and zoom.
+  - Merging maps of the same square at a cartography table.
+
+**Not yet** (#485): tuning on the tour, and siting generated villages by fords (#131).
 
 ## How we look at it
 

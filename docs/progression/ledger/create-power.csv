@@ -23,7 +23,7 @@ createaddition,createaddition:tesla_coil,Tesla Coil,block,3,Engineering 15 at th
 createaddition,createaddition:portable_energy_interface,Portable Energy Interface,block,3,Copper spool and brass casing,exile:engineering_bench,engineering,15,gate,none,,Powers contraptions (new place: a moving machine)
 createaddition,createaddition:redstone_relay,Redstone Relay,block,3,Connector and electron tube,exile:engineering_bench,engineering,15,hook,core-hook,Exile Core wiring (#22),A switch on the FE line; stays redstone-driven until wiring replaces redstone
 createaddition,createaddition:barbed_wire,Barbed Wire,block,1,Iron wire (Act 1),exile:workbench,construction,5,keep,none,,Passive fence that hurts; the powered one is Advanced Electricity's electric fence
-createaddition,createaddition:digital_adapter,Digital Adapter,block,3,"Needs ComputerCraft, not in the pack",,,,hide,datapack,,Uncraftable without ComputerCraft
+createaddition,createaddition:digital_adapter,Digital Adapter,block,3,"Engineering 15; a wired modem, a brass plate and a redstone torch",exile:engineering_bench,engineering,15,keep,none,,"Lets a computer read and set FE, stress and speed on Crafts & Additions blocks (computers family, #534)"
 createaddition,createaddition:creative_energy,Creative Generator,block,0,Creative only,,,,hide,none,,
 createaddition,createaddition:connector_old,Connector (legacy),block,3,Legacy,,,,hide,none,,
 createaddition,createaddition:copper_wire_casing,Copper wire casing (internal),block,3,Internal block,,,,hide,none,,

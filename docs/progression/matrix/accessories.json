@@ -1,0 +1,17 @@
+{
+  "family": "accessories",
+  "mods": {
+    "artifacts": {
+      "name": "Artifacts",
+      "subsystems": {
+        "trinkets": {"name": "Artifacts", "pillar": "fight", "act": 1,
+          "role": "The accessory pool: about 45 worn trinkets, each with one verb, found in chests and mimics by act and combined at Exile Core's stations.",
+          "leaf": "Worn: an accessory ends in the player's slots.",
+          "takes": [
+            {"from": "minecraft:structures", "via": "place", "what": "chests of the act's structures"},
+            {"from": "exile_core:stations", "via": "gate", "what": "combinations"}
+          ]}
+      }
+    }
+  }
+}

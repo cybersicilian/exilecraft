@@ -1,0 +1,62 @@
+{
+  "_comment": "Air pollution (design bible: Finite world, Pollution). params: step_seconds is how often the model steps; half_life_seconds how long air takes to halve; spread the share of a chunk's air that drifts to its four neighbours each step; prune drops chunks below it; clean and heavy bound the 0..1 pressure curve (air at or below clean is 0, at or above heavy is 1); min_crop_growth is the crop growth multiplier at full pressure. emitters: per_minute air added to the block's chunk while 'when' holds (property=value, | for alternatives; none means always). Negative scrubs. Only block entities are scanned. A single lit furnace holds a chunk near 43 air (pressure 0.06); ten hold it near 430 (heavy).",
+  "params": {
+    "step_seconds": 30,
+    "half_life_seconds": 900,
+    "spread": 0.15,
+    "prune": 0.01,
+    "clean": 20,
+    "heavy": 400,
+    "min_crop_growth": 0.25
+  },
+  "emitters": {
+    "minecraft:furnace": {
+      "per_minute": 2,
+      "when": {
+        "lit": "true"
+      }
+    },
+    "minecraft:blast_furnace": {
+      "per_minute": 4,
+      "when": {
+        "lit": "true"
+      }
+    },
+    "minecraft:smoker": {
+      "per_minute": 1,
+      "when": {
+        "lit": "true"
+      }
+    },
+    "minecraft:campfire": {
+      "per_minute": 0.5,
+      "when": {
+        "lit": "true"
+      }
+    },
+    "minecraft:soul_campfire": {
+      "per_minute": 0.25,
+      "when": {
+        "lit": "true"
+      }
+    },
+    "exile_core:charcoal_pit": {
+      "per_minute": 3
+    },
+    "exile_core:pit_kiln": {
+      "per_minute": 3,
+      "when": {
+        "lit": "true"
+      }
+    },
+    "create:blaze_burner": {
+      "per_minute": 2,
+      "when": {
+        "blaze": "kindled|seething"
+      }
+    },
+    "exile_core:scrubber": {
+      "per_minute": -6
+    }
+  }
+}

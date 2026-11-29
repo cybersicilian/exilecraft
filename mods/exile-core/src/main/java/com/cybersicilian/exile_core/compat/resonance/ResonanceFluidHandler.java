@@ -35,7 +35,7 @@ public record ResonanceFluidHandler(ResonanceStore store) implements IFluidHandl
     public int fill(FluidStack resource, FluidAction action) {
         if (!LiquidResonance.is(resource)) return 0;
         ResonanceUnit unit = store.unit();
-        int mb = unit.fillable(store.stored(), store.capacity(), resource.getAmount());
+        int mb = Math.min(unit.fillable(store.stored(), store.capacity(), resource.getAmount()), unit.wholeMb(store.maxIn()));
         if (mb > 0 && action.execute()) store.add(unit.fromMb(mb));
         return mb;
     }
@@ -48,7 +48,7 @@ public record ResonanceFluidHandler(ResonanceStore store) implements IFluidHandl
     @Override
     public FluidStack drain(int maxDrain, FluidAction action) {
         ResonanceUnit unit = store.unit();
-        int mb = unit.drainable(store.stored(), maxDrain);
+        int mb = Math.min(unit.drainable(store.stored(), maxDrain), unit.wholeMb(store.maxOut()));
         FluidStack out = LiquidResonance.stack(mb);
         if (!out.isEmpty() && action.execute()) store.add(-unit.fromMb(mb));
         return out;

@@ -14,5 +14,7 @@
   "resistances": [
     "cold",
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.ice_spikes_enderman.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.ice_spikes_enderman.behaviour"
 }

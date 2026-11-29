@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -30,6 +31,7 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import org.joml.Vector3f;
 
 /**
  * What brewed effects do (Alchemy tab, the full roster). Each effect's JSON names its mechanisms: a vanilla status
@@ -52,7 +54,27 @@ public final class AlchemyEffects {
     /** The grade of an active brewed effect on a player, 0 when none. Other systems read custom effects here. */
     public static int level(Player p, String effectId) { return data(p).level(effectId, p.level().getGameTime()); }
 
-    /** Applies a vial's effects to a target; {@code thrown} marks splash and lingering hits. */
+    /**
+     * A Gilded draught (#488): every other player within {@link AlchemyFinish#SHARED_RADIUS} gets its effects too.
+     * Their sips go through {@link #apply} as {@code thrown}, so they don't count against their tolerance.
+     */
+    public static void share(LivingEntity drinker, AlchemyComponents.Brew brew) {
+        double r = AlchemyFinish.SHARED_RADIUS;
+        for (Player p : drinker.level().getEntitiesOfClass(Player.class, drinker.getBoundingBox().inflate(r),
+                p -> p != drinker && p.isAlive() && !p.isSpectator() && p.distanceToSqr(drinker) <= r * r)) {
+            apply(p, brew, true);
+            p.displayClientMessage(Component.translatable("exile_core.alchemy.shared", drinker.getDisplayName()), true);
+        }
+        if (drinker.level() instanceof ServerLevel level) {
+            level.sendParticles(new DustParticleOptions(GILT_DUST, 1.0f), drinker.getX(), drinker.getY() + 1, drinker.getZ(),
+                    SHARE_PARTICLES, r / 2, 0.5, r / 2, 0);
+        }
+    }
+
+    private static final Vector3f GILT_DUST = new Vector3f(1.0f, 0.82f, 0.25f);
+    private static final int SHARE_PARTICLES = 24;
+
+    /** Applies a vial's effects to a target; {@code thrown} marks splash and lingering hits and shared sips. */
     public static void apply(LivingEntity target, AlchemyComponents.Brew brew, boolean thrown) {
         AlchemyFinish.Stats stats = AlchemyFinish.stats(brew.finishList(), false);
         for (AlchemyComponents.BrewEffect e : brew.effects()) {

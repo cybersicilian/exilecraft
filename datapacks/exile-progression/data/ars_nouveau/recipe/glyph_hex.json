@@ -1,7 +1,31 @@
 {
-  "neoforge:conditions": [
+  "exp": 0,
+  "inputs": [
     {
-      "type": "neoforge:false"
+      "item": "ars_nouveau:abjuration_essence"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:wither_rose"
+    },
+    {
+      "tag": "irons_spellbooks:eldritch_focus"
     }
-  ]
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_hex"
+  },
+  "type": "ars_nouveau:glyph"
 }

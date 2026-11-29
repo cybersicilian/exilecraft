@@ -21,7 +21,7 @@ CLASS = re.compile(r"^(?:@\S+\s+)*public\s+(abstract\s+)?(?:final\s+)?class\s+(\
 def scan(root=ROOT):
     classes = {}
     for path in (root / "mods").glob("*/src/main/java/**/*.java"):
-        if ".claude" in path.parts:
+        if ".claude" in path.relative_to(root).parts:   # the repo's own path may sit in an agent worktree
             continue
         text = path.read_text(encoding="utf-8")
         for m in CLASS.finditer(text):

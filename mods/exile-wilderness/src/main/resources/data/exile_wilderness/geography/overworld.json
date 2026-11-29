@@ -1,24 +1,106 @@
 {
-  "_comment": "Named geography for the overworld (docs/worldgen.md 'Named geography'; geo/Geography). Regions are clumps of the ring layout's cells round sites region_size blocks apart, never crossing a ring; each is probed on a region_grid x region_grid grid to read its kind. Rivers and lakes are traced on a water_step grid, up to river_cap and lake_cap samples (still water past lake_cap is open sea, unnamed). ring_voices: which culture names the land in each ring, by weight ('default' covers unlisted rings and the world past the last ring). landmark_titles: a landmark kind's titles from where it stands; tokens {region}, {on}, {peak}, {river}, {stem}, {name} (its own culture name); a pattern whose place isn't there is skipped, and a kind not listed keeps its own titles.",
+  "_comment": "Named geography for the overworld (docs/worldgen.md 'Named geography'; geo/Geography). Regions are clumps of the ring layout's cells round sites region_size blocks apart, never crossing a ring; each is probed on a region_grid x region_grid grid to read its kind. Rivers and lakes are traced on a water_step grid, up to river_cap and lake_cap samples (still water past lake_cap is open sea, unnamed). ring_voices: which culture names the land in each ring, by weight ('default' covers unlisted rings and the world past the last ring). landmark_titles: a landmark kind's titles from where it stands; tokens {region}, {on}, {peak}, {river}, {stem}, {name} (its own culture name); a pattern whose place isn't there is skipped, and a kind not listed keeps its own titles. 'adopted' titles other mods' structures on the adopted list, with {label} (what it is) and {own} (its culture title) as well.",
   "region_size": 960,
   "region_grid": 9,
   "water_step": 8,
   "river_cap": 20000,
   "lake_cap": 2500,
   "ring_voices": {
-    "wake": {"settler": 1},
-    "settling": {"settler": 3, "starwatch": 1},
-    "frontier": {"settler": 2, "starwatch": 1, "artificer": 1},
-    "hardlands": {"artificer": 2, "starwatch": 1, "settler": 1},
-    "outlands": {"starwatch": 2, "artificer": 2},
-    "default": {"starwatch": 1, "artificer": 1}
+    "wake": {
+      "settler": 1
+    },
+    "settling": {
+      "settler": 3,
+      "starwatch": 1
+    },
+    "frontier": {
+      "settler": 2,
+      "starwatch": 1,
+      "artificer": 1
+    },
+    "hardlands": {
+      "artificer": 2,
+      "starwatch": 1,
+      "settler": 1
+    },
+    "outlands": {
+      "starwatch": 2,
+      "artificer": 2
+    },
+    "default": {
+      "starwatch": 1,
+      "artificer": 1
+    }
   },
   "landmark_titles": {
-    "observatory": ["The Observatory {on} {region}", "{peak} Observatory", "The Starwatch on {peak}", "{name} Observatory {on} {region}"],
-    "hedge_hut": ["The Hedge House on {river}", "The Hedgewife's Hut {on} {region}", "{stem} Stilt House"],
-    "failed_gate": ["The Failed Gate {on} {region}", "The Broken Gate of {name}", "{name} Gate under {peak}"],
-    "hollowed_watch": ["The Hollowed Watch {on} {region}", "{name} Watch over {river}", "{name} Watch on {peak}"],
-    "reliquary": ["The Sand Reliquary {on} {region}", "Reliquary of {name}", "The Reliquary under {peak}"],
-    "trapper_lodge": ["The Trapper's Lodge {on} {region}", "{stem} Lodge", "The Fur Post on {river}"]
+    "observatory": [
+      "The Observatory {on} {region}",
+      "{peak} Observatory",
+      "The Starwatch on {peak}",
+      "{name} Observatory {on} {region}"
+    ],
+    "hedge_hut": [
+      "The Hedge House on {river}",
+      "The Hedgewife's Hut {on} {region}",
+      "{stem} Stilt House"
+    ],
+    "failed_gate": [
+      "The Failed Gate {on} {region}",
+      "The Broken Gate of {name}",
+      "{name} Gate under {peak}"
+    ],
+    "hollowed_watch": [
+      "The Hollowed Watch {on} {region}",
+      "{name} Watch over {river}",
+      "{name} Watch on {peak}"
+    ],
+    "reliquary": [
+      "The Sand Reliquary {on} {region}",
+      "Reliquary of {name}",
+      "The Reliquary under {peak}"
+    ],
+    "adopted": [
+      "{own}",
+      "{label} {on} {region}",
+      "{own} {on} {region}"
+    ],
+    "trapper_lodge": [
+      "The Trapper's Lodge {on} {region}",
+      "{stem} Lodge",
+      "The Fur Post on {river}"
+    ]
+  },
+  "discovery_xp": {
+    "_comment": "Exploration XP for finding places (geo/DiscoveryXp). Ian, 2026-11-29: enough places that everyone could reach Exploration 99 by finding them all, a bonus for being first on the server. The XP per place is worked out so the world's places inside the border, found once each, come to budget_multiple x level_99_xp (Exile Core's XpCurve: 13,034,431). per_km2 are densities measured round spawn on the places tour (regions, rivers and lakes, peaks) or estimated (villages, landmarks); refine with a census. ring_step: each ring out is worth that much more. first_bonus: first on the server adds this share.",
+    "level_99_xp": 13034431,
+    "budget_multiple": 2.0,
+    "first_bonus": 0.5,
+    "ring_step": 0.5,
+    "kinds": {
+      "region": {
+        "weight": 4,
+        "per_km2": 1.08
+      },
+      "river": {
+        "weight": 2,
+        "per_km2": 1.7
+      },
+      "lake": {
+        "weight": 1,
+        "per_km2": 0.4
+      },
+      "peak": {
+        "weight": 3,
+        "per_km2": 0.36
+      },
+      "village": {
+        "weight": 3,
+        "per_km2": 1.0
+      },
+      "landmark": {
+        "weight": 6,
+        "per_km2": 0.2
+      }
+    }
   }
 }

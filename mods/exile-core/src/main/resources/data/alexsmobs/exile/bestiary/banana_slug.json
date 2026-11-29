@@ -6,5 +6,7 @@
   "habitat": [
     "#c:is_jungle"
   ],
-  "drops": "alexsmobs:entities/banana_slug"
+  "drops": "alexsmobs:entities/banana_slug",
+  "lore": "exile_core.bestiary.alexsmobs.banana_slug.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.banana_slug.behaviour"
 }

@@ -25,12 +25,17 @@ import net.minecraft.world.entity.player.Player;
  * trains nothing.
  */
 public final class ExileBody {
-    public static final BodyConfig CFG = BodyConfig.DEFAULTS;
+    /** {@code config/exile_core-body.toml}: every number of {@link BodyConfig}, with its defaults. */
+    static final com.cybersicilian.exile_core.config.RecordConfig<BodyConfig> SETTINGS =
+            new com.cybersicilian.exile_core.config.RecordConfig<>(BodyConfig.class, BodyConfig.DEFAULTS, "exile_core-body.toml", "body");
 
     static BodyBackend backend = BodyBackend.NONE;
     private static ToIntFunction<Player> vitality = p -> 0;
 
     private ExileBody() {}
+
+    /** The body's numbers from Exile Core's config (the defaults until it loads). */
+    public static BodyConfig cfg() { return SETTINGS.get(); }
 
     public static BodyData data(Player player) { return player.getData(BodyInit.BODY); }
 
@@ -77,7 +82,7 @@ public final class ExileBody {
             case UNLOCATED -> HitLocator.Hit.unlocated();
             case DIRECTIONAL -> HitLocator.Hit.at(0.6, BodyPart.Side.NONE, player.getRandom().nextDouble());
         };
-        for (Map.Entry<BodyPart, Double> e : HitLocator.locate(hit, body, CFG).entrySet()) {
+        for (Map.Entry<BodyPart, Double> e : HitLocator.locate(hit, body, cfg()).entrySet()) {
             backend.damage(player, e.getKey(), (float) (amount * e.getValue()), source);
             d.wounds.hit(e.getKey());
         }
@@ -85,7 +90,7 @@ public final class ExileBody {
 
     /** Sets a sickness in at once (for example food poisoning from a spoiled meal). Returns false if already sick. */
     public static boolean sicken(ServerPlayer player, Sickness sickness) {
-        boolean set = data(player).sicknesses.sicken(sickness, CFG);
+        boolean set = data(player).sicknesses.sicken(sickness, cfg());
         if (set) feel(player, true);
         return set;
     }
@@ -95,7 +100,7 @@ public final class ExileBody {
      * true when the sickness sets in.
      */
     public static boolean expose(ServerPlayer player, Sickness sickness, double amount) {
-        boolean set = data(player).sicknesses.expose(sickness, amount, CFG);
+        boolean set = data(player).sicknesses.expose(sickness, amount, cfg());
         if (set) feel(player, true);
         return set;
     }
@@ -130,7 +135,7 @@ public final class ExileBody {
         BodyHealth body = backend.read(target);
         if (body == null) return 0;
         BodyData d = data(target);
-        double healed = Treatments.apply(treatment, part, body, d.wounds, flaskHeal, CFG);
+        double healed = Treatments.apply(treatment, part, body, d.wounds, flaskHeal, cfg());
         if (healed <= 0) return 0;
         float done = backend.heal(target, part, (float) healed);
         d.previous = null; // a heal is not a hit; re-read next second

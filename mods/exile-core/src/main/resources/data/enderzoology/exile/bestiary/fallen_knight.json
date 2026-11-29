@@ -10,5 +10,7 @@
   "weaknesses": [
     "blunt",
     "fire"
-  ]
+  ],
+  "lore": "exile_core.bestiary.enderzoology.fallen_knight.lore",
+  "behaviour": "exile_core.bestiary.enderzoology.fallen_knight.behaviour"
 }

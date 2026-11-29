@@ -25,6 +25,8 @@ public final class CallingInit {
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener((AddReloadListenerEvent e) -> e.addListener(CallingTables.INSTANCE));
         game.addListener(CallingManager::onServerTick);
+        com.cybersicilian.exile_commons.town.Absences.register(CallingManager::away);
+        com.cybersicilian.exile_commons.town.MoodModifiers.register(CallingManager::moodOffset);
         game.addListener(CallingManager::onRightClickBlock);
         game.addListener(RelicVerbs::onRightClickItem);
         game.addListener(RelicVerbs::onPlayerTick);

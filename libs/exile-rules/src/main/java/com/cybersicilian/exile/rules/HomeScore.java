@@ -65,7 +65,15 @@ public final class HomeScore {
         return best;
     }
 
-    /** Score of one room: diminishing furniture value x size factor x light factor, minus garbage. */
+    /** The furniture category of garbage placed in a room: it never adds value, it costs {@link #GARBAGE_PENALTY} each. */
+    public static final String GARBAGE_CATEGORY = "garbage";
+    public static final double GARBAGE_PENALTY = 2.0;
+
+    /**
+     * Score of one room: diminishing furniture value x size factor x light factor, minus garbage. Garbage is the
+     * {@code garbageItems} given plus the value of every piece of furniture in the {@link #GARBAGE_CATEGORY}
+     * (heaps standing in the room, from the furniture table).
+     */
     public static double roomScore(RoomScan.Room room, int garbageItems) {
         if (!valid(room)) return 0;
         return furnishedScore(room, garbageItems);
@@ -82,7 +90,12 @@ public final class HomeScore {
 
     private static double furnishedScore(RoomScan.Room room, int garbageItems) {
         Map<String, List<Double>> byCat = new HashMap<>();
+        double garbage = garbageItems;
         for (RoomScan.Placed p : room.furniture()) {
+            if (GARBAGE_CATEGORY.equals(p.spec().category())) {
+                garbage += p.spec().value();
+                continue;
+            }
             byCat.computeIfAbsent(p.spec().category(), k -> new java.util.ArrayList<>()).add(p.spec().value());
         }
         double furniture = 0;
@@ -92,7 +105,7 @@ public final class HomeScore {
         }
         double size = Math.min(1.25, 0.5 + room.floorArea() / 48.0);
         double light = Math.min(1.0, 0.6 + 0.1 * (room.lights() + room.windows()));
-        return Math.max(0, furniture * size * light - 2.0 * garbageItems);
+        return Math.max(0, furniture * size * light - GARBAGE_PENALTY * garbage);
     }
 
     /** A home's score: its best three rooms, the best counted fully, the next two at half. */

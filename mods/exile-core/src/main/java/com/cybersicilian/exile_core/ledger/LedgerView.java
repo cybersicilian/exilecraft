@@ -10,6 +10,8 @@ import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stomach;
 import com.cybersicilian.exile.rules.XpCurve;
+import com.cybersicilian.exile_core.bestiary.Bestiary;
+import com.cybersicilian.exile_core.bestiary.BestiaryView;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -29,7 +31,8 @@ import net.minecraft.server.level.ServerPlayer;
  */
 public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> feats,
                          List<BackgroundLine> backgrounds, Meals meals, List<String> notes,
-                         List<TableLine> table, List<ChapterPage> leads, String pinned, Home home) {
+                         List<TableLine> table, List<ChapterPage> leads, String pinned, Home home,
+                         List<LedgerPlaces.Place> places, BestiaryView bestiary) {
 
     /** One step of a lead as the page draws it: a sketch, a tally ({@code have} of {@code need}), a caption. */
     public record StepLine(String kind, String sketch, String match, String trigger, int have, int need, String text) {
@@ -256,6 +259,9 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         t.put("table", table);
         writeLeads(player, t);
         t.put("home", writeHome(player, data));
+        t.put("places", LedgerPlaces.write(player));
+        t.put(FishingPage.KEY, FishingPage.write(player));
+        t.put("bestiary", Bestiary.view(player).write());
         return t;
     }
 
@@ -438,7 +444,8 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         ListTag tl = t.getList("table", Tag.TAG_COMPOUND);
         for (int i = 0; i < tl.size(); i++) table.add(new TableLine(tl.getCompound(i).getString("effect"), tl.getCompound(i).getInt("min")));
         return new LedgerView(ch, skills, feats, bgs, meals, notes, table, readLeads(t), opt(t, "pinned"),
-                readHome(t.getCompound("home")));
+                readHome(t.getCompound("home")), LedgerPlaces.read(t.getList("places", Tag.TAG_COMPOUND)),
+                BestiaryView.read(t.getCompound("bestiary")));
     }
 
     static Home readHome(CompoundTag h) {

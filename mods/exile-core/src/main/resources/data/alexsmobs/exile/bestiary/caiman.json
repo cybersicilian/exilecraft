@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/caiman",
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.caiman.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.caiman.behaviour"
 }

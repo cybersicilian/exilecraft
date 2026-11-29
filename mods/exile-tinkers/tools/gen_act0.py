@@ -264,16 +264,17 @@ BINDINGS = {
   # material: (item, items per binding, sort order, trait, color, palette 063..255)
   "cordage": ("cordage", 2, 1, f"{NS}:retwined", "FFB9A062",
               ["FF3B301A", "FF5E4E2C", "FF7F6A3D", "FF9C8450", "FFB9A062", "FFD6C083"]),
-  "bark": ("bark_strip", 2, 2, "tconstruct:stripping", "FF6B4F2F",
+  "bark": ("bark_strip", 2, 2, ["tconstruct:stripping", f"{NS}:kindling"], "FF6B4F2F",
            ["FF22180D", "FF3A2A17", "FF4F3A21", "FF6B4F2F", "FF85663F", "FFA08050"]),
-  "rawhide": ("rawhide_strip", 2, 3, "tconstruct:hydraulic", "FFC9A27E",
+  "rawhide": ("rawhide_strip", 2, 3, f"{NS}:shrink_tight", "FFC9A27E",
               ["FF4A3324", "FF6E4D37", "FF8F6A4D", "FFAD8664", "FFC9A27E", "FFE2C3A2"]),
 }
 for mat, (item, count, order, trait, color, pal) in BINDINGS.items():
     w(f"data/{NS}/tinkering/materials/definition/{mat}.json",
       {"craftable": True, "hidden": False, "sortOrder": order, "tier": 0})
     w(f"data/{NS}/tinkering/materials/stats/{mat}.json", {"stats": {"tconstruct:binding": {}}})
-    w(f"data/{NS}/tinkering/materials/traits/{mat}.json", {"default": [{"level": 1, "name": trait}]})
+    traits = trait if isinstance(trait, list) else [trait]
+    w(f"data/{NS}/tinkering/materials/traits/{mat}.json", {"default": [{"level": 1, "name": t} for t in traits]})
     w(f"{A}/tinkering/materials/{mat}.json", {
       "color": color, "fallbacks": ["primitive", "cloth"],
       "generator": {"supported_stats": ["tconstruct:binding"], "transformer": {
@@ -290,6 +291,17 @@ w(f"data/{NS}/recipe/tools/materials/cordage_fibre.json", {"type": "tconstruct:m
 # Retwined: the binding frays and is twisted back with a handful of grass. Same module as Tinkers' stringy.
 w(f"data/{NS}/tinkering/modifiers/retwined.json", {"level_display": "tconstruct:default", "modules": [
   {"type": "tconstruct:material_repair", "durability": 60, "material": f"{NS}:cordage"}]})
+
+# Shrink-tight (rawhide, #212): wet rawhide tightens as it dries, so a tool used wet (feet in water, or out in the
+# rain) wears half as fast. Kindling (bark, #212): no module; once the tool breaks it burns as kindling
+# (Java: modifier/Kindling, a fuel burn time any fire reads).
+WET = {"type": "tconstruct:conditional", "condition_type": "mantle:feet_in_water", "if_true": 0.5,
+       "if_false": {"type": "tconstruct:conditional", "condition_type": "mantle:raining_at", "if_true": 0.5,
+                    "if_false": 0.0}}
+w(f"data/{NS}/tinkering/modifiers/shrink_tight.json", {"level_display": "tconstruct:single_level", "modules": [
+  {"type": "tconstruct:reduce_tool_damage", "formula": ["$wet"], "reinforced_tooltip": True,
+   "variables": {"wet": dict(WET, type="tconstruct:entity", entity_type="tconstruct:conditional", fallback=0.0)}}]})
+w(f"data/{NS}/tinkering/modifiers/kindling.json", {"level_display": "tconstruct:single_level", "modules": []})
 
 w(f"data/{NS}/recipe/act0/cordage.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
   "ingredients": [{"item": f"{NS}:plant_fibre"}] * 3, "result": {"id": f"{NS}:cordage", "count": 1}})
@@ -325,8 +337,8 @@ w(f"data/{NS}/tags/entity_type/drops_rawhide.json", {"values": [
   "minecraft:hoglin",
   {"id": "twilightforest:deer", "required": False}, {"id": "twilightforest:boar", "required": False},
   {"id": "twilightforest:bighorn_sheep", "required": False}] + [
-  {"id": f"naturalist:{m}", "required": False}
-  for m in ["deer", "boar", "zebra", "giraffe", "rhino", "hippo", "elephant", "mammoth"]]})
+  {"id": f"naturalist:{animal}", "required": False}
+  for animal in ["deer", "boar", "zebra", "giraffe", "rhino", "hippo", "elephant", "mammoth"]]})
 w(f"data/{NS}/loot_modifiers/rawhide.json", {"type": "mantle:add_entry",
   "conditions": [
     {"condition": "tconstruct:has_context_set", "set": "minecraft:entity"},
@@ -343,7 +355,8 @@ w(f"data/{NS}/loot_modifiers/raw_hide.json", {"type": "mantle:replace_item",
   "conditions": [{"condition": "tconstruct:has_context_set", "set": "minecraft:entity"}],
   "original": {"item": "minecraft:leather"}, "replacement": "exile_core:raw_hide", "functions": []})
 w("data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": [
-  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide", f"{NS}:raw_hide"]})
+  f"{NS}:plant_fibre", f"{NS}:plant_fibre_cut", f"{NS}:rawhide",
+  f"{NS}:raw_hide"]})  # raw_hide.json (leather becomes Core's raw hide) is hand-written, not generated here
 
 for item in ["plant_fibre", "cordage", "bark_strip", "rawhide_strip"]:
     w(f"{A}/models/item/{item}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{item}"}})

@@ -18,7 +18,7 @@
             {"from": "create:contraptions", "via": "part", "what": "glyphs are built from Create parts: mechanical piston (Gust), deployer (Place Block), funnel (Toss), content observer (item detector)", "items": ["create:deployer", "ars_nouveau:glyph_place_block"]}
           ]},
         "source": {"name": "Source gems, Source jars and sourcestone", "pillar": "magic", "act": 3,
-          "role": "Ars' vessel for Resonance and its charged gem: the source gem (Resonium infused in the mana pool) is the part every Ars block is built on; jars hold Source but nothing fills them until the Resonance Bridge's fluid face (#384).",
+          "role": "Ars' vessel for Resonance and its charged gem: the source gem (Resonium infused in the mana pool) is the part every Ars block is built on; jars hold Source, and Create pipes fill them through the Resonance Bridge's fluid face (#384).",
           "takes": [
             {"from": "botania:infusion", "via": "gate", "what": "the source gem is #c:dusts/resonium infused in the mana pool (5,000 mana)"},
             {"from": "chemlib:elements", "via": "material", "what": "#c:dusts/resonium (Core salts, amethyst stand-in today)"},

@@ -1,0 +1,181 @@
+package com.cybersicilian.exile_tinkers.vise;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.keep.KeepsState;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * What the vise holds: the clamped item, and a fitting laid on it waiting for the hammer. Both go to the client for
+ * the renderer.
+ */
+@KeepsState.Exempt("A worksite: a clamped item and a laid fitting; breaking it drops both.")
+public class ViseBlockEntity extends BlockEntity {
+    /** Smithing XP for a fitting seated; the first of each fitting counts five times. */
+    static final double XP_PER_SEAT = 6.0;
+
+    private ItemStack clamped = ItemStack.EMPTY;
+    private ItemStack laid = ItemStack.EMPTY;
+
+    public ViseBlockEntity(BlockPos pos, BlockState state) {
+        super(Vise.VISE_ENTITY.get(), pos, state);
+    }
+
+    public ItemStack clamped() {
+        return clamped;
+    }
+
+    public ItemStack laid() {
+        return laid;
+    }
+
+    private Optional<ItemFitter> fitter() {
+        return Vise.fitter(clamped);
+    }
+
+    /** Whether a use with this stack does something: clamp it into the empty jaws, or lay it on what is clamped. */
+    boolean takes(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        if (clamped.isEmpty()) {
+            return Vise.fitter(stack).isPresent();
+        }
+        return laid.isEmpty() && fitter().map(f -> f.fits(clamped, stack)).orElse(false);
+    }
+
+    /** Clamps the stack (one of it) in the empty jaws. */
+    public boolean clamp(ServerPlayer player, ItemStack stack) {
+        if (!clamped.isEmpty() || Vise.fitter(stack).isEmpty()) {
+            Cue.no(player, worldPosition);
+            return false;
+        }
+        clamped = stack.copyWithCount(1);
+        stack.consume(1, player);
+        level.playSound(null, worldPosition, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8F, 0.8F);
+        sync();
+        return true;
+    }
+
+    /** Lays a fitting on the clamped item, ready to be struck home. */
+    public boolean lay(ServerPlayer player, ItemStack stack) {
+        if (!takes(stack) || clamped.isEmpty()) {
+            Cue.no(player, worldPosition);
+            return false;
+        }
+        laid = stack.copyWithCount(1);
+        stack.consume(1, player);
+        level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.7F, 1.2F);
+        sync();
+        return true;
+    }
+
+    /** A hammer blow: seats the laid fitting. True when it struck something (and so wears the hammer). */
+    public boolean strike(ServerPlayer player) {
+        Optional<ItemFitter> fitter = fitter();
+        if (laid.isEmpty() || fitter.isEmpty() || !fitter.get().seat(clamped, laid, level.registryAccess())) {
+            Cue.no(player, worldPosition);
+            return false;
+        }
+        ExileXp.awardFirst(player, Skill.SMITHING, XP_PER_SEAT, "seat:" + BuiltInRegistries.ITEM.getKey(laid.getItem()));
+        laid = ItemStack.EMPTY;
+        level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.4F);
+        Cue.done(player.serverLevel(), worldPosition);
+        sync();
+        return true;
+    }
+
+    /** Sneak-use with an empty hand: the laid fitting back, else the last one seated taken out. */
+    public ItemStack takeLast(ServerPlayer player) {
+        ItemStack out = laid;
+        laid = ItemStack.EMPTY;
+        if (out.isEmpty()) {
+            out = fitter().map(f -> f.unseat(clamped, level.registryAccess())).orElse(ItemStack.EMPTY);
+        }
+        if (out.isEmpty()) {
+            Cue.no(player, worldPosition);
+        } else {
+            level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.7F, 1.0F);
+        }
+        sync();
+        return out;
+    }
+
+    /** Use with an empty hand: the clamped item back (any laid fitting goes with it, into the inventory). */
+    public ItemStack unclamp(ServerPlayer player) {
+        if (!laid.isEmpty() && !player.getInventory().add(laid)) {
+            player.drop(laid, false);
+        }
+        laid = ItemStack.EMPTY;
+        ItemStack out = clamped;
+        clamped = ItemStack.EMPTY;
+        if (!out.isEmpty()) {
+            level.playSound(null, worldPosition, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 0.6F, 1.0F);
+        }
+        sync();
+        return out;
+    }
+
+    /** Everything held, for breaking the block. */
+    List<ItemStack> takeAll() {
+        List<ItemStack> out = new ArrayList<>(List.of(clamped, laid));
+        out.removeIf(ItemStack::isEmpty);
+        clamped = ItemStack.EMPTY;
+        laid = ItemStack.EMPTY;
+        return out;
+    }
+
+    private void sync() {
+        setChanged();
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (!clamped.isEmpty()) {
+            tag.put("Clamped", clamped.save(registries));
+        }
+        if (!laid.isEmpty()) {
+            tag.put("Laid", laid.save(registries));
+        }
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        clamped = ItemStack.parseOptional(registries, tag.getCompound("Clamped"));
+        laid = ItemStack.parseOptional(registries, tag.getCompound("Laid"));
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+}

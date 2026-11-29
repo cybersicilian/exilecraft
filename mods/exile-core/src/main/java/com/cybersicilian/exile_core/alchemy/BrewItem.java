@@ -117,7 +117,10 @@ public class BrewItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         AlchemyComponents.Brew brew = brew(stack);
         if (brew == null) return stack;
-        if (!level.isClientSide()) AlchemyEffects.apply(entity, brew, false);
+        if (!level.isClientSide()) {
+            AlchemyEffects.apply(entity, brew, false);
+            if (AlchemyFinish.stats(brew.finishList(), false).shared()) AlchemyEffects.share(entity, brew);
+        }
         level.playSound(null, entity.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6f, 1.0f);
         if (kind == BrewKind.FLASK) {
             stack.set(AlchemyRegistry.BREW.get(), brew.withCharges(brew.charges() - 1));

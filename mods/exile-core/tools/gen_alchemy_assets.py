@@ -65,8 +65,9 @@ def shaped(name, pattern, key, result, count=1):
                                   "result": {"id": result, "count": count}})
 
 
-def shapeless(name, items, result, count=1):
-    w(f"{D}/recipe/{name}.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
+def shapeless(name, items, result, count=1, conditions=None):
+    w(f"{D}/recipe/{name}.json", {**({"neoforge:conditions": conditions} if conditions else {}),
+                                  "type": "minecraft:crafting_shapeless", "category": "misc",
                                   "ingredients": [({"tag": v[1:]} if v.startswith("#") else {"item": v}) for v in items],
                                   "result": {"id": result, "count": count}})
 
@@ -79,7 +80,9 @@ shaped("bellows", ["PLP", " S "], {"P": "#minecraft:planks", "L": "minecraft:lea
 shapeless("mortar_and_pestle", ["minecraft:bowl", "minecraft:stone", "minecraft:stick"], "exile_core:mortar_and_pestle")
 shaped("flask_body", [" G ", "G G", "GGG"], {"G": "minecraft:glass"}, "exile_core:flask_body", 2)
 # placeholder salts until the chemistry thread (#34) makes the real ones
-shapeless("sea_salt", ["minecraft:water_bucket", "minecraft:sand"], "exile_core:sea_salt", 4)
+# sea salt is retired into ChemLib's (the salt pan makes chemlib:sodium_chloride_dust, #169): crafted only without ChemLib
+shapeless("sea_salt", ["minecraft:water_bucket", "minecraft:sand"], "exile_core:sea_salt", 4,
+          [{"type": "neoforge:not", "value": {"type": "neoforge:mod_loaded", "modid": "chemlib"}}])
 shapeless("rock_salt", ["minecraft:calcite"], "exile_core:rock_salt", 4)
 shapeless("saltpeter", ["minecraft:gunpowder", "minecraft:bone_meal"], "exile_core:saltpeter", 2)
 shapeless("alum", ["minecraft:clay_ball", "minecraft:bone_meal"], "exile_core:alum", 2)

@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Stockpiles;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.net.ToClient;
 import com.cybersicilian.exile_core.storage.PackAnimals;
 import com.cybersicilian.exile_core.storage.StockpileData;
 import com.cybersicilian.exile_core.storage.StockpileService;
@@ -35,7 +36,6 @@ import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
@@ -155,7 +155,7 @@ public final class NearbyStorage {
                     if (ctx.player() instanceof ServerPlayer p) deposit(p);
                 }))
                 .playToServer(Find.TYPE, Find.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
-                    if (ctx.player() instanceof ServerPlayer p) PacketDistributor.sendToPlayer(p, new Found(find(p, Set.copyOf(m.items()))));
+                    if (ctx.player() instanceof ServerPlayer p) ToClient.send(p, new Found(find(p, Set.copyOf(m.items()))));
                 }))
                 .playToClient(Contents.TYPE, Contents.CODEC, (m, ctx) -> ctx.enqueueWork(() -> onContents.accept(m)))
                 .playToClient(Found.TYPE, Found.CODEC, (m, ctx) -> ctx.enqueueWork(() -> onFound.accept(m))));
@@ -166,7 +166,7 @@ public final class NearbyStorage {
     }
 
     static void sendContents(ServerPlayer p) {
-        PacketDistributor.sendToPlayer(p, new Contents(contents(p)));
+        ToClient.send(p, new Contents(contents(p)));
     }
 
     static void take(ServerPlayer p, Take t) {

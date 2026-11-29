@@ -110,7 +110,7 @@ Status key:
 | Nethersteel (Big Cannons) | 5+ | Cannon barrels | machine | C8 |
 | Prometheum | 9 | "Oritech's top material" | machine | C7 |
 | Titanium, iridium, helium | 9 | Set with the CelesTech fork | machine | open (C9) |
-| Tensium, Pyrrhium, Fulgurium, Prismium, Nullium | 10-11 | A stored strike; Starfire heat; energy weapons; the Stellar Cannon's lens; unmaking | gear, world | ok |
+| Tensium, Pyrrhium, Fulgurium, Prismium, Nullium | 10 | A stored strike; Starfire heat; energy weapons; the Stellar Cannon's lens; unmaking | gear, world | ok |
 | Ender slime, Enderite | 8 | Ender-themed, no verb set for either | gear | open (C9) |
 | Manasteel, terrasteel, elementium (Botania) | 3-6 | Mana's metals, used only inside Botania's chain | magic | ok, to check with the botania family |
 | Invar (CelesTech) | 9 | CelesTech's own Fe-Ni ingot (`c:ingots/invar`), in the security console | machine | open (C10) |

@@ -167,6 +167,64 @@ public final class ForgeGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void ironHelmetPlatingOnTheWheel(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer smith = FakePlayerFactory.getMinecraft(level);
+        smith.getInventory().clearContent();
+        long now = level.getGameTime();
+        ItemStack iron = new ItemStack(Items.IRON_INGOT, 3);
+        ForgeEvents.heat(iron, HeatLevel.HOT.celsius(), 400, now, 0);
+        WorkpieceBlockEntity piece = lay(helper, Blocks.ANVIL.defaultBlockState(), iron, now);
+        ResourceLocation plating = ResourceLocation.parse("tconstruct:helmet_plating");
+        for (int turns = 0; turns < 16; turns++) {
+            piece.cycle(smith, now);
+            Work work = piece.piece().get(Forge.WORK.get());
+            if (work != null && work.result().equals(plating)) {
+                break;
+            }
+        }
+        Work chosen = piece.piece().get(Forge.WORK.get());
+        if (chosen == null || !chosen.result().equals(plating)) {
+            helper.fail("no helmet plating on the iron wheel: " + chosen);
+            return;
+        }
+        ItemStack made = forge(helper, smith, piece, now + 1);
+        if (made == null) {
+            return;
+        }
+        if (!made.is(item("tconstruct:helmet_plating"))
+                || !"tconstruct:iron".equals(IMaterialItem.getMaterialFromStack(made).toString())) {
+            helper.fail("expected an iron helmet plating, got " + made);
+            return;
+        }
+        helper.succeed();
+    }
+
+    /** The Materials tab's metals have rows; the cobalt family needs a Blazing fire and the steel anvil (#305). */
+    @GameTest(template = "empty")
+    public static void everyForgeableMetalHasARow(GameTestHelper helper) {
+        for (String id : List.of("copper", "bronze", "iron", "steel", "rose_gold", "electrum", "lead", "silver",
+                "amethyst_bronze", "bellbronze", "scorchsteel", "cobalt", "manyullyn", "hepatizon")) {
+            if (ForgeTable.metal(ExileTinkers.id(id)).isEmpty()) {
+                helper.fail("no forging row for " + id);
+                return;
+            }
+        }
+        ForgeTable.Metal cobalt = ForgeTable.metalFor(new ItemStack(item("tconstruct:cobalt_ingot"))).orElse(null);
+        if (cobalt == null || cobalt.workTemp() <= HeatLevel.HOT.celsius()
+                || cobalt.workTemp() > HeatLevel.BLAZING.celsius() || cobalt.anvil() < 2) {
+            helper.fail("cobalt should work only from a Blazing fire, on the steel anvil: " + cobalt);
+            return;
+        }
+        ForgeTable.Metal scorch = ForgeTable.metal(ExileTinkers.id("scorchsteel")).orElseThrow();
+        if (!scorch.quenchIn().equals(List.of(ExileTinkers.id("lava")))) {
+            helper.fail("scorchsteel quenches in lava only: " + scorch.quenchIn());
+            return;
+        }
+        helper.succeed();
+    }
+
     private static WorkpieceBlockEntity lay(GameTestHelper helper, BlockState anvil, ItemStack metal, long now) {
         return lay(helper, new BlockPos(1, 1, 1), anvil, metal, now);
     }

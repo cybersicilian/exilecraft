@@ -3,17 +3,17 @@
   "minecraft:pig": {
     "kind": "creature",
     "lore": "The pig eats what it is given and gives back more than it ate. Most farmsteads after the Starfall began with one.",
-    "behaviour": "Follows anyone holding a carrot, potato or beetroot and breeds on them; a saddled pig is steered with a carrot on a stick. Gives pork, and lard (fat) for the kitchen."
+    "behaviour": "Follows anyone holding a carrot, potato or beetroot and breeds on them; a saddled pig is steered with a carrot on a stick. Gives pork and lard for the kitchen, and leaves night soil for the soil each time it is fed."
   },
   "minecraft:cow": {
     "kind": "creature",
     "lore": "A cow asks for grass and water and pays in milk, beef and hide. The first tanners' vats were filled from cows.",
-    "behaviour": "Grazes, follows wheat and breeds on it, and fills a bucket with milk. Gives beef for meals, hide for leather bindings and milk for the dairy."
+    "behaviour": "Grazes, follows wheat and breeds on it, and fills a bucket with milk. Gives beef for meals, hide for leather bindings, milk for the dairy, and leaves night soil for the soil each time it is fed."
   },
   "minecraft:sheep": {
     "kind": "creature",
     "lore": "Shear a sheep and it grows the coat back by eating grass. Most of the cloth in the world began on one.",
-    "behaviour": "Eats grass to regrow its wool after shearing, takes any dye, and breeds on wheat. Gives mutton for meals and wool for cloth."
+    "behaviour": "Eats grass to regrow its wool after shearing, takes any dye, and breeds on wheat. Gives mutton for meals, wool for cloth, and leaves night soil for the soil each time it is fed."
   },
   "minecraft:chicken": {
     "kind": "creature",
@@ -51,12 +51,12 @@
   "minecraft:wolf": {
     "kind": "creature",
     "lore": "Feed a wolf bones and it becomes a hound that will die for you. Keep it away from the lambs.",
-    "behaviour": "Tamed with bones; a tame wolf follows, sits on command, attacks what you attack, and wears armour made from armadillo scutes. Wild packs hunt sheep, rabbits, foxes and skeletons, and keep clear of llamas."
+    "behaviour": "Tamed with bones; a tame wolf follows, sits on command, attacks what you attack, and wears armour made from armadillo scutes. Wild packs hunt sheep, rabbits, foxes and skeletons, and keep clear of llamas. A wild wolf gives fur for cold-weather linings."
   },
   "minecraft:bat": {
     "kind": "creature",
     "lore": "Bats hang in the dark places and leave when you bring a light.",
-    "behaviour": "Roosts upside down on cave ceilings and flutters about at random when woken; it drops nothing."
+    "behaviour": "Roosts upside down on cave ceilings and flutters about at random when woken; it drops nothing, and fits a jar or cage."
   },
   "minecraft:squid": {
     "kind": "creature",
@@ -237,7 +237,7 @@
   "minecraft:zombie_villager": {
     "kind": "monster",
     "lore": "A villager who lost to the dead. It can still be brought back, if you have the gold and the stomach.",
-    "behaviour": "Behaves like a zombie; Weakness (a hit from a blade coated in rot oil) and then a golden apple cure it back into a villager over a few minutes. Drops rotten flesh and rarely copper; in the pack a cured villager gives no discounts."
+    "behaviour": "Behaves like a zombie; a blade coated in rot oil (Weakness) and then a golden apple cure it back into a villager over a few minutes. Drops rotten flesh and rarely copper; in the pack a cured villager gives no discounts."
   },
   "minecraft:phantom": {
     "kind": "monster",

@@ -9,5 +9,7 @@
   "drops": "alexsmobs:entities/fly",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.fly.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.fly.behaviour"
 }

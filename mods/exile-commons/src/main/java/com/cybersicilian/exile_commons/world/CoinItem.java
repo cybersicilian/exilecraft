@@ -4,6 +4,11 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import java.util.Optional;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_commons.economy.Forgery;
+import com.cybersicilian.exile_commons.town.Relationship;
+import com.cybersicilian.exile_core.skills.ExileSkills;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -27,6 +32,8 @@ import net.minecraft.world.level.Level;
  * Use it on a block to set down a coin pile (or add to a pile of the same metal; sneak: as many as fit), use it on a
  * Town Ledger to deposit the stack into your account there (which pays your Outpost Deeds' upkeep), or sneak-use it
  * in the air to put the stack back in the purse. A full stack of 100 turns into one coin of the next kind on its own.
+ * Forged coins ({@link Forgery}) do none of that: the purse refuses them and they make no piles; the one way to spend
+ * them is to pass them at a Town Ledger, where the town may catch them.
  */
 public class CoinItem extends Item {
     public final Coins.Kind kind;
@@ -38,7 +45,8 @@ public class CoinItem extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (level.isClientSide || kind == Coins.Kind.PLATINUM || !(entity instanceof Player player)) {
+        if (level.isClientSide || kind == Coins.Kind.DIAMOND || CommonsRegistries.forged(stack)
+                || !(entity instanceof Player player)) {
             return;
         }
         if (stack.getCount() >= 100) {
@@ -53,7 +61,7 @@ public class CoinItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!player.isShiftKeyDown()) {
+        if (!player.isShiftKeyDown() || CommonsRegistries.forged(stack)) {
             return InteractionResultHolder.pass(stack);
         }
         if (player instanceof ServerPlayer sp) {
@@ -74,6 +82,7 @@ public class CoinItem extends Item {
             if (level instanceof ServerLevel server && player != null) deposit(server, player, pos, stack);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (CommonsRegistries.forged(stack)) return InteractionResult.PASS; // a pile would forget it was forged
         boolean all = player != null && player.isShiftKeyDown();
         CoinPileBlock pile = CommonsRegistries.pile(kind);
         if (at.is(pile) && at.getValue(CoinPileBlock.COINS) < CoinPileBlock.MAX) {
@@ -110,9 +119,46 @@ public class CoinItem extends Item {
             return;
         }
         long value = kind.value * stack.getCount();
+        if (CommonsRegistries.forged(stack) && player instanceof ServerPlayer sp) {
+            pass(server, sp, pos, stack, data, town.get(), value);
+            return;
+        }
         data.deposit(town.get(), player.getUUID(), value);
         stack.setCount(0);
         // into the town chest: a clink of coin (the balance is the town ledger's to show)
         server.playSound(null, pos, net.minecraft.sounds.SoundEvents.CHAIN_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.6f);
+    }
+
+    /**
+     * Passes forged coin at a Ledger: the town either takes it as real (it joins the account, and the money supply)
+     * or catches it, destroys it and remembers who brought it.
+     */
+    private void pass(ServerLevel server, ServerPlayer player, BlockPos pos, ItemStack stack, SettlementData data,
+                      SettlementData.Town town, long value) {
+        int quality = stack.getOrDefault(CommonsRegistries.FORGED.get(), 0);
+        int trade = ExileSkills.level(player, Skill.TRADE);
+        double chance = Forgery.catchChance(EconomyData.forgery(), quality, trade, stack.getCount());
+        stack.setCount(0);
+        if (server.random.nextDouble() < chance) {
+            data.economy().forgeryCaught(value);
+            town.settlement.people.forEach(p -> p.feel(player.getUUID(), Relationship.Event.COUNTERFEIT));
+            player.displayClientMessage(Component.translatable("message.exile_commons.forgery.caught",
+                    town.settlement.name, Coins.format(value)), false);
+            Cue.no(player, pos);
+            server.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4f, 1.8f);
+        } else {
+            data.deposit(town, player.getUUID(), value);
+            data.economy().forgeryPassed(value);
+            server.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.8f, 1.6f);
+        }
+        data.setDirty();
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip,
+                                net.minecraft.world.item.TooltipFlag flag) {
+        Integer quality = stack.get(CommonsRegistries.FORGED.get());
+        if (quality != null) tooltip.add(Component.translatable("item.exile_commons.coin.forged", quality)
+                .withStyle(net.minecraft.ChatFormatting.DARK_RED));
     }
 }

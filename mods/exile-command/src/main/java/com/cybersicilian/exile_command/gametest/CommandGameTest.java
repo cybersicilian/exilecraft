@@ -1,22 +1,33 @@
 package com.cybersicilian.exile_command.gametest;
 
+import com.cybersicilian.exile_command.CommandConfig;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.ExileCommand;
+import com.cybersicilian.exile_command.order.Order;
+import com.cybersicilian.exile_command.order.OrderGoal;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.order.Orders;
+import com.cybersicilian.exile_command.logic.Territory;
+import com.cybersicilian.exile_command.order.Lookout;
 import com.cybersicilian.exile_command.post.PostRules;
 import com.cybersicilian.exile_command.post.Sessions;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.DamageTypeTags;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -38,15 +49,28 @@ public final class CommandGameTest {
         return Orders.issue(h.getLevel(), h.absolutePos(postRel), RANGE, p, List.of(unit), kind, h.absolutePos(targetRel), target);
     }
 
+    /**
+     * The elevation wiring: the post is measured against the land on the sample ring, not the tower under it, and the
+     * threshold falls exactly at {@code minElevation}. The ring reaches 16 blocks out, past this test's field, onto
+     * whatever terrain and neighbouring tests surround it (#468), so the test reads that land first and places its
+     * posts relative to it; the median itself is unit-tested on fixed heights ({@code LogicTest}).
+     */
     @GameTest(template = "field")
     public static void postNeedsHeight(GameTestHelper h) {
-        BlockPos low = h.absolutePos(new BlockPos(5, 0, 5));
-        BlockPos high = h.absolutePos(new BlockPos(5, 14, 5));
-        int lowAbove = PostRules.elevation(h.getLevel(), low), highAbove = PostRules.elevation(h.getLevel(), high);
-        if (PostRules.elevationProblem(h.getLevel(), low).isEmpty()) {
-            h.fail("A post " + lowAbove + " blocks over the land was accepted");
-        } else if (PostRules.elevationProblem(h.getLevel(), high).isPresent()) {
-            h.fail("A post " + highAbove + " blocks over the land was refused");
+        var level = h.getLevel();
+        BlockPos at = h.absolutePos(new BlockPos(5, 1, 5));
+        int ground = at.getY() - PostRules.elevation(level, at);
+        int need = CommandConfig.minElevation();
+        BlockPos low = at.atY(ground + need - 1), high = at.atY(ground + need);
+        // A tower under the post: the ring must not sample it, so neither answer may change.
+        for (int y = at.getY(); y < high.getY(); y++) level.setBlockAndUpdate(at.atY(y), Blocks.STONE.defaultBlockState());
+        int lowAbove = PostRules.elevation(level, low), highAbove = PostRules.elevation(level, high);
+        if (highAbove != need) {
+            h.fail("A post " + need + " blocks over the ring's median ground measured " + highAbove);
+        } else if (PostRules.elevationProblem(level, low).isEmpty()) {
+            h.fail("A post " + lowAbove + " blocks over the land was accepted (needs " + need + ")");
+        } else if (PostRules.elevationProblem(level, high).isPresent()) {
+            h.fail("A post " + highAbove + " blocks over the land was refused (needs " + need + ")");
         } else {
             h.succeed();
         }
@@ -60,6 +84,34 @@ public final class CommandGameTest {
         Player p = h.makeMockPlayer(GameType.SURVIVAL);
         int n = order(h, new BlockPos(5, 1, 1), p, golem.getId(), OrderKind.MOVE, new BlockPos(5, 1, 10), -1);
         if (n != 0 || golem.hasData(CommandRegistries.ORDER)) h.fail("A unit behind a wall took an order");
+        else h.succeed();
+    }
+
+    /**
+     * The floor rule on a raised floor: the commander sees the ground past the floor's edge, not through a wall at eye
+     * height, never down through the floor beneath them, and only over floor within 6 blocks of the post; and nothing
+     * outside the post's territory is reached.
+     */
+    @GameTest(template = "field")
+    public static void floorAndTerritory(GameTestHelper h) {
+        floor(h);
+        for (int x = 0; x <= 7; x++) for (int z = 3; z <= 7; z++) h.setBlock(x, 6, z, Blocks.OAK_PLANKS);
+        for (int z = 0; z < 12; z++) for (int y = 7; y <= 9; y++) h.setBlock(9, y, z, Blocks.STONE);
+        BlockPos post = h.absolutePos(new BlockPos(5, 7, 5));
+        Lookout look = Lookout.at(h.getLevel(), h.absoluteVec(new Vec3(5.5, 7 + 1.62, 5.5)), h.absoluteVec(new Vec3(0, 7, 0)).y,
+                post, RANGE, Territory.EVERYWHERE);
+        // From x 1, the floor reaching to x 0 is more than 6 from the post at x 5: it blocks a shallow look past it.
+        Lookout far = Lookout.at(h.getLevel(), h.absoluteVec(new Vec3(1.5, 7 + 1.62, 5.5)), h.absoluteVec(new Vec3(0, 7, 0)).y,
+                h.absolutePos(new BlockPos(7, 7, 5)), RANGE, Territory.EVERYWHERE);
+        BlockPos c = h.absolutePos(new BlockPos(5, 0, 5));
+        Lookout fenced = new Lookout(look.eye(), look.floor(), RANGE, new Territory(c.getX(), c.getZ(), 4));
+        Vec3 pastEdge = h.absoluteVec(new Vec3(5.5, 1.5, 10.5));
+        if (!look.clear(h.getLevel(), pastEdge)) h.fail("The post's own floor hid the ground past its edge");
+        else if (look.clear(h.getLevel(), h.absoluteVec(new Vec3(11.5, 8.5, 5.5)))) h.fail("Saw through a wall at eye height");
+        else if (look.clear(h.getLevel(), h.absoluteVec(new Vec3(5.5, 1.5, 5.5)))) h.fail("Saw down through the floor");
+        else if (far.clear(h.getLevel(), h.absoluteVec(new Vec3(-3.5, 1.5, 5.5)))) h.fail("Floor 7 blocks from the post was looked over");
+        else if (fenced.reaches(h.getLevel(), pastEdge)) h.fail("Reached a point outside the territory");
+        else if (!fenced.reaches(h.getLevel(), h.absoluteVec(new Vec3(5.5, 1.5, 8.5)))) h.fail("Didn't reach inside the territory");
         else h.succeed();
     }
 
@@ -91,6 +143,27 @@ public final class CommandGameTest {
             return;
         }
         h.succeedWhen(() -> h.assertTrue(husk.getLastHurtByMob() == golem || husk.isDeadOrDying(), "the husk wasn't hit"));
+    }
+
+    /**
+     * A ranged unit under an attack order shoots (#467): the order goal holds MOVE and LOOK, which blocks the mob's
+     * own bow goal, so the order must loose the arrows itself. A skeleton stands in for any ranged commandable mob,
+     * given the order goal by hand since the tag lists none; its helmet keeps the sun off.
+     */
+    @GameTest(template = "field", timeoutTicks = 200)
+    public static void rangedUnitsShootUnderOrders(GameTestHelper h) {
+        floor(h);
+        Skeleton archer = h.spawn(EntityType.SKELETON, new BlockPos(2, 1, 6));
+        archer.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.LEATHER_HELMET));
+        archer.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+        archer.goalSelector.addGoal(0, new OrderGoal(archer));
+        Husk husk = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(9, 1, 6));
+        archer.setData(CommandRegistries.ORDER, Order.attack(archer.blockPosition(), husk.getUUID()));
+        // Shot, not struck: before #467 a skeleton (it has ATTACK_DAMAGE) walked up and punched.
+        h.succeedWhen(() -> {
+            var hit = husk.getLastDamageSource();
+            h.assertTrue(hit != null && hit.is(DamageTypeTags.IS_PROJECTILE) && hit.getEntity() == archer, "the husk wasn't shot");
+        });
     }
 
     /** Orders live on the unit: they outlast the commander leaving the post, and a save and reload. */

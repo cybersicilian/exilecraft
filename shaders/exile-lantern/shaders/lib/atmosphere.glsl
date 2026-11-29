@@ -252,11 +252,11 @@ vec4 fogFor(vec3 worldDir, float dist, float worldY, DayState s, Place p) {
     float low = 1.0 - smoothstep(31.0, 90.0, worldY);
     col = mix(P_SOOT_MID * 1.2, mix(P_MOLTEN_DK, P_MOLTEN, 0.35) * 1.3, low);
     density = 0.010 + 0.012 * low;
-    float edge = smoothstep(far * 0.45, far * 0.95, dist);
+    float edge = smoothstep(fogFar() * 0.45, fogFar() * 0.95, dist);
 #elif DIMENSION == DIM_END || DIMENSION == DIM_DARK
     col = mix(p.horizon, P_PLATINUM * 0.15, 0.2) * 0.6;
     density = 0.004;
-    float edge = smoothstep(far * 0.6, far, dist);
+    float edge = smoothstep(fogFar() * 0.6, fogFar(), dist);
 #else
     col = skyGradient(worldDir, s, p) * p.fogTint;
     density = 0.0018 * p.fogDensity;
@@ -265,7 +265,7 @@ vec4 fogFor(vec3 worldDir, float dist, float worldY, DayState s, Place p) {
     float mist = p.lowMist * (0.25 + 0.75 * s.morning + 0.4 * s.night) * exp(-max(worldY - 62.0, 0.0) / 14.0);
     density += 0.006 * mist;
     density *= mix(1.0, 0.65, s.day * (1.0 - s.twilight)); // noon air is clearest
-    float edge = smoothstep(far * 0.72, far * 1.0, dist);
+    float edge = smoothstep(fogFar() * 0.72, fogFar() * 1.0, dist);
 #endif
     density *= FOG_DENSITY;
 

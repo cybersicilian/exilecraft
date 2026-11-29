@@ -37,7 +37,9 @@ public record BodyConfig(
         double sicknessSeconds,
         double sickHealingFactor,
         double sickStaminaFactor,
-        double sickSpeedFactor) {
+        double sickSpeedFactor,
+        // Exposure (pollution, Resonance) fades this much per second when not topped up.
+        double exposureDecayPerSecond) {
 
     public static final BodyConfig DEFAULTS = new BodyConfig(
             4, 6, 4, 8,          // First Aid's defaults; a leg is First Aid's leg plus foot
@@ -52,5 +54,6 @@ public record BodyConfig(
             0.75,                // a part under 75% is a wound that can fester
             600.0,               // ten minutes untreated and a wound turns infected
             1200.0,              // a sickness runs twenty minutes if never cured
-            0.5, 0.75, 0.9);
+            0.5, 0.75, 0.9,
+            1.0 / 1800);         // half an hour away from smoke and machines clears a full exposure bar
 }

@@ -1,7 +1,8 @@
 """Ars Nouveau 5.13.5 audit decisions, shared by ars_gen.py (data pack, configs) and ars_ledger.py (ledger rows).
 
-Design: docs/progression/magic-roots.md ("The Resonant Art"). Ars' job is composed utility: forms, utility effects and
-augments in the spell book, a Source jar vessel, the enchanting apparatus (THE assembly station, Act 4), the scribe's
+Design: docs/progression/magic-roots.md ("The Resonant Art") and docs/progression/spellcraft.md (#528). Ars' job is
+composed spells: forms, effects (utility and, since Spellcraft, damage under its Iron's school) and augments in the
+spell book, a Source jar vessel, the enchanting apparatus (THE assembly station, Act 4), the scribe's
 table, and the one ritual system (brazier and tablets, Act 5). Book tiers I, II, III sit at Acts 3, 5 and 8.
 """
 
@@ -108,16 +109,21 @@ GLYPHS = {
     "split": (3, None, None, [I("minecraft:quartz"), I("minecraft:quartz"), I("ars_nouveau:wilden_spike"), I("minecraft:stonecutter")], 0,
               "the relay splitter (relays cut) becomes quartz"),
     # cut
-    "harm": (1, None, CUT_DMG, None, 0, "was a starter glyph; starter flag off"),
-    "flare": (2, "fire", CUT_DMG, None, 0, ""),
-    "fangs": (3, "evocation", CUT_DMG, None, 0, ""),
-    "cold_snap": (2, "ice", CUT_DMG, None, 0, ""),
-    "wither": (3, "blood", CUT_DMG, None, 0, ""),
-    "hex": (3, "blood", CUT_DMG, None, 0, ""),
-    "explosion": (2, "fire", CUT_DMG, None, 0, ""),
-    "lightning": (3, "lightning", CUT_DMG, None, 0, ""),
-    "crush": (2, "nature", CUT_DMG, None, 0, "its 26 crush recipes go too"),
-    "wind_shear": (2, "evocation", CUT_DMG, None, 0, ""),
+    # damage glyphs, back with Spellcraft (#528): each under its Iron's school
+    "harm": (1, "evocation", None, [ESS["earth"], T("c:ingots/iron"), T("c:ingots/iron"), I("minecraft:flint")], 0,
+             "the cantrip (starter glyph); three iron swords (cut gear) become iron and flint"),
+    "flare": (2, "fire", None, [ESS["fire"], I("minecraft:flint"), I("minecraft:flint"), I("minecraft:fire_charge"),
+                                I("minecraft:fire_charge"), I("minecraft:blaze_rod")], 0, "flint and steel (cut gear) becomes flint"),
+    "fangs": (3, "evocation", None, None, 0, ""),
+    "cold_snap": (2, "ice", None, None, 0, ""),
+    "wither": (3, "blood", None, None, 0, ""),
+    "hex": (3, "eldritch", None, None, 0, "a curse: eldritch, not blood (Spellcraft)"),
+    "explosion": (2, "fire", None, None, 0, ""),
+    "lightning": (3, "lightning", None, None, 0, ""),
+    "crush": (2, "nature", None, [ESS["earth"], I("minecraft:grindstone"), I("create:mechanical_piston")], 0,
+              "its 26 crush recipes stay off: crushing ore is Create's job; Create's piston replaces the cut vanilla one"),
+    "wind_shear": (2, "evocation", None, [ESS["air"], T("c:ingots/iron"), T("c:ingots/iron"), I("minecraft:feather")], 0,
+                   "three iron swords (cut gear) become iron and a feather"),
     "summon_wolves": (1, None, CUT_SUM, None, 0, ""),
     "summon_steed": (1, None, CUT_SUM, None, 0, ""),
     "summon_undead": (3, None, CUT_SUM, None, 0, ""),
@@ -219,7 +225,7 @@ OFF += ["dye_enchanters_sword", "dye_spell_bow", "dye_spell_crossbow", "dye_wand
 # recipe types switched off wholesale (every recipe of that type in the jar)
 OFF_TYPES = {"ars_nouveau:enchantment": "Apothic Enchanting owns enchanting",
              "ars_nouveau:caster_tome": "caster tomes are cut (Iron's scrolls are the loot spells)",
-             "ars_nouveau:crush": "the Crush glyph is cut"}
+             "ars_nouveau:crush": "crushing ore is Create's job (the Crush glyph only damages)"}
 
 # ---------------------------------------------------------------- recipes rewritten (whole recipe)
 def shaped(pattern, key, result, count=1):

@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -54,6 +55,14 @@ public class TollingRingEntity extends Monster {
     /** Hollow: extra ticks the next toll waits, learned from a toll everyone jumped. */
     private int lateBy;
 
+    /** Entity event: the telegraph, a second before the toll. Starts the swing. */
+    private static final byte TOLL_EVENT = 70;
+
+    // Client-side animation states, read by the model.
+    public final AnimationState idleAnimation = new AnimationState();
+    public final AnimationState tollAnimation = new AnimationState();
+    public final AnimationState breakAnimation = new AnimationState();
+
     public TollingRingEntity(EntityType<? extends TollingRingEntity> type, Level level) {
         super(type, level);
         setNoGravity(true);
@@ -83,14 +92,50 @@ public class TollingRingEntity extends Monster {
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
     }
 
+    /** The boss bar, for tests. */
+    ServerBossEvent bossBar() {
+        return bossEvent;
+    }
+
     public int phase() {
         return entityData.get(PHASE);
+    }
+
+    /** Whether a bell is still on the hoop, or is falling away in the break-off animation. */
+    public boolean bellShown(int bell) {
+        int phase = phase();
+        if (phase < TollingRingBells.brokenAt(bell)) {
+            return true;
+        }
+        return phase == TollingRingBells.brokenAt(bell) && breakAnimation.isStarted()
+                && breakAnimation.getAccumulatedTime() < (long) (TollingRingBells.BREAK_SECONDS * 1000.0F);
     }
 
     @Override
     public void tick() {
         noPhysics = true;
         super.tick();
+        if (level().isClientSide) {
+            idleAnimation.startIfStopped(tickCount);
+        }
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        // A phase change after spawn snaps bells off; one loaded already broken just shows fewer.
+        if (PHASE.equals(key) && level().isClientSide && tickCount > 0) {
+            breakAnimation.start(tickCount);
+        }
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == TOLL_EVENT) {
+            tollAnimation.start(tickCount);
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 
     @Override
@@ -127,12 +172,12 @@ public class TollingRingEntity extends Monster {
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
             entityData.set(PHASE, 2);
             playSound(SoundEvents.BELL_RESONATE, 4.0F, 0.6F);
-            spawnBells(level, target, 4);
+            spawnBells(level, target, TollingRingBells.breakingIn(2));
         }
         if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
             entityData.set(PHASE, 3);
             playSound(SoundEvents.BELL_RESONATE, 5.0F, 0.4F);
-            spawnBells(level, target, 2);
+            spawnBells(level, target, TollingRingBells.breakingIn(3));
         }
 
         int period = phase() == 1 ? 70 : 50;
@@ -160,6 +205,7 @@ public class TollingRingEntity extends Monster {
 
     private void telegraph(ServerLevel level) {
         playSound(SoundEvents.BELL_BLOCK, 3.0F, 0.5F);
+        level.broadcastEntityEvent(this, TOLL_EVENT);
         for (Player p : playersInReach()) {
             for (int i = 0; i < 16; i++) {
                 double a = i * Math.PI / 8.0;

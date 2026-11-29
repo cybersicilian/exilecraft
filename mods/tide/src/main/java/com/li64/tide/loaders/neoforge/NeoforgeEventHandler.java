@@ -22,6 +22,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -44,6 +45,14 @@ public class NeoforgeEventHandler {
     public static void onLootTableLoad(final LootTableLoadEvent event) {
         if (event.getName().toString().equals("minecraft:gameplay/fishing"))
             FishData.VANILLA_FISH_TABLE = event.getTable();
+    }
+
+    // Friendsgiving fork (FORK.md, change 5): another mod's rod in #tide:casts_tide_hook casts Tide's hook.
+    @SubscribeEvent
+    public static void onRightClickItem(final PlayerInteractEvent.RightClickItem event) {
+        if (!com.li64.tide.compat.ForeignRods.use(event.getLevel(), event.getEntity(), event.getHand())) return;
+        event.setCanceled(true);
+        event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
     }
 
     @SubscribeEvent

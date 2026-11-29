@@ -124,6 +124,7 @@ public final class StickPostBlockEntity extends BlockEntity {
         super.onLoad();
         // Blocks may have changed while this chunk was unloaded; re-measure once it is back.
         if (owner && level instanceof net.minecraft.server.level.ServerLevel sl) StockpileWatcher.schedule(sl, worldPosition);
+        StockpileMirror.loaded(this);
     }
 
     private void changed() {
@@ -193,6 +194,18 @@ public final class StickPostBlockEntity extends BlockEntity {
     private static Item item(String id) {
         ResourceLocation rl = ResourceLocation.tryParse(id);
         return rl == null ? Items.AIR : BuiltInRegistries.ITEM.get(rl);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        StockpileMirror.unloaded(this);
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+        StockpileMirror.unloaded(this);
     }
 
     @Override

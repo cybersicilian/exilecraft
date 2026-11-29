@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:blast_furnace",
+    "minecraft:smoker",
+    { "id": "oritech:basic_generator_block", "required": false },
+    { "id": "oritech:fuel_generator_block", "required": false },
+    { "id": "oritech:lava_generator_block", "required": false },
+    { "id": "oritech:bio_generator_block", "required": false }
+  ]
+}

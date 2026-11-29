@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cybersicilian.exile_wilderness.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "VoidEdgeNoiseMixin",
+    "VoidEdgeGeneratorMixin",
+    "MapInkMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

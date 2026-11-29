@@ -69,7 +69,9 @@ public abstract class LayeredDataLoader<T> extends AbstractDataLoader<T, Sendabl
 
     protected record SourcedValue<T>(String sourcePackId, T value) {
         public int loadOrder() {
-            if (sourcePackId.equals("tide")) return -2;
+            // Friendsgiving fork (FORK.md, change 3): NeoForge names a mod's pack "mod/<modid>", so Tide's own data
+            // also ranks lowest there and another mod's file at the same id (Exile Frontier's fish) always wins.
+            if (sourcePackId.equals("tide") || sourcePackId.equals("mod/tide")) return -2;
             if (sourcePackId.equals("minecraft")) return -1;
             return 0;
         }

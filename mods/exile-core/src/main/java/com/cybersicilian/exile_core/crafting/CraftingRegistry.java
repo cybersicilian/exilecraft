@@ -94,6 +94,7 @@ public final class CraftingRegistry {
                         (msg, ctx) -> ctx.enqueueWork(() -> {
                             if (ctx.player() instanceof ServerPlayer sp) RecipeRack.pick(sp, msg);
                         })));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(RecipeRackGameTest.class));
         NeoForge.EVENT_BUS.register(new CraftingEvents());
         NeoForge.EVENT_BUS.register(new CraftingTableIngredients());
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StationAssignments.INSTANCE));

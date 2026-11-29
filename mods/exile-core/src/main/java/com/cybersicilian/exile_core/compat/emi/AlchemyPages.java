@@ -164,6 +164,53 @@ final class AlchemyPages {
         }
     }
 
+    /**
+     * A salt (#253): a pinch turns the brew's marker and its path around the map's centre by the salt's degrees
+     * ({@code exile/alchemy_ingredients}, {@code salts}), clockwise when positive; a turn that sweeps a curdle blot
+     * spoils the brew. Drawn as the turn on a small chart.
+     */
+    static final class Salt extends Page {
+        private static final int R = 13, CX = 48 + R + 2, CY = 4 + R + 2;
+        private final AlchemyTables.Salt salt;
+        private final EmiIngredient items;
+        private final Component how;
+
+        Salt(EmiRecipeCategory category, AlchemyTables.Salt salt) {
+            super(category, id("/alchemy_salt/" + salt.id()), 150, 2 * R + 12);
+            this.salt = salt;
+            this.items = anyOf(salt.items());
+            inputs.add(items);
+            catalysts.add(EmiStack.of(AlchemyRegistry.CAULDRON_ITEM.get()));
+            double deg = salt.degrees();
+            this.how = Component.translatable("exile_core.emi.salt.how", String.format(Locale.ROOT, "%.0f", Math.abs(deg)),
+                    Component.translatable(deg >= 0 ? "exile_core.emi.salt.clockwise" : "exile_core.emi.salt.counter"));
+            this.height = Math.max(2 * R + 12, 4 + textHeight(how, 150 - 84) + 2);
+        }
+
+        @Override
+        public boolean supportsRecipeTree() { return false; }
+
+        @Override
+        protected void draw(WidgetHolder w) {
+            w.addSlot(items, 4, 4);
+            w.addSlot(EmiStack.of(AlchemyRegistry.CAULDRON_ITEM.get()), 24, 4).catalyst(true);
+            double turn = Math.toRadians(salt.degrees());
+            w.addDrawable(0, 0, 150, 2 * R + 8, (g, mx, my, d) -> {
+                circle(g, CX, CY, R, FADED);
+                // the marker starts due north of the centre and ends turned by the salt
+                line(g, CX, CY, CX, CY - R + 2, FADED);
+                float ex = CX + (float) Math.sin(turn) * (R - 2), ey = CY - (float) Math.cos(turn) * (R - 2);
+                line(g, CX, CY, ex, ey, INK);
+                int steps = Math.max(2, (int) Math.abs(Math.toDegrees(turn) / 5));
+                for (int i = 0; i <= steps; i++) {
+                    double a = turn * i / steps;
+                    dot(g, CX + (float) Math.sin(a) * (R - 5), CY - (float) Math.cos(a) * (R - 5), RED_INK);
+                }
+            });
+            inkWrapped(w, how, 82, 4, 150 - 84, FADED);
+        }
+    }
+
     /** The brew a node gives: a flask, draught or coating carrying that one effect at its first grade. */
     static EmiStack brew(String mapId, AlchemyMap.Node node, AlchemyTables.EffectSpec spec) {
         BrewKind kind = node.kind();

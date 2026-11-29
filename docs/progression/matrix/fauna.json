@@ -85,10 +85,32 @@
             {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"}
           ]}
       }
+    },
+    "crittersandcompanions": {
+      "name": "Critters and Companions",
+      "subsystems": {
+        "animals": {"name": "Small animals and companions", "pillar": "explore", "act": 0,
+          "role": "Small wildlife Naturalist lacks (otter, ferret, red panda, dragonflies and more): critters for jars and cages and a few companions.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "spawns in its biomes"}
+          ]}
+      }
+    },
+    "hybrid_birds": {
+      "name": "Hybrid Birds",
+      "subsystems": {
+        "birds": {"name": "Birds", "pillar": "explore", "act": 0,
+          "role": "Songbirds and other birds in the trees and skies: ambient wildlife and catchable critters.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "biome modifiers place them"}
+          ]}
+      }
     }
   },
   "excluded": {
     "codxlib": "Library for Alex's Mobs.",
-    "resourcefulconfig": "Config library."
+    "resourcefulconfig": "Config library.",
+    "hapi": "Library for Hybrid Birds.",
+    "yet_another_config_lib_v3": "Config library."
   }
 }

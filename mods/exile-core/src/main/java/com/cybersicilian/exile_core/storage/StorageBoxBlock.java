@@ -37,7 +37,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * in-world tray the bible asks for comes with the surfaces framework. The hide sack (one row) is picked up with its
  * contents inside: the first container you can move full.
  */
-public final class StorageBoxBlock extends BaseEntityBlock {
+public class StorageBoxBlock extends BaseEntityBlock {
     public static final MapCodec<StorageBoxBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.intRange(1, 6).fieldOf("rows").forGetter(StorageBoxBlock::rows),
             Codec.intRange(1, 54).fieldOf("slots").forGetter(StorageBoxBlock::slots),
@@ -82,7 +82,7 @@ public final class StorageBoxBlock extends BaseEntityBlock {
     public Ammo.Kind refills() { return refills; }
 
     /** A wooden crate (a full block) rather than a basket or sack. */
-    private boolean crate() { return slots >= 6 || holds != null; }
+    protected boolean crate() { return slots >= 6 || holds != null; }
 
     /** Slots that take items. */
     public int slots() { return slots; }

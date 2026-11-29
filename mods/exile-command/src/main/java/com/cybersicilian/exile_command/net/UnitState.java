@@ -35,6 +35,11 @@ public record UnitState(int id, RoleKind role, Task task, float health, float ma
                 List.copyOf(path.subList(0, Math.min(MAX_PATH, path.size()))), order.by());
     }
 
+    /** This unit as it shows with another role (the roster's own change, before the server confirms it). */
+    public UnitState withRole(RoleKind r) {
+        return new UnitState(id, r, task, health, maxHealth, order, stance, path, by);
+    }
+
     private static void write(FriendlyByteBuf buf, UnitState s) {
         buf.writeVarInt(s.id);
         buf.writeVarInt(s.role.ordinal());
