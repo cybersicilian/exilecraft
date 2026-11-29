@@ -41,11 +41,43 @@ public final class FoundryWorld {
         overworld.getGameRules().getRule(GameRules.RULE_SPAWN_RADIUS).set(0, event.getServer());
         seat(overworld, BoundCaptives.ARCHIVIST, layout.archivist());
         seat(overworld, BoundCaptives.MECHANIST, layout.mechanist());
-        // Build the Nether landing now too, so the first trip down doesn't stall and it's there to see.
-        ServerLevel nether = event.getServer().getLevel(Level.NETHER);
-        if (nether != null && town.netherLanding() == null) {
-            town.recordNetherLanding(FoundryBuilder.buildNetherLanding(nether, DescentGateBlock.LANDING));
+        prepareNetherLanding(event.getServer(), town);
+    }
+
+    /**
+     * Builds the Nether landing ahead of the first trip down, without stalling the server: its four chunks
+     * generate off the main thread first (the pack's Nether takes far longer than the watchdog allows when forced
+     * synchronously), and the landing is built on the main thread once they're ready. If someone reaches the
+     * Descent first, DescentGateBlock still builds it on the spot.
+     */
+    private static void prepareNetherLanding(net.minecraft.server.MinecraftServer server, FoundryData town) {
+        ServerLevel nether = server.getLevel(Level.NETHER);
+        if (nether == null || town.netherLanding() != null) {
+            return;
         }
+        BlockPos at = DescentGateBlock.LANDING;
+        int minX = (at.getX() - 4) >> 4;
+        int maxX = (at.getX() + 4) >> 4;
+        int minZ = (at.getZ() - 4) >> 4;
+        int maxZ = (at.getZ() + 4) >> 4;
+        java.util.List<java.util.concurrent.CompletableFuture<?>> chunks = new java.util.ArrayList<>();
+        for (int cx = minX; cx <= maxX; cx++) {
+            for (int cz = minZ; cz <= maxZ; cz++) {
+                chunks.add(nether.getChunkSource().getChunkFuture(cx, cz,
+                        net.minecraft.world.level.chunk.status.ChunkStatus.FULL, true));
+            }
+        }
+        java.util.concurrent.CompletableFuture.allOf(chunks.toArray(java.util.concurrent.CompletableFuture[]::new))
+                .thenRunAsync(() -> {
+                    if (town.netherLanding() == null) {
+                        town.recordNetherLanding(FoundryBuilder.buildNetherLanding(nether, at));
+                        ExileFrontier.LOG.info("Built the Nether landing at {}", at);
+                    }
+                }, server)
+                .exceptionally(error -> {
+                    ExileFrontier.LOG.warn("Couldn't prepare the Nether landing ahead of time; the Descent will build it", error);
+                    return null;
+                });
     }
 
     private static void seat(ServerLevel level, String rawId, BlockPos at) {

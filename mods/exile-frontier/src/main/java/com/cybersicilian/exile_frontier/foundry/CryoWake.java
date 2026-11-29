@@ -66,6 +66,25 @@ public final class CryoWake {
         be.wake(player, cryo.nextIteration(player.getUUID()));
     }
 
+    /**
+     * Recall (the Recurrence's reward): steps the player back into their own pod at will, from anywhere. The same
+     * wake cycle, but no new Iteration, since nobody died. False if there's no free pod to take them.
+     */
+    public static boolean recall(ServerPlayer player) {
+        MinecraftServer server = player.getServer();
+        CryoData cryo = CryoData.get(server);
+        CryoData.Pod pod = cryo.podFor(player.getUUID());
+        if (pod == null) {
+            return false;
+        }
+        CryopodBlockEntity be = podAt(server.overworld(), pod);
+        if (be == null || be.busy()) {
+            return false;
+        }
+        be.wake(player, Math.max(1, cryo.iteration(player.getUUID())));
+        return true;
+    }
+
     private static CryopodBlockEntity podAt(ServerLevel level, CryoData.Pod pod) {
         return level.getBlockEntity(pod.at()) instanceof CryopodBlockEntity be ? be : null;
     }

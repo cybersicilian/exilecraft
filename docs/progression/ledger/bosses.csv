@@ -63,11 +63,11 @@ mowziesmobs,mob:mowziesmobs:foliaath,Foliaath,mob,3,jungle; level band 20-28,,,,
 mowziesmobs,mob:mowziesmobs:grottol,Grottol,mob,1,caves; level band 5-12,,,,loot,datapack,,drops: raw iron (was a diamond)
 mowziesmobs,mob:mowziesmobs:lantern,Lantern,mob,1,dark forest; level band 5-12,,,,keep,datapack,,drops: Luminous Jelly
 mowziesmobs,mob:mowziesmobs:umvuthana,Umvuthana,mob,5,Umvuthana Grove; level band 36-45,,,,loot,datapack,,"drops: feathers, gold coins (masks cut)"
-mowziesmobs,mob:mowziesmobs:umvuthana_raptor,Umvuthana Raptor,mob,5,grove; level band 36-45,,,,keep,datapack,,drops: 
-mowziesmobs,mob:mowziesmobs:umvuthana_crane,Umvuthana Crane,mob,5,grove; level band 36-45,,,,keep,datapack,,drops: 
+mowziesmobs,mob:mowziesmobs:umvuthana_raptor,Umvuthana Raptor,mob,5,grove; level band 36-45,,,,keep,datapack,,drops:
+mowziesmobs,mob:mowziesmobs:umvuthana_crane,Umvuthana Crane,mob,5,grove; level band 36-45,,,,keep,datapack,,drops:
 mowziesmobs,mob:mowziesmobs:bluff,Bluff,mob,5,Monastery; level band 36-45,,,,keep,datapack,,drops: Bluff Rod
 mowziesmobs,mob:mowziesmobs:elokosa,Elokosa,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops: moon paws
-mowziesmobs,mob:mowziesmobs:elokosa_howler,Elokosa Howler,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops: 
+mowziesmobs,mob:mowziesmobs:elokosa_howler,Elokosa Howler,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops:
 mowziesmobs,structure:mowziesmobs:wrought_chamber,Wrought Chamber,structure,4,Frontier and Hardlands rings (config whitelist),,,,worldgen,config,,
 mowziesmobs,structure:mowziesmobs:frostmaw_spawn,Frostmaw Spawn,structure,5,Hardlands snow,,,,worldgen,config,,
 mowziesmobs,structure:mowziesmobs:umvuthana_grove,Umvuthana Grove,structure,5,Hardlands savannas,,,,worldgen,config,,
@@ -117,12 +117,12 @@ betterdungeons,loot:betterdungeons:*,Dungeons (skeleton loot,loot,1,"Dungeons (s
 bettermineshafts,structure:bettermineshafts:*,Mineshafts under every ring,structure,1,Mineshafts under every ring,,,,loot,datapack,,uses vanilla's mineshaft table (vanilla family); ore deposits off by config
 betterstrongholds,structure:betterstrongholds:*,Strongholds,structure,4,"Strongholds, the way to the End",,,,loot,datapack,,"Act 4 like vanilla's stronghold tables in the same structure (vanilla design call 7); armour stands empty, frames hold no weapons"
 betterstrongholds,loot:betterstrongholds:*,Strongholds loot,loot,4,"Strongholds, the way to the End",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
-betterdeserttemples,structure:betterdeserttemples:*,Desert temples,structure,3,"Desert temples, Frontier ring",,,,loot,datapack,,armour stands empty
-betterdeserttemples,loot:betterdeserttemples:*,Desert temples loot,loot,3,"Desert temples, Frontier ring",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
+betterdeserttemples,structure:betterdeserttemples:*,Desert temples,structure,-,"Desert temples, Frontier ring",,,,cut,datapack,structure:exile_wilderness:reliquary,Structure set off by frequency 0 in Exile Wilderness data; jar leaves the roster once the rebuild passes the tour (#157)
+betterdeserttemples,loot:betterdeserttemples:*,Desert temples loot,loot,-,"Desert temples, Frontier ring",,,,cut,datapack,structure:exile_wilderness:reliquary,Structure set off by frequency 0 in Exile Wilderness data; jar leaves the roster once the rebuild passes the tour (#157)
 betterjungletemples,structure:betterjungletemples:*,Jungle temples,structure,3,"Jungle temples, Frontier ring",,,,loot,datapack,,
 betterjungletemples,loot:betterjungletemples:*,Jungle temples loot,loot,3,"Jungle temples, Frontier ring",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
-betterwitchhuts,structure:betterwitchhuts:*,Witch huts,structure,1,"Witch huts, Settling ring swamps",,,,loot,datapack,,
-betterwitchhuts,loot:betterwitchhuts:*,Witch huts loot,loot,1,"Witch huts, Settling ring swamps",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
+betterwitchhuts,structure:betterwitchhuts:*,Witch huts,structure,-,"Witch huts, Settling ring swamps",,,,cut,datapack,structure:exile_wilderness:hedge_hut,Structure set off by frequency 0 in Exile Wilderness data; jar leaves the roster once the rebuild passes the tour (#157)
+betterwitchhuts,loot:betterwitchhuts:*,Witch huts loot,loot,-,"Witch huts, Settling ring swamps",,,,cut,datapack,structure:exile_wilderness:hedge_hut,Structure set off by frequency 0 in Exile Wilderness data; jar leaves the roster once the rebuild passes the tour (#157)
 betteroceanmonuments,structure:betteroceanmonuments:*,Ocean monuments,structure,5,"Ocean monuments, deep ocean (min ring Hardlands, ring edit)",,,,loot,datapack,,"the Elder Guardian is an Act 5 Overworld boss (vehicles' turret capacitors), guardians its adds; chest loot stays prismarine (Act 3)"
 betteroceanmonuments,loot:betteroceanmonuments:*,Ocean monuments loot,loot,5,"Ocean monuments, deep ocean (min ring Hardlands, ring edit)",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
 betterfortresses,structure:betterfortresses:*,Nether fortresses,structure,4,Nether fortresses,,,,loot,datapack,,Act 4 like vanilla's nether_bridge table; the Wither altar sits in one (Act 7); frames hold no weapons

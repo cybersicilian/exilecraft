@@ -6,6 +6,7 @@ import com.cybersicilian.exile_frontier.boss.GaleOrreryEntity;
 import com.cybersicilian.exile_frontier.boss.OrreryPlanetEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
+import com.cybersicilian.exile_frontier.boss.Recurrence;
 import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.foundry.CryoWake;
 import com.cybersicilian.exile_frontier.foundry.FoundryClearing;
@@ -53,6 +54,7 @@ public final class ExileFrontier {
         NeoForge.EVENT_BUS.register(CryoWake.class);
         NeoForge.EVENT_BUS.register(FoundryClearing.class);
         NeoForge.EVENT_BUS.register(Resonance.class);
+        NeoForge.EVENT_BUS.register(Recurrence.class);
     }
 
     public static ResourceLocation id(String path) {

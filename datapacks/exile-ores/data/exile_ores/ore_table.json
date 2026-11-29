@@ -117,6 +117,52 @@
       "requires_mod": "exile_legends"
     }
   ],
+  "stones": [
+    {
+      "name": "limestone",
+      "act": 1,
+      "block": "create:limestone",
+      "min_y": 0,
+      "max_y": 96,
+      "size": 56,
+      "count": 2,
+      "biomes": "#minecraft:is_overworld",
+      "requires_mod": "create"
+    },
+    {
+      "name": "jasper",
+      "act": 0,
+      "block": "quark:jasper",
+      "min_y": 32,
+      "max_y": 128,
+      "size": 48,
+      "count": 2,
+      "biomes": "#minecraft:is_badlands",
+      "requires_mod": "quark"
+    },
+    {
+      "name": "shale",
+      "act": 0,
+      "block": "quark:shale",
+      "min_y": 0,
+      "max_y": 96,
+      "size": 48,
+      "count": 2,
+      "biomes": "#minecraft:is_taiga",
+      "requires_mod": "quark"
+    },
+    {
+      "name": "permafrost",
+      "act": 0,
+      "block": "quark:permafrost",
+      "min_y": 48,
+      "max_y": 160,
+      "size": 48,
+      "count": 3,
+      "biomes": "#c:is_snowy",
+      "requires_mod": "quark"
+    }
+  ],
   "removed_vanilla_features": [
     "minecraft:ore_coal_upper",
     "minecraft:ore_coal_lower",

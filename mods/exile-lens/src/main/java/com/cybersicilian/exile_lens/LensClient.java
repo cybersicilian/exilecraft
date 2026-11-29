@@ -201,6 +201,16 @@ final class LensClient {
             int rd = tour.get("render_distance").getAsInt();
             mc.options.renderDistance().set(rd);
             mc.options.simulationDistance().set(Math.min(rd, 32));
+            // The slider clamps to what the JVM's memory allows, and the integrated server only picks up a new
+            // view distance when told, so set the server's directly (otherwise the far terrain is a cut-off square).
+            IntegratedServer server = mc.getSingleplayerServer();
+            if (server != null) {
+                server.execute(() -> {
+                    server.getPlayerList().setViewDistance(rd);
+                    server.getPlayerList().setSimulationDistance(Math.min(rd, 32));
+                });
+            }
+            ExileLens.LOGGER.info("Exile Lens: render distance {} (asked {})", mc.options.getEffectiveRenderDistance(), rd);
         }
         List<String> setup = strings(tour.getAsJsonArray("setup"));
         stops.add(Stop.of(null, setup, 40));
@@ -262,7 +272,8 @@ final class LensClient {
         String file = "lens-" + (tourName == null ? "manual" : tourName) + "-" + String.format("%02d", shotIndex++) + "-" + stopName + ".png";
         Screenshot.grab(mc.gameDirectory, file, mc.getMainRenderTarget(), msg -> ExileLens.LOGGER.info("Exile Lens: {}", msg.getString()));
         String biome = mc.level.getBiome(mc.player.blockPosition()).unwrapKey().map(k -> k.location().toString()).orElse("?");
-        report.add(String.format("%s\t%d %d %d\t%s", file, mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(), biome));
+        report.add(String.format("%s\t%d %d %d\t%s\trd %d", file, mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(), biome,
+                mc.options.getEffectiveRenderDistance()));
     }
 
     private void finish(Minecraft mc) {

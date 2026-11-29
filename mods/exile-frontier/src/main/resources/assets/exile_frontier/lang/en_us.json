@@ -149,5 +149,19 @@
   "exile_frontier.hint.wake_tree": "Out the south door, gather loose stones and sticks, and strike a tree bare-handed for a log.",
   "exile_frontier.hint.wake_stair": "The stair in the middle of the hall goes down into the Foundry. It will wait.",
   "exile_frontier.hint.iteration_2": "Iteration 2. The pods keep count, even when you wake somewhere else.",
-  "exile_frontier.wake_log.page.9": "Drive stakes to mark a stockpile, and keep your blocks where you can see them.\n\nThe stair in the middle of the hall goes down into the Foundry. It will wait."
+  "exile_frontier.wake_log.page.9": "Drive stakes to mark a stockpile, and keep your blocks where you can see them.\n\nThe stair in the middle of the hall goes down into the Foundry. It will wait.",
+  "exile_frontier.recurrence.start": "The pods hum in unison. The Recurrence begins: %s bosses, one after another, and the night won't end until it does.",
+  "exile_frontier.recurrence.next": "Another shape gathers. Recurrence, %s of %s.",
+  "exile_frontier.recurrence.death": "%s falls and wakes again. The Recurrence allows %s more.",
+  "exile_frontier.recurrence.failed": "Three deaths. The Recurrence lets you go at boss %s; the pods fall quiet.",
+  "exile_frontier.recurrence.complete": "The last shape breaks. The Recurrence is over (%s deaths), and the pods remember you.",
+  "exile_frontier.recurrence.recall_learned": "You've learned Recall. Use /recall to step back into your cryopod from anywhere.",
+  "exile_frontier.recurrence.abandoned": "Nobody stands at the arena. The Recurrence fades.",
+  "exile_frontier.recurrence.stopped": "The Recurrence is stopped.",
+  "exile_frontier.recurrence.overworld": "The Recurrence can only be called in the Overworld.",
+  "exile_frontier.recurrence.running": "A Recurrence is already running.",
+  "exile_frontier.recurrence.idle": "No Recurrence is running.",
+  "exile_frontier.recall.unknown": "You haven't learned Recall. Clear the Recurrence first.",
+  "exile_frontier.recall.cooldown": "Your pod isn't ready yet: %s seconds.",
+  "exile_frontier.recall.no_pod": "Your pod is busy or missing, so there's nowhere to Recall to."
 }
