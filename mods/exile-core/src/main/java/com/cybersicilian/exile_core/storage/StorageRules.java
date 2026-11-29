@@ -1,0 +1,71 @@
+package com.cybersicilian.exile_core.storage;
+
+import com.cybersicilian.exile_core.ExileCore;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.CompoundContainer;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.PlayerEnderChestContainer;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+/**
+ * The chest rule (design bible: Storage): item containers hold only items you can't place. A placeable block is a
+ * {@link BlockItem} that is not an {@link ItemNameBlockItem} (seeds, carrots, potatoes, string and redstone are items
+ * first) and not in {@code #exile_core:storable_blocks}. Which containers are items-only: blocks in
+ * {@code #exile_core:items_only} (chests, barrels, shulker boxes, our baskets and crates), double chests, the ender
+ * chest, and anything implementing {@link ItemsOnly}. Mods' own containers join by tag; backpacks and AE2 cells need
+ * their own hooks and call {@link #refusedInItemStorage(ItemStack)}.
+ */
+public final class StorageRules {
+    /** Item containers that refuse placeable blocks; also what {@code StockpileAccess} reads as item storage. */
+    public static final TagKey<Block> ITEMS_ONLY =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "items_only"));
+    /** Placeable items that item containers still take (saplings, flowers, torches, signs...). */
+    public static final TagKey<Item> STORABLE_BLOCKS =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "storable_blocks"));
+
+    private StorageRules() {}
+
+    /** Whether the stack is a block that belongs in a stockpile rather than a container. */
+    public static boolean isPlaceable(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        Item item = stack.getItem();
+        return item instanceof BlockItem && !(item instanceof ItemNameBlockItem) && !stack.is(STORABLE_BLOCKS);
+    }
+
+    /** For other mods' hooks (backpacks, cells): true when an items-only store must refuse this stack. */
+    public static boolean refusedInItemStorage(ItemStack stack) {
+        return StorageConfig.itemsOnly() && isPlaceable(stack);
+    }
+
+    /** Whether the container is items-only (ignores the config switch). */
+    public static boolean isItemsOnly(Container c) {
+        if (c instanceof ItemsOnly) return true;
+        if (c instanceof BlockEntity be) return be.getBlockState().is(ITEMS_ONLY);
+        return c instanceof PlayerEnderChestContainer;
+    }
+
+    /** The chest and barrel {@code canPlaceItem} hooks: false when the rule refuses the stack here. */
+    public static boolean refuses(Container c, ItemStack stack) {
+        return StorageConfig.itemsOnly() && isPlaceable(stack) && isItemsOnly(c);
+    }
+
+    /** The {@code Slot.mayPlace} hook: locked inventory rows, and blocks offered to an items-only container. */
+    public static boolean slotRefuses(Slot slot, ItemStack stack) {
+        Container c = slot.container;
+        if (c instanceof Inventory inv) return InventoryLock.isLocked(inv.player, slot.getContainerSlot());
+        if (c instanceof StorageBoxBlockEntity box && slot.getContainerSlot() >= box.openSlots()) return true;
+        if (!StorageConfig.itemsOnly() || !isPlaceable(stack)) return false;
+        // A double chest delegates canPlaceItem to its halves, which the chest hook answers.
+        if (c instanceof CompoundContainer) return !c.canPlaceItem(slot.getContainerSlot(), stack);
+        return isItemsOnly(c);
+    }
+}

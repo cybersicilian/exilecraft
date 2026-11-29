@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "celestech:spodumene"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "celestech:lithium_dust"
+    },
+    {
+      "id": "celestech:lithium_dust",
+      "chance": 0.5
+    }
+  ]
+}

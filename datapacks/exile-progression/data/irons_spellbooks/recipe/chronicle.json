@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:ingots/electrum"
+    }
+  ],
+  "result": {
+    "id": "irons_spellbooks:chronicle",
+    "count": 1
+  }
+}

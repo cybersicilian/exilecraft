@@ -1,0 +1,10 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:material_repair",
+      "durability": 60,
+      "material": "exile_tinkers:cordage"
+    }
+  ]
+}

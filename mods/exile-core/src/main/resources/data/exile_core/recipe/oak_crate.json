@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "exile_core:crate",
+  "pattern": [
+    "PP",
+    "PC"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:oak_planks"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:oak_crate",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "ingredients": [
+    {
+      "amount": 250,
+      "fluid": "minecraft:water",
+      "type": "fluid_stack"
+    },
+    {
+      "item": "garnished:garnish_compound"
+    },
+    {
+      "tag": "c:dusts/sodium_chloride"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "item": {
+        "id": "garnished:solidified_garnish"
+      }
+    }
+  ],
+  "type": "create:compacting"
+}

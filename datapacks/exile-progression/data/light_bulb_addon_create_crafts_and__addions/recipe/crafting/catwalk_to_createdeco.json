@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "light_bulb_addon_create_crafts_and__addions:catwalk"
+    }
+  ],
+  "result": {
+    "id": "createdeco:iron_catwalk",
+    "count": 1
+  }
+}

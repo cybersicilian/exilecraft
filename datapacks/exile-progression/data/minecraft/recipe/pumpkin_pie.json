@@ -1,0 +1,8 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): the crust-less pie is gone; Farmer's Delight's pie with a crust is the one (food family).",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

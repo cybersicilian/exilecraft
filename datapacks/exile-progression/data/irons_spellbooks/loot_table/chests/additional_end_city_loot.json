@@ -1,0 +1,288 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 15,
+                "min": 0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "irons_spellbooks:arcane_essence",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 1.0,
+                "min": 0.4
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:evocation"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 1.0,
+                "min": 0.4
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:lightning"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 1.0,
+                "min": 0.4
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:ice"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 1.0,
+                "min": 0.4
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:nature"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 1.0,
+                "min": 0.4
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:holy"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 1.0,
+                "min": 0.4
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:fire"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 1.0,
+                "min": 0.4
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:blood"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 1.0,
+                "min": 0.4
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:ender"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 1.0,
+                "min": 0.4
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:ender"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 8
+        }
+      ],
+      "rolls": {
+        "max": 2,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:magic_items/random_elixir",
+          "weight": 8
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "irons_spellbooks:instant_mana_one"
+            }
+          ],
+          "name": "minecraft:potion",
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "irons_spellbooks:instant_mana_two"
+            }
+          ],
+          "name": "minecraft:potion",
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "irons_spellbooks:instant_mana_three"
+            }
+          ],
+          "name": "minecraft:potion",
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "irons_spellbooks:instant_mana_four"
+            }
+          ],
+          "name": "minecraft:potion",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 2,
+        "min": 0
+      }
+    },
+    {
+      "conditions": [
+        {
+          "chance": 0.5,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:magic_items/basic_curios"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:magic_items/good_ink"
+        },
+        {
+          "type": "minecraft:empty"
+        }
+      ],
+      "rolls": 3
+    },
+    {
+      "conditions": [
+        {
+          "chance": 0.2,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "irons_spellbooks:ancient_knowledge_fragment",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

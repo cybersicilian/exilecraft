@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:hydrogen_fluid",
+      "required": false
+    },
+    {
+      "id": "celestech:hydrogen",
+      "required": false
+    }
+  ]
+}

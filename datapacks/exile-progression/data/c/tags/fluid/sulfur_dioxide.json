@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:sulfur_dioxide_fluid",
+      "required": false
+    }
+  ]
+}

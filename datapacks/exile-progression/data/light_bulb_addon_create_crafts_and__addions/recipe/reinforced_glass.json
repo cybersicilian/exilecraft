@@ -1,0 +1,21 @@
+{
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    }
+  },
+  "pattern": [
+    "GBG",
+    "BGB",
+    "GBG"
+  ],
+  "result": {
+    "count": 5,
+    "id": "light_bulb_addon_create_crafts_and__addions:reinforced_glass"
+  },
+  "type": "minecraft:crafting_shaped"
+}

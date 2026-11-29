@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.kitchen;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Kitchen;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.Cooking;
@@ -36,7 +37,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * inventory and the kitchen's cupboards, spends calories, and when done pops the dish out on top, stamped with the
  * cook's grade, and trains Cooking.
  */
-public final class CooksTableBlockEntity extends BlockEntity {
+public final class CooksTableBlockEntity extends BlockEntity implements KeepsState {
     @Nullable private ResourceLocation shown;
     @Nullable private ResourceLocation cooking;
     private int ticksLeft;

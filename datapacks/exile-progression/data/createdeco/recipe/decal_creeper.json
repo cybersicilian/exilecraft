@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "tag": "c:plates/iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "createdeco:decal_creeper"
+  },
+  "type": "minecraft:stonecutting"
+}

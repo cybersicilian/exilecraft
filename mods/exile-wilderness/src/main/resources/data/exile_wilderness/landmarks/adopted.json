@@ -1,0 +1,479 @@
+{
+  "_comment": "Other mods' structures that take our names, discovery titles and map records (AdoptedLandmarks). Key: structure id. culture: artificer, starwatch, settler or hollowed. titles: patterns with %s for the generated name. label: the subtitle when no lang key landmark.<ns>.<path> exists.",
+  "structures": {
+    "minecraft:jungle_pyramid": {
+      "culture": "artificer",
+      "titles": [
+        "The Overgrown Reliquary of %s",
+        "%s Temple"
+      ],
+      "label": "Jungle Temple"
+    },
+    "minecraft:mansion": {
+      "culture": "hollowed",
+      "titles": [
+        "%s Manor",
+        "The Hollowed Hall of %s"
+      ],
+      "label": "Woodland Mansion"
+    },
+    "minecraft:stronghold": {
+      "culture": "artificer",
+      "titles": [
+        "The Sealed Gate of %s",
+        "Stronghold of %s"
+      ],
+      "label": "Stronghold"
+    },
+    "minecraft:monument": {
+      "culture": "artificer",
+      "titles": [
+        "The Drowned Resonator of %s",
+        "%s Monument"
+      ],
+      "label": "Ocean Monument"
+    },
+    "minecraft:ancient_city": {
+      "culture": "artificer",
+      "titles": [
+        "The Hushed City of %s",
+        "%s Below"
+      ],
+      "label": "Ancient City"
+    },
+    "minecraft:trial_chambers": {
+      "culture": "artificer",
+      "titles": [
+        "The Proving Halls of %s",
+        "%s Trials"
+      ],
+      "label": "Trial Chambers"
+    },
+    "minecraft:trail_ruins": {
+      "culture": "settler",
+      "titles": [
+        "Buried %s",
+        "The Ash-Buried Village of %s"
+      ],
+      "label": "Trail Ruins"
+    },
+    "minecraft:shipwreck": {
+      "culture": "settler",
+      "titles": [
+        "The Wreck of the %s",
+        "The %s, Foundered"
+      ],
+      "label": "Shipwreck"
+    },
+    "minecraft:shipwreck_beached": {
+      "culture": "settler",
+      "titles": [
+        "The Wreck of the %s",
+        "The %s, Run Aground"
+      ],
+      "label": "Shipwreck"
+    },
+    "minecraft:fortress": {
+      "culture": "artificer",
+      "titles": [
+        "The Burning Bridges of %s",
+        "Fortress %s"
+      ],
+      "label": "Nether Fortress"
+    },
+    "minecraft:bastion_remnant": {
+      "culture": "hollowed",
+      "titles": [
+        "%s Bastion",
+        "The Gilded Hold of %s"
+      ],
+      "label": "Bastion Remnant"
+    },
+    "minecraft:end_city": {
+      "culture": "starwatch",
+      "titles": [
+        "The Spires of %s",
+        "%s, City at the End"
+      ],
+      "label": "End City"
+    },
+    "betterstrongholds:stronghold": {
+      "culture": "artificer",
+      "titles": [
+        "The Sealed Gate of %s",
+        "Stronghold of %s"
+      ],
+      "label": "Stronghold"
+    },
+    "betteroceanmonuments:ocean_monument": {
+      "culture": "artificer",
+      "titles": [
+        "The Drowned Resonator of %s",
+        "%s Monument"
+      ],
+      "label": "Ocean Monument"
+    },
+    "betterjungletemples:jungle_temple": {
+      "culture": "artificer",
+      "titles": [
+        "The Overgrown Reliquary of %s",
+        "%s Temple"
+      ],
+      "label": "Jungle Temple"
+    },
+    "betterfortresses:fortress": {
+      "culture": "artificer",
+      "titles": [
+        "The Burning Bridges of %s",
+        "Fortress %s"
+      ],
+      "label": "Nether Fortress"
+    },
+    "cataclysm:ruined_citadel": {
+      "culture": "starwatch",
+      "titles": [
+        "The Ruined Citadel of %s"
+      ],
+      "label": "Ruined Citadel"
+    },
+    "cataclysm:soul_black_smith": {
+      "culture": "artificer",
+      "titles": [
+        "The Soul Forge of %s"
+      ],
+      "label": "Soul Blacksmith"
+    },
+    "cataclysm:burning_arena": {
+      "culture": "artificer",
+      "titles": [
+        "The Burning Arena of %s"
+      ],
+      "label": "Burning Arena"
+    },
+    "cataclysm:ancient_factory": {
+      "culture": "artificer",
+      "titles": [
+        "The Engine Halls of %s",
+        "%s Works"
+      ],
+      "label": "Ancient Factory"
+    },
+    "cataclysm:sunken_city": {
+      "culture": "artificer",
+      "titles": [
+        "Sunken %s",
+        "The Drowned City of %s"
+      ],
+      "label": "Sunken City"
+    },
+    "cataclysm:cursed_pyramid": {
+      "culture": "artificer",
+      "titles": [
+        "The Cursed Reliquary of %s"
+      ],
+      "label": "Cursed Pyramid"
+    },
+    "cataclysm:desert_occupied_village": {
+      "culture": "settler",
+      "titles": [
+        "Occupied %s"
+      ],
+      "label": "Occupied Village"
+    },
+    "cataclysm:desert_site": {
+      "culture": "artificer",
+      "titles": [
+        "The Dig at %s"
+      ],
+      "label": "Desert Site"
+    },
+    "cataclysm:desert_temple": {
+      "culture": "artificer",
+      "titles": [
+        "The Sun Shrine of %s"
+      ],
+      "label": "Desert Temple"
+    },
+    "cataclysm:frosted_prison": {
+      "culture": "artificer",
+      "titles": [
+        "The Frozen Prison of %s"
+      ],
+      "label": "Frosted Prison"
+    },
+    "cataclysm:abandoned_spire": {
+      "culture": "artificer",
+      "titles": [
+        "The Spire of %s"
+      ],
+      "label": "Abandoned Spire"
+    },
+    "cataclysm:abandoned_temple": {
+      "culture": "artificer",
+      "titles": [
+        "The Cold Temple of %s"
+      ],
+      "label": "Abandoned Temple"
+    },
+    "cataclysm:abandoned_village": {
+      "culture": "settler",
+      "titles": [
+        "Abandoned %s"
+      ],
+      "label": "Abandoned Village"
+    },
+    "cataclysm:acropolis": {
+      "culture": "artificer",
+      "titles": [
+        "The Acropolis of %s"
+      ],
+      "label": "Acropolis"
+    },
+    "cataclysm:amethyst_nest": {
+      "culture": "starwatch",
+      "titles": [
+        "The Amethyst Nest of %s"
+      ],
+      "label": "Amethyst Nest"
+    },
+    "mowziesmobs:wrought_chamber": {
+      "culture": "artificer",
+      "titles": [
+        "The Wrought Chamber of %s"
+      ],
+      "label": "Wrought Chamber"
+    },
+    "mowziesmobs:frostmaw_spawn": {
+      "culture": "settler",
+      "titles": [
+        "%s, Where the Frostmaw Sleeps"
+      ],
+      "label": "Frostmaw's Rest"
+    },
+    "mowziesmobs:umvuthana_grove": {
+      "culture": "settler",
+      "titles": [
+        "The Grove of %s"
+      ],
+      "label": "Umvuthana Grove"
+    },
+    "mowziesmobs:monastery": {
+      "culture": "starwatch",
+      "titles": [
+        "The Monastery of %s"
+      ],
+      "label": "Sculptor's Monastery"
+    },
+    "irons_spellbooks:catacombs": {
+      "culture": "artificer",
+      "titles": [
+        "The Catacombs of %s"
+      ],
+      "label": "Catacombs"
+    },
+    "irons_spellbooks:citadel": {
+      "culture": "artificer",
+      "titles": [
+        "The Citadel of %s"
+      ],
+      "label": "Citadel"
+    },
+    "irons_spellbooks:ancient_battleground": {
+      "culture": "artificer",
+      "titles": [
+        "The Battlefield of %s"
+      ],
+      "label": "Ancient Battleground"
+    },
+    "irons_spellbooks:evoker_fort": {
+      "culture": "hollowed",
+      "titles": [
+        "%s Keep",
+        "The Hollowed Fort at %s"
+      ],
+      "label": "Evoker Fort"
+    },
+    "irons_spellbooks:ice_spider_den": {
+      "culture": "settler",
+      "titles": [
+        "The Ice Den of %s"
+      ],
+      "label": "Ice Spider Den"
+    },
+    "irons_spellbooks:impaled_icebreaker": {
+      "culture": "settler",
+      "titles": [
+        "The Wreck of the %s"
+      ],
+      "label": "Impaled Icebreaker"
+    },
+    "irons_spellbooks:mangrove_hut": {
+      "culture": "settler",
+      "titles": [
+        "The Mangrove House at %s"
+      ],
+      "label": "Mangrove Hut"
+    },
+    "irons_spellbooks:mountain_tower": {
+      "culture": "starwatch",
+      "titles": [
+        "The Mountain Tower of %s"
+      ],
+      "label": "Mountain Tower"
+    },
+    "irons_spellbooks:pyromancer_tower": {
+      "culture": "artificer",
+      "titles": [
+        "The Pyromancer's Tower at %s"
+      ],
+      "label": "Pyromancer Tower"
+    },
+    "apotheosis:tower_main": {
+      "culture": "artificer",
+      "titles": [
+        "The Tome Tower of %s"
+      ],
+      "label": "Tome Tower"
+    },
+    "apotheosis:tower_leaf": {
+      "culture": "artificer",
+      "titles": [
+        "The Tome Tower of %s"
+      ],
+      "label": "Tome Tower"
+    },
+    "apotheosis:tower_sand": {
+      "culture": "artificer",
+      "titles": [
+        "The Tome Tower of %s"
+      ],
+      "label": "Tome Tower"
+    },
+    "apotheosis:tower_spruce": {
+      "culture": "artificer",
+      "titles": [
+        "The Tome Tower of %s"
+      ],
+      "label": "Tome Tower"
+    },
+    "incendium:piglin_village": {
+      "culture": "hollowed",
+      "titles": [
+        "%s Hold"
+      ],
+      "label": "Piglin Village"
+    },
+    "incendium:pipeline": {
+      "culture": "artificer",
+      "titles": [
+        "The Pipeline of %s"
+      ],
+      "label": "Pipeline"
+    },
+    "incendium:quartz_kitchen": {
+      "culture": "hollowed",
+      "titles": [
+        "The Quartz Kitchen of %s"
+      ],
+      "label": "Quartz Kitchen"
+    },
+    "incendium:abandoned_tower": {
+      "culture": "artificer",
+      "titles": [
+        "The Ash Tower of %s"
+      ],
+      "label": "Abandoned Tower"
+    },
+    "incendium:ruined_lab": {
+      "culture": "artificer",
+      "titles": [
+        "The Ruined Laboratory of %s"
+      ],
+      "label": "Ruined Lab"
+    },
+    "incendium:nether_reactor": {
+      "culture": "artificer",
+      "titles": [
+        "The Reactor of %s"
+      ],
+      "label": "Nether Reactor"
+    },
+    "incendium:sanctum": {
+      "culture": "hollowed",
+      "titles": [
+        "The Sanctum of %s"
+      ],
+      "label": "Sanctum"
+    },
+    "incendium:infernal_altar": {
+      "culture": "hollowed",
+      "titles": [
+        "The Infernal Altar of %s"
+      ],
+      "label": "Infernal Altar"
+    },
+    "incendium:forbidden_castle": {
+      "culture": "hollowed",
+      "titles": [
+        "The Forbidden Castle of %s"
+      ],
+      "label": "Forbidden Castle"
+    },
+    "create_ltab:kings_castle": {
+      "culture": "settler",
+      "titles": [
+        "Castle %s"
+      ],
+      "label": "Castle"
+    },
+    "create_ltab:thecastle": {
+      "culture": "settler",
+      "titles": [
+        "Castle %s"
+      ],
+      "label": "Castle"
+    },
+    "create_ltab:big_windmill": {
+      "culture": "settler",
+      "titles": [
+        "%s Mill"
+      ],
+      "label": "Windmill"
+    },
+    "create_ltab:oil_rig": {
+      "culture": "artificer",
+      "titles": [
+        "The %s Rig"
+      ],
+      "label": "Oil Rig"
+    },
+    "create_ltab:quarry": {
+      "culture": "settler",
+      "titles": [
+        "%s Quarry"
+      ],
+      "label": "Quarry"
+    },
+    "create_ltab:snow_fort": {
+      "culture": "settler",
+      "titles": [
+        "Fort %s"
+      ],
+      "label": "Snow Fort"
+    },
+    "create_ltab:the_bunker": {
+      "culture": "artificer",
+      "titles": [
+        "The Bunker at %s"
+      ],
+      "label": "Bunker"
+    },
+    "create_ltab:pillage": {
+      "culture": "hollowed",
+      "titles": [
+        "The Raided Works at %s"
+      ],
+      "label": "Pillaged Works"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GGG",
+    "BCB",
+    "###"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "B": {
+      "tag": "c:ingots/brass"
+    },
+    "C": {
+      "item": "sereneseasons:calendar"
+    },
+    "#": {
+      "item": "minecraft:cobblestone_slab"
+    }
+  },
+  "result": {
+    "id": "sereneseasons:season_sensor",
+    "count": 1
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 4.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            },
+            {
+              "count": {
+                "max": 1.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
+          "name": "irons_spellbooks:arcane_essence",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance_with_enchanted_bonus",
+              "enchanted_chance": {
+                "base": 0.3,
+                "per_level_above_first": 0.05,
+                "type": "minecraft:linear"
+              },
+              "enchantment": "minecraft:looting",
+              "unenchanted_chance": 0.25
+            },
+            {
+              "condition": "minecraft:killed_by_player"
+            }
+          ],
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.3,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:evocation"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance_with_enchanted_bonus",
+              "enchanted_chance": {
+                "base": 0.3,
+                "per_level_above_first": 0.05,
+                "type": "minecraft:linear"
+              },
+              "enchantment": "minecraft:looting",
+              "unenchanted_chance": 0.25
+            },
+            {
+              "condition": "minecraft:killed_by_player"
+            }
+          ],
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.3,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:lightning"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance_with_enchanted_bonus",
+              "enchanted_chance": {
+                "base": 0.3,
+                "per_level_above_first": 0.05,
+                "type": "minecraft:linear"
+              },
+              "enchantment": "minecraft:looting",
+              "unenchanted_chance": 0.25
+            },
+            {
+              "condition": "minecraft:killed_by_player"
+            }
+          ],
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.3,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:ice"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance_with_enchanted_bonus",
+              "enchanted_chance": {
+                "base": 0.3,
+                "per_level_above_first": 0.05,
+                "type": "minecraft:linear"
+              },
+              "enchantment": "minecraft:looting",
+              "unenchanted_chance": 0.25
+            },
+            {
+              "condition": "minecraft:killed_by_player"
+            }
+          ],
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.3,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:nature"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance_with_enchanted_bonus",
+              "enchanted_chance": {
+                "base": 0.3,
+                "per_level_above_first": 0.05,
+                "type": "minecraft:linear"
+              },
+              "enchantment": "minecraft:looting",
+              "unenchanted_chance": 0.25
+            },
+            {
+              "condition": "minecraft:killed_by_player"
+            }
+          ],
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.3,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:holy"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance_with_enchanted_bonus",
+              "enchanted_chance": {
+                "base": 0.3,
+                "per_level_above_first": 0.05,
+                "type": "minecraft:linear"
+              },
+              "enchantment": "minecraft:looting",
+              "unenchanted_chance": 0.25
+            },
+            {
+              "condition": "minecraft:killed_by_player"
+            }
+          ],
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.3,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:fire"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:random_chance_with_enchanted_bonus",
+              "enchanted_chance": {
+                "base": 0.3,
+                "per_level_above_first": 0.05,
+                "type": "minecraft:linear"
+              },
+              "enchantment": "minecraft:looting",
+              "unenchanted_chance": 0.25
+            },
+            {
+              "condition": "minecraft:killed_by_player"
+            }
+          ],
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.3,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:blood"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:entity"
+}

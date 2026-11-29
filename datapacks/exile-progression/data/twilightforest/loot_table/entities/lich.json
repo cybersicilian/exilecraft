@@ -1,0 +1,136 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 4.0,
+                "min": 1.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            },
+            {
+              "count": {
+                "max": 1.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            },
+            {
+              "extra_count_per_player": {
+                "max": 2.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "twilightforest:multiplayer_addition"
+            }
+          ],
+          "name": "minecraft:ender_pearl",
+          "type": "minecraft:item"
+        }
+      ],
+      "name": "lich_pearls",
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 9.0,
+                "min": 5.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            },
+            {
+              "count": {
+                "max": 1.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
+          "name": "minecraft:bone",
+          "type": "minecraft:item"
+        }
+      ],
+      "name": "lich_bones",
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "twilightforest:lich_trophy",
+          "type": "minecraft:item"
+        }
+      ],
+      "name": "lich_trophy",
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "max": 3.0,
+                "min": 1.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            },
+            {
+              "count": {
+                "max": 1.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            },
+            {
+              "extra_count_per_player": {
+                "max": 1.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "twilightforest:multiplayer_addition"
+            }
+          ],
+          "name": "twilightforest:exanimate_essence",
+          "type": "minecraft:item"
+        }
+      ],
+      "name": "essence",
+      "rolls": 1.0
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:entities/lich_scrolls"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "twilightforest:entities/lich",
+  "type": "minecraft:entity"
+}

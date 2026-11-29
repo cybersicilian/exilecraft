@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:item_frame"
+    },
+    {
+      "tag": "c:plates/brass"
+    },
+    {
+      "item": "minecraft:purple_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createdeco:purple_placard"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:empty_blaze_burner"
+    },
+    {
+      "tag": "c:storage_blocks/coal"
+    }
+  ],
+  "result": {
+    "id": "create:blaze_burner",
+    "count": 1
+  }
+}

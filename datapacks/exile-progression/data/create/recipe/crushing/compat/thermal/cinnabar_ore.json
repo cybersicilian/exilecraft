@@ -1,0 +1,34 @@
+{
+  "ingredients": [
+    {
+      "ingredients": [
+        {
+          "item": "thermal:cinnabar_ore"
+        }
+      ],
+      "type": "neoforge:compound"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "thermal",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "processing_time": 350,
+  "results": [
+    {
+      "count": 2,
+      "id": "thermal:cinnabar"
+    },
+    {
+      "chance": 0.25,
+      "id": "thermal:cinnabar"
+    },
+    {
+      "chance": 0.12,
+      "id": "minecraft:cobblestone"
+    }
+  ],
+  "type": "create:crushing"
+}

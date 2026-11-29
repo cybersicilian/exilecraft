@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cybersicilian.exile.compat.mixin",
+  "plugin": "com.cybersicilian.exile.compat.CompatMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SableCollidePortalMixin",
+    "SableTrackingPortalMixin"
+  ],
+  "client": [
+    "SableStandupPortalMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

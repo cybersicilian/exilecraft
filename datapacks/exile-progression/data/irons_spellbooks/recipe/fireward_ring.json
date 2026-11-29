@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MXM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:blaze_powder"
+    },
+    "X": {
+      "tag": "c:ingots/silver"
+    }
+  },
+  "result": {
+    "id": "irons_spellbooks:fireward_ring",
+    "count": 1
+  }
+}

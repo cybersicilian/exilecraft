@@ -1,0 +1,14 @@
+{
+  "type": "garnished:purple_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "createornithopterglider:wing_meshes"
+    }
+  ],
+  "results": [
+    {
+      "id": "createornithopterglider:wing_mesh_purple",
+      "count": 1
+    }
+  ]
+}

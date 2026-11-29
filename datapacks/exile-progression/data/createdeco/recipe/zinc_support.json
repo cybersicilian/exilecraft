@@ -1,0 +1,18 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "tag": "c:ingots/zinc"
+    }
+  },
+  "pattern": [
+    " b ",
+    "b b",
+    " b "
+  ],
+  "result": {
+    "count": 4,
+    "id": "createdeco:zinc_support"
+  },
+  "type": "minecraft:crafting_shaped"
+}

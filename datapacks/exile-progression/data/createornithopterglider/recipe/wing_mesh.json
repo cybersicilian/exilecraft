@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:leathers"
+    },
+    "W": {
+      "item": "create:white_sail"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "WPW",
+    "WWW"
+  ],
+  "result": {
+    "count": 3,
+    "id": "createornithopterglider:wing_mesh"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,90 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:strong_healing"
+            }
+          ],
+          "name": "minecraft:potion",
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:healing"
+            }
+          ],
+          "name": "minecraft:potion",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 3,
+        "min": 1
+      }
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:magic_items/poor_ink"
+        }
+      ],
+      "rolls": {
+        "max": 4,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "min": 0.1,
+                "max": 0.3
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:evocation"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 2,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "name": "exile_commons:copper_coin",
+          "type": "minecraft:item",
+          "functions": []
+        },
+        {
+          "name": "irons_spellbooks:divine_pearl",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "irons_spellbooks:arcane_essence",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:paper",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 12
+    }
+  ]
+}

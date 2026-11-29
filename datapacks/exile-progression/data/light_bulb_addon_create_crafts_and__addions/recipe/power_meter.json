@@ -1,0 +1,30 @@
+{
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "D": {
+      "tag": "c:glass_panes/colorless"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "SDS",
+    "WEW",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:power_meter"
+  },
+  "type": "minecraft:crafting_shaped"
+}

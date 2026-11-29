@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "#c:dyes/light_blue",
+      "required": false
+    }
+  ]
+}

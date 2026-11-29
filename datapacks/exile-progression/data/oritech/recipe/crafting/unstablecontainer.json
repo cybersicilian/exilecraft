@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "tag": "c:gems/fluix"
+    },
+    "c": {
+      "item": "oritech:large_storage_block"
+    },
+    "f": {
+      "item": "oritech:super_ai_chip"
+    },
+    "m": {
+      "item": "oritech:duratium_ingot"
+    },
+    "s": {
+      "item": "oritech:flux_gate"
+    }
+  },
+  "pattern": [
+    "fsf",
+    "mcm",
+    "bbb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:unstable_container"
+  },
+  "type": "minecraft:crafting_shaped"
+}

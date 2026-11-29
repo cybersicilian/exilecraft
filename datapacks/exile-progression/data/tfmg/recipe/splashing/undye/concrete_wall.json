@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyed/concrete_wall"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:concrete_wall"
+    }
+  ]
+}

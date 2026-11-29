@@ -4,3 +4,8 @@
 [fluids]
 	# -1: a hose pulley never treats a large body of water or lava as infinite.
 	hosePulleyBlockThreshold = -1
+
+# Owner: create-core (docs/progression/families/create-core.md).
+[logistics]
+	# Seats can't hold hostile mobs: no mob trap in a box before Act 7 (progression rule 5).
+	seatHostileMobs = false

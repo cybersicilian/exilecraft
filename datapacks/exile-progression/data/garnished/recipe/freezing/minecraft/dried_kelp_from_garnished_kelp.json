@@ -1,0 +1,13 @@
+{
+  "type": "create_dragons_plus:freezing",
+  "ingredients": [
+    {
+      "tag": "garnished:dried_kelp"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:dried_kelp"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ae2:fluix_block",
+      "required": false
+    },
+    {
+      "id": "oritech:fluxite_block",
+      "required": false
+    }
+  ]
+}

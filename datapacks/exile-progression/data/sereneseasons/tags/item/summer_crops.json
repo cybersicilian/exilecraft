@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "farmersdelight:tomato_seeds",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:onion",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rice",
+      "required": false
+    },
+    {
+      "id": "supplementaries:flax_seeds",
+      "required": false
+    },
+    {
+      "id": "createcafe:cassava_seeds",
+      "required": false
+    },
+    {
+      "id": "createcafe:coffee_seeds",
+      "required": false
+    },
+    {
+      "id": "create_stats:strawberry",
+      "required": false
+    },
+    {
+      "id": "create_stats:blueberry",
+      "required": false
+    },
+    {
+      "id": "createbb:ephedra_seeds",
+      "required": false
+    }
+  ]
+}

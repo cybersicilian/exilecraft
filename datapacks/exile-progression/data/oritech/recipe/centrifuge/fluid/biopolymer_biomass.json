@@ -1,0 +1,19 @@
+{
+  "fluidInput": {
+    "amount": 250,
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "item": "createbiomass:bio_pellet"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "oritech:raw_biopolymer"
+    }
+  ],
+  "time": 100,
+  "type": "oritech:centrifuge_fluid"
+}

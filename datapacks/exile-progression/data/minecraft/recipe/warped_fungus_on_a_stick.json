@@ -1,0 +1,21 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): the vanilla fishing rod is cut; any rod in #c:tools/fishing_rod (Tinkers' rod) works.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "# ",
+    " X"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:tools/fishing_rod"
+    },
+    "X": {
+      "item": "minecraft:warped_fungus"
+    }
+  },
+  "result": {
+    "id": "minecraft:warped_fungus_on_a_stick",
+    "count": 1
+  }
+}

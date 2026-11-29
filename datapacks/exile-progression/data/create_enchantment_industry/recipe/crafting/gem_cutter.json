@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "apotheosis:gem_dust"
+    },
+    "o": {
+      "tag": "c:ingots/brass"
+    },
+    "x": {
+      "tag": "c:gems/amethyst"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "modid": "apotheosis",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "pattern": [
+    "xxx",
+    "oSo",
+    "xxx"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_enchantment_industry:gem_cutter"
+  },
+  "type": "minecraft:crafting_shaped"
+}

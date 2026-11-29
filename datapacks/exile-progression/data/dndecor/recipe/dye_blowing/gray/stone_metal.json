@@ -1,0 +1,63 @@
+{
+  "type": "garnished:gray_dye_blowing",
+  "ingredients": [
+    [
+      {
+        "item": "dndecor:black_stone_metal"
+      },
+      {
+        "item": "dndecor:blue_stone_metal"
+      },
+      {
+        "item": "dndecor:brown_stone_metal"
+      },
+      {
+        "item": "dndecor:cyan_stone_metal"
+      },
+      {
+        "item": "dndecor:gray_stone_metal"
+      },
+      {
+        "item": "dndecor:green_stone_metal"
+      },
+      {
+        "item": "dndecor:light_blue_stone_metal"
+      },
+      {
+        "item": "dndecor:light_gray_stone_metal"
+      },
+      {
+        "item": "dndecor:lime_stone_metal"
+      },
+      {
+        "item": "dndecor:magenta_stone_metal"
+      },
+      {
+        "item": "dndecor:orange_stone_metal"
+      },
+      {
+        "item": "dndecor:pink_stone_metal"
+      },
+      {
+        "item": "dndecor:purple_stone_metal"
+      },
+      {
+        "item": "dndecor:red_stone_metal"
+      },
+      {
+        "item": "dndecor:white_stone_metal"
+      },
+      {
+        "item": "dndecor:yellow_stone_metal"
+      },
+      {
+        "item": "dndecor:stone_metal"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "dndecor:gray_stone_metal"
+    }
+  ]
+}

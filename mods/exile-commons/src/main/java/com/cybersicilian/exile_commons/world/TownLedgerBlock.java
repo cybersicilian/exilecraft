@@ -15,6 +15,15 @@ import net.minecraft.world.phys.BlockHitResult;
 public final class TownLedgerBlock extends Block {
     public TownLedgerBlock(Properties properties) { super(properties); }
 
+    /** A coin in hand deposits into your town account ({@link CoinItem#useOn}) instead of reading the ledger. */
+    @Override
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state,
+            Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        return stack.getItem() instanceof CoinItem
+                ? net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION
+                : super.useItemOn(stack, state, level, pos, player, hand, hit);
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel serverLevel) {

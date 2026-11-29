@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "twilightforest:liveroot"
+    },
+    {
+      "tag": "c:raw_materials/iron"
+    },
+    {
+      "tag": "c:nuggets/gold"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "twilightforest:raw_ironwood"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

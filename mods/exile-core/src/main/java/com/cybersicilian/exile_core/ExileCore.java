@@ -38,19 +38,35 @@ public final class ExileCore {
 
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
+        com.cybersicilian.exile_core.gear.BrokenGear.init(modBus);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.gear.GearGameTest.class));
         Alchemy.init(modBus);
+        com.cybersicilian.exile_core.pottery.PotteryRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.adrenaline.client.AdrenalineClient.init(modBus);
         JevSetup.init(modBus, container);
+        com.cybersicilian.exile_core.ledger.Ledger.init(modBus);
+        com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.ledger.client.LedgerClient.init(modBus);
         BodyInit.init(modBus);
+        com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
+        com.cybersicilian.exile_core.purse.Purse.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
         // Vitality picks (character level) give +1 health to every limb.
         com.cybersicilian.exile_core.body.ExileBody.setVitalitySource(p -> p instanceof net.minecraft.server.level.ServerPlayer sp
                 ? com.cybersicilian.exile_core.data.ExileXp.of(sp).progress().attribute(com.cybersicilian.exile.rules.Attribute.VITALITY) : 0);
         ExileCompat.init(modBus);
         com.cybersicilian.exile_core.food.ExileFood.init(modBus);
+        com.cybersicilian.exile_core.hints.ExileHints.init(modBus, container);
 
         com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);
+        com.cybersicilian.exile_core.storage.StorageRegistry.init(modBus, container);
+        com.cybersicilian.exile_core.storage.StockpileRegistry.init(modBus);
+        com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
+        com.cybersicilian.exile_core.keep.KeptState.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
+        game.register(new com.cybersicilian.exile_core.gear.GearEvents());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
         game.register(new CombatEvents());

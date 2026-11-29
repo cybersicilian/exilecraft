@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cybersicilian.exile_core.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ItemStackBrokenMixin",
+    "CampfireColdMixin",
+    "CampfireRainMixin",
+    "CampfireFuelMixin",
+    "CampfireStageMixin",
+    "DryingRackWeatherMixin",
+    "storage.InventoryLockMixin",
+    "storage.SlotItemsOnlyMixin",
+    "storage.ShulkerBoxSlotItemsOnlyMixin",
+    "storage.ChestItemsOnlyMixin",
+    "storage.BarrelItemsOnlyMixin",
+    "storage.ShulkerBoxItemsOnlyMixin",
+    "CraftingMenuStationMixin",
+    "MerchantPurseMixin"
+  ],
+  "client": [
+    "CampfireFlamesMixin",
+    "CampfireSmokeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

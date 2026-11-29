@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "exile_core:crate",
+  "pattern": [
+    "PP",
+    "PC"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:crimson_planks"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    }
+  },
+  "result": {
+    "id": "exile_core:crimson_crate",
+    "count": 1
+  }
+}

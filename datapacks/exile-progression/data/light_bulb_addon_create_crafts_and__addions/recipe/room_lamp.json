@@ -1,0 +1,23 @@
+{
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "light_bulb_addon_create_crafts_and__addions:light_bulb"
+    },
+    "G": {
+      "tag": "c:glass_panes/colorless"
+    },
+    "N": {
+      "tag": "c:nuggets/gold"
+    }
+  },
+  "pattern": [
+    " N ",
+    "GBG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:room_lamp"
+  },
+  "type": "minecraft:crafting_shaped"
+}

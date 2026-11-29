@@ -2,6 +2,7 @@
 # Installs the pack into pack-run/server (NeoForge dedicated server) and pack-run/client/mods, then boots the server
 # once and keeps the log. Needs Java 21, packwiz and network access to Modrinth, CurseForge and maven.neoforged.net.
 set -euo pipefail
+export PATH="$PATH:$HOME/go/bin"  # packwiz installs here via go install
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PACK="$ROOT/pack"
 RUN="$ROOT/pack-run"
@@ -41,11 +42,15 @@ mkfifo -m 600 console.fifo 2>/dev/null || true
 TIMER=$!
 ./run.sh nogui < console.fifo 2>&1 | tee boot.log | while IFS= read -r line; do
   case "$line" in
-    *"Done ("*) kill "$TIMER" 2>/dev/null; echo stop > console.fifo & ;;
+    # BOOT_HOLD=<seconds> keeps the server ticking that long after Done (lazily loaded classes, such as entity
+    # tracking, only apply their mixins once the world runs).
+    *"Done ("*) kill "$TIMER" 2>/dev/null; ( sleep "${BOOT_HOLD:-0}"; echo stop > console.fifo ) & ;;
     # A crashed server can hang on non-daemon threads; kill this server's JVM (matched by working directory).
     *"This crash report has been saved to"*)
       ( sleep 20; for pid in $(pgrep -f "unix_args.txt nogui"); do
-          lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | grep -qx "n$RUN/server" && kill "$pid"; done ) & ;;
+          lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | grep -qx "n$RUN/server" || continue
+          # A hung JVM can ignore SIGTERM (run 10 did, and held the world's session.lock for the next run).
+          kill "$pid"; sleep 15; kill -9 "$pid" 2>/dev/null || true; done ) & ;;
   esac
 done || echo "Server exited with an error"
 kill "$TIMER" 2>/dev/null || true

@@ -1,0 +1,24 @@
+{
+  "type": "sophisticatedbackpacks:backpack_upgrade",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sophisticatedbackpacks:diamond_backpack"
+    },
+    "P": {
+      "tag": "c:ingots/prometheum"
+    },
+    "E": {
+      "tag": "c:ender_pearls"
+    }
+  },
+  "pattern": [
+    "PEP",
+    "PBP",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedbackpacks:netherite_backpack"
+  }
+}

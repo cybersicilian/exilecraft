@@ -1,0 +1,21 @@
+{
+  "category": "redstone",
+  "key": {
+    "G": {
+      "tag": "c:glass_panes/colorless"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "GG",
+    "SS",
+    "SS"
+  ],
+  "result": {
+    "count": 3,
+    "id": "light_bulb_addon_create_crafts_and__addions:lab_door"
+  },
+  "type": "minecraft:crafting_shaped"
+}

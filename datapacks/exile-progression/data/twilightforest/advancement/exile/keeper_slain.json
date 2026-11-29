@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "exile_frontier:foundry_keeper"
+            }
+          }
+        ]
+      }
+    },
+    "crucible": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "exile_frontier:keepers_crucible"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kill",
+      "crucible"
+    ]
+  ]
+}

@@ -100,6 +100,22 @@ public record AlchemyMap(String id, String base, double innerRadius, double oute
         return Optional.empty();
     }
 
+    /**
+     * The same map cut down to {@code reach} for a smaller vessel (the clay cauldron): the marker stops at that
+     * radius, only nodes inside it can be brewed, curdles reaching into it stay, and far regions go. The id is
+     * unchanged, so a recipe card written in the small vessel repeats in the big one. A reach at or past the
+     * outer radius returns this map.
+     */
+    public AlchemyMap within(double reach) {
+        if (!(reach > 0) || reach >= outerRadius) return this;
+        List<Node> keep = new ArrayList<>();
+        for (Node n : nodes) if (n.pos().length() <= reach) keep.add(n);
+        List<Curdle> near = new ArrayList<>();
+        for (Curdle c : curdles) if (c.centre().length() - c.radius() < reach) near.add(c);
+        double inner = Math.min(innerRadius, reach);
+        return new AlchemyMap(id, base, inner, reach, keep, near, reach > innerRadius ? farRegions : List.of());
+    }
+
     /** Nodes sorted nearest first from {@code p} (ties by id, so the order is always the same). */
     public List<Node> nodesByDistance(Vec2 p) {
         List<Node> out = new ArrayList<>(nodes);

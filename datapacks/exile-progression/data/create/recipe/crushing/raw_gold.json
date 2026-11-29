@@ -1,0 +1,14 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/gold"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "create:crushed_raw_gold"
+    }
+  ],
+  "type": "create:crushing"
+}

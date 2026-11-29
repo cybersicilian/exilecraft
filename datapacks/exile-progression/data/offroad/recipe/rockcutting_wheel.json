@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "offroad"
+    }
+  ],
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:crushing_wheel"
+    },
+    "G": {
+      "item": "create:industrial_iron_block"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "C",
+    "G",
+    "S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "offroad:rockcutting_wheel"
+  },
+  "type": "minecraft:crafting_shaped"
+}

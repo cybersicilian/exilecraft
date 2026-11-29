@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    " SP",
+    "PPP",
+    "BLB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createbigcannons:cannon_carriage"
+  },
+  "type": "minecraft:crafting_shaped"
+}

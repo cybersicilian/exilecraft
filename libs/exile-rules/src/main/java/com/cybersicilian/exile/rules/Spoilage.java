@@ -31,6 +31,24 @@ public final class Spoilage {
     }
 
     /**
+     * What the food sits in, on top of the room (By hand tab: crocks and storage jars are the first containers that
+     * slow spoilage). A lidded crock keeps better than a jar; an open shelf or basket changes nothing. A sealed jar
+     * (beeswax) is {@link Storage#SEALED}, a room-independent stop.
+     */
+    public enum Container {
+        OPEN(1.0), STORAGE_JAR(0.75), CROCK(0.5);
+
+        private final double factor;
+
+        Container(double factor) { this.factor = factor; }
+
+        public double factor() { return factor; }
+    }
+
+    /** The ageing rate of food in a container in a room: the two multiply. */
+    public static double rate(Storage room, Container container) { return room.rate() * container.factor(); }
+
+    /**
      * A food's shelf life at a warm room's rate: Fresh until {@code freshDays}, Rotten at {@code rotDays}, the days
      * between split evenly into Good, Stale and Spoiling. A food that never rots (bread) stops at Stale. A shelf with
      * no fresh days never spoils (grain, salt, honey, canned goods).

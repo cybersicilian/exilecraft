@@ -1,0 +1,26 @@
+{
+  "key": {
+    "C": {
+      "tag": "c:ingots/electrum"
+    },
+    "D": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "I": {
+      "tag": "c:ingots/bronze"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "IRI",
+    "CDC",
+    "IRI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "firstaid:defibrillator"
+  },
+  "type": "minecraft:crafting_shaped"
+}

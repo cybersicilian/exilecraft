@@ -1,0 +1,26 @@
+{
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    " I ",
+    "IPI",
+    "IPI",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "createbigcannons:fluid_shell"
+  },
+  "type": "create:mechanical_crafting"
+}

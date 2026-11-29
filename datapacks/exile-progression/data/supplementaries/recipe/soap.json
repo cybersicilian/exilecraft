@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "soap"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:buckets/water"
+    },
+    {
+      "tag": "c:dusts/potassium_hydroxide"
+    },
+    {
+      "tag": "c:dusts/potassium_hydroxide"
+    },
+    {
+      "tag": "c:foods/raw_pork"
+    }
+  ],
+  "result": {
+    "id": "supplementaries:soap",
+    "count": 4
+  }
+}

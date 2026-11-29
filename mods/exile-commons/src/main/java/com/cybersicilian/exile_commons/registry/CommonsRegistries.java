@@ -3,11 +3,15 @@ package com.cybersicilian.exile_commons.registry;
 import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.world.CoinItem;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import com.cybersicilian.exile_commons.world.CharterItem;
 import com.cybersicilian.exile_commons.world.TownLedgerBlock;
 import com.cybersicilian.exile_commons.world.TradePostBlock;
 import com.cybersicilian.exile_commons.world.TradePostBlockEntity;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -28,6 +32,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class CommonsRegistries {
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ExileCommons.MOD_ID);
+    public static final DeferredHolder<EntityType<?>, EntityType<TownspersonEntity>> TOWNSPERSON = ENTITIES.register("townsperson",
+            () -> EntityType.Builder.<TownspersonEntity>of(TownspersonEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileCommons.MOD_ID + ":townsperson"));
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCommons.MOD_ID);
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCommons.MOD_ID);
@@ -56,6 +64,12 @@ public final class CommonsRegistries {
     public static final DeferredItem<CoinItem> PLATINUM_COIN = ITEMS.register("platinum_coin",
             () -> new CoinItem(Coins.Kind.PLATINUM, new Item.Properties().stacksTo(100).rarity(Rarity.RARE)));
 
+    // Coin piles: a coin set down on a block (Create Deco's coin stacks, merged into the pack's four coins).
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> COPPER_COIN_PILE = pile("copper", Coins.Kind.COPPER, MapColor.COLOR_ORANGE);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> SILVER_COIN_PILE = pile("silver", Coins.Kind.SILVER, MapColor.METAL);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> GOLD_COIN_PILE = pile("gold", Coins.Kind.GOLD, MapColor.GOLD);
+    public static final DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> PLATINUM_COIN_PILE = pile("platinum", Coins.Kind.PLATINUM, MapColor.DIAMOND);
+
     public static final DeferredItem<OutpostDeedItem> OUTPOST_DEED = ITEMS.register("outpost_deed",
             () -> new OutpostDeedItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
@@ -66,10 +80,26 @@ public final class CommonsRegistries {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         ITEMS.register(modBus);
+        ENTITIES.register(modBus);
     }
 
     public static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRADE_POST_ENTITY.get(), (post, side) -> post.items());
+    }
+
+    private static DeferredBlock<com.cybersicilian.exile_commons.world.CoinPileBlock> pile(String metal, Coins.Kind kind, MapColor color) {
+        return BLOCKS.registerBlock(metal + "_coin_pile", p -> new com.cybersicilian.exile_commons.world.CoinPileBlock(kind, p),
+                BlockBehaviour.Properties.of().mapColor(color).strength(0.3f).sound(SoundType.CHAIN).noOcclusion()
+                        .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+    }
+
+    public static com.cybersicilian.exile_commons.world.CoinPileBlock pile(Coins.Kind kind) {
+        return switch (kind) {
+            case COPPER -> COPPER_COIN_PILE.get();
+            case SILVER -> SILVER_COIN_PILE.get();
+            case GOLD -> GOLD_COIN_PILE.get();
+            case PLATINUM -> PLATINUM_COIN_PILE.get();
+        };
     }
 
     public static CoinItem coin(Coins.Kind kind) {

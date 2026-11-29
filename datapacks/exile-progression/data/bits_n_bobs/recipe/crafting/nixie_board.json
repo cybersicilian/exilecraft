@@ -1,0 +1,27 @@
+{
+  "category": "building",
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "Q": {
+      "item": "create:polished_rose_quartz"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "item": "bits_n_bobs:nixie_board",
+      "type": "bits_n_bobs:feature_item_enabled"
+    }
+  ],
+  "pattern": [
+    "QQQ",
+    "QQQ",
+    " P "
+  ],
+  "result": {
+    "count": 8,
+    "id": "bits_n_bobs:nixie_board"
+  },
+  "type": "minecraft:crafting_shaped"
+}

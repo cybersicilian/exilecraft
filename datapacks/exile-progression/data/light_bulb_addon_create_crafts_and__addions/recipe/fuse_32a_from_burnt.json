@@ -1,0 +1,16 @@
+{
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "light_bulb_addon_create_crafts_and__addions:burnt_fuse"
+    },
+    {
+      "tag": "c:wires/gold"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:fuse_32a"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

@@ -1,0 +1,59 @@
+{
+  "ingredient": {
+    "item": "garnished:crushed_salt"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "chemlib:sodium_chloride_dust"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "garnished:unprocessed_salt_compound"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:unprocessed_salt_compound"
+        }
+      ],
+      "type": "create:pressing"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:unprocessed_salt_compound"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:unprocessed_salt_compound"
+        }
+      ],
+      "type": "create:pressing"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:unprocessed_salt_compound"
+        },
+        {
+          "item": "minecraft:flint"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:unprocessed_salt_compound"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "garnished:unprocessed_salt_compound"
+  },
+  "type": "create:sequenced_assembly"
+}

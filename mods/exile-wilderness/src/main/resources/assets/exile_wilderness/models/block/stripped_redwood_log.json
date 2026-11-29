@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "minecraft:block/stripped_mangrove_log_top",
-    "side": "minecraft:block/stripped_mangrove_log"
+    "side": "exile_wilderness:block/stripped_redwood_log",
+    "end": "exile_wilderness:block/stripped_redwood_log_top"
   }
 }

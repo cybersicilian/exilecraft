@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "offroad"
+    }
+  ],
+  "category": "misc",
+  "key": {
+    "K": {
+      "tag": "c:ingots/rubber"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    " K ",
+    "KSK",
+    " K "
+  ],
+  "result": {
+    "count": 1,
+    "id": "offroad:tire"
+  },
+  "type": "minecraft:crafting_shaped"
+}

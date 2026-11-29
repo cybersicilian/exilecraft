@@ -1,0 +1,45 @@
+{
+  "icon": {
+    "item": "tconstruct:scythe"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tconstruct:broad_blade"
+      },
+      "icon": "tconstruct:broad_blade",
+      "translation_key": "item.tconstruct.broad_blade",
+      "x": 35,
+      "y": 20
+    },
+    {
+      "filter": {
+        "item": "tconstruct:tool_handle"
+      },
+      "icon": "tconstruct:tool_handle",
+      "translation_key": "item.tconstruct.tool_handle",
+      "x": 12,
+      "y": 55
+    },
+    {
+      "filter": {
+        "item": "tconstruct:tough_binding"
+      },
+      "icon": "tconstruct:tough_binding",
+      "translation_key": "item.tconstruct.tough_binding",
+      "x": 50,
+      "y": 40
+    },
+    {
+      "filter": {
+        "item": "tconstruct:tool_handle"
+      },
+      "icon": "tconstruct:tool_handle",
+      "translation_key": "item.tconstruct.tool_handle",
+      "x": 30,
+      "y": 40
+    }
+  ],
+  "sortIndex": 12,
+  "translation_key": "item.tconstruct.scythe"
+}

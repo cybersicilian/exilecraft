@@ -1,0 +1,16 @@
+{
+  "type": "garnished:red_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyeable/rebar_concrete_stairs"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "tfmg:red_rebar_concrete_stairs"
+      }
+    }
+  ]
+}

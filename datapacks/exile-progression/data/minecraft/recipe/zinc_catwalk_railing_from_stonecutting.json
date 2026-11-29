@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "tag": "c:ingots/zinc"
+  },
+  "result": {
+    "count": 8,
+    "id": "createdeco:zinc_catwalk_railing"
+  },
+  "type": "minecraft:stonecutting"
+}

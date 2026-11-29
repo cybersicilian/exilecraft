@@ -221,5 +221,44 @@
   "create:schematicannon": {
     "build": 15,
     "first_run": 10
+  },
+  "create:item_vault": {
+    "build": 3
+  },
+  "create:item_hatch": {
+    "build": 3
+  },
+  "create:display_board": {
+    "build": 3
+  },
+  "create:steam_whistle": {
+    "build": 3
+  },
+  "create:smart_fluid_pipe": {
+    "build": 3
+  },
+  "create:copper_valve_handle": {
+    "build": 3
+  },
+  "create:elevator_contact": {
+    "build": 3
+  },
+  "create:lit_blaze_burner": {
+    "build": 3
+  },
+  "create:flywheel": {
+    "build": 3
+  },
+  "create:factory_gauge": {
+    "build": 8
+  },
+  "create:redstone_requester": {
+    "build": 8
+  },
+  "create:controls": {
+    "build": 8
+  },
+  "create:linked_controller": {
+    "build": 3
   }
 }

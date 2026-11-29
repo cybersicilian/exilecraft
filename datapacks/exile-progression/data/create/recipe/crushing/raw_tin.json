@@ -1,0 +1,23 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/tin"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:raw_materials/tin",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "create:crushed_raw_tin"
+    }
+  ],
+  "type": "create:crushing"
+}

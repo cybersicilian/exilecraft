@@ -1,0 +1,11 @@
+{
+  "createoreexcavation:drilling_machine": {
+    "build": 15
+  },
+  "createoreexcavation:extractor": {
+    "build": 15
+  },
+  "createoreexcavation:sample_drill": {
+    "build": 8
+  }
+}

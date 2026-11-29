@@ -1,0 +1,27 @@
+{
+  "category": "redstone",
+  "key": {
+    "G": {
+      "item": "minecraft:grindstone"
+    },
+    "H": {
+      "tag": "c:ingots/platinum"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "HPH",
+    "GRG",
+    "HHH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:resonant_pulverizer"
+  },
+  "type": "minecraft:crafting_shaped"
+}

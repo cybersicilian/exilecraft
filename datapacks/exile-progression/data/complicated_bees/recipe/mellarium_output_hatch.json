@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "BAB",
+    "#H#"
+  ],
+  "key": {
+    "#": {
+      "item": "complicated_bees:mellarium_panel"
+    },
+    "A": {
+      "item": "complicated_bees:mellarium_base"
+    },
+    "B": {
+      "tag": "c:ingots/brass"
+    },
+    "C": {
+      "tag": "c:chests"
+    },
+    "H": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:mellarium_output_hatch",
+    "count": 1
+  }
+}

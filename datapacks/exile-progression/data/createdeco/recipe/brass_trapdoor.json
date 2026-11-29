@@ -1,0 +1,17 @@
+{
+  "category": "misc",
+  "key": {
+    "m": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "pattern": [
+    "mm",
+    "mm"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createdeco:brass_trapdoor"
+  },
+  "type": "minecraft:crafting_shaped"
+}

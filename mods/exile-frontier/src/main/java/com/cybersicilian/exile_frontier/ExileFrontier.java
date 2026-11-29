@@ -2,8 +2,12 @@ package com.cybersicilian.exile_frontier;
 
 import com.cybersicilian.exile_frontier.bestiary.BestiaryCheck;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
+import com.cybersicilian.exile_frontier.boss.GaleOrreryEntity;
+import com.cybersicilian.exile_frontier.boss.OrreryPlanetEntity;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
+import com.cybersicilian.exile_frontier.boss.Recurrence;
+import com.cybersicilian.exile_frontier.boss.Resonance;
 import com.cybersicilian.exile_frontier.foundry.CryoWake;
 import com.cybersicilian.exile_frontier.foundry.FoundryClearing;
 import com.cybersicilian.exile_frontier.foundry.FoundrySpawnTable;
@@ -11,9 +15,7 @@ import com.cybersicilian.exile_frontier.foundry.FoundrySpawns;
 import com.cybersicilian.exile_frontier.foundry.FoundryStone;
 import com.cybersicilian.exile_frontier.foundry.FoundryWorld;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import com.cybersicilian.exile_frontier.resident.ArrivalScheduler;
-import com.cybersicilian.exile_frontier.resident.ResidentDefinitions;
-import com.cybersicilian.exile_frontier.resident.ResidentEntity;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_frontier.world.NetherPortalLockout;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -42,13 +44,17 @@ public final class ExileFrontier {
         modBus.addListener(this::commonSetup);
 
         NeoForge.EVENT_BUS.addListener(this::reloadListeners);
-        NeoForge.EVENT_BUS.register(ArrivalScheduler.class);
+        TownspersonEntity.setBoundInteraction(com.cybersicilian.exile_frontier.foundry.BoundCaptives::interact);
+        com.cybersicilian.exile_commons.world.DailyTick.setArrivalFlagPredicate(
+                (level, flag) -> com.cybersicilian.exile_frontier.foundry.FoundryData.get(level.getServer()).hasFlag(flag));
         NeoForge.EVENT_BUS.register(NetherPortalLockout.class);
         NeoForge.EVENT_BUS.register(FoundryWorld.class);
         NeoForge.EVENT_BUS.register(FoundrySpawns.class);
         NeoForge.EVENT_BUS.register(FoundryStone.class);
         NeoForge.EVENT_BUS.register(CryoWake.class);
         NeoForge.EVENT_BUS.register(FoundryClearing.class);
+        NeoForge.EVENT_BUS.register(Resonance.class);
+        NeoForge.EVENT_BUS.register(Recurrence.class);
     }
 
     public static ResourceLocation id(String path) {
@@ -56,10 +62,13 @@ public final class ExileFrontier {
     }
 
     private void attributes(EntityAttributeCreationEvent event) {
-        event.put(FrontierRegistries.RESIDENT.get(), ResidentEntity.createAttributes().build());
         event.put(FrontierRegistries.TOLLING_RING.get(), TollingRingEntity.createAttributes().build());
         event.put(FrontierRegistries.TOLLING_BELL.get(), TollingBellEntity.createAttributes().build());
         event.put(FrontierRegistries.FOUNDRY_KEEPER.get(), FoundryKeeperEntity.createAttributes().build());
+        event.put(FrontierRegistries.SLAG_REGENT.get(),
+                com.cybersicilian.exile_frontier.boss.SlagRegentEntity.createAttributes().build());
+        event.put(FrontierRegistries.GALE_ORRERY.get(), GaleOrreryEntity.createAttributes().build());
+        event.put(FrontierRegistries.ORRERY_PLANET.get(), OrreryPlanetEntity.createAttributes().build());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -72,8 +81,8 @@ public final class ExileFrontier {
     }
 
     private void reloadListeners(AddReloadListenerEvent event) {
-        event.addListener(new ResidentDefinitions());
         event.addListener(new FoundrySpawnTable());
         event.addListener(new BestiaryCheck());
+        event.addListener(com.cybersicilian.exile_frontier.foundry.WakeLogText.INSTANCE);
     }
 }

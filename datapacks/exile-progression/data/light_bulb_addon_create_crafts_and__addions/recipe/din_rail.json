@@ -1,0 +1,16 @@
+{
+  "category": "redstone",
+  "key": {
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "SSS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "light_bulb_addon_create_crafts_and__addions:din_rail"
+  },
+  "type": "minecraft:crafting_shaped"
+}

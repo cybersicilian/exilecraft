@@ -787,7 +787,8 @@
   "salts": {
     "sea_salt": {
       "items": [
-        "exile_core:sea_salt"
+        "exile_core:sea_salt",
+        "chemlib:sodium_chloride_dust"
       ],
       "degrees": 15
     },

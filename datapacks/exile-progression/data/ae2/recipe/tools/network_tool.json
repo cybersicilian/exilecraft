@@ -1,0 +1,22 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "ae2:illuminated_panel"
+    },
+    {
+      "tag": "c:chests/wooden"
+    },
+    {
+      "tag": "c:tools/wrench"
+    },
+    {
+      "item": "ae2:calculation_processor"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:network_tool"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

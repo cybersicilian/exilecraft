@@ -1,0 +1,33 @@
+{
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:strings"
+    },
+    "L": {
+      "tag": "c:leathers"
+    },
+    "B": {
+      "tag": "c:ingots/brass"
+    },
+    "C": {
+      "item": "exile_frontier:tuned_core"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "itemRegistryName": "sophisticatedbackpacks:backpack",
+      "type": "sophisticatedcore:item_enabled"
+    }
+  ],
+  "pattern": [
+    "SLS",
+    "BCB",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedbackpacks:backpack"
+  },
+  "type": "sophisticatedbackpacks:basic_backpack"
+}

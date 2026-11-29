@@ -1,0 +1,14 @@
+{
+  "type": "garnished:magenta_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/iron_wrapped_slashed"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:magenta_iron_wrapped_locometal",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "C": {
+      "tag": "c:ingots/platinum"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "CLC",
+    "A A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:neural_visor"
+  },
+  "type": "minecraft:crafting_shaped"
+}

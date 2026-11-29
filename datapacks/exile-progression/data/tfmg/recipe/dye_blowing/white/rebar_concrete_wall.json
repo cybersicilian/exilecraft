@@ -1,0 +1,16 @@
+{
+  "type": "garnished:white_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyeable/rebar_concrete_wall"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "tfmg:white_rebar_concrete_wall"
+      }
+    }
+  ]
+}

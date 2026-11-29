@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_frontier:bellbronze_ingot",
+      "required": false
+    }
+  ]
+}

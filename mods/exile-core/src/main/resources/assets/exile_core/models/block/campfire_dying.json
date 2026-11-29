@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/template_campfire",
+  "textures": {
+    "particle": "exile_core:block/campfire_log_charred",
+    "log": "exile_core:block/campfire_log_charred",
+    "fire": "exile_core:block/campfire_fire_dying",
+    "lit_log": "exile_core:block/campfire_log_lit_dying"
+  }
+}

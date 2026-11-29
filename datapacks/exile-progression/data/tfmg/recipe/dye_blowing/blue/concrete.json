@@ -1,0 +1,16 @@
+{
+  "type": "garnished:blue_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyeable/concrete"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "tfmg:blue_concrete"
+      }
+    }
+  ]
+}

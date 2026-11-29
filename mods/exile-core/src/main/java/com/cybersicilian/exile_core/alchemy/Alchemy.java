@@ -31,6 +31,7 @@ public final class Alchemy {
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            e.accept(AlchemyRegistry.CLAY_CAULDRON_ITEM);
             e.accept(AlchemyRegistry.CAULDRON_ITEM);
             e.accept(AlchemyRegistry.BENCH_ITEM);
         } else if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {

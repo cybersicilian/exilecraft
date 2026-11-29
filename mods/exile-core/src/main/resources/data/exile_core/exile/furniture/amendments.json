@@ -1,0 +1,134 @@
+{
+  "amendments:ceiling_banner": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_black": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_blue": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_brown": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_cyan": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_gray": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_green": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_light_blue": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_light_gray": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_lime": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_magenta": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_orange": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_pink": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_purple": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_red": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_white": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:ceiling_banner_yellow": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:hanging_flower_pot": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:skull_candle": {
+    "category": "trophy",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:skull_candle_soul": {
+    "category": "trophy",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:skull_pile": {
+    "category": "trophy",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "amendments:tool_hook": {
+    "category": "shelf",
+    "value": 1,
+    "room": "workshop",
+    "act": 1
+  }
+}

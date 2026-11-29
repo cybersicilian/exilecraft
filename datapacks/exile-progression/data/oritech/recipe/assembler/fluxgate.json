@@ -1,0 +1,24 @@
+{
+  "ingredients": [
+    {
+      "item": "oritech:processing_unit"
+    },
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "tag": "c:ingots/platinum"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "oritech:flux_gate"
+    }
+  ],
+  "time": 144,
+  "type": "oritech:assembler"
+}

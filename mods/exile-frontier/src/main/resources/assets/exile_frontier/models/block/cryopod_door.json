@@ -1,8 +1,8 @@
 {
   "textures": {
-    "particle": "minecraft:block/light_blue_stained_glass",
-    "glass": "minecraft:block/light_blue_stained_glass",
-    "trim": "minecraft:block/oxidized_cut_copper"
+    "particle": "exile_frontier:block/cryopod_door_glass",
+    "glass": "exile_frontier:block/cryopod_door_glass",
+    "trim": "exile_frontier:block/cryopod_trim"
   },
   "elements": [
     {

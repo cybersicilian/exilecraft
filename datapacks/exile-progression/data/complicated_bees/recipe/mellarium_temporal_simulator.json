@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "GAG",
+    "#T#"
+  ],
+  "key": {
+    "#": {
+      "item": "complicated_bees:mellarium_panel"
+    },
+    "A": {
+      "item": "complicated_bees:mellarium_base"
+    },
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "G": {
+      "tag": "c:ingots/steel"
+    },
+    "T": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:mellarium_temporal_simulator",
+    "count": 1
+  }
+}

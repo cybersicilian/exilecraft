@@ -1,0 +1,19 @@
+{
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "createcafe:raw_boba"
+    },
+    {
+      "amount": 125,
+      "fluid": "create_confectionery:caramel",
+      "type": "neoforge:single"
+    }
+  ],
+  "results": [
+    {
+      "id": "createcafe:boba"
+    }
+  ],
+  "type": "create:mixing"
+}

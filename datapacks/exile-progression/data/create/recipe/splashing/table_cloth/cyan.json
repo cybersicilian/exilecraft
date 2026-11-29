@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "create:cyan_table_cloth"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:white_table_cloth"
+    }
+  ]
+}

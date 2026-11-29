@@ -1,0 +1,54 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": 2,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "exile_commons:silver_coin",
+          "type": "minecraft:item"
+        },
+        {
+          "functions": [
+            {
+              "count": 2,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "irons_spellbooks:arcane_essence",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 15
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:magic_items/random_potion_or_elixir"
+        }
+      ],
+      "rolls": {
+        "max": 5,
+        "min": 3
+      }
+    },
+    {
+      "entries": [
+        {
+          "name": "irons_spellbooks:netherward_tincture",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 5,
+        "min": 2
+      }
+    }
+  ],
+  "type": "minecraft:chest"
+}

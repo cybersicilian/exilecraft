@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfmg:cast_iron_ingot",
+      "required": false
+    }
+  ]
+}

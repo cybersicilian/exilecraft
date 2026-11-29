@@ -1,0 +1,78 @@
+{
+  "ingredient": {
+    "item": "minecraft:blackstone"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "garnished:senile_sweet_blackstone"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_blackstone"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_blackstone"
+        }
+      ],
+      "type": "create:pressing"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_blackstone"
+        },
+        {
+          "tag": "c:dusts/sodium_chloride"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_blackstone"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_blackstone"
+        },
+        {
+          "item": "garnished:garnish_powder"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_blackstone"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_blackstone"
+        },
+        {
+          "item": "garnished:senile_spread"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_blackstone"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "garnished:incomplete_senile_sweet_blackstone"
+  },
+  "type": "create:sequenced_assembly"
+}

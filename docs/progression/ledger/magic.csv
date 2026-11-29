@@ -1,0 +1,331 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+irons_spellbooks,mechanic:spell_engine,"Spells, schools, mana bar, cast bar",mechanic,1,first scroll or tome; Act 1,,channeling,5,keep,none,,Iron's is the one magic engine (#89). Casting should train Channeling (#99)
+irons_spellbooks,mechanic:mana_from_resonance,"Mana pool from gear, implants, Resonant Soul",mechanic,1,Exile Core stats,,channeling,5,hook,core-hook,Exile Core stats drive Iron's max_mana and mana_regen attributes (#81),Until then Iron's base mana stands; no mana ring or orb raises it
+irons_spellbooks,mechanic:spell_selection_screen,Spell wheel and spellbook menu,mechanic,1,always,,,,hook,core-hook,"Tome pages turned with the scroll wheel; a wand casts its focus's spell (#89, #38)",Iron's wheel stays until tomes exist
+irons_spellbooks,mechanic:schools_by_act,Schools open by act,mechanic,1,"evocation and lightning 1; ice, nature, holy 2; fire 4; blood 5; eldritch 6; ender 8",,,,retag,datapack,,Gate = the school focus tag the scroll forge reads (irons_spellbooks:*_focus) plus loot split by open school; a Core hook should also refuse inscribing a school before its act
+irons_spellbooks,mechanic:spell_levels_and_rarity,Spell levels by ink rarity,mechanic,1,"ink tier: common 1, uncommon 2, rare 3, epic 5, legendary 7",create:mechanical_mixer,arcana,5,gate,datapack,,Design call: flatten levels (one level per spell) vs keep Iron's levels. Default kept; scrollMerging off
+irons_spellbooks,mechanic:spell_damage_scaling,Spell damage by act band,mechanic,1,Core act bands + Channeling flat bonus,,channeling,5,hook,core-hook,"Exile Core act scaling reads Iron's spell_power (#19, #89)",
+irons_spellbooks,mechanic:imbue_weapons,Imbuing spells into weapons (arcane anvil),mechanic,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89)",Arcane anvil cut; foci carry one spell each
+irons_spellbooks,mechanic:upgrade_orbs,"Item upgrades (+school power, +mana, +cooldown)",mechanic,-,removed,,,,cut,datapack,Channeling flat bonus and verb accessories (Magic tab),Pure numbers (rule 2)
+irons_spellbooks,mechanic:scroll_merging,Merging scrolls to raise level,mechanic,-,removed,,,,cut,config,Higher ink in the Create mixer,scrollMerging = false
+irons_spellbooks,mechanic:cauldron_potion_brewing,Vanilla potions in the alchemist cauldron,mechanic,-,removed,,,,cut,config,"exile_core:cauldron (cauldron map, #63)",allowCauldronBrewing = false
+irons_spellbooks,mechanic:scroll_recycling,Scroll recycling in the alchemist cauldron,mechanic,1,Act 1,,,,hook,core-hook,exile_core:cauldron or the Create mixer (#63),Iron's cauldron is hidden (Ian 29 Nov: one cauldron); recycling into the cauldron is #216
+irons_spellbooks,mechanic:wandering_trader_trades,Wandering trader scroll and ink trades,mechanic,-,removed,,,,cut,config,Exile Commons Scribe trades in coins (#26),additionalWanderingTraderTrades = false; emeralds (rule 8)
+irons_spellbooks,mechanic:spell_griefing,Spells break terrain,mechanic,-,removed,,,,cut,config,Grounding band accessory (Magic tab),spellGriefing = false
+irons_spellbooks,mechanic:ice_spider_patrols,Ice spider patrols in snowfall,mechanic,2,snowy biomes (Act 2 ring),,,,keep,none,,
+irons_spellbooks,mechanic:spell_entities,Spell projectiles and summons (summoned_* entities),mechanic,1,the spell that makes them,,,,keep,none,,"Summoned vex/zombie/skeleton/polar bear/steed are spells, not constructs; Summoning XP for constructs only"
+irons_spellbooks,config:irons_spellbooks_spell_config,Per-spell config,config,1,-,,,,hook,config,Per-spell school/min_rarity/enabled data under data/irons_spellbooks/irons_spellbooks_spell_config once the spell id list is dumped,No spell ids in the content index; run /ironsSpellbooks config list in a dev instance (#3)
+irons_spellbooks,dimension:irons_spellbooks:pocket_dimension,Pocket dimension,dimension,8,"portal frames, ender",,,,keep,none,,"Reached by portal frames (Act 8, platinum)"
+irons_spellbooks,irons_spellbooks:inscription_table,Inscription Table,block,1,brass from Act 1; Arcana 5,exile:arcana_bench,arcana,5,recipe,datapack,,The lectern piece of the Arcana bench: writes pages into tomes. One way to inscribe
+irons_spellbooks,irons_spellbooks:inscription_table_placeholder,Inscription table (technical),block,1,-,,,,hide,datapack,,multiblock half
+irons_spellbooks,irons_spellbooks:scroll_forge,Scroll Forge,block,1,brass sheet and glass lens; Arcana 5,exile:arcana_bench,arcana,5,recipe,datapack,,Writes pages (scrolls): ink + paper + school reagent. Crying obsidian (Act 4) out
+irons_spellbooks,irons_spellbooks:arcane_anvil,Arcane Anvil,block,-,removed,,,,cut,datapack,tconstruct:modifier_worktable (combining) and the inscription table (spells),"Upgrades, imbuing and merging are numbers or foci"
+irons_spellbooks,irons_spellbooks:alchemist_cauldron,Alchemist Cauldron,block,1,Not offered: the pack has one cauldron,,,,hide,datapack,exile_core:cauldron,"Ian 29 Nov: one cauldron, no duplicates. Recipe off; ink is the Create mixer's, elixirs stay loot, scroll recycling waits on #216"
+irons_spellbooks,irons_spellbooks:blood_cauldron,Blood Cauldron,block,5,catacombs; blood school,,,,hook,core-hook,exile_core:cauldron (#63),Fills blood vials from mobs killed beside it; blood focus Act 5
+irons_spellbooks,irons_spellbooks:pedestal,Pedestal,block,0,merged,,,,merge,datapack,supplementaries:pedestal,"Wave 3: same display pedestal from stone bricks; recipe off, the block drops Supplementaries' pedestal"
+irons_spellbooks,irons_spellbooks:iron_spell_book,Ironbound Tome (Field tome stand-in),item,2,"silver, leather, arcane cloth; Tailoring 10",exile:loom,tailoring,10,hook,datapack,"Exile Tinkers tomes (Field tome / Grimoire / Codex, Magic tab, #89)",Recipe rewritten to silver; the Act 2 tome
+irons_spellbooks,irons_spellbooks:diamond_spell_book,Enchanted Spell Book (Grimoire stand-in),item,5,cobalt + the Ironbound Tome; Tailoring 30,exile:loom,tailoring,30,hook,datapack,"Exile Tinkers tomes (Field tome / Grimoire / Codex, Magic tab, #89)",Recipe rewritten: rebinds the Act 2 tome
+irons_spellbooks,irons_spellbooks:netherite_spell_book,Ancient Codex (Codex stand-in),item,8,platinum + the Grimoire; Tailoring 55,exile:loom,tailoring,55,hook,datapack,"Exile Tinkers tomes (Field tome / Grimoire / Codex, Magic tab, #89)",Recipe rewritten: rebinds the Act 5 tome
+irons_spellbooks,irons_spellbooks:copper_spell_book,Flimsy Journal,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),slot tier (rule 2)
+irons_spellbooks,irons_spellbooks:gold_spell_book,Apprentice's Spell Book,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),slot tier (rule 2)
+irons_spellbooks,irons_spellbooks:wimpy_spell_book,Wimpy Spell Book,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),slot tier (rule 2)
+irons_spellbooks,irons_spellbooks:rotten_spell_book,Rotten Spell Book,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),loot slot tier (rule 2)
+irons_spellbooks,irons_spellbooks:blaze_spell_book,Blaze Instruction Manual,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),fire power numbers; blaze drop (rule 2)
+irons_spellbooks,irons_spellbooks:dragonskin_spell_book,Dragonskin Spell Book,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),numbers (rule 2)
+irons_spellbooks,irons_spellbooks:druidic_spell_book,Druidic Tome,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),nature numbers (rule 2)
+irons_spellbooks,irons_spellbooks:evoker_spell_book,Grimoire of Evokation,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),evocation numbers; evoker drop (rule 2)
+irons_spellbooks,irons_spellbooks:ice_spell_book,Frostbranded Book,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),ice numbers (rule 2)
+irons_spellbooks,irons_spellbooks:necronomicon_spell_book,Necronomicon,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),blood numbers; Dead King drop (rule 2)
+irons_spellbooks,irons_spellbooks:villager_spell_book,Villager Bible,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),holy numbers (rule 2)
+irons_spellbooks,irons_spellbooks:cursed_doll_spell_book,Vampiric Spell Book,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),blood numbers (rule 2)
+irons_spellbooks,irons_spellbooks:legendary_spell_book,Legendary spell book,item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),creative/loot (rule 2)
+irons_spellbooks,irons_spellbooks:spell_book,Spell Book (generic),item,-,removed,,,,cut,datapack,Ironbound Tome / Enchanted Spell Book / Ancient Codex (tome ladder),uncraftable base book; not in loot
+irons_spellbooks,irons_spellbooks:pyrium_staff_haft,pyrium staff model,item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89)",model of a cut staff
+irons_spellbooks,irons_spellbooks:lesser_spell_slot_upgrade,Lesser Spell Slot Improvement,item,-,removed,,,,cut,datapack,the next tome on the ladder,slot count is a number
+irons_spellbooks,irons_spellbooks:*_spell_book_model*,spell book models,item,1,-,,,,hide,datapack,,"model ids, not items"
+irons_spellbooks,irons_spellbooks:scroll,Scroll (a page),item,1,scroll forge: ink + paper + school reagent; Arcana 5,irons_spellbooks:scroll_forge,arcana,5,gate,datapack,,Loot scrolls split by the schools open at the table's act
+irons_spellbooks,irons_spellbooks:scroll_blood,scroll school model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:scroll_eldritch,scroll school model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:scroll_ender,scroll school model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:scroll_evocation,scroll school model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:scroll_fire,scroll school model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:scroll_holy,scroll school model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:scroll_ice,scroll school model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:scroll_lightning,scroll school model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:scroll_nature,scroll school model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:example_regular_scroll,example scroll model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:scroll_pouch,Scroll pouch (loot table name),loot,3,loot,,,,keep,none,,lang string
+irons_spellbooks,irons_spellbooks:common_ink,Common Ink,item,1,Create mixer (none): ink sac + redstone + water; Arcana 5,create:mechanical_mixer,arcana,5,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
+irons_spellbooks,irons_spellbooks:uncommon_ink,Uncommon Ink,item,2,Create mixer (heated): common ink + silver; Arcana 10,create:mechanical_mixer,arcana,10,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
+irons_spellbooks,irons_spellbooks:rare_ink,Rare Ink,item,3,Create mixer (heated): uncommon ink + lapis; Arcana 15,create:mechanical_mixer,arcana,15,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
+irons_spellbooks,irons_spellbooks:epic_ink,Epic Ink,item,5,Create mixer (superheated): rare ink + cobalt; Arcana 30,create:mechanical_mixer,arcana,30,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
+irons_spellbooks,irons_spellbooks:legendary_ink,Legendary Ink,item,7,Create mixer (superheated): epic ink + certus quartz; Arcana 46,create:mechanical_mixer,arcana,46,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
+irons_spellbooks,irons_spellbooks:arcane_essence,Arcane Essence,item,1,loot and mage drops,,,,hook,core-hook,"Resonium salts / Resonance (Exile Core, Act 3, #81)",The one Iron's reagent kept; becomes Resonance once Resonium exists
+irons_spellbooks,irons_spellbooks:magic_cloth,Arcane Cloth,item,1,wool + arcane essence; Tailoring 5,exile:loom,tailoring,5,gate,none,,
+irons_spellbooks,irons_spellbooks:cinder_essence,Cinder Essence,item,4,merged,,,,merge,datapack,minecraft:blaze_powder,Wave 3: the same blaze-drop fire reagent; recipes and loot now use blaze powder
+irons_spellbooks,irons_spellbooks:lightning_bottle,Bottle o' Lightning,item,1,lightning; lightning focus,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:frozen_bone,Frozen Bone,item,2,"strays, ice spider dens",,,,keep,none,,ice focus
+irons_spellbooks,irons_spellbooks:permafrost_shard,Permafrost Shard,item,2,impaled icebreaker,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:icy_fang,Icy Fang,item,-,removed,,,,cut,datapack,Exile Core coatings (#63),"Wave 3: only brewed ice venom, which fed cut items"
+irons_spellbooks,irons_spellbooks:ice_venom_vial,Ice Venom Vial,item,-,removed,,,,cut,datapack,Exile Core coatings (#63),Wave 3: a dead end once the boreal blade and ice book are cut
+irons_spellbooks,irons_spellbooks:ice_spider_pheromones,Ice Spider Pheromones,item,2,ice spiders,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:divine_pearl,Divine Pearl,item,2,gold + amethyst; holy focus,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:blood_vial,Blood Vial,item,5,blood cauldron; blood focus,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:energized_core,Energized Core,item,1,-,,,,hide,datapack,,No use left once the staffs are cut
+irons_spellbooks,irons_spellbooks:ancient_knowledge_fragment,Ancient Knowledge Fragment,item,6,"ancient city, library, end city",,,,keep,none,,Teaches eldritch spells; eldritch school Act 6
+irons_spellbooks,irons_spellbooks:eldritch_manuscript,Eldritch Manuscript,item,6,echo shard + fragment,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:pyrium_ingot,Pyrium Ingot,item,5,Tyros' citadel vault,,,,keep,none,,Trophy metal for the Tyros statue and disc only; its blasting into ancient debris is cut (second netherite source)
+irons_spellbooks,irons_spellbooks:arcane_ingot,Arcane Ingot,item,-,removed,,,,cut,datapack,#c:ingots/electrum,Chronicle and portal frame rewritten to electrum (one alloy per job)
+irons_spellbooks,irons_spellbooks:mithril_ore,Mithril Ore,item,-,removed,,,,cut,datapack,"#c:ingots/silver (accessories), #c:ingots/platinum (portal frames); Resonium later",No materials-table row; Iron's ore feature off (the ore data pack places nothing)
+irons_spellbooks,irons_spellbooks:deepslate_mithril_ore,Deepslate Mithril Ore,item,-,removed,,,,cut,datapack,"#c:ingots/silver (accessories), #c:ingots/platinum (portal frames); Resonium later",No materials-table row; Iron's ore feature off (the ore data pack places nothing)
+irons_spellbooks,irons_spellbooks:raw_mithril,Raw Mithril,item,-,removed,,,,cut,datapack,"#c:ingots/silver (accessories), #c:ingots/platinum (portal frames); Resonium later",No materials-table row; Iron's ore feature off (the ore data pack places nothing)
+irons_spellbooks,irons_spellbooks:mithril_ingot,Mithril Ingot,item,-,removed,,,,cut,datapack,"#c:ingots/silver (accessories), #c:ingots/platinum (portal frames); Resonium later",No materials-table row; Iron's ore feature off (the ore data pack places nothing)
+irons_spellbooks,irons_spellbooks:mithril_scrap,Mithril Scrap,item,-,removed,,,,cut,datapack,"#c:ingots/silver (accessories), #c:ingots/platinum (portal frames); Resonium later",No materials-table row; Iron's ore feature off (the ore data pack places nothing)
+irons_spellbooks,irons_spellbooks:mithril_weave,Mithril Weave,item,-,removed,,,,cut,datapack,"#c:ingots/silver (accessories), #c:ingots/platinum (portal frames); Resonium later",No materials-table row; Iron's ore feature off (the ore data pack places nothing)
+irons_spellbooks,mechanic:mithril_ore_feature,Mithril ore feature,mechanic,-,removed,,,,cut,datapack,datapacks/exile-ores (one ore table),biome_modifier/add_mithril_ore = neoforge:none
+irons_spellbooks,irons_spellbooks:arcane_salvage,Arcane Salvage,item,-,removed,,,,cut,datapack,#c:ingots/silver,only fed the upgrade orb
+irons_spellbooks,irons_spellbooks:arcane_debris,Arcane Debris,block,5,structure block,,,,hide,datapack,,structure-only
+irons_spellbooks,irons_spellbooks:upgrade_orb,Empty Upgrade Orb,item,-,removed,,,,cut,datapack,Channeling flat bonus; verb accessories,numbers (rule 2)
+irons_spellbooks,irons_spellbooks:*_upgrade_orb,School/mana/cooldown/protection upgrade orbs,item,-,removed,,,,cut,datapack,Channeling flat bonus; verb accessories,numbers (rule 2)
+irons_spellbooks,irons_spellbooks:blank_rune,Blank Runestone,item,-,removed,,,,cut,datapack,school reagents (irons_spellbooks:*_focus tags),runes only fed orbs and armor
+irons_spellbooks,irons_spellbooks:*_rune,School runes,item,-,removed,,,,cut,datapack,school reagents (irons_spellbooks:*_focus tags),"runes only fed orbs, armor and rings"
+irons_spellbooks,irons_spellbooks:cinderous_soul_rune,Cinderous Soul Rune,block,5,citadel structure,,,,hide,datapack,,structure block (overrides the *_rune glob)
+irons_spellbooks,irons_spellbooks:shriving_stone,Shriving Stone,item,-,removed,,,,cut,datapack,none needed: runes are cut,uninscribes runes
+irons_spellbooks,irons_spellbooks:timeless_slurry,Timeless Slurry,item,-,removed,,,,cut,datapack,Tinkers repair,repaired the cut flamberge and scythe
+irons_spellbooks,irons_spellbooks:dragonskin,Dragonskin,item,-,removed,,,,cut,datapack,Ancient Codex recipe (platinum),only made the cut dragonskin book
+irons_spellbooks,irons_spellbooks:hogskin,Hogskin,item,-,removed,,,,cut,datapack,#c:leathers,hoglin drop removed
+irons_spellbooks,irons_spellbooks:bloody_vellum,Bloody Vellum,item,-,removed,,,,cut,datapack,#c:leathers,fed cut books and talismans
+irons_spellbooks,irons_spellbooks:divine_soulshard,Divine Soulshard,item,-,removed,,,,cut,datapack,Tyros core (bosses family),fed cut armor
+irons_spellbooks,irons_spellbooks:weapon_parts,Weapon Parts,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),fed cut weapons
+irons_spellbooks,irons_spellbooks:weapon_schematics,weapon schematics model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:wizard_*,Wizard armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:wandering_magician_*,Wandering Magician armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:pumpkin_*,Pumpkin armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:pyromancer_*,Pyromancer armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:electromancer_*,Electromancer armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:archevoker_*,Archevoker armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:cultist_*,Cultist armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:cryomancer_*,Cryomancer armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:shadowwalker_*,Shadowwalker armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:priest_*,Priest armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:plagued_*,Plagued armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:netherite_mage_*,Netherite Mage armor set,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6; mana and school power become Tinkers armor traits (ask gear)
+irons_spellbooks,irons_spellbooks:infernal_sorcerer_chestplate,Infernal Sorcerer Chestplate,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6
+irons_spellbooks,irons_spellbooks:paladin_chestplate,Lightbringer Chestplate,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6
+irons_spellbooks,irons_spellbooks:speed_boots,Boots of Speed,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6
+irons_spellbooks,irons_spellbooks:tarnished_helmet,Tarnished Crown,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6
+irons_spellbooks,irons_spellbooks:gold_crown,Iron's Crown,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6
+irons_spellbooks,irons_spellbooks:wizard_hat,Wizard Hat,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6
+irons_spellbooks,irons_spellbooks:wizard_helmet_hat,wizard hat model,item,-,removed,,,,cut,datapack,Tinkers armor (tconstruct) + modifiers (gear family),Rule 6
+irons_spellbooks,irons_spellbooks:graybeard_staff,Graybeard Staff,item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89); Gale staff (Act 1, evocation)",Rule 6; spellbooks cast until foci exist; ask gear for the focus tool
+irons_spellbooks,irons_spellbooks:artificer_cane,Artificer's Cane,item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89); Spark wand (Act 1, lightning)",Rule 6; spellbooks cast until foci exist; ask gear for the focus tool
+irons_spellbooks,irons_spellbooks:ice_staff,Ice Staff,item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89); Frost needle / Rainleaf staff (Act 2, ice)",Rule 6; spellbooks cast until foci exist; ask gear for the focus tool
+irons_spellbooks,irons_spellbooks:lightning_rod,Rod o' Lightning,item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89); Stormwire rod (Act 3, lightning)",Rule 6; spellbooks cast until foci exist; ask gear for the focus tool
+irons_spellbooks,irons_spellbooks:pyrium_staff,Pyrium Staff,item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89); Ember brazier (Act 4, fire)",Rule 6; spellbooks cast until foci exist; ask gear for the focus tool
+irons_spellbooks,irons_spellbooks:blood_staff,The Blood Staff,item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89); Grave lantern (Act 5, blood)",Rule 6; spellbooks cast until foci exist; ask gear for the focus tool
+irons_spellbooks,irons_spellbooks:staff_of_the_nines,Staff of the Nines,item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89); Lodestone staff (Act 6, eldritch)",Rule 6; spellbooks cast until foci exist; ask gear for the focus tool
+irons_spellbooks,irons_spellbooks:hither_thither_wand,Hither-Thither Wand,item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89); Void staff (Act 8, ender)",Rule 6; spellbooks cast until foci exist; ask gear for the focus tool
+irons_spellbooks,irons_spellbooks:dev_staff,Staff of Testing,item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89); none (debug)",Rule 6; spellbooks cast until foci exist; ask gear for the focus tool
+irons_spellbooks,irons_spellbooks:magehunter,Magehunter,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:keeper_flamberge,Decrepit Flamberge,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:legionnaire_flamberge,Legionnaire Flamberge,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:spellbreaker,Spellbreaker,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:amethyst_rapier,Amethyst Rapier,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:claymore,Claymore,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:misery,Misery,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:hellrazor,Hellrazor,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:decrepit_scythe,Decrepit Scythe,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:boreal_blade,Boreal Blade,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:twilight_gale,Twilight Gale,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:twilight_gale_*,twilight gale models,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:truthseeker,Truthseeker,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:firebrand*,Firebrand,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:dreadsword,Dreadsword,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:obsidian_katana,Obsidian Katana,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:fiery_dagger,Fiery Dagger,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:stone_scythe,Stone Scythe,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:frosted_helve,Frosted Helve,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:template_large_sword,sword model,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:template_verylarge_sword,sword model,item,-,removed,,,,cut,datapack,Tinkers weapons (tconstruct) + modifiers (gear family),Rule 6; spell-on-hit becomes a Tinkers modifier (ask gear)
+irons_spellbooks,irons_spellbooks:autoloader_crossbow*,Autoloader Crossbow,item,-,removed,,,,cut,datapack,tconstruct crossbow + modifier (gear),Rule 6
+irons_spellbooks,irons_spellbooks:improved_blood_staff,Improved Blood Staff (lang),item,-,removed,,,,cut,datapack,"Exile Tinkers foci (wand/staff = focus head + shaft + binding, Magic tab, #89)",lang string of a cut staff
+irons_spellbooks,irons_spellbooks:fireward_ring,Fireward Ring,item,4,fire ward verb; cinder essence + silver,exile:arcana_bench,arcana,22,recipe,datapack,,Verb accessory kept; mithril scrap -> silver
+irons_spellbooks,irons_spellbooks:frostward_ring,Frostward Ring,item,2,no freezing; permafrost + silver,exile:arcana_bench,arcana,10,recipe,datapack,,Verb accessory kept; mithril scrap -> silver
+irons_spellbooks,irons_spellbooks:poisonward_ring,Poisonward Ring,item,2,poison ward; nature reagent + silver,exile:arcana_bench,arcana,10,recipe,datapack,,Verb accessory kept; mithril scrap -> silver
+irons_spellbooks,irons_spellbooks:visibility_ring,Ring of Visibility,item,2,see the invisible; spyglass + silver,exile:arcana_bench,arcana,10,recipe,datapack,,Verb accessory kept; mithril scrap -> silver
+irons_spellbooks,irons_spellbooks:expulsion_ring,Ring of Expulsion,item,3,knock back attackers; wind charge + silver,exile:arcana_bench,arcana,15,recipe,datapack,,Verb accessory kept; mithril scrap -> silver
+irons_spellbooks,irons_spellbooks:invisibility_ring,Ring of Invisibility,item,3,loot only,,,,keep,none,,"Verb accessory kept as loot; verify its effect is a verb, not a number (#89)"
+irons_spellbooks,irons_spellbooks:teleportation_amulet,Amulet of Teleportation,item,6,loot only,,,,keep,none,,"Verb accessory kept as loot; verify its effect is a verb, not a number (#89)"
+irons_spellbooks,irons_spellbooks:enchanted_ward_amulet,Amulet of Warding,item,5,loot only,,,,keep,none,,"Verb accessory kept as loot; verify its effect is a verb, not a number (#89)"
+irons_spellbooks,irons_spellbooks:amethyst_resonance_charm,Amethyst Resonance Charm,item,2,amethyst + leather,,,,keep,none,,"Verb accessory kept as loot; verify its effect is a verb, not a number (#89)"
+irons_spellbooks,irons_spellbooks:lurker_ring,Ring of the Lurker,item,5,loot only,,,,keep,none,,"Verb accessory kept as loot; verify its effect is a verb, not a number (#89)"
+irons_spellbooks,irons_spellbooks:betrayer_signet,Signet of the Betrayer,item,5,Tyros drop,,,,keep,none,,"Verb accessory kept as loot; verify its effect is a verb, not a number (#89)"
+irons_spellbooks,irons_spellbooks:wicked_bone_ring,Wicked Bone Ring,item,5,ominous Dead King drop,,,,keep,none,,"Verb accessory kept as loot; verify its effect is a verb, not a number (#89)"
+irons_spellbooks,irons_spellbooks:affinity_ring*,Ring of Affinity (+1 level),item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:mana_ring,Ring of Mana,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:cooldown_ring,Ring of Recovery,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:cast_time_ring,Ring of Expediency,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:silver_ring,Silver Ring,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:emerald_stoneplate_ring,Emerald Stoneplate Ring,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:conjurers_talisman,Conjurer's Talisman,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:greater_conjurers_talisman,Greater Conjurer's Talisman,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:concentration_amulet,Amulet of Concentration,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:heavy_chain_necklace,Heavy Chain,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:ring,ring model,item,-,removed,,,,cut,datapack,Channeling flat bonus; Magic tab verb accessories,+X% mana/cooldown/level/summon damage (rule 2)
+irons_spellbooks,irons_spellbooks:evasion_elixir,Evasion Elixir,item,2,loot and the Iron's cauldron,,,,hook,core-hook,"exile_core:draught (#63, PR #87)",Second potion system; stays as loot until draughts land
+irons_spellbooks,irons_spellbooks:greater_evasion_elixir,Greater Evasion Elixir,item,2,loot and the Iron's cauldron,,,,hook,core-hook,"exile_core:draught (#63, PR #87)",Second potion system; stays as loot until draughts land
+irons_spellbooks,irons_spellbooks:invisibility_elixir,Invisibility Elixir,item,2,loot and the Iron's cauldron,,,,hook,core-hook,"exile_core:draught (#63, PR #87)",Second potion system; stays as loot until draughts land
+irons_spellbooks,irons_spellbooks:greater_invisibility_elixir,Greater Invisibility Elixir,item,2,loot and the Iron's cauldron,,,,hook,core-hook,"exile_core:draught (#63, PR #87)",Second potion system; stays as loot until draughts land
+irons_spellbooks,irons_spellbooks:oakskin_elixir,Oakskin Elixir,item,2,loot and the Iron's cauldron,,,,hook,core-hook,"exile_core:draught (#63, PR #87)",Second potion system; stays as loot until draughts land
+irons_spellbooks,irons_spellbooks:greater_oakskin_elixir,Greater Oakskin Elixir,item,2,loot and the Iron's cauldron,,,,hook,core-hook,"exile_core:draught (#63, PR #87)",Second potion system; stays as loot until draughts land
+irons_spellbooks,irons_spellbooks:greater_healing_potion,Greater Potion of Healing,item,2,loot and the Iron's cauldron,,,,hook,core-hook,"exile_core:draught (#63, PR #87)",Second potion system; stays as loot until draughts land
+irons_spellbooks,irons_spellbooks:fire_ale,Fire Ale,item,2,loot and the Iron's cauldron,,,,hook,core-hook,"exile_core:draught (#63, PR #87)",Second potion system; stays as loot until draughts land
+irons_spellbooks,irons_spellbooks:casters_tea,Caster's Tea,item,2,loot and the Iron's cauldron,,,,hook,core-hook,"exile_core:draught (#63, PR #87)",Second potion system; stays as loot until draughts land
+irons_spellbooks,irons_spellbooks:netherward_tincture,Netherward Tincture,item,4,mangrove hut loot,,,,keep,none,,keeps hoglins from zombifying (verb)
+irons_spellbooks,irons_spellbooks:tincture_of_forgetfulness,Tincture of Forgetfulness,item,5,boss reward,,,,keep,none,,unlearns spells (verb)
+irons_spellbooks,irons_spellbooks:ice_spider_egg,Ice Spider Egg,block,2,ice spider den,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:prepared_ice_spider_egg,Prepared Ice Spider Egg,item,2,egg + honey + berries,exile:kitchen,cooking,10,keep,none,,
+irons_spellbooks,irons_spellbooks:cooked_ice_spider_egg,Cooked Ice Spider Egg,item,2,cooked,exile:kitchen,cooking,10,keep,none,,foods/irons_spellbooks.json
+irons_spellbooks,irons_spellbooks:furled_map,Furled Map,item,2,loot or crafted; points at an Iron's structure,,exploration,10,keep,none,,
+irons_spellbooks,irons_spellbooks:furled_map_ancient,Ancient Furled Map,item,6,loot or crafted; points at an Iron's structure,,exploration,38,keep,none,,
+irons_spellbooks,irons_spellbooks:furled_map_citadel,Citadel map,item,5,loot or crafted; points at an Iron's structure,,exploration,30,keep,none,,
+irons_spellbooks,irons_spellbooks:furled_map_ice_spider_den,Ice spider den map,item,2,loot or crafted; points at an Iron's structure,,exploration,10,keep,none,,
+irons_spellbooks,irons_spellbooks:wayward_compass,Wayward Compass,item,5,loot or crafted; points at an Iron's structure,,exploration,30,keep,none,,
+irons_spellbooks,irons_spellbooks:compass/*,compass models,item,5,-,,,,hide,datapack,,model ids
+irons_spellbooks,irons_spellbooks:chronicle,The Chronicle,item,2,loot (chronicle: gold + electrum),,,,recipe,datapack,,Lore book: logged in the Ledger
+irons_spellbooks,irons_spellbooks:ruined_book,Ruined Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger
+irons_spellbooks,irons_spellbooks:unchained_book,Unchained Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger
+irons_spellbooks,irons_spellbooks:chained_book,Chained Book,item,5,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger
+irons_spellbooks,irons_spellbooks:archevoker_logbook_*,Archevoker's Logbook,item,2,loot (chronicle: gold + electrum),,,,hook,core-hook,Ledger lore pages (#45),Lore book: logged in the Ledger
+irons_spellbooks,irons_spellbooks:dead_king_phylactery,Dead King Phylactery,item,5,Act 5 boss loot or summon,,,,keep,none,,Boss summons and vault keys
+irons_spellbooks,irons_spellbooks:dead_king_phylactery_shard,Phylactery Shard,item,5,Act 5 boss loot or summon,,,,keep,none,,Boss summons and vault keys
+irons_spellbooks,irons_spellbooks:bone_key,Bone Key,item,5,Act 5 boss loot or summon,,,,keep,none,,Boss summons and vault keys
+irons_spellbooks,irons_spellbooks:decrepit_key,Decrepit Key,item,5,Act 5 boss loot or summon,,,,keep,none,,Boss summons and vault keys
+irons_spellbooks,irons_spellbooks:cinderous_soulcaller,Cinderous Soulcaller,item,5,Act 5 boss loot or summon,,,,keep,none,,Boss summons and vault keys
+irons_spellbooks,irons_spellbooks:music_disc_dead_king_lullaby,Music disc,item,5,structure loot,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:music_disc_flame_still_burns,Music disc,item,5,structure loot,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:music_disc_whispers_of_ice,Music disc,item,2,structure loot,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:disc_fragment_flame_still_burns,Music disc,item,5,structure loot,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:bone_vault,Bone Vault,block,5,catacombs (bone key),,,,hide,datapack,,structure block
+irons_spellbooks,irons_spellbooks:cinderous_vault,Cinderous Vault,block,5,citadel (decrepit key),,,,hide,datapack,,structure block
+irons_spellbooks,irons_spellbooks:book_stack,Book Stack,block,0,merged,,,,merge,datapack,supplementaries:book_pile,"Wave 3: placed books do the job; recipe off, the block drops books"
+irons_spellbooks,irons_spellbooks:brazier,Brazier,block,1,campfire + iron nuggets,exile:workbench,construction,5,keep,none,,Kept: the craftable brazier; Twilight's is a structure-only block (Act 7)
+irons_spellbooks,irons_spellbooks:brazier_soul,Soul Brazier,block,4,soul campfire,exile:workbench,construction,22,keep,none,,
+irons_spellbooks,irons_spellbooks:firefly_jar,Firefly Jar,block,1,merged,,,,merge,datapack,twilightforest:firefly_jar,"Wave 3: Twilight owns fireflies (a caught firefly in a jar); recipe off, the block drops Twilight's jar"
+irons_spellbooks,irons_spellbooks:nether_brick_pillar,Nether Brick Pillar,block,4,stonecutter,exile:masonry_table,construction,22,keep,none,,
+irons_spellbooks,irons_spellbooks:tyros_statue,Tyros Statue,block,5,pyrium trophy,,,,keep,none,,trophy furniture
+irons_spellbooks,irons_spellbooks:portal_frame,Portal Frame,block,8,platinum + electrum + ender pearls; Arcana 55,exile:arcana_bench,arcana,55,recipe,datapack,,Ender school verb; mithril/arcane ingot out
+irons_spellbooks,irons_spellbooks:pocket_dimension_portal_frame,Pocket dimension frame,block,8,-,,,,hide,datapack,,dimension block
+irons_spellbooks,irons_spellbooks:wisewood_bookshelf,Wisewood Bookshelf,block,-,removed,,,,cut,datapack,Apothic Enchanting shelves and create_enchantment_industry:brass_bookshelf,second enchanting-power shelf (rule 1)
+irons_spellbooks,irons_spellbooks:wisewood_chiseled_bookshelf,Wisewood Chiseled Bookshelf,block,-,removed,,,,cut,datapack,Apothic Enchanting shelves and create_enchantment_industry:brass_bookshelf,second enchanting-power shelf (rule 1)
+irons_spellbooks,irons_spellbooks:wisewood_planks,Wisewood Planks,block,5,structure block,,,,hide,datapack,,structure-only
+irons_spellbooks,irons_spellbooks:armor_pile,Armor Pile,block,5,structure block,,,,hide,datapack,,structure-only
+irons_spellbooks,irons_spellbooks:grimy_tiles,Grimy Tiles,block,5,structure block,,,,hide,datapack,,structure-only
+irons_spellbooks,irons_spellbooks:voidstone,Voidstone,block,5,structure block,,,,hide,datapack,,structure-only
+irons_spellbooks,irons_spellbooks:patchouli_book,Iron's guide book recipe,item,-,removed,,,,cut,datapack,The Ledger (#51),Rule 4: guide books hidden
+irons_spellbooks,irons_spellbooks:dead_king.geo,model,item,5,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:cloth,model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:fire_cloth,model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:chronicle_open,model,item,2,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:template_spell_book_model*,model,item,1,-,,,,hide,datapack,,model id
+irons_spellbooks,irons_spellbooks:alchemical_trade_route,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:ancient_battleground_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:antiquated_compass,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:antiquated_compass_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:arcane_salvage_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:archevoker_log,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:citadel_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:crypt_skull,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:eldritch_manuscript_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:enchanted_ward_amulet_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:evoker_fort_battle_plans,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:failed_arctic_voyage_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:furled_map_descriptor_framing,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:handwritten_invoice,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:ice_spider_den_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:illusioner_spell_book,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:shriving_stone_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:spell_slot_upgrade_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:tarnished_crown,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:translated_archevoker_log,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:wayward_compass_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:*_spawn_egg,Iron's spawn eggs,item,0,creative,,,,hide,datapack,,creative only
+irons_spellbooks,mob:irons_spellbooks:dead_king,The Dead King,boss,5,"Catacombs throne room (overworld hills, forests, taiga, plains; spacing 72); re-summoned with the phylactery",,,,loot,datapack,,"blood school; loot: no gear, inks and scrolls capped to Act 5; core/trophy owed (bosses family)"
+irons_spellbooks,mob:irons_spellbooks:fire_boss,"Echo of Tyros, First Flamebearer",boss,5,"Citadel in the Nether (bastion biomes), called with the Cinderous Soulcaller",,,,loot,datapack,,"fire school; loot: no gear, inks and scrolls capped to Act 5; core/trophy owed (bosses family)"
+irons_spellbooks,mob:irons_spellbooks:citadel_keeper,Ancient Knight,mob,5,Citadel (Nether),,,,loot,datapack,,"fire school; loot: no gear, inks and scrolls capped to Act 5"
+irons_spellbooks,mob:irons_spellbooks:cursed_armor_stand,Cursed Armor Stand,mob,5,Citadel,,,,loot,datapack,,"fire school; loot: no gear, inks and scrolls capped to Act 5"
+irons_spellbooks,mob:irons_spellbooks:necromancer,Necromancer,mob,5,Catacombs only (natural overworld spawns switched off),,,,loot,datapack,,"blood school; loot: no gear, inks and scrolls capped to Act 5"
+irons_spellbooks,mob:irons_spellbooks:catacombs_zombie,Catacombs Zombie,mob,5,Catacombs spawners,,,,loot,datapack,,"blood school; loot: no gear, inks and scrolls capped to Act 5"
+irons_spellbooks,mob:irons_spellbooks:cultist,Cultist,mob,5,Catacombs and dark structures,,,,loot,datapack,,"blood school; loot: no gear, inks and scrolls capped to Act 5"
+irons_spellbooks,mob:irons_spellbooks:archevoker,Archevoker,mob,2,"Evoker fort (hills, forests, plains, savanna)",,,,loot,datapack,,"evocation school; loot: no gear, inks and scrolls capped to Act 2"
+irons_spellbooks,mob:irons_spellbooks:magehunter_vindicator,Magehunter Vindicator,mob,2,Evoker fort,,,,loot,datapack,,"evocation school; loot: no gear, inks and scrolls capped to Act 2"
+irons_spellbooks,mob:irons_spellbooks:cryomancer,Cryomancer,mob,2,"Mountain tower (mountains, snowy plains, groves)",,,,loot,datapack,,"ice school; loot: no gear, inks and scrolls capped to Act 2"
+irons_spellbooks,mob:irons_spellbooks:ice_spider,Ice Spider,mob,2,Ice spider den and snowfall patrols (snowy biomes),,,,loot,datapack,,"ice school; loot: no gear, inks and scrolls capped to Act 2"
+irons_spellbooks,mob:irons_spellbooks:apothecarist,Apothecarist,mob,2,Mangrove hut (swamps),,,,loot,datapack,,"nature school; loot: no gear, inks and scrolls capped to Act 2"
+irons_spellbooks,mob:irons_spellbooks:pyromancer,Pyromancer,mob,4,"Pyromancer tower (hills, forests, plains, swamps)",,,,loot,datapack,,"fire school; loot: no gear, inks and scrolls capped to Act 4"
+irons_spellbooks,mob:irons_spellbooks:dead_king_corpse,Dead King corpse,mob,5,Catacombs throne,,,,loot,datapack,,"blood school; loot: no gear, inks and scrolls capped to Act 5"
+irons_spellbooks,mob:irons_spellbooks:dead_king_soul,Dead King soul,mob,5,Dead King phase,,,,loot,datapack,,"blood school; loot: no gear, inks and scrolls capped to Act 5"
+irons_spellbooks,mob:irons_spellbooks:priest,Priest,mob,-,removed,,,,cut,config,"Exile Commons townsperson (Scribe trades, #25)",priestHouseWeight = 0; emerald trades (rule 8)
+irons_spellbooks,mob:irons_spellbooks:debug_wizard,Debug Wizard,mob,-,removed,,,,cut,none,none (debug entity),no spawn
+irons_spellbooks,structure:irons_spellbooks:catacombs,Catacombs,structure,5,"overworld, spacing 72",,,,loot,datapack,,loot rewritten to Act 5; world gen should keep it in the Act 5 ring (#106)
+irons_spellbooks,structure:irons_spellbooks:citadel,Citadel,structure,5,Nether bastion biomes,,,,loot,datapack,,loot rewritten to Act 5; world gen should keep it in the Act 5 ring (#106)
+irons_spellbooks,structure:irons_spellbooks:ancient_battleground,Ancient Battleground,structure,4,Nether bastion biomes,,,,loot,datapack,,loot rewritten to Act 4; world gen should keep it in the Act 4 ring (#106)
+irons_spellbooks,structure:irons_spellbooks:evoker_fort,Evoker Fort,structure,2,overworld hills/forest/plains,,,,loot,datapack,,loot rewritten to Act 2; world gen should keep it in the Act 2 ring (#106)
+irons_spellbooks,structure:irons_spellbooks:ice_spider_den,Ice Spider Den,structure,2,snowy and icy biomes,,,,loot,datapack,,loot rewritten to Act 2; world gen should keep it in the Act 2 ring (#106)
+irons_spellbooks,structure:irons_spellbooks:impaled_icebreaker,Impaled Icebreaker,structure,2,"frozen ocean, ice spikes, frozen peaks",,,,loot,datapack,,loot rewritten to Act 2; world gen should keep it in the Act 2 ring (#106)
+irons_spellbooks,structure:irons_spellbooks:mangrove_hut,Mangrove Hut,structure,2,swamps,,,,loot,datapack,,loot rewritten to Act 2; world gen should keep it in the Act 2 ring (#106)
+irons_spellbooks,structure:irons_spellbooks:mountain_tower,Mountain Tower,structure,2,mountains and snowy biomes,,,,loot,datapack,,loot rewritten to Act 2; world gen should keep it in the Act 2 ring (#106)
+irons_spellbooks,structure:irons_spellbooks:pyromancer_tower,Pyromancer Tower,structure,4,"hills, forests, plains, swamps",,,,loot,datapack,,loot rewritten to Act 4; world gen should keep it in the Act 4 ring (#106)
+irons_spellbooks,structure:irons_spellbooks:priest_house,Priest house (village piece),structure,-,removed,,,,cut,config,Exile Commons village pools (#44),priestHouseWeight = 0
+irons_spellbooks,loot:irons_spellbooks:chests/additional_*,Loot injected into vanilla chests,loot,1,"generic 1, good 3, nether 4, treasure 5, ancient city 6, library 7, end city 8",,,,loot,datapack,,"scrolls split by open school, quality capped by act, runes and rotten books out"
+irons_spellbooks,loot:irons_spellbooks:entities/additional_*,Loot injected into vanilla mobs,loot,2,"blaze book, dragonskin, hogskin, evoker book removed; stray frozen bone kept",,,,loot,datapack,,
+irons_spellbooks,loot:irons_spellbooks:magic_items/*,"Ink, curio and focus sub-tables",loot,1,"poor ink 1, decent 3, good 5, reward 5, great 7; curios lose number rings; foci only Act 1-2 reagents",,,,loot,datapack,,
+irons_spellbooks,loot:irons_spellbooks:chests/trial_chambers/*,Trial chamber additions,loot,3,"regular 3, ominous 5",,,,loot,datapack,,"autoloader, upgrade orb, weapon parts out"
+irons_spellbooks,loot:irons_spellbooks:test/*,Test loot tables,loot,1,unused in the world,,,,keep,none,,
+irons_spellbooks,loot:irons_spellbooks:entities/lich_scrolls,Lich scrolls (the four scepters' spells),loot,4,"Twilight Lich drop: Magic Missile, Ray of Siphoning, Raise Dead, Fortify scrolls",,,,loot,datapack,,Replaces twilightforest scepters (twilight cut them). One sub-table per spell; twilight adds the reference to its Lich table
+irons_lib,irons_lib:player_statue,Patreon Statue,block,-,removed,,,,cut,datapack,none needed (Patreon cosmetic),Patreon reward block
+irons_lib,irons_lib:transmog_table,Patreon Transmog Table,block,-,removed,,,,cut,datapack,none needed (Patreon cosmetic menu),a menu with no pack job (rule 4)
+irons_patreon_lib,irons_patreon_lib:player_statue,Patreon Statue,block,-,removed,,,,cut,datapack,none needed (Patreon cosmetic),Patreon reward block
+irons_patreon_lib,irons_patreon_lib:transmog_table,Patreon Transmog Table,block,-,removed,,,,cut,datapack,none needed (Patreon cosmetic menu),a menu with no pack job (rule 4)
+irons_lib,mechanic:irons_lib,Iron's Lib (library),mechanic,0,-,,,,keep,none,,library for Iron's Spells
+create_enchantment_industry,create_enchantment_industry:experience,Liquid experience -> Liquid Resonance,fluid,3,Create mixer (heated): amethyst + lapis + water (interim),create:mechanical_mixer,arcana,15,hook,datapack,Liquid Resonance from Resonance machines and Resonium (#81); rename and retexture in the resource pack (#32),Same fluid id; Exile Core cancels vanilla XP so mobs and players give none
+create_enchantment_industry,fluid:c:experience,c:experience fluid tag,fluid,3,Liquid Resonance,,,,retag,datapack,,Ruling R10: CEI's fluid in #c:experience and placeable (experienceVaporizeOnPlacement = false) for AE2's transforms
+create_enchantment_industry,create_enchantment_industry:experience_bucket,Bucket o' Enchanting (Liquid Resonance bucket),item,3,bucket of the fluid,,,,hook,core-hook,rename/retexture as Liquid Resonance (#32),
+create_enchantment_industry,create_enchantment_industry:experience_lantern,Experience Lantern,block,-,removed,,,,cut,datapack,Liquid Resonance from the Create mixer (#81),"drained player XP or orbs, which no longer exist"
+create_enchantment_industry,create_enchantment_industry:experience_hatch,Experience Hatch,block,-,removed,,,,cut,datapack,Liquid Resonance from the Create mixer (#81),"drained player XP or orbs, which no longer exist"
+create_enchantment_industry,create_enchantment_industry:experience_cake,Cake o' Enchanting,item,-,removed,,,,cut,datapack,Exile Core skill XP (no XP items),gave vanilla XP when eaten
+create_enchantment_industry,create_enchantment_industry:experience_cake_base,Cake Base o' Enchanting,item,-,removed,,,,cut,datapack,Exile Core skill XP (no XP items),gave vanilla XP when eaten
+create_enchantment_industry,create_enchantment_industry:experience_cake_slice,Cake Slice o' Enchanting,item,-,removed,,,,cut,datapack,Exile Core skill XP (no XP items),gave vanilla XP when eaten
+create_enchantment_industry,create_enchantment_industry:super_experience_block,Block of Super Experience,item,-,removed,,,,cut,datapack,create_enchantment_industry:enchanting_template (no over-cap levels),super enchanting is a number tier (rule 2); enchantmentMaxLevelExtension = 0
+create_enchantment_industry,create_enchantment_industry:super_experience_nugget,Nugget of Super Experience,item,-,removed,,,,cut,datapack,create_enchantment_industry:enchanting_template (no over-cap levels),super enchanting is a number tier (rule 2); enchantmentMaxLevelExtension = 0
+create_enchantment_industry,create_enchantment_industry:super_enchanting_template,Super Enchanting Template,item,-,removed,,,,cut,datapack,create_enchantment_industry:enchanting_template (no over-cap levels),super enchanting is a number tier (rule 2); enchantmentMaxLevelExtension = 0
+create_enchantment_industry,create_enchantment_industry:enchanting_template,Enchanting Template,item,4,spout: brass sheet + 250 mB Liquid Resonance,create:spout,arcana,22,recipe,datapack,,was pressed from an experience block (cut)
+create_enchantment_industry,create_enchantment_industry:blaze_enchanter,Blaze Enchanter,block,4,"a blaze burner (Act 4), enchanting table; Engineering 22",exile:engineering_bench,engineering,22,hook,core-hook,"Apothic enchantments become Tinkers modifiers through the bridge (Exile Tinkers, #81)",The automated way to enchant; by hand is the Apothic table
+create_enchantment_industry,create_enchantment_industry:blaze_forger,Blaze Forger,block,5,a blaze burner and anvil; Engineering 30,exile:engineering_bench,engineering,30,hook,core-hook,Tinkers modifier worktable through the bridge (#81),"Automates the worktable's combining (same job, faster)"
+create_enchantment_industry,create_enchantment_industry:classic_blaze_enchanter,Classic Blaze Enchanter,item,-,removed,,,,cut,datapack,create_enchantment_industry:blaze_enchanter,second enchanting machine (rule 1); off by config
+create_enchantment_industry,create_enchantment_industry:blazes_enchanting_handbook,Blaze's Enchanting Handbook,item,-,removed,,,,cut,datapack,create_enchantment_industry:blaze_enchanter,second enchanting machine (rule 1); off by config
+create_enchantment_industry,create_enchantment_industry:printer,Printer,block,3,"brass sheet, spout, iron block",,engineering,15,config,config,,"Copies books, schematics, addresses, names; enchanted-book copying off (duplicator, rule 5)"
+create_enchantment_industry,create_enchantment_industry:mechanical_grindstone,Mechanical Grindstone,block,4,andesite alloy + shaft; Engineering 22,,engineering,22,gate,none,,Disenchants into Liquid Resonance (a finite loop). Design call: it also grinds mobs
+create_enchantment_industry,create_enchantment_industry:grindstone_drain,Grindstone Drain,block,4,with the grindstone,,engineering,22,gate,none,,
+create_enchantment_industry,create_enchantment_industry:brass_bookshelf,Brass Bookshelf,block,8,"sequenced assembly on a pearl endshelf, brass, Liquid Resonance",,arcana,55,keep,none,,Top Apothic shelf: Create brass tier on the End shelf
+create_enchantment_industry,create_enchantment_industry:incomplete_brass_bookshelf,Incomplete Brass Bookshelf,item,8,assembly step,,,,keep,none,,
+create_enchantment_industry,create_enchantment_industry:creative_bookshelf,Creative Bookshelf,block,-,removed,,,,cut,datapack,none (creative),creative only
+create_enchantment_industry,create_enchantment_industry:gem_cutter,Gem Cutter,block,5,"brass, amethyst, gem dust; Engineering 30",,engineering,30,recipe,datapack,,"Automates Apotheosis gem cutting (same job, faster); tags instead of Create's item"
+create_enchantment_industry,create_enchantment_industry:affix_augmentor,Affix Augmentor,block,7,Nether Star; Engineering 46,,engineering,46,keep,none,,Automates Apotheosis augmenting with Apotheotic Essence instead of XP
+create_enchantment_industry,create_enchantment_industry:crystal_essence,Crystal Essence,item,5,dissolved Apotheosis materials,,,,keep,none,,Apotheosis automation (gear family owns Apotheosis)
+create_enchantment_industry,create_enchantment_industry:crystal_essence_bucket,Crystal Essence Bucket,item,5,dissolved Apotheosis materials,,,,keep,none,,Apotheosis automation (gear family owns Apotheosis)
+create_enchantment_industry,create_enchantment_industry:apotheotic_essence,Apotheotic Essence,item,5,dissolved Apotheosis materials,,,,keep,none,,Apotheosis automation (gear family owns Apotheosis)
+create_enchantment_industry,create_enchantment_industry:apotheotic_essence_bucket,Apotheotic Essence Bucket,item,5,dissolved Apotheosis materials,,,,keep,none,,Apotheosis automation (gear family owns Apotheosis)
+create_enchantment_industry,create_enchantment_industry:brass_affix_template,Brass Affix Template,item,5,dissolved Apotheosis materials,,,,keep,none,,Apotheosis automation (gear family owns Apotheosis)
+create_enchantment_industry,create_enchantment_industry:crystal_affix_template,Crystal Affix Template,item,5,dissolved Apotheosis materials,,,,keep,none,,Apotheosis automation (gear family owns Apotheosis)
+create_enchantment_industry,create_enchantment_industry:apotheotic_affix_template,Apotheotic Affix Template,item,7,dissolved Apotheosis materials,,,,keep,none,,Apotheosis automation (gear family owns Apotheosis)
+create_enchantment_industry,create_enchantment_industry:infuser,Infuser,block,8,"brass, spout, nixie tubes",,engineering,55,keep,none,,Infused dragon's breath (End) and bookshelf assembly
+create_enchantment_industry,create_enchantment_industry:infused_dragon_breath,Infused Dragon's Breath,fluid,8,dragon's breath,,,,keep,none,,bulk salvaging fan catalyst
+create_enchantment_industry,create_enchantment_industry:infused_dragon_breath_bucket,Infused Dragon's Breath Bucket,fluid,8,dragon's breath,,,,keep,none,,bulk salvaging fan catalyst
+create_enchantment_industry,create_enchantment_industry:ender_woven_bag,Ender Woven Bag,block,8,"ender lead, precision mechanism",,,,keep,none,,carries up to 6 mobs
+create_enchantment_industry,mechanic:deployer_xp,Deployer and crushing-wheel XP,mechanic,-,removed,,,,cut,config,Liquid Resonance from machines,deployerKillDropXp/MineDropXp/CollectXp/MendItem and crushingWheelKillDropXp false
+create_enchantment_industry,mechanic:bulk_salvaging,Bulk salvaging (fan through infused dragon's breath),mechanic,8,dragon's breath,,,,keep,none,,
+create_enchantment_industry,recipe:create_enchantment_industry:grinding/*,Grinding XP items into fluid,recipe,-,removed,,,,cut,datapack,create_enchantment_industry:mixing/liquid_resonance,experience nuggets and blocks are cut (create-core asked)
+patchouli,patchouli:*,Patchouli guide books,item,0,-,,,,hide,datapack,The Ledger (#51),Rule 4: guide books hidden; Iron's patchouli_drop tag emptied
+patchouli,mechanic:patchouli,Patchouli (book library),mechanic,0,-,,,,keep,none,,library other mods need
+guideme,guideme:*,GuideME guide,item,0,-,,,,hide,datapack,The Ledger (#51),AE2's in-game guide

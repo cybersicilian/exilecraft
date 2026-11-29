@@ -1,0 +1,16 @@
+{
+  "type": "garnished:light_blue_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "create:valve_handles"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "create:light_blue_valve_handle"
+      }
+    }
+  ]
+}

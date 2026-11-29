@@ -1,0 +1,12 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/nugget"
+  },
+  "cooling_time": 17,
+  "fluid": {
+    "amount": 10,
+    "fluid": "tconstruct:molten_copper"
+  },
+  "result": "create:copper_nugget",
+  "type": "tconstruct:casting_table"
+}

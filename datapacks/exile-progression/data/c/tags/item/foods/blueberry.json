@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create_stats:blueberry",
+      "required": false
+    },
+    {
+      "id": "twilightforest:blueberry",
+      "required": false
+    }
+  ]
+}

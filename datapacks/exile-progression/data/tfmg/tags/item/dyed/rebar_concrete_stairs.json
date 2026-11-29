@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfmg:white_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:orange_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:magenta_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:light_blue_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:yellow_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:lime_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:pink_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:gray_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:light_gray_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:cyan_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:purple_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:blue_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:brown_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:green_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:red_rebar_concrete_stairs",
+      "required": false
+    },
+    {
+      "id": "tfmg:black_rebar_concrete_stairs",
+      "required": false
+    }
+  ]
+}

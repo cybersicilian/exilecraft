@@ -1,0 +1,16 @@
+{
+  "type": "garnished:gray_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "create:valve_handles"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "create:gray_valve_handle"
+      }
+    }
+  ]
+}

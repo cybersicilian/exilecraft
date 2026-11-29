@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#tconstruct:molten_cinderslime",
+      "required": false
+    }
+  ]
+}

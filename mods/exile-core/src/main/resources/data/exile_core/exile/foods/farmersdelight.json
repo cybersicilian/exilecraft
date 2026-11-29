@@ -1,13 +1,844 @@
 {
-  "farmersdelight:cabbage": {"calories": 60, "carbs": 3, "protein": 1, "fat": 0, "vitamins": 8, "tier": "raw", "group": "fruit"},
-  "farmersdelight:tomato": {"calories": 60, "carbs": 3, "protein": 0, "fat": 0, "vitamins": 8, "tier": "raw", "group": "fruit"},
-  "farmersdelight:onion": {"calories": 50, "carbs": 3, "protein": 0, "fat": 0, "vitamins": 5, "tier": "raw", "group": "root"},
-  "farmersdelight:fried_egg": {"calories": 250, "carbs": 0, "protein": 8, "fat": 6, "vitamins": 1, "tier": "campfire", "group": "cooked"},
-  "farmersdelight:beef_stew": {"calories": 1000, "carbs": 8, "protein": 18, "fat": 10, "vitamins": 14, "tier": "complex", "group": "cooked", "table_effect": "warm_belly", "minutes": 10},
-  "farmersdelight:vegetable_soup": {"calories": 450, "carbs": 8, "protein": 3, "fat": 1, "vitamins": 12, "tier": "cooked", "group": "cooked"},
-  "farmersdelight:chicken_soup": {"calories": 700, "carbs": 8, "protein": 12, "fat": 4, "vitamins": 10, "tier": "complex", "group": "cooked", "table_effect": "green_thumb", "minutes": 10},
-  "farmersdelight:fish_stew": {"calories": 1000, "carbs": 10, "protein": 16, "fat": 12, "vitamins": 8, "tier": "complex", "group": "cooked", "table_effect": "taut_line", "minutes": 10},
-  "farmersdelight:pasta_with_meatballs": {"calories": 1000, "carbs": 18, "protein": 10, "fat": 8, "vitamins": 12, "tier": "complex", "group": "cooked", "table_effect": "steady_hands", "minutes": 10},
-  "farmersdelight:mushroom_rice": {"calories": 700, "carbs": 16, "protein": 4, "fat": 3, "vitamins": 8, "tier": "cooked", "group": "cooked"},
-  "farmersdelight:fried_rice": {"calories": 800, "carbs": 16, "protein": 6, "fat": 8, "vitamins": 6, "tier": "cooked", "group": "cooked"}
+  "farmersdelight:cabbage": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "farmersdelight:tomato": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "farmersdelight:onion": {
+    "calories": 50,
+    "carbs": 3,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "farmersdelight:fried_egg": {
+    "calories": 250,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 6,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "farmersdelight:beef_stew": {
+    "calories": 1000,
+    "carbs": 8,
+    "protein": 18,
+    "fat": 10,
+    "vitamins": 14,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly",
+    "minutes": 10
+  },
+  "farmersdelight:vegetable_soup": {
+    "calories": 450,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 12,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:chicken_soup": {
+    "calories": 700,
+    "carbs": 8,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "green_thumb",
+    "minutes": 10
+  },
+  "farmersdelight:fish_stew": {
+    "calories": 1000,
+    "carbs": 10,
+    "protein": 16,
+    "fat": 12,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line",
+    "minutes": 10
+  },
+  "farmersdelight:pasta_with_meatballs": {
+    "calories": 1000,
+    "carbs": 18,
+    "protein": 10,
+    "fat": 8,
+    "vitamins": 12,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "steady_hands",
+    "minutes": 10
+  },
+  "farmersdelight:mushroom_rice": {
+    "calories": 700,
+    "carbs": 16,
+    "protein": 4,
+    "fat": 3,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:fried_rice": {
+    "calories": 800,
+    "carbs": 16,
+    "protein": 6,
+    "fat": 8,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:cabbage_leaf": {
+    "calories": 30,
+    "carbs": 1,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "farmersdelight:pumpkin_slice": {
+    "calories": 50,
+    "carbs": 3,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "root"
+  },
+  "farmersdelight:bacon": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.2
+  },
+  "farmersdelight:chicken_cuts": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.3
+  },
+  "farmersdelight:cod_slice": {
+    "calories": 100,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "farmersdelight:salmon_slice": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "farmersdelight:mutton_chops": {
+    "calories": 140,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "farmersdelight:minced_beef": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.15
+  },
+  "farmersdelight:ham": {
+    "calories": 600,
+    "carbs": 0,
+    "protein": 18,
+    "fat": 12,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.1
+  },
+  "farmersdelight:raw_pasta": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "bread",
+    "poison": 0.2
+  },
+  "farmersdelight:wheat_dough": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "bread",
+    "poison": 0.2
+  },
+  "farmersdelight:milk_bottle": {
+    "calories": 120,
+    "carbs": 3,
+    "protein": 3,
+    "fat": 3,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "raw_meat"
+  },
+  "farmersdelight:cooked_bacon": {
+    "calories": 260,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 9,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "farmersdelight:cooked_chicken_cuts": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "farmersdelight:cooked_cod_slice": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "farmersdelight:cooked_salmon_slice": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 3,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "farmersdelight:cooked_mutton_chops": {
+    "calories": 190,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "farmersdelight:beef_patty": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "farmersdelight:smoked_ham": {
+    "calories": 800,
+    "carbs": 0,
+    "protein": 24,
+    "fat": 14,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "preserved"
+  },
+  "farmersdelight:melon_popsicle": {
+    "calories": 80,
+    "carbs": 5,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "campfire",
+    "group": "fruit"
+  },
+  "farmersdelight:tomato_sauce": {
+    "calories": 150,
+    "carbs": 4,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:bone_broth": {
+    "calories": 200,
+    "carbs": 1,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:cooked_rice": {
+    "calories": 300,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:apple_cider": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "farmersdelight:melon_juice": {
+    "calories": 150,
+    "carbs": 8,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 7,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "farmersdelight:hot_cocoa": {
+    "calories": 250,
+    "carbs": 9,
+    "protein": 3,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:glow_berry_custard": {
+    "calories": 350,
+    "carbs": 9,
+    "protein": 4,
+    "fat": 5,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:fruit_salad": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 14,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "farmersdelight:mixed_salad": {
+    "calories": 250,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 14,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "farmersdelight:nether_salad": {
+    "calories": 200,
+    "carbs": 4,
+    "protein": 3,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked",
+    "poison": 0.3
+  },
+  "farmersdelight:onion_soup": {
+    "calories": 500,
+    "carbs": 10,
+    "protein": 4,
+    "fat": 4,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:pumpkin_soup": {
+    "calories": 550,
+    "carbs": 10,
+    "protein": 6,
+    "fat": 5,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:baked_cod_stew": {
+    "calories": 650,
+    "carbs": 8,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:cabbage_rolls": {
+    "calories": 450,
+    "carbs": 6,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:ratatouille": {
+    "calories": 500,
+    "carbs": 8,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 16,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:barbecue_stick": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 6,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:egg_sandwich": {
+    "calories": 600,
+    "carbs": 14,
+    "protein": 9,
+    "fat": 7,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:chicken_sandwich": {
+    "calories": 650,
+    "carbs": 14,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:hamburger": {
+    "calories": 800,
+    "carbs": 15,
+    "protein": 12,
+    "fat": 9,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:bacon_sandwich": {
+    "calories": 700,
+    "carbs": 14,
+    "protein": 9,
+    "fat": 10,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:mutton_wrap": {
+    "calories": 700,
+    "carbs": 14,
+    "protein": 11,
+    "fat": 7,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:stuffed_potato": {
+    "calories": 600,
+    "carbs": 10,
+    "protein": 9,
+    "fat": 6,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:bacon_and_eggs": {
+    "calories": 750,
+    "carbs": 0,
+    "protein": 14,
+    "fat": 14,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:steak_and_potatoes": {
+    "calories": 900,
+    "carbs": 12,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:roasted_mutton_chops": {
+    "calories": 850,
+    "carbs": 12,
+    "protein": 13,
+    "fat": 8,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:grilled_salmon": {
+    "calories": 700,
+    "carbs": 4,
+    "protein": 13,
+    "fat": 8,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:kelp_roll": {
+    "calories": 600,
+    "carbs": 12,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:kelp_roll_slice": {
+    "calories": 200,
+    "carbs": 4,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "farmersdelight:salmon_roll": {
+    "calories": 300,
+    "carbs": 6,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "raw_fish"
+  },
+  "farmersdelight:cod_roll": {
+    "calories": 300,
+    "carbs": 6,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "raw_fish"
+  },
+  "farmersdelight:honey_cookie": {
+    "calories": 150,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread",
+    "variety": "cookie"
+  },
+  "farmersdelight:sweet_berry_cookie": {
+    "calories": 150,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread",
+    "variety": "cookie"
+  },
+  "farmersdelight:dumplings": {
+    "calories": 700,
+    "carbs": 12,
+    "protein": 10,
+    "fat": 6,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "steady_hands"
+  },
+  "farmersdelight:noodle_soup": {
+    "calories": 800,
+    "carbs": 12,
+    "protein": 12,
+    "fat": 6,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "farmersdelight:pasta_with_mutton_chop": {
+    "calories": 1000,
+    "carbs": 18,
+    "protein": 10,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "steady_hands"
+  },
+  "farmersdelight:squid_ink_pasta": {
+    "calories": 950,
+    "carbs": 18,
+    "protein": 10,
+    "fat": 6,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line"
+  },
+  "farmersdelight:vegetable_noodles": {
+    "calories": 850,
+    "carbs": 16,
+    "protein": 5,
+    "fat": 3,
+    "vitamins": 16,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "green_thumb"
+  },
+  "farmersdelight:apple_pie": {
+    "calories": 3200,
+    "carbs": 56,
+    "protein": 8,
+    "fat": 28,
+    "vitamins": 24,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "green_thumb"
+  },
+  "farmersdelight:apple_pie_slice": {
+    "calories": 800,
+    "carbs": 14,
+    "protein": 2,
+    "fat": 7,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "green_thumb",
+    "variety": "pie_slice"
+  },
+  "farmersdelight:chocolate_pie": {
+    "calories": 3600,
+    "carbs": 56,
+    "protein": 12,
+    "fat": 36,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "sure_foot"
+  },
+  "farmersdelight:chocolate_pie_slice": {
+    "calories": 900,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 9,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "sure_foot",
+    "variety": "pie_slice"
+  },
+  "farmersdelight:sweet_berry_cheesecake": {
+    "calories": 3600,
+    "carbs": 48,
+    "protein": 16,
+    "fat": 36,
+    "vitamins": 16,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "keen_nose"
+  },
+  "farmersdelight:sweet_berry_cheesecake_slice": {
+    "calories": 900,
+    "carbs": 12,
+    "protein": 4,
+    "fat": 9,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "keen_nose",
+    "variety": "pie_slice"
+  },
+  "farmersdelight:pumpkin_pie_slice": {
+    "calories": 450,
+    "carbs": 7,
+    "protein": 2,
+    "fat": 4,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "green_thumb",
+    "variety": "pie_slice"
+  },
+  "farmersdelight:cake_slice": {
+    "calories": 200,
+    "carbs": 4,
+    "protein": 1,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "sure_foot",
+    "variety": "cake_slice"
+  },
+  "farmersdelight:roast_chicken": {
+    "calories": 1200,
+    "carbs": 12,
+    "protein": 20,
+    "fat": 12,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
+  },
+  "farmersdelight:stuffed_pumpkin": {
+    "calories": 1100,
+    "carbs": 18,
+    "protein": 8,
+    "fat": 6,
+    "vitamins": 18,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "keen_nose"
+  },
+  "farmersdelight:honey_glazed_ham": {
+    "calories": 1300,
+    "carbs": 16,
+    "protein": 20,
+    "fat": 14,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "farmersdelight:shepherds_pie": {
+    "calories": 1300,
+    "carbs": 14,
+    "protein": 18,
+    "fat": 14,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
+  },
+  "farmersdelight:gleaming_salad": {
+    "calories": 700,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 1,
+    "vitamins": 24,
+    "tier": "complex",
+    "group": "fruit",
+    "table_effect": "green_thumb"
+  },
+  "farmersdelight:rice_roll_medley_block": {
+    "calories": 2400,
+    "carbs": 48,
+    "protein": 30,
+    "fat": 8,
+    "vitamins": 24,
+    "tier": "complex",
+    "group": "raw_fish",
+    "table_effect": "taut_line"
+  },
+  "farmersdelight:roast_chicken_block": {
+    "calories": 4800,
+    "carbs": 48,
+    "protein": 80,
+    "fat": 48,
+    "vitamins": 32,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
+  },
+  "farmersdelight:stuffed_pumpkin_block": {
+    "calories": 4400,
+    "carbs": 72,
+    "protein": 32,
+    "fat": 24,
+    "vitamins": 72,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "keen_nose"
+  },
+  "farmersdelight:honey_glazed_ham_block": {
+    "calories": 5200,
+    "carbs": 64,
+    "protein": 80,
+    "fat": 56,
+    "vitamins": 24,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "farmersdelight:shepherds_pie_block": {
+    "calories": 5200,
+    "carbs": 56,
+    "protein": 72,
+    "fat": 56,
+    "vitamins": 32,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
+  },
+  "farmersdelight:gleaming_salad_block": {
+    "calories": 2800,
+    "carbs": 48,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 96,
+    "tier": "complex",
+    "group": "fruit",
+    "table_effect": "green_thumb"
+  },
+  "farmersdelight:dog_food": {
+    "calories": 300,
+    "carbs": 2,
+    "protein": 8,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "never",
+    "poison": 0.6
+  }
 }

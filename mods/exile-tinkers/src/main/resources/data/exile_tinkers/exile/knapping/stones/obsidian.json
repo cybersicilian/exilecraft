@@ -1,0 +1,9 @@
+{
+  "items": [
+    "minecraft:obsidian"
+  ],
+  "material": "tconstruct:flint",
+  "display": "minecraft:obsidian",
+  "knappable": true,
+  "hammer_uses": 12
+}

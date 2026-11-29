@@ -2,8 +2,8 @@ package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import com.cybersicilian.exile_frontier.resident.ResidentEntity;
-import com.cybersicilian.exile_frontier.resident.TownData;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -31,11 +31,11 @@ public final class BoundCaptives {
     private BoundCaptives() {
     }
 
-    public static void interact(ResidentEntity captive, Player player) {
+    public static void interact(TownspersonEntity captive, Player player) {
         if (!(captive.level() instanceof ServerLevel level)) {
             return;
         }
-        TownData town = TownData.get(level.getServer());
+        FoundryData town = FoundryData.get(level.getServer());
         String id = captive.residentId().map(Object::toString).orElse("");
         switch (id) {
             case ARCHIVIST -> archivist(level, town, captive, player);
@@ -44,7 +44,7 @@ public final class BoundCaptives {
         }
     }
 
-    private static void archivist(ServerLevel level, TownData town, ResidentEntity captive, Player player) {
+    private static void archivist(ServerLevel level, FoundryData town, TownspersonEntity captive, Player player) {
         if (town.hasFlag(FoundryKeeperEntity.FLAG)) {
             // Shouldn't happen (he's removed when the Keeper dies), but free him if a save kept him.
             captive.discard();
@@ -70,7 +70,7 @@ public final class BoundCaptives {
         }
     }
 
-    private static void mechanist(ServerLevel level, TownData town, ResidentEntity captive, Player player) {
+    private static void mechanist(ServerLevel level, FoundryData town, TownspersonEntity captive, Player player) {
         if (!town.hasFlag(FoundryKeeperEntity.FLAG)) {
             player.sendSystemMessage(Component.translatable("exile_frontier.captive.mechanist.locked"));
             return;

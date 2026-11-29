@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/raw_gold"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "count": 9,
+      "id": "create:crushed_raw_gold"
+    }
+  ],
+  "type": "create:crushing"
+}

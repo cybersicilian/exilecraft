@@ -1,0 +1,92 @@
+package com.cybersicilian.exile_legends.reeve;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import javax.annotation.Nullable;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.saveddata.SavedData;
+
+/** Each town's reeve and the asks on its notice board, and every ask ever met (as ledger objectives). */
+public final class ReeveData extends SavedData {
+    private static final String NAME = "exile_legends_reeve";
+
+    final Map<UUID, UUID> reeves = new HashMap<>();
+    final List<Ask> asks = new ArrayList<>();
+    final Set<String> met = new HashSet<>();
+    long nextId = 1;
+
+    public static ReeveData get(MinecraftServer server) {
+        return server.overworld().getDataStorage().computeIfAbsent(
+                new SavedData.Factory<>(ReeveData::new, ReeveData::load, null), NAME);
+    }
+
+    @Nullable
+    public UUID reeve(UUID town) {
+        return reeves.get(town);
+    }
+
+    public List<Ask> open(UUID town) {
+        return asks.stream().filter(a -> a.town.equals(town)).toList();
+    }
+
+    /** For a Commons ServiceGate context: has this ask (by its ledger objective) been met? */
+    public boolean objectiveDone(String objective) {
+        return met.contains(objective);
+    }
+
+    String newId() {
+        setDirty();
+        return Long.toString(nextId++, 36);
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        CompoundTag r = new CompoundTag();
+        reeves.forEach((town, person) -> r.putUUID(town.toString(), person));
+        tag.put("reeves", r);
+        ListTag list = new ListTag();
+        for (Ask a : asks) {
+            CompoundTag t = new CompoundTag();
+            t.putString("id", a.id);
+            t.putUUID("town", a.town);
+            t.putString("commodity", a.commodity);
+            t.putInt("amount", a.amount);
+            t.putInt("delivered", a.delivered);
+            t.putLong("posted", a.posted);
+            t.putLong("due", a.due);
+            list.add(t);
+        }
+        tag.put("asks", list);
+        ListTag done = new ListTag();
+        met.forEach(m -> done.add(StringTag.valueOf(m)));
+        tag.put("met", done);
+        tag.putLong("nextId", nextId);
+        return tag;
+    }
+
+    private static ReeveData load(CompoundTag tag, HolderLookup.Provider registries) {
+        ReeveData d = new ReeveData();
+        CompoundTag r = tag.getCompound("reeves");
+        for (String k : r.getAllKeys()) d.reeves.put(UUID.fromString(k), r.getUUID(k));
+        for (Tag raw : tag.getList("asks", Tag.TAG_COMPOUND)) {
+            CompoundTag t = (CompoundTag) raw;
+            Ask a = new Ask(t.getString("id"), t.getUUID("town"), t.getString("commodity"), t.getInt("amount"),
+                    t.getLong("posted"), t.getLong("due"));
+            a.delivered = t.getInt("delivered");
+            d.asks.add(a);
+        }
+        for (Tag m : tag.getList("met", Tag.TAG_STRING)) d.met.add(m.getAsString());
+        d.nextId = Math.max(1, tag.getLong("nextId"));
+        return d;
+    }
+}

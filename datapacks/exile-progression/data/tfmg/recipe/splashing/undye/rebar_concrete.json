@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyed/rebar_concrete"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:rebar_concrete"
+    }
+  ]
+}

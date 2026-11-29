@@ -19,7 +19,7 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * The body on the HUD (Design tab: The UI kit, HUD; The body): one small figure in the top-left corner, each part
  * tinted from green to red by its health, broken parts dark with a red edge, bandages as a white band and splints as
- * a brown bar; active sicknesses are listed beside it. A hurt head darkens the edges of the view. No screen.
+ * a brown bar; active sicknesses are listed beside it. Shown only while a part is hurt, treated or sick. A hurt head darkens the edges of the view. No screen.
  */
 public final class BodyClient {
     static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "body");
@@ -55,7 +55,7 @@ public final class BodyClient {
         BodySync s = BodyClientState.get();
         if (s.blur() > 0.01f) vignette(g, s.blur());
         int textX = X;
-        if (s.present()) {
+        if (s.present() && needsShowing(s)) {
             for (BodyPart p : BodyPart.values()) part(g, p, s);
             textX = X + 19;
         }
@@ -66,6 +66,16 @@ public final class BodyClient {
             g.drawString(font, Component.translatable("exile_core.body.sickness." + k.id()), textX, y, 0xFFE0C080, true);
             y += font.lineHeight + 1;
         }
+    }
+
+    /**
+     * Contextual (Design tab: HUD, kept minimal): the figure shows only while something is wrong or being treated,
+     * so a healthy body leaves the corner empty. The Ledger's Body page always shows it.
+     */
+    static boolean needsShowing(BodySync s) {
+        if (s.bandaged() != 0 || s.splinted() != 0 || s.sick() != 0) return true;
+        for (float f : s.fractions()) if (f < 0.98f) return true;
+        return false;
     }
 
     private static void part(GuiGraphics g, BodyPart p, BodySync s) {
@@ -80,7 +90,7 @@ public final class BodyClient {
     }
 
     /** Green at full health through yellow to red at zero. */
-    static int tint(float f) {
+    public static int tint(float f) {
         f = Math.max(0, Math.min(1, f));
         int r = f > 0.5f ? (int) (255 * (1 - f) * 2) : 255;
         int gr = f > 0.5f ? 255 : (int) (255 * f * 2);

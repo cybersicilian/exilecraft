@@ -1,0 +1,25 @@
+{
+  "skill": "mining",
+  "entries": {
+    "celestech:ilmenite_ore": {
+      "xp": 50,
+      "calories": 6
+    },
+    "celestech:deepslate_ilmenite_ore": {
+      "xp": 55,
+      "calories": 7
+    },
+    "celestech:spodumene_ore": {
+      "xp": 50,
+      "calories": 6
+    },
+    "celestech:deepslate_spodumene_ore": {
+      "xp": 55,
+      "calories": 7
+    },
+    "celestech:carbonaceous_chondrite": {
+      "xp": 40,
+      "calories": 5
+    }
+  }
+}

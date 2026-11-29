@@ -1,0 +1,31 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "components": {
+        "complicated_bees:comb_type": "complicated_bees:rotten"
+      },
+      "items": "complicated_bees:comb",
+      "type": "neoforge:components"
+    }
+  ],
+  "results": [
+    {
+      "id": "complicated_bees:beeswax",
+      "chance": 0.6
+    },
+    {
+      "id": "complicated_bees:honey_droplet",
+      "chance": 0.2
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "chance": 0.3
+    },
+    {
+      "id": "minecraft:rotten_flesh",
+      "chance": 0.1
+    }
+  ],
+  "processing_time": 100
+}

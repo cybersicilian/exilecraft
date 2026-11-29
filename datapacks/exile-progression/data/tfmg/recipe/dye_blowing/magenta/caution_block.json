@@ -1,0 +1,16 @@
+{
+  "type": "garnished:magenta_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyeable/caution_block"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "tfmg:magenta_caution_block"
+      }
+    }
+  ]
+}

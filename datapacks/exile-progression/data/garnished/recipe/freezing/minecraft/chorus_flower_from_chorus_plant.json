@@ -1,0 +1,13 @@
+{
+  "type": "create_dragons_plus:freezing",
+  "ingredients": [
+    {
+      "item": "minecraft:chorus_plant"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:chorus_flower"
+    }
+  ]
+}

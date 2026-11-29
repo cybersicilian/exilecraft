@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "light_bulb_addon_create_crafts_and__addions:andesite_catwalk_stairs"
+    }
+  ],
+  "result": {
+    "id": "createdeco:andesite_catwalk_stairs",
+    "count": 1
+  }
+}

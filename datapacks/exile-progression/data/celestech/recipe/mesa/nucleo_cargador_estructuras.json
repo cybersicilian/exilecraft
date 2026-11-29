@@ -1,0 +1,30 @@
+{
+  "category": "redstone",
+  "key": {
+    "B": {
+      "tag": "c:ingots/platinum"
+    },
+    "C": {
+      "item": "minecraft:redstone"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "item": "celestech:containment_crystal"
+    }
+  },
+  "pattern": [
+    "PBP",
+    "CHC",
+    "PVP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:structure_loader"
+  },
+  "type": "minecraft:crafting_shaped"
+}

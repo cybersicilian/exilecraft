@@ -1,0 +1,60 @@
+{
+  "type": "garnished:magenta_dye_blowing",
+  "ingredients": [
+    [
+      {
+        "item": "interiors:black_floor_chair"
+      },
+      {
+        "item": "interiors:blue_floor_chair"
+      },
+      {
+        "item": "interiors:brown_floor_chair"
+      },
+      {
+        "item": "interiors:cyan_floor_chair"
+      },
+      {
+        "item": "interiors:gray_floor_chair"
+      },
+      {
+        "item": "interiors:green_floor_chair"
+      },
+      {
+        "item": "interiors:light_blue_floor_chair"
+      },
+      {
+        "item": "interiors:light_gray_floor_chair"
+      },
+      {
+        "item": "interiors:lime_floor_chair"
+      },
+      {
+        "item": "interiors:magenta_floor_chair"
+      },
+      {
+        "item": "interiors:orange_floor_chair"
+      },
+      {
+        "item": "interiors:pink_floor_chair"
+      },
+      {
+        "item": "interiors:purple_floor_chair"
+      },
+      {
+        "item": "interiors:red_floor_chair"
+      },
+      {
+        "item": "interiors:white_floor_chair"
+      },
+      {
+        "item": "interiors:yellow_floor_chair"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "interiors:magenta_floor_chair"
+    }
+  ]
+}

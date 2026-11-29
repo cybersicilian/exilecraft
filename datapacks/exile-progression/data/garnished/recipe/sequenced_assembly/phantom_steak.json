@@ -1,0 +1,83 @@
+{
+  "ingredient": {
+    "item": "minecraft:cooked_beef"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "id": "garnished:phantom_steak"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_phantom_steak"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_phantom_steak"
+        }
+      ],
+      "type": "create:pressing"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_phantom_steak"
+        },
+        [
+          {
+            "item": "minecraft:soul_sand"
+          },
+          {
+            "item": "minecraft:soul_soil"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_phantom_steak"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_phantom_steak"
+        },
+        {
+          "tag": "c:dusts/sodium_chloride"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_phantom_steak"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_phantom_steak"
+        },
+        {
+          "item": "garnished:garnish_powder"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_phantom_steak"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "garnished:incomplete_phantom_steak"
+  },
+  "type": "create:sequenced_assembly"
+}

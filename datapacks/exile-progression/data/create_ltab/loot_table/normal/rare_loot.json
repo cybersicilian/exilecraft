@@ -1,0 +1,254 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 6,
+                "min": 3
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:bread",
+          "quality": 0,
+          "type": "minecraft:item",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true,
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 4,
+                "min": 2
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:cooked_mutton",
+          "quality": 1,
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "rolls": {
+        "max": 2,
+        "min": 0
+      }
+    },
+    {
+      "bonus_rolls": 0.1,
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 5,
+                "min": 3
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:iron_ingot",
+          "quality": 1,
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 6,
+                "min": 4
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "create:zinc_ingot",
+          "quality": 2,
+          "type": "minecraft:item",
+          "weight": 3
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 6,
+                "min": 4
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "create:andesite_alloy",
+          "quality": 3,
+          "type": "minecraft:item",
+          "weight": 3
+        }
+      ],
+      "rolls": {
+        "max": 3,
+        "min": 2
+      }
+    },
+    {
+      "bonus_rolls": 0.5,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:saddle",
+          "quality": 1,
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true,
+          "weight": 1
+        },
+        {
+          "name": "minecraft:name_tag",
+          "quality": 0,
+          "type": "minecraft:item",
+          "weight": 5
+        }
+      ],
+      "rolls": {
+        "max": 1,
+        "min": -5
+      }
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_lore",
+              "lore": [
+                {
+                  "fallback": "Increases the chances of getting better loot from chests",
+                  "italic": false,
+                  "translate": "item.create_ltab.potion_of_luck_lore"
+                }
+              ],
+              "mode": "append"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "fallback": "Potion Of Luck",
+                "translate": "item.create_ltab.potion_of_luck"
+              }
+            },
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:luck"
+            },
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{Tags:{lucky:true}}"
+            }
+          ],
+          "name": "minecraft:potion",
+          "quality": 1,
+          "type": "minecraft:item",
+          "weight": 8
+        },
+        {
+          "functions": [
+            {
+              "conditions": [],
+              "decoration": "banner_light_gray",
+              "destination": "create_ltab:core",
+              "function": "minecraft:exploration_map",
+              "skip_existing_chunks": true,
+              "zoom": 3
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "fallback": "Grot Explorer Map",
+                "italic": false,
+                "translate": "item.create_ltab.grot_map"
+              }
+            }
+          ],
+          "name": "minecraft:map",
+          "quality": 2,
+          "type": "minecraft:item",
+          "weight": 3
+        }
+      ],
+      "rolls": {
+        "max": 1,
+        "min": -5
+      }
+    },
+    {
+      "conditions": [],
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 3
+        },
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "structure": "create_ltab:thecastle"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "conditions": [],
+              "decoration": "banner_black",
+              "destination": "create_ltab:kings_castle",
+              "function": "minecraft:exploration_map",
+              "search_radius": 200,
+              "zoom": 4
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "fallback": "Kings Castle Explorer Map",
+                "italic": false,
+                "translate": "item.create_ltab.kings_castle_map"
+              }
+            }
+          ],
+          "name": "minecraft:map",
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "functions": [],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "create_ltab:normal/rare_loot",
+  "type": "minecraft:chest"
+}

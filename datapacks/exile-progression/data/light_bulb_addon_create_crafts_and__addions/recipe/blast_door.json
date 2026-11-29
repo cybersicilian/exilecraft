@@ -1,0 +1,24 @@
+{
+  "category": "redstone",
+  "key": {
+    "D": {
+      "item": "light_bulb_addon_create_crafts_and__addions:bunker_door"
+    },
+    "P": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "R": {
+      "tag": "c:obsidians"
+    }
+  },
+  "pattern": [
+    "PRP",
+    "PDP",
+    "PRP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:blast_door"
+  },
+  "type": "minecraft:crafting_shaped"
+}

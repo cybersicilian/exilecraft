@@ -1,8 +1,8 @@
 package com.cybersicilian.exile_frontier.boss;
 
 import com.cybersicilian.exile_frontier.foundry.BoundCaptives;
-import com.cybersicilian.exile_frontier.resident.ResidentEntity;
-import com.cybersicilian.exile_frontier.resident.TownData;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -40,6 +40,10 @@ import net.minecraft.world.phys.Vec3;
  * (half health): it starts casting copies of whatever you hold and throwing them. It won't leave its hall; drag
  * it more than 30 blocks and it walks back and cools, healing a little. Its death sets
  * {@code boss/foundry_keeper}, which frees the Archivist and the Mechanist and unseals the Descent.
+ *
+ * <p>In a Dissonant world ({@link Resonance}) a third phase starts at a quarter health: every pour is a cross,
+ * the line toward you and a second line across it where you stand. In a Hollow world it also learns: stand
+ * still and it pours a pool under you, keep away and it leaps at you.
  */
 public class FoundryKeeperEntity extends Monster {
     public static final String FLAG = "boss/foundry_keeper";
@@ -56,6 +60,9 @@ public class FoundryKeeperEntity extends Monster {
     private int pourTimer;
     private final List<Vec3> pourLine = new ArrayList<>();
     private int castTimer;
+    /** Hollow: where the target stood a few seconds ago, and how long it has been far away. */
+    private Vec3 lastSeenAt = Vec3.ZERO;
+    private int farTicks;
 
     public FoundryKeeperEntity(EntityType<? extends FoundryKeeperEntity> type, Level level) {
         super(type, level);
@@ -125,9 +132,18 @@ public class FoundryKeeperEntity extends Monster {
             playSound(SoundEvents.ANVIL_USE, 3.0F, 0.4F);
             level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.1);
         }
+        if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
+            // The third phase: the crucible cracks and it pours in crosses.
+            entityData.set(PHASE, 3);
+            playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.5F);
+            level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
+        }
+        if (Resonance.hollow(level.getServer())) {
+            learn(level, target);
+        }
 
         pourTimer++;
-        if (pourTimer == POUR_PERIOD - POUR_TELEGRAPH) {
+        if (pourTimer == POUR_PERIOD - POUR_TELEGRAPH && pourLine.isEmpty()) {
             planPour(target);
         }
         if (!pourLine.isEmpty() && pourTimer < POUR_PERIOD && pourTimer % 4 == 0) {
@@ -140,7 +156,7 @@ public class FoundryKeeperEntity extends Monster {
             pourTimer = 0;
         }
 
-        if (phase() == 2 && ++castTimer >= 45) {
+        if (phase() >= 2 && ++castTimer >= 45) {
             castTimer = 0;
             throwCast(level, target);
         }
@@ -158,6 +174,14 @@ public class FoundryKeeperEntity extends Monster {
         for (int i = 1; i <= POUR_LENGTH; i++) {
             pourLine.add(from.add(dir.scale(i)));
         }
+        if (phase() >= 3) {
+            // A second line across the first, through where the target stands.
+            Vec3 across = new Vec3(-dir.z, 0, dir.x);
+            Vec3 at = new Vec3(target.getX(), from.y, target.getZ());
+            for (int i = -POUR_LENGTH / 2; i <= POUR_LENGTH / 2; i++) {
+                pourLine.add(at.add(across.scale(i)));
+            }
+        }
         playSound(SoundEvents.LAVA_AMBIENT, 2.0F, 0.6F);
     }
 
@@ -166,7 +190,7 @@ public class FoundryKeeperEntity extends Monster {
             return;
         }
         playSound(SoundEvents.LAVA_POP, 3.0F, 0.5F);
-        float damage = phase() == 1 ? 9.0F : 12.0F;
+        float damage = phase() == 1 ? 9.0F : 12.0F; // the third phase adds lines, not damage
         for (Vec3 p : pourLine) {
             level.sendParticles(ParticleTypes.LAVA, p.x, p.y + 0.2, p.z, 2, 0.2, 0.0, 0.2, 0.0);
             for (Player player : level.getEntitiesOfClass(Player.class, new AABB(p, p).inflate(0.9, 1.0, 0.9),
@@ -178,6 +202,39 @@ public class FoundryKeeperEntity extends Monster {
             }
         }
         pourLine.clear();
+    }
+
+    /**
+     * Hollow: the Keeper reads how you fight it. Every three seconds it checks the target. If they've barely
+     * moved, it plans a pool under their feet for the next pour; if they've kept more than 14 blocks off for
+     * three seconds, it leaps at them.
+     */
+    private void learn(ServerLevel level, LivingEntity target) {
+        if (distanceToSqr(target) > 14.0 * 14.0) {
+            if (++farTicks >= 60 && onGround()) {
+                farTicks = 0;
+                Vec3 toward = target.position().subtract(position());
+                setDeltaMovement(toward.multiply(0.12, 0, 0.12).add(0, 0.9, 0));
+                playSound(SoundEvents.IRON_GOLEM_ATTACK, 3.0F, 0.5F);
+            }
+        } else {
+            farTicks = 0;
+        }
+        if (tickCount % 60 == 0) {
+            if (lastSeenAt.distanceToSqr(target.position()) < 2.0 * 2.0 && pourLine.isEmpty()
+                    && pourTimer < POUR_PERIOD - POUR_TELEGRAPH) {
+                // Standing still: skip ahead to a pour around them.
+                pourTimer = POUR_PERIOD - POUR_TELEGRAPH - 1;
+                pourLine.clear();
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        pourLine.add(new Vec3(target.getX() + dx, target.getY(), target.getZ() + dz));
+                    }
+                }
+                playSound(SoundEvents.LAVA_AMBIENT, 2.0F, 0.6F);
+            }
+            lastSeenAt = target.position();
+        }
     }
 
     private void throwCast(ServerLevel level, LivingEntity target) {
@@ -205,8 +262,9 @@ public class FoundryKeeperEntity extends Monster {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel server) {
-            TownData town = TownData.get(server.getServer());
+            FoundryData town = FoundryData.get(server.getServer());
             town.setFlag(FLAG);
+            Resonance.bossFell(server.getServer());
             // Every Keeper's Seal in the Foundry breaks with it: the Deep level and the lower stair open.
             for (net.minecraft.core.BlockPos seal : town.takeSeals()) {
                 if (server.getBlockState(seal).is(com.cybersicilian.exile_frontier.registry.FrontierRegistries.KEEPER_SEAL.get())) {
@@ -215,7 +273,7 @@ public class FoundryKeeperEntity extends Monster {
                 }
             }
             // The Archivist's chains break with the Keeper; he'll move into town once there's a room.
-            server.getEntitiesOfClass(ResidentEntity.class, getBoundingBox().inflate(64.0),
+            server.getEntitiesOfClass(TownspersonEntity.class, getBoundingBox().inflate(64.0),
                     r -> r.isBound() && r.residentId().map(id -> id.toString().equals(BoundCaptives.ARCHIVIST)).orElse(false))
                     .forEach(r -> {
                         server.sendParticles(ParticleTypes.CLOUD, r.getX(), r.getY() + 1, r.getZ(), 20, 0.3, 0.5, 0.3, 0.02);

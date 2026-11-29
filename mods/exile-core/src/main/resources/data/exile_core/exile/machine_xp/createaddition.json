@@ -1,0 +1,36 @@
+{
+  "createaddition:alternator": {
+    "build": 12,
+    "first_run": 8
+  },
+  "createaddition:electric_motor": {
+    "build": 12,
+    "first_run": 8
+  },
+  "createaddition:electric_pump": {
+    "build": 8
+  },
+  "createaddition:servo_motor": {
+    "build": 8
+  },
+  "createaddition:rolling_mill": {
+    "build": 8,
+    "first_run": 6
+  },
+  "createaddition:tesla_coil": {
+    "build": 12,
+    "first_run": 8
+  },
+  "createaddition:modular_accumulator": {
+    "build": 10
+  },
+  "createaddition:connector": {
+    "build": 2
+  },
+  "createaddition:large_connector": {
+    "build": 3
+  },
+  "createaddition:portable_energy_interface": {
+    "build": 8
+  }
+}

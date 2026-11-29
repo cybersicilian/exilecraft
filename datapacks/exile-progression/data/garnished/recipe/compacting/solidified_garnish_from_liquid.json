@@ -1,0 +1,26 @@
+{
+  "ingredients": [
+    {
+      "amount": 1000,
+      "fluid": "garnished:garnish",
+      "type": "fluid_stack"
+    },
+    {
+      "tag": "c:dusts/sodium_chloride"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    }
+  ],
+  "results": [
+    {
+      "item": {
+        "id": "garnished:solidified_garnish"
+      }
+    }
+  ],
+  "type": "create:compacting"
+}

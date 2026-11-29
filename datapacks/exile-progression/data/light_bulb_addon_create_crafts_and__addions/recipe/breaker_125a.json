@@ -1,0 +1,23 @@
+{
+  "category": "redstone",
+  "key": {
+    "F": {
+      "item": "light_bulb_addon_create_crafts_and__addions:fuse_125a"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    " L ",
+    "SFS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:breaker_125a"
+  },
+  "type": "minecraft:crafting_shaped"
+}

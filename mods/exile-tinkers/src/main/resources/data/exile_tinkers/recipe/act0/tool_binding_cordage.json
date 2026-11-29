@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "exile_tinkers:cordage"
+    },
+    {
+      "item": "exile_tinkers:cordage"
+    }
+  ],
+  "result": {
+    "id": "tconstruct:tool_binding",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "Material": "exile_tinkers:cordage"
+      }
+    }
+  }
+}

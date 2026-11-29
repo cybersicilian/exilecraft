@@ -58,8 +58,6 @@ public final class FoundryBuilder {
     /** The Wake Hall's barrels: a newcomer's first few days of food, light and bandages. */
     static final ResourceKey<LootTable> WAKE_SUPPLIES =
             ResourceKey.create(Registries.LOOT_TABLE, ExileFrontier.id("chests/wake_supplies"));
-    /** Pages of the wake log on the lectern by the door. */
-    static final int WAKE_LOG_PAGES = 4;
 
     /** An open box inside the dungeon: interior from min to max, inclusive. */
     record Hall(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
@@ -73,7 +71,7 @@ public final class FoundryBuilder {
                  Block hangingLight, double depth) {
     }
 
-    /** What the builder made, for TownData, the wake and placing the captives. */
+    /** What the builder made, for FoundryData, the wake and placing the captives. */
     public record Layout(BlockPos archivist, BlockPos keeper, BlockPos mechanist, BlockPos descent,
                          List<BlockPos> seals, int top, int bottom, List<CryoData.Pod> pods, BlockPos spawn) {
     }
@@ -344,17 +342,19 @@ public final class FoundryBuilder {
 
     /**
      * The wake log: a lectern just inside the door, facing the path from the pods to the door, holding the one
-     * short text that says who the sleepers are and where to go.
+     * short text that says who the sleepers are and what to do in the first hour. Its pages are data
+     * ({@link WakeLogText}, {@code exile/wake_log/wake_hall.json}), their words in the lang file.
      */
     private void wakeLog(BlockPos at) {
+        WakeLogText.Book text = WakeLogText.INSTANCE.get(WakeLogText.WAKE_HALL);
         List<Filterable<Component>> pages = new ArrayList<>();
-        for (int i = 1; i <= WAKE_LOG_PAGES; i++) {
-            pages.add(Filterable.passThrough(Component.translatable("exile_frontier.wake_log.page." + i)));
+        for (String key : text.pages()) {
+            pages.add(Filterable.passThrough(Component.translatable(key)));
         }
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
         book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
-                Filterable.passThrough("Wake Log"), "The Foundry", 0, pages, true));
-        book.set(DataComponents.CUSTOM_NAME, Component.translatable("exile_frontier.wake_log.title"));
+                Filterable.passThrough("Wake Log"), text.author(), 0, pages, true));
+        book.set(DataComponents.CUSTOM_NAME, Component.translatable(text.title()));
         set(at.getX(), at.getY(), at.getZ(), Blocks.LECTERN.defaultBlockState()
                 .setValue(LecternBlock.FACING, Direction.EAST).setValue(LecternBlock.HAS_BOOK, true));
         if (level.getBlockEntity(at) instanceof LecternBlockEntity lectern) {

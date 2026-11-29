@@ -1,0 +1,32 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:fluid_pipe"
+    },
+    {
+      "item": "create:fluid_pipe"
+    },
+    {
+      "item": "create:fluid_pipe"
+    },
+    {
+      "item": "create:fluid_pipe"
+    },
+    {
+      "tag": "c:ingots/zinc"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "feature": "copycats:copycat_fluid_pipe",
+      "invert": false,
+      "type": "copycats:feature_enabled"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "copycats:copycat_fluid_pipe"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

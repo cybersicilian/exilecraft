@@ -1,0 +1,9 @@
+{
+  "fluid": {
+    "amount": 90,
+    "fluid": "createbigcannons:molten_cast_iron"
+  },
+  "output": "tconstruct:pig_iron",
+  "temperature": 811,
+  "type": "tconstruct:material_fluid"
+}

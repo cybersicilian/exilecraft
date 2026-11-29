@@ -1,0 +1,31 @@
+{
+  "input_items": [
+    {
+      "ingredient": {
+        "item": "extendedae:assembler_matrix_wall"
+      }
+    },
+    {
+      "amount": 4,
+      "ingredient": {
+        "item": "ae2:molecular_assembler"
+      }
+    },
+    {
+      "amount": 6,
+      "ingredient": {
+        "item": "ae2:purple_lumen_paint_ball"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "ae2:logic_processor"
+      }
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "extendedae:assembler_matrix_crafter"
+  },
+  "type": "extendedae:crystal_assembler"
+}

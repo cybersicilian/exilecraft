@@ -1,0 +1,297 @@
+package com.cybersicilian.exile_core.storage;
+
+import com.cybersicilian.exile.rules.Pos;
+import com.cybersicilian.exile.rules.Stockpiles;
+import com.cybersicilian.exile_core.api.StockpileAccess;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Predicate;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * Exile Core's {@link StockpileAccess} (design bible: Storage). What is stored in a box is the blocks standing in
+ * stockpiles there, counting piles ({@link StockpilePileBlock}, up to {@code per_cell} of one block in a cell), plus
+ * the items in item containers there (blocks in {@code #exile_core:items_only}). Taking a block takes it from the
+ * top layer first, a pile shrinking before the cell empties; storing a block tops up piles of it, then places it in
+ * the lowest free stockpile cell resting on the floor or on another block. Items go into the containers. Only
+ * loaded positions are touched, only on the server. Stockpiles hold plain blocks: nothing else with a block entity.
+ */
+public final class StockpileService implements StockpileAccess {
+    public static final StockpileService INSTANCE = new StockpileService();
+
+    private StockpileService() {}
+
+    // --- stockpile blocks --------------------------------------------------------------------------------------
+
+    /** How many items a plain stored block counts as: a double slab is two slabs. 0 for nothing storable (or a pile). */
+    static int units(BlockState s) {
+        // Air, liquids and anything with a block entity (a crate standing in the pile) are not stored blocks.
+        if (s.isAir() || s.hasBlockEntity() || s.getBlock().asItem() == Items.AIR) return 0;
+        if (s.hasProperty(BlockStateProperties.SLAB_TYPE) && s.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.DOUBLE) return 2;
+        return 1;
+    }
+
+    /** What one stockpile cell holds: a kind and how many. */
+    public record Held(Item item, int count) {}
+
+    /** What the cell at {@code bp} holds: a pile's contents, or a plain block's units; null for nothing. */
+    @Nullable
+    public static Held held(Level level, BlockPos bp, BlockState s) {
+        if (s.is(StockpileRegistry.PILE.get())) {
+            return level.getBlockEntity(bp) instanceof StockpilePileBlockEntity p && p.count() > 0 ? new Held(p.item(), p.count()) : null;
+        }
+        int n = units(s);
+        return n == 0 ? null : new Held(s.getBlock().asItem(), n);
+    }
+
+    /** Takes up to {@code want} from the cell (which holds {@code h}); returns how many were taken. */
+    private static int takeFrom(Level level, BlockPos bp, BlockState s, Held h, int want) {
+        int t = Math.min(want, h.count());
+        if (t <= 0) return 0;
+        if (s.is(StockpileRegistry.PILE.get()) && level.getBlockEntity(bp) instanceof StockpilePileBlockEntity p) {
+            p.take(t);
+            if (p.count() == 0) level.setBlock(bp, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        } else if (t < h.count()) {
+            level.setBlock(bp, s.setValue(BlockStateProperties.SLAB_TYPE, SlabType.BOTTOM), Block.UPDATE_ALL);
+        } else {
+            level.setBlock(bp, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        return t;
+    }
+
+    /** Whether a cell is taken up for the height rule: anything solid that a block could not simply replace. */
+    static boolean occupied(BlockState s) { return !s.isAir() && !s.canBeReplaced(); }
+
+    /** Whether the block at {@code bp} can be lifted off without leaving anything stored above it hanging. */
+    private static boolean onTop(Level level, Stockpiles.Area area, BlockPos bp) {
+        return bp.getY() >= area.topY() || !occupied(level.getBlockState(bp.above()));
+    }
+
+    private static List<Pos> allCells(Stockpiles.Area area) {
+        return area.cellsIn(new Pos(area.minX(), area.y(), area.minZ()), new Pos(area.maxX(), area.topY(), area.maxZ()));
+    }
+
+    /** Counts the blocks standing in one stockpile, by item id, piles included. */
+    public Map<ResourceLocation, Long> stockpileContents(Level level, Stockpiles.Area area) {
+        Map<ResourceLocation, Long> out = new LinkedHashMap<>();
+        for (Pos p : allCells(area)) {
+            BlockPos bp = StockpileData.block(p);
+            if (!level.isLoaded(bp)) continue;
+            Held h = held(level, bp, level.getBlockState(bp));
+            if (h != null) out.merge(BuiltInRegistries.ITEM.getKey(h.item()), (long) h.count(), Long::sum);
+        }
+        return out;
+    }
+
+    /** What one stockpile holds, kind by kind, most first: the corner post's view. A kind is on top if one is. */
+    public List<StockpilePayloads.Entry> view(Level level, Stockpiles.Area area) {
+        Map<Item, int[]> seen = new LinkedHashMap<>();   // [count, on top]
+        for (Pos p : allCells(area)) {
+            BlockPos bp = StockpileData.block(p);
+            if (!level.isLoaded(bp)) continue;
+            Held h = held(level, bp, level.getBlockState(bp));
+            if (h == null) continue;
+            int[] e = seen.computeIfAbsent(h.item(), k -> new int[2]);
+            e[0] += h.count();
+            if (onTop(level, area, bp)) e[1] = 1;
+        }
+        List<StockpilePayloads.Entry> out = new ArrayList<>();
+        seen.forEach((item, e) -> out.add(new StockpilePayloads.Entry(new ItemStack(item), e[0], e[1] == 1)));
+        out.sort((a, b) -> b.count() != a.count() ? Integer.compare(b.count(), a.count())
+                : BuiltInRegistries.ITEM.getKey(a.item().getItem()).compareTo(BuiltInRegistries.ITEM.getKey(b.item().getItem())));
+        return out;
+    }
+
+    /**
+     * Lifts up to {@code amount} of {@code item} out of one stockpile, only from cells with nothing stored on them,
+     * top layer first, so nothing is left hanging. Removes them from the world; returns what was lifted.
+     */
+    public ItemStack takeFromTop(Level level, Stockpiles.Area area, Item item, int amount) {
+        if (level.isClientSide() || amount <= 0) return ItemStack.EMPTY;
+        amount = Math.min(amount, new ItemStack(item).getMaxStackSize());
+        List<Pos> cells = allCells(area);
+        int count = 0;
+        // Top down: emptying a cell can uncover another of the same kind under it, which the same pass then reaches.
+        for (int i = cells.size() - 1; i >= 0 && count < amount; i--) {
+            BlockPos bp = StockpileData.block(cells.get(i));
+            if (!level.isLoaded(bp)) continue;
+            BlockState s = level.getBlockState(bp);
+            Held h = held(level, bp, s);
+            if (h == null || h.item() != item || !onTop(level, area, bp)) continue;
+            count += takeFrom(level, bp, s, h, amount - count);
+        }
+        return count == 0 ? ItemStack.EMPTY : new ItemStack(item, count);
+    }
+
+    private static List<Stockpiles.Area> areas(Level level, BlockPos min, BlockPos max) {
+        if (!(level instanceof ServerLevel sl)) return List.of();
+        return StockpileData.get(sl).touching(min, max);
+    }
+
+    private static BlockPos lo(BlockPos a, BlockPos b) {
+        return new BlockPos(Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()), Math.min(a.getZ(), b.getZ()));
+    }
+
+    private static BlockPos hi(BlockPos a, BlockPos b) {
+        return new BlockPos(Math.max(a.getX(), b.getX()), Math.max(a.getY(), b.getY()), Math.max(a.getZ(), b.getZ()));
+    }
+
+    // --- item containers ---------------------------------------------------------------------------------------
+
+    /** Item handlers of the items-only containers in the box; a double chest is read once, from one half. */
+    private static List<IItemHandler> containers(Level level, BlockPos min, BlockPos max) {
+        List<IItemHandler> out = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
+            if (!level.isLoaded(p)) continue;
+            BlockState s = level.getBlockState(p);
+            if (!s.is(StorageRules.ITEMS_ONLY)) continue;
+            if (s.hasProperty(BlockStateProperties.CHEST_TYPE) && s.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT) continue;
+            IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, p.immutable(), null);
+            if (h != null) out.add(h);
+        }
+        return out;
+    }
+
+    // --- StockpileAccess ---------------------------------------------------------------------------------------
+
+    @Override
+    public Map<ResourceLocation, Long> contents(Level level, BlockPos min, BlockPos max) {
+        if (level.isClientSide()) return Map.of();
+        BlockPos a = lo(min, max), b = hi(min, max);
+        Map<ResourceLocation, Long> out = new LinkedHashMap<>();
+        for (Stockpiles.Area area : areas(level, a, b)) {
+            for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
+                BlockPos bp = StockpileData.block(p);
+                if (!level.isLoaded(bp)) continue;
+                Held h = held(level, bp, level.getBlockState(bp));
+                if (h != null) out.merge(BuiltInRegistries.ITEM.getKey(h.item()), (long) h.count(), Long::sum);
+            }
+        }
+        for (IItemHandler h : containers(level, a, b)) {
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack st = h.getStackInSlot(i);
+                if (!st.isEmpty()) out.merge(BuiltInRegistries.ITEM.getKey(st.getItem()), (long) st.getCount(), Long::sum);
+            }
+        }
+        return out;
+    }
+
+    @Override
+    public ItemStack take(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter, int amount, boolean simulate) {
+        if (level.isClientSide() || amount <= 0) return ItemStack.EMPTY;
+        BlockPos a = lo(min, max), b = hi(min, max);
+        ItemStack kind = null;   // the first match fixes what is taken
+        int count = 0;
+
+        // Blocks first, from the top layer down.
+        for (Stockpiles.Area area : areas(level, a, b)) {
+            List<Pos> cells = area.cellsIn(StockpileData.pos(a), StockpileData.pos(b));
+            for (int i = cells.size() - 1; i >= 0 && count < amount; i--) {
+                BlockPos bp = StockpileData.block(cells.get(i));
+                if (!level.isLoaded(bp)) continue;
+                BlockState s = level.getBlockState(bp);
+                Held h = held(level, bp, s);
+                if (h == null) continue;
+                ItemStack here = new ItemStack(h.item());
+                if (kind == null ? !filter.test(here) : !ItemStack.isSameItemSameComponents(kind, here)) continue;
+                if (kind == null) {
+                    kind = here;
+                    amount = Math.min(amount, kind.getMaxStackSize());   // one stack at most
+                }
+                int want = Math.min(h.count(), amount - count);
+                if (simulate) count += want;
+                else count += takeFrom(level, bp, s, h, want);
+            }
+        }
+
+        // Then items from the containers.
+        for (IItemHandler h : containers(level, a, b)) {
+            for (int i = 0; i < h.getSlots() && count < amount; i++) {
+                ItemStack st = h.getStackInSlot(i);
+                if (st.isEmpty()) continue;
+                if (kind == null ? !filter.test(st) : !ItemStack.isSameItemSameComponents(kind, st)) continue;
+                if (kind == null) amount = Math.min(amount, st.getMaxStackSize());
+                ItemStack got = h.extractItem(i, amount - count, simulate);
+                if (got.isEmpty()) continue;
+                if (kind == null) kind = got.copyWithCount(1);
+                count += got.getCount();
+            }
+        }
+        return kind == null || count == 0 ? ItemStack.EMPTY : kind.copyWithCount(count);
+    }
+
+    @Override
+    public ItemStack put(Level level, BlockPos min, BlockPos max, ItemStack stack, boolean simulate) {
+        if (level.isClientSide() || stack.isEmpty()) return stack;
+        BlockPos a = lo(min, max), b = hi(min, max);
+        ItemStack left = stack.copy();
+
+        Item item = left.getItem();
+        if (item instanceof BlockItem bi && !(bi.getBlock() instanceof EntityBlock)) {
+            int per = StockpileSizeTable.INSTANCE.perCell();
+            BlockState place = bi.getBlock().defaultBlockState();
+            // Top up what is already there: piles of this block, and single blocks of it (which become piles).
+            for (Stockpiles.Area area : areas(level, a, b)) {
+                for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
+                    if (left.isEmpty() || per < 2) break;
+                    BlockPos bp = StockpileData.block(p);
+                    if (!level.isLoaded(bp)) continue;
+                    BlockState s = level.getBlockState(bp);
+                    Held h = held(level, bp, s);
+                    if (h == null || h.item() != item || h.count() >= per) continue;
+                    boolean pile = s.is(StockpileRegistry.PILE.get());
+                    if (!pile && (!s.is(bi.getBlock()) || h.count() != 1)) continue;   // a double slab stays as it is
+                    int add = Math.min(per - h.count(), left.getCount());
+                    left.shrink(add);
+                    if (simulate) continue;
+                    if (!pile) level.setBlock(bp, StockpileRegistry.PILE.get().defaultBlockState(), Block.UPDATE_ALL);
+                    if (level.getBlockEntity(bp) instanceof StockpilePileBlockEntity pb) pb.set(item, h.count() + add);
+                }
+            }
+            // Then new cells, lowest first, resting on the floor or on a block.
+            Set<BlockPos> filled = new HashSet<>();
+            for (Stockpiles.Area area : areas(level, a, b)) {
+                for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
+                    if (left.isEmpty()) break;
+                    BlockPos bp = StockpileData.block(p);
+                    if (!level.isLoaded(bp) || !level.getBlockState(bp).canBeReplaced()) continue;
+                    BlockPos below = bp.below();
+                    boolean resting = p.y() == area.y() || filled.contains(below) || !level.getBlockState(below).isAir();
+                    if (!resting || !place.canSurvive(level, bp)) continue;
+                    filled.add(bp);
+                    left.shrink(1);
+                    if (!simulate) level.setBlock(bp, place, Block.UPDATE_ALL);
+                }
+            }
+        }
+
+        for (IItemHandler h : containers(level, a, b)) {
+            if (left.isEmpty()) break;
+            left = ItemHandlerHelper.insertItemStacked(h, left, simulate);
+        }
+        return left;
+    }
+}

@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:saplings",
+    "#minecraft:small_flowers",
+    "#minecraft:tall_flowers",
+    "minecraft:pink_petals",
+    "minecraft:spore_blossom",
+    "#minecraft:candles",
+    "#minecraft:signs",
+    "#minecraft:hanging_signs",
+    "#minecraft:banners",
+    "minecraft:torch",
+    "minecraft:soul_torch",
+    "minecraft:redstone_torch",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "exile_core:stockpile_stake",
+    {
+      "id": "#c:seeds",
+      "required": false
+    }
+  ]
+}

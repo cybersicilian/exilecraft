@@ -1,0 +1,96 @@
+{
+  "ingredient": {
+    "item": "garnished:ender_egg_shell"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "id": "garnished:champion_omelette"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_champion_omelette"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_champion_omelette"
+        }
+      ],
+      "type": "create:pressing"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_champion_omelette"
+        },
+        {
+          "tag": "c:dusts/ender_pearl"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_champion_omelette"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_champion_omelette"
+        },
+        {
+          "item": "garnished:dimmed_scale"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_champion_omelette"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_champion_omelette"
+        },
+        {
+          "item": "garnished:pansophical_petal"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_champion_omelette"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_champion_omelette"
+        },
+        {
+          "amount": 250,
+          "fluid_tag": "c:dragon_breath",
+          "type": "fluid_tag"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_champion_omelette"
+        }
+      ],
+      "type": "create:filling"
+    }
+  ],
+  "transitional_item": {
+    "id": "garnished:incomplete_champion_omelette"
+  },
+  "type": "create:sequenced_assembly"
+}

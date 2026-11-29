@@ -1,0 +1,14 @@
+{
+  "type": "garnished:red_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/plated"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:red_plated_locometal",
+      "count": 1
+    }
+  ]
+}

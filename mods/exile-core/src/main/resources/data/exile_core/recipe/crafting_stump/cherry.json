@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "crafting_stump",
+  "ingredients": [
+    {
+      "tag": "minecraft:cherry_logs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "exile_core:cherry_crafting_stump"
+  }
+}

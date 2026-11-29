@@ -1,0 +1,14 @@
+{
+  "type": "garnished:green_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/pillar"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:green_locometal_pillar",
+      "count": 1
+    }
+  ]
+}

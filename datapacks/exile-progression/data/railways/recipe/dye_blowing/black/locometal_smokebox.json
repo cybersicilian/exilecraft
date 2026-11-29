@@ -1,0 +1,14 @@
+{
+  "type": "garnished:black_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/smokebox"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:black_locometal_smokebox",
+      "count": 1
+    }
+  ]
+}

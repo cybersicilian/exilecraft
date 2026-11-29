@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "farmersdelight:brown_mushroom_colony",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:red_mushroom_colony",
+      "required": false
+    },
+    {
+      "id": "oritech:wither_crop_block",
+      "required": false
+    },
+    {
+      "id": "quark:ancient_sapling",
+      "required": false
+    }
+  ]
+}

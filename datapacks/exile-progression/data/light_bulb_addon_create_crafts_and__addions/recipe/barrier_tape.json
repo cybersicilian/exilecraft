@@ -1,0 +1,26 @@
+{
+  "category": "building",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "R": {
+      "tag": "c:dyes/red"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "W": {
+      "tag": "c:dyes/white"
+    }
+  },
+  "pattern": [
+    "RPW",
+    "S S"
+  ],
+  "result": {
+    "count": 2,
+    "id": "light_bulb_addon_create_crafts_and__addions:barrier_tape"
+  },
+  "type": "minecraft:crafting_shaped"
+}

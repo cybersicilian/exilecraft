@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create_stats:strawberry",
+      "required": false
+    }
+  ]
+}

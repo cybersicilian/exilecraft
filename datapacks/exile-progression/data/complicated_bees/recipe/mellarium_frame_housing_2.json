@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "GAG",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "complicated_bees:mellarium_panel"
+    },
+    "A": {
+      "item": "complicated_bees:mellarium_frame_housing_1"
+    },
+    "G": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:mellarium_frame_housing_2",
+    "count": 1
+  }
+}

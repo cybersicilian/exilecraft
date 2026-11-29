@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "quark:acacia_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:ancient_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:azalea_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:bamboo_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:birch_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:blossom_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:cherry_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:crimson_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:dark_oak_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:jungle_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:mangrove_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:spruce_bookshelf",
+      "required": false
+    },
+    {
+      "id": "quark:warped_bookshelf",
+      "required": false
+    }
+  ]
+}

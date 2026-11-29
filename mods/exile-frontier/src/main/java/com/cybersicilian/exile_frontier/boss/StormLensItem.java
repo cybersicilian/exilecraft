@@ -1,0 +1,93 @@
+package com.cybersicilian.exile_frontier.boss;
+
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+
+/**
+ * Held up to a lightning rod on a mountain peak in a thunderstorm, it calls the Gale Orrery. One is used up per
+ * summon. The rod can be the one you are looking at or one right beside you.
+ */
+public class StormLensItem extends Item {
+    /** How high the peak has to be: well above the hills, where the Orrery drifts. */
+    public static final int MIN_Y = 140;
+
+    public StormLensItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!(level instanceof ServerLevel server)) {
+            return InteractionResultHolder.success(stack);
+        }
+        if (server.dimension() != Level.OVERWORLD) {
+            player.displayClientMessage(Component.translatable("exile_frontier.storm_lens.dimension"), true);
+            return InteractionResultHolder.fail(stack);
+        }
+        if (!server.isThundering()) {
+            player.displayClientMessage(Component.translatable("exile_frontier.storm_lens.calm"), true);
+            return InteractionResultHolder.fail(stack);
+        }
+        if (player.getY() < MIN_Y) {
+            player.displayClientMessage(Component.translatable("exile_frontier.storm_lens.low"), true);
+            return InteractionResultHolder.fail(stack);
+        }
+        BlockPos rod = findRod(server, player);
+        if (rod == null) {
+            player.displayClientMessage(Component.translatable("exile_frontier.storm_lens.no_rod"), true);
+            return InteractionResultHolder.fail(stack);
+        }
+        if (!server.getEntitiesOfClass(GaleOrreryEntity.class, player.getBoundingBox().inflate(128.0)).isEmpty()) {
+            player.displayClientMessage(Component.translatable("exile_frontier.storm_lens.already"), true);
+            return InteractionResultHolder.fail(stack);
+        }
+        GaleOrreryEntity orrery = FrontierRegistries.GALE_ORRERY.get().create(server);
+        if (orrery == null) {
+            return InteractionResultHolder.fail(stack);
+        }
+        orrery.moveTo(rod.getX() + 0.5, rod.getY() + 14.0, rod.getZ() + 0.5, 0.0F, 0.0F);
+        orrery.setTarget(player);
+        server.addFreshEntity(orrery);
+        server.playSound(null, rod, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 4.0F, 0.6F);
+        server.playSound(null, rod, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 3.0F, 0.5F);
+        server.sendParticles(ParticleTypes.ELECTRIC_SPARK, rod.getX() + 0.5, rod.getY() + 1.0, rod.getZ() + 0.5,
+                40, 0.3, 1.0, 0.3, 0.2);
+        server.sendParticles(ParticleTypes.CLOUD, rod.getX() + 0.5, rod.getY() + 14.0, rod.getZ() + 0.5,
+                80, 3.0, 1.0, 3.0, 0.05);
+        server.getServer().getPlayerList().broadcastSystemMessage(
+                Component.translatable("exile_frontier.boss.gale_orrery.summoned"), false);
+        stack.consume(1, player);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    /** The lightning rod the player is looking at, or failing that one within two blocks of them. */
+    private static BlockPos findRod(ServerLevel level, Player player) {
+        BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
+        if (hit.getType() == HitResult.Type.BLOCK && level.getBlockState(hit.getBlockPos()).is(Blocks.LIGHTNING_ROD)) {
+            return hit.getBlockPos();
+        }
+        BlockPos feet = player.blockPosition();
+        for (BlockPos pos : BlockPos.betweenClosed(feet.offset(-2, -1, -2), feet.offset(2, 2, 2))) {
+            if (level.getBlockState(pos).is(Blocks.LIGHTNING_ROD)) {
+                return pos.immutable();
+            }
+        }
+        return null;
+    }
+}

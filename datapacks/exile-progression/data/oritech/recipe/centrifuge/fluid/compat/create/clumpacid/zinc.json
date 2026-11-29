@@ -1,0 +1,37 @@
+{
+  "fluidInput": {
+    "fluid": "#c:sulfuric_acid"
+  },
+  "fluidOutputs": [
+    {
+      "amount": 250,
+      "fluid": "oritech:still_mineral_slurry"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:clumps/zinc"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "create",
+      "type": "neoforge:mod_loaded"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "jaopca",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "results": [
+    {
+      "count": 27,
+      "id": "create:zinc_nugget"
+    }
+  ],
+  "time": 150,
+  "type": "oritech:centrifuge_fluid"
+}

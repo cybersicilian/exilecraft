@@ -1,0 +1,16 @@
+{
+  "type": "garnished:brown_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "create:dyed_table_cloths"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "create:brown_table_cloth"
+      }
+    }
+  ]
+}

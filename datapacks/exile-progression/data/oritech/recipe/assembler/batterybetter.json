@@ -1,0 +1,24 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:plates/plastic"
+    },
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "oritech:basic_battery"
+    }
+  ],
+  "time": 96,
+  "type": "oritech:assembler"
+}

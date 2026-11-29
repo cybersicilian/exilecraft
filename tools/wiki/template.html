@@ -1,0 +1,842 @@
+<title>Starfall Wiki</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a wiki with a brass header bar, a left navigation rail and content with a right-floated infobox. */
+:root {
+  --ground: #e6d9b8; --ground-2: #dccca4; --panel: #f3ead3; --panel-2: #ebdfc0; --rule: #c4ad7d;
+  --ink: #2a2118; --ink-soft: #5e4c36; --ink-faint: #8c7853;
+  --brass: #a07a32; --brass-hi: #cfa94e; --brass-lo: #6e5020; --copper: #a8562f; --copper-hi: #d0784a;
+  --link: #7a3c22; --link-visit: #5c2a16; --res: #3d6f9c; --res-glow: rgba(106,163,209,.28);
+  --slot: #8f7a58; --slot-in: #c9b48a; --slot-edge: #5e4c36;
+  --bar: #3d3023; --bar-ink: #f8ebbd; --bar-soft: #c9b48a;
+  --good: #46644a; --warn: #8e3a3c;
+  --f-display: "Pixelify Sans", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --step--1: .8125rem; --step-0: .9375rem; --step-1: 1.125rem; --step-2: 1.375rem; --step-3: 1.875rem; --step-4: 2.5rem;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #151417; --ground-2: #1c1a1e; --panel: #232126; --panel-2: #2a2724; --rule: #4a3b25;
+  --ink: #e9dcb6; --ink-soft: #c9b48a; --ink-faint: #8c7853;
+  --brass: #cfa94e; --brass-hi: #f0d98a; --brass-lo: #6e5020; --copper: #d0784a; --copper-hi: #eea57a;
+  --link: #eea57a; --link-visit: #d0784a; --res: #9fcdef; --res-glow: rgba(106,163,209,.22);
+  --slot: #33303a; --slot-in: #1c1a1e; --slot-edge: #4a4350;
+  --bar: #2a2118; --bar-ink: #f0d98a; --bar-soft: #b8a77e;
+  --good: #82bba3; --warn: #e08a7a; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --ground: #151417; --ground-2: #1c1a1e; --panel: #232126; --panel-2: #2a2724; --rule: #4a3b25;
+  --ink: #e9dcb6; --ink-soft: #c9b48a; --ink-faint: #8c7853;
+  --brass: #cfa94e; --brass-hi: #f0d98a; --brass-lo: #6e5020; --copper: #d0784a; --copper-hi: #eea57a;
+  --link: #eea57a; --link-visit: #d0784a; --res: #9fcdef; --res-glow: rgba(106,163,209,.22);
+  --slot: #33303a; --slot-in: #1c1a1e; --slot-edge: #4a4350;
+  --bar: #2a2118; --bar-ink: #f0d98a; --bar-soft: #b8a77e;
+  --good: #82bba3; --warn: #e08a7a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 70px; }
+body { background: var(--ground); color: var(--ink); font: 400 var(--step-0)/1.6 var(--f-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bar); }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--res); outline-offset: 2px; border-radius: 2px; }
+code { font: 500 .85em var(--f-mono); background: var(--panel-2); padding: .05em .35em; border-radius: 3px; }
+h1, h2, h3, h4 { text-wrap: balance; }
+
+/* ---- header bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bar);
+  border-bottom: 3px solid var(--brass-lo); box-shadow: inset 0 -1px 0 var(--brass), 0 2px 8px rgba(0,0,0,.25);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top-in { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 14px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--bar-ink); font: 700 1.3rem/1 var(--f-display); letter-spacing: .02em; white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand canvas { width: 32px; height: 32px; image-rendering: pixelated; }
+.brand small { display: block; font: 500 .62rem/1.2 var(--f-body); color: var(--bar-soft); letter-spacing: .08em; text-transform: uppercase; }
+.search { position: relative; flex: 1; max-width: 520px; margin-left: auto; }
+.search input { width: 100%; height: 36px; border-radius: 4px; border: 1px solid var(--brass-lo); background: var(--panel); color: var(--ink);
+  padding: 0 12px 0 34px; font: 400 var(--step-0) var(--f-body); box-shadow: inset 0 1px 3px rgba(0,0,0,.25); }
+.search svg { position: absolute; left: 10px; top: 10px; width: 16px; height: 16px; fill: none; stroke: var(--ink-faint); stroke-width: 2; }
+.sugg { position: absolute; top: 40px; left: 0; right: 0; background: var(--panel); border: 1px solid var(--brass); border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.3); max-height: 70vh; overflow: auto; z-index: 40; }
+.sugg a { display: flex; gap: 10px; align-items: center; padding: 6px 10px; color: var(--ink); }
+.sugg a.on, .sugg a:hover { background: var(--panel-2); text-decoration: none; }
+.sugg .k { margin-left: auto; font-size: var(--step--1); color: var(--ink-faint); white-space: nowrap; }
+.menu-btn { display: none; background: none; border: 1px solid var(--brass-lo); color: var(--bar-ink); border-radius: 4px; height: 36px; width: 40px; cursor: pointer; font-size: 18px; }
+.theme-btn { background: none; border: 1px solid var(--brass-lo); color: var(--bar-ink); border-radius: 4px; height: 36px; padding: 0 10px; cursor: pointer; font: 500 var(--step--1) var(--f-body); }
+
+/* ---- shell */
+.shell { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 212px minmax(0, 1fr); gap: 22px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+.rail { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 90px); overflow: auto; font-size: var(--step--1); }
+.rail h4 { font: 700 .72rem/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 18px 0 6px; }
+.rail h4:first-child { margin-top: 0; }
+.rail a { display: flex; justify-content: space-between; padding: 3px 8px; border-radius: 3px; color: var(--ink-soft); }
+.rail a:hover { background: var(--panel-2); color: var(--ink); text-decoration: none; }
+.rail a.on { background: var(--panel); color: var(--ink); box-shadow: inset 2px 0 0 var(--brass); }
+.rail a span { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+main { min-width: 0; }
+.page { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 22px 26px 26px;
+  box-shadow: 0 1px 0 var(--brass-lo), 0 6px 18px rgba(0,0,0,.08); }
+.crumbs { font-size: var(--step--1); color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.crumbs a { color: var(--ink-soft); }
+.page h1 { font: 700 var(--step-3)/1.15 var(--f-display); margin: 4px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--rule); letter-spacing: .01em; }
+.page h2 { font: 700 var(--step-2)/1.2 var(--f-display); margin: 26px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); clear: none; }
+.page h3 { font: 600 var(--step-1)/1.3 var(--f-body); margin: 18px 0 6px; }
+.page p { margin: 0 0 12px; max-width: 72ch; }
+.page ul, .page ol { margin: 0 0 12px; padding-left: 22px; max-width: 72ch; }
+.page blockquote { margin: 0 0 10px; padding: 8px 14px; border-left: 3px solid var(--brass); background: var(--panel-2); font-style: italic; max-width: 72ch; border-radius: 0 4px 4px 0; }
+.cutnote { padding: 8px 12px; border: 1px solid var(--warn); border-radius: 4px; color: var(--warn); max-width: 72ch; }
+.note { color: var(--ink-faint); font-style: italic; }
+.tip { color: var(--ink-soft); font-style: italic; }
+.body::after { content: ""; display: block; clear: both; }
+
+/* ---- infobox */
+.ib { float: right; width: 300px; margin: 0 0 16px 22px; background: var(--panel-2); border: 1px solid var(--brass-lo);
+  border-radius: 6px; overflow: hidden; font-size: var(--step--1); box-shadow: inset 0 0 0 1px var(--brass-hi), 0 2px 8px rgba(0,0,0,.12); }
+.ib-h { background: linear-gradient(var(--brass-hi), var(--brass)); color: #2e2118; text-align: center; font: 700 var(--step-1)/1.2 var(--f-display); padding: 7px 10px; border-bottom: 1px solid var(--brass-lo); }
+.ib-type { text-align: center; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); padding: 6px 0 0; }
+.ib-img { display: grid; place-items: center; padding: 14px; }
+.ib-img .slot { width: 96px; height: 96px; }
+.ib-img figure { margin: 0; text-align: center; }
+.ib-img figure img { max-width: 100%; border-radius: 4px; border: 1px solid var(--rule); }
+.ib-img figcaption { font-size: .72rem; color: var(--ink-faint); margin-top: 4px; }
+.ib table { width: 100%; border-collapse: collapse; }
+.ib th { text-align: left; vertical-align: top; width: 38%; padding: 6px 8px 6px 12px; color: var(--ink-soft); font-weight: 600; border-top: 1px solid var(--rule); }
+.ib td { padding: 6px 12px 6px 4px; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.ib .grp { background: var(--panel); text-align: center; font-weight: 700; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brass-lo); padding: 5px; }
+:root[data-theme="dark"] .ib .grp { color: var(--brass); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ib .grp { color: var(--brass); } }
+.ib .id { font: 400 .72rem var(--f-mono); color: var(--ink-faint); text-align: center; padding: 6px; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.swatches { display: flex; gap: 4px; flex-wrap: wrap; }
+.sw { width: 18px; height: 18px; border-radius: 3px; border: 1px solid var(--slot-edge); display: inline-block; }
+
+/* ---- slots and sprites */
+.slot { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; background: var(--slot-in);
+  border: 2px solid var(--slot-edge); border-right-color: var(--slot); border-bottom-color: var(--slot); border-radius: 2px; position: relative; }
+.slot img, .slot canvas { width: 75%; height: 75%; image-rendering: pixelated; }
+.slot .n { position: absolute; right: 1px; bottom: -2px; font: 700 .7rem var(--f-display); color: #fff; text-shadow: 1px 1px 0 #000, -1px 0 0 #000; }
+.glyph { width: 75%; height: 75%; display: grid; place-items: center; border-radius: 3px; font: 700 .7rem/1 var(--f-display); color: var(--bar-ink);
+  background: linear-gradient(135deg, var(--brass), var(--brass-lo)); }
+.glyph.k-mob, .glyph.k-boss { background: linear-gradient(135deg, var(--copper), #4a2416); }
+.glyph.k-biome, .glyph.k-species { background: linear-gradient(135deg, #57937f, #24443d); }
+.glyph.k-potion, .glyph.k-ingredient { background: linear-gradient(135deg, #6aa3d1, #3d6f9c); }
+.glyph.k-skill, .glyph.k-perk, .glyph.k-feat, .glyph.k-background { background: linear-gradient(135deg, #8d99a5, #3c434b); }
+.il { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; line-height: 1.2; }
+.il .slot { width: 26px; height: 26px; border-width: 1px; }
+.il .c { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.tag { font: 500 .8em var(--f-mono); color: var(--ink-soft); }
+
+/* ---- tables */
+.tw { overflow-x: auto; margin: 0 0 14px; max-width: 100%; }
+table.wt { border-collapse: collapse; font-size: var(--step--1); min-width: 50%; }
+.wt th { background: var(--panel-2); text-align: left; font-weight: 600; padding: 6px 10px; border: 1px solid var(--rule); color: var(--ink-soft); }
+.wt td { padding: 6px 10px; border: 1px solid var(--rule); vertical-align: top; }
+.wt td.num, .wt th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wt .sub { color: var(--ink-faint); font-size: .92em; }
+.wt.perks td { min-width: 140px; }
+.recipes td { vertical-align: middle; }
+.recipes .ings { display: flex; flex-direction: column; gap: 4px; }
+.recipes .st { white-space: nowrap; }
+.cui { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px; background: var(--slot); border: 2px solid var(--slot-edge); border-radius: 4px; width: max-content; max-width: 100%; }
+.cgrid { display: grid; gap: 2px; }
+.cins { display: flex; flex-wrap: wrap; gap: 2px; max-width: 230px; }
+.couts { display: flex; flex-direction: column; gap: 4px; }
+.cui .slot { width: 36px; height: 36px; }
+.cui .slot.big { width: 48px; height: 48px; }
+.cui .gs { display: inline-flex; }
+.cui a.gs:hover .slot { border-color: var(--brass-hi); }
+.arrow { width: 26px; height: 18px; flex: none; background: var(--slot-in); clip-path: polygon(0 35%, 60% 35%, 60% 0, 100% 50%, 60% 100%, 60% 65%, 0 65%); }
+.recipes .sub { margin-top: 4px; }
+.grid3 { display: inline-grid; grid-template-columns: repeat(3, 28px); gap: 2px; padding: 4px; background: var(--panel-2); border: 1px solid var(--rule); border-radius: 3px; margin-top: 4px; }
+.grid3 .slot { width: 28px; height: 28px; border-width: 1px; }
+details.rg summary { cursor: pointer; color: var(--ink-faint); font-size: .85em; }
+.bar { height: 6px; background: var(--panel-2); border-radius: 3px; overflow: hidden; min-width: 60px; }
+.bar i { display: block; height: 100%; background: var(--copper); }
+
+/* ---- navbox and categories */
+.navbox { clear: both; margin-top: 26px; border: 1px solid var(--brass-lo); border-radius: 6px; overflow: hidden; font-size: var(--step--1); }
+.navbox > summary { list-style: none; background: linear-gradient(var(--brass-hi), var(--brass)); color: #2e2118; text-align: center; font: 700 var(--step-0) var(--f-display); padding: 6px 10px; cursor: pointer; }
+.navbox > summary::-webkit-details-marker { display: none; }
+.navbox > summary::after { content: " ▾"; font-size: .8em; }
+.navbox:not([open]) > summary::after { content: " ▸"; }
+.nb-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); border-top: 1px solid var(--rule); }
+.nb-row > b { background: var(--panel-2); padding: 6px 10px; color: var(--ink-soft); text-align: right; }
+.nb-row > div { padding: 6px 10px; line-height: 1.8; }
+.nb-row > div a:not(:last-child)::after { content: " · "; color: var(--ink-faint); }
+.nb-row > div a.cur { font-weight: 700; color: var(--ink); }
+.cats { clear: both; margin-top: 22px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel-2); font-size: var(--step--1); }
+.cats b { margin-right: 6px; }
+.cats a:not(:last-child)::after { content: " | "; color: var(--ink-faint); }
+
+/* ---- listings */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; margin: 0 0 14px; }
+.card { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--ink); min-width: 0; }
+.card:hover { border-color: var(--brass); text-decoration: none; background: var(--panel-2); }
+.card .slot { width: 30px; height: 30px; }
+.card span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card small { display: block; color: var(--ink-faint); font-size: .72rem; }
+.letter { font: 700 var(--step-1) var(--f-display); color: var(--brass-lo); margin: 14px 0 6px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.chip { border: 1px solid var(--rule); background: var(--panel-2); color: var(--ink-soft); border-radius: 999px; padding: 2px 10px; font: 500 var(--step--1) var(--f-body); cursor: pointer; }
+.chip.on { background: var(--brass); color: #2e2118; border-color: var(--brass-lo); }
+
+/* ---- main page */
+.hero { position: relative; overflow: hidden; border-radius: 6px; border: 1px solid var(--brass-lo); background: #151417; color: #e9dcb6; padding: 28px 28px 24px; margin-bottom: 18px; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero > div { position: relative; }
+.hero h1 { font: 700 var(--step-4)/1 var(--f-display); color: #f0d98a; margin: 0 0 6px; border: 0; padding: 0; text-shadow: 0 2px 0 #3e2c10; }
+.hero p { margin: 0 0 14px; color: #c9b48a; max-width: 60ch; }
+.hero .stats { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--step--1); color: #b8a77e; }
+.hero .stats b { color: #f0d98a; font: 700 var(--step-1) var(--f-display); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.mp { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.box > h2 { margin: 0; padding: 7px 14px; font: 700 var(--step-1) var(--f-display); background: linear-gradient(var(--brass-hi), var(--brass)); color: #2e2118; border-bottom: 1px solid var(--brass-lo); }
+.box > .in { padding: 12px 14px; }
+.ladder { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.rung { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); background: var(--panel-2); min-width: 0; }
+.rung:hover { border-color: var(--brass); text-decoration: none; }
+.rung .no { font: 700 var(--step-2)/1 var(--f-display); color: var(--copper); width: 26px; text-align: center; flex: none; font-variant-numeric: tabular-nums; }
+.rung span { font-size: var(--step--1); line-height: 1.25; min-width: 0; }
+.rung.hm .no { color: var(--res); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; }
+.tile { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel-2); color: var(--ink); font-weight: 600; }
+.tile:hover { border-color: var(--brass); text-decoration: none; }
+.tile span { color: var(--ink-faint); font-weight: 400; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.guides { display: grid; gap: 6px; }
+.guides a { display: block; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); background: var(--panel-2); }
+.guides a:hover { border-color: var(--brass); text-decoration: none; }
+.guides small { display: block; color: var(--ink-faint); }
+.quote { font-style: italic; color: var(--ink-soft); margin: 0 0 6px; }
+.quote + div { font-size: var(--step--1); color: var(--ink-faint); }
+.meta { font-size: var(--step--1); color: var(--ink-faint); }
+.loading { padding: 60px 0; text-align: center; color: var(--ink-faint); font-family: var(--f-display); }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; position: static; max-height: none; }
+  .rail.open { display: block; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; }
+  .menu-btn { display: inline-block; }
+  .mp { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .brand b { display: none; }
+  .theme-btn { display: none; }
+  .page { padding: 16px; }
+  .ib { float: none; width: 100%; margin: 0 0 16px; }
+  .nb-row { grid-template-columns: minmax(0, 1fr); }
+  .nb-row > b { text-align: left; }
+  .hero h1 { font-size: var(--step-3); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<header class="top"><div class="top-in">
+  <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+  <a class="brand" href="#main"><canvas id="logo" width="16" height="16"></canvas><b>Starfall Wiki<small>Friendsgiving 2027</small></b></a>
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+    <input id="q" type="search" placeholder="Search items, mobs, perks…" autocomplete="off" aria-label="Search the wiki">
+    <div class="sugg" id="sugg" hidden></div>
+  </div>
+  <button class="theme-btn" id="theme-btn" type="button">Theme</button>
+</div></header>
+
+<div class="shell">
+  <nav class="rail" id="rail"></nav>
+  <main id="view"><div class="loading">Opening the archive…</div></main>
+</div>
+
+<script>/*__INLINE__*/</script>
+<script>
+(() => {
+"use strict";
+let W, SP;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const TYPE = { item: "Items", block: "Blocks", mob: "Mobs", boss: "Bosses", biome: "Biomes", npc: "Town folk", potion: "Potions",
+  food: "Food", skill: "Skills", perk: "Perks", feat: "Feats", background: "Backgrounds", material: "Materials", species: "Flora and fauna",
+  ingredient: "Alchemy ingredients", station: "Crafting stations", vehicle: "Vehicles", room: "Rooms", act: "Acts", mod: "Mods", chest: "Loot chests",
+  set: "Sets", structure: "Structures", mechanic: "Mechanics" };
+const ONE = { item: "Item", block: "Block", mob: "Mob", boss: "Boss", biome: "Place", npc: "Town folk", potion: "Brew", food: "Food",
+  skill: "Skill", perk: "Perk", feat: "Feat", background: "Background", material: "Material", species: "Species", ingredient: "Ingredient",
+  station: "Station", vehicle: "Vehicle", room: "Room", act: "Act", mod: "Mod", chest: "Loot chest", guide: "Guide",
+  set: "Set", structure: "Structure", mechanic: "Mechanic" };
+const BROWSE = ["item", "block", "material", "mob", "boss", "biome", "npc", "potion", "ingredient", "food", "species", "skill", "perk", "feat", "background", "station", "vehicle", "room", "set", "structure", "mechanic", "chest", "mod"];
+
+/* ------------------------------------------------ sprites */
+const imgCache = new Map();
+function loadImg(src) {
+  if (imgCache.has(src)) return imgCache.get(src);
+  const p = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  imgCache.set(src, p); return p;
+}
+const spriteCache = new Map();
+async function spriteURL(sp) {
+  const key = JSON.stringify(sp);
+  if (spriteCache.has(key)) return spriteCache.get(key);
+  const job = (async () => {
+    if (sp.i) { const im = SP[sp.i] && await loadImg(SP[sp.i]); if (!im) return null; return frame(im); }
+    if (sp.b) {
+      const [ti, si, ri] = await Promise.all(sp.b.map(t => SP[t] ? loadImg(SP[t]) : null));
+      if (!ti && !si) return null;
+      return cube(ti || si, si || ti, ri || si || ti);
+    }
+    if (sp.l) { // layered flat item
+      const ims = await Promise.all(sp.l.map(k => SP[k] ? loadImg(SP[k]) : null));
+      const ok = ims.filter(Boolean); if (!ok.length) return null;
+      const w = ok[0].width, c = document.createElement("canvas"); c.width = c.height = w;
+      const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+      for (const im of ok) g.drawImage(im, 0, 0, im.width, im.width, 0, 0, w, w);
+      return c.toDataURL();
+    }
+    if (sp.q) return model3d(SP["q:" + sp.q]);
+    if (sp.f) { const im = SP[sp.f] && await loadImg(SP[sp.f]); if (!im) return null; return face(im); }
+    if (sp.e) {
+      const im = SP[sp.e] && await loadImg(SP[sp.e]);
+      if (!im) return null;
+      const w = im.naturalWidth, h = im.naturalHeight, u = w / 64;
+      if (!(w >= 64 && (h === w || h * 2 === w))) return SP[sp.e];
+      // humanoid and creeper-style layouts: the head's front face sits at (8, 8) in 64-wide units
+      const c = document.createElement("canvas"); c.width = c.height = 64;
+      const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+      g.drawImage(im, 8 * u, 8 * u, 8 * u, 8 * u, 0, 0, 64, 64);
+      if (h * 2 !== w) g.drawImage(im, 40 * u, 8 * u, 8 * u, 8 * u, 0, 0, 64, 64);  // hat layer on 64x64 skins
+      return c.toDataURL();
+    }
+    return null;
+  })();
+  spriteCache.set(key, job); return job;
+}
+async function model3d(quads) { // a rendered 3D model: textured quads from build.py's models.py
+  if (!quads || !quads.length) return null;
+  const ims = new Map();
+  await Promise.all([...new Set(quads.map(q => q[0]))].map(async k => ims.set(k, SP[k] ? await loadImg(SP[k]) : null)));
+  const S = 128, k = S / 64, c = document.createElement("canvas"); c.width = c.height = S;
+  const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+  for (const [t, u0, v0, u1, v1, ax, ay, bx, by, cx, cy, shade] of quads) {
+    const im = ims.get(t); if (!im) continue;
+    const W = im.width, H = Math.min(im.height, im.width) || W; // first frame of animated strips
+    const sx = u0 * W, sy = v0 * H, sw = Math.max((u1 - u0) * W, .01), sh = Math.max((v1 - v0) * H, .01);
+    g.save();
+    g.setTransform((bx - ax) * k / sw, (by - ay) * k / sw, (cx - ax) * k / sh, (cy - ay) * k / sh, ax * k, ay * k);
+    // pad the source a hair so neighbouring faces meet without seams
+    g.drawImage(im, sx, sy, sw, sh, -0.02 * sw, -0.02 * sh, sw * 1.04, sh * 1.04);
+    if (shade) {
+      g.globalCompositeOperation = "source-atop";
+      g.fillStyle = `rgba(0,0,0,${shade})`; g.fillRect(-0.02 * sw, -0.02 * sh, sw * 1.04, sh * 1.04);
+    }
+    g.restore();
+  }
+  return c.toDataURL();
+}
+function frame(im) { // first frame of an animated strip
+  if (im.height <= im.width) return im.src;
+  const c = document.createElement("canvas"); c.width = c.height = im.width;
+  c.getContext("2d").drawImage(im, 0, 0, im.width, im.width, 0, 0, im.width, im.width);
+  return c.toDataURL();
+}
+function face(im) { // the front of a 64x64 skin's head
+  const s = im.width / 64, c = document.createElement("canvas"); c.width = c.height = 8 * s;
+  const x = c.getContext("2d"); x.imageSmoothingEnabled = false;
+  x.drawImage(im, 8 * s, 8 * s, 8 * s, 8 * s, 0, 0, 8 * s, 8 * s);
+  x.drawImage(im, 40 * s, 8 * s, 8 * s, 8 * s, 0, 0, 8 * s, 8 * s);
+  return c.toDataURL();
+}
+function cube(top, side, right) { // an isometric block from its top and side textures
+  const S = 64, c = document.createElement("canvas"); c.width = c.height = S;
+  const x = c.getContext("2d"); x.imageSmoothingEnabled = false;
+  const tw = top.width, sw = side.width;
+  const face = (img, w, a, b, cc, d, e, f, shade) => {
+    x.setTransform(a / w, b / w, cc / w, d / w, e, f);
+    x.drawImage(img, 0, 0, w, w, 0, 0, w, w);
+    if (shade) { x.fillStyle = `rgba(0,0,0,${shade})`; x.fillRect(0, 0, w, w); }
+  };
+  face(top, tw, S / 2, -S / 4, S / 2, S / 4, 0, S / 4, 0);
+  face(side, sw, S / 2, S / 4, 0, S / 2, 0, S / 4, .18);
+  face(right, right.width, S / 2, -S / 4, 0, S / 2, S / 2, S / 2, .36);
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  return c.toDataURL();
+}
+function glyph(title, k) {
+  const ini = String(title || "?").replace(/^the /i, "").split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase();
+  return `<span class="glyph k-${esc(k || "item")}">${esc(ini)}</span>`;
+}
+function slotHTML(sp, title, k, n, cls = "") {
+  const id = "s" + Math.random().toString(36).slice(2, 9);
+  if (sp) queueMicrotask(() => spriteURL(sp).then(u => { const el = document.getElementById(id); if (el && u) { const k = el.querySelector(".n"); el.innerHTML = `<img alt="" src="${u}">` + (k ? k.outerHTML : ""); } }));
+  return `<span class="slot ${cls}" id="${id}">${glyph(title, k)}${n && n != 1 ? `<span class="n">${esc(n)}</span>` : ""}</span>`;
+}
+
+/* ------------------------------------------------ indexes */
+let PAGES, BYSLUG, CATS, BYID, BYTITLE;
+function index() {
+  PAGES = W.pages; BYSLUG = new Map(); CATS = new Map(); BYID = new Map(); BYTITLE = new Map();
+  for (const p of PAGES) {
+    BYSLUG.set(p.s, p);
+    if (p.id) BYID.set(p.id, p);
+    BYTITLE.set(p.t.toLowerCase(), p);
+    for (const c of p.c || []) { if (!CATS.has(c)) CATS.set(c, []); CATS.get(c).push(p); }
+  }
+  for (const g of W.guides) BYSLUG.set(g.s, g);
+}
+const catSlug = c => "cat-" + slugify(c);
+function catFromSlug(s) { for (const c of CATS.keys()) if (catSlug(c) === s) return c; return null; }
+function itemInfo(rid) {
+  const p = BYID.get(rid); const it = W.items[rid] || {};
+  return { t: p ? p.t : (it.t || rid.split(":").pop().replace(/_/g, " ")), s: p ? p.s : it.s, sp: p ? p.sp : it.sp, k: p ? p.k : "item" };
+}
+function itemLink(rid, n) {
+  if (rid.startsWith("#")) return tagLink(rid.slice(1), n);
+  const i = itemInfo(rid);
+  const name = i.s ? `<a href="#${i.s}">${esc(i.t)}</a>` : `<span>${esc(i.t)}</span>`;
+  return `<span class="il">${slotHTML(i.sp, i.t, i.k)}${name}${n && n != 1 ? ` <span class="c">×${esc(n)}</span>` : ""}</span>`;
+}
+const cyclers = [];
+function tagLink(tag, n, opts) {
+  const mem = opts || W.tags[tag] || [];
+  const id = "t" + Math.random().toString(36).slice(2, 9);
+  if (mem.length > 1) cyclers.push({ id, mem, i: 0 });
+  const first = mem[0] ? itemInfo(mem[0]) : null;
+  const label = tag ? `<span title="Any item tagged ${esc(tag)}">Any ${esc(tagName(tag))}</span>` : (first ? (first.s ? `<a href="#${first.s}">${esc(first.t)}</a>` : esc(first.t)) : "");
+  return `<span class="il" id="${id}">${slotHTML(first && first.sp, first ? first.t : tag, "item")}${label}${n && n != 1 ? ` <span class="c">×${esc(n)}</span>` : ""}</span>`;
+}
+function tagName(tag) { const p = tag.split(":").pop().split("/"); return (p.length > 1 ? p.slice(1).join(" ") + " " + p[0] : p[0]).replace(/_/g, " "); }
+setInterval(() => {
+  for (const c of cyclers) {
+    const el = document.getElementById(c.id); if (!el) continue;
+    c.i = (c.i + 1) % c.mem.length; const inf = itemInfo(c.mem[c.i]);
+    const slot = el.querySelector(".slot");
+    const keep = slot && slot.querySelector(".n"), tail = keep ? keep.outerHTML : "";
+    if (inf.sp) spriteURL(inf.sp).then(u => { if (u && slot) slot.innerHTML = `<img alt="" src="${u}">` + tail; });
+    else if (slot) slot.innerHTML = glyph(inf.t, "item") + tail;
+    slot && (slot.title = inf.t);
+  }
+}, 1200);
+function hydrate(root) {
+  root.querySelectorAll(".il[data-i]").forEach(el => {
+    const rid = el.dataset.i, n = el.dataset.n;
+    el.outerHTML = rid.startsWith("#") ? tagLink(rid.slice(1), n) : itemLink(rid, n);
+  });
+}
+function slotFor(s) {
+  if (s.fl) return `<span class="il">${slotHTML(null, W.fluids[s.fl] || s.fl, "potion")}<span>${esc(W.fluids[s.fl] || s.fl)}</span>${s.n ? ` <span class="c">${esc(s.n)} mB</span>` : ""}</span>`;
+  if (s.tag) return tagLink(s.tag, s.n, s.o);
+  if ((s.o || []).length > 1) return tagLink("", s.n, s.o);
+  return s.o && s.o[0] ? itemLink(s.o[0], s.n) : "?";
+}
+
+/* ------------------------------------------------ pieces */
+function stationLink(name) {
+  const p = BYTITLE.get(String(name).toLowerCase()) || BYTITLE.get(String(name).replace(/^(Oritech|Create|Core) /, "").toLowerCase());
+  return p ? `<a href="#${p.s}">${esc(name)}</a>` : esc(name);
+}
+function uiSlot(s, big) {
+  // one slot of a crafting UI: sprite, count, hover name, link, and cycling for tags
+  if (!s) return `<span class="slot${big ? " big" : ""}"></span>`;
+  if (s.fl) { const n = W.fluids[s.fl] || s.fl; return `<span class="slot${big ? " big" : ""}" title="${esc(n)}${s.n ? " · " + esc(s.n) + " mB" : ""}">${glyph(n, "potion")}</span>`; }
+  const mem = s.o || [];
+  const inf = mem[0] ? itemInfo(mem[0]) : { t: s.tag || "?", k: "item" };
+  const id = "g" + Math.random().toString(36).slice(2, 9);
+  if (mem.length > 1) cyclers.push({ id, mem, i: 0 });
+  const label = s.tag ? `Any ${tagName(s.tag)}` : inf.t;
+  const inner = slotHTML(inf.sp, inf.t, inf.k, s.n, big ? "big" : "");
+  return inf.s && mem.length === 1 ? `<a class="gs" id="${id}" href="#${inf.s}" title="${esc(label)}">${inner}</a>` : `<span class="gs il" id="${id}" title="${esc(label)}">${inner}</span>`;
+}
+function craftUI(r) {
+  const outs = r.out.map(o => uiSlot(o, true)).join("");
+  const arrow = `<span class="arrow" aria-hidden="true"></span>`;
+  if (r.g) {
+    const h = r.g.length, w = Math.max(...r.g.map(row => row.length));
+    const isTable = /crafting grid/i.test(r.st);
+    const W2 = isTable ? Math.max(3, w) : w, H2 = isTable ? Math.max(3, h) : h;
+    let cells = "";
+    for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) cells += uiSlot(r.g[y] && r.g[y][x]);
+    return `<div class="cui"><div class="cgrid" style="grid-template-columns:repeat(${W2}, 36px)">${cells}</div>${arrow}<div class="couts">${outs}</div></div>`;
+  }
+  const shapeless = /crafting_shapeless/.test(r.ty);
+  const ins = r.in.map(s => uiSlot(s)).join("");
+  return `<div class="cui"><div class="cins">${ins}</div>${arrow}<div class="couts">${outs}</div></div>${shapeless ? `<div class="sub">Shapeless: any arrangement</div>` : ""}`;
+}
+function recipeTable(ids, title) {
+  if (!ids || !ids.length) return "";
+  const rows = ids.slice(0, 120).map(i => {
+    const r = W.recipes[i];
+    const outs = r.out.map(slotFor).join("<br>");
+    const names = `<div class="ings">${r.in.map(slotFor).join("")}</div>`;
+    return `<tr><td>${outs}</td><td>${craftUI(r)}<details class="rg"><summary>Ingredients</summary>${names}</details></td><td class="st">${stationLink(r.st)}${r.time ? `<div class="sub">${esc(r.time)}${/s$/.test(r.time) ? "" : " ticks"}</div>` : ""}</td></tr>`;
+  }).join("");
+  const more = ids.length > 120 ? `<p class="note">Showing 120 of ${ids.length} recipes.</p>` : "";
+  return `<h2>${esc(title)}</h2><div class="tw"><table class="wt recipes"><thead><tr><th>Result</th><th>Recipe</th><th>Station</th></tr></thead><tbody>${rows}</tbody></table></div>${more}`;
+}
+function dropsTable(dr, title = "Drops") {
+  if (!dr || !dr.length) return "";
+  const rows = dr.map(d => `<tr><td>${itemLink(d.id)}</td><td class="num">${esc(d.n)}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar"><i style="width:${Math.min(100, d.p * 100)}%"></i></div><span class="num">${(d.p * 100).toFixed(d.p < .1 ? 1 : 0)}%</span></div></td><td class="num">${esc(d.r)}</td></tr>`).join("");
+  return `<h2>${esc(title)}</h2><div class="tw"><table class="wt"><thead><tr><th>Item</th><th>Quantity</th><th>Chance per roll</th><th>Rolls</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function infobox(p) {
+  const rows = [];
+  const grp = t => rows.push(`<tr><td colspan="2" class="grp">${esc(t)}</td></tr>`);
+  const row = (k, v) => v !== undefined && v !== null && v !== "" && rows.push(`<tr><th>${esc(k)}</th><td>${v}</td></tr>`);
+  let img = "";
+  if (p.art) img = `<figure><img alt="${esc(p.t)} concept art" src="${SP["art:" + p.art.src]}"><figcaption>${esc(p.art.cap)}</figcaption></figure>`;
+  else img = slotHTML(p.sp, p.t, p.k);
+  if (p.art && p.sp) img += `<div style="margin-top:8px">${slotHTML(p.sp, p.t, p.k)}</div>`;
+  grp("Details");
+  row("Type", esc(p.sub ? `${ONE[p.k] || p.k} · ${p.sub}` : (ONE[p.k] || p.k)));
+  if (p.m && W.mods[p.m]) row("Mod", modLink(p.m));
+  if (p.a !== undefined && p.a !== null && p.k !== "act") row("Act", actLink(p.a));
+  if (p.led && p.led.gate) row("Gate", esc(p.led.gate));
+  for (const [k, v] of p.ib || []) if (!(k === "Act" && p.a !== undefined)) row(k, v);
+  if (p.food) {
+    grp("Nutrition");
+    const f = p.food;
+    row("Calories", `<b>${esc(f.calories)}</b> kcal`);
+    row("Carbs · protein · fat", `${esc(f.carbs)} · ${esc(f.protein)} · ${esc(f.fat)}`);
+    row("Vitamins", esc(f.vitamins));
+    row("Tier", esc(cap(f.tier)));
+    row("Group", esc(cap(f.group)));
+  }
+  if (p.ore) {
+    grp("Generation");
+    row("Height", `Y ${esc(p.ore.min_y)} to ${esc(p.ore.max_y)}`);
+    row("Vein size", esc(p.ore.size));
+    row("Veins per chunk", esc(p.ore.count));
+  }
+  if (p.biome) {
+    grp("Climate");
+    const b = p.biome;
+    if (b.temp !== undefined) row("Temperature", esc(b.temp));
+    if (b.rain !== undefined) row("Downfall", esc(b.rain));
+    const sw = ["sky", "fog", "water", "grass", "foliage"].filter(k => b[k] !== undefined && b[k] !== null)
+      .map(k => `<span class="sw" title="${k}" style="background:#${Number(b[k]).toString(16).padStart(6, "0")}"></span>`).join("");
+    if (sw) row("Colours", `<span class="swatches">${sw}</span>`);
+  }
+  if (p.mxp) { grp("Exile Core"); for (const [k, v] of Object.entries(p.mxp)) row(cap(k) + " XP", esc(v)); }
+  if (p.led) {
+    grp("Progression ledger");
+    const L = p.led, lab = { change: "Change", mechanism: "How", station: "Made at", skill: "Skill", level: "Skill level", replaced_by: "Replaced by", notes: "Notes", family: "Ledger family" };
+    for (const k of ["change", "mechanism", "station", "skill", "level", "replaced_by", "notes", "family"]) if (L[k]) {
+      let v = esc(L[k]);
+      if (k === "replaced_by" && /^[a-z0-9_]+:[a-z0-9_/]+$/.test(L[k])) v = itemLink(L[k]);
+      if (k === "skill") { const sp = BYTITLE.get(L[k].toLowerCase()); if (sp) v = `<a href="#${sp.s}">${esc(sp.t)}</a>`; }
+      row(lab[k], v);
+    }
+  }
+  const id = p.id ? `<div class="id">${esc(p.id)}</div>` : "";
+  return `<aside class="ib"><div class="ib-h">${esc(p.t)}</div><div class="ib-img">${img}</div><table>${rows.join("")}</table>${id}</aside>`;
+}
+const cap = s => s ? String(s)[0].toUpperCase() + String(s).slice(1) : "";
+function actLink(a) { const p = BYSLUG.get(actSlug(a)); return p ? `<a href="#${p.s}">Act ${esc(a)}: ${esc(W.acts[a] || "")}</a>` : `Act ${esc(a)}`; }
+function actSlug(a) { const p = PAGES.find(x => x.k === "act" && x.a == a); return p ? p.s : ""; }
+function modLink(m) { const p = PAGES.find(x => x.k === "mod" && x.m === m); return p ? `<a href="#${p.s}">${esc(W.mods[m])}</a>` : esc(W.mods[m] || m); }
+function navbox(key, curSlug) {
+  const n = W.navs[key]; if (!n || !n.g.length) return "";
+  const rows = n.g.filter(g => g[1].length).map(([lab, items]) => `<div class="nb-row"><b>${esc(lab)}</b><div>${items.map(([s, t]) => `<a href="#${s}"${s === curSlug ? ' class="cur"' : ""}>${esc(t)}</a>`).join("")}</div></div>`).join("");
+  return `<details class="navbox" open><summary>${esc(n.t)}</summary>${rows}</details>`;
+}
+function navsFor(p) {
+  const keys = [];
+  if (p.nav) keys.push(p.nav);
+  if (p.k === "skill") keys.push(p.s, "skills");
+  if (p.k === "perk" && p.skill) keys.push(p.skill, "skills");
+  if (p.k === "boss") keys.push("bosses");
+  if (p.k === "npc") keys.push("npcs");
+  if (p.k === "biome") keys.push("biomes");
+  if (p.k === "material") keys.push("materials");
+  if (p.k === "food") keys.push("food");
+  if (p.k === "species") keys.push("species");
+  if (p.k === "feat" || p.k === "background") keys.push("feats");
+  if (p.m && W.navs["mod-" + p.m] && ["item", "block", "mob", "boss"].includes(p.k)) keys.push("mod-" + p.m);
+  return [...new Set(keys)].map(k => navbox(k, p.s)).join("");
+}
+function cards(list, sub) {
+  return `<div class="cards">${list.map(p => `<a class="card" href="#${p.s}">${slotHTML(p.sp, p.t, p.k)}<span>${esc(p.t)}${sub ? `<small>${esc(sub(p))}</small>` : ""}</span></a>`).join("")}</div>`;
+}
+const pageSub = p => [ONE[p.k], p.sub && p.k !== "item" ? p.sub : null, p.a !== undefined && p.a !== null ? "Act " + p.a : null].filter(Boolean).join(" · ");
+
+/* ------------------------------------------------ views */
+function viewPage(p) {
+  let h = `<div class="crumbs"><a href="#main">Starfall Wiki</a> › <a href="#${catSlug(TYPE[p.k] || p.k)}">${esc(TYPE[p.k] || p.k)}</a>${p.m && W.mods[p.m] ? ` › ${modLink(p.m)}` : ""}</div>`;
+  h += `<h1>${esc(p.t)}</h1><div class="body">`;
+  if (p.cut) h += `<p class="cutnote">This is cut from the pack by the progression ledger${p.led && p.led.replaced_by ? `; use ${/^[a-z0-9_]+:/.test(p.led.replaced_by) ? itemLink(p.led.replaced_by) : esc(p.led.replaced_by)} instead` : ""}.</p>`;
+  if (p.k !== "guide") h += infobox(p);
+  h += p.d || "";
+  if (p.q && p.q.length) h += "";
+  for (const [hd, b] of p.sec || []) h += `<h2>${esc(hd)}</h2>${b}`;
+  if (p.k === "act") h += actContents(p);
+  if (p.k === "mod") h += modContents(p);
+  if (p.k === "biome" || p.k === "boss") { const mobs = (p.mobs || []).map(s => BYSLUG.get(s)).filter(Boolean); if (mobs.length) h += `<h2>Inhabitants</h2>${cards(mobs, pageSub)}`; }
+  if (p.hab && p.hab.length) h += `<h2>Found in</h2>${cards(p.hab.map(s => BYSLUG.get(s)).filter(Boolean), pageSub)}`;
+  h += dropsTable(p.dr, p.k === "chest" ? "Contents" : p.k === "block" ? "Drops when mined" : "Drops");
+  if (p.fr && p.fr.length) {
+    const groups = {};
+    for (const [how, s] of p.fr) (groups[how] = groups[how] || []).push(s);
+    h += `<h2>Obtained from</h2><ul>${Object.entries(groups).map(([how, ss]) => `<li><b>${esc(how)}</b>: ${ss.map(s => { const q = BYSLUG.get(s); return q ? `<a href="#${q.s}">${esc(q.t)}</a>` : esc(s); }).join(", ")}</li>`).join("")}</ul>`;
+  }
+  h += recipeTable(p.rc, "Crafting");
+  h += recipeTable(p.ru, "Used in");
+  if (p.usedby && p.usedby.length) h += `<h2>Used in brews</h2>${cards(p.usedby.map(s => BYSLUG.get(s)).filter(Boolean), pageSub)}`;
+  if (p.path) h += pathDiagram(p.path);
+  if (p.var && p.var.length) { const mat = p.k === "material"; h += `<h2>${mat ? "Forms" : "Variants"}</h2><p class="meta">${mat ? `${p.var.length} forms of ${esc(p.t)}, from every mod in the pack, share this page` : `${p.var.length} variants share this page`}; recipes and drops below cover all of them.</p><div class="tw"><table class="wt"><thead><tr><th>${mat ? "Form" : "Variant"}</th><th>ID</th><th>Act</th></tr></thead><tbody>${p.var.map(([id, t, a]) => { const i = itemInfo(id); return `<tr><td><span class="il">${slotHTML(i.sp, t, "item")}<span>${esc(t)}</span></span></td><td><code>${esc(id)}</code></td><td class="num">${a ?? ""}</td></tr>`; }).join("")}</tbody></table></div>`; }
+  if (p.mem && p.mem.length) h += `<h2>Members</h2><p class="meta">${p.memn} entr${p.memn === 1 ? "y" : "ies"} match <code>${esc(p.pat || "")}</code> and share this row of the ledger${p.memn > p.mem.length ? `; the first ${p.mem.length} are shown` : ""}.</p><div class="cards">${p.mem.map(id => { const i = itemInfo(id); return `<${i.s ? `a href="#${i.s}"` : "span"} class="card">${slotHTML(i.sp, i.t, i.k)}<span>${esc(i.t)}<small>${esc(id)}</small></span></${i.s ? "a" : "span"}>`; }).join("")}</div>`;
+  h += `</div>`;
+  h += navsFor(p);
+  h += `<div class="cats"><b>Categories:</b>${(p.c || []).map(c => `<a href="#${catSlug(c)}">${esc(c)}</a>`).join("")}</div>`;
+  return h;
+}
+function pathDiagram(legs) {
+  let x = 0, y = 0; const pts = [[0, 0]];
+  for (const [dx, dy] of legs) { x += dx; y += dy; pts.push([x, y]); }
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const minx = Math.min(...xs, 0) - 1, maxx = Math.max(...xs, 0) + 1, miny = Math.min(...ys, 0) - 1, maxy = Math.max(...ys, 0) + 1;
+  const w = maxx - minx, hh = maxy - miny, sc = 160 / Math.max(w, hh);
+  const P = ([a, b]) => `${((a - minx) * sc + 10).toFixed(1)},${((maxy - b) * sc + 10).toFixed(1)}`;
+  const end = pts[pts.length - 1];
+  return `<h2>Path on the cauldron map</h2><p>Each ingredient moves the brew across the cauldron map. Its legs, east and north in map units:</p>
+  <svg viewBox="0 0 ${w * sc + 20} ${hh * sc + 20}" style="max-width:260px;width:100%;background:var(--panel-2);border:1px solid var(--rule);border-radius:4px">
+  <polyline points="${pts.map(P).join(" ")}" fill="none" stroke="var(--res)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${P([0, 0]).split(",")[0]}" cy="${P([0, 0]).split(",")[1]}" r="5" fill="var(--brass)"/>
+  <circle cx="${P(end).split(",")[0]}" cy="${P(end).split(",")[1]}" r="5" fill="var(--copper)"/></svg>`;
+}
+function actContents(p) {
+  const by = {};
+  for (const q of PAGES) if (q.a == p.a && q.k !== "act" && q.k !== "perk") (by[q.k] = by[q.k] || []).push(q);
+  let h = "";
+  const acts = PAGES.filter(q => q.k === "act").sort((a, b) => a.a - b.a);
+  const i = acts.indexOf(p);
+  h += `<p class="meta">${i > 0 ? `← <a href="#${acts[i - 1].s}">${esc(acts[i - 1].t)}</a>` : ""}${i > 0 && i < acts.length - 1 ? " · " : ""}${i < acts.length - 1 ? `<a href="#${acts[i + 1].s}">${esc(acts[i + 1].t)}</a> →` : ""}</p>`;
+  for (const k of BROWSE) if (by[k]) h += `<h2>${esc(TYPE[k])} in this act</h2>${cards(by[k].sort((a, b) => a.t.localeCompare(b.t)), pageSub)}`;
+  return h;
+}
+function modContents(p) {
+  const by = {};
+  for (const q of PAGES) if (q.m === p.m && q.k !== "mod" && p.m) (by[q.k] = by[q.k] || []).push(q);
+  let h = "";
+  for (const k of BROWSE) if (by[k]) h += `<h2>${esc(TYPE[k])}</h2>${cards(by[k].sort((a, b) => a.t.localeCompare(b.t)), pageSub)}`;
+  return h;
+}
+function viewCategory(c) {
+  const list = (CATS.get(c) || []).slice().sort((a, b) => a.t.localeCompare(b.t));
+  let h = `<div class="crumbs"><a href="#main">Starfall Wiki</a> › <a href="#all">Categories</a></div><h1>Category: ${esc(c)}</h1>`;
+  h += `<p class="meta">${list.length} page${list.length === 1 ? "" : "s"}.</p>`;
+  const acts = [...new Set(list.map(p => p.a).filter(a => a !== undefined && a !== null))].sort((a, b) => a - b);
+  if (acts.length > 1 && list.length > 12) h += `<div class="filters" id="actf"><button class="chip on" data-a="">All acts</button>${acts.map(a => `<button class="chip" data-a="${a}">Act ${a}</button>`).join("")}</div>`;
+  h += `<div id="catlist">${catList(list)}</div>`;
+  return h;
+}
+function catList(list) {
+  if (list.length <= 40) return cards(list, pageSub);
+  const by = {};
+  for (const p of list) { const L = (p.t.replace(/^the /i, "")[0] || "#").toUpperCase(); (by[L] = by[L] || []).push(p); }
+  return Object.keys(by).sort().map(L => `<div class="letter">${esc(L)}</div>${cards(by[L], pageSub)}`).join("");
+}
+function viewAllCats() {
+  const groups = { "By type": [], "By act": [], "By mod": [], "Other": [] };
+  const mods = new Set(Object.values(W.mods));
+  for (const c of [...CATS.keys()].sort()) {
+    if (Object.values(TYPE).includes(c)) groups["By type"].push(c);
+    else if (/^Act \d+$/.test(c)) groups["By act"].push(c);
+    else if (mods.has(c)) groups["By mod"].push(c);
+    else groups["Other"].push(c);
+  }
+  groups["By act"].sort((a, b) => parseInt(a.slice(4)) - parseInt(b.slice(4)));
+  let h = `<div class="crumbs"><a href="#main">Starfall Wiki</a></div><h1>All categories</h1>`;
+  for (const [g, cs] of Object.entries(groups)) if (cs.length) h += `<h2>${g}</h2><div class="tiles">${cs.map(c => `<a class="tile" href="#${catSlug(c)}">${esc(c)}<span>${CATS.get(c).length}</span></a>`).join("")}</div>`;
+  return h;
+}
+function viewGuide(g) {
+  let h = `<div class="crumbs"><a href="#main">Starfall Wiki</a> › Guides</div><h1>${esc(g.t)}</h1><div class="body">`;
+  if (g.gen === "progression" || g.gen === "start") h += progressionTable(g.gen === "start");
+  h += g.html + `</div>`;
+  h += `<details class="navbox" open><summary>Guides</summary><div class="nb-row"><b>${g.grp ? "Ledger notes" : "Guides"}</b><div>${W.guides.filter(x => (x.grp || "") === (g.grp || "")).map(x => `<a href="#${x.s}"${x.s === g.s ? ' class="cur"' : ""}>${esc(x.t)}</a>`).join("")}</div></div></details>`;
+  return h;
+}
+function progressionTable(startOnly) {
+  const acts = PAGES.filter(q => q.k === "act").sort((a, b) => a.a - b.a);
+  if (startOnly) {
+    const a0 = acts[0];
+    return `<p>You wake in a cryopod in the <b>Wake Hall</b>, the surface hall of the Sunken Foundry at the centre of the world. Everything below is what Act 0 gives you to work with, before the first boss.</p>${a0 ? actContents(a0) : ""}<h2>Where the Foundry fits</h2>`;
+  }
+  const rows = acts.map(a => {
+    const get = k => ((a.ib || []).find(r => r[0] === k) || [, ""])[1];
+    const n = PAGES.filter(q => q.a == a.a && q.k !== "act").length;
+    return `<tr><td><a href="#${a.s}"><b>${esc(a.t)}</b></a></td><td>${get("Gate")}</td><td>${get("Tech that opens")}</td><td>${get("World that opens")}</td><td class="num">${get("Level band")}</td><td class="num">${n}</td></tr>`;
+  }).join("");
+  return `<p>The pack is played in twelve acts. Each ends with a boss whose core the next act's tech needs. Open an act to see every page placed in it.</p><div class="tw"><table class="wt"><thead><tr><th>Act</th><th>Gate</th><th>Tech that opens</th><th>World that opens</th><th>Levels</th><th>Pages</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function viewSearch(q) {
+  const res = search(q, 300);
+  return `<div class="crumbs"><a href="#main">Starfall Wiki</a></div><h1>Search results</h1><p class="meta">${res.length} result${res.length === 1 ? "" : "s"} for “${esc(q)}”.</p>${cards(res, pageSub)}`;
+}
+function viewMain() {
+  const m = W.meta, cnt = k => PAGES.filter(p => p.k === k).length;
+  const bosses = PAGES.filter(p => p.k === "boss" && p.order).sort((a, b) => a.order - b.order);
+  const acts = PAGES.filter(p => p.k === "act").sort((a, b) => a.a - b.a);
+  const npcs = PAGES.filter(p => p.q && p.q.length);
+  const qp = npcs.length ? npcs[Math.floor(Math.random() * npcs.length)] : null;
+  const qt = qp ? qp.q[Math.floor(Math.random() * qp.q.length)] : "";
+  let h = `<section class="hero"><canvas id="sky"></canvas><div><h1>Starfall Wiki</h1><p>${esc(m.tagline)}. Every item, block, mob, boss, brew, dish, skill and perk, generated from the pack's own data and its design document.</p>
+  <div class="stats"><span><b>${PAGES.length}</b>pages</span><span><b>${W.recipes.length}</b>recipes</span><span><b>${cnt("boss")}</b>bosses</span><span><b>${cnt("skill")}</b>skills</span><span><b>${cnt("perk")}</b>perks</span></div></div></section>`;
+  h += `<div class="mp"><div style="display:grid;gap:18px;min-width:0">`;
+  h += `<section class="box"><h2>The ladder</h2><div class="in"><div class="ladder">${acts.map(a => `<a class="rung${a.a >= 8 ? " hm" : ""}" href="#${a.s}"><span class="no">${a.a}</span><span>${esc(W.acts[a.a] || a.t)}</span></a>`).join("")}</div><p class="meta" style="margin:10px 0 0">Act 8, the Ender Dragon, starts Hardmode: the Second Starfall.</p></div></section>`;
+  h += `<section class="box"><h2>Browse</h2><div class="in"><div class="tiles">${BROWSE.filter(k => cnt(k)).map(k => `<a class="tile" href="#${catSlug(TYPE[k])}">${esc(TYPE[k])}<span>${cnt(k)}</span></a>`).join("")}</div></div></section>`;
+  h += `<section class="box"><h2>Bosses</h2><div class="in">${cards(bosses, p => p.a !== undefined ? "Act " + p.a : "")}</div></section>`;
+  h += `</div><div style="display:grid;gap:18px;align-content:start;min-width:0">`;
+  h += `<section class="box"><h2>Guides</h2><div class="in guides">${W.guides.filter(g => !g.grp).map(g => `<a href="#${g.s}">${esc(g.t)}<small>${esc(g.blurb)}</small></a>`).join("")}</div></section>`;
+  if (qp) h += `<section class="box"><h2>Overheard</h2><div class="in"><p class="quote">“${esc(qt)}”</p><div>The <a href="#${qp.s}">${esc(qp.t)}</a></div></div></section>`;
+  h += `<section class="box"><h2>About this wiki</h2><div class="in meta"><p>Pages regenerate from the repository whenever content changes, so they never drift from the game. Planned content comes from the <a href="${esc(m.design_doc)}" target="_blank" rel="noopener">design document</a>; the long-form version is <a href="${esc(m.compendium)}" target="_blank" rel="noopener">The Artificer's Compendium</a>; art is reviewed in the <a href="${esc(m.gallery)}" target="_blank" rel="noopener">Art Gallery</a>.</p>
+  <p>Built ${esc(m.built)}${m.rev ? ` from <code>${esc(m.rev)}</code>` : ""}. ${m.ledger_rows ? `${m.ledger_rows} progression ledger rows.` : "The progression ledger is not merged yet."} ${m.vanilla ? "" : "Vanilla sprites show as glyphs until the build is given a client jar."}</p>
+  <p><a href="#all">All categories</a> · <a href="#${catSlug("Pages without a sprite")}">Pages without a sprite</a> · <a href="#${catSlug("Planned (design document)")}">Planned content</a></p></div></section>`;
+  h += `</div></div>`;
+  return h;
+}
+
+/* ------------------------------------------------ search */
+let SIDX;
+function search(q, lim = 12) {
+  q = q.trim().toLowerCase().replace(/^the\s+/, ""); if (!q) return [];
+  if (!SIDX) SIDX = PAGES.map(p => [p, p.t.toLowerCase(), ((p.id || "") + " " + (p.var || []).map(v => v[0] + " " + v[1]).join(" ")).toLowerCase()]);
+  const words = q.split(/\s+/);
+  const out = [];
+  for (const [p, t, id] of SIDX) {
+    let s = 0;
+    if (t === q || t === "the " + q) s = 100; else if (t.startsWith(q)) s = 80; else if (t.split(/[\s'-]+/).some(w => w.startsWith(q))) s = 60;
+    else if (t.includes(q)) s = 45; else if (id.includes(q)) s = 35;
+    else if (words.length > 1 && words.every(w => t.includes(w))) s = 40;
+    else { let j = 0; for (const ch of t) if (ch === q[j]) j++; if (j === q.length && q.length > 2) s = 10; }
+    if (s) { s += (p.k === "perk" ? -3 : 0) + (p.m && p.m.startsWith("exile") ? 2 : 0) - t.length / 100; out.push([s, p]); }
+  }
+  return out.sort((a, b) => b[0] - a[0]).slice(0, lim).map(x => x[1]);
+}
+function setupSearch() {
+  const q = $("#q"), box = $("#sugg"); let sel = -1, list = [];
+  const draw = () => {
+    list = search(q.value, 10); sel = -1;
+    if (!list.length) { box.hidden = true; return; }
+    box.innerHTML = list.map((p, i) => `<a href="#${p.s}" data-i="${i}">${slotHTML(p.sp, p.t, p.k)}<span>${esc(p.t)}</span><span class="k">${esc(pageSub(p))}</span></a>`).join("");
+    box.hidden = false;
+  };
+  q.addEventListener("input", draw);
+  q.addEventListener("keydown", e => {
+    const items = [...box.querySelectorAll("a")];
+    if (e.key === "ArrowDown") { sel = Math.min(items.length - 1, sel + 1); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { sel = Math.max(-1, sel - 1); e.preventDefault(); }
+    else if (e.key === "Enter") { e.preventDefault(); go(sel >= 0 && list[sel] ? list[sel].s : (list[0] && list[0].t.toLowerCase() === q.value.trim().toLowerCase() ? list[0].s : "search")); box.hidden = true; return; }
+    else if (e.key === "Escape") { box.hidden = true; return; }
+    items.forEach((a, i) => a.classList.toggle("on", i === sel));
+  });
+  box.addEventListener("click", () => { box.hidden = true; q.blur(); });
+  document.addEventListener("click", e => { if (!e.target.closest(".search")) box.hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+}
+let lastQuery = "";
+function go(slug) { if (slug === "search") lastQuery = $("#q").value; location.hash = slug; if (slug === "search") route(); }
+
+/* ------------------------------------------------ rail */
+function rail(cur) {
+  const cnt = k => PAGES.filter(p => p.k === k).length;
+  const a = (href, t, n) => `<a href="#${href}"${href === cur ? ' class="on"' : ""}>${esc(t)}${n !== undefined ? `<span>${n}</span>` : ""}</a>`;
+  $("#rail").innerHTML = `<h4>Wiki</h4>${a("main", "Main page")}${W.guides.slice(0, 4).map(g => a(g.s, g.t)).join("")}
+  <h4>Browse</h4>${BROWSE.filter(k => cnt(k)).map(k => a(catSlug(TYPE[k]), TYPE[k], cnt(k))).join("")}
+  <h4>More guides</h4>${W.guides.filter(g => !g.grp).slice(4).map(g => a(g.s, g.t)).join("")}
+  ${W.guides.some(g => g.grp === "ledger") ? `<h4>Progression ledger</h4>${W.guides.filter(g => g.grp === "ledger").map(g => a(g.s, g.t)).join("")}` : ""}
+  <h4>Tools</h4>${a("random", "Random page")}${a("all", "All categories")}`;
+}
+
+/* ------------------------------------------------ router */
+function route() {
+  let s = decodeURIComponent(location.hash.slice(1)) || "main";
+  if (s === "random") { const p = PAGES[Math.floor(Math.random() * PAGES.length)]; location.replace("#" + p.s); return; }
+  cyclers.length = 0;
+  const v = $("#view"); let h, title = "Starfall Wiki";
+  const pg = BYSLUG.get(s);
+  if (s === "main") h = viewMain();
+  else if (s === "all") { h = viewAllCats(); title = "All categories · Starfall Wiki"; }
+  else if (s === "search") h = viewSearch(lastQuery || $("#q").value);
+  else if (s.startsWith("cat-") && catFromSlug(s)) { const c = catFromSlug(s); h = viewCategory(c); title = c + " · Starfall Wiki"; }
+  else if (pg && pg.k === "guide") { h = viewGuide(pg); title = pg.t + " · Starfall Wiki"; }
+  else if (pg) { h = viewPage(pg); title = pg.t + " · Starfall Wiki"; }
+  else { const r = search(s.replace(/-/g, " "), 30); h = `<h1>No page called “${esc(s)}”</h1><p>It may have been renamed when the data changed. Closest matches:</p>${cards(r, pageSub)}`; }
+  v.innerHTML = s === "main" ? h : `<article class="page">${h}</article>`;
+  hydrate(v);
+  document.title = title;
+  rail(s);
+  $("#rail").classList.remove("open");
+  const f = $("#actf");
+  if (f) f.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    f.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
+    const c = catFromSlug(s), list = (CATS.get(c) || []).filter(p => b.dataset.a === "" || p.a == b.dataset.a).sort((x, y) => x.t.localeCompare(y.t));
+    $("#catlist").innerHTML = catList(list);
+  });
+  if (s === "main") sky();
+  window.scrollTo(0, 0);
+}
+
+/* ------------------------------------------------ decoration */
+function logo() {
+  const c = $("#logo"), x = c.getContext("2d");
+  const px = (col, pts) => { x.fillStyle = col; for (const [a, b] of pts) x.fillRect(a, b, 1, 1); };
+  const ring = []; for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { const d = Math.hypot(i - 7.5, j - 7.5); if (d > 5.6 && d < 7.6) ring.push([i, j]); }
+  px("#a07a32", ring);
+  const teeth = [[7, 0], [8, 0], [0, 7], [0, 8], [15, 7], [15, 8], [7, 15], [8, 15], [2, 2], [13, 2], [2, 13], [13, 13]]; px("#6e5020", teeth);
+  px("#cfa94e", ring.filter(([i, j]) => i + j < 13));
+  px("#f2faff", [[7, 7], [8, 7], [7, 8], [8, 8], [7, 5], [8, 10], [5, 8], [10, 7]]);
+  px("#9fcdef", [[7, 6], [8, 9], [6, 8], [9, 7], [6, 6], [9, 9]]);
+}
+function sky() {
+  const c = $("#sky"); if (!c) return;
+  const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  c.width = r.width * d; c.height = r.height * d;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, "#151417"); g.addColorStop(1, "#2a2118");
+  x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 180; i++) { const s = rnd() < .9 ? d : 2 * d; x.fillStyle = rnd() < .2 ? "#9fcdef" : rnd() < .5 ? "#f8ebbd" : "#8c7853"; x.globalAlpha = .4 + rnd() * .6; x.fillRect(Math.floor(rnd() * c.width), Math.floor(rnd() * c.height), s, s); }
+  x.globalAlpha = 1;
+  // the falling star
+  const sx = c.width * .78, sy = c.height * .25;
+  const tg = x.createLinearGradient(sx - 160 * d, sy - 60 * d, sx, sy); tg.addColorStop(0, "rgba(242,250,255,0)"); tg.addColorStop(1, "rgba(242,250,255,.9)");
+  x.strokeStyle = tg; x.lineWidth = 2 * d; x.beginPath(); x.moveTo(sx - 160 * d, sy - 60 * d); x.lineTo(sx, sy); x.stroke();
+  x.fillStyle = "#f2faff"; x.fillRect(sx - 2 * d, sy - 2 * d, 4 * d, 4 * d);
+  // the hollow star
+  const hx = c.width * .93, hy = c.height * .7, hr = 22 * d;
+  x.strokeStyle = "rgba(220,100,32,.55)"; x.lineWidth = 3 * d; x.beginPath(); x.arc(hx, hy, hr, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = "#151417"; x.beginPath(); x.arc(hx, hy, hr - 2 * d, 0, Math.PI * 2); x.fill();
+}
+
+/* ------------------------------------------------ boot */
+function theme() {
+  const b = $("#theme-btn"); let t = null;
+  try { t = localStorage.getItem("wiki-theme"); } catch (e) {}
+  const apply = () => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; b.textContent = t === "dark" ? "Dark" : t === "light" ? "Light" : "Auto"; };
+  apply();
+  b.addEventListener("click", () => { t = t === null ? "dark" : t === "dark" ? "light" : null; try { t ? localStorage.setItem("wiki-theme", t) : localStorage.removeItem("wiki-theme"); } catch (e) {} apply(); });
+}
+async function boot() {
+  logo(); theme();
+  $("#menu-btn").addEventListener("click", () => $("#rail").classList.toggle("open"));
+  try {
+    if (window.__WIKI__) { W = window.__WIKI__; SP = window.__SPRITES__ || {}; }
+    else {
+      const [a, b, m] = await Promise.all([fetch("data/wiki.json").then(r => r.json()), fetch("data/sprites.json").then(r => r.json()),
+        fetch("data/models.json").then(r => r.ok ? r.json() : {}).catch(() => ({}))]);
+      W = a; SP = Object.assign(b, m);
+    }
+  } catch (e) {
+    $("#view").innerHTML = `<div class="loading">The wiki's data didn't load. Reload the page; if it keeps failing, the build is missing data/wiki.json.</div>`;
+    return;
+  }
+  window.__spriteURL = spriteURL; // for icon checks from tests
+  index(); setupSearch();
+  window.addEventListener("hashchange", route);
+  route();
+}
+boot();
+})();
+</script>

@@ -1,0 +1,18 @@
+{
+  "fluidInput": {
+    "fluid": "#c:diesel"
+  },
+  "fluidOutputs": [
+    {
+      "fluid": "oritech:still_fuel"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:gems/fluix"
+    }
+  ],
+  "results": [],
+  "time": 100,
+  "type": "oritech:centrifuge_fluid"
+}

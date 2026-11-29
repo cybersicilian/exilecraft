@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dusts/resonium"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#E#",
+    "#A#"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/bronze"
+    },
+    "A": {
+      "item": "complicated_bees:mellarium_base"
+    },
+    "E": {
+      "tag": "c:dusts/resonium"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:mellarium_mutator",
+    "count": 1
+  }
+}

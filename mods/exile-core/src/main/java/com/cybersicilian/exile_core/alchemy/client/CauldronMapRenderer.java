@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy.client;
 
+import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlock;
 import com.cybersicilian.exile_core.alchemy.AlchemistCauldronBlockEntity;
 import com.cybersicilian.exile_core.alchemy.CauldronView;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -14,8 +15,6 @@ import org.joml.Matrix4f;
  * parchment scheme held up beside the cauldron ({@link SchemeOverlay}), Potion Craft style (Ian, 28 Nov 2026).
  */
 public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldronBlockEntity> {
-    private static final float SURFACE = 14f / 16f;
-    private static final float HALF = 6f / 16f;
     private static final int SEGMENTS = 32;
 
     @Override
@@ -27,7 +26,10 @@ public class CauldronMapRenderer implements BlockEntityRenderer<AlchemistCauldro
         Matrix4f m = pose.last().pose();
         int colour = v.sludge() ? 0xE04A5A2A : baseColour(v.base());
         if (v.heat() > 0) colour = (colour & 0xFF000000) | (mix(colour & 0xFFFFFF, 0xFFE0C0, 0.25f));
-        disc(vc, m, 0, 0, HALF, SURFACE, colour);
+        AlchemistCauldronBlock.Vessel vessel = AlchemistCauldronBlock.vessel(be.getBlockState());
+        // a third of water stands lower, as in the old cauldron: two sixteenths a third
+        float surface = vessel.surface() - 2f * (3 - Math.min(3, v.water()));
+        disc(vc, m, 0, 0, vessel.radius() / 16f, surface / 16f, colour);
     }
 
     private static int mix(int a, int b, float t) {

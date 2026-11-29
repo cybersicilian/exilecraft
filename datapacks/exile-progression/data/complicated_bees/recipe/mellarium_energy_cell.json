@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "RAR",
+    "#R#"
+  ],
+  "key": {
+    "#": {
+      "item": "complicated_bees:mellarium_panel"
+    },
+    "A": {
+      "item": "complicated_bees:mellarium_base"
+    },
+    "C": {
+      "tag": "c:wires/copper"
+    },
+    "R": {
+      "tag": "c:ingots/bronze"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:mellarium_energy_cell",
+    "count": 1
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minecraft:ender_pearl",
+          "type": "minecraft:item",
+          "weight": 200
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 15,
+                "min": 10
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:redstone",
+          "type": "minecraft:item",
+          "weight": 300
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 7,
+                "min": 4
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:iron_ingot",
+          "type": "minecraft:item",
+          "weight": 300
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "exile_commons:copper_coin",
+          "type": "minecraft:item",
+          "weight": 200
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 26,
+                "min": 18
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:coal",
+          "type": "minecraft:item",
+          "weight": 300
+        },
+        {
+          "name": "minecraft:zombie_head",
+          "type": "minecraft:item",
+          "weight": 250
+        },
+        {
+          "name": "minecraft:creeper_head",
+          "type": "minecraft:item",
+          "weight": 250
+        },
+        {
+          "name": "minecraft:saddle",
+          "type": "minecraft:item",
+          "weight": 50
+        },
+        {
+          "name": "minecraft:name_tag",
+          "type": "minecraft:item",
+          "weight": 100
+        }
+      ],
+      "name": "main",
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:generic"
+}

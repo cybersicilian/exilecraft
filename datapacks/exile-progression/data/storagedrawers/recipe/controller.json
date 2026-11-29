@@ -1,0 +1,25 @@
+{
+  "key": {
+    "#": {
+      "item": "minecraft:stone"
+    },
+    "C": {
+      "tag": "c:ingots/brass"
+    },
+    "D": {
+      "tag": "c:dusts/resonium"
+    },
+    "X": {
+      "tag": "storagedrawers:drawers"
+    }
+  },
+  "pattern": [
+    "###",
+    "CXC",
+    "#D#"
+  ],
+  "result": {
+    "id": "storagedrawers:controller"
+  },
+  "type": "minecraft:crafting_shaped"
+}

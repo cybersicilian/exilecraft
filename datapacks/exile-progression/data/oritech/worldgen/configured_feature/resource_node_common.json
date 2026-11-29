@@ -1,0 +1,24 @@
+{
+  "config": {
+    "boulderOres": [
+      "minecraft:deepslate"
+    ],
+    "boulderRadius": 3,
+    "nodeOreChance": 0.4,
+    "nodeOres": [
+      "oritech:resource_node_copper",
+      "oritech:resource_node_copper",
+      "oritech:resource_node_copper",
+      "oritech:resource_node_iron",
+      "oritech:resource_node_iron",
+      "oritech:resource_node_nickel",
+      "oritech:resource_node_nickel",
+      "oritech:resource_node_coal",
+      "oritech:resource_node_coal"
+    ],
+    "nodeSize": 6,
+    "overlayBlock": "oritech:still_oil_block",
+    "overlayHeight": 5
+  },
+  "type": "oritech:resource_node"
+}

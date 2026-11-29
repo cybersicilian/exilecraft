@@ -1,0 +1,332 @@
+{
+ "twilightforest:naga_trophy": {
+  "category": "trophy",
+  "value": 8,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:naga_wall_trophy": {
+  "category": "trophy",
+  "value": 8,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:lich_trophy": {
+  "category": "trophy",
+  "value": 8,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:lich_wall_trophy": {
+  "category": "trophy",
+  "value": 8,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:minoshroom_trophy": {
+  "category": "trophy",
+  "value": 9,
+  "room": "any",
+  "act": 5
+ },
+ "twilightforest:minoshroom_wall_trophy": {
+  "category": "trophy",
+  "value": 9,
+  "room": "any",
+  "act": 5
+ },
+ "twilightforest:hydra_trophy": {
+  "category": "trophy",
+  "value": 10,
+  "room": "any",
+  "act": 5
+ },
+ "twilightforest:hydra_wall_trophy": {
+  "category": "trophy",
+  "value": 10,
+  "room": "any",
+  "act": 5
+ },
+ "twilightforest:knight_phantom_trophy": {
+  "category": "trophy",
+  "value": 10,
+  "room": "any",
+  "act": 5
+ },
+ "twilightforest:knight_phantom_wall_trophy": {
+  "category": "trophy",
+  "value": 10,
+  "room": "any",
+  "act": 5
+ },
+ "twilightforest:ur_ghast_trophy": {
+  "category": "trophy",
+  "value": 11,
+  "room": "any",
+  "act": 6
+ },
+ "twilightforest:ur_ghast_wall_trophy": {
+  "category": "trophy",
+  "value": 11,
+  "room": "any",
+  "act": 6
+ },
+ "twilightforest:alpha_yeti_trophy": {
+  "category": "trophy",
+  "value": 11,
+  "room": "any",
+  "act": 6
+ },
+ "twilightforest:alpha_yeti_wall_trophy": {
+  "category": "trophy",
+  "value": 11,
+  "room": "any",
+  "act": 6
+ },
+ "twilightforest:snow_queen_trophy": {
+  "category": "trophy",
+  "value": 12,
+  "room": "any",
+  "act": 6
+ },
+ "twilightforest:snow_queen_wall_trophy": {
+  "category": "trophy",
+  "value": 12,
+  "room": "any",
+  "act": 6
+ },
+ "twilightforest:quest_ram_trophy": {
+  "category": "trophy",
+  "value": 6,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:quest_ram_wall_trophy": {
+  "category": "trophy",
+  "value": 6,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:twilight_oak_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 4
+ },
+ "twilightforest:canopy_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 4
+ },
+ "twilightforest:mangrove_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 4
+ },
+ "twilightforest:dark_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 5
+ },
+ "twilightforest:time_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 4
+ },
+ "twilightforest:transformation_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 4
+ },
+ "twilightforest:mining_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 4
+ },
+ "twilightforest:sorting_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 4
+ },
+ "twilightforest:oak_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:spruce_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:birch_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:jungle_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:acacia_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:dark_oak_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:vangrove_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:cherry_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:bamboo_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:crimson_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:warped_drying_rack": {
+  "category": "counter",
+  "value": 3,
+  "room": "kitchen",
+  "act": 0
+ },
+ "twilightforest:chiseled_canopy_bookshelf": {
+  "category": "shelf",
+  "value": 5,
+  "room": "study",
+  "act": 4
+ },
+ "twilightforest:candelabra": {
+  "category": "lamp",
+  "value": 3,
+  "room": "any",
+  "act": 5
+ },
+ "twilightforest:firefly_jar": {
+  "category": "lamp",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:cicada_jar": {
+  "category": "decor",
+  "value": 2,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:mason_jar": {
+  "category": "decor",
+  "value": 1,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:moon_dial": {
+  "category": "decor",
+  "value": 4,
+  "room": "study",
+  "act": 4
+ },
+ "twilightforest:zombie_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:zombie_wall_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:skeleton_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:skeleton_wall_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:wither_skeleton_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:wither_skeleton_wall_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:creeper_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:creeper_wall_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:player_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:player_wall_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:piglin_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ },
+ "twilightforest:piglin_wall_skull_candle": {
+  "category": "decor",
+  "value": 3,
+  "room": "any",
+  "act": 4
+ }
+}

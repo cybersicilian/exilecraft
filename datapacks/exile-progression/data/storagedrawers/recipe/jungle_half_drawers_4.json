@@ -1,0 +1,23 @@
+{
+  "key": {
+    "/": {
+      "item": "minecraft:jungle_slab"
+    },
+    "X": {
+      "tag": "c:chests/wooden"
+    },
+    "R": {
+      "tag": "c:dusts/resonium"
+    }
+  },
+  "pattern": [
+    "X/X",
+    "/R/",
+    "X/X"
+  ],
+  "result": {
+    "count": 4,
+    "id": "storagedrawers:jungle_half_drawers_4"
+  },
+  "type": "minecraft:crafting_shaped"
+}

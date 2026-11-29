@@ -1,0 +1,9 @@
+{
+  "cooling_time": 181,
+  "fluid": {
+    "amount": 810,
+    "fluid": "createbigcannons:molten_cast_iron"
+  },
+  "result": "tfmg:cast_iron_block",
+  "type": "tconstruct:casting_basin"
+}

@@ -1,0 +1,12 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/nugget"
+  },
+  "cooling_time": 22,
+  "fluid": {
+    "amount": 10,
+    "fluid": "tconstruct:molten_steel"
+  },
+  "result": "alloyed:steel_nugget",
+  "type": "tconstruct:casting_table"
+}

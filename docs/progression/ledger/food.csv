@@ -1,0 +1,723 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+farmersdelight,farmersdelight:*,,block,1,"Fallback: Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,Fallback for every Farmer's Delight id; specific rows below
+garnished,garnished:*,,block,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,"Fallback for every Garnished id; specific rows below. Garnished is Create's kitchen: mixer, press, deployer, fans"
+create_confectionery,create_confectionery:*,,block,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,
+create_confectionery,effect:create_confectionery:*,Confectionery effects,effect,3,Food buffs,,,,hook,core-hook,Exile Core strips food-sourced mob effects (#84),Confectionery's sugar effects have no config switch
+createcafe,createcafe:*,,block,3,"Fallback: Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,
+createcafe,effect:createcafe:*,Cafe drink effects,effect,3,Caffeine and crash,,,,hook,core-hook,Exile Core strips food-sourced mob effects (#84),Caffeine could become a stamina verb later; no buff meanwhile
+farmersdelight,farmersdelight:*_cabinet,,block,1,"Planks at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,Storage furniture with a furniture row (exile/furniture/farmersdelight.json); one per wood
+farmersdelight,farmersdelight:*canvas_sign,,block,0,Canvas and a dye at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,Canvas signs are sign variants (16 colours + plain); wall/hanging ids are their placed forms
+farmersdelight,farmersdelight:*canvas_wall_sign,,block,0,Placed form of the canvas sign,,,,keep,none,,
+farmersdelight,farmersdelight:*_crate,,block,0,Nine crops in a crate (storage block),exile:workbench,farming,1,keep,none,,Vanilla crop crates kept (enableVanillaCropCrates); Quark's own crop crates should go (request to quark family)
+farmersdelight,recipe:farmersdelight:cutting/*,Cutting board recipes,recipe,0,Cutting board with a dagger,farmersdelight:cutting_board,cooking,1,keep,none,,Kept except dye-from-flower cuts (removed: dye is made one way) and salvaging (hook)
+farmersdelight,loot:farmersdelight:chests/*,FD chest loot,loot,0,Injected chest loot,,,,loot,datapack,,"Knives removed from village butcher, bastion, ruined portal and end city tables; cooking pot and skillet removed from mineshafts; FD rope entries give Supplementaries rope (R4). Seeds, ham and crops kept"
+garnished,garnished:*zultanite*,,block,3,"Zultanite (17 colours): mastic resin flowing into lava, Create extruder",exile:masonry_table,construction,15,keep,none,,Decor stone palette; stonecutter set. Placed on the act of its base stone's ingredient
+garnished,garnished:*mastic*,,block,3,"Mastic resin from nut sap, dyed",exile:masonry_table,construction,15,keep,none,,Decor stone palette; stonecutter set. Placed on the act of its base stone's ingredient
+garnished,garnished:*ritualistic_stone*,,block,0,Ritualistic stone: overworld stone blobs; stonecutter set,exile:masonry_table,construction,1,keep,none,,Decor stone palette; stonecutter set. Placed on the act of its base stone's ingredient
+garnished,garnished:*carnotite*,,block,3,Carnotite: haunted yellow zultanite or cider over lava,exile:masonry_table,construction,15,keep,none,,Decor stone palette; stonecutter set. Placed on the act of its base stone's ingredient
+garnished,garnished:*abyssal_stone*,,block,4,"Abyssal stone: haunted purple zultanite (soul fire, Nether)",exile:masonry_table,construction,22,keep,none,,Decor stone palette; stonecutter set. Placed on the act of its base stone's ingredient
+garnished,garnished:*unstable_stone*,,block,4,Unstable stone: carnotite with volatile dust,exile:masonry_table,construction,22,keep,none,,Decor stone palette; stonecutter set. Placed on the act of its base stone's ingredient
+garnished,garnished:*dragon_stone*,,block,8,Dragon stone: unstable stone filled with dragon's breath,exile:masonry_table,construction,55,keep,none,,Decor stone palette; stonecutter set. Placed on the act of its base stone's ingredient
+garnished,garnished:*amber_remnant*,,block,3,Amber remnant: haunted amethyst,exile:masonry_table,construction,15,keep,none,,Decor stone palette; stonecutter set. Placed on the act of its base stone's ingredient
+garnished,garnished:*solidified_garnish*,,block,3,Solidified garnish bricks,exile:masonry_table,construction,15,keep,none,,Decor stone palette; stonecutter set. Placed on the act of its base stone's ingredient
+garnished,garnished:*nut_*,,block,0,Nut wood: nut trees (worldgen),,logging,1,keep,none,,"Nut wood set; request: Every Compat completes the set (#88), nature family adds Dynamic Trees species for nut trees"
+garnished,garnished:*sepia*,,block,4,Sepia fungus wood (Nether),,logging,22,keep,none,,Nether wood set; Every Compat completion (#88)
+garnished,garnished:*_sapling,,block,0,Nut trees; plant to grow,,farming,1,keep,none,,Request: nature family Dynamic Trees species so nut trees fell and fruit like other trees
+garnished,garnished:*_leaves,,block,0,Nut tree leaves; nuts drop from them,,logging,1,keep,none,,
+garnished,garnished:*_sack,,block,0,Nine nuts in a sack (storage block),exile:workbench,,,keep,none,,
+garnished,garnished:*_bucket,,item,3,Fluid buckets,,,,keep,none,,
+garnished,garnished:potted_*,,block,0,Potted plants,,,,keep,none,,
+garnished,garnished:incomplete_*,,item,3,Sequenced assembly intermediates,,,,keep,none,,Transitional items; follow their dish's act
+garnished,garnished:incomplete_*almond*,,item,3,Sequenced assembly intermediate,,,,keep,none,,
+garnished,garnished:incomplete_*cashew*,,item,3,Sequenced assembly intermediate,,,,keep,none,,
+garnished,garnished:incomplete_*chestnut*,,item,3,Sequenced assembly intermediate,,,,keep,none,,
+garnished,garnished:incomplete_*hazelnut*,,item,3,Sequenced assembly intermediate,,,,keep,none,,
+garnished,garnished:incomplete_*macadamia*,,item,3,Sequenced assembly intermediate,,,,keep,none,,
+garnished,garnished:incomplete_*peanut*,,item,3,Sequenced assembly intermediate,,,,keep,none,,
+garnished,garnished:incomplete_*pecan*,,item,3,Sequenced assembly intermediate,,,,keep,none,,
+garnished,garnished:incomplete_*pistachio*,,item,3,Sequenced assembly intermediate,,,,keep,none,,
+garnished,garnished:incomplete_*walnut*,,item,3,Sequenced assembly intermediate,,,,keep,none,,
+garnished,garnished:*_hatchet,,item,-,Cut: no non-Tinkers gear,,,,cut,datapack,tconstruct:hand_axe,Rule 6. All 18 hatchets' recipes removed; their #c:mineable/hatchet blocks are axe-mineable anyway. Gear family: a Tinkers modifier for 'harvests dried kelp/bamboo fast' is not needed
+garnished,loot:garnished:blocks/*,Garnished block loot,loot,0,Block drops,,,,loot,datapack,,"Fixed mod bugs: four decor blocks dropped a different block (polished dragon stone stairs/wall, small blue and light blue zultanite brick walls)"
+create_confectionery,create_confectionery:*_bricks*,,block,3,Chocolate and caramel bricks (decor),exile:masonry_table,construction,15,keep,none,,
+create_confectionery,create_confectionery:gingerbrea*,,block,3,Gingerbread blocks (decor),exile:carpentry_bench,construction,15,keep,none,,
+create_confectionery,create_confectionery:gingerbread_*,,block,3,Gingerbread blocks (decor),exile:carpentry_bench,construction,15,keep,none,,
+create_confectionery,create_confectionery:*ruby*,,block,8,Ruby chocolate needs dragon's breath,exile:kitchen,cooking,55,keep,none,,End act: ruby chocolate's mixing takes dragon's breath
+create_confectionery,create_confectionery:*_candy_3,,item,8,Filled on a ruby chocolate bar,exile:kitchen,cooking,55,keep,none,,
+create_confectionery,create_confectionery:*_bucket,,item,3,Fluid buckets,,,,keep,none,,
+createcafe,createcafe:aloe_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:apricot_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:avocado_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:barberry_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:blood_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:blood_orange_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:cherry_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:citron_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:coconut_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:dragonfruit_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:durian_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:fig_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:gooseberry_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:grape_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:grapefruit_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:guava_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:jackfruit_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:kiwi_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:lavender_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:lemon_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:lime_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:lychee_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:mana_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:mana_berry_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:mandarin_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:orange_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:papaya_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:passionfruit_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:peach_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:persimmon_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:pineapple_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:plum_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:pomegranate_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:pomelo_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:redlove_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:starfruit_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:tamarind_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+createcafe,createcafe:yucca_tea*,,item,3,Tea of a fruit the pack lacks,,,,hide,none,,"Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it"
+garnished,recipe:garnished:dye_blowing/quark/*,Quark dye blowing,recipe,3,Fan dyeing of Quark glass,,,,cut,datapack,createframed dye blowing,"Integration (wave 3, quark's request): Quark's framed glass is merged into Create Framed's"
+farmersdelight,farmersdelight:flint_knife,Flint Knife,item,-,Cut: no vanilla-style gear,,,,cut,datapack,tconstruct:dagger,"Rule 6. Recipes and chest loot removed. tconstruct:dagger added to farmersdelight:tools/knives so the cutting board, knife drops (straw, bacon) and harvest behaviour work with a dagger; gear adds it to #c:tools/knife (ruling R12), which the cutting board's tool ingredient reads"
+farmersdelight,farmersdelight:iron_knife,Iron Knife,item,-,Cut: no vanilla-style gear,,,,cut,datapack,tconstruct:dagger,"Rule 6. Recipes and chest loot removed. tconstruct:dagger added to farmersdelight:tools/knives so the cutting board, knife drops (straw, bacon) and harvest behaviour work with a dagger; gear adds it to #c:tools/knife (ruling R12), which the cutting board's tool ingredient reads"
+farmersdelight,farmersdelight:golden_knife,Golden Knife,item,-,Cut: no vanilla-style gear,,,,cut,datapack,tconstruct:dagger,"Rule 6. Recipes and chest loot removed. tconstruct:dagger added to farmersdelight:tools/knives so the cutting board, knife drops (straw, bacon) and harvest behaviour work with a dagger; gear adds it to #c:tools/knife (ruling R12), which the cutting board's tool ingredient reads"
+farmersdelight,farmersdelight:diamond_knife,Diamond Knife,item,-,Cut: no vanilla-style gear,,,,cut,datapack,tconstruct:dagger,"Rule 6. Recipes and chest loot removed. tconstruct:dagger added to farmersdelight:tools/knives so the cutting board, knife drops (straw, bacon) and harvest behaviour work with a dagger; gear adds it to #c:tools/knife (ruling R12), which the cutting board's tool ingredient reads"
+farmersdelight,farmersdelight:netherite_knife,Netherite Knife,item,-,Cut: no vanilla-style gear,,,,cut,datapack,tconstruct:dagger,"Rule 6. Recipes and chest loot removed. tconstruct:dagger added to farmersdelight:tools/knives so the cutting board, knife drops (straw, bacon) and harvest behaviour work with a dagger; gear adds it to #c:tools/knife (ruling R12), which the cutting board's tool ingredient reads"
+farmersdelight,enchantment:farmersdelight:backstabbing,Backstabbing,enchantment,-,Cut with the knives,,,,cut,datapack,Tinkers modifier (gear family),"enchantable/knife tag narrowed to the cut FD knives, so no dagger can take it; gear family to carry the idea as a modifier"
+farmersdelight,farmersdelight:stove,Stove,block,1,Iron and bricks at the workbench; the kitchen's heat stations,exile:workbench,cooking,5,keep,none,,Kitchen heat source; takes any heat block below the pot
+farmersdelight,farmersdelight:cooking_pot,Cooking Pot,block,1,Iron and bricks at the workbench; the kitchen's heat stations,exile:workbench,cooking,5,keep,none,,"Kitchen stations (exile:kitchen = FD stations + Cook's Table). Removed from mineshaft chest loot (the kitchen is built, not found)"
+farmersdelight,farmersdelight:skillet,Skillet,block,1,Iron and bricks at the workbench; the kitchen's heat stations,exile:workbench,cooking,5,keep,none,,"Kitchen stations (exile:kitchen = FD stations + Cook's Table). Removed from mineshaft chest loot (the kitchen is built, not found)"
+farmersdelight,farmersdelight:skillet_cooking,,item,1,Internal: skillet while cooking,,,,hide,none,,Technical item
+farmersdelight,farmersdelight:cutting_board,Cutting Board,block,0,Planks and sticks; any knife-tagged tool (Tinkers dagger),exile:workbench,cooking,1,keep,none,,"Act 0 kitchen: cuts meat, fish, pies and crops by hand. Flower-to-dye cuts removed (vanilla crafting and Create milling make dye); salvaging cuts hook to Core teardown"
+farmersdelight,recipe:farmersdelight:salvaging,Cutting board salvaging,recipe,0,Cutting board turns furniture back to planks,,,,hook,core-hook,Exile Core teardown (#37),Stays playable until Core's teardown covers it; then remove farmersdelight:cutting/*_salvage style recipes
+farmersdelight,farmersdelight:wheat_dough,Wheat Dough,item,1,Merged into Create dough,,,,merge,datapack,create:dough,"One dough. FD's dough recipes and its smelting/smoking to bread removed; FD's raw pasta cut reads #c:foods/dough so create:dough still works. Bread: Create dough or vanilla's 3-wheat recipe, both kept for now (ruling R11, a design call for Ian)"
+farmersdelight,farmersdelight:pie_crust,Pie Crust,item,1,Wheat and milk at the kitchen,exile:kitchen,cooking,5,keep,none,,Intermediate for every pie and cheesecake; Create mixing recipe (flour) kept as its automation
+farmersdelight,farmersdelight:rich_soil,Rich Soil,block,1,"Compost heap: straw, bones, rotten flesh; Farming 5",,farming,5,hook,core-hook,Exile Core soil nitrogen (rich soil = high-nitrogen soil),richSoilBoostChance set to 0 (Core's soil decides growth); rich soil stays placeable. Hook: Core reads rich soil as a fertile soil type
+farmersdelight,farmersdelight:rich_soil_farmland,Rich Soil Farmland,block,1,"Compost heap: straw, bones, rotten flesh; Farming 5",,farming,5,hook,core-hook,Exile Core soil nitrogen (rich soil = high-nitrogen soil),richSoilBoostChance set to 0 (Core's soil decides growth); rich soil stays placeable. Hook: Core reads rich soil as a fertile soil type
+farmersdelight,farmersdelight:organic_compost,Organic Compost,block,1,"Compost heap: straw, bones, rotten flesh; Farming 5",,farming,5,hook,core-hook,Exile Core soil nitrogen (rich soil = high-nitrogen soil),richSoilBoostChance set to 0 (Core's soil decides growth); rich soil stays placeable. Hook: Core reads rich soil as a fertile soil type
+farmersdelight,farmersdelight:wild_beetroots,Sea Beet,block,0,Found wild; forage with any tool,,farming,1,keep,none,,Wild crops are the seed source for FD crops (worldgen kept); Farming XP per harvest in exile/skill_xp/farmersdelight.json
+farmersdelight,farmersdelight:wild_cabbages,Wild Cabbage,block,0,Found wild; forage with any tool,,farming,1,keep,none,,Wild crops are the seed source for FD crops (worldgen kept); Farming XP per harvest in exile/skill_xp/farmersdelight.json
+farmersdelight,farmersdelight:wild_carrots,Wild Carrot,block,0,Found wild; forage with any tool,,farming,1,keep,none,,Wild crops are the seed source for FD crops (worldgen kept); Farming XP per harvest in exile/skill_xp/farmersdelight.json
+farmersdelight,farmersdelight:wild_onions,Wild Onion,block,0,Found wild; forage with any tool,,farming,1,keep,none,,Wild crops are the seed source for FD crops (worldgen kept); Farming XP per harvest in exile/skill_xp/farmersdelight.json
+farmersdelight,farmersdelight:wild_potatoes,Wild Potato,block,0,Found wild; forage with any tool,,farming,1,keep,none,,Wild crops are the seed source for FD crops (worldgen kept); Farming XP per harvest in exile/skill_xp/farmersdelight.json
+farmersdelight,farmersdelight:wild_rice,Wild Rice,block,0,Found wild; forage with any tool,,farming,1,keep,none,,Wild crops are the seed source for FD crops (worldgen kept); Farming XP per harvest in exile/skill_xp/farmersdelight.json
+farmersdelight,farmersdelight:wild_tomatoes,Tomato Shrub,block,0,Found wild; forage with any tool,,farming,1,keep,none,,Wild crops are the seed source for FD crops (worldgen kept); Farming XP per harvest in exile/skill_xp/farmersdelight.json
+farmersdelight,farmersdelight:sandy_shrub,Sandy Shrub,block,0,Found wild; forage with any tool,,farming,1,keep,none,,Wild crops are the seed source for FD crops (worldgen kept); Farming XP per harvest in exile/skill_xp/farmersdelight.json
+farmersdelight,farmersdelight:brown_mushroom_colony,Brown Mushroom Colony,block,0,Found wild; forage with any tool,,farming,1,keep,none,,Wild crops are the seed source for FD crops (worldgen kept); Farming XP per harvest in exile/skill_xp/farmersdelight.json
+farmersdelight,farmersdelight:red_mushroom_colony,Red Mushroom Colony,block,0,Found wild; forage with any tool,,farming,1,keep,none,,Wild crops are the seed source for FD crops (worldgen kept); Farming XP per harvest in exile/skill_xp/farmersdelight.json
+farmersdelight,farmersdelight:cabbage_seeds,Cabbage Seeds,block,0,Planted from wild crops; Farming 1,,farming,1,keep,none,,Crop blocks are in #minecraft:crops: RightClickHarvest replants them and Core pays Farming XP (#101)
+farmersdelight,farmersdelight:tomato_seeds,Tomato Seeds,block,0,Planted from wild crops; Farming 1,,farming,1,keep,none,,Crop blocks are in #minecraft:crops: RightClickHarvest replants them and Core pays Farming XP (#101)
+farmersdelight,farmersdelight:rice,Rice,block,0,Planted from wild crops; Farming 1,,farming,1,keep,none,,Crop blocks are in #minecraft:crops: RightClickHarvest replants them and Core pays Farming XP (#101)
+farmersdelight,farmersdelight:rice_panicle,Rice Panicle,block,0,Planted from wild crops; Farming 1,,farming,1,keep,none,,Crop blocks are in #minecraft:crops: RightClickHarvest replants them and Core pays Farming XP (#101)
+farmersdelight,farmersdelight:cabbages,Cabbage,block,0,Planted from wild crops; Farming 1,,farming,1,keep,none,,Crop blocks are in #minecraft:crops: RightClickHarvest replants them and Core pays Farming XP (#101)
+farmersdelight,farmersdelight:onions,Onions,block,0,Planted from wild crops; Farming 1,,farming,1,keep,none,,Crop blocks are in #minecraft:crops: RightClickHarvest replants them and Core pays Farming XP (#101)
+farmersdelight,farmersdelight:budding_tomatoes,Budding Tomato Vine,block,0,Planted from wild crops; Farming 1,,farming,1,keep,none,,Crop blocks are in #minecraft:crops: RightClickHarvest replants them and Core pays Farming XP (#101)
+farmersdelight,farmersdelight:tomatoes,Tomato Vine,block,0,Planted from wild crops; Farming 1,,farming,1,keep,none,,Crop blocks are in #minecraft:crops: RightClickHarvest replants them and Core pays Farming XP (#101)
+farmersdelight,farmersdelight:tomatoes_on_rope,Tomato Vine on Rope,block,0,Planted from wild crops; Farming 1,,farming,1,keep,none,,Crop blocks are in #minecraft:crops: RightClickHarvest replants them and Core pays Farming XP (#101)
+farmersdelight,farmersdelight:rice_panicles,Rice Panicles,block,0,Planted from wild crops; Farming 1,,farming,1,keep,none,,Crop blocks are in #minecraft:crops: RightClickHarvest replants them and Core pays Farming XP (#101)
+farmersdelight,farmersdelight:straw,Straw,block,0,Straw: cut grass and wheat with a dagger,,,,keep,none,,FD straw is the pack's straw: Create Crafts & Additions straw should merge into it (request to create-power)
+farmersdelight,farmersdelight:straw_bale,Straw Bale,block,0,Nine straw,,,,keep,none,,
+farmersdelight,farmersdelight:canvas,Canvas,block,0,Straw at the loom or workbench,,tailoring,1,keep,none,,
+farmersdelight,farmersdelight:canvas_rug,Canvas Rug,block,0,Canvas,,tailoring,1,keep,none,,
+farmersdelight,farmersdelight:rope_fence,Rope Fence,block,0,Rope,,,,keep,none,,
+farmersdelight,farmersdelight:rope_fence_gate,Rope Fence Gate,block,0,Rope,,,,keep,none,,
+farmersdelight,farmersdelight:safety_net,Safety Net,block,0,Rope,,,,keep,none,,
+farmersdelight,farmersdelight:tatami,Tatami Block,block,0,Straw,,,,keep,none,,
+farmersdelight,farmersdelight:full_tatami_mat,Full Tatami Mat,block,0,Tatami,,,,keep,none,,
+farmersdelight,farmersdelight:half_tatami_mat,Half Tatami Mat,block,0,Tatami,,,,keep,none,,
+farmersdelight,farmersdelight:rice_bale,Rice Bale,block,0,Nine rice panicles,,,,keep,none,,
+farmersdelight,farmersdelight:rice_bag,Bag of Rice,block,0,Nine rice,,,,keep,none,,
+farmersdelight,farmersdelight:tree_bark,Tree Bark,block,0,Stripping logs with a dagger or axe,,,,keep,none,,Compost and organic compost input
+farmersdelight,farmersdelight:wooden_basket,Basket,block,0,Planks,,,,keep,none,,
+farmersdelight,farmersdelight:bamboo_basket,Bamboo Basket,block,0,Bamboo,,,,keep,none,,
+farmersdelight,farmersdelight:rope,Rope,item,0,Merged into Supplementaries rope (ruling R4),,,,merge,datapack,supplementaries:rope,"One rope. FD rope recipes removed; rope fence, gate and safety net take #c:ropes; chest loot gives Supplementaries rope; broken tomato vines leave Supplementaries rope (defaultTomatoVineRope)"
+farmersdelight,farmersdelight:horse_feed,Horse Feed,item,1,"Hay, apples, carrots at the kitchen",exile:kitchen,cooking,5,keep,none,,Animal feed; food row 'never' so people get nothing from it
+farmersdelight,farmersdelight:dog_food,Dog Food,item,1,Kitchen scraps; tames and heals wolves,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier raw"
+farmersdelight,farmersdelight:rotten_tomato,Rotten Tomato,item,0,Overripe tomato; throwable,,,,keep,none,,Compost input and a throwable
+farmersdelight,farmersdelight:debug_pumpkin_pie,,item,1,Debug item,,,,hide,none,,Not obtainable
+farmersdelight,farmersdelight:mug,,item,1,Unused placeholder item,,,,hide,none,,"No recipe, no use in 1.3.4"
+farmersdelight,farmersdelight:pumpkin_pie,Pumpkin Pie,block,1,Placed pumpkin pie block (sneak-place),,,,keep,none,,Pie made from pie crust; vanilla family asked to drop vanilla's crust-less pumpkin pie recipe
+farmersdelight,structure:farmersdelight:village_compost_heaps,Village compost heaps,structure,0,Village gardens,,,,keep,none,,"generateVillageCompostHeaps kept: early rich soil and compost found, not made"
+farmersdelight,config:farmersdelight-common,Farmer's Delight common config,config,0,Config,,,,config,config,,Villager and wandering trader FD trades off (no emeralds); rich soil boost 0 (Core soil); cooking pot recipe book off (EMI); vanilla soup extra effects off (Comfort/Nourishment cut)
+farmersdelight,effect:farmersdelight:comfort,Comfort,effect,1,Food buff,,,,hook,core-hook,Exile Core strips food-sourced mob effects; table effects replace them (#84),"Design: Comfort and Nourishment cut by config. Config only covers vanilla soups (done); FD's own dishes carry them in their food component, so Core must drop them on eat"
+farmersdelight,effect:farmersdelight:nourishment,Nourishment,effect,1,Food buff,,,,hook,core-hook,Exile Core calories replace hunger; strip the effect on eat (#84),Nourishment pauses hunger loss: meaningless once Core's calories run
+farmersdelight,mechanic:cooking_pot_menu,Cooking pot menu,mechanic,1,Cooking pot opens a menu,,,,hook,core-hook,Cook's Table drives the pot in-world (skeuomorphic),Allowed until the Cook's Table lands; then the pot accepts ingredients by right-click
+garnished,enchantment:garnished:ravaging,Ravaging,enchantment,-,Hatchet/armour enchantment,,,,cut,datapack,Tinkers modifier (gear family),Leaves with the hatchets; gear family decides whether a modifier carries it (Apotheosis pool)
+garnished,enchantment:garnished:salvaging,Salvaging,enchantment,-,Hatchet/armour enchantment,,,,cut,datapack,Tinkers modifier (gear family),Leaves with the hatchets; gear family decides whether a modifier carries it (Apotheosis pool)
+garnished,enchantment:garnished:striking,Striking,enchantment,-,Hatchet/armour enchantment,,,,cut,datapack,Tinkers modifier (gear family),Leaves with the hatchets; gear family decides whether a modifier carries it (Apotheosis pool)
+garnished,enchantment:garnished:quick_step,Quick Step,enchantment,-,Hatchet/armour enchantment,,,,cut,datapack,Tinkers modifier (gear family),Leaves with the hatchets; gear family decides whether a modifier carries it (Apotheosis pool)
+garnished,enchantment:garnished:rejuvenate,Rejuvenate,enchantment,-,Hatchet/armour enchantment,,,,cut,datapack,Tinkers modifier (gear family),Leaves with the hatchets; gear family decides whether a modifier carries it (Apotheosis pool)
+garnished,enchantment:garnished:leech_curse,Leech Curse,enchantment,-,Hatchet/armour enchantment,,,,cut,datapack,Tinkers modifier (gear family),Leaves with the hatchets; gear family decides whether a modifier carries it (Apotheosis pool)
+garnished,garnished:salt_compound,Salt Compound,item,3,Merged into ChemLib salt,,,,merge,datapack,chemlib:sodium_chloride_dust,One item per element (rule 7). Every Garnished recipe that took salt compound now takes #c:dusts/sodium_chloride; the limestone salt chain now ends in chemlib:sodium_chloride_dust
+garnished,garnished:salt_compound_block,Salt Compound Block,block,3,Merged with the salt,,,,merge,datapack,chemlib:sodium_chloride_dust,Recipes removed
+garnished,garnished:crushed_salt,Crushed Salt,item,3,Crushed limestone (Create crushing),create:crushing_wheel,engineering,15,keep,none,,"Iron and zinc nugget byproducts removed (no ore from generator stone, rule 5)"
+garnished,garnished:unprocessed_salt_compound,Unprocessed Salt Compound,item,3,Salt assembly intermediate,,,,keep,none,,Sequence now yields chemlib:sodium_chloride_dust
+garnished,garnished:sugar_cube,Sugar Cube,item,3,Merged into Supplementaries sugar cube,,,,merge,datapack,supplementaries:sugar_cube,One sugar cube. Garnished compacting and uncrafting removed; sweet tea now takes sugar
+garnished,garnished:apple_cider,Bottled Apple Cider,item,1,Bottle merged into Farmer's Delight cider,,,,merge,datapack,farmersdelight:apple_cider,"The fluid garnished:apple_cider stays: the Create mixer makes it, the spout bottles it as farmersdelight:apple_cider (Create automation of the kitchen drink); bitter and cryptic ciders take FD cider"
+garnished,garnished:cinder_almond_haste,Hadean Almond,item,3,Potion-effect nut,,,,hide,datapack,,Stat buffs from food break 'table effects are verbs'; effect compacting recipes removed and conditionalEffectsUponConsumption off. Alchemy flasks own buffs (#86)
+garnished,garnished:cinder_cashew_speed,Hadean Cashew,item,3,Potion-effect nut,,,,hide,datapack,,Stat buffs from food break 'table effects are verbs'; effect compacting recipes removed and conditionalEffectsUponConsumption off. Alchemy flasks own buffs (#86)
+garnished,garnished:cinder_chestnut_slow_falling,Hadean Chestnut,item,3,Potion-effect nut,,,,hide,datapack,,Stat buffs from food break 'table effects are verbs'; effect compacting recipes removed and conditionalEffectsUponConsumption off. Alchemy flasks own buffs (#86)
+garnished,garnished:cinder_hazelnut_speed_potent,Hadean Hazelnut,item,3,Potion-effect nut,,,,hide,datapack,,Stat buffs from food break 'table effects are verbs'; effect compacting recipes removed and conditionalEffectsUponConsumption off. Alchemy flasks own buffs (#86)
+garnished,garnished:cinder_macadamia_fire_resistance,Hadean Macadamia,item,3,Potion-effect nut,,,,hide,datapack,,Stat buffs from food break 'table effects are verbs'; effect compacting recipes removed and conditionalEffectsUponConsumption off. Alchemy flasks own buffs (#86)
+garnished,garnished:cinder_peanut_effect,Hadean Peanut,item,3,Potion-effect nut,,,,hide,datapack,,Stat buffs from food break 'table effects are verbs'; effect compacting recipes removed and conditionalEffectsUponConsumption off. Alchemy flasks own buffs (#86)
+garnished,garnished:cinder_pecan_resistance,Hadean Pecan,item,3,Potion-effect nut,,,,hide,datapack,,Stat buffs from food break 'table effects are verbs'; effect compacting recipes removed and conditionalEffectsUponConsumption off. Alchemy flasks own buffs (#86)
+garnished,garnished:cinder_pistachio_night_vision,Hadean Pistachio,item,3,Potion-effect nut,,,,hide,datapack,,Stat buffs from food break 'table effects are verbs'; effect compacting recipes removed and conditionalEffectsUponConsumption off. Alchemy flasks own buffs (#86)
+garnished,garnished:cinder_walnut_strength,Hadean Walnut,item,3,Potion-effect nut,,,,hide,datapack,,Stat buffs from food break 'table effects are verbs'; effect compacting recipes removed and conditionalEffectsUponConsumption off. Alchemy flasks own buffs (#86)
+garnished,garnished:ungarnished_almond,Ungarnished Almond,item,0,Nut tree leaves drop it; forage,,farming,1,keep,none,,"Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:cracked_almond,Cracked Almond,item,3,Create crushing or millstone,create:millstone,cooking,15,keep,none,,"Shelling by hand is a recipe gap (request a cutting-board crack recipe later). Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:ungarnished_cashew,Ungarnished Cashew,item,0,Nut tree leaves drop it; forage,,farming,1,keep,none,,"Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:cracked_cashew,Cracked Cashew,item,3,Create crushing or millstone,create:millstone,cooking,15,keep,none,,"Shelling by hand is a recipe gap (request a cutting-board crack recipe later). Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:ungarnished_chestnut,Ungarnished Chestnut,item,0,Nut tree leaves drop it; forage,,farming,1,keep,none,,"Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:cracked_chestnut,Cracked Chestnut,item,3,Create crushing or millstone,create:millstone,cooking,15,keep,none,,"Shelling by hand is a recipe gap (request a cutting-board crack recipe later). Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:ungarnished_hazelnut,Ungarnished Hazelnut,item,0,Nut tree leaves drop it; forage,,farming,1,keep,none,,"Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:cracked_hazelnut,Cracked Hazelnut,item,3,Create crushing or millstone,create:millstone,cooking,15,keep,none,,"Shelling by hand is a recipe gap (request a cutting-board crack recipe later). Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:ungarnished_macadamia,Ungarnished Macadamia,item,0,Nut tree leaves drop it; forage,,farming,1,keep,none,,"Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:cracked_macadamia,Cracked Macadamia,item,3,Create crushing or millstone,create:millstone,cooking,15,keep,none,,"Shelling by hand is a recipe gap (request a cutting-board crack recipe later). Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:ungarnished_peanut,Ungarnished Peanut,item,0,Nut tree leaves drop it; forage,,farming,1,keep,none,,"Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:cracked_peanut,Cracked Peanut,item,3,Create crushing or millstone,create:millstone,cooking,15,keep,none,,"Shelling by hand is a recipe gap (request a cutting-board crack recipe later). Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:ungarnished_pecan,Ungarnished Pecan,item,0,Nut tree leaves drop it; forage,,farming,1,keep,none,,"Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:cracked_pecan,Cracked Pecan,item,3,Create crushing or millstone,create:millstone,cooking,15,keep,none,,"Shelling by hand is a recipe gap (request a cutting-board crack recipe later). Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:ungarnished_pistachio,Ungarnished Pistachio,item,0,Nut tree leaves drop it; forage,,farming,1,keep,none,,"Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:cracked_pistachio,Cracked Pistachio,item,3,Create crushing or millstone,create:millstone,cooking,15,keep,none,,"Shelling by hand is a recipe gap (request a cutting-board crack recipe later). Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:ungarnished_walnut,Ungarnished Walnut,item,0,Nut tree leaves drop it; forage,,farming,1,keep,none,,"Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:cracked_walnut,Cracked Walnut,item,3,Create crushing or millstone,create:millstone,cooking,15,keep,none,,"Shelling by hand is a recipe gap (request a cutting-board crack recipe later). Food row: 90 kcal, tier raw, variety raw_nuts"
+garnished,garnished:bitter_almond,Almond,item,0,Bitter almond: a poisonous forage nut,,farming,1,keep,none,,"Food row: 80 kcal, tier raw"
+garnished,garnished:cashew_fruit,Cashew Apple,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 80 kcal, tier raw"
+garnished,garnished:prickly_pear,Prickly Pear,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 80 kcal, tier raw"
+garnished,garnished:bok_choy,Bok Choy,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 40 kcal, tier raw"
+garnished,garnished:bok_choy_leaf,,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 20 kcal, tier raw"
+garnished,garnished:bok_choy_seeds,Bok Choy Leaf,item,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:bok_choy_plant,Bok Choy,block,0,Found or dropped in its biome,,farming,1,keep,none,,Crop: RightClickHarvest replants; Farming XP in exile/skill_xp/garnished.json
+garnished,garnished:dulse_kelp,Dulse Kelp,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 30 kcal, tier raw"
+garnished,garnished:vermilion_kelp,Vermilion Kelp,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 30 kcal, tier raw"
+garnished,garnished:dulse_kelp_plant,,block,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:vermilion_kelp_plant,,block,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:dried_dulse_kelp,Dried Dulse Kelp,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 40 kcal, tier campfire"
+garnished,garnished:dried_vermilion_kelp,Dried Vermilion Kelp,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 40 kcal, tier campfire"
+garnished,garnished:dried_dulse_kelp_block,Dried Dulse Kelp Block,block,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:dried_vermilion_kelp_block,Dried Vermilion Kelp Block,block,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:raw_polar_bear_meat,Raw Polar Bear Meat,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 320 kcal, tier raw"
+garnished,garnished:cooked_polar_bear_meat,Cooked Polar Bear Meat,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 420 kcal, tier campfire"
+garnished,garnished:polar_bear_hide,Polar Bear Hide,item,0,Found or dropped in its biome,,farming,1,keep,none,,Polar bear drop; Tailoring leather-like
+garnished,garnished:polar_bear_hide_block,Block of Polar Bear Hide,block,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:packed_polar_bear_hide_block,Block of Packed Polar Bear Hide,block,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:polar_hide_scratch_paper,Polar Hide Scratch Paper,item,3,Create processing,,,,keep,none,,
+garnished,garnished:meat_scraps,Meat Scraps,item,0,Found or dropped in its biome,,farming,1,keep,none,,"Food row: 80 kcal, tier raw"
+garnished,garnished:pansophical_daisy,Pansophical Daisy,block,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:pansophical_petal,Pansophical Petal,item,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:incandescent_lily,Incandescent Lily,block,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:incandescent_petal,Incandescent Petal,item,4,Found or dropped in its biome,,,,keep,none,,"Food row: 10 kcal, tier raw"
+garnished,garnished:aureate_shrub,Aureate Shrub,block,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:barren_roots,Barren Roots,block,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:sorrowful_lichen,Sorrowful Lichen,block,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:voltaic_sea_grass,Voltaic Sea Grass,item,3,Create processing,,,,keep,none,,
+garnished,garnished:mulch,Mulch,item,3,Create processing,,,,keep,none,,Mulch: milled logs. Hook: Core soil reads mulch as moisture/nitrogen cover
+garnished,garnished:mulch_block,Mulch Block,block,3,Create processing,,,,keep,none,,
+garnished,garnished:garnished_nut_block,Block of Garnished Nuts,block,3,Create processing,,,,keep,none,,
+garnished,garnished:ungarnished_nut_block,Block of Ungarnished Nuts,block,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:unassigned_nut_leaves,Nut Leaves,item,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:lustrous_pearl,Lustrous Pearl,item,0,Found or dropped in its biome,,farming,1,keep,none,,Fished/loot modifier pearl
+garnished,garnished:tusk,Tusk,item,4,Found or dropped in its biome,,,,keep,none,,Hoglin and piglin drops (loot modifiers kept)
+garnished,garnished:irate_tusk,Irate Tusk,item,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:senile_bone,Senile Bone,item,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:senile_bone_block,Senile Bone Block,block,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:senile_dust,Senile Dust,item,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:vex_wing,Vex Wing,item,6,Create processing,,,,keep,none,,Vex drop (loot modifier); Act 6 with evokers
+garnished,garnished:ghast_tendril,Ghast Tendril,item,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:enflamed_mandible,Enflamed Mandible,item,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:fiendish_spore,Fiendish Spore,item,4,Found or dropped in its biome,,,,keep,none,,
+garnished,garnished:bamboo_clod,Bamboo Clod,item,0,Found or dropped in its biome,,farming,1,keep,none,,
+garnished,garnished:numbing_parchment,Numbing Parchment,item,3,Create processing,,,,keep,none,,
+garnished,garnished:numbing_parchment_block,Block of Numbing Parchment,block,3,Create processing,,,,keep,none,,
+garnished,garnished:numbing_parchment_carpet,Numbing Clothe,block,3,Create processing,,,,keep,none,,
+garnished,garnished:antique_swathe,Antique Swath,item,3,Create processing,,,,keep,none,,
+garnished,garnished:boarded_pulp,Boarded Pulp,item,3,Create processing,,,,keep,none,,
+garnished,garnished:hardened_wrap,Silica Hardened Wrap,item,3,Create processing,,,,keep,none,,
+garnished,garnished:coral_wrapping,Coral Wrapping,item,3,Create processing,,,,keep,none,,"Food row: 30 kcal, tier raw"
+garnished,garnished:garnish,Liquid Garnish,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
+garnished,garnished:garnish_compound,Garnish Compound,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
+garnished,garnished:garnish_compound_block,Garnish Compound Block,block,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
+garnished,garnished:garnish_powder,Powdered Garnish,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
+garnished,garnished:venerable_dough,Venerable Dough,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
+garnished,garnished:nut_flour,Nut Flour,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Flour from nuts: materials family to tag #c:flours/nut (and wheat-free baking)
+garnished,garnished:bristled_flour,Bristled Flour,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
+garnished,garnished:cashew_mixture,Bottled Fermented Cashew Mixture,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,"Kitchen intermediate. Food row: 150 kcal, tier cooked"
+garnished,garnished:malodorous_mixture,Malodorous Mixture,item,4,Nether ingredient,,cooking,22,keep,none,,Kitchen intermediate
+garnished,garnished:torrid_blend,Torrid Blend,item,4,Nether ingredient,,cooking,22,keep,none,,Kitchen intermediate
+garnished,garnished:ethereal_compound,Ethereal Compound,item,8,End ingredient,,cooking,55,keep,none,,Kitchen intermediate
+garnished,garnished:ethereal_compound_block,Ethereal Compound Block,block,8,End ingredient,,cooking,55,keep,none,,Kitchen intermediate
+garnished,garnished:preliminary_nucleus,Preliminary Nucleus,item,8,End ingredient,,cooking,55,keep,none,,Kitchen intermediate
+garnished,garnished:crushed_crimson_fungus,Crushed Crimson Fungus,item,4,Nether ingredient,,cooking,22,keep,none,,Kitchen intermediate
+garnished,garnished:crushed_warped_fungus,Crushed Warped Fungus,item,4,Nether ingredient,,cooking,22,keep,none,,Kitchen intermediate
+garnished,garnished:crushed_shroomlight,Crushed Shroomlight,item,4,Nether ingredient,,cooking,22,keep,none,,Kitchen intermediate
+garnished,garnished:crushed_sepia_fungus,Crushed Sepia Fungus,item,4,Nether ingredient,,cooking,22,keep,none,,Kitchen intermediate
+garnished,garnished:solemn_dust,Solemn Dust,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
+garnished,garnished:brittle_dust,Brittle Dust,item,4,Nether ingredient,,cooking,22,keep,none,,Kitchen intermediate
+garnished,garnished:volatile_dust,Volatile Dust,item,4,Nether ingredient,,cooking,22,keep,none,,Kitchen intermediate
+garnished,garnished:void_dust,Void Dust,item,8,End ingredient,,cooking,55,keep,none,,Kitchen intermediate
+garnished,garnished:cosmic_powder,Cosmic Powder,item,8,End ingredient,,cooking,55,keep,none,,Kitchen intermediate
+garnished,garnished:molten_remnant,Molten Remnant,item,4,Nether ingredient,,cooking,22,keep,none,,Kitchen intermediate
+garnished,garnished:icy_mastic_chunk,Icy Mastic Chunk,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
+garnished,garnished:unfinished_venerable_delicacy,Unfinished Venerable Delicacy,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
+garnished,garnished:empty_crimson_tusk,Empty Crimson Tusk,item,4,Nether ingredient,,cooking,22,keep,none,,Kitchen intermediate
+garnished,garnished:ender_jelly_block,Block of Ender Jelly,block,8,End ingredient,,cooking,55,keep,none,,Kitchen intermediate
+garnished,garnished:ender_egg_shell,Dragon Egg Shell,item,8,End ingredient,,cooking,55,keep,none,,Crushing the one dragon egg; the dragon egg re-assembly recipe is removed (no infinite eggs)
+garnished,garnished:frail_ender_egg_shell,§eFrail Dragon Egg Shell,item,8,End ingredient,,cooking,55,keep,none,,Kitchen intermediate
+garnished,garnished:dimmed_scale,Dimmed Scale,item,8,End ingredient,,cooking,55,keep,none,,Kitchen intermediate
+garnished,garnished:small_chorus_plant,Small Chorus Plant,block,8,End ingredient,,cooking,55,keep,none,,Kitchen intermediate
+garnished,garnished:nuts_package,,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Create package skin
+garnished,garnished:rigging_nuts_package,,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Create package skin
+garnished,garnished:shattered_amber_remnant,Amber Remnant Piece,item,3,Create kitchen intermediate,exile:kitchen,cooking,15,keep,none,,Kitchen intermediate
+garnished,garnished:sepia_fungus_colony,Sepia Fungus Colony,block,4,Nether forage,,farming,22,keep,none,,
+garnished,garnished:dusk_alloy,,item,3,Legacy item without a recipe,,,,hide,none,,No recipe or source in 2.1.9.2; hidden
+garnished,garnished:dusk_sheet,,item,3,Legacy item without a recipe,,,,hide,none,,No recipe or source in 2.1.9.2; hidden
+garnished,garnished:mortar_and_pestle,,item,3,Legacy item without a recipe,,,,hide,none,,No recipe or source in 2.1.9.2; hidden
+garnished,garnished:ice_bucket,,item,3,Legacy item without a recipe,,,,hide,none,,No recipe or source in 2.1.9.2; hidden
+garnished,garnished:venerable_delicacy,,item,3,Legacy item without a recipe,,,,hide,none,,No recipe or source in 2.1.9.2; hidden
+garnished,garnished:nut_plant,[Legacy] Nut Growth,item,0,Legacy item without a recipe,,,,hide,none,,No recipe or source in 2.1.9.2; hidden
+garnished,mechanic:garnished_dye_blowing,Dye blowing,mechanic,3,Encased fan through dye fluid recolours blocks,create:encased_fan,construction,15,keep,none,,"The one bulk dyer for every colour set (frameworks: one colour framework, hand, cauldron, fan). Dragons Plus dye-fluid contact colouring is off (create-core)"
+garnished,mechanic:garnished_freezing,Garnished fan freezing,mechanic,3,Fan freezing,,,,merge,datapack,create_dragons_plus:freezing,"One fan freezing: Garnished's 35 freezing recipes are replaced at the same paths by Create: Dragons Plus freezing recipes (garnished-unique ones) or removed (duplicates, dye and sugar loops, end stone)"
+garnished,mechanic:garnished_extruding,Zultanite extruding,mechanic,3,Mastic resin + lava in a Create extruder makes zultanite,create_mechanical_extruder:mechanical_extruder,engineering,15,keep,none,,"Decor stone generator like Create's cobblestone (allowed). Removed: cashew mixture to end stone (End stone in Act 3) and every crushing that turned generated stone into ore, glowstone or metal"
+garnished,mechanic:garnished_worldgen,Garnished world generation,mechanic,0,"Nut trees, kelps, Nether and End flora, ritualistic stone blobs",,,,keep,none,,"Kept: forage is the Act 0 food base. Nut trees are plain features, not Dynamic Trees (request to nature family)"
+garnished,mob:minecraft:polar_bear,Polar bear drops,mob,0,Polar bear drops meat and hide (loot modifier),,,,keep,none,,
+garnished,config:garnished-server,Garnished server config,config,3,Config,,,,config,config,,conditionalEffectsUponConsumption=false: foods give no potion effects (table effects only)
+create_confectionery,create_confectionery:candy_cane_axe,Candy Cane Axe,item,-,Cut: no non-Tinkers gear,,,,cut,datapack,tconstruct:hand_axe,Rule 6; recipe removed
+create_confectionery,create_confectionery:candy_cane_hoe,Candy Cane Hoe,item,-,Cut: no non-Tinkers gear,,,,cut,datapack,tconstruct:kama,Rule 6; recipe removed
+create_confectionery,create_confectionery:candy_cane_pickaxe,Candy Cane Pickaxe,item,-,Cut: no non-Tinkers gear,,,,cut,datapack,tconstruct:pickaxe,Rule 6; recipe removed
+create_confectionery,create_confectionery:candy_cane_shovel,Candy Cane Shovel,item,-,Cut: no non-Tinkers gear,,,,cut,datapack,tconstruct:mattock,Rule 6; recipe removed
+create_confectionery,create_confectionery:candy_cane_sword,Candy Cane Sword,item,-,Cut: no non-Tinkers gear,,,,cut,datapack,tconstruct:sword,Rule 6; recipe removed
+create_confectionery,create_confectionery:hot_chocolate_bottle,Hot Chocolate,item,1,Merged into Farmer's Delight hot cocoa,,,,merge,datapack,farmersdelight:hot_cocoa,"One hot chocolate drink. The fluid stays: Create mixer makes it, the spout fills farmersdelight:hot_cocoa, soothing hot chocolate takes hot cocoa"
+create_confectionery,create_confectionery:black_chocolate,Dark Chocolate,block,3,"Fluid: Create mixer, heated",create:mechanical_mixer,cooking,15,keep,none,,
+create_confectionery,create_confectionery:white_chocolate,White Chocolate,block,3,"Fluid: Create mixer, heated",create:mechanical_mixer,cooking,15,keep,none,,
+create_confectionery,create_confectionery:caramel,Caramel,block,3,"Fluid: Create mixer, heated",create:mechanical_mixer,cooking,15,keep,none,,
+create_confectionery,create_confectionery:hot_chocolate,Hot Chocolate,block,3,"Fluid: Create mixer, heated",create:mechanical_mixer,cooking,15,keep,none,,
+create_confectionery,create_confectionery:cocoa_butter,Cocoa Butter,item,3,Create crushing and pressing of cocoa,create:crushing_wheel,cooking,15,keep,none,,
+create_confectionery,create_confectionery:cocoa_powder,Cocoa Powder,item,3,Create crushing and pressing of cocoa,create:crushing_wheel,cooking,15,keep,none,,
+create_confectionery,create_confectionery:crushed_cocoa,Crushed Cocoa,item,3,Create crushing and pressing of cocoa,create:crushing_wheel,cooking,15,keep,none,,
+create_confectionery,create_confectionery:create_confectionery_icon,Create Confectionery Icon,item,3,Creative tab icon,,,,hide,none,,
+create_confectionery,create_confectionery:the_bright_side,§bMusic Disc,item,3,Music disc,,,,keep,none,,Loot-only disc; kept as a find
+create_confectionery,create_confectionery:little_gingerbread_man_spawn_egg,Gingerbread Man Spawn Egg,item,3,Spawn egg,,,,hide,none,,Creative only
+create_confectionery,mob:create_confectionery:little_gingerbread_man,Little gingerbread man,mob,3,Gingerbread man companion,,,,keep,none,,Made by placing a gingerbread man; a cosmetic companion
+create_confectionery,create_confectionery:candy_cane_block,§eCandy Cane Block,block,3,Candy cane block (decor),exile:masonry_table,construction,15,keep,none,,
+createcafe,createcafe:aloe_milk_tea,Aloe Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:apricot_milk_tea,Apricot Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:avocado_milk_tea,Avocado Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:barberry_milk_tea,Barberry Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:blood_milk_tea,,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:blood_orange_milk_tea,Blood Orange Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:cherry_milk_tea,Cherry Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:citron_milk_tea,Citron Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:coconut_milk_tea,Coconut Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:dragonfruit_milk_tea,Dragonfruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:durian_milk_tea,Durian Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:fig_milk_tea,Fig Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:gooseberry_milk_tea,Gooseberry Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:grape_milk_tea,Grape Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:grapefruit_milk_tea,Grapefruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:guava_milk_tea,Guava Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:jackfruit_milk_tea,Jackfruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:kiwi_milk_tea,Kiwi Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:lavender_milk_tea,Lavender Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:lemon_milk_tea,Lemon Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:lime_milk_tea,Lime Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:lychee_milk_tea,Lychee Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:mana_milk_tea,,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:mana_berry_milk_tea,Mana Berry Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:mandarin_milk_tea,Mandarin Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:orange_milk_tea,Orange Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:papaya_milk_tea,Papaya Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:passionfruit_milk_tea,Passionfruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:peach_milk_tea,Peach Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:persimmon_milk_tea,Persimmon Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:pineapple_milk_tea,Pineapple Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:plum_milk_tea,Plum Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:pomegranate_milk_tea,Pomegranate Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:pomelo_milk_tea,Pomelo Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:redlove_milk_tea,Redlove Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:starfruit_milk_tea,Starfruit Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:tamarind_milk_tea,Tamarind Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:yucca_milk_tea,Yucca Milk Tea,item,3,Milk tea of a fruit the pack lacks,,,,hide,none,,
+createcafe,createcafe:coconut_syrup,Coconut Syrup,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
+createcafe,createcafe:coconut_syrup_bucket,Coconut Syrup Bucket,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
+createcafe,createcafe:coconut_iced_coffee,Coconut Iced Coffee,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
+createcafe,createcafe:mint_syrup,Mint Syrup,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
+createcafe,createcafe:mint_syrup_bucket,Mint Syrup Bucket,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
+createcafe,createcafe:mint_iced_coffee,Mint Iced Coffee,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,No coconut or mint in the pack
+createcafe,createcafe:blood_orange,Blood Orange,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,blood_orange and mana_berries only come from Blood Magic/Botania loot (absent)
+createcafe,createcafe:mana_berries,Mana Berries,item,3,Needs a fruit or herb the pack lacks,,,,hide,none,,blood_orange and mana_berries only come from Blood Magic/Botania loot (absent)
+createcafe,createcafe:caramel_syrup,Caramel Syrup,block,3,Merged into Confectionery caramel,,,,merge,datapack,create_confectionery:caramel,One caramel. Caramel iced coffee is filled with Confectionery caramel; the syrup mixing recipe is removed
+createcafe,createcafe:caramel_syrup_bucket,Caramel Syrup Bucket,item,3,Merged with the syrup,,,,merge,datapack,create_confectionery:caramel_bucket,
+createcafe,createcafe:black_coffee,,item,3,Legacy item,,,,hide,none,,No recipe; createcafe:coffee fluid and iced coffee are the coffee
+createcafe,createcafe:coffee_crop,Coffee,block,0,Crop: plant seeds; Farming 1,,farming,1,keep,none,,RightClickHarvest replants; Farming XP in exile/skill_xp/createcafe.json. Seeds come from forage (loot modifier on grass)
+createcafe,createcafe:cassava_crop,Cassava,block,0,Crop: plant seeds; Farming 1,,farming,1,keep,none,,RightClickHarvest replants; Farming XP in exile/skill_xp/createcafe.json. Seeds come from forage (loot modifier on grass)
+createcafe,createcafe:coffee_seeds,,item,0,Grass forage and the crop,,farming,1,keep,none,,
+createcafe,createcafe:cassava_seeds,Cassava Seeds,item,0,Grass forage and the crop,,farming,1,keep,none,,
+createcafe,createcafe:coffee_fruit,Coffee Fruit,item,0,Grass forage and the crop,,farming,1,keep,none,,"Food row: 20 kcal, tier raw"
+createcafe,createcafe:cassava_root,Cassava Root,item,0,Grass forage and the crop,,farming,1,keep,none,,"Food row: 160 kcal, tier raw"
+createcafe,createcafe:coffee_beans,Coffee Beans,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:roasted_coffee_beans,Roasted Coffee Beans,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:coffee_grounds,Coffee Grounds,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:coffee,Coffee,block,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:coffee_bucket,Coffee Bucket,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:tapioca_flour,Tapioca Flour,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:raw_boba,Raw Boba,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:filling,Filling,block,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:filling_bucket,Filling Bucket,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:oreo_dough,Oreo Dough,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:oreo_crushed,Crushed Oreo,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:oreo_half_raw,Pressed Oreo Dough,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:oreo_incomplete,Incomplete Oreo,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:boba_cup,Boba Cup,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:empty_boba_cup,Empty Boba Cup,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:iced_coffee_cup,Iced Coffee Cup,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,createcafe:iced_coffee_cup_ice,Iced Coffee Cup with Ice,item,3,"Create cafe chain: mill, mixer, spout",exile:kitchen,cooking,15,keep,none,,
+createcafe,config:createcafe-server,Create Cafe server config,config,3,Config,,,,config,config,,effectDuration=1 (the minimum): caffeine is a one-second blip until Core strips food effects
+rightclickharvest,mechanic:rightclickharvest,Right-click harvest,mechanic,0,Right-click a ripe crop to harvest and replant,,farming,1,config,config,,The one harvesting verb (#101). harvestInRadius off: area harvest is the Tinkers kama/scythe's job. No hoe needed; no hunger or vanilla XP cost (Core calories and Farming XP)
+rightclickharvest,mechanic:rightclickharvest_xp_soil,RCH Farming XP and soil,mechanic,0,Harvesting pays Farming XP and depletes soil,,farming,1,hook,core-hook,Exile Core listens to RightClickHarvest's harvest event (#101),"XP done: RCH 4.7.2 on NeoForge posts BlockEvent.BreakEvent for the ripe crop before each harvest, so Core's WorkEvents (lowest priority, cancelled harvests pay nothing) pays skill_xp and calories as for a break. Still hook: soil nitrogen draw waits on Core's soil model (#21); hook it on the same BreakEvent. Quark Simple Harvest off is the quark family's"
+rightclickharvest,mechanic:rightclickharvest_blacklist,RCH blacklist,mechanic,0,Crops RCH must not touch,,,,retag,datapack,,Dynamic Trees fruit and cocoa pods (they are tree parts that drop through DT) added to rightclickharvest:blacklist; FD tomatoes stay blacklisted by the mod (FD handles them)
+farmersdelight,farmersdelight:cabbage,Cabbage,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 60 kcal, tier raw"
+farmersdelight,farmersdelight:tomato,Tomato,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 60 kcal, tier raw"
+farmersdelight,farmersdelight:onion,Onion,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 50 kcal, tier raw"
+farmersdelight,farmersdelight:fried_egg,Fried Egg,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 250 kcal, tier campfire"
+farmersdelight,farmersdelight:beef_stew,Beef Stew,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 1000 kcal, tier complex, table effect warm_belly"
+farmersdelight,farmersdelight:vegetable_soup,Vegetable Soup,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 450 kcal, tier cooked"
+farmersdelight,farmersdelight:chicken_soup,Chicken Soup,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 700 kcal, tier complex, table effect green_thumb"
+farmersdelight,farmersdelight:fish_stew,Fish Stew,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 1000 kcal, tier complex, table effect taut_line"
+farmersdelight,farmersdelight:pasta_with_meatballs,Pasta with Meatballs,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 1000 kcal, tier complex, table effect steady_hands"
+farmersdelight,farmersdelight:mushroom_rice,Mushroom Rice,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 700 kcal, tier cooked"
+farmersdelight,farmersdelight:fried_rice,Fried Rice,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 800 kcal, tier cooked"
+farmersdelight,farmersdelight:cabbage_leaf,Cabbage Leaf,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 30 kcal, tier raw"
+farmersdelight,farmersdelight:pumpkin_slice,Pumpkin Slice,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 50 kcal, tier raw"
+farmersdelight,farmersdelight:bacon,Raw Bacon,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 200 kcal, tier raw"
+farmersdelight,farmersdelight:chicken_cuts,Raw Chicken Cuts,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 110 kcal, tier raw"
+farmersdelight,farmersdelight:cod_slice,Raw Cod Slice,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 100 kcal, tier raw"
+farmersdelight,farmersdelight:salmon_slice,Raw Salmon Slice,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 110 kcal, tier raw"
+farmersdelight,farmersdelight:mutton_chops,Raw Mutton Chops,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 140 kcal, tier raw"
+farmersdelight,farmersdelight:minced_beef,Minced Beef,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 150 kcal, tier raw"
+farmersdelight,farmersdelight:ham,Ham,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 600 kcal, tier raw"
+farmersdelight,farmersdelight:raw_pasta,Raw Pasta,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 150 kcal, tier raw"
+farmersdelight,farmersdelight:milk_bottle,Milk Bottle,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 120 kcal, tier raw"
+farmersdelight,farmersdelight:cooked_bacon,Cooked Bacon,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 260 kcal, tier campfire"
+farmersdelight,farmersdelight:cooked_chicken_cuts,Cooked Chicken Cuts,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 160 kcal, tier campfire"
+farmersdelight,farmersdelight:cooked_cod_slice,Cooked Cod Slice,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 150 kcal, tier campfire"
+farmersdelight,farmersdelight:cooked_salmon_slice,Cooked Salmon Slice,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 160 kcal, tier campfire"
+farmersdelight,farmersdelight:cooked_mutton_chops,Cooked Mutton Chops,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 190 kcal, tier campfire"
+farmersdelight,farmersdelight:beef_patty,Beef Patty,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 200 kcal, tier campfire"
+farmersdelight,farmersdelight:smoked_ham,Smoked Ham,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 800 kcal, tier campfire"
+farmersdelight,farmersdelight:melon_popsicle,Melon Popsicle,item,0,One ingredient over fire or smoke,minecraft:campfire,cooking,1,keep,none,,"Food row: 80 kcal, tier campfire"
+farmersdelight,farmersdelight:tomato_sauce,Tomato Sauce,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier cooked"
+farmersdelight,farmersdelight:bone_broth,Bone Broth,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 200 kcal, tier cooked"
+farmersdelight,farmersdelight:cooked_rice,Cooked Rice,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
+farmersdelight,farmersdelight:apple_cider,Apple Cider,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 200 kcal, tier cooked"
+farmersdelight,farmersdelight:melon_juice,Melon Juice,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier cooked"
+farmersdelight,farmersdelight:hot_cocoa,Hot Cocoa,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 250 kcal, tier cooked"
+farmersdelight,farmersdelight:glow_berry_custard,Glow Berry Custard,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 350 kcal, tier cooked"
+farmersdelight,farmersdelight:fruit_salad,Fruit Salad,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
+farmersdelight,farmersdelight:mixed_salad,Mixed Salad,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 250 kcal, tier cooked"
+farmersdelight,farmersdelight:nether_salad,Nether Salad,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 200 kcal, tier cooked"
+farmersdelight,farmersdelight:onion_soup,Onion Soup,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 500 kcal, tier cooked"
+farmersdelight,farmersdelight:pumpkin_soup,Pumpkin Soup,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 550 kcal, tier cooked"
+farmersdelight,farmersdelight:baked_cod_stew,Baked Cod Stew,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 650 kcal, tier cooked"
+farmersdelight,farmersdelight:cabbage_rolls,Cabbage Rolls,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 450 kcal, tier cooked"
+farmersdelight,farmersdelight:ratatouille,Ratatouille,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 500 kcal, tier cooked"
+farmersdelight,farmersdelight:barbecue_stick,Barbecue on a Stick,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 450 kcal, tier cooked"
+farmersdelight,farmersdelight:egg_sandwich,Egg Sandwich,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 600 kcal, tier cooked"
+farmersdelight,farmersdelight:chicken_sandwich,Chicken Sandwich,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 650 kcal, tier cooked"
+farmersdelight,farmersdelight:hamburger,Hamburger,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 800 kcal, tier cooked"
+farmersdelight,farmersdelight:bacon_sandwich,Bacon Sandwich,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 700 kcal, tier cooked"
+farmersdelight,farmersdelight:mutton_wrap,Mutton Wrap,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 700 kcal, tier cooked"
+farmersdelight,farmersdelight:stuffed_potato,Stuffed Potato,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 600 kcal, tier cooked"
+farmersdelight,farmersdelight:bacon_and_eggs,Bacon and Eggs,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 750 kcal, tier cooked"
+farmersdelight,farmersdelight:steak_and_potatoes,Steak and Potatoes,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 900 kcal, tier cooked"
+farmersdelight,farmersdelight:roasted_mutton_chops,Roasted Mutton Chops,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 850 kcal, tier cooked"
+farmersdelight,farmersdelight:grilled_salmon,Grilled Salmon,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 700 kcal, tier cooked"
+farmersdelight,farmersdelight:kelp_roll,Kelp Roll,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 600 kcal, tier cooked"
+farmersdelight,farmersdelight:kelp_roll_slice,Kelp Roll Slice,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 200 kcal, tier cooked"
+farmersdelight,farmersdelight:salmon_roll,Salmon Roll,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
+farmersdelight,farmersdelight:cod_roll,Cod Roll,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
+farmersdelight,farmersdelight:honey_cookie,Honey Cookie,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier cooked, variety cookie"
+farmersdelight,farmersdelight:sweet_berry_cookie,Sweet Berry Cookie,item,1,One technique at a kitchen station,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier cooked, variety cookie"
+farmersdelight,farmersdelight:dumplings,Dumplings,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 700 kcal, tier complex, table effect steady_hands"
+farmersdelight,farmersdelight:noodle_soup,Noodle Soup,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 800 kcal, tier complex, table effect warm_belly"
+farmersdelight,farmersdelight:pasta_with_mutton_chop,Pasta with Mutton Chop,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 1000 kcal, tier complex, table effect steady_hands"
+farmersdelight,farmersdelight:squid_ink_pasta,Squid Ink Pasta,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 950 kcal, tier complex, table effect taut_line"
+farmersdelight,farmersdelight:vegetable_noodles,Vegetable Noodles,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 850 kcal, tier complex, table effect green_thumb"
+farmersdelight,farmersdelight:apple_pie,Apple Pie,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 3200 kcal, tier complex, table effect green_thumb"
+farmersdelight,farmersdelight:apple_pie_slice,Slice of Apple Pie,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 800 kcal, tier complex, table effect green_thumb, variety pie_slice"
+farmersdelight,farmersdelight:chocolate_pie,Chocolate Pie,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 3600 kcal, tier complex, table effect sure_foot"
+farmersdelight,farmersdelight:chocolate_pie_slice,Slice of Chocolate Pie,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 900 kcal, tier complex, table effect sure_foot, variety pie_slice"
+farmersdelight,farmersdelight:sweet_berry_cheesecake,Sweet Berry Cheesecake,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 3600 kcal, tier complex, table effect keen_nose"
+farmersdelight,farmersdelight:sweet_berry_cheesecake_slice,Slice of Sweet Berry Cheesecake,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 900 kcal, tier complex, table effect keen_nose, variety pie_slice"
+farmersdelight,farmersdelight:pumpkin_pie_slice,Slice of Pumpkin Pie,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 450 kcal, tier complex, table effect green_thumb, variety pie_slice"
+farmersdelight,farmersdelight:cake_slice,Slice of Cake,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier complex, table effect sure_foot, variety cake_slice"
+farmersdelight,farmersdelight:roast_chicken,Plate of Roast Chicken,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 1200 kcal, tier complex, table effect sure_foot"
+farmersdelight,farmersdelight:stuffed_pumpkin,Bowl of Stuffed Pumpkin,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 1100 kcal, tier complex, table effect keen_nose"
+farmersdelight,farmersdelight:honey_glazed_ham,Plate of Honey Glazed Ham,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 1300 kcal, tier complex, table effect warm_belly"
+farmersdelight,farmersdelight:shepherds_pie,Plate of Shepherd's Pie,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 1300 kcal, tier complex, table effect sure_foot"
+farmersdelight,farmersdelight:gleaming_salad,Bowl of Gleaming Salad,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 700 kcal, tier complex, table effect green_thumb"
+farmersdelight,farmersdelight:rice_roll_medley_block,Rice Roll Medley,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 2400 kcal, tier complex, table effect taut_line"
+farmersdelight,farmersdelight:roast_chicken_block,Roast Chicken,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 4800 kcal, tier complex, table effect sure_foot"
+farmersdelight,farmersdelight:stuffed_pumpkin_block,Stuffed Pumpkin,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 4400 kcal, tier complex, table effect keen_nose"
+farmersdelight,farmersdelight:honey_glazed_ham_block,Honey Glazed Ham,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 5200 kcal, tier complex, table effect warm_belly"
+farmersdelight,farmersdelight:shepherds_pie_block,Shepherd's Pie,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 5200 kcal, tier complex, table effect sure_foot"
+farmersdelight,farmersdelight:gleaming_salad_block,Gleaming Salad,item,2,Assembled from an intermediate,exile:kitchen,cooking,15,keep,none,,"Food row: 2800 kcal, tier complex, table effect green_thumb"
+garnished,garnished:almond,Garnished Almond,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 130 kcal, tier cooked, variety garnished_nuts"
+garnished,garnished:honeyed_almond,Honeyed Almond,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety honeyed_nuts"
+garnished,garnished:chocolate_glazed_almond,Chocolate Glazed Almond,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety chocolate_nuts"
+garnished,garnished:cinder_almond,Cinder Coated Almond,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 140 kcal, tier cooked, variety cinder_nuts"
+garnished,garnished:cashew,Garnished Cashew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 130 kcal, tier cooked, variety garnished_nuts"
+garnished,garnished:honeyed_cashew,Honeyed Cashew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety honeyed_nuts"
+garnished,garnished:chocolate_glazed_cashew,Chocolate Glazed Cashew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety chocolate_nuts"
+garnished,garnished:cinder_cashew,Cinder Coated Cashew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 140 kcal, tier cooked, variety cinder_nuts"
+garnished,garnished:chestnut,Garnished Chestnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 130 kcal, tier cooked, variety garnished_nuts"
+garnished,garnished:honeyed_chestnut,Honeyed Chestnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety honeyed_nuts"
+garnished,garnished:chocolate_glazed_chestnut,Chocolate Glazed Chestnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety chocolate_nuts"
+garnished,garnished:cinder_chestnut,Cinder Coated Chestnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 140 kcal, tier cooked, variety cinder_nuts"
+garnished,garnished:hazelnut,Garnished Hazelnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 130 kcal, tier cooked, variety garnished_nuts"
+garnished,garnished:honeyed_hazelnut,Honeyed Hazelnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety honeyed_nuts"
+garnished,garnished:chocolate_glazed_hazelnut,Chocolate Glazed Hazelnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety chocolate_nuts"
+garnished,garnished:cinder_hazelnut,Cinder Coated Hazelnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 140 kcal, tier cooked, variety cinder_nuts"
+garnished,garnished:macadamia,Garnished Macadamia,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 130 kcal, tier cooked, variety garnished_nuts"
+garnished,garnished:honeyed_macadamia,Honeyed Macadamia,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety honeyed_nuts"
+garnished,garnished:chocolate_glazed_macadamia,Chocolate Glazed Macadamia,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety chocolate_nuts"
+garnished,garnished:cinder_macadamia,Cinder Coated Macadamia,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 140 kcal, tier cooked, variety cinder_nuts"
+garnished,garnished:peanut,Garnished Peanut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 130 kcal, tier cooked, variety garnished_nuts"
+garnished,garnished:honeyed_peanut,Honeyed Peanut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety honeyed_nuts"
+garnished,garnished:chocolate_glazed_peanut,Chocolate Glazed Peanut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety chocolate_nuts"
+garnished,garnished:cinder_peanut,Cinder Coated Peanut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 140 kcal, tier cooked, variety cinder_nuts"
+garnished,garnished:pecan,Garnished Pecan,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 130 kcal, tier cooked, variety garnished_nuts"
+garnished,garnished:honeyed_pecan,Honeyed Pecan,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety honeyed_nuts"
+garnished,garnished:chocolate_glazed_pecan,Chocolate Glazed Pecan,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety chocolate_nuts"
+garnished,garnished:cinder_pecan,Cinder Coated Pecan,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 140 kcal, tier cooked, variety cinder_nuts"
+garnished,garnished:pistachio,Garnished Pistachio,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 130 kcal, tier cooked, variety garnished_nuts"
+garnished,garnished:honeyed_pistachio,Honeyed Pistachio,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety honeyed_nuts"
+garnished,garnished:chocolate_glazed_pistachio,Chocolate Glazed Pistachio,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety chocolate_nuts"
+garnished,garnished:cinder_pistachio,Cinder Coated Pistachio,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 140 kcal, tier cooked, variety cinder_nuts"
+garnished,garnished:walnut,Garnished Walnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 130 kcal, tier cooked, variety garnished_nuts"
+garnished,garnished:honeyed_walnut,Honeyed Walnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety honeyed_nuts"
+garnished,garnished:chocolate_glazed_walnut,Chocolate Glazed Walnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety chocolate_nuts"
+garnished,garnished:cinder_walnut,Cinder Coated Walnut,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 140 kcal, tier cooked, variety cinder_nuts"
+garnished,garnished:nut_mix,Nut Mix,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 400 kcal, tier cooked, variety nut_mix"
+garnished,garnished:honeyed_nut_mix,Honeyed Nut Mix,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 460 kcal, tier cooked, variety nut_mix"
+garnished,garnished:chocolate_glazed_nut_mix,Chocolate Glazed Nut Mix,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 500 kcal, tier cooked, variety nut_mix"
+garnished,garnished:garnished_sweet_berries,Garnished Sweet Berries,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 100 kcal, tier cooked, variety glazed_berries"
+garnished,garnished:honeyed_sweet_berries,Honeyed Sweet Berries,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 140 kcal, tier cooked, variety glazed_berries"
+garnished,garnished:chilled_apple,Chilled Apple,item,3,One ingredient over fire or smoke,create:encased_fan,cooking,15,keep,none,,"Food row: 90 kcal, tier campfire"
+garnished,garnished:raw_tenebrous_meat,Raw Tenebrous Meat,item,6,"Forage, hunt or cut",,farming,38,keep,none,,"Food row: 300 kcal, tier raw"
+garnished,garnished:cooked_tenebrous_meat,Cooked Tenebrous Meat,item,6,One ingredient over fire or smoke,create:encased_fan,cooking,38,keep,none,,"Food row: 420 kcal, tier campfire"
+garnished,garnished:almond_cheese,Almond Cheese,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 300 kcal, tier cooked"
+garnished,garnished:slime_drop,Slime Drop,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 40 kcal, tier cooked, variety slime_drop"
+garnished,garnished:frost,Frost,item,3,One ingredient over fire or smoke,create:encased_fan,cooking,15,keep,none,,"Food row: 20 kcal, tier campfire"
+garnished,garnished:salad,Salad,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 350 kcal, tier cooked"
+garnished,garnished:fishy_surprise,Fishy Surprise,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 700 kcal, tier cooked"
+garnished,garnished:muesli,Muesli,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 500 kcal, tier cooked"
+garnished,garnished:nut_nacho,Nut Nacho,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked"
+garnished,garnished:cashew_cookie,Cashew Cookie,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 220 kcal, tier cooked, variety cookie"
+garnished,garnished:peanut_cinder_sandwich,Peanut Oil and Cinder Sandwich,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 650 kcal, tier cooked"
+garnished,garnished:yam_o_glow_puffs,Yam-O-Glow Puffs,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 300 kcal, tier cooked"
+garnished,garnished:coal_truffle,Coal Truffle,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked"
+garnished,garnished:sturdy_waffle,Sturdy Waffle,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 450 kcal, tier cooked"
+garnished,garnished:wheat_graze,Wheat Graze,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked"
+garnished,garnished:cashew_sorbet_scoop,Cashew Sorbet Scoop,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked"
+garnished,garnished:sweet_tea,Sweet Tea,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked"
+garnished,garnished:bitter_apple_cider,Bottled Bitter Apple Cider,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety cider"
+garnished,garnished:cryptic_apple_cider,Bottled Cryptic Apple Cider,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked, variety cider"
+garnished,garnished:walnut_gorge_cream,Walnut Gorge Cream Bowl,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 600 kcal, tier cooked"
+garnished,garnished:prickly_pear_stew,Prickly Pear Stew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 450 kcal, tier cooked"
+garnished,garnished:thorn_on_a_stick,Thorn on a Stick,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 250 kcal, tier cooked"
+garnished,garnished:mud_pie,Mud Pie,item,0,"Forage, hunt or cut",,farming,1,keep,none,,"Food row: 10 kcal, tier raw"
+garnished,garnished:putrid_stew,Putrid Stew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked"
+garnished,garnished:incendiary_stew,Incendiary Stew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 100 kcal, tier cooked"
+garnished,garnished:overgrown_brew,Overgrown Brew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 350 kcal, tier cooked"
+garnished,garnished:illuminating_cocktail,Illuminating Cocktail,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked"
+garnished,garnished:rosy_cocktail,Rosy Cocktail,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 250 kcal, tier cooked"
+garnished,garnished:sinopia_rock_sweet,Sinopia Rock Sweet,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked"
+garnished,garnished:merry_treat,Merry Treat,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 250 kcal, tier cooked"
+garnished,garnished:nutty_melody,Nutty Melody,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 500 kcal, tier cooked"
+garnished,garnished:dusty_regale,Dusty Regale,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 400 kcal, tier cooked"
+garnished,garnished:stew_of_the_damned,Stew of the Damned,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 300 kcal, tier cooked"
+garnished,garnished:vermilion_stew,Vermilion Stew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 450 kcal, tier cooked"
+garnished,garnished:vast_brew,Vast Brew,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 500 kcal, tier cooked"
+garnished,garnished:murky_jelly,Murky Jelly,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked"
+garnished,garnished:glow_ink_roll,Glow Ink Roll,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 600 kcal, tier cooked"
+garnished,garnished:glow_ink_roll_slice,Glow Ink Roll Slice,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked"
+garnished,garnished:baklava,Baklava,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1000 kcal, tier complex, table effect steady_hands"
+garnished,garnished:pecan_pie,Pecan Pie,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 3600 kcal, tier complex, table effect keen_nose"
+garnished,garnished:pecan_pie_slice,Slice of Pecan Pie,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 900 kcal, tier complex, table effect keen_nose, variety pie_slice"
+garnished,garnished:brownie_walnuts,Brownie with Walnuts,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 3200 kcal, tier complex, table effect steady_hands"
+garnished,garnished:brownie_walnuts_piece,Piece of Brownie with Walnuts,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 800 kcal, tier complex, table effect steady_hands, variety brownie"
+garnished,garnished:anniversary_cake,Anniversary Cake,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 4800 kcal, tier complex, table effect sure_foot"
+garnished,garnished:anniversary_cake_slice,Slice of Anniversary Cake,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 600 kcal, tier complex, table effect sure_foot, variety cake_slice"
+garnished,garnished:cackling_pie,Cackling Pie,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1200 kcal, tier complex, table effect keen_nose"
+garnished,garnished:nut_nacho_bowl,Bowl of Nut Nachos,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose"
+garnished,garnished:garnished_meal,Garnished Meal,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose"
+garnished,garnished:shining_dish,Shining Dish,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1100 kcal, tier complex, table effect keen_nose"
+garnished,garnished:porkchop_and_graze,Porkchop & Graze,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1100 kcal, tier complex, table effect sure_foot"
+garnished,garnished:cashew_sorbet_delight,Cashew Sorbet Delight,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 900 kcal, tier complex, table effect warm_belly"
+garnished,garnished:frosted_dessert,Frosted Dessert,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 800 kcal, tier complex, table effect warm_belly"
+garnished,garnished:nopalito_wrap,Nopalito Wrap,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1000 kcal, tier complex, table effect sure_foot"
+garnished,garnished:bristled_tortilla,Bristled Tortilla,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 250 kcal, tier cooked"
+garnished,garnished:bewildered_pastry,Bewildered Pastry,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1000 kcal, tier complex, table effect taut_line"
+garnished,garnished:galvanic_haunting,Galvanic Haunting,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 900 kcal, tier complex, table effect taut_line"
+garnished,garnished:champion_omelette,Champion's Omelette,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 1400 kcal, tier complex, table effect steady_hands"
+garnished,garnished:venerable_delicacy_red,Red Venerable Delicacy,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 900 kcal, tier complex, table effect sure_foot, variety venerable_delicacy"
+garnished,garnished:crimson_tusk,Crimson Tusk,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 450 kcal, tier cooked"
+garnished,garnished:soul_khana,Soul Khana,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 600 kcal, tier cooked"
+garnished,garnished:spirited_concoction,Spirited Concoction,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 500 kcal, tier cooked"
+garnished,garnished:iniquitous_brew,Iniquitous Brew,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 450 kcal, tier cooked"
+garnished,garnished:warped_brew,Warped Brew,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 450 kcal, tier cooked"
+garnished,garnished:omniscient_stew,Omniscient Stew,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 500 kcal, tier cooked"
+garnished,garnished:molten_stew,Molten Stew,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 600 kcal, tier cooked"
+garnished,garnished:piquant_pretzel,Piquant Pretzel,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 400 kcal, tier cooked"
+garnished,garnished:senile_spread,Senile Spread,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 150 kcal, tier cooked"
+garnished,garnished:senile_sweet_basalt,Senile Sweet,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 150 kcal, tier cooked, variety senile_sweet"
+garnished,garnished:senile_sweet_blackstone,Senile Sweet,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 150 kcal, tier cooked, variety senile_sweet"
+garnished,garnished:senile_sweet_scorchia,Senile Sweet,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 150 kcal, tier cooked, variety senile_sweet"
+garnished,garnished:senile_sweet_scoria,Senile Sweet,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 150 kcal, tier cooked, variety senile_sweet"
+garnished,garnished:bottled_malodorous_mixture,Bottled Malodorous Mixture,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 100 kcal, tier cooked"
+garnished,garnished:crestfallen_flora,Bottle of Crestfallen Flora,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 100 kcal, tier cooked"
+garnished,garnished:phantom_steak,Phantom Steak,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 500 kcal, tier cooked"
+garnished,garnished:phantom_beef_patty,Phantom Patty,item,4,One technique at a kitchen station,exile:kitchen,cooking,22,keep,none,,"Food row: 250 kcal, tier cooked"
+garnished,garnished:sepia_fungus,Sepia Fungus,item,4,"Forage, hunt or cut",,farming,22,keep,none,,"Food row: 60 kcal, tier raw"
+garnished,garnished:soul_roots,Soul Roots,item,4,"Forage, hunt or cut",,farming,22,keep,none,,"Food row: 30 kcal, tier raw"
+garnished,garnished:phantom_burger,Phantom Burger,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1100 kcal, tier complex, table effect sure_foot"
+garnished,garnished:blazing_delight,Blazing Delight,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1300 kcal, tier complex, table effect warm_belly"
+garnished,garnished:grim_stew,Grim Stew,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1100 kcal, tier complex, table effect warm_belly"
+garnished,garnished:ghandercken,Ghandercken,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1300 kcal, tier complex, table effect warm_belly"
+garnished,garnished:cinder_roll,Cinder Shroom Roll,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 900 kcal, tier complex, table effect warm_belly"
+garnished,garnished:tophet_brew,Tophet Brew,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1000 kcal, tier complex, table effect warm_belly"
+garnished,garnished:weeping_tangle,Weeping Tangle,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose, variety tangle"
+garnished,garnished:wrapped_crimson_tangle,Wrapped Crimson Tangle,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose, variety tangle"
+garnished,garnished:wrapped_sepia_tangle,Wrapped Sepia Tangle,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose, variety tangle"
+garnished,garnished:wrapped_warped_tangle,Wrapped Warped Tangle,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1000 kcal, tier complex, table effect keen_nose, variety tangle"
+garnished,garnished:void_stroganoff,Void Stroganoff,item,4,Assembled from an intermediate,exile:kitchen,cooking,27,keep,none,,"Food row: 1300 kcal, tier complex, table effect warm_belly"
+garnished,garnished:gloomy_gathering,Gloomy Gathering,item,6,Assembled from an intermediate,exile:kitchen,cooking,43,keep,none,,"Food row: 1200 kcal, tier complex, table effect keen_nose"
+garnished,garnished:aching_tenebrous_clump,Aching Tenebrous Clump,item,6,Assembled from an intermediate,exile:kitchen,cooking,43,keep,none,,"Food row: 1300 kcal, tier complex, table effect keen_nose"
+garnished,garnished:nopalito_wrap_supreme,Nopalito Wrap Supreme,item,6,Assembled from an intermediate,exile:kitchen,cooking,43,keep,none,,"Food row: 1400 kcal, tier complex, table effect sure_foot"
+garnished,garnished:chorus_cookie,Chorus Cookie,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 200 kcal, tier cooked, variety cookie"
+garnished,garnished:chorus_cocktail,Chorus Cocktail,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 250 kcal, tier cooked"
+garnished,garnished:ender_jelly,Ender Jelly,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 150 kcal, tier cooked"
+garnished,garnished:ender_jelly_bottle,Bottle of Ender Jelly,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 300 kcal, tier cooked"
+garnished,garnished:desolate_stew,Desolate Stew,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 500 kcal, tier cooked"
+garnished,garnished:desolate_spread,Desolate Spread,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 150 kcal, tier cooked"
+garnished,garnished:void_mixture,Void Mixture,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 500 kcal, tier cooked"
+garnished,garnished:cosmic_brew,Cosmic Brew,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 500 kcal, tier cooked"
+garnished,garnished:galactic_cane,Galactic Cane,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 200 kcal, tier cooked"
+garnished,garnished:hollowed_chorus_fruit,Hollowed Chorus Fruit,item,8,"Forage, hunt or cut",,farming,55,keep,none,,"Food row: 80 kcal, tier raw"
+garnished,garnished:chorus_tuft,Chorus Tuft,item,8,"Forage, hunt or cut",,farming,55,keep,none,,"Food row: 30 kcal, tier raw"
+garnished,garnished:chorus_bowl,Chorus Bowl,item,8,Assembled from an intermediate,exile:kitchen,cooking,60,keep,none,,"Food row: 1200 kcal, tier complex, table effect sure_foot"
+garnished,garnished:ethereal_concoction,Ethereal Concoction,item,8,Assembled from an intermediate,exile:kitchen,cooking,60,keep,none,,"Food row: 900 kcal, tier complex, table effect keen_nose"
+garnished,garnished:explorers_concoction,Explorer's Concoction,item,8,Assembled from an intermediate,exile:kitchen,cooking,60,keep,none,,"Food row: 900 kcal, tier complex, table effect keen_nose"
+garnished,garnished:farseer_brew,Farseer Brew,item,8,Assembled from an intermediate,exile:kitchen,cooking,60,keep,none,,"Food row: 900 kcal, tier complex, table effect keen_nose"
+garnished,garnished:shelled_dumpling,Shelled Dumpling,item,8,Assembled from an intermediate,exile:kitchen,cooking,60,keep,none,,"Food row: 1200 kcal, tier complex, table effect steady_hands"
+garnished,garnished:murky_macadamia_malice,Murky Macadamia Malice,item,8,Assembled from an intermediate,exile:kitchen,cooking,60,keep,none,,"Food row: 1000 kcal, tier complex, table effect taut_line"
+create_confectionery,create_confectionery:bar_of_black_chocolate,Bar of Dark Chocolate,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 250 kcal, tier cooked, variety chocolate_bar"
+create_confectionery,create_confectionery:bar_of_white_chocolate,Bar of White Chocolate,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 260 kcal, tier cooked, variety chocolate_bar"
+create_confectionery,create_confectionery:bar_of_ruby_chocolate,Bar of Ruby Chocolate,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 260 kcal, tier cooked, variety chocolate_bar"
+create_confectionery,create_confectionery:bar_of_caramel,Bar of Caramel,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 220 kcal, tier cooked, variety caramel"
+create_confectionery,create_confectionery:full_chocolate_bar,Full Chocolate Bar,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 1500 kcal, tier cooked, variety chocolate_bar"
+create_confectionery,create_confectionery:full_black_chocolate_bar,Full Dark Chocolate Bar,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 1500 kcal, tier cooked, variety chocolate_bar"
+create_confectionery,create_confectionery:full_white_chocolate_bar,Full White Chocolate Bar,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 1560 kcal, tier cooked, variety chocolate_bar"
+create_confectionery,create_confectionery:full_ruby_chocolate_bar,Full Ruby Chocolate Bar,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 1560 kcal, tier cooked, variety chocolate_bar"
+create_confectionery,create_confectionery:caramel_glazed_berries,Caramel Glazed Berries,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked, variety glazed_berries"
+create_confectionery,create_confectionery:black_chocolate_glazed_berries,Dark Chocolate Glazed Berries,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 160 kcal, tier cooked, variety glazed_berries"
+create_confectionery,create_confectionery:white_chocolate_glazed_berries,White Chocolate Glazed Berries,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 160 kcal, tier cooked, variety glazed_berries"
+create_confectionery,create_confectionery:ruby_chocolate_glazed_berries,Ruby Chocolate Glazed Berries,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 160 kcal, tier cooked, variety glazed_berries"
+create_confectionery,create_confectionery:marshmallow,Marshmallow,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 100 kcal, tier cooked"
+create_confectionery,create_confectionery:marshmallow_on_a_stick,Marshmallows on a Stick,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 200 kcal, tier cooked"
+create_confectionery,create_confectionery:caramelized_marshmellow_on_a_stick,Caramelized Marshmallows on a Stick,item,3,One ingredient over fire or smoke,create:encased_fan,cooking,15,keep,none,,"Food row: 240 kcal, tier campfire"
+create_confectionery,create_confectionery:chocolate_glazed_marshmallow,Chocolate Glazed Marshmallow,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety glazed_marshmallow"
+create_confectionery,create_confectionery:black_chocolate_glazed_marshmallow,Dark Chocolate Glazed Marshmallow,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety glazed_marshmallow"
+create_confectionery,create_confectionery:white_chocolate_glazed_marshmallow,White Chocolate Glazed Marshmallow,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 180 kcal, tier cooked, variety glazed_marshmallow"
+create_confectionery,create_confectionery:ruby_chocolate_glazed_marshmallow,Ruby Chocolate Glazed Marshmallow,item,8,One technique at a kitchen station,exile:kitchen,cooking,55,keep,none,,"Food row: 180 kcal, tier cooked, variety glazed_marshmallow"
+create_confectionery,create_confectionery:candy_cane,Candy Cane,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 120 kcal, tier cooked"
+create_confectionery,create_confectionery:honey_candy,Honey Candy,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 120 kcal, tier cooked, variety candy"
+create_confectionery,create_confectionery:gingerbread,§eGingerbread,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 250 kcal, tier cooked"
+create_confectionery,create_confectionery:gingerbread_man,§eGingerbread Man,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 250 kcal, tier cooked"
+create_confectionery,create_confectionery:gingerdough,§eGingerdough,item,3,"Forage, hunt or cut",,farming,15,keep,none,,"Food row: 150 kcal, tier raw"
+create_confectionery,create_confectionery:soothing_hot_chocolate,Soothing Hot Chocolate,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 350 kcal, tier cooked"
+create_confectionery,create_confectionery:chocolate_candy,Chocolate Candy,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 200 kcal, tier complex, table effect steady_hands, variety chocolate_candy"
+create_confectionery,create_confectionery:black_chocolate_candy,Dark Chocolate Candy,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 200 kcal, tier complex, table effect steady_hands, variety chocolate_candy"
+create_confectionery,create_confectionery:white_chocolate_candy,White Chocolate Candy,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 200 kcal, tier complex, table effect steady_hands, variety chocolate_candy"
+create_confectionery,create_confectionery:ruby_chocolate_candy,Ruby Chocolate Candy,item,8,Assembled from an intermediate,exile:kitchen,cooking,60,keep,none,,"Food row: 200 kcal, tier complex, table effect steady_hands, variety chocolate_candy"
+createcafe,createcafe:oreo,Oreo,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 200 kcal, tier complex, table effect steady_hands"
+createcafe,createcafe:oreo_half,Oreo Cookie,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 80 kcal, tier cooked"
+createcafe,createcafe:boba,Boba,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 100 kcal, tier cooked"
+createcafe,createcafe:iced_coffee,Iced Coffee,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 20 kcal, tier cooked, variety iced_coffee"
+createcafe,createcafe:iced_coffee_milk,Iced Coffee with Milk,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 120 kcal, tier cooked, variety iced_coffee"
+createcafe,createcafe:banana_iced_coffee,Banana Iced Coffee,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked, variety iced_coffee"
+createcafe,createcafe:caramel_iced_coffee,Caramel Iced Coffee,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked, variety iced_coffee"
+createcafe,createcafe:raspberry_iced_coffee,Raspberry Iced Coffee,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked, variety iced_coffee"
+createcafe,createcafe:strawberry_iced_coffee,Strawberry Iced Coffee,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked, variety iced_coffee"
+createcafe,createcafe:vanilla_iced_coffee,Vanilla Iced Coffee,item,3,One technique at a kitchen station,exile:kitchen,cooking,15,keep,none,,"Food row: 150 kcal, tier cooked, variety iced_coffee"
+createcafe,createcafe:apple_milk_tea,Apple Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:banana_milk_tea,Banana Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:blackberry_milk_tea,Blackberry Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:blueberry_milk_tea,Blueberry Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:mango_milk_tea,Mango Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:oreo_milk_tea,Oreo Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:pumpkin_milk_tea,Pumpkin Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:raspberry_milk_tea,Raspberry Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:strawberry_milk_tea,Strawberry Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:sweetberry_milk_tea,Sweet Berry Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:vanilla_milk_tea,Vanilla Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+createcafe,createcafe:watermelon_milk_tea,Watermelon Milk Tea,item,3,Assembled from an intermediate,exile:kitchen,cooking,20,keep,none,,"Food row: 350 kcal, tier complex, table effect warm_belly, variety milk_tea"
+garnished,garnished:crushed_ender_pearl,Ender Dust,item,5,Wave 3 consolidation,,,,keep,none,,Integration (wave 3 merge cycle): survivor of #c:dusts/ender_pearl; AE2's ender dust merges into it (storage). Milled from ender pearls on a Create millstone
+garnished,mechanic:garnished_one_route_per_dish,One route per Garnished dish,mechanic,3,Each Garnished dish has one route,exile:kitchen,cooking,15,recipe,datapack,,"Wave 3: 35 crafting-table duplicates of cooking-pot dishes removed (the pot is the kitchen); 12 pot duplicates of Create-built dishes (mechanical crafting, sequenced assembly) removed (Create is the point). The pot recipe for illuminating cocktail made grim stew (mod bug): fixed"
+garnished,mechanic:garnished_dye_catalysts,Dye catalysts,mechanic,3,Fan through dye fluid,,,,retag,datapack,,Wave 3b (frameworks): the dye catalyst tags hold only #c:dyes/<colour> fluid (mastic resin no longer a second dye fluid); the block catalyst tags are empty (Create Connected's catalyst blocks dropped). Base zultanite dyes by fan (16 new recipes); cut and polished forms follow by stonecutting
+garnished,garnished:sweetened_almond,Sweetened Almond,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:almond,Wave 3: Sugar-coated nut; the garnish coat is already sugar. Recipes removed
+garnished,garnished:sweetened_cashew,Sweetened Cashew,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:cashew,Wave 3: Sugar-coated nut; the garnish coat is already sugar. Recipes removed
+garnished,garnished:sweetened_chestnut,Sweetened Chestnut,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:chestnut,Wave 3: Sugar-coated nut; the garnish coat is already sugar. Recipes removed
+garnished,garnished:sweetened_hazelnut,Sweetened Hazelnut,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:hazelnut,Wave 3: Sugar-coated nut; the garnish coat is already sugar. Recipes removed
+garnished,garnished:sweetened_macadamia,Sweetened Macadamia,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:macadamia,Wave 3: Sugar-coated nut; the garnish coat is already sugar. Recipes removed
+garnished,garnished:sweetened_peanut,Sweetened Peanut,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:peanut,Wave 3: Sugar-coated nut; the garnish coat is already sugar. Recipes removed
+garnished,garnished:sweetened_pecan,Sweetened Pecan,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:pecan,Wave 3: Sugar-coated nut; the garnish coat is already sugar. Recipes removed
+garnished,garnished:sweetened_pistachio,Sweetened Pistachio,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:pistachio,Wave 3: Sugar-coated nut; the garnish coat is already sugar. Recipes removed
+garnished,garnished:sweetened_walnut,Sweetened Walnut,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:walnut,Wave 3: Sugar-coated nut; the garnish coat is already sugar. Recipes removed
+garnished,garnished:sweetened_nut_mix,Sweetened Nut Mix,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:nut_mix,Wave 3: Recipes removed
+garnished,garnished:melted_cinder_almond,Heated Cinder Coated Almond,item,-,Wave 3 consolidation,,,,cut,datapack,garnished:cinder_almond,Wave 3: Dead end once the effect nuts went; its mixing recipe removed
+garnished,garnished:melted_cinder_cashew,Heated Cinder Coated Cashew,item,-,Wave 3 consolidation,,,,cut,datapack,garnished:cinder_cashew,Wave 3: Dead end once the effect nuts went; its mixing recipe removed
+garnished,garnished:melted_cinder_chestnut,Heated Cinder Coated Chestnut,item,-,Wave 3 consolidation,,,,cut,datapack,garnished:cinder_chestnut,Wave 3: Dead end once the effect nuts went; its mixing recipe removed
+garnished,garnished:melted_cinder_hazelnut,Heated Cinder Coated Hazelnut,item,-,Wave 3 consolidation,,,,cut,datapack,garnished:cinder_hazelnut,Wave 3: Dead end once the effect nuts went; its mixing recipe removed
+garnished,garnished:melted_cinder_macadamia,Heated Cinder Coated Macadamia,item,-,Wave 3 consolidation,,,,cut,datapack,garnished:cinder_macadamia,Wave 3: Dead end once the effect nuts went; its mixing recipe removed
+garnished,garnished:melted_cinder_peanut,Heated Cinder Coated Peanut,item,-,Wave 3 consolidation,,,,cut,datapack,garnished:cinder_peanut,Wave 3: Dead end once the effect nuts went; its mixing recipe removed
+garnished,garnished:melted_cinder_pecan,Heated Cinder Coated Pecan,item,-,Wave 3 consolidation,,,,cut,datapack,garnished:cinder_pecan,Wave 3: Dead end once the effect nuts went; its mixing recipe removed
+garnished,garnished:melted_cinder_pistachio,Heated Cinder Coated Pistachio,item,-,Wave 3 consolidation,,,,cut,datapack,garnished:cinder_pistachio,Wave 3: Dead end once the effect nuts went; its mixing recipe removed
+garnished,garnished:melted_cinder_walnut,Heated Cinder Coated Walnut,item,-,Wave 3 consolidation,,,,cut,datapack,garnished:cinder_walnut,Wave 3: Dead end once the effect nuts went; its mixing recipe removed
+garnished,garnished:venerable_delicacy_blue,Blue Venerable Delicacy,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:venerable_delicacy_red,Wave 3: Colour variant of one dish; the one sequence takes any coloured mastic paste
+garnished,garnished:venerable_delicacy_green,Green Venerable Delicacy,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:venerable_delicacy_red,Wave 3: Colour variant of one dish; the one sequence takes any coloured mastic paste
+garnished,garnished:venerable_delicacy_orange,Orange Venerable Delicacy,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:venerable_delicacy_red,Wave 3: Colour variant of one dish; the one sequence takes any coloured mastic paste
+garnished,garnished:venerable_delicacy_purple,Purple Venerable Delicacy,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:venerable_delicacy_red,Wave 3: Colour variant of one dish; the one sequence takes any coloured mastic paste
+garnished,garnished:venerable_delicacy_yellow,Yellow Venerable Delicacy,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:venerable_delicacy_red,Wave 3: Colour variant of one dish; the one sequence takes any coloured mastic paste
+garnished,garnished:slime_drop_blue,Blue Mastic Covered Slime Drop,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:slime_drop,Wave 3: Mastic-coated colour variant used by nothing; deploying recipe removed
+garnished,garnished:slime_drop_green,Green Mastic Covered Slime Drop,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:slime_drop,Wave 3: Mastic-coated colour variant used by nothing; deploying recipe removed
+garnished,garnished:slime_drop_orange,Orange Mastic Covered Slime Drop,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:slime_drop,Wave 3: Mastic-coated colour variant used by nothing; deploying recipe removed
+garnished,garnished:slime_drop_purple,Purple Mastic Covered Slime Drop,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:slime_drop,Wave 3: Mastic-coated colour variant used by nothing; deploying recipe removed
+garnished,garnished:slime_drop_red,Red Mastic Covered Slime Drop,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:slime_drop,Wave 3: Mastic-coated colour variant used by nothing; deploying recipe removed
+garnished,garnished:slime_drop_yellow,Yellow Mastic Covered Slime Drop,item,3,Wave 3 consolidation,,,,merge,datapack,garnished:slime_drop,Wave 3: Mastic-coated colour variant used by nothing; deploying recipe removed
+create_confectionery,create_confectionery:chocolate_candy_1,Chocolate Candy,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:chocolate_candy_2,Chocolate Candy,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:chocolate_candy_3,Chocolate Candy,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:black_chocolate_candy_1,Dark Chocolate Candy,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:black_chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:black_chocolate_candy_2,Dark Chocolate Candy,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:black_chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:black_chocolate_candy_3,Dark Chocolate Candy,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:black_chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:white_chocolate_candy_1,White Chocolate Candy,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:white_chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:white_chocolate_candy_2,White Chocolate Candy,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:white_chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:white_chocolate_candy_3,White Chocolate Candy,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:white_chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:ruby_chocolate_candy_1,Ruby Chocolate Candy,item,8,Wave 3 consolidation,,,,merge,datapack,create_confectionery:ruby_chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:ruby_chocolate_candy_2,Ruby Chocolate Candy,item,8,Wave 3 consolidation,,,,merge,datapack,create_confectionery:ruby_chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:ruby_chocolate_candy_3,Ruby Chocolate Candy,item,8,Wave 3 consolidation,,,,merge,datapack,create_confectionery:ruby_chocolate_candy,Wave 3: Same chocolate shell on a different bar; one candy per chocolate (filled on caramel)
+create_confectionery,create_confectionery:dark_chocolate_candy,Dark Chocolate Candy,item,3,Wave 3 consolidation,,,,hide,none,,Wave 3: Legacy 'dark' chocolate (black chocolate is the dark one); no recipe
+create_confectionery,create_confectionery:dark_chocolate_glazed_berries,Dark Chocolate Glazed Berries,item,3,Wave 3 consolidation,,,,hide,none,,Wave 3: Legacy 'dark' chocolate (black chocolate is the dark one); no recipe
+createcafe,createcafe:melted_sugar,Melted Sugar,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:caramel,"Wave 3: Heated sugar, the same fluid; 112 Cafe recipes retargeted, melting recipe removed"
+createcafe,createcafe:melted_sugar_bucket,Melted Sugar Bucket,item,3,Wave 3 consolidation,,,,merge,datapack,create_confectionery:caramel_bucket,Wave 3: 
+garnished,garnished:dragon_breath,Dragon's Breath,item,8,Wave 3 consolidation,,,,merge,datapack,create_dragons_plus:dragon_breath,Wave 3: Dragons Plus fluid fills and empties bottles; Garnished recipes read #c:dragon_breath
+garnished,garnished:dragon_breath_bucket,Bucket of Dragon's Breath,item,8,Wave 3 consolidation,,,,merge,datapack,create_dragons_plus:dragon_breath_bucket,Wave 3: 
+garnished,garnished:peanut_oil,Bottled Peanut Oil,item,3,Wave 3 consolidation,,,,merge,datapack,createdieselgenerators:plant_oil,"Wave 3: Wave 3b (frameworks): one plant oil. Pressing peanuts makes Diesel's plant oil; the sandwich takes #c:plantoil; Garnished's bottle, its fill/empty, its Crafts and Additions burning (fuels come from the fuel table) and its extruder dripstone recipe removed"
+garnished,garnished:peanut_oil_bucket,Bucket of Peanut Oil,item,3,Wave 3 consolidation,,,,merge,datapack,createdieselgenerators:plant_oil_bucket,Wave 3: Wave 3b: one plant oil

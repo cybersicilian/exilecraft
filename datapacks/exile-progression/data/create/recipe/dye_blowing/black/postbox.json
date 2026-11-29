@@ -1,0 +1,16 @@
+{
+  "type": "garnished:black_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "create:postboxes"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "create:black_postbox"
+      }
+    }
+  ]
+}

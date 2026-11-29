@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "tag": "minecraft:wooden_trapdoors"
+    },
+    {
+      "item": "create:copper_casing"
+    }
+  ],
+  "result": {
+    "id": "create_things_and_misc:copper_casing_trapdoor",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless"
+}

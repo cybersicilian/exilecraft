@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "modid": "terralith",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "type": "complicated_bees:complicated_bee_nest",
+  "config": {
+    "species": "complicated_bees:forest"
+  }
+}

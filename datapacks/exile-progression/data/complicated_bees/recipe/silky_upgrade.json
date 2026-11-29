@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PRP",
+    "RBR",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "item": "complicated_bees:propolis"
+    },
+    "R": {
+      "item": "complicated_bees:silk_wisp"
+    },
+    "B": {
+      "item": "complicated_bees:basic_upgrade"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:silky_upgrade",
+    "count": 1
+  }
+}

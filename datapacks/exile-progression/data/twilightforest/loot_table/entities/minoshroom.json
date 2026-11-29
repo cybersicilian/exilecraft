@@ -1,0 +1,51 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 1.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
+          "name": "twilightforest:meef_stroganoff",
+          "type": "minecraft:item"
+        }
+      ],
+      "name": "minoshroom_stroganoff",
+      "rolls": {
+        "default_rolls": {
+          "max": 5.0,
+          "min": 2.0,
+          "type": "minecraft:uniform"
+        },
+        "per_player_rolls": {
+          "max": 1.0,
+          "min": 0.0,
+          "type": "minecraft:uniform"
+        },
+        "type": "twilightforest:multiplayer_rolls"
+      }
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "twilightforest:minoshroom_trophy",
+          "type": "minecraft:item"
+        }
+      ],
+      "name": "minoshroom_trophy",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "twilightforest:entities/minoshroom",
+  "type": "minecraft:entity"
+}

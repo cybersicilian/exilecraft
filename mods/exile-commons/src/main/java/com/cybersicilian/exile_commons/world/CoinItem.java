@@ -4,7 +4,15 @@ import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import java.util.Optional;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -14,8 +22,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * A coin. A full stack of 100 turns into one coin of the next kind on its own. Sneak-use inside a town to
- * deposit the stack into your account there, which pays your Outpost Deeds' upkeep.
+ * A coin. Coins live in the player's purse (Exile Core's {@code Purse}); one in the hand is one you took out to use.
+ * Use it on a block to set down a coin pile (or add to a pile of the same metal; sneak: as many as fit), use it on a
+ * Town Ledger to deposit the stack into your account there (which pays your Outpost Deeds' upkeep), or sneak-use it
+ * in the air to put the stack back in the purse. A full stack of 100 turns into one coin of the next kind on its own.
  */
 public class CoinItem extends Item {
     public final Coins.Kind kind;
@@ -45,20 +55,64 @@ public class CoinItem extends Item {
         if (!player.isShiftKeyDown()) {
             return InteractionResultHolder.pass(stack);
         }
-        if (level instanceof ServerLevel server) {
-            SettlementData data = SettlementData.get(server.getServer());
-            Optional<SettlementData.Town> town = data.townAt(server, player.blockPosition());
-            if (town.isEmpty()) {
-                player.displayClientMessage(Component.translatable("message.exile_commons.no_town_here"), true);
-                return InteractionResultHolder.fail(stack);
-            }
-            long value = kind.value * stack.getCount();
-            data.deposit(town.get(), player.getUUID(), value);
+        if (player instanceof ServerPlayer sp) {
+            com.cybersicilian.exile_core.purse.Purse.add(sp, kind.value * stack.getCount());
             stack.setCount(0);
-            player.displayClientMessage(Component.translatable("message.exile_commons.deposited",
-                    Coins.format(value), town.get().settlement.name,
-                    Coins.format(data.balance(town.get(), player.getUUID()))), true);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext ctx) {
+        Level level = ctx.getLevel();
+        Player player = ctx.getPlayer();
+        ItemStack stack = ctx.getItemInHand();
+        BlockPos pos = ctx.getClickedPos();
+        BlockState at = level.getBlockState(pos);
+        if (at.getBlock() instanceof TownLedgerBlock) {
+            if (level instanceof ServerLevel server && player != null) deposit(server, player, pos, stack);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+        boolean all = player != null && player.isShiftKeyDown();
+        CoinPileBlock pile = CommonsRegistries.pile(kind);
+        if (at.is(pile) && at.getValue(CoinPileBlock.COINS) < CoinPileBlock.MAX) {
+            int have = at.getValue(CoinPileBlock.COINS);
+            int add = all ? Math.min(stack.getCount(), CoinPileBlock.MAX - have) : 1;
+            if (!level.isClientSide) {
+                level.setBlock(pos, at.setValue(CoinPileBlock.COINS, have + add), Block.UPDATE_ALL);
+                stack.shrink(add);
+                level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.6F, 1.6F);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+        BlockPos place = at.canBeReplaced() ? pos : pos.relative(ctx.getClickedFace());
+        BlockState there = level.getBlockState(place);
+        BlockState state = pile.defaultBlockState();
+        if (!there.canBeReplaced() || !state.canSurvive(level, place)
+                || (player != null && !level.mayInteract(player, place))) {
+            return InteractionResult.PASS;
+        }
+        int add = all ? Math.min(stack.getCount(), CoinPileBlock.MAX) : 1;
+        if (!level.isClientSide) {
+            level.setBlock(place, state.setValue(CoinPileBlock.COINS, add), Block.UPDATE_ALL);
+            stack.shrink(add);
+            level.playSound(null, place, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.6F, 1.6F);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private void deposit(ServerLevel server, Player player, BlockPos pos, ItemStack stack) {
+        SettlementData data = SettlementData.get(server.getServer());
+        Optional<SettlementData.Town> town = data.townAt(server, pos);
+        if (town.isEmpty()) {
+            player.displayClientMessage(Component.translatable("message.exile_commons.no_town_here"), true);
+            return;
+        }
+        long value = kind.value * stack.getCount();
+        data.deposit(town.get(), player.getUUID(), value);
+        stack.setCount(0);
+        player.displayClientMessage(Component.translatable("message.exile_commons.deposited",
+                Coins.format(value), town.get().settlement.name,
+                Coins.format(data.balance(town.get(), player.getUUID()))), true);
     }
 }

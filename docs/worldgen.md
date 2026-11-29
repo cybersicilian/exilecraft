@@ -112,11 +112,46 @@ deep diamond seen early is only a promise.
 
 ## Structures
 
-Three kinds, each with one look.
+Three kinds, one look: the rebuilt vanilla structures, our own ruins and landmarks, and other mods' structures brought in line.
 
-**Rebuilt vanilla structures** (YUNG's set): dungeons, mineshafts, strongholds, temples, monuments, witch huts,
-fortresses, the End island. They stay vanilla-plus. Their loot goes through Exile Core's loot rules when those exist
-(no vanilla gear: Tinkers parts and materials instead, #16).
+**Vanilla structures, rebuilt** (Ian, 2026-11-29; #157). Vanilla structure generation goes off, and every vanilla
+structure comes back as one of our landmarks: our look, one of our cultures' names, a lore book, a discovery title,
+the map record (#130) and ring placement. Each rebuild switches off its vanilla structure set, and the YUNG's set
+that replaced it, in the same commit (Exile Wilderness data sets the set's `frequency` to 0). Nothing goes off before
+its rebuild exists. Loot keeps the vanilla table, which the progression data pack already remaps per act, so a
+structure's content stays where the ledger put it.
+
+| Vanilla | Rebuilt as | Culture | Ring (Act) | What's there | State |
+|---|---|---|---|---|---|
+| Swamp hut | **Hedge House**: a hedge alchemist's stilt house in the shallows | Settler | Settling (1) | A witch; cauldron, herbs, notes on the cauldron map | Built |
+| Ruined portals (7) | **Failed Gate**: an Artificer ring of Foundry obsidian that took the note and failed | Artificer | Wake to Settling (1) | Ruined-portal chest; the report says the way below opens only at the Foundry | Built |
+| Pillager outpost | **Hollowed Watch**: a blackened tower with tents and an empty cage | Hollowed | Settling to Frontier (1 to 2) | Pillagers; outpost chest; the creed of the Hollow Star | Built |
+| Desert pyramid | **Reliquary**: an Artificer tomb half drowned in sand | Artificer | Frontier (3) | Brushable sand, a sealed vault, four chests, the plate | Built |
+| Igloo | **Trapper's Lodge**: a sunk log cabin with a cold cellar | Settler | Hardlands (5) | Igloo chest in the cellar; the trapper's journal | Built |
+| Jungle temple | Overgrown Reliquary | Artificer | Frontier (3) | Traps and puzzles | Planned |
+| Woodland mansion | Hollowed Hall | Hollowed | Settling to Frontier (2) | Evokers and vindicators | Planned |
+| Trail ruins | Ash-Buried Village | Settler | Frontier (3) | Archaeology | Planned (buried siting) |
+| Shipwrecks | Foundered barge | Settler | Settling (1) | Supply and map chests | Planned (ocean siting) |
+| Ocean ruins | Drowned Quarter | Artificer | Settling (1) | Archaeology, drowned | Planned (ocean siting) |
+| Buried treasure | Smuggler's Cache | Settler | Settling (2) | Heart of the sea | Planned (buried siting) |
+| Monument | Drowned Resonator | Artificer | Hardlands deep ocean (5) | Guardians, elder guardians | Planned |
+| Trial chambers | Proving Halls | Artificer | Frontier (3; ominous 5) | Trial spawners and vaults | Planned (underground siting) |
+| Stronghold | Sealed Gate | Artificer | Hardlands (portal at 8) | The End portal | Planned |
+| Ancient city | Hushed City | Artificer | Hardlands (6) | The Warden's arena | Planned (underground siting) |
+| Mineshafts | Old Workings | Artificer | under every ring (1) | Rails, cave spiders | Planned; YUNG's mineshafts until then |
+| Villages | Settlements | Settler | by ring | Commons towns | #131 |
+| Fortress, bastion, end city | Nether and End kinds | | Acts 4 to 8 | Wither altar, netherite, elytra | When the Nether rework settles; YUNG's fortresses and End island until then |
+
+**Cultures.** Artificer (the old order who built the Foundry), Starwatch (the astronomers), Settler (the survivors)
+and **Hollowed**, the raiders. Vanilla's illagers are the Hollowed, who serve the Hollow Star, the pack's last enemy.
+Their watchtowers, halls and forts all carry that one thread.
+
+**Other mods' structures** keep their buildings and join ours (#158). Boss lairs and ruins from Cataclysm, Mowzie's,
+Iron's Spellbooks, Apotheosis, Incendium and Create: LTAB, plus the vanilla and YUNG's structures not yet rebuilt, are
+on `data/exile_wilderness/landmarks/adopted.json`. Each gets a generated name in a culture, the same discovery title and
+the same map record. The tour then checks every one against the palette. One that clashes gets a processor list
+(block swaps) or is cut, and each one moves into its act's ring. The YUNG's jars leave the roster as their rebuilds
+pass the tour. Twilight Forest keeps its own names, because it is its own world.
 
 **Artificer ruins** (ours, Acts 0 to 3): the old order's works, weathered to verdigris. They tell the story and
 point the way to the centre. One family, several sizes:
@@ -201,13 +236,29 @@ not vanilla's:
   copper roofs), arid (sandstone and verdigris awnings), cold (spruce, slate and deep eaves), wet (stilts and
   boardwalks), and mountain (stone terraces cut into Tectonic's slopes).
 
-Vanilla villages are replaced, not reskinned: the `minecraft:village_*` structures are switched to our jigsaw pools
-(#44). Vanilla's pieces would fail the room scanner and don't follow the look.
+**Rework (Ian, 2026-11-29; #131): villages are settlements built in code, placed by ring, named and mapped.**
+Villages use the landmark machinery instead of jigsaw templates. That gives them the same ring placement, seeded
+variety, generated names and discovery record as landmarks:
 
-**How we build pieces.** Templates are authored as NBT. Two ways, both checked on the tour: built in a dev world
-with structure blocks, or generated by a small script from a kit of parts (walls, roofs, doors, furniture rows) so a
-style change is one edit, not fifty rebuilds. The kit route is the default because it keeps every set in one
-palette. Each piece ships with a room-scanner game test.
+- **Placement.** `LandmarkPlacement` with more copies per ring: about 3 hamlets in the Wake, 4 villages each in the
+  Settling and the Frontier, 3 in the Hardlands and 2 in the Outlands. Villages in a ring stay at least 900 blocks
+  apart. Past 5,000 they keep a 1,500-block minimum spacing (they are people, not landmarks, so they stay commoner).
+  Vanilla's `minecraft:villages` set is switched off once ours generate.
+- **Freeform layout.** A well or market square at the heart, then short lanes that follow the slope, with houses set
+  along them at irregular angles and gaps. No grid and no two the same. Each house is built from the kit (walls,
+  roofs, door, bed, light, furniture rows), so it passes Core's `HomeScore` on day one. The town hall holds the Town
+  Ledger, so Commons registers the settlement when the village first loads. The stockpile yard holds the village's
+  stock on the ground.
+- **Climate sets** from the biome at the square: temperate, arid, cold, wet (stilts and boardwalks) and mountain
+  (terraces).
+- **Roads between villages.** Neighbouring villages in a ring are known from the placement. A worn path (coarse
+  dirt, gravel, the odd fallen milestone) is laid along the line between each pair, chunk by chunk, bending round
+  water and cliffs. Commons' road builders later upgrade these paths, starting from the gates.
+- **Names and the map.** Each settlement gets a Settler-culture name (Ashford, Brackholm, Wethermere). Entering shows
+  the name and records the place the same way as landmarks, so the map marks villages too (#130).
+
+**How we build pieces.** In code, from one kit of parts per climate set (`LandmarkKind` builders), so a style change
+is one edit. Each house type ships with a room-scanner game test.
 
 **Redwood groves (#71).** `mods/exile-wilderness` adds the pack's living-wood landmark. Redwood groves replace old
 growth spruce and pine taiga through TerraBlender: cool, wet, inland. A grove has four size classes:
@@ -235,6 +286,85 @@ family for redwood, with its own wood type: logs, wood, stripped, planks, stairs
 pressure plate, button, signs, hanging signs, boat and chest boat. Every other mod's wood family (Quark,
 Supplementaries, Macaw's, Handcrafted, Farmer's Delight, Create and the rest) comes from Every Compat, which
 generates them from our planks and log. New stone families need a generator of our own (#88).
+
+**The world in rings (Ian, #106).** Biomes are laid out in rings around the Sunken Foundry, act rising outward, and
+everything progression needs lies within about 5,000 blocks. `mods/exile-wilderness` wraps the overworld's biome
+source at server start (`world/rings/`), and the layout is data: `data/exile_wilderness/rings/overworld.json`.
+
+- **The climate map still decides first.** Tectonic's terrain, Terralith's biomes and ours (through TerraBlender)
+  pick every column as before. The ring layer only filters, so terrain shape never changes.
+- **Rings, drafted until the progression pass confirms the acts:**
+
+  | Ring | Radius | Acts | Brings |
+  |---|---|---|---|
+  | Wake | 0 to 600 | 0 | Plains, forests, birch, flower forest, gentle Terralith valleys; meadow on high ground. Holds the Foundry's 512-block exclusion. |
+  | Settling | 600 to 1,500 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; windswept hills. |
+  | Frontier | 1,500 to 2,700 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
+  | Hardlands | 2,700 to 3,900 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
+  | Outlands | 3,900 to 5,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |
+  | Beyond | 5,000 and out | | Everything, unlimited. |
+
+- **Voronoi cells, not circles.** The map is cut into cells of about 320 blocks with jittered centres and noise-bent
+  edges. Each cell belongs to one ring, chosen from its centre's distance with a per-cell offset, so ring borders
+  wander and the pattern never repeats. `tools/ring_map.py` draws it for any seed.
+- **What a ring does to a column.** Oceans, rivers, beaches and caves always pass through, so coasts and caves follow
+  the terrain. A land or mountain biome from a later ring is swapped for one of this ring's biomes of the same kind
+  (land for land, mountain for mountain), one choice per cell, so a swap reads as a region. A ring allows its own
+  biomes and every inner ring's.
+- **Every biome is guaranteed.** Each ring's biomes get two anchor cells round the ring's middle at seed-rotated
+  angles, where that biome is forced on the matching ground.
+- **Climate and soil** come from the biome (Exile Core), so they follow the rings: the world warms, dries, freezes and
+  turns volcanic as you go out. **Redwood groves** sit in the Frontier ring. The four Reaches are
+  their own pillar dimensions at Act 10, not part of this map; the outer ring is the Outlands. The act per ring waits
+  on the progression pass.
+- **Existing worlds** keep their wrapper in level.dat. Changing the JSON changes only chunks not yet generated.
+
+## Landmarks
+
+Ian (2026-11-29): "structures like this", meaning a ruined, overgrown observatory with a verdigris dome and a brass
+telescope on a snowy hill at night, "that populate the world", each named, with flavour and lore, and marked on the map.
+
+**Placement (`LandmarkPlacement`).** Every landmark type stands at least twice inside its ring, spread round the ring
+and nudged toward its preferred biomes. Past 5,000 blocks it appears again only on widening circles. Copies of one
+type are never closer than 3,500 blocks, and the spacing grows 20% per circle, so the far world thins out instead of
+repeating. Positions come from the world seed alone. `/exile_wilderness landmarks` lists them, and
+`/exile_wilderness goto <set> [n]` flies there. Vanilla `/locate` can't see this placement.
+
+**Built in code, ruined per copy.** Each type is a builder (`LandmarkKind`) laying its blocks from the copy's own
+seed: which side fell in, which panels are missing, where the moss and vines grow, snow where it's cold. Two copies
+share a plan but never the same ruin. Each copy picks the highest dry ground near its spot, so ruins stand on hills.
+
+**Names and lore.** Each copy is named from its builders' culture: syllable sets for the Artificers (clipped,
+brassy, Latinate), the Starwatch (long vowels, light) and the Settlers (plain compounds). Titles read like
+"Aelaris Observatory" or "The Observatory at Serwen". Each copy also generates a founder and a last keeper, and its
+book is assembled from them plus lines drawn from its kind's pool. The books point toward the Foundry from wherever
+they stand. Walking in for the first time shows the name as a title and records the place on the player
+(`exile_wilderness:landmarks` in persistent data: name, kind, position, day). That record is what the map and the
+Ledger mark (#130).
+
+**The roster** (Act from the progression ledger; ring from `rings/overworld.json`):
+
+| Landmark | Ring (Act) | Prefers | Culture | Story and what you get |
+|---|---|---|---|---|
+| **Starfall Observatory** (built) | Settling (1 to 2) | Taiga hills | Starwatch | Watched the Wandering Light; the night log points to the Foundry. Instruments, maps, amethyst |
+| Relay pylon line | Wake to Settling (0 to 2) | Ridges | Artificer | Toppled pylons pointing home (#43). Scrap brass |
+| Survey post | Wake (0) | Plains, forest | Settler | First Ledger page that fills in the map (#43) |
+| Old well | Wake to Settling | Dry land | Settler | A shaft that already reaches water (finite fluids) |
+| Drowned bell tower | Settling (2) | Swamps | Settler | The Tolling Ring's lore; the bell still rings in storms |
+| Toll bridge | Settling (2) | Rivers | Settler | A broken crossing and the toll keeper's ledger |
+| Glasshouse | Frontier (3) | Jungle, lush | Artificer | A ruined conservatory of alchemy plants: rare ingredients and an alchemist's treatise |
+| Smeltery outworks | Frontier (3 to 4) | Mountains, badlands | Artificer | Where the Foundry's ore came in. Ore hints, Create parts |
+| Lighthouse | Frontier (4) | Coasts | Settler | Its lamp lens is a Resonance focus |
+| Waystation | Frontier (4) | Desert | Settler | A caravan stop on the old road. Trade maps |
+| Archive of the Artificers | Hardlands (5) | Mountains | Artificer | A library: treatises (+1 skill) and the Resonance lore |
+| Frozen airship | Hardlands (6) | Snow | Artificer | Iced into a slope. Engine parts, an early flight lore line |
+| Tuning tower | Hardlands (5 to 6) | Peaks | Artificer | A broken bell frame tuned to the Light (#43) |
+| Orrery | Outlands (7) | Craters | Starwatch | A brass orrery the size of a house in a Starfall crater |
+| Caldera forge | Outlands (8) | Volcanic | Artificer | A forge fed by the volcano. High-tier smithing |
+| Skyland anchor | Outlands (9) | Skylands | Starwatch | The chains that held a floating island down, snapped |
+
+Each new landmark is one `LandmarkKind` entry, a builder, a structure, a structure set and a loot table. Its lore
+pool lives in `LandmarkLore`. Issue #129 tracks the roster.
 
 ## How we look at it
 

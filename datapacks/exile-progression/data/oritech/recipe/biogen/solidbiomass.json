@@ -1,0 +1,10 @@
+{
+  "ingredients": [
+    {
+      "item": "createbiomass:bio_pellet"
+    }
+  ],
+  "results": [],
+  "time": 3200,
+  "type": "oritech:bio_generator"
+}

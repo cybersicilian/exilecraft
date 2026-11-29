@@ -1,0 +1,14 @@
+{
+  "type": "garnished:magenta_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/smokebox"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:magenta_locometal_smokebox",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:ingots/platinum"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "Y": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "pattern": [
+    "APA",
+    "AYA",
+    "ARA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:magnetic_rolling_mill"
+  },
+  "type": "minecraft:crafting_shaped"
+}

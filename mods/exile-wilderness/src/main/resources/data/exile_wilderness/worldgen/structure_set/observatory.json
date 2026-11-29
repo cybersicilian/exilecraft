@@ -1,0 +1,14 @@
+{
+  "structures": [{ "structure": "exile_wilderness:observatory", "weight": 1 }],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1701405811,
+    "inner_radius": 700,
+    "outer_radius": 1500,
+    "count": 2,
+    "guaranteed_within": 5000,
+    "min_spacing": 3500,
+    "spacing_growth": 0.2,
+    "preferred_biomes": "#minecraft:is_taiga"
+  }
+}

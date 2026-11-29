@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "farmersdelight:cabbage_seeds",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:onion",
+      "required": false
+    },
+    {
+      "id": "supplementaries:flax_seeds",
+      "required": false
+    },
+    {
+      "id": "create_stats:strawberry",
+      "required": false
+    },
+    {
+      "id": "garnished:bok_choy_seeds",
+      "required": false
+    },
+    {
+      "id": "garnished:nut_sapling",
+      "required": false
+    },
+    {
+      "id": "exile_wilderness:redwood_sapling",
+      "required": false
+    }
+  ]
+}

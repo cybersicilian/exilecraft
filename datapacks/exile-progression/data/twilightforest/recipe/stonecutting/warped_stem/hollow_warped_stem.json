@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:warped_stem"
+  },
+  "result": {
+    "count": 1,
+    "id": "quark:hollow_warped_stem"
+  },
+  "type": "minecraft:stonecutting"
+}

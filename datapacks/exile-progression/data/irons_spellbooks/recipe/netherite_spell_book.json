@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TNT",
+    "BRB",
+    "TLT"
+  ],
+  "key": {
+    "T": {
+      "item": "irons_spellbooks:magic_cloth"
+    },
+    "N": {
+      "tag": "c:ingots/platinum"
+    },
+    "B": {
+      "item": "irons_spellbooks:blood_vial"
+    },
+    "R": {
+      "item": "irons_spellbooks:diamond_spell_book"
+    },
+    "L": {
+      "item": "irons_spellbooks:lightning_bottle"
+    }
+  },
+  "result": {
+    "id": "irons_spellbooks:netherite_spell_book",
+    "count": 1
+  }
+}

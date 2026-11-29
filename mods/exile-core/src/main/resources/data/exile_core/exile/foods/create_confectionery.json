@@ -1,0 +1,450 @@
+{
+  "create_confectionery:bar_of_black_chocolate": {
+    "calories": 250,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "chocolate_bar"
+  },
+  "create_confectionery:bar_of_white_chocolate": {
+    "calories": 260,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "chocolate_bar"
+  },
+  "create_confectionery:bar_of_ruby_chocolate": {
+    "calories": 260,
+    "carbs": 11,
+    "protein": 2,
+    "fat": 8,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "chocolate_bar"
+  },
+  "create_confectionery:bar_of_caramel": {
+    "calories": 220,
+    "carbs": 14,
+    "protein": 0,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "caramel"
+  },
+  "create_confectionery:full_chocolate_bar": {
+    "calories": 1500,
+    "carbs": 60,
+    "protein": 12,
+    "fat": 48,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "chocolate_bar"
+  },
+  "create_confectionery:full_black_chocolate_bar": {
+    "calories": 1500,
+    "carbs": 60,
+    "protein": 12,
+    "fat": 48,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "chocolate_bar"
+  },
+  "create_confectionery:full_white_chocolate_bar": {
+    "calories": 1560,
+    "carbs": 72,
+    "protein": 12,
+    "fat": 48,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "chocolate_bar"
+  },
+  "create_confectionery:full_ruby_chocolate_bar": {
+    "calories": 1560,
+    "carbs": 66,
+    "protein": 12,
+    "fat": 48,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "chocolate_bar"
+  },
+  "create_confectionery:caramel_glazed_berries": {
+    "calories": 150,
+    "carbs": 8,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "glazed_berries"
+  },
+  "create_confectionery:black_chocolate_glazed_berries": {
+    "calories": 160,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "glazed_berries"
+  },
+  "create_confectionery:white_chocolate_glazed_berries": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "glazed_berries"
+  },
+  "create_confectionery:ruby_chocolate_glazed_berries": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "glazed_berries"
+  },
+  "create_confectionery:dark_chocolate_glazed_berries": {
+    "calories": 160,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "glazed_berries"
+  },
+  "create_confectionery:marshmallow": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "create_confectionery:marshmallow_on_a_stick": {
+    "calories": 200,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "create_confectionery:caramelized_marshmellow_on_a_stick": {
+    "calories": 240,
+    "carbs": 13,
+    "protein": 2,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "preserved"
+  },
+  "create_confectionery:chocolate_glazed_marshmallow": {
+    "calories": 180,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "glazed_marshmallow"
+  },
+  "create_confectionery:black_chocolate_glazed_marshmallow": {
+    "calories": 180,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "glazed_marshmallow"
+  },
+  "create_confectionery:white_chocolate_glazed_marshmallow": {
+    "calories": 180,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "glazed_marshmallow"
+  },
+  "create_confectionery:ruby_chocolate_glazed_marshmallow": {
+    "calories": 180,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "glazed_marshmallow"
+  },
+  "create_confectionery:candy_cane": {
+    "calories": 120,
+    "carbs": 8,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "create_confectionery:honey_candy": {
+    "calories": 120,
+    "carbs": 8,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never",
+    "variety": "candy"
+  },
+  "create_confectionery:gingerbread": {
+    "calories": 250,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "create_confectionery:gingerbread_man": {
+    "calories": 250,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "create_confectionery:gingerdough": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "bread",
+    "poison": 0.2
+  },
+  "create_confectionery:hot_chocolate_bottle": {
+    "calories": 250,
+    "carbs": 9,
+    "protein": 3,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "create_confectionery:soothing_hot_chocolate": {
+    "calories": 350,
+    "carbs": 15,
+    "protein": 4,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "create_confectionery:chocolate_candy": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:chocolate_candy_1": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:chocolate_candy_2": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:chocolate_candy_3": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:black_chocolate_candy": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:black_chocolate_candy_1": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:black_chocolate_candy_2": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:black_chocolate_candy_3": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:white_chocolate_candy": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:white_chocolate_candy_1": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:white_chocolate_candy_2": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:white_chocolate_candy_3": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:ruby_chocolate_candy": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:ruby_chocolate_candy_1": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:ruby_chocolate_candy_2": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:ruby_chocolate_candy_3": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "complex",
+    "group": "preserved",
+    "table_effect": "steady_hands",
+    "variety": "chocolate_candy"
+  },
+  "create_confectionery:dark_chocolate_candy": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "chocolate_candy"
+  }
+}

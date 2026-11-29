@@ -1,0 +1,9 @@
+{
+  "input": "tconstruct:honey",
+  "result": {
+    "amount": 250,
+    "fluid": "create:honey"
+  },
+  "temperature": 1,
+  "type": "tconstruct:material_melting"
+}

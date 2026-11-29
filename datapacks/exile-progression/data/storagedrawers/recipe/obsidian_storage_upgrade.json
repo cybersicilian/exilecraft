@@ -1,0 +1,22 @@
+{
+  "key": {
+    "#": {
+      "tag": "c:dusts/resonium"
+    },
+    "/": {
+      "tag": "c:ingots/bronze"
+    },
+    "X": {
+      "item": "storagedrawers:upgrade_template"
+    }
+  },
+  "pattern": [
+    "///",
+    "#X#",
+    "///"
+  ],
+  "result": {
+    "id": "storagedrawers:obsidian_storage_upgrade"
+  },
+  "type": "minecraft:crafting_shaped"
+}

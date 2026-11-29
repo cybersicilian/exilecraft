@@ -1,0 +1,63 @@
+{
+  "type": "garnished:pink_dye_blowing",
+  "ingredients": [
+    [
+      {
+        "item": "dndecor:black_flywheel"
+      },
+      {
+        "item": "dndecor:blue_flywheel"
+      },
+      {
+        "item": "dndecor:brown_flywheel"
+      },
+      {
+        "item": "dndecor:cyan_flywheel"
+      },
+      {
+        "item": "dndecor:gray_flywheel"
+      },
+      {
+        "item": "dndecor:green_flywheel"
+      },
+      {
+        "item": "dndecor:light_blue_flywheel"
+      },
+      {
+        "item": "dndecor:light_gray_flywheel"
+      },
+      {
+        "item": "dndecor:lime_flywheel"
+      },
+      {
+        "item": "dndecor:magenta_flywheel"
+      },
+      {
+        "item": "dndecor:orange_flywheel"
+      },
+      {
+        "item": "dndecor:pink_flywheel"
+      },
+      {
+        "item": "dndecor:purple_flywheel"
+      },
+      {
+        "item": "dndecor:red_flywheel"
+      },
+      {
+        "item": "dndecor:white_flywheel"
+      },
+      {
+        "item": "dndecor:yellow_flywheel"
+      },
+      {
+        "item": "create:flywheel"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "dndecor:pink_flywheel"
+    }
+  ]
+}

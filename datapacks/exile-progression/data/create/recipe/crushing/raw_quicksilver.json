@@ -1,0 +1,23 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/quicksilver"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:raw_materials/quicksilver",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "create:crushed_raw_quicksilver"
+    }
+  ],
+  "type": "create:crushing"
+}

@@ -1,0 +1,16 @@
+{
+  "ingredient": {
+    "item": "minecraft:polished_tuff"
+  },
+  "neoforge:conditions": [
+    {
+      "flag": "vertical_slabs",
+      "type": "zeta:flag"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "quark:polished_tuff_vertical_slab"
+  },
+  "type": "minecraft:stonecutting"
+}

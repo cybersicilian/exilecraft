@@ -1,0 +1,27 @@
+{
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "light_bulb_addon_create_crafts_and__addions:light_bulb"
+    },
+    "G": {
+      "item": "minecraft:red_stained_glass_pane"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    " G ",
+    "GBG",
+    "WNW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:alarm_lamp"
+  },
+  "type": "minecraft:crafting_shaped"
+}

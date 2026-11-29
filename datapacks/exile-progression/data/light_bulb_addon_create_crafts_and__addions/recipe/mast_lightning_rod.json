@@ -1,0 +1,20 @@
+{
+  "category": "building",
+  "key": {
+    "R": {
+      "item": "minecraft:lightning_rod"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    " R ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:mast_lightning_rod"
+  },
+  "type": "minecraft:crafting_shaped"
+}

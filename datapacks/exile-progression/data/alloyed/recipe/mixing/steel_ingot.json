@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:coal_coke"
+    }
+  ],
+  "results": [
+    {
+      "id": "alloyed:steel_ingot",
+      "count": 1
+    }
+  ]
+}

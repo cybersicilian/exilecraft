@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
+  "key": {
+    "C": {
+      "item": "exile_core:cauldron"
+    },
+    "E": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "F": {
+      "item": "minecraft:blaze_powder"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "I I",
+    "ICI",
+    "EFE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:alchemist_cauldron"
+  },
+  "type": "minecraft:crafting_shaped"
+}

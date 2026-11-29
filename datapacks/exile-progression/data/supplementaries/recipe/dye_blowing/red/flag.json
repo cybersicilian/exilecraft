@@ -1,0 +1,22 @@
+{
+  "type": "garnished:red_dye_blowing",
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "flag"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "supplementaries:flags"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "supplementaries:flag_red"
+      }
+    }
+  ]
+}

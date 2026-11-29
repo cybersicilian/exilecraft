@@ -15,9 +15,12 @@ public final class Needs {
     public double work = 50;
     public double safety = 50;
     public double community = 50;
+    /** Offset from {@link MoodModifiers}, set each daily step (other mods' traits, memories and the like). */
+    public double modifier;
 
     public double mood() {
-        return clamp(food * W_FOOD + home * W_HOME + work * W_WORK + safety * W_SAFETY + community * W_COMMUNITY);
+        return clamp(food * W_FOOD + home * W_HOME + work * W_WORK + safety * W_SAFETY + community * W_COMMUNITY
+                + modifier);
     }
 
     /** The lowest need's name, for the Ledger's "what's dragging it down". */

@@ -1,0 +1,17 @@
+{
+  "ingredients": [
+    {
+      "item": "farmersdelight:apple_cider"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glass_bottle"
+    },
+    {
+      "amount": 250,
+      "id": "garnished:apple_cider"
+    }
+  ],
+  "type": "create:emptying"
+}

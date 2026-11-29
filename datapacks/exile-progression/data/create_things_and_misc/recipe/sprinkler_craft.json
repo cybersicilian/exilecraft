@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "1": {
+      "tag": "c:ingots/copper"
+    },
+    "4": {
+      "item": "create:propeller"
+    },
+    "6": {
+      "item": "create:copper_casing"
+    },
+    "7": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "pattern": [
+    " 1 ",
+    "141",
+    "676"
+  ],
+  "result": {
+    "id": "create_things_and_misc:sprinkler",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "category": "redstone",
+  "key": {
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    " W ",
+    "QLQ",
+    " W "
+  ],
+  "result": {
+    "count": 2,
+    "id": "light_bulb_addon_create_crafts_and__addions:light_switch"
+  },
+  "type": "minecraft:crafting_shaped"
+}

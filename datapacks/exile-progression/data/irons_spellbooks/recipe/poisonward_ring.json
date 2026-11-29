@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M ",
+    " X"
+  ],
+  "key": {
+    "M": {
+      "tag": "irons_spellbooks:nature_focus"
+    },
+    "X": {
+      "tag": "c:ingots/silver"
+    }
+  },
+  "result": {
+    "id": "irons_spellbooks:poisonward_ring",
+    "count": 1
+  }
+}

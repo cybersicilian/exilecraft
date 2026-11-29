@@ -1,0 +1,21 @@
+{
+  "group": "create_confectionery",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "amount": 250,
+      "fluid": "create_confectionery:hot_chocolate",
+      "type": "fluid_stack"
+    }
+  ],
+  "results": [
+    {
+      "item": {
+        "id": "farmersdelight:hot_cocoa"
+      }
+    }
+  ],
+  "type": "create:filling"
+}

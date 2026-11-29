@@ -1,0 +1,51 @@
+{
+  "ingredient": {
+    "item": "garnished:frail_ender_egg_shell"
+  },
+  "loops": 10,
+  "results": [
+    {
+      "id": "minecraft:dragon_egg"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_ender_dragon_egg"
+        },
+        {
+          "tag": "c:dusts/ender_pearl"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_ender_dragon_egg"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_ender_dragon_egg"
+        },
+        {
+          "amount": 250,
+          "fluid_tag": "c:dragon_breath",
+          "type": "fluid_tag"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_ender_dragon_egg"
+        }
+      ],
+      "type": "create:filling"
+    }
+  ],
+  "transitional_item": {
+    "id": "garnished:incomplete_ender_dragon_egg"
+  },
+  "type": "create:sequenced_assembly"
+}

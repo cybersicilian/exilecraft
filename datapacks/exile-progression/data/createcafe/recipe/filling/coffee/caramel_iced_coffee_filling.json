@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "item": "createcafe:iced_coffee"
+    },
+    {
+      "amount": 250,
+      "fluid": "create_confectionery:caramel",
+      "type": "neoforge:single"
+    }
+  ],
+  "results": [
+    {
+      "id": "createcafe:caramel_iced_coffee"
+    }
+  ],
+  "type": "create:filling"
+}

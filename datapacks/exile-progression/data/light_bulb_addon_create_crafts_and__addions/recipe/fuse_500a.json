@@ -1,0 +1,24 @@
+{
+  "category": "redstone",
+  "key": {
+    "F": {
+      "item": "light_bulb_addon_create_crafts_and__addions:fuse_250a"
+    },
+    "S": {
+      "tag": "c:plates/brass"
+    },
+    "W": {
+      "item": "createaddition:electrum_spool"
+    }
+  },
+  "pattern": [
+    " S ",
+    "FWF",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:fuse_500a"
+  },
+  "type": "minecraft:crafting_shaped"
+}

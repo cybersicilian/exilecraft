@@ -26,7 +26,7 @@ public final class AlchemyClient {
         modBus.addListener((RegisterClientReloadListenersEvent e) ->
                 e.registerReloadListener((ResourceManagerReloadListener) rm -> SchemeOverlay.clearIconCache()));
         modBus.addListener((RegisterColorHandlersEvent.Item e) -> e.register(
-                (stack, tint) -> tint == 1 ? BrewItem.tint(stack) : 0xFFFFFFFF,
+                (stack, tint) -> tint == 0 ? BrewItem.tint(stack) : 0xFFFFFFFF,
                 AlchemyRegistry.FLASK.get(), AlchemyRegistry.DRAUGHT.get(), AlchemyRegistry.COATING_VIAL.get()));
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> {
             MortarItem.groundTooltip(e.getItemStack(), e.getToolTip());

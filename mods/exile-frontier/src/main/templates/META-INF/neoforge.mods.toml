@@ -46,3 +46,10 @@ Frontier biomes, and the Sunken Foundry at the world's center.
     versionRange="[4.1.0.8,)"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="exile_commons"
+    type="required"
+    versionRange="[0.1.0,)"
+    ordering="AFTER"
+    side="BOTH"

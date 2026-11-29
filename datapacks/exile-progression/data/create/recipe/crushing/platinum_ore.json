@@ -1,0 +1,27 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:ores/platinum"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:ores/platinum",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "create:crushed_raw_platinum"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:crushed_raw_platinum"
+    }
+  ],
+  "type": "create:crushing"
+}

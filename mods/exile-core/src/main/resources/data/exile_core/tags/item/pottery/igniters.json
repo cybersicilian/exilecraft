@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:flint_and_steel",
+    "minecraft:fire_charge",
+    "minecraft:torch",
+    {
+      "id": "exile_core:bow_drill",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+package com.cybersicilian.exile_legends.folk;
+
+import com.cybersicilian.exile_commons.town.Relationship;
+import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.TownEvents;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.DailyTick;
+import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_legends.dead.DeadData;
+import com.cybersicilian.exile_legends.dead.DeadRules;
+import com.cybersicilian.exile_legends.dead.Departed;
+import com.cybersicilian.exile_legends.reeve.ReeveData;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+
+/**
+ * The townsfolk glue: gives every Commons townsperson a {@link Folk}, runs {@link FolkRules#day} after Commons'
+ * daily step, feeds traits, memories and ties into Commons' mood through {@code MoodModifiers}, and handles
+ * talking to and giving gifts to a townsperson's entity (an entity whose UUID is a townsperson's id).
+ */
+public final class FolkHooks implements TownEvents.Listener {
+    public static final FolkHooks INSTANCE = new FolkHooks();
+    /** Where the death being reported happened, while {@link TownEvents#died} runs (null: at the town hall). */
+    @Nullable
+    public static BlockPos deathPos;
+
+    private FolkHooks() {}
+
+    /** Commons' mood hook: Legends' offset for one person (0 off-server or for someone Legends doesn't know). */
+    public static double moodOffset(Settlement s, Townsperson p) {
+        Optional<MinecraftServer> server = Towns.server();
+        if (server.isEmpty()) return 0;
+        Folk f = FolkData.get(server.get()).folk.get(p.id);
+        if (f == null) return 0;
+        Set<UUID> living = new HashSet<>();
+        s.people.forEach(o -> living.add(o.id));
+        return FolkRules.moodOffset(f, FolkTraits.book(), p.needs, Towns.day(server.get()), living);
+    }
+
+    /** The person's folk record, made now if they have none (people who lived in town before Legends came). */
+    public static Folk ensure(MinecraftServer server, Settlement s, Townsperson p) {
+        FolkData data = FolkData.get(server);
+        Folk f = data.folk.get(p.id);
+        if (f == null) {
+            f = FolkRules.create(p.id, s.id, FolkTraits.book(), new Random(p.id.getMostSignificantBits()));
+            data.folk.put(p.id, f);
+            data.setDirty();
+        } else if (!s.id.equals(f.town)) {
+            f.town = s.id;
+            data.setDirty();
+        }
+        return f;
+    }
+
+    @Override
+    public void arrived(Settlement s, Townsperson p) {
+        Towns.server().ifPresent(server -> {
+            Folk f = ensure(server, s, p);
+            Towns.town(server, s).ifPresent(t -> Towns.chronicle(server, t, "townsperson_arrived",
+                    Map.of("who", f.name, "town", s.name), List.of(p.id), false));
+        });
+    }
+
+    @Override
+    public void dayStepped(Settlement s, Settlement.DayReport report) {
+        Optional<MinecraftServer> maybe = Towns.server();
+        if (maybe.isEmpty()) return;
+        MinecraftServer server = maybe.get();
+        FolkData data = FolkData.get(server);
+        Set<UUID> here = new HashSet<>();
+        for (Townsperson p : s.people) {
+            ensure(server, s, p);
+            here.add(p.id);
+        }
+        // Folk who moved away without word: forget them here (the dead are taken out when they die).
+        data.folk.values().removeIf(f -> s.id.equals(f.town) && !here.contains(f.id));
+        long day = Towns.day(server);
+        Random r = new Random(s.id.getLeastSignificantBits() ^ day * 31);
+        FolkRules.DayResult result = FolkRules.day(s, data.folk, FolkTraits.book(), DailyTick.professions, day, r,
+                report.fedFraction());
+        data.setDirty();
+        Optional<SettlementData.Town> town = Towns.town(server, s);
+        if (town.isEmpty()) return;
+        for (FolkRules.TieFormed t : result.ties()) {
+            String kind = switch (t.kind()) {
+                case COUPLE -> "townsfolk_couple";
+                case MENTOR -> "townsfolk_mentor";
+                case RIVAL -> "townsfolk_rivals";
+                default -> null;
+            };
+            if (kind != null) Towns.chronicle(server, town.get(), kind,
+                    Map.of("a", data.name(t.a()), "b", data.name(t.b()), "town", s.name), List.of(t.a(), t.b()), false);
+        }
+        for (FolkRules.Black b : result.blackMoods()) {
+            if (b.what() == FolkRules.BlackMood.QUARREL) {
+                Towns.chronicle(server, town.get(), "townsfolk_quarrel",
+                        Map.of("a", data.name(b.who()), "b", data.name(b.target()), "town", s.name),
+                        List.of(b.who(), b.target()), false);
+            } else if (b.what() == FolkRules.BlackMood.REFUSE) {
+                ServerPlayer refused = server.getPlayerList().getPlayer(b.target());
+                if (refused != null) refused.sendSystemMessage(Component.translatable(
+                        "exile_legends.folk.refuses_you", data.name(b.who()), s.name).withStyle(ChatFormatting.GRAY));
+            }
+        }
+    }
+
+    // --- talking and gifts ---
+
+    public static void onInteract(PlayerInteractEvent.EntityInteract e) {
+        if (e.getLevel().isClientSide() || e.getHand() != InteractionHand.MAIN_HAND) return;
+        if (!(e.getEntity() instanceof ServerPlayer player)) return;
+        MinecraftServer server = player.getServer();
+        if (server == null) return;
+        Entity target = e.getTarget();
+        Optional<Towns.Found> found = Towns.find(server, target.getUUID());
+        if (found.isEmpty()) return;
+        Settlement s = found.get().town().settlement;
+        Townsperson p = found.get().person();
+        Folk f = ensure(server, s, p);
+        long day = Towns.day(server);
+        if (!target.hasCustomName()) {
+            target.setCustomName(Component.literal(f.name));
+            target.setCustomNameVisible(true);
+        }
+        if (f.refuses(player.getUUID(), day)) {
+            player.sendSystemMessage(Component.translatable("exile_legends.folk.turns_away", f.name)
+                    .withStyle(ChatFormatting.GRAY));
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            e.setCanceled(true);
+            return;
+        }
+        ItemStack stack = player.getMainHandItem();
+        if (!stack.isEmpty() && likes(f, stack)) {
+            Component what = stack.getHoverName();
+            if (FolkRules.gift(f, player.getUUID(), what.getString(), day)) {
+                p.feel(player.getUUID(), Relationship.Event.LIKED_GIFT);
+                if (!player.getAbilities().instabuild) stack.shrink(1);
+                player.sendSystemMessage(say(f, Component.translatable("exile_legends.folk.gift_thanks", what)));
+                SettlementData.get(server).setDirty();
+            } else {
+                player.sendSystemMessage(say(f, Component.translatable("exile_legends.folk.gift_enough")));
+            }
+            FolkData.get(server).setDirty();
+            e.setCancellationResult(InteractionResult.SUCCESS);
+            e.setCanceled(true);
+            return;
+        }
+        player.sendSystemMessage(say(f, thought(FolkRules.onMind(f, p.needs, day))));
+    }
+
+    /** Made of their liked material (in its item tag) or their liked food. */
+    public static boolean likes(Folk f, ItemStack stack) {
+        if (!f.likes.food().isEmpty()
+                && BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(f.likes.food())) return true;
+        if (f.likes.material().isEmpty()) return false;
+        ResourceLocation tag = ResourceLocation.tryParse(f.likes.material());
+        return tag != null && stack.is(TagKey.<Item>create(Registries.ITEM, tag));
+    }
+
+    static MutableComponent say(Folk f, Component line) {
+        return Component.literal("<" + f.name + "> ").append(line);
+    }
+
+    public static MutableComponent thought(FolkRules.Thought t) {
+        return Component.translatable("exile_legends.thought." + t.key(), t.detail());
+    }
+
+    // --- death ---
+
+    public static void onDeath(LivingDeathEvent e) {
+        LivingEntity dead = e.getEntity();
+        if (dead.level().isClientSide() || !(dead.level() instanceof ServerLevel level)) return;
+        // Most deaths are monsters, game and players: skip them before looking through the town ledgers.
+        if (dead instanceof Player || dead instanceof net.minecraft.world.entity.monster.Enemy) return;
+        Optional<Towns.Found> found = Towns.find(level.getServer(), dead.getUUID());
+        found.ifPresent(f -> die(level.getServer(), f, how(e.getSource()), dead.blockPosition()));
+    }
+
+    /** A townsperson dies: off the ledger, then everyone who listens hears it (Legends records and grieves). */
+    public static void die(MinecraftServer server, Towns.Found found, String how, @Nullable BlockPos at) {
+        Settlement s = found.town().settlement;
+        s.remove(found.person().id);
+        SettlementData.get(server).setDirty();
+        deathPos = at;
+        try {
+            TownEvents.died(s, found.person(), how);
+        } finally {
+            deathPos = null;
+        }
+        FolkData data = FolkData.get(server);
+        data.folk.remove(found.person().id);
+        data.setDirty();
+    }
+
+    static String how(DamageSource source) {
+        Entity by = source.getEntity();
+        if (by != null) return "slain by " + by.getName().getString();
+        String id = source.getMsgId();
+        return switch (id) {
+            case "drown" -> "drowned";
+            case "fall" -> "in a fall";
+            case "inFire", "onFire", "lava", "hotFloor" -> "in fire";
+            case "starve" -> "of hunger";
+            case "freeze" -> "of the cold";
+            case "cactus", "sweetBerryBush" -> "of thorns";
+            default -> "by misfortune";
+        };
+    }
+
+    // --- the census ---
+
+    /** The lines a Census Board shows for a town: residents, their work, what's on their mind; then the dead. */
+    public static List<Component> census(MinecraftServer server, SettlementData.Town town) {
+        Settlement s = town.settlement;
+        long day = Towns.day(server);
+        List<Component> out = new ArrayList<>();
+        out.add(Component.translatable("exile_legends.census.head", s.name, s.population(),
+                Component.translatable("exile_legends.tier." + s.tier.name().toLowerCase())).withStyle(ChatFormatting.GOLD));
+        UUID reeve = ReeveData.get(server).reeve(s.id);
+        int shown = 0;
+        for (Townsperson p : s.people) {
+            if (shown++ >= 24) {
+                out.add(Component.translatable("exile_legends.census.more", s.population() - 24)
+                        .withStyle(ChatFormatting.GRAY));
+                break;
+            }
+            Folk f = ensure(server, s, p);
+            String job = p.isSpecialist() ? p.specialist.substring(p.specialist.indexOf(':') + 1)
+                    : p.profession != null ? p.profession : "idle";
+            MutableComponent line = Component.literal(f.name).withStyle(ChatFormatting.WHITE);
+            if (p.id.equals(reeve)) line.append(Component.translatable("exile_legends.census.reeve")
+                    .withStyle(ChatFormatting.YELLOW));
+            line.append(Component.literal(", ").withStyle(ChatFormatting.GRAY))
+                    .append(Component.translatableWithFallback("exile_legends.job." + job, job).withStyle(ChatFormatting.GRAY))
+                    .append(Component.literal(": ").withStyle(ChatFormatting.GRAY))
+                    .append(thought(FolkRules.onMind(f, p.needs, day)).withStyle(ChatFormatting.ITALIC));
+            out.add(line);
+        }
+        for (Departed d : DeadData.get(server).ofTown(s.id)) {
+            if (d.buried()) {
+                if (day - d.buriedDay <= 24) out.add(Component.translatable("exile_legends.census.resting", d.name)
+                        .withStyle(ChatFormatting.DARK_GRAY));
+            } else {
+                out.add(Component.translatable(DeadRules.restless(d, day) ? "exile_legends.census.restless"
+                        : "exile_legends.census.unburied", d.name, day - d.diedDay).withStyle(ChatFormatting.DARK_AQUA));
+            }
+        }
+        return out;
+    }
+
+    public static void showCensus(Player player, ServerLevel level, BlockPos pos) {
+        Optional<SettlementData.Town> town = SettlementData.get(level.getServer()).townAt(level, pos);
+        if (town.isEmpty()) {
+            player.sendSystemMessage(Component.translatable("exile_legends.census.no_town").withStyle(ChatFormatting.GRAY));
+            return;
+        }
+        census(level.getServer(), town.get()).forEach(player::sendSystemMessage);
+    }
+}

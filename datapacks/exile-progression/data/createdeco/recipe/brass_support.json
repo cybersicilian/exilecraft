@@ -1,0 +1,18 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "pattern": [
+    " b ",
+    "b b",
+    " b "
+  ],
+  "result": {
+    "count": 4,
+    "id": "createdeco:brass_support"
+  },
+  "type": "minecraft:crafting_shaped"
+}

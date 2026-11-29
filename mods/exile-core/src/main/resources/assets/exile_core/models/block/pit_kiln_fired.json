@@ -1,0 +1,44 @@
+{
+  "textures": {
+    "grass": "minecraft:block/hay_block_top",
+    "stick": "minecraft:block/oak_planks",
+    "log": "minecraft:block/oak_log",
+    "ash": "exile_core:block/kiln_ash",
+    "particle": "minecraft:block/hay_block_top",
+    "ember": "minecraft:block/campfire_log_lit"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ash"
+        },
+        "south": {
+          "texture": "#ash"
+        },
+        "east": {
+          "texture": "#ash"
+        },
+        "west": {
+          "texture": "#ash"
+        },
+        "up": {
+          "texture": "#ash"
+        },
+        "down": {
+          "texture": "#ash"
+        }
+      }
+    }
+  ]
+}

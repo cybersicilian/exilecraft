@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:mercury_fluid",
+      "required": false
+    }
+  ]
+}

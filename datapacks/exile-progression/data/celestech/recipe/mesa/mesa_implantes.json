@@ -1,0 +1,27 @@
+{
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:ingots/platinum"
+    },
+    "B": {
+      "item": "celestech:copper_coil"
+    },
+    "C": {
+      "item": "celestech:basic_circuit"
+    },
+    "G": {
+      "item": "celestech:containment_crystal"
+    }
+  },
+  "pattern": [
+    " G ",
+    "BCB",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:implant_table"
+  },
+  "type": "minecraft:crafting_shaped"
+}

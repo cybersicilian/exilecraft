@@ -1,0 +1,28 @@
+{
+  "name": "Peddler",
+  "order": 10,
+  "arrival": {
+    "items": [
+      "exile_commons:copper_coin",
+      "exile_commons:silver_coin",
+      "exile_commons:gold_coin",
+      "exile_commons:platinum_coin"
+    ],
+    "kind": "holding"
+  },
+  "skin": "exile_frontier:textures/entity/resident/peddler.png",
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.peddler.greet.1",
+      "exile_frontier.peddler.greet.2",
+      "exile_frontier.peddler.greet.3"
+    ]
+  },
+  "goods": [
+    "tools",
+    "grain",
+    "create_parts",
+    "tinkers_parts"
+  ]
+}

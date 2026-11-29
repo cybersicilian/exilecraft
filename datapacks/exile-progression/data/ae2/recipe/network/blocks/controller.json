@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:smooth_sky_stone_block"
+    },
+    "b": {
+      "item": "ae2:fluix_crystal"
+    },
+    "c": {
+      "item": "ae2:engineering_processor"
+    },
+    "d": {
+      "tag": "c:nether_stars"
+    }
+  },
+  "pattern": [
+    "aba",
+    "bcb",
+    "ada"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:controller"
+  },
+  "type": "minecraft:crafting_shaped"
+}

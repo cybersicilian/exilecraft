@@ -1,0 +1,27 @@
+{
+  "create_things_and_misc:sprinkler": {
+    "build": 3
+  },
+  "create_things_and_misc:card_press": {
+    "build": 8,
+    "first_run": 5
+  },
+  "create_things_and_misc:card_reader": {
+    "build": 3
+  },
+  "create_things_and_misc:radar": {
+    "build": 8
+  },
+  "create_things_and_misc:brass_speaker": {
+    "build": 3
+  },
+  "create_things_and_misc:sticky_launcher": {
+    "build": 3
+  },
+  "create_things_and_misc:brass_sticky_launcher": {
+    "build": 3
+  },
+  "create_things_and_misc:train_stop": {
+    "build": 3
+  }
+}

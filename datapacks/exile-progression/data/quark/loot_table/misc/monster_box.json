@@ -1,0 +1,255 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 10,
+                "min": 4
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:raw_iron",
+          "type": "item",
+          "weight": 40
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 10,
+                "min": 4
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:raw_copper",
+          "type": "item",
+          "weight": 40
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 10,
+                "min": 3
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:cobweb",
+          "type": "item",
+          "weight": 30
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:tnt",
+          "type": "item",
+          "weight": 10
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 32,
+                "min": 12
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:infested_stone",
+          "type": "item",
+          "weight": 4
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 32,
+                "min": 12
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:infested_cobblestone",
+          "type": "item",
+          "weight": 4
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 32,
+                "min": 12
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:infested_stone_bricks",
+          "type": "item",
+          "weight": 4
+        },
+        {
+          "name": "minecraft:zombie_head",
+          "type": "item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:creeper_head",
+          "type": "item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:skeleton_skull",
+          "type": "item",
+          "weight": 10
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 16,
+                "min": 8
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:bone_block",
+          "type": "item",
+          "weight": 40
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 24,
+                "min": 12
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:coal",
+          "type": "item",
+          "weight": 40
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 8,
+                "min": 4
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:bread",
+          "type": "item",
+          "weight": 25
+        },
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 8,
+                "min": 4
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "minecraft:rabbit_hide",
+          "type": "item",
+          "weight": 25
+        },
+        {
+          "name": "minecraft:name_tag",
+          "type": "item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:music_disc_13",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_cat",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_blocks",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_chirp",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_far",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_mall",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_mellohi",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_stal",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_strad",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_ward",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_11",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:music_disc_wait",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:saddle",
+          "type": "item",
+          "weight": 4
+        },
+        {
+          "name": "quark:monster_box",
+          "type": "item",
+          "weight": 1
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "quark:misc/monster_box",
+  "type": "minecraft:entity"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "#A#"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:glass_blocks"
+    },
+    "A": {
+      "item": "complicated_bees:mellarium_base"
+    },
+    "N": {
+      "tag": "c:ingots/bronze"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:mellarium_hydroregulator",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyed/concrete_slab"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:concrete_slab"
+    }
+  ]
+}

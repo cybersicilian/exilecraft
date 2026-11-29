@@ -1,0 +1,70 @@
+# Starfall Wiki
+
+A Terraria-wiki-style site for the Friendsgiving 2027 pack: a page per item, block, mob, boss, place, town folk resident, brew, ingredient, food, material, species, skill, perk, feat and background, with infoboxes, recipe tables ("Crafting" and "Used in"), drop tables, navboxes, categories, search and progression guides. Generated entirely from the repository, so it regenerates as content changes.
+
+- Published: https://claude.ai/artifact/1sJisFTpNyRpw1MKppP9h4
+- Look: the pack's UI kit (dark parchment, brass trim, Resonance blue), Pixelify Sans headings, light and dark themes.
+
+## Sources
+
+| Source | Gives |
+| --- | --- |
+| `mods/*`, `datapacks/*` (`assets/<ns>/lang`, `models`, `blockstates`, `textures`) | Every registered item, block and entity, its name and its sprite (flat items, isometric blocks, skin faces) |
+| `data/<ns>/recipe` (all mods, Oritech's generated ones too) | Recipe tables. Shaped, shapeless, furnace family, stonecutter, smithing, and any machine recipe with `ingredients`/`input(s)` and `result(s)`/`output(s)`. Recipes for machines of mods not listed in `wiki.json` are skipped |
+| `data/<ns>/tags` | Tag slots that cycle through their members |
+| `data/<ns>/loot_table` | Block drops, mob drops, loot chests ("Obtained from") |
+| Exile Core `data/exile_core/exile/*` | Skills (bonuses, unlocks, perk constellations, XP sources), perks, feats, backgrounds, foods (calories), kitchen recipes, alchemy effects, ingredients (cauldron map paths), finishes, machine XP |
+| Exile Frontier `exile/bestiary`, `exile/foundry_spawns`, `residents`, `worldgen/biome` | Bosses and mobs (lore, behaviour, bestiary tiers, weaknesses), Foundry spawns, town folk (arrival, shop, quotes), biomes (climate, colours) |
+| `datapacks/exile-ores/.../ore_table.json` | Ore heights, vein sizes and acts |
+| Design document export, `tools/encyclopedia/src/*.md` (shared with the Compendium) | Planned content from the tables listed in `wiki.json` → `tables`, the 12 acts, and the guide pages in `wiki.json` → `guides` |
+| Progression ledger, `docs/progression/ledger/*.csv` (+ Core's expanded `exile/progression/*.json`, `datapacks/exile-progression`) | Act, gate, change, station, skill and level for every id; pages for third-party items, mobs, structures and mechanics; glob rows as Set pages with their members; family notes and design calls as guides. Rows whose change is cut, hide or merge, and ids in `c:hidden_from_recipe_viewers`, get no page: they are listed on "Removed content" with their replacement |
+| `pack/mods/*.pw.toml` | A page per third-party mod in the manifest |
+| `wiki.json` → `art` | Approved concept art from the Art Gallery, shown in infoboxes |
+| `wiki.json` → `art_packs` (`tools/wiki/art/pixellab-art.zip`) | The art pipeline's finished PixelLab art (fg27-art `out/S5`, `out/S4/*/assets`, resource-pack layout). It replaces placeholder models and textures, the repo's own included. Refresh with `python3 tools/wiki/sync_art.py` on the Mac (reads `~/Documents/Projects/fg27-art/out`, writes the zip only when the art changed), then commit |
+| Minecraft 1.21.1 client jar and the pack's mod jars (`fetch_jars.py` → `tools/wiki/.jars`, gitignored) | Vanilla and third-party names, models and textures, so every item, block and mob shows its real sprite |
+
+With the ledger present, only progression content gets a page: a third-party item, block, mob or food needs a ledger row (Exile mods and design content always count). Variants of one thing share a page with a Variants table: ids that differ by variant words (colours, woods, orientations, states), by one material or family word across four or more siblings (`budding_<ore>`), or that share their first two words across four or more ids. Material forms (ingots, dusts, ores) keep their own pages.
+
+Every form of one material (ore, deepslate ore, raw, raw block, crushed, dust, small dust, clump, gem, ingot, nugget, plate, sheet, block, molten bucket), from every mod, shares the material's page, with a Forms table; recipe slots keep each form's own name and sprite.
+
+A page made from data merges with a design-document row of the same name (case, "the" and apostrophes ignored), so a boss that exists in code keeps its design notes.
+
+## Build
+
+```
+python3 tools/wiki/build.py            # writes tools/wiki/dist/{index.html,data/wiki.json,data/sprites.json}
+python3 tools/wiki/build.py --check    # report only
+python3 tools/wiki/build.py --inline   # also dist/wiki-inline.html, one file you can open locally
+python3 tools/wiki/fetch_jars.py       # client + mod jars into tools/wiki/.jars (build.py reads that folder by default)
+python3 tools/wiki/build.py --vanilla ~/path/to/client.jar --jars ~/path/to/mods   # or point at jars you already have
+python3 tools/wiki/build.py --ledger-root ../other-checkout   # read the ledger (and exile-progression data pack) from another checkout, e.g. an unmerged branch
+```
+
+Python 3.12+, no packages. `dist/` is gitignored.
+
+## Publish
+
+**Website.** `.github/workflows/wiki.yml` rebuilds the wiki on every push to `user/Ian` that touches content and deploys it to GitHub Pages at https://cybersicilian.github.io/friendsgiving-mc-27/ (Pages turned on 2026-11-29; one-time setup: repo Settings → Pages → Source: GitHub Actions; Settings → Environments → github-pages must allow the `user/Ian` branch). All links and data paths are relative, so the subpath works. For a custom domain, set the repository variable `WIKI_DOMAIN` (e.g. `starfall.iancaltabiano.com`), add a DNS `CNAME` record pointing at `cybersicilian.github.io`, and enter the domain under Settings → Pages.
+
+**Artifact.** 
+Publish `tools/wiki/dist/index.html` with the Artifact tool, passing `files: {"data/wiki.json": "tools/wiki/dist/data/wiki.json", "data/sprites.json": "tools/wiki/dist/data/sprites.json"}` and the wiki's `url` so the link stays the same.
+
+## Refresh the design document first
+
+The design tables come from `tools/encyclopedia/src/`. Refresh it as the Compendium's README says (Claude Docs `export` per tab), then rebuild both.
+
+## Adding a source
+
+- A new design-doc table: add `{file, heading, type, title}` to `wiki.json` → `tables` (`sub` sets a subtype, `drop` hides columns, `act` sets a fixed act).
+- A new guide: add `{slug, title, blurb, from: [[file, heading], ...]}` to `guides`. Slugs must be plain `a-z0-9-`.
+- A new Exile data folder: add a reader in `build.py` next to `read_food`/`read_frontier`.
+- A new mod namespace: add it to `wiki.json` → `mods`.
+- A hand-made group (e.g. Coins: one coin per metal plus its placed pile): add `{title, kind, ids: [globs], order: [words], about_heading, about}` to `wiki.json` → `families`.
+
+## Gotchas
+
+- Hash links: only `#slug` works inside an artifact. Slugs come from page titles; a clash appends the mod's short name.
+- Icons are rendered, not screenshotted: `models.py` projects Java model elements and GeckoLib/Bedrock geometry the way the inventory draws a block (pitch 30, yaw 225) into textured quads (`dist/data/models.json`); the page draws them on a canvas. Full cubes use a cheaper three-texture cube. Vanilla mobs use Mojang's Bedrock geometry (`fetch_jars.py` fetches it); mobs with neither show their texture's face.
+- In-game text: tooltips, Create ponder steps and advancements from every lang file become "In-game description", "How it works" and "Advancements" sections.
+- Locally, `fetch_jars.py` needs Mojang, Modrinth and forgecdn; the cloud sandbox can't reach them. A zip of the jars' assets in `tools/wiki/.jars` works too (read like a jar).
+- Animated textures show their first frame.

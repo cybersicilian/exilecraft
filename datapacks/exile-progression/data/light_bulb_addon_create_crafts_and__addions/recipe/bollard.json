@@ -1,0 +1,21 @@
+{
+  "category": "building",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "Y": {
+      "tag": "c:dyes/yellow"
+    }
+  },
+  "pattern": [
+    "Y",
+    "I",
+    "I"
+  ],
+  "result": {
+    "count": 2,
+    "id": "light_bulb_addon_create_crafts_and__addions:bollard"
+  },
+  "type": "minecraft:crafting_shaped"
+}

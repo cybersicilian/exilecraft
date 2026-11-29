@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "min": 0.3,
+                "max": 0.75
+              },
+              "spell_filter": {
+                "spells": [
+                  "irons_spellbooks:raise_dead"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

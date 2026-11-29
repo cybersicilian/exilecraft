@@ -1,0 +1,14 @@
+{
+  "create_things_and_misc:neon_tube": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "create_things_and_misc:neon_tube_block": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  }
+}

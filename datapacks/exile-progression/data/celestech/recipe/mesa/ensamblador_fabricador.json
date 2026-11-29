@@ -1,0 +1,30 @@
+{
+  "category": "redstone",
+  "key": {
+    "B": {
+      "tag": "c:ingots/platinum"
+    },
+    "C": {
+      "item": "minecraft:crafting_table"
+    },
+    "I": {
+      "item": "minecraft:piston"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "item": "celestech:containment_crystal"
+    }
+  },
+  "pattern": [
+    "BPB",
+    "ICI",
+    "BVB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:structure_assembler"
+  },
+  "type": "minecraft:crafting_shaped"
+}

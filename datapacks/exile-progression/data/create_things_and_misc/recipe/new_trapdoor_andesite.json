@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "tag": "minecraft:wooden_trapdoors"
+    },
+    {
+      "item": "create:andesite_casing"
+    }
+  ],
+  "result": {
+    "id": "create_things_and_misc:andesite_casing_trapdoor",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless"
+}

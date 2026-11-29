@@ -48,6 +48,41 @@ class CraftGridTest {
     }
 
     @Test
+    void placeLaysShapesOnOwnedCells() {
+        CraftGrid g = new CraftGrid(3);
+        assertNull(g.place(new String[]{"PPP"}), "too wide for the starting 2x2");
+        java.util.List<int[]> table = g.place(new String[]{"PP", "PP"});
+        assertEquals(4, table.size());
+        for (int[] cell : table) assertTrue(g.owns(cell[0], cell[1]));
+        g.buy(2, 0);
+        g.buy(2, 1); // rows 0-2 in columns 0-1
+        java.util.List<int[]> stick = g.place(new String[]{"P", "P"});
+        assertArrayEquals(new int[]{0, 0}, stick.get(0));
+        assertArrayEquals(new int[]{1, 0}, stick.get(1));
+        java.util.List<int[]> hoe = g.place(new String[]{"XX", " S", " S"});
+        assertEquals(4, hoe.size());
+        for (int[] cell : hoe) assertTrue(g.owns(cell[0], cell[1]));
+    }
+
+    @Test
+    void placeMirrorsWhenOnlyTheMirrorFits() {
+        CraftGrid g = new CraftGrid(3);
+        g.buy(2, 0); // the L sits on the left, so "X " / "X " / " X" (foot right) can't fit, its mirror can
+        java.util.List<int[]> cells = g.place(new String[]{"XX", " X", " X"});
+        assertNotNull(cells);
+        for (int[] cell : cells) assertTrue(g.owns(cell[0], cell[1]), "every slot on an owned cell");
+        assertArrayEquals(new int[]{1, 0}, cells.get(2), "the stem lands in column 0, mirrored");
+    }
+
+    @Test
+    void ownedCellsAndStart() {
+        CraftGrid g = new CraftGrid(3);
+        assertEquals(4, g.ownedCells().size());
+        assertEquals(g.bits(), CraftGrid.startBits(3));
+        assertEquals(1, Long.bitCount(CraftGrid.startBits(1)));
+    }
+
+    @Test
     void ringsHoldOddCounts() {
         int total = 0;
         for (int n = 1; n <= 6; n++) total += CraftGrid.cellsInRing(n);

@@ -1,0 +1,78 @@
+{
+  "ingredient": {
+    "item": "create:scoria"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "garnished:senile_sweet_scoria"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_scoria"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_scoria"
+        }
+      ],
+      "type": "create:pressing"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_scoria"
+        },
+        {
+          "tag": "c:dusts/sodium_chloride"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_scoria"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_scoria"
+        },
+        {
+          "item": "garnished:garnish_powder"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_scoria"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_scoria"
+        },
+        {
+          "item": "garnished:senile_spread"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_scoria"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "garnished:incomplete_senile_sweet_scoria"
+  },
+  "type": "create:sequenced_assembly"
+}

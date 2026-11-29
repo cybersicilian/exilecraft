@@ -1,0 +1,9 @@
+{
+  "items": [
+    "exile_tinkers:loose_granite"
+  ],
+  "material": "tconstruct:rock#granite",
+  "display": "minecraft:granite",
+  "knappable": true,
+  "hammer_uses": 64
+}

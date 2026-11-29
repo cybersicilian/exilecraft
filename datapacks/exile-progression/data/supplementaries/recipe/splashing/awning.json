@@ -1,0 +1,66 @@
+{
+  "type": "create:splashing",
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "awning"
+    }
+  ],
+  "ingredients": [
+    [
+      {
+        "item": "supplementaries:awning_white"
+      },
+      {
+        "item": "supplementaries:awning_orange"
+      },
+      {
+        "item": "supplementaries:awning_magenta"
+      },
+      {
+        "item": "supplementaries:awning_light_blue"
+      },
+      {
+        "item": "supplementaries:awning_yellow"
+      },
+      {
+        "item": "supplementaries:awning_lime"
+      },
+      {
+        "item": "supplementaries:awning_pink"
+      },
+      {
+        "item": "supplementaries:awning_gray"
+      },
+      {
+        "item": "supplementaries:awning_light_gray"
+      },
+      {
+        "item": "supplementaries:awning_cyan"
+      },
+      {
+        "item": "supplementaries:awning_purple"
+      },
+      {
+        "item": "supplementaries:awning_blue"
+      },
+      {
+        "item": "supplementaries:awning_brown"
+      },
+      {
+        "item": "supplementaries:awning_green"
+      },
+      {
+        "item": "supplementaries:awning_red"
+      },
+      {
+        "item": "supplementaries:awning_black"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "supplementaries:awning"
+    }
+  ]
+}

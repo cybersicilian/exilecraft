@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:sulfuric_acid_fluid",
+      "required": false
+    },
+    {
+      "id": "chemlib:sulfuric_acid_flowing",
+      "required": false
+    }
+  ]
+}

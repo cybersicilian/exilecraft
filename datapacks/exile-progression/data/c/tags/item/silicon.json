@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "celestech:silicon",
+      "required": false
+    },
+    {
+      "id": "tfmg:silicon_ingot",
+      "required": false
+    }
+  ]
+}

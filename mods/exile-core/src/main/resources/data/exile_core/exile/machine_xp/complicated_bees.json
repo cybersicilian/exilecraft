@@ -1,0 +1,16 @@
+{
+  "complicated_bees:apiary": { "build": 4 },
+  "complicated_bees:bee_sorter": { "build": 5 },
+  "complicated_bees:mellarium_base": { "build": 3 },
+  "complicated_bees:mellarium_energy_cell": { "build": 5 },
+  "complicated_bees:mellarium_frame_housing_1": { "build": 4 },
+  "complicated_bees:mellarium_frame_housing_2": { "build": 5 },
+  "complicated_bees:mellarium_frame_housing_3": { "build": 6 },
+  "complicated_bees:mellarium_temp_unit": { "build": 5 },
+  "complicated_bees:mellarium_hydroregulator": { "build": 5 },
+  "complicated_bees:mellarium_rain_shield": { "build": 5 },
+  "complicated_bees:mellarium_skybox": { "build": 5 },
+  "complicated_bees:mellarium_mutator": { "build": 6 },
+  "complicated_bees:mellarium_temporal_simulator": { "build": 6 },
+  "complicated_bees:mellarium_output_hatch": { "build": 4 }
+}

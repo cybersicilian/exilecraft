@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OOO",
+    "OXO",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "item": "complicated_bees:waxed_stick"
+    },
+    "X": {
+      "item": "complicated_bees:royal_jelly"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:soothing_frame",
+    "count": 1
+  }
+}

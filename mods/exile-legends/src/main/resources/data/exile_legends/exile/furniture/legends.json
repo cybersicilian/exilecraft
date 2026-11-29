@@ -1,0 +1,32 @@
+{
+  "exile_legends:memorial_stone": {
+    "category": "carving",
+    "value": 6,
+    "room": "any",
+    "act": 1
+  },
+  "exile_legends:memorial_plaque": {
+    "category": "carving",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "exile_legends:display_case": {
+    "category": "trophy",
+    "value": 5,
+    "room": "any",
+    "act": 1
+  },
+  "exile_legends:coffin": {
+    "category": "coffin",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "exile_legends:headstone": {
+    "category": "headstone",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "entity": "exile_frontier:orrery_planet",
+  "kind": "monster",
+  "act": 5,
+  "level": 45,
+  "habitat": ["minecraft:overworld"],
+  "drops": "exile_frontier:entities/orrery_planet",
+  "weaknesses": ["ranged"],
+  "resistances": ["lightning", "fire"],
+  "lore": "exile_frontier.bestiary.orrery_planet.lore",
+  "behaviour": "exile_frontier.bestiary.orrery_planet.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 5, "reveals": ["habitat", "level", "health"]},
+    {"at": 10, "reveals": ["drops"]},
+    {"at": 20, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 30, "reveals": ["lore"]}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "c:sands"
+    },
+    {
+      "item": "minecraft:paper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chiselsandbits:unseal"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

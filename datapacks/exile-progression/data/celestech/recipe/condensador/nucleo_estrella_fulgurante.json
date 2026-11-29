@@ -1,0 +1,44 @@
+{
+  "energia": 20,
+  "entradas": [
+    {
+      "components": {
+        "celestech:astro": "estrella_fulgurante"
+      },
+      "count": 1,
+      "items": "celestech:stellar_matter",
+      "type": "neoforge:components"
+    },
+    {
+      "count": 2,
+      "item": "celestech:stardust"
+    },
+    {
+      "count": 1,
+      "item": "celestech:flare_plasma"
+    }
+  ],
+  "fluidos_entrada": [
+    {
+      "amount": 1000,
+      "fluid": "celestech:nebula_gas"
+    },
+    {
+      "amount": 2000,
+      "fluid": "chemlib:hydrogen_fluid"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "components": {
+          "celestech:astro": "estrella_fulgurante"
+        },
+        "count": 1,
+        "id": "celestech:nebula_core"
+      }
+    }
+  ],
+  "ticks": 600,
+  "type": "celestech:condensador"
+}

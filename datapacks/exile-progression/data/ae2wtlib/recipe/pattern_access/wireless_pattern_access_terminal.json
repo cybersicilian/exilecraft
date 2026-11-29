@@ -1,0 +1,23 @@
+{
+  "key": {
+    "a": {
+      "item": "ae2:wireless_receiver"
+    },
+    "b": {
+      "item": "ae2:pattern_access_terminal"
+    },
+    "c": {
+      "item": "ae2:energy_cell"
+    }
+  },
+  "pattern": [
+    "a",
+    "b",
+    "c"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2wtlib:wireless_pattern_access_terminal"
+  },
+  "type": "minecraft:crafting_shaped"
+}

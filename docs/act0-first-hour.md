@@ -1,0 +1,40 @@
+# Act 0: the first hour
+
+The path from the cryopod to a bound tool, by hand, with nothing the starting area can't give. Every Tinkers tool and
+weapon but the dagger needs a binding, so the first binding has to come from bare hands in any biome: grass fibre.
+Each step's first-steps hint (`exile_core/exile/hints/first_steps.json`, Frontier's `wake.json`) points to the next.
+Ledger: `mechanic:exile_tinkers:act0_first_hour` and the binding rows in `docs/progression/ledger/gear.csv`.
+
+| # | Step | Needs | Where it comes from |
+|---|---|---|---|
+| 1 | Wake, take the barrels | nothing | Wake Hall at (0, 0), Sunken Foundry (Frontier). Barrels by the south door: food, torches, bandages, **2 to 4 flint** |
+| 2 | Pull grass, pick up stones and sticks | bare hands | Out the south door. The Wake ring (0 to 600 blocks) is plains, forests, birch, flower forest and meadow, all grassy. Short and tall grass and ferns drop **plant fibre** 1 in 3. Loose rocks lie everywhere (any one is a hammerstone); fallen sticks lie under forest, taiga and jungle trees |
+| 3 | Strike a tree for logs | bare hands | Logs break by hand. Three logs cover everything below |
+| 4 | Log in your own grid makes a crafting stump; place it | a log | The 1x1 inventory grid |
+| 5 | Planks and sticks on the stump | logs | A log makes planks, two planks make four sticks (no fallen sticks in plains: this is where sticks come from) |
+| 6 | Twist cordage | 3 plant fibre | Stump, shapeless. Cordage also ropes **stick posts** (sneak-use a stick on the ground to plant one) into a **stockpile**: four corners roped into a closed rectangle, one cordage per 4 blocks of rope. It also makes a **basket** for loose items and a **bow drill** for fire |
+| 7 | Patterns and a Tinker Station | 2 planks + 2 sticks for six patterns; 2 patterns over 2 planks | Stump, all in the free 2x2 |
+| 8 | Knap a knife blade | a flint (or hard loose rock: andesite, granite, basalt) and any stone to strike with | Sneak-use the flint on a block, pick the knife, strike the chips |
+| 9 | First tool: a dagger | knife blade + tool handle (two sticks stacked) | Tinker Station. **A dagger needs no binding**, so there is no knife-needs-a-binding-needs-a-knife loop. With it grass gives fibre 3 in 4, one or two at a time |
+| 10 | First bound tool: a hand axe | knapped axe head + handle + cordage binding (two cordage) | Second flint from the barrels, or a hard loose rock |
+| 11 | Bark strips | an axe (or any bark-bound tool) on a log | Every log stripped sheds one; two make a bark binding |
+| 12 | Hunt | the dagger | Adult cows, pigs, sheep, goats, horses, llamas and camels drop one or two **rawhide strips**; two make a rawhide binding. Three hides and cordage make a **hide sack** |
+| 13 | Fire, clay, storage | bow drill (sticks and cordage); clay from riverbanks | Campfire, then clay forming and a pit kiln: **crocks and jars** for food |
+
+## The three bindings
+
+All tier 0, no stats (bindings carry none in Tinkers 3.12), each with a trait that does something:
+
+- **Cordage** (`exile_tinkers:cordage`), trait **Retwined**: the binding frays and is twisted back; the tool repairs
+  at the Tinker Station with plant fibre (six to a material unit) or cordage. Tinkers' own `material_repair` module,
+  as on string's Stringy.
+- **Bark** (`exile_tinkers:bark`), trait Tinkers' **Stripping**: a bark-bound tool strips logs, scrapes copper and
+  takes off wax, whatever its head, so bark brings more bark.
+- **Rawhide** (`exile_tinkers:rawhide`), trait Tinkers' **Hydraulic**: rawhide shrinks tight when wet, and the tool
+  mines faster in rain and much faster underwater.
+
+## Unverified
+
+Not yet played (#164). The Wake Hall sits at (0, 0) whatever the biome there; the ring layer makes it a grassy one,
+but an ocean, river or beach can still pass through at the centre. The fibre and rawhide drops use Mantle's
+`add_entry` loot modifier as Tinkers' own drops do, and the bark strip hook is uncompiled Java.

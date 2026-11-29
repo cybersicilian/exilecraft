@@ -1,0 +1,8 @@
+{
+  "create_new_age:basic_solar_heating_plate": {
+    "build": 15
+  },
+  "create_new_age:heat_pipe": {
+    "build": 3
+  }
+}

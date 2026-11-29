@@ -1,0 +1,70 @@
+package com.cybersicilian.exile_core.food.campfire;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.fire.FuelTable;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * The Act 0 camp (food tab: Kitchens by act, "Campfire, drying rack, quern, salt pan"; Design tab, By hand: Fire).
+ * What Core adds and what it reuses, so nothing is done two ways:
+ * <ul>
+ *   <li>Campfire: vanilla's, roasting meat and fish into the campfire tier (vanilla rows in the food table). Placed
+ *       cold; lit with the {@link BowDrillItem}; burns down on a fuel store ({@link CampfireFuel}: the light gives about
+ *       two minutes, anything that burns adds more, at zero it goes out); rain on an open fire puts it out (mixins).</li>
+ *   <li>Drying rack: Twilight Forest's, one per wood, with its jerky and dried fish; Core adds weather
+ *       ({@code DryingRackWeatherMixin}) and a drying recipe for herbs.</li>
+ *   <li>Salt pan: Core's ({@link SaltPanBlock}), making the pack's one salt.</li>
+ *   <li>Campfire dishes Core adds: ash flatbread (dough on a campfire) and herb tea (dried herbs and water).</li>
+ * </ul>
+ * {@link #init} is the one line ExileFood calls.
+ */
+public final class CampfireRegistry {
+    static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ExileCore.MODID);
+    static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileCore.MODID);
+
+    public static final DeferredBlock<SaltPanBlock> SALT_PAN = BLOCKS.registerBlock("salt_pan", SaltPanBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.0f).sound(SoundType.DECORATED_POT).noOcclusion());
+    public static final DeferredItem<BlockItem> SALT_PAN_ITEM = ITEMS.registerSimpleBlockItem(SALT_PAN);
+
+    public static final DeferredItem<BowDrillItem> BOW_DRILL = ITEMS.register("bow_drill",
+            () -> new BowDrillItem(new Item.Properties().durability(32)));
+
+    public static final DeferredItem<Item> ASH_FLATBREAD = ITEMS.registerSimpleItem("ash_flatbread",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build()));
+    public static final DeferredItem<Item> DRIED_HERBS = ITEMS.registerSimpleItem("dried_herbs", new Item.Properties());
+    public static final DeferredItem<HerbTeaItem> HERB_TEA = ITEMS.register("herb_tea",
+            () -> new HerbTeaItem(new Item.Properties().stacksTo(16)
+                    .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).alwaysEdible().build())));
+
+    private CampfireRegistry() {}
+
+    public static void init(IEventBus modBus) {
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        // Fuel is energy (FireRules): the fuel table serves the campfire and the pit kiln alike.
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FuelTable.LISTENER));
+        NeoForge.EVENT_BUS.register(new CampfireFuelEvents());
+        modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SALT_PAN_ITEM.get());
+            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(BOW_DRILL.get());
+            if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+                e.accept(ASH_FLATBREAD.get());
+                e.accept(HERB_TEA.get());
+            }
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(DRIED_HERBS.get());
+        });
+    }
+}

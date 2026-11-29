@@ -1,6 +1,0 @@
-{
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [ { "item": "minecraft:book" }, { "item": "minecraft:copper_ingot" } ],
-  "result": { "id": "exile_frontier:housing_ledger", "count": 1 }
-}

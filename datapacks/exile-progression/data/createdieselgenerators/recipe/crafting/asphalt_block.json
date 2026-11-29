@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "item": "oritech:still_heavy_oil_bucket"
+    },
+    "G": {
+      "item": "minecraft:gravel"
+    },
+    "S": {
+      "tag": "c:sands"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SCG",
+    "GGG"
+  ],
+  "result": {
+    "id": "createdieselgenerators:asphalt_block",
+    "count": 8
+  }
+}

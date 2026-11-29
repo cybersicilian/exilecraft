@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "exile_frontier:bell_shard",
+      "required": false
+    },
+    {
+      "id": "#c:plates/brass",
+      "required": false
+    }
+  ]
+}

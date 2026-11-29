@@ -1,0 +1,178 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+dynamictrees,mechanic:tree_felling,Whole-tree felling,mechanic,0,Any axe; Logging XP per tree from Exile Core,,logging,1,keep,none,,Dynamic Trees is the one felling system (audit row 'Tree felling'); Core's DynamicTreesCompat pays Logging XP and calories per tree
+dynamictrees,mechanic:tree_growth,Trees grow branch by branch,mechanic,0,Plant a seed; grows by season (Serene Seasons integration on),,farming,1,keep,none,,"treeGrowthMultiplier 0.5 default kept; seasonal growth, seed drop and fruit factors on"
+dynamictrees,mechanic:vanilla_sapling_replacement,Vanilla saplings plant dynamic trees,mechanic,0,Right-click a vanilla sapling,,,,config,config,,replaceVanillaSaplings=true so no non-dynamic tree ever grows (one tree system)
+dynamictrees,mechanic:voluntary_seeding,Forests reseed themselves,mechanic,0,Seasonal; slow,,,,keep,none,,"Natural regrowth, not a player-built infinite source; wild flora regrows with time (design: Climate, soil and living things)"
+dynamictrees,mechanic:rooty_soil,Rooty soil under trees,mechanic,0,Under every dynamic tree,,,,hook,core-hook,Exile Core soil nutrients (#21),Rooty soil fertility should read and drain the same N-P-K as farmland; diseaseChance stays 0 until Core soil owns it
+dynamictrees,mob:dynamictrees:falling_tree,Falling tree,mob,0,Felling a tree,,,,keep,none,,Entity for the falling animation; deals damage
+dynamictrees,dynamictrees:crimson_*,Crimson fungus tree,block,4,"Nether, the Descent",,,,keep,none,,
+dynamictrees,dynamictrees:warped_*,Warped fungus tree,block,4,"Nether, the Descent",,,,keep,none,,
+dynamictrees,dynamictrees:mega_crimson_*,Mega crimson fungus,block,4,Nether,,,,keep,none,,
+dynamictrees,dynamictrees:mega_warped_*,Mega warped fungus,block,4,Nether,,,,keep,none,,
+dynamictrees,dynamictrees:*_branch,Branches,block,0,Part of a growing tree; breaking drops logs and sticks,,,,hide,datapack,,Never an item in play (creative only); in #minecraft:logs so Logging XP works
+dynamictrees,dynamictrees:stripped_*_branch,Stripped branches,block,0,Strip a thick branch with an axe,,,,hide,datapack,,
+dynamictrees,dynamictrees:branch,Generic branch,block,0,Technical,,,,hide,datapack,,
+dynamictrees,dynamictrees:root_branch,Root branch,block,0,Technical,,,,hide,datapack,,
+dynamictrees,dynamictrees:*_root,Surface roots,block,0,Part of a tree,,,,hide,datapack,,
+dynamictrees,dynamictrees:mangrove_roots,Mangrove roots,block,0,Part of a mangrove,,,,hide,datapack,,
+dynamictrees,dynamictrees:*_leaves,Dynamic leaves,block,0,"Part of a tree; drop seeds and sticks (apples, cocoa from fruit blocks)",,,,keep,none,,Seeds drop by season
+dynamictrees,dynamictrees:rooty_*,Rooty soils,block,0,Under trees,,,,keep,none,,"Technical blocks, no items"
+dynamictrees,dynamictrees:*_sapling,Dynamic saplings,block,0,Plant a seed,,,,keep,none,,Block form of a planted seed
+dynamictrees,dynamictrees:potted_sapling,Potted sapling,block,0,Pot a seed,,,,keep,none,,
+dynamictrees,dynamictrees:trunk_shell,Trunk shell,block,0,Technical block around thick trunks,,,,keep,none,,
+dynamictrees,dynamictrees:*_seed,Tree seeds,item,0,Dropped by leaves; in #minecraft:saplings,,farming,1,retag,datapack,,Sapling family member: fuel via #minecraft:saplings; compost needs the neoforge:compostables data map (request to vanilla family)
+dynamictrees,dynamictrees:mega_*_seed,Mega seeds,item,0,Four seeds of the species (generated recipe),,farming,5,keep,none,,Verb: a 2x2 trunk tree
+dynamictrees,dynamictrees:standard_seed,Standard seed,item,0,Technical fallback,,,,hide,datapack,,
+dynamictrees,dynamictrees:crimson_wart,Crimson wart,block,4,Dynamic crimson fungus cap,,,,keep,none,,"Nether, Act 4"
+dynamictrees,dynamictrees:warped_wart,Warped wart,block,4,Dynamic warped fungus cap,,,,keep,none,,"Nether, Act 4"
+dynamictrees,dynamictrees:apple,Apple fruit block,block,0,Grows on apple oaks; drops minecraft:apple,,,,keep,none,,Food: minecraft:apple row in the food table
+dynamictrees,dynamictrees:cocoa,Cocoa pod,block,1,Grows on jungle trees; drops cocoa beans,,,,keep,none,,Jungle is Acts 1-2
+dynamictrees,dynamictrees:cocoa_*,Cocoa sapling and seed,item,1,Jungle,,,,keep,none,,
+dynamictrees,dynamictrees:dirt_bucket,Dirt bucket,item,1,A bucket (Act 1 iron) and dirt,,,,keep,none,,Seed to vanilla sapling conversion uses it
+dynamictrees,recipe:dynamictrees:seed_conversion,Seed and sapling conversion,recipe,0,Crafting,,,,keep,none,,"Keeps vanilla saplings (loot, villages, other mods' recipes) and dynamic seeds one item family"
+dynamictrees,recipe:dynamictrees:cocoa_beans,Cocoa pod to beans,recipe,1,Crafting,,,,keep,none,,
+dynamictrees,dynamictrees:dendro_potion,"Dendro potions (Gigas, Burgeoning, Depletion, Fertility, Persistence, Transformation, Denuded)",item,2,Brewed in the vanilla brewing stand from Biochar Base,exile:alchemy_bench,alchemy,10,hook,core-hook,Tree tonics on the cauldron map (Exile Core alchemy),One brewing method (alchemy tab): the tree verbs move to cauldron brews; until then the brewing-stand recipes stay
+dynamictrees,dynamictrees:staff,Woodland Staff,item,0,Creative only (no recipe),,,,hide,datapack,,Debug tool
+dynamictrees,dynamictrees:*crimson_s*,Crimson caps and saplings,item,4,"Nether, the Descent",,farming,22,keep,none,,
+dynamictrees,dynamictrees:*warped_s*,Warped caps and saplings,item,4,"Nether, the Descent",,farming,22,keep,none,,
+dynamictrees,dynamictrees:manual,Dynamic Trees guide,item,-,Patchouli guide,,,,cut,datapack,The Ledger,Guide books are hidden (rule 4)
+dynamictreesplus,dynamictreesplus:*,Dynamic mushrooms and cacti,block,0,Wild; grows by season,,,,keep,none,,Huge mushrooms and cacti as dynamic plants
+dynamictreesplus,dynamictreesplus:*_seed,"Mushroom, cactus and chorus seeds",item,0,Dropped by the plant,,farming,1,keep,none,,
+dynamictreesplus,dynamictreesplus:cactus_branch,Cactus branch,block,1,Desert,,,,hide,datapack,,
+dynamictreesplus,dynamictreesplus:mushroom_branch,Mushroom stem,block,0,Part of a huge mushroom,,,,hide,datapack,,
+dynamictreesplus,dynamictreesplus:saguaro_*,Saguaro cactus,block,1,Arid biomes (Acts 1-3),,,,keep,none,,
+dynamictreesplus,dynamictreesplus:saguaro_fruit,Saguaro fruit,block,1,Grows on saguaro,,,,keep,none,,Food family: give its drop a food-table row
+dynamictreesplus,dynamictreesplus:chorus_seed,Chorus seed,item,8,The End,,,,keep,none,,
+dynamictreesplus,config:dynamictreesplus-common,Mushroom placement,config,0,-,,,,keep,none,,replaceMushroomSaplingOnPlacement stays false so placed mushrooms still work as decor and Farmer's Delight colonies
+dtquark,dtquark:*,"Dynamic Quark trees (ancient, azalea, blossom, glow shroom)",block,0,Wild,,,,keep,none,,
+dtquark,dtquark:ancient_*,Ancient tree,block,4,Glimmering Weald (underground),,,,keep,none,,Ancient fruit is Quark's; the quark family places it
+dtquark,dtquark:glow_shroom_*,Glow shroom,block,4,Glimmering Weald (underground),,,,keep,none,,
+dtquark,dtquark:*_branch,Quark tree branches,block,0,Part of a tree,,,,hide,datapack,,
+dtquark,dtquark:stripped_*_branch,Stripped branches,block,0,Part of a tree,,,,hide,datapack,,
+dtquark,dtquark:*_seed,Quark tree seeds,item,0,Dropped by leaves,,farming,1,keep,none,,
+dtquark,dtquark:ancient_s*,Ancient seed and sapling,item,4,Glimmering Weald,,farming,22,keep,none,,
+dtquark,dtquark:glow_shroom_s*,Glow shroom seed and sapling,item,4,Glimmering Weald,,farming,22,keep,none,,
+dtterralith,dtterralith:*,Terralith tree species,block,0,"Wild, by Terralith biome",,,,keep,none,,Covers Terralith's vanilla-wood trees; configs keep both fixes on
+dtterralith,dtterralith:*_seed,Terralith tree seeds,item,0,Dropped by leaves,,farming,1,keep,none,,
+dtterralith,dtterralith:mega_*_seed,Terralith mega seeds,item,0,Four seeds,,farming,5,keep,none,,
+dtterralith,dtterralith:*_branch,Mirage and moonlight branches,block,0,Part of a tree,,,,hide,datapack,,
+dtterralith,dtterralith:amethyst_*,Amethyst tree,block,2,Amethyst canyons and rainforests,,,,keep,none,,
+complicated_bees,complicated_bees:bee_nest,Wild bee nest,block,0,"Found in plains, deserts, jungles, forests (Overworld); Nether and End nests later",,farming,1,worldgen,datapack,,Tree-shaped nest features replaced by ground nests so no non-dynamic trees generate
+complicated_bees,complicated_bees:princess,Princess,item,0,From a wild nest,,farming,1,keep,none,,
+complicated_bees,complicated_bees:drone,Drone,item,0,From a wild nest,,farming,1,keep,none,,
+complicated_bees,complicated_bees:queen,Queen,item,2,A princess and a drone in an apiary,,farming,10,keep,none,,
+complicated_bees,complicated_bees:scoop,Scoop,item,0,Sticks and wool,,farming,1,keep,none,,A utility like shears: asked the gear family whether it becomes a Tinkers tool
+complicated_bees,complicated_bees:comb,Combs,item,2,Apiary output,create:mechanical_press,farming,10,recipe,datapack,,"Pressed on Create (one recipe per comb, Oritech centrifuge repeats it at Act 7); ore combs give no ore"
+complicated_bees,complicated_bees:beeswax,Beeswax,item,2,Pressing combs,,,,keep,none,,"The one wax: seals jars and casks (SEALED rate), the Sealed brew finish; asked materials for #c:wax"
+complicated_bees,complicated_bees:honey_droplet,Honey droplet,item,2,Pressing combs,,,,keep,none,,Three plus a bottle make minecraft:honey_bottle
+complicated_bees,complicated_bees:propolis,Propolis,item,2,Pressing silky and stringy combs,,,,keep,none,,Resin reagent (materials tab)
+complicated_bees,complicated_bees:royal_jelly,Royal jelly,item,2,Pressing royal combs,,,,keep,none,,Restorative reagent (alchemy)
+complicated_bees,complicated_bees:pollen,Pollen,item,2,Bees,,,,keep,none,,
+complicated_bees,complicated_bees:silk_wisp,Silk wisp,item,2,Pressing propolis,,,,keep,none,,"Three make string: a farmed fibre, not an ore"
+complicated_bees,complicated_bees:woven_mesh,Woven mesh,item,2,Nine silk wisps,exile:loom,tailoring,10,keep,none,,Now only for the silky upgrade (apiarist armor cut)
+complicated_bees,complicated_bees:waxed_stick,Waxed stick,item,2,Beeswax and a stick,,,,keep,none,,
+complicated_bees,complicated_bees:honeyed_stick,Honeyed stick,item,2,Honey and a stick,,,,keep,none,,
+complicated_bees,complicated_bees:pearl_shard,Pearl shard,item,8,Mysterious combs from End bees,,,,keep,none,,"Four make an ender pearl: an infinite source, fine from Act 8"
+complicated_bees,recipe:complicated_bees:shard_to_pearl,Shards to ender pearl,recipe,8,End bees,,,,keep,none,,
+complicated_bees,recipe:complicated_bees:string_from_silk,Silk to string,recipe,2,Crafting,,,,keep,none,,
+complicated_bees,recipe:complicated_bees:droplet_to_bottle,Droplets to honey bottle,recipe,2,Crafting,,,,keep,none,,
+complicated_bees,recipe:complicated_bees:pressing/*,Comb pressing,recipe,2,Create mechanical press,create:mechanical_press,farming,10,recipe,datapack,,"New: one create:pressing recipe per non-ore comb, same chances as the old centrifuge"
+complicated_bees,recipe:complicated_bees:candle,Beeswax candle,recipe,-,Crafting,,,,cut,datapack,minecraft:candle (vanilla family to switch it to #c:wax),Second recipe for the same candle
+complicated_bees,complicated_bees:honey_bread,Honey bread,item,2,Bread and honey at the kitchen,exile:kitchen,cooking,10,gate,datapack,,Food table row in exile/foods/complicated_bees.json
+complicated_bees,complicated_bees:honey_porkchop,Honey porkchop,item,2,Cooked porkchop and honey at the kitchen,exile:kitchen,cooking,10,gate,datapack,,
+complicated_bees,complicated_bees:ambrosia,Ambrosia,item,3,"Honey, pollen and royal jelly",exile:alchemy_bench,alchemy,15,keep,none,,A restorative reagent and a luxury food
+complicated_bees,complicated_bees:apiary,Apiary,block,2,"Planks, Shardglass (glass panes until c:gems/shardglass has an item), silver and a comb; the Royal Comb from the Thrummother when Frontier lands",exile:carpentry_bench,farming,10,recipe,datapack,,Breeding opens at Act 2 (design). Frames show through a Shardglass window (R9 tag)
+complicated_bees,mechanic:apiary_royal_comb_gate,Apiary opened by the Royal Comb,mechanic,2,"The Thrummother, Waxen Hollow",,,,hook,core-hook,Exile Frontier's Royal Comb drop (#54),Until Frontier ships it the silver recipe gates the apiary
+complicated_bees,complicated_bees:frame,Frame,item,2,Sticks and string,,farming,10,keep,none,,
+complicated_bees,complicated_bees:waxed_frame,Waxed frame,item,2,Waxed sticks,,farming,10,keep,none,,
+complicated_bees,complicated_bees:honeyed_frame,Honeyed frame,item,2,Honeyed sticks,,farming,10,keep,none,,
+complicated_bees,complicated_bees:soothing_frame,Soothing frame,item,2,Royal jelly,,farming,15,keep,none,,
+complicated_bees,complicated_bees:restrictive_frame,Restrictive frame,item,2,Chain,,farming,15,keep,none,,
+complicated_bees,complicated_bees:cold_frame,Icy frame,item,2,Blue ice,,farming,15,keep,none,,Climate frame: shifts the hive's temperature
+complicated_bees,complicated_bees:dry_frame,Dry frame,item,2,Sand,,farming,15,keep,none,,
+complicated_bees,complicated_bees:wet_frame,Wet frame,item,2,A water bucket,,farming,15,keep,none,,
+complicated_bees,complicated_bees:hot_frame,Hot frame,item,4,Nether brick and magma,,farming,22,keep,none,,
+complicated_bees,complicated_bees:twisting_frame,Twisting frame,item,4,Soul sand,,farming,22,keep,none,,
+complicated_bees,complicated_bees:deadly_frame,Deadly frame,item,4,"Obsidian, crying obsidian, a skull",,farming,22,keep,none,,
+complicated_bees,complicated_bees:basic_upgrade,Basic upgrade,item,2,Propolis and planks,,farming,10,keep,none,,"Each upgrade must be a verb in the fork (where or how bees work), not only a rate"
+complicated_bees,complicated_bees:honeyed_upgrade,Honeyed upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
+complicated_bees,complicated_bees:waxed_upgrade,Waxed upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
+complicated_bees,complicated_bees:silky_upgrade,Silky upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
+complicated_bees,complicated_bees:royal_upgrade,Royal upgrade,item,3,"Basic upgrade, royal jelly",,farming,15,keep,none,,
+complicated_bees,complicated_bees:twisted_upgrade,Twisted upgrade,item,4,"Shroomlight, soul fire base",,farming,22,keep,none,,
+complicated_bees,complicated_bees:withered_upgrade,Withered upgrade,item,7,A Nether Star,,farming,46,keep,none,,
+complicated_bees,complicated_bees:endenic_upgrade,Endenic upgrade,item,8,"Dragon's breath, end stone",,farming,55,keep,none,,
+complicated_bees,complicated_bees:analyzer,Analyzer,item,1,"Brass, glass, redstone",exile:engineering_bench,farming,5,hook,core-hook,"Breeder's Loupe (Exile Core/the bee fork, #54): genes on the tooltip, no honey cost",Recipe moved to Act 1 brass; stays until the loupe lands
+complicated_bees,complicated_bees:meter,Meter,item,1,"Iron, glass, redstone",,farming,5,hook,core-hook,"The Ledger's climate readout (Exile Core climate, #21)",Shows temperature and humidity; one climate source
+complicated_bees,complicated_bees:microscope,Microscope,block,2,"Silver, brass, glass",,farming,10,hook,core-hook,The Ledger's Breeding page (#54): mutations learned once both parents are seen,Research grants +20% to a mutation; fits 'bad luck has a floor'
+complicated_bees,complicated_bees:apid_library,Apid Library,block,2,"Silver, glass, propolis, wax",,farming,10,hook,core-hook,The Ledger's Breeding page (#54),Species and mutation book in a block
+complicated_bees,complicated_bees:autolyzer,Autolyzer,block,3,Bronze and an analyzer,,farming,15,hook,core-hook,Breeder's Loupe (#54): no analysis step to automate,
+complicated_bees,complicated_bees:bee_sorter,Bee Sorter,block,3,"Bronze, brass, honeyed planks",exile:engineering_bench,engineering,15,recipe,datapack,,Sorts bees by gene: nothing in Create filters by allele
+complicated_bees,complicated_bees:bee_staff,Bee Staff,item,4,"Blaze rods, royal jelly",,farming,22,keep,none,,Function unverified in the jar; if it is a weapon the gear family cuts it (rule 6)
+complicated_bees,complicated_bees:mellarium_*,Mellarium (the alveary),block,3,A climate-controlled multiblock; parts in bronze,exile:carpentry_bench,farming,15,recipe,datapack,,"The alveary of the design (first multiblocks, Act 3); recipes moved to pack tags"
+complicated_bees,complicated_bees:mellarium_panel,Mellarium panel,item,3,"Honeyed planks, beeswax, royal jelly, pollen",,farming,15,keep,none,,
+complicated_bees,complicated_bees:mellarium_mutator,Mellarium mutator,block,3,Bronze and Resonium (amethyst bronze until the c:dusts/resonium tag has an item),,farming,15,recipe,datapack,,Raises mutation odds with catalysts; Resonium seat (R9 tag c:dusts/resonium or c:gems/resonium)
+complicated_bees,complicated_bees:mellarium_energy_cell,Mellarium energy cell,block,3,"Copper wire, bronze (first electricity)",,engineering,15,recipe,datapack,,FE in J (#35)
+complicated_bees,complicated_bees:mellarium_frame_housing_2,Mellarium frame housing,block,4,Steel,,farming,22,recipe,datapack,,Verb: more frame slots let climate frames combine
+complicated_bees,complicated_bees:mellarium_frame_housing_3,Large mellarium frame housing,block,5,Cobalt,,farming,30,recipe,datapack,,
+complicated_bees,complicated_bees:mellarium_temporal_simulator,Mellarium temporal simulator,block,4,Steel and a clock,,farming,22,recipe,datapack,,Verb: day bees work at night
+complicated_bees,recipe:complicated_bees:temp_unit/*,Temperature unit fuels,recipe,3,"Ice, snow, magma, blaze",,,,keep,none,,"Blaze fuels are Act 4, dragon's breath Act 8, by their inputs"
+complicated_bees,recipe:complicated_bees:hydroregulator/*,Hydroregulator fuels,recipe,3,"Sand, sponge, water",,,,keep,none,,Water is finite (a bucket comes back)
+complicated_bees,recipe:complicated_bees:mutator/*,Mutator catalysts,recipe,3,"Royal jelly (3), soul sand (4), ender pearl (8), Nether Star (7)",,,,keep,none,,Gated by each catalyst's act
+complicated_bees,complicated_bees:centrifuge,Centrifuge,block,-,"Iron, redstone",,,,cut,datapack,"create:mechanical_press (comb pressing), Oritech centrifuge at Act 7",Design: no separate bee centrifuge
+complicated_bees,recipe:complicated_bees:centrifuge/*,Centrifuge recipes,recipe,-,Centrifuge,,,,cut,datapack,recipe:complicated_bees:pressing/*,Ore-comb outputs dropped entirely
+complicated_bees,complicated_bees:gyrofuge_*,Gyrofuge multiblock,block,-,"Netherite, diamonds, Nether Star",,,,cut,datapack,"create:mechanical_press, then the Oritech centrifuge (Act 7)",A faster centrifuge with stat-tier units (rule 2)
+complicated_bees,complicated_bees:honey_generator,Honey generator,block,-,Burns bee products for FE,,,,cut,datapack,"createaddition (rotation to FE, Act 3)",Free early FE; power is Create rotation then one FE network
+complicated_bees,recipe:complicated_bees:honey_generator/*,Honey generator fuels,recipe,-,Honey generator,,,,cut,datapack,The one fuel table,
+complicated_bees,complicated_bees:furnace_generator,Furnace generator,block,-,Burns fuel for FE,,,,cut,datapack,"createaddition (rotation to FE, Act 3)",
+complicated_bees,complicated_bees:apiarist_*,Apiarist's armor,item,-,Woven mesh,,,,cut,datapack,Tinkers armor (gear family: a bee-proof modifier),Rule 6
+complicated_bees,complicated_bees:exp_drop,Experience droplet,item,-,Bee product,,,,cut,datapack,Exile Core skill XP and Resonance,Rule 8: no vanilla XP
+complicated_bees,complicated_bees:apiarist_guide,Apiarist's guide,item,-,Patchouli book,,,,cut,datapack,The Ledger,Recipe and first-join book removed
+complicated_bees,loot:complicated_bees:grant_book_on_first,First-join guide book,loot,-,Advancement reward,,,,cut,datapack,The Ledger,
+complicated_bees,complicated_bees:honeyed_*,Honeyed wood decor,block,2,No recipe in the jar,,,,hide,datapack,,"Honeyed wood has no log, tree or furniture set and the jar ships no recipes for these: can't be completed (rule 5)"
+complicated_bees,complicated_bees:honeyed_planks,Honeyed planks,block,2,Planks and honey,,,,keep,none,,Crafting intermediate for mellarium panels and the sorter
+complicated_bees,complicated_bees:honeyed_stick,Honeyed stick,item,2,Honey and a stick,,,,keep,none,,
+complicated_bees,complicated_bees:honeyed_frame,Honeyed frame,item,2,Honeyed sticks,,farming,10,keep,none,,
+complicated_bees,complicated_bees:honeyed_upgrade,Honeyed upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
+complicated_bees,complicated_bees:*wax*,Wax decor,block,2,Beeswax; stonecutter forms,exile:masonry_table,construction,10,keep,none,,"Decor family: block, smooth, bricks, chiseled, with slabs, stairs and walls"
+complicated_bees,complicated_bees:beeswax,Beeswax,item,2,Pressing combs,,,,keep,none,,The one wax
+complicated_bees,complicated_bees:waxed_stick,Waxed stick,item,2,Beeswax and a stick,,,,keep,none,,
+complicated_bees,complicated_bees:waxed_frame,Waxed frame,item,2,Waxed sticks,,farming,10,keep,none,,
+complicated_bees,complicated_bees:waxed_upgrade,Waxed upgrade,item,2,Basic upgrade,,farming,15,keep,none,,
+complicated_bees,complicated_bees:gyrofuge_panel,Gyrofuge panel,item,-,Smithing a mellarium panel,,,,cut,datapack,create:mechanical_press,Its recipe sits at minecraft:gyrofuge_panel (vanilla family asked to remove it)
+complicated_bees,mechanic:species/wild,"Wild species (forest, plains, desert, jungle, rocky)",mechanic,0,Wild nests,,farming,1,keep,none,,
+complicated_bees,mechanic:species/apis,Common and cultivated,mechanic,2,Crossing wild species in an apiary,,farming,10,keep,none,,
+complicated_bees,mechanic:species/early_lines,"Industrious, noble, rocky, jungle, desert, necrotic, creative and heroic lines",mechanic,2,Mutations in an apiary,,farming,10,keep,none,,Explorer's effect pays vanilla XP: Core already strips it; the fork should pay Farming XP instead
+complicated_bees,mechanic:species/infernal,"Infernal line (crimson, warped, cursed, fiendish, devilish, haunted, ghostly, spectral)",mechanic,4,Nether nests; hellish temperature,,farming,22,keep,none,,
+complicated_bees,mechanic:species/ender,"Ender line (ender, surreal, enigmatic)",mechanic,8,End nests; mutations need the End,,farming,55,keep,none,,
+complicated_bees,mechanic:species/terraforming,Terraforming line (primordial and the biome bees),mechanic,8,Primordial needs enigmatic (End),,farming,55,keep,none,,Their effects change blocks around the hive
+complicated_bees,mechanic:species/mineral,"Ore bees (cuprous, ferrous, precious, adamantine, bituminous, conductive, lapic, amethyst, dimantic, emeradic, quartz, luminous)",mechanic,-,Mutations removed,,,,cut,datapack,Mining (finite ore); Resonant bees in the fork from Act 7 (#54),Design: no bee makes metals or gems before Act 7; ore combs press to wax and honey only
+complicated_bees,recipe:complicated_bees:mutation/metallic/*,Metal-bee mutations,recipe,-,-,,,,cut,datapack,Mining,
+complicated_bees,recipe:complicated_bees:mutation/mineral/*,Mineral-bee mutations,recipe,-,-,,,,cut,datapack,Mining,
+complicated_bees,mechanic:bee_genetics,"Diploid genetics, Ledger odds",mechanic,2,Apiary,,,,hook,fork,One genome in exile-rules with the Complicated Bees fork (#54),"Visible genes, odds before committing, pity floor, no line extinction, chunk catch-up"
+complicated_bees,mechanic:gene_lab,Gene lab (sample and imprint alleles),mechanic,7,Oritech fork,,,,hook,fork,Oritech fork gene lab (#54),
+complicated_bees,mechanic:bee_effects,"Hive effects (aggressive, venomous, flaming, beatific, explorer, tribute, resurrection...)",mechanic,2,Species,,,,keep,none,,Check in the fork that tribute and resurrection make no gear or ore
+complicated_bees,mechanic:vanilla_bees,Vanilla bees and hives,mechanic,0,Wild hives robbed for honeycomb and honey; the crafted beehive is the Act 1 skep,,,,hook,fork,Vanilla bees become Complicated Bees' common wild species in the fork (#54),Wave 2 decision: vanilla bees stay as the Act 0-1 wild honey source; the vanilla family keeps their rows
+complicated_bees,complicated_bees:pearl_shard,Pearl shard,item,-,Mysterious combs,,,,cut,datapack,minecraft:ender_pearl,Wave 3 fold: pressing a mysterious comb gives the pearl at a quarter of the shard chance
+complicated_bees,recipe:complicated_bees:shard_to_pearl,Shards to ender pearl,recipe,-,-,,,,cut,datapack,recipe:complicated_bees:pressing/mysterious_comb,
+complicated_bees,complicated_bees:woven_mesh,Woven mesh,item,-,Nine silk wisps,,,,cut,datapack,complicated_bees:silk_wisp,Wave 3 fold: its last use (silky upgrade) takes silk wisps; apiarist armor is cut
+complicated_bees,complicated_bees:waxed_frame,Waxed frame,item,2,Waxed sticks,,,,merge,datapack,complicated_bees:frame,Wave 3: a production tier of the frame (rule 2); climate and effect frames stay
+complicated_bees,complicated_bees:honeyed_frame,Honeyed frame,item,2,Honeyed sticks,,,,merge,datapack,complicated_bees:frame,Wave 3: a production tier of the frame (rule 2)
+complicated_bees,complicated_bees:honeyed_stick,Honeyed stick,item,2,Honey and a stick,,,,merge,datapack,complicated_bees:waxed_stick,Wave 3: the soothing frame now uses waxed sticks; one frame stick
+complicated_bees,complicated_bees:soothing_frame,Soothing frame,item,2,Waxed sticks and royal jelly,,farming,15,recipe,datapack,,
+complicated_bees,complicated_bees:silky_upgrade,Silky upgrade,item,2,"Basic upgrade, silk wisps, propolis",,farming,15,recipe,datapack,,
+complicated_bees,config:complicated_bees-common,Item switches,config,0,-,,,,keep,none,,"All frames, foods and the staff stay on; nothing to change"
+sereneseasons,mechanic:seasons,"Seasons (8-day sub-seasons, a 96-day year)",mechanic,0,Always on in the Overworld,,,,keep,none,,The season input to Exile Core's climate layer (#21)
+sereneseasons,mechanic:crop_fertility,Seasonal crop fertility,mechanic,0,Every crop tagged with its seasons,,farming,1,retag,datapack,,"Tags now cover Farmer's Delight, Supplementaries, Garnished, Create Cafe, Create Stats, Broken Bad, Mad Lab, Oritech and our redwood; out of season grows slowly (behaviour 0 kept)"
+sereneseasons,mechanic:tropical_biomes,Wet and dry seasons in hot biomes,mechanic,0,Hot biomes,,,,retag,datapack,,All #c:is_hot/overworld biomes (Terralith's too) use the tropical cycle
+sereneseasons,mechanic:greenhouse_glass,Greenhouses,mechanic,1,Glass over crops,,,,keep,none,,#c:glass_blocks counts; Core's room scanner will recognise greenhouses (#21)
+sereneseasons,sereneseasons:calendar,Calendar,item,0,Paper and ink,exile:workbench,construction,1,recipe,datapack,,"An in-world surface: hang it in an item frame. Was a clock (gold, redstone)"
+sereneseasons,sereneseasons:*calendar_*,Calendar faces,item,0,Model variants of the calendar,,,,keep,none,,Not separate items
+sereneseasons,sereneseasons:season_sensor,Season sensor,block,1,"Glass, brass, a calendar",exile:engineering_bench,engineering,5,recipe,datapack,,A wiring input (signal by season); quartz (Nether) swapped for brass
+sereneseasons,sereneseasons:ss_icon,Creative tab icon,item,0,-,,,,hide,datapack,,
+exile_wilderness,structure:exile_wilderness:observatory,Starfall Observatory,structure,1,"Settling ring, taiga hills",,,,keep,none,,"Landmark (#129): night log, instruments"
+exile_wilderness,structure:exile_wilderness:hedge_hut,Hedge House,structure,1,"Settling ring, swamps; a witch",,,,worldgen,datapack,,Replaces the swamp hut (#157); loot exile_wilderness:chests/hedge_hut (alchemy ingredients); notes on the cauldron map
+exile_wilderness,structure:exile_wilderness:failed_gate,Failed Gate,structure,1,Wake and Settling rings,,,,worldgen,datapack,,Replaces ruined portals (#157); loot minecraft:chests/ruined_portal (act 1); the frame never lights
+exile_wilderness,structure:exile_wilderness:hollowed_watch,Hollowed Watch,structure,1,Settling and Frontier rings; pillagers,,,,worldgen,datapack,,Replaces the pillager outpost (#157); loot minecraft:chests/pillager_outpost
+exile_wilderness,structure:exile_wilderness:reliquary,Reliquary,structure,3,"Frontier ring, deserts; a pressure-plate trap",,,,worldgen,datapack,,Replaces the desert pyramid (#157); loot minecraft:chests/desert_pyramid and archaeology/desert_pyramid
+exile_wilderness,structure:exile_wilderness:trapper_lodge,Trapper's Lodge,structure,5,"Hardlands ring, snow",,,,worldgen,datapack,,Replaces the igloo (#157); loot minecraft:chests/igloo_chest

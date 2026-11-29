@@ -1,0 +1,25 @@
+{
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "c:ingots/nethersteel"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:ingots/nethersteel",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "processing_time": 180,
+  "results": [
+    {
+      "amount": 90,
+      "id": "createbigcannons:molten_nethersteel"
+    }
+  ],
+  "type": "createbigcannons:melting"
+}

@@ -1,0 +1,27 @@
+{
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "minecraft:black_concrete"
+    },
+    "R": {
+      "tag": "c:dyes/red"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "c:dyes/white"
+    }
+  },
+  "pattern": [
+    "RSW",
+    " S ",
+    "DDD"
+  ],
+  "result": {
+    "count": 2,
+    "id": "light_bulb_addon_create_crafts_and__addions:warning_beacon"
+  },
+  "type": "minecraft:crafting_shaped"
+}

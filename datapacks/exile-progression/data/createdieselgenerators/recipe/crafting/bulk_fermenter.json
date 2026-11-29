@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "tag": "c:plates/bronze"
+    },
+    "B": {
+      "tag": "c:barrels/wooden"
+    }
+  },
+  "pattern": [
+    "ABA"
+  ],
+  "result": {
+    "id": "createdieselgenerators:bulk_fermenter",
+    "count": 1
+  }
+}

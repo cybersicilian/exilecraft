@@ -1,0 +1,12 @@
+{
+  "ingredient": {
+    "tag": "c:storage_blocks/cast_iron"
+  },
+  "result": {
+    "amount": 810,
+    "fluid": "createbigcannons:molten_cast_iron"
+  },
+  "temperature": 811,
+  "time": 181,
+  "type": "tconstruct:melting"
+}

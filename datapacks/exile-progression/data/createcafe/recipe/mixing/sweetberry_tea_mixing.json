@@ -1,0 +1,25 @@
+{
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "amount": 250,
+      "tag": "c:milk",
+      "type": "neoforge:tag"
+    },
+    {
+      "amount": 250,
+      "fluid": "create_confectionery:caramel",
+      "type": "neoforge:single"
+    }
+  ],
+  "results": [
+    {
+      "amount": 500,
+      "id": "createcafe:sweetberry_tea"
+    }
+  ],
+  "type": "create:mixing"
+}

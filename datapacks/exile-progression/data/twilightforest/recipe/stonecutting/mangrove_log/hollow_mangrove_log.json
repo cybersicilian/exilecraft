@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "twilightforest:mangrove_log"
+  },
+  "result": {
+    "count": 1,
+    "id": "quark:hollow_mangrove_log"
+  },
+  "type": "minecraft:stonecutting"
+}

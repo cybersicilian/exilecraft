@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "celestech:basic_circuit"
+    },
+    "C": {
+      "item": "celestech:basic_circuit"
+    },
+    "I": {
+      "tag": "c:ingots/platinum"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "RBR",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:chip_bank"
+  },
+  "type": "minecraft:crafting_shaped"
+}

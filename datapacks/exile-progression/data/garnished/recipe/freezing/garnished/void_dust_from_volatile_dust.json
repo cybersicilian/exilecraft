@@ -1,0 +1,13 @@
+{
+  "type": "create_dragons_plus:freezing",
+  "ingredients": [
+    {
+      "item": "garnished:volatile_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "garnished:void_dust"
+    }
+  ]
+}

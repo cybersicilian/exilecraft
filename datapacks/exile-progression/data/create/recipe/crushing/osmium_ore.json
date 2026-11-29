@@ -1,0 +1,27 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:ores/osmium"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:ores/osmium",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "create:crushed_raw_osmium"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:crushed_raw_osmium"
+    }
+  ],
+  "type": "create:crushing"
+}

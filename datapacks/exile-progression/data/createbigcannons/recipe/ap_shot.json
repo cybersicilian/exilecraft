@@ -1,0 +1,24 @@
+{
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:ingots/cast_iron"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    " C ",
+    "III",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "createbigcannons:ap_shot"
+  },
+  "type": "minecraft:crafting_shaped"
+}

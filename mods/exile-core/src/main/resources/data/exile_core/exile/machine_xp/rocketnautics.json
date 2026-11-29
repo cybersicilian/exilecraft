@@ -1,0 +1,35 @@
+{
+  "rocketnautics:rocket_thruster": {
+    "build": 12
+  },
+  "rocketnautics:booster_thruster": {
+    "build": 12
+  },
+  "rocketnautics:vector_thruster": {
+    "build": 12
+  },
+  "rocketnautics:rcs_thruster": {
+    "build": 4
+  },
+  "rocketnautics:separator": {
+    "build": 4
+  },
+  "rocketnautics:magnetic_stabilizer": {
+    "build": 12
+  },
+  "rocketnautics:hologram_block": {
+    "build": 4
+  },
+  "rocketnautics:thruster_mount": {
+    "build": 3
+  },
+  "rocketnautics:engine_nozzle": {
+    "build": 3
+  },
+  "rocketnautics:engine_pipes": {
+    "build": 3
+  },
+  "rocketnautics:sputnik": {
+    "build": 12
+  }
+}

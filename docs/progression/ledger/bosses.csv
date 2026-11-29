@@ -1,0 +1,136 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+mowziesmobs,mowziesmobs:*,Mowzie's Mobs (anything not listed),item,5,Act 5 boss structures,,,,keep,none,,catch-all
+mowziesmobs,mowziesmobs:*_spawn_egg,Mowzie's spawn eggs,item,0,creative only,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:*_in_hand,in-hand models,item,0,technical,,,,hide,none,,
+mowziesmobs,mowziesmobs:*_frame,mask display frames,item,0,technical,,,,hide,none,,
+mowziesmobs,mowziesmobs:logo,logo,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:mob_remover,Mob Remover,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:grant_suns_blessing,Receive Sun's Blessing,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:sunblock_staff,sunblock staff,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:frostmaw_plushie,frostmaw plushie,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:elokosa_paw,elokosa paw,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:elokosa_paw_closed,elokosa paw closed,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:elokosa_paw_new_closed,elokosa paw,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:blowgun_using,blowgun model,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:gong_part,gong part,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:umvuthana_mask,umvuthana mask base,item,0,technical or creative,,,,hide,datapack,,
+mowziesmobs,mowziesmobs:blowgun,Blowgun,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:dart,Dart,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:spear,Spear,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:naga_fang_dagger,Naga Fang Dagger,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Venom (Naga Fang); recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:wrought_axe,Axe of a Thousand Metals,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Thousand Metals (sweeping slam); recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:wrought_helmet,Wrought Helm,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:sol_visage,Sol Visage,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Solar Flare; Sun's Blessing stays as Umvuthi's coin trade; recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:earthrend_gauntlet,Earthrend Gauntlet,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Earthrend (pull); recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:sculptor_staff,Geomancer Staff,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Iron's Spells earth focus (magic family); recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:geomancer_beads,Geomancer Beads,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:geomancer_belt,Geomancer Belt,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:geomancer_robe,Geomancer Robe,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:geomancer_sandals,Geomancer Sandals,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:ice_crystal,Ice Crystal,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Frostbreath; recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:sand_rake,Sand Rake,item,-,removed: all gear is Tinkers,,,,cut,datapack,Chipped sand variants (decor family),"Chipped sand variants (decor family); recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:umvuthana_mask_bliss,Mask of Bliss,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:umvuthana_mask_faith,Mask of Faith,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:umvuthana_mask_fear,Mask of Fear,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:umvuthana_mask_fury,Mask of Fury,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers armor modifier: Rallying (followers); recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:umvuthana_mask_misery,Mask of Misery,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:umvuthana_mask_rage,Mask of Rage,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+mowziesmobs,mowziesmobs:naga_fang,Naga Fang,item,3,Naga (coastal cliffs),,,,keep,none,,Venom modifier ingredient (gear family)
+mowziesmobs,mowziesmobs:bluff_rod,Bluff Rod,item,5,Bluff (around the Monastery),,,,keep,none,,the Sculptor's trade
+mowziesmobs,mowziesmobs:captured_grottol,Captured Grottol,item,1,a Grottol caught in a minecart,,,,keep,none,,its smelt-to-diamond recipes are off (diamond is Act 6)
+mowziesmobs,mowziesmobs:foliaath_seed,Foliaath Seed,item,3,Foliaath (jungle),,,,keep,none,,plants a Foliaath guard
+mowziesmobs,mowziesmobs:glowing_jelly,Luminous Jelly,item,1,Lantern (dark forest),,,,keep,none,,food: food family row
+mowziesmobs,mowziesmobs:elokosa_paw_new,Paw of the New Moon,item,3,Elokosa (jungle),,,,keep,none,,"accessory charm, moon phases"
+mowziesmobs,mowziesmobs:elokosa_paw_crescent,Paw of the Crescent Moon,item,3,Elokosa,,,,keep,none,,accessory
+mowziesmobs,mowziesmobs:elokosa_paw_half,Paw of the Half Moon,item,3,Elokosa,,,,keep,none,,accessory
+mowziesmobs,mowziesmobs:elokosa_paw_gibbous,Paw of the Gibbous Moon,item,3,Elokosa,,,,keep,none,,accessory
+mowziesmobs,mowziesmobs:elokosa_paw_full,Paw of the Full Moon,item,3,Elokosa,,,,keep,none,,accessory
+mowziesmobs,mowziesmobs:music_disc_petiole,Music Disc (Petiole),item,5,Frostmaw drop,,,,keep,none,,
+mowziesmobs,mowziesmobs:clawed_log,Clawed Log,item,3,Umvuthana groves,,,,keep,none,,"jungle planks, charcoal"
+mowziesmobs,mowziesmobs:painted_acacia,Painted Acacia Wood,item,0,acacia planks and dyes at the Carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
+mowziesmobs,mowziesmobs:painted_acacia_slab,Painted Acacia Wood Slab,item,0,Painted Acacia,exile:carpentry_bench,construction,1,keep,none,,
+mowziesmobs,mowziesmobs:thatch_block,Thatch,item,0,Umvuthana groves only,exile:carpentry_bench,construction,1,merge,datapack,quark:thatch,"one thatch: Quark's; recipe off, the block drops quark:thatch"
+mowziesmobs,mowziesmobs:raked_sand,Raked Sand,item,5,found in Monasteries; the Sand Rake is cut,,,,hide,datapack,,structure decor
+mowziesmobs,mowziesmobs:red_raked_sand,Red Raked Sand,item,5,found in Monasteries,,,,hide,datapack,,structure decor
+mowziesmobs,mowziesmobs:gong,Gong,item,5,Umvuthana groves,,,,hide,datapack,,structure piece (calls the grove)
+mowziesmobs,mowziesmobs:grottol,Grottol,item,1,creative,,,,hide,datapack,,
+mowziesmobs,mob:mowziesmobs:ferrous_wroughtnaut,Ferrous Wroughtnaut,miniboss,4,"wakes when its chamber is entered; Wrought Chamber, under the Frontier and Hardlands rings; level band 28-36",,,,loot,datapack,,"drops: steel and iron, silver coins (core: hook)"
+mowziesmobs,mob:mowziesmobs:frostmaw,Frostmaw,boss,5,wake it; sleeps in the Hardlands ring's open snow; level band 36-45,,,,loot,datapack,,"drops: cobalt, blue ice, gold coins, disc (core: hook)"
+mowziesmobs,mob:mowziesmobs:umvuthi,"Umvuthi, the Sunbird",boss,5,"enter the grove; or trade 7 gold coins for the Sun's Blessing; Umvuthana Grove, Hardlands savannas; level band 36-45",,,,loot,datapack,,"drops: gold, cobalt, gold coins (core: hook)"
+mowziesmobs,mob:mowziesmobs:sculptor,"Tongbi, the Sculptor",boss,5,bring a Bluff Rod and climb his trial; Monastery on the Hardlands peaks; level band 36-45,,,,loot,datapack,,"drops: cobalt, amethyst, gold coins (core: hook)"
+mowziesmobs,mob:mowziesmobs:naga,Naga,miniboss,3,coastal cliffs (ring-agnostic); level band 20-28,,,,loot,datapack,,drops: Naga Fang
+mowziesmobs,mob:mowziesmobs:foliaath,Foliaath,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops: seed
+mowziesmobs,mob:mowziesmobs:grottol,Grottol,mob,1,caves; level band 5-12,,,,loot,datapack,,drops: raw iron (was a diamond)
+mowziesmobs,mob:mowziesmobs:lantern,Lantern,mob,1,dark forest; level band 5-12,,,,keep,datapack,,drops: Luminous Jelly
+mowziesmobs,mob:mowziesmobs:umvuthana,Umvuthana,mob,5,Umvuthana Grove; level band 36-45,,,,loot,datapack,,"drops: feathers, gold coins (masks cut)"
+mowziesmobs,mob:mowziesmobs:umvuthana_raptor,Umvuthana Raptor,mob,5,grove; level band 36-45,,,,keep,datapack,,drops: 
+mowziesmobs,mob:mowziesmobs:umvuthana_crane,Umvuthana Crane,mob,5,grove; level band 36-45,,,,keep,datapack,,drops: 
+mowziesmobs,mob:mowziesmobs:bluff,Bluff,mob,5,Monastery; level band 36-45,,,,keep,datapack,,drops: Bluff Rod
+mowziesmobs,mob:mowziesmobs:elokosa,Elokosa,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops: moon paws
+mowziesmobs,mob:mowziesmobs:elokosa_howler,Elokosa Howler,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops: 
+mowziesmobs,structure:mowziesmobs:wrought_chamber,Wrought Chamber,structure,4,Frontier and Hardlands rings (config whitelist),,,,worldgen,config,,
+mowziesmobs,structure:mowziesmobs:frostmaw_spawn,Frostmaw Spawn,structure,5,Hardlands snow,,,,worldgen,config,,
+mowziesmobs,structure:mowziesmobs:umvuthana_grove,Umvuthana Grove,structure,5,Hardlands savannas,,,,worldgen,config,,
+mowziesmobs,structure:mowziesmobs:monastery,Monastery,structure,5,Hardlands peaks,,,,worldgen,config,,
+mowziesmobs,loot:mowziesmobs:*,Mowzie's chests and drops,loot,5,per boss and mob,,,,loot,datapack,,gear and masks removed; bosses drop act materials and coins
+mowziesmobs,mechanic:suns_blessing,The Sun's Blessing (Umvuthi's trade),mechanic,5,7 gold coins to Umvuthi,,,,config,config,,"a verb (solar beam), not gear: it stays"
+incendium,dimension:minecraft:the_nether,The reworked Nether (Incendium biomes),dimension,4,the Descent under the Sunken Foundry (Act 4); Nether portals off,,,,keep,none,,world generation owns terrain (#41)
+incendium,structure:incendium:piglin_village,Piglin village (crimson village),structure,4,Nether,,,,keep,none,,
+incendium,structure:incendium:pipeline,Pipeline,structure,4,Nether,,,,keep,none,,
+incendium,structure:incendium:quartz_kitchen,Quartz Kitchen,structure,4,"Nether, quartz flats",,,,keep,none,,
+incendium,structure:incendium:abandoned_tower,Abandoned tower,structure,4,Nether,,,,keep,none,,
+incendium,structure:incendium:ruined_lab,Ruined Lab,structure,5,Nether,,,,keep,none,,
+incendium,structure:incendium:nether_reactor,Nether Reactor,structure,5,Nether,,,,keep,none,,
+incendium,structure:incendium:sanctum,Sanctum,structure,5,Nether,,,,keep,none,,
+incendium,structure:incendium:infernal_altar,Infernal Altar,structure,5,Nether,,,,keep,none,,
+incendium,structure:incendium:forbidden_castle,Forbidden Castle,structure,6,Nether; the Hovering Inferno's keep,,,,keep,none,,check against the lore on the Nether tour (#41)
+incendium,mob:incendium:hovering_inferno,The Hovering Inferno,miniboss,6,Forbidden Castle; level band 45-55,,,,loot,datapack,,its artifact drops (named vanilla gear) become Act 5 materials
+incendium,loot:incendium:artifact/*,Incendium artifacts,loot,5,"named vanilla weapons, tools, armor, elytra",,,,loot,datapack,,"every gear artifact replaced by cobalt, netherite scrap or steel; potions, banners and the scroll stay"
+incendium,loot:incendium:*,"Incendium chests, barrels and mob drops",loot,4,"Act 4 (villages, pipeline, kitchens), Act 5 (labs, reactor, sanctum, castle, treasure)",,,,loot,datapack,,armor-stand tables emptied
+incendium,recipe:incendium:upgrade_elytra,Elytra upgrade,recipe,-,removed,,,,cut,datapack,Exile Tinkers wings (gear family),
+incendium,mechanic:incendium_vanilla_overrides,"Incendium's minecraft: overrides (Wither, ghast and log loot; redstone recipes)",mechanic,4,vanilla family's files,,,,hook,datapack,vanilla family overrides,the Wither's loot drops a named netherite sword: the vanilla family's minecraft:entities/wither must replace it
+incendium,incendium:biome/*,Incendium biome names (lang ids),mechanic,4,the reworked Nether,,,,keep,none,,names only; not items
+create_ltab,create_ltab:*_map,LTAB treasure maps (named vanilla maps),item,1,LTAB loot,,,,keep,none,,names only: they point to LTAB structures; the Ledger map takes over later (#51)
+create_ltab,create_ltab:potion_of_luck*,LTAB Luck IV potion names,item,2,the LTAB mixing recipe,,,,hook,datapack,alchemy flasks (magic/vanilla family),goes with recipe:create:potion_of_luck1
+amplified_nether,dimension:amplified_nether,A 256-high Nether,dimension,4,with Incendium,,,,keep,none,,world generation (#41)
+nullscape,dimension:minecraft:the_end,The outer End (Nullscape),dimension,8,the Ender Dragon (Act 8),,,,keep,none,,world generation
+nullscape,structure:nullscape:dragon_skeleton,Dragon skeleton,structure,8,outer End,,,,keep,none,,no loot
+nullscape,structure:nullscape:rift,Rift,structure,8,outer End,,,,keep,none,,no loot
+terralith,mechanic:terralith_biomes,Terralith biomes,mechanic,0,the act rings (world generation),,,,keep,none,,ring review in families/bosses.md
+terralith,structure:terralith:*,"Terralith structures (mage towers, fortified villages, spires, outposts...)",structure,-,off by config,,,,cut,config,"artificer ruins and Commons villages (world generation, #43, #44)",#40: they clash with the lore
+terralith,loot:terralith:*,Terralith structure loot,loot,-,unused with its structures off,,,,cut,config,the act loot of the structures that replace them,
+terralith,recipe:terralith:*,Terralith's alternate redstone recipes,recipe,-,removed,,,,cut,datapack,wiring (#22) and vanilla's recipes,
+tectonic,mechanic:tectonic_terrain,Tectonic terrain,mechanic,0,world generation,,,,keep,none,,no content; world generation owns its config
+lithostitched,mechanic:lithostitched,Lithostitched worldgen library,mechanic,0,library,,,,keep,none,,no content
+create_ltab,structure:create_ltab:*,Let The Adventure Begin structures,structure,0,Create ruins in the Wake to Frontier rings,,,,keep,none,,world generation picks which stay (#40)
+create_ltab,loot:create_ltab:*,LTAB loot,loot,0,"Act 0 (basic), 1 (rare, snow, water), 2 (legend, pillage), 3 (desert), 4 (Nether)",,,,loot,datapack,,"trims, enchanted books and emeralds gone; Create parts stay"
+create_ltab,recipe:create:potion_of_luck1,LTAB Luck IV potion (create:mixing),recipe,2,in create's namespace,,,,hook,datapack,alchemy flasks (magic/vanilla family),request: create-core family removes it (Luck IV inflates loot)
+lootr,lootr:*,"Lootr chests, barrels, shulkers, pots, suspicious blocks",block,0,replace generated containers,,,,hide,datapack,,per-player loot: friends never race for a chest; not craftable
+lootr,lootr:trophy,Lootr trophy,item,0,opening many Lootr chests,,,,keep,none,,
+lootr,mechanic:lootr_per_player_loot,Per-player loot,mechanic,0,every loot chest,,,,keep,none,,team_loot off: each player rolls their own
+lootr,loot:lootr:chests/elytra,End-ship elytra frame,loot,8,End city ships,,,,loot,datapack,,"elytra cut: platinum, shulker shell, membranes; wing membrane hook (Exile Tinkers)"
+immersive_portals_core,immersive_portals:*,"Immersive Portals items (wand, command stick, helper)",item,-,creative and admin tools,,,,cut,config,the Descent doorway only (#48),portal wand off in survival
+immersive_portals_core,immersive_portals:nether_portal_block,Immersive nether portal block,block,-,Nether portals are off,,,,cut,config,the Descent (Frontier),
+immersive_portals_core,mechanic:descent_doorway,See-through Descent doorway,mechanic,4,the Keeper falls (Act 4),,,,hook,fork,,"#48 (Frontier); config keeps vanilla portal modes, no mirrors, no datapack portals; boot conflict with Sable #107"
+betterdungeons,structure:betterdungeons:*,Dungeons (skeleton,structure,1,"Dungeons (skeleton, zombie, spider, small) under every ring",,,,loot,datapack,,loot capped at Act 1; spawners stay (Core: unattended kills drop basic loot only)
+betterdungeons,loot:betterdungeons:*,Dungeons (skeleton loot,loot,1,"Dungeons (skeleton, zombie, spider, small) under every ring",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
+bettermineshafts,structure:bettermineshafts:*,Mineshafts under every ring,structure,1,Mineshafts under every ring,,,,loot,datapack,,uses vanilla's mineshaft table (vanilla family); ore deposits off by config
+betterstrongholds,structure:betterstrongholds:*,Strongholds,structure,4,"Strongholds, the way to the End",,,,loot,datapack,,"Act 4 like vanilla's stronghold tables in the same structure (vanilla design call 7); armour stands empty, frames hold no weapons"
+betterstrongholds,loot:betterstrongholds:*,Strongholds loot,loot,4,"Strongholds, the way to the End",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
+betterdeserttemples,structure:betterdeserttemples:*,Desert temples,structure,-,"Desert temples, Frontier ring",,,,cut,datapack,structure:exile_wilderness:reliquary,Structure set off by frequency 0 in Exile Wilderness data; jar leaves the roster once the rebuild passes the tour (#157)
+betterdeserttemples,loot:betterdeserttemples:*,Desert temples loot,loot,-,"Desert temples, Frontier ring",,,,cut,datapack,structure:exile_wilderness:reliquary,Structure set off by frequency 0 in Exile Wilderness data; jar leaves the roster once the rebuild passes the tour (#157)
+betterjungletemples,structure:betterjungletemples:*,Jungle temples,structure,3,"Jungle temples, Frontier ring",,,,loot,datapack,,
+betterjungletemples,loot:betterjungletemples:*,Jungle temples loot,loot,3,"Jungle temples, Frontier ring",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
+betterwitchhuts,structure:betterwitchhuts:*,Witch huts,structure,-,"Witch huts, Settling ring swamps",,,,cut,datapack,structure:exile_wilderness:hedge_hut,Structure set off by frequency 0 in Exile Wilderness data; jar leaves the roster once the rebuild passes the tour (#157)
+betterwitchhuts,loot:betterwitchhuts:*,Witch huts loot,loot,-,"Witch huts, Settling ring swamps",,,,cut,datapack,structure:exile_wilderness:hedge_hut,Structure set off by frequency 0 in Exile Wilderness data; jar leaves the roster once the rebuild passes the tour (#157)
+betteroceanmonuments,structure:betteroceanmonuments:*,Ocean monuments,structure,5,"Ocean monuments, deep ocean (min ring Hardlands, ring edit)",,,,loot,datapack,,"the Elder Guardian is an Act 5 Overworld boss (vehicles' turret capacitors), guardians its adds; chest loot stays prismarine (Act 3)"
+betteroceanmonuments,loot:betteroceanmonuments:*,Ocean monuments loot,loot,5,"Ocean monuments, deep ocean (min ring Hardlands, ring edit)",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
+betterfortresses,structure:betterfortresses:*,Nether fortresses,structure,4,Nether fortresses,,,,loot,datapack,,Act 4 like vanilla's nether_bridge table; the Wither altar sits in one (Act 7); frames hold no weapons
+betterfortresses,loot:betterfortresses:*,Nether fortresses loot,loot,4,Nether fortresses,,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
+betterendisland,structure:betterendisland:*,The End's main island and the Dragon's tower,structure,8,The End's main island and the Dragon's tower,,,,keep,none,,no loot of its own
+yungsbridges,structure:yungsbridges:*,Bridges over rivers,structure,0,Bridges over rivers,,,,keep,none,,no loot
+yungsextras,structure:yungsextras:*,Desert wells,structure,3,"Desert wells, swamp and desert decorations",,,,loot,datapack,,emeralds to coins
+yungsextras,loot:yungsextras:*,Desert wells loot,loot,3,"Desert wells, swamp and desert decorations",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
+irons_spellbooks,mob:irons_spellbooks:dead_king,The Dead King,boss,5,the phylactery re-summons him; Catacombs throne room (min ring Hardlands); level band 36-45,,,,hook,datapack,,"drops: necrotic bone (Tinkers material) 4-8, gold coins 8-14, arcane essence; core and trophy part are hooks. The loot file is magic's (irons_spellbooks namespace): pools to paste are in families/bosses.md"
+irons_spellbooks,mob:irons_spellbooks:fire_boss,Echo of Tyros,boss,5,"the Cinderous Soulcaller; the Citadel, Nether (bastion biomes); level band 36-45",,,,hook,datapack,,"drops: blazing bone (Tinkers material) 4-8, pyrium (trophy metal) 2-4, cinder essence (interim core), gold coins 8-14, Signet of the Betrayer. The loot file is magic's (irons_spellbooks namespace): pools to paste are in families/bosses.md"
+bettermineshafts,config:bettermineshafts:ore_deposits,Mineshaft ore deposits,config,-,off,,,,cut,config,datapacks/exile-ores (the one ore distribution),

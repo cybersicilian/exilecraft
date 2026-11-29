@@ -1,0 +1,13 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): vanilla tools and armor are cut, so only horse armor (still found as loot) melts down.",
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "minecraft:iron_horse_armor"
+  },
+  "result": {
+    "id": "minecraft:iron_nugget"
+  }
+}

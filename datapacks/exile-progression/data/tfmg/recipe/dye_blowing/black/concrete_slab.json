@@ -1,0 +1,16 @@
+{
+  "type": "garnished:black_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyeable/concrete_slab"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "tfmg:black_concrete_slab"
+      }
+    }
+  ]
+}

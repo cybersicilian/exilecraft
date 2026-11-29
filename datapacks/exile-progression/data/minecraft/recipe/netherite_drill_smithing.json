@@ -1,0 +1,8 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): Create Ore Excavation's recipe in the minecraft namespace; materials cuts its drills.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

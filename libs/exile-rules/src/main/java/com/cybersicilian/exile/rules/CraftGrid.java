@@ -92,6 +92,36 @@ public final class CraftGrid {
         return true;
     }
 
+    /**
+     * Where each filled slot of a shape lands when laid on the grid, as {row, col} in the shape's own reading order
+     * (row by row, left to right, spaces skipped), or null when the shape does not fit. A station lays a recipe card's
+     * ingredients out with this.
+     */
+    public List<int[]> place(String[] shape) {
+        int[] at = fit(shape);
+        if (at == null) return null;
+        int w = 0;
+        for (String row : shape) w = Math.max(w, row.length());
+        List<int[]> out = new ArrayList<>();
+        for (int r = 0; r < shape.length; r++) {
+            for (int c = 0; c < shape[r].length(); c++) {
+                if (shape[r].charAt(c) == ' ') continue;
+                out.add(new int[]{at[0] + r, at[2] == 1 ? at[1] + (w - 1 - c) : at[1] + c});
+            }
+        }
+        return out;
+    }
+
+    /** The owned cells as {row, col}, row by row: where a shapeless recipe's ingredients go, in order. */
+    public List<int[]> ownedCells() {
+        List<int[]> out = new ArrayList<>();
+        for (int r = 0; r < MAX; r++) for (int c = 0; c < MAX; c++) if (owns(r, c)) out.add(new int[]{r, c});
+        return out;
+    }
+
+    /** The cells a fresh grid of this cap starts with: the starting 2x2 (or 1x1). */
+    public static long startBits(int ringCap) { return new CraftGrid(ringCap).bits(); }
+
     /** Cells in a ring: ring n holds 2n - 1. The full 6x6 is 36 cells. */
     public static int cellsInRing(int n) { return 2 * n - 1; }
 }

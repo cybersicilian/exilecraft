@@ -1,0 +1,14 @@
+{
+  "aeronautics:propeller_bearing": {
+    "build": 8
+  },
+  "aeronautics:gyroscopic_propeller_bearing": {
+    "build": 10
+  },
+  "aeronautics:smart_propeller": {
+    "build": 10
+  },
+  "aeronautics:adjustable_burner": {
+    "build": 10
+  }
+}

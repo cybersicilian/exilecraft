@@ -1,0 +1,20 @@
+{
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "minecraft:orange_terracotta"
+    },
+    "W": {
+      "tag": "c:dyes/white"
+    }
+  },
+  "pattern": [
+    " D ",
+    "DWD"
+  ],
+  "result": {
+    "count": 4,
+    "id": "light_bulb_addon_create_crafts_and__addions:traffic_cone"
+  },
+  "type": "minecraft:crafting_shaped"
+}

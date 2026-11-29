@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "i": {
+      "item": "oritech:reactor_wall"
+    },
+    "o": {
+      "item": "minecraft:ice"
+    },
+    "r": {
+      "item": "minecraft:hopper"
+    },
+    "t": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "pattern": [
+    " t ",
+    "rrr",
+    "oio"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:reactor_absorber_port"
+  },
+  "type": "minecraft:crafting_shaped"
+}

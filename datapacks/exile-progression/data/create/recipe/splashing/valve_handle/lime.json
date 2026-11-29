@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "create:lime_valve_handle"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:copper_valve_handle"
+    }
+  ]
+}

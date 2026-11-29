@@ -1,0 +1,16 @@
+{
+  "type": "garnished:cyan_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyeable/concrete_stairs"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "tfmg:cyan_concrete_stairs"
+      }
+    }
+  ]
+}

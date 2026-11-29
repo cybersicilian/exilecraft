@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IAI",
+    "WWW"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/bronze"
+    },
+    "A": {
+      "item": "complicated_bees:analyzer"
+    },
+    "W": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:autolyzer",
+    "count": 1
+  }
+}

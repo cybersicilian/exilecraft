@@ -1,5 +1,5 @@
 {
-  "_comment": "The standard look at a fresh world: noon, clear, no mobs; the centre, then three rings of survey points. See docs/worldgen.md.",
+  "_comment": "The standard look at a fresh world: noon, clear, no mobs; the centre, then one ring of survey points in the middle of each biome ring (rings/overworld.json). See docs/worldgen.md.",
   "render_distance": 24,
   "wait_ticks": 300,
   "setup": [
@@ -27,9 +27,10 @@
   ],
   "survey": {
     "radii": [
-      700,
-      2000,
-      4500
+      1050,
+      2100,
+      3300,
+      4450
     ],
     "per_ring": 6,
     "height_above": 40,

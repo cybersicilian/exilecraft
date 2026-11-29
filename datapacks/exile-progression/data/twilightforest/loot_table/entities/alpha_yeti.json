@@ -1,0 +1,87 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": 6.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "count": {
+                "max": 1.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            },
+            {
+              "extra_count_per_player": {
+                "max": 3.0,
+                "min": 1.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "twilightforest:multiplayer_addition"
+            }
+          ],
+          "name": "minecraft:leather",
+          "type": "minecraft:item"
+        }
+      ],
+      "name": "alpha_yeti_fur",
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "add": false,
+              "count": 6.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "count": {
+                "max": 1.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            },
+            {
+              "extra_count_per_player": {
+                "max": 2.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "twilightforest:multiplayer_addition"
+            }
+          ],
+          "name": "twilightforest:ice_bomb",
+          "type": "minecraft:item"
+        }
+      ],
+      "name": "alpha_yeti_bombs",
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "twilightforest:alpha_yeti_trophy",
+          "type": "minecraft:item"
+        }
+      ],
+      "name": "alpha_yeti_trophy",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "twilightforest:entities/alpha_yeti",
+  "type": "minecraft:entity"
+}

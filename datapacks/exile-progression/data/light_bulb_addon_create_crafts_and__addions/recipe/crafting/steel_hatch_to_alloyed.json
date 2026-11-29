@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "light_bulb_addon_create_crafts_and__addions:steel_hatch"
+    }
+  ],
+  "result": {
+    "id": "alloyed:steel_trapdoor",
+    "count": 1
+  }
+}

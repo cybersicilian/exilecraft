@@ -1,0 +1,52 @@
+{
+  "dndesires:chocolate_milkshake": {
+    "calories": 400,
+    "carbs": 14,
+    "protein": 4,
+    "fat": 6,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "milkshake"
+  },
+  "dndesires:glowberry_milkshake": {
+    "calories": 400,
+    "carbs": 14,
+    "protein": 4,
+    "fat": 6,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "milkshake"
+  },
+  "dndesires:pumpkin_milkshake": {
+    "calories": 400,
+    "carbs": 14,
+    "protein": 4,
+    "fat": 6,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "milkshake"
+  },
+  "dndesires:strawberry_milkshake": {
+    "calories": 400,
+    "carbs": 14,
+    "protein": 4,
+    "fat": 6,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "milkshake"
+  },
+  "dndesires:vanilla_milkshake": {
+    "calories": 400,
+    "carbs": 14,
+    "protein": 4,
+    "fat": 6,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "milkshake"
+  }
+}

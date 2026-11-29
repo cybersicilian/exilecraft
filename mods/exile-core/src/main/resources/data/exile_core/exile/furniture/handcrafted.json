@@ -57,13 +57,13 @@
     "category": "seat",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:warped_chair": {
     "category": "seat",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:oak_bench": {
     "category": "seat",
@@ -177,25 +177,25 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:crimson_dining_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:warped_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:warped_dining_bench": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:bench": {
     "category": "seat",
@@ -267,13 +267,13 @@
     "category": "seat",
     "value": 6,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "handcrafted:warped_couch": {
     "category": "seat",
     "value": 6,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "handcrafted:white_cushion": {
     "category": "seat",
@@ -429,13 +429,13 @@
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:warped_table": {
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:oak_side_table": {
     "category": "table",
@@ -495,13 +495,13 @@
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:warped_side_table": {
     "category": "table",
     "value": 3,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:oak_desk": {
     "category": "desk",
@@ -561,13 +561,13 @@
     "category": "desk",
     "value": 6,
     "room": "study",
-    "act": 1
+    "act": 4
   },
   "handcrafted:warped_desk": {
     "category": "desk",
     "value": 6,
     "room": "study",
-    "act": 1
+    "act": 4
   },
   "handcrafted:oak_nightstand": {
     "category": "storage",
@@ -627,13 +627,13 @@
     "category": "storage",
     "value": 4,
     "room": "bedroom",
-    "act": 0
+    "act": 4
   },
   "handcrafted:warped_nightstand": {
     "category": "storage",
     "value": 4,
     "room": "bedroom",
-    "act": 0
+    "act": 4
   },
   "handcrafted:oak_drawer": {
     "category": "storage",
@@ -693,13 +693,13 @@
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:warped_drawer": {
     "category": "storage",
     "value": 4,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "handcrafted:oak_cupboard": {
     "category": "storage",
@@ -759,13 +759,13 @@
     "category": "storage",
     "value": 5,
     "room": "kitchen",
-    "act": 1
+    "act": 4
   },
   "handcrafted:warped_cupboard": {
     "category": "storage",
     "value": 5,
     "room": "kitchen",
-    "act": 1
+    "act": 4
   },
   "handcrafted:oak_counter": {
     "category": "counter",
@@ -825,13 +825,13 @@
     "category": "counter",
     "value": 4,
     "room": "kitchen",
-    "act": 0
+    "act": 4
   },
   "handcrafted:warped_counter": {
     "category": "counter",
     "value": 4,
     "room": "kitchen",
-    "act": 0
+    "act": 4
   },
   "handcrafted:oak_shelf": {
     "category": "shelf",
@@ -891,13 +891,13 @@
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 4
   },
   "handcrafted:warped_shelf": {
     "category": "shelf",
     "value": 4,
     "room": "study",
-    "act": 0
+    "act": 4
   },
   "handcrafted:oak_fancy_bed": {
     "category": "bed",
@@ -957,13 +957,13 @@
     "category": "bed",
     "value": 14,
     "room": "bedroom",
-    "act": 1
+    "act": 4
   },
   "handcrafted:warped_fancy_bed": {
     "category": "bed",
     "value": 14,
     "room": "bedroom",
-    "act": 1
+    "act": 4
   },
   "handcrafted:oven": {
     "category": "stove",
@@ -1179,25 +1179,25 @@
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "handcrafted:golden_thick_pot": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "handcrafted:golden_thin_pot": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "handcrafted:golden_wide_pot": {
     "category": "decor",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 2
   },
   "handcrafted:stackable_book": {
     "category": "decor",
@@ -1324,5 +1324,83 @@
     "value": 6,
     "room": "any",
     "act": 2
+  },
+  "#handcrafted:chairs": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "#handcrafted:benches": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "#handcrafted:dining_benches": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "#handcrafted:couches": {
+    "category": "seat",
+    "value": 6,
+    "room": "any",
+    "act": 1
+  },
+  "#handcrafted:tables": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "#handcrafted:desks": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 1
+  },
+  "#handcrafted:side_tables": {
+    "category": "table",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "#handcrafted:nightstands": {
+    "category": "storage",
+    "value": 4,
+    "room": "bedroom",
+    "act": 0
+  },
+  "#handcrafted:drawers": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "#handcrafted:cupboards": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "#handcrafted:counters": {
+    "category": "counter",
+    "value": 4,
+    "room": "kitchen",
+    "act": 0
+  },
+  "#handcrafted:shelves": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "#handcrafted:fancy_beds": {
+    "category": "bed",
+    "value": 14,
+    "room": "bedroom",
+    "act": 1
   }
 }

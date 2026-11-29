@@ -1,0 +1,24 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/raw_aluminum"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:storage_blocks/raw_aluminum",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "count": 9,
+      "id": "create:crushed_raw_aluminum"
+    }
+  ],
+  "type": "create:crushing"
+}

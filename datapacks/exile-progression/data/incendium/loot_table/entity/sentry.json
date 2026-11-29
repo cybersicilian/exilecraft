@@ -1,0 +1,28 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minecraft:book",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "conditions": [
+            {
+              "chance": 0.7,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "type": "minecraft:loot_table",
+          "value": "incendium:artifact/tool/torch_of_lunacy"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): any wax (#c:wax: honeycomb or Complicated Bees' beeswax), nature family's request.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "H"
+  ],
+  "key": {
+    "H": {
+      "tag": "c:wax"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "result": {
+    "id": "minecraft:candle",
+    "count": 1
+  }
+}

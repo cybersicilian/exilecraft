@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "tag": "minecraft:wooden_trapdoors"
+    },
+    {
+      "item": "create:brass_casing"
+    }
+  ],
+  "result": {
+    "id": "create_things_and_misc:brass_casing_trapdoor",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless"
+}

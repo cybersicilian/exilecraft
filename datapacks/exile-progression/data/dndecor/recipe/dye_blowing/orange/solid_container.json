@@ -1,0 +1,60 @@
+{
+  "type": "garnished:orange_dye_blowing",
+  "ingredients": [
+    [
+      {
+        "item": "dndecor:solid_black_container"
+      },
+      {
+        "item": "dndecor:solid_blue_container"
+      },
+      {
+        "item": "dndecor:solid_brown_container"
+      },
+      {
+        "item": "dndecor:solid_cyan_container"
+      },
+      {
+        "item": "dndecor:solid_gray_container"
+      },
+      {
+        "item": "dndecor:solid_green_container"
+      },
+      {
+        "item": "dndecor:solid_light_blue_container"
+      },
+      {
+        "item": "dndecor:solid_light_gray_container"
+      },
+      {
+        "item": "dndecor:solid_lime_container"
+      },
+      {
+        "item": "dndecor:solid_magenta_container"
+      },
+      {
+        "item": "dndecor:solid_orange_container"
+      },
+      {
+        "item": "dndecor:solid_pink_container"
+      },
+      {
+        "item": "dndecor:solid_purple_container"
+      },
+      {
+        "item": "dndecor:solid_red_container"
+      },
+      {
+        "item": "dndecor:solid_white_container"
+      },
+      {
+        "item": "dndecor:solid_yellow_container"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "dndecor:solid_orange_container"
+    }
+  ]
+}

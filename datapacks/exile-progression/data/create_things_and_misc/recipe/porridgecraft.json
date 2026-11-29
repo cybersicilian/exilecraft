@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "create:blaze_cake_base"
+    },
+    {
+      "type": "neoforge:tag",
+      "tag": "c:slime",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "create_things_and_misc:slime_cake"
+    }
+  ]
+}

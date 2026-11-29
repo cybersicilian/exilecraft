@@ -1,0 +1,414 @@
+package com.cybersicilian.exile_frontier.boss;
+
+import com.cybersicilian.exile_frontier.foundry.CryoWake;
+import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
+import com.mojang.brigadier.CommandDispatcher;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Supplier;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/**
+ * The Recurrence, rung 12 (#182): the pack's boss rush. Every boss on the ladder, in ladder order, back to back, at
+ * one arena. The run holds the night and a thunderstorm while it lasts, so the bosses that need them (the Tolling
+ * Ring, the Gale Orrery) stay. Bosses called by the Recurrence drop nothing; the reward is at the end.
+ *
+ * <p>Each death is an Iteration as usual (you wake in your pod and walk back), and the third death among the
+ * group ends the run. A group that clears it learns <b>Recall</b>: {@code /recall} steps you back into your own
+ * cryopod at will, from anywhere, once every {@link #RECALL_COOLDOWN} ticks. A new verb, not a number.
+ *
+ * <p>The design starts a run with the Archon's Key in the Wake Hall; until the Archon exists, an operator starts
+ * one with {@code /recurrence start}, and the run's arena is where they stand (it wants open sky).
+ */
+public final class Recurrence extends SavedData {
+    private static final String NAME = "exile_frontier_recurrence";
+    /** Marks a boss the Recurrence called, so it drops nothing. */
+    public static final String TAG = "exile_frontier.recurrence";
+    private static final int MAX_DEATHS = 3;
+    private static final int PAUSE = 100;
+    private static final double GROUP_REACH = 32.0;
+    /** Nobody of the group this close to the arena for {@link #ABANDON} ticks and the run lets go. */
+    private static final double ARENA_REACH = 96.0;
+    private static final int ABANDON = 600;
+    static final long RECALL_COOLDOWN = 20L * 60 * 10;
+
+    /** The ladder, in order. New rungs join here as their bosses land. */
+    private static final List<Supplier<? extends EntityType<? extends Mob>>> LADDER = List.<Supplier<? extends EntityType<? extends Mob>>>of(
+            FrontierRegistries.TOLLING_RING,
+            FrontierRegistries.FOUNDRY_KEEPER,
+            FrontierRegistries.SLAG_REGENT,
+            FrontierRegistries.GALE_ORRERY);
+
+    private boolean active;
+    private BlockPos arena = BlockPos.ZERO;
+    private final Set<UUID> group = new HashSet<>();
+    private int stage;
+    private int deaths;
+    private UUID boss;
+    private boolean bossFell;
+    private int pause;
+    private int away;
+    private final Set<UUID> recall = new HashSet<>();
+    private final Map<UUID, Long> lastRecall = new HashMap<>();
+
+    public static Recurrence get(MinecraftServer server) {
+        return server.overworld().getDataStorage().computeIfAbsent(
+                new SavedData.Factory<>(Recurrence::new, Recurrence::load, null), NAME);
+    }
+
+    public static boolean hasRecall(MinecraftServer server, UUID player) {
+        return get(server).recall.contains(player);
+    }
+
+    // ---- the run ----------------------------------------------------------------------------------------------
+
+    boolean start(ServerPlayer starter) {
+        if (active) {
+            return false;
+        }
+        ServerLevel level = starter.serverLevel();
+        active = true;
+        arena = starter.blockPosition();
+        group.clear();
+        for (ServerPlayer p : level.players()) {
+            if (!p.isSpectator() && p.distanceTo(starter) <= GROUP_REACH) {
+                group.add(p.getUUID());
+            }
+        }
+        stage = 0;
+        deaths = 0;
+        boss = null;
+        bossFell = false;
+        pause = PAUSE;
+        away = 0;
+        setDirty();
+        holdTheStorm(level);
+        level.playSound(null, arena, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 4.0F, 0.4F);
+        broadcast(level.getServer(), Component.translatable("exile_frontier.recurrence.start", LADDER.size()));
+        return true;
+    }
+
+    private void tick(MinecraftServer server) {
+        if (!active) {
+            return;
+        }
+        ServerLevel level = server.overworld();
+        if (server.getTickCount() % 20 == 0) {
+            holdTheStorm(level);
+        }
+        if (anyoneNear(level)) {
+            away = 0;
+        } else if (++away > ABANDON) {
+            end(server, Component.translatable("exile_frontier.recurrence.abandoned"));
+            return;
+        }
+        if (boss != null) {
+            Entity e = level.getEntity(boss);
+            if (bossFell) {
+                boss = null;
+                bossFell = false;
+                stage++;
+                setDirty();
+                if (stage >= LADDER.size()) {
+                    complete(server);
+                    return;
+                }
+                pause = PAUSE;
+                broadcast(server, Component.translatable("exile_frontier.recurrence.next", stage + 1, LADDER.size()));
+            } else if (e == null || e.isRemoved()) {
+                // It left without falling (fled, or lost track of): the Recurrence calls it back.
+                boss = null;
+                pause = 40;
+                setDirty();
+            } else {
+                return;
+            }
+        }
+        if (pause > 0) {
+            pause--;
+            return;
+        }
+        summon(level);
+    }
+
+    private void summon(ServerLevel level) {
+        Mob mob = LADDER.get(stage).get().create(level);
+        if (mob == null) {
+            return;
+        }
+        boolean flies = mob instanceof TollingRingEntity || mob instanceof GaleOrreryEntity;
+        mob.moveTo(arena.getX() + 0.5, arena.getY() + (flies ? 14.0 : 0.0), arena.getZ() + 0.5 + (flies ? 0 : 8), 180.0F, 0.0F);
+        if (mob instanceof FoundryKeeperEntity keeper) {
+            keeper.setArena(arena);
+        } else if (mob instanceof SlagRegentEntity regent) {
+            regent.setArena(arena);
+        }
+        mob.getPersistentData().putBoolean(TAG, true);
+        mob.setPersistenceRequired();
+        ServerPlayer target = nearest(level);
+        if (target != null) {
+            mob.setTarget(target);
+        }
+        level.addFreshEntity(mob);
+        boss = mob.getUUID();
+        setDirty();
+        level.sendParticles(ParticleTypes.REVERSE_PORTAL, mob.getX(), mob.getY() + 1.0, mob.getZ(), 80, 1.5, 2.0, 1.5, 0.05);
+        level.playSound(null, mob.blockPosition(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.HOSTILE, 3.0F, 0.6F);
+    }
+
+    private void complete(MinecraftServer server) {
+        recall.addAll(group);
+        for (UUID id : group) {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p != null) {
+                p.sendSystemMessage(Component.translatable("exile_frontier.recurrence.recall_learned"));
+            }
+        }
+        end(server, Component.translatable("exile_frontier.recurrence.complete", deaths));
+    }
+
+    private void end(MinecraftServer server, Component message) {
+        ServerLevel level = server.overworld();
+        if (boss != null) {
+            Entity e = level.getEntity(boss);
+            if (e != null) {
+                level.sendParticles(ParticleTypes.REVERSE_PORTAL, e.getX(), e.getY() + 1.0, e.getZ(), 60, 1.5, 2.0, 1.5, 0.05);
+                e.discard();
+            }
+        }
+        active = false;
+        boss = null;
+        group.clear();
+        setDirty();
+        level.setWeatherParameters(6000, 0, false, false);
+        broadcast(server, message);
+    }
+
+    /** The night and the storm hold while a run lasts. */
+    private static void holdTheStorm(ServerLevel level) {
+        long time = level.getDayTime() % 24000L;
+        if (time < 13000L || time > 22500L) {
+            level.setDayTime(level.getDayTime() - time + 14000L);
+        }
+        if (!level.isThundering()) {
+            level.setWeatherParameters(0, 6000, true, true);
+        }
+    }
+
+    private boolean anyoneNear(ServerLevel level) {
+        for (UUID id : group) {
+            ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
+            if (p != null && p.level() == level && p.blockPosition().closerThan(arena, ARENA_REACH)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private ServerPlayer nearest(ServerLevel level) {
+        ServerPlayer best = null;
+        for (UUID id : group) {
+            ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
+            if (p != null && p.level() == level && p.isAlive()
+                    && (best == null || p.distanceToSqr(arena.getCenter()) < best.distanceToSqr(arena.getCenter()))) {
+                best = p;
+            }
+        }
+        return best;
+    }
+
+    private static void broadcast(MinecraftServer server, Component message) {
+        server.getPlayerList().broadcastSystemMessage(message, false);
+    }
+
+    // ---- Recall -----------------------------------------------------------------------------------------------
+
+    /** 0 if the player may Recall now, else the ticks left on the cooldown; -1 if they haven't learned it. */
+    long recallWait(ServerPlayer player) {
+        if (!recall.contains(player.getUUID())) {
+            return -1;
+        }
+        long now = player.getServer().overworld().getGameTime();
+        long last = lastRecall.getOrDefault(player.getUUID(), Long.MIN_VALUE / 2);
+        return Math.max(0, last + RECALL_COOLDOWN - now);
+    }
+
+    void recalled(ServerPlayer player) {
+        lastRecall.put(player.getUUID(), player.getServer().overworld().getGameTime());
+        setDirty();
+    }
+
+    // ---- events -----------------------------------------------------------------------------------------------
+
+    @SubscribeEvent
+    public static void serverTick(ServerTickEvent.Post event) {
+        get(event.getServer()).tick(event.getServer());
+    }
+
+    @SubscribeEvent
+    public static void died(LivingDeathEvent event) {
+        if (!(event.getEntity().level() instanceof ServerLevel level)) {
+            return;
+        }
+        Recurrence r = get(level.getServer());
+        if (!r.active) {
+            return;
+        }
+        if (event.getEntity().getUUID().equals(r.boss)) {
+            r.bossFell = true;
+            r.setDirty();
+        } else if (event.getEntity() instanceof ServerPlayer p && r.group.contains(p.getUUID())) {
+            r.deaths++;
+            r.setDirty();
+            if (r.deaths >= MAX_DEATHS) {
+                r.end(level.getServer(), Component.translatable("exile_frontier.recurrence.failed", r.stage + 1));
+            } else {
+                broadcast(level.getServer(), Component.translatable("exile_frontier.recurrence.death",
+                        p.getDisplayName(), MAX_DEATHS - r.deaths));
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void drops(LivingDropsEvent event) {
+        if (event.getEntity().getPersistentData().getBoolean(TAG)) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void registerCommands(RegisterCommandsEvent event) {
+        register(event.getDispatcher());
+    }
+
+    static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("recurrence")
+                .requires(src -> src.hasPermission(2))
+                .then(Commands.literal("start").executes(ctx -> {
+                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                    if (player.level().dimension() != Level.OVERWORLD) {
+                        ctx.getSource().sendFailure(Component.translatable("exile_frontier.recurrence.overworld"));
+                        return 0;
+                    }
+                    if (!get(ctx.getSource().getServer()).start(player)) {
+                        ctx.getSource().sendFailure(Component.translatable("exile_frontier.recurrence.running"));
+                        return 0;
+                    }
+                    return 1;
+                }))
+                .then(Commands.literal("stop").executes(ctx -> {
+                    Recurrence r = get(ctx.getSource().getServer());
+                    if (!r.active) {
+                        ctx.getSource().sendFailure(Component.translatable("exile_frontier.recurrence.idle"));
+                        return 0;
+                    }
+                    r.end(ctx.getSource().getServer(), Component.translatable("exile_frontier.recurrence.stopped"));
+                    return 1;
+                })));
+        dispatcher.register(Commands.literal("recall").executes(ctx -> {
+            ServerPlayer player = ctx.getSource().getPlayerOrException();
+            Recurrence r = get(ctx.getSource().getServer());
+            long wait = r.recallWait(player);
+            if (wait < 0) {
+                ctx.getSource().sendFailure(Component.translatable("exile_frontier.recall.unknown"));
+                return 0;
+            }
+            if (wait > 0) {
+                ctx.getSource().sendFailure(Component.translatable("exile_frontier.recall.cooldown", (wait + 19) / 20));
+                return 0;
+            }
+            if (!CryoWake.recall(player)) {
+                ctx.getSource().sendFailure(Component.translatable("exile_frontier.recall.no_pod"));
+                return 0;
+            }
+            r.recalled(player);
+            return 1;
+        }));
+    }
+
+    // ---- save -------------------------------------------------------------------------------------------------
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        tag.putBoolean("Active", active);
+        tag.putLong("Arena", arena.asLong());
+        tag.putInt("Stage", stage);
+        tag.putInt("Deaths", deaths);
+        tag.putBoolean("BossFell", bossFell);
+        tag.putInt("Pause", pause);
+        if (boss != null) {
+            tag.putUUID("Boss", boss);
+        }
+        tag.put("Group", uuids(group));
+        tag.put("Recall", uuids(recall));
+        CompoundTag last = new CompoundTag();
+        lastRecall.forEach((id, t) -> last.putLong(id.toString(), t));
+        tag.put("LastRecall", last);
+        return tag;
+    }
+
+    private static Recurrence load(CompoundTag tag, HolderLookup.Provider registries) {
+        Recurrence r = new Recurrence();
+        r.active = tag.getBoolean("Active");
+        r.arena = BlockPos.of(tag.getLong("Arena"));
+        r.stage = tag.getInt("Stage");
+        r.deaths = tag.getInt("Deaths");
+        r.bossFell = tag.getBoolean("BossFell");
+        r.pause = tag.getInt("Pause");
+        r.boss = tag.hasUUID("Boss") ? tag.getUUID("Boss") : null;
+        readUuids(tag.getList("Group", Tag.TAG_INT_ARRAY), r.group);
+        readUuids(tag.getList("Recall", Tag.TAG_INT_ARRAY), r.recall);
+        CompoundTag last = tag.getCompound("LastRecall");
+        for (String key : last.getAllKeys()) {
+            try {
+                r.lastRecall.put(UUID.fromString(key), last.getLong(key));
+            } catch (IllegalArgumentException ignored) {
+                // a hand-edited key; drop it
+            }
+        }
+        return r;
+    }
+
+    private static ListTag uuids(Set<UUID> ids) {
+        ListTag list = new ListTag();
+        for (UUID id : ids) {
+            list.add(NbtUtils.createUUID(id));
+        }
+        return list;
+    }
+
+    private static void readUuids(ListTag list, Set<UUID> into) {
+        for (Tag t : new ArrayList<>(list)) {
+            into.add(NbtUtils.loadUUID(t));
+        }
+    }
+}

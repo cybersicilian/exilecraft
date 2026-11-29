@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:nuggets/cobalt"
+    }
+  ],
+  "result": {
+    "id": "twilightforest:wrought_iron_bar",
+    "count": 2
+  }
+}

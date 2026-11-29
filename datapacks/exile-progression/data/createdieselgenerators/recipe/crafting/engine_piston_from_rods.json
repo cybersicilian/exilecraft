@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "tag": "c:plates/steel"
+    },
+    "R": {
+      "tag": "c:rods/iron"
+    },
+    "Z": {
+      "tag": "c:nuggets/zinc"
+    }
+  },
+  "pattern": [
+    "A  ",
+    " R ",
+    "  Z"
+  ],
+  "result": {
+    "id": "createdieselgenerators:engine_piston",
+    "count": 2
+  }
+}

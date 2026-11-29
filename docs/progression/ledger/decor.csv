@@ -1,0 +1,710 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+handcrafted,handcrafted:*,Handcrafted furniture,block,0,"Planks and slabs at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,The pack's first furniture mod (design audit: Handcrafted first). Every piece has a furniture row
+handcrafted,handcrafted:*_corner_trim,Corner trims,block,0,"Stone or planks at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,"Trims are building blocks, not furniture: they score as plain blocks. Wood trims at the carpentry bench"
+handcrafted,handcrafted:*_pillar_trim,Pillar trims,block,0,"Stone or planks at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,
+handcrafted,handcrafted:oak_*_trim,oak trims,block,0,"Planks at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:spruce_*_trim,spruce trims,block,0,"Planks at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:birch_*_trim,birch trims,block,0,"Planks at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:jungle_*_trim,jungle trims,block,0,"Planks at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:acacia_*_trim,acacia trims,block,0,"Planks at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:dark_oak_*_trim,dark_oak trims,block,0,"Planks at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:mangrove_*_trim,mangrove trims,block,0,"Planks at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:cherry_*_trim,cherry trims,block,0,"Planks at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:bamboo_*_trim,bamboo trims,block,0,"Planks at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:*_cushion,Cushions,block,0,"Wool at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,
+handcrafted,handcrafted:*_sheet,Bed sheets,item,0,"Wool at the loom, Tailoring 1",exile:loom,tailoring,1,keep,none,,Dyes a fancy bed
+handcrafted,handcrafted:*_cup,Crockery and pots,block,0,"Clay, terracotta or wood at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,
+handcrafted,handcrafted:*_plate,Crockery and pots,block,0,"Clay, terracotta or wood at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,
+handcrafted,handcrafted:*_bowl,Crockery and pots,block,0,"Clay, terracotta or wood at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,
+handcrafted,handcrafted:*_crockery_combo,Crockery and pots,block,0,"Clay, terracotta or wood at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,
+handcrafted,handcrafted:*_pot,Crockery and pots,block,0,"Clay, terracotta or wood at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,
+handcrafted,handcrafted:wood_*,Crockery and pots,block,0,"Clay, terracotta or wood at the masonry table, Construction 1",exile:masonry_table,construction,1,keep,none,,
+handcrafted,handcrafted:wood_*,Wooden crockery,block,0,"Planks at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:golden_*,Golden pots,block,2,"A gold block (gold, Act 2) at the masonry table, Construction 10",exile:masonry_table,construction,10,gate,none,,"Gated by its input, gold (Act 2)"
+handcrafted,handcrafted:crimson_*,crimson furniture,block,4,"Nether planks (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,Nether wood opens at Act 4; furniture rows moved to act 4
+handcrafted,handcrafted:warped_*,warped furniture,block,4,"Nether planks (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,Nether wood opens at Act 4; furniture rows moved to act 4
+handcrafted,handcrafted:blackstone_*,Nether-stone trims,block,4,"Nether stone (Act 4) at the masonry table, Construction 22",exile:masonry_table,construction,22,gate,none,,
+handcrafted,handcrafted:quartz_*,Nether-stone trims,block,4,"Nether stone (Act 4) at the masonry table, Construction 22",exile:masonry_table,construction,22,gate,none,,
+handcrafted,handcrafted:*_trophy,Trophies,block,0,"A mob's drop and planks or stone at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+handcrafted,handcrafted:blaze_trophy,,block,4,"Needs a blaze rod (Act 4), at the carpentry bench",exile:carpentry_bench,construction,22,gate,none,,
+handcrafted,handcrafted:wither_skeleton_trophy,,block,4,"Needs a wither skeleton skull (Act 4), at the carpentry bench",exile:carpentry_bench,construction,22,gate,none,,
+handcrafted,handcrafted:evoker_trophy,,block,5,"Needs a totem of undying (Act 5), at the carpentry bench",exile:carpentry_bench,construction,30,gate,none,,
+handcrafted,handcrafted:phantom_trophy,,block,1,"Needs phantom membrane and a chain (Act 1), at the carpentry bench",exile:carpentry_bench,construction,5,gate,none,,
+handcrafted,handcrafted:skeleton_horse_trophy,,block,1,"Needs a saddle (Act 1), at the carpentry bench",exile:carpentry_bench,construction,5,gate,none,,
+handcrafted,handcrafted:pillager_trophy,,block,0,"Recipe takes string for the crossbow (no vanilla gear, rule 6); carpentry bench",exile:carpentry_bench,construction,1,recipe,datapack,,
+handcrafted,handcrafted:vindicator_trophy,,block,1,"Recipe takes an iron ingot for the iron axe (no vanilla gear, rule 6); carpentry bench",exile:carpentry_bench,construction,5,recipe,datapack,,
+handcrafted,handcrafted:hammer,Hammer,item,0,Planks and sticks at the workbench,exile:workbench,construction,1,keep,none,,"Cycles trim shapes; a building tool, not gear"
+handcrafted,handcrafted:fancy_painting,,item,0,At the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,
+mcwfurnitures,mcwfurnitures:*_chair,Macaw's chair,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_chair,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_modern_chair,Macaw's modern chair,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_chair,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_striped_chair,Macaw's striped chair,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_chair,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_stool_chair,Macaw's stool chair,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_chair,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_table,Macaw's table,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_table,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_end_table,Macaw's end table,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_side_table,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_desk,Macaw's desk,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_desk,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_covered_desk,Macaw's covered desk,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_desk,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_modern_desk,Macaw's modern desk,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_desk,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_drawer,Macaw's drawer,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_drawer,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_double_drawer,Macaw's double drawer,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_drawer,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_triple_drawer,Macaw's triple drawer,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_drawer,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_lower_triple_drawer,Macaw's lower triple drawer,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_drawer,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_large_drawer,Macaw's large drawer,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_drawer,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_counter,Macaw's counter,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_counter,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_drawer_counter,Macaw's drawer counter,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_counter,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_double_drawer_counter,Macaw's double drawer counter,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_counter,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_cupboard_counter,Macaw's cupboard counter,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_counter,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_kitchen_cabinet,Macaw's kitchen cabinet,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_cupboard / farmersdelight:*_cabinet,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_double_kitchen_cabinet,Macaw's double kitchen cabinet,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_cupboard / farmersdelight:*_cabinet,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_glass_kitchen_cabinet,Macaw's glass kitchen cabinet,block,1,Not offered: Handcrafted makes this piece,,,,hide,datapack,handcrafted:*_cupboard / farmersdelight:*_cabinet,"Duplicate furniture piece (design audit: Macaw's only for pieces Handcrafted lacks); 20 ids, recipes removed"
+mcwfurnitures,mcwfurnitures:*_couch,Macaw's couch,block,1,Not offered: Handcrafted makes couches,,,,hide,datapack,handcrafted:*_couch,Coloured sofas duplicate Handcrafted's couch; recipes removed
+mcwfurnitures,mcwfurnitures:*_chaise,Macaw's chaise,block,1,Not offered: Handcrafted makes couches,,,,hide,datapack,handcrafted:*_couch,Coloured sofas duplicate Handcrafted's couch; recipes removed
+mcwfurnitures,mcwfurnitures:*_wardrobe,Macaw's wardrobe,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_wardrobe,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_wardrobe,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*_modern_wardrobe,Macaw's modern wardrobe,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_modern_wardrobe,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_modern_wardrobe,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*_double_wardrobe,Macaw's double wardrobe,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_double_wardrobe,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_double_wardrobe,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*_bookshelf,Macaw's bookshelf,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_bookshelf,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_bookshelf,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*_bookshelf_cupboard,Macaw's bookshelf cupboard,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_bookshelf_cupboard,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_bookshelf_cupboard,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*_bookshelf_drawer,Macaw's bookshelf drawer,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_bookshelf_drawer,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_bookshelf_drawer,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*_lower_bookshelf_drawer,Macaw's lower bookshelf drawer,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_lower_bookshelf_drawer,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_lower_bookshelf_drawer,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*_coffee_table,Macaw's coffee table,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_coffee_table,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_coffee_table,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*_glass_table,Macaw's glass table,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_glass_table,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_glass_table,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*_kitchen_sink,Macaw's kitchen sink,block,1,"Logs or planks with a cabinet door or glass at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,A piece Handcrafted lacks: kept with a furniture row (stripped variants too)
+mcwfurnitures,mcwfurnitures:*crimson_kitchen_sink,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:*warped_kitchen_sink,,block,4,"Nether wood (Act 4) at the carpentry bench, Construction 22",exile:carpentry_bench,construction,22,gate,none,,
+mcwfurnitures,mcwfurnitures:cabinet_door,,item,1,"Crafting part for wardrobes, at the carpentry bench",exile:carpentry_bench,construction,5,keep,none,,
+mcwfurnitures,mcwfurnitures:cabinet_drawer,,item,1,"Crafting part for bookshelf drawers, at the carpentry bench",exile:carpentry_bench,construction,5,keep,none,,
+mcwfurnitures,loot:mcwfurnitures:blocks/light_gray_*,,loot,1,Block drop,,,,loot,datapack,,Fixed: the light gray chaise and couch dropped the light blue one
+chipped,chipped:*,Chipped variants,block,0,"A base block worked at the matching Chipped bench (allowed menu, #91), Construction 1",chipped:carpenters_table,construction,1,keep,none,,Default for the ~7000 variants: same act as their base block (overridden below by base)
+chipped,chipped:*_wool,,block,0,Variant of wool at the loom table,chipped:loom_table,construction,1,keep,none,,
+chipped,chipped:*_carpet,,block,0,Variant of wool at the loom table,chipped:loom_table,construction,1,keep,none,,
+chipped,chipped:*glass*,,block,0,Variant of glass (Fire) at the glassblower,chipped:glassblower,construction,1,keep,none,,
+chipped,chipped:*terracotta*,,block,0,Variant of terracotta at the mason table,chipped:mason_table,construction,1,keep,none,,
+chipped,chipped:*concrete*,,block,0,Variant of concrete at the mason table,chipped:mason_table,construction,1,keep,none,,
+chipped,chipped:*leaves*,,block,0,Variant of leaves at the botanist workbench,chipped:botanist_workbench,construction,1,keep,none,,
+chipped,chipped:*mushroom*,,block,0,Variant of mushrooms at the botanist workbench,chipped:botanist_workbench,construction,1,keep,none,,
+chipped,chipped:*iron_bars*,,block,1,Variant of iron (Act 1) at the tinkering table,chipped:tinkering_table,construction,5,gate,none,,
+chipped,chipped:*iron_block*,,block,1,Variant of iron (Act 1) at the alchemy bench,chipped:alchemy_bench,construction,5,gate,none,,
+chipped,chipped:*lantern*,,block,1,Variant of iron nuggets (Act 1) at the tinkering table,chipped:tinkering_table,construction,5,gate,none,,
+chipped,chipped:*redstone*,,block,1,Variant of redstone (Act 1) at the tinkering table,chipped:tinkering_table,construction,5,gate,none,,
+chipped,chipped:*torch*,,block,0,Variant of torches at the carpenters table,chipped:carpenters_table,construction,1,keep,none,,
+chipped,chipped:*redstone_torch*,,block,1,Variant of redstone (Act 1) at the tinkering table,chipped:tinkering_table,construction,5,gate,none,,
+chipped,chipped:*redstone_wall_torch*,,block,1,Variant of redstone (Act 1) at the tinkering table,chipped:tinkering_table,construction,5,gate,none,,
+chipped,chipped:*jack_o_lantern*,,block,0,Variant of pumpkins at the botanist workbench,chipped:botanist_workbench,construction,1,keep,none,,
+chipped,chipped:*gold_block*,,block,2,Variant of gold (Act 2) at the alchemy bench,chipped:alchemy_bench,construction,10,gate,none,,
+chipped,chipped:*amethyst*,,block,2,Variant of amethyst (Act 2) at the alchemy bench,chipped:alchemy_bench,construction,10,gate,none,,
+chipped,chipped:*lapis*,,block,3,Variant of lapis (Act 3) at the alchemy bench,chipped:alchemy_bench,construction,15,gate,none,,
+chipped,chipped:*diamond_block*,,block,6,Variant of diamond (Act 6) at the alchemy bench,chipped:alchemy_bench,construction,38,gate,none,,
+chipped,chipped:*netherite*,,block,5,Variant of netherite (Act 5) at the alchemy bench,chipped:alchemy_bench,construction,30,gate,none,,
+chipped,chipped:*lodestone*,,block,5,Variant of netherite (Act 5) at the alchemy bench,chipped:alchemy_bench,construction,30,gate,none,,
+chipped,chipped:*ancient_debris*,,block,5,Variant of ancient debris (Act 5) at the mason table,chipped:mason_table,construction,30,gate,none,,
+chipped,chipped:*glowstone*,,block,4,"Variant of glowstone (Nether, Act 4) at the alchemy bench",chipped:alchemy_bench,construction,22,gate,none,,
+chipped,chipped:*redstone_lamp*,,block,4,"Variant of glowstone (Nether, Act 4) at the tinkering table",chipped:tinkering_table,construction,22,gate,none,,
+chipped,chipped:*soul*,,block,4,"Variant of soul sand or soil (Nether, Act 4) at the tinkering table",chipped:tinkering_table,construction,22,gate,none,,
+chipped,chipped:*sea_lantern*,,block,5,"Variant of prismarine (ocean monuments, Act 5) at the tinkering table",chipped:tinkering_table,construction,30,gate,none,,
+chipped,chipped:*prismarine*,,block,5,"Variant of prismarine (ocean monuments, Act 5) at the mason table",chipped:mason_table,construction,30,gate,none,,
+chipped,chipped:*sponge*,,block,5,"Variant of sponge (ocean monuments, Act 5) at the alchemy bench",chipped:alchemy_bench,construction,30,gate,none,,
+chipped,chipped:*netherrack*,,block,4,Variant of netherrack (Act 4) at the mason table,chipped:mason_table,construction,22,gate,none,,
+chipped,chipped:*basalt*,,block,4,Variant of basalt (Act 4) at the mason table,chipped:mason_table,construction,22,gate,none,,
+chipped,chipped:*blackstone*,,block,4,Variant of blackstone (Act 4) at the mason table,chipped:mason_table,construction,22,gate,none,,
+chipped,chipped:*nether_brick*,,block,4,Variant of nether bricks (Act 4) at the mason table,chipped:mason_table,construction,22,gate,none,,
+chipped,chipped:*magma*,,block,4,Variant of magma (Act 4) at the mason table,chipped:mason_table,construction,22,gate,none,,
+chipped,chipped:*obsidian*,,block,4,Variant of obsidian (Act 4) at the mason table,chipped:mason_table,construction,22,gate,none,,
+chipped,chipped:*quartz*,,block,4,Variant of nether quartz (Act 4) at the mason table,chipped:mason_table,construction,22,gate,none,,
+chipped,chipped:*crimson*,,block,4,Variant of Nether wood (Act 4) at the carpenters table,chipped:carpenters_table,construction,22,gate,none,,
+chipped,chipped:*warped*,,block,4,Variant of Nether wood (Act 4) at the carpenters table,chipped:carpenters_table,construction,22,gate,none,,
+chipped,chipped:*shroomlight*,,block,4,Variant of shroomlight (Act 4) at the botanist workbench,chipped:botanist_workbench,construction,22,gate,none,,
+chipped,chipped:*froglight*,,block,4,"Variant of froglights (magma cubes, Act 4) at the botanist workbench",chipped:botanist_workbench,construction,22,gate,none,,
+chipped,chipped:*nether_wart*,,block,4,Variant of nether wart (Act 4) at the botanist workbench,chipped:botanist_workbench,construction,22,gate,none,,
+chipped,chipped:*nether_sprouts*,,block,4,Variant of Nether plants (Act 4) at the botanist workbench,chipped:botanist_workbench,construction,22,gate,none,,
+chipped,chipped:*end_stone*,,block,8,Variant of end stone (Act 8) at the mason table,chipped:mason_table,construction,55,gate,none,,
+chipped,chipped:*purpur*,,block,8,Variant of purpur (Act 8) at the mason table,chipped:mason_table,construction,55,gate,none,,
+chipped,chipped:*emerald_block*,,block,-,Cut: emeralds are gone (rule 8),,,,cut,datapack,chipped:*amethyst_block* variants (gem-block decor),Unobtainable base; the alchemy bench recipe group drops emerald
+chipped,chipped:*crying_obsidian*,,block,4,Variant of crying obsidian (Act 4) at the alchemy bench,chipped:alchemy_bench,construction,22,gate,none,,
+chipped,chipped:*raw_copper_block*,,block,0,Variant of raw copper (Act 0) at the mason table,chipped:mason_table,construction,1,keep,none,,
+chipped,chipped:*waxed*,,block,0,"Variant of waxed copper (copper and honeycomb, Act 0) at the alchemy bench",chipped:alchemy_bench,construction,1,keep,none,,
+chipped,chipped:crimson_barrel,,block,0,Variant of barrel (Act 0),chipped:carpenters_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:crimson_crate,,block,0,Variant of barrel (Act 0),chipped:carpenters_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:netherite_safe,,block,0,Variant of barrel (Act 0),chipped:carpenters_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:reinforced_crimson_crate,,block,0,Variant of barrel (Act 0),chipped:carpenters_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:reinforced_warped_crate,,block,0,Variant of barrel (Act 0),chipped:carpenters_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:warped_crate,,block,0,Variant of barrel (Act 0),chipped:carpenters_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:gilded_basalt_bone_block,,block,0,Variant of bone block (Act 0),chipped:botanist_workbench,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:crimson_dried_kelp_block,,block,0,Variant of dried kelp block (Act 0),chipped:botanist_workbench,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:rough_crimson_dried_kelp_block,,block,0,Variant of dried kelp block (Act 0),chipped:botanist_workbench,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:glowing_lodestone_side,,block,4,Variant of glowstone (Act 4),chipped:alchemy_bench,construction,22,gate,none,,Per-id fix where a base glob overmatched
+chipped,chipped:crimson_mangrove_roots,,block,0,Variant of mangrove roots (Act 0),chipped:botanist_workbench,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:basalt_pointed_dripstone,,block,0,Variant of pointed dripstone (Act 0),chipped:mason_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:blackstone_pointed_dripstone,,block,0,Variant of pointed dripstone (Act 0),chipped:mason_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:netherrack_pointed_dripstone,,block,0,Variant of pointed dripstone (Act 0),chipped:mason_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:smooth_basalt_pointed_dripstone,,block,0,Variant of pointed dripstone (Act 0),chipped:mason_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:crimson_redstone_torch,,block,1,Variant of redstone torch (Act 1),chipped:tinkering_table,construction,5,gate,none,,Per-id fix where a base glob overmatched
+chipped,chipped:crimson_torch,,block,0,Variant of torch (Act 0),chipped:carpenters_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:warped_torch,,block,0,Variant of torch (Act 0),chipped:carpenters_table,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:warped_vine,,block,0,Variant of vine (Act 0),chipped:botanist_workbench,construction,1,keep,none,,Per-id fix where a base glob overmatched
+chipped,chipped:carpenters_table,,block,0,"Planks, a crafting table and copper, Construction 1",exile:workbench,construction,1,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
+chipped,chipped:mason_table,,block,0,"Bricks, logs, a crafting table and copper, Construction 1",exile:workbench,construction,1,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
+chipped,chipped:loom_table,,block,0,"Wool, logs and sticks, Tailoring 1",exile:workbench,tailoring,1,keep,none,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/"
+chipped,chipped:botanist_workbench,,block,0,"Flower pots and slabs, Farming 1",exile:workbench,farming,1,keep,none,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/"
+chipped,chipped:glassblower,,block,1,"Iron, glass, bricks and a blast furnace (Act 1), Construction 5",exile:workbench,construction,5,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
+chipped,chipped:tinkering_table,,block,1,"Iron and redstone (Act 1), Engineering 5",exile:workbench,engineering,5,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
+chipped,chipped:alchemy_bench,,block,2,"Amethyst and gold (Act 2) instead of a brewing stand and an enchanting table, Alchemy 10",exile:workbench,alchemy,10,recipe,datapack,,"A Chipped bench: an allowed menu (#91). Recipe file is Chipped's own, under data/minecraft/recipe/workbench/; rewritten to pack materials"
+chipped,recipe:chipped:alchemy_bench,,recipe,2,Alchemy bench variant group,chipped:alchemy_bench,alchemy,10,recipe,datapack,,Emerald blocks dropped from the group (rule 8)
+chipped,chipped:saw,,item,-,Cut: a hand-held copy of a bench's menu,,,,cut,datapack,chipped:carpenters_table,"Skeuomorphic first: variants are made at the placed bench, not from the hand"
+chipped,chipped:chisel,,item,-,Cut: a hand-held copy of a bench's menu,,,,cut,datapack,chipped:mason_table,"Skeuomorphic first: variants are made at the placed bench, not from the hand"
+chipped,chipped:needles,,item,-,Cut: a hand-held copy of a bench's menu,,,,cut,datapack,chipped:loom_table,"Skeuomorphic first: variants are made at the placed bench, not from the hand"
+chipped,chipped:multimeter,,item,-,Cut: a hand-held copy of a bench's menu,,,,cut,datapack,chipped:tinkering_table,"Skeuomorphic first: variants are made at the placed bench, not from the hand"
+chipped,chipped:watering_can,,item,-,Cut: a hand-held copy of a bench's menu,,,,cut,datapack,chipped:botanist_workbench,"Skeuomorphic first: variants are made at the placed bench, not from the hand"
+chipped,chipped:alchemy_book,,item,-,Cut: a hand-held copy of a bench's menu,,,,cut,datapack,chipped:alchemy_bench,"Skeuomorphic first: variants are made at the placed bench, not from the hand"
+chipped,recipe:chipped:compat/conversion,,recipe,0,Removed,,,,cut,datapack,almostunified (one item per metal block),Swapped one mod's metal block for another's; Almost Unified leaves only one of each
+chipped,mechanic:chipped_bench_skills,,mechanic,0,"Chipped benches as stations: carpenter's and mason tables train Construction, loom Tailoring, botanist Farming, tinkering Engineering, glassblower needs Hot heat, alchemy bench Alchemy",,,,hook,core-hook,exile:stations (#20),#91 optional item; Core's station table (#20) names the skill per bench and pays XP per variant
+chipped,mechanic:chipped_our_stones,,mechanic,0,"Our stones (Foundry stone, biome stones, Create palette stones, gabbro, dolomite, breccia) need Chipped variant data from our stone generator",,,,hook,core-hook,"stone family generator (#88, #91)",Every Compat covers woods only
+chipped,mechanic:chipped_modded_woods,,mechanic,0,"Every Compat generates Chipped wood variants for every modded wood (Twilight, Garnished, Quark, Tinkers, redwood)",,,,keep,config,,everycomp-entries.toml entries.wood_type.chipped all on (default); verify redwood in a dev world (#91)
+chiselsandbits,chiselsandbits:*,Chisels & Bits,block,1,"Chisel a placed block into bits with the iron chisel (Act 1), Construction 5",exile:workbench,construction,5,keep,none,,Micro-blocks only (#91). Chiseled blocks score a small capped decoration value (furniture category 'carving')
+chiselsandbits,chiselsandbits:chisel_stone,,item,-,Cut: a chisel tier that differs only in durability,,,,cut,datapack,chiselsandbits:chisel_iron,"Verbs, not numbers (rule 2)"
+chiselsandbits,chiselsandbits:chisel_gold,,item,-,Cut: a chisel tier that differs only in durability,,,,cut,datapack,chiselsandbits:chisel_iron,"Verbs, not numbers (rule 2)"
+chiselsandbits,chiselsandbits:chisel_diamond,,item,-,Cut: a chisel tier that differs only in durability,,,,cut,datapack,chiselsandbits:chisel_iron,"Verbs, not numbers (rule 2)"
+chiselsandbits,chiselsandbits:chisel_netherite,,item,-,Cut: a chisel tier that differs only in durability,,,,cut,datapack,chiselsandbits:chisel_iron,"Verbs, not numbers (rule 2)"
+chiselsandbits,chiselsandbits:bitsaw_stone,,item,1,Not offered (no recipe in this build),,,,hide,datapack,chiselsandbits:chisel_iron,
+chiselsandbits,chiselsandbits:bitsaw_iron,,item,1,Not offered (no recipe in this build),,,,hide,datapack,chiselsandbits:chisel_iron,
+chiselsandbits,chiselsandbits:bitsaw_gold,,item,1,Not offered (no recipe in this build),,,,hide,datapack,chiselsandbits:chisel_iron,
+chiselsandbits,chiselsandbits:bitsaw_diamond,,item,1,Not offered (no recipe in this build),,,,hide,datapack,chiselsandbits:chisel_iron,
+chiselsandbits,chiselsandbits:bitsaw_netherite,,item,1,Not offered (no recipe in this build),,,,hide,datapack,chiselsandbits:chisel_iron,
+chiselsandbits,chiselsandbits:chisel_iron,,item,1,"Iron and a stick at the workbench (Act 1), Construction 5",exile:workbench,construction,5,gate,none,,"The one chisel; a building tool, not gear"
+chiselsandbits,chiselsandbits:unseal,,item,1,"Sand and paper at the workbench (no sponge, which is Act 5)",exile:workbench,construction,5,recipe,datapack,,
+chiselsandbits,chiselsandbits:bit_bag*,,item,1,Wool and a bit; holds bits only,exile:loom,tailoring,5,keep,none,,"Holds only bits (no general storage), so it stays"
+chiselsandbits,chiselsandbits:chiseled_printer,,block,2,Chisel station: copies chiseled designs from bits you supply,exile:workbench,construction,10,keep,none,,
+framedblocks,framedblocks:*,Framed blocks,block,0,"Framed cube from planks and sticks, shaped at the carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,The one way to make a block take another block's look (design call: FramedBlocks over Copycats+ shapes)
+framedblocks,framedblocks:framed_iron_*,,block,1,Needs iron (Act 1),exile:carpentry_bench,construction,5,gate,none,,
+framedblocks,framedblocks:*rail*,,block,1,"Needs rails (iron, Act 1)",exile:carpentry_bench,construction,5,gate,none,,
+framedblocks,framedblocks:framed_gold_*,,block,2,Needs gold (Act 2),exile:carpentry_bench,construction,10,gate,none,,
+framedblocks,framedblocks:framed_waterloggable_gold_*,,block,2,Needs gold (Act 2),exile:carpentry_bench,construction,10,gate,none,,
+framedblocks,framedblocks:framed_obsidian_*,,block,4,Needs obsidian (Act 4),exile:carpentry_bench,construction,22,gate,none,,
+framedblocks,framedblocks:framed_waterloggable_obsidian_*,,block,4,Needs obsidian (Act 4),exile:carpentry_bench,construction,22,gate,none,,
+framedblocks,framedblocks:framed_soul_*,,block,4,Needs soul soil (Act 4),exile:carpentry_bench,construction,22,gate,none,,
+framedblocks,framedblocks:framed_redstone_*,,block,1,Needs redstone (Act 1),exile:carpentry_bench,construction,5,gate,none,,
+framedblocks,framedblocks:framed_glowing_*,,block,4,Needs glowstone or glow ink (Act 4),exile:carpentry_bench,construction,22,gate,none,,
+framedblocks,framedblocks:framed_reinforcement,,block,4,Needs obsidian (Act 4),exile:carpentry_bench,construction,22,gate,none,,
+framedblocks,framedblocks:framed_lantern,,block,1,Needs iron nuggets (Act 1),exile:carpentry_bench,construction,5,gate,none,,
+framedblocks,framedblocks:framed_chain,,block,1,Needs iron (Act 1),exile:carpentry_bench,construction,5,gate,none,,
+framedblocks,framedblocks:framed_bars,,block,1,Needs iron (Act 1),exile:carpentry_bench,construction,5,gate,none,,
+framedblocks,framedblocks:framed_key,,block,1,Needs iron nuggets (Act 1),exile:carpentry_bench,construction,5,gate,none,,
+framedblocks,framedblocks:framed_lightning_rod,,block,0,Needs copper (Act 0),exile:carpentry_bench,construction,1,gate,none,,
+framedblocks,framedblocks:framed_target,,block,1,Needs redstone (Act 1),exile:carpentry_bench,construction,5,gate,none,,
+framedblocks,framedblocks:framed_bouncy_cube,,block,0,Needs slime (Act 0),exile:carpentry_bench,construction,1,gate,none,,
+framedblocks,framedblocks:framed_one_way_window,,block,0,Needs tinted glass,exile:carpentry_bench,construction,1,gate,none,,
+framedblocks,framedblocks:framed_chest,,block,0,Framed cubes; a chest with a look,exile:carpentry_bench,construction,1,keep,none,,Follows the storage family's chest ruling (same job as a chest)
+framedblocks,framedblocks:framed_secret_storage,,block,0,Framed cubes; a hidden chest,exile:carpentry_bench,construction,1,keep,none,,Follows the storage family's chest ruling
+framedblocks,framedblocks:framing_saw,,block,-,Cut,,,,cut,datapack,exile:carpentry_bench,Its own crafting menu; framed shapes are made from framed cubes at the carpentry bench
+framedblocks,framedblocks:powered_framing_saw,,block,-,Cut,,,,cut,datapack,exile:carpentry_bench,Menu plus free FE before Act 7
+framedblocks,framedblocks:framed_tank,,block,-,Cut,,,,cut,datapack,create:fluid_tank,Fluid storage is Create's tanks
+framedblocks,framedblocks:framed_hopper,,block,-,Cut,,,,cut,datapack,create:chute,Item transport is Create's chutes and funnels
+framedblocks,framedblocks:framed_axe,,item,-,Cut,,,,cut,datapack,tconstruct:hand_axe,Gear is Tinkers only (rule 6); framedblocks:framed_hammer removes camos
+framedblocks,framedblocks:phantom_paste,,item,-,Cut,,,,cut,datapack,copycats:copycat_ghost_block,The intangible feature is off (framedblocks-server enableIntangibleFeature=false)
+framedblocks,framedblocks:error,,block,0,Internal placeholder,,,,hide,datapack,,
+framedblocks,recipe:framedblocks:framing_saw/*,,recipe,-,Removed with the framing saw,,,,cut,datapack,exile:carpentry_bench,210 recipes removed (saw recipes and cut items)
+framedblocks,framedblocks:framed_wrench,,item,0,Rotates framed blocks,exile:workbench,construction,1,keep,none,,"Request create-core: if Create's wrench (c:tools/wrench) rotates framed blocks in game, cut this for it"
+copycats,copycats:*,Copycats+ shapes,block,-,Cut by config: decorative copycat shapes duplicate FramedBlocks,,,,cut,config,framedblocks:* (the matching framed shape),copycats-common.toml features off; recipes carry copycats:feature_enabled conditions
+copycats,copycats:copycat_cogwheel,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_large_cogwheel,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_shaft,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_fluid_pipe,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_glass_fluid_pipe,,block,1,"Zinc (Act 1) with the Create part, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_ghost_block,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",minecraft:stonecutter,construction,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:copycat_base,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,copycats:wrapped_copycat,,block,1,"Zinc (Act 1) on the stonecutter, Construction 5",exile:engineering_bench,engineering,5,keep,none,,"Kept: a verb FramedBlocks lacks (a working Create part, or a walk-through block, with another block's look)"
+copycats,recipe:copycats:crafting/copycat_*,,recipe,1,Zinc by tag,,,,recipe,datapack,,create:zinc_ingot -> #c:ingots/zinc (rule 7)
+everycomp,everycomp:all_woods,,item,0,Creative tab icon,,,,hide,datapack,,
+everycomp,mechanic:everycomp_wood_sets,,mechanic,0,"Generated wood sets: Chipped, Create windows, Farmer's Delight cabinets, Handcrafted, Macaw's, Quark, Storage Drawers, Twilight, for every detected wood",,,,config,config,,"Covers Twilight (8 woods), Garnished (sepia, nut), Quark, Tinkers woods; Macaw's pieces that are hidden are switched off in everycomp-entries.toml. Our redwood is detected from its planks and log: verify in a dev world (#88)"
+everycomp,mechanic:everycomp_gaps,,mechanic,0,"Wood sets Every Compat has no module for: Create Deco, Design n' Decor, Interiors (not per-wood), and Things and Misc's sails (per-wood: create-core's)",,,,hook,core-hook,"logical-completion generator (#88, #90)","Twilight, Garnished (nut, sepia), Quark, Tinkers and our woods lack Things and Misc sails"
+everycomp,mechanic:everycomp_drawers_recipe,,mechanic,3,Every Compat's generated Storage Drawers must use the Resonium recipe shape storage set for oak drawers,,,,hook,core-hook,"storage family's drawer recipes (#76, #88)","Storage request: check in game whether EC copies the overridden oak recipe; if not, write per-wood recipes"
+everycomp,mechanic:everycomp_mcw_templates,,mechanic,1,Macaw's oak and stripped oak recipes for the hidden pieces stay whole: Every Compat copies them for every other wood (boot test: 43 errors when they were off),,,,config,config,,"Wave 3 fix. The hidden pieces are not generated for other woods: everycomp-entries.toml entries.wood_type.mcwfurnitures and everycomp-hazardous.toml entryset.blacklist both list them. The 42 oak recipes stay live, so the hidden oak pieces can still be crafted blind (not in EMI): Core hook to refuse hidden results (hook H7 in families/decor.md)"
+createdeco,createdeco:*,Create Deco,block,1,"Iron, zinc, copper or brass worked at the masonry table or a Create press, Construction 5",exile:masonry_table,construction,5,keep,none,,Metal decor follows its metal's act; bricks follow the stone
+createdeco,createdeco:*andesite*,,block,0,Needs andesite alloy (Act 0),exile:masonry_table,construction,1,keep,none,,
+createdeco,createdeco:*copper*,,block,0,Needs copper (Act 0),exile:masonry_table,construction,1,keep,none,,
+createdeco,createdeco:*_bricks,,block,0,Needs clay and dye (Act 0),exile:masonry_table,construction,1,keep,none,,
+createdeco,createdeco:*_bricks_*,,block,0,Needs clay and dye (Act 0),exile:masonry_table,construction,1,keep,none,,
+createdeco,createdeco:*brick_*,,block,0,Needs clay and dye (Act 0),exile:masonry_table,construction,1,keep,none,,
+createdeco,createdeco:*iron*,,block,1,Needs iron (Act 1),exile:masonry_table,construction,5,gate,none,,
+createdeco,createdeco:*zinc*,,block,1,Needs zinc (Act 1),exile:masonry_table,construction,5,gate,none,,
+createdeco,createdeco:*brass*,,block,1,Needs brass (Act 1),exile:masonry_table,construction,5,gate,none,,
+createdeco,createdeco:*industrial_iron*,,block,1,Needs industrial iron (Act 1),exile:masonry_table,construction,5,gate,none,,
+createdeco,createdeco:*_placard,,block,1,Needs an item frame and a sheet (Act 1),exile:carpentry_bench,construction,5,gate,none,,
+createdeco,createdeco:decal_*,,block,1,Needs an iron sheet and dye (Act 1),exile:masonry_table,construction,5,gate,none,,
+createdeco,createdeco:*_shipping_container,,block,3,Needs a Create item vault (Act 3),exile:engineering_bench,engineering,15,gate,none,,
+createdeco,createdeco:*netherite*,,block,5,Needs netherite (Act 5),exile:masonry_table,construction,30,gate,none,,
+createdeco,createdeco:copper_coin,Copper Coin,item,1,Merged into the copper coin,,,,merge,datapack,exile_commons:copper_coin,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:copper_coinstack,Copper Coin Stack,block,1,Merged into the copper coin pile,,,,merge,datapack,exile_commons:copper_coin_pile,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:iron_coin,Iron Coin,item,1,Merged into the silver coin,,,,merge,datapack,exile_commons:silver_coin,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:iron_coinstack,Iron Coin Stack,block,1,Merged into the silver coin pile,,,,merge,datapack,exile_commons:silver_coin_pile,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:gold_coin,Gold Coin,item,1,Merged into the gold coin,,,,merge,datapack,exile_commons:gold_coin,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:gold_coinstack,Gold Coin Stack,block,1,Merged into the gold coin pile,,,,merge,datapack,exile_commons:gold_coin_pile,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:zinc_coin,Zinc Coin,item,-,Merged into the copper coin,,,,cut,datapack,exile_commons:copper_coin,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:zinc_coinstack,Zinc Coin Stack,block,-,Merged into the copper coin pile,,,,cut,datapack,exile_commons:copper_coin_pile,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:brass_coin,Brass Coin,item,-,Merged into the silver coin,,,,cut,datapack,exile_commons:silver_coin,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:brass_coinstack,Brass Coin Stack,block,-,Merged into the silver coin pile,,,,cut,datapack,exile_commons:silver_coin_pile,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:industrial_iron_coin,Industrial Iron Coin,item,-,Merged into the silver coin,,,,cut,datapack,exile_commons:silver_coin,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:industrial_iron_coinstack,Industrial Iron Coin Stack,block,-,Merged into the silver coin pile,,,,cut,datapack,exile_commons:silver_coin_pile,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:netherite_coin,Netherite Coin,item,-,Merged into the platinum coin,,,,cut,datapack,exile_commons:platinum_coin,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,createdeco:netherite_coinstack,Netherite Coin Stack,block,-,Merged into the platinum coin pile,,,,cut,datapack,exile_commons:platinum_coin_pile,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
+createdeco,recipe:createdeco:pressing/coins/*,Coin pressing,recipe,-,"Removed: coins can't be made (Ian, 2026-11-29); coins come only from loot, townsfolk trade and bounties",,,,cut,datapack,coins from loot and townsfolk trade,
+createdeco,createdeco:netherite_nugget,,item,5,Netherite (Act 5),,,,keep,none,,Request materials: one netherite nugget item (#c:nuggets/netherite)
+createdeco,createdeco:zinc_sheet,,item,1,Zinc pressed in a Create press (Act 1),create:mechanical_press,engineering,5,keep,none,,Request materials: tag #c:plates/zinc
+createdeco,createdeco:industrial_iron_*,,block,1,"Industrial iron decor (Create's industrial iron block, Act 1)",exile:masonry_table,construction,5,gate,none,,
+createdeco,createdeco:industrial_iron_ingot,,item,1,Merged: Almost Unified swaps it for cast iron (materials),,,,merge,datapack,#c:ingots/cast_iron,Materials folds Create Deco's industrial iron into cast iron; Create's industrial iron block stays
+createdeco,createdeco:industrial_iron_nugget,,item,1,Merged: Almost Unified swaps it for cast iron (materials),,,,merge,datapack,#c:nuggets/cast_iron,Materials folds Create Deco's industrial iron into cast iron; Create's industrial iron block stays
+createdeco,createdeco:industrial_iron_sheet,,item,1,Merged: Almost Unified swaps it for cast iron (materials),,,,merge,datapack,#c:plates/cast_iron,Materials folds Create Deco's industrial iron into cast iron; Create's industrial iron block stays
+dndecor,dndecor:*,Design n' Decor,block,1,"Metal, stone or dye at the masonry table or the stonecutter, Construction 5",exile:masonry_table,construction,5,keep,none,,"Colour skins of Create parts (cogwheels, flywheels, fans, crushing wheels, millstones, display boards) are looks, not new machines"
+dndecor,dndecor:*copper*,,block,0,Needs copper (Act 0),exile:masonry_table,construction,1,keep,none,,
+dndecor,dndecor:*andesite*,,block,0,Needs andesite (Act 0),exile:masonry_table,construction,1,keep,none,,
+dndecor,dndecor:*gabbro*,,block,0,Needs granite smelted (Act 0),exile:masonry_table,construction,1,keep,none,,
+dndecor,dndecor:*dolomite*,,block,0,Needs diorite smelted (Act 0),exile:masonry_table,construction,1,keep,none,,
+dndecor,dndecor:*_small_*_tiles,,block,0,Needs stone and dye,exile:masonry_table,construction,1,keep,none,,
+dndecor,dndecor:*cut_*,,block,0,Needs stone (Act 0),exile:masonry_table,construction,1,keep,none,,
+dndecor,dndecor:*layered_*,,block,0,Needs stone (Act 0),exile:masonry_table,construction,1,keep,none,,
+dndecor,dndecor:*_pillar,,block,0,Needs stone (Act 0),exile:masonry_table,construction,1,keep,none,,
+dndecor,dndecor:*_velvet_block,,block,0,Needs wool (Act 0),exile:masonry_table,construction,1,keep,none,,
+dndecor,dndecor:*_crushing_wheel,,block,1,Needs a Create crushing wheel (Act 1),exile:masonry_table,construction,5,gate,none,,
+dndecor,dndecor:*_millstone,,block,1,Needs a Create millstone (Act 1),exile:masonry_table,construction,5,gate,none,,
+dndecor,dndecor:*iron*,,block,1,Needs iron (Act 1),exile:masonry_table,construction,5,gate,none,,
+dndecor,dndecor:*zinc*,,block,1,Needs zinc (Act 1),exile:masonry_table,construction,5,gate,none,,
+dndecor,dndecor:*brass*,,block,1,Needs brass (Act 1),exile:masonry_table,construction,5,gate,none,,
+dndecor,dndecor:*gold*,,block,2,Needs gold (Act 2),exile:masonry_table,construction,10,gate,none,,
+dndecor,dndecor:*container,,block,3,Needs a Create item vault (Act 3),exile:masonry_table,construction,15,gate,none,,
+dndecor,dndecor:*blackstone*,,block,4,Needs blackstone (Act 4),exile:masonry_table,construction,22,gate,none,,
+dndecor,dndecor:*basalt*,,block,4,Needs basalt (Act 4),exile:masonry_table,construction,22,gate,none,,
+dndecor,dndecor:*netherrack*,,block,4,Needs netherrack (Act 4),exile:masonry_table,construction,22,gate,none,,
+dndecor,dndecor:*scorchia*,,block,4,Needs scorchia,exile:masonry_table,construction,22,gate,none,,
+dndecor,dndecor:*netherite*,,block,5,Needs netherite (Act 5),exile:masonry_table,construction,30,gate,none,,
+dndecor,dndecor:amber_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_amber_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:aqua_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_aqua_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:beige_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_beige_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:coral_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_coral_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:forest_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_forest_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:ginger_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_ginger_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:indigo_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_indigo_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:maroon_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_maroon_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:mint_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_mint_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:navy_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_navy_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:olive_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_olive_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:rose_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_rose_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:slate_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_slate_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:tan_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_tan_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:teal_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_teal_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:verdant_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+dndecor,dndecor:*_verdant_*,,block,1,"Not offered: needs Dye Depot, which the pack does not add",,,,hide,datapack,the 16 vanilla colours,Recipes are conditional on dye_depot and never load
+createframed,createframed:*,Create: Framed,block,1,"Create's framed glass or cardboard with dye at the masonry table, Construction 5",exile:masonry_table,construction,5,keep,none,,"Colours and window styles for Create's framed glass and cardboard: decor, not a second look-copy system"
+createframed,createframed:*_cardboard*,,block,1,Needs Create cardboard (Act 1),exile:masonry_table,construction,5,gate,none,,
+createframed,createframed:*package*,,block,4,"Needs Create packages (logistics, Act 4)",exile:masonry_table,construction,22,gate,none,,
+createframed,createframed:andesite_alloy_window*,,block,0,Needs andesite alloy (Act 0),exile:masonry_table,construction,1,gate,none,,
+createframed,createframed:copper_window*,,block,0,Needs copper (Act 0),exile:masonry_table,construction,1,gate,none,,
+createframed,createframed:brass_window*,,block,1,Needs brass (Act 1),exile:masonry_table,construction,5,gate,none,,
+createframed,createframed:zinc_window*,,block,1,Needs zinc (Act 1),exile:masonry_table,construction,5,gate,none,,
+createframed,createframed:*quartz_window*,,block,4,Needs quartz (Act 4),exile:masonry_table,construction,22,gate,none,,
+createframed,createframed:*karpboard*,,block,1,Needs Create cardboard (Act 1),exile:masonry_table,construction,5,gate,none,,
+createframed,createframed:pulp_block,,block,1,Needs Create pulp (Act 1),exile:masonry_table,construction,5,gate,none,,
+createframed,createframed:framed_radon_lamp_*,,block,1,"Not offered: made from Alex's Caves radon lamps, not in the pack",,,,hide,datapack,,Recipes conditional on alexscaves
+createframed,createframed:*rare*,,item,4,Easter-egg package skins,,,,hide,datapack,,
+createframed,createframed:amber_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_amber_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/amber,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:amber_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:amber_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:amber_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:amber_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:amber_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:aqua_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_aqua_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/aqua,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:aqua_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:aqua_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:aqua_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:aqua_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:aqua_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:beige_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_beige_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/beige,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:beige_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:beige_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:beige_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:beige_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:beige_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:coral_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_coral_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/coral,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:coral_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:coral_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:coral_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:coral_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:coral_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:forest_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_forest_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/forest,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:forest_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:forest_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:forest_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:forest_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:forest_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:ginger_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_ginger_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/ginger,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:ginger_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:ginger_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:ginger_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:ginger_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:ginger_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:indigo_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_indigo_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/indigo,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:indigo_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:indigo_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:indigo_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:indigo_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:indigo_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:maroon_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_maroon_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/maroon,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:maroon_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:maroon_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:maroon_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:maroon_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:maroon_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:mint_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_mint_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/mint,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:mint_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:mint_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:mint_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:mint_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:mint_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:navy_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_navy_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/navy,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:navy_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:navy_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:navy_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:navy_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:navy_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:olive_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_olive_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/olive,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:olive_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:olive_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:olive_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:olive_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:olive_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:rose_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_rose_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/rose,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:rose_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:rose_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:rose_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:rose_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:rose_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:slate_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_slate_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/slate,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:slate_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:slate_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:slate_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:slate_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:slate_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:tan_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_tan_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/tan,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:tan_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:tan_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:tan_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:tan_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:tan_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:teal_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_teal_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/teal,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:teal_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:teal_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:teal_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:teal_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:teal_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+createframed,createframed:verdant_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:*_verdant_*,,block,1,Not offered: needs Dye Depot,,,,hide,datapack,the 16 vanilla colours,
+createframed,createframed:package/rigging/verdant,,item,1,Not offered: needs Dye Depot,,,,hide,datapack,,
+createframed,create:verdant_seat,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_seat in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:verdant_postbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_postbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:verdant_toolbox,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_toolbox in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:verdant_table_cloth,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_table_cloth in the 16 vanilla colours,Create namespace id added by createframed
+createframed,create:verdant_valve_handle,,block,1,"Not offered: a Dye Depot colour of a Create part, registered by Create: Framed",,,,hide,datapack,create:*_valve_handle in the 16 vanilla colours,Create namespace id added by createframed
+interiors,interiors:*,Create: Interiors,block,1,"Wool and a Create seat at the carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,Chairs that work as Create seats on contraptions and trains: a verb Handcrafted's chairs lack
+interiors,interiors:kelp_*,,block,1,Dried kelp and a Create seat,exile:carpentry_bench,construction,5,keep,none,,
+interiors,interiors:*_cushion,,item,0,Wool at the loom (an upholstery part),exile:loom,tailoring,1,keep,none,,
+interiors,interiors:seatwood_planks,,block,1,Crafting part,exile:carpentry_bench,construction,5,keep,none,,
+create_wooden_sails,create_wooden_sails:*,Wooden sails,block,-,Cut: a second set of wooden windmill sails (ruling R5),,,,cut,datapack,create_things_and_misc:*_sail,Create: Things and Misc's sails (fixed by create-core) are the one set; recipes removed
+createharmonics,createharmonics:andesite_jukebox,,block,1,"Andesite alloy, rose quartz and a transmitter (Act 1), Engineering 5",exile:engineering_bench,engineering,5,keep,none,,Plays ethereal records on rotation; scores as room decor
+createharmonics,createharmonics:ethereal_record_base,,item,1,"A music disc, amethyst and iron sheets",exile:engineering_bench,engineering,5,keep,none,,
+createharmonics,createharmonics:record_press_base,,block,1,"Mechanical crafter: brass, electron tubes, a precision mechanism",create:mechanical_crafter,engineering,5,keep,none,,
+createharmonics,createharmonics:brass_ethereal_record,,item,1,Brass deployed onto a record base (Act 1),create:deployer,engineering,5,recipe,datapack,,The one ethereal record
+createharmonics,createharmonics:broken_brass_ethereal_record,,item,1,A worn-out record; pressed back into amethyst,,,,keep,none,,
+createharmonics,createharmonics:stone_ethereal_record,,item,-,Cut: a record tier that only lasts longer,,,,cut,datapack,createharmonics:brass_ethereal_record,"Verbs, not numbers (rule 2)"
+createharmonics,createharmonics:broken_stone_ethereal_record,,item,-,Cut with its record,,,,cut,datapack,createharmonics:broken_brass_ethereal_record,
+createharmonics,createharmonics:gold_ethereal_record,,item,-,Cut: a record tier that only lasts longer,,,,cut,datapack,createharmonics:brass_ethereal_record,"Verbs, not numbers (rule 2)"
+createharmonics,createharmonics:broken_gold_ethereal_record,,item,-,Cut with its record,,,,cut,datapack,createharmonics:broken_brass_ethereal_record,
+createharmonics,createharmonics:emerald_ethereal_record,,item,-,Cut: a record tier that only lasts longer,,,,cut,datapack,createharmonics:brass_ethereal_record,"Verbs, not numbers (rule 2); emeralds are gone (rule 8)"
+createharmonics,createharmonics:broken_emerald_ethereal_record,,item,-,Cut with its record,,,,cut,datapack,createharmonics:broken_brass_ethereal_record,
+createharmonics,createharmonics:diamond_ethereal_record,,item,-,Cut: a record tier that only lasts longer,,,,cut,datapack,createharmonics:brass_ethereal_record,"Verbs, not numbers (rule 2)"
+createharmonics,createharmonics:broken_diamond_ethereal_record,,item,-,Cut with its record,,,,cut,datapack,createharmonics:broken_brass_ethereal_record,
+createharmonics,createharmonics:netherite_ethereal_record,,item,-,Cut: a record tier that only lasts longer,,,,cut,datapack,createharmonics:brass_ethereal_record,"Verbs, not numbers (rule 2)"
+createharmonics,createharmonics:broken_netherite_ethereal_record,,item,-,Cut with its record,,,,cut,datapack,createharmonics:broken_brass_ethereal_record,
+createharmonics,createharmonics:creative_ethereal_record,,item,1,Creative only,,,,hide,datapack,,
+createharmonics,createharmonics:ethereal_record_block,,block,1,Internal block,,,,hide,datapack,,
+dndesires,dndesires:*,Dreams & Desires,block,1,"Create parts at the engineering bench, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,
+dndesires,dndesires:*breccia*,,block,0,Needs stone,exile:engineering_bench,engineering,1,keep,none,,
+dndesires,dndesires:*asphalt*,,block,1,Needs Create's asphalt mix,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:*bore_block*,,block,1,Needs andesite alloy and iron,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:cog_crank,,block,0,Needs a hand crank and a cogwheel,exile:engineering_bench,engineering,1,keep,none,,
+dndesires,dndesires:large_cog_crank,,block,0,Needs a hand crank and a large cogwheel,exile:engineering_bench,engineering,1,keep,none,,
+dndesires,dndesires:inverse_gearshift,,block,1,Needs a gearshift,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:omni_gearbox,,block,1,Needs brass casing,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:omni_speed_controller,,block,2,Needs a speed controller,exile:engineering_bench,engineering,10,gate,none,,
+dndesires,dndesires:multimeter,,block,1,Needs a speedometer and a stressometer,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:fluid_gauge,,block,0,Needs copper,exile:engineering_bench,engineering,1,keep,none,,
+dndesires,dndesires:fluid_hatch,,block,0,Needs copper,exile:engineering_bench,engineering,1,keep,none,,
+dndesires,dndesires:roll_table,,block,1,Needs iron and a depot,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:overburden_casing,,block,1,Needs andesite casing and iron,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:industrial_casing,,block,1,Needs copper casing and zinc,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:industrial_fan,,block,3,"Needs industrial casing; same fan recipes, faster",exile:engineering_bench,engineering,15,gate,none,,
+dndesires,dndesires:hydraulic_press,,block,3,"Needs a press, a tank and copper; compacts palette stones",exile:engineering_bench,engineering,15,gate,none,,
+dndesires,dndesires:gold_mixer,,block,2,"Needs gold whisk; same mixing recipes, faster",exile:engineering_bench,engineering,10,gate,none,,
+dndesires,dndesires:gold_whisk,,block,2,Needs gold sheets (Act 2),exile:engineering_bench,engineering,10,gate,none,,
+dndesires,dndesires:stirling_engine,,block,1,Needs brass and zinc: a small fuel engine burning from the fuel table,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:sanding_sail,,block,1,Needs sand and cardboard: fan sanding (automates sandpaper and axe scraping),exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:dragon_breathing_sail,,block,8,Needs a dragon head (Act 8): fan dragon breathing,exile:engineering_bench,engineering,55,gate,none,,
+dndesires,dndesires:gatling_breaker,,block,5,Needs netherite and diamond: a faster drill,exile:engineering_bench,engineering,30,gate,none,,
+dndesires,dndesires:*_milkshake,,item,1,"Sugar, snow and flavour in a Create mixer (Act 1), Cooking 5",create:mechanical_mixer,cooking,5,keep,none,,Request food: food-table rows and nutrients for the five milkshakes
+dndesires,dndesires:*_milkshake_bucket,,item,1,"Sugar, snow and flavour in a Create mixer (Act 1), Cooking 5",create:mechanical_mixer,cooking,5,keep,none,,Request food: food-table rows and nutrients for the five milkshakes
+dndesires,dndesires:freezing_sail,,block,-,Cut,,,,cut,datapack,minecraft:packed_ice,"Every freezing recipe makes an output vanilla already makes another way (ice, snow, obsidian, slime)"
+dndesires,dndesires:seething_sail,,block,-,Cut,,,,cut,datapack,create:crushing_wheel,"Seething doubles crushed ore into ingots: a second ore chain (one chain: Create washing, then smelting)"
+dndesires,dndesires:burner,,block,-,Cut,,,,cut,datapack,create:blaze_burner,Only used for the seething sail
+dndesires,dndesires:blasting_sail,,block,-,Cut,,,,cut,datapack,minecraft:lava,Create's fan already blasts in front of lava or fire
+dndesires,dndesires:smoking_sail,,block,-,Cut,,,,cut,datapack,minecraft:campfire,Create's fan already smokes in front of a campfire
+dndesires,dndesires:splashing_sail,,block,-,Cut,,,,cut,datapack,minecraft:water,Create's fan already washes in front of water
+dndesires,dndesires:haunting_sail,,block,-,Cut,,,,cut,datapack,minecraft:soul_fire,Create's fan already haunts in front of soul fire
+dndesires,dndesires:coal_piece,,item,-,Cut,,,,cut,datapack,minecraft:coal,A second coal unit; fuel comes from the one fuel table
+dndesires,dndesires:diamond_shard,,item,-,Cut,,,,cut,datapack,minecraft:diamond,Only came from seething coal
+dndesires,dndesires:lapis_lazuli_shard,,item,-,Cut,,,,cut,datapack,minecraft:lapis_lazuli,Only came from seething calcite
+dndesires,dndesires:handheld_drill,,item,-,Cut,,,,cut,datapack,tconstruct:pickaxe,Gear is Tinkers only (rule 6)
+dndesires,dndesires:handheld_saw,,item,-,Cut,,,,cut,datapack,tconstruct:hand_axe,Gear is Tinkers only (rule 6)
+dndesires,dndesires:spud_sentry,,block,-,Cut,,,,cut,datapack,createbigcannons:autocannon_breech,A weapon block; mounted weapons are Create Big Cannons
+dndesires,dndesires:smart_hopper,,block,-,Cut,,,,cut,datapack,create:smart_chute,Item transport is Create's chutes and funnels
+dndesires,dndesires:handheld_drill/*,,item,1,Model part,,,,hide,datapack,,
+dndesires,dndesires:handheld_saw/*,,item,1,Model part,,,,hide,datapack,,
+dndesires,dndesires:gatling_breaker/*,,item,1,Model part,,,,hide,datapack,,
+dndesires,dndesires:creative_gear_motor,,block,1,Creative only,,,,hide,datapack,,
+dndesires,dndesires:powered_flywheel,,block,1,No recipe; placed form of a flywheel,,,,hide,datapack,,
+dndesires,dndesires:cardboard_package_*,,item,4,Package skins,,,,hide,datapack,,
+dndesires,dndesires:rare_*,,item,4,Easter-egg package skins,,,,hide,datapack,,
+dndesires,recipe:dndesires:seething/*,,recipe,-,Removed,,,,cut,datapack,create:crushing_wheel then splashing and smelting,"One ore chain; also removes diamonds from coal, lapis from calcite, debris doubling"
+dndesires,recipe:dndesires:freezing/*,,recipe,-,Removed,,,,cut,datapack,"vanilla's own recipes for ice, snow, obsidian, slime",
+dndesires,recipe:dndesires:hydraulic_compacting/*_gen,,recipe,-,"Cobblestone, stone and basalt generators removed",,,,cut,datapack,createcobblestone:* (the one early infinite),"Rule 5. The palette-stone, calcite and tuff compacting recipes stay (they consume lava and stone)"
+dndesires,recipe:dndesires:crafting/frogport,,recipe,-,Second recipe for a Create output,,,,cut,datapack,create:package_frogport,Also crafting/transmitter (stock link) and the multimeter split recipes
+bits_n_bobs,bits_n_bobs:*,Bits 'n' Bobs,block,1,"Create parts and iron at the engineering bench, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,"Kinetic extras (flanged cogwheels, chain drives, gigantic cogwheel, flywheel bearing, chain pulley) and decor"
+bits_n_bobs,bits_n_bobs:andesite_*,,block,0,Needs andesite alloy (Act 0),exile:engineering_bench,engineering,1,keep,none,,
+bits_n_bobs,bits_n_bobs:brass_*,,block,1,Needs brass (Act 1),exile:engineering_bench,engineering,5,gate,none,,
+bits_n_bobs,bits_n_bobs:*_tile*,,block,0,Needs Create's palette stones,exile:masonry_table,construction,1,keep,none,,
+bits_n_bobs,bits_n_bobs:*_tiles,,block,0,Needs Create's palette stones,exile:masonry_table,construction,1,keep,none,,
+bits_n_bobs,bits_n_bobs:*nixie*,,block,1,"Needs glass, iron and redstone (Act 1)",exile:engineering_bench,engineering,5,gate,none,,
+bits_n_bobs,bits_n_bobs:lightbulb,,block,1,Needs glass and iron (Act 1),exile:engineering_bench,engineering,5,gate,none,,
+bits_n_bobs,bits_n_bobs:headlamp,,block,1,Needs brass (Act 1),exile:engineering_bench,engineering,5,gate,none,,
+bits_n_bobs,bits_n_bobs:*scorchia*,,block,4,Needs scorchia (Act 4),exile:masonry_table,construction,22,gate,none,,
+bits_n_bobs,bits_n_bobs:*scoria*,,block,4,Needs scoria (Act 4),exile:masonry_table,construction,22,gate,none,,
+bits_n_bobs,bits_n_bobs:*industrial*,,block,1,Needs industrial iron (Act 1),exile:masonry_table,construction,5,gate,none,,
+bits_n_bobs,bits_n_bobs:*weathered*,,block,1,Needs weathered iron (Act 1),exile:masonry_table,construction,5,gate,none,,
+bits_n_bobs,bits_n_bobs:*girder*,,block,1,Needs Create girders (Act 1),exile:masonry_table,construction,5,gate,none,,
+bits_n_bobs,bits_n_bobs:*_chair,,block,-,Cut by config: a third coloured chair,,,,cut,config,interiors:*_chair,bits_n_bobs-common.toml featureFlags.blocks.chairs = false
+bits_n_bobs,bits_n_bobs:brass_lamp,,block,-,Off in the mod's default config,,,,cut,config,createdeco:*_brass_lamp,
+bits_n_bobs,bits_n_bobs:test_rope,,item,1,Debug item,,,,hide,datapack,,
+bits_n_bobs,mechanic:bits_n_bobs:ponderous_planes,,mechanic,0,World preset (a flat Create test world),,,,keep,none,,Only shows on world creation; the server uses our world generation
+createdeco,recipe:createdeco:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
+dndecor,recipe:dndecor:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
+dndesires,recipe:dndesires:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
+bits_n_bobs,recipe:bits_n_bobs:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
+createframed,recipe:createframed:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
+createharmonics,recipe:createharmonics:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
+copycats,recipe:copycats:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
+interiors,recipe:interiors:*,,recipe,1,Create metals by c: tag,,,,recipe,datapack,,"create:zinc_ingot, brass_ingot, *_sheet, *_nugget -> #c: tags (rule 7), wherever a kept recipe named them"
+chipped,chipped:andesite_bricks,,block,0,Not offered: an exact copy of quark:andesite_bricks,,,,hide,datapack,quark:andesite_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:andesite_bricks"
+chipped,chipped:andesite_pillar,,block,0,Not offered: an exact copy of create:andesite_pillar,,,,hide,datapack,create:andesite_pillar,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:andesite_pillar"
+chipped,chipped:calcite_bricks,,block,0,Not offered: an exact copy of quark:calcite_bricks,,,,hide,datapack,quark:calcite_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:calcite_bricks"
+chipped,chipped:calcite_pillar,,block,0,Not offered: an exact copy of create:calcite_pillar,,,,hide,datapack,create:calcite_pillar,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:calcite_pillar"
+chipped,chipped:cobblestone_bricks,,block,0,Not offered: an exact copy of quark:cobblestone_bricks,,,,hide,datapack,quark:cobblestone_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:cobblestone_bricks"
+chipped,chipped:crying_obsidian,,block,4,Not offered: an exact copy of minecraft:crying_obsidian,,,,hide,datapack,minecraft:crying_obsidian,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:crying_obsidian"
+chipped,chipped:deepslate_pillar,,block,0,Not offered: an exact copy of create:deepslate_pillar,,,,hide,datapack,create:deepslate_pillar,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:deepslate_pillar"
+chipped,chipped:diorite_bricks,,block,0,Not offered: an exact copy of quark:diorite_bricks,,,,hide,datapack,quark:diorite_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:diorite_bricks"
+chipped,chipped:diorite_pillar,,block,0,Not offered: an exact copy of create:diorite_pillar,,,,hide,datapack,create:diorite_pillar,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:diorite_pillar"
+chipped,chipped:dirt_bricks,,block,0,Not offered: an exact copy of quark:dirt_bricks,,,,hide,datapack,quark:dirt_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:dirt_bricks"
+chipped,chipped:end_stone_bricks,,block,8,Not offered: an exact copy of minecraft:end_stone_bricks,,,,hide,datapack,minecraft:end_stone_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:end_stone_bricks"
+chipped,chipped:granite_bricks,,block,0,Not offered: an exact copy of quark:granite_bricks,,,,hide,datapack,quark:granite_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:granite_bricks"
+chipped,chipped:granite_pillar,,block,0,Not offered: an exact copy of create:granite_pillar,,,,hide,datapack,create:granite_pillar,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:granite_pillar"
+chipped,chipped:mossy_cobblestone_bricks,,block,0,Not offered: an exact copy of quark:mossy_cobblestone_bricks,,,,hide,datapack,quark:mossy_cobblestone_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:mossy_cobblestone_bricks"
+chipped,chipped:mud_bricks,,block,0,Not offered: an exact copy of minecraft:mud_bricks,,,,hide,datapack,minecraft:mud_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:mud_bricks"
+chipped,chipped:muddy_mangrove_roots,,block,0,Not offered: an exact copy of minecraft:muddy_mangrove_roots,,,,hide,datapack,minecraft:muddy_mangrove_roots,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:muddy_mangrove_roots"
+chipped,chipped:netherrack_bricks,,block,4,Not offered: an exact copy of quark:netherrack_bricks,,,,hide,datapack,quark:netherrack_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:netherrack_bricks"
+chipped,chipped:polished_andesite,,block,0,Not offered: an exact copy of minecraft:polished_andesite,,,,hide,datapack,minecraft:polished_andesite,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:polished_andesite"
+chipped,chipped:polished_basalt,,block,4,Not offered: an exact copy of minecraft:polished_basalt,,,,hide,datapack,minecraft:polished_basalt,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:polished_basalt"
+chipped,chipped:polished_blackstone,,block,4,Not offered: an exact copy of minecraft:polished_blackstone,,,,hide,datapack,minecraft:polished_blackstone,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:polished_blackstone"
+chipped,chipped:polished_calcite,,block,0,Not offered: an exact copy of quark:polished_calcite,,,,hide,datapack,quark:polished_calcite,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:polished_calcite"
+chipped,chipped:polished_deepslate,,block,0,Not offered: an exact copy of minecraft:polished_deepslate,,,,hide,datapack,minecraft:polished_deepslate,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:polished_deepslate"
+chipped,chipped:polished_diorite,,block,0,Not offered: an exact copy of minecraft:polished_diorite,,,,hide,datapack,minecraft:polished_diorite,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:polished_diorite"
+chipped,chipped:polished_granite,,block,0,Not offered: an exact copy of minecraft:polished_granite,,,,hide,datapack,minecraft:polished_granite,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:polished_granite"
+chipped,chipped:polished_tuff,,block,0,Not offered: an exact copy of minecraft:polished_tuff,,,,hide,datapack,minecraft:polished_tuff,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:polished_tuff"
+chipped,chipped:prismarine_bricks,,block,5,Not offered: an exact copy of minecraft:prismarine_bricks,,,,hide,datapack,minecraft:prismarine_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:prismarine_bricks"
+chipped,chipped:red_sandstone_bricks,,block,0,Not offered: an exact copy of quark:red_sandstone_bricks,,,,hide,datapack,quark:red_sandstone_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:red_sandstone_bricks"
+chipped,chipped:sandstone_bricks,,block,0,Not offered: an exact copy of quark:sandstone_bricks,,,,hide,datapack,quark:sandstone_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give quark:sandstone_bricks"
+chipped,chipped:small_andesite_bricks,,block,0,Not offered: an exact copy of create:small_andesite_bricks,,,,hide,datapack,create:small_andesite_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:small_andesite_bricks"
+chipped,chipped:small_basalt_bricks,,block,4,Not offered: an exact copy of dndecor:small_basalt_bricks,,,,hide,datapack,dndecor:small_basalt_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give dndecor:small_basalt_bricks"
+chipped,chipped:small_blackstone_bricks,,block,4,Not offered: an exact copy of dndecor:small_blackstone_bricks,,,,hide,datapack,dndecor:small_blackstone_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give dndecor:small_blackstone_bricks"
+chipped,chipped:small_calcite_bricks,,block,0,Not offered: an exact copy of create:small_calcite_bricks,,,,hide,datapack,create:small_calcite_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:small_calcite_bricks"
+chipped,chipped:small_deepslate_bricks,,block,0,Not offered: an exact copy of create:small_deepslate_bricks,,,,hide,datapack,create:small_deepslate_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:small_deepslate_bricks"
+chipped,chipped:small_diorite_bricks,,block,0,Not offered: an exact copy of create:small_diorite_bricks,,,,hide,datapack,create:small_diorite_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:small_diorite_bricks"
+chipped,chipped:small_granite_bricks,,block,0,Not offered: an exact copy of create:small_granite_bricks,,,,hide,datapack,create:small_granite_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:small_granite_bricks"
+chipped,chipped:small_netherrack_bricks,,block,4,Not offered: an exact copy of dndecor:small_netherrack_bricks,,,,hide,datapack,dndecor:small_netherrack_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give dndecor:small_netherrack_bricks"
+chipped,chipped:small_packed_mud_bricks,,block,0,Not offered: an exact copy of dndecor:small_packed_mud_bricks,,,,hide,datapack,dndecor:small_packed_mud_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give dndecor:small_packed_mud_bricks"
+chipped,chipped:small_stone_bricks,,block,0,Not offered: an exact copy of dndecor:small_stone_bricks,,,,hide,datapack,dndecor:small_stone_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give dndecor:small_stone_bricks"
+chipped,chipped:small_tuff_bricks,,block,0,Not offered: an exact copy of create:small_tuff_bricks,,,,hide,datapack,create:small_tuff_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:small_tuff_bricks"
+chipped,chipped:tuff_bricks,,block,0,Not offered: an exact copy of minecraft:tuff_bricks,,,,hide,datapack,minecraft:tuff_bricks,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give minecraft:tuff_bricks"
+chipped,chipped:tuff_pillar,,block,0,Not offered: an exact copy of create:tuff_pillar,,,,hide,datapack,create:tuff_pillar,"Wave 3: Chipped's copy of an existing block (same name, same look); taken out of its bench group; block drops give create:tuff_pillar"
+dndecor,dndecor:andesite_catwalk,,block,0,Merged into createdeco:andesite_catwalk,,,,merge,datapack,createdeco:andesite_catwalk,"Wave 3: one catwalk per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:andesite_sheet_metal,,block,0,Merged into createdeco:andesite_sheet_metal,,,,merge,datapack,createdeco:andesite_sheet_metal,"Wave 3: one sheet metal per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:basalt_pillar,,block,4,Merged into chipped:basalt_pillar,,,,merge,datapack,chipped:basalt_pillar,"Wave 3: one pillar per metal or stone (Chipped owns stone variants); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:blackstone_pillar,,block,4,Merged into chipped:blackstone_pillar,,,,merge,datapack,chipped:blackstone_pillar,"Wave 3: one pillar per metal or stone (Chipped owns stone variants); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:brass_catwalk,,block,1,Merged into createdeco:brass_catwalk,,,,merge,datapack,createdeco:brass_catwalk,"Wave 3: one catwalk per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:brass_sheet_metal,,block,1,Merged into createdeco:brass_sheet_metal,,,,merge,datapack,createdeco:brass_sheet_metal,"Wave 3: one sheet metal per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:copper_catwalk,,block,0,Merged into createdeco:copper_catwalk,,,,merge,datapack,createdeco:copper_catwalk,"Wave 3: one catwalk per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:copper_sheet_metal,,block,0,Merged into createdeco:copper_sheet_metal,,,,merge,datapack,createdeco:copper_sheet_metal,"Wave 3: one sheet metal per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:industrial_catwalk,,block,1,Merged into createdeco:industrial_iron_catwalk,,,,merge,datapack,createdeco:industrial_iron_catwalk,"Wave 3: one catwalk per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:industrial_sheet_metal,,block,1,Merged into createdeco:industrial_iron_sheet_metal,,,,merge,datapack,createdeco:industrial_iron_sheet_metal,"Wave 3: one sheet metal per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:iron_catwalk,,block,1,Merged into createdeco:iron_catwalk,,,,merge,datapack,createdeco:iron_catwalk,"Wave 3: one catwalk per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:iron_sheet_metal,,block,1,Merged into createdeco:iron_sheet_metal,,,,merge,datapack,createdeco:iron_sheet_metal,"Wave 3: one sheet metal per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:netherrack_pillar,,block,4,Merged into chipped:netherrack_pillar,,,,merge,datapack,chipped:netherrack_pillar,"Wave 3: one pillar per metal or stone (Chipped owns stone variants); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:packed_mud_pillar,,block,0,Merged into chipped:packed_mud_pillar,,,,merge,datapack,chipped:packed_mud_pillar,"Wave 3: one pillar per metal or stone (Chipped owns stone variants); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:stone_pillar,,block,0,Merged into chipped:stone_pillar,,,,merge,datapack,chipped:stone_pillar,"Wave 3: one pillar per metal or stone (Chipped owns stone variants); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:zinc_catwalk,,block,1,Merged into createdeco:zinc_catwalk,,,,merge,datapack,createdeco:zinc_catwalk,"Wave 3: one catwalk per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+dndecor,dndecor:zinc_sheet_metal,,block,1,Merged into createdeco:zinc_sheet_metal,,,,merge,datapack,createdeco:zinc_sheet_metal,"Wave 3: one sheet metal per metal or stone (Create Deco owns catwalks and sheet metal); recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)"
+createdeco,createdeco:andesite_bars,,block,0,Merged into create:andesite_bars,,,,merge,datapack,create:andesite_bars,"Wave 3: Create's own metal bars; recipes off; uses retargeted; the overlay, zinc and industrial iron bars stay"
+createdeco,createdeco:andesite_door,,block,0,Merged into create:andesite_door,,,,merge,datapack,create:andesite_door,Wave 3: Create's sliding door does the door's job (and works on contraptions); recipes off; uses retargeted; locked doors now take Create's door
+createdeco,createdeco:brass_bars,,block,1,Merged into create:brass_bars,,,,merge,datapack,create:brass_bars,"Wave 3: Create's own metal bars; recipes off; uses retargeted; the overlay, zinc and industrial iron bars stay"
+createdeco,createdeco:brass_door,,block,1,Merged into create:brass_door,,,,merge,datapack,create:brass_door,Wave 3: Create's sliding door does the door's job (and works on contraptions); recipes off; uses retargeted; locked doors now take Create's door
+createdeco,createdeco:copper_bars,,block,0,Merged into create:copper_bars,,,,merge,datapack,create:copper_bars,"Wave 3: Create's own metal bars; recipes off; uses retargeted; the overlay, zinc and industrial iron bars stay"
+createdeco,createdeco:industrial_iron_window,,block,1,Merged into create:industrial_iron_window,,,,merge,datapack,create:industrial_iron_window,Wave 3: Create's industrial iron window; recipes off; uses retargeted
+createdeco,createdeco:industrial_iron_window_pane,,block,1,Merged into create:industrial_iron_window_pane,,,,merge,datapack,create:industrial_iron_window_pane,Wave 3: Create's industrial iron window; recipes off; uses retargeted
+createdeco,createdeco:iron_ladder,,block,1,Merged into twilightforest:iron_ladder,,,,merge,datapack,twilightforest:iron_ladder,Wave 3: Twilight's iron ladder is the one iron ladder (Quark's merged there too); recipes off; uses retargeted
+createdeco,createdeco:netherite_nugget,,item,5,Merged into tconstruct:netherite_nugget,,,,merge,datapack,tconstruct:netherite_nugget,Wave 3: Tinkers makes netherite (gear family's request); recipes off; uses retargeted
+createdeco,createdeco:zinc_sheet,,item,1,Merged into chemlib:zinc_plate,,,,merge,datapack,chemlib:zinc_plate,"Wave 3: c:plates/zinc survivor is ChemLib's plate (materials, create-power); recipes off; uses retargeted"
+createframed,createframed:andesite_alloy_window,,block,0,Merged into createdeco:andesite_window,,,,merge,datapack,createdeco:andesite_window,"Wave 3: one metal window per metal; Create Deco has the full set (andesite, iron, brass, copper, zinc). Cardboard and rose quartz windows stay (no twin)"
+createframed,createframed:andesite_alloy_window_pane,,block,0,Merged into createdeco:andesite_window_pane,,,,merge,datapack,createdeco:andesite_window_pane,"Wave 3: one metal window per metal; Create Deco has the full set (andesite, iron, brass, copper, zinc). Cardboard and rose quartz windows stay (no twin)"
+createframed,createframed:brass_window,,block,1,Merged into createdeco:brass_window,,,,merge,datapack,createdeco:brass_window,"Wave 3: one metal window per metal; Create Deco has the full set (andesite, iron, brass, copper, zinc). Cardboard and rose quartz windows stay (no twin)"
+createframed,createframed:brass_window_pane,,block,1,Merged into createdeco:brass_window_pane,,,,merge,datapack,createdeco:brass_window_pane,"Wave 3: one metal window per metal; Create Deco has the full set (andesite, iron, brass, copper, zinc). Cardboard and rose quartz windows stay (no twin)"
+createframed,createframed:copper_window,,block,0,Merged into createdeco:copper_window,,,,merge,datapack,createdeco:copper_window,"Wave 3: one metal window per metal; Create Deco has the full set (andesite, iron, brass, copper, zinc). Cardboard and rose quartz windows stay (no twin)"
+createframed,createframed:copper_window_pane,,block,0,Merged into createdeco:copper_window_pane,,,,merge,datapack,createdeco:copper_window_pane,"Wave 3: one metal window per metal; Create Deco has the full set (andesite, iron, brass, copper, zinc). Cardboard and rose quartz windows stay (no twin)"
+createframed,createframed:zinc_window,,block,1,Merged into createdeco:zinc_window,,,,merge,datapack,createdeco:zinc_window,"Wave 3: one metal window per metal; Create Deco has the full set (andesite, iron, brass, copper, zinc). Cardboard and rose quartz windows stay (no twin)"
+createframed,createframed:zinc_window_pane,,block,1,Merged into createdeco:zinc_window_pane,,,,merge,datapack,createdeco:zinc_window_pane,"Wave 3: one metal window per metal; Create Deco has the full set (andesite, iron, brass, copper, zinc). Cardboard and rose quartz windows stay (no twin)"
+interiors,interiors:white_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:white_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:orange_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:orange_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:magenta_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:magenta_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:light_blue_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:light_blue_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:yellow_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:yellow_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:lime_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:lime_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:pink_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:pink_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:gray_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:gray_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:light_gray_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:light_gray_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:cyan_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:cyan_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:purple_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:purple_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:blue_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:blue_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:brown_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:brown_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:green_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:green_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:red_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:red_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+interiors,interiors:black_cushion,,block,0,Merged into Handcrafted's cushion,,,,merge,datapack,handcrafted:black_cushion,Wave 3: Handcrafted owns furniture; Interiors' cushion is a plain seat pad with no recipe use; chairs stay (Create seats)
+bits_n_bobs,bits_n_bobs:chain_pulley,,block,-,Cut: create:rope_pulley,,,,cut,config,create:rope_pulley,Wave 3: A rope pulley with chain: same job; bits_n_bobs-common.toml chainPulley = false
+bits_n_bobs,bits_n_bobs:chain_pulley_magnet,,block,-,Cut: create:rope_pulley,,,,cut,datapack,create:rope_pulley,Wave 3: Part of the chain pulley
+bits_n_bobs,bits_n_bobs:deepslate_tile_slab,,block,0,Merged into minecraft:deepslate_tile_slab,,,,merge,config,minecraft:deepslate_tile_slab,"Wave 3: Vanilla's deepslate tile set (vanilla family's request); the tiles flag covers every stone, so recipes are off by data"
+bits_n_bobs,bits_n_bobs:deepslate_tile_stairs,,block,0,Merged into minecraft:deepslate_tile_stairs,,,,merge,config,minecraft:deepslate_tile_stairs,"Wave 3: Vanilla's deepslate tile set (vanilla family's request); the tiles flag covers every stone, so recipes are off by data"
+bits_n_bobs,bits_n_bobs:deepslate_tile_wall,,block,0,Merged into minecraft:deepslate_tile_wall,,,,merge,config,minecraft:deepslate_tile_wall,"Wave 3: Vanilla's deepslate tile set (vanilla family's request); the tiles flag covers every stone, so recipes are off by data"
+bits_n_bobs,bits_n_bobs:deepslate_tiles,,block,0,Merged into minecraft:deepslate_tiles,,,,merge,config,minecraft:deepslate_tiles,"Wave 3: Vanilla's deepslate tile set (vanilla family's request); the tiles flag covers every stone, so recipes are off by data"
+bits_n_bobs,bits_n_bobs:industrial_iron_encased_cogwheel,,block,1,Merged into createcasing:industrial_iron_encased_cogwheel,,,,merge,config,createcasing:industrial_iron_encased_cogwheel,Wave 3: Create Encased is the casing mod (create-core); bits_n_bobs-common.toml industrialIronEncasing/weatheredIronEncasing = false
+bits_n_bobs,bits_n_bobs:industrial_iron_encased_flanged_cogwheel,,block,-,Cut: bits_n_bobs:brass_encased_flanged_cogwheel,,,,cut,config,bits_n_bobs:brass_encased_flanged_cogwheel,Wave 3: Goes with the encasing flag; andesite and brass encased versions stay
+bits_n_bobs,bits_n_bobs:industrial_iron_encased_large_cogwheel,,block,1,Merged into createcasing:industrial_iron_encased_large_cogwheel,,,,merge,config,createcasing:industrial_iron_encased_large_cogwheel,Wave 3: Create Encased is the casing mod (create-core); bits_n_bobs-common.toml industrialIronEncasing/weatheredIronEncasing = false
+bits_n_bobs,bits_n_bobs:industrial_iron_encased_large_flanged_cogwheel,,block,-,Cut: bits_n_bobs:brass_encased_large_flanged_cogwheel,,,,cut,config,bits_n_bobs:brass_encased_large_flanged_cogwheel,Wave 3: Goes with the encasing flag; andesite and brass encased versions stay
+bits_n_bobs,bits_n_bobs:industrial_iron_encased_piston_extension_pole,,block,-,Cut: bits_n_bobs:brass_encased_piston_extension_pole,,,,cut,config,bits_n_bobs:brass_encased_piston_extension_pole,Wave 3: Goes with the encasing flag; andesite and brass encased versions stay
+bits_n_bobs,bits_n_bobs:industrial_iron_encased_shaft,,block,1,Merged into createcasing:industrial_iron_encased_shaft,,,,merge,config,createcasing:industrial_iron_encased_shaft,Wave 3: Create Encased is the casing mod (create-core); bits_n_bobs-common.toml industrialIronEncasing/weatheredIronEncasing = false
+bits_n_bobs,bits_n_bobs:throttle_lever,,block,1,Merged into simulated:throttle_lever,,,,merge,datapack,simulated:throttle_lever,"Wave 3: Only sets a redstone level, as Simulated's does (vehicles' request)"
+bits_n_bobs,bits_n_bobs:weathered_iron_encased_cogwheel,,block,1,Merged into createcasing:weathered_iron_encased_cogwheel,,,,merge,config,createcasing:weathered_iron_encased_cogwheel,Wave 3: Create Encased is the casing mod (create-core); bits_n_bobs-common.toml industrialIronEncasing/weatheredIronEncasing = false
+bits_n_bobs,bits_n_bobs:weathered_iron_encased_flanged_cogwheel,,block,-,Cut: bits_n_bobs:brass_encased_flanged_cogwheel,,,,cut,config,bits_n_bobs:brass_encased_flanged_cogwheel,Wave 3: Goes with the encasing flag; andesite and brass encased versions stay
+bits_n_bobs,bits_n_bobs:weathered_iron_encased_large_cogwheel,,block,1,Merged into createcasing:weathered_iron_encased_large_cogwheel,,,,merge,config,createcasing:weathered_iron_encased_large_cogwheel,Wave 3: Create Encased is the casing mod (create-core); bits_n_bobs-common.toml industrialIronEncasing/weatheredIronEncasing = false
+bits_n_bobs,bits_n_bobs:weathered_iron_encased_large_flanged_cogwheel,,block,-,Cut: bits_n_bobs:brass_encased_large_flanged_cogwheel,,,,cut,config,bits_n_bobs:brass_encased_large_flanged_cogwheel,Wave 3: Goes with the encasing flag; andesite and brass encased versions stay
+bits_n_bobs,bits_n_bobs:weathered_iron_encased_piston_extension_pole,,block,-,Cut: bits_n_bobs:brass_encased_piston_extension_pole,,,,cut,config,bits_n_bobs:brass_encased_piston_extension_pole,Wave 3: Goes with the encasing flag; andesite and brass encased versions stay
+bits_n_bobs,bits_n_bobs:weathered_iron_encased_shaft,,block,1,Merged into createcasing:weathered_iron_encased_shaft,,,,merge,config,createcasing:weathered_iron_encased_shaft,Wave 3: Create Encased is the casing mod (create-core); bits_n_bobs-common.toml industrialIronEncasing/weatheredIronEncasing = false
+dndesires,dndesires:cog_crank,,block,-,Cut: gnkinetics:cog_crank,,,,cut,datapack,gnkinetics:cog_crank,Wave 3: G&N Kinetics' cog crank (create-core's request)
+dndesires,dndesires:large_cog_crank,,block,-,Cut: gnkinetics:large_cog_crank,,,,cut,datapack,gnkinetics:large_cog_crank,Wave 3: G&N Kinetics' large cog crank
+dndesires,dndesires:fluid_hatch,,block,-,Cut: create_dragons_plus:fluid_hatch,,,,cut,datapack,create_dragons_plus:fluid_hatch,Wave 3: Create: Dragons Plus' fluid hatch (create-core's request)
+dndesires,dndesires:multimeter,,block,-,Cut: create:goggles,,,,cut,datapack,create:goggles,Wave 3: A second meter: goggles read speed and stress (as for Create Stats' multimeter)
+dndesires,dndesires:omni_gearbox,,block,-,Cut: create:gearbox,,,,cut,datapack,create:gearbox,Wave 3: Create's gearbox and vertical gearbox route rotation; no new verb
+dndesires,dndesires:omni_speed_controller,,block,-,Cut: create:rotation_speed_controller,,,,cut,datapack,create:rotation_speed_controller,Wave 3: Create's speed controller sets speed; no new verb
+dndesires,dndesires:gold_whisk,,item,-,Cut: dndesires:gold_mixer,,,,cut,datapack,dndesires:gold_mixer,Wave 3: Folded: a one-use step with no new verb; the golden mixer takes the gold plates and andesite alloy directly
+dndesires,recipe:dndesires:crafting/gold_mixer,,recipe,2,"Precision mechanism, brass casing, gold plates and andesite alloy",exile:engineering_bench,engineering,10,recipe,datapack,,Wave 3: the golden whisk folded in (same inputs)
+copycats,copycats:copycat_base,,block,1,Not offered: Create's copycat base,,,,hide,datapack,create:copycat_base,Wave 3: same name and job as create:copycat_base
+createdeco,recipe:createdeco:netherite_ingot,,recipe,-,Removed: Tinkers' nugget-to-ingot recipe does it,,,,cut,datapack,tconstruct:netherite_nugget,"Wave 3, with the nugget merge"
+handcrafted,recipe:handcrafted:dye_blowing/*/cushion,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour cushion set; splashing/undye/cushion washes it back to handcrafted:white_cushion
+handcrafted,recipe:handcrafted:dye_blowing/*/sheet,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour sheet set; splashing/undye/sheet washes it back to handcrafted:white_sheet
+interiors,recipe:interiors:dye_blowing/*/chair,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour chair set; splashing/undye/chair washes it back to interiors:white_chair
+interiors,recipe:interiors:dye_blowing/*/floor_chair,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour floor_chair set; splashing/undye/floor_chair washes it back to interiors:white_floor_chair
+createdeco,recipe:createdeco:dye_blowing/*/placard,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 15-colour placard set; splashing/undye/placard washes it back to create:placard
+createdeco,recipe:createdeco:dye_blowing/*/shipping_container,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour shipping_container set; splashing/undye/shipping_container washes it back to createdeco:white_shipping_container
+dndecor,recipe:dndecor:dye_blowing/*/container,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour container set; splashing/undye/container washes it back to dndecor:container
+dndecor,recipe:dndecor:dye_blowing/*/solid_container,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour solid_container set; splashing/undye/solid_container washes it back to dndecor:solid_white_container
+dndecor,recipe:dndecor:dye_blowing/*/cogwheel,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour cogwheel set; splashing/undye/cogwheel washes it back to create:cogwheel
+dndecor,recipe:dndecor:dye_blowing/*/large_cogwheel,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour large_cogwheel set; splashing/undye/large_cogwheel washes it back to create:large_cogwheel
+dndecor,recipe:dndecor:dye_blowing/*/industrial_cogwheel,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour industrial_cogwheel set; splashing/undye/industrial_cogwheel washes it back to dndecor:industrial_cogwheel
+dndecor,recipe:dndecor:dye_blowing/*/large_industrial_cogwheel,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour large_industrial_cogwheel set; splashing/undye/large_industrial_cogwheel washes it back to dndecor:large_industrial_cogwheel
+dndecor,recipe:dndecor:dye_blowing/*/flywheel,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour flywheel set; splashing/undye/flywheel washes it back to create:flywheel
+dndecor,recipe:dndecor:dye_blowing/*/large_fan,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour large_fan set; splashing/undye/large_fan washes it back to dndecor:large_fan
+dndecor,recipe:dndecor:dye_blowing/*/dark_metal_block,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour dark_metal_block set; splashing/undye/dark_metal_block washes it back to dndecor:dark_metal_block
+dndecor,recipe:dndecor:dye_blowing/*/dark_metal_plating,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour dark_metal_plating set; splashing/undye/dark_metal_plating washes it back to dndecor:dark_metal_plating
+dndecor,recipe:dndecor:dye_blowing/*/display_board,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour display_board set; splashing/undye/display_board washes it back to create:display_board
+dndecor,recipe:dndecor:dye_blowing/*/large_metal_girder,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour large_metal_girder set; splashing/undye/large_metal_girder washes it back to dndecor:large_metal_girder
+dndecor,recipe:dndecor:dye_blowing/*/sheet_metal,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour sheet_metal set; splashing/undye/sheet_metal washes it back to dndecor:white_sheet_metal
+dndecor,recipe:dndecor:dye_blowing/*/small_deepslate_tiles,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour small_deepslate_tiles set; splashing/undye/small_deepslate_tiles washes it back to dndecor:small_deepslate_tiles
+dndecor,recipe:dndecor:dye_blowing/*/stone_metal,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour stone_metal set; splashing/undye/stone_metal washes it back to dndecor:stone_metal
+dndecor,recipe:dndecor:dye_blowing/*/velvet_block,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour velvet_block set; splashing/undye/velvet_block washes it back to dndecor:white_velvet_block
+dndesires,recipe:dndesires:dye_blowing/*/asphalt,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour asphalt set; splashing/undye/asphalt washes it back to dndesires:asphalt
+bits_n_bobs,recipe:bits_n_bobs:dye_blowing/*/large_nixie_tube,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour large_nixie_tube set; splashing/undye/large_nixie_tube washes it back to bits_n_bobs:large_nixie_tube
+bits_n_bobs,recipe:bits_n_bobs:dye_blowing/*/nixie_board,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour nixie_board set; splashing/undye/nixie_board washes it back to bits_n_bobs:nixie_board
+createframed,recipe:createframed:dye_blowing/*/package,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour package set; splashing/undye/package washes it back to createframed:white_package

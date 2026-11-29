@@ -1,0 +1,15 @@
+{
+  "type": "oritech:centrifuge",
+  "ingredients": [
+    {
+      "item": "complicated_bees:propolis"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "complicated_bees:silk_wisp"
+    }
+  ],
+  "time": 100
+}

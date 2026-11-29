@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sophisticatedbackpacks:backpack"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "K": {
+      "item": "exile_frontier:keepers_crucible"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "itemRegistryName": "sophisticatedbackpacks:iron_backpack",
+      "type": "sophisticatedcore:item_enabled"
+    }
+  ],
+  "pattern": [
+    "SKS",
+    "SBS",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedbackpacks:iron_backpack"
+  },
+  "type": "sophisticatedbackpacks:backpack_upgrade"
+}

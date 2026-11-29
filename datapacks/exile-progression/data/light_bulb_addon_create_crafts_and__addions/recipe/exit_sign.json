@@ -1,0 +1,26 @@
+{
+  "category": "building",
+  "key": {
+    "G": {
+      "tag": "c:dyes/green"
+    },
+    "L": {
+      "tag": "c:dusts/glowstone"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "c:dyes/white"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "GLW"
+  ],
+  "result": {
+    "count": 2,
+    "id": "light_bulb_addon_create_crafts_and__addions:exit_sign"
+  },
+  "type": "minecraft:crafting_shaped"
+}

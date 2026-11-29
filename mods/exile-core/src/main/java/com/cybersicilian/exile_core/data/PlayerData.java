@@ -31,6 +31,8 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
     /** Scanned room scores keyed by the room's start position (BlockPos.asLong). */
     private final Map<Long, Double> rooms = new LinkedHashMap<>();
     private int frameTier;
+    /** Open main-inventory rows (exile-rules Inventory): 1 at Act 0; storage's InventoryLock reads it. */
+    private int inventoryRows = com.cybersicilian.exile.rules.Inventory.START_ROWS;
 
     /** Skills, character level, perks, attributes, background, feats and firsts (exile-rules Progress). */
     public Progress progress() { return progress; }
@@ -62,7 +64,15 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
 
     public int frameTier() { return frameTier; }
 
-    public void setFrameTier(int tier) { frameTier = Math.max(frameTier, tier); }
+    public void setFrameTier(int tier) {
+        frameTier = Math.max(frameTier, tier);
+        inventoryRows = Math.max(inventoryRows, com.cybersicilian.exile.rules.Inventory.mainRows(frameTier));
+    }
+
+    public int inventoryRows() { return inventoryRows; }
+
+    /** Sets the open main rows directly (0 to 3); {@code /exile inventory rows} uses it for testing. */
+    public void setInventoryRows(int rows) { inventoryRows = com.cybersicilian.exile.rules.Inventory.clampRows(rows); }
 
     @Override
     public CompoundTag serializeNBT(HolderLookup.Provider provider) {
@@ -92,6 +102,7 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
         });
         tag.put("rooms", roomList);
         tag.putInt("frame", frameTier);
+        tag.putInt("inv_rows", inventoryRows);
         return tag;
     }
 
@@ -114,6 +125,8 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
             rooms.put(r.getLong("at"), r.getDouble("score"));
         }
         frameTier = tag.getInt("frame");
+        inventoryRows = tag.contains("inv_rows") ? com.cybersicilian.exile.rules.Inventory.clampRows(tag.getInt("inv_rows"))
+                : com.cybersicilian.exile.rules.Inventory.START_ROWS;
     }
 
     public List<String> summaryLines() {

@@ -345,4 +345,22 @@ class AlchemyCauldronTest {
         c.stir();
         assertEquals(CFG.fineStirStep(), c.marker().y(), 1e-9);
     }
+
+    @Test
+    void aClayCauldronCutsTheMapToItsReach() {
+        AlchemyMap clay = WATER.within(6);
+        assertEquals("water", clay.id());
+        assertEquals(6, clay.outerRadius(), 1e-9);
+        assertTrue(clay.node("north_draught").isPresent());
+        assertTrue(clay.node("north_far").isEmpty());
+        assertEquals(1, clay.curdles().size());
+        assertSame(WATER, WATER.within(10));
+
+        AlchemyCauldron c = new AlchemyCauldron(clay, CFG, AlchemySkill.Brewer.of(1));
+        c.add(NORTH5, 1);
+        c.add(NORTH3, 1);
+        stirAll(c);
+        assertEquals(AlchemyCauldron.StirOutcome.AT_EDGE, c.stir());
+        assertTrue(c.marker().near(new Vec2(0, 6), 1e-9), "the marker stops at the clay rim, short of north_far");
+    }
 }

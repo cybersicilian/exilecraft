@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createaddition:zinc_sheet"
+    }
+  ],
+  "result": {
+    "id": "chemlib:zinc_plate",
+    "count": 1
+  }
+}

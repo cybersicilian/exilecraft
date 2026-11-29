@@ -1,0 +1,25 @@
+# Friendsgiving 2027: only the keys the pack changes; NeoForge fills in the rest with the mod's defaults.
+# Owner: the magic family (docs/progression/families/magic.md). Liquid experience is Liquid Resonance: it comes from
+# Resonance machines, never from mobs or players (design.md "What the pack removes"; Exile Core cancels vanilla XP).
+[kinetics]
+	# No XP from deployer or crushing-wheel kills: mob farms are not a Resonance source.
+	deployerKillDropXp = false
+	deployerMineDropXp = false
+	deployerCollectXp = false
+	# Mending leaves the pool.
+	deployerMendItem = false
+	crushingWheelKillDropXp = false
+
+	[kinetics.fluids]
+		# Liquid Resonance stays a placeable fluid (ruling R10: AE2's in-world transforms read #c:experience in the world).
+		experienceVaporizeOnPlacement = false
+		# Copying enchanted books is an item duplicator (rule 5). Written books, schematics and addresses still print.
+		enableEnchantedBookPrinting = false
+
+	[kinetics.enchantments]
+		# No over-cap enchantment levels: super enchanting is a number tier (rule 2) and is cut.
+		enchantmentMaxLevelExtension = 0
+
+	[kinetics.processing]
+		# Super experience is cut, so lightning no longer turns experience blocks into it.
+		regularLightningStrikeTransformXpBlockChance = 0.0

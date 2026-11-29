@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyed/concrete_stairs"
+    }
+  ],
+  "results": [
+    {
+      "id": "tfmg:concrete_stairs"
+    }
+  ]
+}

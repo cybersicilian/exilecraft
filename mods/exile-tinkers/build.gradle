@@ -104,6 +104,9 @@ dependencies {
     compileOnly "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
     localRuntime "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    // Act 0 (act0/): knapping's fit rule (com.cybersicilian.exile.rules.knapping) and Smithing XP (ExileXp) come
+    // from Exile Core's jar, as Frontier does (one copy of the rules in the pack).
+    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

@@ -1,0 +1,21 @@
+{
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "B B",
+    " S ",
+    "B B"
+  ],
+  "result": {
+    "count": 4,
+    "id": "light_bulb_addon_create_crafts_and__addions:pylon_segment"
+  },
+  "type": "minecraft:crafting_shaped"
+}

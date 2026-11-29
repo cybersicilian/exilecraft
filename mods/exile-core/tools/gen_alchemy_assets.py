@@ -19,9 +19,8 @@ A = "assets/exile_core"
 D = "data/exile_core"
 
 # blocks
-w(f"{A}/blockstates/alchemist_cauldron.json", {"variants": {"": {"model": "exile_core:block/alchemist_cauldron"}}})
-w(f"{A}/models/block/alchemist_cauldron.json", {"parent": "minecraft:block/cauldron"})
-w(f"{A}/models/item/alchemist_cauldron.json", {"parent": "exile_core:block/alchemist_cauldron"})
+# the cauldron's blockstate, models and textures are the art thread's (stations v4); the clay cauldron's come from
+# gen_clay_cauldron_art.py
 w(f"{A}/blockstates/alchemy_bench.json", {"variants": {"": {"model": "exile_core:block/alchemy_bench"}}})
 w(f"{A}/models/block/alchemy_bench.json", {"parent": "minecraft:block/fletching_table"})
 w(f"{A}/models/item/alchemy_bench.json", {"parent": "exile_core:block/alchemy_bench"})
@@ -47,12 +46,12 @@ for k, tex in {"flask": "minecraft:item/experience_bottle", "draught": "minecraf
                                     "textures": {"layer0": tex, "layer1": "minecraft:item/potion_overlay"}})
 
 # loot and mining
-for b in ("alchemist_cauldron", "alchemy_bench"):
+for b in ("cauldron", "alchemy_bench"):
     w(f"{D}/loot_table/blocks/{b}.json", {
         "type": "minecraft:block",
         "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"exile_core:{b}"}],
                    "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-w("data/minecraft/tags/block/mineable/pickaxe.json", {"replace": False, "values": ["exile_core:alchemist_cauldron"]})
+w("data/minecraft/tags/block/mineable/pickaxe.json", {"replace": False, "values": ["exile_core:cauldron"]})
 w("data/minecraft/tags/block/mineable/axe.json", {"replace": False, "values": ["exile_core:alchemy_bench"]})
 w(f"{D}/tags/block/alchemy_heat_sources.json", {"replace": False, "values": [
     "#minecraft:campfires", "#minecraft:fire", "minecraft:lava", "minecraft:magma_block"]})
@@ -72,7 +71,7 @@ def shapeless(name, items, result, count=1):
                                   "result": {"id": result, "count": count}})
 
 
-shapeless("alchemist_cauldron", ["minecraft:cauldron", "minecraft:glass_bottle"], "exile_core:alchemist_cauldron")
+# the cauldron's recipe (vanilla shape, #c:ingots/iron) and cauldron_from_vanilla are kept by hand
 shaped("alchemy_bench", ["BGB", "PPP"], {"B": "minecraft:glass_bottle", "G": "minecraft:glass", "P": "#minecraft:planks"}, "exile_core:alchemy_bench")
 shaped("paddle", ["P", "S", "S"], {"P": "#minecraft:planks", "S": "minecraft:stick"}, "exile_core:paddle")
 shapeless("ladle", ["minecraft:bowl", "minecraft:stick"], "exile_core:ladle")
@@ -95,7 +94,7 @@ w("data/minecraft/recipe/brewing_stand.json", {"neoforge:conditions": [{"type": 
 lang_path = os.path.join(R, f"{A}/lang/en_us.json")
 lang = json.load(open(lang_path))
 lang.update({
-    "block.exile_core.alchemist_cauldron": "Alchemist's cauldron",
+    "block.exile_core.cauldron": "Cauldron",
     "block.exile_core.alchemy_bench": "Alchemy bench",
     "item.exile_core.flask": "Flask",
     "item.exile_core.draught": "Draught",
@@ -174,9 +173,9 @@ lang.update({
     "exile_core.alchemy.masterwork": "Masterwork %s",
     "exile_core.alchemy.charges": "Charges %s/%s",
     "exile_core.alchemy.not_yet": "%s needs a system that isn't built yet",
-    "exile_core.alchemy.no_brewing_stand": "Brewing is done at the alchemist's cauldron",
+    "exile_core.alchemy.no_brewing_stand": "Brewing is done in a cauldron",
     "exile_core.alchemy.unknown_map": "No alchemy base called %s",
-    "exile_core.alchemy.look_at_cauldron": "Look at an alchemist's cauldron",
+    "exile_core.alchemy.look_at_cauldron": "Look at a cauldron",
 })
 lang.update(json.load(open(LANG_EXTRA)))
 with open(lang_path, "w") as f:

@@ -1,0 +1,20 @@
+{
+  "category": "building",
+  "key": {
+    "I": {
+      "tag": "c:nuggets/iron"
+    },
+    "W": {
+      "tag": "c:wires/iron"
+    }
+  },
+  "pattern": [
+    "IWI",
+    "IWI"
+  ],
+  "result": {
+    "count": 6,
+    "id": "light_bulb_addon_create_crafts_and__addions:electric_fence"
+  },
+  "type": "minecraft:crafting_shaped"
+}

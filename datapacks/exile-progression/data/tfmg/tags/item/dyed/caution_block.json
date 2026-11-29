@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfmg:white_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:orange_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:magenta_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:light_blue_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:yellow_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:lime_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:pink_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:gray_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:light_gray_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:cyan_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:purple_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:blue_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:brown_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:green_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:red_caution_block",
+      "required": false
+    },
+    {
+      "id": "tfmg:black_caution_block",
+      "required": false
+    }
+  ]
+}

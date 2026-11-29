@@ -104,9 +104,6 @@
   "oritech:fertilizer_block": {
     "build": 4
   },
-  "oritech:item_filter_block": {
-    "build": 4
-  },
   "oritech:basic_generator_block": {
     "build": 12
   },
@@ -114,12 +111,6 @@
     "build": 12
   },
   "oritech:lava_generator_block": {
-    "build": 12
-  },
-  "oritech:fuel_generator_block": {
-    "build": 12
-  },
-  "oritech:steam_engine_block": {
     "build": 12
   },
   "oritech:big_solar_panel_block": {
@@ -135,18 +126,6 @@
     "build": 12
   },
   "oritech:deep_drill_block": {
-    "build": 12
-  },
-  "oritech:drone_port_block": {
-    "build": 12
-  },
-  "oritech:spawner_controller_block": {
-    "build": 12
-  },
-  "oritech:enchanter_block": {
-    "build": 12
-  },
-  "oritech:enchantment_catalyst_block": {
     "build": 12
   },
   "oritech:cooler_block": {
@@ -197,18 +176,6 @@
     "first_run": 15
   },
   "oritech:reactor_controller": {
-    "build": 25,
-    "first_run": 15
-  },
-  "oritech:simple_augment_station": {
-    "build": 25,
-    "first_run": 15
-  },
-  "oritech:advanced_augment_station": {
-    "build": 25,
-    "first_run": 15
-  },
-  "oritech:arcane_augment_station": {
     "build": 25,
     "first_run": 15
   },
