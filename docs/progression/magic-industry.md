@@ -1,0 +1,62 @@
+# Magic meets industry (Acts 4-10)
+
+Ian, 2026-11-29: "later game down the magic line I'd like to explore industrialization intersected with magic". He
+picked all eight of the seams below from a question card the same day.
+
+**Why this is needed.** Magic and industry meet once, at Act 3: Resonium is refined into Liquid Resonance, and Create
+pipes carry it into mana pools, Source jars and the blood altar ([magic-roots.md](magic-roots.md), the Resonance
+Bridge). After that the two lines run side by side. The industry weave ([weave.md](weave.md)) hands parts from Create
+to Oritech, AE2, CelesTech and the rockets, and lists no magic mod at all. The magic ladder
+([magic-by-act.md](magic-by-act.md)) climbs through eldritch, legendary ink and the Codex without touching a machine.
+
+**The rule for every seam.** Each one plugs into a system that already exists. None adds a new currency, station or
+machine family. Each keeps magic-roots' rules: one owner per verb, one recipe per item, and nothing infinite before
+Act 7. Seams go both ways. Magic does work that industry can't, and industry makes what magic needs.
+
+## Magic doing industry's work
+
+| # | Seam | Act | Plugs into | What's built | Check first |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Spell turrets on the pipe.** A Create line feeds a Source jar by pipe, and the jar feeds Ars spell turrets beside it. A turret then works as a step in a production line. | 4 | Ars turrets (ledger rows kept, Act 3-4); the jar's fluid face (landed) | Probably nothing: turrets already draw from nearby jars. The work is a GameTest that pipes Resonance into a jar and fires a turret, plus a weave row | Turrets may only do verbs no machine owns, by the one-owner rule: Freeze (water to ice), Grow, Light, Conjure Water and Ignite. Break, Harvest and Place belong to Create's drills, harvesters and deployers. Decide whether turrets run those for anything |
+| 2 | **Resonance burns as fuel.** Liquid Resonance is a fuel in Diesel's engine, the pack's one combustion engine (Oritech's fuel generator is cut, R1). It only goes one way: no recipe turns power back into Resonance. | 7 | Diesel Generators' fuel data; Liquid Resonance (CEI's fluid under the pack's name) | One fuel entry in the data pack | Diesel Generators' 1.21.1 fuel format (data map or JSON). The rate: per hour of work, burning Resonance must give less than diesel. A garden-powered base is a choice of style, not the best way to power a base |
+| 3 | **Magic cleans pollution.** An Ars ritual tablet, *Ritual of Cleansing*, burns Resonance from nearby jars to take pollution out of its chunk. Less pollution means fewer raids. | 5 | Ars' ritual brazier (the one ritual system); Core's pollution (#16); raid pressure (`exile-legends` `ThreatPressure`, which is built to take a pollution source) | One ritual (a tablet item, an apparatus recipe, and a ritual class in Core's Ars compat) | Blocked until pollution exists (#16). Industry pays for pollution in Resonance, so a polluting base needs a garden or an altar. A machine scrubber would be a second owner, so magic is the only cleanup |
+| 4 | **AE2 runs the stations.** AE2 pattern providers and Create funnels feed the mana pool (items dropped in), the enchanting apparatus's pedestals and the blood altar, so late magic crafting can be automated like any other line. | 7 | AE2 (Act 7); the three Shape stations (magic-roots) | Mostly native. The work is a check of each station in game, plus weave rows. A small adapter is needed only where a station has no item face | Whether the apparatus starts a craft from pedestals that were filled by automation, and whether the pool takes items from a funnel or chute |
+
+## Industry making magic
+
+| # | Seam | Act | Plugs into | What's built | Check first |
+| --- | --- | --- | --- | --- | --- |
+| 5 | **Charged certus is Resonium.** The Materials tab already says Act 7 Resonium is "the charge in certus quartz". A Create spout fills certus with Liquid Resonance to make charged certus, and that recipe replaces the AE2 charger's (one recipe per item). Charged certus then feeds fluix, legendary ink and grown foci. | 7 | Create filling recipes; AE2's charged certus; legendary ink (certus) | One filling recipe; cut the charger's charged-certus recipe | What else the charger makes. If nothing is left, the charger is cut, and the weave's "Oritech coil → charger" row moves to whichever part AE2 needs next. The alternative is to keep the charger and make it take Resonance, which needs a mixin, so it is not recommended |
+| 6 | **Accelerator star matter.** Oritech's particle accelerator (Act 8) smashes Resonium, or a fallen star (Spellcraft, #528), into CelesTech's stellar matter, the input to the stellar tier. The Starfall feeds space. | 8→9 | Oritech particle collisions (kept, `recipe:oritech:particle/*`); `celestech:stellar_matter` | One collision recipe | How CelesTech makes stellar matter today. One recipe per item: this either replaces that recipe or becomes the second input of the same one |
+| 7 | **Mana implants.** CelesTech's implant table makes three implants: one that grows the bar, one for regeneration, and one for cast speed. They are Iron's attributes (`max_mana`, `mana_regen`, `cast_time_reduction`) added by the implant. | 9 | The one implant system (CelesTech's, #240; Core implant rules, #19); magic-by-act finding 8 | Three implant definitions in the CelesTech adapter | That #240's adapter can grant attribute modifiers. Each implant adds one attribute and has no tiers. A tier that only raises the number is a stat-only collision (material roles) |
+| 8 | **Reach foci from Reach tech.** Each Act 10 Reach's focus is built from its own tech material and casts that Reach's school (magic-by-act finding 10). The part is made at the Engineering bench, and the focus is assembled on the enchanting apparatus, so a Reach focus needs both skills. | 10 | The Reaches' materials (Materials tab); the foci (not built yet, #121) | Four focus recipes, once foci exist | The table below. Foci don't exist yet: this waits on the focus items |
+
+| Reach | Tech material | Focus school | The focus's verb (one each) |
+| --- | --- | --- | --- |
+| The Gearward (motion) | Spring steel (Tensium) | Evocation | Stores a cast and releases it on the next swing, like spring steel stores a strike |
+| The Kiln (heat) | Kiln glass (Pyrrhium) | Fire | Casts without any fuel or reagent: starfire heat |
+| The Stormwire (current) | Charged copper (Fulgurium) | Lightning | Chains: each cast jumps on to one more target |
+| The Prism (light) | Starlit crystal (Prismium) | Holy | Splits one beam into three, like the Stellar Cannon's lens |
+
+The verbs are proposals that follow the Materials tab's smithing column. Ian picks or rewrites them when the foci
+are built.
+
+## Enforcing it
+
+`tools/progression/check_weave.py` checks only the industry mods. Adding Iron's, Ars, Botania, Neo Vitae and CEI to
+`weave.json` would make the seams above checked rows, and would flag a magic mod that takes no part from industry,
+or the other way round, as an island. Seam 1's row is a flow, checked in game. Seams 5, 6 and 8 are part hand-offs,
+checked against the recipes.
+
+## Order to build
+
+The data-only seams come first, and the blocked ones wait:
+
+1. Seams 5 and 6: one recipe each, Act 7-8.
+2. Seam 2: one fuel entry.
+3. Seams 1 and 4: in-game checks and weave rows.
+4. Seam 7, with #240.
+5. Seam 3, after #16.
+6. Seam 8, after the foci.
+
+Tracked in #558.
