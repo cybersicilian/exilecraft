@@ -116,7 +116,6 @@ Industry weave (2026-11-29, `main`, uncommitted at writing): detail moved to [do
 
 Magic (2026-11-29, `main`, uncommitted at writing): the pack's magic is now *The Resonant Art*, one system across Iron's Spells, Ars Nouveau 5.13.5, Botania (1.21.1-457-SNAPSHOT, upstream's beta port) and Neo Vitae 1.1.54 (Blood Magic's 1.21.1 rewrite). Mana pools, Source jars and the altar have Liquid Resonance faces for Create pipes (2026-11-29, #384 closed); Ars' Source costs return in [#509](https://github.com/cybersicilian/friendsgiving-mc-27/issues/509). Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
-
 Exile Core world systems (#16, 2026-11-29): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 Materials (#52, partial, branch `claude/materials-table`): the design metal/ore rows, heat and process descriptions are recorded in `datapacks/exile-progression/data/exile_core/exile/materials/materials.json`. Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
@@ -138,7 +137,6 @@ Progression ledger (PR #113, 2026-11-29): Detail: [docs/handoff/pack-state.md](d
 #37 partial on `claude/broken-not-gone`: Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
 The Tinkers slice is recorded in the 2026-11-28 delta below.
-
 
 Block art in vanilla style (2026-11-29, branch `claude/block-art-style`, #297): Detail: [docs/handoff/pack-state.md](docs/handoff/pack-state.md).
 
@@ -333,7 +331,6 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 - [#236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/236): bestiary pages for the Legends shade, peddler and wayfarer.
 - [#17](https://github.com/cybersicilian/friendsgiving-mc-27/issues/17): keep future registries, value tables and Ledger objectives data-driven; later implement and validate drop-in generated content against the design bible.
 
-
 - The toolchain builds on Ian's Mac (#2 closed). The cloud cannot reach maven.neoforged.net, so compile through the Mac session. The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
 - Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
 - The cloud container and the device VM cannot reach Modrinth or CurseForge. Resolve Modrinth versions through the Mac's built-in browser (API fetch) or on the Mac; CurseForge only through packwiz on the Mac.
@@ -375,7 +372,6 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-29 11:59 MST** · local-agent-mode-eng-journal · `h-62b375` — Branch claude/weather-relief, merged into main. **Next:** Commit claude/weather-relief and merge it into main when Ian says so (main still has the GameTestHolder crash). **Issues:** opened #510, #511; closed #481, #482.
 - **2026-11-29 11:46 MST** · local-agent-mode-eng-journal · `h-31ebfe` — Exile Commons: server-wide inflation (price level from coin census vs demand, scales town prices, traveller cut and upkeep; /commons economy), counterfeiting (Coin Die on an anvil, Smithing 30/50/70, forged-quality component, purse refuses via new Core Purse.… **Next:** #504 calibrate inflation defaults in a playtest; #506 close the merchant payment-slot gap for forged coins; #505 coin turret once Core's turret core lands (fork h-51b12c); #507 Numismatics machines o… **Issues:** opened #504, #505, #506, #507.
 <!-- /composite:deltas -->
