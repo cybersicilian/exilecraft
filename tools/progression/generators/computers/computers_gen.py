@@ -20,9 +20,10 @@ tinkers tools"). It also writes, from TOOL_JOBS:
   - datapacks/exile-progression/data/exile_core/computercraft/turtle_upgrade/tinkers_<job>.json: one CC tool upgrade
     per job, taking any tool in the job's tag. CC keeps the whole stack, so materials, modifiers, wear and Tinkers'
     own harvest logic carry over.
-  - mods/exile-core/.../data/exile_core/tags/item/turtle_tools[/<job>].json: the job tags, disjoint so one tool
-    makes one kind of turtle. Exile Core's TurtleToolDamageMixin reads the umbrella tag: a turtle hits with its
-    tool's own attack damage.
+  - datapacks/exile-progression/data/exile_core/tags/item/turtle_tools[/<job>].json: the job tags, disjoint so one
+    tool makes one kind of turtle. They ship beside the upgrades, not in Exile Core: CC builds a creative-tab turtle
+    from each upgrade's first item at server start and throws on an empty tag (found 29 Nov 2026). Exile Core's
+    TurtleToolDamageMixin reads the umbrella tag: a turtle hits with its tool's own attack damage.
 What else the family relies on lives in Exile Core and is edited there, not here:
   - data/exile_core/tags/block/needs_power.json: computers, turtles and the redstone relay emit redstone only with
     a power source beside them (PowerCells, "redstone runs on electricity").
@@ -39,7 +40,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.d
 DP = os.path.join(ROOT, "datapacks/exile-progression/data/computercraft/recipe")
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/computers.csv")
 UPGRADES = os.path.join(ROOT, "datapacks/exile-progression/data/exile_core/computercraft/turtle_upgrade")
-CORE_TAGS = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/tags/item")
+TOOL_TAGS = os.path.join(ROOT, "datapacks/exile-progression/data/exile_core/tags/item")
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 LOADED = [{"type": "neoforge:mod_loaded", "modid": "computercraft"}]
 NS = "computercraft"
@@ -261,8 +262,8 @@ def main(argv):
         write_json(os.path.join(DP, name + ".json"), OFF)
     for job, adjective, breakable, tools in TOOL_JOBS:
         write_json(os.path.join(UPGRADES, f"tinkers_{job}.json"), tool_upgrade(job, adjective, breakable))
-        write_json(os.path.join(CORE_TAGS, "turtle_tools", job + ".json"), tag([f"tconstruct:{t}" for t in tools]))
-    write_json(os.path.join(CORE_TAGS, "turtle_tools.json"), tag([f"#exile_core:turtle_tools/{j[0]}" for j in TOOL_JOBS]))
+        write_json(os.path.join(TOOL_TAGS, "turtle_tools", job + ".json"), tag([f"tconstruct:{t}" for t in tools]))
+    write_json(os.path.join(TOOL_TAGS, "turtle_tools.json"), tag([f"#exile_core:turtle_tools/{j[0]}" for j in TOOL_JOBS]))
     with open(LEDGER, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(COLS)

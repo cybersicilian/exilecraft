@@ -37,8 +37,9 @@ gold recipes for that tier are off: gold's role is gilding, not electronics.
   and 17 switched off: the command computer, the two player-head easter eggs, the from-scratch gold advanced
   computer and pocket computer, and the twelve display recipes for CC's diamond tool and crafting table upgrades.
 - `datapacks/exile-progression/data/exile_core/computercraft/turtle_upgrade/tinkers_*.json`: the five Tinkers tool
-  upgrades (below), each loaded only with Tinkers. Their job tags are Exile Core's
-  `data/exile_core/tags/item/turtle_tools[/<job>].json`.
+  upgrades (below), each loaded only with Tinkers, and their job tags `data/exile_core/tags/item/turtle_tools[/<job>].json`
+  beside them. The tags must ship with the upgrades: CC builds a creative-tab turtle from each upgrade's first item
+  when the server starts, and an empty tag crashes it.
 - `mods/exile-core/.../mixin/compat/computercraft/TurtleToolDamageMixin.java` (with `compat/computercraft/
   TurtleToolStats`): a tool turtle hits with its tool's attack damage. CC's fake player never ticks, so it never
   picks up the held tool's attribute modifiers and every turtle would hit for the same 1 times CC's multiplier.
