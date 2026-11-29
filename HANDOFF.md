@@ -297,7 +297,6 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 
 **Older branch note (`user/Ian` versus `main`, 2026-11-29 05:30):** moved to [docs/handoff/pack-state.md](docs/handoff/pack-state.md); see Where things live for which branch carries the pack now.
 
-
 More GameTest gotchas, from #9:
 - The GameTest world (`mods/exile-frontier/run/world`) persists between runs, so a one-shot test such as the Keeper kill fails on a rerun until that folder is deleted.
 - The GameTest world is flat, with no TerraBlender biomes. Test biomes with `runServer`.
@@ -328,10 +327,10 @@ More GameTest gotchas, from #9:
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - **2026-11-29 14:57 MST** · local-agent-mode-eng-journal · `main` `b10bdc8`→`76facb7` (1 commit) · `h-acaabc` — Rails cut reverted (b10bdc85): Ian, "We like minecarts. Undo this". Every file 84f1e756 changed is restored and its HANDOFF lines dropped; design call vanilla 3 now reads "Decided: keep". #538 closed as not planned. **Decided:** Minecarts and rails stay at Act 1 alongside Create trains at Act 5 (design call vanilla 3 decided: keep), so it should not be raised again. **Issues:** closed #538.
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-29 14:55 MST** · local-agent-mode-eng-journal · `h-5e7e21` — CC: Tweaked 1.122.0 is in the pack (#534) on branch claude/cc-tweaked-a86bed (de886b7e, 1727d05b, 8d224ac1, not pushed). **Next:** #553: pin mezz_config so the pack boots without BOOT_SKIP=jei. **Issues:** opened #534, #539, #544, #553.
 - **2026-11-29 14:53 MST** · local-agent-mode-eng-journal · `h-d18b28` — Design pass (docs only, uncommitted): docs/invasions-and-defense.md proposes 13 invasions (Acts 1-11), one defence verb each, on a shared RaidRole set (fighter, breacher, climber, sapper, thief, arsonist, flier, bombard) plus when/target fields; what each lea… **Next:** #554 Ian's calls (keep all 13? **Issues:** opened #554, #555, #556, #557.
 - **2026-11-29 14:48 MST** · local-agent-mode-eng-journal · `h-580880` — Ian reviewed the combat-class pass in session (#540 closed): every item kept except the Hide drum, with Mace and Quarterstaff added; all 16 boss trophy parts and the Starforge transfer kept. **Next:** #547: perk trees, unlocks and flat bonuses for the 30 skills (agents draft, Ian reviews). **Late for:** `h-051cd1`. **Issues:** opened #547, #548; closed #540.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-29 14:46 MST** · local-agent-mode-eng-journal · `h-51b12c` — #530 fixed on branch claude/turret-530-54bd84 (9619a72c). **Next:** Integrator: merge claude/turret-530-54bd84. **Issues:** opened #546; closed #512, #530.
 - **2026-11-29 14:36 MST** · local-agent-mode-eng-journal (after codex-mcp-client) · `h-e2c5dc` — #289 knapping clarity seen in a dev client and closed. **Next:** Integration should take bd2b0318 (#519 re-fix) and 58684d0a (the tour) from claude/client-checks-240fab. **Issues:** closed #289.
 - **2026-11-29 14:34 MST** · local-agent-mode-eng-journal · `h-051cd1` — Combat-class design pass (docs only, uncommitted): docs/progression/combat-classes.md groups the seven Fight skills into four archetypes (Melee, Ranged, Magic, Summoning) with group roles (Guard, Trapper, Healer, Bard) and gives each something at every act 0-… **Next:** #540 Ian's verdicts; then #542 (Exile Tinkers class tool types) and #543 (trophy parts, accessories, wireless resupply, sentry acts). **Issues:** opened #540, #541, #542, #543.
