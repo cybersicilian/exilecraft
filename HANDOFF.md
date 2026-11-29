@@ -65,7 +65,7 @@ Family audit #343 (2026-11-29): runtime checks all declared members from loaded 
 
 Crucible ([#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288)): the pinned Neo Tinkers copper fluid has the common tag. `CrucibleGameTest` passes with `-PwithTinkers`; suite failures: two family tests, plus an arrow turret on rerun. Client check remains.
 
-Knapping clarity (2026-11-29, #289): synced hard/soft item tags classify tooltips and the first-stone hint; completed knapped and cast parts queue pickup guidance without advancing pickup leads. The unused Verdigris chert placeholder was removed until an item exists. Tag memberships must stay aligned with stone rows when datapacks change them. Static data checks passed; build and in-game checks are pending.
+Knapping clarity (#289, closed 2026-11-29): soft/hard stone tooltips, the hard-stone-only first-stone note and the first-head note for knapped heads all seen in a dev client (Lens tour `knapping`). Tag memberships must stay aligned with stone rows when datapacks change them.
 
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
@@ -235,7 +235,6 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - [#286](https://github.com/cybersicilian/friendsgiving-mc-27/issues/286): clay forming controls: no accidental form change when clay runs out, backward cycling, a whole-form view or layer count.
 - [#287](https://github.com/cybersicilian/friendsgiving-mc-27/issues/287): native copper has no source; the first_copper hint and its melting row are dead.
 - [#288](https://github.com/cybersicilian/friendsgiving-mc-27/issues/288): verify crucible pours: casting matches `#c:molten_copper`, the crucible makes `tconstruct:molten_copper`.
-- [#289](https://github.com/cybersicilian/friendsgiving-mc-27/issues/289): knapping clarity: soft-stone tooltip on servers, hint matches, empty chert tag, head hints.
 - [#274](https://github.com/cybersicilian/friendsgiving-mc-27/issues/274): Ian's verdicts on the inspiration wave in `docs/inspiration/`.
 - [#298](https://github.com/cybersicilian/friendsgiving-mc-27/issues/298): Carry On gated by Construction. [#299](https://github.com/cybersicilian/friendsgiving-mc-27/issues/299): hunt trophies that ward settlements.
 - [#314](https://github.com/cybersicilian/friendsgiving-mc-27/issues/314): bug collecting (Bok's Butterflies, critter jars). [#315](https://github.com/cybersicilian/friendsgiving-mc-27/issues/315): rockhounding specimens. [#316](https://github.com/cybersicilian/friendsgiving-mc-27/issues/316): husbandry on the shared genome, Naturalist for wild species.
