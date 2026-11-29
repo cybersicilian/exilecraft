@@ -700,5 +700,9 @@
   "exile_core.stockpile.view.hint": "Click: take one. Shift: a stack.",
   "exile_core.stockpile.view.count": "%s here",
   "exile_core.stockpile.view.on_top": "On top: click to take",
-  "exile_core.stockpile.view.buried": "Buried under other blocks"
+  "exile_core.stockpile.view.buried": "Buried under other blocks",
+  "block.exile_core.storehouse_controller": "Storehouse Controller",
+  "block.exile_core.storehouse_rack": "Storehouse Rack",
+  "exile_core.multiblock.formed": "The structure is complete.",
+  "exile_core.multiblock.unformed": "The structure is not complete."
 }

@@ -68,7 +68,7 @@ public final class StockpileEvents {
         StockpileData data = StockpileData.get(level);
         Stockpiles.Area area = data.containing(pos);
         if (area == null) return false;
-        int per = StockpileSizeTable.INSTANCE.perCell();
+        int per = data.perCell(area);
         BlockState here = level.getBlockState(pos);
         if (here.is(StockpileRegistry.PILE.get())) {
             if (!(level.getBlockEntity(pos) instanceof StockpilePileBlockEntity pile) || pile.item() != stack.getItem() || pile.count() >= per) return false;

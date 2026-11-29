@@ -251,10 +251,11 @@ public final class StockpileService implements StockpileAccess {
 
         Item item = left.getItem();
         if (item instanceof BlockItem bi && !(bi.getBlock() instanceof EntityBlock)) {
-            int per = StockpileSizeTable.INSTANCE.perCell();
+            StockpileData data = StockpileData.get((ServerLevel) level);
             BlockState place = bi.getBlock().defaultBlockState();
             // Top up what is already there: piles of this block, and single blocks of it (which become piles).
             for (Stockpiles.Area area : areas(level, a, b)) {
+                int per = data.perCell(area);
                 for (Pos p : area.cellsIn(StockpileData.pos(a), StockpileData.pos(b))) {
                     if (left.isEmpty() || per < 2) break;
                     BlockPos bp = StockpileData.block(p);

@@ -137,7 +137,7 @@ public final class StockpileWatcher {
                 : BuiltInRegistries.ITEM.getKey(a.item()).compareTo(BuiltInRegistries.ITEM.getKey(b.item())));
         BlockPos owner = StockpileData.block(now.stakeA());
         if (level.isLoaded(owner) && level.getBlockEntity(owner) instanceof StickPostBlockEntity be) {
-            be.sync(now, used, now.capacity() * StockpileSizeTable.INSTANCE.perCell(), counts.size(), lines);
+            be.sync(now, used, now.capacity() * data.perCell(now), counts.size(), lines);
         }
         return now;
     }

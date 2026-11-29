@@ -40,7 +40,7 @@ public final class StockpileView {
         int used = 0;
         for (StockpilePayloads.Entry e : entries) used += e.count();
         PacketDistributor.sendToPlayer(player, new StockpilePayloads.View(post, used,
-                area.capacity() * StockpileSizeTable.INSTANCE.perCell(), area.height(), StockpileData.get(level).cap(area), entries));
+                area.capacity() * StockpileData.get(level).perCell(area), area.height(), StockpileData.get(level).cap(area), entries));
     }
 
     static void take(ServerPlayer player, StockpilePayloads.Take msg) {

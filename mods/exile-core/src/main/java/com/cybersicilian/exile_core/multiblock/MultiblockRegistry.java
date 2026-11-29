@@ -1,0 +1,28 @@
+package com.cybersicilian.exile_core.multiblock;
+
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.multiblock.storehouse.StorehouseGameTest;
+import com.cybersicilian.exile_core.multiblock.storehouse.StorehouseRegistry;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+
+/**
+ * Exile Core's multiblock framework (#16; design bible: Multiblocks), started by one call from {@code ExileCore}:
+ * the definition table (reloaded from {@code data/<ns>/exile/multiblocks/}), the watcher that wakes controllers on
+ * nearby block changes, the {@link ExileServices#multiblocks()} service, and the machines built on it (the storehouse).
+ * Another mod's machine needs none of this registered here: it subclasses {@link MultiblockControllerBlock} and
+ * {@link MultiblockControllerBlockEntity}, registers them itself and ships a definition file.
+ */
+public final class MultiblockRegistry {
+    private MultiblockRegistry() {}
+
+    public static void init(IEventBus modBus) {
+        ExileServices.installMultiblocks(MultiblockService.INSTANCE);
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(MultiblockTable.INSTANCE));
+        NeoForge.EVENT_BUS.register(new MultiblockWatcher());
+        StorehouseRegistry.init(modBus);
+        modBus.addListener((RegisterGameTestsEvent e) -> e.register(StorehouseGameTest.class));
+    }
+}
