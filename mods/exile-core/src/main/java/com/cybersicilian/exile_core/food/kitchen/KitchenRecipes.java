@@ -33,8 +33,15 @@ import net.minecraft.world.item.ItemStack;
 public final class KitchenRecipes extends SimpleJsonResourceReloadListener {
     public static final KitchenRecipes INSTANCE = new KitchenRecipes();
 
-    /** {@code icon} is what a ghost of this ingredient shows (the item, or the tag's first member once tags are bound). */
-    public record Ingredient(String label, Predicate<ItemStack> test, int count, java.util.function.Supplier<ItemStack> icon) {}
+    /** {@code item} or {@code tag} is set (the other null), so a recipe viewer can show what goes in. */
+    public record Ingredient(String label, Predicate<ItemStack> test, int count, Item item, TagKey<Item> tag) {
+        /** What a ghost of this ingredient shows (the item, or the tag's first member once tags are bound). */
+        public java.util.function.Supplier<ItemStack> icon() {
+            return () -> item != null ? new ItemStack(item, count)
+                    : BuiltInRegistries.ITEM.getTag(tag).flatMap(set -> set.stream().findFirst())
+                            .map(h -> new ItemStack(h, count)).orElse(ItemStack.EMPTY);
+        }
+    }
 
     public record Recipe(ResourceLocation id, Item output, int count, List<Ingredient> ingredients, List<String> needs,
                          int ring, double seconds, double calories, Double xp) {
@@ -44,6 +51,9 @@ public final class KitchenRecipes extends SimpleJsonResourceReloadListener {
     private final Map<ResourceLocation, Recipe> recipes = new TreeMap<>();
 
     private KitchenRecipes() { super(new Gson(), "exile/kitchen_recipes"); }
+
+    /** Loads the files directly (a remote client's copy, from {@code viewer/ViewerTables}). */
+    public void load(Map<ResourceLocation, JsonElement> files) { apply(files, null, null); }
 
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
@@ -69,12 +79,10 @@ public final class KitchenRecipes extends SimpleJsonResourceReloadListener {
             int count = GsonHelper.getAsInt(i, "count", 1);
             if (i.has("tag")) {
                 TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(GsonHelper.getAsString(i, "tag")));
-                ings.add(new Ingredient("#" + tag.location(), s -> s.is(tag), count,
-                        () -> BuiltInRegistries.ITEM.getTag(tag).flatMap(set -> set.stream().findFirst())
-                                .map(h -> new ItemStack(h, count)).orElse(ItemStack.EMPTY)));
+                ings.add(new Ingredient("#" + tag.location(), s -> s.is(tag), count, null, tag));
             } else {
                 Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(GsonHelper.getAsString(i, "item")));
-                ings.add(new Ingredient(item.getDescriptionId(), s -> s.is(item), count, () -> new ItemStack(item, count)));
+                ings.add(new Ingredient(item.getDescriptionId(), s -> s.is(item), count, item, null));
             }
         }
         List<String> needs = new ArrayList<>();

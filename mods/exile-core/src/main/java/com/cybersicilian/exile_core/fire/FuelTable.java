@@ -46,6 +46,9 @@ public final class FuelTable extends SimpleJsonResourceReloadListener {
         super(new Gson(), "exile/fuel");
     }
 
+    /** Loads the files directly (a remote client's copy, from {@code viewer/ViewerTables}). */
+    public void load(Map<ResourceLocation, JsonElement> files) { apply(files, null, null); }
+
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         double per = FireRules.ENERGY_PER_BURN_TICK;

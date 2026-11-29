@@ -65,6 +65,9 @@ public final class ExileCore {
         com.cybersicilian.exile_core.storage.StockpileRegistry.init(modBus);
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
         com.cybersicilian.exile_core.keep.KeptState.init(modBus);
+        // The data tables a recipe viewer reads, shared with joining clients (viewer/ViewerTables).
+        com.cybersicilian.exile_core.viewer.ViewerTables.init(modBus);
+        com.cybersicilian.exile_core.viewer.ViewerTables.shareCore();
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());

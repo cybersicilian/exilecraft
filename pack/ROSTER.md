@@ -16,6 +16,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Curios API | `curios` | 9.6.1+1.21.1 | LGPL-3.0-or-later |  |
 | Almost Unified | `almostunified` | 1.21.1-1.4.2+neoforge | LicenseRef-All-Rights-Reserved |  |
 | EMI | `emi` | 1.1.24+1.21.1+neoforge | MIT |  |
+| JEI | `jei` | 19.76.1.484 | MIT | Never seen: EMI hides its UI and reads its plugins, so Create, its addons, Apotheosis, Iron's Spells, Chipped and ~30 more JEI-only mods show in EMI |
 | Jade 🔍 | `jade` | 15.10.6+neoforge | CC-BY-NC-SA-4.0 |  |
 | Storage Drawers | `storagedrawers` | 1.21.1-13.11.4 | MIT | Bulk storage for blocks and items; counts as a stockpile. Compacting drawers and the conversion and void upgrades stay; recipes need resonance crystals or another magical element; AE2 disks take over at higher tiers (Ian, 2026-11-28; #76) |
 | Sophisticated Backpacks | `sophisticated-backpacks` | 1.21.1-3.26.23.2263 | ARR | Worn in a Curios slot; tiers and upgrades on the act ladder (#95) |
@@ -281,7 +282,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 
 Mekanism and Thermal (Oritech instead), Cooking for Blockheads (our own kitchen), Modonomicon (no menus), Create: Numismatics (our coins),
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
-Tough As Nails, Cold Sweat, Botania, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Ars Nouveau (Iron's Spells is the one magic system), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
+Tough As Nails, Cold Sweat, Botania, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Ars Nouveau (Iron's Spells is the one magic system), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, KubeJS (data packs instead).
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
 
 ## Set aside

@@ -126,6 +126,8 @@ public final class Act0 {
         NeoForge.EVENT_BUS.addListener(Act0::addReloadListeners);
         NeoForge.EVENT_BUS.addListener(KnapEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BarkStrips::onToolModify);
+        // Knapping's patterns and stones go to joining clients too, for the recipe viewer (Exile Core's ViewerTables).
+        com.cybersicilian.exile_core.viewer.ViewerTables.share("exile/knapping", files -> new KnapTable().load(files));
     }
 
     /**

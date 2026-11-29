@@ -98,6 +98,11 @@ dependencies {
     localRuntime "maven.modrinth:DGaH8Rh0:${apothic_attributes_version}"
     localRuntime "maven.modrinth:pL8MtgqY:${apothic_enchanting_version}"
 
+    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
+    // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
+    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+
     // Exile Frontier's Foundry stone breaker hook (FoundryStone.registerBreaker). Optional at runtime: only
     // compat/FrontierCompat names its classes, behind ModList.isLoaded("exile_frontier"). Resolved from the
     // composite build; Frontier needs Exile Core at runtime.

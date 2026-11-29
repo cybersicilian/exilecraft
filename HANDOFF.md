@@ -119,6 +119,7 @@ Own textures for the Foundry and redwood (2026-11-29, branch `claude/project-thr
 
 - Agents: #246 medium — compile `claude/project-thread-vllzhc` on the Mac and playtest the diegetic cues (ghosts, glance dial, Notes, carved text, HUD); done when each check passes or has a fix.
 - Human (Ian): #247 small — keep or replace the cryopod and landmark title cards.
+- Agents: #252 small — open every EMI page in a dev client (host and a joined client), with JEI; done when each box is ticked.
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
 - Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
 
@@ -192,6 +193,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Open work
 
+- [#252](https://github.com/cybersicilian/friendsgiving-mc-27/issues/252): EMI pages playtest. [#253](https://github.com/cybersicilian/friendsgiving-mc-27/issues/253): EMI pages for the remaining in-world verbs.
 - [#228](https://github.com/cybersicilian/friendsgiving-mc-27/issues/228): roped stockpiles. Compile, playtest, the listed gaps and the art requests.
 - [#226](https://github.com/cybersicilian/friendsgiving-mc-27/issues/226): ghost icons for third-party slots.
 
@@ -299,6 +301,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Decisions
 
+- **EMI explains the world (2026-11-29).** Every hands-on process has an EMI category drawn on the Ledger's paper with real block textures (`exile_core/compat/emi`, `ExileEmi.Page`); crafting recipes are filed by station (By Hand, Crafting Stump) instead of EMI's Crafting table. Server data tables reach joining clients through `viewer/ViewerTables` (shared on datapack sync; a mod adds a folder with `ViewerTables.share`). JEI joins the pack (reversing "EMI only") because Create, its addons, Apotheosis, Iron's Spells and ~30 more mods register only with JEI; EMI hides JEI's UI. New hands-on systems ship their EMI page with them.
 - 2026-11-29: redwood signs use mangrove's sign art, like the rest of redwood's textures. The sign board, hanging sign and hanging-sign GUI must be real files under `exile_wilderness/textures` (the sign renderer and Amendments read them by wood-type name). `tools/textures/redwood_signs.py` writes them from the 1.21.1 client jar. Check `logs/latest.log` for `Missing textures in model exile_` after a launch.
 - 2026-11-29 (Ian): no expository on-screen text; feedback is diegetic. Action-bar messages are removed (not restyled) and replaced by Exile Core's cue kit; hints go to the Ledger's Notes; the HUD carries no words or numbers. Guide: `docs/feedback.md`.
 
@@ -380,6 +383,7 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 
 ## Deltas
 
+- 2026-11-29: EMI pages for every hands-on process and table sync to joining clients (compiles on the Mac, not yet played), JEI added to the pack. Opens #252, #253. (Written by hand.)
 - 2026-11-29: roped stockpiles on `claude/stockpile-view` (uncompiled): stick posts and cordage replace stakes, live height, piles of 8, rope cordon, floor and tally slate, corner-post view, old stakes convert; pack-wide ghost-icon helper. Opens #226, #228. (Written by hand: the eng-journal merge_handoff tool was not reachable from this session.)
 - 2026-11-29: Act 0 by hand: crafting stump and 1x1 grid, stockpiles and items-only storage, inventory rows, campfire tier and bow drill, knapping, clay forming, pit kiln, charcoal pit, crucible and moulds, first-hour hints, wake log, cryopod sounds. Closes #156; opens #164-#170.
 - 2026-11-29: wiki renders 3D inventory icons (Java model elements, GeckoLib machines, Bedrock vanilla mob geometry) and adds in-game tooltips, ponder steps and advancements; ~300 pages still lack an icon (mostly Twilight Forest mobs drawn by code, and our own exile_frontier items without art). sync_art.py refreshes the PixelLab art zip.

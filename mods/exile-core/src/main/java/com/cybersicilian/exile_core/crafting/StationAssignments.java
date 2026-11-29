@@ -62,6 +62,9 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
 
     private StationAssignments() { super(new Gson(), "exile/stations"); }
 
+    /** Loads the files directly (a remote client's copy, from {@code viewer/ViewerTables}). */
+    public void load(Map<ResourceLocation, JsonElement> files) { apply(files, null, null); }
+
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         stations.clear();
@@ -103,6 +106,9 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         ExileCore.LOGGER.info("Exile Core: {} stations; {} recipe, {} prefix, {} output tag and {} mod assignments",
                 stations.size(), byRecipe.size(), byPrefix.size(), byOutputTag.size(), byMod.size());
     }
+
+    /** Every station a file defines (for the recipe viewer). */
+    public java.util.Collection<Station> stations() { return java.util.List.copyOf(stations.values()); }
 
     public Station station(ResourceLocation id) {
         Station s = stations.get(id);

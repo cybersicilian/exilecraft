@@ -72,6 +72,13 @@ public final class KnapTable extends SimpleJsonResourceReloadListener {
         super(GSON, "exile/knapping");
     }
 
+    /** Loads the files directly (a remote client's copy, shared through Exile Core's {@code ViewerTables}). */
+    public void load(Map<ResourceLocation, JsonElement> files) { apply(files, null, null); }
+
+    /** Every head pattern in wheel order, and every stone family (for the recipe viewer). */
+    public static List<Pattern> patterns() { return patterns; }
+    public static List<Stone> stones() { return stones; }
+
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         List<Pattern> patternRows = new ArrayList<>();

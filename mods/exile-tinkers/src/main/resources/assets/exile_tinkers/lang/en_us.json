@@ -75,5 +75,6 @@
   "material.exile_tinkers.rawhide.flavor": "Untanned, and it shows",
   "modifier.exile_tinkers.retwined": "Retwined",
   "modifier.exile_tinkers.retwined.flavor": "Frays, and is twisted back",
-  "modifier.exile_tinkers.retwined.description": "Tool can be repaired at the Tinker Station with plant fibre or cordage."
+  "modifier.exile_tinkers.retwined.description": "Tool can be repaired at the Tinker Station with plant fibre or cordage.",
+  "emi.category.exile_tinkers.knapping": "Knapping"
 }
