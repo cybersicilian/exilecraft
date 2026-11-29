@@ -95,6 +95,7 @@ Inspiration waves waiting on Ian: #274, #451, #473, the Acts 5-11 plot, mechanic
 - Agents: [#586](https://github.com/cybersicilian/friendsgiving-mc-27/issues/586) small (dev client): in-game look at the aesthetic pass's ~140 redrawn textures (Wake Hall pods, anvil, Core blocks and items, coin piles, Oritech ores); done when every box on the issue is ticked or split off.
 - Agents: [#585](https://github.com/cybersicilian/friendsgiving-mc-27/issues/585) medium: Oritech items and fluids redrawn to the pixel rules (75 items flagged); done when style_audit flags none but deliberate glow.
 - Agents: [#527](https://github.com/cybersicilian/friendsgiving-mc-27/issues/527) small: the Sedgemere pool (`minecraft:lake` with `in_square`) crashes chunk generation ("Requested chunk unavailable"); done when pools never read outside the 3×3 region and a run through Sedgemere chunks generates cleanly.
+- Agents: [#603](https://github.com/cybersicilian/friendsgiving-mc-27/issues/603) small: three Core GameTests fail on main (turret, Iron's dual cast, blizzard roof); done when they pass or the cause is recorded.
 - Agents: #510 small: positionless `isRaining()`/`isThundering()` under WS&T (cauldrons, sleeping); done when a `-PwithWeather2` GameTest fills a cauldron under a storm only.
 - Agents: #480 medium (client): boot with WS&T, tour each storm, spark-profile one; done when the boot test passes and particle rates are set.
 - Agents: #490 medium: Create: Gunsmithing at runtime, then PRs for `claude/gunsmithing` and `claude/brewing-fluids` (Ian pushes); done when a nailgun plan builds and NTGL damage scales by barrel.
@@ -152,6 +153,7 @@ the pack ships as one `.mrpack`: `pack/tools/export.sh` (builds the Exile mods a
 - [#594](https://github.com/cybersicilian/friendsgiving-mc-27/issues/594) Macaw's overlaps the name rule kept (decor family, `docs/progression/families/decor.md` Macaw's pass).
 - [#578](https://github.com/cybersicilian/friendsgiving-mc-27/issues/578) Species mod (added 2026-11-29): verdicts on its weapons and gear (Crankbow, Ricoshield, Harpoon, Spectralibur, Wicked Mask, Youth Potion) against the Tinkers gear rule.
 - Weather (docs/weather.md): #480 boot and client check; #510 positionless vanilla weather; #511 towns sending each other relief.
+- [#534](https://github.com/cybersicilian/friendsgiving-mc-27/issues/534) CC: Tweaked: pack boot and Core GameTests pass with the Tinkers tool turtles (`claude/cc-turtle-checks`, f603060c); the in-game turtle checks on the issue need a client. [#603](https://github.com/cybersicilian/friendsgiving-mc-27/issues/603): three Core GameTests fail on main (turret, Iron's dual cast, blizzard roof).
 
 - [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485) Named geography: region-kind tuning on more seeds, fords for #131, Commons town name check.
 - [#520](https://github.com/cybersicilian/friendsgiving-mc-27/issues/520) Maps: drawing by skill, the atlas screen, cartography-table merging, a census for `discovery_xp` densities.
