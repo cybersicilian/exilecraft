@@ -7,6 +7,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.Container;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -21,6 +24,25 @@ public final class PackAnimalGameTest {
     private static final ResourceLocation SADDLE = ResourceLocation.withDefaultNamespace("saddle");
 
     private PackAnimalGameTest() {}
+
+    @GameTest(template = "empty")
+    public static void supplyCartIsNearbyStorage(GameTestHelper helper) {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("astikorcartsredux", "supply_cart");
+        if (!BuiltInRegistries.ENTITY_TYPE.containsKey(id)) { helper.succeed(); return; }
+        Entity cart = BuiltInRegistries.ENTITY_TYPE.get(id).create(helper.getLevel());
+        if (!(cart instanceof Container inventory)) { helper.fail("Supply cart has no inventory"); return; }
+        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        cart.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        helper.getLevel().addFreshEntity(cart);
+        inventory.setItem(0, new ItemStack(Items.COBBLESTONE, 20));
+        Map<ResourceLocation, Long> near = StockpileService.INSTANCE.contentsNear(helper.getLevel(), at, 4);
+        if (near.getOrDefault(COBBLE, 0L) != 20L) { helper.fail("Cart contents missing: " + near); return; }
+        ItemStack taken = StockpileService.INSTANCE.takeNear(helper.getLevel(), at, 4, s -> s.is(Items.COBBLESTONE), 5, false);
+        if (taken.getCount() != 5 || inventory.getItem(0).getCount() != 15) {
+            helper.fail("Taking from cart failed"); return;
+        }
+        helper.succeed();
+    }
 
     @GameTest(template = "empty")
     public static void donkeyPacksAreNearbyStorage(GameTestHelper helper) {
