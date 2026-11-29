@@ -24,4 +24,25 @@ over this folder on a branch, keep this file, and re-apply the pack commits (`gi
 
 ## Pack changes so far
 
-None yet: the first commit is upstream as-is, so the first build proves the fork builds before anything changes.
+Recipe cuts and rewrites (electrum from gold and silver, fluxite to fluix, the cut gear, augments, pipes and stations,
+worldgen) are not in the fork. They live in the progression data pack on `user/Ian`
+(`datapacks/exile-progression/data/oritech/`, from the ledger `docs/progression/ledger/late-tech.csv`). The fork only
+changes what data cannot:
+
+1. **Ingredient counts (#8).** A recipe asks for N of an item by listing it N times. Matching and crafting already
+   took one item per entry, but the EMI, JEI and REI displays put each entry in its own GUI slot, so a foundry recipe
+   with more than two entries ran past the foundry's slots. `OritechRecipe.getCountedInputs()` merges equal
+   ingredients for the viewers (4 scrap and 4 gold show as two slots). The foundry's netherite is now the pack's one
+   recipe, 4 netherite scrap + 4 gold (`OritechRecipeGenerator`, generated `foundry/alloy/netherite.json`).
+   The progression pack still switches `oritech:foundry/alloy/netherite` off; drop that file once this fork ships.
+2. **Units (#35).** Every energy number a player sees is in joules and watts: 1 FE = 100 J, 1 FE/t = 2000 W
+   (`util/EnergyUnits`, the one place the conversion lives). Stored values, configs and maths stay in FE.
+3. **Cables carry any FE (late-tech hook 12).** Cables pull from pure sources (storages that can be drained but not
+   filled, such as another mod's generator), and `NeoforgeEnergyApiImpl.NeoforgeStorageWrapper` reports a foreign
+   storage's real `canReceive`/`canExtract`. Batteries (both) are never pulled from, so energy cannot bounce.
+4. **Ore chain names (#8, Materials tab).** Oritech's clump-and-gem chain is the third tier of the pack's chain:
+   the pulverizer crushes (dust), the fragment forge washes ("Washed Iron Grit", was Iron Clump), the centrifuge
+   refines ("Iron Concentrate", was Iron Gem), the foundry reduces. English names only; item ids are unchanged.
+5. **Removed `lang/zh_TW.json`.** Upstream tracks both `zh_TW.json` and `zh_tw.json`; on a case-insensitive disk
+   (macOS) they are one file and git always shows one of them modified. Minecraft loads only lowercase names, so
+   `zh_tw.json` stays and the uppercase copy is gone.

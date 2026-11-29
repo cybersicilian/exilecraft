@@ -1,5 +1,6 @@
 package rearth.oritech.client.ui;
 
+import rearth.oritech.util.EnergyUnits;
 import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -228,14 +229,14 @@ public class UpgradableOritechScreen<T extends UpgradableOritechScreenHandler> e
             }
             if (settings.addedCapacity() > 0) {
                 var label = new LabelWidget(statsX, statsY, 60, 10,
-                  Component.translatable("title.oritech.machine.capacitor_added_capacity", TooltipHelper.getEnergyText(settings.addedCapacity())));
+                  Component.translatable("title.oritech.machine.capacitor_added_capacity", EnergyUnits.joules(settings.addedCapacity())));
                 label.withColor(CAPACITY_COLOR);
                 scroll.addChild(label);
                 statsX += 62;
             }
             if (settings.addedInsert() > 0) {
                 var label = new LabelWidget(statsX, statsY, 60, 10,
-                  Component.translatable("title.oritech.machine.capacitor_added_throughput", TooltipHelper.getEnergyText(settings.addedInsert())));
+                  Component.translatable("title.oritech.machine.capacitor_added_throughput", EnergyUnits.watts(settings.addedInsert())));
                 label.withColor(THROUGHPUT_COLOR);
                 scroll.addChild(label);
             }
