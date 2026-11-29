@@ -54,7 +54,7 @@ irons_spellbooks,irons_spellbooks:scroll_ice,scroll school model,item,1,-,,,,hid
 irons_spellbooks,irons_spellbooks:scroll_lightning,scroll school model,item,1,-,,,,hide,datapack,,model id
 irons_spellbooks,irons_spellbooks:scroll_nature,scroll school model,item,1,-,,,,hide,datapack,,model id
 irons_spellbooks,irons_spellbooks:example_regular_scroll,example scroll model,item,1,-,,,,hide,datapack,,model id
-irons_spellbooks,irons_spellbooks:scroll_pouch,Scroll pouch (loot table name),loot,3,loot,,,,keep,none,,lang string
+irons_spellbooks,irons_spellbooks:scroll_pouch,Scroll pouch (loot table name),loot,3,loot,,,,hide,none,,"lang string; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:common_ink,Common Ink,item,1,Create mixer (none): ink sac + redstone + water; Arcana 5,create:mechanical_mixer,arcana,5,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
 irons_spellbooks,irons_spellbooks:uncommon_ink,Uncommon Ink,item,2,Create mixer (heated): common ink + silver; Arcana 10,create:mechanical_mixer,arcana,10,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
 irons_spellbooks,irons_spellbooks:rare_ink,Rare Ink,item,3,Create mixer (heated): uncommon ink + lapis; Arcana 15,create:mechanical_mixer,arcana,15,recipe,datapack,,Charged in a machine (Ink Charging); bottled by a spout. Cauldron brew removed
@@ -228,27 +228,27 @@ irons_spellbooks,irons_spellbooks:cloth,model,item,1,-,,,,hide,datapack,,model i
 irons_spellbooks,irons_spellbooks:fire_cloth,model,item,1,-,,,,hide,datapack,,model id
 irons_spellbooks,irons_spellbooks:chronicle_open,model,item,2,-,,,,hide,datapack,,model id
 irons_spellbooks,irons_spellbooks:template_spell_book_model*,model,item,1,-,,,,hide,datapack,,model id
-irons_spellbooks,irons_spellbooks:alchemical_trade_route,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:ancient_battleground_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:antiquated_compass,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:antiquated_compass_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:arcane_salvage_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:archevoker_log,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:citadel_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:crypt_skull,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:eldritch_manuscript_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:enchanted_ward_amulet_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:evoker_fort_battle_plans,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:failed_arctic_voyage_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:alchemical_trade_route,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:ancient_battleground_map,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:antiquated_compass,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:antiquated_compass_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:arcane_salvage_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:archevoker_log,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:citadel_map,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:crypt_skull,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:eldritch_manuscript_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:enchanted_ward_amulet_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:evoker_fort_battle_plans,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:failed_arctic_voyage_map,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:furled_map_descriptor_framing,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:handwritten_invoice,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:ice_spider_den_map,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:illusioner_spell_book,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:shriving_stone_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:spell_slot_upgrade_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:handwritten_invoice,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:ice_spider_den_map,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:illusioner_spell_book,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:shriving_stone_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:spell_slot_upgrade_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:tarnished_crown,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:translated_archevoker_log,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
-irons_spellbooks,irons_spellbooks:wayward_compass_desc,lang string,item,1,-,,,,keep,none,,"tooltip or map name, not an item"
+irons_spellbooks,irons_spellbooks:translated_archevoker_log,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
+irons_spellbooks,irons_spellbooks:wayward_compass_desc,lang string,item,1,-,,,,hide,none,,"tooltip or map name, not an item; Loot-table or translation key, not a registered item in this version. (#312)"
 irons_spellbooks,irons_spellbooks:*_spawn_egg,Iron's spawn eggs,item,0,creative,,,,hide,datapack,,creative only
 irons_spellbooks,mob:irons_spellbooks:dead_king,The Dead King,boss,5,"Catacombs throne room (overworld hills, forests, taiga, plains; spacing 72); re-summoned with the phylactery",,,,loot,datapack,,"blood school; loot: no gear, inks and scrolls capped to Act 5; core/trophy owed (bosses family)"
 irons_spellbooks,mob:irons_spellbooks:fire_boss,"Echo of Tyros, First Flamebearer",boss,5,"Citadel in the Nether (bastion biomes), called with the Cinderous Soulcaller",,,,loot,datapack,,"fire school; loot: no gear, inks and scrolls capped to Act 5; core/trophy owed (bosses family)"

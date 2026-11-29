@@ -42,7 +42,7 @@ dynamictreesplus,dynamictreesplus:cactus_branch,Cactus branch,block,1,Desert,,,,
 dynamictreesplus,dynamictreesplus:mushroom_branch,Mushroom stem,block,0,Part of a huge mushroom,,,,hide,datapack,,
 dynamictreesplus,dynamictreesplus:saguaro_*,Saguaro cactus,block,1,Arid biomes (Acts 1-3),,,,keep,none,,
 dynamictreesplus,dynamictreesplus:saguaro_fruit,Saguaro fruit,block,1,Grows on saguaro,,,,keep,none,,Food family: give its drop a food-table row
-dynamictreesplus,dynamictreesplus:chorus_seed,Chorus seed,item,8,The End,,,,keep,none,,
+dynamictreesplus,dynamictreesplus:chorus_seed,Chorus seed,item,8,The End,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 dynamictreesplus,config:dynamictreesplus-common,Mushroom placement,config,0,-,,,,keep,none,,replaceMushroomSaplingOnPlacement stays false so placed mushrooms still work as decor and Farmer's Delight colonies
 dtquark,dtquark:*,"Dynamic Quark trees (ancient, azalea, blossom, glow shroom)",block,0,Wild,,,,keep,none,,
 dtquark,dtquark:ancient_*,Ancient tree,block,4,Glimmering Weald (underground),,,,keep,none,,Ancient fruit is Quark's; the quark family places it

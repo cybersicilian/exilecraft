@@ -57,6 +57,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+Ledger audit ([#312](https://github.com/cybersicilian/friendsgiving-mc-27/issues/312), 2026-11-29): all 44 reported IDs now have hide rows with reasons; existing real Petrol’s Parts and Oritech form rows retain their gates. Ledger validation passes. The jar-backed Removed content check remains: this checkout lacks both the wiki registration check and its jar cache, so verify against the newer wiki and full installed jars before closing #312.
+
 Weather, disasters and relief (2026-11-29, `main` via `claude/weather` and `claude/weather-relief`; #480, #510, #511): Weather, Storms & Tornadoes drives Core's `world/weather/Sky`; vanilla's per-block rain asks it (#481). Fire, flood and funnels hurt towns, post relief asks, and relief raises regard (#482, Legends `relief/`). Nothing seen in a client. Detail: [docs/weather.md](docs/weather.md).
 
 Inflation, counterfeiting, Coin Cannon (2026-11-29, Commons + Core `Purse.refuse`, uncommitted; tests 52/52, not seen in a client; #504-#507): see the design bible's economy section.

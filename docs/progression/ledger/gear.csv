@@ -15,7 +15,7 @@ tconstruct,tconstruct:*ichor_slime*,Ichor slime blocks,block,4,The ichor slime i
 tconstruct,tconstruct:budding_ichor_slime_crystal,Budding ichor slime crystal,block,4,Geode,,,,keep,,,
 tconstruct,tconstruct:blood_*,Blood slime set,item,4,The blood slime island (Act 4),,,,keep,,,islands placed by world generation
 tconstruct,tconstruct:*blood_slime*,Blood slime blocks,block,4,The blood slime island,,,,keep,,,
-tconstruct,tconstruct:budding_blood_slime_crystal,Budding blood slime crystal,block,4,Geode,,,,keep,,,
+tconstruct,tconstruct:budding_blood_slime_crystal,Budding blood slime crystal,block,4,Geode,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tconstruct,tconstruct:ender_*,Ender slime set,item,8,The ender slime island (Act 8),,,,keep,,,islands placed by world generation
 tconstruct,tconstruct:*ender_slime*,Ender slime blocks,block,8,The ender slime island,,,,keep,,,
 tconstruct,tconstruct:budding_ender_slime_crystal,Budding ender slime crystal,block,8,Geode,,,,keep,,,
@@ -260,7 +260,7 @@ tconstruct,tconstruct:ender_slime_[bf]*,Ender Slime,fluid,8,Melted in the foundr
 tconstruct,tconstruct:magma_[bf]*,Magma,fluid,4,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:venom_[bf]*,Venom,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:molten_porcelain_[bf]*,Molten Porcelain,fluid,1,Melted in the smeltery,,,,keep,,,
-tconstruct,tconstruct:molten_steeleaf,Molten Steeleaf,fluid,4,Twilight,,,,keep,,,
+tconstruct,tconstruct:molten_steeleaf,Molten Steeleaf,fluid,4,Twilight,,,,hide,none,,"Fluid ID, not an item; the bucket and block variants are covered by the molten_steeleaf_[bf]* row. (#312)"
 tconstruct,tconstruct:molten_pig_iron_*,Molten Pig Iron,fluid,1,Cast iron's melt is c:molten_cast_iron now,,,,hide,,c:molten_cast_iron,"wave 3b: when Exile Tinkers renames pig iron to cast iron (hook 2), this fluid becomes the one molten cast iron: frameworks adds it to c:molten_cast_iron, Big Cannons' merges into it, and the cast iron recipes switch to it"
 tconstruct,tconstruct:molten_emerald_*,Molten Emerald,fluid,1,Emeralds are gone,,,,hide,,c:molten_amethyst_bronze,
 tconstruct,tconstruct:molten_aluminum_*,Molten Aluminum,fluid,9,A metal the pack doesn't have,,,,hide,,,no alloy or ore makes it
@@ -318,7 +318,7 @@ tconstruct,tconstruct:bacon,Bacon,item,0,Pigs; the tasty modifier,,,,keep,,,
 tconstruct,tconstruct:*spaghetti,Spaghetti,item,0,Tinkers food joke items,,,,keep,,,
 tconstruct,tconstruct:meat_soup,Meat Soup,item,0,Meat melted,,,,keep,,,
 tconstruct,tconstruct:*bottle,Slime bottles,item,1,Filled at a tank,,,,keep,,,
-tconstruct,tconstruct:skull,Skull,item,0,Model,,,,keep,,,
+tconstruct,tconstruct:skull,Skull,item,0,Model,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tconstruct,mechanic:tconstruct:materials,The Tinkers material table,mechanic,0,"Only the materials on the Materials tab (with act and heat): wood, rock, flint, bone, leather, string, feather, copper (0); iron, cast iron, sky slime, slimesteel (1); rose gold, electrum, lead, silver (2); bronze, amethyst bronze (3); steel, obsidian, ichor (4); cobalt, manyullyn, hepatizon, queen's slime, cinderslime, Twilight metals (5); platinum, ender slime (8)",,,,recipe,datapack,,"167 material recipes of 59 cut materials removed; new materials (brass, bellbronze, verdigris, scorchsteel, starsteel, adamant, duratium) are a hook"
 tconstruct,mechanic:tconstruct:new_materials,Pack materials Tinkers lacks,mechanic,1,"Brass (1), bellbronze (1 drop, 3 made), verdigris alloy (3), scorchsteel (4), starsteel (7), adamant (7), duratium (8), engine bronze/gunmetal/drill carbide (9) need Tinkers definitions with textures",,,,hook,fork,Exile Tinkers materials (#6),
 tconstruct,mechanic:tconstruct:forging,"Heat, shape, quench",mechanic,1,"Exile Tinkers' forging step between cast and station; hand forging copper at Act 0, quench at Act 4",exile:forge,smithing,5,hook,fork,Exile Tinkers forging (#6),
@@ -361,7 +361,7 @@ apotheosis,apotheosis:timeworn_fabric,Timeworn Fabric (uncommon),item,2,Uncommon
 apotheosis,apotheosis:luminous_crystal_shard,Luminous Crystal Shard (rare),item,4,Rare rarity material: Ascent band,,,,keep,,,
 apotheosis,apotheosis:arcane_sands,Arcane Sands (epic),item,6,Epic rarity material: Summit band,,,,keep,,,
 apotheosis,apotheosis:godforged_pearl,Godforged Pearl (mythic),item,9,Mythic rarity material: Pinnacle band,,,,keep,,,
-apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,11,No rarity uses it in this build,,,,keep,,,
+apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,11,No rarity uses it in this build,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 apotheosis,apotheosis:gem_cutting_table,Gem Cutting Table,block,1,Upgrades gems,exile:arcana_bench,arcana,5,keep,,,
 apotheosis,apotheosis:salvaging_table,Salvaging Table,block,1,Breaks affixed gear into rarity materials,exile:forge,smithing,5,keep,,,
 apotheosis,apotheosis:simple_reforging_table,Simple Reforging Table,block,1,Rerolls affixes up to rare; level cost paid in Resonance (bridge),exile:forge,smithing,5,hook,core-hook,Resonance cost via XpBridge (#81),

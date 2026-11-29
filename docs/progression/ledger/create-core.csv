@@ -551,13 +551,13 @@ gnkinetics,gnkinetics:tiny_cogwheel,Tiny Cogwheel,item,0,Engineering 1; its reci
 gnkinetics,gnkinetics:worm_gear,Worm Gear,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 gnkinetics,gnkinetics:creative_gear_motor,,item,0,Creative only,,,,hide,datapack,,
 gnkinetics,gnkinetics:*_struct,,item,1,Internal multiblock part,,,,keep,none,,
-petrolsparts,petrolsparts:andesite_encased_assemblage,Andesite Encased Assemblage,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
-petrolsparts,petrolsparts:andesite_encased_bevel_cogwheel,Andesite Encased Bevel Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
+petrolsparts,petrolsparts:andesite_encased_assemblage,Andesite Encased Assemblage,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,hide,none,,No item under this generic ID; single-shaft and separate-shaft-halves variants have their own Act 0 rows. (#312)
+petrolsparts,petrolsparts:andesite_encased_bevel_cogwheel,Andesite Encased Bevel Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,hide,none,,"Model or generic name, not a registered item in the installed version; retain the actual variant rows. (#312)"
 petrolsparts,petrolsparts:andesite_encased_corner_shaft,Andesite Encased Corner Shaft,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:andesite_encased_separate_shaft_halves_assemblage,,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:andesite_encased_single_shaft_assemblage,,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:andesite_encased_straight_corner_shaft,,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
-petrolsparts,petrolsparts:assemblage,Assemblage,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
+petrolsparts,petrolsparts:assemblage,Assemblage,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,hide,none,,No generic item under this ID; single-shaft and separate-shaft-halves variants have their own Act 0 rows. (#312)
 petrolsparts,petrolsparts:bevel_cogwheel,Bevel Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:bevel_cogwheel/diagonal/dual,,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:bevel_cogwheel/diagonal/encased/dual/andesite,,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
@@ -576,8 +576,8 @@ petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/single_axis,,item,0,Engineer
 petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/three,,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:bevel_cogwheel/orthogonal/three_and_shaft,,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:brass_depot,Brass Depot,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-petrolsparts,petrolsparts:brass_encased_assemblage,Brass Encased Assemblage,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
-petrolsparts,petrolsparts:brass_encased_bevel_cogwheel,Brass Encased Bevel Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
+petrolsparts,petrolsparts:brass_encased_assemblage,Brass Encased Assemblage,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,hide,none,,No item under this generic ID; single-shaft and separate-shaft-halves variants have their own Act 0 rows. (#312)
+petrolsparts,petrolsparts:brass_encased_bevel_cogwheel,Brass Encased Bevel Cogwheel,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,hide,none,,"Model or generic name, not a registered item in the installed version; retain the actual variant rows. (#312)"
 petrolsparts,petrolsparts:brass_encased_corner_shaft,Brass Encased Corner Shaft,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:brass_encased_separate_shaft_halves_assemblage,,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
 petrolsparts,petrolsparts:brass_encased_single_shaft_assemblage,,item,0,Engineering 1; its recipe's materials (Act 0),exile:engineering_bench,engineering,1,keep,none,,
@@ -737,7 +737,7 @@ create_things_and_misc,create_things_and_misc:neon_tube,Neon Tube,item,1,Enginee
 create_things_and_misc,create_things_and_misc:neon_tube_block,Neon Tube Block,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:netherite_portable_whistle,Netherite Portable Whistle,item,5,Engineering 30; its recipe's materials (Act 5),exile:engineering_bench,engineering,30,keep,none,,
 create_things_and_misc,create_things_and_misc:oak_sail,Oak Sail,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-create_things_and_misc,create_things_and_misc:obsidian_sand_paper,Obsidian Sand Paper,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
+create_things_and_misc,create_things_and_misc:obsidian_sand_paper,Obsidian Sand Paper,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 create_things_and_misc,create_things_and_misc:portable_whistle,Portable Whistle,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
 create_things_and_misc,create_things_and_misc:powdered_obsidian_block,Powdered Obsidian Block,item,4,Engineering 22; its recipe's materials (Act 4),exile:engineering_bench,engineering,22,keep,none,,
 create_things_and_misc,create_things_and_misc:radar,Radar,item,3,Engineering 15; its recipe's materials (Act 3),exile:engineering_bench,engineering,15,keep,none,,
@@ -758,7 +758,7 @@ create_things_and_misc,create_things_and_misc:spout_gun_chocolate,Spout Gun,item
 create_things_and_misc,create_things_and_misc:spout_gun_honey,Spout Gun,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
 create_things_and_misc,create_things_and_misc:spout_gun_lava,Spout Gun,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
 create_things_and_misc,create_things_and_misc:spout_gun_slime,Spout Gun,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
-create_things_and_misc,create_things_and_misc:spout_gun_water,Spout Gun,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,keep,none,,
+create_things_and_misc,create_things_and_misc:spout_gun_water,Spout Gun,item,2,Engineering 10; its recipe's materials (Act 2),exile:engineering_bench,engineering,10,hide,none,,No registered item under this variant ID; spout_gun and its variants are separately cut by the gear rule. (#312)
 create_things_and_misc,create_things_and_misc:sprinkler,Sprinkler,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,
 create_things_and_misc,create_things_and_misc:sprinkler_head,Sprinkler Head,item,-,Not offered: see replaced_by,,,,cut,datapack,create_things_and_misc:sprinkler,Wave 3: folded; the sprinkler takes copper ingots
 create_things_and_misc,create_things_and_misc:sprinkleron,Sprinkler,item,1,Engineering 5; its recipe's materials (Act 1),exile:engineering_bench,engineering,5,keep,none,,

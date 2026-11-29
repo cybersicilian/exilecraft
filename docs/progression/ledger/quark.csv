@@ -169,7 +169,7 @@ quark,quark:obsidian_pressure_plate,Obsidian pressure plate,block,4,Obsidian,exi
 quark,quark:iron_button,Iron button,block,1,Iron and a wooden button,exile:workbench,engineering,5,hook,core-hook,wiring (#22),
 quark,quark:gold_button,Gold button,block,2,Gold and a wooden button,exile:workbench,engineering,10,hook,core-hook,wiring (#22),
 quark,quark:gravisand,Gravisand,block,1,Sand and an ender pearl,exile:workbench,engineering,5,hook,core-hook,wiring (#22),Falls when powered
-quark,quark:weather_sensor,Weather sensor,block,1,Redstone sensor,exile:workbench,engineering,5,hook,core-hook,wiring (#22),
+quark,quark:weather_sensor,Weather sensor,block,1,Redstone sensor,exile:workbench,engineering,5,hide,none,wiring (#22),No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 quark,quark:*_chest,Variant chests,block,-,Cut,,,,cut,config,minecraft:chest,"Variant Chests off; chests hold items, stockpiles hold blocks (#16)"
 quark,quark:trapped_*,Variant trapped chests,block,-,Cut,,,,cut,config,minecraft:trapped_chest,
 quark,quark:lootr_*,Lootr variant chests,block,-,Cut,,,,cut,config,lootr:lootr_chest,Replace Worldgen Chests off; Lootr's own chest keeps per-player loot
@@ -259,7 +259,7 @@ supplementaries,supplementaries:*,Supplementaries decor (default),block,0,Its re
 supplementaries,supplementaries:awning*,Awnings,block,0,Flax and sticks at the loom,exile:loom,tailoring,1,keep,none,,
 supplementaries,supplementaries:bunting*,Buntings,block,0,Flax or wool at the loom,exile:loom,tailoring,1,keep,none,,
 supplementaries,supplementaries:flag*,Flags,block,0,Wool and a stick at the loom,exile:loom,tailoring,1,keep,none,,
-supplementaries,supplementaries:ominous_flag,Ominous flag,block,0,Raid banner on a pole,exile:loom,tailoring,1,keep,none,,
+supplementaries,supplementaries:ominous_flag,Ominous flag,block,0,Raid banner on a pole,exile:loom,tailoring,1,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 supplementaries,supplementaries:rope*,Rope (the one rope),block,0,Flax or string at the loom,exile:loom,tailoring,1,keep,none,,The one rope (Quark's off). Farmer's Delight's rope is a second: food family asked to merge it (#c:ropes)
 supplementaries,supplementaries:rope_*chandelier,Rope chandeliers,block,1,Rope and lights,exile:workbench,construction,5,keep,none,,
 supplementaries,supplementaries:*_tomatoes,Rope and stick tomatoes,block,0,Farmer's Delight tomatoes on rope or a stick,,,,keep,none,,Compat crop block
@@ -287,7 +287,7 @@ supplementaries,supplementaries:flower_box,Flower box,block,0,Dirt and wooden sl
 supplementaries,supplementaries:fire_pit,Fire pit,block,0,Copper and coal,exile:forge,smithing,1,keep,none,,A Fire-heat source (Act 0)
 supplementaries,supplementaries:urn,Urn,block,0,Found in caves; crafted from terracotta,,,,loot,datapack,,"Cave urn loot rewritten (no gear, diamonds, lapis, raw gold or emeralds; copper coins)"
 supplementaries,supplementaries:candle_holder*,Candle holders,block,1,Iron and a candle at the forge,exile:forge,smithing,5,keep,none,,
-supplementaries,supplementaries:candelabra,Candelabra,block,2,Gold and candles,exile:forge,smithing,10,keep,none,,
+supplementaries,supplementaries:candelabra,Candelabra,block,2,Gold and candles,exile:forge,smithing,10,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 supplementaries,supplementaries:*sconce*,Sconces,block,0,An iron nugget and a torch at the forge,exile:forge,smithing,1,keep,none,,
 supplementaries,supplementaries:*soul*,Soul sconces and lights,block,4,Soul torches (Nether),exile:forge,smithing,22,keep,none,,
 supplementaries,supplementaries:*ender*,Ender sconces and lights,block,8,Ender (End),exile:forge,smithing,55,keep,none,,

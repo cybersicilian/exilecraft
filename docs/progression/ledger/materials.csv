@@ -523,16 +523,16 @@ tfmg,tfmg:lead_ladder,lead ladder,block,2,lead (Act 2),,construction,10,keep,non
 tfmg,tfmg:lead_bars,lead bars,block,2,lead (Act 2),,construction,10,keep,none,,metal decor family
 tfmg,tfmg:copper_frame,copper frame,block,0,copper (Act 0),,construction,1,keep,none,,metal decor family
 tfmg,tfmg:copper_truss,copper truss,block,0,copper (Act 0),,construction,1,keep,none,,metal decor family
-tfmg,tfmg:copper_ladder,copper ladder,block,0,copper (Act 0),,construction,1,keep,none,,metal decor family
-tfmg,tfmg:copper_bars,copper bars,block,0,copper (Act 0),,construction,1,keep,none,,metal decor family
+tfmg,tfmg:copper_ladder,copper ladder,block,0,copper (Act 0),,construction,1,hide,none,,metal decor family; No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
+tfmg,tfmg:copper_bars,copper bars,block,0,copper (Act 0),,construction,1,hide,none,,metal decor family; No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tfmg,tfmg:zinc_frame,zinc frame,block,1,zinc (Act 1),,construction,5,keep,none,,metal decor family
 tfmg,tfmg:zinc_truss,zinc truss,block,1,zinc (Act 1),,construction,5,keep,none,,metal decor family
-tfmg,tfmg:zinc_ladder,zinc ladder,block,1,zinc (Act 1),,construction,5,keep,none,,metal decor family
-tfmg,tfmg:zinc_bars,zinc bars,block,1,zinc (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:zinc_ladder,zinc ladder,block,1,zinc (Act 1),,construction,5,hide,none,,metal decor family; No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
+tfmg,tfmg:zinc_bars,zinc bars,block,1,zinc (Act 1),,construction,5,hide,none,,metal decor family; No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tfmg,tfmg:brass_frame,brass frame,block,1,brass (Act 1),,construction,5,keep,none,,metal decor family
 tfmg,tfmg:brass_truss,brass truss,block,1,brass (Act 1),,construction,5,keep,none,,metal decor family
-tfmg,tfmg:brass_ladder,brass ladder,block,1,brass (Act 1),,construction,5,keep,none,,metal decor family
-tfmg,tfmg:brass_bars,brass bars,block,1,brass (Act 1),,construction,5,keep,none,,metal decor family
+tfmg,tfmg:brass_ladder,brass ladder,block,1,brass (Act 1),,construction,5,hide,none,,metal decor family; No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
+tfmg,tfmg:brass_bars,brass bars,block,1,brass (Act 1),,construction,5,hide,none,,metal decor family; No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tfmg,tfmg:steel_frame,steel frame,block,4,steel (Act 4),,construction,22,keep,none,,metal decor family
 tfmg,tfmg:steel_truss,steel truss,block,4,steel (Act 4),,construction,22,keep,none,,metal decor family
 tfmg,tfmg:nickel_frame,nickel frame,block,7,nickel (Act 7),,construction,46,keep,none,,metal decor family
