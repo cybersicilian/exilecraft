@@ -1,0 +1,44 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minecraft:glass_bottle",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:water"
+            }
+          ],
+          "name": "minecraft:potion",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "exile_commons:silver_coin",
+          "type": "minecraft:item",
+          "weight": 1,
+          "functions": []
+        }
+      ],
+      "rolls": 10
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:magic_items/random_potion_or_elixir"
+        }
+      ],
+      "rolls": {
+        "max": 2,
+        "min": 0
+      }
+    }
+  ],
+  "type": "minecraft:chest"
+}

@@ -9,19 +9,19 @@
     "category": "workbench",
     "value": 5,
     "room": "workshop",
-    "act": 1
+    "act": 0
   },
   "tconstruct:tinker_station": {
     "category": "workbench",
     "value": 6,
     "room": "workshop",
-    "act": 1
+    "act": 0
   },
   "tconstruct:modifier_worktable": {
     "category": "workbench",
     "value": 6,
     "room": "workshop",
-    "act": 2
+    "act": 1
   },
   "tconstruct:tinkers_anvil": {
     "category": "workbench",
@@ -33,19 +33,19 @@
     "category": "workbench",
     "value": 8,
     "room": "workshop",
-    "act": 3
+    "act": 4
   },
   "tconstruct:tinkers_chest": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 0
   },
   "tconstruct:part_chest": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 0
   },
   "tconstruct:cast_chest": {
     "category": "storage",

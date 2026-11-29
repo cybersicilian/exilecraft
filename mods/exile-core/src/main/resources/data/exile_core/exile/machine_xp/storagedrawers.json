@@ -1,0 +1,8 @@
+{
+  "storagedrawers:controller": {
+    "build": 4
+  },
+  "storagedrawers:controller_io": {
+    "build": 4
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "amount": 250,
+      "fluid": "garnished:apple_cider",
+      "type": "fluid_stack"
+    }
+  ],
+  "results": [
+    {
+      "item": {
+        "id": "farmersdelight:apple_cider"
+      }
+    }
+  ],
+  "type": "create:filling"
+}

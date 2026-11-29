@@ -1,0 +1,19 @@
+{
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "light_bulb_addon_create_crafts_and__addions:breaker_16a"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "tag": "c:wires/copper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:afdd_16a"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

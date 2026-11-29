@@ -1,0 +1,12 @@
+{
+  "ingredient": {
+    "tag": "c:ingots/cast_iron"
+  },
+  "result": {
+    "amount": 90,
+    "fluid": "createbigcannons:molten_cast_iron"
+  },
+  "temperature": 811,
+  "time": 60,
+  "type": "tconstruct:melting"
+}

@@ -12,6 +12,22 @@
     "farmersdelight:red_mushroom_colony": {
       "xp": 4,
       "calories": 1
+    },
+    "farmersdelight:sandy_shrub": {
+      "xp": 1,
+      "calories": 1
+    },
+    "farmersdelight:rice_panicles": {
+      "xp": 3,
+      "calories": 2
+    },
+    "farmersdelight:tomatoes": {
+      "xp": 3,
+      "calories": 2
+    },
+    "farmersdelight:tomatoes_on_rope": {
+      "xp": 3,
+      "calories": 2
     }
   }
 }

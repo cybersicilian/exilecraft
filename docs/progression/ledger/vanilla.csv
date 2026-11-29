@@ -1,0 +1,851 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+minecraft,minecraft:potted_*,Potted plant,block,0,A plant placed in a flower pot,,,,keep,none,,technical block
+minecraft,minecraft:oak_*,Oak wood set,block,0,Felled from Wake ring forests; the set at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"Logs, planks, stairs, slabs, fences, gates, doors, trapdoors, signs, buttons, plates, boats, saplings, leaves; the tech is Act 0, the act is where the tree grows"
+minecraft,minecraft:stripped_oak_*,Stripped oak,block,0,Strip a log with any axe,,logging,1,keep,none,,
+minecraft,minecraft:potted_oak_*,Potted oak,block,0,Place a sapling in a flower pot,,,,keep,none,,technical block
+minecraft,minecraft:birch_*,Birch wood set,block,0,Felled from Wake ring birch forests; the set at the carpentry bench,exile:carpentry_bench,construction,1,keep,none,,"Logs, planks, stairs, slabs, fences, gates, doors, trapdoors, signs, buttons, plates, boats, saplings, leaves; the tech is Act 0, the act is where the tree grows"
+minecraft,minecraft:stripped_birch_*,Stripped birch,block,0,Strip a log with any axe,,logging,1,keep,none,,
+minecraft,minecraft:potted_birch_*,Potted birch,block,0,Place a sapling in a flower pot,,,,keep,none,,technical block
+minecraft,minecraft:spruce_*,Spruce wood set,block,1,Felled from Settling ring taiga; the set at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,"Logs, planks, stairs, slabs, fences, gates, doors, trapdoors, signs, buttons, plates, boats, saplings, leaves; the tech is Act 0, the act is where the tree grows"
+minecraft,minecraft:stripped_spruce_*,Stripped spruce,block,1,Strip a log with any axe,,logging,5,keep,none,,
+minecraft,minecraft:potted_spruce_*,Potted spruce,block,1,Place a sapling in a flower pot,,,,keep,none,,technical block
+minecraft,minecraft:dark_oak_*,Dark Oak wood set,block,1,Felled from Settling ring dark forest; the set at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,"Logs, planks, stairs, slabs, fences, gates, doors, trapdoors, signs, buttons, plates, boats, saplings, leaves; the tech is Act 0, the act is where the tree grows"
+minecraft,minecraft:stripped_dark_oak_*,Stripped dark oak,block,1,Strip a log with any axe,,logging,5,keep,none,,
+minecraft,minecraft:potted_dark_oak_*,Potted dark oak,block,1,Place a sapling in a flower pot,,,,keep,none,,technical block
+minecraft,minecraft:acacia_*,Acacia wood set,block,1,Felled from Settling ring savanna; the set at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,"Logs, planks, stairs, slabs, fences, gates, doors, trapdoors, signs, buttons, plates, boats, saplings, leaves; the tech is Act 0, the act is where the tree grows"
+minecraft,minecraft:stripped_acacia_*,Stripped acacia,block,1,Strip a log with any axe,,logging,5,keep,none,,
+minecraft,minecraft:potted_acacia_*,Potted acacia,block,1,Place a sapling in a flower pot,,,,keep,none,,technical block
+minecraft,minecraft:jungle_*,Jungle wood set,block,1,Felled from Frontier ring jungles; the set at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,"Logs, planks, stairs, slabs, fences, gates, doors, trapdoors, signs, buttons, plates, boats, saplings, leaves; the tech is Act 0, the act is where the tree grows"
+minecraft,minecraft:stripped_jungle_*,Stripped jungle,block,1,Strip a log with any axe,,logging,5,keep,none,,
+minecraft,minecraft:potted_jungle_*,Potted jungle,block,1,Place a sapling in a flower pot,,,,keep,none,,technical block
+minecraft,minecraft:mangrove_*,Mangrove wood set,block,1,Felled from Frontier ring mangroves; the set at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,"Logs, planks, stairs, slabs, fences, gates, doors, trapdoors, signs, buttons, plates, boats, saplings, leaves; the tech is Act 0, the act is where the tree grows"
+minecraft,minecraft:stripped_mangrove_*,Stripped mangrove,block,1,Strip a log with any axe,,logging,5,keep,none,,
+minecraft,minecraft:potted_mangrove_*,Potted mangrove,block,1,Place a sapling in a flower pot,,,,keep,none,,technical block
+minecraft,minecraft:cherry_*,Cherry wood set,block,1,Felled from cherry groves on high ground; the set at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,"Logs, planks, stairs, slabs, fences, gates, doors, trapdoors, signs, buttons, plates, boats, saplings, leaves; the tech is Act 0, the act is where the tree grows"
+minecraft,minecraft:stripped_cherry_*,Stripped cherry,block,1,Strip a log with any axe,,logging,5,keep,none,,
+minecraft,minecraft:potted_cherry_*,Potted cherry,block,1,Place a sapling in a flower pot,,,,keep,none,,technical block
+minecraft,minecraft:bamboo_*,Bamboo wood set,block,1,Felled from jungles and bamboo forests; the set at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,"Logs, planks, stairs, slabs, fences, gates, doors, trapdoors, signs, buttons, plates, boats, saplings, leaves; the tech is Act 0, the act is where the tree grows"
+minecraft,minecraft:stripped_bamboo_*,Stripped bamboo,block,1,Strip a log with any axe,,logging,5,keep,none,,
+minecraft,minecraft:potted_bamboo_*,Potted bamboo,block,1,Place a sapling in a flower pot,,,,keep,none,,technical block
+minecraft,minecraft:crimson_*,Crimson wood set,block,4,"Nether wood, through the Descent (Act 4); the set at the carpentry bench",exile:carpentry_bench,construction,22,keep,none,,Fireproof (congruency exception in exile/congruency/pack.json)
+minecraft,minecraft:stripped_crimson_*,Stripped crimson,block,4,Strip a stem with any axe,,logging,22,keep,none,,
+minecraft,minecraft:potted_crimson_*,Potted crimson,block,4,Pot a Nether fungus or roots,,,,keep,none,,technical block
+minecraft,minecraft:warped_*,Warped wood set,block,4,"Nether wood, through the Descent (Act 4); the set at the carpentry bench",exile:carpentry_bench,construction,22,keep,none,,Fireproof (congruency exception in exile/congruency/pack.json)
+minecraft,minecraft:stripped_warped_*,Stripped warped,block,4,Strip a stem with any axe,,logging,22,keep,none,,
+minecraft,minecraft:potted_warped_*,Potted warped,block,4,Pot a Nether fungus or roots,,,,keep,none,,technical block
+minecraft,minecraft:warped_fungus_on_a_stick,Warped Fungus on a Stick,item,4,A rod from #c:tools/fishing_rod (Tinkers' rod) and warped fungus; steers a strider,exile:workbench,construction,22,recipe,datapack,,
+minecraft,minecraft:warped_wart_block,Warped Wart Block,block,4,Nether wart blocks of warped forests,,farming,22,keep,none,,
+minecraft,minecraft:bamboo,Bamboo,item,1,Grows in jungles and bamboo forests,,farming,5,keep,none,,
+minecraft,minecraft:bamboo_sapling,Bamboo Shoot,block,1,technical block,,,,keep,none,,
+minecraft,minecraft:bamboo_block,Block of Bamboo,block,1,Carpentry bench,exile:carpentry_bench,construction,5,keep,none,,
+minecraft,minecraft:stripped_bamboo_block,Block of Stripped Bamboo,block,1,Strip with an axe,,logging,5,keep,none,,
+minecraft,minecraft:bamboo_mosaic*,Bamboo mosaic,block,1,Carpentry bench,exile:carpentry_bench,construction,5,keep,none,,
+minecraft,minecraft:bamboo_raft,Bamboo Raft,item,1,Carpentry bench,exile:carpentry_bench,construction,5,keep,none,,
+minecraft,minecraft:bamboo_chest_raft,Bamboo Raft with Chest,item,1,Carpentry bench,exile:carpentry_bench,construction,5,keep,none,,
+minecraft,minecraft:azalea,Azalea,block,1,Lush caves and above them,,farming,5,keep,none,,
+minecraft,minecraft:flowering_azalea,Flowering Azalea,block,1,Lush caves,,farming,5,keep,none,,
+minecraft,minecraft:*azalea_leaves,Azalea leaves,block,1,Lush caves,,farming,5,keep,none,,
+minecraft,minecraft:potted_*azalea_bush,Potted azalea,block,1,technical block,,,,keep,none,,
+minecraft,minecraft:mangrove_propagule,Mangrove Propagule,block,1,Mangrove swamps,,farming,5,keep,none,,
+minecraft,minecraft:*mangrove_roots,Mangrove roots,block,1,Mangrove swamps,,logging,5,keep,none,,
+minecraft,minecraft:stone,Stone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:stone_slab,Stone Slab,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:stone_stairs,Stone Stairs,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:stone_button,Stone Button,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:stone_pressure_plate,Stone Pressure Plate,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:cobblestone*,Cobblestone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:mossy_cobblestone*,Mossy Cobblestone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:stone_brick*,Stone Brick,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:mossy_stone_brick*,Mossy Stone Brick,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:cracked_stone_bricks,Cracked Stone Bricks,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:chiseled_stone_bricks,Chiseled Stone Bricks,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:smooth_stone*,Smooth Stone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:andesite*,Andesite,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:polished_andesite*,Polished Andesite,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:granite*,Granite,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:polished_granite*,Polished Granite,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:diorite*,Diorite,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:polished_diorite*,Polished Diorite,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:tuff*,Tuff,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:polished_tuff*,Polished Tuff,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:chiseled_tuff*,Chiseled Tuff,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:calcite,Calcite,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:dripstone_block,Dripstone Block,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:pointed_dripstone,Pointed Dripstone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:sandstone*,Sandstone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:smooth_sandstone*,Smooth Sandstone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:cut_sandstone*,Cut Sandstone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:chiseled_sandstone,Chiseled Sandstone,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:bricks,Bricks,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:brick_*,Brick,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:cobbled_deepslate*,Cobbled Deepslate,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:polished_deepslate*,Polished Deepslate,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:deepslate_brick*,Deepslate Brick,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:deepslate_tile*,Deepslate Tile,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:cracked_deepslate_*,Cracked Deepslate,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:chiseled_deepslate,Chiseled Deepslate,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:deepslate,Deepslate,block,0,Quarried stone; cut forms at the masonry table (Act 0),exile:masonry_table,construction,1,keep,none,,"Stone family: raw, polished, bricks, cracked, mossy, tiles, chiseled, with stairs, slab and wall"
+minecraft,minecraft:brick,Brick,item,0,"Unfired bricks formed from clay, fired in a pit kiln (By hand)",exile_core:pit_kiln,construction,1,recipe,datapack,,Furnace recipe removed (#170): the pit kiln fires a tray of four
+minecraft,minecraft:red_sand,Red Sand,block,1,Badlands (Frontier ring); masonry table,exile:masonry_table,construction,5,keep,none,,
+minecraft,minecraft:red_sandstone*,Red Sandstone,block,1,Badlands (Frontier ring); masonry table,exile:masonry_table,construction,5,keep,none,,
+minecraft,minecraft:smooth_red_sandstone*,Smooth Red Sandstone,block,1,Badlands (Frontier ring); masonry table,exile:masonry_table,construction,5,keep,none,,
+minecraft,minecraft:cut_red_sandstone*,Cut Red Sandstone,block,1,Badlands (Frontier ring); masonry table,exile:masonry_table,construction,5,keep,none,,
+minecraft,minecraft:chiseled_red_sandstone,Chiseled Red Sandstone,block,1,Badlands (Frontier ring); masonry table,exile:masonry_table,construction,5,keep,none,,
+minecraft,minecraft:mud,Mud,block,1,"Mud from swamps and mangroves, or water on dirt; masonry table",exile:masonry_table,construction,5,keep,none,,
+minecraft,minecraft:packed_mud,Packed Mud,block,1,"Mud from swamps and mangroves, or water on dirt; masonry table",exile:masonry_table,construction,5,keep,none,,
+minecraft,minecraft:mud_brick*,Mud Brick,block,1,"Mud from swamps and mangroves, or water on dirt; masonry table",exile:masonry_table,construction,5,keep,none,,
+minecraft,minecraft:muddy_mangrove_roots,Muddy Mangrove Roots,block,1,"Mud from swamps and mangroves, or water on dirt; masonry table",exile:masonry_table,construction,5,keep,none,,
+minecraft,minecraft:prismarine*,Prismarine,block,3,Ocean monuments (Act 3): guardians drop shards and crystals; masonry table,exile:masonry_table,construction,15,keep,none,,
+minecraft,minecraft:dark_prismarine*,Dark Prismarine,block,3,Ocean monuments (Act 3): guardians drop shards and crystals; masonry table,exile:masonry_table,construction,15,keep,none,,
+minecraft,minecraft:sea_lantern,Sea Lantern,block,3,Ocean monuments (Act 3): guardians drop shards and crystals; masonry table,exile:masonry_table,construction,15,keep,none,,
+minecraft,minecraft:prismarine_shard,Prismarine Shard,item,3,"Guardians, in ocean monuments",,,,keep,none,,
+minecraft,minecraft:prismarine_crystals,Prismarine Crystals,item,3,"Guardians, in ocean monuments",,,,keep,none,,
+minecraft,minecraft:terracotta,Terracotta,block,0,"Clay block fired in a pit kiln, dyed at the masonry table; glazed by a second firing; natural in badlands",exile_core:pit_kiln,construction,1,recipe,datapack,,Furnace recipe removed (#170)
+minecraft,minecraft:*_terracotta,Terracotta,block,0,"Clay fired in a furnace, dyed at the masonry table; glazed by a second firing; natural in badlands",exile:masonry_table,construction,1,keep,none,,
+minecraft,minecraft:*_glazed_terracotta,Terracotta,block,0,"Clay fired in a furnace, dyed at the masonry table; glazed by a second firing; natural in badlands",exile:masonry_table,construction,1,keep,none,,
+minecraft,minecraft:*_concrete,Concrete,block,0,Concrete powder set by water,exile:masonry_table,construction,1,keep,none,,
+minecraft,minecraft:*_concrete_powder,Concrete powder,block,0,"Sand, gravel and a dye at the masonry table",exile:masonry_table,construction,1,keep,none,,
+minecraft,minecraft:netherrack,Netherrack,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:nether_brick*,Nether Brick,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:red_nether_brick*,Red Nether Brick,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:cracked_nether_bricks,Cracked Nether Bricks,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:chiseled_nether_bricks,Chiseled Nether Bricks,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:blackstone*,Blackstone,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:polished_blackstone*,Polished Blackstone,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:chiseled_polished_blackstone,Chiseled Polished Blackstone,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:cracked_polished_blackstone_bricks,Cracked Polished Blackstone Bricks,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:gilded_blackstone,Gilded Blackstone,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:basalt,Basalt,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:polished_basalt,Polished Basalt,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:soul_sand,Soul Sand,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:soul_soil,Soul Soil,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:quartz_*,Quartz,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:smooth_quartz*,Smooth Quartz,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:chiseled_quartz_block,Chiseled Quartz Block,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:nether_sprouts,Nether Sprouts,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:weeping_vines*,Weeping Vines,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:twisting_vines*,Twisting Vines,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:shroomlight,Shroomlight,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:glowstone,Glowstone,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:nether_wart_block,Nether Wart Block,block,4,"The Nether, through the Descent (Act 4); masonry table for cut forms",exile:masonry_table,construction,22,keep,none,,
+minecraft,minecraft:nether_brick,Nether Brick,item,4,Netherrack fired in a furnace,minecraft:furnace,construction,22,keep,none,,
+minecraft,minecraft:smooth_basalt,Smooth Basalt,block,2,"Amethyst geode crust (Act 2), or basalt fired",exile:masonry_table,construction,10,keep,none,,
+minecraft,minecraft:quartz,Nether Quartz,item,4,Nether quartz ore,,mining,22,keep,none,,
+minecraft,minecraft:glowstone_dust,Glowstone Dust,item,4,"Glowstone, in the Nether",,mining,22,keep,none,,
+minecraft,minecraft:obsidian,Obsidian,block,4,Lava meeting water (lava is finite); an Act 4 Tinkers pick,,mining,22,keep,none,,Act 4 material (materials.md); frames never light (Frontier NetherPortalLockout)
+minecraft,minecraft:crying_obsidian,Crying Obsidian,block,4,Ruined portals and bastions; piglin barter,,mining,22,keep,none,,
+minecraft,minecraft:end_stone*,End Stone,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
+minecraft,minecraft:end_stone_brick*,End Stone Brick,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
+minecraft,minecraft:purpur_*,Purpur,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
+minecraft,minecraft:chorus_flower,Chorus Flower,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
+minecraft,minecraft:chorus_plant,Chorus Plant,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
+minecraft,minecraft:chorus_fruit,Chorus Fruit,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
+minecraft,minecraft:popped_chorus_fruit,Popped Chorus Fruit,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
+minecraft,minecraft:end_rod,End Rod,block,8,"The End (Act 8, Hardmode); masonry table for cut forms",exile:masonry_table,construction,55,keep,none,,
+minecraft,minecraft:copper_block,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:cut_copper*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:chiseled_copper,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:copper_grate,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:copper_door,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:copper_trapdoor,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:copper_bulb,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:exposed_*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:weathered_*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:oxidized_*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:waxed_*,Copper block family,block,0,"Copper ingots at the forge; ages exposed, weathered, oxidized; honeycomb waxes",exile:forge,smithing,1,keep,none,,"Copper bulbs are lamps that toggle on a signal (a wiring actuator, #22)"
+minecraft,minecraft:lightning_rod,Lightning Rod,block,0,Copper ingots at the forge,exile:forge,smithing,1,keep,none,,In-world recipe: a struck copper frame (design: Crafting)
+minecraft,minecraft:glass,Glass,block,0,Sand fired in a furnace,minecraft:furnace,construction,1,keep,none,,
+minecraft,minecraft:glass_pane,Glass Pane,block,0,Glass at the workbench,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:*_stained_glass,Stained glass,block,0,Glass and a dye at the workbench,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:*_stained_glass_pane,Stained glass pane,block,0,Stained glass at the workbench,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:tinted_glass,Tinted Glass,block,2,Glass and amethyst (Act 2),exile:workbench,construction,10,keep,none,,
+minecraft,minecraft:glass_bottle,Glass Bottle,item,0,Glass at the workbench; flask bodies are Exile Core's,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:*_wool,Wool,block,0,Sheared from sheep; dyed at the loom,exile:loom,tailoring,1,keep,none,,
+minecraft,minecraft:*_carpet,Carpet,block,0,Wool at the loom,exile:loom,tailoring,1,keep,none,,
+minecraft,minecraft:*_bed,Bed,block,0,Wool and planks at the loom,exile:loom,tailoring,1,keep,none,,A bed makes a room a bedroom (room scanner) and sets a respawn point; the world spawn is your cryopod (Frontier CryoWake)
+minecraft,minecraft:*_banner,Banner,block,0,Wool and a stick at the loom; patterns on the vanilla loom,exile:loom,tailoring,1,keep,none,,
+minecraft,minecraft:*_dye,Dye,item,0,"From flowers and minerals; one ingredient, so your own 1x1 grid",,farming,1,keep,none,,
+minecraft,minecraft:candle,Candle,block,0,String and wax (#c:wax: honeycomb or Complicated Bees' beeswax),exile:workbench,construction,1,recipe,datapack,,
+minecraft,minecraft:*_candle,Coloured candle,block,0,A candle and a dye,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:*candle_cake,Candle cake,block,0,technical block: a candle on a cake,,,,keep,none,,
+minecraft,minecraft:*_shulker_box,Shulker box (coloured),block,8,Shulker shells from End cities (Act 8); dyed,exile:workbench,construction,55,keep,none,,"Holds only items you can't place (chest rule, #16)"
+minecraft,minecraft:shulker_box,Shulker Box,block,8,Two shulker shells and a chest (Act 8),exile:workbench,construction,55,keep,none,,Holds only items you can't place (#16)
+minecraft,minecraft:shulker_shell,Shulker Shell,item,8,Shulkers in End cities,,,,keep,none,,
+minecraft,minecraft:dirt,Dirt,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:coarse_dirt,Coarse Dirt,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:grass_block,Grass Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:dirt_path,Dirt Path,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:farmland,Farmland,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:gravel,Gravel,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:sand,Sand,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:clay,Clay,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:snow,Snow,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:snow_block,Snow Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:ice,Ice,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:short_grass,Short Grass,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:tall_grass,Tall Grass,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:grass,Grass,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:fern,Fern,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:large_fern,Large Fern,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:dead_bush,Dead Bush,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:vine,Vine,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:glow_lichen,Glow Lichen,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:lily_pad,Lily Pad,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:seagrass,Seagrass,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:tall_seagrass,Tall Seagrass,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:kelp,Kelp,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:kelp_plant,Kelp Plant,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:dried_kelp,Dried Kelp,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:dried_kelp_block,Dried Kelp Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:sugar_cane,Sugar Cane,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:pumpkin,Pumpkin,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:carved_pumpkin,Carved Pumpkin,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:jack_o_lantern,Jack O Lantern,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:pumpkin_stem,Pumpkin Stem,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:attached_pumpkin_stem,Attached Pumpkin Stem,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:pumpkin_seeds,Pumpkin Seeds,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:wheat,Wheat,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:wheat_seeds,Wheat Seeds,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:carrots,Carrots,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:potatoes,Potatoes,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:beetroots,Beetroots,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:beetroot_seeds,Beetroot Seeds,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:hay_block,Hay Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:brown_mushroom,Brown Mushroom,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:red_mushroom,Red Mushroom,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:brown_mushroom_block,Brown Mushroom Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:red_mushroom_block,Red Mushroom Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:mushroom_stem,Mushroom Stem,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:dandelion,Dandelion,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:poppy,Poppy,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:blue_orchid,Blue Orchid,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:allium,Allium,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:azure_bluet,Azure Bluet,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:red_tulip,Red Tulip,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:orange_tulip,Orange Tulip,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:white_tulip,White Tulip,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:pink_tulip,Pink Tulip,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:oxeye_daisy,Oxeye Daisy,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:cornflower,Cornflower,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:lily_of_the_valley,Lily Of The Valley,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:sunflower,Sunflower,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:lilac,Lilac,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:rose_bush,Rose Bush,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:peony,Peony,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:moss_block,Moss Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:moss_carpet,Moss Carpet,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:cactus,Cactus,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:frosted_ice,Frosted Ice,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:powder_snow,Powder Snow,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:cobweb,Cobweb,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:bone_block,Bone Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:podzol,Podzol,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:rooted_dirt,Rooted Dirt,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:hanging_roots,Hanging Roots,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:big_dripleaf,Big Dripleaf,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:big_dripleaf_stem,Big Dripleaf Stem,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:small_dripleaf,Small Dripleaf,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:spore_blossom,Spore Blossom,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:cave_vines,Cave Vines,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:cave_vines_plant,Cave Vines Plant,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:glow_berries,Glow Berries,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:sweet_berries,Sweet Berries,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:sweet_berry_bush,Sweet Berry Bush,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:cocoa,Cocoa,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:cocoa_beans,Cocoa Beans,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:melon,Melon,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:melon_slice,Melon Slice,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:melon_seeds,Melon Seeds,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:melon_stem,Melon Stem,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:attached_melon_stem,Attached Melon Stem,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:pink_petals,Pink Petals,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:packed_ice,Packed Ice,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:blue_ice,Blue Ice,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:sea_pickle,Sea Pickle,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:*coral*,Coral,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:torchflower*,Torchflower,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:pitcher_*,Pitcher,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:sniffer_egg,Sniffer Egg,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:frogspawn,Frogspawn,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:turtle_egg,Turtle Egg,block,1,"Settling and Frontier rings, lush caves, warm oceans, sniffers (Act 1)",,farming,5,keep,none,,
+minecraft,minecraft:mycelium,Mycelium,block,7,Mushroom fields (Reaches ring),,farming,46,keep,none,,
+minecraft,minecraft:wither_rose,Wither Rose,block,7,A mob slain by the Wither (Act 7),,farming,46,keep,none,,
+minecraft,minecraft:potted_wither_rose,Potted Wither Rose,block,7,technical block,,,,keep,none,,
+minecraft,minecraft:ochre_froglight,Ochre Froglight,block,4,"A frog eats a magma cube (Nether, Act 4)",,,,keep,none,,
+minecraft,minecraft:pearlescent_froglight,Pearlescent Froglight,block,4,"A frog eats a magma cube (Nether, Act 4)",,,,keep,none,,
+minecraft,minecraft:verdant_froglight,Verdant Froglight,block,4,"A frog eats a magma cube (Nether, Act 4)",,,,keep,none,,
+minecraft,minecraft:coal_ore,Coal Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:deepslate_coal_ore,Deepslate Coal Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:coal,Coal,item,0,Coal ore (Act 0); smelted in a furnace,minecraft:furnace,smithing,1,keep,none,,
+minecraft,minecraft:coal_block,Coal Block,item,0,Coal ore (Act 0); smelted in a furnace,minecraft:furnace,smithing,1,keep,none,,
+minecraft,minecraft:copper_ore,Copper Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:deepslate_copper_ore,Deepslate Copper Ore,block,0,Placed only by datapacks/exile-ores (its Act 0 row); mined with an Act 0 Tinkers tool,,mining,1,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:raw_copper,Raw Copper,item,0,Copper ore (Act 0); smelted in a furnace,minecraft:furnace,smithing,1,keep,none,,
+minecraft,minecraft:raw_copper_block,Raw Copper Block,item,0,Copper ore (Act 0); smelted in a furnace,minecraft:furnace,smithing,1,keep,none,,
+minecraft,minecraft:copper_ingot,Copper Ingot,item,0,Copper ore (Act 0); smelted in a furnace,minecraft:furnace,smithing,1,keep,none,,
+minecraft,minecraft:iron_ore,Iron Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:deepslate_iron_ore,Deepslate Iron Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:raw_iron,Raw Iron,item,1,"Iron ore (Act 1); smelted in a furnace (iron needs Hot heat: coke, #52)",minecraft:furnace,smithing,5,keep,none,,
+minecraft,minecraft:raw_iron_block,Raw Iron Block,item,1,"Iron ore (Act 1); smelted in a furnace (iron needs Hot heat: coke, #52)",minecraft:furnace,smithing,5,keep,none,,
+minecraft,minecraft:iron_ingot,Iron Ingot,item,1,"Iron ore (Act 1); smelted in a furnace (iron needs Hot heat: coke, #52)",minecraft:furnace,smithing,5,keep,none,,
+minecraft,minecraft:iron_nugget,Iron Nugget,item,1,"Iron ore (Act 1); smelted in a furnace (iron needs Hot heat: coke, #52)",minecraft:furnace,smithing,5,keep,none,,
+minecraft,minecraft:iron_block,Iron Block,item,1,"Iron ore (Act 1); smelted in a furnace (iron needs Hot heat: coke, #52)",minecraft:furnace,smithing,5,keep,none,,
+minecraft,minecraft:redstone_ore,Redstone Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:deepslate_redstone_ore,Deepslate Redstone Ore,block,1,Placed only by datapacks/exile-ores (its Act 1 row); mined with an Act 1 Tinkers tool,,mining,5,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:gold_ore,Gold Ore,block,2,Placed only by datapacks/exile-ores (its Act 2 row); mined with an Act 2 Tinkers tool,,mining,10,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:deepslate_gold_ore,Deepslate Gold Ore,block,2,Placed only by datapacks/exile-ores (its Act 2 row); mined with an Act 2 Tinkers tool,,mining,10,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:raw_gold,Raw Gold,item,2,Gold ore (Act 2); smelted in a furnace,minecraft:furnace,smithing,10,keep,none,,
+minecraft,minecraft:raw_gold_block,Raw Gold Block,item,2,Gold ore (Act 2); smelted in a furnace,minecraft:furnace,smithing,10,keep,none,,
+minecraft,minecraft:gold_ingot,Gold Ingot,item,2,Gold ore (Act 2); smelted in a furnace,minecraft:furnace,smithing,10,keep,none,,
+minecraft,minecraft:gold_nugget,Gold Nugget,item,2,Gold ore (Act 2); smelted in a furnace,minecraft:furnace,smithing,10,keep,none,,
+minecraft,minecraft:gold_block,Gold Block,item,2,Gold ore (Act 2); smelted in a furnace,minecraft:furnace,smithing,10,keep,none,,
+minecraft,minecraft:lapis_ore,Lapis Ore,block,3,Placed only by datapacks/exile-ores (its Act 3 row); mined with an Act 3 Tinkers tool,,mining,15,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:deepslate_lapis_ore,Deepslate Lapis Ore,block,3,Placed only by datapacks/exile-ores (its Act 3 row); mined with an Act 3 Tinkers tool,,mining,15,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:lapis_lazuli,Lapis Lazuli,item,3,Lapis ore (Act 3); smelted in a furnace,minecraft:furnace,smithing,15,keep,none,,
+minecraft,minecraft:lapis_block,Lapis Block,item,3,Lapis ore (Act 3); smelted in a furnace,minecraft:furnace,smithing,15,keep,none,,
+minecraft,minecraft:deepslate_diamond_ore,Deepslate Diamond Ore,block,6,Placed only by datapacks/exile-ores (its Act 6 row); mined with an Act 6 Tinkers tool,,mining,38,worldgen,datapack,,"Recorded, not redone: world generation owns ore placement"
+minecraft,minecraft:diamond,Diamond,item,6,Diamond ore (Act 6); smelted in a furnace,minecraft:furnace,smithing,38,keep,none,,
+minecraft,minecraft:diamond_block,Diamond Block,item,6,Diamond ore (Act 6); smelted in a furnace,minecraft:furnace,smithing,38,keep,none,,
+minecraft,minecraft:charcoal,Charcoal,item,0,Wood burnt in a furnace (fuel table: Fire),minecraft:furnace,,,keep,none,,
+minecraft,minecraft:diamond_ore,Diamond Ore,block,6,Not placed: exile-ores puts diamonds in deepslate only,,mining,38,worldgen,datapack,,
+minecraft,minecraft:nether_gold_ore,Nether Gold Ore,block,4,The Nether (Act 4); Nether ores are the Nether rework's (#41),,mining,22,keep,none,,
+minecraft,minecraft:nether_quartz_ore,Nether Quartz Ore,block,4,The Nether (Act 4),,mining,22,keep,none,,
+minecraft,minecraft:ancient_debris,Ancient Debris,block,5,Deep Nether (Act 5); an Act 5 Tinkers pick,,mining,30,keep,none,,
+minecraft,minecraft:netherite_scrap,Netherite Scrap,item,5,Ancient debris smelted (Blazing heat),minecraft:blast_furnace,smithing,30,keep,none,,
+minecraft,minecraft:netherite_ingot,Netherite Ingot,item,5,Four scrap and four gold: the one alloy recipe (Tinkers alloying is its faster tier),exile:forge,smithing,30,keep,none,,
+minecraft,minecraft:netherite_block,Block of Netherite,block,5,Nine ingots,exile:forge,smithing,30,keep,none,,
+minecraft,minecraft:amethyst_*,Amethyst,block,2,Amethyst geodes (Act 2),,mining,10,keep,none,,
+minecraft,minecraft:*_amethyst_bud,Amethyst bud,block,2,Grows on budding amethyst,,mining,10,keep,none,,
+minecraft,minecraft:budding_amethyst,Budding Amethyst,block,2,Geodes only; can't be moved,,mining,10,keep,none,,
+minecraft,minecraft:emerald,Emerald,item,-,Not in the pack,,,,cut,datapack,exile_commons:copper_coin,"Money is the four coins (rule 8): recipes off, loot gives coins, ore not placed. Other mods' emerald recipes are their families' to re-ingredient"
+minecraft,minecraft:emerald_block,Block of Emerald,block,-,Not in the pack,,,,cut,datapack,exile_commons:silver_coin,
+minecraft,minecraft:emerald_ore,Emerald Ore,block,-,Not placed (exile-ores),,,,cut,datapack,exile_commons:copper_coin,
+minecraft,minecraft:deepslate_emerald_ore,Deepslate Emerald Ore,block,-,Not placed (exile-ores),,,,cut,datapack,exile_commons:copper_coin,
+minecraft,minecraft:redstone,Redstone Dust,item,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
+minecraft,minecraft:redstone_wire,Redstone Wire,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
+minecraft,minecraft:repeater,Redstone Repeater,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
+minecraft,minecraft:comparator,Redstone Comparator,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
+minecraft,minecraft:observer,Observer,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
+minecraft,minecraft:redstone_torch,Redstone Torch,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
+minecraft,minecraft:redstone_wall_torch,Redstone Wall Torch,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
+minecraft,minecraft:redstone_block,Block of Redstone,block,1,Nine dust,exile:forge,smithing,5,keep,none,,
+minecraft,minecraft:redstone_lamp,Redstone Lamp,block,1,Actuator: a lamp wired to a trigger,exile:engineering_bench,engineering,5,keep,none,,
+minecraft,minecraft:lever,Lever,block,0,"Trigger (wiring, #22)",exile:workbench,engineering,1,keep,none,,
+minecraft,minecraft:light_weighted_pressure_plate,Light Weighted Pressure Plate,block,2,Gold (Act 2); a trigger,exile:forge,engineering,10,keep,none,,
+minecraft,minecraft:heavy_weighted_pressure_plate,Heavy Weighted Pressure Plate,block,1,Iron (Act 1); a trigger,exile:forge,engineering,5,keep,none,,
+minecraft,minecraft:target,Target,block,1,Hay and redstone; a trigger,exile:workbench,engineering,5,keep,none,,
+minecraft,minecraft:tripwire_hook,Tripwire Hook,block,1,Iron and planks; a trigger,exile:workbench,engineering,5,keep,none,,
+minecraft,minecraft:tripwire,Tripwire,block,1,technical block: string between hooks,,,,keep,none,,
+minecraft,minecraft:daylight_detector,Daylight Detector,block,4,Quartz (Act 4); a sensor trigger,exile:engineering_bench,engineering,22,keep,none,,
+minecraft,minecraft:piston,Piston,block,1,Iron and redstone; an actuator,exile:engineering_bench,engineering,5,keep,none,,
+minecraft,minecraft:sticky_piston,Sticky Piston,block,1,A piston and slime,exile:engineering_bench,engineering,5,keep,none,,
+minecraft,minecraft:piston_head,Piston Head,block,1,technical block,,,,keep,none,,
+minecraft,minecraft:moving_piston,Moving Piston,block,1,technical block,,,,keep,none,,
+minecraft,minecraft:note_block,Note Block,block,1,Planks and redstone,exile:carpentry_bench,construction,5,keep,none,,
+minecraft,minecraft:dispenser,Dispenser,block,1,"Cobblestone, string and redstone (recipe rewritten: the bow is cut)",exile:engineering_bench,engineering,5,recipe,datapack,,Also overrides Incendium's minecraft:dispenser
+minecraft,minecraft:dropper,Dropper,block,1,Cobblestone and redstone,exile:engineering_bench,engineering,5,keep,none,,
+minecraft,minecraft:hopper,Hopper,block,1,Iron and a chest; still an ingredient in 21 recipes,exile:engineering_bench,engineering,5,hook,core-hook,create:chute and create:andesite_funnel,Design removes hoppers for Create's funnels and chutes (#22): the hook switches off its transfer; the item stays an ingredient
+minecraft,minecraft:hopper_minecart,Minecart with Hopper,item,1,A hopper on a minecart,exile:engineering_bench,engineering,5,hook,core-hook,create:chute and create:andesite_funnel,
+minecraft,minecraft:crafter,Crafter,block,1,"Iron, a crafting table and a dropper",exile:engineering_bench,engineering,5,hook,core-hook,create:mechanical_crafter,Automation is one pattern system (Create's crafters); cut once late-tech drops it from oritech:crafting/assembler(alt)
+minecraft,minecraft:tnt,TNT,block,1,Gunpowder and sand,exile:engineering_bench,engineering,5,keep,none,,
+minecraft,minecraft:tnt_minecart,Minecart with TNT,item,1,TNT on a minecart,exile:engineering_bench,engineering,5,keep,none,,
+minecraft,minecraft:sculk_sensor,Sculk Sensor,block,6,The Deep Dark (Act 6); a vibration trigger,,,,keep,none,,
+minecraft,minecraft:calibrated_sculk_sensor,Calibrated Sculk Sensor,block,6,A sculk sensor and amethyst,exile:engineering_bench,engineering,38,keep,none,,
+minecraft,minecraft:rail,Rail,block,1,Iron and sticks,exile:engineering_bench,engineering,5,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
+minecraft,minecraft:powered_rail,Powered Rail,block,2,Gold (Act 2),exile:engineering_bench,engineering,10,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
+minecraft,minecraft:detector_rail,Detector Rail,block,1,Iron and a pressure plate,exile:engineering_bench,engineering,5,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
+minecraft,minecraft:activator_rail,Activator Rail,block,1,Iron and a redstone torch,exile:engineering_bench,engineering,5,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
+minecraft,minecraft:minecart,Minecart,item,1,Five iron,exile:engineering_bench,engineering,5,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
+minecraft,minecraft:chest_minecart,Minecart with Chest,item,1,A minecart and a chest,exile:engineering_bench,engineering,5,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
+minecraft,minecraft:furnace_minecart,Minecart with Furnace,item,1,A minecart and a furnace,exile:engineering_bench,engineering,5,keep,none,,Rails carry Create's cart contraptions; trains take bulk haulage at Act 5 (design call: rails)
+minecraft,minecraft:crafting_table,Crafting Table,block,0,Removed: the crafting stump is the first station,,,,cut,datapack,exile_core:oak_crafting_stump,"#170: recipe removed; every recipe that asked for a crafting table takes #exile_core:crafting_stumps instead (CraftingTableIngredients, at load)"
+minecraft,minecraft:furnace,Furnace,block,0,Cobblestone; reads the heat ladder (Fire; Hot with coke),exile:masonry_table,construction,1,keep,none,,
+minecraft,minecraft:blast_furnace,Blast Furnace,block,1,"Iron, a furnace and smooth stone; the same ore recipes, faster",exile:masonry_table,smithing,5,keep,none,,
+minecraft,minecraft:smoker,Smoker,block,0,"Logs and a furnace; the same food recipes, faster",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:campfire,Campfire,block,0,"Sticks, logs and coal; campfire cooking",,cooking,1,keep,none,,
+minecraft,minecraft:soul_campfire,Soul Campfire,block,4,Soul soil (Nether),,cooking,22,keep,none,,
+minecraft,minecraft:torch,Torch,block,0,A stick and coal,,,,keep,none,,
+minecraft,minecraft:wall_torch,Wall Torch,block,0,technical block,,,,keep,none,,
+minecraft,minecraft:soul_torch,Soul Torch,block,4,Soul soil (Nether),,,,keep,none,,
+minecraft,minecraft:soul_wall_torch,Soul Wall Torch,block,4,technical block,,,,keep,none,,
+minecraft,minecraft:lantern,Lantern,block,1,Iron nuggets and a torch,exile:forge,smithing,5,keep,none,,
+minecraft,minecraft:soul_lantern,Soul Lantern,block,4,Iron nuggets and a soul torch,exile:forge,smithing,22,keep,none,,
+minecraft,minecraft:chain,Chain,block,1,Iron,exile:forge,smithing,5,keep,none,,
+minecraft,minecraft:iron_bars,Iron Bars,block,1,Iron,exile:forge,smithing,5,keep,none,,
+minecraft,minecraft:iron_door,Iron Door,block,1,Iron; an actuator,exile:forge,smithing,5,keep,none,,
+minecraft,minecraft:iron_trapdoor,Iron Trapdoor,block,1,Iron; an actuator,exile:forge,smithing,5,keep,none,,
+minecraft,minecraft:ladder,Ladder,block,0,Sticks,exile:carpentry_bench,construction,1,keep,none,,
+minecraft,minecraft:scaffolding,Scaffolding,block,1,Bamboo and string,exile:carpentry_bench,construction,5,keep,none,,
+minecraft,minecraft:chest,Chest,block,0,Planks; holds items you can't place,exile:carpentry_bench,construction,1,hook,core-hook,exile_core stockpiles for blocks (#16),Chests stay; they refuse placeable blocks once the hook lands
+minecraft,minecraft:trapped_chest,Trapped Chest,block,1,A chest and a tripwire hook,exile:carpentry_bench,construction,5,hook,core-hook,exile_core stockpiles for blocks (#16),
+minecraft,minecraft:barrel,Barrel,block,0,Planks and slabs; items only,exile:carpentry_bench,construction,1,hook,core-hook,exile_core stockpiles for blocks (#16),
+minecraft,minecraft:ender_chest,Ender Chest,block,8,"Obsidian, an eye of ender and a shulker shell (recipe rewritten)",exile:arcana_bench,arcana,55,recipe,datapack,,Personal dimensional storage waits for the End; items only (#16)
+minecraft,minecraft:bundle,Bundle,item,1,Experimental in 1.21.1: no recipe in the game,,,,hide,none,sophisticatedbackpacks:backpack,Not offered; backpacks are the carrying path (#95)
+minecraft,minecraft:bookshelf,Bookshelf,block,0,Planks and books,exile:carpentry_bench,construction,1,keep,none,,
+minecraft,minecraft:chiseled_bookshelf,Chiseled Bookshelf,block,0,Planks and slabs,exile:carpentry_bench,construction,1,keep,none,,
+minecraft,minecraft:lectern,Lectern,block,0,Slabs and a bookshelf,exile:carpentry_bench,construction,1,keep,none,,
+minecraft,minecraft:loom,Loom,block,0,Planks and string; banner patterns,exile:loom,tailoring,1,hook,core-hook,exile:loom (#20),"Wave 3: two looms for one job; banner patterns fold into the exile:loom station, then the vanilla loom is hidden"
+minecraft,minecraft:cartography_table,Cartography Table,block,0,Paper and planks,exile:survey_desk,exploration,1,hook,core-hook,exile:survey_desk and the Ledger map (#51),
+minecraft,minecraft:fletching_table,Fletching Table,block,0,Flint and planks; the fletcher's work block,exile:carpentry_bench,construction,1,keep,none,,
+minecraft,minecraft:smithing_table,Smithing Table,block,1,Iron and planks; trims only,exile:forge,smithing,5,keep,none,,Netherite upgrades removed by the gear family
+minecraft,minecraft:grindstone,Grindstone,block,0,"Sticks, a slab and planks; pays no XP (orbs never spawn)",exile:workbench,smithing,1,keep,none,,
+minecraft,minecraft:stonecutter,Stonecutter,block,0,Iron and stone,exile:masonry_table,construction,1,hook,core-hook,exile:masonry_table (#20),The stonecutting recipes become the masonry table's
+minecraft,minecraft:composter,Composter,block,0,Slabs; compost feeds soil nitrogen (#21),exile:carpentry_bench,farming,1,keep,none,,
+minecraft,minecraft:cauldron,Cauldron,block,1,"Iron at the Forge, made as exile_core:cauldron (the pack's only cauldron)",exile:forge,alchemy,5,merge,datapack,exile_core:cauldron,"Vanilla recipe off (Exile Core data/minecraft/recipe/cauldron.json); cauldron_from_vanilla converts the item; placed or used ones become exile_core:cauldron, keeping their water"
+minecraft,minecraft:water_cauldron,Water Cauldron,block,1,technical block: a filled cauldron,,,,hide,core-hook,exile_core:cauldron,Becomes exile_core:cauldron when used (water kept; lava and snow dropped: no infinite fluids)
+minecraft,minecraft:lava_cauldron,Lava Cauldron,block,1,technical block: a filled cauldron,,,,hide,core-hook,exile_core:cauldron,Becomes exile_core:cauldron when used (water kept; lava and snow dropped: no infinite fluids)
+minecraft,minecraft:powder_snow_cauldron,Powder Snow Cauldron,block,1,technical block: a filled cauldron,,,,hide,core-hook,exile_core:cauldron,Becomes exile_core:cauldron when used (water kept; lava and snow dropped: no infinite fluids)
+minecraft,minecraft:brewing_stand,Brewing Stand,block,-,Recipe already disabled in Exile Core's data,,,,cut,datapack,exile_core:alchemy_bench and the cauldron (flasks),mods/exile-core/.../data/minecraft/recipe/brewing_stand.json; not duplicated here
+minecraft,minecraft:enchanting_table,Enchanting Table,block,6,"Obsidian, diamonds and a book (Act 6); its screen becomes the Apothic-Tinkers bridge",exile:arcana_bench,arcana,38,hook,core-hook,"Apothic Enchanting through Exile Tinkers' bridge, paid in Resonance (#6)",The gear family owns Apothic Enchanting and may move its act
+minecraft,minecraft:anvil,Anvil,block,1,"Iron blocks; XP costs become Resonance, repair is Tinkers repair",exile:forge,smithing,5,hook,core-hook,"Resonance costs through XpBridge; Tinkers repair (#6, #37)",
+minecraft,minecraft:chipped_anvil,Chipped Anvil,block,1,A worn anvil,exile:forge,smithing,5,keep,none,,
+minecraft,minecraft:damaged_anvil,Damaged Anvil,block,1,A worn anvil,exile:forge,smithing,5,keep,none,,
+minecraft,minecraft:bell,Bell,block,2,Gold (Act 2); hangs in villages,exile:forge,smithing,10,keep,none,,
+minecraft,minecraft:jukebox,Jukebox,block,2,Planks and amethyst (recipe rewritten from diamond),exile:carpentry_bench,construction,10,recipe,datapack,,
+minecraft,minecraft:flower_pot,Flower Pot,block,0,Bricks,exile:masonry_table,construction,1,keep,none,,
+minecraft,minecraft:decorated_pot,Decorated Pot,block,0,Bricks or pottery sherds,exile:masonry_table,construction,1,keep,none,,
+minecraft,minecraft:painting,Painting,item,0,Sticks and wool,exile:carpentry_bench,construction,1,keep,none,,
+minecraft,minecraft:item_frame,Item Frame,item,0,Sticks and leather,exile:carpentry_bench,construction,1,keep,none,,
+minecraft,minecraft:glow_item_frame,Glow Item Frame,item,1,An item frame and glow ink,exile:carpentry_bench,construction,5,keep,none,,
+minecraft,minecraft:armor_stand,Armor Stand,item,0,Sticks and a slab; displays Tinkers armor,exile:carpentry_bench,construction,1,keep,none,,
+minecraft,minecraft:beehive,Beehive,block,1,Planks and honeycomb: the Act 1 skep before the apiary (Act 2),exile:carpentry_bench,farming,5,gate,none,,Nature's mechanic:vanilla_bees row; wild nests stay Act 0
+minecraft,minecraft:bee_nest,Bee Nest,block,0,"Wild, in birch and flower forests",,farming,1,keep,none,,
+minecraft,minecraft:honeycomb,Honeycomb,item,0,Sheared from hives,,farming,1,keep,none,,
+minecraft,minecraft:honeycomb_block,Honeycomb Block,block,0,Four honeycomb,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:honey_block,Honey Block,block,0,Honey bottles,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:slime_block,Slime Block,block,1,Slime balls,exile:workbench,construction,5,keep,none,,
+minecraft,minecraft:sponge,Sponge,block,3,Elder guardians (ocean monuments),,,,keep,none,,
+minecraft,minecraft:wet_sponge,Wet Sponge,block,3,Ocean monuments,,,,keep,none,,
+minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:arcana_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes)
+minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:arcana_bench,arcana,10,keep,none,,
+minecraft,minecraft:end_crystal,End Crystal,item,8,"Glass, an eye and a ghast tear; respawns the dragon",exile:arcana_bench,arcana,55,keep,none,,
+minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:arcana_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner
+minecraft,minecraft:lodestone,Lodestone,block,5,Netherite (Act 5),exile:masonry_table,exploration,30,hook,core-hook,the Ledger map (#51),
+minecraft,minecraft:spawner,Monster Spawner,block,1,Dungeons only; can't be picked up,,,,hide,none,fauna rules (#21),Hook: dungeon spawners burn out after a set number of spawns (nothing infinite before Act 7)
+minecraft,minecraft:trial_spawner,Trial Spawner,block,3,Trial chambers only,,,,hide,none,fauna rules (#21),Hook: finite waves
+minecraft,minecraft:vault,Vault,block,3,Trial chambers only; opened with a trial key,,,,hide,none,"its loot table (Act 3, ominous Act 5)",
+minecraft,minecraft:bucket,Bucket,item,1,Iron (Act 1),exile:forge,smithing,5,keep,none,,
+minecraft,minecraft:water_bucket,Water Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:lava_bucket,Lava Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:milk_bucket,Milk Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:powder_snow_bucket,Powder Snow Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:cod_bucket,Cod Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:salmon_bucket,Salmon Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:pufferfish_bucket,Pufferfish Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:tropical_fish_bucket,Tropical Fish Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:axolotl_bucket,Axolotl Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:tadpole_bucket,Tadpole Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:brush,Brush,item,0,"Copper, a feather and a stick; archaeology",exile:workbench,exploration,1,keep,none,,
+minecraft,minecraft:spyglass,Spyglass,item,2,Copper and amethyst (Act 2),exile:workbench,exploration,10,keep,none,,
+minecraft,minecraft:clock,Clock,item,2,Gold (Act 2),exile:forge,engineering,10,keep,none,,
+minecraft,minecraft:compass,Compass,item,1,Iron and redstone; also a Create and Tinkers ingredient,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),
+minecraft,minecraft:recovery_compass,Recovery Compass,item,6,Echo shards (Act 6),exile:survey_desk,exploration,38,hook,core-hook,the Ledger map (#51),
+minecraft,minecraft:lodestone_compass,Lodestone Compass,item,5,A compass used on a lodestone,exile:survey_desk,exploration,30,hook,core-hook,the Ledger map (#51),
+minecraft,minecraft:map,Empty Map,item,1,Paper and a compass,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),Explorer maps from loot stay until the Ledger draws them
+minecraft,minecraft:filled_map,Map,item,1,A used map,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),
+minecraft,minecraft:lead,Lead,item,0,String and a slime ball,exile:workbench,farming,1,keep,none,,
+minecraft,minecraft:name_tag,Name Tag,item,0,Loot only,,,,keep,none,,
+minecraft,minecraft:saddle,Saddle,item,0,Loot only; riding is the Act 0-1 vehicle,,,,keep,none,,
+minecraft,minecraft:carrot_on_a_stick,Carrot on a Stick,item,0,A rod from #c:tools/fishing_rod (Tinkers' rod) and a carrot,exile:workbench,farming,1,recipe,datapack,,The vanilla rod is cut (gear)
+minecraft,minecraft:stick,Stick,item,0,Planks,,,,keep,none,,
+minecraft,minecraft:bowl,Bowl,item,0,Planks,exile:carpentry_bench,construction,1,keep,none,,
+minecraft,minecraft:paper,Paper,item,0,Sugar cane,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:book,Book,item,0,Paper and leather,exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:writable_book,Book and Quill,item,0,"A book, ink and a feather",exile:workbench,construction,1,keep,none,,
+minecraft,minecraft:written_book,Written Book,item,0,A signed book; lore books are logged in the Ledger (#45),,,,keep,none,,
+minecraft,minecraft:enchanted_book,Enchanted Book,item,6,Only from the bridged table; vanilla enchantments don't go on Tinkers gear,,,,hook,core-hook,"Tinkers modifier crystals (gear, #6)",Removed from every vanilla loot table (plain books instead)
+minecraft,minecraft:experience_bottle,Bottle o' Enchanting,item,-,No vanilla XP,,,,cut,datapack,exile_core skill XP; Resonance,Removed from loot (coins instead); other mods' recipes that use it are their families'
+minecraft,minecraft:knowledge_book,Knowledge Book,item,0,Creative only,,,,hide,none,,Recipe cards replace it (#20)
+minecraft,minecraft:firework_rocket,Firework Rocket,item,1,Paper and gunpowder,exile:alchemy_bench,alchemy,5,keep,none,,
+minecraft,minecraft:firework_star,Firework Star,item,1,Gunpowder and a dye,exile:alchemy_bench,alchemy,5,keep,none,,
+minecraft,minecraft:fire_charge,Fire Charge,item,4,"Blaze powder, coal and gunpowder",exile:alchemy_bench,alchemy,22,keep,none,,
+minecraft,minecraft:snowball,Snowball,item,0,Snow,,,,keep,none,,
+minecraft,minecraft:egg,Egg,item,0,Chickens,,farming,1,keep,none,,
+minecraft,minecraft:bone_meal,Bone Meal,item,0,Bones; phosphorus for the soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:sugar,Sugar,item,0,Sugar cane,exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:potion,Potion (water bottle),item,0,A glass bottle of water; brewed potions are not made,,,,keep,none,,"Kept for the water bottle (mud, concrete); brewed effects are Exile Core flasks"
+minecraft,minecraft:splash_potion,Splash Potion,item,0,Not brewed (no brewing stand),,,,hide,none,exile_core:flask (Splash finish),
+minecraft,minecraft:lingering_potion,Lingering Potion,item,0,Not brewed (no brewing stand),,,,hide,none,exile_core:flask (Lingering finish),
+minecraft,minecraft:ominous_bottle,Ominous Bottle,item,2,Raid captains and vaults; drunk for a raid or trial omen,,,,keep,none,,"Kept as the deliberate raid call; Core's congruency treats it as a raid trigger, not food"
+minecraft,minecraft:totem_of_undying,Totem of Undying,item,2,"Evokers (mansions, raids)",,,,keep,none,,
+minecraft,minecraft:heart_of_the_sea,Heart of the Sea,item,2,Buried treasure (Act 2),,exploration,10,keep,none,,
+minecraft,minecraft:nautilus_shell,Nautilus Shell,item,1,Fishing treasure and drowned,,fishing,5,keep,none,,
+minecraft,minecraft:turtle_scute,Turtle Scute,item,1,"Baby turtles growing up, on beaches",,farming,5,keep,none,,
+minecraft,minecraft:scute,Scute,item,1,Legacy id of the turtle scute,,,,keep,none,,
+minecraft,minecraft:armadillo_scute,Armadillo Scute,item,1,"Armadillos, savanna and badlands",,farming,5,keep,none,,Wolf armor is the gear family's row
+minecraft,minecraft:goat_horn,Goat Horn,item,3,Goats on the peaks,,,,keep,none,,
+minecraft,minecraft:breeze_rod,Breeze Rod,item,3,Breezes in trial chambers,,,,keep,none,,
+minecraft,minecraft:wind_charge,Wind Charge,item,3,Breeze rods,exile:alchemy_bench,alchemy,15,keep,none,,
+minecraft,minecraft:heavy_core,Heavy Core,block,5,Ominous vaults (Act 5),,,,keep,none,,Exile Tinkers' hammer (mace) head material: the gear family's call
+minecraft,minecraft:trial_key,Trial Key,item,3,Trial spawners,,,,keep,none,,
+minecraft,minecraft:ominous_trial_key,Ominous Trial Key,item,5,Ominous trial spawners,,,,keep,none,,
+minecraft,minecraft:echo_shard,Echo Shard,item,6,Ancient cities (Act 6),,,,keep,none,,
+minecraft,minecraft:disc_fragment_5,Disc Fragment,item,6,Ancient cities,,,,keep,none,,
+minecraft,minecraft:nether_star,Nether Star,item,7,The Wither (Act 7),,,,keep,none,,The first infinite sources (Act 7)
+minecraft,minecraft:dragon_egg,Dragon Egg,block,8,The Ender Dragon (Act 8): a trophy,,,,keep,none,,
+minecraft,minecraft:dragon_breath,Dragon's Breath,item,8,Bottled from the dragon,,alchemy,55,keep,none,,
+minecraft,minecraft:ender_pearl,Ender Pearl,item,1,Endermen,,,,keep,none,,
+minecraft,minecraft:ender_eye,Eye of Ender,item,4,A pearl and blaze powder (Act 4); finds strongholds; the End portal waits for Act 8 (hook),exile:alchemy_bench,alchemy,22,keep,none,,
+minecraft,minecraft:blaze_rod,Blaze Rod,item,4,Blazes (Nether fortresses),,,,keep,none,,
+minecraft,minecraft:blaze_powder,Blaze Powder,item,4,Blaze rods; Blazing heat,,alchemy,22,keep,none,,
+minecraft,minecraft:ghast_tear,Ghast Tear,item,4,Ghasts,,,,keep,none,,
+minecraft,minecraft:magma_cream,Magma Cream,item,4,Magma cubes,,alchemy,22,keep,none,,
+minecraft,minecraft:magma_block,Magma Block,block,1,Ocean floors and ravines; magma cream,,,,keep,none,,
+minecraft,minecraft:nether_wart,Nether Wart,item,4,Fortress gardens,,farming,22,keep,none,,
+minecraft,minecraft:fermented_spider_eye,Fermented Spider Eye,item,0,"A spider eye, sugar and a mushroom",exile:alchemy_bench,alchemy,1,keep,none,,
+minecraft,minecraft:glistering_melon_slice,Glistering Melon Slice,item,2,Gold nuggets and a melon slice,exile:alchemy_bench,alchemy,10,keep,none,,
+minecraft,minecraft:golden_carrot,Golden Carrot,item,2,Gold nuggets and a carrot,exile:kitchen,cooking,10,keep,none,,
+minecraft,minecraft:golden_apple,Golden Apple,item,2,Gold ingots and an apple,exile:kitchen,cooking,10,keep,none,,
+minecraft,minecraft:enchanted_golden_apple,Enchanted Golden Apple,item,5,"Loot only (bastions, Act 5)",,,,keep,none,,
+minecraft,minecraft:rotten_flesh,Rotten Flesh,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:bone,Bone,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:string,String,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:spider_eye,Spider Eye,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:gunpowder,Gunpowder,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:feather,Feather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:leather,Leather,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:rabbit_hide,Rabbit Hide,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:rabbit_foot,Rabbit Foot,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:ink_sac,Ink Sac,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:phantom_membrane,Phantom Membrane,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:flint,Flint,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:clay_ball,Clay Ball,item,0,A mob drop or gathered (Act 0),,,,keep,none,,
+minecraft,minecraft:slime_ball,Slime Ball,item,1,Slimes in swamps and slime chunks,,,,keep,none,,
+minecraft,minecraft:glow_ink_sac,Glow Ink Sac,item,1,Glow squids,,,,keep,none,,
+minecraft,minecraft:apple,Apple,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:baked_potato,Baked Potato,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:beef,Beef,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:beetroot,Beetroot,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:beetroot_soup,Beetroot Soup,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:bread,Bread,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cake,Cake,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:carrot,Carrot,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:chicken,Chicken,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cod,Cod,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cooked_beef,Cooked Beef,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cooked_chicken,Cooked Chicken,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cooked_cod,Cooked Cod,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cooked_mutton,Cooked Mutton,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cooked_porkchop,Cooked Porkchop,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cooked_rabbit,Cooked Rabbit,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cooked_salmon,Cooked Salmon,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cookie,Cookie,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:honey_bottle,Honey Bottle,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:mushroom_stew,Mushroom Stew,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:mutton,Mutton,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:poisonous_potato,Poisonous Potato,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:porkchop,Porkchop,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:potato,Potato,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:pufferfish,Pufferfish,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:pumpkin_pie,Pumpkin Pie,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:rabbit,Rabbit,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:rabbit_stew,Rabbit Stew,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:salmon,Salmon,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:suspicious_stew,Suspicious Stew,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:tropical_fish,Tropical Fish,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:pumpkin_pie,Pumpkin Pie,item,0,Farmer's Delight's pie on a crust (or four slices); vanilla's crust-less recipe removed,exile:kitchen,cooking,1,recipe,datapack,,Food family's request
+minecraft,minecraft:music_disc_13,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_cat,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_blocks,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_chirp,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_far,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_mall,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_mellohi,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_stal,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_strad,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_wait,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_ward,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_11,Music disc,item,1,Dungeons; creepers slain by skeletons,,,,keep,none,,
+minecraft,minecraft:music_disc_otherside,Music disc,item,3,Rare loot of its structure,,,,keep,none,,
+minecraft,minecraft:music_disc_relic,Music disc,item,3,Rare loot of its structure,,,,keep,none,,
+minecraft,minecraft:music_disc_creator,Music disc,item,3,Rare loot of its structure,,,,keep,none,,
+minecraft,minecraft:music_disc_creator_music_box,Music disc,item,3,Rare loot of its structure,,,,keep,none,,
+minecraft,minecraft:music_disc_precipice,Music disc,item,3,Rare loot of its structure,,,,keep,none,,
+minecraft,minecraft:music_disc_pigstep,Music disc,item,5,Rare loot of its structure,,,,keep,none,,
+minecraft,minecraft:music_disc_5,Music disc,item,6,Rare loot of its structure,,,,keep,none,,
+minecraft,minecraft:*pottery_sherd,Pottery sherd,item,1,Archaeology: brush suspicious sand and gravel,,exploration,5,keep,none,,
+minecraft,minecraft:*pottery_shard,Pottery sherd (legacy id),item,1,Legacy id,,,,keep,none,,
+minecraft,minecraft:pottery_shard_*,Pottery sherd (legacy id),item,1,Legacy id,,,,keep,none,,
+minecraft,minecraft:suspicious_sand,Suspicious Sand,block,1,"Desert temples and wells, ocean ruins",,exploration,5,keep,none,,
+minecraft,minecraft:suspicious_gravel,Suspicious Gravel,block,1,Trail ruins and cold ocean ruins,,exploration,5,keep,none,,
+minecraft,minecraft:creeper_banner_pattern,Banner pattern,item,0,A loom pattern,exile:loom,tailoring,1,keep,none,,
+minecraft,minecraft:skull_banner_pattern,Banner pattern,item,4,A loom pattern,exile:loom,tailoring,22,keep,none,,
+minecraft,minecraft:flower_banner_pattern,Banner pattern,item,0,A loom pattern,exile:loom,tailoring,1,keep,none,,
+minecraft,minecraft:globe_banner_pattern,Banner pattern,item,1,A loom pattern,exile:loom,tailoring,5,keep,none,,
+minecraft,minecraft:mojang_banner_pattern,Banner pattern,item,5,A loom pattern,exile:loom,tailoring,30,keep,none,,
+minecraft,minecraft:piglin_banner_pattern,Banner pattern,item,5,A loom pattern,exile:loom,tailoring,30,keep,none,,
+minecraft,minecraft:flow_banner_pattern,Banner pattern,item,3,A loom pattern,exile:loom,tailoring,15,keep,none,,
+minecraft,minecraft:guster_banner_pattern,Banner pattern,item,3,A loom pattern,exile:loom,tailoring,15,keep,none,,
+minecraft,minecraft:ominous_banner,Ominous Banner,block,1,Raid captains,,,,keep,none,,
+minecraft,minecraft:skeleton_skull,Mob head,block,0,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:skeleton_wall_skull,Mob head,block,0,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:zombie_head,Mob head,block,0,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:zombie_wall_head,Mob head,block,0,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:creeper_head,Mob head,block,0,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:creeper_wall_head,Mob head,block,0,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:player_head,Mob head,block,0,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:player_wall_head,Mob head,block,0,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:piglin_head,Mob head,block,4,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:piglin_wall_head,Mob head,block,4,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:wither_skeleton_skull,Mob head,block,4,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:wither_skeleton_wall_skull,Mob head,block,4,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:dragon_head,Mob head,block,8,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:dragon_wall_head,Mob head,block,8,"A charged creeper's kill, or the mob's own rare drop; a trophy (furniture)",,,,keep,none,,
+minecraft,minecraft:sculk,Sculk,block,6,The Deep Dark (Act 6),,mining,38,keep,none,,
+minecraft,minecraft:sculk_vein,Sculk Vein,block,6,The Deep Dark (Act 6),,mining,38,keep,none,,
+minecraft,minecraft:sculk_catalyst,Sculk Catalyst,block,6,The Deep Dark (Act 6),,mining,38,keep,none,,
+minecraft,minecraft:sculk_shrieker,Sculk Shrieker,block,6,The Deep Dark (Act 6),,mining,38,keep,none,,
+minecraft,minecraft:reinforced_deepslate,Reinforced Deepslate,block,6,Ancient city frames; unbreakable,,,,hide,none,,Creative only
+minecraft,minecraft:end_portal_frame,End Portal Frame,block,8,Strongholds; eyes light it only from Act 8 (hook),,,,hook,core-hook,Frontier: the End opens after the Wither (Act 8),
+minecraft,minecraft:end_portal,End Portal,block,8,technical block,,,,keep,none,,
+minecraft,minecraft:end_gateway,End Gateway,block,8,technical block,,,,keep,none,,
+minecraft,minecraft:nether_portal,Nether Portal,block,-,Frames never light (Frontier NetherPortalLockout),,,,cut,core-hook,the Descent under the Sunken Foundry,
+minecraft,minecraft:fire,Fire,block,0,technical block,,,,keep,none,,
+minecraft,minecraft:soul_fire,Soul Fire,block,4,technical block,,,,keep,none,,
+minecraft,minecraft:air,Air,block,0,technical block,,,,keep,none,,
+minecraft,minecraft:cave_air,Cave Air,block,0,technical block,,,,keep,none,,
+minecraft,minecraft:void_air,Void Air,block,0,technical block,,,,keep,none,,
+minecraft,minecraft:water,Water,block,0,technical block,,,,keep,none,,
+minecraft,minecraft:lava,Lava,block,0,technical block,,,,keep,none,,
+minecraft,minecraft:bubble_column,Bubble Column,block,0,technical block,,,,keep,none,,
+minecraft,minecraft:infested_*,Infested block,block,1,Strongholds and mountains; hides a silverfish,,,,hide,none,,Worldgen only
+minecraft,minecraft:petrified_oak_slab,Petrified Oak Slab,block,0,Legacy block,,,,hide,none,minecraft:oak_slab,
+minecraft,minecraft:bedrock,Bedrock,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:barrier,Barrier,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:light,Light,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:structure_void,Structure Void,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:structure_block,Structure Block,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:jigsaw,Jigsaw,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:command_block,Command Block,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:chain_command_block,Chain Command Block,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:repeating_command_block,Repeating Command Block,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:command_block_minecart,Command Block Minecart,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:debug_stick,Debug Stick,block,0,Creative or admin only,,,,hide,none,,
+minecraft,minecraft:*_spawn_egg,Spawn egg,item,0,Creative only,,,,hide,none,,Every mob has its own mob: row
+minecraft,minecraft:absorption,Absorption,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:bad_omen,Bad Omen,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:blindness,Blindness,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:darkness,Darkness,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:fire_resistance,Fire Resistance,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:glowing,Glowing,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:harming,Harming,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:haste,Haste,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:hunger,Hunger,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:instant_damage,Instant Damage,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:invisibility,Invisibility,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:levitation,Levitation,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:mining_fatigue,Mining Fatigue,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:nausea,Nausea,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:poison,Poison,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:regeneration,Regeneration,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:resistance,Resistance,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:slowness,Slowness,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:strength,Strength,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:strong_harming,Strong Harming,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:strong_healing,Strong Healing,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:unluck,Unluck,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:weakness,Weakness,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:wither,Wither,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:potion_lingering,Potion Lingering,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:potion_splash,Potion Splash,effect,0,Not an item: an effect or potion id named in other mods' loot (harvested by build.py),,,,keep,none,,Brewed effects come from Exile Core flasks
+minecraft,minecraft:antique_map,Antique map,item,1,Not a vanilla item: named by another mod's loot,,,,keep,none,,
+minecraft,minecraft:crossbow_rope_arrow,Rope arrow,item,1,Not a vanilla item: named by another mod's data under a minecraft id,,,,keep,none,,
+minecraft,minecraft:set_spawn,Respawn point set,effect,0,Not an item: a lang key (the 'respawn point set' message),,,,keep,none,,
+minecraft,minecraft:sign,Sign,block,0,Not an item: a legacy lang key for signs,,,,keep,none,,
+minecraft,minecraft:smithing_template,Smithing Template,item,1,Not an item: the lang label shared by every smithing template,,,,keep,none,,The templates themselves are the gear family's
+minecraft,minecraft:written_book_tattered,Tattered book,item,0,Not a vanilla item: named by another mod's loot,,,,keep,none,,
+minecraft,mob:minecraft:pig,Pig,mob,0,Spawns: Wake ring grasslands,,,,keep,none,,"Livestock: feed, space and shelter (#21)"
+minecraft,mob:minecraft:cow,Cow,mob,0,Spawns: grasslands,,,,keep,none,,Livestock; milk
+minecraft,mob:minecraft:sheep,Sheep,mob,0,Spawns: grasslands,,,,keep,none,,Livestock; wool
+minecraft,mob:minecraft:chicken,Chicken,mob,0,Spawns: grasslands,,,,keep,none,,"Livestock; eggs, feathers"
+minecraft,mob:minecraft:rabbit,Rabbit,mob,0,"Spawns: plains, deserts, snow",,,,keep,none,,
+minecraft,mob:minecraft:horse,Horse,mob,0,"Spawns: plains, savanna",,,,keep,none,,The Act 0-1 mount and cart puller
+minecraft,mob:minecraft:donkey,Donkey,mob,0,"Spawns: plains, savanna",,,,keep,none,,Pack animal
+minecraft,mob:minecraft:mule,Mule,mob,0,Spawns: bred,,,,keep,none,,
+minecraft,mob:minecraft:cat,Cat,mob,0,"Spawns: villages, swamp huts",,,,keep,none,,Morning gifts
+minecraft,mob:minecraft:wolf,Wolf,mob,0,"Spawns: forests, taiga",,,,keep,none,,Tamed companion
+minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,
+minecraft,mob:minecraft:squid,Squid,mob,0,Spawns: oceans and rivers,,,,keep,none,,
+minecraft,mob:minecraft:cod,Cod,mob,0,Spawns: oceans,,,,keep,none,,Fish follow water temperature (#21)
+minecraft,mob:minecraft:salmon,Salmon,mob,0,"Spawns: rivers, cold oceans",,,,keep,none,,
+minecraft,mob:minecraft:bee,Bee,mob,0,Spawns: flower and birch forests,,,,keep,none,,Genetics may move to Complicated Bees
+minecraft,mob:minecraft:snow_golem,Snow Golem,mob,0,Spawns: player-built,,,,keep,none,,
+minecraft,mob:minecraft:fox,Fox,mob,1,Spawns: taiga (Settling ring),,,,keep,none,,
+minecraft,mob:minecraft:glow_squid,Glow Squid,mob,1,Spawns: underwater caves,,,,keep,none,,
+minecraft,mob:minecraft:tropical_fish,Tropical Fish,mob,1,Spawns: warm oceans,,,,keep,none,,
+minecraft,mob:minecraft:pufferfish,Pufferfish,mob,1,Spawns: warm oceans,,,,keep,none,,
+minecraft,mob:minecraft:dolphin,Dolphin,mob,1,Spawns: oceans,,,,keep,none,,
+minecraft,mob:minecraft:turtle,Turtle,mob,1,Spawns: beaches,,,,keep,none,,Scutes
+minecraft,mob:minecraft:axolotl,Axolotl,mob,1,Spawns: lush caves,,,,keep,none,,
+minecraft,mob:minecraft:frog,Frog,mob,1,Spawns: swamps (Settling ring),,,,keep,none,,Froglights from magma cubes
+minecraft,mob:minecraft:tadpole,Tadpole,mob,1,Spawns: frogspawn,,,,keep,none,,
+minecraft,mob:minecraft:llama,Llama,mob,1,"Spawns: savanna, windswept hills",,,,keep,none,,Pack animal
+minecraft,mob:minecraft:sniffer,Sniffer,mob,1,Spawns: hatched from a sniffer egg (ocean ruins),,,,keep,none,,Digs ancient seeds
+minecraft,mob:minecraft:armadillo,Armadillo,mob,1,Spawns: savanna and badlands,,,,keep,none,,Scutes
+minecraft,mob:minecraft:allay,Allay,mob,1,Spawns: pillager outposts and mansions (caged),,,,keep,none,,Item fetcher
+minecraft,mob:minecraft:skeleton_horse,Skeleton Horse,mob,1,Spawns: lightning traps,,,,keep,none,,
+minecraft,mob:minecraft:zombie_horse,Zombie Horse,mob,1,Spawns: unused in survival,,,,keep,none,,
+minecraft,mob:minecraft:goat,Goat,mob,3,Spawns: peaks (Frontier ring),,,,keep,none,,Horns
+minecraft,mob:minecraft:parrot,Parrot,mob,3,Spawns: jungles,,,,keep,none,,
+minecraft,mob:minecraft:ocelot,Ocelot,mob,3,Spawns: jungles,,,,keep,none,,
+minecraft,mob:minecraft:camel,Camel,mob,3,Spawns: deserts and their villages,,,,keep,none,,Two-seat mount
+minecraft,mob:minecraft:panda,Panda,mob,5,Spawns: bamboo forests (Hardlands ring),,,,keep,none,,
+minecraft,mob:minecraft:polar_bear,Polar Bear,mob,5,Spawns: snow and ice (Hardlands ring),,,,keep,none,,
+minecraft,mob:minecraft:mooshroom,Mooshroom,mob,7,Spawns: mushroom fields (Reaches ring),,,,keep,none,,
+minecraft,mob:minecraft:zombie,Zombie,mob,0,Spawns: everywhere at night; level by ring (Exile Core),,,,loot,datapack,,"Rare drop is copper, not iron (loot)"
+minecraft,mob:minecraft:skeleton,Skeleton,mob,0,Spawns: everywhere at night,,,,keep,none,,Its bow is the gear family's spawn equipment
+minecraft,mob:minecraft:spider,Spider,mob,0,Spawns: everywhere at night,,,,keep,none,,
+minecraft,mob:minecraft:creeper,Creeper,mob,0,Spawns: everywhere at night,,,,keep,none,,
+minecraft,mob:minecraft:drowned,Drowned,mob,0,Spawns: oceans and rivers,,,,keep,none,,Tridents become Exile Tinkers spear parts (gear hook)
+minecraft,mob:minecraft:zombie_villager,Zombie Villager,mob,0,Spawns: everywhere at night,,,,loot,datapack,,Rare drop copper; curing gives no discounts (Commons)
+minecraft,mob:minecraft:phantom,Phantom,mob,0,"Spawns: the sky, after nights without sleep",,,,keep,none,,Fatigue folds into the home multiplier (#16)
+minecraft,mob:minecraft:slime,Slime,mob,1,Spawns: swamps and slime chunks,,,,keep,none,,
+minecraft,mob:minecraft:witch,Witch,mob,1,Spawns: swamp huts and at night,,,,loot,datapack,,"Drops redstone, not glowstone (loot)"
+minecraft,mob:minecraft:enderman,Enderman,mob,1,Spawns: everywhere at night,,,,keep,none,,Pearls
+minecraft,mob:minecraft:endermite,Endermite,mob,1,Spawns: thrown pearls,,,,keep,none,,
+minecraft,mob:minecraft:cave_spider,Cave Spider,mob,1,Spawns: mineshafts,,,,keep,none,,
+minecraft,mob:minecraft:silverfish,Silverfish,mob,1,"Spawns: strongholds, infested stone",,,,keep,none,,
+minecraft,mob:minecraft:pillager,Pillager,mob,1,Spawns: outposts and patrols,,,,keep,none,,Raids become pollution raids (hook)
+minecraft,mob:minecraft:vindicator,Vindicator,mob,2,"Spawns: woodland mansions, raids",,,,loot,datapack,,"Coins, not emeralds"
+minecraft,mob:minecraft:evoker,Evoker,mob,2,"Spawns: woodland mansions, raids",,,,loot,datapack,,"Totem; coins, not emeralds"
+minecraft,mob:minecraft:vex,Vex,mob,2,Spawns: summoned by evokers,,,,keep,none,,
+minecraft,mob:minecraft:ravager,Ravager,mob,2,Spawns: raids,,,,keep,none,,
+minecraft,mob:minecraft:illusioner,Illusioner,mob,2,Spawns: unused in survival,,,,keep,none,,
+minecraft,mob:minecraft:giant,Giant,mob,0,Spawns: unused in survival,,,,keep,none,,
+minecraft,mob:minecraft:husk,Husk,mob,3,Spawns: deserts (Frontier ring),,,,keep,none,,
+minecraft,mob:minecraft:guardian,Guardian,mob,3,Spawns: ocean monuments,,,,keep,none,,
+minecraft,mob:minecraft:bogged,Bogged,mob,3,Spawns: swamps and trial chambers,,,,keep,none,,
+minecraft,mob:minecraft:breeze,Breeze,mob,3,Spawns: trial chambers,,,,keep,none,,Wind charges
+minecraft,mob:minecraft:stray,Stray,mob,5,Spawns: snow and ice (Hardlands ring),,,,keep,none,,
+minecraft,mob:minecraft:blaze,Blaze,mob,4,Spawns: Nether fortresses,,,,keep,none,,Blazing heat
+minecraft,mob:minecraft:ghast,Ghast,mob,4,Spawns: the Nether,,,,keep,none,,
+minecraft,mob:minecraft:magma_cube,Magma Cube,mob,4,Spawns: the Nether,,,,keep,none,,
+minecraft,mob:minecraft:piglin,Piglin,mob,4,Spawns: the Nether,,,,keep,none,,Barters (loot act 5)
+minecraft,mob:minecraft:zombified_piglin,Zombified Piglin,mob,4,Spawns: the Nether,,,,keep,none,,
+minecraft,mob:minecraft:hoglin,Hoglin,mob,4,Spawns: crimson forests,,,,keep,none,,
+minecraft,mob:minecraft:zoglin,Zoglin,mob,4,Spawns: zombified hoglins,,,,keep,none,,
+minecraft,mob:minecraft:strider,Strider,mob,4,Spawns: lava seas,,,,keep,none,,Mount
+minecraft,mob:minecraft:wither_skeleton,Wither Skeleton,mob,4,Spawns: Nether fortresses,,,,keep,none,,Skulls summon the Wither
+minecraft,mob:minecraft:piglin_brute,Piglin Brute,mob,5,Spawns: bastions,,,,keep,none,,
+minecraft,mob:minecraft:shulker,Shulker,mob,8,Spawns: End cities,,,,keep,none,,
+minecraft,mob:minecraft:trader_llama,Trader Llama,mob,1,Spawns: with the wandering trader,,,,keep,none,,Joins the Commons caravan (hook)
+minecraft,mob:minecraft:villager,Villager,mob,0,Villages; becomes Commons' townsperson,,,,hook,core-hook,exile_commons townsperson (#25); trading over shop counters (#26),"Vanilla trade tables, cure discounts and bread-breeding go"
+minecraft,mob:minecraft:wandering_trader,Wandering Trader,mob,1,Wanders in near players,,,,hook,core-hook,Commons caravan merchant between settlements (#29),
+minecraft,mob:minecraft:iron_golem,Iron Golem,mob,1,Villages,,,,hook,core-hook,Commons town guards; no villager-summoned golems (#25),Golem farms would be infinite iron before Act 7
+minecraft,mob:minecraft:elder_guardian,Elder Guardian,boss,3,Ocean monuments (three each),,,,keep,none,,The monument's mini-boss; wet sponges and the tide trim
+minecraft,mob:minecraft:warden,The Warden,boss,6,"Ancient cities, called by a Sculk Tuning Bell",,,,hook,core-hook,"Frontier boss fight: fixed arena, boss bar, guaranteed core",The Act 6 boss
+minecraft,mob:minecraft:wither,The Wither,boss,7,The Nether fortress altar,,,,hook,core-hook,"Frontier boss fight: fixed arena, guaranteed Nether Star",The Act 7 boss
+minecraft,mob:minecraft:ender_dragon,The Ender Dragon,boss,8,The End,,,,hook,core-hook,Frontier boss fight; its death starts Hardmode (the Second Starfall),The Act 8 boss
+minecraft,structure:minecraft:village_plains,Village Plains,structure,0,Replaced by Commons-ready pools (#44); vanilla village chests are act 1,,,,worldgen,datapack,,World generation's datapack
+minecraft,structure:minecraft:village_desert,Village Desert,structure,1,Commons pools (#44),,,,worldgen,datapack,,World generation's datapack
+minecraft,structure:minecraft:village_savanna,Village Savanna,structure,1,Commons pools (#44),,,,worldgen,datapack,,World generation's datapack
+minecraft,structure:minecraft:village_snowy,Village Snowy,structure,1,Commons pools (#44),,,,worldgen,datapack,,World generation's datapack
+minecraft,structure:minecraft:village_taiga,Village Taiga,structure,1,Commons pools (#44),,,,worldgen,datapack,,World generation's datapack
+minecraft,structure:minecraft:pillager_outpost,Pillager Outpost,structure,1,Loot act 1: crossbows become bow-limb casts,,,,worldgen,datapack,structure:exile_wilderness:hollowed_watch,Rebuilt: the Hollowed watch (Settling to Frontier); pillagers hold it; same loot table (crossbows already become bow-limb casts). Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:ruined_portal,Ruined Portal,structure,1,"Loot act 1: gold gear becomes casts, gold becomes iron; frames can't be lit",,,,worldgen,datapack,structure:exile_wilderness:failed_gate,Rebuilt: the failed gate (Wake to Settling); same chest table; the way below opens only at the Foundry. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:ruined_portal_desert,Ruined Portal Desert,structure,1,As ruined portals,,,,worldgen,datapack,structure:exile_wilderness:failed_gate,Rebuilt: the failed gate (Wake to Settling); same chest table; the way below opens only at the Foundry. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:ruined_portal_jungle,Ruined Portal Jungle,structure,1,As ruined portals,,,,worldgen,datapack,structure:exile_wilderness:failed_gate,Rebuilt: the failed gate (Wake to Settling); same chest table; the way below opens only at the Foundry. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:ruined_portal_mountain,Ruined Portal Mountain,structure,1,As ruined portals,,,,worldgen,datapack,structure:exile_wilderness:failed_gate,Rebuilt: the failed gate (Wake to Settling); same chest table; the way below opens only at the Foundry. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:ruined_portal_ocean,Ruined Portal Ocean,structure,1,As ruined portals,,,,worldgen,datapack,structure:exile_wilderness:failed_gate,Rebuilt: the failed gate (Wake to Settling); same chest table; the way below opens only at the Foundry. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:ruined_portal_swamp,Ruined Portal Swamp,structure,1,As ruined portals,,,,worldgen,datapack,structure:exile_wilderness:failed_gate,Rebuilt: the failed gate (Wake to Settling); same chest table; the way below opens only at the Foundry. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:ruined_portal_nether,Ruined Portal Nether,structure,4,As ruined portals,,,,worldgen,datapack,structure:exile_wilderness:failed_gate,Rebuilt: the failed gate (Wake to Settling); same chest table; the way below opens only at the Foundry. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:mineshaft,Mineshaft,structure,1,Loot act 1 (YUNG's Better Mineshafts rebuilds it),,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:mineshaft_mesa,Mineshaft Mesa,structure,1,Loot act 1,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:shipwreck,Shipwreck,structure,1,Loot act 1; treasure maps lead to buried treasure,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:shipwreck_beached,Shipwreck Beached,structure,1,Loot act 1,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:ocean_ruin_cold,Ocean Ruin Cold,structure,1,Loot and archaeology act 1,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:ocean_ruin_warm,Ocean Ruin Warm,structure,1,Loot and archaeology act 1,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:buried_treasure,Buried Treasure,structure,2,Loot act 2: the heart of the sea,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:swamp_hut,Swamp Hut,structure,1,A witch and a cat; no chest,,,,worldgen,datapack,structure:exile_wilderness:hedge_hut,Rebuilt: the hedge house (Settling swamps); a witch keeps it; her notes teach the cauldron map. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:mansion,Mansion,structure,2,Loot act 2; evokers and vindicators,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:desert_pyramid,Desert Pyramid,structure,3,Loot act 3 (Frontier-ring deserts),,,,worldgen,datapack,structure:exile_wilderness:reliquary,Rebuilt: the reliquary (Frontier deserts); same chest and archaeology tables. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:jungle_pyramid,Jungle Pyramid,structure,3,Loot act 3,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:trail_ruins,Trail Ruins,structure,3,Archaeology act 3,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:igloo,Igloo,structure,5,Loot act 5 (Hardlands snow),,,,worldgen,datapack,structure:exile_wilderness:trapper_lodge,Rebuilt: the trapper's lodge (Hardlands snow); same chest table in its cellar. Vanilla set off by frequency 0 in Exile Wilderness data (#157)
+minecraft,structure:minecraft:monument,Monument,structure,3,Guardians and three elder guardians; gold blocks inside,,,,keep,none,,
+minecraft,structure:minecraft:trial_chambers,Trial Chambers,structure,3,"Loot act 3, ominous vaults act 5; vaults give mace parts (the heavy core)",,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:stronghold,Stronghold,structure,4,Loot act 4; the End portal waits for Act 8,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:ancient_city,Ancient City,structure,6,Loot act 6; the Warden's arena,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:fortress,Fortress,structure,4,Loot act 4; the Wither's altar (Act 7),,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:nether_fossil,Nether Fossil,structure,4,Bone blocks,,,,keep,none,,
+minecraft,structure:minecraft:bastion_remnant,Bastion Remnant,structure,5,Loot act 5; piglin brutes,,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:end_city,End City,structure,8,Loot act 8; elytra item frames become wing membranes (hook),,,,loot,datapack,,Loot tables in datapacks/exile-progression/data/minecraft/loot_table
+minecraft,structure:minecraft:end_city_elytra,End ship elytra,structure,8,The End ship's item frame holds an elytra,,,,hook,core-hook,Exile Tinkers wing membrane (gear),"An item frame in the structure NBT, not loot: needs a structure processor or a spawn hook"
+minecraft,dimension:minecraft:overworld,The Overworld,dimension,0,The start; act rings around the Foundry (#106),,,,keep,none,,
+minecraft,dimension:minecraft:the_nether,The Nether,dimension,4,Only through the Descent under the Sunken Foundry,,,,hook,core-hook,the Descent (Frontier),Portal lockout is done in Frontier; the rework is #41 (bosses family's row too)
+minecraft,dimension:minecraft:the_end,The End,dimension,8,After the Wither; Hardmode,,,,hook,core-hook,Frontier's gate on the End portal,
+minecraft,loot:minecraft:chests/*,Structure chests,loot,0,"Act of where each is found; gear becomes Tinkers casts, emeralds coins, diamonds and gold the act's material; coin pools added",,,,loot,datapack,,
+minecraft,loot:minecraft:entities/*,Mob drops,loot,0,"Zombie iron becomes copper, witch glowstone goes, emeralds become coins; coins for player kills come from Commons' CoinDrops",,,,loot,datapack,,
+minecraft,loot:minecraft:gameplay/*,Gameplay loot,loot,0,"Fishing, bartering and hero gifts lose gear, enchanted books and brewed potions",,,,loot,datapack,,
+minecraft,loot:minecraft:archaeology/*,Archaeology,loot,0,"Emeralds become coins; diamonds become lapis (deserts, act 3); hoes and axes become casts",,,,loot,datapack,,
+minecraft,loot:minecraft:equipment/*,Trial chamber equipment,loot,0,Emptied: no vanilla armor or weapons; the gear family's bridge equips Tinkers builds,,,,loot,datapack,,
+minecraft,loot:minecraft:spawners/*,Trial spawner drops,loot,0,Brewed potions removed,,,,loot,datapack,,
+minecraft,loot:minecraft:dispensers/*,Trial dispensers,loot,0,Brewed potions removed,,,,loot,datapack,,
+minecraft,loot:minecraft:pots/*,Trial pots,loot,0,Emeralds and diamonds become coins and act 3 materials,,,,loot,datapack,,
+minecraft,loot:minecraft:shearing/*,Shearing,loot,0,Unchanged,,,,keep,none,,
+minecraft,loot:minecraft:blocks/*,Block drops,loot,0,Unchanged; NeoForge's shears checks accept the Tinkers kama; emerald ore is never placed,,,,keep,none,,
+minecraft,loot:minecraft:entities/wither,Wither drops,loot,6,Emptied over Incendium's table (a named netherite sword); the nether star comes from code,,,,loot,datapack,,Bosses family's request
+minecraft,loot:minecraft:blocks/jungle_leaves,Jungle leaves,loot,1,NeoForge's table (shears_dig ability) plus Oritech's banana pool,,,,merge,datapack,minecraft:blocks/jungle_leaves (one table),"Oritech's override tested for minecraft:shears, which gear cuts"
+minecraft,loot:minecraft:entities/ghast,Ghast drops,loot,4,"Incendium's table: tears and gunpowder, as vanilla",,,,keep,none,,"Checked, kept"
+minecraft,loot:minecraft:entities/silverfish,Silverfish drops,loot,1,Incendium's table: gravel in the Nether,,,,keep,none,,"Checked, kept"
+minecraft,mechanic:vanilla_xp,Vanilla xp,mechanic,-,"Orbs never spawn, levels never move",,,,cut,core-hook,exile_core skill XP and player level,Done: VanillaXpRemoval (Exile Core)
+minecraft,mechanic:xp_costs,Xp costs,mechanic,1,Enchanting and anvil level costs,,,,hook,core-hook,Resonance through Exile Tinkers' XpBridge (#6),Core side done; bridge TODO
+minecraft,mechanic:grindstone_xp,Grindstone xp,mechanic,-,The grindstone still disenchants but pays nothing,,,,cut,core-hook,exile_core skill XP,Orbs never spawn
+minecraft,mechanic:vanilla_enchanting,Vanilla enchanting,mechanic,6,The enchanting table's screen,,,,hook,core-hook,Apothic Enchanting through the Tinkers bridge (#6),The gear family's
+minecraft,mechanic:brewing,Brewing,mechanic,-,No brewing stand,,,,cut,datapack,"exile_core alchemy: cauldron, alchemy bench, flasks",Recipe disabled in Exile Core
+minecraft,mechanic:villager_trading,Villager trading,mechanic,0,Vanilla trade tables and the merchant screen,,,,hook,core-hook,Commons' market over shop counters (#26),Emeralds are gone from loot already
+minecraft,mechanic:villager_breeding,Villager breeding,mechanic,0,Bread-breeding,,,,hook,core-hook,Commons growth and migration (#29),
+minecraft,mechanic:raids,Raids,mechanic,1,Bad Omen raids,,,,hook,core-hook,"pollution raids (Frontier spawns, Core trigger, #59)",The ominous bottle stays the deliberate call
+minecraft,mechanic:patrols,Patrols,mechanic,1,Pillager patrols,,,,keep,none,,Raiders at their act
+minecraft,mechanic:nether_portal,Nether portal,mechanic,-,Obsidian frames never light,,,,cut,core-hook,the Descent,Done: Frontier NetherPortalLockout
+minecraft,mechanic:end_portal,End portal,mechanic,8,Eyes in the frame,,,,hook,core-hook,Frontier: frames take eyes only after the Wither,
+minecraft,mechanic:infinite_water,Infinite water,mechanic,-,Water source conversion off,,,,cut,datapack,"finite fluids, wells and pumps",Done: exile-world load function (world generation owns game rules)
+minecraft,mechanic:infinite_lava,Infinite lava,mechanic,-,Lava source conversion off,,,,cut,datapack,finite fluids,Done: exile-world
+minecraft,mechanic:chest_blocks,Chest blocks,mechanic,0,"Chests, barrels, shulker boxes and ender chests refuse placeable blocks",,,,hook,core-hook,stockpiles and storehouses (#16),
+minecraft,mechanic:crafting_grid,Crafting grid,mechanic,0,The inventory grid becomes 1x1; stations own the grids,,,,hook,core-hook,exile stations and CraftGrid (#20),Core: inventory grid locked to its top-left cell; vanilla crafting menus make only your own grid's recipes (exile/stations)
+minecraft,mechanic:redstone,Redstone,mechanic,1,"Dust, repeaters, comparators, observers",,,,hook,core-hook,Terraria-style wiring (#22),Not cut until wiring lands
+minecraft,mechanic:hoppers,Hoppers,mechanic,1,Hopper item transfer,,,,hook,core-hook,Create funnels and chutes (#22),
+minecraft,mechanic:bed_respawn,Bed respawn,mechanic,0,Beds set a respawn point; the world spawn is your cryopod,,,,keep,none,,Frontier CryoWake
+minecraft,mechanic:respawn_anchor,Respawn anchor,mechanic,5,A Nether respawn point,,,,keep,none,,Design call
+minecraft,mechanic:maps,Maps,mechanic,1,Vanilla maps and compasses,,,,hook,core-hook,the Ledger map (#51),
+minecraft,mechanic:spawners,Spawners,mechanic,1,Dungeon spawners spawn forever,,,,hook,core-hook,finite spawners under the fauna rules (#21),No mob farm in a box before Act 7
+minecraft,mechanic:trial_spawners,Trial spawners,mechanic,3,Trial spawners reset after their cooldown,,,,hook,core-hook,finite waves (#21),
+minecraft,mechanic:mob_spawning,Mob spawning,mechanic,0,Natural spawning,,,,hook,core-hook,regional populations (#21); mob levels by ring (#106),
+minecraft,mechanic:animal_breeding,Animal breeding,mechanic,0,Breeding,,,,hook,core-hook,"feed, space and shelter (#21)",
+minecraft,mechanic:crop_growth,Crop growth,mechanic,0,Random ticks,,,,hook,core-hook,"climate and soil nutrients (#21, #101)",
+minecraft,mechanic:composting,Composting,mechanic,0,The composter,,,,keep,none,,Feeds soil nitrogen once #21 lands
+minecraft,mechanic:copper_oxidation,Copper oxidation,mechanic,0,Copper ages and waxes,,,,keep,none,,
+minecraft,mechanic:iron_smelting_heat,Iron smelting heat,mechanic,1,Iron needs Hot heat (coke),,,,hook,core-hook,the heat ladder (#52),
+minecraft,mechanic:ore_generation,Ore generation,mechanic,0,Vanilla ore features off; one ore table,,,,worldgen,datapack,,Done: datapacks/exile-ores
+minecraft,mechanic:cobblestone_generator,Cobblestone generator,mechanic,0,Flowing lava meets water,,,,keep,none,,Allowed like Create's cobblestone generator; lava itself is finite
+minecraft,mechanic:fishing,Fishing,mechanic,0,Fishing loot,,,,loot,datapack,,Treasure act 1; rods are the gear family's (Tinkers rod)
+minecraft,mechanic:archaeology,Archaeology,mechanic,1,Brushing suspicious blocks,,,,loot,datapack,,
+minecraft,mechanic:piglin_bartering,Piglin bartering,mechanic,5,Gold for Nether goods,,,,loot,datapack,,"No gear, no enchanted books, no brewed potions"
+minecraft,mechanic:elytra_flight,Elytra flight,mechanic,8,Gliding,,,,hook,core-hook,Exile Tinkers wings (gear),
+minecraft,mechanic:totem,Totem,mechanic,2,Cheats death once,,,,keep,none,,Stays (twilight's question); the charms of life were cut for it
+minecraft,mechanic:wither_summon,Wither summon,mechanic,6,Soul sand and three wither skulls,,,,hook,core-hook,"Exile Core: the summoning frame also needs Ignitium (Ignis, Act 6)",Bosses family's request: Act 6 hands on to Act 7; issue to open
+minecraft,mechanic:beacon_effects,Beacon effects,mechanic,7,Beacon pyramids,,,,keep,none,,
+minecraft,mechanic:food_cooking_routes,Food cooking routes,mechanic,0,"Furnace, smoker and campfire all cook the same raw foods",,,,hook,core-hook,the exile:kitchen food table (food family),"Wave 3: one way per job per act; when the kitchen lands, the furnace food recipes go, the campfire stays the camp route and the smoker is the kitchen's oven"
+minecraft,mechanic:sleep,Sleep,mechanic,0,Sleeping skips the night,,,,keep,none,,Fatigue folds into the home multiplier (#16)
+minecraft,mechanic:villages,Villages,mechanic,0,Generated villages,,,,worldgen,datapack,,Commons-ready pools (#44): world generation's
+minecraft,mechanic:iron_golem_farms,Iron golem farms,mechanic,0,Villagers summon golems,,,,hook,core-hook,Commons guards only (#25),
+minecraft,mechanic:tag_logs_that_burn,Darkwood burns,mechanic,4,#minecraft:logs_that_burn (block and item) gains #twilightforest:darkwood_logs,,,,retag,datapack,,Twilight family's request: congruency with every other overworld-style log
+minecraft,mechanic:tag_acquirable_job_site,Job sites,mechanic,0,#minecraft:acquirable_job_site replaced with vanilla's 13,,,,retag,datapack,,Drops AE2's fluix researcher (emerald trades for Act 7 certus and fluix; storage family's request); Commons owns professions
+minecraft,recipe:minecraft:*,Every other vanilla recipe,recipe,0,Unchanged; each output's row gives its station and act,,,,keep,none,,"Tool, weapon, armor, netherite-upgrade and trim recipes are the gear family's"
+minecraft,recipe:minecraft:emerald*,Emerald recipes,recipe,-,Removed (6 files),,,,cut,datapack,exile_commons coins,
+minecraft,recipe:minecraft:dispenser,Dispenser,recipe,1,String for the bow,exile:engineering_bench,engineering,5,recipe,datapack,,
+minecraft,recipe:minecraft:ender_chest,Ender chest,recipe,8,Adds a shulker shell,exile:arcana_bench,arcana,55,recipe,datapack,,
+minecraft,recipe:minecraft:jukebox,Jukebox,recipe,2,Amethyst for the diamond,exile:carpentry_bench,construction,10,recipe,datapack,,
+minecraft,recipe:minecraft:gold_nugget_from_smelting,Gold nuggets from smelting,recipe,1,Golden horse armor only (vanilla gear is cut),,,,recipe,datapack,,
+minecraft,recipe:minecraft:gold_nugget_from_blasting,Gold nuggets from blasting,recipe,1,Golden horse armor only,,,,recipe,datapack,,
+minecraft,recipe:minecraft:iron_nugget_from_smelting,Iron nuggets from smelting,recipe,1,Iron horse armor only (vanilla gear is cut),,,,recipe,datapack,,
+minecraft,recipe:minecraft:iron_nugget_from_blasting,Iron nuggets from blasting,recipe,1,Iron horse armor only,,,,recipe,datapack,,
+minecraft,recipe:minecraft:candle,Candle,recipe,0,#c:wax for honeycomb,,,,recipe,datapack,,
+minecraft,recipe:minecraft:carrot_on_a_stick,Carrot on a stick,recipe,0,#c:tools/fishing_rod,,,,recipe,datapack,,
+minecraft,recipe:minecraft:warped_fungus_on_a_stick,Warped fungus on a stick,recipe,4,#c:tools/fishing_rod,,,,recipe,datapack,,
+minecraft,recipe:minecraft:pumpkin_pie,Crust-less pumpkin pie,recipe,-,Removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,
+minecraft,recipe:minecraft:brewing_stand,Brewing stand,recipe,-,Removed here as well as in Exile Core,,,,cut,datapack,exile:alchemy_bench flasks,
+minecraft,recipe:minecraft:gyrofuge_panel,Gyrofuge panel (Complicated Bees),recipe,-,Removed: nature cuts the panel,,,,cut,datapack,nature family's row,
+minecraft,recipe:minecraft:netherite_drill_smithing,Netherite drill (Ore Excavation),recipe,-,Removed: materials cuts the drills,,,,cut,datapack,materials family's row,
+minecraft,mechanic:tag_no_mending,No Mending,mechanic,-,"minecraft:enchantment/{non_treasure,treasure,on_random_loot,tradeable,in_enchanting_table,on_traded_equipment,on_mob_spawn_equipment} replaced without Mending, Life Mending and Capturing",,,,cut,datapack,Tinkers repair and modifiers,Gear family's request
+minecraft,mechanic:tag_world_preset_normal,World presets,mechanic,0,#minecraft:worldgen/world_preset/normal replaced with vanilla's five,,,,retag,datapack,,Drops Create Aeronautics' airship_ready and end_sea test presets and Bits 'n' Bobs' ponderous_planes (vehicles family)

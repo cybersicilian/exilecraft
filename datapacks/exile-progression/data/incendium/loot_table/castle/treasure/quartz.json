@@ -1,0 +1,146 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:empty"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "minecraft:cake",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "color": "#ffccbb",
+                "fallback": "Torte",
+                "italic": false,
+                "translate": "incendium.mob.quartz.torte.name"
+              }
+            }
+          ],
+          "name": "minecraft:skeleton_skull",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 96,
+                "min": 32
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:quartz",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:limit_count",
+              "limit": {
+                "max": 34,
+                "min": 16
+              }
+            },
+            {
+              "count": {
+                "max": 64,
+                "min": 32
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:smooth_quartz",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:limit_count",
+              "limit": {
+                "max": 34,
+                "min": 16
+              }
+            },
+            {
+              "count": {
+                "max": 64,
+                "min": 32
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:quartz_block",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "functions": [
+            {
+              "function": "minecraft:limit_count",
+              "limit": {
+                "max": 30,
+                "min": 20
+              }
+            },
+            {
+              "count": {
+                "max": 50,
+                "min": 20
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:nether_quartz_ore",
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "rolls": {
+        "max": 3,
+        "min": 3
+      }
+    }
+  ],
+  "type": "minecraft:chest"
+}

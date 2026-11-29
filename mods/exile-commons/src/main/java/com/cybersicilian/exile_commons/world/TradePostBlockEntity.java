@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
@@ -17,7 +18,10 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** A physical buffer for factory goods and their coin proceeds. */
-public final class TradePostBlockEntity extends BlockEntity {
+public final class TradePostBlockEntity extends BlockEntity implements KeepsState {
+    @Override
+    public java.util.Set<String> spilledKeys() { return java.util.Set.of("inventory"); }
+
     private static final double REACH = 1_000_000;
     private final ItemStackHandler inventory = new ItemStackHandler(5) {
         @Override protected void onContentsChanged(int slot) { setChanged(); }

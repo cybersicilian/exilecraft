@@ -1,0 +1,13 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/single_use/ingot"
+  },
+  "cast_consumed": true,
+  "cooling_time": 60,
+  "fluid": {
+    "amount": 90,
+    "fluid": "createbigcannons:molten_cast_iron"
+  },
+  "result": "tfmg:cast_iron_ingot",
+  "type": "tconstruct:casting_table"
+}

@@ -1,0 +1,38 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): no Mending, Life Mending or Capturing from any table, loot, trade or mob (gear family). Every jar's members otherwise.",
+  "replace": true,
+  "values": [
+    {
+      "id": "create_sa:chunk_eater",
+      "required": false
+    },
+    {
+      "id": "create_sa:above_the_clouds",
+      "required": false
+    },
+    {
+      "id": "create_sa:hellfire",
+      "required": false
+    },
+    {
+      "id": "create_sa:impact",
+      "required": false
+    },
+    {
+      "id": "create_sa:digging",
+      "required": false
+    },
+    {
+      "id": "create_sa:gravity_gun",
+      "required": false
+    },
+    "#minecraft:non_treasure",
+    "minecraft:binding_curse",
+    "minecraft:vanishing_curse",
+    "minecraft:frost_walker",
+    {
+      "id": "create_ltab:enchantment_luck",
+      "required": false
+    }
+  ]
+}

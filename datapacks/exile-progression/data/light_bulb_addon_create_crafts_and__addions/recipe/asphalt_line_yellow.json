@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "createdieselgenerators:asphalt_block"
+    },
+    "W": {
+      "tag": "c:dyes/yellow"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AWA",
+    "AAA"
+  ],
+  "result": {
+    "id": "light_bulb_addon_create_crafts_and__addions:asphalt_line_yellow",
+    "count": 8
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "garnished:lime_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/brass_wrapped_slashed"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:lime_brass_wrapped_locometal",
+      "count": 1
+    }
+  ]
+}

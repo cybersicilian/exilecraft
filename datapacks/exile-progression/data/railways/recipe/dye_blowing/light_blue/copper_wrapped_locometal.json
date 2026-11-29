@@ -1,0 +1,14 @@
+{
+  "type": "garnished:light_blue_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/copper_wrapped_slashed"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:light_blue_copper_wrapped_locometal",
+      "count": 1
+    }
+  ]
+}

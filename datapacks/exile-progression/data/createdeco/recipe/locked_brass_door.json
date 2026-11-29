@@ -1,0 +1,16 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:redstone_torch"
+    },
+    {
+      "item": "create:brass_door"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "createdeco:locked_brass_door"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

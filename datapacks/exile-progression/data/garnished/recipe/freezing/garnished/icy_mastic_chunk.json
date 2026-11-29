@@ -1,0 +1,13 @@
+{
+  "type": "create_dragons_plus:freezing",
+  "ingredients": [
+    {
+      "item": "garnished:mastic_resin_blue"
+    }
+  ],
+  "results": [
+    {
+      "id": "garnished:icy_mastic_chunk"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:birch_log"
+  },
+  "result": {
+    "count": 1,
+    "id": "quark:hollow_birch_log"
+  },
+  "type": "minecraft:stonecutting"
+}

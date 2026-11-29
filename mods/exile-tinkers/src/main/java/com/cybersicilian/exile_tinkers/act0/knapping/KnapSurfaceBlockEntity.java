@@ -1,0 +1,276 @@
+package com.cybersicilian.exile_tinkers.act0.knapping;
+
+import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.knapping.KnapGrid;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_tinkers.act0.Act0;
+import com.cybersicilian.exile_tinkers.act0.TinkersParts;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * A knapping surface's work: which chips are left ({@link KnapGrid}), the stone it was laid from, the Tinkers
+ * material its heads are made of, and the head being worked. The chips, the display block and the chosen head's
+ * mask go to the client for the renderer; the pattern table itself stays on the server.
+ */
+@KeepsState.Exempt("A worksite: a stone laid down to knap; breaking it returns the stone.")
+public class KnapSurfaceBlockEntity extends BlockEntity {
+    /** Smithing XP for a finished head (five times for the first of each kind, Core's "first" rule). */
+    static final double XP_PER_HEAD = 6.0;
+    /** Knapping trains Smithing only at its lowest levels; past this it gives nothing. */
+    static final int XP_LEVEL_CAP = 10;
+
+    private long chips = KnapGrid.FULL;
+    private ItemStack source = ItemStack.EMPTY;
+    private String material = "";
+    private Block display = Blocks.STONE;
+    @Nullable
+    private ResourceLocation pattern;
+    /** The chosen head's kept chips (0 when none is chosen): the client draws its outline. */
+    private long patternMask;
+
+    public KnapSurfaceBlockEntity(BlockPos pos, BlockState state) {
+        super(Act0.KNAP_SURFACE_ENTITY.get(), pos, state);
+    }
+
+    public long chips() {
+        return chips;
+    }
+
+    public long patternMask() {
+        return patternMask;
+    }
+
+    public Block display() {
+        return display;
+    }
+
+    ItemStack source() {
+        return source.copy();
+    }
+
+    boolean untouched() {
+        return chips == KnapGrid.FULL;
+    }
+
+    /** Sets up a freshly laid surface. */
+    void lay(ItemStack stone, KnapTable.Stone row) {
+        this.source = stone.copyWithCount(1);
+        this.material = row.material();
+        this.display = row.display();
+        this.chips = KnapGrid.FULL;
+        this.pattern = null;
+        this.patternMask = 0;
+        sync();
+    }
+
+    /** Sneak-use: turns to the next head this stone can still become, and shows its outline. */
+    void cycle(ServerPlayer player) {
+        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material);
+        if (patterns.isEmpty()) {
+            player.displayClientMessage(Component.translatable("exile_tinkers.knapping.no_heads"), true);
+            return;
+        }
+        int current = indexOf(patterns, pattern);
+        int next = KnapGrid.next(chips, masks(patterns), current);
+        if (next < 0) {
+            player.displayClientMessage(Component.translatable("exile_tinkers.knapping.no_fit"), true);
+            return;
+        }
+        choose(patterns.get(next));
+        player.displayClientMessage(Component.translatable("exile_tinkers.knapping.head", headName(pattern)), true);
+        level.playSound(null, worldPosition, display.defaultBlockState().getSoundType().getStepSound(),
+                SoundSource.BLOCKS, 0.4F, 1.4F);
+    }
+
+    /** Strikes the chip at (x, y) with a stone; true when the stone hit stone (and so wears, {@link HammerWear}). */
+    boolean strike(ServerPlayer player, int x, int y) {
+        ServerLevel server = (ServerLevel) level;
+        List<KnapTable.Pattern> patterns = KnapTable.patternsFor(material);
+        KnapTable.Pattern chosen = pattern == null ? null : KnapTable.pattern(pattern);
+        if (chosen == null || !chosen.accepts(material)) {
+            // The first chip struck picks the head: the first on the wheel that does not keep it.
+            int i = KnapGrid.choose(chips, masks(patterns), x, y);
+            if (i < 0) {
+                player.displayClientMessage(Component.translatable("exile_tinkers.knapping.choose"), true);
+                return false;
+            }
+            chosen = patterns.get(i);
+            choose(chosen);
+            player.displayClientMessage(Component.translatable("exile_tinkers.knapping.head", headName(pattern)), true);
+        }
+        KnapGrid.Strike strike = KnapGrid.strike(chips, chosen.mask(), x, y);
+        BlockState look = display.defaultBlockState();
+        double cx = worldPosition.getX() + (x + 0.5) / KnapGrid.SIZE;
+        double cz = worldPosition.getZ() + (y + 0.5) / KnapGrid.SIZE;
+        double cy = worldPosition.getY() + KnapSurfaceBlock.HEIGHT;
+        BlockParticleOption dust = new BlockParticleOption(ParticleTypes.BLOCK, look);
+        switch (strike.outcome()) {
+            case EMPTY -> {
+                return false;
+            }
+            case CHIPPED -> {
+                chips = strike.chips();
+                play(look.getSoundType().getHitSound(), 0.7F, 0.9F + server.random.nextFloat() * 0.4F);
+                server.sendParticles(dust, cx, cy, cz, 5, 0.03, 0.02, 0.03, 0.05);
+                crack(server, dust, look, cx, cy, cz);
+                sync();
+            }
+            case RUINED -> {
+                play(look.getSoundType().getBreakSound(), 1.0F, 0.6F);
+                server.sendParticles(dust, worldPosition.getX() + 0.5, cy, worldPosition.getZ() + 0.5, 30,
+                        0.3, 0.05, 0.3, 0.1);
+                player.displayClientMessage(Component.translatable("exile_tinkers.knapping.ruined"), true);
+                server.removeBlock(worldPosition, false);
+            }
+            case DONE -> {
+                ItemStack head = TinkersParts.part(chosen.result(), material);
+                play(look.getSoundType().getBreakSound(), 0.8F, 1.5F);
+                server.sendParticles(dust, worldPosition.getX() + 0.5, cy, worldPosition.getZ() + 0.5, 12,
+                        0.25, 0.03, 0.25, 0.05);
+                server.removeBlock(worldPosition, false);
+                if (!head.isEmpty()) {
+                    if (!player.getInventory().add(head)) {
+                        player.drop(head, false);
+                    }
+                    train(player, chosen);
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The strike's crack (Ian, 2026-11-29: skeuomorphic actions are animated): a sharp high snap of the stone over the
+     * dull hit, and a few chips flung up and away from the stone's centre. The renderer draws the struck flake flying.
+     */
+    private void crack(ServerLevel server, BlockParticleOption dust, BlockState look, double cx, double cy, double cz) {
+        play(look.getSoundType().getBreakSound(), 0.35F, 1.7F + server.random.nextFloat() * 0.2F);
+        double ox = cx - (worldPosition.getX() + 0.5);
+        double oz = cz - (worldPosition.getZ() + 0.5);
+        for (int i = 0; i < 3; i++) {
+            // count 0: the spread arguments are the particle's velocity
+            server.sendParticles(dust, cx, cy, cz, 0, ox * 0.6 + (server.random.nextDouble() - 0.5) * 0.12,
+                    0.18 + server.random.nextDouble() * 0.1, oz * 0.6 + (server.random.nextDouble() - 0.5) * 0.12, 1.0);
+        }
+    }
+
+    private static void train(ServerPlayer player, KnapTable.Pattern pattern) {
+        if (ExileXp.of(player).progress().level(Skill.SMITHING) >= XP_LEVEL_CAP) {
+            return;
+        }
+        ExileXp.awardFirst(player, Skill.SMITHING, XP_PER_HEAD,
+                "knap:" + BuiltInRegistries.ITEM.getKey(pattern.result()));
+    }
+
+    private void play(SoundEvent sound, float volume, float pitch) {
+        level.playSound(null, worldPosition, sound, SoundSource.BLOCKS, volume, pitch);
+    }
+
+    private void choose(KnapTable.Pattern p) {
+        pattern = p.id();
+        patternMask = p.mask();
+        sync();
+    }
+
+    private static Component headName(@Nullable ResourceLocation id) {
+        return id == null ? Component.empty()
+                : Component.translatable("exile_tinkers.knapping.pattern." + id.getNamespace() + "." + id.getPath());
+    }
+
+    private static int indexOf(List<KnapTable.Pattern> patterns, @Nullable ResourceLocation id) {
+        for (int i = 0; i < patterns.size(); i++) {
+            if (patterns.get(i).id().equals(id)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static List<Long> masks(List<KnapTable.Pattern> patterns) {
+        List<Long> out = new ArrayList<>(patterns.size());
+        for (KnapTable.Pattern p : patterns) {
+            out.add(p.mask());
+        }
+        return out;
+    }
+
+    private void sync() {
+        setChanged();
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        writeShared(tag);
+        tag.putString("Material", material);
+        if (pattern != null) {
+            tag.putString("Pattern", pattern.toString());
+        }
+        if (!source.isEmpty()) {
+            tag.put("Source", source.save(registries));
+        }
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        chips = tag.contains("Chips") ? tag.getLong("Chips") : KnapGrid.FULL;
+        patternMask = tag.getLong("PatternMask");
+        display = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(
+                tag.contains("Display") ? tag.getString("Display") : "minecraft:stone"));
+        if (tag.contains("Material")) {
+            material = tag.getString("Material");
+        }
+        if (tag.contains("Pattern")) {
+            pattern = ResourceLocation.tryParse(tag.getString("Pattern"));
+        }
+        if (tag.contains("Source")) {
+            source = ItemStack.parse(registries, tag.getCompound("Source")).orElse(ItemStack.EMPTY);
+        }
+    }
+
+    /** What the client needs to draw the surface. */
+    private void writeShared(CompoundTag tag) {
+        tag.putLong("Chips", chips);
+        tag.putLong("PatternMask", patternMask);
+        tag.putString("Display", BuiltInRegistries.BLOCK.getKey(display).toString());
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        writeShared(tag);
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "createaddition:copper_spool"
+    },
+    "G": {
+      "tag": "c:wires/gold"
+    },
+    "I": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "G G",
+    "CIC",
+    "SSS"
+  ],
+  "result": {
+    "id": "light_bulb_addon_create_crafts_and__addions:transformer",
+    "count": 1
+  }
+}

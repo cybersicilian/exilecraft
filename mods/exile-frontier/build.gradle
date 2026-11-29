@@ -82,6 +82,8 @@ repositories {
 dependencies {
     // TerraBlender places Frontier biomes. Optional at runtime: Frontier checks ModList before touching it.
     // Exile Core: the room scanner on a real level (LevelBlockGrid, RoomSummaries). Resolved from the composite build.
+    compileOnly "com.cybersicilian.exile_commons:exile_commons:0.1.0"
+    localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"

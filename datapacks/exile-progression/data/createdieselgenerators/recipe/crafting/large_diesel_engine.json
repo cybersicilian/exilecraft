@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "B": {
+      "tag": "c:plates/plastic"
+    },
+    "D": {
+      "item": "createdieselgenerators:diesel_engine"
+    },
+    "S": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "pattern": [
+    " A ",
+    "SDS",
+    " B "
+  ],
+  "result": {
+    "id": "createdieselgenerators:large_diesel_engine",
+    "count": 1
+  }
+}

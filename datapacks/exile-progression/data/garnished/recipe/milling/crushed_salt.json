@@ -1,0 +1,26 @@
+{
+  "ingredients": [
+    {
+      "item": "create:limestone"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "item": "create_aquatic_ambitions:suspicious_rock",
+        "type": "neoforge:item_exists"
+      }
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "garnished:crushed_salt"
+      }
+    }
+  ],
+  "type": "create:milling"
+}

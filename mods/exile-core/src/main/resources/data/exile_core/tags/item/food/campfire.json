@@ -13,6 +13,8 @@
     {
       "id": "farmersdelight:fried_egg",
       "required": false
-    }
+    },
+    "exile_core:ash_flatbread",
+    "exile_core:herb_tea"
   ]
 }

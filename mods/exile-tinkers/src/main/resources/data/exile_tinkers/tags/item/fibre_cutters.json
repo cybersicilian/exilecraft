@@ -1,0 +1,14 @@
+{
+  "values": [
+    "tconstruct:dagger",
+    "tconstruct:sword",
+    "tconstruct:cleaver",
+    "tconstruct:scythe",
+    "tconstruct:kama",
+    "#minecraft:swords",
+    {
+      "id": "#c:tools/knife",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "accept_mirrored": true,
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "item": "createaddition:capacitor"
+    },
+    "R": {
+      "tag": "c:rods/iron"
+    },
+    "S": {
+      "item": "createaddition:copper_spool"
+    }
+  },
+  "pattern": [
+    "  A  ",
+    " BSB ",
+    "BSRSB",
+    " BCB "
+  ],
+  "result": {
+    "id": "createaddition:electric_motor",
+    "count": 1
+  }
+}

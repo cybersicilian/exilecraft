@@ -1,0 +1,37 @@
+{
+  "type": "mantle:add_entry",
+  "conditions": [
+    {
+      "condition": "mantle:block_tag",
+      "tag": "exile_tinkers:yields_plant_fibre"
+    },
+    {
+      "condition": "minecraft:match_tool",
+      "predicate": {
+        "items": "#exile_tinkers:fibre_cutters"
+      }
+    }
+  ],
+  "entry": {
+    "type": "minecraft:item",
+    "name": "exile_tinkers:plant_fibre",
+    "conditions": [
+      {
+        "condition": "minecraft:random_chance",
+        "chance": 0.75
+      }
+    ]
+  },
+  "functions": [
+    {
+      "function": "minecraft:set_count",
+      "add": false,
+      "count": {
+        "type": "minecraft:uniform",
+        "min": 1.0,
+        "max": 2.0
+      }
+    }
+  ],
+  "post_conditions": []
+}

@@ -75,11 +75,13 @@ public final class ExileFood {
         BLOCK_ENTITIES.register(modBus);
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
+        com.cybersicilian.exile_core.food.campfire.CampfireRegistry.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(COOKS_TABLE_ITEM.get());
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(ROT.get());
         });
         if (FMLEnvironment.dist == Dist.CLIENT) FoodClient.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.food.client.BowDrillClient.init(modBus);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new FoodEvents());

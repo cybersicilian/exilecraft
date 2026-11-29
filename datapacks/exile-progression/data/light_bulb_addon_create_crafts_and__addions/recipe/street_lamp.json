@@ -1,0 +1,20 @@
+{
+  "category": "building",
+  "key": {
+    "L": {
+      "item": "minecraft:glowstone"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "SSS",
+    " L "
+  ],
+  "result": {
+    "count": 2,
+    "id": "light_bulb_addon_create_crafts_and__addions:street_lamp"
+  },
+  "type": "minecraft:crafting_shaped"
+}

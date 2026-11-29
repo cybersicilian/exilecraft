@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:quartz_vibrant_glass"
+    },
+    "b": {
+      "item": "ae2:sky_dust"
+    },
+    "c": {
+      "item": "megacells:bulk_cell_component"
+    },
+    "d": {
+      "tag": "c:ingots/netherite"
+    }
+  },
+  "pattern": [
+    "aba",
+    "bcb",
+    "ddd"
+  ],
+  "result": {
+    "count": 1,
+    "id": "megacells:bulk_item_cell"
+  },
+  "type": "minecraft:crafting_shaped"
+}

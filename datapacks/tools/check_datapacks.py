@@ -75,7 +75,7 @@ if missing:
 table = ROOT / "exile-ores/data/exile_ores/ore_table.json"
 if table.exists():
     t = json.loads(table.read_text())
-    table_blocks = {b for row in t["ores"] for b in row["blocks"]}
+    table_blocks = {b for row in t["ores"] for b in row["blocks"]} | {row["block"] for row in t.get("stones", [])}
     if table_blocks != set(ore_blocks):
         errors.append(f"ore_table.json and the features disagree: {sorted(table_blocks ^ set(ore_blocks))}")
 

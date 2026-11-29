@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "tconstruct:orange_clear_stained_glass_pane"
+    }
+  ],
+  "results": [
+    {
+      "id": "tconstruct:clear_glass_pane"
+    }
+  ]
+}

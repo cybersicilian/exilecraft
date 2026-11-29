@@ -1,0 +1,17 @@
+package com.cybersicilian.exile_commons.client;
+
+import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+@EventBusSubscriber(modid = ExileCommons.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class CommonsClient {
+    private CommonsClient() {}
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(CommonsRegistries.TOWNSPERSON.get(), TownspersonRenderer::new);
+    }
+}

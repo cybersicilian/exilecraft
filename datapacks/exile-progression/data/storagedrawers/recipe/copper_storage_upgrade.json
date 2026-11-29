@@ -1,0 +1,22 @@
+{
+  "key": {
+    "#": {
+      "item": "minecraft:echo_shard"
+    },
+    "/": {
+      "tag": "c:ingots/steel"
+    },
+    "X": {
+      "item": "storagedrawers:upgrade_template"
+    }
+  },
+  "pattern": [
+    "///",
+    "#X#",
+    "///"
+  ],
+  "result": {
+    "id": "storagedrawers:copper_storage_upgrade"
+  },
+  "type": "minecraft:crafting_shaped"
+}

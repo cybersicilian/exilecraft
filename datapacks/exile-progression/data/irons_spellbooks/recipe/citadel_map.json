@@ -1,0 +1,22 @@
+{
+  "key": {
+    "C": {
+      "item": "minecraft:blaze_powder"
+    },
+    "F": {
+      "item": "irons_spellbooks:ancient_knowledge_fragment"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "CPC",
+    "PFP"
+  ],
+  "result": {
+    "id": "irons_spellbooks:furled_map_citadel"
+  },
+  "type": "minecraft:crafting_shaped"
+}

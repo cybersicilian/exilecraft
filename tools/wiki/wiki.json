@@ -1,0 +1,539 @@
+{
+  "title": "Starfall Wiki",
+  "tagline": "The field wiki of the Friendsgiving 2027 pack",
+  "design_doc": "https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep",
+  "compendium": "https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m",
+  "gallery": "https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7",
+  "design_src": "../encyclopedia/src",
+  "ledger": [
+    "docs/progression/ledger",
+    "tools/wiki/ledger"
+  ],
+  "vanilla_assets": null,
+  "mods": {
+    "minecraft": {
+      "name": "Minecraft",
+      "short": "Vanilla"
+    },
+    "exile_core": {
+      "name": "Exile Core",
+      "short": "Core",
+      "dir": "mods/exile-core"
+    },
+    "exile_frontier": {
+      "name": "Exile Frontier",
+      "short": "Frontier",
+      "dir": "mods/exile-frontier"
+    },
+    "exile_commons": {
+      "name": "Exile Commons",
+      "short": "Commons",
+      "dir": "mods/exile-commons"
+    },
+    "exile_tinkers": {
+      "name": "Exile Tinkers",
+      "short": "Tinkers",
+      "dir": "mods/exile-tinkers"
+    },
+    "exile_wilderness": {
+      "name": "Exile Wilderness",
+      "short": "Wilderness",
+      "dir": "mods/exile-wilderness"
+    },
+    "exile_lens": {
+      "name": "Exile Lens",
+      "short": "Lens",
+      "dir": "mods/exile-lens"
+    },
+    "oritech": {
+      "name": "Oritech (pack fork)",
+      "short": "Oritech",
+      "dir": "mods/oritech"
+    },
+    "exile_ores": {
+      "name": "Exile Ores (data pack)",
+      "short": "Ores",
+      "dir": "datapacks/exile-ores"
+    },
+    "exile_world": {
+      "name": "Exile World (data pack)",
+      "short": "World",
+      "dir": "datapacks/exile-world"
+    },
+    "create": {
+      "name": "Create",
+      "short": "Create"
+    },
+    "farmersdelight": {
+      "name": "Farmer's Delight",
+      "short": "FD"
+    },
+    "c": {
+      "name": "Common tags",
+      "short": "c"
+    }
+  },
+  "default_act": {
+    "exile_core": 0,
+    "exile_wilderness": 0
+  },
+  "art": {
+    "exile_commons:gold_coin": {
+      "image": "../encyclopedia/plates/gold-coin.jpg",
+      "caption": "Approved concept: gear-tooth rim and a fallen star."
+    },
+    "exile_frontier:scorchsteel_ingot": {
+      "image": "../encyclopedia/plates/scorchsteel-ingot.jpg",
+      "caption": "Approved concept: blackened steel with molten cracks."
+    }
+  },
+  "tables": [
+    {
+      "file": "design.md",
+      "heading": "Progression map",
+      "type": "act",
+      "title": "Act"
+    },
+    {
+      "file": "whats-in-the-pack.md",
+      "heading": "Boss roster",
+      "type": "boss",
+      "title": "Boss",
+      "act_from": "Order"
+    },
+    {
+      "file": "whats-in-the-pack.md",
+      "heading": "The four Reaches and the Dark Realm",
+      "type": "biome",
+      "sub": "Reach",
+      "title": "Reach",
+      "act": 10
+    },
+    {
+      "file": "whats-in-the-pack.md",
+      "heading": "Frontier biomes",
+      "type": "biome",
+      "title": "Place"
+    },
+    {
+      "file": "whats-in-the-pack.md",
+      "heading": "Town folk and housing",
+      "type": "npc",
+      "title": "Resident"
+    },
+    {
+      "file": "whats-in-the-pack.md",
+      "heading": "Freeform towns, judged room by room",
+      "type": "room",
+      "title": "Room type"
+    },
+    {
+      "file": "design.md",
+      "heading": "Crafting",
+      "type": "station",
+      "title": "Station"
+    },
+    {
+      "file": "design.md",
+      "heading": "Vehicles",
+      "type": "vehicle",
+      "title": "Vehicle"
+    },
+    {
+      "file": "design.md",
+      "heading": "Chemistry and alchemy",
+      "type": "material",
+      "sub": "Element",
+      "title": "Element"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "Temperate lowlands: plains, forests, meadows, rivers (Act 0)",
+      "type": "species",
+      "title": "Species",
+      "region": "Temperate lowlands"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "Cold: taiga, snow, mountains (Acts 0 to 1)",
+      "type": "species",
+      "title": "Species",
+      "region": "Cold lands"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "Warm and wet: jungle, swamp, mangrove (Acts 1 to 2)",
+      "type": "species",
+      "title": "Species",
+      "region": "Warm and wet"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "Arid: desert, savanna, badlands (Acts 1 to 3)",
+      "type": "species",
+      "title": "Species",
+      "region": "Arid lands"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "Coasts and ocean (Acts 0 and up)",
+      "type": "species",
+      "title": "Species",
+      "region": "Coasts and ocean"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "Story regions (Frontier biomes)",
+      "type": "species",
+      "title": "Species"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "Underground (Acts 4 to 6)",
+      "type": "species",
+      "title": "Species",
+      "region": "Underground"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "The Nether (Acts 4 to 7)",
+      "type": "species",
+      "title": "Species",
+      "region": "The Nether"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "The End, space and the Reaches (Acts 8 to 10)",
+      "type": "species",
+      "title": "Species",
+      "region": "The End and beyond"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "Intermediates",
+      "type": "food",
+      "sub": "Intermediate",
+      "title": "Intermediate"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "Building a kitchen",
+      "type": "station",
+      "sub": "Kitchen appliance",
+      "title": "Appliance"
+    },
+    {
+      "file": "flora-fauna-and-food.md",
+      "heading": "Dishes by tier",
+      "type": "food",
+      "sub": "Dish",
+      "title": "Dish"
+    },
+    {
+      "file": "materials.md",
+      "heading": "Ores and minerals",
+      "type": "material",
+      "sub": "Ore",
+      "title": "Ore"
+    },
+    {
+      "file": "materials.md",
+      "heading": "Metals and alloys",
+      "type": "material",
+      "sub": "Metal",
+      "title": "Material"
+    },
+    {
+      "file": "materials.md",
+      "heading": "Fantasy elements",
+      "type": "material",
+      "sub": "Fantasy element",
+      "title": "Element"
+    },
+    {
+      "file": "materials.md",
+      "heading": "Other materials",
+      "type": "material",
+      "title": "Material"
+    },
+    {
+      "file": "materials.md",
+      "heading": "Fuels",
+      "type": "material",
+      "sub": "Fuel",
+      "title": "Fuel"
+    },
+    {
+      "file": "materials.md",
+      "heading": "Alchemy",
+      "type": "material",
+      "sub": "Reagent",
+      "title": "Reagent"
+    },
+    {
+      "file": "materials.md",
+      "heading": "Industrial materials",
+      "type": "material",
+      "sub": "Industrial",
+      "title": "Material"
+    },
+    {
+      "file": "alchemy.md",
+      "heading": "Keystone herbs",
+      "type": "ingredient",
+      "sub": "Keystone herb",
+      "title": "Herb"
+    },
+    {
+      "file": "alchemy.md",
+      "heading": "Flasks (merged: healing, mana and combat)",
+      "type": "potion",
+      "sub": "Flask",
+      "title": "Ours",
+      "drop": [
+        "Terraria effect"
+      ]
+    },
+    {
+      "file": "alchemy.md",
+      "heading": "Draughts (utility, senses, movement, the world)",
+      "type": "potion",
+      "sub": "Draught",
+      "title": "Ours",
+      "drop": [
+        "Terraria effect"
+      ]
+    },
+    {
+      "file": "alchemy.md",
+      "heading": "Coatings (weapon effects for a number of hits)",
+      "type": "potion",
+      "sub": "Coating",
+      "title": "Ours",
+      "drop": [
+        "Terraria effect"
+      ]
+    },
+    {
+      "file": "alchemy.md",
+      "heading": "Finishing: splash, lingering, longer, stronger",
+      "type": "potion",
+      "sub": "Finish",
+      "title": "Finish"
+    },
+    {
+      "file": "magic.md",
+      "heading": "Wands, staves and tomes (Channeling)",
+      "type": "item",
+      "sub": "Magic weapon",
+      "title": "Item"
+    },
+    {
+      "file": "magic.md",
+      "heading": "Constructs, whips and sentries (Summoning)",
+      "type": "item",
+      "sub": "Summon",
+      "title": "Construct"
+    },
+    {
+      "file": "magic.md",
+      "heading": "Magic accessories",
+      "type": "item",
+      "sub": "Accessory",
+      "title": "Accessory"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "guide-getting-started",
+      "title": "Getting started",
+      "blurb": "Waking in the cryopod, your first night and Act 0.",
+      "from": [
+        [
+          "whats-in-the-pack.md",
+          "Frontier biomes"
+        ]
+      ],
+      "generated": "start"
+    },
+    {
+      "slug": "guide-progression",
+      "title": "Progression",
+      "blurb": "The twelve acts, each gate and what it opens.",
+      "generated": "progression"
+    },
+    {
+      "slug": "guide-boss-ladder",
+      "title": "Boss ladder",
+      "blurb": "Every boss in order, how to call it and the core it drops.",
+      "from": [
+        [
+          "whats-in-the-pack.md",
+          "Boss roster"
+        ],
+        [
+          "whats-in-the-pack.md",
+          "First wave: four early bosses"
+        ],
+        [
+          "whats-in-the-pack.md",
+          "The four Reaches and the Dark Realm"
+        ]
+      ]
+    },
+    {
+      "slug": "guide-skills",
+      "title": "Skills and perks",
+      "blurb": "21 skills, the character level, perks and feats.",
+      "from": [
+        [
+          "skills-and-perks.md",
+          "Three axes, no overlap"
+        ],
+        [
+          "skills-and-perks.md",
+          "How XP is earned"
+        ],
+        [
+          "skills-and-perks.md",
+          "Character level, perks and feats"
+        ]
+      ]
+    },
+    {
+      "slug": "guide-alchemy",
+      "title": "Alchemy",
+      "blurb": "Flasks, draughts and coatings, and the cauldron map.",
+      "from": [
+        [
+          "alchemy.md",
+          "Three brews, one job each"
+        ],
+        [
+          "alchemy.md",
+          "Brewing by hand: the cauldron map"
+        ],
+        [
+          "alchemy.md",
+          "Finishing: splash, lingering, longer, stronger"
+        ]
+      ]
+    },
+    {
+      "slug": "guide-cooking",
+      "title": "Cooking",
+      "blurb": "Calories, the four food tiers and building a kitchen.",
+      "from": [
+        [
+          "flora-fauna-and-food.md",
+          "The culinary system"
+        ],
+        [
+          "flora-fauna-and-food.md",
+          "The four tiers"
+        ],
+        [
+          "flora-fauna-and-food.md",
+          "Kitchens by act"
+        ],
+        [
+          "flora-fauna-and-food.md",
+          "Preservation and storage"
+        ]
+      ]
+    },
+    {
+      "slug": "guide-materials",
+      "title": "Materials and smelting",
+      "blurb": "Heat levels, the processing chain and smithing.",
+      "from": [
+        [
+          "materials.md",
+          "How materials flow"
+        ],
+        [
+          "materials.md",
+          "Heat"
+        ],
+        [
+          "materials.md",
+          "The processing chain"
+        ],
+        [
+          "materials.md",
+          "Smithing"
+        ]
+      ]
+    },
+    {
+      "slug": "guide-towns",
+      "title": "Towns and the economy",
+      "blurb": "Town folk, rooms, housing and coins.",
+      "from": [
+        [
+          "whats-in-the-pack.md",
+          "Town folk and housing"
+        ],
+        [
+          "whats-in-the-pack.md",
+          "Freeform towns, judged room by room"
+        ],
+        [
+          "whats-in-the-pack.md",
+          "The economy loop"
+        ]
+      ]
+    },
+    {
+      "slug": "guide-gear",
+      "title": "Gear and forging",
+      "blurb": "Tinkers parts, forging and the Apotheosis bridge.",
+      "from": [
+        [
+          "whats-in-the-pack.md",
+          "Gear rule: Tinkers and Apotheosis only"
+        ],
+        [
+          "whats-in-the-pack.md",
+          "Forging that feels like blacksmithing"
+        ],
+        [
+          "whats-in-the-pack.md",
+          "Enchanting and alchemy"
+        ]
+      ]
+    },
+    {
+      "slug": "guide-removed",
+      "title": "What the pack removes",
+      "blurb": "Vanilla systems taken out and what replaces each.",
+      "from": [
+        [
+          "design.md",
+          "What the pack removes, and what replaces it"
+        ]
+      ]
+    }
+  ],
+  "art_packs": [
+    "art/pixellab-art.zip"
+  ],
+  "families": [
+    {
+      "title": "Coins",
+      "kind": "item",
+      "ids": [
+        "exile_commons:*_coin",
+        "exile_commons:*_coin_pile"
+      ],
+      "order": [
+        "copper",
+        "silver",
+        "gold",
+        "platinum"
+      ],
+      "about_heading": "Getting coins",
+      "about": "<p>There is one coin per metal: <b>copper</b>, <b>silver</b>, <b>gold</b> and <b>platinum</b>, each worth more than the last. Coins can't be crafted (no recipe or cast makes them): they come from loot chests, mob drops, trading with townsfolk and bounties. They live in the purse you carry, not in your inventory, and a stack placed in the world becomes a coin pile.</p><p>Create Deco's copper, iron and gold coins were merged into the copper, silver and gold coins; its other coins and coin stacks are cut.</p>"
+    }
+  ]
+}

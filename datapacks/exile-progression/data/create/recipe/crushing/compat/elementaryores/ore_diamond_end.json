@@ -1,0 +1,33 @@
+{
+  "ingredients": [
+    {
+      "ingredients": [
+        {
+          "item": "elementaryores:ore_diamond_end"
+        }
+      ],
+      "type": "neoforge:compound"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "elementaryores",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "processing_time": 350,
+  "results": [
+    {
+      "id": "minecraft:diamond"
+    },
+    {
+      "chance": 0.25,
+      "id": "minecraft:diamond"
+    },
+    {
+      "chance": 0.12,
+      "id": "minecraft:end_stone"
+    }
+  ],
+  "type": "create:crushing"
+}

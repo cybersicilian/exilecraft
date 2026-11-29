@@ -79,6 +79,30 @@
     },
     {
       "family": "*",
+      "member": "minecraft:*crimson*",
+      "trait": "item_tag:exile_core:pottery/kiln_fuel",
+      "reason": "Nether wood is fireproof: it doesn't burn, smelt to charcoal or count as logs_that_burn (vanilla), so it can't fire a pit kiln"
+    },
+    {
+      "family": "*",
+      "member": "minecraft:*warped*",
+      "trait": "item_tag:exile_core:pottery/kiln_fuel",
+      "reason": "Nether wood is fireproof: it doesn't burn, smelt to charcoal or count as logs_that_burn (vanilla), so it can't fire a pit kiln"
+    },
+    {
+      "family": "flowers",
+      "member": "minecraft:*leaves",
+      "trait": "item_tag:exile_core:storable_blocks",
+      "reason": "Flowering leaves are leaf blocks, which go in stockpiles like every other leaf"
+    },
+    {
+      "family": "flowers",
+      "member": "minecraft:chorus_flower",
+      "trait": "item_tag:exile_core:storable_blocks",
+      "reason": "A chorus flower is a growing plant block, stockpiled with the chorus plant"
+    },
+    {
+      "family": "*",
       "member": "*",
       "trait": "block_tag:minecraft:incorrect_for_*",
       "reason": "Tool tier is set per material: soft ores and blocks break with any tool, hard ones need a better pick (vanilla mining levels)"

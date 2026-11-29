@@ -1,0 +1,27 @@
+{
+  "color": "FF6B4F2F",
+  "fallbacks": [
+    "primitive",
+    "cloth"
+  ],
+  "generator": {
+    "supported_stats": [
+      "tconstruct:binding"
+    ],
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {
+          "000": "FF000000",
+          "063": "FF22180D",
+          "102": "FF3A2A17",
+          "140": "FF4F3A21",
+          "178": "FF6B4F2F",
+          "216": "FF85663F",
+          "255": "FFA08050"
+        }
+      }
+    }
+  }
+}

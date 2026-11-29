@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:dark_oak_log"
+  },
+  "result": {
+    "count": 1,
+    "id": "quark:hollow_dark_oak_log"
+  },
+  "type": "minecraft:stonecutting"
+}

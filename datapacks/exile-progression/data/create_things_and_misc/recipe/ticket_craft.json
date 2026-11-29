@@ -1,0 +1,17 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "tag": "c:tools/shear"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "id": "create_things_and_misc:empty_ticket"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "farmersdelight:tomatoes",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:budding_tomatoes",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:tomatoes_on_rope",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_tomatoes",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:onions",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_onions",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:rice_panicles",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_rice",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope_tomatoes",
+      "required": false
+    },
+    {
+      "id": "supplementaries:stick_tomatoes",
+      "required": false
+    },
+    {
+      "id": "supplementaries:flax",
+      "required": false
+    },
+    {
+      "id": "supplementaries:wild_flax",
+      "required": false
+    },
+    {
+      "id": "createcafe:cassava_crop",
+      "required": false
+    },
+    {
+      "id": "createcafe:coffee_crop",
+      "required": false
+    },
+    {
+      "id": "create_stats:strawberry_crop",
+      "required": false
+    },
+    {
+      "id": "create_stats:blueberry_bush",
+      "required": false
+    },
+    {
+      "id": "createbb:ephedra_crop_block",
+      "required": false
+    },
+    {
+      "id": "createmadlab:ergot_infested_wheat",
+      "required": false
+    }
+  ]
+}

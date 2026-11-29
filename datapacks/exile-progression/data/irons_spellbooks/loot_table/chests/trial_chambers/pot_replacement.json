@@ -1,0 +1,109 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 7,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "irons_spellbooks:arcane_essence",
+          "type": "minecraft:item",
+          "weight": 75
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.75,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:evocation"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 4
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.75,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:lightning"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 4
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.75,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:ice"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 4
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.75,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:nature"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 4
+        },
+        {
+          "functions": [
+            {
+              "function": "irons_spellbooks:randomize_spell",
+              "quality": {
+                "max": 0.75,
+                "min": 0.0
+              },
+              "spell_filter": {
+                "school": "irons_spellbooks:holy"
+              }
+            }
+          ],
+          "name": "irons_spellbooks:scroll",
+          "type": "minecraft:item",
+          "weight": 4
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:chest"
+}

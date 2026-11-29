@@ -1,0 +1,27 @@
+{
+  "category": "redstone",
+  "key": {
+    "C": {
+      "tag": "c:plates/steel"
+    },
+    "G": {
+      "item": "celestech:containment_crystal"
+    },
+    "I": {
+      "tag": "c:ingots/invar"
+    },
+    "N": {
+      "item": "celestech:basic_circuit"
+    }
+  },
+  "pattern": [
+    " G ",
+    "INI",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:security_console"
+  },
+  "type": "minecraft:crafting_shaped"
+}

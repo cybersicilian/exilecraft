@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_tinkers:bark_strip"
+  },
+  "material": "exile_tinkers:bark",
+  "needed": 2,
+  "value": 1
+}

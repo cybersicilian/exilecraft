@@ -1,0 +1,22 @@
+{
+  "_comment": "Vanilla family: a music box is decor, not an Act 6 diamond sink; an amethyst reed (Act 2) sings instead.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "X": {
+      "tag": "c:gems/amethyst"
+    }
+  },
+  "result": {
+    "id": "minecraft:jukebox",
+    "count": 1
+  }
+}

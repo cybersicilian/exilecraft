@@ -1,0 +1,22 @@
+{
+  "type": "garnished:light_blue_dye_blowing",
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "awning"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "supplementaries:awnings"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "supplementaries:awning_light_blue"
+      }
+    }
+  ]
+}

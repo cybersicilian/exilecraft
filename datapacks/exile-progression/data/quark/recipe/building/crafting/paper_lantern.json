@@ -1,0 +1,30 @@
+{
+  "category": "building",
+  "key": {
+    "G": {
+      "item": "minecraft:torch"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "S": {
+      "item": "minecraft:bamboo"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "flag": "paper_decor",
+      "type": "zeta:flag"
+    }
+  ],
+  "pattern": [
+    "PSP",
+    "PGP",
+    "PSP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "quark:paper_lantern"
+  },
+  "type": "minecraft:crafting_shaped"
+}

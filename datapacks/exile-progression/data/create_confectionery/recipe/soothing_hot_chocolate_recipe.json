@@ -1,0 +1,16 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "farmersdelight:hot_cocoa"
+    },
+    {
+      "item": "create_confectionery:marshmallow"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_confectionery:soothing_hot_chocolate"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

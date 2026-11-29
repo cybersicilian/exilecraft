@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "createornithopterglider:dyed/wing_mesh"
+    }
+  ],
+  "results": [
+    {
+      "id": "createornithopterglider:wing_mesh"
+    }
+  ]
+}

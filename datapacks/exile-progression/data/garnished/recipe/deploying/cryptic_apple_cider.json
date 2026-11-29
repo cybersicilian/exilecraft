@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "item": "farmersdelight:apple_cider"
+    },
+    {
+      "tag": "minecraft:flowers"
+    }
+  ],
+  "results": [
+    {
+      "item": {
+        "id": "garnished:cryptic_apple_cider"
+      }
+    }
+  ],
+  "type": "create:deploying"
+}

@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "tag": "c:silicon"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    },
+    "f": {
+      "tag": "c:carbon_fibre"
+    },
+    "s": {
+      "tag": "c:ingots/electrum"
+    }
+  },
+  "pattern": [
+    "fff",
+    "fcf",
+    "sbs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:machine_fluid_addon"
+  },
+  "type": "minecraft:crafting_shaped"
+}

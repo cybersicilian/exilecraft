@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "item": "farmersdelight:apple_cider"
+    },
+    {
+      "item": "garnished:cashew_fruit"
+    }
+  ],
+  "results": [
+    {
+      "item": {
+        "id": "garnished:bitter_apple_cider"
+      }
+    }
+  ],
+  "type": "create:deploying"
+}

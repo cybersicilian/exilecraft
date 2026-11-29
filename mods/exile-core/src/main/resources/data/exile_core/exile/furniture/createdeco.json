@@ -1,0 +1,332 @@
+{
+  "createdeco:black_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:black_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:blue_andesite_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "createdeco:blue_brass_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:blue_copper_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "createdeco:blue_industrial_iron_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:blue_iron_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:blue_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:blue_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:blue_zinc_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:brown_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:brown_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:cyan_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:cyan_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:gray_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:gray_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:green_andesite_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "createdeco:green_brass_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:green_copper_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "createdeco:green_industrial_iron_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:green_iron_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:green_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:green_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:green_zinc_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:light_blue_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:light_blue_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:light_gray_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:light_gray_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:lime_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:lime_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:magenta_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:magenta_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:orange_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:orange_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:pink_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:pink_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:purple_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:purple_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:red_andesite_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "createdeco:red_brass_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:red_copper_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "createdeco:red_industrial_iron_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:red_iron_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:red_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:red_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:red_zinc_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:white_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:yellow_andesite_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "createdeco:yellow_brass_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:yellow_copper_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "createdeco:yellow_industrial_iron_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:yellow_iron_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:yellow_placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "createdeco:yellow_shipping_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "createdeco:yellow_zinc_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  }
+}

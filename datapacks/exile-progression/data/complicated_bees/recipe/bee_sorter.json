@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WIW",
+    "PCP",
+    "WDW"
+  ],
+  "key": {
+    "W": {
+      "item": "complicated_bees:honeyed_planks"
+    },
+    "I": {
+      "tag": "c:ingots/bronze"
+    },
+    "P": {
+      "item": "complicated_bees:propolis"
+    },
+    "C": {
+      "tag": "c:plates/brass"
+    },
+    "D": {
+      "tag": "c:plates/bronze"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:bee_sorter",
+    "count": 1
+  }
+}

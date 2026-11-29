@@ -1,0 +1,21 @@
+{
+  "category": "redstone",
+  "key": {
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "SS",
+    "SR",
+    "SS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:security_door"
+  },
+  "type": "minecraft:crafting_shaped"
+}

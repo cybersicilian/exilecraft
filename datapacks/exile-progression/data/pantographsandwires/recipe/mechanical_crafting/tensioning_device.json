@@ -1,0 +1,29 @@
+{
+  "accept_mirrored": true,
+  "key": {
+    "A": {
+      "item": "pantographsandwires:iron_strip"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "S": {
+      "tag": "c:ingots/nickel"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "ACC",
+    "AWW",
+    " WW",
+    " SS",
+    "ASS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "pantographsandwires:tensioning_device"
+  },
+  "type": "create:mechanical_crafting"
+}

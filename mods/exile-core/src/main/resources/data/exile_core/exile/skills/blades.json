@@ -107,37 +107,37 @@
       ]
     },
     {
-      "id": "shadow",
-      "name": "Shadow",
+      "id": "rogue",
+      "name": "Rogue",
       "nodes": [
         {
-          "id": "backstab",
-          "name": "Backstab",
-          "text": "a strike from behind always crits",
+          "id": "throwing_edge",
+          "name": "Throwing Edge",
+          "text": "throw Tinkers knives and chakrams, which come back to your hand",
           "level": 15
         },
         {
-          "id": "quiet_step",
-          "name": "Quiet Step",
-          "text": "quieter while sneaking",
+          "id": "stealth",
+          "name": "Stealth",
+          "text": "staying unseen or unhit fills Stealth, and you sneak quieter",
           "level": 30
         },
         {
-          "id": "twin_daggers",
-          "name": "Twin Daggers",
-          "text": "dual-wield daggers",
+          "id": "stealth_strike",
+          "name": "Stealth Strike",
+          "text": "a throw at full Stealth spends it, and its head material adds its own effect",
           "level": 50
         },
         {
           "id": "poisoner",
           "name": "Poisoner",
-          "text": "daggers take two coatings",
+          "text": "thrown blades take two coatings",
           "level": 70
         },
         {
           "id": "vanish",
           "name": "Vanish",
-          "text": "a kill hides you briefly",
+          "text": "a stealth-strike kill hides you and refills Stealth",
           "level": 90
         }
       ]

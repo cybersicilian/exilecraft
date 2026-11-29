@@ -1,0 +1,14 @@
+{
+  "type": "garnished:orange_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/flat_riveted"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:orange_flat_riveted_locometal",
+      "count": 1
+    }
+  ]
+}

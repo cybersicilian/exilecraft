@@ -17,6 +17,8 @@ public final class Townsperson {
     public final Map<String, Long> skillXp = new HashMap<>();
     public final Map<UUID, Integer> relationships = new HashMap<>();
     public final Needs needs = new Needs();
+    /** True until the corresponding world entity has been created successfully. */
+    public boolean spawnPending;
     public boolean housed = true;
     public double homeValue = 50;
     /** Distinct food commodities eaten recently, for variety. */

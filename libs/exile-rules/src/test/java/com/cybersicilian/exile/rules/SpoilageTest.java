@@ -35,4 +35,15 @@ class SpoilageTest {
         long b = Spoilage.leaveStorage(50, 7, Spoilage.Storage.CELLAR);
         assertEquals(a, b);
     }
+
+    @Test
+    void crocksAndJarsSlowTheRoomsRate() {
+        assertEquals(0.5, Spoilage.rate(Spoilage.Storage.WARM, Spoilage.Container.CROCK), 1e-9);
+        assertEquals(0.25, Spoilage.rate(Spoilage.Storage.CELLAR, Spoilage.Container.CROCK), 1e-9);
+        assertEquals(1.0, Spoilage.rate(Spoilage.Storage.WARM, Spoilage.Container.OPEN), 1e-9);
+        // eight days in a jar in a warm room ages food six
+        assertEquals(102, Spoilage.leaveStorage(100, 8, Spoilage.rate(Spoilage.Storage.WARM, Spoilage.Container.STORAGE_JAR)));
+        assertTrue(Spoilage.rate(Spoilage.Storage.WARM, Spoilage.Container.CROCK)
+                < Spoilage.rate(Spoilage.Storage.WARM, Spoilage.Container.STORAGE_JAR), "a lidded crock keeps better than a jar");
+    }
 }

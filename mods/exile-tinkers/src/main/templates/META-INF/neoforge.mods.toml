@@ -70,3 +70,11 @@ ${mod_name}: the pack's gear layer on Neo Tinkers' Construct, bridged to Apotheo
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
+
+# Act 0 (act0/): knapping runs Exile Core's rules and trains its Smithing skill.
+[[dependencies.${mod_id}]]
+    modId="exile_core"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

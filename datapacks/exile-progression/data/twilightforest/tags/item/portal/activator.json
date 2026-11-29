@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "exile_frontier:scorchsteel_ingot",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " H ",
+    "NAN",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:ingots/bronze"
+    },
+    "A": {
+      "item": "complicated_bees:mellarium_base"
+    },
+    "H": {
+      "tag": "c:plates/bronze"
+    },
+    "N": {
+      "tag": "c:glass_panes"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:mellarium_rain_shield",
+    "count": 1
+  }
+}

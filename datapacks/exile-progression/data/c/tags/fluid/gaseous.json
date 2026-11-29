@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "chemlib:hydrogen_fluid",
+      "required": false
+    },
+    {
+      "id": "chemlib:helium_fluid",
+      "required": false
+    },
+    {
+      "id": "chemlib:oxygen_fluid",
+      "required": false
+    },
+    {
+      "id": "chemlib:nitrogen_fluid",
+      "required": false
+    },
+    {
+      "id": "chemlib:chlorine_fluid",
+      "required": false
+    },
+    {
+      "id": "chemlib:ammonia_fluid",
+      "required": false
+    },
+    {
+      "id": "chemlib:carbon_dioxide_fluid",
+      "required": false
+    },
+    {
+      "id": "chemlib:carbon_monoxide_fluid",
+      "required": false
+    },
+    {
+      "id": "chemlib:sulfur_dioxide_fluid",
+      "required": false
+    },
+    {
+      "id": "chemlib:ethylene_fluid",
+      "required": false
+    },
+    {
+      "id": "celestech:hydrogen",
+      "required": false
+    },
+    {
+      "id": "celestech:helium",
+      "required": false
+    },
+    {
+      "id": "celestech:argon",
+      "required": false
+    },
+    {
+      "id": "celestech:deuterium",
+      "required": false
+    },
+    {
+      "id": "celestech:nebula_gas",
+      "required": false
+    },
+    {
+      "id": "celestech:enriched_gas",
+      "required": false
+    }
+  ]
+}

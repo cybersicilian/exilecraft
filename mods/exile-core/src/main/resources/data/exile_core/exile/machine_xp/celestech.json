@@ -1,0 +1,122 @@
+{
+  "celestech:structure_loader": {
+    "build": 15,
+    "first_run": 10
+  },
+  "celestech:plasma_arc_furnace": {
+    "build": 15,
+    "first_run": 10
+  },
+  "celestech:resonant_pulverizer": {
+    "build": 15,
+    "first_run": 10
+  },
+  "celestech:magnetic_rolling_mill": {
+    "build": 15,
+    "first_run": 10
+  },
+  "celestech:pem_electrolyzer": {
+    "build": 15,
+    "first_run": 10
+  },
+  "celestech:gas_centrifuge": {
+    "build": 15,
+    "first_run": 10
+  },
+  "celestech:cryogenizer": {
+    "build": 15,
+    "first_run": 10
+  },
+  "celestech:air_intake": {
+    "build": 12
+  },
+  "celestech:implant_table": {
+    "build": 15,
+    "first_run": 10
+  },
+  "celestech:implant_table_2": {
+    "build": 12
+  },
+  "celestech:implant_table_3": {
+    "build": 12
+  },
+  "celestech:implant_table_4": {
+    "build": 12
+  },
+  "celestech:implant_table_5": {
+    "build": 12
+  },
+  "celestech:surgery_chair": {
+    "build": 12
+  },
+  "celestech:launch_platform": {
+    "build": 12
+  },
+  "celestech:drone_hangar": {
+    "build": 12
+  },
+  "celestech:stellar_fabricator": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:rocket_shipyard": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:star_radar": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:stellar_cannon": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:nebula_condenser": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:dwarf_reactor": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:giant_crucible": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:neutron_stabilizer": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:penrose_engine": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:foundry_core": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:forge_core": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:matter_compactor": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:matter_injector": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:dark_matter_collector": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:gravitational_collapser": {
+    "build": 25,
+    "first_run": 15
+  },
+  "celestech:supernova_chamber": {
+    "build": 25,
+    "first_run": 15
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "exile_core:block/salt_pan"
+      }
+    },
+    {
+      "when": {
+        "water": "1"
+      },
+      "apply": {
+        "model": "exile_core:block/salt_pan_water_1"
+      }
+    },
+    {
+      "when": {
+        "water": "2"
+      },
+      "apply": {
+        "model": "exile_core:block/salt_pan_water_2"
+      }
+    },
+    {
+      "when": {
+        "water": "3"
+      },
+      "apply": {
+        "model": "exile_core:block/salt_pan_water_3"
+      }
+    },
+    {
+      "when": {
+        "water": "0",
+        "salt": "1|2|3|4|5|6"
+      },
+      "apply": {
+        "model": "exile_core:block/salt_pan_salt"
+      }
+    }
+  ]
+}

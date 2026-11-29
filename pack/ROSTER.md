@@ -32,7 +32,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| L_Ender's Cataclysm | `l_enders-cataclysm` | 3.33 | CC-BY-NC-ND-4.0 |  |
 | Mowzie's Mobs | `mowzies-mobs` | 1.8.2 | LicenseRef-Mowzies-Mobs-License |  |
 | YUNG's Better Dungeons | `yungs-better-dungeons` | 1.21.1-NeoForge-5.1.4 | LGPL-3.0-only |  |
 | YUNG's Better Mineshafts | `yungs-better-mineshafts` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
@@ -71,7 +70,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 |---|---|---|---|---|
 | Oritech | `oritech` | 1.2.14 | CC-BY-4.0 | Upstream 1.2.15 for compat; our fork in mods/oritech replaces it (#8) |
 | Creating Space | `creating-space` | 1.7.23 | MIT | Overlaps CelesTech; a route into the one space spine |
-| Create Cosmonautics | `create-cosmonatics` | 26.08.307 (beta) | GPL-3.0-or-later | Overlaps CelesTech; a route into the one space spine |
 
 ## Create
 
@@ -100,7 +98,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Create Mechanical Extruder | `create-mechanical-extruder` | 1.21.1-2.2.2-6.0.10 | LGPL-3.0-only |  |
 | Create: Diamond & Factory | `create-diamond-factory` | 1.0.2 | LicenseRef-Academic-Free-License-v3.0 |  |
 | Create: Biomass | `create-biomass` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
-| Create: Broken Bad ReBroken | `create-broken-bad-fabric` | 1.1.3 | LicenseRef-Non-Commercial-Mod-License-NCML-v1 |  |
 | Create Chromatic Return | `create-chromatic-return` | 1.0.1 | LicenseRef-All-Rights-Reserved |  |
 | Create: Dreams & Desires | `create-dreams-and-desires` | 2.3a-BETA | LicenseRef-MIT-Code-AND-ARR-Art |  |
 | Create: Ultimate Factory | `create-ultimate-factory` | 2.2.4 | LicenseRef-All-Rights-Reserved |  |
@@ -132,8 +129,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Create Aeronautics | `create-aeronautics` | 1.3.3+mc1.21.1 | LicenseRef-Simulated-Project-License |  |
-| Sable | `sable` | 2.0.6+mc1.21.1 | LicenseRef-PolyForm-Shield-License-1.0.0 |  |
 | Create: Ballast | `create-ballast` | 0.1.1 | LicenseRef-All-Rights-Reserved |  |
 | Create: Ornithopter Glider | `create-ornithopter-glider` | 1.2.1+1.21.1 | MIT |  |
 | Create Jetpack | `create-jetpack` | 5.2.1 | LicenseRef-Custom |  |
@@ -141,7 +136,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Create Train Parts | `create-train-parts` | 0.6.1 | MIT |  |
 | Create: Bells & Whistles | `bellsandwhistles` | v0.4.7-1.21.1 | GPL-3.0-or-later |  |
 | Create: Blocks & Bogies | `blocks-bogies` | 1.0.8-1.21.1 | LGPL-3.0-only |  |
-| Railways Untold | `railways-untold` | 1.2.2 | LicenseRef-All-Rights-Reserved | Generates track across the world; check against worldgen (#45) |
 | Create: Track Map (UNOFFICIAL FORK) | `create-track-map-unofficial-fork` | 2.1+1.21.1-neoforge | MIT |  |
 | Create Railways Navigator | `create-railways-navigator` | 0.10.1-beta+1.21.1-neoforge (beta) | LGPL-3.0-or-later |  |
 | Create: Pantographs & Wires | `create-pantographs-and-wires` | 1.21.1-beta-0.2.3-C6 (beta) | GPL-3.0-or-later |  |
@@ -201,7 +195,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Immersive Portals for (Neo)Forge | `immersive-portals-neoforge` | 6.0.7 | Apache-2.0 | Known conflict with Create to fix |
+| Immersive Portals for (Neo)Forge | `immersive-portals-neoforge` | 6.0.7 | Apache-2.0 | Needs our `exile_compat` alongside Sable (#107); boots with Create; in-play checks #150 |
 
 ## Multiplayer and server
 
@@ -209,7 +203,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 |---|---|---|---|---|
 | e4mc | `e4mc` | 6.2.3-neoforge | MIT |  |
 | Simple Voice Chat | `simple-voice-chat` | neoforge-1.21.1-2.6.22 | LicenseRef-All-Rights-Reserved |  |
-| Chunky | `chunky` | 1.4.23 | GPL-3.0-only |  |
+| Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: in singleplayer Distant Horizons calls it before it loads and crashes world creation (#151) |
 
 ## Performance and shaders
 
@@ -244,7 +238,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | JamLib | `jamlib` | 1.3.6+1.21.1 | MIT | rightclickharvest |
 | Kotlin for Forge | `kotlin-for-forge` | 5.13.0 | LGPL-2.1-only | create-track-map-unofficial-fork, create-harmonics |
 | Iron's Lib | `irons-lib` | 1.21.1-2.4.0 | LicenseRef-All-Rights-Reserved | irons-spells-n-spellbooks (missing, added at boot test) |
-| Lionfish-API | `lionfish-api` | 3.1 | LGPL-3.0-only | l_enders-cataclysm |
 | Mechanicals Lib | `mechanicals-lib` | 1.21.1-1.1.6 | LGPL-3.0-only | create-mechanical-extruder |
 | Moonlight Lib | `moonlight` | 1.21.1-3.8.5 | LicenseRef-LGPL-with-additional-dependency-clause | supplementaries |
 | Patchouli | `patchouli` | 1.21.1-93-neoforge | CC-BY-NC-SA-3.0 | apotheosis; Pulled in by Apotheosis. Its book is a screen; keep hidden per no-menus (#38) |
@@ -274,9 +267,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | FTB Library | `ftb-library-forge` (404465) | 2101.1.40 | Library for FTB Ultimine |
 | CelesTech | `celestech` (1797008) | 0.1.10-alpha | ARR alpha; upstream jar for compat only, private fork later, never published |
 | Chisels & Bits | `chisels-bits` (231095) | 21.1.40 | |
-| Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API: packwiz-installer cannot fetch it, download by hand (see BOOT-TEST.md) |
-| Create: Mad Lab | `create-mad-lab` (1366352) | 3.2 | Needs Create: Broken Bad |
-| Create: Broken Bad | `create-broken-bad` (635620) | 4.1.0 | Pulled in by Mad Lab. Same mod id (`createbb`) as Broken Bad ReBroken from Modrinth: only 4.1.0 loads; pick one (BOOT-TEST.md) |
+| Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API: packwiz-installer cannot fetch it. The CDN serves it directly: `curl -fLO https://mediafilez.forgecdn.net/files/9482/843/create_advanced_electricity-neoforge-1.21.1_1.0.10.jar` (sha1 matches the .pw.toml) |
 
 ## No NeoForge 1.21.1 build found
 
@@ -284,11 +275,15 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 |---|---|---|
 | Create: Protection Pixel | Modrinth has 1.20.1 only | Out unless a CurseForge 1.21.1 build turns up; its armor would be reshaped to Tinkers anyway |
 | Create: Overdrive | Only modpacks by that name on Modrinth (no addon) | Out until the addon is identified |
-| Create: Railways Untold | Is `railways-untold` (generated track), pinned above | In |
 | Destroy, Northstar, Interactive, Steam 'n' Rails official, Dynamic Village, Blazing Hot | 1.20.1 only (design doc) | Out unless ported |
 
 ## Not added on purpose
 
 Mekanism and Thermal (Oritech instead), Cooking for Blockheads (our own kitchen), Modonomicon (no menus), Create: Numismatics (our coins),
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
-Tough As Nails, Cold Sweat, Botania, Ars Nouveau (Iron's Spells is the one magic system), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
+Tough As Nails, Cold Sweat, Botania, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Ars Nouveau (Iron's Spells is the one magic system), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, JEI (EMI only), KubeJS (data packs instead).
+- Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
+
+## Set aside
+
+- Create Aeronautics, Sable and Create Cosmonautics (2026-11-29, Ian): Sable's physics step ran twice a tick in every loaded dimension and was the main cause of tick lag in the first-look client (blocks took several tries to break or place). Out of the manifest for now; `exile_compat`'s Sable patches stay and switch off when Sable is absent. See #203.

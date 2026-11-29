@@ -1,0 +1,20 @@
+{
+  "category": "misc",
+  "key": {
+    "/": {
+      "item": "minecraft:stick"
+    },
+    "r": {
+      "tag": "c:ropes"
+    }
+  },
+  "pattern": [
+    "/r/",
+    "/r/"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmersdelight:rope_fence_gate"
+  },
+  "type": "minecraft:crafting_shaped"
+}

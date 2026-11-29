@@ -1,0 +1,22 @@
+{
+  "key": {
+    "#": {
+      "tag": "c:gems/certus_quartz"
+    },
+    "/": {
+      "tag": "c:ingots/nickel"
+    },
+    "X": {
+      "item": "storagedrawers:upgrade_template"
+    }
+  },
+  "pattern": [
+    "///",
+    "#X#",
+    "///"
+  ],
+  "result": {
+    "id": "storagedrawers:iron_storage_upgrade"
+  },
+  "type": "minecraft:crafting_shaped"
+}

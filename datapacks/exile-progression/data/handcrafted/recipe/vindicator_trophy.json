@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:stone"
+    },
+    "/": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    " # ",
+    "#/#",
+    "# #"
+  ],
+  "result": {
+    "count": 1,
+    "id": "handcrafted:vindicator_trophy"
+  },
+  "type": "minecraft:crafting_shaped"
+}

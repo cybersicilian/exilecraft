@@ -364,7 +364,7 @@ The numbers every mod, config and data pack follows. Exile Core reads most of th
 | The four Reach bosses | 5 to 8 minutes | 3 |
 | The Hollow Star | 12 to 15 minutes | 3 or more |
 
-**Character level and perks.** Your character level (1 to 100) rises from every skill, as in Skyrim: each skill level-up gives character XP equal to the new skill level (Ian, 28 Nov 2026). Each character level gives one perk point for any skill's constellation and every tenth level gives a feat, a verb that belongs to no one skill. Skill levels also give flat bonuses to their own work. The Skills and perks tab has the detail and wins on skills.
+**Character level and perks.** Your character level (from 1, with no cap; Ian, 29 Nov 2026) rises from every skill, as in Skyrim: each skill level-up gives character XP equal to the new skill level (Ian, 28 Nov 2026). Each character level gives one perk point for any skill's constellation and every tenth level gives a feat, a verb that belongs to no one skill. Skill levels also give flat bonuses to their own work. The Skills and perks tab has the detail and wins on skills.
 
 **Skill XP.** Skills use the RuneScape curve: level 99 takes 13,034,431 XP, and level 92 is about halfway there. Every action's base XP is multiplied by meals × home. Meals range from 0.5 (one food, raw, over and over) to 2.0 (a varied, cooked, balanced diet), and home ranges from 1.0 (no valid room) to 3.0 (a large, varied, well-lit home with top-tier furniture). The whole multiplier runs from 0.5× to 6×. Base XP is set so a focused player at about 3× reaches level 60 in a main skill around Act 6 and level 99 near the finale.
 

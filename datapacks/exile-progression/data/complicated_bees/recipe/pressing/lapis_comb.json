@@ -1,0 +1,22 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "components": {
+        "complicated_bees:comb_type": "complicated_bees:lapis"
+      },
+      "items": "complicated_bees:comb",
+      "type": "neoforge:components"
+    }
+  ],
+  "results": [
+    {
+      "id": "complicated_bees:beeswax",
+      "chance": 0.5
+    },
+    {
+      "id": "complicated_bees:honey_droplet",
+      "chance": 0.3
+    }
+  ]
+}

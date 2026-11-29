@@ -1,0 +1,24 @@
+{
+  "createaddition:honey_cake": {
+    "calories": 2400,
+    "carbs": 60,
+    "protein": 8,
+    "fat": 20,
+    "vitamins": 2,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "sure_foot",
+    "variety": "cake"
+  },
+  "createaddition:chocolate_cake": {
+    "calories": 2600,
+    "carbs": 60,
+    "protein": 10,
+    "fat": 26,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "sure_foot",
+    "variety": "cake"
+  }
+}

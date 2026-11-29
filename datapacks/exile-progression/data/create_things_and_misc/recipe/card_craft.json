@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "minecraft:paper"
+    }
+  ],
+  "result": {
+    "id": "create_things_and_misc:empty_card",
+    "count": 1
+  },
+  "type": "minecraft:crafting_shapeless"
+}

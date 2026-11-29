@@ -1,0 +1,12 @@
+{
+  "ingredient": {
+    "item": "quark:gold_bars"
+  },
+  "result": {
+    "amount": 30,
+    "tag": "c:molten_gold"
+  },
+  "temperature": 700,
+  "time": 33,
+  "type": "tconstruct:melting"
+}

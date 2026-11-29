@@ -1,0 +1,24 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "create:chromatic_compound"
+    },
+    {
+      "tag": "c:gems/certus_quartz"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:refined_radiance",
+      "count": 1
+    }
+  ]
+}

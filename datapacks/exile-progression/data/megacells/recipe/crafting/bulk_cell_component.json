@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:sky_dust"
+    },
+    "b": {
+      "item": "ae2:spatial_cell_component_2"
+    },
+    "c": {
+      "item": "megacells:accumulation_processor"
+    },
+    "d": {
+      "item": "ae2:quartz_vibrant_glass"
+    },
+    "e": {
+      "item": "ae2:cell_component_4k"
+    }
+  },
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "result": {
+    "count": 1,
+    "id": "megacells:bulk_cell_component"
+  },
+  "type": "minecraft:crafting_shaped"
+}

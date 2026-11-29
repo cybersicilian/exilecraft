@@ -1,0 +1,14 @@
+{
+  "type": "garnished:white_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/copper_wrapped_boiler"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:white_copper_wrapped_locometal_boiler",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "garnished:pink_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/boiler"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:pink_locometal_boiler",
+      "count": 1
+    }
+  ]
+}

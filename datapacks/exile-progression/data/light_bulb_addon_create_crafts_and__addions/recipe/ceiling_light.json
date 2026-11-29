@@ -1,0 +1,23 @@
+{
+  "category": "building",
+  "key": {
+    "G": {
+      "tag": "c:glass_panes/colorless"
+    },
+    "L": {
+      "item": "minecraft:glowstone"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "GLG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "light_bulb_addon_create_crafts_and__addions:ceiling_light"
+  },
+  "type": "minecraft:crafting_shaped"
+}

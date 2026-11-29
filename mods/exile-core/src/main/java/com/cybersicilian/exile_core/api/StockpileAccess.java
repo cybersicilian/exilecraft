@@ -11,7 +11,8 @@ import net.minecraft.world.level.Level;
  * The one way any mod reads or moves what is stored (design bible: Storage). Exile Core owns stockpiles; crafting
  * from nearby storage, town economies (Exile Commons, which maps a settlement to its bounds) and logistics all go
  * through this. Areas are boxes from {@code min} to {@code max}, inclusive. The live instance is
- * {@link ExileServices#stockpiles()}; the implementation lands with world systems (#16).
+ * {@link ExileServices#stockpiles()}; Exile Core's {@code storage.StockpileService} implements it (#16): blocks
+ * standing in stockpiles plus items in item containers ({@code #exile_core:items_only}) inside the box.
  */
 public interface StockpileAccess {
     /** Everything stored in the box, by item id. */
@@ -22,6 +23,19 @@ public interface StockpileAccess {
 
     /** Stores a stack in the box; returns the remainder that did not fit. */
     ItemStack put(Level level, BlockPos min, BlockPos max, ItemStack stack, boolean simulate);
+
+    /** The cube of {@code radius} blocks around {@code center} (craft from nearby: radius 4 at Act 0). */
+    default Map<ResourceLocation, Long> contentsNear(Level level, BlockPos center, int radius) {
+        return contents(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius));
+    }
+
+    default ItemStack takeNear(Level level, BlockPos center, int radius, Predicate<ItemStack> filter, int amount, boolean simulate) {
+        return take(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius), filter, amount, simulate);
+    }
+
+    default ItemStack putNear(Level level, BlockPos center, int radius, ItemStack stack, boolean simulate) {
+        return put(level, center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius), stack, simulate);
+    }
 
     /** Until stockpiles ship: nothing stored, nothing moves. */
     StockpileAccess NONE = new StockpileAccess() {

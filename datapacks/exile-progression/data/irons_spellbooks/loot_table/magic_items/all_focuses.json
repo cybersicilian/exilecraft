@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:frozen_bone"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:divine_pearl"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:lightning_bottle"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spore_blossom"
+        }
+      ]
+    }
+  ]
+}

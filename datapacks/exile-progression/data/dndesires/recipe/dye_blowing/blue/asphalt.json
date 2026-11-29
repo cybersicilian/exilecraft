@@ -1,0 +1,63 @@
+{
+  "type": "garnished:blue_dye_blowing",
+  "ingredients": [
+    [
+      {
+        "item": "dndesires:black_asphalt"
+      },
+      {
+        "item": "dndesires:blue_asphalt"
+      },
+      {
+        "item": "dndesires:brown_asphalt"
+      },
+      {
+        "item": "dndesires:cyan_asphalt"
+      },
+      {
+        "item": "dndesires:gray_asphalt"
+      },
+      {
+        "item": "dndesires:green_asphalt"
+      },
+      {
+        "item": "dndesires:light_blue_asphalt"
+      },
+      {
+        "item": "dndesires:light_gray_asphalt"
+      },
+      {
+        "item": "dndesires:lime_asphalt"
+      },
+      {
+        "item": "dndesires:magenta_asphalt"
+      },
+      {
+        "item": "dndesires:orange_asphalt"
+      },
+      {
+        "item": "dndesires:pink_asphalt"
+      },
+      {
+        "item": "dndesires:purple_asphalt"
+      },
+      {
+        "item": "dndesires:red_asphalt"
+      },
+      {
+        "item": "dndesires:white_asphalt"
+      },
+      {
+        "item": "dndesires:yellow_asphalt"
+      },
+      {
+        "item": "dndesires:asphalt"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "dndesires:blue_asphalt"
+    }
+  ]
+}

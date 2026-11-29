@@ -1,0 +1,29 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 1. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's.",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "tconstruct:pick_head_cast",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "tconstruct:small_axe_head_cast",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "tconstruct:tool_binding_cast",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "tconstruct:adze_head_cast",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "minecraft:gameplay/hero_of_the_village/toolsmith_gift",
+  "type": "minecraft:gift"
+}

@@ -1,0 +1,25 @@
+{
+  "key": {
+    "#": {
+      "item": "minecraft:stone"
+    },
+    "I": {
+      "tag": "c:ingots/bronze"
+    },
+    "T": {
+      "tag": "c:dusts/resonium"
+    },
+    "X": {
+      "tag": "storagedrawers:full_drawers"
+    }
+  },
+  "pattern": [
+    "###",
+    "TXT",
+    "#I#"
+  ],
+  "result": {
+    "id": "storagedrawers:compacting_drawers_3"
+  },
+  "type": "minecraft:crafting_shaped"
+}

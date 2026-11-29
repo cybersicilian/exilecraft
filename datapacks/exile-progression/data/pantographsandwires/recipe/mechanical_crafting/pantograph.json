@@ -1,0 +1,35 @@
+{
+  "accept_mirrored": true,
+  "key": {
+    "B": {
+      "item": "pantographsandwires:iron_rod_bundle"
+    },
+    "G": {
+      "tag": "c:ingots/graphite"
+    },
+    "I": {
+      "tag": "c:ingots/nickel"
+    },
+    "M": {
+      "tag": "c:nuggets/iron"
+    },
+    "N": {
+      "item": "pantographsandwires:insulator_brown"
+    },
+    "R": {
+      "tag": "c:rods/iron"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "RMR",
+    " B ",
+    "IMI",
+    "N N"
+  ],
+  "result": {
+    "count": 1,
+    "id": "pantographsandwires:pantograph"
+  },
+  "type": "create:mechanical_crafting"
+}

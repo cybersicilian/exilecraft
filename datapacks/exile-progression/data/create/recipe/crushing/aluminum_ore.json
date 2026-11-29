@@ -1,0 +1,27 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:ores/aluminum"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:ores/aluminum",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "create:crushed_raw_aluminum"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:crushed_raw_aluminum"
+    }
+  ],
+  "type": "create:crushing"
+}

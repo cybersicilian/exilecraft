@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "tag": "c:ingots/brass"
+  },
+  "result": {
+    "count": 4,
+    "id": "createdeco:brass_bars_overlay"
+  },
+  "type": "minecraft:stonecutting"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "garnished:light_gray_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyeable/rebar_concrete_slab"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "tfmg:light_gray_rebar_concrete_slab"
+      }
+    }
+  ]
+}

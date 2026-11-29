@@ -1,0 +1,27 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "components": {
+        "complicated_bees:comb_type": "complicated_bees:silky"
+      },
+      "items": "complicated_bees:comb",
+      "type": "neoforge:components"
+    }
+  ],
+  "results": [
+    {
+      "id": "complicated_bees:beeswax",
+      "chance": 0.1
+    },
+    {
+      "id": "complicated_bees:honey_droplet",
+      "chance": 0.5
+    },
+    {
+      "id": "complicated_bees:propolis",
+      "chance": 0.7
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "railways:dyed/riveted_locometal"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:riveted_locometal"
+    }
+  ]
+}

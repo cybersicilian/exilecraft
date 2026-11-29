@@ -1,0 +1,27 @@
+{
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "minecraft:blast_furnace"
+    },
+    "H": {
+      "tag": "c:ingots/platinum"
+    },
+    "K": {
+      "item": "minecraft:coal_block"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "KKK",
+    "HAH",
+    "HRH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:plasma_arc_furnace"
+  },
+  "type": "minecraft:crafting_shaped"
+}

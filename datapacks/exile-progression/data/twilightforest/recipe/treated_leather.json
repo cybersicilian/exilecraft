@@ -1,0 +1,31 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      },
+      "items": "minecraft:potion",
+      "type": "neoforge:components"
+    },
+    {
+      "item": "twilightforest:twilight_oak_sapling"
+    },
+    {
+      "item": "twilightforest:root_strand"
+    },
+    {
+      "item": "twilightforest:twilight_oak_leaves"
+    },
+    {
+      "tag": "c:leathers"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "twilightforest:treated_leather"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

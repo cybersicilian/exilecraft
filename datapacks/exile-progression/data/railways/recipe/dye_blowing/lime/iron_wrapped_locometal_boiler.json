@@ -1,0 +1,14 @@
+{
+  "type": "garnished:lime_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/iron_wrapped_boiler"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:lime_iron_wrapped_locometal_boiler",
+      "count": 1
+    }
+  ]
+}

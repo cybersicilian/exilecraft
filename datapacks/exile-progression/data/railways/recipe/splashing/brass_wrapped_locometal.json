@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "railways:dyed/brass_wrapped_locometal"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:brass_wrapped_locometal"
+    }
+  ]
+}

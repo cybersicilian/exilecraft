@@ -1,0 +1,60 @@
+{
+  "type": "garnished:brown_dye_blowing",
+  "ingredients": [
+    [
+      {
+        "item": "createframed:black_package"
+      },
+      {
+        "item": "createframed:blue_package"
+      },
+      {
+        "item": "createframed:brown_package"
+      },
+      {
+        "item": "createframed:cyan_package"
+      },
+      {
+        "item": "createframed:gray_package"
+      },
+      {
+        "item": "createframed:green_package"
+      },
+      {
+        "item": "createframed:light_blue_package"
+      },
+      {
+        "item": "createframed:light_gray_package"
+      },
+      {
+        "item": "createframed:lime_package"
+      },
+      {
+        "item": "createframed:magenta_package"
+      },
+      {
+        "item": "createframed:orange_package"
+      },
+      {
+        "item": "createframed:pink_package"
+      },
+      {
+        "item": "createframed:purple_package"
+      },
+      {
+        "item": "createframed:red_package"
+      },
+      {
+        "item": "createframed:white_package"
+      },
+      {
+        "item": "createframed:yellow_package"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "createframed:brown_package"
+    }
+  ]
+}

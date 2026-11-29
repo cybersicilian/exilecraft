@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "ae2:energy_cell"
+    },
+    "b": {
+      "item": "ae2:advanced_card"
+    }
+  },
+  "pattern": [
+    "ab"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:energy_card"
+  },
+  "type": "minecraft:crafting_shaped"
+}

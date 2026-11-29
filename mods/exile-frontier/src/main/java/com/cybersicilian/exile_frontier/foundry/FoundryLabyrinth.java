@@ -92,6 +92,9 @@ final class FoundryLabyrinth {
     private final IntFunction<Theme> themeFor;
     private final ResourceKey<LootTable> loot;
     private final Map<Node, Room> rooms = new LinkedHashMap<>();
+    /** Fewer reachable rooms than this and the layout is redone from the next seed. */
+    private static final int MIN_ROOMS = 24;
+    private static final int MAX_LAYOUT_TRIES = 8;
 
     /**
      * @param top the top of the stone block; the first layer's rooms sit below it
@@ -132,12 +135,27 @@ final class FoundryLabyrinth {
     }
 
     Result build() {
-        Random rng = new Random(seed ^ 0x1AB7_217EL);
-        placeRooms(rng);
-        Room entry = rooms.get(new Node(0, 0, 0));
-        link(rng, entry);
-        Set<Room> reached = reachable(entry);
-        rooms.values().removeIf(r -> !reached.contains(r));
+        // A seed whose entry is walled in by rock reaches too few rooms (once, only the entry, so it doubled as the
+        // Descent and the chamber was never built). Lay it out again from the next seed until the maze has room.
+        Random rng = null;
+        Room entry = null;
+        for (int attempt = 0; attempt < MAX_LAYOUT_TRIES; attempt++) {
+            rooms.clear();
+            rng = new Random((seed + attempt * 0x9E37_79B9_7F4A_7C15L) ^ 0x1AB7_217EL);
+            placeRooms(rng);
+            entry = rooms.get(new Node(0, 0, 0));
+            link(rng, entry);
+            Set<Room> reached = reachable(entry);
+            rooms.values().removeIf(r -> !reached.contains(r));
+            if (rooms.size() >= MIN_ROOMS) {
+                break;
+            }
+            ExileFrontier.LOG.warn("Foundry labyrinth: layout {} reached only {} rooms; laying it out again",
+                    attempt, rooms.size());
+        }
+        if (rooms.size() < 2) {
+            throw new IllegalStateException("Foundry labyrinth reached no room beyond the entry");
+        }
         Room descent = farthest(entry);
         descent.kind = Kind.DESCENT;
         descent.hx = 7;

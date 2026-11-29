@@ -1,0 +1,24 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/raw_tin"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:storage_blocks/raw_tin",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "count": 9,
+      "id": "create:crushed_raw_tin"
+    }
+  ],
+  "type": "create:crushing"
+}

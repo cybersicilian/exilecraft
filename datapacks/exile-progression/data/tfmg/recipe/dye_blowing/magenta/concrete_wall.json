@@ -1,0 +1,16 @@
+{
+  "type": "garnished:magenta_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyeable/concrete_wall"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "tfmg:magenta_concrete_wall"
+      }
+    }
+  ]
+}

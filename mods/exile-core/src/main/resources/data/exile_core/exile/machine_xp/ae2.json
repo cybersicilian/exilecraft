@@ -44,12 +44,6 @@
   "ae2:growth_accelerator": {
     "build": 4
   },
-  "ae2:vibration_chamber": {
-    "build": 4
-  },
-  "ae2:crank": {
-    "build": 4
-  },
   "ae2:controller": {
     "build": 10
   },
@@ -75,9 +69,6 @@
     "build": 10
   },
   "ae2:spatial_io_port": {
-    "build": 10
-  },
-  "ae2:spatial_anchor": {
     "build": 10
   },
   "ae2:condenser": {

@@ -1,0 +1,44 @@
+{
+  "framedblocks:framed_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "framedblocks:framed_chiseled_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "framedblocks:framed_flower_pot": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "framedblocks:framed_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "framedblocks:framed_soul_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "framedblocks:framed_chest": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "framedblocks:framed_secret_storage": {
+    "category": "storage",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  }
+}

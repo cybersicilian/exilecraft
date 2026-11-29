@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:buckets/water"
+    },
+    {
+      "tag": "c:dusts/ash"
+    },
+    {
+      "tag": "c:dusts/ash"
+    },
+    {
+      "tag": "c:dusts/ash"
+    },
+    {
+      "tag": "c:dusts/ash"
+    }
+  ],
+  "result": {
+    "id": "chemlib:potassium_hydroxide_dust",
+    "count": 2
+  }
+}

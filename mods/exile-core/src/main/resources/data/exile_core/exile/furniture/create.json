@@ -3,198 +3,918 @@
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:orange_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:magenta_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:light_blue_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:yellow_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:lime_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:pink_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:gray_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:light_gray_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:cyan_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:purple_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:blue_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:brown_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:green_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:red_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:black_seat": {
     "category": "seat",
     "value": 3,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "create:white_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:orange_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:magenta_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:light_blue_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:yellow_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:lime_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:pink_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:gray_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:light_gray_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:cyan_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:purple_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:blue_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:brown_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:green_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:red_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:black_toolbox": {
     "category": "storage",
     "value": 3,
     "room": "workshop",
-    "act": 1
+    "act": 2
   },
   "create:schematic_table": {
     "category": "desk",
     "value": 5,
     "room": "workshop",
+    "act": 0
+  },
+  "create:amber_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:amber_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:amber_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:amber_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
     "act": 2
+  },
+  "create:andesite_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:aqua_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:aqua_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:aqua_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:aqua_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:beige_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:beige_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:beige_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:beige_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:black_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:black_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:black_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:blue_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:blue_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:blue_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:brass_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:brown_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:brown_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:brown_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:copper_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:coral_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:coral_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:coral_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:coral_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:cyan_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:cyan_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:cyan_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:forest_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:forest_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:forest_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:forest_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:ginger_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:ginger_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:ginger_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:ginger_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:gray_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:gray_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:gray_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:green_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:green_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:green_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:indigo_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:indigo_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:indigo_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:indigo_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:light_blue_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:light_blue_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:light_blue_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:light_gray_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:light_gray_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:light_gray_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:lime_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:lime_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:lime_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:magenta_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:magenta_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:magenta_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:maroon_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:maroon_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:maroon_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:maroon_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:mint_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:mint_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:mint_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:mint_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:navy_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:navy_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:navy_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:navy_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:olive_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:olive_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:olive_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:olive_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:orange_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:orange_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:pink_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:pink_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:pink_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:purple_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:purple_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:purple_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:red_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:red_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:red_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:rose_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:rose_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:rose_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:rose_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:slate_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:slate_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:slate_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:slate_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:tan_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:tan_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:tan_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:tan_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:teal_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:teal_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:teal_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:teal_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:verdant_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:verdant_seat": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "create:verdant_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:verdant_toolbox": {
+    "category": "storage",
+    "value": 3,
+    "room": "workshop",
+    "act": 2
+  },
+  "create:white_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:white_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:white_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:yellow_nixie_tube": {
+    "category": "decor",
+    "value": 2,
+    "room": "study",
+    "act": 1
+  },
+  "create:yellow_postbox": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 4
+  },
+  "create:yellow_table_cloth": {
+    "category": "table",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "create:cuckoo_clock": {
+    "category": "decor",
+    "value": 5,
+    "room": "any",
+    "act": 2
+  },
+  "create:rose_quartz_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "create:placard": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "create:desk_bell": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 2
+  },
+  "create:peculiar_bell": {
+    "category": "decor",
+    "value": 3,
+    "room": "any",
+    "act": 1
   }
 }

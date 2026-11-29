@@ -1,0 +1,44 @@
+{
+  "energia": 80,
+  "entradas": [
+    {
+      "components": {
+        "celestech:astro": "enana_amarilla"
+      },
+      "count": 1,
+      "items": "celestech:stellar_matter",
+      "type": "neoforge:components"
+    },
+    {
+      "count": 4,
+      "item": "celestech:stardust"
+    }
+  ],
+  "fluidos_entrada": [
+    {
+      "amount": 2000,
+      "fluid": "celestech:nebula_gas"
+    },
+    {
+      "amount": 4000,
+      "fluid": "chemlib:hydrogen_fluid"
+    },
+    {
+      "amount": 1000,
+      "fluid": "celestech:helium"
+    }
+  ],
+  "salidas": [
+    {
+      "item": {
+        "components": {
+          "celestech:astro": "enana_amarilla"
+        },
+        "count": 1,
+        "id": "celestech:nebula_core"
+      }
+    }
+  ],
+  "ticks": 900,
+  "type": "celestech:condensador"
+}

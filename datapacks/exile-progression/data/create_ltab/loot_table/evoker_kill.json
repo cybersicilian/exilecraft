@@ -1,0 +1,47 @@
+{
+  "functions": [],
+  "pools": [
+    {
+      "entries": [
+        {
+          "conditions": [],
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{horn_of_hatred:true}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": "Horn of Hatred"
+            },
+            {
+              "function": "minecraft:set_lore",
+              "lore": [
+                "User gets a random bad omen effect"
+              ],
+              "mode": "append"
+            }
+          ],
+          "name": "minecraft:goat_horn",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "name": "create:goggles",
+          "type": "minecraft:item",
+          "weight": 1
+        }
+      ],
+      "rolls": {
+        "max": 1,
+        "min": -2
+      }
+    }
+  ],
+  "random_sequence": "create_ltab:normal/legend_loot",
+  "type": "minecraft:entity"
+}

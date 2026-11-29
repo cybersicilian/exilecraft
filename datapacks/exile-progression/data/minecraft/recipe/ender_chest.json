@@ -1,0 +1,25 @@
+{
+  "_comment": "Vanilla family: the ender chest is dimensional storage, so it waits for the End (Act 8): a shulker shell joins the eye.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#S#",
+    "#E#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:obsidians"
+    },
+    "S": {
+      "item": "minecraft:shulker_shell"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "id": "minecraft:ender_chest",
+    "count": 1
+  }
+}

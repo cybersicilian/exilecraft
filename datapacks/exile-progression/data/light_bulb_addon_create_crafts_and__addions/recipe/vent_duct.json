@@ -1,0 +1,18 @@
+{
+  "category": "building",
+  "key": {
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "S S",
+    "S S",
+    "S S"
+  ],
+  "result": {
+    "count": 6,
+    "id": "light_bulb_addon_create_crafts_and__addions:vent_duct"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,11 @@
+{
+  "offroad:wheel_mount": {
+    "build": 4
+  },
+  "offroad:borehead_bearing": {
+    "build": 12
+  },
+  "offroad:rockcutting_wheel": {
+    "build": 8
+  }
+}

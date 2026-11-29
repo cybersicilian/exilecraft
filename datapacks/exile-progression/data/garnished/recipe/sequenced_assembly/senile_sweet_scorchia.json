@@ -1,0 +1,78 @@
+{
+  "ingredient": {
+    "item": "create:scorchia"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "garnished:senile_sweet_scorchia"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_scorchia"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_scorchia"
+        }
+      ],
+      "type": "create:pressing"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_scorchia"
+        },
+        {
+          "tag": "c:dusts/sodium_chloride"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_scorchia"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_scorchia"
+        },
+        {
+          "item": "garnished:garnish_powder"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_scorchia"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:incomplete_senile_sweet_scorchia"
+        },
+        {
+          "item": "garnished:senile_spread"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:incomplete_senile_sweet_scorchia"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "garnished:incomplete_senile_sweet_scorchia"
+  },
+  "type": "create:sequenced_assembly"
+}

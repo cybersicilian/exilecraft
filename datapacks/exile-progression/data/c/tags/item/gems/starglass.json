@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_core:starglass",
+      "required": false
+    },
+    {
+      "id": "minecraft:glass",
+      "required": false
+    }
+  ]
+}

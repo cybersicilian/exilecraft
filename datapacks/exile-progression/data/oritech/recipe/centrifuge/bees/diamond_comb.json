@@ -1,0 +1,23 @@
+{
+  "type": "oritech:centrifuge",
+  "ingredients": [
+    {
+      "components": {
+        "complicated_bees:comb_type": "complicated_bees:diamond"
+      },
+      "items": "complicated_bees:comb",
+      "type": "neoforge:components"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "complicated_bees:beeswax"
+    },
+    {
+      "count": 1,
+      "id": "complicated_bees:honey_droplet"
+    }
+  ],
+  "time": 100
+}

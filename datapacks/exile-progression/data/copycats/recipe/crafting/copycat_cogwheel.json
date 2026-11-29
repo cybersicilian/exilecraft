@@ -1,0 +1,32 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "tag": "c:ingots/zinc"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "feature": "copycats:copycat_cogwheel",
+      "invert": false,
+      "type": "copycats:feature_enabled"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "copycats:copycat_cogwheel"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

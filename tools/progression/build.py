@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Build the progression ledger into game data, and check it.
+
+    python3 tools/progression/build.py [--index DIR] [--coverage [FAMILY]] [--check]
+
+Reads docs/progression/ledger/*.csv (columns in docs/progression/README.md) and writes:
+  - datapacks/exile-progression/data/c/tags/item/hidden_from_recipe_viewers.json  (cut, hide and merge rows)
+  - mods/exile-core/src/main/resources/data/exile_core/exile/progression/<family>.json  (act and gate per id)
+  - docs/progression/cuts.md  (every cut and merge with what replaces it)
+  - docs/progression/coverage.md  (per mod: how many of its items and blocks have a row)
+Globs and tags in the item column are expanded against the content index (default /home/user/content-index, built by
+index_jars.py). Without an index the generated files are left as they are and only the rows are validated.
+--check exits non-zero on any invalid row. --coverage prints the ids no row covers (for one family, or all).
+"""
+import csv, fnmatch, glob, json, os, re, sys
+from collections import defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LEDGER = os.path.join(ROOT, "docs/progression/ledger")
+README = os.path.join(ROOT, "docs/progression/README.md")
+DP = os.path.join(ROOT, "datapacks/exile-progression")
+CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile/progression")
+
+CHANGES = {"keep", "gate", "recipe", "retag", "config", "loot", "worldgen", "merge", "hide", "cut", "hook"}
+HIDDEN = {"cut", "hide", "merge"}
+SKILLS = {"mining", "logging", "farming", "fishing", "construction", "exploration", "agility", "smithing",
+          "engineering", "cooking", "alchemy", "arcana", "tailoring", "trade", "blades", "blunt", "polearms",
+          "archery", "defense", "channeling", "summoning"}
+MECHANISMS = {"datapack", "config", "core-hook", "fork", "none", ""}
+REQUIRED = ["mod", "item", "act", "gate", "change"]
+PREFIXES = ("mob:", "structure:", "loot:", "recipe:", "mechanic:", "dimension:", "fluid:", "config:", "biome:", "effect:", "enchantment:")
+
+
+def families_from_readme():
+    """Family -> namespaces, from the Families table of the README."""
+    fam = {}
+    text = open(README, encoding="utf-8").read()
+    sec = text.split("## Families", 1)[-1]
+    for line in sec.splitlines():
+        m = re.match(r"\|\s*`([a-z0-9-]+)`\s*\|(.*)\|\s*$", line)
+        if m:
+            names = re.findall(r"\b([a-z0-9_]+)\b", m.group(2).split(";")[0])
+            fam[m.group(1)] = [n for n in names if n not in ("and", "our", "fork", "in", "mods", "oritech_fork", "bundled", "every", "owns")]
+    return fam
+
+
+def load_index(path):
+    """ns -> set of item/block ids; also tag -> values; and entity ids."""
+    ids, tags, ents = defaultdict(set), defaultdict(set), set()
+    if not path or not os.path.isdir(path):
+        return None
+    def walk(d):
+        for i in d.get("items", []) + d.get("blocks", []):
+            ids[i.split(":")[0]].add(i)
+        for k in d.get("lang", {}):
+            p = k.split(".")
+            if p[0] == "entity" and len(p) == 3:
+                ents.add(p[1] + ":" + p[2])
+            if p[0] in ("item", "block") and len(p) == 3:
+                ids[p[1]].add(p[1] + ":" + p[2])
+        for t, v in d.get("tags", {}).items():
+            tags[t] |= set(x if isinstance(x, str) else x.get("id", "") for x in v)
+        if not d.get("lang"):
+            # a jar with no names (vanilla's server jar): take ids from its tags, recipe results and loot entries
+            def harvest(o):
+                if isinstance(o, dict):
+                    for k in ("id", "item", "name"):
+                        v = o.get(k)
+                        if isinstance(v, str) and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", v) and o.get("type", "minecraft:item") in ("minecraft:item", None) or (k == "id" and isinstance(v, str) and ":" in v and "count" in o):
+                            ids[v.split(":")[0]].add(v)
+                    for v in o.values():
+                        harvest(v)
+                elif isinstance(o, list):
+                    for v in o:
+                        harvest(v)
+            for t, v in d.get("tags", {}).items():
+                if t.split(":", 1)[-1].startswith(("item/", "block/")):
+                    for x in v:
+                        x = x if isinstance(x, str) else x.get("id", "")
+                        if x and not x.startswith("#"):
+                            ids[x.split(":")[0]].add(x)
+            harvest(d.get("recipes", {}))
+            harvest(d.get("loot_tables", {}))
+        for sub in d.get("jarjar", {}).values():
+            walk(sub)
+    for f in glob.glob(os.path.join(path, "*.json")):
+        try:
+            walk(json.load(open(f, encoding="utf-8")))
+        except Exception:
+            pass
+    # vanilla items: from recipe results and loot entries of the vanilla jar
+    return {"ids": ids, "tags": tags, "entities": ents}
+
+
+def expand(item, idx):
+    """Expand an item column into concrete ids (items and blocks)."""
+    if item.startswith(PREFIXES):
+        return []
+    if idx is None:
+        return [item] if "*" not in item and not item.startswith("#") else []
+    if item.startswith("#"):
+        t = item[1:]
+        # item tags live under <ns>:item/<path> in the index
+        ns, path = t.split(":", 1) if ":" in t else ("minecraft", t)
+        out, seen = set(), set()
+        def rec(tag):
+            if tag in seen:
+                return
+            seen.add(tag)
+            for v in idx["tags"].get(tag, ()):
+                if v.startswith("#"):
+                    n2, p2 = v[1:].split(":", 1)
+                    rec(f"{n2}:item/{p2}")
+                elif v:
+                    out.add(v)
+        rec(f"{ns}:item/{path}")
+        return sorted(out)
+    if "*" in item or "?" in item:
+        ns = item.split(":")[0]
+        pool = idx["ids"].get(ns, set()) if "*" not in ns else set().union(*idx["ids"].values())
+        return sorted(i for i in pool if fnmatch.fnmatchcase(i, item))
+    return [item]
+
+
+def read_rows():
+    rows, errors = [], []
+    for f in sorted(glob.glob(os.path.join(LEDGER, "*.csv"))):
+        fam = os.path.basename(f)[:-4]
+        with open(f, newline="", encoding="utf-8") as fh:
+            rd = csv.DictReader(fh)
+            missing = [c for c in REQUIRED if c not in (rd.fieldnames or [])]
+            if missing:
+                errors.append(f"{fam}: missing columns {missing}")
+                continue
+            for n, r in enumerate(rd, start=2):
+                r = {k: (v or "").strip() for k, v in r.items() if k}
+                r["_family"], r["_line"] = fam, n
+                where = f"{fam}.csv:{n}"
+                for c in REQUIRED:
+                    if not r.get(c):
+                        errors.append(f"{where}: empty {c}")
+                ch = r.get("change", "")
+                if ch not in CHANGES:
+                    errors.append(f"{where}: change '{ch}' not one of {sorted(CHANGES)}")
+                act = r.get("act", "")
+                if ch == "cut":
+                    if act not in ("-", "") and not act.isdigit():
+                        errors.append(f"{where}: act '{act}'")
+                elif not (act.isdigit() and 0 <= int(act) <= 11):
+                    errors.append(f"{where}: act '{act}' must be 0-11")
+                if ch in ("cut", "merge") and not r.get("replaced_by"):
+                    errors.append(f"{where}: {ch} needs replaced_by")
+                sk = r.get("skill", "").lower()
+                if sk and sk not in SKILLS:
+                    errors.append(f"{where}: skill '{sk}' unknown")
+                lv = r.get("level", "")
+                if lv and not (lv.isdigit() and 1 <= int(lv) <= 99):
+                    errors.append(f"{where}: level '{lv}'")
+                if r.get("mechanism", "") not in MECHANISMS:
+                    errors.append(f"{where}: mechanism '{r.get('mechanism')}'")
+                rows.append(r)
+    return rows, errors
+
+
+def write_json(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2, sort_keys=False)
+        f.write("\n")
+
+
+def main(argv):
+    idx_path = "/home/user/content-index"
+    if "--index" in argv:
+        idx_path = argv[argv.index("--index") + 1]
+    rows, errors = read_rows()
+    for e in errors:
+        print("ERROR", e)
+    idx = load_index(idx_path)
+    fams = families_from_readme()
+    print(f"{len(rows)} rows in {len(set(r['_family'] for r in rows))} families; {len(errors)} errors; index {'loaded' if idx else 'missing'}")
+
+    if idx is not None:
+        # later rows win over earlier ones for the same id (specific rows after globs)
+        per_id = {}
+        for r in rows:
+            for i in expand(r["item"], idx):
+                per_id[i] = r
+        hidden = sorted(i for i, r in per_id.items() if r["change"] in HIDDEN)
+        write_json(os.path.join(DP, "data/c/tags/item/hidden_from_recipe_viewers.json"),
+                   {"replace": False, "values": [{"id": i, "required": False} for i in hidden]})
+        byfam = defaultdict(list)
+        for i, r in sorted(per_id.items()):
+            e = {"id": i, "act": int(r["act"]) if r["act"].isdigit() else -1, "change": r["change"]}
+            for k in ("skill", "level", "station"):
+                if r.get(k):
+                    e[k] = int(r[k]) if k == "level" else r[k].lower() if k == "skill" else r[k]
+            byfam[r["_family"]].append(e)
+        for fam, es in byfam.items():
+            write_json(os.path.join(CORE, fam + ".json"), {
+                "_comment": "Generated by tools/progression/build.py from docs/progression/ledger/" + fam + ".csv. Do not edit.",
+                "entries": es})
+        # coverage
+        covered = set(per_id)
+        lines = ["# Ledger coverage", "", "Generated by `tools/progression/build.py`. Items and blocks per mod with a ledger row.", "",
+                 "| Family | Mod | Ids | Covered | Missing |", "| --- | --- | --- | --- | --- |"]
+        want = argv[argv.index("--coverage") + 1] if "--coverage" in argv and argv.index("--coverage") + 1 < len(argv) and not argv[argv.index("--coverage") + 1].startswith("--") else None
+        for fam, nss in fams.items():
+            for ns in nss:
+                allids = idx["ids"].get(ns, set())
+                if not allids:
+                    continue
+                miss = sorted(allids - covered)
+                lines.append(f"| {fam} | {ns} | {len(allids)} | {len(allids) - len(miss)} | {len(miss)} |")
+                if "--coverage" in argv and (want is None or want == fam) and miss:
+                    print(f"-- {fam}/{ns}: {len(miss)} uncovered: " + " ".join(miss[:400]))
+        with open(os.path.join(ROOT, "docs/progression/coverage.md"), "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
+    cuts = [r for r in rows if r["change"] in ("cut", "merge")]
+    with open(os.path.join(ROOT, "docs/progression/cuts.md"), "w", encoding="utf-8") as f:
+        f.write("# Cuts and merges\n\nGenerated by `tools/progression/build.py` from the ledger. Each thing the pack no longer offers, and what does its job.\n\n")
+        f.write("| Family | Mod | What | Change | Replaced by | Why |\n| --- | --- | --- | --- | --- | --- |\n")
+        for r in cuts:
+            what = (r.get("name") or "") + (" " if r.get("name") else "") + "`" + r["item"] + "`"
+            f.write(f"| {r['_family']} | {r['mod']} | {what} | {r['change']} | {r.get('replaced_by', '')} | {r.get('notes', '').replace('|', '/')} |\n")
+    if "--check" in argv and errors:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,0 +1,20 @@
+{
+  "category": "redstone",
+  "key": {
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "Q",
+    "W"
+  ],
+  "result": {
+    "count": 2,
+    "id": "light_bulb_addon_create_crafts_and__addions:wall_socket"
+  },
+  "type": "minecraft:crafting_shaped"
+}

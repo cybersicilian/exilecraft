@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "L": {
+      "item": "twilightforest:twilight_oak_log"
+    }
+  },
+  "pattern": [
+    "GLG",
+    "G G",
+    "GGG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "twilightforest:mason_jar"
+  },
+  "type": "minecraft:crafting_shaped"
+}

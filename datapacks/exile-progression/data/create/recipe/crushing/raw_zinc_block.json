@@ -1,0 +1,15 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/raw_zinc"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "count": 9,
+      "id": "create:crushed_raw_zinc"
+    }
+  ],
+  "type": "create:crushing"
+}

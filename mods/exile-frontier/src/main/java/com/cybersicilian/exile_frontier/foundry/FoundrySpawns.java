@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_frontier.foundry;
 
-import com.cybersicilian.exile_frontier.resident.TownData;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,7 +36,7 @@ public final class FoundrySpawns {
                 || level.getGameTime() % 80 != 0) {
             return;
         }
-        TownData town = TownData.get(level.getServer());
+        FoundryData town = FoundryData.get(level.getServer());
         if (!town.foundryBuilt() || town.foundryTop() == town.foundryBottom()) {
             return;
         }
@@ -57,7 +57,7 @@ public final class FoundrySpawns {
         }
     }
 
-    private static void trySpawn(ServerLevel level, ServerPlayer player, BlockPos at, TownData town) {
+    private static void trySpawn(ServerLevel level, ServerPlayer player, BlockPos at, FoundryData town) {
         int keeperFloor = town.keeperPos().getY() - 1;
         boolean deep = at.getY() <= keeperFloor + 2;
         for (int attempt = 0; attempt < 10; attempt++) {

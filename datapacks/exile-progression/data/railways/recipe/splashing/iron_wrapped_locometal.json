@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "railways:dyed/iron_wrapped_locometal"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:iron_wrapped_locometal"
+    }
+  ]
+}

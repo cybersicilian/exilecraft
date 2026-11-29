@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "tconstruct:scorched_brick"
+    },
+    "G": {
+      "item": "quark:gold_bars"
+    }
+  },
+  "pattern": [
+    "###",
+    "#G#",
+    "# #"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tconstruct:scorched_table"
+  },
+  "type": "minecraft:crafting_shaped"
+}

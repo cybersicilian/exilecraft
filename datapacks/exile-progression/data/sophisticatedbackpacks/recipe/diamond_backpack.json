@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sophisticatedbackpacks:iron_backpack"
+    },
+    "N": {
+      "tag": "c:ingots/nickel"
+    },
+    "X": {
+      "tag": "c:nether_stars"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "itemRegistryName": "sophisticatedbackpacks:diamond_backpack",
+      "type": "sophisticatedcore:item_enabled"
+    }
+  ],
+  "pattern": [
+    "NXN",
+    "NBN",
+    "NNN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedbackpacks:diamond_backpack"
+  },
+  "type": "sophisticatedbackpacks:backpack_upgrade"
+}

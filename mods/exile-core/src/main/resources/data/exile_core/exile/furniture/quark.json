@@ -1,0 +1,488 @@
+{
+  "quark:acacia_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:ancient_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:azalea_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:bamboo_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:birch_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:black_crystal_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 4
+  },
+  "quark:black_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:blaze_lantern": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 4
+  },
+  "quark:blossom_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:blue_crystal_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 4
+  },
+  "quark:blue_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:brown_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:cherry_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:crimson_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "quark:cyan_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:dark_oak_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:duskbound_lantern": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 8
+  },
+  "quark:glass_item_frame": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:glowing_glass_item_frame": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:gray_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:green_crystal_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 4
+  },
+  "quark:green_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:indigo_crystal_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 4
+  },
+  "quark:jungle_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:light_blue_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:light_gray_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:lime_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:magenta_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:mangrove_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:oak_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:orange_crystal_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 4
+  },
+  "quark:orange_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:paper_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:paper_lantern_sakura": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:pink_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_ancient_sapling": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_beetroot": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_berries": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_blue_blossom_sapling": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_carrot": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_cave_vines": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_chorus": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_chorus_twist": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_chorus_weeds": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_cocoa_bean": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_glow_lichen_growth": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_glow_shroom": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_large_fern": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_lavender_blossom_sapling": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_lilac": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_melon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_nether_sprouts": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_nether_wart": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_orange_blossom_sapling": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_peony": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_pitcher_plant": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_potato": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_pumpkin": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_red_blossom_sapling": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_rose": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_sea_pickle": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_short_grass": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_sugar_cane": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_sunflower": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_tall_grass": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_twisting_vines": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_vine": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_weeping_vines": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_wheat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:potted_yellow_blossom_sapling": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "quark:purple_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:red_crystal_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 4
+  },
+  "quark:red_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:spruce_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "quark:tiny_potato": {
+    "category": "trophy",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "quark:violet_crystal_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 4
+  },
+  "quark:warped_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "quark:white_crystal_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 4
+  },
+  "quark:white_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "quark:yellow_crystal_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 4
+  },
+  "quark:yellow_stool": {
+    "category": "seat",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  }
+}

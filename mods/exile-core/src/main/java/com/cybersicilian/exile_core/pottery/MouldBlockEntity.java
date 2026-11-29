@@ -1,0 +1,151 @@
+package com.cybersicilian.exile_core.pottery;
+
+import com.cybersicilian.exile_core.keep.KeepsState;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * A clay mould on the ground: empty, full of cooling metal, or holding a cold casting. The casting (a Tinkers part,
+ * or an ingot) is fixed when the metal goes in, so a reload can't change it. Freeing the casting breaks the mould.
+ */
+@KeepsState.Exempt("A one-use mould; breaking it returns the empty mould or the cooled cast.")
+public class MouldBlockEntity extends BlockEntity {
+    @Nullable private ResourceLocation fluid;
+    private ItemStack cast = ItemStack.EMPTY;
+    private int coolLeft;
+    private int coolTotal;
+    /** Set when the casting has been freed, so removing the block drops nothing more. */
+    boolean broken;
+
+    public MouldBlockEntity(BlockPos pos, BlockState state) {
+        super(PotteryRegistry.MOULD_BE.get(), pos, state);
+    }
+
+    @Nullable public ResourceLocation fluid() { return fluid; }
+
+    public ItemStack cast() { return cast; }
+
+    public boolean empty() { return cast.isEmpty(); }
+
+    public boolean hot() { return !cast.isEmpty() && coolLeft > 0; }
+
+    /** 1 just poured, 0 cold. */
+    public float heat() { return coolTotal <= 0 ? 0f : (float) coolLeft / coolTotal; }
+
+    /** Pours from a crucible stack held in hand; returns true when metal went in. */
+    public boolean pour(ServerPlayer player, ItemStack crucible) {
+        Molten m = crucible.get(PotteryRegistry.MOLTEN.get());
+        if (m == null || m.amount() <= 0) return false;
+        if (!empty()) {
+            player.displayClientMessage(Component.translatable("exile_core.pottery.mould.full"), true);
+            return true;
+        }
+        PotteryTables.Casting c = PotteryTables.casting(getBlockState().getBlock().asItem(), m.fluid());
+        if (c == null) {
+            player.displayClientMessage(Component.translatable("exile_core.pottery.mould.wrong_metal", Molten.fluidName(m.fluid())), true);
+            return true;
+        }
+        if (m.amount() < c.amount()) {
+            player.displayClientMessage(Component.translatable("exile_core.pottery.mould.not_enough", c.amount(), m.amount()), true);
+            return true;
+        }
+        ItemStack result = c.result().make();
+        if (result.isEmpty()) {
+            player.displayClientMessage(Component.translatable("exile_core.pottery.mould.wrong_metal", Molten.fluidName(m.fluid())), true);
+            return true;
+        }
+        int left = m.amount() - c.amount();
+        if (left > 0) crucible.set(PotteryRegistry.MOLTEN.get(), new Molten(m.fluid(), left));
+        else crucible.remove(PotteryRegistry.MOLTEN.get());
+        fluid = m.fluid();
+        cast = result;
+        coolTotal = Math.max(1, c.coolTicks());
+        coolLeft = coolTotal;
+        CrucibleBlockEntity.pourXp(player, c.amount());
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 0.8f, 1.2f);
+        changed();
+        return true;
+    }
+
+    /** An empty hand on a cold casting breaks the mould open and hands over the casting. */
+    public void open(ServerPlayer player) {
+        if (empty()) {
+            PotteryTables.Casting any = PotteryTables.anyCasting(getBlockState().getBlock().asItem());
+            player.displayClientMessage(any == null ? Component.translatable("exile_core.pottery.mould.unused")
+                    : Component.translatable("exile_core.pottery.mould.needs", any.amount()), true);
+            return;
+        }
+        if (hot()) {
+            player.displayClientMessage(Component.translatable("exile_core.pottery.mould.hot", Math.round(heat() * 100)), true);
+            return;
+        }
+        ItemStack out = cast;
+        cast = ItemStack.EMPTY;
+        broken = true;
+        if (!player.getInventory().add(out)) player.drop(out, false);
+        if (level != null) {
+            level.playSound(null, worldPosition, SoundEvents.DECORATED_POT_SHATTER, SoundSource.BLOCKS, 0.8f, 1.1f);
+            level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, MouldBlockEntity m) {
+        if (m.coolLeft <= 0) return;
+        m.coolLeft--;
+        if (m.coolLeft == 0) {
+            level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.6f);
+            m.changed();
+        } else if (m.coolLeft % 20 == 0) {
+            m.changed();
+        }
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (fluid != null) tag.putString("fluid", fluid.toString());
+        if (!cast.isEmpty()) tag.put("cast", cast.save(registries));
+        tag.putInt("cool_left", coolLeft);
+        tag.putInt("cool_total", coolTotal);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        fluid = tag.contains("fluid") ? ResourceLocation.tryParse(tag.getString("fluid")) : null;
+        cast = tag.contains("cast") ? ItemStack.parseOptional(registries, tag.getCompound("cast")) : ItemStack.EMPTY;
+        coolLeft = tag.getInt("cool_left");
+        coolTotal = tag.getInt("cool_total");
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+}

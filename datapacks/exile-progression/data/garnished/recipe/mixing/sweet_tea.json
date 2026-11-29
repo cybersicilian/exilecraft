@@ -1,0 +1,26 @@
+{
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "garnished:bok_choy"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "amount": 250,
+      "fluid": "create:tea",
+      "type": "fluid_stack"
+    }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "id": "garnished:sweet_tea"
+    }
+  ],
+  "type": "create:mixing"
+}

@@ -1,0 +1,132 @@
+package com.cybersicilian.exile_legends.roads;
+
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+/**
+ * Someone on the road between two places (Living world tab, idea 5). Out of sight a traveler is only this record:
+ * it leaves on a day, walks a straight line at its road's pace, and arrives when the days are spent. When a player
+ * is near its interpolated position the world glue puts a walker there and, while it is in sight, the walker's own
+ * steps move the record ({@link #syncTo}). No Minecraft types.
+ */
+public final class Traveler {
+    /** Seconds a player must walk alongside before they count as an escort (or a pilgrim's guide). */
+    public static final int ESCORT_SECONDS = 60;
+
+    public enum Role { PEDDLER, REFUGEE, PILGRIM }
+
+    public enum Status { ON_ROAD, ARRIVED, ROBBED }
+
+    public final UUID id;
+    public final Role role;
+    public final UUID from;
+    /** The destination town, or null for a pilgrim (who walks to a landmark). */
+    public final UUID to;
+    public final String fromName;
+    /** The destination town's name, or the landmark's for a pilgrim. */
+    public final String toName;
+    public final String dimension;
+    public final double fromX, fromZ, toX, toZ;
+    public final double travelDays;
+    /** Day (fractional) the traveler left; moved by {@link #syncTo} so progress stays continuous. */
+    public double departDay;
+    /** Commodity units carried (peddlers). */
+    public final Map<String, Integer> cargo = new LinkedHashMap<>();
+    /** People walking (refugees, pilgrims). */
+    public int people;
+    /** Refugees' townsperson ids, so they keep who they are in the town they reach. */
+    public final java.util.List<UUID> folk = new java.util.ArrayList<>();
+    /** Copper the traveler can pay out: a pilgrim's guide fee. */
+    public long purse;
+    /** A pilgrim's landmark (the Chronicle entry it walks to), or 0. */
+    public long landmarkEntry;
+    public Status status = Status.ON_ROAD;
+    /** Seconds each player has walked alongside, for escorts and guides. */
+    public final Map<UUID, Integer> company = new HashMap<>();
+
+    public Traveler(UUID id, Role role, UUID from, UUID to, String fromName, String toName, String dimension,
+                    double fromX, double fromZ, double toX, double toZ, double departDay, double travelDays) {
+        this.id = id;
+        this.role = role;
+        this.from = from;
+        this.to = to;
+        this.fromName = fromName;
+        this.toName = toName;
+        this.dimension = dimension;
+        this.fromX = fromX;
+        this.fromZ = fromZ;
+        this.toX = toX;
+        this.toZ = toZ;
+        this.departDay = departDay;
+        this.travelDays = Math.max(0.05, travelDays);
+    }
+
+    public double length() {
+        return Math.hypot(toX - fromX, toZ - fromZ);
+    }
+
+    /** Share of the way walked at {@code now} (fractional day), 0 to 1. */
+    public double progress(double now) {
+        return clamp((now - departDay) / travelDays);
+    }
+
+    public double x(double now) {
+        return fromX + (toX - fromX) * progress(now);
+    }
+
+    public double z(double now) {
+        return fromZ + (toZ - fromZ) * progress(now);
+    }
+
+    public boolean due(double now) {
+        return status == Status.ON_ROAD && progress(now) >= 1.0;
+    }
+
+    /** Share of the way at a point, projected onto the line between the ends. */
+    public double fractionAt(double x, double z) {
+        double dx = toX - fromX, dz = toZ - fromZ;
+        double len2 = dx * dx + dz * dz;
+        if (len2 <= 0) return 1;
+        return clamp(((x - fromX) * dx + (z - fromZ) * dz) / len2);
+    }
+
+    /**
+     * The walker in the world reached {@code fraction}: the record follows it. Never moves backwards, so a walker
+     * pushed off the road doesn't undo the trip.
+     */
+    public void syncTo(double fraction, double now) {
+        double f = Math.max(progress(now), clamp(fraction));
+        departDay = now - f * travelDays;
+    }
+
+    public void walkedWith(UUID player, int seconds) {
+        company.merge(player, seconds, Integer::sum);
+    }
+
+    /** Players who walked alongside long enough to count. */
+    public Set<UUID> escorts() {
+        return company.entrySet().stream().filter(e -> e.getValue() >= ESCORT_SECONDS)
+                .map(Map.Entry::getKey).collect(Collectors.toSet());
+    }
+
+    public int cargoUnits() {
+        return cargo.values().stream().mapToInt(Integer::intValue).sum();
+    }
+
+    /** Takes up to {@code units} of a commodity out of the cargo (a sale or a robbery); returns how many. */
+    public int take(String commodity, int units) {
+        int have = cargo.getOrDefault(commodity, 0);
+        int took = Math.max(0, Math.min(have, units));
+        if (have - took <= 0) cargo.remove(commodity);
+        else cargo.put(commodity, have - took);
+        return took;
+    }
+
+    static double clamp(double v) {
+        return Math.max(0, Math.min(1, v));
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "pattern": [
+    "I",
+    "P",
+    "I"
+  ],
+  "result": {
+    "count": 4,
+    "id": "light_bulb_addon_create_crafts_and__addions:flare_stack_pipe"
+  },
+  "type": "minecraft:crafting_shaped"
+}

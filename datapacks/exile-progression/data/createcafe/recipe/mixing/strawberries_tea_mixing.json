@@ -1,0 +1,34 @@
+{
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:foods/strawberries"
+    },
+    {
+      "amount": 250,
+      "tag": "c:milk",
+      "type": "neoforge:tag"
+    },
+    {
+      "amount": 250,
+      "fluid": "create_confectionery:caramel",
+      "type": "neoforge:single"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:foods/strawberries",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "results": [
+    {
+      "amount": 500,
+      "id": "createcafe:strawberry_tea"
+    }
+  ],
+  "type": "create:mixing"
+}

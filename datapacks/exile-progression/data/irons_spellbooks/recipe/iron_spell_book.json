@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CLL",
+    "TPP",
+    "CLL"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:ingots/silver"
+    },
+    "L": {
+      "tag": "c:leathers"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "T": {
+      "item": "irons_spellbooks:magic_cloth"
+    }
+  },
+  "result": {
+    "id": "irons_spellbooks:iron_spell_book",
+    "count": 1
+  }
+}

@@ -27,9 +27,11 @@ public final class ExileXp {
         PlayerData data = of(player);
         long given = XpMultiplier.award(baseXp, data.multiplier(), !data.calories().empty());
         if (given <= 0) return 0;
-        report(player, data.progress().addXp(skill, given));
+        Progress.Gain gain = data.progress().addXp(skill, given);
+        report(player, gain);
         data.lastTrained = skill;
         showBar(player, skill);
+        com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, given, gain.leveled());
         return given;
     }
 
@@ -43,8 +45,10 @@ public final class ExileXp {
 
     /** Raises a skill one level directly (a treatise): no multiplier, no calories needed. */
     public static void grantLevel(ServerPlayer player, Skill skill) {
-        report(player, of(player).progress().grantLevel(skill));
+        Progress.Gain gain = of(player).progress().grantLevel(skill);
+        report(player, gain);
         showBar(player, skill);
+        com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, gain.xp(), true);
     }
 
     static void report(ServerPlayer player, Progress.Gain gain) {

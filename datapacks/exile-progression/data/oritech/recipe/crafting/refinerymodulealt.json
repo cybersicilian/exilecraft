@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "create:fluid_tank"
+    },
+    "c": {
+      "item": "oritech:metal_beam_block"
+    },
+    "f": {
+      "tag": "c:ingots/copper"
+    },
+    "s": {
+      "tag": "c:silicon"
+    }
+  },
+  "pattern": [
+    "fff",
+    "fcf",
+    "sbs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:refinery_module_block"
+  },
+  "type": "minecraft:crafting_shaped"
+}

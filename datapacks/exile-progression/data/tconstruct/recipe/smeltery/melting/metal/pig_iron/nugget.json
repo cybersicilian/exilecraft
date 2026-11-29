@@ -1,0 +1,12 @@
+{
+  "ingredient": {
+    "tag": "c:nuggets/cast_iron"
+  },
+  "result": {
+    "amount": 10,
+    "fluid": "createbigcannons:molten_cast_iron"
+  },
+  "temperature": 811,
+  "time": 20,
+  "type": "tconstruct:melting"
+}

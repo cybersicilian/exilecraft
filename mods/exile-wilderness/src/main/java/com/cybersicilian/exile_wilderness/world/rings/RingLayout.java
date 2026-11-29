@@ -1,0 +1,156 @@
+package com.cybersicilian.exile_wilderness.world.rings;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.biome.Biome;
+
+/**
+ * The resolved ring layout for one world: rings of land and mountain biomes around the Sunken Foundry, Voronoi cells
+ * that carry the ring borders and the replacements, and anchor cells that guarantee every ring's biomes appear.
+ *
+ * <p>All the geometry is pure arithmetic on (seed, x, z), so it is deterministic, thread-safe and never repeats: every
+ * cell's jitter, ring offset and pick come from a hash of its own coordinates.
+ */
+public final class RingLayout {
+    /** One ring: its outer radius in blocks, and the land and mountain biomes it introduces. */
+    public record Ring(String name, int outer, List<Holder<Biome>> land, List<Holder<Biome>> mountain) {
+    }
+
+    final long seed;
+    final int cellSize;
+    final int warp;
+    final List<Ring> rings;
+    /** For ring k: every biome a ring up to k introduces, plus unlisted biomes once k reaches unlistedFrom. */
+    final List<Set<Holder<Biome>>> allowed = new ArrayList<>();
+    final Set<Holder<Biome>> listed = new HashSet<>();
+    final int unlistedFrom;
+    /** Cell key -> the biome that cell must show (its land or mountain columns, by the biome's own kind). */
+    final Map<Long, Holder<Biome>> anchors = new HashMap<>();
+
+    RingLayout(long seed, int cellSize, int warp, int unlistedFrom, int anchorsPerBiome, List<Ring> rings) {
+        this.seed = seed;
+        this.cellSize = cellSize;
+        this.warp = warp;
+        this.rings = List.copyOf(rings);
+        this.unlistedFrom = unlistedFrom;
+        Set<Holder<Biome>> soFar = new HashSet<>();
+        for (Ring r : rings) {
+            soFar.addAll(r.land());
+            soFar.addAll(r.mountain());
+            allowed.add(Set.copyOf(soFar));
+        }
+        listed.addAll(soFar);
+        // Anchors: each ring's own biomes, spread round the ring's middle at seed-rotated angles.
+        int inner = 0;
+        for (int k = 0; k < rings.size(); k++) {
+            Ring r = rings.get(k);
+            List<Holder<Biome>> own = new ArrayList<>(r.land());
+            own.addAll(r.mountain());
+            double mid = (inner + r.outer()) / 2.0;
+            int n = own.size() * anchorsPerBiome;
+            double turn = unit(hash(seed, k, 0x51ED, 7));
+            for (int i = 0; i < n; i++) {
+                Holder<Biome> b = own.get(i % own.size());
+                double a = 2 * Math.PI * (i + turn) / n;
+                long key = cellAt((int) (mid * Math.cos(a)), (int) (mid * Math.sin(a)));
+                for (int tries = 0; anchors.containsKey(key) && tries < 8; tries++) {
+                    a += 0.37 / Math.max(1, mid / cellSize);
+                    key = cellAt((int) (mid * Math.cos(a)), (int) (mid * Math.sin(a)));
+                }
+                anchors.putIfAbsent(key, b);
+            }
+            inner = r.outer();
+        }
+    }
+
+    /** Index of the ring a cell belongs to, or rings.size() beyond the last ring (no limits there). */
+    int ringOf(long cell) {
+        int cx = (int) (cell >> 32);
+        int cz = (int) cell;
+        double[] c = centre(cx, cz);
+        // Each cell nudges its own distance, so ring borders follow cell edges and wander instead of drawing circles.
+        double d = Math.sqrt(c[0] * c[0] + c[1] * c[1]) + (unit(hash(seed, cx, cz, 3)) - 0.5) * cellSize * 0.9;
+        for (int k = 0; k < rings.size(); k++) {
+            if (d < rings.get(k).outer()) {
+                return k;
+            }
+        }
+        return rings.size();
+    }
+
+    /** The Voronoi cell (packed cx, cz) that owns the column at (x, z), after the border warp. */
+    long cellAt(int x, int z) {
+        double px = x + warp * smooth(x, z, 11);
+        double pz = z + warp * smooth(x, z, 13);
+        int bx = Math.floorDiv((int) Math.floor(px), cellSize);
+        int bz = Math.floorDiv((int) Math.floor(pz), cellSize);
+        long best = 0;
+        double bestD = Double.MAX_VALUE;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                double[] c = centre(bx + dx, bz + dz);
+                double d = (c[0] - px) * (c[0] - px) + (c[1] - pz) * (c[1] - pz);
+                if (d < bestD) {
+                    bestD = d;
+                    best = pack(bx + dx, bz + dz);
+                }
+            }
+        }
+        return best;
+    }
+
+    /** A per-cell pick in [0, n). */
+    int pick(long cell, int n, int salt) {
+        return (int) Math.floorMod(hash(seed, (int) (cell >> 32), (int) cell, salt), (long) n);
+    }
+
+    double[] centre(int cx, int cz) {
+        return new double[] {
+                (cx + 0.1 + 0.8 * unit(hash(seed, cx, cz, 1))) * cellSize,
+                (cz + 0.1 + 0.8 * unit(hash(seed, cx, cz, 2))) * cellSize};
+    }
+
+    static long pack(int cx, int cz) {
+        return ((long) cx << 32) | (cz & 0xFFFFFFFFL);
+    }
+
+    /** Smooth value noise in [-1, 1] on a 160-block lattice: bends the straight Voronoi edges into coastline-like ones. */
+    double smooth(int x, int z, int salt) {
+        final int lattice = 160;
+        double fx = x / (double) lattice;
+        double fz = z / (double) lattice;
+        int ix = (int) Math.floor(fx);
+        int iz = (int) Math.floor(fz);
+        double tx = fade(fx - ix);
+        double tz = fade(fz - iz);
+        double a = unit(hash(seed, ix, iz, salt));
+        double b = unit(hash(seed, ix + 1, iz, salt));
+        double c = unit(hash(seed, ix, iz + 1, salt));
+        double d = unit(hash(seed, ix + 1, iz + 1, salt));
+        double v = (a + (b - a) * tx) + ((c + (d - c) * tx) - (a + (b - a) * tx)) * tz;
+        return v * 2 - 1;
+    }
+
+    private static double fade(double t) {
+        return t * t * (3 - 2 * t);
+    }
+
+    static long hash(long seed, int x, int z, int salt) {
+        long h = seed ^ (x * 0x9E3779B97F4A7C15L) ^ (z * 0xC2B2AE3D27D4EB4FL) ^ (salt * 0x165667B19E3779F9L);
+        h ^= h >>> 33;
+        h *= 0xFF51AFD7ED558CCDL;
+        h ^= h >>> 33;
+        h *= 0xC4CEB9FE1A85EC53L;
+        h ^= h >>> 33;
+        return h;
+    }
+
+    static double unit(long h) {
+        return (h >>> 11) * 0x1.0p-53;
+    }
+}

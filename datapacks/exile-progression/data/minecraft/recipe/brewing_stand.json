@@ -1,0 +1,8 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): the brewing stand is cut (flasks at the alchemy bench). Exile Core's data disables it too; this copy keeps the data pack whole on its own.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ]
+}

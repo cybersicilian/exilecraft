@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "c:ingots/prometheum"
+    },
+    "b": {
+      "item": "ae2:logic_processor"
+    },
+    "c": {
+      "item": "ae2:engineering_processor"
+    },
+    "d": {
+      "item": "ae2:energy_cell"
+    },
+    "e": {
+      "tag": "ae2:smart_dense_cable"
+    }
+  },
+  "pattern": [
+    "aba",
+    "cde",
+    "aba"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:quantum_ring"
+  },
+  "type": "minecraft:crafting_shaped"
+}

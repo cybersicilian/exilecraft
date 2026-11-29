@@ -1,0 +1,35 @@
+{
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "item": "garnished:pistachio"
+    },
+    {
+      "tag": "c:dusts/sodium_chloride"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "tag": "garnished:berries"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "farmersdelight",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "id": "garnished:salad"
+  },
+  "type": "farmersdelight:cooking"
+}

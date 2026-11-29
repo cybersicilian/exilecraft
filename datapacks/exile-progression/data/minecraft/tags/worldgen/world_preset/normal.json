@@ -1,0 +1,11 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): vanilla's presets only; drops Create Aeronautics' test presets simulated:airship_ready and simulated:end_sea, and Bits 'n' Bobs' ponderous_planes (vehicles family).",
+  "replace": true,
+  "values": [
+    "minecraft:normal",
+    "minecraft:flat",
+    "minecraft:large_biomes",
+    "minecraft:amplified",
+    "minecraft:single_biome_surface"
+  ]
+}

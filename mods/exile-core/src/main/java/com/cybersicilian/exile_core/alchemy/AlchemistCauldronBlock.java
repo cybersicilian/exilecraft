@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.MapCodec;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -19,7 +21,15 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.BannerItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
@@ -37,36 +47,77 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The Alchemist's Cauldron (Alchemy tab, the rig): set over a fire, filled with a base, its liquid surface is the
+ * The cauldron, the pack's only one (Alchemy tab, the rig; Ian, 29 Nov 2026: one cauldron, not a vanilla one beside an
+ * alchemist's one). Set over a fire, filled with a base, its liquid surface is the
  * brew map. Everything is done with things in hand: an ingredient (used, or dropped in), the paddle to stir, the
  * ladle, a salt, the bellows to heat, a vial or flask body to bottle, paper to write a recipe card, a recipe card to
- * repeat one. Sneak with an empty hand to tip it out.
+ * repeat one. Sneak with an empty hand to tip it out. Plain water still does what the vanilla cauldron did (bottles,
+ * buckets, washing dye off), and vanilla cauldrons met in the world become this block (see AlchemyEvents).
+ *
+ * <p>Two tiers share this block (Ian, 29 Nov 2026: "a clay cauldron for basic alchemy"): the clay cauldron of Act 0,
+ * shaped on the clay forming table and fired in the pit kiln, holds only water, sits over a campfire and reaches only
+ * the middle of the water map (the basic draughts); the iron Cauldron reaches every base's whole map.
  */
 public class AlchemistCauldronBlock extends BaseEntityBlock {
     public static final MapCodec<AlchemistCauldronBlock> CODEC = simpleCodec(AlchemistCauldronBlock::new);
+    public static final MapCodec<AlchemistCauldronBlock> CLAY_CODEC = simpleCodec(p -> new AlchemistCauldronBlock(p, AlchemistCauldronBlock.CLAY));
     /** Blocks that heat the cauldron from below (campfires must be lit). */
     public static final TagKey<Block> HEAT_SOURCES =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemy_heat_sources"));
-    private static final VoxelShape INSIDE = box(2, 4, 2, 14, 16, 14);
-    private static final VoxelShape SHAPE = Shapes.join(Shapes.block(), INSIDE, BooleanOp.ONLY_FIRST);
+    /** What heats a clay cauldron: a lit campfire, nothing hotter (it would crack). */
+    public static final TagKey<Block> CLAY_HEAT_SOURCES =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemy_clay_heat_sources"));
 
-    public AlchemistCauldronBlock(Properties props) { super(props); }
+    /**
+     * A vessel: what heats it, how far across the map its marker can go (0 is the whole map), which bases it holds
+     * (empty is every base), and where its liquid sits (block-local height and radius, in sixteenths).
+     */
+    public record Vessel(String id, TagKey<Block> heat, double reach, Set<String> bases, float surface,
+                         float radius, VoxelShape shape) {
+        public boolean holds(String base) { return bases.isEmpty() || bases.contains(base); }
+
+        public AlchemyMap map(AlchemyMap full) {
+            return reach > 0 ? full.within(reach) : full;
+        }
+    }
+
+    public static final Vessel IRON = new Vessel("iron", HEAT_SOURCES, 0, Set.of(), 14, 6,
+            Shapes.join(Shapes.block(), box(2, 4, 2, 14, 16, 14), BooleanOp.ONLY_FIRST));
+    /** Reach 6.5 of the water map's 10: the eight basic draughts nearest the centre; the life flask is out of reach. */
+    public static final Vessel CLAY = new Vessel("clay", CLAY_HEAT_SOURCES, 6.5, Set.of("water"), 12.5f, 4,
+            Shapes.join(box(2, 0, 2, 14, 13.5, 14), box(4, 10, 4, 12, 16, 12), BooleanOp.ONLY_FIRST));
+
+    private final Vessel vessel;
+
+    public AlchemistCauldronBlock(Properties props) { this(props, IRON); }
+
+    public AlchemistCauldronBlock(Properties props, Vessel vessel) {
+        super(props);
+        this.vessel = vessel;
+    }
+
+    public Vessel vessel() { return vessel; }
+
+    /** The vessel of the cauldron at this block state (iron for anything else). */
+    public static Vessel vessel(BlockState state) {
+        return state.getBlock() instanceof AlchemistCauldronBlock b ? b.vessel : IRON;
+    }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
+    protected MapCodec<? extends BaseEntityBlock> codec() { return vessel == CLAY ? CLAY_CODEC : CODEC; }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return vessel.shape(); }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AlchemistCauldronBlockEntity(pos, state); }
 
     public static boolean heated(Level level, BlockPos pos) {
         BlockState below = level.getBlockState(pos.below());
-        if (!below.is(HEAT_SOURCES)) return false;
+        if (!below.is(vessel(level.getBlockState(pos)).heat())) return false;
         return !below.hasProperty(BlockStateProperties.LIT) || below.getValue(BlockStateProperties.LIT);
     }
 
@@ -75,15 +126,20 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) {
-            return be.view().liquid() || stack.is(Items.WATER_BUCKET)
+            return be.view().liquid() || stack.is(Items.WATER_BUCKET) || waterBottle(stack)
                     ? ItemInteractionResult.SUCCESS : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         ServerPlayer sp = (ServerPlayer) player;
         Component msg;
+        if (waterUse(stack, be, sp, hand, level, pos)) return ItemInteractionResult.SUCCESS;
 
         if (!be.hasLiquid()) {
             AlchemyTables.MapEntry base = AlchemyTables.mapFilledBy(stack);
             if (base == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (!vessel.holds(base.map().base())) {
+                player.displayClientMessage(Component.translatable("exile_core.alchemy.clay_water_only"), true);
+                return ItemInteractionResult.SUCCESS;
+            }
             be.fill(base, sp);
             if (!player.getAbilities().instabuild) {
                 if (stack.getItem() instanceof BucketItem) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
@@ -208,6 +264,71 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         return grind > 0
                 ? Component.translatable("exile_core.alchemy.added_ground", name, Math.round(grind * 100))
                 : Component.translatable("exile_core.alchemy.added", name);
+    }
+
+    // --- what the old cauldron did, on water nothing has gone into yet ---------------------------------------------
+
+    private static boolean waterBottle(ItemStack stack) {
+        PotionContents p = stack.get(DataComponents.POTION_CONTENTS);
+        return stack.is(Items.POTION) && p != null && p.is(Potions.WATER);
+    }
+
+    /**
+     * The vanilla cauldron's uses, kept now that this is the only cauldron: a water bottle pours in a third, a glass
+     * bottle draws one, an empty bucket takes a full cauldron back, and plain water washes dye off leather, the top
+     * layer off a banner and the colour off a shulker box. Lava, powder snow, rain and dripping water are left out
+     * (no infinite fluids). Returns false when none applies, so the alchemy uses get the click.
+     */
+    private boolean waterUse(ItemStack stack, AlchemistCauldronBlockEntity be, ServerPlayer player, InteractionHand hand,
+                             Level level, BlockPos pos) {
+        boolean creative = player.getAbilities().instabuild;
+        if (waterBottle(stack)) {
+            AlchemyTables.MapEntry water = AlchemyTables.map("water");
+            if (water == null || !be.pourWater(water, player)) return false;
+            if (!creative) player.setItemInHand(hand, new ItemStack(Items.GLASS_BOTTLE));
+            level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1f, 1f);
+            return true;
+        }
+        if (!be.plainWater()) return false;
+        if (stack.is(Items.WATER_BUCKET)) {
+            if (!be.topUp()) return false;
+            if (!creative) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+            level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
+            return true;
+        }
+        ItemStack out = null;
+        if (stack.is(Items.BUCKET)) {
+            if (be.waterLevels() < AlchemistCauldronBlockEntity.WATER_FULL) return false;
+            be.reset();
+            level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1f, 1f);
+            if (!creative) {
+                stack.shrink(1);
+                give(player, new ItemStack(Items.WATER_BUCKET));
+            }
+            return true;
+        }
+        if (stack.is(Items.GLASS_BOTTLE)) {
+            out = PotionContents.createItemStack(Items.POTION, Potions.WATER);
+            level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1f);
+        } else if (stack.is(ItemTags.DYEABLE) && stack.has(DataComponents.DYED_COLOR)) {
+            out = stack.copyWithCount(1);
+            out.remove(DataComponents.DYED_COLOR);
+        } else if (stack.getItem() instanceof BannerItem) {
+            BannerPatternLayers layers = stack.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY);
+            if (layers.layers().isEmpty()) return false;
+            out = stack.copyWithCount(1);
+            out.set(DataComponents.BANNER_PATTERNS, layers.removeLast());
+        } else if (stack.getItem() instanceof BlockItem bi && bi.getBlock() instanceof ShulkerBoxBlock box
+                && box.getColor() != null) {
+            out = stack.transmuteCopy(Items.SHULKER_BOX, 1);
+        }
+        if (out == null) return false;
+        boolean bottle = stack.is(Items.GLASS_BOTTLE);
+        be.drawWater();
+        if (!creative) stack.shrink(1);
+        give(player, out);
+        if (!bottle) level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.5f, 1.2f);
+        return true;
     }
 
     private static void give(Player player, ItemStack stack) {

@@ -1,0 +1,10 @@
+{
+  "ingredients": [
+    {
+      "item": "createbiomass:biomass_powder"
+    }
+  ],
+  "results": [],
+  "time": 500,
+  "type": "oritech:bio_generator"
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:slime_balls"
+    }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "id": "tconstruct:earth_slime"
+    }
+  ]
+}

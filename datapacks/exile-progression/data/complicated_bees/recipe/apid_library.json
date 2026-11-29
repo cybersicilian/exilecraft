@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "PWP",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/silver"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "P": {
+      "item": "complicated_bees:propolis"
+    },
+    "W": {
+      "item": "complicated_bees:wax_block"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:apid_library",
+    "count": 1
+  }
+}

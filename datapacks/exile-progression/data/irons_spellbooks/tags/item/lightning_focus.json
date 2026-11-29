@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "irons_spellbooks:lightning_bottle",
+    {
+      "id": "#c:dusts/redstone",
+      "required": false
+    }
+  ]
+}

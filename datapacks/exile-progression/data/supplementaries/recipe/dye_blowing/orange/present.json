@@ -1,0 +1,22 @@
+{
+  "type": "garnished:orange_dye_blowing",
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "present"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "supplementaries:presents"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "supplementaries:present_orange"
+      }
+    }
+  ]
+}

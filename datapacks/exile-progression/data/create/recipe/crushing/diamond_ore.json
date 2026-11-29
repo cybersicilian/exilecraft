@@ -1,0 +1,22 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_ore"
+    }
+  ],
+  "processing_time": 350,
+  "results": [
+    {
+      "id": "minecraft:diamond"
+    },
+    {
+      "chance": 0.75,
+      "id": "minecraft:diamond"
+    },
+    {
+      "chance": 0.125,
+      "id": "minecraft:cobblestone"
+    }
+  ],
+  "type": "create:crushing"
+}

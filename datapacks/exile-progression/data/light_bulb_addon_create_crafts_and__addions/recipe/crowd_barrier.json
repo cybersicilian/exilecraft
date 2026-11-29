@@ -1,0 +1,20 @@
+{
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "SBS",
+    "S S"
+  ],
+  "result": {
+    "count": 3,
+    "id": "light_bulb_addon_create_crafts_and__addions:crowd_barrier"
+  },
+  "type": "minecraft:crafting_shaped"
+}

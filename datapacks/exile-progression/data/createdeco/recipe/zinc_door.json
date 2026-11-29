@@ -1,0 +1,18 @@
+{
+  "category": "misc",
+  "key": {
+    "m": {
+      "tag": "c:ingots/zinc"
+    }
+  },
+  "pattern": [
+    "mm",
+    "mm",
+    "mm"
+  ],
+  "result": {
+    "count": 3,
+    "id": "createdeco:zinc_door"
+  },
+  "type": "minecraft:crafting_shaped"
+}

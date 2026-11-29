@@ -18,15 +18,6 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-// Exile Core's pure rules (libs/exile-rules) compile with this mod, as in exile-core, but are left out of the
-// jar: at runtime they come from exile_core's jar (a required dependency), so the pack has one copy of each rule.
-sourceSets.main.java {
-    srcDir('../../libs/exile-rules/src/main/java')
-}
-tasks.named('jar', Jar) {
-    exclude('com/cybersicilian/exile/rules/**')
-}
-
 sourceSets.main.resources {
     srcDir('src/generated/resources')
     exclude('src/generated/**/.cache')
@@ -75,8 +66,9 @@ configurations {
 }
 
 dependencies {
-    // Exile Core (room scanner, stockpiles, judge service) is wired through interfaces in compat/ for now;
-    // add it here as compileOnly once Core publishes those APIs.
+    compileOnly "com.cybersicilian.exile_core:exile_core:0.1.0"
+    localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+    testImplementation "com.cybersicilian.exile_core:exile_core:0.1.0"
 
     // Plain JUnit for the economy logic, which has no Minecraft types in it.
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'

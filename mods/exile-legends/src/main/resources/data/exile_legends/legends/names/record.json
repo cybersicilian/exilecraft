@@ -1,0 +1,9 @@
+{
+  "_comment": "Name parts for the Founding Record. Files under legends/names/ merge by key (lists are concatenated); a list left out falls back to the built-in defaults in record/NameParts.java.",
+  "given_start": ["Ar", "Bel", "Cor", "Dav", "Ed", "Fen", "Gar", "Hal", "Ise", "Jor", "Kel", "Lin", "Mar", "Ned", "Orr", "Per", "Ros", "Sel", "Tam", "Ulf", "Ves", "Wen", "Yar", "Bri", "Tov", "Hes", "Ama", "Cael", "Dun", "Odd"],
+  "given_end": ["a", "en", "ic", "ith", "o", "as", "el", "wyn", "ra", "is", "an", "et", "ett", "un", "ry", "ie"],
+  "family_start": ["Ash", "Brack", "Cold", "Dun", "Fallow", "Gray", "Holt", "Kettle", "Lamp", "Pike", "Rook", "Tarn", "Wick", "Flint", "Moss", "Hearth", "Tallow", "Sedge", "Bramble", "Cask", "Whet", "Gant"],
+  "family_end": ["well", "ford", "wright", "more", "ley", "by", "ward", "cote", "stead", "er", "hand", "smith", "low"],
+  "place_start": ["Bell", "Copper", "Ember", "Gale", "Heron", "Lantern", "Mill", "Quarry", "Reed", "Slate", "Thorn", "Weir", "Cinder", "Fern", "Rill", "Kiln", "Sorrel", "Tallow", "Wren"],
+  "place_end": ["hollow", "reach", "mere", "ridge", "stead", "ford", "cross", "holm", "gate", "fold", "brook", "end", "barrow"]
+}

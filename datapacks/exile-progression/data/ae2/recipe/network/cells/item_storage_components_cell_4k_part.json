@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "c:dusts/resonium"
+    },
+    "b": {
+      "item": "ae2:calculation_processor"
+    },
+    "c": {
+      "item": "ae2:cell_component_1k"
+    },
+    "d": {
+      "item": "ae2:quartz_glass"
+    }
+  },
+  "pattern": [
+    "aba",
+    "cdc",
+    "aca"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:cell_component_4k"
+  },
+  "type": "minecraft:crafting_shaped"
+}

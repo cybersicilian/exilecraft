@@ -1,0 +1,14 @@
+{
+  "type": "garnished:blue_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/plated"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:blue_plated_locometal",
+      "count": 1
+    }
+  ]
+}

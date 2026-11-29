@@ -1,0 +1,69 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "simulated"
+    }
+  ],
+  "ingredient": {
+    "tag": "c:plates/iron"
+  },
+  "loops": 8,
+  "results": [
+    {
+      "chance": 50.0,
+      "id": "simulated:engine_assembly"
+    },
+    {
+      "chance": 16.0,
+      "id": "create:iron_sheet"
+    },
+    {
+      "chance": 15.0,
+      "id": "minecraft:iron_nugget"
+    },
+    {
+      "chance": 10.0,
+      "id": "create:industrial_iron_block"
+    },
+    {
+      "chance": 8.0,
+      "id": "minecraft:iron_bars"
+    },
+    {
+      "id": "minecraft:iron_ingot"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "simulated:incomplete_engine_assembly"
+        }
+      ],
+      "results": [
+        {
+          "id": "simulated:incomplete_engine_assembly"
+        }
+      ],
+      "type": "create:cutting"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "simulated:incomplete_engine_assembly"
+        }
+      ],
+      "results": [
+        {
+          "id": "simulated:incomplete_engine_assembly"
+        }
+      ],
+      "type": "create:pressing"
+    }
+  ],
+  "transitional_item": {
+    "id": "simulated:incomplete_engine_assembly"
+  },
+  "type": "create:sequenced_assembly"
+}

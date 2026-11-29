@@ -22,5 +22,9 @@
   "command.exile_commons.info.you": "Your account here: %s. Standing: %s.",
   "block.exile_commons.charter": "Town Charter",
   "block.exile_commons.town_ledger": "Town Hall Ledger",
-  "block.exile_commons.trade_post": "Trade Post"
+  "block.exile_commons.trade_post": "Trade Post",
+  "block.exile_commons.copper_coin_pile": "Copper Coin Pile",
+  "block.exile_commons.silver_coin_pile": "Silver Coin Pile",
+  "block.exile_commons.gold_coin_pile": "Gold Coin Pile",
+  "block.exile_commons.platinum_coin_pile": "Platinum Coin Pile"
 }

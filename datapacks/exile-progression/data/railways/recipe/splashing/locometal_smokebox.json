@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "railways:dyed/locometal_smokebox"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:locometal_smokebox"
+    }
+  ]
+}

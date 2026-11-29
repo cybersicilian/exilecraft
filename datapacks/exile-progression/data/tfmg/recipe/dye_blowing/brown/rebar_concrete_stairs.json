@@ -1,0 +1,16 @@
+{
+  "type": "garnished:brown_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "tfmg:dyeable/rebar_concrete_stairs"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "tfmg:brown_rebar_concrete_stairs"
+      }
+    }
+  ]
+}

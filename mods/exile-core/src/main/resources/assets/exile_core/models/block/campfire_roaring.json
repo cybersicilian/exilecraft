@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_campfire",
+  "textures": {
+    "fire": "exile_core:block/campfire_fire_roaring",
+    "lit_log": "exile_core:block/campfire_log_lit_roaring"
+  }
+}

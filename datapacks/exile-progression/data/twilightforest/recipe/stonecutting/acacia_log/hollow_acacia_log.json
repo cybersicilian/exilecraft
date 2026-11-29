@@ -1,0 +1,10 @@
+{
+  "ingredient": {
+    "item": "minecraft:acacia_log"
+  },
+  "result": {
+    "count": 1,
+    "id": "quark:hollow_acacia_log"
+  },
+  "type": "minecraft:stonecutting"
+}

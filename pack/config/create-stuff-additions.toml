@@ -1,0 +1,13 @@
+# Friendsgiving 2027 (gear family): Create SA's tools, armor, jetpacks and drones are cut (gear rule), so their enchantments and drone modules go too.
+[Enchantments]
+	enableDiggingEnchant = false
+	enableImpactEnchant = false
+	enableGravityGunEnchant = false
+	enableHellfireEnchant = false
+	enableChunkEaterEnchant = false
+
+["Drone Module"]
+	enableDrillDroneModule = false
+	enableFanDroneModule = false
+	enableMagnetDroneModule = false
+	enableVaultDroneModule = false

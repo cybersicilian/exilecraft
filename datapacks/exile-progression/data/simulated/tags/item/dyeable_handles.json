@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "simulated:iron_handle",
+    "#simulated:handle_variants"
+  ]
+}

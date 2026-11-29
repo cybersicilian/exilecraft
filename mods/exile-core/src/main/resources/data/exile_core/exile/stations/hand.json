@@ -1,0 +1,7 @@
+{
+  "_note": "Your own grid: the inventory's one cell, and any vanilla crafting menu. It also makes any one-ingredient recipe no station file names. Planks belong to the stump (crafting_stump.json), so a log in your own grid makes a stump.",
+  "station": "exile_core:hand",
+  "skill": "construction",
+  "xp_per_ingredient": 0,
+  "recipes": ["exile_core:crafting_stump/*"]
+}

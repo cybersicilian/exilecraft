@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "create:purple_postbox"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:white_postbox"
+    }
+  ]
+}

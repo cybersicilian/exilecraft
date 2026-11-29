@@ -1,0 +1,27 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:ores/lead"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:ores/lead",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "create:crushed_raw_lead"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:crushed_raw_lead"
+    }
+  ],
+  "type": "create:crushing"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createaddition:straw"
+    }
+  ],
+  "result": {
+    "id": "farmersdelight:straw",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "c:ingots/steel"
+    },
+    "b": {
+      "tag": "c:ingots/nickel"
+    }
+  },
+  "pattern": [
+    "aba",
+    "a  ",
+    "aba"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:charger"
+  },
+  "type": "minecraft:crafting_shaped"
+}

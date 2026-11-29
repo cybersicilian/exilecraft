@@ -39,6 +39,8 @@ public final class SettlementData extends SavedData {
         public final String dimension;
         public final BlockPos center;
         public final Map<UUID, Long> accounts = new HashMap<>();
+        /** Specialist definition to the first settlement day on which it may return. */
+        public final Map<String, Long> specialistReturnDay = new HashMap<>();
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
@@ -260,12 +262,16 @@ public final class SettlementData extends SavedData {
         CompoundTag accounts = new CompoundTag();
         t.accounts.forEach((k, v) -> accounts.putLong(k.toString(), v));
         tag.put("accounts", accounts);
+        CompoundTag returns = new CompoundTag();
+        t.specialistReturnDay.forEach(returns::putLong);
+        tag.put("specialistReturns", returns);
         ListTag people = new ListTag();
         for (Townsperson p : s.people) {
             CompoundTag pt = new CompoundTag();
             pt.putUUID("id", p.id);
             if (p.specialist != null) pt.putString("specialist", p.specialist);
             if (p.profession != null) pt.putString("profession", p.profession);
+            pt.putBoolean("spawnPending", p.spawnPending);
             pt.putBoolean("housed", p.housed);
             pt.putDouble("homeValue", p.homeValue);
             pt.putDouble("food", p.needs.food);
@@ -307,10 +313,13 @@ public final class SettlementData extends SavedData {
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
         CompoundTag accounts = tag.getCompound("accounts");
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
+        CompoundTag returns = tag.getCompound("specialistReturns");
+        for (String k : returns.getAllKeys()) t.specialistReturnDay.put(k, returns.getLong(k));
         for (Tag raw : tag.getList("people", Tag.TAG_COMPOUND)) {
             CompoundTag pt = (CompoundTag) raw;
             Townsperson p = new Townsperson(pt.getUUID("id"), pt.contains("specialist") ? pt.getString("specialist") : null);
             p.profession = pt.contains("profession") ? pt.getString("profession") : null;
+            p.spawnPending = pt.getBoolean("spawnPending");
             p.housed = pt.getBoolean("housed");
             p.homeValue = pt.getDouble("homeValue");
             p.needs.food = pt.getDouble("food");

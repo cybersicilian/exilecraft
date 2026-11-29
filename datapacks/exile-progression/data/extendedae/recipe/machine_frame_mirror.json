@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:ingots/platinum"
+    },
+    "E": {
+      "tag": "c:ingots/infused_entro"
+    },
+    "G": {
+      "item": "ae2:quartz_glass"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "EIE",
+    "CGC",
+    "EIE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extendedae:machine_frame"
+  },
+  "type": "minecraft:crafting_shaped"
+}

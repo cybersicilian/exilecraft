@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:gems/fluix"
+    },
+    {
+      "item": "oritech:energite_dust"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "oritech:overcharged_crystal"
+    }
+  ],
+  "time": 5000,
+  "type": "oritech:particle_collision"
+}

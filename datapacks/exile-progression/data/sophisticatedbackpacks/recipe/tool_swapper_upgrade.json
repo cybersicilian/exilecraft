@@ -1,0 +1,33 @@
+{
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "sophisticatedbackpacks:upgrade_base"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "itemRegistryName": "sophisticatedbackpacks:tool_swapper_upgrade",
+      "type": "sophisticatedcore:item_enabled"
+    }
+  ],
+  "pattern": [
+    "RPR",
+    "PBP",
+    "IPI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedbackpacks:tool_swapper_upgrade"
+  },
+  "type": "minecraft:crafting_shaped"
+}

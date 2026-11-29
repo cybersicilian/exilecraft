@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "key": "petrolsparts:common.recipes.assemblage",
+      "type": "petrolpark:config_boolean"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "gnkinetics:shaftless_large_cogwheel"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "count": 1,
+      "id": "petrolsparts:large_coaxial_cogwheel"
+    }
+  ],
+  "type": "create:cutting"
+}

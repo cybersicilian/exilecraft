@@ -1,0 +1,13 @@
+{
+  "cast": {
+    "tag": "tconstruct:casts/single_use/ingot"
+  },
+  "cast_consumed": true,
+  "cooling_time": 65,
+  "fluid": {
+    "amount": 90,
+    "fluid": "tconstruct:molten_steel"
+  },
+  "result": "alloyed:steel_ingot",
+  "type": "tconstruct:casting_table"
+}

@@ -1,0 +1,18 @@
+{
+  "ingredients": [
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "tag": "c:ingots/silver"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "oritech:electrum_ingot"
+    }
+  ],
+  "time": 80,
+  "type": "oritech:foundry"
+}

@@ -1,0 +1,34 @@
+{
+  "ingredients": [
+    {
+      "ingredients": [
+        {
+          "item": "silentgems:black_diamond_ore"
+        }
+      ],
+      "type": "neoforge:compound"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "silentgems",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "processing_time": 350,
+  "results": [
+    {
+      "count": 2,
+      "id": "silentgems:black_diamond"
+    },
+    {
+      "chance": 0.25,
+      "id": "silentgems:black_diamond"
+    },
+    {
+      "chance": 0.12,
+      "id": "minecraft:cobblestone"
+    }
+  ],
+  "type": "create:crushing"
+}

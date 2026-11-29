@@ -1,0 +1,7 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): no Mending, Life Mending or Capturing from any table, loot, trade or mob (gear family). Every jar's members otherwise.",
+  "replace": true,
+  "values": [
+    "#minecraft:non_treasure"
+  ]
+}

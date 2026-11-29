@@ -1,0 +1,149 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): no Mending, Life Mending or Capturing from any table, loot, trade or mob (gear family). Every jar's members otherwise.",
+  "replace": true,
+  "values": [
+    {
+      "id": "create_sa:chunk_eater",
+      "required": false
+    },
+    {
+      "id": "create_sa:above_the_clouds",
+      "required": false
+    },
+    {
+      "id": "create_sa:hellfire",
+      "required": false
+    },
+    {
+      "id": "create_sa:impact",
+      "required": false
+    },
+    {
+      "id": "create_sa:digging",
+      "required": false
+    },
+    {
+      "id": "create_sa:gravity_gun",
+      "required": false
+    },
+    {
+      "id": "create:capacity",
+      "required": false
+    },
+    {
+      "id": "create:potato_recovery",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:berserkers_fury",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:boon_of_the_earth",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:chainsaw",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:chromatic",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:crescendo_of_bolts",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:endless_quiver",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:growth_serum",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:icy_thorns",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:knowledge_of_the_ages",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:miners_fervor",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:natures_blessing",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:rebounding",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:reflective_defenses",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:scavenger",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:shield_bash",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:stable_footing",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:tempting",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:worker_exploitation",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:backstabbing",
+      "required": false
+    },
+    "minecraft:protection",
+    "minecraft:fire_protection",
+    "minecraft:feather_falling",
+    "minecraft:blast_protection",
+    "minecraft:projectile_protection",
+    "minecraft:respiration",
+    "minecraft:aqua_affinity",
+    "minecraft:thorns",
+    "minecraft:depth_strider",
+    "minecraft:sharpness",
+    "minecraft:smite",
+    "minecraft:bane_of_arthropods",
+    "minecraft:knockback",
+    "minecraft:fire_aspect",
+    "minecraft:looting",
+    "minecraft:sweeping_edge",
+    "minecraft:efficiency",
+    "minecraft:silk_touch",
+    "minecraft:unbreaking",
+    "minecraft:fortune",
+    "minecraft:power",
+    "minecraft:punch",
+    "minecraft:flame",
+    "minecraft:infinity",
+    "minecraft:luck_of_the_sea",
+    "minecraft:lure",
+    "minecraft:loyalty",
+    "minecraft:impaling",
+    "minecraft:riptide",
+    "minecraft:channeling",
+    "minecraft:multishot",
+    "minecraft:quick_charge",
+    "minecraft:piercing",
+    "minecraft:density",
+    "minecraft:breach"
+  ]
+}

@@ -2,7 +2,7 @@ package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import com.cybersicilian.exile_frontier.resident.TownData;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Set;
@@ -56,7 +56,7 @@ public class FoundryBarrierBlock extends Block {
             open(server, pos, state.getBlock());
             return ItemInteractionResult.CONSUME;
         }
-        if (TownData.get(server.getServer()).hasFlag(FoundryKeeperEntity.FLAG)) {
+        if (FoundryData.get(server.getServer()).hasFlag(FoundryKeeperEntity.FLAG)) {
             open(server, pos, state.getBlock());
         } else {
             player.sendSystemMessage(Component.translatable("exile_frontier.keeper_seal.holds"));

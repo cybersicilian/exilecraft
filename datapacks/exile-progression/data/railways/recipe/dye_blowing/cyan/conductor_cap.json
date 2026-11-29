@@ -1,0 +1,14 @@
+{
+  "type": "garnished:cyan_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:conductor_caps"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:cyan_conductor_cap",
+      "count": 1
+    }
+  ]
+}

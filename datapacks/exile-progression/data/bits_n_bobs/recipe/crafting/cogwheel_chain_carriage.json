@@ -1,0 +1,33 @@
+{
+  "category": "building",
+  "key": {
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "item": "bits_n_bobs:cogwheel_chain_carriage",
+      "type": "bits_n_bobs:feature_item_enabled"
+    }
+  ],
+  "pattern": [
+    "PN",
+    "W ",
+    "C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "bits_n_bobs:cogwheel_chain_carriage"
+  },
+  "type": "minecraft:crafting_shaped"
+}

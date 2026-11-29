@@ -1,0 +1,158 @@
+"""Writes docs/progression/ledger/frameworks.csv (the fluids, gases and dyeing frameworks; 16th auditor).
+
+    python3 tools/progression/generators/frameworks/ledger.py
+
+Rows use `mechanic:` and `fluid:c:<substance>` names that no other family uses, plus one unowned id
+(`ftblibrary:fluid_container`), so they never override another family's row (later files win in build.py).
+Changes to ids other families own are requests in docs/progression/families/frameworks.md.
+"""
+import csv, os
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
+OUT = os.path.join(ROOT, "docs/progression/ledger/frameworks.csv")
+COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
+
+R = []
+
+
+def row(mod, item, name, kind, act, gate, change, mechanism="none", replaced_by="", notes="", station="", skill="", level=""):
+    R.append(dict(mod=mod, item=item, name=name, kind=kind, act=str(act), gate=gate, station=station, skill=skill,
+                  level=str(level), change=change, mechanism=mechanism, replaced_by=replaced_by, notes=notes))
+
+
+F = "frameworks"
+# ---- fluids: one framework --------------------------------------------------------------------------------------
+row(F, "mechanic:fluid_framework", "One fluid framework", "mechanic", 0,
+    "Create's basin and spout at Act 0; pipes, pumps, tanks, valves, drains and the hose pulley at Act 1", "keep",
+    notes="Create owns fluid transport and storage for Acts 0-6. Look variants (Create Encased casings, Connected's fluid "
+          "vessel, Copycats' pipes) are the same blocks; Mixed Casing is cut (create-core). Every other mod's pipes, tanks, pumps and valves are cut "
+          "(TFMG, Oritech pipes, AE2 sky stone tank, FramedBlocks tank, Diesel oil barrel, Create Stats and Power Grid "
+          "pumps, Light Bulb valves, CelesTech pipes and tanks by hook)")
+row(F, "mechanic:fluid_late_tier", "Later fluid tiers", "mechanic", 3,
+    "Each later tier adds a verb, not a second network", "keep",
+    notes="Act 3: Crafts and Additions' electric pump (FE in place of rotation). Act 7: AE2 fluid cells (remote, "
+          "networked storage) and Oritech's machine fluid addon (fluid ports on its multiblocks) and its pump on "
+          "finite oil springs (R1). No Oritech pipe or tank (its portable tank is a request to late-tech)")
+row(F, "mechanic:fluid_units", "Fluid units", "mechanic", 0,
+    "1 bucket = 1,000 mB = 1 cubic metre; a bottle 250 mB; an ingot 90 mB, a nugget 10 mB, a block 810 mB", "hook",
+    mechanism="core-hook",
+    notes="Every recipe in the pack already counts in mB (NeoForge FluidStack). The UI kit shows mB on every tank, "
+          "gauge and tooltip (#35); no mod's own unit reaches the player")
+row(F, "mechanic:fluid_tags", "Recipes name c: fluid tags", "mechanic", 0,
+    "Any recipe that takes a fluid two mods make names #c:<substance>, never a mod's fluid id", "retag",
+    mechanism="datapack",
+    notes="data/c/tags/fluid/ in exile-progression (replace:false, every entry required:false). Outputs stay ids: a "
+          "recipe makes the canonical fluid. Beware #c:oil: it holds Petrolpark's sunflower (cooking) oil as well as "
+          "crude, so crude-oil recipes name #c:crude_oil")
+row(F, "mechanic:fluid_portable", "Carrying fluids", "mechanic", 0,
+    "Bucket (Act 0); Diesel Generators' canister, the one portable can (Act 1); AE2 portable fluid cell (Act 7)",
+    "keep", notes="Sophisticated Backpacks' tank upgrade is the backpack's own slot (storage). Oritech's portable tank "
+                  "and Create Stuff Additions' tanks are cut or requested cut")
+row(F, "mechanic:molten_metal_framework", "Molten metals", "mechanic", 1,
+    "Tinkers' molten fluids, 90 mB an ingot; Create pipes and tanks carry them", "keep",
+    notes="One molten fluid per metal: Tinkers' (gear). Create Metallurgy and TFMG molten metals are cut; Create Big "
+          "Cannons' bronze, steel and cast iron merge into #c:molten_*; Oritech's adamant, biosteel, duratium and "
+          "energite have no other source and get c: tags. Seared and scorched tanks, drains, faucets and channels "
+          "are the smeltery's own parts, not a second network")
+row(F, "mechanic:finite_fluids_framework", "Finite fluids", "mechanic", 0,
+    "Every fluid source is finite before Act 7", "keep",
+    notes="World generation owns the switches (create-server.toml hosePulleyBlockThreshold = -1; water and lava source "
+          "conversion off in exile-world). Listed here so the framework is in one place")
+
+# ---- gases: fluids in the same framework --------------------------------------------------------------------------
+row(F, "mechanic:gas_framework", "Gases are fluids", "mechanic", 3,
+    "First gases from electrolysis and the mixer at Act 3 (ChemLib hydrogen, oxygen, chlorine)", "retag",
+    mechanism="datapack",
+    notes="No mod in the roster has a separate gas registry (no Mekanism chemicals). ChemLib, CelesTech, Oritech (steam) "
+          "and the cut TFMG and Creating Space all register gases as fluids. So a gas is a fluid in Create pipes and "
+          "tanks, tagged #c:gaseous and #c:<gas>. CelesTech's gas pipes and gas tanks are cut by its fork (late-tech hook)")
+
+# ---- painting and dyeing -------------------------------------------------------------------------------------------
+row(F, "mechanic:dye_framework", "One colour framework", "mechanic", 0,
+    "The 16 vanilla dyes; every colour is a crafted dyed variant", "keep",
+    notes="Three scales, each covering every 16-colour set: by hand in the crafting grid or at a station (each mod's "
+          "dye recipe); a batch in a cauldron of dyed water (Amendments, which reads those same recipes); in bulk "
+          "with an encased fan through dye fluid (Garnished dye blowing, catalyst #c:dyes/<colour>). Chipped variants "
+          "take their colour from the dyed base block. Dyeable items (#minecraft:dyeable) dye in the grid")
+row(F, "mechanic:dye_fluid", "One dye fluid", "mechanic", 1,
+    "Create: Dragons Plus dye, mixed in a basin from dye", "keep",
+    notes="#c:dyes/<colour> fluid tags (Dragons Plus fills them). It is the fan-dyeing catalyst. Garnished's mastic "
+          "resin stays a resin, not a second dye fluid (request to food)")
+row(F, "mechanic:undye_framework", "Clearing colour", "mechanic", 1,
+    "Supplementaries' soap in the grid (by hand); Create fan splashing (in bulk)", "keep",
+    notes="Soap's clear recipe works on any dyed item. In-world soap cleaning of placed blocks is off with in-world painting")
+row(F, "mechanic:in_world_painting", "Painting placed blocks", "mechanic", "-", "Not offered: see replaced_by", "cut",
+    mechanism="config", replaced_by="mechanic:dye_framework; framedblocks camo to change a placed block's look",
+    notes="Every in-world recolouring system covered some blocks only: Amendments' dye_blocks (already off), "
+          "Supplementaries' soap block cleaning, Dragons Plus dye-fluid contact (off), Oritech's machine paints, "
+          "Tom's paint kit (hidden). Design call: an in-world brush for every mod (frameworks.md)")
+row(F, "mechanic:extra_dye_colours", "Colours beyond the 16", "mechanic", "-", "Not offered: see replaced_by", "cut",
+    mechanism="datapack", replaced_by="the 16 vanilla colours",
+    notes="Dye Depot, Dyenamics and Arts and Crafts are not in the pack, yet Dragons Plus, Create Connected, Garnished "
+          "and Create Framed register their colours. Hidden by each owning family (requests)")
+row(F, "mechanic:ae2_cable_colours", "ME cable colours", "mechanic", 7,
+    "AE2's colour applicator and paint balls", "keep",
+    notes="Kept as the one functional colour: it splits ME channels between neighbouring cables. Not a decor paint")
+
+# ---- canonical fluids (one row per substance two or more mods make) --------------------------------------------------
+def fluid(sub, act, gate, change, canon, notes):
+    row(F, f"fluid:c:{sub}", sub.replace("_", " ").capitalize(), "fluid", act, gate, change,
+        mechanism="datapack" if change == "retag" else "none", notes=f"Canonical: {canon}. {notes}")
+
+
+fluid("crude_oil", 7, "Oritech pump on finite oil springs (R1)", "retag", "oritech:still_oil",
+      "Diesel's crude merges (create-power); TFMG's is cut. Oritech's oil added to #c:crude_oil")
+fluid("heavy_oil", 7, "Oritech refinery", "retag", "oritech:still_heavy_oil",
+      "TFMG's is cut. Diesel's asphalt mixing names Oritech's id; tag added")
+fluid("diesel", 7, "Oritech refinery", "keep", "oritech:still_diesel", "Diesel's and TFMG's merge or are cut (R1)")
+fluid("ethanol", 1, "Fermented in a basin (Diesel Generators)", "retag", "createdieselgenerators:ethanol",
+      "ChemLib's bucket merges into it (request to materials); Crafts and Additions' bioethanol, Biomass and Mad Lab's are cut. "
+      "ChemLib's fluid added to #c:ethanol")
+fluid("plantoil", 1, "Pressed seeds (Diesel Generators)", "retag", "createdieselgenerators:plant_oil",
+      "Garnished's peanut oil merges (request to food) and joins #c:plantoil; CA seed oil cut; Petrolpark's sunflower oil hidden")
+fluid("sulfuric_acid", 3, "ChemLib route (materials)", "retag", "chemlib:sulfuric_acid",
+      "Oritech's merges (its refinery makes it as a by-product; request to late-tech); TFMG's and Mad Lab's are cut")
+fluid("hydrogen", 3, "Electrolysis (materials)", "retag", "chemlib:hydrogen",
+      "CelesTech's gas merges into ChemLib's in the fork (late-tech); TFMG, Broken Bad and Creating Space hydrogen are cut")
+fluid("oxygen", 3, "Electrolysis (materials)", "retag", "chemlib:oxygen", "Broken Bad and Creating Space oxygen are cut")
+fluid("helium", 9, "Asteroids and CelesTech (late-tech)", "retag", "chemlib:helium", "CelesTech's gas merges in the fork")
+fluid("nitrogen", 7, "Air separation (materials)", "retag", "chemlib:nitrogen", "")
+fluid("argon", 8, "CelesTech", "retag", "chemlib:argon",
+      "ChemLib's is hidden today; request materials to offer it at Act 8, else CelesTech's stays the argon")
+fluid("liquid_hydrogen", 8, "CelesTech condenser", "retag", "celestech:liquid_hydrogen",
+      "The cryogenic liquids (hydrogen, helium, oxygen, nitrogen) are a second state the condenser makes, its verb; "
+      "c:liquid_* tags added")
+fluid("gaseous", 3, "Any gas", "retag", "the gases above",
+      "Marks every gas for the UI kit and Exile Core hazards (venting, suffocation)")
+fluid("honey", 0, "Bees and bottles", "keep", "create:honey", "Tinkers' honey merges (request to gear); both already in #c:honey")
+fluid("potion", 3, "Mixed in a Create basin (alchemy tab)", "retag", "create:potion",
+      "Tinkers' potion fluid merges if its casting accepts #c:potion (request to gear); create:potion added to #c:potion")
+fluid("slime", 1, "Melted slime (Tinkers)", "retag", "tconstruct:earth_slime",
+      "Create: Things and Misc's slime merges (request to create-core); added to #c:slime")
+fluid("dragon_breath", 8, "The End", "keep", "create_dragons_plus:dragon_breath",
+      "Garnished's merges (request to food); both already in #c:dragon_breath")
+fluid("dyes", 1, "Mixed in a basin", "keep", "create_dragons_plus:<colour>_dye", "See mechanic:dye_fluid")
+fluid("molten_metals", 1, "Tinkers smeltery and foundry", "retag", "tconstruct:molten_*",
+      "c:molten_* added for Tinkers' amethyst, clay, glass, obsidian, quartz, diamond, debris, slimesteel, queen's "
+      "slime, cinderslime, knightmetal, steeleaf and porcelain, and Oritech's adamant, biosteel, duratium, energite")
+fluid("molten_cast_iron", 1, "Tinkers smeltery", "keep", "createbigcannons:molten_cast_iron",
+      "The only cast iron fluid until gear renames Tinkers' pig iron (request to gear)")
+fluid("steam", 7, "Oritech refinery and boiler addon", "keep", "oritech:still_steam",
+      "Create's steam engine boils water in place and has no steam fluid")
+
+# ---- an id nobody owns --------------------------------------------------------------------------------------------
+row("ftblibrary", "ftblibrary:fluid_container", "Fluid container (FTB Library)", "item", 0,
+    "Library technical item", "hide", mechanism="none", notes="FTB Library's internal fluid item; no recipe, never offered")
+
+
+def main():
+    with open(OUT, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLS)
+        w.writeheader()
+        for r in R:
+            w.writerow(r)
+    print(f"{len(R)} rows -> {os.path.relpath(OUT, ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

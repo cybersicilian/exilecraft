@@ -1,0 +1,63 @@
+{
+  "type": "garnished:black_dye_blowing",
+  "ingredients": [
+    [
+      {
+        "item": "garnished:blue_zultanite"
+      },
+      {
+        "item": "garnished:brown_zultanite"
+      },
+      {
+        "item": "garnished:cyan_zultanite"
+      },
+      {
+        "item": "garnished:gray_zultanite"
+      },
+      {
+        "item": "garnished:green_zultanite"
+      },
+      {
+        "item": "garnished:light_blue_zultanite"
+      },
+      {
+        "item": "garnished:light_gray_zultanite"
+      },
+      {
+        "item": "garnished:lime_zultanite"
+      },
+      {
+        "item": "garnished:magenta_zultanite"
+      },
+      {
+        "item": "garnished:orange_zultanite"
+      },
+      {
+        "item": "garnished:pink_zultanite"
+      },
+      {
+        "item": "garnished:purple_zultanite"
+      },
+      {
+        "item": "garnished:red_zultanite"
+      },
+      {
+        "item": "garnished:white_zultanite"
+      },
+      {
+        "item": "garnished:yellow_zultanite"
+      },
+      {
+        "item": "garnished:zultanite"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "garnished:black_zultanite"
+      }
+    }
+  ]
+}

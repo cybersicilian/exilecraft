@@ -1,0 +1,7 @@
+{
+  "_comment": "Which generated structures bind the Founding Record's site slots (record/RecordSites.java). Values are structure ids or #structure tags; ids that don't exist are ignored. The exile_world ids are the artificer ruins planned in #43; minecraft:trail_ruins and the village tag stand in until they and #44 land.",
+  "survey_post": ["exile_world:survey_post"],
+  "tuning_tower": ["exile_world:tuning_tower"],
+  "workshop": ["exile_world:workshop_ruin", "minecraft:trail_ruins"],
+  "village": ["#minecraft:village"]
+}

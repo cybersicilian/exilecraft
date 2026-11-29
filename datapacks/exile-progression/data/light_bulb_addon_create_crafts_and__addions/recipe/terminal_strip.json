@@ -1,0 +1,20 @@
+{
+  "category": "redstone",
+  "key": {
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:terminal_strip"
+  },
+  "type": "minecraft:crafting_shaped"
+}

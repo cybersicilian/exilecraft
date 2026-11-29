@@ -1,0 +1,27 @@
+{
+  "category": "building",
+  "key": {
+    "G": {
+      "tag": "c:dyes/green"
+    },
+    "R": {
+      "tag": "c:dyes/red"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "Y": {
+      "tag": "c:dyes/yellow"
+    }
+  },
+  "pattern": [
+    "SRS",
+    "SYS",
+    "SGS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:traffic_light"
+  },
+  "type": "minecraft:crafting_shaped"
+}

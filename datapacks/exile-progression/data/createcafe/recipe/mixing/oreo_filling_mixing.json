@@ -1,0 +1,22 @@
+{
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "amount": 250,
+      "fluid": "create_confectionery:caramel",
+      "type": "neoforge:single"
+    },
+    {
+      "amount": 250,
+      "fluid": "minecraft:water",
+      "type": "neoforge:single"
+    }
+  ],
+  "results": [
+    {
+      "amount": 500,
+      "id": "createcafe:filling"
+    }
+  ],
+  "type": "create:mixing"
+}

@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "tag": "oritech:plating"
+    },
+    "c": {
+      "tag": "c:gems/diamond"
+    },
+    "f": {
+      "tag": "c:plates/plastic"
+    },
+    "s": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "fff",
+    "fcf",
+    "sbs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:machine_silk_touch_addon"
+  },
+  "type": "minecraft:crafting_shaped"
+}

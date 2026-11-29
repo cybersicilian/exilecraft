@@ -1,0 +1,83 @@
+{
+  "create_connected:brass_gearbox": {
+    "build": 3
+  },
+  "create_connected:vertical_brass_gearbox": {
+    "build": 3
+  },
+  "create_connected:parallel_gearbox": {
+    "build": 3
+  },
+  "create_connected:vertical_parallel_gearbox": {
+    "build": 3
+  },
+  "create_connected:six_way_gearbox": {
+    "build": 3
+  },
+  "create_connected:vertical_six_way_gearbox": {
+    "build": 3
+  },
+  "create_connected:inverted_clutch": {
+    "build": 3
+  },
+  "create_connected:inverted_gearshift": {
+    "build": 3
+  },
+  "create_connected:centrifugal_clutch": {
+    "build": 3
+  },
+  "create_connected:freewheel_clutch": {
+    "build": 3
+  },
+  "create_connected:overstress_clutch": {
+    "build": 3
+  },
+  "create_connected:shear_pin": {
+    "build": 3
+  },
+  "create_connected:encased_chain_cogwheel": {
+    "build": 3
+  },
+  "create_connected:cross_connector": {
+    "build": 3
+  },
+  "create_connected:brass_chute": {
+    "build": 3
+  },
+  "create_connected:inventory_access_port": {
+    "build": 3
+  },
+  "create_connected:inventory_bridge": {
+    "build": 3
+  },
+  "create_connected:crank_wheel": {
+    "build": 3
+  },
+  "create_connected:large_crank_wheel": {
+    "build": 3
+  },
+  "create_connected:dashboard": {
+    "build": 3
+  },
+  "create_connected:kinetic_bridge": {
+    "build": 8
+  },
+  "create_connected:brake": {
+    "build": 8
+  },
+  "create_connected:item_silo": {
+    "build": 8
+  },
+  "create_connected:fluid_vessel": {
+    "build": 8
+  },
+  "create_connected:kinetic_battery": {
+    "build": 8
+  },
+  "create_connected:sequenced_pulse_generator": {
+    "build": 8
+  },
+  "create_connected:linked_transmitter": {
+    "build": 3
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "category": "building",
+  "key": {
+    "C": {
+      "item": "minecraft:smooth_stone"
+    },
+    "R": {
+      "tag": "c:dyes/red"
+    },
+    "W": {
+      "tag": "c:dyes/white"
+    }
+  },
+  "pattern": [
+    "RW",
+    "CC"
+  ],
+  "result": {
+    "count": 2,
+    "id": "light_bulb_addon_create_crafts_and__addions:jersey_barrier"
+  },
+  "type": "minecraft:crafting_shaped"
+}

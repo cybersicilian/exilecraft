@@ -39,6 +39,9 @@ public final class RoomTypeRules {
         FURNITURE.put(RoomType.CLINIC, Map.of("basin", 3.0, "flask_shelf", 3.0, "bed", 0.75));
         FURNITURE.put(RoomType.GUARDHOUSE, Map.of("weapon_rack", 3.0, "armor_stand", 2.0, "bed", 0.5));
         FURNITURE.put(RoomType.TOWN_HALL, Map.of("meeting_table", 3.0, "banner", 0.5, "town_ledger", 10.0));
+        // Exile Legends' coffin and headstone (data/exile_legends/exile/furniture/legends.json).
+        FURNITURE.put(RoomType.GRAVE, Map.of("coffin", 3.0, "headstone", 2.0, "candle", 0.5, "lamp", 0.5));
+        FURNITURE.put(RoomType.TOMB, Map.of("coffin", 2.5, "headstone", 1.0, "candle", 0.5, "lamp", 0.5));
 
         WORK.put(RoomType.WORKSHOP, Map.of("smeltery", 5.0, "minecraft:crafter", 3.0, "create:mechanical_crafter", 4.0,
                 "create:", 1.5, "tconstruct:", 2.0));
@@ -65,6 +68,25 @@ public final class RoomTypeRules {
         public RoomType second() {
             return ranked.size() < 2 || ranked.get(1).score() <= 0 ? RoomType.UNKNOWN : ranked.get(1).type();
         }
+    }
+
+    /**
+     * A grave needs a coffin, a headstone and a light kept (block light 4 or more); a tomb is the same with two or
+     * more coffins in a room walled mostly in stone. Without them the score is nothing.
+     */
+    private static double burial(RoomType type, RoomSummary room, double s) {
+        int coffins = room.count("coffin");
+        if (coffins == 0 || room.count("headstone") == 0 || room.light() < 4) {
+            return 0;
+        }
+        if (type == RoomType.GRAVE) {
+            return coffins == 1 ? s : s * 0.5;
+        }
+        int walls = room.materials().values().stream().mapToInt(Integer::intValue).sum();
+        int stone = room.materials().entrySet().stream()
+                .filter(e -> e.getKey().contains("stone") || e.getKey().contains("brick") || e.getKey().contains("deepslate"))
+                .mapToInt(Map.Entry::getValue).sum();
+        return coffins >= 2 && walls > 0 && stone * 2 >= walls ? s + 2.0 : 0;
     }
 
     public static Verdict classify(RoomSummary room) {
@@ -96,6 +118,9 @@ public final class RoomTypeRules {
             if (type == RoomType.SHRINE) {
                 s += room.materials().entrySet().stream()
                         .filter(e -> e.getKey().contains("stained_glass")).mapToInt(Map.Entry::getValue).sum() * 0.1;
+            }
+            if (type == RoomType.GRAVE || type == RoomType.TOMB) {
+                s = burial(type, room, s);
             }
             if (type == RoomType.TAVERN && room.count("seat") < 4) {
                 s *= 0.5; // a table and two chairs is a dining nook, not a tavern

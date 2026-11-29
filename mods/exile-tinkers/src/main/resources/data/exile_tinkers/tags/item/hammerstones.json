@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#exile_tinkers:loose_rocks",
+    "minecraft:flint",
+    {
+      "id": "#c:cobblestones",
+      "required": false
+    }
+  ]
+}

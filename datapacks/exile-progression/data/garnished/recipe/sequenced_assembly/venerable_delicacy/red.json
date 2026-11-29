@@ -1,0 +1,65 @@
+{
+  "ingredient": {
+    "item": "garnished:venerable_dough"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "id": "garnished:venerable_delicacy_red"
+    }
+  ],
+  "sequence": [
+    {
+      "ingredients": [
+        {
+          "item": "garnished:unfinished_venerable_delicacy"
+        },
+        {
+          "tag": "garnished:coloured_mastic_paste"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:unfinished_venerable_delicacy"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:unfinished_venerable_delicacy"
+        },
+        {
+          "item": "minecraft:sugar"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:unfinished_venerable_delicacy"
+        }
+      ],
+      "type": "create:deploying"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "garnished:unfinished_venerable_delicacy"
+        },
+        {
+          "tag": "garnished:coloured_mastic_paste"
+        }
+      ],
+      "results": [
+        {
+          "id": "garnished:unfinished_venerable_delicacy"
+        }
+      ],
+      "type": "create:deploying"
+    }
+  ],
+  "transitional_item": {
+    "id": "garnished:unfinished_venerable_delicacy"
+  },
+  "type": "create:sequenced_assembly"
+}

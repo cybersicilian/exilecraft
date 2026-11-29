@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create:chromatic_compound",
+      "required": false
+    },
+    {
+      "id": "createchromaticreturn:chromatic_compound",
+      "required": false
+    }
+  ]
+}

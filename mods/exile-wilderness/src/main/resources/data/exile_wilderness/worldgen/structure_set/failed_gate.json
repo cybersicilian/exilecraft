@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:failed_gate",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1701405813,
+    "inner_radius": 300,
+    "outer_radius": 1500,
+    "count": 4,
+    "guaranteed_within": 5000,
+    "min_spacing": 3500,
+    "spacing_growth": 0.2
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/steel"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:storage_blocks/steel",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ],
+  "processing_time": 1620,
+  "results": [
+    {
+      "amount": 810,
+      "id": "createbigcannons:molten_steel"
+    }
+  ],
+  "type": "createbigcannons:melting"
+}

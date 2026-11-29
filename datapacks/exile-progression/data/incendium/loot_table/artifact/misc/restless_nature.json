@@ -1,0 +1,67 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "entity": "this",
+              "function": "minecraft:set_lore",
+              "lore": [
+                {
+                  "color": "#169e7e",
+                  "fallback": "A seed infused by spirits",
+                  "italic": true,
+                  "translate": "incendium.item.restless_nature.desc1"
+                },
+                {
+                  "color": "#169e7e",
+                  "fallback": "with a final wish to regrow",
+                  "italic": true,
+                  "translate": "incendium.item.restless_nature.desc2"
+                },
+                {
+                  "color": "#169e7e",
+                  "fallback": "the lost nature of the Nether",
+                  "italic": true,
+                  "translate": "incendium.item.restless_nature.desc3"
+                },
+                "",
+                {
+                  "color": "#FF8000",
+                  "fallback": "Incendium",
+                  "italic": true,
+                  "translate": "incendium"
+                }
+              ],
+              "mode": "replace_all"
+            },
+            {
+              "entity": "this",
+              "function": "minecraft:set_name",
+              "name": {
+                "color": "#137682",
+                "fallback": "Restless Nature",
+                "italic": false,
+                "translate": "incendium.item.restless_nature.name"
+              }
+            },
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{incendium:{item:'restless_nature'}}"
+            },
+            {
+              "components": {
+                "minecraft:custom_model_data": 1450404
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:snowball",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

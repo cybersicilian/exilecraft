@@ -1,0 +1,25 @@
+{
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:andesite"
+    },
+    "B": [
+      {
+        "tag": "c:nuggets/iron"
+      },
+      {
+        "tag": "c:nuggets/copper"
+      }
+    ]
+  },
+  "pattern": [
+    "BA",
+    "AB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:andesite_alloy"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:crafting_table"
+    },
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "I": {
+      "tag": "c:ingots/copper"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "I#I",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:mason_table"
+  },
+  "type": "minecraft:crafting_shaped"
+}

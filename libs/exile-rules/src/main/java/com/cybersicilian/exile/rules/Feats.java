@@ -17,6 +17,6 @@ public final class Feats {
 
     public enum TakeResult { OK, UNKNOWN, NONE_FREE, ALREADY_TAKEN }
 
-    /** Feats earned by a character level: one at 10, 20, ... 100. */
+    /** Feats earned by a character level: one at 10, 20, 30... with no last one (the level has no cap). */
     public static int earned(int characterLevel) { return Math.max(0, characterLevel) / LEVELS_PER_FEAT; }
 }

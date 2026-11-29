@@ -1,0 +1,27 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "components": {
+        "complicated_bees:comb_type": "complicated_bees:royal"
+      },
+      "items": "complicated_bees:comb",
+      "type": "neoforge:components"
+    }
+  ],
+  "results": [
+    {
+      "id": "complicated_bees:beeswax",
+      "chance": 0.2
+    },
+    {
+      "id": "complicated_bees:honey_droplet",
+      "chance": 0.9
+    },
+    {
+      "id": "complicated_bees:royal_jelly",
+      "chance": 0.2
+    }
+  ],
+  "processing_time": 100
+}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dynamictrees:cocoa",
+      "required": false
+    },
+    {
+      "id": "dynamictrees:apple",
+      "required": false
+    },
+    {
+      "id": "dtquark:ancient_fruit",
+      "required": false
+    },
+    {
+      "id": "dynamictreesplus:saguaro_fruit",
+      "required": false
+    }
+  ]
+}

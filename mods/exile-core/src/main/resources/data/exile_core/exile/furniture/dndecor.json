@@ -1,0 +1,296 @@
+{
+  "dndecor:andesite_frontlight": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dndecor:andesite_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dndecor:black_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:blue_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:brass_frontlight": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dndecor:brass_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dndecor:brown_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:copper_frontlight": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "dndecor:copper_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "dndecor:cyan_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:gold_frontlight": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 2
+  },
+  "dndecor:gold_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 2
+  },
+  "dndecor:gray_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:green_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:industrial_frontlight": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dndecor:industrial_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dndecor:iron_frontlight": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dndecor:iron_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dndecor:light_blue_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:light_gray_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:lime_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:magenta_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:netherite_frontlight": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 5
+  },
+  "dndecor:netherite_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 5
+  },
+  "dndecor:orange_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:pink_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:purple_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:red_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_black_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_blue_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_brown_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_cyan_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_gray_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_green_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_light_blue_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_light_gray_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_lime_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_magenta_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_orange_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_pink_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_purple_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_red_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_white_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:solid_yellow_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:white_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:yellow_container": {
+    "category": "storage",
+    "value": 4,
+    "room": "workshop",
+    "act": 3
+  },
+  "dndecor:zinc_frontlight": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "dndecor:zinc_lamp": {
+    "category": "lamp",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  }
+}

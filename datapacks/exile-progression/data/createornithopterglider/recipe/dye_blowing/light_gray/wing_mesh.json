@@ -1,0 +1,14 @@
+{
+  "type": "garnished:light_gray_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "createornithopterglider:wing_meshes"
+    }
+  ],
+  "results": [
+    {
+      "id": "createornithopterglider:wing_mesh_light_gray",
+      "count": 1
+    }
+  ]
+}

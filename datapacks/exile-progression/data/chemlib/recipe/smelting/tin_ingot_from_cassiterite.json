@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.2,
+  "ingredient": {
+    "item": "chemlib:tin_oxide_dust"
+  },
+  "result": {
+    "id": "chemlib:tin_ingot",
+    "count": 1
+  }
+}

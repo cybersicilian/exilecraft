@@ -1,0 +1,30 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "accept_mirrored": true,
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "I": {
+      "tag": "c:plates/bronze"
+    },
+    "R": {
+      "tag": "c:rods/iron"
+    },
+    "S": {
+      "item": "createaddition:copper_spool"
+    }
+  },
+  "pattern": [
+    "  A  ",
+    " ISI ",
+    "ISRSI",
+    " ISI ",
+    "  A  "
+  ],
+  "result": {
+    "id": "createaddition:alternator",
+    "count": 1
+  }
+}

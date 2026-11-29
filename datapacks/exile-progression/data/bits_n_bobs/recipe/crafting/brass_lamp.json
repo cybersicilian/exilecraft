@@ -1,0 +1,30 @@
+{
+  "category": "building",
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "L": {
+      "item": "bits_n_bobs:lightbulb"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "item": "bits_n_bobs:brass_lamp",
+      "type": "bits_n_bobs:feature_item_enabled"
+    },
+    {
+      "item": "bits_n_bobs:lightbulb",
+      "type": "bits_n_bobs:feature_item_enabled"
+    }
+  ],
+  "pattern": [
+    "B",
+    "L"
+  ],
+  "result": {
+    "count": 1,
+    "id": "bits_n_bobs:brass_lamp"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,47 @@
+{
+  "create:bar_of_chocolate": {
+    "calories": 500,
+    "carbs": 30,
+    "protein": 3,
+    "fat": 14,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "create:chocolate_glazed_berries": {
+    "calories": 300,
+    "carbs": 18,
+    "protein": 1,
+    "fat": 7,
+    "vitamins": 5,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "create:honeyed_apple": {
+    "calories": 250,
+    "carbs": 16,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "create:sweet_roll": {
+    "calories": 450,
+    "carbs": 20,
+    "protein": 5,
+    "fat": 8,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "create:builders_tea": {
+    "calories": 120,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "never"
+  }
+}

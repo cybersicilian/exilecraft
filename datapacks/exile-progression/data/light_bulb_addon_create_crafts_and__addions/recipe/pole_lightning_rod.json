@@ -1,0 +1,20 @@
+{
+  "category": "building",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/iron"
+    },
+    "R": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "pattern": [
+    " R ",
+    " N "
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:pole_lightning_rod"
+  },
+  "type": "minecraft:crafting_shaped"
+}

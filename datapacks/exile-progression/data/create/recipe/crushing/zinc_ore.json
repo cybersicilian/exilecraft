@@ -1,0 +1,22 @@
+{
+  "ingredients": [
+    {
+      "item": "create:zinc_ore"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "create:crushed_raw_zinc"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:crushed_raw_zinc"
+    },
+    {
+      "chance": 0.125,
+      "id": "minecraft:cobblestone"
+    }
+  ],
+  "type": "create:crushing"
+}

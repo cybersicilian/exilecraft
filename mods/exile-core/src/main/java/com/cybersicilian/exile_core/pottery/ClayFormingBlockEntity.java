@@ -1,0 +1,193 @@
+package com.cybersicilian.exile_core.pottery;
+
+import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.pottery.ClayForm;
+import com.cybersicilian.exile.rules.pottery.ClayPattern;
+import com.cybersicilian.exile_core.data.ExileXp;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Clay being formed on the ground: the voxels laid so far ({@link ClayForm}, from the rules), the clay banked, and
+ * the form chosen (its pattern is kept here too, so the client can draw the ghost and a reload can't change a piece
+ * half made).
+ */
+@KeepsState.Exempt("A worksite: clay being formed on the ground; breaking it returns the clay.")
+public class ClayFormingBlockEntity extends BlockEntity {
+    private ClayForm form = new ClayForm();
+    private ResourceLocation formId;
+    private ClayPattern pattern;
+    private ResourceLocation result;
+    private int count = 1;
+    /** Set when the piece is finished, so removing the block hands back no clay. */
+    boolean finished;
+
+    public ClayFormingBlockEntity(BlockPos pos, BlockState state) {
+        super(PotteryRegistry.CLAY_FORMING_BE.get(), pos, state);
+    }
+
+    public ClayForm form() { return form; }
+
+    public ClayPattern pattern() { return pattern; }
+
+    public ResourceLocation result() { return result; }
+
+    /** Layers of the work's outline (the shape you aim at): the working layer is its top. */
+    public int outlineLayers() { return form.outlineLayers(pattern); }
+
+    /** Picks the first form when the clay is first laid. */
+    public void start() {
+        List<PotteryTables.Form> forms = PotteryTables.forms();
+        if (!forms.isEmpty()) choose(forms.get(0));
+        form.addBall();
+        changed();
+    }
+
+    private void choose(PotteryTables.Form f) {
+        formId = f.id();
+        pattern = f.pattern();
+        result = f.result();
+        count = f.count();
+    }
+
+    /** Steps to the next (or previous) form in the table and says which it is. */
+    public void cycle(ServerPlayer player, boolean back) {
+        List<PotteryTables.Form> forms = PotteryTables.forms();
+        if (forms.isEmpty()) {
+            player.displayClientMessage(Component.translatable("exile_core.pottery.no_forms"), true);
+            return;
+        }
+        int i = -1;
+        for (int k = 0; k < forms.size(); k++) if (forms.get(k).id().equals(formId)) i = k;
+        int next = Math.floorMod(i + (back ? -1 : 1), forms.size());
+        choose(forms.get(next));
+        changed();
+        player.displayClientMessage(Component.translatable("exile_core.pottery.form",
+                resultName(), next + 1, forms.size(), pattern.balls(ClayForm.VOXELS_PER_BALL)), true);
+    }
+
+    private Component resultName() {
+        return result == null ? Component.literal("?") : BuiltInRegistries.ITEM.get(result).getDescription();
+    }
+
+    /** Lays a voxel at column (x, z), banking a clay ball from {@code held} when the bank is empty. */
+    public void add(ServerPlayer player, ItemStack held, int x, int z) {
+        if (pattern == null) {
+            player.displayClientMessage(Component.translatable("exile_core.pottery.no_forms"), true);
+            return;
+        }
+        int y = form.workingLayer(pattern);
+        ClayForm.Add r = form.add(pattern, x, z);
+        if (r == ClayForm.Add.NEEDS_CLAY) {
+            if (!player.getAbilities().instabuild) held.shrink(1);
+            form.addBall();
+            r = form.add(pattern, x, z);
+        }
+        if (r != ClayForm.Add.ADDED) return;
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.MUD_PLACE, SoundSource.BLOCKS, 0.5f, 1.4f);
+        squish(x, y, z, true);
+        if (form.matches(pattern)) finish(player);
+        else changed();
+    }
+
+    /** Pinches away the top voxel of column (x, z). */
+    public void pinch(int x, int z) {
+        int y = form.pinch(x, z);
+        if (y < 0) return;
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.MUD_BREAK, SoundSource.BLOCKS, 0.4f, 1.6f);
+        squish(x, y, z, false);
+        changed();
+    }
+
+    /**
+     * A press or a pinch, heard and seen by everyone nearby: a soft squish and a few crumbs of clay off the voxel.
+     * Pressing spreads them low and wide; pinching flicks them up. The press or pinch tween itself is the renderer's.
+     */
+    private void squish(int x, int y, int z, boolean press) {
+        if (!(level instanceof ServerLevel server)) return;
+        double v = 1.0 / ClayPattern.SIZE;
+        double cx = worldPosition.getX() + (x + 0.5) * v, cy = worldPosition.getY() + (y + 1) * v, cz = worldPosition.getZ() + (z + 0.5) * v;
+        server.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.CLAY_BALL)), cx, cy, cz,
+                press ? 4 : 3, press ? 0.06 : 0.02, 0.01, press ? 0.06 : 0.02, press ? 0.03 : 0.08);
+        server.playSound(null, worldPosition, SoundEvents.SLIME_SQUISH_SMALL, SoundSource.BLOCKS, 0.25f,
+                (press ? 1.3f : 1.7f) + server.random.nextFloat() * 0.2f);
+    }
+
+    private void finish(ServerPlayer player) {
+        if (level == null) return;
+        finished = true;
+        ItemStack out = new ItemStack(BuiltInRegistries.ITEM.get(result), Math.max(1, count));
+        int left = form.ballsLeftOver();
+        // Construction XP, through Core's one award path; a bigger piece is more work
+        ExileXp.award(player, Skill.CONSTRUCTION, 2.0 + pattern.voxels() / 24.0);
+        level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        Block.popResource(level, worldPosition, out);
+        if (left > 0) Block.popResource(level, worldPosition, new ItemStack(Items.CLAY_BALL, left));
+        level.playSound(null, worldPosition, SoundEvents.MUD_BRICKS_PLACE, SoundSource.BLOCKS, 0.8f, 1.0f);
+        player.displayClientMessage(Component.translatable("exile_core.pottery.formed", out.getHoverName()), true);
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    // --- saving ----------------------------------------------------------------------------------------------
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        write(tag);
+    }
+
+    private void write(CompoundTag tag) {
+        tag.putLongArray("voxels", form.layers());
+        tag.putInt("banked", form.banked());
+        if (formId != null) tag.putString("form", formId.toString());
+        if (pattern != null) tag.putLongArray("pattern", pattern.layers());
+        if (result != null) tag.putString("result", result.toString());
+        tag.putInt("count", count);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        form = new ClayForm(tag.getLongArray("voxels"), tag.getInt("banked"));
+        formId = tag.contains("form") ? ResourceLocation.tryParse(tag.getString("form")) : null;
+        long[] p = tag.getLongArray("pattern");
+        pattern = p.length > 0 ? new ClayPattern(p) : null;
+        result = tag.contains("result") ? ResourceLocation.tryParse(tag.getString("result")) : null;
+        count = tag.contains("count") ? tag.getInt("count") : 1;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        write(tag);
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+}

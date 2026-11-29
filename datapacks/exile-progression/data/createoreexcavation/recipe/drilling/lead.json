@@ -1,0 +1,15 @@
+{
+  "drill": {
+    "tag": "createoreexcavation:drills"
+  },
+  "output": [
+    {
+      "id": "tfmg:raw_lead"
+    }
+  ],
+  "priority": 0,
+  "stress": 256,
+  "ticks": 600,
+  "type": "createoreexcavation:drilling",
+  "veinId": "createoreexcavation:ore_vein_type/lead"
+}

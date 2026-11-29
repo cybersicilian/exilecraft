@@ -1,0 +1,8 @@
+{
+  "createharmonics:andesite_jukebox": {
+    "category": "decor",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  }
+}

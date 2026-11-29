@@ -1,0 +1,23 @@
+{
+  "key": {
+    "/": {
+      "item": "minecraft:acacia_slab"
+    },
+    "X": {
+      "tag": "c:chests/wooden"
+    },
+    "R": {
+      "tag": "c:dusts/resonium"
+    }
+  },
+  "pattern": [
+    "/R/",
+    "/X/",
+    "///"
+  ],
+  "result": {
+    "count": 1,
+    "id": "storagedrawers:acacia_half_drawers_1"
+  },
+  "type": "minecraft:crafting_shaped"
+}

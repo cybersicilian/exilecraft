@@ -1,0 +1,30 @@
+{
+  "quark:crab_leg": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "quark:cooked_crab_leg": {
+    "calories": 260,
+    "carbs": 0,
+    "protein": 10,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "quark:ancient_fruit": {
+    "calories": 120,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "raw",
+    "group": "fruit"
+  }
+}

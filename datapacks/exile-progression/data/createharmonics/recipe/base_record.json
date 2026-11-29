@@ -1,0 +1,29 @@
+{
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "D": {
+      "tag": "c:music_discs"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "Q": {
+      "item": "create:polished_rose_quartz"
+    },
+    "a": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "pattern": [
+    "AQA",
+    "IDI",
+    "aIa"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createharmonics:ethereal_record_base"
+  },
+  "type": "minecraft:crafting_shaped"
+}

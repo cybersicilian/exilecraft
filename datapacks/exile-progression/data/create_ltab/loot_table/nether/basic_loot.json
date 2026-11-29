@@ -1,0 +1,112 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minecraft:string",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 3,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "name": "minecraft:iron_nugget",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 4,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "name": "minecraft:leather",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 2,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "name": "minecraft:gilded_blackstone",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 4,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "name": "minecraft:gold_ingot",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 2,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ],
+      "rolls": {
+        "max": 1,
+        "min": 0
+      }
+    },
+    {
+      "entries": [
+        {
+          "name": "minecraft:obsidian",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 4,
+        "min": 2
+      }
+    },
+    {
+      "entries": [
+        {
+          "name": "minecraft:fire_charge",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 2,
+        "min": 0
+      }
+    }
+  ],
+  "random_sequence": "create_ltab:normal/basic_loot",
+  "type": "minecraft:chest"
+}

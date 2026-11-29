@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:dusts/ash"
+    },
+    {
+      "tag": "c:dusts/ash"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:potassium_hydroxide_dust",
+      "count": 1
+    }
+  ]
+}

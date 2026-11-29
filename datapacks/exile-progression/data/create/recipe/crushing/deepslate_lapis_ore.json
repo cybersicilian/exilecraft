@@ -1,0 +1,23 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_lapis_ore"
+    }
+  ],
+  "processing_time": 350,
+  "results": [
+    {
+      "count": 12,
+      "id": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.5,
+      "id": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.125,
+      "id": "minecraft:cobbled_deepslate"
+    }
+  ],
+  "type": "create:crushing"
+}

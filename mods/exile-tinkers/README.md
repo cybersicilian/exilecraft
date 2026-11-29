@@ -25,13 +25,17 @@ rarity. Everything that crosses is data.
 
 ## Tool types and modifiers
 
-- **Spear** (`exile_tinkers:spear`): small blade, tough handle, binding. A polearm with the `reach` trait; not thrown.
+- **Spear** (`exile_tinkers:spear`): small blade, tool handle, binding. A polearm with the `reach` trait; not thrown.
   Tinkers' javelin stays the thrown spear.
-- **Warhammer** (`exile_tinkers:warhammer`): hammer head, tough handle, large plate. Its trait `smash`
+- **Warhammer** (`exile_tinkers:warhammer`): hammer head, tool handle, large plate. Its trait `smash`
   (`modifier/SmashModifier`) is the fall-scaled hit: land a blow after a 1.5-block fall for extra damage per block
   (capped at +15), no fall damage, and a shove to everything near the target. Tinkers' sledge hammer stays the mining tool.
 - **Wings**: Tinkers' own `wings` modifier on chestplates is the pack's flight. Its recipe is overridden to phantom
   membranes on cobalt (no vanilla elytra in the pack).
+- **One handle**: Tinkers' tough handle is merged into the tool handle (`tools/gen_one_handle.py`, rerun against the
+  jar's data after a Tinkers update). Every tool that took a tough handle takes a tool handle in that slot, so the
+  cleaver, excavator and scythe take 2 tool handles; a heavier grip is always "takes 2 handles", never another part.
+  Every recipe for the tough handle and its casts is off, it is out of piglin bartering, and the ledger hides it.
 - **Fishing rod**: Tinkers' own `fishing_rod` is reused as is.
 - Models reuse Tinkers' javelin and sledge hammer part sprites for now; own art is a follow-up.
 
@@ -49,3 +53,43 @@ rarity. Everything that crosses is data.
 
 The forging step (heat, shape, quench), the Resonance conversion of enchanting and anvil costs, the Curios slot group,
 own tool art and the removal of vanilla gear recipes and spawn equipment are tracked on #6's follow-up issues.
+
+## Act 0: by hand (`act0/`, #156)
+
+The first tools come from knapping, with no menu (design doc "By hand" tab). Kept in its own package and data
+folders; one line in `ExileTinkers` calls `Act0.register`.
+
+- **Ground clutter** (`world/`): loose rocks (stone, andesite, granite, diorite, tuff, deepslate, basalt, sandstone,
+  limestone, calcite) scattered over the Overworld, thicker on riverbanks and beaches; the rock matches the stone
+  under the soil (`LooseRockFeature`). Fallen sticks under forest, taiga and jungle trees (1 to 3 sticks).
+- **Knapping** (`knapping/`): sneak-use a stone from `#exile_tinkers:knapping_stones` on the top of any solid block
+  to lay it down as an 8x8 knapping stone. Sneak-use it to turn the head wheel (its outline shows on the stone), or
+  just start: the first chip struck picks the first head that doesn't keep it. Strike chips away with any stone
+  (`#exile_tinkers:hammerstones`); striking a chip the head keeps splits the piece. When only the head is left it goes
+  into your hand as a Tinkers part of the stone's material, and trains Smithing (only below Smithing 10; the first of
+  each head counts five times). Anyone can work a stone, so two players can knap one piece. The fit rule is
+  `com.cybersicilian.exile.rules.knapping.KnapGrid` in `libs/exile-rules` (tested), which is why this mod now needs
+  Exile Core at compile time and at runtime.
+- **Data**: heads in `data/exile_tinkers/exile/knapping/<name>.json` (pattern rows, result part, wheel order, optional
+  material filter); stone families in `.../knapping/stones/<family>.json` (items or tag, `knappable`, Tinkers material,
+  display block). Hard: flint, obsidian, basalt, andesite, granite, Verdigris chert (an empty tag for Frontier to
+  fill). Soft (crumbles when laid): stone, diorite, tuff, deepslate, sandstone, limestone, calcite.
+- **Handles and bindings**: on the crafting grid, since the part builder is gone at Act 0 (`recipe/act0/`): two
+  sticks make a wood tool handle, two string or two vines (or a Farmer's Delight rope) a
+  binding, a stick two arrow shafts, a feather a fletching. Heads and these parts assemble at the Tinker Station.
+- **Bindings by hand, any biome**: short or tall grass and ferns drop plant fibre (bare hands 1 in 3; a blade in
+  `#exile_tinkers:fibre_cutters` 3 in 4, one or two), via Mantle `add_entry` loot modifiers
+  (`loot_modifiers/plant_fibre*.json`); three fibre twist into cordage on the stump. Stripping any log in
+  `#minecraft:logs` sheds a bark strip (`act0/BarkStrips`, a `BlockToolModificationEvent` listener). Adult hoofed
+  animals (`#exile_tinkers:drops_rawhide`) drop one or two rawhide strips (`loot_modifiers/rawhide.json`). Two of
+  any make a binding of its own tier 0 material: `exile_tinkers:cordage` (trait `exile_tinkers:retwined`, repairs
+  with fibre), `exile_tinkers:bark` (Tinkers' `stripping`), `exile_tinkers:rawhide` (Tinkers' `hydraulic`).
+  Cordage joins `#exile_core:cordage`, so it ties the bow drill, stakes and basket. The dagger needs no binding,
+  which keeps the first knife free of the loop. Walkthrough: `docs/act0-first-hour.md`. Placeholder textures:
+  `tools/gen_binding_textures.py`.
+- **Gates**: the part builder's recipe now needs an iron ingot (Act 1); vanilla wooden and stone tool recipes are
+  removed. Redwood logs count as Tinkers wood and leave redwood planks.
+- **`TinkersParts.part(ResourceLocation part, String material)`**: builds a Tinkers part of a material (used by
+  knapping; for other mods' moulds and pours). Without depending on this mod, the same stack is the part item with
+  `minecraft:custom_data` `{"Material": "tconstruct:copper"}`.
+- Data is generated by `tools/gen_act0.py`; rerun it after editing.

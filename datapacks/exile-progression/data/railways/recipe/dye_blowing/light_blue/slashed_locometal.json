@@ -1,0 +1,14 @@
+{
+  "type": "garnished:light_blue_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "railways:palettes/dye_groups/slashed"
+    }
+  ],
+  "results": [
+    {
+      "id": "railways:light_blue_slashed_locometal",
+      "count": 1
+    }
+  ]
+}

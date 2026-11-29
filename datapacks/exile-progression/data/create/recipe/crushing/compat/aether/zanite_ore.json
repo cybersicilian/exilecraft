@@ -1,0 +1,33 @@
+{
+  "ingredients": [
+    {
+      "ingredients": [
+        {
+          "item": "aether:zanite_ore"
+        }
+      ],
+      "type": "neoforge:compound"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "aether",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "processing_time": 350,
+  "results": [
+    {
+      "id": "aether:zanite_gemstone"
+    },
+    {
+      "chance": 0.75,
+      "id": "aether:zanite_gemstone"
+    },
+    {
+      "chance": 0.125,
+      "id": "aether:holystone"
+    }
+  ],
+  "type": "create:crushing"
+}

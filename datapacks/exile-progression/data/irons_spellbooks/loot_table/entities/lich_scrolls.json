@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:entities/lich/magic_missile"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:entities/lich/ray_of_siphoning"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:entities/lich/raise_dead"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "irons_spellbooks:entities/lich/fortify"
+        }
+      ]
+    }
+  ]
+}

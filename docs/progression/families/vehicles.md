@@ -1,0 +1,221 @@
+# Vehicles family
+
+Mods: Create Aeronautics 1.3.3 (bundles Simulated, Offroad; Sable 2.0.6 is the physics library, no items), Ballast,
+Ornithopter Glider, Create Jetpack, Steam 'n' Rails (`railways`), Train Parts, Bells & Whistles, Blocks & Bogies
+(`create_bb`), Railways Untold, Track Map, Railways Navigator, Pantographs & Wires, Create Big Cannons, Guardian Beam
+Defense. Ledger: `ledger/vehicles.csv` (205 rows, every id of the 15 namespaces covered: 1,714 ids).
+
+## What was checked
+
+Every item, block, recipe (about 1,500), loot table, tag, data map, world preset and installed config of the 15 jars
+(content index and `/home/user/pack-configs`), against design.md (Vehicles, Redundancy audit, Audit 2026-11-28,
+Units, Finite world, Wiring), materials.md (newer copy: fuels, rubber, steel, bronze, cast iron), skills-and-perks.md,
+issue #30, #45, #106 and docs/worldgen.md. Loot: only block drops, CBC boring scrap and the conductor (0-1 andesite
+alloy); no structure loot, no gear. Worldgen: Railways Untold's track network, Simulated's two test world presets.
+
+## Act ladder
+
+| Act | Vehicles | Weapons and defense |
+| --- | --- | --- |
+| 0-2 | Core carts (hook, #30); locometal and smokestack decor (iron); the glider from Act 1 once the Tailoring 70 Outfitter perk is taken | |
+| 3 | Physics assembler (bronze) opens built vehicles: wheels, rubber tires, steering, portable engines, springs, winches, propellers and boats, navigation table (Exploration 30), ballast | Artillery: mounts and carriages need bronze; log, wrought iron, cast iron and bronze cannons, solid shot, grapeshot, mortar, smoke, powder charges, basic fuzes; basic guardian beam turret |
+| 4 | Borehead and rock cutting wheel (steel): the excavator; hot-air balloons (steel burner); jetpack hover pack; sensors and Create-link receivers (wiring Act 4) | Steel: built-up cannons, screw breeches, autocannons (steel spring wire), HE, AP, shrapnel and fluid shells, nitro, proximity fuzes |
+| 5 | Trains: Steam 'n' Rails, Train Parts, Bells & Whistles, bogeys, navigator, catenary masts; gyroscopic autopilot (smart propeller, gimbal); docking | Nethersteel cannons; advanced turret (elder guardian, 10 targets) |
+| 7 | Electric trains: pantograph and tensioning device (nickel) on the one FE network | |
+| 8 | Levitite airships (End stone) | |
+
+Pantographs are Act 7 FE, not the Act 3 Crafts and Additions bridge: the catenary is an overhead form of the one FE
+network, only for trains.
+
+## What the data pack, configs and Core data change
+
+- **Data pack** (`datapacks/exile-progression/data/<ns>/`): 273 recipes removed (242 of them tracks for wood mods not in the pack, 3 wave 3 folds), 30 rewritten or restored, 3 tags. Rewrites put
+  each rung on its act material: physics assembler +bronze sheet; tires dried kelp -> `#c:ingots/rubber`; borehead,
+  rock cutting wheel and hot-air burner -> steel sheet; jetpack elytra -> propeller, brass -> steel; wing mesh elytra
+  piece -> leather; cannon mounts and wheels iron -> bronze sheet; HE, AP, shrapnel, fluid shells and AP shot iron ->
+  steel; CBC steel and nethersteel melt only superheated (Blazing); pantograph and tensioning device -> nickel; the
+  engine assembly line no longer drops an iron helmet. Tags: `#createornithopterglider:ropes` += `#c:ropes`;
+  `#createbigcannons:nitro_acidifiers` = saltpeter (was redstone); `#aeronautics:burner_fire` += coke block.
+- **Configs**: `pack/defaultconfigs/railways-server.toml` (`realisticTrains = true`: trains burn fuel);
+  `pack/defaultconfigs/createbigcannons-server.toml` (shells and smoke don't load chunks);
+  `pack/config/create_jetpack-common.toml` (`heightAboveGroundLimit = 8`: hover, not flight);
+  `pack/config/railways-untold/config.toml` (no generation, no starting train or station);
+  `pack/config/create-track-map.json` (`enable: false`; full file, JSON has no comments).
+- **Core data**: `exile/machine_xp/{simulated,aeronautics,offroad,railways,createbigcannons,creategbd,pantographsandwires}.json`
+  (Engineering for building engines, assemblers, propeller bearings, mounts, cannon builders, turrets and the like).
+
+## Cuts (full list in the ledger and cuts.md)
+
+Steam vent -> hot-air burner. Mounted potato cannon -> CBC autocannons. Aviator's goggles -> Create goggles (gear).
+Elytra piece, its elytra and elytra-crushing recipes -> leather in the wing mesh. Glider rope -> `#c:ropes` (merge).
+Netherite jetpack -> jetpack. Benchcart -> the workbench station. Tracks for seven wood mods not in the pack -> pack
+woods. Railways Untold's starting train -> trains built at Act 5. CBC: bronze, cast iron, steel ingots, blocks,
+nuggets and molten fluids -> the one `#c:` item (merge); its steel, three bronze, cast-iron and cast-iron-nethersteel
+recipes -> the materials family's one recipe each; traffic cone, creative ammo container and crafting wand.
+Pantographs: copper wire, iron rod, coke, coke block, coke dust (merge) and the book-and-pencil recipe. Beam reactor
+helmet -> the turret. Creative physics staff.
+
+## Hooks needed (each becomes an issue)
+
+1. **Core: machine XP for the vehicle mods.** What: one guarded compat class per mod calling `MachineBuilding.watch`
+   for simulated, aeronautics, offroad, railways, createbigcannons, creategbd, pantographsandwires. Why: the
+   machine_xp files are written but unread. Where: `exile_core.compat`. Done when placing a physics assembler pays
+   Engineering once per position.
+2. **Vehicles train Exploration and their work skill (#30).** What: Exploration XP per distance driven, flown or
+   ridden; work heads train their job skill (borehead Mining, plow Farming) and deplete the ground like hands. Why:
+   skills, not a vehicle skill (design). Where: Core, a Sable sub-level and train tick hook. Done when a 1 km drive
+   pays Exploration and a borehead pays Mining.
+3. **Vehicle fuel from the one fuel table (#35).** What: portable engine, hot-air burner and train liquid fuel read
+   `exile/fuels` in MJ; generate `railways_liquid_fuel` data from it; tooltips show engine power in W and fuel per km.
+   Why: one fuel table, units in J and W. Where: Core fuels and a generated data file. Done when a train burns 4 MJ
+   per coal and the engine tooltip reads in kW.
+4. **Cut Simulated's redstone logic blocks when wiring lands.** What: cut the redstone accumulator and inductor. Why:
+   wiring replaces redstone. Where: the two `hook` rows in vehicles.csv. Done when Core's logic gates exist and the
+   rows are `cut`.
+5. **Cut CBC's gas mask when the respirator lands.** What: cut `createbigcannons:gas_mask`. Why: helmets are Tinkers;
+   gear is adding a respirator helmet modifier (toxins). Where: vehicles.csv `hook` row. Done when the modifier keeps
+   out CBC gas and the mask is cut.
+6. **Pollution raids meet turrets and cannons.** What: Core's pollution trigger and Frontier's raiders target
+   polluting bases from Act 3; turret damage scales with the raid's act band. Why: base defense is tied to pollution
+   (Abiotic ideas). Where: Core pollution, Frontier spawns, `creategbd` config. Done when a polluting base draws a
+   raid that a basic turret can hold.
+7. **Glider perk unlocks the glider.** What: the Outfitter perk Glider (Tailoring 70) unlocks the ornithopter recipe.
+   Why: the glider is that perk's item (design call 1). Where: Core perk verbs, recipe gate. Done when the recipe
+   fails without the perk.
+8. **Vehicle parts in every pack wood and metal.** What: Steam 'n' Rails tracks for redwood, rubber, date palm and
+   mango; Bells & Whistles pilots, steps and grab rails in tin, zinc, bronze, steel and the act metals. Why: logical
+   completion. Where: our datagen (Every Compat doesn't cover them) and the art pipeline. Done when the family test
+   finds no gap.
+9. **Steam 'n' Rails smoke test.** What: start a server with the unofficial 1.21.1 port (0.2.1; hexcasting and
+   voicechat optional deps), run a train, check CBC casts take Tinkers' molten metal and that pantograph wires move no
+   FE without a tensioning device. Why: an unofficial port is the biggest crash risk. Where: the Mac dev instance.
+   Done when all three pass or the failures have issues.
+
+## Requests to other families
+
+- **materials**: unify the CBC and Pantographs duplicates above; adopt `pantographsandwires:graphite_ingot` as
+  carbon's graphite and nethersteel as an Act 5 Nether alloy (or name its replacement); confirm `#c:ingots/rubber` is
+  the vulcanized rubber tag (tires use it); put Tinkers' molten cast iron in `#c:molten_cast_iron` (fluid) so the
+  smeltery feeds cast-iron cannon casts; bronze and steel sheets and nickel ingots in every form.
+- **vanilla**: drop `simulated:airship_ready` and `simulated:end_sea` from `#minecraft:world_preset/normal` (test
+  presets); keep `minecraft:blast_furnace` craftable or tell us (portable engine recipe).
+- **gear**: the jetpack is worn in the chest slot: confirm it gives no armor, or move it to a Curios back slot; the
+  plunger launcher is treated as a tool, not a weapon; Tinkers wings at Act 8 are assumed by the glider and jetpack
+  verbs; a respirator modifier for the gas mask.
+- **create-core**: Create's trains (track, station, bogeys, controls, railway casing) at Act 5, the design's train
+  rung, so Steam 'n' Rails lines up.
+- **bosses**: guardians (monuments) in the Act 3 band and elder guardians as an Act 5 Overworld boss, as the turret
+  capacitors assume.
+
+## Design calls
+
+1. **Jetpack and glider against Tinkers wings.** Options: keep both with their own verbs; cut both (wings only);
+   keep only the glider. Recommend and applied: keep both. The glider rides updrafts and can't climb (it is the
+   Tailoring 70 perk "Glider"); the jetpack is a builder's hover pack capped at 8 blocks above ground (Act 4, steel);
+   wings are true flight. The netherite jetpack is cut.
+2. **Balloons before airships.** Options: hot-air balloons at Act 4 and levitite airships at Act 8; or all lift at
+   Act 8 as the design's vehicle table says (and cut envelopes and the burner, since two lift systems at one act is
+   one job done twice). Recommend and applied: balloons at Act 4 (fuelled, slow, polluting), levitite at Act 8
+   (fuel-free, holds altitude); the steam vent is cut.
+3. **Railways Untold.** It lays track from spawn (the Foundry's Wake Hall, inside the 512-block exclusion) across the
+   act rings, clears 3 by 6 blocks along it and gives a free train at Act 0. Options: drop the mod; re-enable it as
+   the old order's derelict lines (no train, starting outside the exclusion, stations at Commons villages, so the
+   coach stops' rail links run on it, after a Lens tour); keep it off. Recommend: the derelict-lines version once
+   world generation agrees. Applied: generation off.
+4. **Track Map** serves a web map of the rail network on port 3876, outside the game, where maps are the Ledger's
+   job. Options: drop the mod; keep it as a server-side dispatcher page. Recommend: drop. Applied: disabled.
+5. **Artillery from Act 3, not Act 1.** Cast iron is an Act 1 metal, but every cannon now needs a bronze mount or
+   carriage, so artillery opens with base defense and pollution raids at Act 3. Option: Act 1 log and cast-iron
+   cannons for early defense. Applied: Act 3.
+
+## Wave 2
+
+- **Holes: zero** (`check_holes.py --family vehicles`). Disabled the 242 track recipes for wood mods not in the pack (they
+  made and used the cut tracks). The jetpack needed `create:copper_backtank`, which create-core cut: it now takes a
+  Create fluid tank (the jetpack holds its own air) as a plain mechanical crafting recipe. With `--all`, two lines
+  remain and are fine: `#c:water` and `#c:honey` are fluid tags (NeoForge and Create fill them). The empty legacy
+  `#c:glass` in the metro window became `#c:glass_blocks`.
+- **TFMG's jar disables CBC recipes** (materials' question): the basin forge compacting (molten metal to ingots), the
+  steel melts and CBC's only nethersteel recipe. Forge compacting stays off (Tinkers casting tables make ingots, and
+  cannon casts take the fluid). Our data pack wins for the steel and nethersteel melts (superheated) and restores
+  `mixing/alloy_nethersteel_steel`, or nethersteel cannons would be uncraftable.
+- **R2**: Steam 'n' Rails stays at Act 5. create-core's note that trains open at Act 4 is replaced by R2 (Act 5).
+  Things and Misc's blaze balloon and portable whistle are create-core's rows at Act 4, beside our hot-air balloons
+  at Act 4: the blaze balloon is a second envelope heater only if it lifts Aeronautics envelopes (create-core to check;
+  if so, one of the two goes).
+- **create-power**: Stats & Power's autopilots and flight computer are cut, which fits (Aeronautics' gyroscopic
+  autopilot is the one). Diesel's Track Layer's Bag is create-power's item: it should sit at Act 5 with trains. The
+  canister is the one portable fuel can; our portable fuel interface is a train's refuelling port, not a can.
+- **late-tech**: Cosmonautics rides on Aeronautics and Sable, which stay in through Act 9; the vehicle table's
+  "9 | CelesTech rockets" row becomes Cosmonautics rockets.
+- **materials** answered our requests: graphite, nethersteel and `#c:ingots/rubber` as we used them; `#c:molten_cast_iron`
+  now holds Tinkers' cast iron.
+- **R1** (oil) doesn't touch us: no vehicle mod makes fuel; engines burn what the fuel table lists.
+- **Generator**: `tools/progression/generators/vehicles/gen_dp.py` (with `ci.py`) writes every data pack file. The
+  ledger generator was overwritten in the shared scratch folder, so `ledger/vehicles.csv` is now maintained by hand.
+
+## Wave 3
+
+Consolidation against `consolidate/vehicles.md` (re-run after the changes: 3 lookalikes, 3 deadends, 6 chains left, every one handled below). Totals: 0 merges inside vehicles, 3 cuts by fold, 3 recipes rewritten, 2 merges requested from other families.
+
+**Folds (one-recipe steps with no verb of their own; recipes disabled, ledger `cut` rows with `replaced_by`):**
+
+- `createbigcannons:empty_powder_charge` into `createbigcannons:powder_charge`: the charge is now shapeless packed gunpowder, two string and a wool. The empty bag was a crafting-grid step with no machine.
+- `createbigcannons:hardened_nitro` into `createbigcannons:milling/nitropowder`: the furnace step added nothing; the millstone grinds congealed nitro straight to nitropowder (same yield, 2).
+- `createbigcannons:pair_of_cannon_wheels` into `createbigcannons:cannon_carriage`: the bottom row is now bronze sheet, log, bronze sheet. My wave 1 bronze override of the wheels is replaced by this, so the carriage stays an Act 3 bronze item.
+
+**Lookalikes:**
+
+- Music discs: kept. Each disc is a different song, so a different job.
+- Throttle lever: request to decor (below). Vehicles keeps `simulated:throttle_lever`.
+- Track buffer: request to create-core (below). Vehicles keeps `railways:buffer`.
+
+**Deadends (all kept, each has a use outside recipes):**
+
+- `createbigcannons:quickfiring_mechanism`: kept. It is applied in the world to a sliding breech to make a quick-firing breech.
+- `createbigcannons:ram_rod`: kept. It is the hand tool that loads and clears a cannon.
+- `pantographsandwires:wire_coil`: kept. It is the tool that strings catenary wire between poles.
+
+**Chains kept:**
+
+- `aeronautics:end_stone_powder`: kept, because crushing is a machine step.
+- `createbigcannons:packed_gunpowder`: kept, because compacting is a machine step and it is also the cannon's loose charge block.
+- `createbigcannons:spring_wire`: kept. It is cut on a saw and then feeds a sequenced assembly.
+- `simulated:engine_assembly`: kept. It is the sequenced assembly's own product.
+- `pantographsandwires:empty_wire_coil`: kept. It is the coil's empty state; it is filled with wire to make the wire coil.
+- `simulated:rope_coupling`: kept. It is a placed block that couples ropes between assemblies, and the plunger launcher also takes it.
+
+**Beyond the script, kept as different jobs:**
+
+- Honey glue (Aeronautics, marks a physics assembly) vs Create super glue (contraptions): different machines read them.
+- Symmetric sails: these are shape variants of Create's sails, not a second windmill.
+- CBC basin melting: this is the same metal-to-fluid job as the Tinkers smeltery, but it feeds cannon casts. I checked that no route reaches steel or nethersteel earlier this way: steel and nethersteel melting needs superheat (wave 1).
+- Conductor whistle vs create-core's portable whistle: these do different jobs. The conductor whistle calls a train's conductor, while the portable whistle only plays a sound.
+- One mounted gun, one envelope heater, one rope, one coke, one wire and one rod were already settled in wave 1.
+
+**Requests (Wave 3):**
+
+- create-core: merge `create_things_and_misc:train_stop` into `railways:buffer`. They do the same job (a track-end stop). Steam 'n' Rails has the fuller family: narrow, wide and mono buffers, and headstocks. Disable train_stop's recipe and add a `merge` row with `replaced_by` `railways:buffer`.
+- decor: merge `bits_n_bobs:throttle_lever` into `simulated:throttle_lever`, if the Bits 'n' Bobs lever only sets a redstone or kinetic level. Simulated's lever is the one that drives vehicle engines, and vehicles owns vehicle controls. If the Bits 'n' Bobs lever does something Simulated's cannot, keep both with a note.
+
+## Wave 3b
+
+Colour framework (frameworks.md, "Requests to families", vehicles 1). `gen_dp.py` writes 304 `garnished:<colour>_dye_blowing` recipes and 18 `create:splashing` recipes, plus 19 item tags:
+- `<ns>:dyed/<set>`, the coloured members of each set, used as the splashing input so that a base never washes into itself;
+- `simulated:dyeable_handles`.
+
+Every recipe sits under `data/<ns>/recipe/dye_blowing/<colour>/<set>.json` or `splashing/<set>.json`. One ledger row covers them: `mechanic:vehicles:fan_dyeing`.
+
+The 19 sets are:
+- Steam 'n' Rails' 14 locometal shapes and boilers. The input is the mod's own `railways:palettes/dye_groups/*` tag, and splashing returns the undyed locometal. Stonecut cycling within a colour needs nothing.
+- Conductor caps. They wash to white, because no undyed cap is craftable.
+- Aeronautics envelopes. These get dye blowing only, because Aeronautics already ships `envelope_washing`.
+- Simulated handles, which wash to the iron handle.
+- Nameplates, which wash to white.
+- Ornithopter wing meshes, which wash to the plain mesh.
+
+These sets are left out:
+- Ornithopter gliders: a fan makes a fresh stack, which would repair a worn glider. A glider takes its colour from the wing mesh it is crafted with.
+- Simulated portable engines keep their grid recipe, as frameworks asked.
+- Symmetric sails have one item, and their colour follows Create's sails, which are create-core's request.
+- Pantograph insulators come in two colours only, so they are not a colour set.

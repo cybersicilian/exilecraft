@@ -31,11 +31,13 @@ class ProgressTest {
         assertEquals(0, CharacterLevel.xpForLevel(1));
         assertEquals(75, CharacterLevel.xpForLevel(2));
         assertEquals(75 + 87.5, CharacterLevel.xpForLevel(3));
-        for (int l = 1; l < CharacterLevel.MAX_LEVEL; l++) {
+        for (int l = 1; l < 300; l++) {
             assertEquals(CharacterLevel.xpForLevel(l) + CharacterLevel.costToNext(l), CharacterLevel.xpForLevel(l + 1), 1e-9);
             assertEquals(l, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(l)));
         }
-        assertEquals(100, CharacterLevel.levelForXp(1e9));
+        assertTrue(CharacterLevel.levelForXp(1e9) > 100, "no cap at 100");
+        assertEquals(149, CharacterLevel.levelForXp(CharacterLevel.xpForLevel(150) - 0.5));
+        assertEquals(12, Feats.earned(125));
     }
 
     @Test
@@ -56,11 +58,12 @@ class ProgressTest {
     }
 
     @Test
-    void everySkillAt99PassesTheCap() {
+    void everySkillAt99GoesPastTheOldCapOf100() {
         Progress p = new Progress();
         for (Skill s : Skill.values()) p.addXp(s, XpCurve.xpForLevel(99));
-        assertEquals(100, p.characterLevel());
-        assertEquals(99, p.perkPointsEarned());
+        assertEquals(124, p.characterLevel());
+        assertEquals(123, p.perkPointsEarned());
+        assertEquals(12, p.featsEarned());
     }
 
     @Test

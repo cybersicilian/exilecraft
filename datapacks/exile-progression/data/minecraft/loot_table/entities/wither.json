@@ -1,0 +1,6 @@
+{
+  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 6. Overrides Incendium's table, which dropped a named netherite sword (no vanilla gear). The nether star comes from the Wither's code.",
+  "type": "minecraft:entity",
+  "pools": [],
+  "random_sequence": "minecraft:entities/wither"
+}

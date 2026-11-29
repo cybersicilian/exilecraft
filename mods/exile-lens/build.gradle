@@ -44,6 +44,7 @@ neoForge {
     runs {
         client {
             client()
+            jvmArgument '-Xmx6G'  // far render distances for tours need the memory (the slider clamps without it)
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             // ./gradlew runClient -PlensTour=survey [-PlensSeed=2027] makes a fresh world, runs the tour and quits.
             systemProperty 'exile.lens.tours', file('tours').absolutePath

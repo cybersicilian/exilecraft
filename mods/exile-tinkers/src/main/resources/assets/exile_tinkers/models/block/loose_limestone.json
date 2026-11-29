@@ -1,0 +1,6 @@
+{
+  "parent": "exile_tinkers:block/loose_rock_template",
+  "textures": {
+    "rock": "create:block/palettes/stone_types/limestone"
+  }
+}

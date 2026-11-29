@@ -1,0 +1,20 @@
+{
+  "railways:fuel_tank": {
+    "build": 8
+  },
+  "railways:portable_fuel_interface": {
+    "build": 4
+  },
+  "railways:semaphore": {
+    "build": 3
+  },
+  "railways:track_switch_andesite": {
+    "build": 4
+  },
+  "railways:track_switch_brass": {
+    "build": 4
+  },
+  "railways:track_coupler": {
+    "build": 4
+  }
+}

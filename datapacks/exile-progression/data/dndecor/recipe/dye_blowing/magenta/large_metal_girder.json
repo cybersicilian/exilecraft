@@ -1,0 +1,63 @@
+{
+  "type": "garnished:magenta_dye_blowing",
+  "ingredients": [
+    [
+      {
+        "item": "dndecor:black_large_metal_girder"
+      },
+      {
+        "item": "dndecor:blue_large_metal_girder"
+      },
+      {
+        "item": "dndecor:brown_large_metal_girder"
+      },
+      {
+        "item": "dndecor:cyan_large_metal_girder"
+      },
+      {
+        "item": "dndecor:gray_large_metal_girder"
+      },
+      {
+        "item": "dndecor:green_large_metal_girder"
+      },
+      {
+        "item": "dndecor:light_blue_large_metal_girder"
+      },
+      {
+        "item": "dndecor:light_gray_large_metal_girder"
+      },
+      {
+        "item": "dndecor:lime_large_metal_girder"
+      },
+      {
+        "item": "dndecor:magenta_large_metal_girder"
+      },
+      {
+        "item": "dndecor:orange_large_metal_girder"
+      },
+      {
+        "item": "dndecor:pink_large_metal_girder"
+      },
+      {
+        "item": "dndecor:purple_large_metal_girder"
+      },
+      {
+        "item": "dndecor:red_large_metal_girder"
+      },
+      {
+        "item": "dndecor:white_large_metal_girder"
+      },
+      {
+        "item": "dndecor:yellow_large_metal_girder"
+      },
+      {
+        "item": "dndecor:large_metal_girder"
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "dndecor:magenta_large_metal_girder"
+    }
+  ]
+}

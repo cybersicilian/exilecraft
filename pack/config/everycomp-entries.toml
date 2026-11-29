@@ -1,0 +1,46 @@
+# Friendsgiving 2027 (decor family ledger). Macaw's pieces that duplicate Handcrafted are hidden in the pack
+# (design audit: Handcrafted first, Macaw's only for pieces it lacks), so Every Compat must not generate them for
+# modded woods (Twilight, Garnished, Quark, Tinkers, our redwood). Every other wood module stays on (#88).
+[entries.wood_type.mcwfurnitures]
+	chair = false
+	counter = false
+	covered_desk = false
+	cupboard_counter = false
+	desk = false
+	double_drawer = false
+	double_drawer_counter = false
+	double_kitchen_cabinet = false
+	drawer = false
+	drawer_counter = false
+	end_table = false
+	glass_kitchen_cabinet = false
+	kitchen_cabinet = false
+	large_drawer = false
+	lower_triple_drawer = false
+	modern_chair = false
+	modern_desk = false
+	stool_chair = false
+	striped_chair = false
+	stripped_chair = false
+	stripped_counter = false
+	stripped_covered_desk = false
+	stripped_cupboard_counter = false
+	stripped_desk = false
+	stripped_double_drawer = false
+	stripped_double_drawer_counter = false
+	stripped_double_kitchen_cabinet = false
+	stripped_drawer = false
+	stripped_drawer_counter = false
+	stripped_end_table = false
+	stripped_glass_kitchen_cabinet = false
+	stripped_kitchen_cabinet = false
+	stripped_large_drawer = false
+	stripped_lower_triple_drawer = false
+	stripped_modern_chair = false
+	stripped_modern_desk = false
+	stripped_stool_chair = false
+	stripped_striped_chair = false
+	stripped_table = false
+	stripped_triple_drawer = false
+	table = false
+	triple_drawer = false

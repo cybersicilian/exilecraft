@@ -1,0 +1,13 @@
+{
+  "type": "create_dragons_plus:freezing",
+  "ingredients": [
+    {
+      "item": "minecraft:seagrass"
+    }
+  ],
+  "results": [
+    {
+      "id": "garnished:voltaic_sea_grass"
+    }
+  ]
+}

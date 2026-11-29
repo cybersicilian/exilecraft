@@ -1,0 +1,16 @@
+{
+  "type": "garnished:black_dye_blowing",
+  "ingredients": [
+    {
+      "tag": "create:dyed_table_cloths"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "item": {
+        "id": "create:black_table_cloth"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "ae2:transform",
+  "circumstance": {
+    "type": "fluid",
+    "tag": "c:experience"
+  },
+  "ingredients": [
+    {
+      "tag": "c:nether_stars"
+    },
+    {
+      "item": "minecraft:quartz_block"
+    },
+    {
+      "tag": "c:dusts/resonium"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:flawed_budding_quartz"
+  }
+}

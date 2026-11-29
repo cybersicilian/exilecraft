@@ -1,0 +1,145 @@
+package com.cybersicilian.exile_core.crafting;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.ExileCore;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import javax.annotation.Nullable;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+
+/**
+ * Which station each crafting recipe belongs to (design: Crafting, "every shaped and shapeless recipe is assigned to a
+ * station, by mod and output tag, in one data file"), from {@code data/<ns>/exile/stations/*.json}, one file per
+ * station:
+ * <pre>{ "station": "exile_core:crafting_stump", "skill": "construction", "xp_per_ingredient": 0.5, "reach": 4,
+ *   "cell_costs": { "3": { "tag": "exile_core:coins/copper", "count": 3 } }, "default": true,
+ *   "recipes": ["minecraft:stick", "exile_core:crafting_stump/*"], "mods": ["minecraft"], "output_tags": ["minecraft:planks"] }</pre>
+ * A recipe id wins over an id ending in {@code *}, which wins over an output tag, which wins over a mod; a recipe
+ * nothing names goes to the {@code "default": true} station. A recipe crafts only at its station, with two
+ * allowances: any station also does what your own grid ({@link #HAND}) does, and your own grid does any one-ingredient
+ * recipe no file names.
+ */
+public final class StationAssignments extends SimpleJsonResourceReloadListener {
+    public static final StationAssignments INSTANCE = new StationAssignments();
+    /** Your own grid: the inventory's one cell (and any vanilla crafting menu, which counts as no station). */
+    public static final ResourceLocation HAND = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "hand");
+    public static final ResourceLocation STUMP = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crafting_stump");
+
+    public record Cost(TagKey<Item> tag, int count) {}
+
+    public record Station(ResourceLocation id, Skill skill, double xpPerIngredient, int reach, Map<Integer, Cost> cellCosts) {
+        @Nullable public Cost cellCost(int ring) { return cellCosts.get(ring); }
+    }
+
+    public record Assignment(ResourceLocation station, boolean named) {}
+
+    /** Used until the data loads (or if a pack drops the file): the design's Act 0 numbers. */
+    private static final Station STUMP_FALLBACK = new Station(STUMP, Skill.CONSTRUCTION, 0.5, 4,
+            Map.of(3, new Cost(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "coins/copper")), 3)));
+
+    private final Map<ResourceLocation, Station> stations = new HashMap<>();
+    private final Map<ResourceLocation, ResourceLocation> byRecipe = new HashMap<>();
+    private final List<Map.Entry<String, ResourceLocation>> byPrefix = new ArrayList<>();
+    private final List<Map.Entry<TagKey<Item>, ResourceLocation>> byOutputTag = new ArrayList<>();
+    private final Map<String, ResourceLocation> byMod = new HashMap<>();
+    private ResourceLocation fallback = STUMP;
+
+    private StationAssignments() { super(new Gson(), "exile/stations"); }
+
+    @Override
+    protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
+        stations.clear();
+        byRecipe.clear();
+        byPrefix.clear();
+        byOutputTag.clear();
+        byMod.clear();
+        fallback = STUMP;
+        files.forEach((file, json) -> {
+            try {
+                JsonObject o = json.getAsJsonObject();
+                ResourceLocation id = ResourceLocation.parse(o.get("station").getAsString());
+                Skill skill = Skill.valueOf((o.has("skill") ? o.get("skill").getAsString() : "construction").toUpperCase(Locale.ROOT));
+                Map<Integer, Cost> costs = new HashMap<>();
+                if (o.has("cell_costs")) {
+                    for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("cell_costs").entrySet()) {
+                        JsonObject c = e.getValue().getAsJsonObject();
+                        costs.put(Integer.parseInt(e.getKey()), new Cost(
+                                TagKey.create(Registries.ITEM, ResourceLocation.parse(c.get("tag").getAsString())),
+                                c.has("count") ? c.get("count").getAsInt() : 1));
+                    }
+                }
+                stations.put(id, new Station(id, skill, o.has("xp_per_ingredient") ? o.get("xp_per_ingredient").getAsDouble() : 0.5,
+                        o.has("reach") ? o.get("reach").getAsInt() : 4, costs));
+                if (o.has("default") && o.get("default").getAsBoolean()) fallback = id;
+                if (o.has("recipes")) for (JsonElement e : o.getAsJsonArray("recipes")) {
+                    String r = e.getAsString();
+                    if (r.endsWith("*")) byPrefix.add(Map.entry(r.substring(0, r.length() - 1), id));
+                    else byRecipe.put(ResourceLocation.parse(r), id);
+                }
+                if (o.has("output_tags")) for (JsonElement e : o.getAsJsonArray("output_tags")) {
+                    byOutputTag.add(Map.entry(TagKey.create(Registries.ITEM, ResourceLocation.parse(e.getAsString())), id));
+                }
+                if (o.has("mods")) for (JsonElement e : o.getAsJsonArray("mods")) byMod.put(e.getAsString(), id);
+            } catch (RuntimeException ex) {
+                ExileCore.LOGGER.error("Bad station file {}: {}", file, ex.getMessage());
+            }
+        });
+        ExileCore.LOGGER.info("Exile Core: {} stations; {} recipe, {} prefix, {} output tag and {} mod assignments",
+                stations.size(), byRecipe.size(), byPrefix.size(), byOutputTag.size(), byMod.size());
+    }
+
+    public Station station(ResourceLocation id) {
+        Station s = stations.get(id);
+        return s != null ? s : STUMP_FALLBACK;
+    }
+
+    /** The station a recipe belongs to, and whether a file names it (rather than it falling to the default). */
+    public Assignment assign(RecipeHolder<?> holder, HolderLookup.Provider registries) {
+        ResourceLocation id = holder.id();
+        ResourceLocation s = byRecipe.get(id);
+        if (s != null) return new Assignment(s, true);
+        String text = id.toString();
+        for (Map.Entry<String, ResourceLocation> e : byPrefix) if (text.startsWith(e.getKey())) return new Assignment(e.getValue(), true);
+        ItemStack out = holder.value().getResultItem(registries);
+        if (!out.isEmpty()) for (Map.Entry<TagKey<Item>, ResourceLocation> e : byOutputTag) {
+            if (out.is(e.getKey())) return new Assignment(e.getValue(), true);
+        }
+        s = byMod.get(id.getNamespace());
+        if (s != null) return new Assignment(s, true);
+        return new Assignment(fallback, false);
+    }
+
+    /** Whether a recipe crafts at this station ({@link #HAND} for your own grid). */
+    public boolean allows(ResourceLocation station, RecipeHolder<?> holder, HolderLookup.Provider registries) {
+        Assignment a = assign(holder, registries);
+        if (a.station().equals(station) || a.station().equals(HAND)) return true;
+        return station.equals(HAND) && !a.named() && ingredients(holder) == 1;
+    }
+
+    /** Whether the recipe is this station's own (not just one it can also do), so it wins a tie on the same items. */
+    public boolean owns(ResourceLocation station, RecipeHolder<?> holder, HolderLookup.Provider registries) {
+        return assign(holder, registries).station().equals(station);
+    }
+
+    public static int ingredients(RecipeHolder<?> holder) {
+        int n = 0;
+        for (Ingredient i : holder.value().getIngredients()) if (!i.isEmpty()) n++;
+        return n;
+    }
+}

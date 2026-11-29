@@ -1,0 +1,37 @@
+{
+  "inputs": [
+    {
+      "amount": 180,
+      "tag": "c:molten_copper"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_zinc"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "tag": "c:ingots/zinc",
+      "type": "mantle:tag_filled"
+    },
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "prop": "allow_ingotless_alloys",
+          "type": "tconstruct:config"
+        },
+        {
+          "tag": "c:ingots/brass",
+          "type": "mantle:tag_filled"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "amount": 270,
+    "tag": "c:molten_brass"
+  },
+  "temperature": 605,
+  "type": "tconstruct:alloy"
+}

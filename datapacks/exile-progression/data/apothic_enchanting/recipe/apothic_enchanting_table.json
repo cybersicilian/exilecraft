@@ -1,0 +1,25 @@
+{
+  "category": "misc",
+  "group": "apothic_enchanting",
+  "key": {
+    "D": {
+      "tag": "c:gems/amethyst"
+    },
+    "O": {
+      "tag": "c:ingots/bronze"
+    },
+    "T": {
+      "item": "minecraft:book"
+    }
+  },
+  "pattern": [
+    " T ",
+    "DOD",
+    "OOO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "apothic_enchanting:apothic_enchanting_table"
+  },
+  "type": "minecraft:crafting_shaped"
+}

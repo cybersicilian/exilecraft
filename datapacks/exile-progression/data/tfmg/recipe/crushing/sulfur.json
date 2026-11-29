@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "tfmg:sulfur"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:sulfur_dust",
+      "count": 1
+    },
+    {
+      "id": "chemlib:sulfur_dust",
+      "chance": 0.5
+    }
+  ]
+}

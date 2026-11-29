@@ -1,0 +1,22 @@
+{
+  "createdieselgenerators:diesel_engine": {
+    "build": 15,
+    "first_run": 10
+  },
+  "createdieselgenerators:large_diesel_engine": {
+    "build": 15,
+    "first_run": 10
+  },
+  "createdieselgenerators:burner": {
+    "build": 8,
+    "first_run": 6
+  },
+  "createdieselgenerators:basin_lid": {
+    "build": 4,
+    "first_run": 5
+  },
+  "createdieselgenerators:bulk_fermenter": {
+    "build": 10,
+    "first_run": 6
+  }
+}

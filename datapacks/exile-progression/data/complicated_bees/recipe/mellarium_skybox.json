@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#L#",
+    "GAG",
+    "#D#"
+  ],
+  "key": {
+    "#": {
+      "item": "complicated_bees:mellarium_panel"
+    },
+    "A": {
+      "item": "complicated_bees:mellarium_base"
+    },
+    "L": {
+      "tag": "c:glass_blocks"
+    },
+    "G": {
+      "tag": "c:ingots/bronze"
+    },
+    "D": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:mellarium_skybox",
+    "count": 1
+  }
+}

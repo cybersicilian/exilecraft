@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:crafting_table"
+    },
+    "B": {
+      "tag": "c:gems/amethyst"
+    },
+    "E": {
+      "tag": "c:ingots/gold"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    " B ",
+    "S#S",
+    "SES"
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:alchemy_bench"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -147,37 +147,37 @@
     "category": "storage",
     "value": 5,
     "room": "bedroom",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:crimson_modern_wardrobe": {
     "category": "storage",
     "value": 5,
     "room": "bedroom",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:crimson_double_wardrobe": {
     "category": "storage",
     "value": 5,
     "room": "bedroom",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:warped_wardrobe": {
     "category": "storage",
     "value": 5,
     "room": "bedroom",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:warped_modern_wardrobe": {
     "category": "storage",
     "value": 5,
     "room": "bedroom",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:warped_double_wardrobe": {
     "category": "storage",
     "value": 5,
     "room": "bedroom",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:oak_bookshelf": {
     "category": "shelf",
@@ -327,37 +327,37 @@
     "category": "shelf",
     "value": 5,
     "room": "study",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:crimson_bookshelf_cupboard": {
     "category": "shelf",
     "value": 5,
     "room": "study",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:crimson_bookshelf_drawer": {
     "category": "shelf",
     "value": 5,
     "room": "study",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:warped_bookshelf": {
     "category": "shelf",
     "value": 5,
     "room": "study",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:warped_bookshelf_cupboard": {
     "category": "shelf",
     "value": 5,
     "room": "study",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:warped_bookshelf_drawer": {
     "category": "shelf",
     "value": 5,
     "room": "study",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:oak_coffee_table": {
     "category": "table",
@@ -459,24 +459,804 @@
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:crimson_glass_table": {
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:warped_coffee_table": {
     "category": "table",
     "value": 4,
     "room": "any",
-    "act": 1
+    "act": 4
   },
   "mcwfurnitures:warped_glass_table": {
     "category": "table",
     "value": 4,
     "room": "any",
+    "act": 4
+  },
+  "mcwfurnitures:acacia_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:acacia_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:birch_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:birch_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:cherry_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:cherry_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:crimson_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 4
+  },
+  "mcwfurnitures:crimson_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "mcwfurnitures:dark_oak_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:dark_oak_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:jungle_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:jungle_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:mangrove_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:mangrove_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:oak_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:oak_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:spruce_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:spruce_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_acacia_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_acacia_bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_acacia_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_acacia_coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_acacia_double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_acacia_glass_table": {
+    "category": "table",
+    "value": 5,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_acacia_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_acacia_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_acacia_modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_acacia_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_birch_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_birch_bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_birch_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_birch_coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_birch_double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_birch_glass_table": {
+    "category": "table",
+    "value": 5,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_birch_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_birch_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_birch_modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_birch_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_cherry_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_cherry_bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_cherry_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_cherry_coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_cherry_double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_cherry_glass_table": {
+    "category": "table",
+    "value": 5,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_cherry_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_cherry_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_cherry_modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_cherry_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_crimson_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_crimson_bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_crimson_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_crimson_coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_crimson_double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_crimson_glass_table": {
+    "category": "table",
+    "value": 5,
+    "room": "any",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_crimson_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_crimson_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_crimson_modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_crimson_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_dark_oak_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_dark_oak_bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_dark_oak_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_dark_oak_coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_dark_oak_double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_dark_oak_glass_table": {
+    "category": "table",
+    "value": 5,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_dark_oak_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_dark_oak_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_dark_oak_modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_dark_oak_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_jungle_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_jungle_bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_jungle_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_jungle_coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_jungle_double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_jungle_glass_table": {
+    "category": "table",
+    "value": 5,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_jungle_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_jungle_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_jungle_modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_jungle_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_mangrove_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_mangrove_bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_mangrove_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_mangrove_coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_mangrove_double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_mangrove_glass_table": {
+    "category": "table",
+    "value": 5,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_mangrove_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_mangrove_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_mangrove_modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_mangrove_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_oak_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_oak_bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_oak_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_oak_coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_oak_double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_oak_glass_table": {
+    "category": "table",
+    "value": 5,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_oak_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_oak_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_oak_modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_oak_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_spruce_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_spruce_bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_spruce_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_spruce_coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_spruce_double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_spruce_glass_table": {
+    "category": "table",
+    "value": 5,
+    "room": "any",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_spruce_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_spruce_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_spruce_modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_spruce_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "mcwfurnitures:stripped_warped_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_warped_bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_warped_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_warped_coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_warped_double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_warped_glass_table": {
+    "category": "table",
+    "value": 5,
+    "room": "any",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_warped_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_warped_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_warped_modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 4
+  },
+  "mcwfurnitures:stripped_warped_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 4
+  },
+  "mcwfurnitures:warped_kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
+    "act": 4
+  },
+  "mcwfurnitures:warped_lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "#mcwfurnitures:wadrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "#mcwfurnitures:modern_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "#mcwfurnitures:double_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "#mcwfurnitures:bookshelf": {
+    "category": "shelf",
+    "value": 5,
+    "room": "study",
+    "act": 1
+  },
+  "#mcwfurnitures:bookshelf_cupboard": {
+    "category": "shelf",
+    "value": 5,
+    "room": "study",
+    "act": 1
+  },
+  "#mcwfurnitures:bookshelf_drawer": {
+    "category": "shelf",
+    "value": 5,
+    "room": "study",
+    "act": 1
+  },
+  "#mcwfurnitures:lower_bookshelf_drawer": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 1
+  },
+  "#mcwfurnitures:coffee_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "#mcwfurnitures:glass_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "#mcwfurnitures:kitchen_sink": {
+    "category": "sink",
+    "value": 5,
+    "room": "kitchen",
     "act": 1
   }
 }

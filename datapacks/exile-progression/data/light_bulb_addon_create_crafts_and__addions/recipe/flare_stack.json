@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:smooth_stone"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "pattern": [
+    " P ",
+    "IFI",
+    "CTC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "light_bulb_addon_create_crafts_and__addions:flare_stack"
+  },
+  "type": "minecraft:crafting_shaped"
+}

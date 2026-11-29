@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:stone"
+    },
+    "/": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    " # ",
+    "#/#",
+    "# #"
+  ],
+  "result": {
+    "count": 1,
+    "id": "handcrafted:pillager_trophy"
+  },
+  "type": "minecraft:crafting_shaped"
+}

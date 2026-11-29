@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
-import com.cybersicilian.exile_frontier.resident.TownData;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -38,7 +38,7 @@ public class DescentGateBlock extends Block {
             return InteractionResult.SUCCESS;
         }
         ServerLevel here = (ServerLevel) level;
-        TownData town = TownData.get(here.getServer());
+        FoundryData town = FoundryData.get(here.getServer());
         if (down) {
             if (!town.hasFlag(FoundryKeeperEntity.FLAG)) {
                 player.sendSystemMessage(Component.translatable("exile_frontier.descent.sealed"));

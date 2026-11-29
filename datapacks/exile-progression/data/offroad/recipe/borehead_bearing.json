@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "offroad"
+    }
+  ],
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "create:gearbox"
+    },
+    "I": {
+      "item": "create:industrial_iron_block"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "S",
+    "G",
+    "I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "offroad:borehead_bearing"
+  },
+  "type": "minecraft:crafting_shaped"
+}

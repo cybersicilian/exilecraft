@@ -1,0 +1,28 @@
+{
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "L": {
+      "item": "petrolsparts:large_coaxial_cogwheel"
+    },
+    "S": {
+      "item": "gnkinetics:shaftless_cogwheel"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "key": "petrolsparts:common.recipes.differential",
+      "type": "petrolpark:config_bool"
+    }
+  ],
+  "pattern": [
+    "ASA",
+    "SLS",
+    "ASA"
+  ],
+  "result": {
+    "id": "petrolsparts:differential"
+  },
+  "type": "minecraft:crafting_shaped"
+}

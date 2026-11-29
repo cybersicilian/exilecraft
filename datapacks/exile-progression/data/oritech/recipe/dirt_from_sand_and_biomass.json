@@ -1,0 +1,20 @@
+{
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "createbiomass:biomass_powder"
+    },
+    "s": {
+      "tag": "minecraft:sand"
+    }
+  },
+  "pattern": [
+    "sb",
+    "bs"
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:dirt"
+  },
+  "type": "minecraft:crafting_shaped"
+}

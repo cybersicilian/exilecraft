@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I#I",
+    "#A#",
+    "I#I"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:plates/copper"
+    },
+    "A": {
+      "item": "complicated_bees:mellarium_base"
+    },
+    "I": {
+      "tag": "c:ingots/bronze"
+    }
+  },
+  "result": {
+    "id": "complicated_bees:mellarium_temp_unit",
+    "count": 1
+  }
+}
