@@ -51,7 +51,7 @@
       "purpose": "Burns off sulfur; coal becomes coke",
       "hand": "The furnace",
       "create": "Fan through fire",
-      "oritech": "Its furnaces, with SO₂ captured"
+      "oritech": "Its furnaces, with SO\u2082 captured"
     },
     {
       "step": "Reduce",
@@ -81,13 +81,13 @@
       "name": "Coal",
       "mineral": "Coal, mostly C with some S",
       "act": "0",
-      "frees": "Carbon; burning gives CO₂ and SO₂",
+      "frees": "Carbon; burning gives CO\u2082 and SO\u2082",
       "notes": "Fuel. Roasted into coke at Act 1, giving off coal tar"
     },
     {
       "id": "copper",
       "name": "Copper",
-      "mineral": "Native copper Cu; in deepslate, chalcopyrite CuFeS₂",
+      "mineral": "Native copper Cu; in deepslate, chalcopyrite CuFeS\u2082",
       "act": "0",
       "frees": "Cu; chalcopyrite also gives Fe and S",
       "notes": "The first metal"
@@ -95,9 +95,9 @@
     {
       "id": "iron",
       "name": "Iron",
-      "mineral": "Hematite Fe₂O₃; in deepslate, magnetite Fe₃O₄",
+      "mineral": "Hematite Fe\u2082O\u2083; in deepslate, magnetite Fe\u2083O\u2084",
       "act": "1",
-      "frees": "Fe; reducing with coke gives CO₂ and slag",
+      "frees": "Fe; reducing with coke gives CO\u2082 and slag",
       "notes": "Magnetite feeds the first electric coils (Act 3)"
     },
     {
@@ -111,7 +111,7 @@
     {
       "id": "tin",
       "name": "Tin",
-      "mineral": "Cassiterite SnO₂",
+      "mineral": "Cassiterite SnO\u2082",
       "act": "1",
       "frees": "Sn",
       "notes": "Bronze, bell metal, solder. Not placed yet: proposed in river gravel and granite"
@@ -143,7 +143,7 @@
     {
       "id": "amethyst",
       "name": "Amethyst",
-      "mineral": "Amethyst, SiO₂ with Fe",
+      "mineral": "Amethyst, SiO\u2082 with Fe",
       "act": "2",
       "frees": "",
       "notes": "Amethyst bronze, optics. From geodes"
@@ -159,7 +159,7 @@
     {
       "id": "nether_quartz",
       "name": "Nether quartz",
-      "mineral": "SiO₂",
+      "mineral": "SiO\u2082",
       "act": "4",
       "frees": "Si, once Act 7 can reduce it",
       "notes": "Glass, AE2, silicon"
@@ -199,7 +199,7 @@
     {
       "id": "nickel",
       "name": "Nickel",
-      "mineral": "Pentlandite (Fe,Ni)₉S₈",
+      "mineral": "Pentlandite (Fe,Ni)\u2089S\u2088",
       "act": "7",
       "frees": "Ni, Fe, S",
       "notes": "Adamant, energite. Moves from Oritech's ore generation into the ore data pack"
@@ -209,13 +209,13 @@
       "name": "Crude oil",
       "mineral": "Hydrocarbons, from Oritech's oil springs",
       "act": "7",
-      "frees": "Refined fuels, plastic, CO₂",
+      "frees": "Refined fuels, plastic, CO\u2082",
       "notes": "Finite wells; they never refill"
     },
     {
       "id": "uranium",
       "name": "Uranium",
-      "mineral": "Uraninite UO₂",
+      "mineral": "Uraninite UO\u2082",
       "act": "8",
       "frees": "U",
       "notes": "Oritech's reactor. Moves into the ore data pack"
@@ -223,7 +223,7 @@
     {
       "id": "platinum",
       "name": "Platinum",
-      "mineral": "Sperrylite PtAs₂, in the End",
+      "mineral": "Sperrylite PtAs\u2082, in the End",
       "act": "8",
       "frees": "Pt, As",
       "notes": "The platinum coin, catalysts, duratium. Moves into the ore data pack"
@@ -235,6 +235,14 @@
       "act": "none",
       "frees": "",
       "notes": "Not placed; emerald trading is gone"
+    },
+    {
+      "id": "wet_stone",
+      "name": "Wet stone",
+      "mineral": "Wet stone",
+      "act": "0",
+      "frees": "",
+      "notes": "Exile Legends world generation; see ore table."
     }
   ],
   "materials": [
@@ -251,7 +259,7 @@
     {
       "id": "bellbronze",
       "name": "Bellbronze (bell metal)",
-      "formula": "Cu₄Sn (4 : 1)",
+      "formula": "Cu\u2084Sn (4 : 1)",
       "act": "1 (drop), 3 (made)",
       "heat": "Fire",
       "source": "The Tolling Ring's drop, then mixing",
@@ -261,7 +269,7 @@
     {
       "id": "brass",
       "name": "Brass",
-      "formula": "Cu₂Zn (2 : 1)",
+      "formula": "Cu\u2082Zn (2 : 1)",
       "act": "1",
       "heat": "Fire",
       "source": "Create mixer, heated",
@@ -331,7 +339,7 @@
     {
       "id": "bronze",
       "name": "Bronze",
-      "formula": "Cu₃Sn (3 : 1)",
+      "formula": "Cu\u2083Sn (3 : 1)",
       "act": "3",
       "heat": "Fire",
       "source": "Create mixer",
@@ -501,7 +509,7 @@
     {
       "id": "engine_bronze_gunmetal_drill_carbide",
       "name": "Engine bronze, gunmetal, drill carbide",
-      "formula": "Cu with Al; Cu₈₈Sn₈Zn₄; tungsten carbide WC",
+      "formula": "Cu with Al; Cu\u2088\u2088Sn\u2088Zn\u2084; tungsten carbide WC",
       "act": "9",
       "heat": "",
       "source": "The second-wave hangars' loot only",
@@ -524,7 +532,7 @@
       "name": "Resonium Rs",
       "act": "3",
       "source": "Refined from Starfall shards, Starglass and echo ore",
-      "materials": "Resonium salts; the charge in certus quartz (SiO₂ with Rs, Act 7); the heart of a Nether Star",
+      "materials": "Resonium salts; the charge in certus quartz (SiO\u2082 with Rs, Act 7); the heart of a Nether Star",
       "smithing": "Resonance spent on modifiers",
       "alchemy": "Resonant reagents"
     },
