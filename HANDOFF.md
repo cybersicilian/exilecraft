@@ -58,6 +58,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+AstikorCarts ([#335](https://github.com/cybersicilian/friendsgiving-mc-27/issues/335)): supply carts now participate in nearby storage and search highlighting; the existing plow hook and 44 Act 1 recipes were inspected. A supply-cart GameTest was added but has not run. Pack installation succeeded, but boot and GameTest cannot start in this sandbox because process listing is denied and the game-slot check cannot safely verify the one-game limit. Run `pack/tools/boot-test.sh`, then `./gradlew :exile-core:runGameTestServer -PwithAstikor -I tools/game-slot/game-slot.init.gradle` outside that restriction; verify recipe loading and the cart test before closing #335.
+
 Action-bar audit ([#518](https://github.com/cybersicilian/friendsgiving-mc-27/issues/518)): the earlier replacements cover the merged Exile mods, including trophy drops and place arrivals; the two intentional grep matches are listed in `docs/feedback.md`. Compilation and in-client cue checks remain to verify. Third-party messages remain under #245.
 
 Forging feedback ([#392](https://github.com/cybersicilian/friendsgiving-mc-27/issues/392)): forging interactions use world cues for heat, work, refusals and missing ingots; quality and temper remain on item tooltips. The pixel-drawing workpiece shows the metal, chalk outline, drawable frontier marks and a work progress bar; in-client readability still needs checking (#392).
