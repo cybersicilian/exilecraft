@@ -89,6 +89,26 @@ class RoomTest {
         assertEquals(0.5, XpMultiplier.of(0.5, 1.0, cfg));
     }
 
+    @Test
+    void scannedHomeAndMealsIncreaseSkillXp() {
+        RulesConfig cfg = RulesConfig.DEFAULTS;
+        RoomScan.Room room = RoomScan.scan(room(List.of(BED, TABLE, LAMP)), new Pos(1, 1, 3), 4096);
+        double home = HomeScore.homeMultiplier(HomeScore.houseScore(List.of(
+                new HomeScore.HouseRoom("bedroom", HomeScore.houseRoomScore(room, 0), true))), cfg);
+        Stomach stomach = new Stomach(cfg);
+        stomach.eat(new Food("stew", 900, new Nutrients(12, 18, 12, 15),
+                Spoilage.FoodGroup.COOKED.shelf(), FoodTier.COMPLEX), 1);
+        double meals = stomach.mealsMultiplier();
+        long withoutHome = XpMultiplier.award(100, XpMultiplier.of(meals, 1, cfg), true);
+        long withHome = XpMultiplier.award(100, XpMultiplier.of(meals, home, cfg), true);
+        Progress progress = new Progress();
+        progress.addXp(Skill.MINING, withHome);
+        assertTrue(home > 1);
+        assertTrue(withHome > withoutHome);
+        assertEquals(withHome, progress.xp(Skill.MINING));
+        assertEquals(0, XpMultiplier.award(100, XpMultiplier.of(meals, home, cfg), false));
+    }
+
     private static Box room(List<FurnitureSpec> pieces) {
         Box box = new Box(6, 3, 6);
         box.overrides.put(new Pos(0, 1, 3), BlockGrid.Kind.DOOR);

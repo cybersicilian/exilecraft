@@ -7,7 +7,8 @@ and complex mechanics."
 This file is that system. It overrides the Magic tab's "Ars Nouveau is out" and the pack plan's "Botania: skip,
 borrow". Everything else in the Magic tab stands: Iron's Spells is the combat engine, mana is Resonance your body holds,
 schools open with places, gear is Tinkers, and nothing is infinite before Act 7. Tracked in #382; the act-by-act pass of
-Iron's Spells is [magic-by-act.md](magic-by-act.md) (#368).
+Iron's Spells is [magic-by-act.md](magic-by-act.md) (#368). How a mage makes their own spells (Skyrim, Terraria and D&D
+as sources, and Ars' damage glyphs coming back) is [spellcraft.md](spellcraft.md), a proposal waiting on Ian.
 
 ## The idea in one paragraph
 
@@ -72,11 +73,12 @@ All three draw on the body's one bar, and all three train Channeling.
 
 | Mode | Owner | What it's for | Cut because a mode already owns it |
 | --- | --- | --- | --- |
-| Fight spells | Iron's Spells: foci, tomes, scrolls (the Magic tab) | Damage, wards and combat movement, by school and act | Ars' damage glyphs (Harm, Flare, Fangs, Cold Snap, Wither, Hex, Explosion, Lightning, Crush, Wind Shear); Botania's combat rods |
-| Composed utility | Ars Nouveau's spell book: forms, effects and augments you combine | Shaping the world: break, place, harvest, grow, light, blink, leap, pick up, smelt | Botania's rods (the Lands, Skies, Bifrost, Terra Firma and others are glyphs already); Neo Vitae's one-shot sigils |
+| Named spells | Iron's Spells, written whole onto cards, tome pages and scrolls | Set pieces by school and act: Fireball, Blizzard, the summons | Botania's combat rods |
+| Composed spells | Ars Nouveau's grammar: sentences of forms, effects and augments, written onto cards and played from wands as decks ([spellcraft.md](spellcraft.md)) | Fighting and shaping the world: bolts, zones and traps of any school; break, place, harvest, grow, light, blink, leap | Botania's rods (the Lands, Skies, Bifrost, Terra Firma and others are glyphs already); Neo Vitae's one-shot sigils |
 | Held toggles | Neo Vitae's sigils: switch one on, and it drains while it runs | Standing effects: magnetism, water walking, fire ward, projectile deflection, void-of-fluid | Sigils that repeat a glyph, a machine or a number: water, lava, blood light, green grove, phantom bridge, haste, holding |
 
-A glyph or sigil with a school (Ignite and Freeze, for example) takes that school's reagent, the scroll forge's
+Since Spellcraft (2026-11-29, #528), Ars' ten damage glyphs are back, each under its Iron's school, and both kinds of
+spell are cast from the same vessels. A glyph or sigil with a school (Ignite and Freeze, for example) takes that school's reagent, the scroll forge's
 `irons_spellbooks:<school>_focus` tag, so it opens with its school. Ars' summon glyphs and familiars are cut:
 Summoning belongs to Iron's summons and our constructs.
 

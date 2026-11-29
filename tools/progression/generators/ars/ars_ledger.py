@@ -49,9 +49,10 @@ def arc(item, name, act, gate, change="keep", station="", kind="item", notes="",
 
 
 # ====================================================================== mechanics
-r("mechanic:composed_spells", "Ars spell book: forms, utility effects and augments", "mechanic", 3,
+r("mechanic:composed_spells", "Ars spell book: forms, effects and augments", "mechanic", 3,
   "Novice book (Act 3); apprentice Act 5; archmage Act 8", "keep", skill="channeling", mech="none",
-  notes="Composed utility (magic-roots Cast); casting should train Channeling (#99, Resonance Bridge adapter 3)")
+  notes="Composed spells, utility and damage (magic-roots Cast; docs/progression/spellcraft.md, #528); casting should "
+        "train Channeling (#99, Resonance Bridge adapter 3)")
 r("mechanic:ars_mana_bar", "Ars' own mana bar", "mechanic", 3, "the spell book", "hook", skill="channeling", mech="core-hook",
   rep=f"{BRIDGE} adapter 1: Ars' mana capability reads and writes Iron's pool",
   notes="Stand-in until the bridge: Ars keeps its own bar (base 100, book tiers add)")
