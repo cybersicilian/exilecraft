@@ -72,7 +72,7 @@ Built, waiting on a look in a client (one game at a time, `tools/game-slot`):
 - Action-bar audit #518 (third-party messages #245); forging feedback #392; crucible #288. Knapping clarity #289 was seen in a client and closed.
 - Coins: the diamond chip replaces the platinum coin (aliases for old saves), forgery, inflation, coin die, Coin Cannon; piles unseen in a world. The shop #502 (`ShopGameTest` passes).
 - Named geography and maps #485, #520 (compass bar, inked maps, the atlas); the wayside #499; world to 10,000 blocks, Wake biomes and void edge #106, #334, #476; Sedgemere pool crash #527.
-- Ammo stores and turrets #477-#479 (arrow turret test flaky, #530); room climate #436; weather and relief #480, #510, #511; kill cam #441; vanity #426; redstone on electricity #405; continence #370; pack animals; subtle motion #366; contextual keys #234; heat haze (Exile Lantern, Nether look).
+- Ammo stores and turrets #477-#479 (arrow turret test flaky, #530); weather and relief #480, #510, #511; kill cam #441; vanity #426; redstone on electricity #405; continence #370; pack animals; subtle motion #366; contextual keys #234; heat haze (Exile Lantern, Nether look).
 - Townsfolk and merchants #452; invasions and the Command Post #422 (territory and lookouts added); family audit #343 (59 GameTests pass).
 - Magic: *The Resonant Art* across Iron's Spells, Ars Nouveau, Botania and Neo Vitae; pools, Source jars and the altar have Liquid Resonance faces (#384); Ars' Source costs #509; Spellcraft #528 approved by Ian 2026-11-29: Ars' ten damage glyphs are back under their schools (`9b0163a4`), rules in `libs/exile-rules` `spellcraft/`, Core side unfinished on `wip/spellcraft-528` ([docs/progression/spellcraft.md](docs/progression/spellcraft.md)); Ars 'n Spells #529.
 - Starfall Wiki is static pages (#532: the github-pages environment must allow `main` before the first deploy).
@@ -139,7 +139,7 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 
 - [#447](https://github.com/cybersicilian/friendsgiving-mc-27/issues/447) Industrial weave (detail in [docs/handoff/open-issues.md](docs/handoff/open-issues.md)).
 - Ammo stores and turrets: #477 fire control on a real CBC mount; #478 gun turret; #479 art review.
-- [#436](https://github.com/cybersicilian/friendsgiving-mc-27/issues/436) Room climate: in-world check of the bands, then camp stations, greenhouses, critters, thaw and the Ledger line read it; Serene Seasons.
+- [#436](https://github.com/cybersicilian/friendsgiving-mc-27/issues/436) Room climate: bands seen in a client (2026-11-29); next camp stations, greenhouses, critters, thaw and the Ledger line read it; Serene Seasons.
 - [#475](https://github.com/cybersicilian/friendsgiving-mc-27/issues/475) Irrigation and water capture (`docs/irrigation-and-water.md`): step 1, dry fields, built (Core `world/FieldWater`) and seen in a client 2026-11-29; next cistern, dew cairn, wells on a shared region aquifer, then ditch, olla, bronze drip line.
 - [#441](https://github.com/cybersicilian/friendsgiving-mc-27/issues/441) Kill cam: first look in a client, cancelling, two players, tuning the points and cooldown.
 - Compatibility matrix gaps (`docs/progression/matrix.md`): #427, #428, #429, #430; rule 1 overlaps #432 (Ian); vanilla jar index #433; Acts 10-11 empty #434; Sable idle lag in the client #203.
