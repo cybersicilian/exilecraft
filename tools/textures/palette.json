@@ -20,6 +20,8 @@
     "resonance": ["1d3550", "3d6f9c", "6aa3d1", "9fcdef", "c6e2f6", "e6f4fc", "f6fbff"],
     "ember": ["7a220c", "b3380e", "e3631b", "f89d33", "ffd77e", "fff1c4"],
     "foliage": ["1d3319", "2a4722", "3a5d2c", "4d7437", "638b45", "7ba257"],
+    "bellbronze": ["42240f", "6b4020", "935c2a", "b47c36", "cd9b46", "e3bb5c", "f3dc98"],
+    "verdigris": ["203c35", "2f5a4e", "3a6b5e", "57937f", "82bba3"],
     "gold": ["4a2a08", "7a4a10", "a8701c", "c9942c", "e2b845", "f2d77a", "fbefb8"],
     "ink": ["140c07", "1e120a", "2b1c12"],
     "nickel": ["3d3727", "5d5540", "82785a", "a59a78", "c3b893", "dbd2b0", "efe9d0"],
