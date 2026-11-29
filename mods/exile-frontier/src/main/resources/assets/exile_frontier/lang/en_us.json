@@ -163,5 +163,8 @@
   "exile_frontier.recurrence.idle": "No Recurrence is running.",
   "exile_frontier.recall.unknown": "You haven't learned Recall. Clear the Recurrence first.",
   "exile_frontier.recall.cooldown": "Your pod isn't ready yet: %s seconds.",
-  "exile_frontier.recall.no_pod": "Your pod is busy or missing, so there's nowhere to Recall to."
+  "exile_frontier.recall.no_pod": "Your pod is busy or missing, so there's nowhere to Recall to.",
+  "item.exile_frontier.kindled_crucible.lore": "Takes only in the Nether's heat, near the Nether landing.",
+  "item.exile_frontier.cracked_tuning_fork.lore": "Rings only at night, under the open sky.",
+  "item.exile_frontier.storm_lens.lore": "Hold it up to a lightning rod on a high peak (Y 140 or above) in a thunderstorm."
 }

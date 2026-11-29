@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
@@ -137,7 +138,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             AlchemyTables.MapEntry base = AlchemyTables.mapFilledBy(stack);
             if (base == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             if (!vessel.holds(base.map().base())) {
-                player.displayClientMessage(Component.translatable("exile_core.alchemy.clay_water_only"), true);
+                Cue.want(sp, pos, new ItemStack(Items.WATER_BUCKET));   // a clay cauldron takes only water
                 return ItemInteractionResult.SUCCESS;
             }
             be.fill(base, sp);
@@ -146,8 +147,6 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                 else stack.shrink(1);
             }
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
-            player.displayClientMessage(Component.translatable("exile_core.alchemy.filled",
-                    Component.translatable("exile_core.alchemy.map." + base.map().id())), true);
             return ItemInteractionResult.SUCCESS;
         }
 
@@ -162,7 +161,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.3f, 1.5f);
         } else if (stack.is(AlchemyRegistry.RECIPE_CARD.get()) && stack.has(AlchemyRegistry.CARD.get())) {
             msg = be.repeatCard(sp, stack.get(AlchemyRegistry.CARD.get()));
-            if (msg == null) msg = Component.translatable("exile_core.alchemy.card_repeated");
+            if (msg == null) msg = Component.translatable("exile_core.alchemy.card_repeated");   // read as done below
         } else if (stack.is(Items.PAPER)) {
             ItemStack card = be.writeCard();
             if (card.isEmpty()) msg = Component.translatable("exile_core.alchemy.nothing_brewed");
@@ -194,12 +193,12 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             if (salt == null && ing == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             msg = salt != null ? be.salt(sp, salt) : be.addIngredient(sp, ing, MortarItem.grind(stack));
             if (msg == null) {
-                msg = added(stack, ing);
+                // in it goes: the splash, and the chart moves
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
             }
         }
-        if (msg != null) player.displayClientMessage(msg, true);
+        if (msg != null) react(sp, pos, msg);
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -211,13 +210,14 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (player.isShiftKeyDown()) {
             be.reset();
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 0.8f);
-            player.displayClientMessage(Component.translatable("exile_core.alchemy.emptied"), true);
-        } else {
-            var c = be.cauldron();
-            int effects = c == null ? 0 : c.landings().size();
-            player.displayClientMessage(Component.translatable("exile_core.alchemy.status",
-                    Component.translatable("exile_core.alchemy.map." + be.mapId()), effects,
-                    heated(level, pos) ? Component.translatable("exile_core.alchemy.fire_lit") : Component.translatable("exile_core.alchemy.fire_out")), true);
+        } else if (player instanceof ServerPlayer sp) {
+            // a look in: the brew's place is the chart's job; here the pot only says whether a fire is under it
+            if (!heated(level, pos)) {
+                Cue.mark(sp, pos.below());
+                Cue.no(sp, pos);
+            } else {
+                level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.4f, 1.2f);
+            }
         }
         return InteractionResult.SUCCESS;
     }
@@ -236,12 +236,44 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (!be.takeDrop(level.getGameTime())) return;
         Component msg = salt != null ? be.salt(player, salt) : be.addIngredient(player, ing, MortarItem.grind(stack));
         if (msg == null) {
-            player.displayClientMessage(added(stack, ing), true);
             stack.shrink(1);
             item.setItem(stack);
             level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
         } else {
-            player.displayClientMessage(msg, true);
+            react(player, pos, msg);
+        }
+    }
+
+    /**
+     * Turns what the cauldron answered into a cue (no text): heating shows the heat dial, a finished brew chimes,
+     * a curdle belches dark smoke, the wrong vessel shows a ghost of the right one, no fire puffs ash under the pot,
+     * and every other refusal is the plain knock. Outcomes that already make their own sound (bottled, card written)
+     * show nothing more.
+     */
+    static void react(ServerPlayer sp, BlockPos pos, Component msg) {
+        String key = msg.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t ? t.getKey() : "";
+        Object[] args = msg.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t ? t.getArgs() : new Object[0];
+        net.minecraft.server.level.ServerLevel level = sp.serverLevel();
+        switch (key.replace("exile_core.alchemy.", "")) {
+            case "heating" -> {
+                double share = args.length > 2 && args[1] instanceof Number p && args[2] instanceof Number n && n.doubleValue() > 0
+                        ? p.doubleValue() / n.doubleValue() : 0.5;
+                Cue.glance(sp, pos, Cue.Gauge.HEAT, share);
+            }
+            case "brewed", "card_repeated" -> Cue.done(level, pos);
+            case "bottled", "card_written" -> {}
+            case "curdled", "sludged" -> {
+                Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(pos).add(0, 0.5, 0), SoundEvents.MUD_BREAK, 0.7f, 0.6f,
+                        net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, 6);
+                Cue.no(sp, pos);
+            }
+            case "needs_flask" -> Cue.want(sp, pos, new ItemStack(AlchemyRegistry.FLASK_BODY.get()));
+            case "needs_vial" -> Cue.want(sp, pos, new ItemStack(Items.GLASS_BOTTLE));
+            case "no_fire" -> {
+                Cue.mark(sp, pos.below());
+                Cue.no(sp, pos);
+            }
+            default -> Cue.no(sp, pos);
         }
     }
 

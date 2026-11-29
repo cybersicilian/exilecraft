@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CraftGrid;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -80,7 +81,7 @@ public final class RecipeRack {
         if (player.distanceToSqr(Vec3.atCenterOf(pick.pos())) > 64) return;
         stump.returnAll(player);
         if (layOut(player, stump, pick.recipe(), pick.max() ? MAX_SETS : 1) == 0) {
-            player.displayClientMessage(Component.translatable("exile_core.crafting.rack.missing"), true);
+            Cue.no(player, pick.pos());   // not enough in reach for one set
         }
     }
 

@@ -65,6 +65,8 @@ public final class DeadInit {
         modBus.addListener(DeadInit::creativeTab);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             modBus.addListener(com.cybersicilian.exile_legends.dead.client.ShadeRenderer::register);
+            modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) ->
+                    e.registerBlockEntityRenderer(HEADSTONE_ENTITY.get(), com.cybersicilian.exile_legends.memorial.client.CarvedTextRenderer::new));
         }
 
         TownEvents.register(DeadHooks.INSTANCE);

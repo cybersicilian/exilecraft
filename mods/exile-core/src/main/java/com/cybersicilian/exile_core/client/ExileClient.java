@@ -22,6 +22,7 @@ public final class ExileClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(ExileClient::applyFirstLaunchDefaults));
         com.cybersicilian.exile_core.ui.client.GhostIcons.init();
+        com.cybersicilian.exile_core.cue.client.CueRenderer.init();
     }
 
     static void applyFirstLaunchDefaults() {

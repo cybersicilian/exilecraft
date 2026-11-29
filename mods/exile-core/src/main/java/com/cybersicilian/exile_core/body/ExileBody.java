@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.body;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.body.BodyConfig;
 import com.cybersicilian.exile.rules.body.BodyHealth;
 import com.cybersicilian.exile.rules.body.BodyPart;
@@ -85,7 +86,7 @@ public final class ExileBody {
     /** Sets a sickness in at once (for example food poisoning from a spoiled meal). Returns false if already sick. */
     public static boolean sicken(ServerPlayer player, Sickness sickness) {
         boolean set = data(player).sicknesses.sicken(sickness, CFG);
-        if (set) player.displayClientMessage(Component.translatable("exile_core.body.sick", name(sickness)), true);
+        if (set) feel(player, true);
         return set;
     }
 
@@ -95,17 +96,30 @@ public final class ExileBody {
      */
     public static boolean expose(ServerPlayer player, Sickness sickness, double amount) {
         boolean set = data(player).sicknesses.expose(sickness, amount, CFG);
-        if (set) player.displayClientMessage(Component.translatable("exile_core.body.sick", name(sickness)), true);
+        if (set) feel(player, true);
         return set;
     }
 
     /** Applies a cure (a restorative flask, a medicinal dish, a town healer); returns what it cured. */
     public static Set<Sickness> cure(ServerPlayer player, Sickness.Cure cure) {
         Set<Sickness> cured = data(player).sicknesses.cure(cure);
-        for (Sickness s : cured) {
-            player.displayClientMessage(Component.translatable("exile_core.body.cured", name(s)), true);
-        }
+        if (!cured.isEmpty()) feel(player, false);
         return cured;
+    }
+
+    /**
+     * How a sickness setting in (or lifting) feels, with no text: a queasy shudder and a sneeze of particles, or a
+     * relieved breath and a few motes. The body figure in the corner shows the sickness tint while it lasts.
+     */
+    public static void feel(ServerPlayer player, boolean sick) {
+        net.minecraft.world.phys.Vec3 head = player.position().add(0, 1.5, 0);
+        if (sick) {
+            player.playNotifySound(net.minecraft.sounds.SoundEvents.PLAYER_HURT, net.minecraft.sounds.SoundSource.PLAYERS, 0.4f, 0.6f);
+            Cue.motes(player.serverLevel(), head, net.minecraft.core.particles.ParticleTypes.SNEEZE, 6, 0.2);
+        } else {
+            player.playNotifySound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, 1.2f);
+            Cue.motes(player.serverLevel(), head, net.minecraft.core.particles.ParticleTypes.WAX_OFF, 5, 0.3);
+        }
     }
 
     /**

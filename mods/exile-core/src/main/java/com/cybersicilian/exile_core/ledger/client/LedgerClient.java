@@ -17,6 +17,8 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
@@ -29,11 +31,11 @@ import org.lwjgl.glfw.GLFW;
 /**
  * The Ledger and the HUD on the client. Minimal and contextual (Design tab: HUD): nothing new stays on screen.
  * <ul>
- *   <li><b>The gain ticker</b>, right of the hotbar: each skill you train shows for a few seconds as "Mining 23 +14"
- *       with the meals x home multiplier it was earned at and a thin bar to the next level; gains to the same skill
- *       merge. A level-up holds a little longer, in gold.</li>
- *   <li><b>A reminder</b> under the ticker for a few seconds when a perk point, attribute pick or feat becomes free,
- *       naming the Ledger's key.</li>
+ *   <li><b>The gain ticker</b>, right of the hotbar: each skill you train shows for a few seconds as its icon and a
+ *       thin bar to the next level (no words or numbers); gains to the same skill merge. A level-up holds a little
+ *       longer, in gold, with a hop.</li>
+ *   <li><b>A bookmark</b> flutters above the ticker for a few seconds when a perk point, attribute pick or feat
+ *       becomes free; a quill mark shows when a note is written.</li>
  *   <li><b>A ribbon</b> on top of the inventory window opens the Ledger, with a brass dot while something waits to be
  *       chosen.</li>
  * </ul>
@@ -73,6 +75,7 @@ public final class LedgerClient {
             if (Minecraft.getInstance().screen instanceof LedgerScreen s) s.update(latest);
         };
         Ledger.onGain = LedgerClient::gain;
+        Ledger.onNoted = LedgerClient::noted;
         Ledger.onHud = h -> {
             boolean more = h.perkFree() > hud.perkFree() || h.picksFree() > hud.picksFree() || h.featsFree() > hud.featsFree();
             if (more && h.waiting()) remindUntil = System.currentTimeMillis() + REMIND_MS;
@@ -113,6 +116,53 @@ public final class LedgerClient {
 
     // ---- HUD --------------------------------------------------------------------------------------------------
 
+    /** Stand-in icons per skill until the Ledger's skill sprites land (#218): {@code ledger/skill/<id>} wins when present. */
+    static final java.util.Map<Skill, net.minecraft.world.item.Item> ICONS = new java.util.EnumMap<>(Skill.class);
+
+    static {
+        ICONS.put(Skill.MINING, Items.IRON_PICKAXE);
+        ICONS.put(Skill.LOGGING, Items.IRON_AXE);
+        ICONS.put(Skill.FARMING, Items.WHEAT);
+        ICONS.put(Skill.FISHING, Items.FISHING_ROD);
+        ICONS.put(Skill.EXPLORATION, Items.COMPASS);
+        ICONS.put(Skill.TRADE, Items.EMERALD);
+        ICONS.put(Skill.AGILITY, Items.FEATHER);
+        ICONS.put(Skill.SMITHING, Items.ANVIL);
+        ICONS.put(Skill.ENGINEERING, Items.PISTON);
+        ICONS.put(Skill.ARCANA, Items.AMETHYST_SHARD);
+        ICONS.put(Skill.ALCHEMY, Items.GLASS_BOTTLE);
+        ICONS.put(Skill.COOKING, Items.BREAD);
+        ICONS.put(Skill.CONSTRUCTION, Items.BRICKS);
+        ICONS.put(Skill.TAILORING, Items.STRING);
+        ICONS.put(Skill.BLADES, Items.IRON_SWORD);
+        ICONS.put(Skill.BLUNT, Items.MACE);
+        ICONS.put(Skill.POLEARMS, Items.TRIDENT);
+        ICONS.put(Skill.ARCHERY, Items.BOW);
+        ICONS.put(Skill.CHANNELING, Items.BLAZE_ROD);
+        ICONS.put(Skill.SUMMONING, Items.BONE);
+        ICONS.put(Skill.DEFENSE, Items.SHIELD);
+    }
+
+    static final int BAR_W = 34;
+    static final long NOTE_MS = 4000;
+    static long noteUntil;
+    /** A note was written and the Notes page has not been opened since: the inventory bookmark shows a quill dot. */
+    static boolean notesUnread;
+
+    static void noted() {
+        noteUntil = System.currentTimeMillis() + NOTE_MS;
+        notesUnread = true;
+    }
+
+    /** Called when the Ledger shows its Notes page. */
+    static void notesRead() { notesUnread = false; }
+
+    /**
+     * The HUD, with no words or numbers (one-mod rule: feedback is diegetic): each skill being trained shows as its
+     * icon and a thin bar filling toward the next level (gold, with a little hop, on a level-up); a red bookmark
+     * flutters above them while a perk, pick or feat waits in the Ledger; a quill mark shows for a moment when a
+     * note is written. Exact XP, levels and multipliers are the Ledger's.
+     */
     static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.player == null || mc.screen instanceof LedgerScreen) return;
@@ -123,28 +173,42 @@ public final class LedgerClient {
         for (Line l : LINES) {
             float alpha = Mth.clamp((l.until - now) / (float) FADE_MS, 0f, 1f);
             int a = Math.max(8, (int) (alpha * 255)) << 24;
-            String name = Component.translatable("exile_core.skill." + l.skill.id()).getString();
-            String text = name + " " + l.level + "  +" + l.amount;
-            String mult = String.format(Locale.ROOT, " ×%.2f", l.multiplier);
-            int colour = l.leveled ? 0xFFD27A : 0xF0E6CC;
-            g.drawString(mc.font, text, x, y - 8, a | colour, true);
-            g.drawString(mc.font, mult, x + mc.font.width(text), y - 8, a | 0x9CC8F0, true);
-            int w = mc.font.width(text);
-            g.fill(x, y + 1, x + w, y + 3, a | 0x1A1208);
-            g.fill(x, y + 1, x + Math.round(w * l.fraction), y + 3, a | (l.leveled ? 0xFFD27A : 0x6FA8D8));
+            int hop = l.leveled ? Math.round(Math.abs(Mth.sin((now % 700) / 700f * Mth.PI)) * 2) : 0;
+            ResourceLocation sprite = LedgerScreen.sprite("skill/" + l.skill.id());
+            g.pose().pushPose();
+            g.pose().translate(x, y - 9 - hop, 0);
+            g.pose().scale(0.625f, 0.625f, 1f);
+            if (hasSprite(sprite)) g.blitSprite(sprite, 0, 0, 16, 16);
+            else g.renderItem(new ItemStack(ICONS.getOrDefault(l.skill, Items.BOOK)), 0, 0);
+            g.pose().popPose();
+            int bx = x + 13;
+            g.fill(bx, y - 5, bx + BAR_W, y - 2, a | 0x1A1208);
+            g.fill(bx, y - 5, bx + Math.round(BAR_W * l.fraction), y - 2, a | (l.leveled ? 0xFFD27A : 0x6FA8D8));
+            y -= 13;
+        }
+        if (hud.waiting() && now < remindUntil) {   // the Ledger's bookmark, fluttering
+            float sway = Mth.sin((now % 1600) / 1600f * Mth.TWO_PI);
+            int bx = x + 2 + Math.round(sway), by = y - 10;
+            g.fill(bx, by, bx + 6, by + 9, 0xFF8A2A22);
+            g.fill(bx, by + 9, bx + 2, by + 11, 0xFF8A2A22);
+            g.fill(bx + 4, by + 9, bx + 6, by + 11, 0xFF8A2A22);
+            g.fill(bx + 2, by + 1, bx + 4, by + 3, 0xFFFFD27A);
             y -= 14;
         }
-        if (now < remindUntil && hud.waiting()) {
-            float alpha = Mth.clamp((remindUntil - now) / (float) FADE_MS, 0f, 1f);
+        if (now < noteUntil) {   // a quill mark: a note was written in the Ledger
+            float alpha = Mth.clamp((noteUntil - now) / (float) FADE_MS, 0f, 1f);
             int a = Math.max(8, (int) (alpha * 255)) << 24;
-            Component c = Component.translatable("exile_core.ledger.remind", OPEN.getTranslatedKeyMessage());
-            g.drawString(mc.font, c, x, y - 8, a | 0xFFD27A, true);
+            int qx = x + 2, qy = y - 10;
+            g.fill(qx, qy + 2, qx + 8, qy + 10, a | 0xEADCB8);   // a slip of paper
+            g.fill(qx + 1, qy + 5, qx + 7, qy + 6, a | 0x8C785A);
+            g.fill(qx + 1, qy + 7, qx + 5, qy + 8, a | 0x8C785A);
+            for (int i = 0; i < 5; i++) g.fill(qx + 6 + i, qy + 4 - i, qx + 7 + i, qy + 5 - i, a | 0xF4E8C8);   // the quill
         }
-        if (hud.noCalories()) {   // the one thing that stops all progress says so over the calorie bar
-            Component c = Component.translatable("exile_core.ledger.no_xp");
-            int right = g.guiWidth() / 2 + 91;
-            g.drawString(mc.font, c, right - mc.font.width(c), g.guiHeight() - 49 - 10, 0xFFE07A5A, true);
-        }
+    }
+
+    static boolean hasSprite(ResourceLocation id) {
+        return !Minecraft.getInstance().getGuiSprites().getSprite(id).contents().name()
+                .equals(net.minecraft.client.renderer.texture.MissingTextureAtlasSprite.getLocation());
     }
 
     // ---- The ribbon on the inventory --------------------------------------------------------------------------
@@ -166,6 +230,10 @@ public final class LedgerClient {
         g.fill(x, y - (hover ? 2 : 0), x + RIBBON_W, y + RIBBON_H, hover ? 0xFF9A3428 : 0xFF8A2A22);
         g.fill(x + 3, y + 3 - (hover ? 2 : 0), x + RIBBON_W - 3, y + 11, 0xFFEADCB8);   // a tiny open book
         g.fill(x + RIBBON_W / 2, y + 3 - (hover ? 2 : 0), x + RIBBON_W / 2 + 1, y + 11, 0xFFB8913E);
+        if (notesUnread) {   // a new note: a pale quill dot at the ribbon's foot
+            g.fill(x + 1, y + RIBBON_H - 5, x + 5, y + RIBBON_H - 1, 0xFF8C785A);
+            g.fill(x + 2, y + RIBBON_H - 4, x + 4, y + RIBBON_H - 2, 0xFFF4E8C8);
+        }
         if (hud.waiting()) {
             g.fill(x + RIBBON_W - 5, y - 1, x + RIBBON_W, y + 4, 0xFF7A5A22);
             g.fill(x + RIBBON_W - 4, y, x + RIBBON_W - 1, y + 3, 0xFFFFD27A);

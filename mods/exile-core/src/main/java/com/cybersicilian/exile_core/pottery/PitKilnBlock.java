@@ -79,6 +79,18 @@ public class PitKilnBlock extends BaseEntityBlock {
     }
 
     /** Lined: every side and the floor is sturdy and won't burn. */
+    /** The neighbours that keep the kiln from being lined (open, flammable or not solid), for pointing them out. */
+    public static java.util.List<BlockPos> gaps(Level level, BlockPos pos) {
+        java.util.List<BlockPos> out = new java.util.ArrayList<>();
+        for (Direction d : Direction.values()) {
+            if (d == Direction.UP) continue;
+            BlockPos n = pos.relative(d);
+            BlockState s = level.getBlockState(n);
+            if (!s.isFaceSturdy(level, n, d.getOpposite()) || s.isFlammable(level, n, d.getOpposite())) out.add(n);
+        }
+        return out;
+    }
+
     public static boolean lined(Level level, BlockPos pos) {
         for (Direction d : Direction.values()) {
             if (d == Direction.UP) continue;

@@ -39,6 +39,9 @@ public final class BodyClient {
         });
     }
 
+    /** Food poisoning green, lung sickness grey, infection red, Resonance sickness blue. */
+    static final int[] SICK_COLOURS = {0x7AA040, 0x9A9A90, 0xB04030, 0x4A80D0};
+
     /** x, y, width, height of each part in the figure, in {@link BodyPart} order (seen from behind). */
     private static final int[][] BOXES = {
             {5, 0, 6, 6},    // head
@@ -59,12 +62,19 @@ public final class BodyClient {
             for (BodyPart p : BodyPart.values()) part(g, p, s);
             textX = X + 19;
         }
-        Font font = mc.font;
-        int y = Y;
+        // Each sickness is a small coloured drop beside the figure, pulsing slowly (no names on the HUD; the Ledger's
+        // Body page names them and their cures).
+        int y = Y + 1;
+        float pulse = 0.7f + 0.3f * (float) Math.sin(System.currentTimeMillis() / 500.0);
         for (Sickness k : Sickness.values()) {
             if ((s.sick() & (1 << k.ordinal())) == 0) continue;
-            g.drawString(font, Component.translatable("exile_core.body.sickness." + k.id()), textX, y, 0xFFE0C080, true);
-            y += font.lineHeight + 1;
+            int c = SICK_COLOURS[k.ordinal() % SICK_COLOURS.length];
+            int a = (int) (pulse * 255) << 24;
+            g.fill(textX + 1, y, textX + 4, y + 1, a | c);
+            g.fill(textX, y + 1, textX + 5, y + 5, a | c);
+            g.fill(textX + 1, y + 5, textX + 4, y + 6, a | c);
+            g.fill(textX + 1, y + 2, textX + 2, y + 3, a | 0xFFFFFF);   // the glint
+            y += 8;
         }
     }
 

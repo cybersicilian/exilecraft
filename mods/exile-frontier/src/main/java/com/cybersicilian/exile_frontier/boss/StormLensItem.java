@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -37,24 +38,24 @@ public class StormLensItem extends Item {
             return InteractionResultHolder.success(stack);
         }
         if (server.dimension() != Level.OVERWORLD) {
-            player.displayClientMessage(Component.translatable("exile_frontier.storm_lens.dimension"), true);
+            fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
         if (!server.isThundering()) {
-            player.displayClientMessage(Component.translatable("exile_frontier.storm_lens.calm"), true);
+            fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
         if (player.getY() < MIN_Y) {
-            player.displayClientMessage(Component.translatable("exile_frontier.storm_lens.low"), true);
+            fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
         BlockPos rod = findRod(server, player);
         if (rod == null) {
-            player.displayClientMessage(Component.translatable("exile_frontier.storm_lens.no_rod"), true);
+            fizzle(player, true);
             return InteractionResultHolder.fail(stack);
         }
         if (!server.getEntitiesOfClass(GaleOrreryEntity.class, player.getBoundingBox().inflate(128.0)).isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_frontier.storm_lens.already"), true);
+            fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
         GaleOrreryEntity orrery = FrontierRegistries.GALE_ORRERY.get().create(server);
@@ -89,5 +90,18 @@ public class StormLensItem extends Item {
             }
         }
         return null;
+    }
+
+    /** It won't wake here: it clouds over in your hands. When it is the place that's wrong, the lore line on the item says where. */
+    private static void fizzle(Player player, boolean wantsRod) {
+        if (!(player instanceof net.minecraft.server.level.ServerPlayer sp)) return;
+        sp.playNotifySound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_HIT, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 0.8f);
+        if (wantsRod) Cue.want(sp, Cue.hands(sp), new ItemStack(net.minecraft.world.item.Items.LIGHTNING_ROD));
+        else Cue.no(sp);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+        lines.add(Component.translatable("item.exile_frontier.storm_lens.lore").withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
     }
 }

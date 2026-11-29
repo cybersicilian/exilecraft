@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.cue.Cue;
+
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
 import com.cybersicilian.exile.rules.alchemy.AlchemyConfig;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
@@ -218,7 +220,7 @@ public final class AlchemyEffects {
                 List<Animal> animals = player.level().getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(r));
                 for (Animal a : animals) if (a.canFallInLove() && !a.isBaby()) a.setInLove(player);
             }
-            default -> player.displayClientMessage(Component.translatable("exile_core.alchemy.not_yet", action), true);
+            default -> Cue.no(player);   // an action this build does not know yet
         }
     }
 }

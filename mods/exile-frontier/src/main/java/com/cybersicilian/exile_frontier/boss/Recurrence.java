@@ -190,7 +190,9 @@ public final class Recurrence extends SavedData {
         for (UUID id : group) {
             ServerPlayer p = server.getPlayerList().getPlayer(id);
             if (p != null) {
-                p.sendSystemMessage(Component.translatable("exile_frontier.recurrence.recall_learned"));
+                // learned: a chime, and a note in the Ledger (what Recall is and how to use it)
+                p.playNotifySound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.2f);
+                com.cybersicilian.exile_core.hints.ExileHints.fire(p, "exile_frontier:recall", "learned");
             }
         }
         end(server, Component.translatable("exile_frontier.recurrence.complete", deaths));

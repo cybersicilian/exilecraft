@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import net.minecraft.core.BlockPos;
@@ -41,7 +42,8 @@ public class DescentGateBlock extends Block {
         FoundryData town = FoundryData.get(here.getServer());
         if (down) {
             if (!town.hasFlag(FoundryKeeperEntity.FLAG)) {
-                player.sendSystemMessage(Component.translatable("exile_frontier.descent.sealed"));
+                Cue.no(sp, pos);
+                com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:sealed", "descent");
                 level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 1.0F, 0.6F);
                 return InteractionResult.CONSUME;
             }

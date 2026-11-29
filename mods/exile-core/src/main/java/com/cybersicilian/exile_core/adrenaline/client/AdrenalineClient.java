@@ -52,9 +52,12 @@ public final class AdrenalineClient {
         boolean full = s.level() >= 1.0F;
         g.fill(x - 1, y - 1, x + WIDTH + 1, y + 4, 0xFF1A1208);
         g.fill(x, y, x + Math.round(WIDTH * Math.min(1.0F, s.level())), y + 3, full ? 0xFFFFD27A : 0xFFC0603A);
-        if (full) {
-            Component text = Component.translatable("exile_core.adrenaline.ready", DODGE.getTranslatedKeyMessage());
-            g.drawCenteredString(mc.font, text, g.guiWidth() / 2, y - mc.font.lineHeight - 1, 0xFFFFD27A);
+        if (full) {   // ready: a glint runs along the full bar (no "press to dodge" line; the key is in Controls)
+            int at = (int) ((System.currentTimeMillis() / 6) % (WIDTH + 24)) - 12;
+            for (int i = 0; i < 6; i++) {
+                int gx = x + at + i;
+                if (gx >= x && gx < x + WIDTH) g.fill(gx, y, gx + 1, y + 3, 0x90FFFFFF - (Math.abs(i - 3) << 29));
+            }
         }
     }
 }

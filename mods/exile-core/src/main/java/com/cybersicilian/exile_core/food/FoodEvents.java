@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Cuisine;
 import com.cybersicilian.exile.rules.Food;
 import com.cybersicilian.exile.rules.FoodTier;
@@ -62,7 +63,11 @@ public final class FoodEvents {
         FoodState state = player.getData(ExileFood.STATE);
         double heartsBefore = state.varietyHearts();
         if (state.recordEaten(food.id(), food.tier()) && state.varietyHearts() > heartsBefore) {
-            player.displayClientMessage(Component.translatable("exile_core.food.variety_heart", state.varietyHearts()), true);
+            // a new heart from variety: hearts rise off you and a warm chime (the heart itself appears in the bar)
+            if (player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+                Cue.burst(sl, player.position().add(0, 1.6, 0), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, 0.6f, 1.4f,
+                        net.minecraft.core.particles.ParticleTypes.HEART, 3);
+            }
         }
 
         FoodTable.Entry row = FoodTable.INSTANCE.entry(eaten.getItem());
@@ -70,8 +75,11 @@ public final class FoodEvents {
             int cookLevel = stamp == null ? 0 : stamp.cookLevel();
             Cuisine.tableEffect(row.tableEffect(), food.tier(), cookLevel, now, ExileFood.CFG).ifPresent(t -> {
                 state.addTableEffect(t);
-                player.displayClientMessage(Component.translatable("exile_core.food.table_effect",
-                        Component.translatable("exile_core.table_effect." + t.effect()), (t.untilTick() - now) / 1200), true);
+                // a good table: a contented glow off you; the effect and its time left live on the Ledger's Meals page
+                if (player.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+                    Cue.burst(sl, player.position().add(0, 1.2, 0), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 0.5f, 0.9f,
+                            net.minecraft.core.particles.ParticleTypes.WAX_ON, 5);
+                }
             });
         }
 

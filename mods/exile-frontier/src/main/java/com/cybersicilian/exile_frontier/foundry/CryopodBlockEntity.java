@@ -140,10 +140,8 @@ public class CryopodBlockEntity extends BlockEntity {
             boolean first = pod.iteration == 1;
             ServerPlayer player = pod.sleeper == null ? null : server.getServer().getPlayerList().getPlayer(pod.sleeper);
             if (player != null) {
-                player.displayClientMessage(Component.translatable(
-                        first ? "exile_frontier.cryo.open.first" : "exile_frontier.cryo.open"), true);
                 // The walk through the hall (barrels, the way out, the stair) is first-steps hint data:
-                // data/exile_frontier/exile/hints/wake.json, matched on the Iteration.
+                // data/exile_frontier/exile/hints/wake.json, matched on the Iteration, and written into the Ledger's Notes.
                 ExileHints.fire(player, "exile_frontier:wake", String.valueOf(pod.iteration));
             }
             pod.cycle = -1;

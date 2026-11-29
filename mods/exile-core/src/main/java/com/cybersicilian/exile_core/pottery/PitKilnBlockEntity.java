@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.pottery;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.FireRules;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
@@ -112,7 +113,7 @@ public class PitKilnBlockEntity extends BlockEntity {
     public boolean addPiece(ServerPlayer player, ItemStack stack) {
         if (stage() != PIECES || filled()) return false;
         if (PotteryTables.firing(stack) == null) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.kiln.wont_fire"), true);
+            Cue.no(player, worldPosition);
             return false;
         }
         for (int i = 0; i < SLOTS; i++) {
@@ -123,7 +124,7 @@ public class PitKilnBlockEntity extends BlockEntity {
                 return true;
             }
         }
-        player.displayClientMessage(Component.translatable("exile_core.pottery.kiln.full"), true);
+        Cue.no(player, worldPosition);
         return false;
     }
 
@@ -134,7 +135,7 @@ public class PitKilnBlockEntity extends BlockEntity {
     public void addFuel(ServerPlayer player, ItemStack stack) {
         if (stage() >= BURNING) return;
         if (isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.kiln.no_pieces"), true);
+            Cue.want(player, worldPosition, Cue.of(PotteryRegistry.FIRABLE));   // pieces go in first
             return;
         }
         int need = need(), min = FuelTable.kilnMinKindling();
@@ -143,11 +144,9 @@ public class PitKilnBlockEntity extends BlockEntity {
         boolean takesEnergy = FireRules.accepts(energy, e, need);
         boolean takesKindling = isKindling && kindling < min;
         if (!takesEnergy && !takesKindling) {
-            Component why;
-            if (e <= 0 && !isKindling) why = Component.translatable("exile_core.pottery.kiln.wont_burn");
-            else if (FireRules.kilnReady(energy, need, kindling, min)) why = Component.translatable("exile_core.pottery.kiln.packed");
-            else why = Component.translatable("exile_core.pottery.kiln.needs_kindling");
-            player.displayClientMessage(why, true);
+            if (e <= 0 && !isKindling) Cue.no(player, worldPosition);
+            else if (FireRules.kilnReady(energy, need, kindling, min)) glance(player);   // packed: the dial reads full
+            else Cue.want(player, worldPosition, Cue.of(PotteryRegistry.KINDLING));
             return;
         }
         energy = FireRules.add(energy, e, need);
@@ -160,7 +159,7 @@ public class PitKilnBlockEntity extends BlockEntity {
         }
         restage();
         changed();
-        player.displayClientMessage(status(), true);
+        glance(player);
     }
 
     private void remember(ItemStack one) {
@@ -173,25 +172,32 @@ public class PitKilnBlockEntity extends BlockEntity {
         fuel.add(one);
     }
 
-    /** The fill line for the action bar: how much of the firing's need is in, and whether it will catch. */
-    private Component status() {
+    /**
+     * How the packing is going, shown on the kiln (no text): the fuel dial fills to the share of the firing's need,
+     * and once the fuel is in but it still won't catch, a ghost of kindling asks for it. The stage model already
+     * shows the pile growing.
+     */
+    private void glance(ServerPlayer player) {
         int need = need(), min = FuelTable.kilnMinKindling();
-        if (FireRules.kilnReady(energy, need, kindling, min)) return Component.translatable("exile_core.pottery.kiln.ready");
-        if (energy >= need) return Component.translatable("exile_core.pottery.kiln.needs_kindling");
-        int pct = FireRules.percent(energy, need);
-        return Component.translatable(kindling < min ? "exile_core.pottery.kiln.fuel_no_kindling"
-                : "exile_core.pottery.kiln.fuel", pct);
+        if (energy >= need && kindling < min) {
+            Cue.want(player, worldPosition, Cue.of(PotteryRegistry.KINDLING));
+            return;
+        }
+        Cue.glance(player, worldPosition, Cue.Gauge.FUEL, need <= 0 ? 1 : energy / (double) need);
     }
 
     public boolean light(ServerPlayer player) {
         restage();
         if (level == null || stage() != FUELLED) return false;
         if (!PitKilnBlock.lined(level, worldPosition)) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.kiln.not_lined"), true);
+            // the open sides puff dust, so you can see where the lining is missing
+            for (BlockPos gap : PitKilnBlock.gaps(level, worldPosition)) Cue.mark(player, gap);
+            Cue.no(player, worldPosition);
             return false;
         }
         if (level.isRainingAt(worldPosition.above())) {
-            player.displayClientMessage(Component.translatable("exile_core.pottery.kiln.rain"), true);
+            level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4f, 1.6f);
+            Cue.no(player, worldPosition);   // the spark hisses out in the rain
             return false;
         }
         int ticks = 0;
@@ -203,7 +209,6 @@ public class PitKilnBlockEntity extends BlockEntity {
         burnLeft = burnTotal;
         level.playSound(null, worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
         setStage(BURNING, true);
-        player.displayClientMessage(Component.translatable("exile_core.pottery.kiln.lit"), true);
         return true;
     }
 
@@ -232,10 +237,8 @@ public class PitKilnBlockEntity extends BlockEntity {
                 return;
             }
         }
-        Component msg = stage >= BURNING
-                ? Component.translatable("exile_core.pottery.kiln.burning", Math.round(progress() * 100))
-                : status();
-        player.displayClientMessage(msg, true);
+        if (stage >= BURNING) Cue.glance(player, worldPosition, Cue.Gauge.HEAT, progress());
+        else glance(player);
     }
 
     /** Breaking the kiln: the pieces always come back (unfired if it was still burning); the fuel only unlit. */

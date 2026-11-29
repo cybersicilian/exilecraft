@@ -33,7 +33,8 @@ import net.minecraft.world.item.ItemStack;
 public final class KitchenRecipes extends SimpleJsonResourceReloadListener {
     public static final KitchenRecipes INSTANCE = new KitchenRecipes();
 
-    public record Ingredient(String label, Predicate<ItemStack> test, int count) {}
+    /** {@code icon} is what a ghost of this ingredient shows (the item, or the tag's first member once tags are bound). */
+    public record Ingredient(String label, Predicate<ItemStack> test, int count, java.util.function.Supplier<ItemStack> icon) {}
 
     public record Recipe(ResourceLocation id, Item output, int count, List<Ingredient> ingredients, List<String> needs,
                          int ring, double seconds, double calories, Double xp) {
@@ -68,10 +69,12 @@ public final class KitchenRecipes extends SimpleJsonResourceReloadListener {
             int count = GsonHelper.getAsInt(i, "count", 1);
             if (i.has("tag")) {
                 TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.parse(GsonHelper.getAsString(i, "tag")));
-                ings.add(new Ingredient("#" + tag.location(), s -> s.is(tag), count));
+                ings.add(new Ingredient("#" + tag.location(), s -> s.is(tag), count,
+                        () -> BuiltInRegistries.ITEM.getTag(tag).flatMap(set -> set.stream().findFirst())
+                                .map(h -> new ItemStack(h, count)).orElse(ItemStack.EMPTY)));
             } else {
                 Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(GsonHelper.getAsString(i, "item")));
-                ings.add(new Ingredient(item.getDescriptionId(), s -> s.is(item), count));
+                ings.add(new Ingredient(item.getDescriptionId(), s -> s.is(item), count, () -> new ItemStack(item, count)));
             }
         }
         List<String> needs = new ArrayList<>();

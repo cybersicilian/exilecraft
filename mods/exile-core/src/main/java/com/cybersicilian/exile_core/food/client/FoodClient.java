@@ -65,7 +65,16 @@ public final class FoodClient {
         mc.gui.rightHeight += 10;
         double fraction = Math.max(0, (player.getFoodData().getFoodLevel() - 1) / 19.0);
         int x = right - BAR_WIDTH;
-        g.fill(x, y + 2, right, y + 7, 0xC0201810);
+        // Too tired for that (a cue), the bar shudders; empty (no calories, so no XP), its frame pulses red. This
+        // replaces the old "No calories, no XP" line: the bar says it.
+        long now = System.currentTimeMillis();
+        if (now < com.cybersicilian.exile_core.cue.client.CueRenderer.shudderUntil) x += (int) Math.round(Math.sin(now / 25.0) * 1.5);
+        int frame = 0xC0201810;
+        if (fraction <= 0) {
+            float pulse = 0.5f + 0.5f * (float) Math.sin(now / 300.0);
+            frame = 0xC0000000 | (int) (0x40 + 0x70 * pulse) << 16 | 0x1810;
+        }
+        g.fill(x, y + 2, x + BAR_WIDTH, y + 7, frame);
         int fill = (int) Math.round((BAR_WIDTH - 2) * fraction);
         int colour = fraction < 0.10 ? 0xFFB03A2E : fraction < 0.25 ? 0xFFD08A2E : 0xFFD9B44A;
         if (fill > 0) g.fill(x + 1, y + 3, x + 1 + fill, y + 6, colour);

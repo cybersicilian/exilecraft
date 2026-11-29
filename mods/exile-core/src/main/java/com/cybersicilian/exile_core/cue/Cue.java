@@ -1,0 +1,210 @@
+package com.cybersicilian.exile_core.cue;
+
+import com.cybersicilian.exile_core.ExileCore;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+/**
+ * Diegetic feedback, the pack's one replacement for action-bar text (Design tab, one-mod rule: no expository
+ * on-screen text; feedback is diegetic). Every Exile mod reports what happened through the world itself:
+ * <ul>
+ *   <li>{@link #no}: it won't. A dull "doesn't fit" knock and a puff of dust where you tried; nothing changes.</li>
+ *   <li>{@link #want}: it won't, and here is what it needs. The same knock, and a ghost of the missing thing (or the
+ *       things that would do, in turn) bobs over the block for a moment.</li>
+ *   <li>{@link #glance}: a look at how far along something is. A small brass dial over the block fills to the
+ *       share given, tinted for what it measures (heat, fill, fuel, progress), with the thing it holds in its face.
+ *       No numbers: exact figures live in the Ledger and in tooltips.</li>
+ *   <li>{@link #done} and {@link #took}: it worked. Sounds and particles every nearby player shares.</li>
+ *   <li>{@link #spent}: you are too tired (out of calories). A stomach growl and the calorie bar shudders.</li>
+ * </ul>
+ * Refusals and glances go only to the player who acted; successes are heard by everyone near. The client side is
+ * {@code cue.client.CueRenderer}.
+ */
+public final class Cue {
+    private Cue() {}
+
+    /** What the dial measures; its tint. */
+    public enum Gauge {
+        PROGRESS(0xFF6FA8D8), HEAT(0xFFE0703A), FILL(0xFFB8913E), FUEL(0xFFF0B040), WATER(0xFF4A90C8),
+        WEAR(0xFF9A8A7A), LIFE(0xFF7AB85A), TIME(0xFFEADCB8);
+
+        public final int tint;
+
+        Gauge(int tint) { this.tint = tint; }
+    }
+
+    static final byte NO = 0, WANT = 1, GLANCE = 2, SPENT = 3, MARK = 4, SHOW = 5;
+
+    /** Server to client: one cue for this player to see. */
+    public record Show(byte kind, Vec3 at, float value, int tint, List<ItemStack> items) implements CustomPacketPayload {
+        public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "cue"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = StreamCodec.of(
+                (buf, m) -> {
+                    buf.writeByte(m.kind);
+                    buf.writeDouble(m.at.x);
+                    buf.writeDouble(m.at.y);
+                    buf.writeDouble(m.at.z);
+                    buf.writeFloat(m.value);
+                    buf.writeInt(m.tint);
+                    buf.writeVarInt(m.items.size());
+                    for (ItemStack s : m.items) ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, s);
+                },
+                buf -> {
+                    byte kind = buf.readByte();
+                    Vec3 at = new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble());
+                    float value = buf.readFloat();
+                    int tint = buf.readInt();
+                    int n = Math.min(buf.readVarInt(), 8);
+                    List<ItemStack> items = new ArrayList<>(n);
+                    for (int i = 0; i < n; i++) items.add(ItemStack.OPTIONAL_STREAM_CODEC.decode(buf));
+                    return new Show(kind, at, value, tint, items);
+                });
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Set by the client init so this class never loads client code on a server. */
+    public static volatile Consumer<Show> onShow = s -> {};
+
+    public static void init(IEventBus modBus) {
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+                .playToClient(Show.TYPE, Show.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onShow.accept(msg))));
+    }
+
+    // ---- Refusals --------------------------------------------------------------------------------------------
+
+    /** It won't: a dull knock and a puff of dust at the block. */
+    public static void no(ServerPlayer player, BlockPos pos) { no(player, Vec3.atCenterOf(pos)); }
+
+    public static void no(ServerPlayer player, Vec3 at) { send(player, new Show(NO, at, 0, 0, List.of())); }
+
+    /** It won't, held item or not: knocked at the player's own hands (an item used in the air). */
+    public static void no(ServerPlayer player) { no(player, hands(player)); }
+
+    /** It won't, and this is what it wants: a ghost of each in turn over the block. */
+    public static void want(ServerPlayer player, BlockPos pos, ItemStack... what) { want(player, Vec3.atCenterOf(pos), what); }
+
+    public static void want(ServerPlayer player, BlockPos pos, ItemLike... what) { want(player, Vec3.atCenterOf(pos), stacks(what)); }
+
+    public static void want(ServerPlayer player, Vec3 at, ItemStack... what) {
+        List<ItemStack> items = new ArrayList<>();
+        for (ItemStack s : what) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(1));
+        send(player, new Show(items.isEmpty() ? NO : WANT, at, 0, 0, items));
+    }
+
+    public static void want(ServerPlayer player, List<ItemStack> what, BlockPos pos) {
+        want(player, Vec3.atCenterOf(pos), what.toArray(ItemStack[]::new));
+    }
+
+    /** Shows what this is set to make (a ghost of it, no knock): the clay form chosen, the knapping head picked. */
+    public static void show(ServerPlayer player, BlockPos pos, ItemStack... what) {
+        List<ItemStack> items = new ArrayList<>();
+        for (ItemStack s : what) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(1));
+        if (items.isEmpty()) return;
+        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.25f, 1.6f);
+        PacketDistributor.sendToPlayer(player, new Show(SHOW, Vec3.atCenterOf(pos), 0, 0, items));
+    }
+
+    /** Points at a spot without a sound (a puff of dust): the gap in a kiln's lining, the open side of a pit. */
+    public static void mark(ServerPlayer player, BlockPos pos) {
+        PacketDistributor.sendToPlayer(player, new Show(MARK, Vec3.atCenterOf(pos), 0, 0, List.of()));
+    }
+
+    // ---- Glances ---------------------------------------------------------------------------------------------
+
+    /** How far along: a dial over the block filled to {@code share} (0..1), with what it holds in its face. */
+    public static void glance(ServerPlayer player, BlockPos pos, Gauge gauge, double share, ItemStack... holds) {
+        glance(player, Vec3.atCenterOf(pos), gauge, share, holds);
+    }
+
+    public static void glance(ServerPlayer player, Vec3 at, Gauge gauge, double share, ItemStack... holds) {
+        List<ItemStack> items = new ArrayList<>();
+        for (ItemStack s : holds) if (s != null && !s.isEmpty() && items.size() < 8) items.add(s.copyWithCount(1));
+        send(player, new Show(GLANCE, at, (float) Math.max(0, Math.min(1, share)), gauge.tint, items));
+    }
+
+    /** The player is out of calories: a growl, and the calorie bar shudders. */
+    public static void spent(ServerPlayer player) {
+        player.playNotifySound(SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.35f, 0.5f);
+        send(player, new Show(SPENT, player.position(), 0, 0, List.of()));
+    }
+
+    // ---- Successes (everyone near hears these) ---------------------------------------------------------------
+
+    /** Something finished: a soft chime and a few motes. */
+    public static void done(ServerLevel level, BlockPos pos) {
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.7f, 1.3f);
+        motes(level, Vec3.atCenterOf(pos).add(0, 0.4, 0), ParticleTypes.WAX_OFF, 6, 0.3);
+    }
+
+    /** Something was taken in (a piece set down, a log stacked, a coin paid): a light set-down knock. */
+    public static void took(ServerLevel level, BlockPos pos) {
+        level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.6f, 1.1f);
+    }
+
+    /** A sound and a little burst at a point, for everyone near. */
+    public static void burst(ServerLevel level, Vec3 at, SoundEvent sound, float volume, float pitch, ParticleOptions particle, int count) {
+        level.playSound(null, at.x, at.y, at.z, sound, SoundSource.BLOCKS, volume, pitch);
+        motes(level, at, particle, count, 0.25);
+    }
+
+    public static void motes(ServerLevel level, Vec3 at, ParticleOptions particle, int count, double spread) {
+        level.sendParticles(particle, at.x, at.y, at.z, count, spread, spread * 0.6, spread, 0.01);
+    }
+
+    // ---- Helpers ---------------------------------------------------------------------------------------------
+
+    /** A point just in front of the player's hands, for cues about an item used in the air. */
+    public static Vec3 hands(Entity e) {
+        return e.getEyePosition().add(e.getLookAngle().scale(0.8)).add(0, -0.35, 0);
+    }
+
+    /** Up to eight items of a tag, for a ghost that cycles through what would do. */
+    public static ItemStack[] of(TagKey<Item> tag) {
+        List<ItemStack> out = new ArrayList<>();
+        BuiltInRegistries.ITEM.getTag(tag).ifPresent(set -> {
+            for (var h : set) {
+                if (out.size() >= 8) break;
+                out.add(new ItemStack(h));
+            }
+        });
+        return out.toArray(ItemStack[]::new);
+    }
+
+    static ItemStack[] stacks(ItemLike... items) {
+        ItemStack[] out = new ItemStack[items.length];
+        for (int i = 0; i < items.length; i++) out[i] = new ItemStack(items[i]);
+        return out;
+    }
+
+    private static void send(ServerPlayer player, Show show) {
+        if (show.kind == NO || show.kind == WANT) {
+            player.playNotifySound(SoundEvents.DECORATED_POT_INSERT_FAIL, SoundSource.BLOCKS, 0.7f, 1.0f);
+        }
+        PacketDistributor.sendToPlayer(player, show);
+    }
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import java.util.Optional;
@@ -105,14 +106,13 @@ public class CoinItem extends Item {
         SettlementData data = SettlementData.get(server.getServer());
         Optional<SettlementData.Town> town = data.townAt(server, pos);
         if (town.isEmpty()) {
-            player.displayClientMessage(Component.translatable("message.exile_commons.no_town_here"), true);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos);
             return;
         }
         long value = kind.value * stack.getCount();
         data.deposit(town.get(), player.getUUID(), value);
         stack.setCount(0);
-        player.displayClientMessage(Component.translatable("message.exile_commons.deposited",
-                Coins.format(value), town.get().settlement.name,
-                Coins.format(data.balance(town.get(), player.getUUID()))), true);
+        // into the town chest: a clink of coin (the balance is the town ledger's to show)
+        server.playSound(null, pos, net.minecraft.sounds.SoundEvents.CHAIN_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.6f);
     }
 }

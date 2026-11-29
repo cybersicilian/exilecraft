@@ -48,7 +48,7 @@ public final class LedgerScreen extends Screen {
 
     enum Spread {
         SELF(0xFF8A2A22), FEATS(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
-        MEALS(0xFFB07A2A), BODY(0xFF2A4A6A);
+        MEALS(0xFFB07A2A), BODY(0xFF2A4A6A), NOTES(0xFF5A4A3A);
 
         final int cloth;
 
@@ -206,6 +206,7 @@ public final class LedgerScreen extends Screen {
             }
             case MEALS -> meals(g);
             case BODY -> body(g);
+            case NOTES -> notes(g);
         }
         footer(g);
         for (Hotspot h : hotspots) {
@@ -567,6 +568,14 @@ public final class LedgerScreen extends Screen {
         factor(g, x, y, "density", m.density(), false);
         factor(g, x, y + 10, "balance", m.balance(), true);
         factor(g, x, y + 20, "variety", m.variety(), true);
+        y += 34;
+        // a good table's effects still on you (the only place they are spelled out)
+        for (LedgerView.TableLine t : view.table()) {
+            if (y > pageBottom() - 10) break;
+            text(g, Component.translatable("exile_core.table_effect." + t.effect()), x, y, GOLD);
+            right(g, t.minutes() + " min", x + PAGE_W - 6, y, FADED);
+            y += 10;
+        }
 
         // Right page: the reckoning, set out as a sum, and the meals behind it.
         x = rp();
@@ -602,6 +611,37 @@ public final class LedgerScreen extends Screen {
             right(g, num(meal.calories()) + " Cal", x + PAGE_W - 8, y + 1, FADED);
             hot(x, y - 3, PAGE_W - 6, 16, null, List.of(lit(name), tr("tier." + meal.tier())));
             y += 17;
+        }
+    }
+
+    // ---- Notes -----------------------------------------------------------------------------------------------
+
+    /**
+     * The first-steps hints, written down instead of shown on screen: newest first, left page then right. When a
+     * note arrives the HUD shows only a small quill for a moment, and the bookmark glows until this page is read.
+     */
+    private void notes(GuiGraphics g) {
+        LedgerClient.notesRead();
+        int x = lp(), y = pageTop();
+        header(g, tr("notes"), x, y);
+        y += 20;
+        if (view.notes().isEmpty()) {
+            wrap(g, tr("no_notes"), x, y, PAGE_W - 6, FADED);
+            return;
+        }
+        boolean right = false;
+        boolean first = true;
+        for (String key : view.notes()) {
+            Component line = Component.literal("· ").append(Component.translatable(key));
+            int h = font.split(line, PAGE_W - 6).size() * font.lineHeight;
+            if (y + h > pageBottom()) {
+                if (right) break;
+                right = true;
+                x = rp();
+                y = pageTop() + 4;
+            }
+            y = wrap(g, line, x, y, PAGE_W - 6, first ? INK : FADED) + 3;
+            first = false;
         }
     }
 

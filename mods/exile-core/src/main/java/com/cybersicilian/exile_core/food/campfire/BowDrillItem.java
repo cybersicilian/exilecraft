@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.Cooking;
@@ -83,7 +84,7 @@ public final class BowDrillItem extends Item {
         if (pos == null) return stack;
         if (!player.isCreative()) {
             if (ExileXp.of(player).calories().empty()) {
-                player.displayClientMessage(Component.translatable("exile_core.bow_drill.too_tired"), true);
+                Cue.spent(player);
                 return stack;
             }
             ExileXp.of(player).calories().drain(DRAW_CALORIES);
@@ -97,10 +98,11 @@ public final class BowDrillItem extends Item {
             level.setBlock(pos, state.setValue(CampfireBlock.LIT, true), Block.UPDATE_ALL_IMMEDIATE);
             level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
             level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.6f, 1.2f);
-            player.displayClientMessage(Component.translatable("exile_core.bow_drill.lit"), true);
-        } else {
-            player.displayClientMessage(Component.translatable(wet && open
-                    ? "exile_core.bow_drill.too_wet" : "exile_core.bow_drill.failed"), true);
+        } else if (level instanceof ServerLevel server) {
+            // no catch: the ember winks out in a thin curl of smoke (in the rain it hisses out)
+            server.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 6, 0.08, 0.05, 0.08, 0.01);
+            level.playSound(null, pos, wet && open ? SoundEvents.FIRE_EXTINGUISH : SoundEvents.WOOD_HIT, SoundSource.BLOCKS,
+                    wet && open ? 0.5f : 0.4f, wet && open ? 1.6f : 0.7f);
         }
         return stack;
     }

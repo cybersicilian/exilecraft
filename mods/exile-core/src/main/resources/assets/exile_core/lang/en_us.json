@@ -700,5 +700,8 @@
   "exile_core.stockpile.view.hint": "Click: take one. Shift: a stack.",
   "exile_core.stockpile.view.count": "%s here",
   "exile_core.stockpile.view.on_top": "On top: click to take",
-  "exile_core.stockpile.view.buried": "Buried under other blocks"
+  "exile_core.stockpile.view.buried": "Buried under other blocks",
+  "exile_core.ledger.tab.notes": "Notes",
+  "exile_core.ledger.notes": "Notes",
+  "exile_core.ledger.no_notes": "Nothing written down yet. What you learn as you go is noted here."
 }

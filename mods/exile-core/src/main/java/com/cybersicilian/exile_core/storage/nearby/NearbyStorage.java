@@ -194,8 +194,7 @@ public final class NearbyStorage {
             inv.setChanged();
             p.level().playSound(null, p.blockPosition(), SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, 0.7f, 1f);
         }
-        p.displayClientMessage(moved > 0 ? Component.translatable("exile_core.nearby.stacked", moved)
-                : Component.translatable("exile_core.nearby.stacked_none"), true);
+        if (moved == 0) p.playNotifySound(SoundEvents.DECORATED_POT_INSERT_FAIL, SoundSource.PLAYERS, 0.6f, 1f);   // nothing to stack
         sendContents(p);
         return moved;
     }

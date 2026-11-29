@@ -59,6 +59,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 **Last updated:** 2026-11-28 19:13 MST, by codex-mcp-client: Partial #52: record design metals, ores, heat and process in a checked data table; generate three existing mixer recipes and detect duplicate local mixer outputs. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
+Diegetic feedback (2026-11-29, branch `claude/project-thread-vllzhc`, **uncompiled here**: Gradle cannot reach maven.neoforged.net in the cloud container). Ian's rule: no expository on-screen text; feedback is diegetic (`docs/feedback.md`). Every action-bar message in Core, Tinkers, Frontier, Legends and Commons is gone, replaced by Exile Core's cue kit (`cue/Cue.java` server API, `cue/client/CueRenderer.java` in-world ghosts and a brass glance dial). Hints go into a new Ledger **Notes** spread (`HintBook.byId`, `LedgerView.notes`); the HUD ticker is icon plus bar with no text; table effects show on the Meals page; memorial and headstone text is drawn on the stone (`exile_legends/memorial/client/CarvedTextRenderer`); boss summon items got lore tooltips. Open: #244 (chat dialogue and town info), #245 (Oritech fork, third-party mods), #246 (playtest the cues), #247 (Ian: title cards).
+
 Materials (#52, partial, branch `claude/materials-table`): the design metal/ore rows, heat and process descriptions are recorded in `datapacks/exile-progression/data/exile_core/exile/materials/materials.json`. `tools/materials/materials.py` checks design/ore-table coverage and local duplicate mixer outputs and generates the existing brass, bronze and steel mixer recipes. No runtime reader, remaining alloy set, complete material registry audit or machine integration is implemented; #52 and #34 remain open. #35 requires runtime work and remains open. See `tools/materials/README.md`.
 
 Living world (2026-11-29): the design document's Living world tab (13 Dwarf Fortress-inspired ideas) is built in one new mod, Exile Legends (`mods/exile-legends`, #153), all 13 ideas in a first slice. Commons gained small hooks for it (`town/MoodModifiers`, `town/TownEvents`, `Needs.modifier`, GRAVE and TOMB room types). The first slice (Chronicle, memorials, storied items) compiles, passes 20 tests and starts a server on the Mac; the rest is merged and waiting for its Mac compile. Nothing has been played in a client yet. The By hand tab (Vintage Story-style Act 0) is built by the Act 0 thread (#156).
@@ -115,6 +117,8 @@ Own textures for the Foundry and redwood (2026-11-29, branch `claude/project-thr
 
 ## Triage
 
+- Agents: #246 medium — compile `claude/project-thread-vllzhc` on the Mac and playtest the diegetic cues (ghosts, glance dial, Notes, carved text, HUD); done when each check passes or has a fix.
+- Human (Ian): #247 small — keep or replace the cryopod and landmark title cards.
 - Agents: #228 medium — compile and playtest roped stockpiles (posts, rope cost, piles of 8, live height, slate/floor, the view, old stakes converting); done when it passes or each gap has an issue.
 - Agents: #226 medium — ghost icons for third-party filtered slots (Tinkers' stations; Oritech after #8) through `GhostIcons.register`.
 
@@ -296,6 +300,8 @@ the pack ships as a packwiz export (`cd pack && packwiz modrinth export`). Serve
 ## Decisions
 
 - 2026-11-29: redwood signs use mangrove's sign art, like the rest of redwood's textures. The sign board, hanging sign and hanging-sign GUI must be real files under `exile_wilderness/textures` (the sign renderer and Amendments read them by wood-type name). `tools/textures/redwood_signs.py` writes them from the 1.21.1 client jar. Check `logs/latest.log` for `Missing textures in model exile_` after a launch.
+- 2026-11-29 (Ian): no expository on-screen text; feedback is diegetic. Action-bar messages are removed (not restyled) and replaced by Exile Core's cue kit; hints go to the Ledger's Notes; the HUD carries no words or numbers. Guide: `docs/feedback.md`.
+
 - **No character level cap (Ian, 2026-11-29).** `CharacterLevel` has no MAX_LEVEL. Every skill at 99 is level 124, and Legendary resets keep it climbing. Each level gives a perk point and an attribute pick, and every tenth a feat, with no end. Skill levels still stop at 99.
 - 2026-11-29: ghost icons, pack-wide (Ian): any slot in our screens that only takes certain items draws a faint picture of what goes there while it is empty. Our slots implement `ui/GhostSlot`. Other slots get a `GhostIcons.register` rule from Exile Core or a compat module, never a mixin into another mod's screen. A slot with its own empty-slot icon keeps it.
 - 2026-11-29: stockpiles are four stick posts roped with cordage into a closed rectangle (Ian: "instead of stockpile stakes, we can place sticks and use cordage"; "the cordage cost will scale with distance"). There is no item and no auto-pairing. The ground strictly inside the posts is the stockpile, so posts and ropes stay outside it. Size is generous by Construction, and rope cost is the practical limit. Height follows the space: blocks hanging over air are a ceiling. Each cell holds 8 of one block as a pile (Ian). Only rectangles are supported, because the stockpile volume is a box.

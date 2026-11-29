@@ -28,7 +28,8 @@ import net.minecraft.server.level.ServerPlayer;
  * here with the same {@link Progress#check} the commands use.
  */
 public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> feats,
-                         List<BackgroundLine> backgrounds, Meals meals) {
+                         List<BackgroundLine> backgrounds, Meals meals, List<String> notes,
+                         List<TableLine> table) {
 
     public record Self(int level, double xp, double from, double to, int perkFree, int picksFree, int featsFree,
                             int featsEarned, int[] attributes, int limbBonus, int stamina, int carry, int mana,
@@ -53,6 +54,9 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
     public record FeatLine(String id, String name, String text, boolean taken) {}
 
     public record BackgroundLine(String id, String name, String headStart, String trait, String flaw) {}
+
+    /** A good table's effect still on the player, and the minutes it has left. */
+    public record TableLine(String effect, int minutes) {}
 
     public record MealLine(String food, double calories, String tier) {}
 
@@ -206,6 +210,26 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
         }
         m.put("recent", recent);
         t.put("meals", m);
+
+        // Notes: the first-steps hints this player has met, newest first, as translation keys (they were never
+        // shown on screen; the book is where they are written down)
+        ListTag notes = new ListTag();
+        List<String> seen = new ArrayList<>(player.getData(com.cybersicilian.exile_core.hints.ExileHints.SEEN).ids());
+        for (int i = seen.size() - 1; i >= 0; i--) {
+            com.cybersicilian.exile.rules.hints.Hint h = com.cybersicilian.exile_core.hints.HintTable.INSTANCE.book().byId(seen.get(i));
+            if (h != null) notes.add(net.minecraft.nbt.StringTag.valueOf(h.text()));
+        }
+        t.put("notes", notes);
+
+        ListTag table = new ListTag();
+        long nowTick = player.level().getGameTime();
+        player.getData(com.cybersicilian.exile_core.food.ExileFood.STATE).activeTableEffects(nowTick).forEach((effect, until) -> {
+            CompoundTag te = new CompoundTag();
+            te.putString("effect", effect);
+            te.putInt("min", (int) Math.max(1, (until - nowTick) / 1200));
+            table.add(te);
+        });
+        t.put("table", table);
         return t;
     }
 
@@ -275,7 +299,13 @@ public record LedgerView(Self character, List<SkillPage> skills, List<FeatLine> 
                 new double[] {m.getDouble("c"), m.getDouble("p"), m.getDouble("f"), m.getDouble("v")},
                 m.getDouble("density"), m.getDouble("balance"), m.getDouble("variety"), m.getDouble("meals"),
                 m.getDouble("home"), m.getDouble("home_score"), m.getDouble("total"), recent);
-        return new LedgerView(ch, skills, feats, bgs, meals);
+        List<String> notes = new ArrayList<>();
+        ListTag nl = t.getList("notes", Tag.TAG_STRING);
+        for (int i = 0; i < nl.size(); i++) notes.add(nl.getString(i));
+        List<TableLine> table = new ArrayList<>();
+        ListTag tl = t.getList("table", Tag.TAG_COMPOUND);
+        for (int i = 0; i < tl.size(); i++) table.add(new TableLine(tl.getCompound(i).getString("effect"), tl.getCompound(i).getInt("min")));
+        return new LedgerView(ch, skills, feats, bgs, meals, notes, table);
     }
 
     public SkillPage skill(Skill s) {

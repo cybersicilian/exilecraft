@@ -133,10 +133,20 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** Server to client: a new note was written in the Ledger (a first-steps hint); the HUD shows the quill. */
+    public record Noted() implements CustomPacketPayload {
+        public static final Type<Noted> TYPE = new Type<>(id("ledger_noted"));
+        public static final StreamCodec<FriendlyByteBuf, Noted> CODEC = StreamCodec.unit(new Noted());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** Client-side handlers, set by the client init so this class never loads client code on a server. */
     public static volatile Consumer<Pages> onPages = p -> {};
     public static volatile Consumer<Gain> onGain = g -> {};
     public static volatile Consumer<Hud> onHud = h -> {};
+    public static volatile Runnable onNoted = () -> {};
 
     private static final Map<UUID, Hud> SENT = new HashMap<>();
 
@@ -150,7 +160,8 @@ public final class Ledger {
                 }))
                 .playToClient(Pages.TYPE, Pages.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onPages.accept(msg)))
                 .playToClient(Gain.TYPE, Gain.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onGain.accept(msg)))
-                .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg))));
+                .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg)))
+                .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.run())));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 40 == 0) syncHud(p, false);
         });
@@ -158,6 +169,12 @@ public final class Ledger {
             if (e.getEntity() instanceof ServerPlayer p) syncHud(p, true);
         });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SENT.remove(e.getEntity().getUUID()));
+    }
+
+    /** A note was written in the book: a quiet scratch of the quill, and the HUD's quill mark. */
+    public static void noted(ServerPlayer player) {
+        player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.35f, 1.4f);
+        PacketDistributor.sendToPlayer(player, new Noted());
     }
 
     public static void sendPages(ServerPlayer player) {
@@ -238,7 +255,8 @@ public final class Ledger {
             }
             default -> said = Component.empty();
         }
-        player.displayClientMessage(said, true);
+        // the book answers by itself: the page refreshes with the choice inked in, or a dull tap when it can't be had
+        if (!ok) player.playNotifySound(SoundEvents.BOOK_PUT, SoundSource.PLAYERS, 0.6f, 0.7f);
         if (ok) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.2f);
             syncHud(player, true);

@@ -81,8 +81,6 @@ public final class KnapEvents {
                     at.getX() + 0.5, at.getY() + 0.1, at.getZ() + 0.5, 12, 0.15, 0.05, 0.15, 0.08);
             level.playSound(null, at, stone.display().defaultBlockState().getSoundType().getBreakSound(),
                     SoundSource.BLOCKS, 0.8F, 0.7F);
-            player.displayClientMessage(Component.translatable("exile_tinkers.knapping.soft", stack.getHoverName()),
-                    true);
             stack.consume(1, player);
             return;
         }
@@ -91,7 +89,6 @@ public final class KnapEvents {
             surface.lay(stack, stone);
             level.playSound(null, at, stone.display().defaultBlockState().getSoundType().getPlaceSound(),
                     SoundSource.BLOCKS, 0.8F, 1.0F);
-            player.displayClientMessage(Component.translatable("exile_tinkers.knapping.laid"), true);
             stack.consume(1, player);
         }
     }

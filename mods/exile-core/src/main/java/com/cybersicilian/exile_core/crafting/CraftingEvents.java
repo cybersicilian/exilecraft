@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -41,7 +42,7 @@ public final class CraftingEvents {
         if (state.is(Blocks.CRAFTING_TABLE)) {
             if (sneak && !held.isEmpty()) return; // placing a block against it
             claim(event);
-            if (!level.isClientSide) player.displayClientMessage(Component.translatable("exile_core.crafting.table_shut"), true);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, pos);   // the old table is shut; the stump is the bench
             return;
         }
         if (!(state.getBlock() instanceof CraftingStumpBlock)) return;

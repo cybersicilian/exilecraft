@@ -112,7 +112,7 @@ public final class BodyEvents {
             d.previous = body.copy();
         }
         for (Sickness s : d.sicknesses.tick(1)) {
-            player.displayClientMessage(Component.translatable("exile_core.body.recovered", ExileBody.name(s)), true);
+            ExileBody.feel(player, false);   // over it: the body figure clears; the Ledger's Body page names what it was
         }
         Set<Sickness> sick = d.sicknesses.active();
         BodyHealth view = body != null ? body : BodyHealth.full(0, CFG);
@@ -131,7 +131,6 @@ public final class BodyEvents {
             if (!off.isEmpty()) {
                 player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
                 player.drop(off, true);
-                player.displayClientMessage(Component.translatable("exile_core.body.drop_offhand"), true);
             }
         }
         if (p.nausea() && !player.hasEffect(MobEffects.CONFUSION) && player.getRandom().nextInt(20) == 0) {
