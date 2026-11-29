@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "exile_wilderness:hollowed_watch",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "exile_wilderness:landmark",
+    "salt": 1701405814,
+    "inner_radius": 900,
+    "outer_radius": 2400,
+    "count": 3,
+    "guaranteed_within": 5000,
+    "min_spacing": 3500,
+    "spacing_growth": 0.2,
+    "preferred_biomes": "#minecraft:has_structure/pillager_outpost"
+  }
+}

@@ -724,15 +724,16 @@ for rid in J["alloyed"]["recipes"]:
         disable(rid)
 for rid in ["alloyed:crafting/forge", "alloyed:mixing/bronze_ingot_x3", "alloyed:crafting/bronze_bell_from_vanilla_resources"]:
     disable(rid)
-put("alloyed/recipe/mixing/bronze_ingot.json", {
-    "type": "create:mixing", "heat_requirement": "heated",
-    "ingredients": [{"tag": "c:ingots/copper"}, {"tag": "c:ingots/copper"}, {"tag": "c:ingots/copper"},
-                    {"tag": "c:ingots/tin"}],
-    "results": [{"id": "alloyed:bronze_ingot", "count": 4}]})
-put("alloyed/recipe/mixing/steel_ingot.json", {
-    "type": "create:mixing", "heat_requirement": "superheated",
-    "ingredients": [{"tag": "c:ingots/iron"}, {"tag": "c:coal_coke"}],
-    "results": [{"id": "alloyed:steel_ingot", "count": 1}]})
+# The material table owns these recipes; do not maintain a second set of ratios here.
+import importlib.util
+_spec = importlib.util.spec_from_file_location("exile_materials", os.path.join(REPO, "tools/materials/materials.py"))
+_materials = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_materials)
+_material_rows = json.loads(_materials.TABLE.read_text())["alloys"]
+for _row in _material_rows:
+    if _row["id"] in {"bronze", "steel"}:
+        _ns, _path = _row["recipe_id"].split(":", 1)
+        put(f"{_ns}/recipe/{_path}.json", _materials.recipe(_row))
 
 # ---------------------------------------------------------------- Wave 2 (R9 and requests)
 # R9 interim tin: alluvial cassiterite (SnO2) panned from sand at the millstone, smelted to tin. Act 1.

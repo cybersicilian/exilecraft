@@ -68,6 +68,25 @@ class TownTest {
     }
 
     @Test
+    void dailyArrivalChoosesAtMostOneSpecialistAndReservesOneBedroom() {
+        Settlement s = village(1);
+        s.freeBedrooms = 2;
+        s.market.setStock("meals", 100);
+        s.market.setStock("grain", 100);
+        s.safety = 100;
+        s.community = 100;
+        UUID id = UUID.randomUUID();
+        Settlement.DayReport report = s.step(GOODS, JOBS, () -> id,
+                () -> Optional.of("exile_frontier:wayfinder"));
+        assertEquals(Optional.of(id), report.newcomer());
+        assertEquals(2, s.population());
+        assertEquals(1, s.freeBedrooms);
+        Townsperson arrival = s.person(id).orElseThrow();
+        assertEquals("exile_frontier:wayfinder", arrival.specialist);
+        assertTrue(arrival.spawnPending);
+    }
+
+    @Test
     void shortagePullsWorkersIntoTheJobThatPays() {
         Settlement s = village(3);
         s.rooms.put(RoomType.FARMHOUSE, 2);

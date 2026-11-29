@@ -27,6 +27,7 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
 | 10 | everything in, plus `exile_compat` (collision patch) | **Done** with no collision errors, then a crash on the first tick: Sable's `TrackedEntityMixin` cannot inject into `updatePlayer`, which Immersive Portals overwrites (conflict 1b) |
 | 11 | `exile_compat` also patches entity tracking; `BOOT_HOLD=90` | **Done**, world ticked about 70 s, then the JVM died: SIGSEGV in spark's async-profiler (`ThreadFilter::accept`, conflict 7) |
 | 12 | as 11, spark on its Java profiler engine (`config/spark/config.json`), `BOOT_HOLD=180` | **Done**, ticked 9+ minutes cleanly. The hold's `stop` never reached the console (#149), so I stopped the server with SIGTERM; it saved and exited |
+| 13 | `exile_compat` also patches Sable's stand-up check (conflict 1c); booted straight from `pack-run/server` (no reinstall), held 75 s | **Done**, ticked 75 s; `Cancelled mixin ...TrackedEntityMixin` as before, error count as run 12. `echo stop > console.fifo` from a fresh writer stopped it cleanly. The patch is client-side, so this only shows the refactored canceller still works; the client boot is still to run (#179) |
 
 ## Fixes made
 
@@ -69,15 +70,37 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
    - **b. Entity tracking.** Immersive Portals `@Overwrite`s `ChunkMap.TrackedEntity.updatePlayer` with an empty body
      and tracks entities in its own `ip_updateEntityTrackingStatus`. Sable's `entity_tracking.TrackedEntityMixin` (one
      redirect of `entity.position()` in `updatePlayer`) then cannot inject, and the server crashed the first time an
-     entity was tracked (run 10, after Done). `SableTrackingCanceller` cancels that one Sable mixin, and
+     entity was tracked (run 10, after Done). `CompatCanceller` cancels that one Sable mixin, and
      `SableTrackingPortalMixin` applies its rule inside Immersive Portals' tracker: an entity on a sub-level is tracked
      from the chunk it appears in (`SableCompanion.projectOutOfSubLevel`), not its plot chunk.
+   - **c. Stand-up check (client).** Immersive Portals `@Overwrite`s `Player.canPlayerFitWithinBlocksAndEntitiesWhen`
+     (`common.collision.MixinPlayer_Collision`, priority 1000). Sable's client-only `player_standup.PlayerMixin` wraps
+     the `Level.noCollision` call in it at the same priority, and Mixin refuses an injection into a method another mixin
+     merged at the same or higher priority, so the client crashed at start-up (first-look instance, 19:12). The server
+     never applies that Sable mixin. `CompatCanceller` (the tracking canceller, now table-driven from `CompatPatch`)
+     cancels it, and `SableStandupPortalMixin` (client, priority 1500) wraps the same `noCollision` call inside Immersive
+     Portals' body with Sable's rule (no standing up into a sub-level, `CanFallAtleastHelper`).
+
+   **Static sweep** (`pack/tools/mixin-clash/run.sh immersive_portals`, which reads every mixin's `@Mixin`, priority,
+   injectors and `@At` targets from the jars): against Sable, Create Aeronautics (with Simulated and Offroad) and
+   Cosmonautics there are 7 clashes; a, b and c above are the three that crash. The other four lose one side's hook
+   silently, because a later `@Overwrite` (higher priority) replaces the method (#178):
+   - `ChunkMap.getPlayers`: Immersive Portals overwrites it (priority 1100) after Sable's `plot.ChunkMapMixin` inject,
+     so Sable's "who sees this plot chunk" rule is gone; block changes on ships may not reach players.
+   - `PlayerList.broadcast`: both overwrite; Sable's (1000) replaces Immersive Portals' (800) cross-portal broadcast.
+   - `Entity.getInBlockState`: Sable's overwrite (1100) replaces the method after Immersive Portals' HEAD inject (1000),
+     so Immersive Portals' horizontal-portal block check is gone (this corrects the note below, which assumed it lands).
+   - `LevelRenderer.isSectionCompiled`: Sable's Sodium overwrite (1002) drops Immersive Portals' inject.
+   Against the whole client mods folder it also flags Immersive Portals vs Sodium (`LevelRenderer.setupRender` and
+   `isSectionCompiled`, same-priority overwrite), vs Iris (`GameRenderer.renderLevel` wrap vs redirect, three
+   redirect-vs-inject pairs) and vs ModernFix (`GameRenderer.render`). Immersive Portals supports Sodium and Iris, and
+   the scan cannot see mixin plugins or Mixin's injector ordering, so these are for the client boot to settle (#179).
 
    Not covered by a server boot: anything in play (walking on a ship near a portal, contraptions or ships through a
    portal, entities on ships staying visible). Immersive Portals itself warns that some Create contraptions can be
    invisible. Sable also `@Overwrite`s `Entity.getInBlockState`, where Immersive Portals `@Inject`s at HEAD
-   (the block an entity stands in while crossing a horizontal portal); the log shows no conflict there, so the inject
-   should land on Sable's body, but that is untested in play. A fuller route is IPSable
+   (the block an entity stands in while crossing a horizontal portal); the log shows no error, but the sweep above shows
+   the inject is discarded (#178). A fuller route is IPSable
    (github.com/r2smith141/IPSable), a fork of Immersive Portals built for Sable 2.0.3, not on Modrinth.
 2. **Create: Broken Bad twice.** Create: Mad Lab requires Create: Broken Bad (CurseForge 4.1.0). The pack already has
    Broken Bad ReBroken 1.1.3 from Modrinth (`create-broken-bad-fabric`). Both use mod id `createbb`, so NeoForge loads
@@ -128,7 +151,6 @@ Compat warns that Chipped plus Every Compat "can easily explode" the block count
 | Mod | Woods |
 |---|---|
 | Ars Nouveau | archwood (gone now that Ars is removed) |
-| L_Ender's Cataclysm | chorus |
 | Create: Diesel Generators | chip_wood |
 | Create: Garnished | sepia, nut |
 | Quark | azalea, ancient, blossom |

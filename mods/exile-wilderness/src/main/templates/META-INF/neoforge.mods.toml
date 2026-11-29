@@ -37,3 +37,19 @@ file="META-INF/accesstransformer.cfg"
     versionRange="[4.1,)"
     ordering="NONE"
     side="BOTH"
+
+# Load after YUNG's witch huts and desert temples, so this mod's data switching their structure sets off wins
+# (the hedge hut and the reliquary replace them; docs/worldgen.md, "Vanilla structures, rebuilt").
+[[dependencies.${mod_id}]]
+    modId="betterwitchhuts"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="betterdeserttemples"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

@@ -11,11 +11,13 @@ MixinSquared (Bawnorton, MIT) is nested in the jar (jar-in-jar), so the pack nee
 | Patch | Mods | What it does |
 |---|---|---|
 | `SABLE_PORTAL_COLLISION` | Sable, Immersive Portals | Both `@Redirect` `Entity.collide` in `Entity.move`. `PortalCollisionAdjuster` lowers Immersive Portals' redirect to `require = 0` (Sable's wins), and `SableCollidePortalMixin` wraps the vanilla `collide` inside Sable's handler with Immersive Portals' collision step (`PortalCollision`, copied from 6.0.7). |
-| `SABLE_PORTAL_TRACKING` | Sable, Immersive Portals | Immersive Portals overwrites `ChunkMap.TrackedEntity.updatePlayer`, so Sable's `TrackedEntityMixin` cannot apply. `SableTrackingCanceller` cancels that one mixin and `SableTrackingPortalMixin` tracks a sub-level entity from the chunk it appears in, inside Immersive Portals' `ip_updateEntityTrackingStatus`. |
+| `SABLE_PORTAL_TRACKING` | Sable, Immersive Portals | Immersive Portals overwrites `ChunkMap.TrackedEntity.updatePlayer`, so Sable's `TrackedEntityMixin` cannot apply. `CompatCanceller` cancels that one mixin and `SableTrackingPortalMixin` tracks a sub-level entity from the chunk it appears in, inside Immersive Portals' `ip_updateEntityTrackingStatus`. |
+| `SABLE_PORTAL_STANDUP` | Sable, Immersive Portals | Client only. Immersive Portals overwrites `Player.canPlayerFitWithinBlocksAndEntitiesWhen` at priority 1000, and Mixin refuses Sable's same-priority `player_standup.PlayerMixin` wrap inside it (client crash at start-up). `CompatCanceller` cancels Sable's mixin and `SableStandupPortalMixin` (priority 1500) applies the same `noCollision` + sub-level check to Immersive Portals' method. |
 
 Pinned against Immersive Portals 6.0.7 and Sable 2.0.6 (`gradle.properties`, the same files as `pack/mods/`). When
 either updates, re-read the two upstream mixins (`common.collision.MixinEntity`, `common.entity_sync.MixinTrackedEntity`;
-`entity_sublevel_collision.EntityMixin`, `entity_tracking.TrackedEntityMixin`) and re-run the boot test with
+`common.collision.MixinPlayer_Collision`; `entity_sublevel_collision.EntityMixin`, `entity_tracking.TrackedEntityMixin`,
+`player_standup.PlayerMixin`), run `pack/tools/mixin-clash/run.sh` for new clashes, and re-run the boot test with
 `BOOT_HOLD=120` (pack/BOOT-TEST.md runs 10-12).
 
 ## Build

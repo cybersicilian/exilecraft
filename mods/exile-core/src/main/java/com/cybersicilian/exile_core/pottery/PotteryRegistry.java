@@ -116,6 +116,8 @@ public final class PotteryRegistry {
     public static final DeferredItem<Item> UNFIRED_CRUCIBLE = unfired("unfired_crucible");
     public static final DeferredItem<Item> UNFIRED_FLOWER_POT = unfired("unfired_flower_pot");
     public static final DeferredItem<Item> UNFIRED_ROOF_SHINGLES = ITEMS.registerSimpleItem("unfired_roof_shingles");
+    /** Four bricks formed as one tray; the pit kiln fires them into vanilla bricks (the furnace no longer does). */
+    public static final DeferredItem<Item> UNFIRED_BRICKS = ITEMS.registerSimpleItem("unfired_bricks");
     public static final DeferredItem<Item> UNFIRED_PICK_HEAD_MOULD = unfired("unfired_pick_head_mould");
     public static final DeferredItem<Item> UNFIRED_AXE_HEAD_MOULD = unfired("unfired_axe_head_mould");
     public static final DeferredItem<Item> UNFIRED_BLADE_MOULD = unfired("unfired_blade_mould");

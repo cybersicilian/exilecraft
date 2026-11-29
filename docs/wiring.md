@@ -33,7 +33,7 @@ Tables:
 | Create: New Age (`create_new_age`) | Mining (thorium) | data: `skill_xp/create_new_age.json` (`#c:ores/thorium`) | Tag unverified |
 | Iron's Spells (`irons_spellbooks`) | Mining (mithril); casting spells trains Channeling, inscribing scrolls and pages trains Arcana | data: `skill_xp/irons_spellbooks.json` (`#c:ores/mithril`) | Tag unverified; Channeling for casts and Arcana for inscription TODO (needs an Iron's Spells cast event hook) |
 | TFMG, other metal ores | Mining | data: `skill_xp/common.json` (`#c:ores/lead`, `/tin`, `/silver`, `/aluminum`), `#c:ores` fallback | Done by tag |
-| Mowzie's, Cataclysm, Incendium weapons | none yet | gear rule: converted or cut | TODO with the gear pass |
+| Mowzie's, Incendium weapons | none yet | gear rule: converted or cut | TODO with the gear pass |
 | Create Enchantment Industry, Create experience nuggets | Resonance | orbs never spawn and XP changes are cancelled | Recipes to Liquid Resonance TODO |
 | ParCool (`parcool`) | Agility | none yet | TODO with the Agility fork |
 | Looms, tanning, sewing (vanilla loom, any cloth or leather mod) | Tailoring (the loom moved from Construction) | none yet | TODO: no Tailoring XP source exists yet |

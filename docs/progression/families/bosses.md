@@ -1,5 +1,9 @@
 # Bosses family: notes
 
+> **2026-11-29: L_Ender's Cataclysm left the pack.** Ian's "Cataclysm" meant the Terraria Calamity mod. Its 226 ledger rows,
+> datapack overrides, c: tag entries and furniture/food rows are gone; rung 5 keeps Mowzie's, and the boss-ladder rework
+> adds our own Frontier bosses there. Cataclysm notes below are history.
+
 Mods: L_Ender's Cataclysm 3.33 (`cataclysm`), Mowzie's Mobs 1.8.2 (`mowziesmobs`), Incendium 5.4.4, Amplified Nether 1.2.16,
 Nullscape 1.2.14, Terralith 2.6.2, Tectonic 3.0.28, Lithostitched 1.8.1, the YUNG's set (Better Dungeons, Mineshafts,
 Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island, Bridges, Extras),

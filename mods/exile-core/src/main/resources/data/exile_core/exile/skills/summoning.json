@@ -115,37 +115,37 @@
       ]
     },
     {
-      "id": "sentry",
-      "name": "Sentry",
+      "id": "bard",
+      "name": "Bard",
       "nodes": [
         {
-          "id": "totem",
-          "name": "Totem",
-          "text": "place a sentry where you stand",
+          "id": "instruments",
+          "name": "Instruments",
+          "text": "play a Tinkers horn, drum or lute",
           "level": 15
         },
         {
-          "id": "mounts",
-          "name": "Mounts",
-          "text": "sentries go on walls and ceilings",
+          "id": "inspiration",
+          "name": "Inspiration",
+          "text": "notes played on the beat fill Inspiration",
           "level": 30
         },
         {
-          "id": "relay",
-          "name": "Relay",
-          "text": "a sentry repeats the last spell you cast",
+          "id": "songs",
+          "name": "Songs",
+          "text": "spend Inspiration on a song for everyone in earshot: haste, a guard stance or tireless sprint",
           "level": 50
         },
         {
-          "id": "pickup",
-          "name": "Pickup",
-          "text": "lift and replace a sentry without breaking it",
+          "id": "duet",
+          "name": "Duet",
+          "text": "two bards' songs join into a chorus with a third effect",
           "level": 70
         },
         {
-          "id": "linked_grid",
-          "name": "Linked Grid",
-          "text": "wired sentries share targets and fire together",
+          "id": "anthem",
+          "name": "Anthem",
+          "text": "one song holds for a whole boss fight",
           "level": 90
         }
       ]

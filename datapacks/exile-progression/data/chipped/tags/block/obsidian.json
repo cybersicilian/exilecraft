@@ -64,6 +64,8 @@
     "chipped:fine_obsidian_pillar",
     "chipped:ornate_obsidian_pillar",
     "chipped:simple_obsidian_pillar",
-    "chipped:massive_obsidian_bricks"
+    "chipped:massive_obsidian_bricks",
+    "chipped:obsidian_bricks",
+    "chipped:polished_obsidian"
   ]
 }

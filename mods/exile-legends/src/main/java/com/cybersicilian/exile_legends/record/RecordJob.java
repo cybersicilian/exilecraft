@@ -1,6 +1,6 @@
 package com.cybersicilian.exile_legends.record;
 
-import com.cybersicilian.exile_frontier.resident.TownData;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import com.cybersicilian.exile_legends.ExileLegends;
 import com.cybersicilian.exile_legends.world.ChronicleData;
 import com.cybersicilian.exile_legends.world.ChronicleTemplates;
@@ -51,7 +51,7 @@ public final class RecordJob {
             waitingForFoundry = false;
             return;
         }
-        if (!TownData.get(server).foundryBuilt()) {
+        if (!FoundryData.get(server).foundryBuilt()) {
             waitingForFoundry = true;
             return;
         }
@@ -77,7 +77,7 @@ public final class RecordJob {
         RecordData data = RecordData.get(server);
         if (data.written) return;
         data.accept(done.record(), done.books());
-        BlockPos keeper = TownData.get(server).keeperPos();
+        BlockPos keeper = FoundryData.get(server).keeperPos();
         BlockPos foundry = keeper != null ? keeper : new BlockPos(0, server.overworld().getSeaLevel(), 0);
         String overworld = Level.OVERWORLD.location().toString();
         data.bind(FoundingRecord.SiteKind.FOUNDRY, overworld, foundry);

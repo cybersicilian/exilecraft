@@ -71,7 +71,7 @@ public final class FoundryBuilder {
                  Block hangingLight, double depth) {
     }
 
-    /** What the builder made, for TownData, the wake and placing the captives. */
+    /** What the builder made, for FoundryData, the wake and placing the captives. */
     public record Layout(BlockPos archivist, BlockPos keeper, BlockPos mechanist, BlockPos descent,
                          List<BlockPos> seals, int top, int bottom, List<CryoData.Pod> pods, BlockPos spawn) {
     }

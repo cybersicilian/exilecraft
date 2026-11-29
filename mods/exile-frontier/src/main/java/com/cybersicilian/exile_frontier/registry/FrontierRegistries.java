@@ -4,13 +4,17 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.CastCopyProjectile;
 import com.cybersicilian.exile_frontier.boss.CrackedTuningForkItem;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
+import com.cybersicilian.exile_frontier.boss.KindledCrucibleItem;
+import com.cybersicilian.exile_frontier.boss.MoltenGlobProjectile;
+import com.cybersicilian.exile_frontier.boss.SlagRegentEntity;
+import com.cybersicilian.exile_frontier.boss.GaleOrreryEntity;
+import com.cybersicilian.exile_frontier.boss.OrreryPlanetEntity;
+import com.cybersicilian.exile_frontier.boss.StormLensItem;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
 import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
 import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
-import com.cybersicilian.exile_frontier.resident.HousingLedgerItem;
-import com.cybersicilian.exile_frontier.resident.ResidentEntity;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -42,9 +46,6 @@ public final class FrontierRegistries {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ExileFrontier.MOD_ID);
 
     // Entities
-    public static final DeferredHolder<EntityType<?>, EntityType<ResidentEntity>> RESIDENT = ENTITIES.register("resident",
-            () -> EntityType.Builder.<ResidentEntity>of(ResidentEntity::new, MobCategory.MISC)
-                    .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":resident"));
     public static final DeferredHolder<EntityType<?>, EntityType<TollingRingEntity>> TOLLING_RING = ENTITIES.register("tolling_ring",
             () -> EntityType.Builder.<TollingRingEntity>of(TollingRingEntity::new, MobCategory.MONSTER)
                     .sized(4.0F, 1.5F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":tolling_ring"));
@@ -58,6 +59,21 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<CastCopyProjectile>> CAST_COPY = ENTITIES.register("cast_copy",
             () -> EntityType.Builder.<CastCopyProjectile>of(CastCopyProjectile::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":cast_copy"));
+
+    // The Slag Regent (rung 5, Nether side) and the molten globs it lobs.
+    public static final DeferredHolder<EntityType<?>, EntityType<SlagRegentEntity>> SLAG_REGENT = ENTITIES.register("slag_regent",
+            () -> EntityType.Builder.<SlagRegentEntity>of(SlagRegentEntity::new, MobCategory.MONSTER)
+                    .sized(1.3F, 3.6F).fireImmune().clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":slag_regent"));
+    public static final DeferredHolder<EntityType<?>, EntityType<MoltenGlobProjectile>> MOLTEN_GLOB = ENTITIES.register("molten_glob",
+            () -> EntityType.Builder.<MoltenGlobProjectile>of(MoltenGlobProjectile::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":molten_glob"));
+    // The Gale Orrery (#181), rung 5 sky boss, and the planets it sets spinning in its second phase.
+    public static final DeferredHolder<EntityType<?>, EntityType<GaleOrreryEntity>> GALE_ORRERY = ENTITIES.register("gale_orrery",
+            () -> EntityType.Builder.<GaleOrreryEntity>of(GaleOrreryEntity::new, MobCategory.MONSTER)
+                    .sized(3.5F, 3.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":gale_orrery"));
+    public static final DeferredHolder<EntityType<?>, EntityType<OrreryPlanetEntity>> ORRERY_PLANET = ENTITIES.register("orrery_planet",
+            () -> EntityType.Builder.<OrreryPlanetEntity>of(OrreryPlanetEntity::new, MobCategory.MONSTER)
+                    .sized(0.9F, 0.9F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":orrery_planet"));
 
     // Blocks: the Descent (Foundry floor, down to the Nether) and the Ascent (Nether landing, back up).
     private static BlockBehaviour.Properties gateProperties() {
@@ -141,8 +157,6 @@ public final class FrontierRegistries {
     // Items
     public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> FOUNDRY_STONE_ITEMS =
             FOUNDRY_STONE.stream().map(ITEMS::registerSimpleBlockItem).toList();
-    public static final DeferredItem<Item> HOUSING_LEDGER = ITEMS.registerItem("housing_ledger",
-            HousingLedgerItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> CRACKED_TUNING_FORK = ITEMS.registerItem("cracked_tuning_fork",
             CrackedTuningForkItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     /** The Tolling Ring's boss core. It gates the Create brass tier and starts Starfall craters. */
@@ -160,9 +174,40 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> SCORCHSTEEL_INGOT = ITEMS.registerSimpleItem("scorchsteel_ingot",
             new Item.Properties().fireResistant());
 
+    // The Slag Regent: its summon item, its boss core and its metal.
+    /** Keeper's Crucible metal rekindled with magma cream. Used near the Nether landing, it calls the Slag Regent. */
+    public static final DeferredItem<Item> KINDLED_CRUCIBLE = ITEMS.registerItem("kindled_crucible",
+            KindledCrucibleItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant());
+    /**
+     * The Slag Regent's boss core. It opens Cinderite and Create's superheated tier. The gates that read it (the
+     * Exile Tinkers Cinderite material, the Foundry-stone breaker hook of #65, and the Create superheating gate)
+     * come later; for now it is a plain item.
+     */
+    public static final DeferredItem<Item> REGENTS_EMBER = ITEMS.registerSimpleItem("regents_ember",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    /**
+     * Cinderite: the first Nether-side Tinkers metal, the one that cuts Foundry stone (#65). Exile Tinkers turns it
+     * into a head material and adds it to #exile_frontier:foundry_breakers later; until then it is a plain ingot.
+     */
+    public static final DeferredItem<Item> CINDERITE_INGOT = ITEMS.registerSimpleItem("cinderite_ingot",
+            new Item.Properties().fireResistant());
+
     /** Opens one Cast Lock in the Sunken Foundry. Found in Foundry chests and on its guardians. */
     public static final DeferredItem<Item> CAST_KEY = ITEMS.registerSimpleItem("cast_key",
             new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+
+    // The Gale Orrery (#181): its summon item, its boss core and its spawn egg.
+    public static final DeferredItem<Item> STORM_LENS = ITEMS.registerItem("storm_lens",
+            StormLensItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    /**
+     * The Gale Orrery's boss core. It is meant to open Exile Tinkers' first wings; that hook lands with Exile
+     * Tinkers, so for now it is a plain item.
+     */
+    public static final DeferredItem<Item> ORRERY_GIMBAL = ITEMS.registerSimpleItem("orrery_gimbal",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    public static final DeferredItem<Item> GALE_ORRERY_SPAWN_EGG = ITEMS.registerItem("gale_orrery_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(GALE_ORRERY, 0xb5893a, 0x9fd3e6, p),
+            new Item.Properties());
 
     public static final DeferredItem<Item> TOLLING_RING_SPAWN_EGG = ITEMS.registerItem("tolling_ring_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(TOLLING_RING, 0x8a5a2b, 0xe8c67a, p),
@@ -170,17 +215,19 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> FOUNDRY_KEEPER_SPAWN_EGG = ITEMS.registerItem("foundry_keeper_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(FOUNDRY_KEEPER, 0x2b2b30, 0xd8641e, p),
             new Item.Properties());
-    public static final DeferredItem<Item> RESIDENT_SPAWN_EGG = ITEMS.registerItem("resident_spawn_egg",
-            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(RESIDENT, 0x6b4f2e, 0x4f9e7c, p),
+    public static final DeferredItem<Item> SLAG_REGENT_SPAWN_EGG = ITEMS.registerItem("slag_regent_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SLAG_REGENT, 0x3a2a24, 0xff7a1a, p),
             new Item.Properties());
-
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
             .displayItems((params, out) -> {
-                List.of(HOUSING_LEDGER, CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
-                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG,
-                    RESIDENT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                List.of(CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
+                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                // The Slag Regent's items.
+                List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, SLAG_REGENT_SPAWN_EGG)
+                        .forEach(i -> out.accept(i.get()));
+                List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
             })
             .build());

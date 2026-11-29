@@ -22,5 +22,11 @@
   "item.exile_wilderness.redwood_boat": "Redwood boat",
   "item.exile_wilderness.redwood_chest_boat": "Redwood boat with chest",
   "biome.exile_wilderness.redwood_grove": "Redwood grove",
-  "itemGroup.exile_wilderness": "Exile Wilderness"
+  "landmark.exile_wilderness.observatory": "Starfall Observatory",
+  "itemGroup.exile_wilderness": "Exile Wilderness",
+  "landmark.exile_wilderness.hedge_hut": "Hedge House",
+  "landmark.exile_wilderness.failed_gate": "Failed Gate",
+  "landmark.exile_wilderness.hollowed_watch": "Hollowed Watch",
+  "landmark.exile_wilderness.reliquary": "Reliquary",
+  "landmark.exile_wilderness.trapper_lodge": "Trapper's Lodge"
 }

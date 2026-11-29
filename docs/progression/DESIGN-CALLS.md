@@ -1,5 +1,7 @@
 # Design calls from the progression ledger
 
+> 2026-11-29: L_Ender's Cataclysm left the pack; calls about it below are void.
+
 Every real choice the 15 family audits made that changes the game (not balance numbers). Each has the options, the
 recommendation and the default already applied in the ledger and data pack. Change a default by editing that family's
 ledger and generator. Collected from `families/*.md` on 2026-11-29; the family notes stay the source.

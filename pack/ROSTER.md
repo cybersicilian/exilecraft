@@ -32,7 +32,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| L_Ender's Cataclysm | `l_enders-cataclysm` | 3.33 | CC-BY-NC-ND-4.0 |  |
 | Mowzie's Mobs | `mowzies-mobs` | 1.8.2 | LicenseRef-Mowzies-Mobs-License |  |
 | YUNG's Better Dungeons | `yungs-better-dungeons` | 1.21.1-NeoForge-5.1.4 | LGPL-3.0-only |  |
 | YUNG's Better Mineshafts | `yungs-better-mineshafts` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
@@ -242,7 +241,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | JamLib | `jamlib` | 1.3.6+1.21.1 | MIT | rightclickharvest |
 | Kotlin for Forge | `kotlin-for-forge` | 5.13.0 | LGPL-2.1-only | create-track-map-unofficial-fork, create-harmonics |
 | Iron's Lib | `irons-lib` | 1.21.1-2.4.0 | LicenseRef-All-Rights-Reserved | irons-spells-n-spellbooks (missing, added at boot test) |
-| Lionfish-API | `lionfish-api` | 3.1 | LGPL-3.0-only | l_enders-cataclysm |
 | Mechanicals Lib | `mechanicals-lib` | 1.21.1-1.1.6 | LGPL-3.0-only | create-mechanical-extruder |
 | Moonlight Lib | `moonlight` | 1.21.1-3.8.5 | LicenseRef-LGPL-with-additional-dependency-clause | supplementaries |
 | Patchouli | `patchouli` | 1.21.1-93-neoforge | CC-BY-NC-SA-3.0 | apotheosis; Pulled in by Apotheosis. Its book is a screen; keep hidden per no-menus (#38) |

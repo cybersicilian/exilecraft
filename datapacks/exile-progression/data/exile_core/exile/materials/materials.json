@@ -1,0 +1,633 @@
+{
+  "version": 1,
+  "source": "tools/encyclopedia/src/materials.md",
+  "heat_ladder": [
+    {
+      "level": "Fire",
+      "fuel": "Wood, charcoal, coal",
+      "act": "0",
+      "melts": "Tin, lead, zinc, copper, silver, gold, bronze, brass, cast iron",
+      "create": "Heated"
+    },
+    {
+      "level": "Hot",
+      "fuel": "Coke, lava (finite before Act 7)",
+      "act": "1",
+      "melts": "Iron",
+      "create": "Heated"
+    },
+    {
+      "level": "Blazing",
+      "fuel": "A blaze in the burner, blaze powder",
+      "act": "4",
+      "melts": "Steel, cobalt, netherite, platinum, the Nether alloys",
+      "create": "Superheated"
+    },
+    {
+      "level": "Starfire",
+      "fuel": "Pyrrhium, fuel-free",
+      "act": "10",
+      "melts": "The Reach exotics and space metals",
+      "create": "Superheated"
+    }
+  ],
+  "processing_chain": [
+    {
+      "step": "Crush",
+      "purpose": "Breaks ore into grains",
+      "hand": "A hammer on a stone",
+      "create": "Crushing wheels, millstone",
+      "oritech": "Pulverizer"
+    },
+    {
+      "step": "Wash",
+      "purpose": "Separates the heavy grains",
+      "hand": "A pan in water",
+      "create": "Fan through water",
+      "oritech": "Fragment forge"
+    },
+    {
+      "step": "Roast",
+      "purpose": "Burns off sulfur; coal becomes coke",
+      "hand": "The furnace",
+      "create": "Fan through fire",
+      "oritech": "Its furnaces, with SO₂ captured"
+    },
+    {
+      "step": "Reduce",
+      "purpose": "Takes the oxygen out with carbon",
+      "hand": "The furnace with coal",
+      "create": "Heated mixing basin",
+      "oritech": "Foundry"
+    },
+    {
+      "step": "Refine",
+      "purpose": "Splits out the minor metals",
+      "hand": "None",
+      "create": "Byproduct nuggets from washing",
+      "oritech": "Centrifuge"
+    },
+    {
+      "step": "Yield per ore",
+      "purpose": "",
+      "hand": "About 1 ingot",
+      "create": "About 1.5, plus byproducts",
+      "oritech": "About 2.5, plus all byproducts"
+    }
+  ],
+  "ores": [
+    {
+      "id": "coal",
+      "name": "Coal",
+      "mineral": "Coal, mostly C with some S",
+      "act": "0",
+      "frees": "Carbon; burning gives CO₂ and SO₂",
+      "notes": "Fuel. Roasted into coke at Act 1, giving off coal tar"
+    },
+    {
+      "id": "copper",
+      "name": "Copper",
+      "mineral": "Native copper Cu; in deepslate, chalcopyrite CuFeS₂",
+      "act": "0",
+      "frees": "Cu; chalcopyrite also gives Fe and S",
+      "notes": "The first metal"
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "mineral": "Hematite Fe₂O₃; in deepslate, magnetite Fe₃O₄",
+      "act": "1",
+      "frees": "Fe; reducing with coke gives CO₂ and slag",
+      "notes": "Magnetite feeds the first electric coils (Act 3)"
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "mineral": "Sphalerite ZnS",
+      "act": "1",
+      "frees": "Zn, S",
+      "notes": "Brass"
+    },
+    {
+      "id": "tin",
+      "name": "Tin",
+      "mineral": "Cassiterite SnO₂",
+      "act": "1",
+      "frees": "Sn",
+      "notes": "Bronze, bell metal, solder. Not placed yet: proposed in river gravel and granite"
+    },
+    {
+      "id": "redstone",
+      "name": "Redstone",
+      "mineral": "Cinnabar HgS",
+      "act": "1",
+      "frees": "Redstone dust; roasting frees mercury (toxic)",
+      "notes": "The wiring carrier"
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "mineral": "Native gold, Au with some Ag",
+      "act": "2",
+      "frees": "Au, Ag",
+      "notes": "Contacts, electrum, rose gold"
+    },
+    {
+      "id": "lead",
+      "name": "Lead",
+      "mineral": "Galena PbS",
+      "act": "2",
+      "frees": "Pb, S; refining over bone ash yields silver",
+      "notes": "Not placed yet. The only silver source besides gold, so it backs the Act 2 silver coin"
+    },
+    {
+      "id": "amethyst",
+      "name": "Amethyst",
+      "mineral": "Amethyst, SiO₂ with Fe",
+      "act": "2",
+      "frees": "",
+      "notes": "Amethyst bronze, optics. From geodes"
+    },
+    {
+      "id": "lapis",
+      "name": "Lapis",
+      "mineral": "Lazurite, a sodium aluminosilicate with sulfur",
+      "act": "3",
+      "frees": "Na, S; the pigment ultramarine",
+      "notes": "The first multiblock lenses"
+    },
+    {
+      "id": "nether_quartz",
+      "name": "Nether quartz",
+      "mineral": "SiO₂",
+      "act": "4",
+      "frees": "Si, once Act 7 can reduce it",
+      "notes": "Glass, AE2, silicon"
+    },
+    {
+      "id": "cobalt",
+      "name": "Cobalt",
+      "mineral": "Cobaltite CoAsS",
+      "act": "5",
+      "frees": "Co, S; arsenic (toxic)",
+      "notes": "The Nether rework places it. Tinkers' own cobalt ore is switched off"
+    },
+    {
+      "id": "ancient_debris",
+      "name": "Ancient debris",
+      "mineral": "Netherite scrap",
+      "act": "5",
+      "frees": "",
+      "notes": "Netherite"
+    },
+    {
+      "id": "diamond",
+      "name": "Diamond",
+      "mineral": "C",
+      "act": "6",
+      "frees": "",
+      "notes": "Adamant, drill bits, enchanting tiers"
+    },
+    {
+      "id": "echo_bearing_ore",
+      "name": "Echo-bearing ore",
+      "mineral": "Resonium bound in sculk (calcium phosphate)",
+      "act": "6",
+      "frees": "Rs, Ca, P",
+      "notes": "Echo resonators, bone ash"
+    },
+    {
+      "id": "nickel",
+      "name": "Nickel",
+      "mineral": "Pentlandite (Fe,Ni)₉S₈",
+      "act": "7",
+      "frees": "Ni, Fe, S",
+      "notes": "Adamant, energite. Moves from Oritech's ore generation into the ore data pack"
+    },
+    {
+      "id": "crude_oil",
+      "name": "Crude oil",
+      "mineral": "Hydrocarbons, from Oritech's oil springs",
+      "act": "7",
+      "frees": "Refined fuels, plastic, CO₂",
+      "notes": "Finite wells; they never refill"
+    },
+    {
+      "id": "uranium",
+      "name": "Uranium",
+      "mineral": "Uraninite UO₂",
+      "act": "8",
+      "frees": "U",
+      "notes": "Oritech's reactor. Moves into the ore data pack"
+    },
+    {
+      "id": "platinum",
+      "name": "Platinum",
+      "mineral": "Sperrylite PtAs₂, in the End",
+      "act": "8",
+      "frees": "Pt, As",
+      "notes": "The platinum coin, catalysts, duratium. Moves into the ore data pack"
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald",
+      "mineral": "",
+      "act": "none",
+      "frees": "",
+      "notes": "Not placed; emerald trading is gone"
+    },
+    {
+      "id": "wet_stone",
+      "name": "Wet stone",
+      "mineral": "Wet ground",
+      "act": "0",
+      "frees": "",
+      "notes": "Exile Legends wet ground; exposed wet stone becomes a seep."
+    }
+  ],
+  "materials": [
+    {
+      "id": "copper",
+      "name": "Copper",
+      "formula": "Cu",
+      "act": "0",
+      "heat": "Fire",
+      "source": "Furnace",
+      "tinkers": "Heads and plates; cheap to repair",
+      "forging": "Hand-forged from ingots; work-hardens, no temper"
+    },
+    {
+      "id": "bellbronze",
+      "name": "Bellbronze (bell metal)",
+      "formula": "Cu₄Sn (4 : 1)",
+      "act": "1 (drop), 3 (made)",
+      "heat": "Fire",
+      "source": "The Tolling Ring's drop, then mixing",
+      "tinkers": "Heads whose hits ring nearby enemies",
+      "forging": "Brittle: can't be folded"
+    },
+    {
+      "id": "brass",
+      "name": "Brass",
+      "formula": "Cu₂Zn (2 : 1)",
+      "act": "1",
+      "heat": "Fire",
+      "source": "Create mixer, heated",
+      "tinkers": "Fittings, handles, bindings; Create's brass tier",
+      "forging": "Casts cleanly, no temper"
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "formula": "Fe",
+      "act": "1",
+      "heat": "Hot",
+      "source": "Furnace, smeltery",
+      "tinkers": "The first strong heads",
+      "forging": "Hot-worked; too little carbon to harden"
+    },
+    {
+      "id": "cast_iron",
+      "name": "Cast iron",
+      "formula": "Fe with about 4% C",
+      "act": "1",
+      "heat": "Fire",
+      "source": "Smeltery, iron with coal",
+      "tinkers": "Heavy, brittle heads; cheap armor",
+      "forging": "Cast only; can't be hammered. Replaces Tinkers' pig iron"
+    },
+    {
+      "id": "rose_gold",
+      "name": "Rose gold",
+      "formula": "Cu with Au",
+      "act": "2",
+      "heat": "Fire",
+      "source": "Create mixer",
+      "tinkers": "Bindings; luck on drops",
+      "forging": "Soft"
+    },
+    {
+      "id": "electrum",
+      "name": "Electrum",
+      "formula": "Au with Ag (1 : 1)",
+      "act": "2",
+      "heat": "Fire",
+      "source": "Create mixer",
+      "tinkers": "Contacts and Resonance parts; conductive",
+      "forging": "Soft"
+    },
+    {
+      "id": "lead",
+      "name": "Lead",
+      "formula": "Pb",
+      "act": "2",
+      "heat": "Fire",
+      "source": "Furnace",
+      "tinkers": "Heavy heads with knockback; later, shielding",
+      "forging": "Soft, no temper"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "formula": "Ag",
+      "act": "2",
+      "heat": "Fire",
+      "source": "Refining galena and gold",
+      "tinkers": "Heads that bane undead; the silver coin",
+      "forging": "Folds with copper into mokume-gane"
+    },
+    {
+      "id": "bronze",
+      "name": "Bronze",
+      "formula": "Cu₃Sn (3 : 1)",
+      "act": "3",
+      "heat": "Fire",
+      "source": "Create mixer",
+      "tinkers": "Tough heads and armor; doesn't corrode",
+      "forging": "Work-hardens"
+    },
+    {
+      "id": "verdigris_alloy",
+      "name": "Verdigris alloy",
+      "formula": "Cu with Verdigris",
+      "act": "3",
+      "heat": "Fire",
+      "source": "The Mossback Engine's drop, then mixing",
+      "tinkers": "Grows back durability in sunlight",
+      "forging": "Soft"
+    },
+    {
+      "id": "amethyst_bronze",
+      "name": "Amethyst bronze",
+      "formula": "Cu with amethyst grit",
+      "act": "3",
+      "heat": "Fire",
+      "source": "Create mixer",
+      "tinkers": "Kept from Tinkers; crystal-edged heads",
+      "forging": "Work-hardens"
+    },
+    {
+      "id": "steel",
+      "name": "Steel",
+      "formula": "Fe with about 1% C",
+      "act": "4",
+      "heat": "Blazing",
+      "source": "Smeltery foundry, superheated mixing",
+      "tinkers": "The backbone tool metal",
+      "forging": "Quench and temper; folds into Damascus"
+    },
+    {
+      "id": "scorchsteel",
+      "name": "Scorchsteel",
+      "formula": "Steel with blaze powder",
+      "act": "4",
+      "heat": "Blazing",
+      "source": "The Foundry Keeper's drop, then foundry",
+      "tinkers": "Fire-touched heads",
+      "forging": "Quenched in lava only"
+    },
+    {
+      "id": "cobalt",
+      "name": "Cobalt",
+      "formula": "Co",
+      "act": "5",
+      "heat": "Blazing",
+      "source": "Foundry",
+      "tinkers": "Light, fast heads",
+      "forging": "Hot-worked"
+    },
+    {
+      "id": "manyullyn",
+      "name": "Manyullyn",
+      "formula": "Co with netherite scrap (3 : 1)",
+      "act": "5",
+      "heat": "Blazing",
+      "source": "Foundry",
+      "tinkers": "Heavy hitters",
+      "forging": "Hot-worked"
+    },
+    {
+      "id": "hepatizon",
+      "name": "Hepatizon",
+      "formula": "Cu with Co and quartz",
+      "act": "5",
+      "heat": "Blazing",
+      "source": "Foundry",
+      "tinkers": "Defensive heads and armor",
+      "forging": "Hot-worked"
+    },
+    {
+      "id": "netherite",
+      "name": "Netherite",
+      "formula": "4 scrap with 4 Au",
+      "act": "5",
+      "heat": "Blazing",
+      "source": "Foundry",
+      "tinkers": "Top Overworld armor",
+      "forging": "Hot-worked; no smithing-table upgrade"
+    },
+    {
+      "id": "starsteel",
+      "name": "Starsteel",
+      "formula": "Steel with a Nether Star",
+      "act": "7",
+      "heat": "Blazing",
+      "source": "Foundry",
+      "tinkers": "The top tier before the End; it carries Resonance",
+      "forging": "Quench and temper"
+    },
+    {
+      "id": "nickel",
+      "name": "Nickel",
+      "formula": "Ni",
+      "act": "7",
+      "heat": "Hot",
+      "source": "Oritech",
+      "tinkers": "An alloying metal, not gear",
+      "forging": ""
+    },
+    {
+      "id": "adamant",
+      "name": "Adamant",
+      "formula": "Ni with diamond",
+      "act": "7",
+      "heat": "Blazing",
+      "source": "Oritech foundry",
+      "tinkers": "Very hard heads; machine parts",
+      "forging": "Hot-worked"
+    },
+    {
+      "id": "energite",
+      "name": "Energite",
+      "formula": "Ni with fluix",
+      "act": "7",
+      "heat": "Blazing",
+      "source": "Oritech foundry",
+      "tinkers": "Power parts only, not gear",
+      "forging": ""
+    },
+    {
+      "id": "biosteel",
+      "name": "Biosteel",
+      "formula": "Fe with biopolymer",
+      "act": "7",
+      "heat": "Hot",
+      "source": "Oritech foundry",
+      "tinkers": "Bio machine parts only",
+      "forging": ""
+    },
+    {
+      "id": "platinum",
+      "name": "Platinum",
+      "formula": "Pt",
+      "act": "8",
+      "heat": "Blazing",
+      "source": "Oritech",
+      "tinkers": "Catalysts, the platinum coin",
+      "forging": "Soft"
+    },
+    {
+      "id": "duratium",
+      "name": "Duratium",
+      "formula": "Pt with netherite",
+      "act": "8",
+      "heat": "Blazing",
+      "source": "Oritech foundry",
+      "tinkers": "Late machine frames; armor plates",
+      "forging": "Hot-worked"
+    },
+    {
+      "id": "prometheum",
+      "name": "Prometheum",
+      "formula": "Pm, made in Oritech's atomic forge",
+      "act": "9",
+      "heat": "Starfire",
+      "source": "Atomic forge",
+      "tinkers": "Oritech's top material",
+      "forging": ""
+    },
+    {
+      "id": "engine_bronze_gunmetal_drill_carbide",
+      "name": "Engine bronze, gunmetal, drill carbide",
+      "formula": "Cu with Al; Cu₈₈Sn₈Zn₄; tungsten carbide WC",
+      "act": "9",
+      "heat": "",
+      "source": "The second-wave hangars' loot only",
+      "tinkers": "The war engines' materials",
+      "forging": "Hot-worked"
+    },
+    {
+      "id": "space_metals",
+      "name": "Space metals",
+      "formula": "To be set with the CelesTech fork",
+      "act": "8 to 9",
+      "heat": "Starfire",
+      "source": "CelesTech",
+      "tinkers": "",
+      "forging": ""
+    }
+  ],
+  "elements": [
+    {
+      "name": "Resonium Rs",
+      "act": "3",
+      "source": "Refined from Starfall shards, Starglass and echo ore",
+      "materials": "Resonium salts; the charge in certus quartz (SiO₂ with Rs, Act 7); the heart of a Nether Star",
+      "smithing": "Resonance spent on modifiers",
+      "alchemy": "Resonant reagents"
+    },
+    {
+      "name": "Tensium Tn",
+      "act": "10",
+      "source": "The Gearward",
+      "materials": "Spring steel (steel with Tn)",
+      "smithing": "Elastic heads and bows that store a strike",
+      "alchemy": ""
+    },
+    {
+      "name": "Pyrrhium Py",
+      "act": "10",
+      "source": "The Kiln",
+      "materials": "Kiln glass (glass with Py)",
+      "smithing": "Starfire heat, fuel-free",
+      "alchemy": "Volatile reagents, propellant"
+    },
+    {
+      "name": "Fulgurium Fg",
+      "act": "10",
+      "source": "The Stormwire",
+      "materials": "Charged copper (Cu with Fg)",
+      "smithing": "Energy-weapon modifiers",
+      "alchemy": "Volatile reagents, propellant"
+    },
+    {
+      "name": "Prismium Px",
+      "act": "10",
+      "source": "The Prism",
+      "materials": "Starlit crystal",
+      "smithing": "The Stellar Cannon's lens",
+      "alchemy": ""
+    },
+    {
+      "name": "Nullium Nl",
+      "act": "11",
+      "source": "The Dark Realm",
+      "materials": "None: it unmakes matter",
+      "smithing": "",
+      "alchemy": ""
+    }
+  ],
+  "alloys": [
+    {
+      "id": "brass",
+      "recipe_id": "create:mixing/brass_ingot",
+      "ingredients": [
+        {
+          "tag": "c:ingots/copper",
+          "count": 2
+        },
+        {
+          "tag": "c:ingots/zinc",
+          "count": 1
+        }
+      ],
+      "result": "create:brass_ingot",
+      "count": 3,
+      "heat": "heated"
+    },
+    {
+      "id": "bronze",
+      "recipe_id": "alloyed:mixing/bronze_ingot",
+      "ingredients": [
+        {
+          "tag": "c:ingots/copper",
+          "count": 3
+        },
+        {
+          "tag": "c:ingots/tin",
+          "count": 1
+        }
+      ],
+      "result": "alloyed:bronze_ingot",
+      "count": 4,
+      "heat": "heated"
+    },
+    {
+      "id": "steel",
+      "recipe_id": "alloyed:mixing/steel_ingot",
+      "ingredients": [
+        {
+          "tag": "c:ingots/iron",
+          "count": 1
+        },
+        {
+          "tag": "c:coal_coke",
+          "count": 1
+        }
+      ],
+      "result": "alloyed:steel_ingot",
+      "count": 1,
+      "heat": "superheated"
+    }
+  ]
+}

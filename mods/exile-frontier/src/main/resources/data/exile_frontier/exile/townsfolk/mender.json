@@ -1,0 +1,25 @@
+{
+  "name": "Mender",
+  "order": 20,
+  "arrival": {
+    "items": [
+      "exile_core:flask",
+      "minecraft:potion",
+      "minecraft:splash_potion"
+    ],
+    "kind": "holding"
+  },
+  "skin": "exile_frontier:textures/entity/resident/mender.png",
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.mender.greet.1",
+      "exile_frontier.mender.greet.2",
+      "exile_frontier.mender.greet.3"
+    ]
+  },
+  "goods": [
+    "flasks",
+    "produce"
+  ]
+}

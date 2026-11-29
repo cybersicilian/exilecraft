@@ -851,9 +851,6 @@ CHIP_HIDE = {
     **{f"chipped:{s}_bricks": f"quark:{s}_bricks" for s in ("andesite", "calcite", "cobblestone", "diorite", "dirt", "granite",
                                                            "mossy_cobblestone", "netherrack", "red_sandstone", "sandstone")},
     "chipped:polished_calcite": "quark:polished_calcite",
-    # Cataclysm's (bosses' request: those have slabs, stairs and walls)
-    "chipped:obsidian_bricks": "cataclysm:obsidian_bricks", "chipped:polished_obsidian": "cataclysm:polished_obsidian",
-    "chipped:polished_end_stone": "cataclysm:polished_end_stone",
     # Design n' Decor's small bricks (D&D has their slabs, stairs and walls)
     **{f"chipped:small_{s}_bricks": f"dndecor:small_{s}_bricks" for s in ("basalt", "blackstone", "netherrack", "packed_mud", "stone")},
 }
@@ -885,7 +882,7 @@ for i, rb in sorted(DD.items()):
     assert i in IDS["dndecor"] and (not rb.startswith("createdeco:") or rb in IDS["createdeco"]), (i, rb)
     job = "catwalk" if "catwalk" in i else "sheet metal" if "sheet_metal" in i else "pillar"
     w3("dndecor", i, "merge", rb, "Merged into " + rb,
-       notes=f"Wave 3: one {job} per metal or stone ({'Create Deco owns catwalks and sheet metal' if job != 'pillar' else 'Chipped owns stone variants; Cataclysm pillars merged there too'}); "
+       notes=f"Wave 3: one {job} per metal or stone ({'Create Deco owns catwalks and sheet metal' if job != 'pillar' else 'Chipped owns stone variants'}); "
        "recipes off; block drops give the survivor. Gold, netherite and dyed ones stay (no twin)")
 
 # 3. Create Deco

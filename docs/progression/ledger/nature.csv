@@ -170,3 +170,9 @@ sereneseasons,sereneseasons:calendar,Calendar,item,0,Paper and ink,exile:workben
 sereneseasons,sereneseasons:*calendar_*,Calendar faces,item,0,Model variants of the calendar,,,,keep,none,,Not separate items
 sereneseasons,sereneseasons:season_sensor,Season sensor,block,1,"Glass, brass, a calendar",exile:engineering_bench,engineering,5,recipe,datapack,,A wiring input (signal by season); quartz (Nether) swapped for brass
 sereneseasons,sereneseasons:ss_icon,Creative tab icon,item,0,-,,,,hide,datapack,,
+exile_wilderness,structure:exile_wilderness:observatory,Starfall Observatory,structure,1,"Settling ring, taiga hills",,,,keep,none,,"Landmark (#129): night log, instruments"
+exile_wilderness,structure:exile_wilderness:hedge_hut,Hedge House,structure,1,"Settling ring, swamps; a witch",,,,worldgen,datapack,,Replaces the swamp hut (#157); loot exile_wilderness:chests/hedge_hut (alchemy ingredients); notes on the cauldron map
+exile_wilderness,structure:exile_wilderness:failed_gate,Failed Gate,structure,1,Wake and Settling rings,,,,worldgen,datapack,,Replaces ruined portals (#157); loot minecraft:chests/ruined_portal (act 1); the frame never lights
+exile_wilderness,structure:exile_wilderness:hollowed_watch,Hollowed Watch,structure,1,Settling and Frontier rings; pillagers,,,,worldgen,datapack,,Replaces the pillager outpost (#157); loot minecraft:chests/pillager_outpost
+exile_wilderness,structure:exile_wilderness:reliquary,Reliquary,structure,3,"Frontier ring, deserts; a pressure-plate trap",,,,worldgen,datapack,,Replaces the desert pyramid (#157); loot minecraft:chests/desert_pyramid and archaeology/desert_pyramid
+exile_wilderness,structure:exile_wilderness:trapper_lodge,Trapper's Lodge,structure,5,"Hardlands ring, snow",,,,worldgen,datapack,,Replaces the igloo (#157); loot minecraft:chests/igloo_chest

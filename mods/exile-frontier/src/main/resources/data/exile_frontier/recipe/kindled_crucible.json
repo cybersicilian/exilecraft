@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "exile_frontier:keepers_crucible" },
+    { "item": "minecraft:magma_cream" },
+    { "item": "minecraft:magma_cream" },
+    { "item": "minecraft:magma_cream" },
+    { "item": "minecraft:magma_cream" }
+  ],
+  "result": { "id": "exile_frontier:kindled_crucible", "count": 1 }
+}

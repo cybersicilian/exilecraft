@@ -5,10 +5,15 @@
   "xp_per_ingredient": 0.5,
   "reach": 4,
   "cell_costs": {
-    "3": {"tag": "exile_core:coins/copper", "count": 3}
+    "3": {
+      "tag": "exile_core:coins/copper",
+      "count": 3
+    }
   },
   "default": true,
-  "recipes": ["minecraft:crafting_table"],
-  "output_tags": ["minecraft:planks"],
+  "recipes": [],
+  "output_tags": [
+    "minecraft:planks"
+  ],
   "mods": []
 }

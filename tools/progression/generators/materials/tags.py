@@ -50,15 +50,7 @@ t(I, "chromatic_compounds", ["create:chromatic_compound", "createchromaticreturn
 t(I, "ingots/cast_iron", ["tfmg:cast_iron_ingot"])
 print("ok")
 # requests from other families
-# bosses: Cataclysm black steel is steel, ancient metal is bronze (bosses design call 4: merged)
-t(I, "ingots/steel", ["alloyed:steel_ingot", "celestech:steel_ingot", "cataclysm:black_steel_ingot"], remove=["oritech:biosteel_ingot"])
-t(I, "nuggets/steel", ["cataclysm:black_steel_nugget"])
-t(I, "storage_blocks/steel", ["cataclysm:black_steel_block"])
-t(B, "storage_blocks/steel", ["cataclysm:black_steel_block"])
-t(I, "ingots/bronze", ["cataclysm:ancient_metal_ingot"])
-t(I, "nuggets/bronze", ["cataclysm:ancient_metal_nugget"])
-t(I, "storage_blocks/bronze", ["cataclysm:ancient_metal_block"])
-t(B, "storage_blocks/bronze", ["cataclysm:ancient_metal_block"])
+t(I, "ingots/steel", ["alloyed:steel_ingot", "celestech:steel_ingot"], remove=["oritech:biosteel_ingot"])
 # bosses: Exile Frontier's scorchsteel (not in the content index yet, so optional)
 t(I, "ingots/scorchsteel", ["exile_frontier:scorchsteel_ingot"])
 # nature: one wax tag

@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
+# RETIRED (2026-11-29): L_Ender's Cataclysm left the pack and this generator still emits its rows.
+# docs/progression/ledger/bosses.csv is the source now and is edited by hand; the Frontier bosses' rows
+# (#181) are added there as their items land. Kept for reference only.
 """Bosses family ledger: docs/progression/ledger/bosses.csv (globs first, specific rows after: later rows win)."""
-import csv, json, os
+import csv, json, os, sys
+if __name__ == "__main__" and "--force" not in sys.argv:
+    sys.exit("gen_ledger.py is retired: edit docs/progression/ledger/bosses.csv directly (see the note at the top).")
 REPO = "/home/user/friendsgiving-mc-27"
 OUT = os.path.join(REPO, "docs/progression/ledger/bosses.csv")
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]

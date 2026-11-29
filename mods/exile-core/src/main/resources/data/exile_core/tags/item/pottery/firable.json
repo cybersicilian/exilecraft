@@ -10,6 +10,8 @@
     "exile_core:unfired_pick_head_mould",
     "exile_core:unfired_axe_head_mould",
     "exile_core:unfired_blade_mould",
-    "exile_core:unfired_ingot_mould"
+    "exile_core:unfired_ingot_mould",
+    "exile_core:unfired_bricks",
+    "minecraft:clay"
   ]
 }

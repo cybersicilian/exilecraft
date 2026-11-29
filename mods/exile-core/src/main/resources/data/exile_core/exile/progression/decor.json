@@ -29572,7 +29572,7 @@
     {
       "id": "chipped:obsidian_bricks",
       "act": 4,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "chipped:obsidian_mini_tiles",
@@ -33521,7 +33521,7 @@
     {
       "id": "chipped:polished_end_stone",
       "act": 8,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "chipped:polished_gilded_blackstone",
@@ -33667,7 +33667,7 @@
     {
       "id": "chipped:polished_obsidian",
       "act": 4,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "chipped:polished_packed_ice",

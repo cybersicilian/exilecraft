@@ -95,6 +95,7 @@ public final class CraftingRegistry {
                             if (ctx.player() instanceof ServerPlayer sp) RecipeRack.pick(sp, msg);
                         })));
         NeoForge.EVENT_BUS.register(new CraftingEvents());
+        NeoForge.EVENT_BUS.register(new CraftingTableIngredients());
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StationAssignments.INSTANCE));
         if (FMLEnvironment.dist == Dist.CLIENT) CraftingClient.init(modBus);
     }

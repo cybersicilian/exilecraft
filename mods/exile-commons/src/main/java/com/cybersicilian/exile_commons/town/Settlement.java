@@ -89,13 +89,19 @@ public final class Settlement {
     }
 
     public DayReport step(CommodityRegistry goods, Map<String, Profession> professions, Supplier<UUID> ids) {
+        return step(goods, professions, ids, () -> Optional.empty());
+    }
+
+    /** Performs one arrival check as part of the daily ledger step. Specialists take precedence. */
+    public DayReport step(CommodityRegistry goods, Map<String, Profession> professions, Supplier<UUID> ids,
+                          Supplier<Optional<String>> specialistArrival) {
         day++;
         Map<String, Double> produced = produce(goods, professions);
         double[] food = eat(goods);
         useGoods(goods);
         updateNeeds(goods, food[0], (int) food[1], food[2]);
         chooseJobs(goods, professions);
-        Optional<UUID> newcomer = grow(goods, ids);
+        Optional<UUID> newcomer = grow(goods, ids, specialistArrival);
         Optional<UUID> migrant = pickMigrant();
         Tier before = tier;
         tier = Tier.of(population(), features);
@@ -109,7 +115,7 @@ public final class Settlement {
         Map<String, Double> made = new HashMap<>();
         Map<String, Integer> seats = new HashMap<>();
         for (Townsperson p : people) {
-            if (p.profession == null || p.isSpecialist()) {
+            if (p.profession == null) {
                 continue;
             }
             Profession job = professions.get(p.profession);
@@ -252,7 +258,7 @@ public final class Settlement {
         }
     }
 
-    private Optional<UUID> grow(CommodityRegistry goods, Supplier<UUID> ids) {
+    private Optional<UUID> grow(CommodityRegistry goods, Supplier<UUID> ids, Supplier<Optional<String>> specialistArrival) {
         if (freeBedrooms <= 0 || averageMood() < Mood.GROW_AT_LEAST) {
             return Optional.empty();
         }
@@ -260,7 +266,9 @@ public final class Settlement {
         if (foodStock < GROW_FOOD_DAYS * Math.max(1, population())) {
             return Optional.empty();
         }
-        Townsperson born = new Townsperson(ids.get(), null);
+        String specialist = specialistArrival.get().orElse(null);
+        Townsperson born = new Townsperson(ids.get(), specialist);
+        born.spawnPending = true;
         people.add(born);
         freeBedrooms--;
         return Optional.of(born.id);

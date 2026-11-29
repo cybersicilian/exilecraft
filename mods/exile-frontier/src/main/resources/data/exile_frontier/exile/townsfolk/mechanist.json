@@ -1,0 +1,25 @@
+{
+  "name": "Mechanist",
+  "order": 40,
+  "arrival": {
+    "flag": "rescued/mechanist",
+    "kind": "flag"
+  },
+  "work_block": "minecraft:crafter",
+  "skin": "exile_frontier:textures/entity/resident/mechanist.png",
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.mechanist.greet.1",
+      "exile_frontier.mechanist.greet.2",
+      "exile_frontier.mechanist.greet.3"
+    ]
+  },
+  "bound": {
+    "structure": "exile_frontier:sunken_foundry",
+    "hook": "exile_frontier:free_captive"
+  },
+  "goods": [
+    "create_parts"
+  ]
+}

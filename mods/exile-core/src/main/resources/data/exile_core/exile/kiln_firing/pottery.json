@@ -66,6 +66,18 @@
       "result": "exile_core:ingot_mould",
       "count": 1,
       "ticks": 16000
+    },
+    {
+      "input": "exile_core:unfired_bricks",
+      "result": "minecraft:brick",
+      "count": 4,
+      "ticks": 16000
+    },
+    {
+      "input": "minecraft:clay",
+      "result": "minecraft:terracotta",
+      "count": 1,
+      "ticks": 16000
     }
   ]
 }

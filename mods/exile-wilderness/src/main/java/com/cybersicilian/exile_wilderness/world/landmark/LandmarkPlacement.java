@@ -1,0 +1,198 @@
+package com.cybersicilian.exile_wilderness.world.landmark;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.mojang.datafixers.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.Vec3i;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
+
+/**
+ * Where a landmark type stands: a few guaranteed copies inside its ring (between inner_radius and outer_radius,
+ * spread round the ring, each nudged toward a preferred biome), then, past 5,000 blocks, sparse copies on widening
+ * circles. Copies of one type are never closer than min_spacing, and that spacing grows by spacing_growth on each
+ * outer circle, so the far world thins out instead of repeating.
+ *
+ * <p>Every position is a pure function of the world seed and the salt, so it is the same on every run and needs no
+ * saved state. Vanilla's /locate doesn't know this placement; /exile_wilderness landmarks lists the positions.
+ */
+public final class LandmarkPlacement extends StructurePlacement {
+    /** This placement's own fields, as one map codec: vanilla's placement codec already takes five, and DFU's
+     * products can't add seven more in one step. */
+    record Params(int innerRadius, int outerRadius, int count, int guaranteedWithin, int minSpacing, float spacingGrowth,
+                  Optional<HolderSet<Biome>> preferred) {
+        static final MapCodec<Params> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                Codec.INT.fieldOf("inner_radius").forGetter(Params::innerRadius),
+                Codec.INT.fieldOf("outer_radius").forGetter(Params::outerRadius),
+                Codec.INT.optionalFieldOf("count", 2).forGetter(Params::count),
+                Codec.INT.optionalFieldOf("guaranteed_within", 5000).forGetter(Params::guaranteedWithin),
+                Codec.INT.optionalFieldOf("min_spacing", 3500).forGetter(Params::minSpacing),
+                Codec.FLOAT.optionalFieldOf("spacing_growth", 0.2f).forGetter(Params::spacingGrowth),
+                RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("preferred_biomes").forGetter(Params::preferred)
+        ).apply(i, Params::new));
+    }
+
+    public static final MapCodec<LandmarkPlacement> CODEC = RecordCodecBuilder.mapCodec(i -> placementCodec(i)
+            .and(Params.CODEC.forGetter(p -> p.params))
+            .apply(i, LandmarkPlacement::new));
+
+    private final Params params;
+    private final int innerRadius;
+    private final int outerRadius;
+    private final int count;
+    private final int guaranteedWithin;
+    private final int minSpacing;
+    private final float spacingGrowth;
+    private final Optional<HolderSet<Biome>> preferred;
+    private final Map<ChunkGeneratorStructureState, List<ChunkPos>> inner = new WeakHashMap<>();
+    private final Map<Long, ChunkPos> outerSlots = new ConcurrentHashMap<>();
+
+    @SuppressWarnings("deprecation")
+    public LandmarkPlacement(Vec3i locateOffset, FrequencyReductionMethod method, float frequency, int salt,
+                             Optional<ExclusionZone> exclusion, Params params) {
+        super(locateOffset, method, frequency, salt, exclusion);
+        this.params = params;
+        this.innerRadius = params.innerRadius();
+        this.outerRadius = params.outerRadius();
+        this.count = params.count();
+        this.guaranteedWithin = params.guaranteedWithin();
+        this.minSpacing = params.minSpacing();
+        this.spacingGrowth = params.spacingGrowth();
+        this.preferred = params.preferred();
+    }
+
+    @Override
+    protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int cx, int cz) {
+        for (ChunkPos p : innerPositions(state)) {
+            if (p.x == cx && p.z == cz) {
+                return true;
+            }
+        }
+        double d = Math.sqrt((cx * 16.0 + 8) * (cx * 16.0 + 8) + (cz * 16.0 + 8) * (cz * 16.0 + 8));
+        if (d < guaranteedWithin + minSpacing * 0.5) {
+            return false;
+        }
+        // Which outer circle is nearest, then which slot on it.
+        int k = 0;
+        while (circleRadius(k + 1) < d && k < 4096) {
+            k++;
+        }
+        if (k + 1 < 4096 && Math.abs(circleRadius(k + 1) - d) < Math.abs(circleRadius(k) - d)) {
+            k++;
+        }
+        int slots = slots(k);
+        double angle = Math.atan2(cz * 16.0 + 8, cx * 16.0 + 8);
+        double phase = unit(state.getLevelSeed(), k, -1);
+        int j = Math.floorMod((int) Math.round(angle / (2 * Math.PI) * slots - phase - 0.5), slots);
+        for (int dj = -1; dj <= 1; dj++) {
+            ChunkPos p = outerSlot(state, k, Math.floorMod(j + dj, slots));
+            if (p.x == cx && p.z == cz) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** All positions within radius blocks of the origin, inner copies first: for the landmarks command and tours. */
+    public List<ChunkPos> positionsWithin(ChunkGeneratorStructureState state, int radius) {
+        List<ChunkPos> out = new ArrayList<>(innerPositions(state));
+        for (int k = 0; circleRadius(k) - spacing(k) < radius && k < 64; k++) {
+            for (int j = 0; j < slots(k); j++) {
+                ChunkPos p = outerSlot(state, k, j);
+                if (Math.hypot(p.getMiddleBlockX(), p.getMiddleBlockZ()) <= radius) {
+                    out.add(p);
+                }
+            }
+        }
+        return out;
+    }
+
+    private List<ChunkPos> innerPositions(ChunkGeneratorStructureState state) {
+        synchronized (inner) {
+            return inner.computeIfAbsent(state, s -> {
+                List<ChunkPos> out = new ArrayList<>();
+                long seed = s.getLevelSeed();
+                double turn = unit(seed, -7, 0);
+                for (int i = 0; i < count; i++) {
+                    double a = 2 * Math.PI * (i + turn + 0.25 * (unit(seed, -7, i + 1) - 0.5)) / count;
+                    double rr = innerRadius + (outerRadius - innerRadius) * (0.25 + 0.5 * unit(seed, -8, i));
+                    out.add(steer(s, (int) (rr * Math.cos(a)), (int) (rr * Math.sin(a)), seed ^ i));
+                }
+                return out;
+            });
+        }
+    }
+
+    private ChunkPos outerSlot(ChunkGeneratorStructureState state, int k, int j) {
+        long key = ((long) k << 32) | j;
+        return outerSlots.computeIfAbsent(key, x -> {
+            long seed = state.getLevelSeed();
+            int slots = slots(k);
+            // Small jitter only, so two copies on one circle (or neighbouring circles) never come within min_spacing.
+            double a = 2 * Math.PI * (j + 0.5 + unit(seed, k, -1) + 0.2 * (unit(seed, k, j) - 0.5)) / slots;
+            double r = circleRadius(k) + 0.2 * spacing(k) * (unit(seed, k + 9000, j) - 0.5);
+            return steer(state, (int) (r * Math.cos(a)), (int) (r * Math.sin(a)), seed ^ key);
+        });
+    }
+
+    /** Moves a point up to 160 blocks toward a preferred biome, when one is near. */
+    private ChunkPos steer(ChunkGeneratorStructureState state, int x, int z, long seed) {
+        if (preferred.isPresent()) {
+            HolderSet<Biome> set = preferred.get();
+            Pair<BlockPos, Holder<Biome>> found = state.randomState() == null ? null
+                    : state.biomeSource.findBiomeHorizontal(x, 64, z, 160, 16, set::contains,
+                    RandomSource.create(seed ^ salt()), true, state.randomState().sampler());
+            if (found != null) {
+                return new ChunkPos(found.getFirst());
+            }
+        }
+        return new ChunkPos(x >> 4, z >> 4);
+    }
+
+    private double spacing(int k) {
+        return minSpacing * (1 + spacingGrowth * k);
+    }
+
+    private double circleRadius(int k) {
+        double r = guaranteedWithin + spacing(0);
+        for (int i = 1; i <= k; i++) {
+            r += spacing(i) * 1.3;
+        }
+        return r;
+    }
+
+    private int slots(int k) {
+        return Math.max(1, (int) Math.floor(2 * Math.PI * circleRadius(k) / (spacing(k) * 1.3)));
+    }
+
+    private double unit(long seed, int a, int b) {
+        long h = seed ^ (a * 0x9E3779B97F4A7C15L) ^ (b * 0xC2B2AE3D27D4EB4FL) ^ ((long) salt() * 0x165667B19E3779F9L);
+        h ^= h >>> 33;
+        h *= 0xFF51AFD7ED558CCDL;
+        h ^= h >>> 33;
+        h *= 0xC4CEB9FE1A85EC53L;
+        h ^= h >>> 33;
+        return (h >>> 11) * 0x1.0p-53;
+    }
+
+    @Override
+    public StructurePlacementType<?> type() {
+        return Landmarks.PLACEMENT.get();
+    }
+}

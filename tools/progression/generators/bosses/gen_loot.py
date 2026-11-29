@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# NOTE (2026-11-29): L_Ender's Cataclysm left the pack. This generator still emits its rows; do not rerun it
+# until the boss-ladder rework replaces them. bosses.csv is now edited directly.
 """Bosses family: write act-appropriate loot table overrides, recipe removals and rewrites, and biome tags into
 datapacks/exile-progression. Run from anywhere; writes into the repo. Re-runnable (overwrites its own files)."""
 import json, os, re, fnmatch, copy, sys

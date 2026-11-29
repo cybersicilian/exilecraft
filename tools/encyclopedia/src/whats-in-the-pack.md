@@ -68,7 +68,7 @@ The world needs far more plants and animals (Ian, 28 Nov 2026), and each one sho
 | Crops and cooking | Farmer's Delight and its add-ons, Croptopia, the Create food addons | Cooking, Farming, nutrient variety |
 | Wild plants and trees | Regions Unexplored or Biomes O' Plenty for plant blocks (Terralith adds biomes but no new plants), the Frontier biomes' own plants | Flask reagents, dyes, furniture wood |
 | Passive animals | Naturalist, Critters and Companions, Friends & Foes, Alex's Mobs (likely 1.20.1 only) | Meat, hides, eggs for meals and Tinkers leather bindings |
-| Hostile and wild | Mowzie's and Cataclysm minibosses, Born in Chaos, the Frontier creatures | Exploration XP, Exile Core loot |
+| Hostile and wild | Mowzie's minibosses, Born in Chaos, the Frontier creatures | Exploration XP, Exile Core loot |
 | Ocean | Upgrade Aquatic-style ocean life, fishing overhauls | Fishing as a food source |
 
 The rules: biome placement follows the Frontier biome list, so every plant and animal has a home biome. Each species gets an entry in the nutrients and value tables, so it counts for meals, rooms and trade. Anything that drops gear is changed to drop Tinkers parts or materials instead.
@@ -105,7 +105,7 @@ Every niche has a lead pick and alternates. Nothing is final until it passes the
 | Spells and classes | Iron's Spells 'n Spellbooks | Ars Nouveau | To check |
 | Gear slots | Curios API | Accessories | To check |
 | All gear: tools, weapons, armor | **[Neo Tinkers'](https://github.com/vancevoj/neotinkers)** v1.32 with Neo Mantle (MIT port of Tinkers 3.12.1) | [Modern Foundry](https://www.curseforge.com/minecraft/mc-mods/modern-foundry), or our own fork. Silent Gear is out. | Checked (release 17 Nov 2026) |
-| Bosses | L\_Ender's Cataclysm, Mowzie's Mobs | Born in Chaos, Bosses'Rise | To check |
+| Bosses | Mowzie's Mobs | Born in Chaos, Bosses'Rise | To check |
 | Dungeons and structures | YUNG's Better Dungeons and the rest of the YUNG set, When Dungeons Arise | Integrated Dungeons and Structures, Dungeons and Taverns | To check |
 | Dimensions | Twilight Forest | The Aether | To check |
 | Tech, early to mid | Create 6 plus Crafts & Additions, Enchantment Industry, Deco, Steam 'n' Rails | Create: New Age | To check |
@@ -185,7 +185,7 @@ Exile Core replaces the quest book as the spine. It's a NeoForge 1.21.1 mod we w
 The bridges we write or configure:
 
 - **Material ladder:** one shared ore and alloy ladder across Create, Tinkers, AE2 and Oritech, unified with tags and recipe edits (KubeJS or a data pack).
-- **Boss keys:** each boss drops a core item that unlocks a tech tier (for example, the Cataclysm boss core goes into the AE2 controller recipe).
+- **Boss keys:** each boss drops a core item that unlocks a tech tier (for example, the Wither's Nether Star goes into the AE2 controller recipe).
 - **Storage, early to late:** backpacks, then Sophisticated Storage, then AE2. ME storage cells come from loot-dimension materials.
 - **Magic:** Iron's Spells scaling reads Exile Core stats, so there's one stat system instead of two.
 - **Rebuilt mods:** where an existing mod fights the spine, we fork it or rebuild it, as Ian allowed. The Neo Tinkers' port is the first candidate to fork if it lags behind what we need.
@@ -257,7 +257,7 @@ There are no vanilla tools, weapons or armor anywhere in the pack (Ian, 28 Nov 2
 
 - **Tinkers on 1.21.1:** [Neo Tinkers'](https://github.com/vancevoj/neotinkers) v1.32 (17 Nov 2026) is an MIT port, on par with official Tinkers 3.12.1, that needs Neo Mantle. Its armor (plate, travelers, slimesuit), bows and shields replace the vanilla ones too. [Modern Foundry](https://www.curseforge.com/minecraft/mc-mods/modern-foundry) is the fallback. If neither holds up, we maintain our own fork.
 - **Two layers, no overlap.** Tinkers owns construction: materials, parts, modifiers, the smeltery. Apotheosis owns rarity: affixes, gems and sockets rolled onto Tinkers gear that drops as loot. Tinkers tools can't take enchantments, so enchanting is rebuilt to write Tinkers modifiers instead (see Enchanting and alchemy).
-- **What gets removed:** every vanilla tool, weapon and armor recipe, including the netherite smithing upgrade, plus any vanilla gear in loot tables, mob spawn equipment, villager trades and piglin bartering. Gear from other mods is removed or turned into Tinkers materials and modifiers: Cataclysm and Mowzie's weapons, Iron's Spells armor, Oritech's tools and exosuit, and AE2's certus and fluix tools.
+- **What gets removed:** every vanilla tool, weapon and armor recipe, including the netherite smithing upgrade, plus any vanilla gear in loot tables, mob spawn equipment, villager trades and piglin bartering. Gear from other mods is removed or turned into Tinkers materials and modifiers: Mowzie's weapons, Iron's Spells armor, Oritech's tools and exosuit, and AE2's certus and fluix tools.
 - **What replaces it:** mobs spawn with random Tinkers gear, and loot chests roll affixed Tinkers gear with a tier that rises with map tier. The early game starts at Tinkers' part builder with flint and stone.
 - **Glue we write:** an Apotheosis-to-Tinkers bridge in Exile Core that maps Tinkers tool types to Apotheosis loot categories and rolls loot as Tinkers builds with random materials, plus a removal data pack checked by a test that asserts no vanilla gear recipe or loot entry is left.
 
@@ -422,7 +422,7 @@ It lives in one new mod, Exile Frontier (working name), which depends on Exile C
 
 ## Boss roster
 
-This is the detailed roster behind the spine's ladder; the spine diagram stays the one picture. Our first four bosses open the ladder, before the Cataclysm and Mowzie's bosses. The vanilla Warden, Wither and Ender Dragon become real boss fights with fixed arenas, boss bars and guaranteed cores. Beating the Ender Dragon is the hardmode switch: in the story it breaks the seal on the sky and starts the Second Starfall.
+This is the detailed roster behind the spine's ladder; the spine diagram stays the one picture. Our first four bosses open the ladder, before Mowzie's bosses. The vanilla Warden, Wither and Ender Dragon become real boss fights with fixed arenas, boss bars and guaranteed cores. Beating the Ender Dragon is the hardmode switch: in the story it breaks the seal on the sky and starts the Second Starfall.
 
 | Order | Boss | Where and how it's called | Core it drops | What the core opens |
 | --- | --- | --- | --- | --- |
@@ -430,7 +430,7 @@ This is the detailed roster behind the spine's ladder; the spine diagram stays t
 | 2 | The Splinter Matriarch (ours) | Deep in the Dissonance, after three Discord Hearts are broken | Splinter Core | The Harmonizer (purifier); Shardglass Tinkers material |
 | 3 | The Mossback Engine (ours) | Verdigris Wilds shrine, by repairing its heart with Create parts | Gearwork Heart | First electricity (Crafts and Additions) |
 | 4 | The Foundry Keeper (ours) | The Sunken Foundry dungeon, called by the bound Archivist | Keeper's Crucible | Tinkers foundry and alloying; opens the Descent, the only way into the Nether |
-| 5 | Cataclysm and Mowzie's overworld bosses | Their own structures | Their cores (spine thread) | Per the spine |
+| 5 | Mowzie's overworld bosses | Their own structures | Their cores (spine thread) | Per the spine |
 | 6 | The Warden, reworked | Ancient City arena, called with a Sculk Tuning Bell | Echo Heart | Echo resonators: enchanting and Ars tier |
 | 7 | The Wither, reworked | Nether fortress altar | Nether Star | AE2 and Oritech power |
 | 8 | The Ender Dragon, reworked | The End | Seal Shard | Hardmode: the Second Starfall begins |

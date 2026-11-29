@@ -8,6 +8,9 @@
     "SableCollidePortalMixin",
     "SableTrackingPortalMixin"
   ],
+  "client": [
+    "SableStandupPortalMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

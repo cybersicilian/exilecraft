@@ -417,6 +417,12 @@ w(f"assets/{NS}/lang/en_us.json", {
     **{f"block.{NS}.{k}": val for k, val in LANG.items()},
     **{f"item.{NS}.{k}": val for k, val in ITEM_LANG.items()},
     f"biome.{NS}.redwood_grove": "Redwood grove",
+    f"landmark.{NS}.observatory": "Starfall Observatory",
+    f"landmark.{NS}.hedge_hut": "Hedge House",
+    f"landmark.{NS}.failed_gate": "Failed Gate",
+    f"landmark.{NS}.hollowed_watch": "Hollowed Watch",
+    f"landmark.{NS}.reliquary": "Reliquary",
+    f"landmark.{NS}.trapper_lodge": "Trapper's Lodge",
     f"itemGroup.{NS}": "Exile Wilderness"})
 
 # Worldgen: one configured + placed feature per tree size, the podzol floor, and the biome.

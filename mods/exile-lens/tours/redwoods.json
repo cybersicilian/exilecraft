@@ -1,5 +1,5 @@
 {
-  "_comment": "Redwood groves (Exile Wilderness): fly to the nearest grove, look over the canopy, then stand on the floor and look up.",
+  "_comment": "Redwood groves (Exile Wilderness): fly to the nearest grove; every shot stays on that spot (@ground never wanders out of the biome).",
   "render_distance": 20,
   "wait_ticks": 240,
   "setup": [
@@ -22,13 +22,7 @@
         },
         {
           "commands": [
-            "spreadplayers ~ ~ 0 16 false @s"
-          ],
-          "wait_ticks": 40
-        },
-        {
-          "commands": [
-            "tp @s ~ ~45 ~ 30 22"
+            "@ground 45 30 24"
           ]
         }
       ]
@@ -38,13 +32,7 @@
       "phases": [
         {
           "commands": [
-            "spreadplayers ~ ~ 0 24 false @s"
-          ],
-          "wait_ticks": 40
-        },
-        {
-          "commands": [
-            "tp @s ~ ~2 ~ 120 -35"
+            "@ground 2 120 -35"
           ]
         }
       ]
@@ -54,8 +42,8 @@
       "phases": [
         {
           "commands": [
-            "time set 12600",
-            "tp @s ~40 ~40 ~25 250 12"
+            "time set 11800",
+            "@ground 30 250 8"
           ]
         }
       ]

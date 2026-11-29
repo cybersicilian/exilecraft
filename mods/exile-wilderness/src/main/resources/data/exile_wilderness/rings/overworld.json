@@ -1,0 +1,142 @@
+{
+  "_comment": "Rings of biomes around the Sunken Foundry (0, 0), act rising outward; see docs/worldgen.md 'The world in rings'. Each ring lists the land and mountain biomes it introduces (ids or #tags); a ring allows its own and every inner ring's. Biomes listed nowhere (most of Terralith's) are allowed from ring unlisted_from outward. Oceans, rivers, beaches and caves always follow the terrain. Beyond the last ring nothing is limited. Ids a run doesn't have are skipped with a warning. Acts (progression ledger, PR #113): wake 0, settling 1-2, frontier 3-4, hardlands 5-6, outlands 7-9; the Reaches are Act 10 dimensions, not a ring. Every listed biome gets anchor cells, so the hardlands' boss biomes (Cursed Pyramid deserts, Frosted Prison snows, Umvuthi's savanna) are guaranteed.",
+  "cell_size": 320,
+  "warp": 96,
+  "anchors_per_biome": 2,
+  "unlisted_from": 3,
+  "rings": [
+    {
+      "name": "wake",
+      "outer": 600,
+      "land": [
+        "minecraft:plains",
+        "minecraft:forest",
+        "minecraft:birch_forest",
+        "minecraft:old_growth_birch_forest",
+        "minecraft:flower_forest",
+        "terralith:valley_clearing",
+        "terralith:lush_valley",
+        "terralith:shrubland",
+        "terralith:temperate_highlands"
+      ],
+      "mountain": [
+        "minecraft:meadow"
+      ]
+    },
+    {
+      "name": "settling",
+      "outer": 1500,
+      "land": [
+        "minecraft:taiga",
+        "minecraft:dark_forest",
+        "minecraft:swamp",
+        "minecraft:savanna",
+        "minecraft:sunflower_plains",
+        "terralith:lavender_forest",
+        "terralith:blooming_valley",
+        "terralith:birch_taiga",
+        "terralith:steppe",
+        "terralith:highlands",
+        "terralith:forested_highlands",
+        "terralith:moonlight_grove"
+      ],
+      "mountain": [
+        "minecraft:windswept_hills",
+        "minecraft:windswept_forest",
+        "terralith:blooming_plateau",
+        "terralith:alpine_grove"
+      ]
+    },
+    {
+      "name": "frontier",
+      "outer": 2700,
+      "land": [
+        "exile_wilderness:redwood_grove",
+        "minecraft:old_growth_spruce_taiga",
+        "minecraft:old_growth_pine_taiga",
+        "minecraft:jungle",
+        "minecraft:sparse_jungle",
+        "exile_frontier:verdigris_wilds",
+        "minecraft:mangrove_swamp",
+        "minecraft:desert",
+        "minecraft:badlands",
+        "minecraft:savanna_plateau",
+        "terralith:sakura_grove",
+        "terralith:orchid_swamp",
+        "terralith:tropical_jungle",
+        "terralith:desert_oasis",
+        "terralith:shield",
+        "terralith:yosemite_lowlands"
+      ],
+      "mountain": [
+        "minecraft:stony_peaks",
+        "minecraft:jagged_peaks",
+        "minecraft:cherry_grove",
+        "terralith:rocky_mountains",
+        "terralith:granite_cliffs",
+        "terralith:yosemite_cliffs"
+      ]
+    },
+    {
+      "name": "hardlands",
+      "outer": 3900,
+      "land": [
+        "minecraft:snowy_plains",
+        "minecraft:snowy_taiga",
+        "minecraft:ice_spikes",
+        "minecraft:eroded_badlands",
+        "minecraft:wooded_badlands",
+        "minecraft:bamboo_jungle",
+        "minecraft:windswept_savanna",
+        "terralith:siberian_taiga",
+        "terralith:wintry_forest",
+        "terralith:ashen_savanna",
+        "terralith:fractured_savanna",
+        "terralith:bryce_canyon",
+        "terralith:white_mesa",
+        "terralith:sandstone_valley",
+        "terralith:ice_marsh",
+        "terralith:ancient_sands",
+        "terralith:desert_spires",
+        "terralith:desert_canyon",
+        "terralith:gravel_desert",
+        "terralith:wintry_lowlands",
+        "terralith:snowy_shield",
+        "terralith:savanna_badlands"
+      ],
+      "mountain": [
+        "minecraft:frozen_peaks",
+        "minecraft:snowy_slopes",
+        "minecraft:grove",
+        "terralith:emerald_peaks",
+        "terralith:painted_mountains",
+        "terralith:scarlet_mountains",
+        "terralith:windswept_spires",
+        "terralith:frozen_cliffs",
+        "terralith:savanna_slopes"
+      ]
+    },
+    {
+      "name": "outlands",
+      "outer": 5000,
+      "land": [
+        "terralith:volcanic_crater",
+        "terralith:yellowstone",
+        "terralith:mirage_isles",
+        "terralith:skylands_spring",
+        "terralith:skylands_summer",
+        "terralith:skylands_autumn",
+        "terralith:skylands_winter",
+        "terralith:amethyst_canyon",
+        "terralith:cloud_forest",
+        "terralith:glacial_chasm",
+        "terralith:caldera",
+        "minecraft:mushroom_fields"
+      ],
+      "mountain": [
+        "terralith:volcanic_peaks",
+        "terralith:haze_mountain"
+      ]
+    }
+  ]
+}
