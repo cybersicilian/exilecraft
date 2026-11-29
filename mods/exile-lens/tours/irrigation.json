@@ -31,7 +31,7 @@
         {
           "commands": [
             "fill ~-6 ~-2 ~-8 ~6 ~-1 ~8 minecraft:sandstone",
-            "fill ~-6 ~ ~-8 ~6 ~8 ~8 minecraft:air",
+            "fill ~-6 ~ ~-8 ~6 ~24 ~8 minecraft:air",
             "fillbiome ~-8 ~-4 ~-10 ~8 ~12 ~12 minecraft:desert",
             "fill ~-4 ~-1 ~4 ~4 ~-1 ~4 minecraft:farmland[moisture=7]",
             "setblock ~ ~-1 ~4 minecraft:water",
