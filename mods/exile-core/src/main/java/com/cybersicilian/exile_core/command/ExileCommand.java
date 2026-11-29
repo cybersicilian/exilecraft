@@ -4,6 +4,8 @@ import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile.rules.RoomSummary;
+import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.api.PollutionAccess;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.world.LevelBlockGrid;
@@ -29,6 +31,17 @@ public final class ExileCommand {
                     for (String line : ExileXp.of(player).summaryLines()) {
                         ctx.getSource().sendSuccess(() -> Component.literal(line), false);
                     }
+                    return 1;
+                }))
+                .then(Commands.literal("pollution").executes(ctx -> {
+                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                    BlockPos at = player.blockPosition();
+                    PollutionAccess air = ExileServices.pollution();
+                    double here = air.airAt(player.level(), at);
+                    ctx.getSource().sendSuccess(() -> Component.literal(String.format(
+                            "Air here %.1f (pressure %.2f); mean over 3 chunks %.1f (pressure %.2f); crops grow at x%.2f",
+                            here, air.pressure(player.level(), at, 0), air.meanAir(player.level(), at, 3),
+                            air.pressure(player.level(), at, 3), air.cropGrowth(player.level(), at))), false);
                     return 1;
                 }))
                 .then(Commands.literal("scanroom").executes(ctx -> {

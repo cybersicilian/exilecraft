@@ -700,5 +700,15 @@
   "exile_core.stockpile.view.hint": "Click: take one. Shift: a stack.",
   "exile_core.stockpile.view.count": "%s here",
   "exile_core.stockpile.view.on_top": "On top: click to take",
-  "exile_core.stockpile.view.buried": "Buried under other blocks"
+  "exile_core.stockpile.view.buried": "Buried under other blocks",
+  "block.exile_core.garbage": "Garbage",
+  "block.exile_core.tailings": "Tailings",
+  "block.exile_core.landfill": "Landfill",
+  "block.exile_core.lined_landfill": "Lined Landfill",
+  "block.exile_core.scrubber": "Air Scrubber",
+  "exile_core.landfill.buried": "Buried %s (%s of %s)",
+  "exile_core.landfill.full": "The landfill is full",
+  "exile_core.landfill.needs_lining": "Tailings need a lined landfill",
+  "exile_core.landfill.status": "Landfill: %s of %s used (%s garbage, %s tailings)",
+  "exile_core.pollution.air_here": "Air here: %s (pressure %s%%)"
 }
