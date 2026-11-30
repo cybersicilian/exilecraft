@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.net.PrivateGlow;
 import com.cybersicilian.exile_core.spellcraft.FallenStars;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -12,8 +13,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
@@ -26,6 +25,7 @@ import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.joml.Vector3f;
 
@@ -40,7 +40,8 @@ import org.joml.Vector3f;
  *   <li>starwatch: fallen stars within 96 blocks rise as pillars of light.</li>
  *   <li>clearsight: invisible creatures within 32 blocks shimmer where they stand.</li>
  *   <li>soulsight (the soul bead's verb, #972): hostile creatures within 32 blocks glow through walls, as Echolocation
- *       lights what it hears (the glow is the one sign here others see too), and the place you last died smokes.</li>
+ *       lights what it hears, for the drinker alone ({@link PrivateGlow}, Ian, 30 Nov 2026), and the place you last
+ *       died smokes.</li>
  *   <li>silvertongue: a tenth off a merchant's prices per grade, up to half: villagers here, townsfolk through
  *       {@link #priceFactor} (Exile Commons' shops).</li>
  * </ul>
@@ -52,8 +53,6 @@ public final class SenseVerbs {
     static final double STAR_RANGE = 96, SIGHT_RANGE = 32, DEATH_RANGE = 64, SILVER_PER_GRADE = 0.1, SILVER_MAX = 0.5;
     private static final Vector3f WATER = new Vector3f(0.25f, 0.45f, 1f);
     private static final double TRADE_REACH = 8;
-    /** How long a seen creature glows: a little over one check, so it stays lit while the draught lasts. */
-    static final int SOUL_GLOW_TICKS = 30;
 
     /** What a silvertongue drinker pays of a merchant's price: 1 without the draught. */
     public static double priceFactor(Player p) {
@@ -70,8 +69,12 @@ public final class SenseVerbs {
             for (LivingEntity l : near(p, SIGHT_RANGE, LivingEntity::isInvisible)) show(p, ParticleTypes.ENCHANT, l.position().add(0, l.getBbHeight() / 2, 0), 6);
         }
         if (AlchemyEffects.level(p, SOULSIGHT) > 0) soulsight(p);
+        else if (!PrivateGlow.lit(p).isEmpty()) PrivateGlow.clear(p);
         if (p.tickCount % (20 * WEATHER_EVERY) == 0 && AlchemyEffects.level(p, WEATHERGLASS) > 0) weatherglass(p);
     }
+
+    @SubscribeEvent
+    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { PrivateGlow.forget(e.getEntity().getUUID()); }
 
     /** Villagers take the silvertongue's share off as the trade window opens (they reset when trading stops). */
     @SubscribeEvent
@@ -105,9 +108,7 @@ public final class SenseVerbs {
     }
 
     static void soulsight(ServerPlayer p) {
-        for (LivingEntity l : near(p, SIGHT_RANGE, l -> l instanceof Enemy)) {
-            l.addEffect(new MobEffectInstance(MobEffects.GLOWING, SOUL_GLOW_TICKS, 0, true, false, false));
-        }
+        PrivateGlow.show(p, near(p, SIGHT_RANGE, l -> l instanceof Enemy));
         Optional<GlobalPos> death = p.getLastDeathLocation();
         death.filter(g -> g.dimension() == p.level().dimension() && g.pos().closerToCenterThan(p.position(), DEATH_RANGE))
                 .ifPresent(g -> show(p, ParticleTypes.SOUL, Vec3.atCenterOf(g.pos()), 6));

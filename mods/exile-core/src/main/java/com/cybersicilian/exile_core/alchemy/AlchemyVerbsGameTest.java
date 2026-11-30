@@ -4,6 +4,7 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.spellcraft.Stain;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.net.PrivateGlow;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.spellcraft.SpellcraftTestKit;
 import com.cybersicilian.exile_core.spellcraft.Stains;
@@ -90,10 +91,13 @@ public final class AlchemyVerbsGameTest {
         Sheep sheep = h.spawnWithNoFreeWill(EntityType.SHEEP, 1, 2, 3);
         drink(p, SenseVerbs.SOULSIGHT);
         SenseVerbs.soulsight(p);
-        h.assertTrue(zombie.hasEffect(MobEffects.GLOWING), "a zombie near a soulsight drinker glows");
-        h.assertFalse(sheep.hasEffect(MobEffects.GLOWING), "a sheep doesn't");
+        h.assertTrue(PrivateGlow.lit(p).contains(zombie.getId()), "a zombie near a soulsight drinker glows for them");
+        h.assertFalse(PrivateGlow.lit(p).contains(sheep.getId()), "a sheep doesn't");
+        h.assertFalse(zombie.hasEffect(MobEffects.GLOWING), "the glow is the drinker's alone, not vanilla Glowing");
         h.assertTrue(AlchemyTables.effect(MotionVerbs.SIDESTEP) != null, "the sidestep draught is in the roster");
         AlchemyEffects.data(p).clearActive();
+        PrivateGlow.clear(p);
+        h.assertTrue(PrivateGlow.lit(p).isEmpty(), "clearing gives the outlines back");
         h.succeed();
     }
 

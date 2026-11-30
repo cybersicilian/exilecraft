@@ -341,7 +341,7 @@ bloomingnature,bloomingnature:cactus_wall_hanging_sign,Cactus Wall Hanging Sign,
 bloomingnature,bloomingnature:cactus_wall_sign,Cactus Wall Sign,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:cactus_window,Cactus Window,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:cardinal,Cardinal,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-bloomingnature,bloomingnature:cattail,Cattail,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+bloomingnature,bloomingnature:cattail,Cattail,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,"verb: a reed (#c:reeds): paper and thatch, as sugar cane is (#1135)"
 bloomingnature,bloomingnature:chestnut_boat,Chestnut Boat,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:chestnut_button,Chestnut Button,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:chestnut_chest_boat,Chestnut Chest Boat,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -666,7 +666,7 @@ bloomingnature,bloomingnature:potted_white_orchid,Potted White Orchid,block,0,"A
 bloomingnature,bloomingnature:prickly_pear_cactus,Prickly Pear Cactus,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:quicksand,Quicksand,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
 bloomingnature,bloomingnature:red_oat_grass,Red Oat Grass,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-bloomingnature,bloomingnature:reed,Reed,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+bloomingnature,bloomingnature:reed,Reed,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,"verb: a reed (#c:reeds): paper and thatch, as sugar cane is (#1135)"
 bloomingnature,bloomingnature:sand,Sand,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:silkgrass,Silkgrass,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 bloomingnature,bloomingnature:slate,Slate,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,

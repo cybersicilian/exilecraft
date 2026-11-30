@@ -197,7 +197,7 @@ minecraft,minecraft:kelp,Kelp,block,0,Overworld surface (Act 0); crops grow by c
 minecraft,minecraft:kelp_plant,Kelp Plant,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:dried_kelp,Dried Kelp,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:dried_kelp_block,Dried Kelp Block,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
-minecraft,minecraft:sugar_cane,Sugar Cane,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
+minecraft,minecraft:sugar_cane,Sugar Cane,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,"verb: a reed (#c:reeds): paper and thatch; the marsh reeds stand in for it (#1135)"
 minecraft,minecraft:pumpkin,Pumpkin,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:carved_pumpkin,Carved Pumpkin,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,
 minecraft,minecraft:jack_o_lantern,Jack O Lantern,block,0,Overworld surface (Act 0); crops grow by climate and soil (#21),,farming,1,keep,none,,

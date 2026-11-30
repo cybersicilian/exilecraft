@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.body;
 
 import com.cybersicilian.exile.rules.body.Area;
 import com.cybersicilian.exile_core.api.ExileServices;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import com.cybersicilian.exile_core.world.weather.Sky;
 import com.google.gson.JsonObject;
 import net.minecraft.core.BlockPos;
@@ -23,11 +24,12 @@ import net.minecraft.world.level.biome.Biome;
  * Light is the head's, sky darkening counted; pollution is the chunk's pressure ({@code PollutionAccess}, 0 to 1);
  * {@code storm} wants the open sky with a thunderstorm overhead ({@link Sky#thunderingAt}); {@code shelter} is how
  * far above the head a solid block still counts as a roof (in the Nether, where no sky is ever open, it is the only
- * roof there is).
+ * roof there is); {@code "room": true} asks more: only standing in an enclosed room ({@link RoomClimates#inRoom}, Core's
+ * room scanner) keeps it off, so an overhang or a cave mouth doesn't (Ian, 30 Nov 2026, for ash air).
  */
 public final class AreaExposure {
-    /** Where an {@code area} source doses: the biome and dimension, then the rest of the place. */
-    public record Where(TagKey<Biome> biomes, ResourceKey<Level> dimension, Area area) {}
+    /** Where an {@code area} source doses: the biome and dimension, then the rest of the place; {@code room}: only an enclosed room shelters. */
+    public record Where(TagKey<Biome> biomes, ResourceKey<Level> dimension, Area area, boolean room) {}
 
     private AreaExposure() {}
 
@@ -41,7 +43,7 @@ public final class AreaExposure {
                 GsonHelper.getAsInt(o, "min_light", a.minLight()), GsonHelper.getAsInt(o, "max_light", a.maxLight()),
                 GsonHelper.getAsDouble(o, "min_pollution", a.minPollution()), GsonHelper.getAsBoolean(o, "storm", false),
                 GsonHelper.getAsInt(o, "shelter", 0));
-        return new Where(biomes, dim, area);
+        return new Where(biomes, dim, area, GsonHelper.getAsBoolean(o, "room", false));
     }
 
     /** Whether {@code player} stands where {@code s} doses now (before any worn protection). */
@@ -52,7 +54,8 @@ public final class AreaExposure {
         if (w.dimension() != null && !level.dimension().equals(w.dimension())) return false;
         BlockPos feet = player.blockPosition();
         if (w.biomes() != null && !level.getBiome(feet).is(w.biomes())) return false;
-        return w.area().doses(here(level, feet, BlockPos.containing(player.getEyePosition()), w.area()));
+        if (!w.area().doses(here(level, feet, BlockPos.containing(player.getEyePosition()), w.area()))) return false;
+        return !w.room() || RoomClimates.inRoom(level, feet) == null;  // the room scan last: it is the dear test
     }
 
     /** What {@code area} asks of the spot; what it doesn't ask is left at a value it never looks at. */

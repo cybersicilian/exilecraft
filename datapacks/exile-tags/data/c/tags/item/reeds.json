@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sugar_cane",
+    {
+      "id": "bloomingnature:reed",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:cattail",
+      "required": false
+    }
+  ]
+}

@@ -22,8 +22,8 @@
       "amount": 0.03, "protected_by": "#exile_core:radiation_shielding", "protection": 0.9
     },
     {
-      "_comment": "Ash air (#1169, Act 5): breathing in basalt deltas and soul sand valleys, about 8 minutes bare-faced sets lung sickness in. A solid block within 6 above the head is a roof and keeps it off; a respirator stops it.",
-      "sickness": "lung_sickness", "trigger": "area", "biomes": "#exile_core:exposure/ash_air", "shelter": 6,
+      "_comment": "Ash air (#1169, Act 5): breathing in basalt deltas and soul sand valleys, about 8 minutes bare-faced sets lung sickness in. Only a built, enclosed room keeps it off (Ian, 30 Nov 2026: an overhang is no shelter); a respirator stops it.",
+      "sickness": "lung_sickness", "trigger": "area", "biomes": "#exile_core:exposure/ash_air", "room": true,
       "amount": 0.002, "protected_by": "#exile_core:respirators", "protection": 1.0
     }
   ]

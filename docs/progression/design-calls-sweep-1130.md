@@ -354,3 +354,21 @@ Each § 3 mob of [mob-uses-and-factions.md](../mob-uses-and-factions.md) was che
 6. **Not mobs:** Superb Warfare's DPS generator (a damage dummy), and `create_addon:potato_entity` and
    `enhancedcelestials:space_moss_bug` (lang keys with no registered entity) go into `purpose_passes.NOT_MOB`.
 7. **Goety's summons get their own rows** (Act 5, keep), split from the `mob:goety:*` "in their structures only" row.
+
+## Ian's evening card: Soulsight, reeds, ash air (#972, #1135, #1169)
+
+1. **Soulsight is one merged brew** (Ian): the soul bead keys it, and hostile creatures within 32 blocks glow; the
+   undead soul-fire trails are gone and the last-death smoke stays.
+2. **The glow is the drinker's alone** (Ian: "Drinker only"). `exile_core.net.PrivateGlow` sends the drinker alone a copy
+   of each lit mob's shared flags with the glowing bit set, so no client code is needed. Each second it re-sends, and
+   it gives back the true flags of whatever leaves the set, when the draught ends, or at logout. Vanilla Glowing is
+   no longer applied. The bit flickers off for up to a second when the mob's own flags change (it catches fire, it
+   crouches).
+3. **Reeds share a role** (Ian: "different items can serve the same crafting purpose. Reeds and Sugar Cane is fine").
+   New item tag `#c:reeds` holds sugar cane, Blooming Nature's reed and its cattail. Vanilla paper now takes any three
+   reeds (the `minecraft:paper` recipe is overridden), and four reeds make four Quark thatch beside its wheat recipe.
+   Naturalist's cattail stays hidden: it isn't registered.
+4. **Ash air needs a built room** (Ian: "Built roof only"). The `area` trigger takes `"room": true`. Then only standing
+   in an enclosed room keeps the dose off: `RoomClimates.inRoom`, Core's room scanner, cached per spot for a minute.
+   An overhang, a ledge or a cave mouth no longer counts. A respirator still stops it. The roof test (`shelter`)
+   stays for any other area source that wants it.

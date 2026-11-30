@@ -20,7 +20,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * #1169: the pack's one {@code area} exposure source, ash air (exile/exposure/core.json), doses a player standing in
- * basalt deltas and not one outside them; a roof within its shelter reach stops it, and so does a respirator. The dev
+ * basalt deltas and not one outside them; an overhang doesn't stop it, an enclosed room does, and so does a respirator. The dev
  * run has no Create, so no helmet is in {@code #exile_core:respirators}; the masked player counts as wearing one
  * through {@link SicknessSources#shielding}, the hook Tinkers modifiers use.
  */
@@ -41,7 +41,7 @@ public final class AreaExposureGameTest {
         Source ash = sources.stream().filter(s -> s.where() != null && s.where().biomes() != null
                 && s.where().biomes().location().getPath().equals("exposure/ash_air")).findFirst().orElse(null);
         helper.assertTrue(ash != null, "an ash-air area source in the data");
-        helper.assertTrue(ash.where().area().shelter() > 2, "a roof three blocks up is within its shelter");
+        helper.assertTrue(ash.where().room(), "only an enclosed room shelters from ash air");
         return ash;
     }
 
@@ -74,8 +74,17 @@ public final class AreaExposureGameTest {
             helper.assertTrue(Math.abs(dose - s.amount()) < 1e-9, "a second's dose: want " + s.amount() + ", got " + dose);
 
             helper.setBlock(new BlockPos(1, 6, 1), Blocks.STONE);
-            helper.assertFalse(AreaExposure.in(bare, s), "a roof three blocks overhead keeps it off");
+            helper.assertTrue(AreaExposure.in(bare, s), "an overhang is no shelter");
             helper.setBlock(new BlockPos(1, 6, 1), Blocks.AIR);
+
+            ServerPlayer housed = standing(helper, BARE);  // a fresh spot: the room scan is cached per spot
+            BlockPos room = new BlockPos(4, 2, 4);
+            for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 2; dy++) for (int dz = -1; dz <= 1; dz++) {
+                if (dx != 0 || dz != 0 || dy == -1 || dy == 2) helper.setBlock(room.offset(dx, dy, dz), Blocks.STONE);
+            }
+            BlockPos in = helper.absolutePos(room);
+            housed.moveTo(in.getX() + 0.5, in.getY(), in.getZ() + 0.5, 0, 0);
+            helper.assertFalse(AreaExposure.in(housed, s), "an enclosed room keeps it off");
 
             ServerPlayer masked = standing(helper, MASKED);
             helper.assertTrue(SicknessSources.shielded(masked, SicknessSources.RESPIRATORS), "the mask counts");
