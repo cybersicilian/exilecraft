@@ -22,6 +22,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * #181: the rung 5 bosses, summoned and killed, drop their cores (Regent's Ember with Cinderite, the Orrery Gimbal)
  * and set their world flags. The summon items' own conditions (a relit Nether furnace, a thunderstorm peak) are
  * the fight's business; this checks what the kill hands on.
+ *
+ * <p>Each test runs in its own batch and looks only near where its boss fell: tests in one batch stand a few blocks
+ * apart, and one test clearing every item within 24 blocks once swept up the other boss's core before it was counted.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -29,13 +32,13 @@ public final class BossCoreGameTest {
     private BossCoreGameTest() {
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "boss_core_slag_regent")
     public static void slagRegentDropsEmberAndCinderite(GameTestHelper helper) {
         killAndCheck(helper, FrontierRegistries.SLAG_REGENT::get, SlagRegentEntity.FLAG,
                 FrontierRegistries.REGENTS_EMBER.get(), FrontierRegistries.CINDERITE_INGOT.get());
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "boss_core_gale_orrery")
     public static void galeOrreryDropsGimbal(GameTestHelper helper) {
         killAndCheck(helper, FrontierRegistries.GALE_ORRERY::get, GaleOrreryEntity.FLAG,
                 FrontierRegistries.ORRERY_GIMBAL.get());
@@ -51,10 +54,10 @@ public final class BossCoreGameTest {
         helper.assertTrue(boss != null, "the boss type made no entity");
         boss.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
         level.addFreshEntity(boss);
-        AABB around = new AABB(at, at).inflate(24.0);
         helper.runAtTickTime(2, boss::kill);
         helper.runAtTickTime(5, () -> {
             helper.assertTrue(!boss.isAlive(), "the boss survived kill()");
+            AABB around = boss.getBoundingBox().inflate(6.0);
             helper.assertTrue(FoundryData.get(level.getServer()).hasFlag(flag), "its death did not set " + flag);
             for (Item core : cores) {
                 boolean dropped = !level.getEntitiesOfClass(ItemEntity.class, around, e -> e.getItem().is(core)).isEmpty();
