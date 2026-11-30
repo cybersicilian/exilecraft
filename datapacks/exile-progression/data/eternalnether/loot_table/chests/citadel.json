@@ -1,90 +1,174 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 4.",
+  "type": "minecraft:chest",
+  "random_sequence": "eternalnether:chests/citadel",
   "pools": [
     {
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 10,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "eternalnether:warped_ender_pearl",
-          "type": "minecraft:item",
-          "weight": 10
+          ]
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
+                "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:ender_pearl",
-          "type": "minecraft:item",
           "weight": 12
         },
         {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
+          "weight": 10,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
             }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 10
         },
         {
-          "name": "minecraft:ancient_debris",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "name": "minecraft:netherite_scrap",
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
           "weight": 8
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 8.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
+                "min": 4.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:twisting_vines",
-          "type": "minecraft:item",
           "weight": 4
         },
         {
-          "name": "minecraft:netherite_ingot",
           "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
           "weight": 4
         },
         {
-          "name": "minecraft:enchanted_golden_apple",
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 4
         }
       ],
@@ -94,101 +178,97 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 5.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
+                "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_block",
-          "type": "minecraft:item"
+          "name": "minecraft:gold_block"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 5.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
+                "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_block",
-          "type": "minecraft:item"
+          "name": "minecraft:iron_block"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 6.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
+                "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:ender_pearl",
-          "type": "minecraft:item",
           "weight": 10
         },
         {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 8,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "eternalnether:warped_ender_pearl",
-          "type": "minecraft:item",
-          "weight": 8
+          ]
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 8.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
+                "min": 4.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:twisting_vines",
-          "type": "minecraft:item",
           "weight": 4
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "damage": {
+                "type": "minecraft:uniform",
                 "max": 1.0,
-                "min": 0.8,
-                "type": "minecraft:uniform"
+                "min": 0.8
               },
               "function": "minecraft:set_damage"
-            },
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
             }
           ],
           "name": "minecraft:warped_fungus_on_a_stick",
-          "type": "minecraft:item",
           "weight": 6
         }
       ],
@@ -198,133 +278,177 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 24.0,
-                "min": 12.0,
-                "type": "minecraft:uniform"
+                "min": 12.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:warped_roots",
-          "type": "minecraft:item"
+          "name": "minecraft:warped_roots"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 9.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
-          "type": "minecraft:item"
+          "name": "minecraft:gold_ingot"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 9.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
-          "type": "minecraft:item"
+          "name": "minecraft:iron_ingot"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 5.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:crying_obsidian",
-          "type": "minecraft:item"
+          "name": "minecraft:crying_obsidian"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 24.0,
-                "min": 8.0,
-                "type": "minecraft:uniform"
+                "min": 8.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:quartz",
-          "type": "minecraft:item"
+          "name": "minecraft:quartz"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 8.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
+                "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:warped_stem",
-          "type": "minecraft:item"
+          "name": "minecraft:warped_stem"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 8.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:magma_cream",
-          "type": "minecraft:item"
+          "name": "minecraft:magma_cream"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 16.0,
-                "min": 6.0,
-                "type": "minecraft:uniform"
+                "min": 6.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:nether_brick",
-          "type": "minecraft:item"
+          "name": "minecraft:nether_brick"
         }
       ],
       "rolls": {
+        "type": "minecraft:uniform",
         "max": 3.0,
-        "min": 2.0,
-        "type": "minecraft:uniform"
+        "min": 2.0
       }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 15,
+                "max": 40
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ]
     }
-  ],
-  "random_sequence": "eternalnether:chests/citadel",
-  "type": "minecraft:chest"
+  ]
 }

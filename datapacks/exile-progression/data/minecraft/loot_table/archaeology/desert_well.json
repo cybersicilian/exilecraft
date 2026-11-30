@@ -1,6 +1,7 @@
 {
   "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling/frontier Act 2, hardlands/outlands Act 5).",
   "type": "minecraft:archaeology",
+  "replace": false,
   "random_sequence": "minecraft:archaeology/desert_well",
   "pools": [
     {
@@ -34,6 +35,14 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "trailandtales_delight:pottery_cooking_pot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "trailandtales_delight:mud_stove"
         },
         {
           "type": "minecraft:item",
@@ -143,6 +152,14 @@
         },
         {
           "type": "minecraft:item",
+          "name": "trailandtales_delight:pottery_cooking_pot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "trailandtales_delight:mud_stove"
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:stick"
         },
         {
@@ -247,6 +264,14 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "trailandtales_delight:pottery_cooking_pot"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "trailandtales_delight:mud_stove"
         },
         {
           "type": "minecraft:item",

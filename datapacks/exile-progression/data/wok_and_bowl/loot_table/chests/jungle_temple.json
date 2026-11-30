@@ -11,8 +11,8 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "create:andesite_alloy",
           "weight": 5,
-          "name": "wok_and_bowl:rattan_cane",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -40,9 +40,10 @@
           ]
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true,
           "weight": 2,
-          "name": "wok_and_bowl:sticky_rice",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -106,9 +107,10 @@
       },
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true,
           "weight": 5,
-          "name": "wok_and_bowl:rattan_cane",
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -136,9 +138,10 @@
           ]
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true,
           "weight": 2,
-          "name": "wok_and_bowl:sticky_rice",
           "functions": [
             {
               "function": "minecraft:set_count",

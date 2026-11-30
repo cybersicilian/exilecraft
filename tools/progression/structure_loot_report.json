@@ -1,16 +1,16 @@
 {
  "summary": {
-  "tables": 980,
+  "tables": 1096,
   "by_place": {
-   "overworld": 748,
+   "overworld": 858,
    "the Aether": 59,
-   "the End": 43,
-   "the Nether": 80,
+   "the End": 44,
+   "the Nether": 85,
    "the Otherside": 6,
    "the Twilight Forest": 44
   },
-  "hand_made_bases": 68,
-  "graded_by_ring": 692
+  "hand_made_bases": 70,
+  "graded_by_ring": 801
  },
  "tables": {
   "abridged:chests/badlands_mining": {
@@ -1010,6 +1010,59 @@
     "late minecraft:nautilus_shell"
    ]
   },
+  "ars_additions:chests/arcane_library": {
+   "from": "ars_additions-1.21.1-21.3.0.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut ars_additions:codex_entry"
+   ]
+  },
+  "ars_additions:chests/nexus_tower": {
+   "from": "ars_additions-1.21.1-21.3.0.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut ars_additions:codex_entry"
+   ]
+  },
+  "ars_additions:chests/ruined_portal": {
+   "from": "ars_additions-1.21.1-21.3.0.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut ars_additions:codex_entry",
+    "cut ars_additions:exploration_warp_scroll",
+    "late ars_nouveau:sourcestone"
+   ]
+  },
   "artifacts:chests/campsite_barrel": {
    "from": "artifacts-neoforge-13.2.5.jar",
    "base": "mod",
@@ -1628,6 +1681,28 @@
     0
    ],
    "changes": []
+  },
+  "autumnity:chests/maple_hut": {
+   "from": "autumnity-1.21.1-6.0.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut autumnity:snail_goo",
+    "late autumnity:foul_berries",
+    "late autumnity:maple_leaf_banner_pattern",
+    "late autumnity:sap_bottle",
+    "late minecraft:glowstone_dust",
+    "late minecraft:redstone"
+   ]
   },
   "beachparty:chests/buried_treasure": {
    "from": "letsdo-beachparty-neoforge-2.1.5.jar",
@@ -2957,6 +3032,66 @@
     "cut camping:enderbag"
    ]
   },
+  "chalk:chests/abandoned_mineshaft_chalks": {
+   "from": "chalk-neoforge-1.21.1-2.0.4.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "chalk:chests/desert_pyramid_chalks": {
+   "from": "chalk-neoforge-1.21.1-2.0.4.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "chalk:chests/simple_dungeon_chalks": {
+   "from": "chalk-neoforge-1.21.1-2.0.4.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "chalk:chests/village_chalks": {
+   "from": "chalk-neoforge-1.21.1-2.0.4.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
   "crabbersdelight:chests/cd_buried_treasure": {
    "from": "crabbersdelight-1.21.1-1.3.1.jar",
    "base": "mod",
@@ -3034,10 +3169,10 @@
     "late create:golden_sheet",
     "late create:iron_sheet",
     "late minecraft:amethyst_shard",
-    "late minecraft:filled_map",
     "late minecraft:gold_ingot",
     "late minecraft:golden_carrot",
-    "late minecraft:iron_ingot"
+    "late minecraft:iron_ingot",
+    "late minecraft:map"
    ]
   },
   "create_ltab:desert/basic_loot": {
@@ -3280,6 +3415,37 @@
     "gear minecraft:fishing_rod"
    ]
   },
+  "createtranscontinental:chests/permanent_way": {
+   "from": "CreateTranscontinental-neoforge-1.0.0+1.21.1.jar",
+   "base": "hand-made override (tconstruct:mattock, tconstruct:pickaxe)",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late create:controls",
+    "late create:goggles",
+    "late create:iron_sheet",
+    "late create:metal_girder",
+    "late create:railway_casing",
+    "late create:schedule",
+    "late create:steam_whistle",
+    "late create:track",
+    "late create:track_observer",
+    "late create:track_signal",
+    "late create:track_station",
+    "late create:train_door",
+    "late create:train_trapdoor",
+    "late minecraft:iron_nugget",
+    "late minecraft:lantern"
+   ]
+  },
   "deeperdarker:chests/ancient_temple_apex": {
    "from": "deeperdarker-neoforge-1.21.1-1.4.1.jar",
    "base": "mod",
@@ -3433,6 +3599,48 @@
     "cut enderio:dark_steel_ingot",
     "cut enderio:loot_capacitor",
     "late minecraft:ender_pearl"
+   ]
+  },
+  "eternalnether:chests/catacomb/treasure_rib": {
+   "from": "EternalNether-v21.1.3-1.21.1-NeoForge.jar",
+   "base": "mod",
+   "place": "the Nether",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    4
+   ],
+   "changes": [
+    "cut minecraft:flint_and_steel",
+    "gear minecraft:diamond_horse_armor",
+    "gear minecraft:golden_sword",
+    "late minecraft:ancient_debris",
+    "late minecraft:diamond",
+    "late minecraft:netherite_ingot"
+   ]
+  },
+  "eternalnether:chests/citadel": {
+   "from": "EternalNether-v21.1.3-1.21.1-NeoForge.jar",
+   "base": "mod",
+   "place": "the Nether",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    4
+   ],
+   "changes": [
+    "enchant stripped minecraft:warped_fungus_on_a_stick",
+    "gear minecraft:diamond_boots",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_helmet",
+    "gear minecraft:diamond_leggings",
+    "gear minecraft:diamond_sword",
+    "late eternalnether:warped_ender_pearl",
+    "late minecraft:ancient_debris",
+    "late minecraft:diamond",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:netherite_ingot",
+    "late minecraft:netherite_scrap"
    ]
   },
   "expandeddelight:chests/village_desert_house": {
@@ -3648,6 +3856,74 @@
    ],
    "changes": []
   },
+  "farmers_spell:chests/catacombs_wine_loot": {
+   "from": "farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late farmers_spell:catacombs_wine"
+   ]
+  },
+  "farmers_spell:chests/hell_knife_loot": {
+   "from": "farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut farmers_spell:hell_knife"
+   ]
+  },
+  "farmers_spell:chests/wheat_book_loot": {
+   "from": "farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late farmers_spell:wheat_book"
+   ]
+  },
+  "farmers_spell:rewards/tiramisu_book": {
+   "from": "farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late farmers_spell:tiramisu"
+   ]
+  },
   "farmersdelight:chests/fd_abandoned_mineshaft": {
    "from": "FarmersDelight-1.21.1-1.3.4.jar",
    "base": "saved base",
@@ -3859,6 +4135,58 @@
    ],
    "changes": []
   },
+  "fishofthieves:chests/seapost_barrel_combat": {
+   "from": "fish_of_thieves-mc1.21.1-v21.1.3.1-neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:fire_charge",
+    "late minecraft:tnt"
+   ]
+  },
+  "fishofthieves:chests/seapost_barrel_firework": {
+   "from": "fish_of_thieves-mc1.21.1-v21.1.3.1-neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:firework_rocket"
+   ]
+  },
+  "fishofthieves:chests/seapost_barrel_supply": {
+   "from": "fish_of_thieves-mc1.21.1-v21.1.3.1-neoforge.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:map"
+   ]
+  },
   "friendsandfoes:barrels/citadel": {
    "from": "friendsandfoes-neoforge-5.0.5+mc1.21.1.jar",
    "base": "mod",
@@ -4020,6 +4348,1368 @@
     "gear minecraft:bow",
     "late minecraft:bundle",
     "late minecraft:sweet_berries"
+   ]
+  },
+  "goety:archaeology/buried_ritual": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "archaeology",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "emerald->coin",
+    "late goety:cross_pottery_sherd",
+    "late goety:cursed_ingot",
+    "late goety:dead_pottery_sherd",
+    "late goety:empty_focus",
+    "late goety:forbidden_piece",
+    "late goety:haunt_pottery_sherd",
+    "late goety:night_pottery_sherd",
+    "late goety:occult_fabric",
+    "late goety:soul_pottery_sherd"
+   ]
+  },
+  "goety:archaeology/ruined_monastery": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "archaeology",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "emerald->coin",
+    "late goety:cross_pottery_sherd",
+    "late goety:forbidden_piece",
+    "late minecraft:amethyst_shard",
+    "late minecraft:brewer_pottery_sherd",
+    "late minecraft:ender_pearl",
+    "late minecraft:heart_pottery_sherd",
+    "late minecraft:heartbreak_pottery_sherd",
+    "late minecraft:lapis_lazuli",
+    "late minecraft:redstone"
+   ]
+  },
+  "goety:archaeology/spider_den": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "archaeology",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "emerald->coin",
+    "late minecraft:amethyst_shard",
+    "late minecraft:diamond",
+    "late minecraft:gold_ingot",
+    "late minecraft:iron_ingot",
+    "late minecraft:lapis_lazuli",
+    "late minecraft:raw_gold",
+    "late minecraft:raw_iron",
+    "late minecraft:redstone",
+    "late minecraft:tnt"
+   ]
+  },
+  "goety:chests/assembly_treasure": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "gear minecraft:arrow",
+    "gear minecraft:golden_axe",
+    "gear minecraft:iron_sword",
+    "late minecraft:chain",
+    "late minecraft:crying_obsidian",
+    "late minecraft:gilded_blackstone",
+    "late minecraft:gold_block",
+    "late minecraft:gold_ingot",
+    "late minecraft:gold_nugget",
+    "late minecraft:golden_apple",
+    "late minecraft:golden_carrot",
+    "late minecraft:iron_block",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget",
+    "late minecraft:magma_cream",
+    "late minecraft:obsidian"
+   ]
+  },
+  "goety:chests/blacksmith_loot": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "late goety:jade",
+    "late minecraft:diamond",
+    "late minecraft:gold_ingot",
+    "late minecraft:iron_ingot",
+    "late minecraft:raw_gold",
+    "late minecraft:raw_iron"
+   ]
+  },
+  "goety:chests/blacksmith_treasure": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "gear minecraft:diamond_horse_armor",
+    "gear minecraft:golden_horse_armor",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_horse_armor",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_pickaxe",
+    "gear minecraft:iron_shovel",
+    "gear minecraft:iron_sword",
+    "late goety:jade",
+    "late minecraft:diamond",
+    "late minecraft:gold_ingot",
+    "late minecraft:iron_ingot"
+   ]
+  },
+  "goety:chests/crypt_book": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "late goety:forbidden_piece",
+    "late goety:haunting_scroll",
+    "late minecraft:compass",
+    "late minecraft:map"
+   ]
+  },
+  "goety:chests/crypt_loot": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "enchant stripped minecraft:book",
+    "gear minecraft:iron_pickaxe",
+    "gear minecraft:iron_shovel",
+    "gear minecraft:iron_sword",
+    "late goety:ectoplasm",
+    "late goety:forbidden_piece",
+    "late goety:grave_dust",
+    "late minecraft:amethyst_shard",
+    "late minecraft:diamond",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:ender_pearl",
+    "late minecraft:sculk",
+    "late minecraft:soul_torch"
+   ]
+  },
+  "goety:chests/crypt_tomb": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut goety:cursed_paladin_boots",
+    "cut goety:cursed_paladin_chestplate",
+    "cut goety:cursed_paladin_helmet",
+    "cut goety:cursed_paladin_leggings",
+    "cut goety:frozen_blade",
+    "enchant stripped minecraft:book",
+    "late goety:forbidden_fragment",
+    "late goety:haunting_scroll",
+    "late minecraft:gold_nugget",
+    "late minecraft:iron_nugget"
+   ]
+  },
+  "goety:chests/crypt_urn": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late goety:ectoplasm",
+    "late goety:forbidden_piece",
+    "late goety:grave_dust",
+    "late goety:jade",
+    "late minecraft:ender_pearl",
+    "late minecraft:gold_nugget"
+   ]
+  },
+  "goety:chests/dark_manor_apothecary": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:blaze_powder",
+    "late minecraft:ender_pearl",
+    "late minecraft:ghast_tear",
+    "late minecraft:glistering_melon_slice",
+    "late minecraft:magma_cream"
+   ]
+  },
+  "goety:chests/dark_manor_attic": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late goety:spider_egg",
+    "late minecraft:melon_seeds"
+   ]
+  },
+  "goety:chests/dark_manor_clutter": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "gear minecraft:arrow",
+    "late goety:ectoplasm",
+    "late goety:savage_tooth",
+    "late minecraft:bucket",
+    "late minecraft:gold_ingot",
+    "late minecraft:iron_ingot",
+    "late minecraft:redstone",
+    "late minecraft:tripwire_hook"
+   ]
+  },
+  "goety:chests/dark_manor_loom": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin"
+   ]
+  },
+  "goety:chests/dark_manor_treasure": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "late minecraft:bucket",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:gold_ingot",
+    "late minecraft:golden_apple",
+    "late minecraft:iron_ingot",
+    "late minecraft:map",
+    "late minecraft:music_disc_13",
+    "late minecraft:music_disc_cat",
+    "late minecraft:redstone"
+   ]
+  },
+  "goety:chests/graveyard_loot": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "enchant stripped minecraft:book",
+    "late goety:grave_dust",
+    "late minecraft:amethyst_shard",
+    "late minecraft:diamond",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:gold_ingot",
+    "late minecraft:golden_apple",
+    "late minecraft:iron_ingot"
+   ]
+  },
+  "goety:chests/graveyard_treasure": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "enchant stripped minecraft:book",
+    "gear minecraft:iron_pickaxe",
+    "gear minecraft:iron_shovel",
+    "gear minecraft:iron_sword",
+    "late goety:ectoplasm",
+    "late goety:forbidden_piece",
+    "late goety:grave_dust",
+    "late minecraft:amethyst_shard",
+    "late minecraft:diamond",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:ender_pearl",
+    "late minecraft:soul_torch"
+   ]
+  },
+  "goety:chests/rich_crypt_loot": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "enchant stripped minecraft:book",
+    "late goety:ectoplasm",
+    "late goety:forbidden_fragment",
+    "late goety:forbidden_piece",
+    "late goety:grave_dust",
+    "late goety:haunting_scroll",
+    "late minecraft:diamond"
+   ]
+  },
+  "goety:chests/ruined_monastery_alchemy": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:ghast_tear",
+    "late minecraft:glistering_melon_slice",
+    "late minecraft:glowstone_dust",
+    "late minecraft:golden_carrot",
+    "late minecraft:magma_cream",
+    "late minecraft:redstone",
+    "late minecraft:turtle_scute"
+   ]
+  },
+  "goety:chests/ruined_monastery_clutter": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "brewed potion cut",
+    "cut minecraft:experience_bottle",
+    "late goety:ectoplasm",
+    "late minecraft:glowstone_dust",
+    "late minecraft:gold_ingot",
+    "late minecraft:gold_nugget",
+    "late minecraft:golden_apple",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget",
+    "late minecraft:magma_cream"
+   ]
+  },
+  "goety:chests/ruined_monastery_crypt": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_sword",
+    "late goety:ectoplasm",
+    "late goety:grave_dust",
+    "late minecraft:gold_nugget",
+    "late minecraft:iron_nugget"
+   ]
+  },
+  "goety:chests/ruined_monastery_loot": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "enchant stripped minecraft:book",
+    "late minecraft:amethyst_shard",
+    "late minecraft:diamond",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:ender_pearl",
+    "late minecraft:glowstone_dust",
+    "late minecraft:goat_horn",
+    "late minecraft:gold_ingot",
+    "late minecraft:lapis_lazuli",
+    "late minecraft:redstone"
+   ]
+  },
+  "goety:chests/shack_attic": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:glistering_melon_slice",
+    "late minecraft:golden_apple",
+    "late minecraft:golden_carrot",
+    "late minecraft:melon_slice",
+    "late minecraft:nether_wart",
+    "late minecraft:sweet_berries",
+    "late minecraft:water_bucket"
+   ]
+  },
+  "goety:chests/shack_basement": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_hoe",
+    "late goety:forbidden_piece",
+    "late minecraft:bucket",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:gold_ingot",
+    "late minecraft:golden_apple",
+    "late minecraft:iron_ingot",
+    "late minecraft:melon_seeds",
+    "late minecraft:music_disc_13",
+    "late minecraft:music_disc_cat",
+    "late minecraft:redstone"
+   ]
+  },
+  "goety:chests/shack_book": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "late minecraft:compass",
+    "late minecraft:map"
+   ]
+  },
+  "goety:chests/shack_loot": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "late minecraft:slime_ball"
+   ]
+  },
+  "goety:chests/shack_potion": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:ghast_tear",
+    "late minecraft:glistering_melon_slice",
+    "late minecraft:glowstone_dust",
+    "late minecraft:golden_carrot",
+    "late minecraft:magma_cream",
+    "late minecraft:redstone",
+    "late minecraft:turtle_scute"
+   ]
+  },
+  "goety:chests/shack_treasure": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "gear minecraft:arrow",
+    "gear minecraft:golden_axe",
+    "gear minecraft:iron_sword",
+    "gear minecraft:netherite_upgrade_smithing_template",
+    "gear minecraft:spectral_arrow",
+    "late minecraft:ancient_debris",
+    "late minecraft:chain",
+    "late minecraft:crying_obsidian",
+    "late minecraft:gilded_blackstone",
+    "late minecraft:gold_block",
+    "late minecraft:gold_ingot",
+    "late minecraft:gold_nugget",
+    "late minecraft:golden_apple",
+    "late minecraft:golden_carrot",
+    "late minecraft:iron_block",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget",
+    "late minecraft:magma_cream",
+    "late minecraft:netherite_scrap",
+    "late minecraft:obsidian"
+   ]
+  },
+  "goety:chests/shrine_loot": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "enchant stripped minecraft:book",
+    "late goety:highrock",
+    "late goety:jade",
+    "late goety:marble",
+    "late goety:pine_log",
+    "late goety:pine_sapling",
+    "late goety:steep_wood",
+    "late goety:windswept_log",
+    "late goety:windswept_sapling",
+    "late minecraft:diamond",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:ender_pearl",
+    "late minecraft:glowstone_dust",
+    "late minecraft:goat_horn",
+    "late minecraft:gold_ingot",
+    "late minecraft:lapis_lazuli",
+    "late minecraft:redstone"
+   ]
+  },
+  "goety:chests/shrine_treasure": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "late goety:jade",
+    "late goety:mistral_scroll",
+    "late minecraft:diamond",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:ender_pearl",
+    "late minecraft:gold_block",
+    "late minecraft:golden_apple",
+    "late minecraft:iron_block",
+    "late minecraft:lapis_block",
+    "late minecraft:redstone_block"
+   ]
+  },
+  "goety:chests/sorcerous_keep_barrel": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:melon_seeds",
+    "late minecraft:sweet_berries"
+   ]
+  },
+  "goety:chests/sorcerous_keep_loom": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin"
+   ]
+  },
+  "goety:chests/sorcerous_keep_loot": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "late goety:ectoplasm",
+    "late goety:savage_tooth",
+    "late minecraft:ender_pearl",
+    "late minecraft:goat_horn",
+    "late minecraft:lapis_lazuli",
+    "late minecraft:powder_snow_bucket",
+    "late minecraft:redstone"
+   ]
+  },
+  "goety:chests/sorcerous_keep_treasure": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "late goety:ectoplasm",
+    "late goety:grave_dust",
+    "late goety:savage_tooth",
+    "late minecraft:amethyst_shard",
+    "late minecraft:lapis_lazuli"
+   ]
+  },
+  "goety:chests/spider_den_loot": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "gear minecraft:arrow",
+    "gear minecraft:iron_horse_armor",
+    "late minecraft:gold_ingot",
+    "late minecraft:iron_ingot",
+    "late minecraft:redstone",
+    "late minecraft:redstone_torch"
+   ]
+  },
+  "goety:chests/spider_den_sac": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late goety:spider_egg"
+   ]
+  },
+  "goety:chests/spider_den_treasure": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "emerald->coin",
+    "late minecraft:diamond",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:golden_apple",
+    "late minecraft:lapis_lazuli",
+    "late minecraft:raw_gold",
+    "late minecraft:raw_iron",
+    "late minecraft:redstone"
+   ]
+  },
+  "goety:chests/wind_shrine_urn": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin"
+   ]
+  },
+  "goety:chests/wind_shrine_vault": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late goety:mistral_scroll"
+   ]
+  },
+  "goety:gameplay/vault_common": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "emerald->coin",
+    "late goety:chill_fabric",
+    "late goety:chorus_sapling",
+    "late goety:dark_fabric",
+    "late goety:empty_focus",
+    "late goety:gale_fabric",
+    "late goety:jade",
+    "late goety:magic_fabric",
+    "late goety:mystic_core",
+    "late goety:occult_fabric",
+    "late goety:spirit_fabric",
+    "late goety:void_barrel",
+    "late minecraft:diamond",
+    "late minecraft:ghast_tear"
+   ]
+  },
+  "goety:gameplay/vault_rare": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "enchant stripped minecraft:book",
+    "gear minecraft:crossbow",
+    "gear minecraft:diamond_axe",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_sword",
+    "late minecraft:diamond_block",
+    "late minecraft:golden_apple",
+    "late minecraft:iron_block"
+   ]
+  },
+  "goety:gameplay/vault_unique": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "gear minecraft:elytra",
+    "late goety:dark_ingot",
+    "late goety:forbidden_fragment",
+    "late goety:forbidden_piece",
+    "late goety:soul_emerald",
+    "late minecraft:enchanted_golden_apple"
+   ]
+  },
+  "goety:gameplay/void_spawner_key": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late goety:void_key"
+   ]
+  },
+  "goety:gameplay/void_spawner_loot": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "brewed potion cut",
+    "late minecraft:chorus_fruit",
+    "late minecraft:golden_carrot"
+   ]
+  },
+  "goety:gameplay/void_vault_reward": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "goety:inject/chests/abandoned_mineshaft": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:spider_egg"
+   ]
+  },
+  "goety:inject/chests/ancient_city": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:forbidden_fragment",
+    "late goety:forbidden_piece",
+    "late goety:warred_scroll"
+   ]
+  },
+  "goety:inject/chests/ancient_city_ice_box": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:freezing_lamp"
+   ]
+  },
+  "goety:inject/chests/desert_pyramid": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:buried_scroll",
+    "late goety:front_scroll"
+   ]
+  },
+  "goety:inject/chests/jungle_temple": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:floral_scroll"
+   ]
+  },
+  "goety:inject/chests/nether_bridge": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "the Nether",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    4
+   ],
+   "changes": [
+    "late goety:ectoplasm"
+   ]
+  },
+  "goety:inject/chests/pillager_outpost": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:jade"
+   ]
+  },
+  "goety:inject/chests/simple_dungeon": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:ectoplasm",
+    "late goety:spider_egg"
+   ]
+  },
+  "goety:inject/chests/stronghold_crossing": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:ectoplasm"
+   ]
+  },
+  "goety:inject/chests/stronghold_library": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:warred_scroll"
+   ]
+  },
+  "goety:inject/chests/woodland_mansion": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "inject",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:ectoplasm",
+    "late goety:ravaging_scroll",
+    "late goety:savage_tooth",
+    "late minecraft:map"
+   ]
+  },
+  "goety:spawners/crypt/key": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "spawner",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:crypt_key"
+   ]
+  },
+  "goety:spawners/crypt/ominous_key": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "spawner",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:ominous_crypt_key"
+   ]
+  },
+  "goety:spawners/wind_shrine/key": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "spawner",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:gale_key"
+   ]
+  },
+  "goety:spawners/wind_shrine/ominous_key": {
+   "from": "goety-3.2.3.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "spawner",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "changes": [
+    "late goety:ominous_gale_key"
+   ]
+  },
+  "goetydelight:chests/ectoplasmic_melon_field": {
+   "from": "goetydelight-1.5.0-1.21.1-20260911_alpha-7(1).jar",
+   "base": "hand-made override (tconstruct:kama)",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "late goety:ectoplasm",
+    "late goetydelight:ectoplasmic_melon",
+    "late goetydelight:ectoplasmic_melon_seeds",
+    "late minecraft:iron_nugget"
+   ]
+  },
+  "immersiveengineering:chests/engineers_house": {
+   "from": "ImmersiveEngineering-1.21.1-12.4.2-194.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut immersiveengineering:blueprint",
+    "cut immersiveengineering:hemp_fabric",
+    "late immersiveengineering:coal_coke",
+    "late immersiveengineering:component_iron",
+    "late immersiveengineering:component_steel",
+    "late immersiveengineering:ingot_aluminum",
+    "late immersiveengineering:nugget_lead",
+    "late immersiveengineering:nugget_nickel",
+    "late immersiveengineering:nugget_silver",
+    "late immersiveengineering:stick_aluminum",
+    "late immersiveengineering:stick_iron",
+    "late immersiveengineering:stick_steel",
+    "late immersiveengineering:stick_treated",
+    "late minecraft:iron_ingot"
    ]
   },
   "incendium:castle/barrel/alchemist": {
@@ -6498,6 +8188,179 @@
    ],
    "changes": []
   },
+  "mes:archaeology/end_sand": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "archaeology",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": []
+  },
+  "mes:end_common": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "mes:end_rare": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:spire_armor_trim_smithing_template"
+   ]
+  },
+  "mes:end_uncommon": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:spire_armor_trim_smithing_template"
+   ]
+  },
+  "mes:mega_ship_barrel": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": []
+  },
+  "mes:mega_ship_barrel_empty": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": []
+  },
+  "mes:mega_ship_barrel_empty_rare": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle"
+   ]
+  },
+  "mes:mega_ship_crate": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "mes:mega_ship_treasure": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "gear minecraft:diamond_boots",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_helmet",
+    "gear minecraft:diamond_leggings",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_pickaxe",
+    "gear minecraft:iron_sword",
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:spire_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template"
+   ]
+  },
+  "minecraft:archaelogy/ancient_city": {
+   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "archaeology",
+   "tier": 6,
+   "acts": [
+    0,
+    2,
+    4,
+    6,
+    7
+   ],
+   "changes": [
+    "emerald->coin",
+    "enchant stripped minecraft:book",
+    "gear minecraft:iron_hoe",
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template",
+    "late minecraft:amethyst_shard",
+    "late minecraft:arms_up_pottery_sherd",
+    "late minecraft:burn_pottery_sherd",
+    "late minecraft:compass",
+    "late minecraft:diamond",
+    "late minecraft:disc_fragment_5",
+    "late minecraft:echo_shard",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:gold_ingot",
+    "late minecraft:gold_nugget",
+    "late minecraft:golden_apple",
+    "late minecraft:heartbreak_pottery_sherd",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget",
+    "late minecraft:lapis_lazuli",
+    "late minecraft:mourner_pottery_sherd",
+    "late minecraft:redstone",
+    "late minecraft:skull_pottery_sherd"
+   ]
+  },
   "minecraft:archaelogy/jungle_ruins": {
    "from": "dungeons-and-taverns-v4.4.4.jar",
    "base": "mod",
@@ -6600,7 +8463,7 @@
    ]
   },
   "minecraft:archaeology/desert_well": {
-   "from": "1.21.1.jar",
+   "from": "[1.3support]trailandtales_delight-2.40.jar",
    "base": "mod",
    "place": "overworld",
    "kind": "archaeology",
@@ -6710,7 +8573,7 @@
    ]
   },
   "minecraft:chests/abandoned_mineshaft": {
-   "from": "create_ltab-4.1.1.jar",
+   "from": "1.21.1.jar",
    "base": "saved base",
    "place": "overworld",
    "kind": "chest",
@@ -6767,6 +8630,61 @@
     "late minecraft:soul_torch",
     "late tconstruct:leggings_plating_cast",
     "late tconstruct:tool_binding_cast"
+   ]
+  },
+  "minecraft:chests/ancient_city_center": {
+   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 6,
+   "acts": [
+    0,
+    2,
+    4,
+    6,
+    7
+   ],
+   "changes": [
+    "brewed potion cut",
+    "cut minecraft:experience_bottle",
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_axe",
+    "gear minecraft:diamond_boots",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_helmet",
+    "gear minecraft:diamond_hoe",
+    "gear minecraft:diamond_leggings",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_shovel",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:iron_axe",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_hoe",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_pickaxe",
+    "gear minecraft:iron_shovel",
+    "gear minecraft:iron_sword",
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template",
+    "late minecraft:amethyst_shard",
+    "late minecraft:diamond",
+    "late minecraft:disc_fragment_5",
+    "late minecraft:dragon_breath",
+    "late minecraft:echo_shard",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:glow_berries",
+    "late minecraft:iron_ingot",
+    "late minecraft:music_disc_13",
+    "late minecraft:music_disc_otherside",
+    "late minecraft:redstone",
+    "late minecraft:sculk",
+    "late minecraft:sculk_catalyst",
+    "late minecraft:sculk_sensor",
+    "late minecraft:sculk_shrieker",
+    "late minecraft:sculk_vein"
    ]
   },
   "minecraft:chests/ancient_city_ice_box": {
@@ -6835,7 +8753,7 @@
    ]
   },
   "minecraft:chests/bastion_treasure": {
-   "from": "create_ltab-4.1.1.jar",
+   "from": "1.21.1.jar",
    "base": "saved base",
    "place": "the Nether",
    "kind": "chest",
@@ -6850,7 +8768,7 @@
    ]
   },
   "minecraft:chests/buried_treasure": {
-   "from": "create_ltab-4.1.1.jar",
+   "from": "1.21.1.jar",
    "base": "saved base",
    "place": "overworld",
    "kind": "chest",
@@ -7887,7 +9805,7 @@
    ]
   },
   "minecraft:chests/village/village_cartographer": {
-   "from": "create_ltab-4.1.1.jar",
+   "from": "1.21.1.jar",
    "base": "mod",
    "place": "overworld",
    "kind": "chest",
@@ -9877,6 +11795,85 @@
     "late minecraft:iron_nugget",
     "late minecraft:shelter_pottery_sherd",
     "late minecraft:skull_pottery_sherd"
+   ]
+  },
+  "nova_structures:chests/ancient_city": {
+   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 6,
+   "acts": [
+    0,
+    2,
+    4,
+    6,
+    7
+   ],
+   "changes": [
+    "brewed potion cut",
+    "cut minecraft:experience_bottle",
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_axe",
+    "gear minecraft:diamond_boots",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_helmet",
+    "gear minecraft:diamond_hoe",
+    "gear minecraft:diamond_horse_armor",
+    "gear minecraft:diamond_leggings",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_shovel",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:iron_axe",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_hoe",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_pickaxe",
+    "gear minecraft:iron_shovel",
+    "gear minecraft:iron_sword",
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template",
+    "late minecraft:amethyst_shard",
+    "late minecraft:compass",
+    "late minecraft:diamond",
+    "late minecraft:disc_fragment_5",
+    "late minecraft:dragon_breath",
+    "late minecraft:echo_shard",
+    "late minecraft:enchanted_golden_apple",
+    "late minecraft:glow_berries",
+    "late minecraft:gold_ingot",
+    "late minecraft:gold_nugget",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget",
+    "late minecraft:music_disc_13",
+    "late minecraft:music_disc_cat",
+    "late minecraft:music_disc_otherside",
+    "late minecraft:sculk",
+    "late minecraft:sculk_catalyst",
+    "late minecraft:sculk_sensor",
+    "late minecraft:soul_torch"
+   ]
+  },
+  "nova_structures:chests/ancient_city_ice_box": {
+   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": 6,
+   "acts": [
+    0,
+    2,
+    4,
+    6,
+    7
+   ],
+   "changes": [
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template",
+    "late minecraft:golden_carrot",
+    "late minecraft:packed_ice"
    ]
   },
   "nova_structures:chests/badland_miner_outpost": {
@@ -12850,6 +14847,35 @@
     "late minecraft:wind_charge"
    ]
   },
+  "nova_structures:pots/pot_ancient_city": {
+   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "pot",
+   "tier": 6,
+   "acts": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "changes": [
+    "brewed potion cut",
+    "cut minecraft:experience_bottle",
+    "emerald->coin",
+    "enchant stripped minecraft:book",
+    "late minecraft:amethyst_shard",
+    "late minecraft:diamond",
+    "late minecraft:echo_shard",
+    "late minecraft:gold_ingot",
+    "late minecraft:gold_nugget",
+    "late minecraft:iron_ingot",
+    "late minecraft:iron_nugget",
+    "late minecraft:lapis_lazuli",
+    "late minecraft:redstone",
+    "late minecraft:sculk"
+   ]
+  },
   "nova_structures:pots/pot_badland_miner_outpost": {
    "from": "dungeons-and-taverns-v4.4.4.jar",
    "base": "mod",
@@ -14654,6 +16680,352 @@
     "late species:cracked_wraptor_egg"
    ]
   },
+  "superbwarfare:chests/ancient_cpu": {
+   "from": "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut superbwarfare:ancient_cpu"
+   ]
+  },
+  "superbwarfare:chests/blue_print_common": {
+   "from": "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut superbwarfare:ak_12_blueprint",
+    "cut superbwarfare:ak_47_blueprint",
+    "cut superbwarfare:awm_blueprint",
+    "cut superbwarfare:bocek_blueprint",
+    "cut superbwarfare:devotion_blueprint",
+    "cut superbwarfare:glock_17_blueprint",
+    "cut superbwarfare:glock_18_blueprint",
+    "cut superbwarfare:handgun_ammo_box",
+    "cut superbwarfare:hk_416_blueprint",
+    "cut superbwarfare:hunting_rifle_blueprint",
+    "cut superbwarfare:igla_9k38_blueprint",
+    "cut superbwarfare:insidious_blueprint",
+    "cut superbwarfare:k_98_blueprint",
+    "cut superbwarfare:m_1911_blueprint",
+    "cut superbwarfare:m_2_hb_blueprint",
+    "cut superbwarfare:m_4_blueprint",
+    "cut superbwarfare:m_60_blueprint",
+    "cut superbwarfare:m_79_blueprint",
+    "cut superbwarfare:m_870_blueprint",
+    "cut superbwarfare:m_98b_blueprint",
+    "cut superbwarfare:marlin_blueprint",
+    "cut superbwarfare:mk_14_blueprint",
+    "cut superbwarfare:mosin_nagant_blueprint",
+    "cut superbwarfare:mp_443_blueprint",
+    "cut superbwarfare:mp_5_blueprint",
+    "cut superbwarfare:qbz_191_blueprint",
+    "cut superbwarfare:qbz_95_blueprint",
+    "cut superbwarfare:rpg_blueprint",
+    "cut superbwarfare:rpg_rocket_standard",
+    "cut superbwarfare:rpg_rocket_tbg",
+    "cut superbwarfare:rpk_blueprint",
+    "cut superbwarfare:sentinel_blueprint",
+    "cut superbwarfare:shotgun_ammo_box",
+    "cut superbwarfare:sks_blueprint",
+    "cut superbwarfare:sniper_ammo_box",
+    "cut superbwarfare:svd_blueprint",
+    "cut superbwarfare:taser_blueprint",
+    "cut superbwarfare:vector_blueprint",
+    "late superbwarfare:c4_bomb",
+    "late superbwarfare:claymore_mine",
+    "late superbwarfare:grenade_40mm",
+    "late superbwarfare:mortar_shell",
+    "late superbwarfare:rifle_ammo_box"
+   ]
+  },
+  "superbwarfare:chests/blue_print_epic": {
+   "from": "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut superbwarfare:aa_12_blueprint",
+    "cut superbwarfare:annihilator_blueprint",
+    "cut superbwarfare:awm_blueprint",
+    "cut superbwarfare:bl_132_blueprint",
+    "cut superbwarfare:bocek_blueprint",
+    "cut superbwarfare:devotion_blueprint",
+    "cut superbwarfare:handgun_ammo_box",
+    "cut superbwarfare:hpj_11_blueprint",
+    "cut superbwarfare:igla_9k38_blueprint",
+    "cut superbwarfare:insidious_blueprint",
+    "cut superbwarfare:javelin_blueprint",
+    "cut superbwarfare:javelin_missile",
+    "cut superbwarfare:m_60_blueprint",
+    "cut superbwarfare:m_98b_blueprint",
+    "cut superbwarfare:minigun_blueprint",
+    "cut superbwarfare:mk_14_blueprint",
+    "cut superbwarfare:mk_42_blueprint",
+    "cut superbwarfare:mle_1934_blueprint",
+    "cut superbwarfare:ntw_20_blueprint",
+    "cut superbwarfare:qbz_191_blueprint",
+    "cut superbwarfare:ql_1031_blueprint",
+    "cut superbwarfare:rpg_rocket_standard",
+    "cut superbwarfare:rpg_rocket_tbg",
+    "cut superbwarfare:rpk_blueprint",
+    "cut superbwarfare:secondary_cataclysm_blueprint",
+    "cut superbwarfare:sentinel_blueprint",
+    "cut superbwarfare:shotgun_ammo_box",
+    "cut superbwarfare:sniper_ammo_box",
+    "cut superbwarfare:svd_blueprint",
+    "cut superbwarfare:trachelium_blueprint",
+    "cut superbwarfare:vector_blueprint",
+    "late superbwarfare:c4_bomb",
+    "late superbwarfare:claymore_mine",
+    "late superbwarfare:grenade_40mm",
+    "late superbwarfare:heavy_ammo",
+    "late superbwarfare:mortar_shell",
+    "late superbwarfare:rifle_ammo_box"
+   ]
+  },
+  "superbwarfare:chests/blue_print_rare": {
+   "from": "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut superbwarfare:aa_12_blueprint",
+    "cut superbwarfare:ak_12_blueprint",
+    "cut superbwarfare:ak_47_blueprint",
+    "cut superbwarfare:annihilator_blueprint",
+    "cut superbwarfare:awm_blueprint",
+    "cut superbwarfare:bl_132_blueprint",
+    "cut superbwarfare:bocek_blueprint",
+    "cut superbwarfare:devotion_blueprint",
+    "cut superbwarfare:glock_17_blueprint",
+    "cut superbwarfare:glock_18_blueprint",
+    "cut superbwarfare:handgun_ammo_box",
+    "cut superbwarfare:hk_416_blueprint",
+    "cut superbwarfare:hpj_11_blueprint",
+    "cut superbwarfare:hunting_rifle_blueprint",
+    "cut superbwarfare:igla_9k38_blueprint",
+    "cut superbwarfare:insidious_blueprint",
+    "cut superbwarfare:javelin_blueprint",
+    "cut superbwarfare:k_98_blueprint",
+    "cut superbwarfare:m_1911_blueprint",
+    "cut superbwarfare:m_2_hb_blueprint",
+    "cut superbwarfare:m_4_blueprint",
+    "cut superbwarfare:m_60_blueprint",
+    "cut superbwarfare:m_79_blueprint",
+    "cut superbwarfare:m_870_blueprint",
+    "cut superbwarfare:m_98b_blueprint",
+    "cut superbwarfare:marlin_blueprint",
+    "cut superbwarfare:minigun_blueprint",
+    "cut superbwarfare:mk_14_blueprint",
+    "cut superbwarfare:mk_42_blueprint",
+    "cut superbwarfare:mle_1934_blueprint",
+    "cut superbwarfare:mosin_nagant_blueprint",
+    "cut superbwarfare:mp_443_blueprint",
+    "cut superbwarfare:ntw_20_blueprint",
+    "cut superbwarfare:qbz_191_blueprint",
+    "cut superbwarfare:qbz_95_blueprint",
+    "cut superbwarfare:ql_1031_blueprint",
+    "cut superbwarfare:rpg_blueprint",
+    "cut superbwarfare:rpg_rocket_standard",
+    "cut superbwarfare:rpg_rocket_tbg",
+    "cut superbwarfare:rpk_blueprint",
+    "cut superbwarfare:secondary_cataclysm_blueprint",
+    "cut superbwarfare:sentinel_blueprint",
+    "cut superbwarfare:shotgun_ammo_box",
+    "cut superbwarfare:sks_blueprint",
+    "cut superbwarfare:sniper_ammo_box",
+    "cut superbwarfare:svd_blueprint",
+    "cut superbwarfare:taser_blueprint",
+    "cut superbwarfare:trachelium_blueprint",
+    "cut superbwarfare:vector_blueprint",
+    "late superbwarfare:c4_bomb",
+    "late superbwarfare:claymore_mine",
+    "late superbwarfare:grenade_40mm",
+    "late superbwarfare:mortar_shell",
+    "late superbwarfare:rifle_ammo_box"
+   ]
+  },
+  "superbwarfare:containers/blueprints": {
+   "from": "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut superbwarfare:aa_12_blueprint",
+    "cut superbwarfare:ak_12_blueprint",
+    "cut superbwarfare:ak_47_blueprint",
+    "cut superbwarfare:awm_blueprint",
+    "cut superbwarfare:bocek_blueprint",
+    "cut superbwarfare:devotion_blueprint",
+    "cut superbwarfare:glock_17_blueprint",
+    "cut superbwarfare:glock_18_blueprint",
+    "cut superbwarfare:hk_416_blueprint",
+    "cut superbwarfare:hunting_rifle_blueprint",
+    "cut superbwarfare:igla_9k38_blueprint",
+    "cut superbwarfare:insidious_blueprint",
+    "cut superbwarfare:javelin_blueprint",
+    "cut superbwarfare:k_98_blueprint",
+    "cut superbwarfare:m_1911_blueprint",
+    "cut superbwarfare:m_2_hb_blueprint",
+    "cut superbwarfare:m_4_blueprint",
+    "cut superbwarfare:m_60_blueprint",
+    "cut superbwarfare:m_79_blueprint",
+    "cut superbwarfare:m_870_blueprint",
+    "cut superbwarfare:m_98b_blueprint",
+    "cut superbwarfare:marlin_blueprint",
+    "cut superbwarfare:minigun_blueprint",
+    "cut superbwarfare:mk_14_blueprint",
+    "cut superbwarfare:mosin_nagant_blueprint",
+    "cut superbwarfare:mp_443_blueprint",
+    "cut superbwarfare:ntw_20_blueprint",
+    "cut superbwarfare:qbz_191_blueprint",
+    "cut superbwarfare:qbz_95_blueprint",
+    "cut superbwarfare:ql_1031_blueprint",
+    "cut superbwarfare:rpg_blueprint",
+    "cut superbwarfare:rpk_blueprint",
+    "cut superbwarfare:secondary_cataclysm_blueprint",
+    "cut superbwarfare:sentinel_blueprint",
+    "cut superbwarfare:sks_blueprint",
+    "cut superbwarfare:svd_blueprint",
+    "cut superbwarfare:taser_blueprint",
+    "cut superbwarfare:trachelium_blueprint",
+    "cut superbwarfare:vector_blueprint"
+   ]
+  },
+  "superbwarfare:containers/common": {
+   "from": "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "cut superbwarfare:common_material_pack",
+    "cut superbwarfare:epic_material_pack",
+    "cut superbwarfare:handgun_ammo",
+    "cut superbwarfare:rare_material_pack",
+    "cut superbwarfare:shotgun_ammo",
+    "cut superbwarfare:sniper_ammo",
+    "late minecraft:gold_block",
+    "late superbwarfare:cemented_carbide_block",
+    "late superbwarfare:heavy_ammo",
+    "late superbwarfare:rifle_ammo",
+    "late superbwarfare:steel_block"
+   ]
+  },
+  "superbwarfare:special/common/blueprints": {
+   "from": "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut superbwarfare:aa_12_blueprint",
+    "cut superbwarfare:ak_47_blueprint",
+    "cut superbwarfare:awm_blueprint",
+    "cut superbwarfare:bocek_blueprint",
+    "cut superbwarfare:devotion_blueprint",
+    "cut superbwarfare:glock_17_blueprint",
+    "cut superbwarfare:glock_18_blueprint",
+    "cut superbwarfare:javelin_blueprint",
+    "cut superbwarfare:m_1911_blueprint",
+    "cut superbwarfare:m_79_blueprint",
+    "cut superbwarfare:m_870_blueprint",
+    "cut superbwarfare:m_98b_blueprint",
+    "cut superbwarfare:marlin_blueprint",
+    "cut superbwarfare:minigun_blueprint",
+    "cut superbwarfare:mk_42_blueprint",
+    "cut superbwarfare:mle_1934_blueprint",
+    "cut superbwarfare:mosin_nagant_blueprint",
+    "cut superbwarfare:mp_443_blueprint",
+    "cut superbwarfare:ntw_20_blueprint",
+    "cut superbwarfare:qbz_95_blueprint",
+    "cut superbwarfare:sks_blueprint",
+    "cut superbwarfare:taser_blueprint",
+    "cut superbwarfare:trachelium_blueprint",
+    "cut superbwarfare:vector_blueprint"
+   ]
+  },
+  "superbwarfare:special/common/flags": {
+   "from": "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:blue_banner",
+    "late minecraft:cyan_banner",
+    "late minecraft:green_banner",
+    "late minecraft:orange_banner",
+    "late minecraft:pink_banner",
+    "late minecraft:purple_banner",
+    "late minecraft:red_banner",
+    "late minecraft:yellow_banner"
+   ]
+  },
   "supplementaries:inject/dungeon_blue_bomb": {
    "from": "supplementaries-1.21.1-4.1.4-neoforge.jar",
    "base": "mod",
@@ -15025,6 +17397,335 @@
     "late minecraft:melon_seeds",
     "late minecraft:slime_ball"
    ]
+  },
+  "terra_curio:with/archaeology/common": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "archaeology",
+   "tier": null,
+   "acts": [
+    0
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/abandoned_mineshaft": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/ancient_city": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/ancient_city_ice_box": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/bastion_treasure": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "the Nether",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    4
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/desert_pyramid": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/end_city_treasure": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/igloo_chest": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/jungle_temple": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/nether_bridge": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "the Nether",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    4
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/shipwreck_supply": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/shipwreck_treasure": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/simple_dungeon": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/stronghold_corridor": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/stronghold_crossing": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/stronghold_library": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/underwater_ruin_big": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/underwater_ruin_small": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/village/village_armorer": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/village/village_fisher": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/village/village_plains_house": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/village/village_toolsmith": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
+  },
+  "terra_curio:with/chests/woodland_mansion": {
+   "from": "terra_curio-1.1.1.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": []
   },
   "terralith:desert_outpost": {
    "from": "Terralith_1.21.1_v2.6.2_Neoforge.jar",
@@ -18433,6 +21134,125 @@
    ],
    "changes": []
   },
+  "undergarden:chests/catacombs": {
+   "from": "The_Undergarden-1.21.1-0.9.6.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut undergarden:cloggrum_axe",
+    "cut undergarden:cloggrum_sword",
+    "cut undergarden:forgotten_upgrade_smithing_template",
+    "late undergarden:cloggrum_nugget",
+    "late undergarden:forgotten_nugget",
+    "late undergarden:froststeel_nugget",
+    "late undergarden:regalium_crystal",
+    "late undergarden:slop_bowl",
+    "late undergarden:utheric_shard"
+   ]
+  },
+  "undergarden:chests/denizen_camp": {
+   "from": "The_Undergarden-1.21.1-0.9.6.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late undergarden:ancient_root",
+    "late undergarden:ancient_root_planks",
+    "late undergarden:denizen_mask",
+    "late undergarden:denizen_totem",
+    "late undergarden:droopvine_item",
+    "late undergarden:raw_dweller_meat"
+   ]
+  },
+  "undergarden:chests/depleted_mine/mound": {
+   "from": "The_Undergarden-1.21.1-0.9.6.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut undergarden:forgotten_pickaxe",
+    "late undergarden:raw_cloggrum",
+    "late undergarden:raw_froststeel",
+    "late undergarden:regalium_crystal",
+    "late undergarden:smogstem_planks",
+    "late undergarden:utheric_cluster"
+   ]
+  },
+  "undergarden:chests/depleted_mine/normal": {
+   "from": "The_Undergarden-1.21.1-0.9.6.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "cut undergarden:cloggrum_pickaxe",
+    "cut undergarden:cloggrum_shovel",
+    "late undergarden:dweller_steak",
+    "late undergarden:raw_cloggrum",
+    "late undergarden:raw_froststeel",
+    "late undergarden:smogstem_planks"
+   ]
+  },
+  "undergarden:pots/forgotten_vestige/house": {
+   "from": "The_Undergarden-1.21.1-0.9.6.jar",
+   "base": "mod",
+   "place": "overworld",
+   "kind": "pot",
+   "tier": null,
+   "acts": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "changes": [
+    "late minecraft:diamond",
+    "late undergarden:cloggrum_nugget",
+    "late undergarden:depthrock_pebble",
+    "late undergarden:droopvine_item",
+    "late undergarden:froststeel_nugget",
+    "late undergarden:gloomgourd_seeds",
+    "late undergarden:raw_dweller_meat",
+    "late undergarden:raw_gloomper_leg",
+    "late undergarden:raw_gwibling",
+    "late undergarden:regalium_crystal",
+    "late undergarden:underbeans",
+    "late undergarden:utheric_shard"
+   ]
+  },
   "wildernature:chests/hollow_cache": {
    "from": "letsdo-wildernature-neoforge-1.1.9.jar",
    "base": "mod",
@@ -18464,7 +21284,10 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late wok_and_bowl:rattan_cane",
+    "late wok_and_bowl:sticky_rice"
+   ]
   },
   "wok_and_bowl:chests/shipwreck_supply": {
    "from": "letsdo-wok_and_bowl-neoforge-1.0.1.jar",
@@ -18479,7 +21302,9 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late wok_and_bowl:fermented_sauce"
+   ]
   },
   "wok_and_bowl:chests/village_house": {
    "from": "letsdo-wok_and_bowl-neoforge-1.0.1.jar",
@@ -18494,7 +21319,10 @@
     5,
     7
    ],
-   "changes": []
+   "changes": [
+    "late wok_and_bowl:rattan_cane",
+    "late wok_and_bowl:sticky_rice"
+   ]
   },
   "yungsextras:desert/chillzone": {
    "from": "YungsExtras-1.21.1-NeoForge-5.1.1.jar",
@@ -18546,342 +21374,6 @@
    "changes": [
     "emerald->coin",
     "late minecraft:gold_ingot"
-   ]
-  },
-  "mes:archaeology/end_sand": {
-   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
-   "base": "mod",
-   "place": "the End",
-   "kind": "archaeology",
-   "tier": null,
-   "acts": [
-    8
-   ],
-   "changes": []
-  },
-  "mes:end_common": {
-   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
-   "base": "mod",
-   "place": "the End",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    8
-   ],
-   "changes": [
-    "cut minecraft:experience_bottle",
-    "enchant stripped minecraft:book"
-   ]
-  },
-  "mes:end_rare": {
-   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
-   "base": "mod",
-   "place": "the End",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    8
-   ],
-   "changes": [
-    "enchant stripped minecraft:book",
-    "gear minecraft:diamond_chestplate",
-    "gear minecraft:diamond_pickaxe",
-    "gear minecraft:diamond_sword",
-    "gear minecraft:spire_armor_trim_smithing_template"
-   ]
-  },
-  "mes:end_uncommon": {
-   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
-   "base": "mod",
-   "place": "the End",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    8
-   ],
-   "changes": [
-    "enchant stripped minecraft:book",
-    "gear minecraft:diamond_chestplate",
-    "gear minecraft:diamond_pickaxe",
-    "gear minecraft:diamond_sword",
-    "gear minecraft:spire_armor_trim_smithing_template"
-   ]
-  },
-  "mes:mega_ship_barrel": {
-   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
-   "base": "mod",
-   "place": "the End",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    8
-   ],
-   "changes": []
-  },
-  "mes:mega_ship_barrel_empty": {
-   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
-   "base": "mod",
-   "place": "the End",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    8
-   ],
-   "changes": []
-  },
-  "mes:mega_ship_barrel_empty_rare": {
-   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
-   "base": "mod",
-   "place": "the End",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    8
-   ],
-   "changes": [
-    "cut minecraft:experience_bottle"
-   ]
-  },
-  "mes:mega_ship_crate": {
-   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
-   "base": "mod",
-   "place": "the End",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    8
-   ],
-   "changes": [
-    "enchant stripped minecraft:book"
-   ]
-  },
-  "mes:mega_ship_treasure": {
-   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
-   "base": "mod",
-   "place": "the End",
-   "kind": "chest",
-   "tier": null,
-   "acts": [
-    8
-   ],
-   "changes": [
-    "gear minecraft:diamond_boots",
-    "gear minecraft:diamond_chestplate",
-    "gear minecraft:diamond_helmet",
-    "gear minecraft:diamond_leggings",
-    "gear minecraft:diamond_pickaxe",
-    "gear minecraft:diamond_sword",
-    "gear minecraft:iron_boots",
-    "gear minecraft:iron_chestplate",
-    "gear minecraft:iron_helmet",
-    "gear minecraft:iron_leggings",
-    "gear minecraft:iron_pickaxe",
-    "gear minecraft:iron_sword",
-    "gear minecraft:silence_armor_trim_smithing_template",
-    "gear minecraft:spire_armor_trim_smithing_template",
-    "gear minecraft:ward_armor_trim_smithing_template"
-   ]
-  },
-  "minecraft:archaelogy/ancient_city": {
-   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "archaeology",
-   "tier": 6,
-   "acts": [
-    0,
-    2,
-    4,
-    6,
-    7
-   ],
-   "changes": [
-    "emerald->coin",
-    "enchant stripped minecraft:book",
-    "gear minecraft:iron_hoe",
-    "gear minecraft:silence_armor_trim_smithing_template",
-    "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
-    "late minecraft:arms_up_pottery_sherd",
-    "late minecraft:burn_pottery_sherd",
-    "late minecraft:compass",
-    "late minecraft:diamond",
-    "late minecraft:disc_fragment_5",
-    "late minecraft:echo_shard",
-    "late minecraft:enchanted_golden_apple",
-    "late minecraft:gold_ingot",
-    "late minecraft:gold_nugget",
-    "late minecraft:golden_apple",
-    "late minecraft:heartbreak_pottery_sherd",
-    "late minecraft:iron_ingot",
-    "late minecraft:iron_nugget",
-    "late minecraft:lapis_lazuli",
-    "late minecraft:mourner_pottery_sherd",
-    "late minecraft:redstone",
-    "late minecraft:skull_pottery_sherd"
-   ]
-  },
-  "minecraft:chests/ancient_city_center": {
-   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 6,
-   "acts": [
-    0,
-    2,
-    4,
-    6,
-    7
-   ],
-   "changes": [
-    "brewed potion cut",
-    "cut minecraft:experience_bottle",
-    "enchant stripped minecraft:book",
-    "gear minecraft:diamond_axe",
-    "gear minecraft:diamond_boots",
-    "gear minecraft:diamond_chestplate",
-    "gear minecraft:diamond_helmet",
-    "gear minecraft:diamond_hoe",
-    "gear minecraft:diamond_leggings",
-    "gear minecraft:diamond_pickaxe",
-    "gear minecraft:diamond_shovel",
-    "gear minecraft:diamond_sword",
-    "gear minecraft:iron_axe",
-    "gear minecraft:iron_boots",
-    "gear minecraft:iron_chestplate",
-    "gear minecraft:iron_helmet",
-    "gear minecraft:iron_hoe",
-    "gear minecraft:iron_leggings",
-    "gear minecraft:iron_pickaxe",
-    "gear minecraft:iron_shovel",
-    "gear minecraft:iron_sword",
-    "gear minecraft:silence_armor_trim_smithing_template",
-    "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
-    "late minecraft:diamond",
-    "late minecraft:disc_fragment_5",
-    "late minecraft:dragon_breath",
-    "late minecraft:echo_shard",
-    "late minecraft:enchanted_golden_apple",
-    "late minecraft:glow_berries",
-    "late minecraft:iron_ingot",
-    "late minecraft:music_disc_13",
-    "late minecraft:music_disc_otherside",
-    "late minecraft:redstone",
-    "late minecraft:sculk",
-    "late minecraft:sculk_catalyst",
-    "late minecraft:sculk_sensor",
-    "late minecraft:sculk_shrieker",
-    "late minecraft:sculk_vein"
-   ]
-  },
-  "nova_structures:chests/ancient_city": {
-   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 6,
-   "acts": [
-    0,
-    2,
-    4,
-    6,
-    7
-   ],
-   "changes": [
-    "brewed potion cut",
-    "cut minecraft:experience_bottle",
-    "enchant stripped minecraft:book",
-    "gear minecraft:diamond_axe",
-    "gear minecraft:diamond_boots",
-    "gear minecraft:diamond_chestplate",
-    "gear minecraft:diamond_helmet",
-    "gear minecraft:diamond_hoe",
-    "gear minecraft:diamond_horse_armor",
-    "gear minecraft:diamond_leggings",
-    "gear minecraft:diamond_pickaxe",
-    "gear minecraft:diamond_shovel",
-    "gear minecraft:diamond_sword",
-    "gear minecraft:iron_axe",
-    "gear minecraft:iron_boots",
-    "gear minecraft:iron_chestplate",
-    "gear minecraft:iron_helmet",
-    "gear minecraft:iron_hoe",
-    "gear minecraft:iron_leggings",
-    "gear minecraft:iron_pickaxe",
-    "gear minecraft:iron_shovel",
-    "gear minecraft:iron_sword",
-    "gear minecraft:silence_armor_trim_smithing_template",
-    "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:amethyst_shard",
-    "late minecraft:compass",
-    "late minecraft:diamond",
-    "late minecraft:disc_fragment_5",
-    "late minecraft:dragon_breath",
-    "late minecraft:echo_shard",
-    "late minecraft:enchanted_golden_apple",
-    "late minecraft:glow_berries",
-    "late minecraft:gold_ingot",
-    "late minecraft:gold_nugget",
-    "late minecraft:iron_ingot",
-    "late minecraft:iron_nugget",
-    "late minecraft:music_disc_13",
-    "late minecraft:music_disc_cat",
-    "late minecraft:music_disc_otherside",
-    "late minecraft:sculk",
-    "late minecraft:sculk_catalyst",
-    "late minecraft:sculk_sensor",
-    "late minecraft:soul_torch"
-   ]
-  },
-  "nova_structures:chests/ancient_city_ice_box": {
-   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "chest",
-   "tier": 6,
-   "acts": [
-    0,
-    2,
-    4,
-    6,
-    7
-   ],
-   "changes": [
-    "gear minecraft:silence_armor_trim_smithing_template",
-    "gear minecraft:ward_armor_trim_smithing_template",
-    "late minecraft:golden_carrot",
-    "late minecraft:packed_ice"
-   ]
-  },
-  "nova_structures:pots/pot_ancient_city": {
-   "from": "dungeons-and-taverns-ancient-city-overhaul-v2.jar",
-   "base": "mod",
-   "place": "overworld",
-   "kind": "pot",
-   "tier": 6,
-   "acts": [
-    0,
-    2,
-    4,
-    6
-   ],
-   "changes": [
-    "brewed potion cut",
-    "cut minecraft:experience_bottle",
-    "emerald->coin",
-    "enchant stripped minecraft:book",
-    "late minecraft:amethyst_shard",
-    "late minecraft:diamond",
-    "late minecraft:echo_shard",
-    "late minecraft:gold_ingot",
-    "late minecraft:gold_nugget",
-    "late minecraft:iron_ingot",
-    "late minecraft:iron_nugget",
-    "late minecraft:lapis_lazuli",
-    "late minecraft:redstone",
-    "late minecraft:sculk"
    ]
   }
  }
