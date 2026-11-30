@@ -104,6 +104,8 @@ public final class ExileCore {
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.hunt.HuntTrophyGameTest.class));
         com.cybersicilian.exile_core.world.weather.WeatherHazards.init(modBus);
         com.cybersicilian.exile_core.compat.resonance.ResonanceNames.init(modBus);
+        // Paragliders' Zelda names renamed for the pack; a top pack, since ParCool's ordering puts Core before it.
+        com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "paraglider_names", "Exile: Paragliders' names");
         com.cybersicilian.exile_core.bestiary.BestiaryInit.init(modBus, container);
 
         com.cybersicilian.exile_core.combat.CombatInit.init(modBus, container);
