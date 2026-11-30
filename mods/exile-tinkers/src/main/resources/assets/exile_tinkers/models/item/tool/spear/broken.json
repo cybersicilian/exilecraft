@@ -18,11 +18,11 @@
   "modifier_roots": {
     "small": [
       "tconstruct:item/tool/javelin/modifiers/broken/",
-      "tconstruct:item/tool/javelin/modifiers/"
+      "exile_tinkers:item/tool/spear/modifiers/"
     ],
     "large": [
       "tconstruct:item/tool/javelin/large/modifiers/broken/",
-      "tconstruct:item/tool/javelin/large/modifiers/"
+      "exile_tinkers:item/tool/spear/large/modifiers/"
     ]
   },
   "large": true,

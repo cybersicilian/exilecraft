@@ -16,10 +16,10 @@
   ],
   "modifier_roots": {
     "small": [
-      "tconstruct:item/tool/sledge_hammer/modifiers/"
+      "exile_tinkers:item/tool/warhammer/modifiers/"
     ],
     "large": [
-      "tconstruct:item/tool/sledge_hammer/large/modifiers/"
+      "exile_tinkers:item/tool/warhammer/large/modifiers/"
     ]
   },
   "large": true,
