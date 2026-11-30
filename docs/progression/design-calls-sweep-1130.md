@@ -372,3 +372,18 @@ Each § 3 mob of [mob-uses-and-factions.md](../mob-uses-and-factions.md) was che
    in an enclosed room keeps the dose off: `RoomClimates.inRoom`, Core's room scanner, cached per spot for a minute.
    An overhang, a ledge or a cave mouth no longer counts. A respirator still stops it. The roof test (`shelter`)
    stays for any other area source that wants it.
+
+## Join notices: none in the pack's own way, First Aid's once (#1259)
+Defaults taken (Ian may overrule):
+
+1. **Enhanced Celestials' announcement is gone with the mod.** The EC2 advert (`EC2AnnouncementScreen`) was in Enhanced
+   Celestials 6.0.2.6, which Enhanced Celestials 2 replaced (#1254). EC2 Core opens screens only from its client
+   commands, so nothing opens on join and no patch is needed.
+2. **First Aid's knockdown notice stays, once per player per world.** First Aid already records each player's
+   confirmation in `<world>/firstaid/knockdown_notice.json` and sends the notice again only when the knockdown rules
+   change (`/firstaid knockdown`). It came back on every join in the boot test only because no one pressed confirm.
+   It is the one place the pack's knockdown odds (CHANCE, 0.35) are shown, so it is kept rather than hidden. To hide it
+   instead, cancel `ichttt.mods.firstaid.client.gui.KnockdownNoticeScreen` in a client `ScreenEvent.Opening` handler
+   (cancel at opening, not close: First Aid re-queues a notice that closes unconfirmed).
+3. **Unattended Exile Lens runs keep other mods' screens shut until the tour's first stop** (`LensClient
+   .onScreenOpening`), so a join notice can't stall a boot test again. Vanilla screens (loading, pause) are left alone.

@@ -34,6 +34,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -184,6 +185,21 @@ final class LensClient {
         current = stops.poll();
         phase = 0;
         runPhase(mc);
+    }
+
+    /**
+     * An unattended run lets no other mod's screen open on its own between joining the world and the tour's first stop:
+     * a join notice (First Aid's knockdown rules, #1259) would hold the tour, which starts on an empty screen. Cancelled
+     * at opening rather than closed, since First Aid queues a notice that closes unconfirmed to open again.
+     */
+    @SubscribeEvent
+    public void onScreenOpening(ScreenEvent.Opening event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (autoWorldRequested && mc.player != null && current == null && phase == 0
+                && !event.getNewScreen().getClass().getName().startsWith("net.minecraft.")) {
+            ExileLens.LOGGER.info("Exile Lens: kept {} from opening before the tour", event.getNewScreen().getClass().getName());
+            event.setCanceled(true);
+        }
     }
 
     private boolean pausedOnLostFocus = true;
