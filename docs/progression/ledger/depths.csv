@@ -81,7 +81,7 @@ aquamirae,mob:aquamirae:captain_cornelia,Ghost of Captain Cornelia,boss,5,the Ic
 aquamirae,mechanic:aquamirae:shipbreaker,The Shipbreaker,mechanic,4,"the Ice Maze (Aquamirae's frozen-ocean biome): a roaming leviathan encounter you survive, not a mob you kill",,,,keep,none,,leaves the Ship Graveyard Echo; no bestiary page (it is not an entity)
 aquamirae,structure:aquamirae:pirate_ship,Pirate Ship,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
 aquamirae,structure:aquamirae:pirate_outpost,Pirate Outpost,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
-aquamirae,structure:aquamirae:shipwreck,Shipwreck,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
+aquamirae,structure:aquamirae:shipwreck,Shipwreck,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,"verb: loot: vanilla shipwreck chests (minecraft:chests/shipwreck_supply, _map, _treasure); the vanilla shipwreck type placed in the Ice Maze"
 aquamirae,structure:aquamirae:surface/arch,Surface Arch,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
 aquamirae,structure:aquamirae:surface/spiral,Surface Spiral,structure,3,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,
 aquamirae,structure:aquamirae:pirate_shelter,Pirate Shelter,structure,4,the Ice Maze (Aquamirae's frozen-ocean biome),,,,keep,none,,

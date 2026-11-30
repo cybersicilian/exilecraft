@@ -317,3 +317,19 @@ Sensible defaults (rows 9-10 of `design-calls-factory-games.md`), all data in
    follow-up if wanted. `/exile pollution` shows the level total and evolution.
 
 Next in the build order: drive shards and echo cores, #1116.
+
+## The four code-built structures (#1226)
+
+The purpose audit can't see inside structures built in code; each was read in its mod (data and classes) and its row
+marked `verb:`. Defaults taken:
+
+1. **Aquamirae's shipwreck is a vanilla shipwreck** (`minecraft:shipwreck` type in the Ice Maze), so its chests are the
+   vanilla shipwreck tables the pack already grades. Kept.
+2. **Goety's wrecked mansion stays beside the woodland mansion, at Act 2.** It shares the vanilla mansion's biome tag
+   (dark forests), its chests roll `minecraft:chests/woodland_mansion`, and its Necromancer, Wraiths and Zombie
+   Vindicators play the evokers' part. The #569 ring move ("Goety's structures by ring") never covered it because it
+   has no `goety:has_structure` tag; moving it to the Hardlands would need its structure json overridden. Left as is:
+   the mansion's loot and danger already sit at Act 2. New `structure:` row in goety.csv.
+3. **The Nether fossil is terrain:** bone blocks to mine in soul sand valleys, scenery otherwise (#1193).
+4. **Both hollow trees** (Twilight Forest's and its swamp copy) hold a `twilightforest:tree_cache` chest in a leaf
+   dungeon with a Swarm Spider spawner, and bugs on the trunk. Kept.
