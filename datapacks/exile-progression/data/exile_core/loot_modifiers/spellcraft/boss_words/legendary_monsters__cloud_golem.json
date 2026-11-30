@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "exile_core:spellcraft/boss_words/act_3",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "legendary_monsters:entities/cloud_golem"
+    }
+  ]
+}

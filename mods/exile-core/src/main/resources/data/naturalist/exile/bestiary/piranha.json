@@ -9,9 +9,9 @@
     "minecraft:lush_caves"
   ],
   "drops": "naturalist:entities/piranha",
-  "lore": "exile_core.bestiary.naturalist.piranha.lore",
-  "behaviour": "exile_core.bestiary.naturalist.piranha.behaviour",
   "weaknesses": [
     "lightning"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.piranha.lore",
+  "behaviour": "exile_core.bestiary.naturalist.piranha.behaviour"
 }

@@ -132,6 +132,11 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
    Frontier or Core boss data. Done when the rule is set.
    **Rule set (2026-11-29, DESIGN-CALLS bosses 9):** once per player; a refight pays only the repeat table. What is
    left is the per-player record of cores taken (a Core loot condition), filed as its own hook.
+   **Landed (#889):** Exile Core's `combat/BossShares` reads `data/<ns>/exile/boss_shares/*.json` (`boss`, `core`,
+   `per_player`). The core is taken out of the boss's own drops and paid to each player present (within 48 blocks,
+   or the killer) who has not had it, marked theirs to pick up; the set is saved on the player (`exile_core:boss_cores`,
+   kept through death). `per_player` names a loot table rolled once per player present (gems, coins). The four built
+   Frontier bosses have share files; any other boss gets its core rule by adding one.
 7. **Ancient Factory and Harbinger tour check.**
    What: the factory's start is underground; with its tag on Outlands surface biomes it must still find a start; check
    the Harbinger's wake item. Where: world generation's Exile Lens tour. Done when the tour finds a factory and wakes it.
@@ -378,7 +383,8 @@ this in game).
 **Hooks.**
 - The Stratling's trades are hardcoded (diamond, an emerald block, enchanted books, the Cloud Rod and the disc). An Exile
   Core hook must replace or block them.
-- Party-size health scaling: the mod has no key, so third-party bosses need an Exile Core hook.
+- Party-size health scaling: the mod has no key, so Exile Core's `combat/PartyScaling` scales its bosses
+  (`#exile_core:party_scaled`, DESIGN-CALLS bosses 8).
 
 **Near-collisions.**
 - Cumulonimbus and the Gale Orrery (rung 5) share a storm theme, but the verbs differ: laser, charge and falling clouds
@@ -391,9 +397,9 @@ this in game).
 
 **Requests.**
 - *gear:* the modifier candidates above.
-- *decor:* a merge check for the polished diorite pillar, chiseled diorite, the ancient dripstone set and the Soul Candle
-  against Chipped, Quark and Supplementaries.
-- *food:* a row for Infected Chorus Fruit.
+- *decor:* done (#642). The polished diorite pillar is hidden for Create's palette pillar and chiseled diorite for
+  Stoneworks' (their six recipes are off); the ancient dripstone set and the Soul Candle have no twin and stay.
+- *food:* done (#642): Infected Chorus Fruit has a poisoned fruit row (`exile_core/exile/foods/legendary_monsters.json`).
 - *materials:* note in `material-roles.md` that Enderitium is cut for platinum (C9).
 - *taxonomy:* Systema rows for the 36 mobs (proposed in the hand-off report; not written here).
 

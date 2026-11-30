@@ -116,6 +116,28 @@ public final class IronsDeckChecks {
         h.succeed();
     }
 
+    /**
+     * #737: a spent Firebolt scroll dipped in Liquid Resonance drinks its refill cost and comes back full; a full card
+     * takes nothing, and a vessel short of the cost refuses.
+     */
+    public static void aSpentScrollRefillsFromLiquidResonance(GameTestHelper h) {
+        ItemStack card = scroll(SpellRegistry.FIREBOLT_SPELL.get(), 1);
+        int circle = ((com.cybersicilian.exile.rules.spellcraft.Card.Payload) DeckRuntime.card(card).orElseThrow()).circle();
+        Casting.Charges full = Casting.foundCharges(circle), spent = new Casting.Charges(0, full.max());
+        card.set(DeckItems.CHARGES.get(), spent);
+        int cost = Casting.refillCost(spent, circle);
+        var tank = new net.neoforged.neoforge.fluids.capability.templates.FluidTank(cost * 2);
+        tank.fill(com.cybersicilian.exile_core.compat.resonance.LiquidResonance.stack(cost - 1),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        expect(0, com.cybersicilian.exile_core.spellcraft.deck.CardRefill.refill(card, tank), "mB a short vessel gave");
+        tank.fill(com.cybersicilian.exile_core.compat.resonance.LiquidResonance.stack(cost),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        expect(cost, com.cybersicilian.exile_core.spellcraft.deck.CardRefill.refill(card, tank), "mB the refill drank");
+        expectTrue(full.equals(card.get(DeckItems.CHARGES.get())), "the scroll is full again: " + card.get(DeckItems.CHARGES.get()));
+        expect(0, com.cybersicilian.exile_core.spellcraft.deck.CardRefill.refill(card, tank), "mB a full card drank");
+        h.succeed();
+    }
+
     /** A test wand of Twin cast, Firebolt and Icicle casts both in one use, spends a charge each, and recharges. */
     public static void aTwinWandCastsBothCards(GameTestHelper h) {
         ServerPlayer p = caster(h, "spellcraft-twin");

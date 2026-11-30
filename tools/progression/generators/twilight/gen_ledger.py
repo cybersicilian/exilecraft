@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Generate docs/progression/ledger/twilight.csv (Twilight Forest). Later rows win over earlier ones."""
-import csv, json, os
+import csv, json, os, sys
 
-OUT = "/home/user/friendsgiving-mc-27/docs/progression/ledger/twilight.csv"
-IDX = json.load(open("/home/user/content-index/twilightforest-1.21.1-4.8.3345-universal.json"))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
+OUT = os.path.join(ROOT, "docs/progression/ledger/twilight.csv")
+# The content index folder: first argument, else $EXILE_INDEX (tools/progression/index_pack.sh writes it)
+IDX_DIR = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("EXILE_INDEX", "/home/user/content-index")
+IDX = json.load(open(os.path.join(IDX_DIR, "twilightforest-1.21.1-4.8.3345-universal.json")))
+PAGES = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/twilightforest/exile/bestiary")
 LANG = IDX["lang"]
 M = "twilightforest"
 T = M + ":"
@@ -46,8 +50,10 @@ def R(item, act, change, gate=None, kind="", station="", skill="", level="", mec
 R(T + "*", 4, "keep", kind="block", notes="Catch-all: TF natural and structure blocks found in the dimension; specific rows below override")
 
 # ------------------------------------------------------------ woods
-R(T + "*_drying_rack", 0, "keep", gate="Logs and string at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction",
-  notes="THE drying rack (design: Act 0 camp station); jerky, dried kelp, mud to clay. Asks create-core to switch off petrolpark's drying_rack feature (one rack)")
+R(T + "*_drying_rack", 0, "recipe", gate="A stick and cordage over two planks of the wood, on the crafting stump (free 2x2)", kind="block",
+  station="exile_core:crafting_stump", skill="construction",
+  notes="THE drying rack (design: Act 0 camp station): jerky, dried kelp, mud to clay, herbs, and hides (barked hide to leather, raw hide to rawhide strips). "
+        "TF's three-slab recipe is rewritten at the same id (mods/exile-core/tools/gen_drying_racks.py) because three in a row needs the stump's paid ring. Petrolpark's rack is cut (one rack)")
 R(T + "*_banister", 0, "keep", gate="Planks at the carpentry bench", kind="block", station="exile:carpentry_bench", skill="construction", notes="Decor railing for every wood")
 R(T + "hollow_*", 0, "keep", gate="Stonecutter on a log (vanilla woods from Act 0)", kind="block", station="minecraft:stonecutter", notes="Climbable hollow logs for every vanilla and TF wood")
 WOODS = [("twilight_oak", 4, "Twilight oak"), ("canopy", 4, "Canopy"), ("dark", 5, "Darkwood"),
@@ -145,8 +151,10 @@ for g in ("raspberry*", "blueberry*", "blackberry*", "maloberry*", "duskberry*",
           "liveroot*", "root", "root_strand", "huge_lily_pad", "huge_water_lily", "moss_soup", "thorn_rose", "*_thorn"):
     R(T + g, 4, "keep", kind="item", skill="farming", nm="TF wild plants and berries",
       notes="Foraged in TF; foods in exile/foods/twilightforest.json; bushes harvest by right click (RightClickHarvest)")
-for g in ("raw_venison", "cooked_venison", "boarkchop", "shika_senbei", "stale_bread"):
+for g in ("raw_venison", "cooked_venison", "shika_senbei", "stale_bread"):
     R(T + g, 4, "keep", kind="item", station="exile:kitchen", skill="cooking", nm="TF meats and meals")
+R(T + "boarkchop", 4, "hide", kind="item", station="exile:kitchen", skill="cooking", nm="TF meats and meals", mech="none",
+  notes="No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)")
 R(T + "*_jerky", 0, "keep", gate="Raw meat or fish on a drying rack", kind="item", station="twilightforest:oak_drying_rack", skill="cooking",
   notes="Jerky (design 'jerky or salted'); drying recipes kept. Food family: add salt if jerky must use NaCl")
 for g, n in (("raw_meef", "Minotaur drop (Labyrinth)"), ("cooked_meef", "Minotaur meat"), ("meef_jerky", "Minotaur jerky"),
@@ -241,14 +249,14 @@ for g, spell in (("twilight_scepter", "Magic Missile"), ("lifedrain_scepter", "B
     R(T + g, "-", "cut", kind="item", rep=f"irons_spellbooks ({spell} spell)", notes="Lich scepter cut (rule 6, one magic system). Asks magic: the Lich drops the matching Iron's Spells scroll or focus")
 
 # metals and drops re-asserted after the gear globs
-R(T + "ironwood_ingot", 4, "keep", gate="Raw ironwood smelted (liveroot, raw iron, gold nugget) or TF loot", kind="item", station="minecraft:blast_furnace", skill="smithing",
+R(T + "ironwood_ingot", 4, "keep", gate="Raw ironwood smelted (liveroot, raw iron, gold nugget) or TF loot", kind="item", station="exile_core:blast_furnace", skill="smithing",
   notes="Tinkers material tconstruct:ironwood (self-repairing)")
 R(T + "ironwood_block", 4, "keep", kind="block")
 R(T + "raw_ironwood", 4, "recipe", gate="Liveroot, raw iron and a gold nugget at the forge", kind="item", station="exile:forge", skill="smithing",
   notes="Raw iron input moved to #c:raw_materials/iron")
 R(T + "steeleaf_ingot", 4, "keep", gate="TF loot only (hollow hills, labyrinth, stronghold, dark tower)", kind="item", skill="smithing", notes="Tinkers material tconstruct:steeleaf")
 R(T + "steeleaf_block", 4, "keep", kind="block")
-R(T + "knightmetal_ingot", 5, "keep", gate="Armor shard cluster smelted (shards from goblin knights in the stronghold)", kind="item", station="minecraft:blast_furnace",
+R(T + "knightmetal_ingot", 5, "keep", gate="Armor shard cluster smelted (shards from goblin knights in the stronghold)", kind="item", station="exile_core:blast_furnace",
   skill="smithing", notes="Tinkers material tconstruct:knightmetal. tconstruct:knightmetal_ingot is a second copy and Tinkers' ender geode a second (Act 8) source: materials and gear settle")
 R(T + "knightmetal_block", 5, "keep", kind="block")
 R(T + "knightmetal_ring", "-", "cut", kind="item", rep="tconstruct:knightmetal material", notes="Only fed the cut shield and block and chain")
@@ -334,10 +342,16 @@ SPECIAL = {"helmet_crab": "Armor shard drop removed (knightmetal stays a strongh
            "armored_giant": "Giant sword drop now giant obsidian.", "quest_ram": "Reward emerald and diamond blocks now silver coins.",
            "maze_slime": "Charm drop removed."}
 BAND = {4: "22-30", 5: "30-38", 6: "38-46", 7: "46-55"}
+def has_page(m):
+    return os.path.exists(os.path.join(PAGES, m + ".json"))
+
 for act, ms in MOBS.items():
     for m in ms:
-        R("mob:twilightforest:" + m, act, "hook", kind="mob", rep="Bestiary entry (Exile Core #19)",
-          notes=f"Level band {BAND[act]}. Needs a bestiary entry. " + SPECIAL.get(m, ""))
+        if has_page(m):
+            R("mob:twilightforest:" + m, act, "keep", kind="mob", notes=(f"Level band {BAND[act]}. Bestiary page (#362). " + SPECIAL.get(m, "")).strip())
+        else:
+            R("mob:twilightforest:" + m, act, "keep", kind="mob",
+              notes=(f"Level band {BAND[act]}. No natural spawn in TF 4.8, so no bestiary page. " + SPECIAL.get(m, "")).strip())
 BOSSES = [("naga", 4, 26, "Naga scale, trophy. Opens the Lich tower (progress_naga)"),
           ("lich", 4, 30, "Exanimate essence, ender pearls, trophy (scepters and gold gear removed). Opens swamp, dark forest, snowy forest"),
           ("minoshroom", 5, 32, "Meef stroganoff, trophy (minotaur axe removed). The stroganoff opens the fire swamp"),
@@ -347,8 +361,9 @@ BOSSES = [("naga", 4, 26, "Naga scale, trophy. Opens the Lich tower (progress_na
           ("alpha_yeti", 6, 40, "Alpha yeti fur (fur lining), ice bombs, trophy. Opens the glacier"),
           ("snow_queen", 6, 46, "Packed ice, trophy (triple and seeker bows removed); with Hydra and Ur-Ghast opens the highlands")]
 for b, act, lv, n in BOSSES:
-    R("mob:twilightforest:" + b, act, "hook", kind="boss", level=lv, rep="Bestiary entry and boss arena (Exile Core #19)",
-      notes=f"Boss, level {lv}. {n}")
+    R("mob:twilightforest:" + b, act, "keep" if has_page(b) else "hook", kind="boss", level=lv,
+      rep="" if has_page(b) else "Bestiary entry (Exile Core #19)",
+      notes=f"Boss, level {lv}. Fought in TF's own arena; bestiary page (#362). {n}" if has_page(b) else f"Boss, level {lv}. {n}")
 R("mob:twilightforest:plateau_boss", 7, "keep", kind="boss", notes="Placeholder entity: TF 4.8 has no final boss; the final castle ends TF's ladder")
 
 # ------------------------------------------------------------ recipes and loot

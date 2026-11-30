@@ -62,12 +62,27 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 8. **Party-size health for bosses without their own** (#642). Exile Core's `combat/PartyScaling` scales everything
    in `#exile_core:party_scaled` (`#c:bosses` plus Legendary Monsters' bosses and minibosses) by
    1 + 0.75 x (players - 1), the brief's curve, counted within 48 blocks on each player hit and never lowered.
-   A boss with its own scaling (AttackDirector, #560) leaves the tag.
+   A boss with its own scaling (AttackDirector, #892) is listed in `#exile_core:scales_itself`, which wins over the
+   tag; the four built Frontier bosses are, and count their group every second instead of on each hit.
 9. **Refights pay no second core** (#114, hook 6). A boss's core is paid once per player: each player present at a kill
    who has not had that boss's core gets one, as call 6's first-kill rule. A refight (Iron's phylactery, our
    Recurrence, a re-summon) pays only the repeat table (its material, coins, gems), so four players each get a core and
-   none farms a second. Options were: (a) once per player; (b) every kill, as today. Default applied: (a). The
-   per-player record of cores taken is the remaining hook (Exile Core, a loot condition over a saved set).
+   none farms a second. Options were: (a) once per player; (b) every kill, as today. Default applied: (a). Built as
+   Exile Core's boss shares (#889): a kill with no player present pays no core at all, and machine fake players
+   are never present.
+10. **Aether gems by purity, the Keepers' shared eject** (#739). Apotheosis 8 grades gems by purity, so the plans'
+   "epic" is `normal` and "mythic" is `flawless`. The Slider and the Queen pay a normal gem per player, the Sun
+   Spirit a flawless one, through boss shares. Integrated Aether's Keepers of Winds, Tides and Suns share one eject
+   table, so all three pay a normal gem (and 3-5 gold coins) per player; the Meridian Keeper's own table pays a
+   flawless one. Options were: (a) the shared table at the Act 6 grade, Suns' mythic gem with its own entity (#734);
+   (b) flawless for all three. Default applied: (a), no gem above its act.
+11. **The four Dissonant-only modifiers keep one verb each** (#888). The Keeper's plan gave it Thermal Shock (a hit
+   on a burning enemy puts the fire out for bonus damage), the same verb as the Regent's Smother. The Regent keeps
+   Smother: it is the fire boss. The Keeper's becomes **Brittle Cast**, from its own quench: a hit on a wet enemy (in
+   water or rain, or doused in the last 3 seconds) leaves it brittle for 60 ticks, and the next hit on it deals +4
+   and ends the mark. So the four are Afterring (the Ring: the same target rings again), Brittle Cast (the Keeper:
+   water sets up the next hit), Smother (the Regent: fire becomes damage) and Updraft (the Orrery: a crouch-jump
+   launch). Options were: (a) Brittle Cast; (b) drop the Keeper's modifier. Default applied: (a).
 
 ## by hand, Act 0 (#168)
 
@@ -204,14 +219,17 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can be reversed in `fauna_wave3.py`.
 
 1. **Limpet ore shells.** Species' limpets grow coal, lapis, emerald and diamond shells: a renewable ore source from
-   Act 1. Options: off for good; off until an Act 7 hook brings them back; keep. Default: off (plain shells), the
-   hook to decide.
+   Act 1. Options: off for good; off until an Act 7 hook brings them back; keep. Ruled (#644): off for good, coal,
+   amethyst and Alex's Caves uranium too. Ores are finite before Act 7, and from Act 7 the renewable ore is Mystical
+   Agriculture's crops (one mod per job).
 2. **Volcano minerals.** Unstable heliostone dropped raw ores and diamonds every eruption. Options: drop itself only;
    keep a small mineral drop. Default: itself only.
 3. **Worn items kept as verbs.** The dodo translator (talk to dodos) and the wicked mask (a disguise) are worn but give
    no armour, so they stay. Options: keep; cut under the gear rule. Default: keep.
 4. **Spectralibur.** Cut as a sword, but the Spectralibur Chamber hands it over in code and the spectres come from it.
-   Options: a Core hook that swaps the reward; leave the chamber's reward as a cut item. Default: cut, hook pending.
+   Options: a Core hook that swaps the reward; leave the chamber's reward as a cut item. Default: the chamber keeps
+   handing it over (rule 9) until gear's summoning modifier exists (#623); the Core hook that swaps the reward lands
+   with it.
 5. **Spawn's fish meat beside Tide's fishing.** Bluefish, herring and tuna meat, rolls and cans join the food tables.
    Options: keep both; fold Spawn's fish into Tide's catches. Default: keep both.
 6. **Two octopuses.** Alex's mimic octopus and Spawn's octopus are different animals with different verbs. Default:
@@ -310,6 +328,22 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
     plating, maille, a totem and two gold ingots, Act 2) is the first set. Earlier cuts made only because they weren't
     Tinkers (Mowzie's boss gear, Alex's Caves weapons and armor, golem weapons, Iron's Arms hats, the durian
     helmet) can be reopened as prefabs or legendaries. The remaining sets and those candidates are in #1007.
+    **The nine other sets (Ian, 30 Nov 2026, question cards; every recommendation taken).** Each set is a prefab
+    born with one verb:
+    - **Wither:** Withering (the existing modifier). **Warrior:** more damage the more you're hurt (Raging, on
+      armor). These were the defaults, since both modifiers already exist.
+    - **Heavy: Immovable.** No knockback; it can't be shoved or pulled; you walk slower.
+    - **Prismarine: Tideborn.** Faster swimming and longer breath, built with prismarine shards. Not its spikes, which
+      Tinkers' thorns already does.
+    - **Robe: Spellward.** Less magic damage, and attackers catch fire. The caster's armor, in dyeable cloth.
+    - **Slime: merged.** It is a look for Tinkers' slime armor, not a second slime set.
+    - **Wooden: Act 0 armor.** The first armor, before the smeltery, from wood plating and cordage. It catches arrows.
+    - **Bone: Skeleton guise.** With the full set worn, skeletons and strays don't aim at you until you hit one.
+    - **Steampunk: all four gadgets, one per piece, on steam.** A radar helmet, a clock chestplate, double-jump
+      leggings and steam-jet boots that stop fall damage.
+    - **Loot: legendaries.** The chests and mobs that carried Immersive Armors' pieces carry prefab pieces with
+      rolled materials and grade. Until that lands, its loot and mob armor are off (`pack/config/immersive_armors.json`)
+      so no hidden piece drops.
 
 ## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
 
@@ -567,6 +601,14 @@ the defaults applied, are in its notes:
 4. **The Lepidopterist's Book** (Bok's Banging Butterflies, #314). Rule 4 hides guide books, but this one is the bug
    collection log: it fills in as you catch and study species at the microscope. Options: (a) keep it as the log;
    (b) hide it and log species in the bestiary. Recommend (a), since it needs no new Ledger page. Default applied: kept.
+5. **Grist above Act 8** (#360). Bolted and pure grist stay Act 8 (platinum, dragon's breath); Agradditions'
+   insanium is the Act 9 grade on Prometheum; no Act 10 grade, since resource crops of the Reach metals would make the
+   last act's materials infinite. Options were (a) this; (b) bolted onto Prometheum at Act 9 and pure waiting for a
+   Reach metal (Prometheum would then gate two grades, and insanium would have to move to Act 10). Default applied: (a).
+6. **Jar critters and room climate** (#751). Bees read their room's temperature and humidity (a Complicated Bees hive
+   or apiary in a closed room); critters in Supplementaries jars and cages do not, since a jar runs no process a
+   climate could slow. Options: (a) jars stay display-only; (b) a jarred critter outside its range sulks (no idle
+   animation, no Lepidopterist study). Default applied: (a).
 
 ## quark
 
@@ -1703,7 +1745,7 @@ playtest is the confirmation.
 1. **Food and brewing.** Vinery's wine effects stay as ageing's payoff, minus Mojang Noir's experience effect (rule 8).
    Vinery's dark cherry cellar furniture stays, on vanilla cherry planks. Lilac stands in for lavender in Create Cafe's
    lavender tea.
-2. **Fauna.** The feeding trough stays, with a breeding-cap hook. Species' limpets carry coal and amethyst only. Tamed
+2. **Fauna.** The feeding trough stays, with a breeding-cap hook. Species' limpets keep plain shells (#644). Tamed
    wolves still turn into bewereagers at full moon. The Wicked Mask stays as a disguise. Spectralibur stays as the
    chamber's prize until its Tinkers modifier exists.
 3. **Nature.** The pig iron crop is hidden (pig iron is merged into cast iron). Moth silk and spider silk share a
@@ -1737,6 +1779,10 @@ Defaults applied, Ian to confirm; the row-by-row table is in `docs/inspiration/2
    Engineering 5 do those jobs), its kiln (the pit kiln and Core's kiln fire clay), its clay plate and its clay armour
    (rule 6). Its porcelain and coloured bricks are looks of the brick job, in one Chipped group, with their own recipes
    off. Ceramics is not in the manifest yet, so adding it with these rows is its own issue.
+   **Superseded (#856, 30 Nov):** Ceramics stays out. Meadow's wooden bucket already carries water and milk at Act 0
+   and breaks on lava (letsdo ledger), so the clay bucket would be a second way (rule 1); and Ceramics 1.9.0 needs
+   Slime Knights' Mantle, which shares the mod id `mantle` with Neo Tinkers' Neo Mantle (27 Mantle classes it calls
+   are missing there), so the two cannot load together. See "Mod verdicts, wave 3 mods-b" 12.
 
 ## Dungeons and Taverns: acts, rings and loot (#569)
 
@@ -2288,6 +2334,30 @@ Ian: "make sure Mystic Ag is thoroughly supported throughout all the new content
 4. **Cast iron.** It now has its own crop; the pig iron crop stays hidden (nature design call 1 settled).
 5. **Rubber.** `c:rubbers` holds the rubber sheet, so MA's rubber crop opens (Act 7). Applied.
 
+## alchemy wave 2 verbs (#718, wave 3 magic lane, 30 Nov 2026)
+
+Defaults under rules 2 and 10 (verbs, sensible numbers); tune in playtest (#672).
+
+1. **Bulwark** is "your shield can't be knocked down" (axes and shatter oil don't stop your guard). Shield blocks cost
+   no stamina in the pack, so "blocks cost no stamina" had nothing to waive; this pairs it with shatter oil.
+2. **Numbers:** scholar's draught x1.25 skill XP; bloodrage up to +100% attack speed at the brink; starfire burns 5 s
+   and relights in water; silver oil x1.5 on the undead; sapping oil 5 Resonance per grade; sleep oil's third hit
+   slows a beast to a stop for 30 s; shatter oil downs a shield for 3 s; ashen sets you alight for 8 s at one heart;
+   lodestar's stars sit 24 blocks out, 6 up; bloodhound trails last a minute; hive bees come from 16 blocks and grow
+   a bee-growable crop you pass (15% a second).
+3. **Thrown tonics act on the creature they hit:** broody (a hen lays now, then every one to two minutes for a day),
+   molt (wool, a feather, a scute or a horn), bellwether (its kind follows it for a day), binding curse (no
+   teleporting). Drunk, broody and molt act on animals around you and bellwether on the nearest one.
+4. **Stormproof** stops lightning's harm and fire; "a strike charges your gear" waits for a gear charge to exist.
+5. **Ruddle's banes** are nausea, blindness and weakness for 30 s, beside three random draughts outside tolerance.
+6. **Wave 1 verbs wired with these (#86):** keen 10% a grade to turn a swing critical; thrift returns one arrow in
+   five to the quiver as it leaves (that arrow can't be picked up); arcane +15% school power a grade; flow 2 Resonance
+   a second a grade; magnet pulls loose items from 6 blocks plus 2 a grade; hush turns away half the natural spawns
+   within 32 blocks; musk turns hostile creatures within 16 that can see you onto you; angler's +15 fishing power.
+7. **Chum** baits the drinker's own line: for three minutes your bites come two lure levels faster (Tide's lure bonus),
+   whether you drank it or were caught in its splash. Baiting a patch of water would need a place-bound bite rule
+   Tide doesn't expose. Turnabout waits for animal sexes and coax for the keystone herbs' bloom (#58).
+
 ## Exile Genomics, crops first (#54, 30 Nov 2026)
 
 Ian: "Can we extend genetics to crops so I can be monsanto?", then "Let's start implementing it. We can call this
@@ -2312,3 +2382,83 @@ Ian: "Can we extend genetics to crops so I can be monsanto?", then "Let's start 
   seed, so a hybrid can't be kept by replanting) and Create's harvesters all agree.
 - **Resource crops carry no genes.** Mystical Agriculture and Agradditions are excluded in the crop kind's data, so
   genes never multiply ore essence (finite world).
+
+
+## Mod verdicts, wave 3 mods-b
+
+The small mods of #274 Parts 2, 4 and 5 (DESIGN-CALLS "Games and mods, 29 Nov") wired in, with Ceramics (#776). Content
+rows are written by `tools/progression/generators/_waves/fit_wave3_mods_b.py` (re-run it with `--index` after a mod
+update). One call per mod; each names the mod's one verb.
+
+1. **Mouse Tweaks (#882): keep.** Verb: moving items by drag and scroll in the screens we keep. Client only, no
+   content, defaults kept. Its one risk is the 1x1 inventory and pack frames; that look goes to the playtest (#672).
+2. **Create: Train Perspective (#883): keep.** Verb: the camera leans with the train you ride. Client only, no
+   content. Budget: one camera transform per frame while seated on a train, so no row of the #36 budget moves
+   (`BOOT-TEST.md` fps table); measured with the rest in #344.
+3. **Better Clouds (#884): keep, in place of Simple Clouds.** Verb: clouds with volume, the weather you can see
+   coming. Simple Clouds was never pinned, so nothing leaves. Client only. Budget: it replaces vanilla's cloud pass
+   rather than adding one, and its distance follows view distance, so the 12-chunk budget holds (`BOOT-TEST.md` fps
+   table). Under the pack shader it keeps drawing (Iris support on by default); its Complementary Reimagined preset is
+   chosen at the playtest (#672), since its config file format is the mod's own and a wrong one resets.
+4. **Simple Backups (#885): keep, server only.** Verb: the world backs itself up. Full backups every two hours, 12
+   kept (one day back), 40 GB cap, one after the last player leaves, no chat line (feedback stays diegetic). Partial
+   backup types are off: they need their full backup kept, and the keep count deletes oldest first. Retune the timer
+   and cap once the host and the world's size are known.
+5. **Snow Under Trees (#879): keep, defaults kept.** Verb: snow lies under the canopy as well as in the open, by the
+   season. Checked against the jar: the generated half is a biome modifier (snowy biomes only); the live half runs on
+   random ticks only while `level.isRaining()`, then asks Serene Seasons whether this spot is cold enough this
+   sub-season and melts by its melt chance. Defaults fit, so no config file ships. The live half barely runs under
+   Weather, Storms & Tornadoes (vanilla's world-wide rain is off most of the time, #510); routing it through Core's
+   `Sky` is a follow-up, not a blocker. Pinned on both sides, since it registers a biome modifier type.
+6. **Nyf's Spiders (#887): try, behaviour only.** Verb: spiders climb walls and ceilings as spiders do. No content
+   and no rows. Its mixin targets vanilla's `Spider` class, so cave spiders and any modded spider that extends it climb
+   too; mobs with their own classes keep their own movement. Defaults kept. What would end the trial: its 3D path
+   finder costing server ticks where spiders crowd (spawners, the Splinter Matriarch's brood), checked at #672.
+7. **Chalk (#877): keep, Act 0.** Verb: marks on any block face, notes friends leave each other (idea 11). The stick
+   comes from calcite or the Wake's chalk stone (`exile_wilderness:chalk`), one for one in the grid: our recipe takes
+   both, so the Chalk Downs feed it as the inspiration wave asked. The chalk box stays (it carries eight sticks and
+   draws from them); its Create-cardboard recipe is a second recipe for one output (rule 1) and is off. Chalk 2 dyes
+   the one stick by component, so the sixteen coloured 1.x sticks and mark blocks are hidden (kept only so old worlds
+   load). Its chest loot (a few sticks in villages and dungeons) stays: an Act 0 item. Supplementaries' blackboard
+   is a different job (a drawn picture on one block), so both stay.
+8. **Fairy Lighting (#878): keep, Act 1.** Verb: decor strung between two points (lights, bunting, letters,
+   garlands). No other mod hangs a line between two blocks, so nothing merges. Each light and pennant is a look on
+   the one string and is dyed in the grid. Its oil, candle and incandescent lanterns also place as lamps: those are
+   looks of the lamp job Macaw's owns (decor 4-6), kept because they are the string's own lights. The ladder has no
+   recipe (a creative reach helper) and is hidden. Act 1 from its iron and gold nuggets; glowstone is only the
+   optional twinkle (Act 4), checked in its recipe code (`FLCraftingRecipes`: glowstone is an auxiliary ingredient).
+9. **Banner Flags (#880): keep.** Verb: a banner flies from a pole as a waving flag; hunt banners fly over a town,
+   as #299 planned. A data pack in a NeoForge jar: no items, one mechanic row. Its own hidden trigger advancements run
+   its functions and stay; the visible "Gurkis Datapacks" tab of tips is hidden (rule 4: the Ledger explains), by
+   overriding its nine `gurkis` advancements with no display and an impossible criterion. Cost: a tick function that
+   runs every tick and walks the flag item displays every seventh; fine for a town's flags, checked at #672.
+10. **Fast Item Frames (#881): keep.** Verb: an item frame dyed or made invisible, drawn cheaply, for museum labels
+   and shop counters (#365). Frames stay vanilla's items (Act 0 at the carpentry bench, glow frames Act 1); the
+   mod's two block ids are the placed form and are hidden. More Culling already culls frames; this goes further by
+   baking them, so it sits in the fps table as a gain.
+11. **Mannequins (#886): try, Act 0.** Verb: armour and held items shown in a pose you set, and a training dummy you
+   strike to try a swing. The XP check passes from the jar: the mannequin is a block entity; its one entity type
+   (`mannequins:dummy`) is built only on the client to draw it and is never added to a server level, so no
+   `LivingIncomingDamageEvent` reaches Core's skills and no orb drops (Core cancels orbs anyway, `VanillaXpRemoval`).
+   The statue is the mannequin's stone look, not a second job; Supplementaries' statue (a player figure holding an
+   item) stays beside it. Rule 1 says one armour display: the vanilla armour stand keeps its row while Mannequins is a
+   release candidate (never leave a hole); when the trial passes, the stand's recipe goes, replaced by the mannequin.
+   Its pose editor is a screen, allowed as a tool's settings (rule 4), like the Chipped benches.
+12. **Ceramics (#856): cut, not added.** The clay bucket's verb, water carried before iron, is already Meadow's
+   wooden bucket (Act 0, planks, breaks on lava), which #776's call missed; one mod per job (rule 1). It also cannot
+   load: Ceramics 1.9.0 (the only NeoForge 1.21.1 build) requires Slime Knights' Mantle, and the pack's Neo Mantle
+   (Neo Tinkers' library) registers the same mod id `mantle` but lacks 27 of the Mantle classes Ceramics calls
+   (`BlockEntityPacket`, the deferred-register holders and more), so pinning both is a duplicate-mod crash and
+   pinning either alone breaks one. Its other pieces were already cut by #776. Reopen only if Neo Tinkers moves to
+   upstream Mantle.
+13. **Nuclear Radiation, borrowed (#875): the dose rule lands in Core's sickness, the Geiger counter is next.** The
+   mod stays out (its HUD is a second meter); its model comes in. A fifth sickness, radiation sickness, from a new
+   exposure trigger `radiating`: each source block entity in range gives `activity / distance²` a second, halved by
+   every block on the line between (lead blocks, concrete and water three times), rule `body/Radiation` in
+   exile-rules. Source: Oritech's reactor fuel ports (`#exile_core:exposure/radioactive`; Oritech is the one fission
+   reactor, Act 8), activity 0.03: about 30 s on top of an unshielded port, 5 min at three blocks. Protection: worn
+   `#exile_core:radiation_shielding`, which Tinkers lead lining counts as (one lined piece, a tenth of the dose), the
+   same hook as Resonance shielding. Cure: a town healer, like Resonance sickness (another system than its source);
+   effects: slower healing, less stamina, nausea. Draft numbers (rule 10). The Block of Redstone's cell sickness
+   (Hunger and Weakness near a charged cell) now stops for a player wearing radiation shielding, as the earlier call
+   "Cell sickness and lead lining" planned; it stays its own effect, since cells are plain blocks the scan never sees.

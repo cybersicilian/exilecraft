@@ -99,6 +99,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
+| Nyf's Spiders | `nyfs-spiders` | 3.0.2 | LGPL-2.1 (Modrinth; the jar's toml says ARR) | **On trial** (#887). Behaviour only: spiders and cave spiders (and any mob class extending vanilla's spider) climb walls and ceilings with a 3D path finder and leap at prey, and track from a little farther. No items, blocks or entities; bundles Advanced Wall Climber API (jar-in-jar). Defaults kept (`prevent_climbing_in_rain` off, debug preview off). Watch server tick cost near spider spawners and the Splinter Matriarch's brood (#672) |
 | Variants&Ventures | `variants-and-ventures` | neoforge-1.0.30+mc1.21.1 | CC-BY-NC-ND-4.0 | Gelid, Thicket, Verdant, Murk: zombie and skeleton subspecies by biome |
 | Creeper Overhaul | `creeper-overhaul` | 4.0.6 | ARR | 16 biome creepers; last release 2025-01 |
 | Enderman Overhaul | `enderman-overhaul` | 2.0.3 | ARR | 18 biome endermen, the scarab and the spirit; 8 pearl variants to check against the Descent gate |
@@ -138,6 +139,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Dynamic Trees - Terralith | `dynamic-trees-terralith` | 1.3.0 | MIT |  |
 | Dynamic Trees - Quark | `dynamic-trees-quark` | 2.6.1 | MIT |  |
 | Serene Seasons | `serene-seasons` | 10.1.0.9 (beta) | LicenseRef-All-Rights-Reserved | Climate layer with Exile Core |
+| Snow Under Trees | `snow-under-trees` | 1.7 | MIT | Server logic, pinned on both sides (#879). Snow settles under trees too: at world generation in snowy biomes, and on random ticks while it snows. With Serene Seasons it follows the season (snow in winter where Serene Seasons makes it cold, melting by its melt chance) and honours its biome blacklist; Dynamic Trees canopies are found by its own ground finder. Config checked, defaults kept (`snowundertrees` common config: biome feature on, snowing on, no filtered biomes). Its live half keys off vanilla's world-wide rain, which Weather, Storms & Tornadoes seldom sets (#510), so in play it is mostly the generated snow |
 | Autumnity | `autumnity` | 1.21.1-6.0.1 | LicenseRef-Abnormals-License | Maple forests and pumpkin fields (Ian, 2026-11-29): biomes placed in the ring layout, maple as a full wood family, foods in Exile Core's food table, snails and turkeys in the bestiary. Needs Blueprint. Ledger family `nature` |
 | Immersive Weathering: Renewed | `immersive-weather-renewed` | V1.0.4-NeoForge (beta) | LGPL-3.0-only | **Pre-release**, a community port of MehVahdJukaar's Immersive Weathering (the original has no NeoForge 1.21.1 build). Moss, cracks, rust, bark, leaf piles, frost and soot, extended to every fitting block family in the pack, not only vanilla's (Ian, 2026-11-29: "weave this through ALL the content"). Needs Moonlight. Ledger family `weathering` |
 | Additional Structures | `additional-structures` | v.6.3.2 | LicenseRef-ARR-Expanded | Both sides (Ian, 2026-11-29). 200+ overworld structures. Owes the worldgen rule's Exile Lens tour, spacing against YUNG's, the Commons pools and Dungeons and Taverns, adopted names and remapped loot (#589) |
@@ -221,6 +223,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create Jetpack | `create-jetpack` | 5.2.1 | LicenseRef-Custom |  |
 | Steam 'n' Rails Neoforge | `create-steam-n-rails-1.21.1` | 0.2.1+neoforge-mc1.21.1 | LGPL-3.0-or-later | Unofficial 1.21.1 port; test first |
 | Create: Hypertubes | `hypertube` | 0.6.1 | Apache-2.0 | Both sides (Ian's list, 2026-11-29). Ride a powered glass tube between entrances in a base, from Act 3 (brass, Engineering 15). Trains stay the long haul. In active development upstream (docs/progression/design-calls-mod-wave-1129d.md) |
+| Create: Train Perspective | `create-train-perspective` | 1.1.1 | MIT | Client only (#883). The camera leans and turns with the train you ride, first and third person. No content; defaults kept. Expected fps cost in `BOOT-TEST.md` (fps budget table) |
 | Create Train Parts | `create-train-parts` | 0.6.1 | MIT |  |
 | Create: Bells & Whistles | `bellsandwhistles` | v0.4.7-1.21.1 | GPL-3.0-or-later |  |
 | Create: Blocks & Bogies | `blocks-bogies` | 1.0.8-1.21.1 | LGPL-3.0-only |  |
@@ -274,6 +277,11 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
+| Mannequins | `mannequins` | 3.0.0-rc.1 (release candidate) | GPL-3.0 | **On trial** (#886). A poseable mannequin (planks, sticks, smooth stone slab) and its stone look, the statue: Tinkers armour and held items on show at home and in the museum, posed in an editor screen, and a training dummy that sways when struck. A block entity: its `mannequins:dummy` entity is a client-side render stand-in, never spawned on the server, so striking it trains no skill and drops no XP. The armour stand stays until the trial ends. Ledger: decor |
+| Fast Item Frames | `fast-item-frames` | v21.1.6 | MPL-2.0 | Both sides (#881). Placed item frames become blocks with baked models (cheaper to draw than entities), and can be dyed or made invisible: museum labels and shop counters. Frames stay vanilla's items. Needs Puzzles Lib, already in. Ledger: decor |
+| Banner Flags | `banner-flags` | 3.1 | ARR (Modrinth data pack, NeoForge jar) | Both sides (#880). A banner placed sneaking on a fence, wall, pane, bar, chain, lightning rod or bamboo flies as a waving flag (item displays and functions, no items): the hunt banners fly over a town (#299). The Gurkis tip advancements are hidden by `datapacks/exile-progression/data/gurkis/`; its trigger advancements stay. Its tick function scans item displays every 7 ticks: watch MSPT in a town full of flags (#672). Ledger: decor |
+| Fairy Lighting | `fairy-lighting` | 8.0.16 | MIT | Both sides (#878). Festival decor: light strings, pennant and letter bunting, garlands and tinsel strung between two fasteners, for festival halls and the Harvest Moon feast. Act 1 (iron, gold nuggets, string; glowstone only makes a light twinkle). Its lanterns place as lamps too, looks beside Macaw's lamps; its creative-only ladder hidden. Check long strings' fps cost at #672. Ledger: decor |
+| Chalk | `chalk-mod` | 2.0.4 | MIT | Both sides (#877). Marks, arrows and symbols on any block face, glowing with glow ink: notes friends leave each other (idea 11). Act 0: one stick from calcite or the Wake's chalk stone in the grid (our recipe), dyed by any dye; the chalk box carries eight. Create-cardboard box recipe off; coloured 1.x sticks hidden. Ledger: decor |
 | Supplementaries | `supplementaries` | 1.21.1-4.1.4 | LicenseRef-Supplementaries-Team-License | Sacks, safes, cannon, slingshot, globe and redstone cut by config |
 | Bedspreads | `bedspreads` | 7.0.0+1.21.1 | LGPL-3.0-or-later | Both sides (Ian's list, 2026-11-29). A banner's pattern laid over a bed in the grid, taken back by crafting the bed alone |
 | Amendments | `amendments` | 1.21-2.3.1 | LicenseRef-Supplementaries-Team-License-1.1 |  |
@@ -401,6 +409,7 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: in singleplayer Distant Horizons calls it before it loads and crashes world creation (#151) |
 | Auth Me | `auth-me` | 9.0.1+1.21.1 | MIT | Client only. Re-logs into a Microsoft account from the "invalid session" disconnect screen, so nobody restarts the launcher mid-session (Ian, 2026-11-29) |
 | TrashSlot | `trashslot` | 21.1.11+neoforge-1.21.1 | ARR | Both sides. A delete slot in the inventory screen (Ian, 2026-11-29); Trash Cans, the block, stays cut. UI kit check (#592). Needs Balm |
+| Mouse Tweaks | `mouse-tweaks` | 2.26.1 | BSD-3-Clause | Client only (#882). Drag to spread or gather a stack, scroll to move items, in every screen we keep (inventory, chests, stations with slots). Defaults kept. Check it beside the 1x1 inventory and pack frames at #672 (Inventory Profiles Next was left out for clashing with them) |
 | Fast Scrolling | `fast-scrolling` | 3.0.1 | Apache-2.0 | Client only. Smooth, fast scrolling in lists and recipe viewers (Ian, 2026-11-29). Needs Kiwi |
 | Flerovium | `flerovium` | 1.2.0 (alpha) | LGPL-3.0-only | **On trial.** Client only (Ian, 2026-11-29). Faster item, particle and entity rendering (backface culling, fast math, LOD); needs Sodium, already in. Held at 1.2.0: 1.2.1 needs Sodium 0.8.14 (beta) and the pack pins the 0.8.13 release, so the game would not start (Ian's launch, 2026-11-29). Check it with Iris and Exile Lantern, Create's Flywheel contraptions and EMI's item lists (#588) |
 | Immersive UI | `immersive-ui` | 0.3.3 | ARR | Client only. Cursor item trails and wiggle, smooth hotbar selector (Ian, 2026-11-29). UI kit check (#592). Needs OctoLib |
@@ -409,6 +418,7 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | Chat Notify | `chatnotify` | 2.6.9+1.21.1 | Apache-2.0 | Client only (Ian, 2026-11-29). Plays a ping when your name is said in chat, with custom alerts |
 | AppleSkin | `appleskin` | 3.0.9+mc1.21 | Unlicense | Both sides (Ian, 2026-11-29, overriding the earlier "the HUD is ours"): saturation and exhaustion on the hunger bar and food tooltips. Check it beside our HUD at #895 |
 | What Are They Up To | `what-are-they-up-to` | 1.21.0-1.2.7 | LicenseRef-All-Rights-Reserved | Both sides. Shows what other players are doing (typing, in a menu, idle) with poses and icons above them. Needs CoroUtil, already in (Ian, 2026-11-29) |
+| Simple Backups | `simple-backups` | 4.0.30 | Apache-2.0 | Server only (#885). The world backs itself up: a full backup every two hours, 12 kept (one day), capped at 40 GB, one more after the last player leaves, no chat message (`config/simplebackups-common.toml`). Backups land in the server's `simplebackups/`; copying them off the host is the host's job (server hosting is not chosen) |
 | Let Me Despawn | `lmd` | 1.26.11.1 | LGPL-3.0-only | Server only. Mobs that picked up an item despawn as usual, dropping it, so they don't pile up and cost ticks (Ian, 2026-11-29). Needs Almanac |
 | What Are They Up To | `what-are-they-up-to` | 1.21.0-1.2.7 | LicenseRef-All-Rights-Reserved | Both sides. Shows what other players are doing (typing, in a menu, idle) with poses and icons above them. Needs CoroUtil, already in (Ian, 2026-11-29) |
 | Scholar | `scholar` | 1.2.11 | GPL-3.0-only | Both sides (Ian, 2026-11-29). Two-page book editing and reading, formatting, dyed books, mobs that sometimes carry a book. No items or recipes of its own; kept as shipped |
@@ -474,6 +484,7 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 | Particle Rain | `particle-rain` | 4.0.4 | MIT | Rain, snow, sand and fog particles. Capped at 1000 particles (default 1500) for the budget (`config/particlerain/config.json`) |
 | ItemPhysic Lite | `itemphysic-lite` | 1.6.13 | LGPL-2.1-only | Dropped items lie flat |
 | 3D Skin Layers | `3dskinlayers` | 1.11.4 | tr7zw Protective License | Friends' skins in 3D. Same author and terms as Entity Culling: fine as a download reference |
+| Better Clouds | `better-clouds` | 1.13.11+1.21.1-neoforge | MPL-2.0 | Client only (#884), in place of Simple Clouds (never added: PolyForm Perimeter licence, unproven with Iris). Volumetric clouds in vanilla style, coloured by Serene Seasons. It draws under Iris shaders (its `irisSupport` option) and ships a Complementary Reimagined preset: pick that preset at the playtest (#672) when the pack shader is on. Needs YACL, already in |
 | [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Draws gilded critters gold by their name (#457; `assets/<ns>/etf/random/entity/`, drawn by `tools/textures/gild_critters.py`), and is the route for retexturing outlier mobs |
 
 ## Fauna (passive and wild animals, 2026-11-29)
@@ -608,6 +619,7 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 - Woodworks (added and dropped 2026-11-29, Ian): after its duplicates were cut (sawmill, chests, ladders, beehives, leaf piles, bookshelves) only boards and wooden chiseled bookshelves were left, two looks not worth a mod (#608).
 - Convenient Decor (asked for 2026-11-29, left out by Ian): Fabric 1.21.1 only, no NeoForge build, and All Rights Reserved, so no port (#601).
 - Asked for 2026-11-29, left out as overlaps (docs/progression/design-calls-mod-wave-1129d.md): Create: Copper & Zinc (renewable copper and zinc from veridium and asurine, the exact route cut under rule 5), Copper Age Backport (Friends&Foes owns the copper golem; its shelves and copper chests repeat Handcrafted and storage; its copper gear is cut; a beta), Aquaculture 2 (Tide is the one fishing engine, as above) and Fishermen's Trap (a second way to catch fish beside Tide; Crabber's trap is the bait trap, for shellfish).
+- Ceramics (#776, #856; left out 2026-11-30): its one kept verb, the clay bucket carrying water before iron, is Meadow's wooden bucket already (rule 1), and its required Mantle shares the mod id `mantle` with Neo Tinkers' Neo Mantle, which lacks the classes Ceramics calls, so the two cannot load together.
 - Grappling Hook Mod (asked for 2026-11-29, left out): ParCool's grappling hook owns grappling at Agility 60, and Create SA's whisk already merged into it (cuts.md). One mod per job (docs/progression/design-calls-mod-wave-1129f.md).
 
 ## Set aside

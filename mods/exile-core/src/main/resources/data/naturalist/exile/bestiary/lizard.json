@@ -14,9 +14,9 @@
     "minecraft:swamp"
   ],
   "drops": "naturalist:entities/lizard",
-  "lore": "exile_core.bestiary.naturalist.lizard.lore",
-  "behaviour": "exile_core.bestiary.naturalist.lizard.behaviour",
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.lizard.lore",
+  "behaviour": "exile_core.bestiary.naturalist.lizard.behaviour"
 }

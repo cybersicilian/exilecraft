@@ -159,6 +159,9 @@
             },
             "crate": {
               "item": "exile_core:redwood_crate"
+            },
+            "drying_rack": {
+              "item": "everycomp:tf/exile_wilderness/redwood_drying_rack"
             }
           }
         },

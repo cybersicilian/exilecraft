@@ -26,9 +26,9 @@
     "minecraft:swamp"
   ],
   "drops": "naturalist:entities/bird",
-  "lore": "exile_core.bestiary.naturalist.bird.lore",
-  "behaviour": "exile_core.bestiary.naturalist.bird.behaviour",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.bird.lore",
+  "behaviour": "exile_core.bestiary.naturalist.bird.behaviour"
 }

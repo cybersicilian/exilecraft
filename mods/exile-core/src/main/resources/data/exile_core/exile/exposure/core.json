@@ -15,6 +15,11 @@
       "_comment": "Working Arcana machines without shielding: twenty uses.",
       "sickness": "resonance_sickness", "trigger": "using", "blocks": "#exile_core:exposure/arcana_machines",
       "amount": 0.05, "protected_by": "#exile_core:resonance_shielding", "protection": 0.9
+    },
+    {
+      "_comment": "A fission reactor's fuel ports (#875): activity 0.03, so about 30 s on top of one unshielded, 5 min at three blocks; each wall halves it, lead or concrete thrice. Lead lining cuts it to a tenth.",
+      "sickness": "radiation_sickness", "trigger": "radiating", "blocks": "#exile_core:exposure/radioactive", "radius": 12,
+      "amount": 0.03, "protected_by": "#exile_core:radiation_shielding", "protection": 0.9
     }
   ]
 }

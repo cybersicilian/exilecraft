@@ -1,0 +1,6 @@
+{
+  "_comment": "gen_drying_racks.py (#832): Every Compat's racks copy TF's three slabs; exile_core:drying_rack/* makes each in the stump's 2x2 instead.",
+  "remove": [
+    "everycomp:tf/*_drying_rack"
+  ]
+}
