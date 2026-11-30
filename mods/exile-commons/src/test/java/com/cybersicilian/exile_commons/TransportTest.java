@@ -89,7 +89,8 @@ class TransportTest {
         Market source = new Market(0), destination = new Market(0);
         source.setStock("grain", 100);
         source.setStock("produce", 100);
-        double moved = Transport.trade(link, source, 2, destination, 2, CommodityRegistry.defaults());
+        // a big destination, so its grain need alone outruns the trail's cargo (#29)
+        double moved = Transport.trade(link, source, 2, destination, 50, CommodityRegistry.defaults());
         assertEquals(8 * 0.85, moved, 1e-9);
         assertEquals(92, source.stock("grain"), 1e-9);
         assertEquals(moved, destination.stock("grain"), 1e-9);
