@@ -124,6 +124,7 @@ public final class ExileCore {
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());
         game.register(new com.cybersicilian.exile_core.gear.NoArmor());
+        game.register(new com.cybersicilian.exile_core.gear.WornPlacement());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
         game.register(new com.cybersicilian.exile_core.event.HarvestEvents());
