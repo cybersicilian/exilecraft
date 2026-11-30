@@ -26,11 +26,6 @@ public class ProducerBlockEntity extends PowerConsumingFactoryBlockEntity<Produc
     }
 
     @Override
-    public double getPowerDemand() {
-        return 0;
-    }
-
-    @Override
     public void onLoad() {
         super.onLoad();
         if (!(level instanceof ServerLevel serverLevel)) return;
@@ -42,6 +37,7 @@ public class ProducerBlockEntity extends PowerConsumingFactoryBlockEntity<Produc
 
         producer = network.getOrCreateProducer(GlobalPos.of(serverLevel.dimension(), getBlockPos()),
                 () -> new Producer(Producer.DEFAULT_ITEM_TYPE, intervalTicks, FactoryNetwork.NO_OP_PORT, network.getScheduler()));
+        producer.setKind(getMachineKind());
 
         relink(network);
     }

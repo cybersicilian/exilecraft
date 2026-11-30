@@ -39,7 +39,7 @@ final class Persisted {
 
     record Producer(GlobalPos pos, ResourceLocation itemType, long interval, Optional<GlobalPos> outputPos,
                     boolean active, int bufferedCount, long nextProductionTick,
-                    boolean powered, long pausedRemainingTicks) {
+                    boolean powered, long pausedRemainingTicks, Optional<ResourceLocation> kind) {
         static final Codec<Producer> CODEC = RecordCodecBuilder.create(i -> i.group(
                 GlobalPos.CODEC.fieldOf("pos").forGetter(Producer::pos),
                 ResourceLocation.CODEC.fieldOf("itemType").forGetter(Producer::itemType),
@@ -49,7 +49,8 @@ final class Persisted {
                 Codec.INT.optionalFieldOf("bufferedCount", 0).forGetter(Producer::bufferedCount),
                 Codec.LONG.fieldOf("nextProductionTick").forGetter(Producer::nextProductionTick),
                 Codec.BOOL.optionalFieldOf("powered", true).forGetter(Producer::powered),
-                Codec.LONG.optionalFieldOf("pausedRemainingTicks", -1L).forGetter(Producer::pausedRemainingTicks)
+                Codec.LONG.optionalFieldOf("pausedRemainingTicks", -1L).forGetter(Producer::pausedRemainingTicks),
+                ResourceLocation.CODEC.optionalFieldOf("kind").forGetter(Producer::kind)
         ).apply(i, Producer::new));
     }
 

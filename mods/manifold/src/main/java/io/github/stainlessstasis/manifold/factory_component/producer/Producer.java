@@ -6,6 +6,7 @@ import io.github.stainlessstasis.manifold.factory_power.PowerConsumingFactoryCom
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
 import io.github.stainlessstasis.manifold.factory_component.Steppable;
+import io.github.stainlessstasis.manifold.factory_component.RunMeter;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -29,6 +30,8 @@ public class Producer implements PowerConsumingFactoryComponent, Steppable {
 
     private boolean powered = true;
     private long pausedRemainingTicks = -1; // -1 = not paused
+    private @Nullable ResourceLocation kind; // its machine kind, e.g. satiscraftory:miner_mk1; null runs free and clean
+    private RunMeter meter = RunMeter.NONE;
 
     private Producer(ResourceLocation itemId, long interval, Port output, Scheduler scheduler, boolean active, int bufferedCount) {
         if (output == null) throw new IllegalArgumentException("Producer needs an output Port");
@@ -96,6 +99,7 @@ public class Producer implements PowerConsumingFactoryComponent, Steppable {
         if (isBufferFull()) return;
 
         bufferedCount++;
+        if (kind != null) meter.ran(kind, interval);
         scheduleNextProduction(scheduler.getCurrentTick() + interval);
     }
 
@@ -207,6 +211,19 @@ public class Producer implements PowerConsumingFactoryComponent, Steppable {
 
     public void setBufferedCountClientSide(int amount) {
         this.bufferedCount = amount;
+    }
+
+    public void setKind(@Nullable ResourceLocation kind) {
+        this.kind = kind;
+    }
+
+    public @Nullable ResourceLocation getKind() {
+        return kind;
+    }
+
+    /** Told the interval each time an item is made, under {@link #getKind()}. */
+    public void setRunMeter(RunMeter meter) {
+        this.meter = meter;
     }
 
     public void setItemId(ResourceLocation itemId) {

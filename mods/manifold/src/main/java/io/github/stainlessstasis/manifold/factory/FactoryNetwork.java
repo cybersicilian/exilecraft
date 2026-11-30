@@ -15,6 +15,7 @@ import io.github.stainlessstasis.manifold.factory_component.splitter.Splitter;
 import io.github.stainlessstasis.manifold.factory_power.network.PowerGrid;
 import io.github.stainlessstasis.manifold.network.clientbound.BeltSyncPacket;
 import io.github.stainlessstasis.manifold.network.clientbound.PowerGridSyncPacket;
+import io.github.stainlessstasis.manifold.pollution.PollutionMeter;
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 import io.github.stainlessstasis.manifold.rules.ClockSettings;
 import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
@@ -144,7 +145,11 @@ public class FactoryNetwork extends SavedData {
     }
 
     public Producer getOrCreateProducer(GlobalPos pos, Supplier<Producer> factory) {
-        return getOrCreate(producers, pos, factory);
+        return getOrCreate(producers, pos, () -> {
+            Producer producer = factory.get();
+            producer.setRunMeter(new PollutionMeter(pos));
+            return producer;
+        });
     }
 
     public @Nullable Producer getProducer(GlobalPos pos) {
@@ -156,7 +161,11 @@ public class FactoryNetwork extends SavedData {
     }
 
     public Machine getOrCreateMachine(GlobalPos pos, Supplier<Machine> factory) {
-        return getOrCreate(machines, pos, factory);
+        return getOrCreate(machines, pos, () -> {
+            Machine machine = factory.get();
+            machine.setRunMeter(new PollutionMeter(pos));
+            return machine;
+        });
     }
 
     public Container getOrCreateContainer(GlobalPos pos, Supplier<Container> factory) {
@@ -172,7 +181,11 @@ public class FactoryNetwork extends SavedData {
     }
 
     public Generator getOrCreateGenerator(GlobalPos pos, Supplier<Generator> factory) {
-        return getOrCreate(generators, pos, factory);
+        return getOrCreate(generators, pos, () -> {
+            Generator generator = factory.get();
+            generator.setRunMeter(new PollutionMeter(pos));
+            return generator;
+        });
     }
 
     public @Nullable Generator getGenerator(GlobalPos pos) {
@@ -745,7 +758,8 @@ public class FactoryNetwork extends SavedData {
                     producer.getBufferedCount(),
                     producer.getNextProductionTick(),
                     producer.isPowered(),
-                    producer.getPausedRemainingTicks()
+                    producer.getPausedRemainingTicks(),
+                    Optional.ofNullable(producer.getKind())
             ));
         }
 
@@ -909,6 +923,8 @@ public class FactoryNetwork extends SavedData {
                     producerData.active(), producerData.bufferedCount(), producerData.nextProductionTick(),
                     producerData.powered(), producerData.pausedRemainingTicks()
             );
+            producer.setKind(producerData.kind().orElse(null));
+            producer.setRunMeter(new PollutionMeter(producerData.pos()));
             network.producers.put(producerData.pos(), producer);
             producerData.outputPos().ifPresent(outPos -> network.producerOutputPos.put(producerData.pos(), outPos));
         }
@@ -925,6 +941,7 @@ public class FactoryNetwork extends SavedData {
                     machineData.inputCounts(), machineData.outputCounts(),
                     machineData.inputFaces(), machineData.outputFaces(),
                     machineData.powered(), machineData.pausedRemainingTicks());
+            machine.setRunMeter(new PollutionMeter(machineData.pos()));
             network.machines.put(machineData.pos(), machine);
 
             if (!machineData.outputPos().isEmpty()) {
@@ -986,6 +1003,7 @@ public class FactoryNetwork extends SavedData {
                     generatorData.burning(), generatorData.burnEndTick(),
                     generatorData.burningItemId().orElse(null), generatorData.burnDurationTicks()
             );
+            generator.setRunMeter(new PollutionMeter(generatorData.pos()));
             network.generators.put(generatorData.pos(), generator);
         }
 

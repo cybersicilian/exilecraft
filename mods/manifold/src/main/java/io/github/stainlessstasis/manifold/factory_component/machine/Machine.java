@@ -6,6 +6,7 @@ import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
 import io.github.stainlessstasis.manifold.factory_component.Steppable;
 import io.github.stainlessstasis.manifold.rules.ClockSettings;
+import io.github.stainlessstasis.manifold.factory_component.RunMeter;
 import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
 import net.minecraft.core.Direction;
@@ -33,6 +34,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
     private boolean powered = true;
     private long pausedRemainingTicks = -1; // -1 = not paused
     private int measuredWindow = 0; // ticks between steps while measured, 0 while live
+    private RunMeter meter = RunMeter.NONE;
 
     public Machine(MachineRecipe recipe, Scheduler scheduler, List<Port> initialOutputPorts) {
         this(recipe, scheduler, initialOutputPorts, 8);
@@ -77,6 +79,11 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
             machine.craftTask = scheduler.schedule(craftCompletionTick, machine::finishCrafting);
         }
         return machine;
+    }
+
+    /** Told the recipe's duration each time a craft completes, under the recipe's machine type (its kind). */
+    public void setRunMeter(RunMeter meter) {
+        this.meter = meter;
     }
 
     public void assignInputFace(Direction face, int slotIndex) {
@@ -206,6 +213,7 @@ public class Machine implements PowerConsumingFactoryComponent, Steppable {
 
     private void finishCrafting() {
         craftTask = null;
+        meter.ran(recipe.machineType(), recipe.durationTicks());
         if (!tryDepositOutputs()) {
             stalled = true;
             return;

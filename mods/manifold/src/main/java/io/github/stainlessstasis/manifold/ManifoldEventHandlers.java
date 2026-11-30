@@ -4,6 +4,7 @@ import io.github.stainlessstasis.manifold.command.FactoryCommands;
 import io.github.stainlessstasis.manifold.command.PowerDebugCommands;
 import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.item.power_link.PowerLinkItem;
+import io.github.stainlessstasis.manifold.kind.ManifoldMachineKinds;
 import io.github.stainlessstasis.manifold.recipe.ManifoldGeneratorFuels;
 import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
 import net.minecraft.server.level.ServerPlayer;
@@ -52,6 +53,7 @@ public class ManifoldEventHandlers {
     static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(new ManifoldMachineRecipes());
         event.addListener(new ManifoldGeneratorFuels());
+        event.addListener(new ManifoldMachineKinds());
     }
 
     @SubscribeEvent

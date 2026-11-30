@@ -54,7 +54,6 @@ public class MinerBlockEntity extends ProducerBlockEntity
         MenuDataProvider {
     private static final int SLOT_X = (int) (PLAYER_INV_X * 1.5);
     private static final int SLOT_Y = PLAYER_INV_Y / 2 - 10;
-    private static final double DEMAND_MW = 5d;
     private static final int BUFFER_FULL_THRESHOLD_TICKS = 100;
 
     private @Nullable BlockPos linkedNodePos = null;
@@ -97,11 +96,6 @@ public class MinerBlockEntity extends ProducerBlockEntity
             linkToResourceNode(serverLevel);
             registerPowerConsumer(serverLevel);
         }
-    }
-
-    @Override
-    public double getPowerDemand() {
-        return DEMAND_MW;
     }
 
     @Override

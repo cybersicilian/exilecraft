@@ -10,6 +10,7 @@ import io.github.stainlessstasis.manifold.recipe.MachineRecipe;
 import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
 import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
 import io.github.stainlessstasis.manifold.registry.ManifoldBlockEntities;
+import io.github.stainlessstasis.manifold.registry.ManifoldMachineTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
@@ -37,7 +38,6 @@ import static io.github.stainlessstasis.manifold.menu.MenuConstants.PLAYER_INV_Y
 public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine> implements MenuDataProvider {
     private static final ResourceLocation DEFAULT_RECIPE_ID = Manifold.id("basic_processing");
     private ResourceLocation pendingRecipeId; // for the presetrecipe command
-    private static final double DEMAND_MW = 4d;
 
     private static final int[] INPUT_X = {21};
     private static final int[] INPUT_Y = {26};
@@ -54,9 +54,10 @@ public class MachineBlockEntity extends PowerConsumingFactoryBlockEntity<Machine
         super(type, pos, state);
     }
 
+    /** The recipe's machine type, e.g. {@code manifold:basic_machine}. */
     @Override
-    public double getPowerDemand() {
-        return DEMAND_MW;
+    public ResourceLocation getMachineKind() {
+        return machine != null ? machine.getRecipe().machineType() : ManifoldMachineTypes.BASIC_MACHINE;
     }
 
     @Override
