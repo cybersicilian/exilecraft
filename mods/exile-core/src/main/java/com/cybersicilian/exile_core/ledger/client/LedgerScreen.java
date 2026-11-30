@@ -853,8 +853,9 @@ public final class LedgerScreen extends Screen {
         // Left page: the plan, drawn top-down like a surveyor's sketch.
         int x = lp(), y = pageTop();
         header(g, tr("home_title"), x, y);
+        here(g, h.here(), x, pageBottom() - 10);
         y += 20;
-        int areaW = PAGE_W - 6, areaH = pageBottom() - y - 6;
+        int areaW = PAGE_W - 6, areaH = pageBottom() - y - 18;
         if (!h.found() || h.width() <= 0 || h.depth() <= 0) {
             // An empty plot: a dashed outline, a bed and a door sketched in, and one line in the margin.
             int bx = x + 24, by = y + 18, bw = areaW - 48, bh = 70;
@@ -954,6 +955,21 @@ public final class LedgerScreen extends Screen {
         text(g, tr("home", String.format(Locale.ROOT, "%.1f", h.score())), x, y, INK);
         right(g, h.rested() ? mult(h.multiplier()) : tr("unrested").getString(), x + PAGE_W - 8, y, h.rested() ? RESONANT : INK);
         hot(x, y - 1, PAGE_W - 6, 10, null, h.rested() ? List.of(tr("home_tip")) : List.of(tr("home_tip"), tr("unrested_tip")));
+    }
+
+    /** The climate where you stood when the book opened (#807): the bee meter's reading, from the one climate source. */
+    private void here(GuiGraphics g, LedgerView.Here here, int x, int y) {
+        if (!here.read()) return;
+        text(g, tr("here", String.format(Locale.ROOT, "%.0f", here.tempC()),
+                String.format(Locale.ROOT, "%.0f", here.humidity() * 100)), x, y, INK);
+        List<Component> tip = new ArrayList<>();
+        tip.add(tr(here.indoors() ? "here_indoors" : "here_outdoors", tr("warmth." + here.warmth().id()),
+                tr("wetness." + here.wetness().id())));
+        if (!here.beeTemperature().isEmpty()) {
+            tip.add(tr("here_bees", Component.translatable(here.beeTemperature()), Component.translatable(here.beeHumidity()))
+                    .copy().withStyle(ChatFormatting.GOLD));
+        }
+        hot(x, y - 1, PAGE_W - 6, 10, null, tip);
     }
 
     private static List<Component> roomTip(LedgerView.HomeRoom r, int index) {

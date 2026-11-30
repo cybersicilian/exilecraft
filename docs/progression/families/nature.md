@@ -20,7 +20,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
 | Act | What opens |
 | --- | --- |
 | 0 | Dynamic trees everywhere, whole-tree felling (Logging XP from Core), seeds, mega seeds, dynamic mushrooms and cacti; seasons and crop fertility; wild bee nests (princesses and drones), the scoop; the calendar |
-| 1 | Analyzer and meter (hooks, to be the Breeder's Loupe and the Ledger's climate readout); season sensor (brass); cocoa and arid trees |
+| 1 | The Breeder's Loupe reads bees (Exile Genomics, #804; the analyzer is cut); the Ledger's climate readout in place of the meter (#807); season sensor (brass); cocoa and arid trees |
 | 2 | Apiary (silver, glass; Royal Comb later), frames, combs pressed on the Create press into beeswax, honey, propolis, royal jelly, silk; queens; wax decor; honey bread and porkchop; microscope and Apid Library (hooks); dendro potions (hook to cauldron brews) |
 | 3 | Mellarium, the alveary (bronze; energy cell on first electricity), mutator, temperature and humidity units, bee sorter, autolyzer (hook), ambrosia |
 | 4 | Nether trees and bees (infernal line), hot, twisting and deadly frames, twisted upgrade, steel frame housing, temporal simulator |
@@ -66,6 +66,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
 | Beeswax candle recipe | `minecraft:candle` |
 | Apiarist's guide, Dynamic Trees manual, first-join book | The Ledger |
 | Gyrofuge panel | (with the gyrofuge) |
+| Meter | The Ledger's climate readout (Home spread, #807) |
 
 Hidden, not cut: tree branches, roots and technical blocks (never items in play), the Woodland Staff (creative only),
 Serene Seasons' tab icon, and the honeyed wood decor set (no log or tree to complete it, and the jar has no recipes for
@@ -100,7 +101,9 @@ sets for the woods below. **Gaps (no species exists):**
    the recipe uses the comb and the silver stand-in is gone.
 4. **Meter folds into the Ledger's climate readout**
    What: the Ledger shows temperature and humidity where you stand. Why: one climate source. Where: Exile Core climate
-   (#21). Done when `complicated_bees:meter` is cut.
+   (#21). Done when `complicated_bees:meter` is cut. **Done 2026-11-30:** the Home spread reads the climate where you
+   stand when the book opens (°C and humidity; the tooltip says indoors or out, and the bee bands Complicated Bees reads
+   there), from `RoomClimates`; the meter is cut.
 5. **Rooty soil reads Core's soil**
    What: dynamic tree growth and seeding drain and need the same N-P-K as farmland; `diseaseChance` then stands for
    depleted soil. Why: one soil system. Where: Exile Core soil (#21) and `dynamictrees-server.toml`. Done when a tree on

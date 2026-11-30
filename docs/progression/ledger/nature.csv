@@ -103,7 +103,7 @@ complicated_bees,complicated_bees:twisted_upgrade,Twisted upgrade,item,4,"Shroom
 complicated_bees,complicated_bees:withered_upgrade,Withered upgrade,item,7,A Nether Star,,farming,46,keep,none,,
 complicated_bees,complicated_bees:endenic_upgrade,Endenic upgrade,item,8,"Dragon's breath, end stone",,farming,55,keep,none,,
 complicated_bees,complicated_bees:analyzer,Analyzer,item,1,"Brass, glass, redstone",exile:engineering_bench,farming,5,hook,core-hook,"Breeder's Loupe (Exile Core/the bee fork, #54): genes on the tooltip, no honey cost",Recipe moved to Act 1 brass; stays until the loupe lands
-complicated_bees,complicated_bees:meter,Meter,item,1,"Iron, glass, redstone",,farming,5,hook,core-hook,"The Ledger's climate readout (Exile Core climate, #21)",Shows temperature and humidity; one climate source
+complicated_bees,complicated_bees:meter,Meter,item,-,"Iron, glass, redstone",,,,cut,datapack,"The Ledger's climate readout (Home spread: where you stand, with the bee bands; #807)","One climate source: Core's room and outdoor reading, which bees already feel (#751)"
 complicated_bees,complicated_bees:microscope,Microscope,block,2,"Silver, brass, glass",,farming,10,hook,core-hook,The Ledger's Breeding page (#54): mutations learned once both parents are seen,Research grants +20% to a mutation; fits 'bad luck has a floor'
 complicated_bees,complicated_bees:apid_library,Apid Library,block,2,"Silver, glass, propolis, wax",,farming,10,hook,core-hook,The Ledger's Breeding page (#54),Species and mutation book in a block
 complicated_bees,complicated_bees:autolyzer,Autolyzer,block,3,Bronze and an analyzer,,farming,15,hook,core-hook,Breeder's Loupe (#54): no analysis step to automate,

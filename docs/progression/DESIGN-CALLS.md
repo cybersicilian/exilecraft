@@ -2871,3 +2871,9 @@ the measure of success is the curve.
    one place hunger bites before starving, it costs no code, and stamina already decides everything above it.
 8. **#84's draft numbers stand (rule 10).** Stomach size, density cap 100, spoilage days and the cuisine curve are
    drafts in `RulesConfig.DEFAULTS`; nothing waits on tuning them. Tune in play (#672, #673).
+
+## Nature hooks: the meter, tree tonics, vanilla bees (#807, #809, #811, 30 Nov 2026)
+
+1. **The meter folds into the Ledger.** The Home spread's last line reads °C and humidity where you stood when the book
+   opened, from Core's room or outdoor climate; its tooltip says indoors or out and the bee bands Complicated Bees
+   reads there. No item: the meter is cut. Default (rule 1, one climate source).

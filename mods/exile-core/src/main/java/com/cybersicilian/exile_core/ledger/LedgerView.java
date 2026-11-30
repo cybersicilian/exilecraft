@@ -8,6 +8,7 @@ import com.cybersicilian.exile.rules.Feats;
 import com.cybersicilian.exile.rules.Nutrients;
 import com.cybersicilian.exile.rules.Perks;
 import com.cybersicilian.exile.rules.Progress;
+import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.Stomach;
 import com.cybersicilian.exile.rules.XpCurve;
@@ -111,8 +112,22 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
      * isn't enclosed. bed and frontDoors are packed like plan.
      */
     public record Home(boolean present, boolean found, int width, int depth, int bed, int[] frontDoors,
-                       List<HomeRoom> rooms, double score, double multiplier, boolean rested) {
-        static final Home NONE = new Home(false, false, 0, 0, -1, new int[0], List.of(), 0, 1, true);
+                       List<HomeRoom> rooms, double score, double multiplier, boolean rested, Here here) {
+        static final Home NONE = new Home(false, false, 0, 0, -1, new int[0], List.of(), 0, 1, true, Here.NONE);
+    }
+
+    /**
+     * The climate where the player stood when the book opened (#807: Complicated Bees' meter folded in): the room's
+     * when in a closed one, else outdoors. beeTemperature and beeHumidity are the bee bands' lang keys, or "" without
+     * Complicated Bees.
+     */
+    public record Here(boolean read, double tempC, double humidity, boolean indoors, String beeTemperature,
+                       String beeHumidity) {
+        static final Here NONE = new Here(false, 0, 0, false, "", "");
+
+        public RoomClimate.Warmth warmth() { return RoomClimate.Warmth.of(tempC); }
+
+        public RoomClimate.Wetness wetness() { return RoomClimate.Wetness.of(humidity); }
     }
 
     // ---- Server: build --------------------------------------------------------------------------------------
@@ -392,6 +407,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         h.putDouble("score", data.homeScore());
         h.putDouble("mult", data.homeMultiplier());
         h.putBoolean("unrested", !data.rested());
+        h.put("here", writeHere(player));
         if (house == null) return h;
         h.putBoolean("found", house.found());
         int[] b = house.bounds;
@@ -423,6 +439,30 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         }
         h.put("rooms", rooms);
         return h;
+    }
+
+    /** {@link Here}, read on the server: the room's climate at the player's feet, or the outdoor one. */
+    static CompoundTag writeHere(ServerPlayer player) {
+        net.minecraft.world.level.Level level = player.level();
+        net.minecraft.core.BlockPos pos = player.blockPosition();
+        var room = com.cybersicilian.exile_core.world.RoomClimates.inRoom(level, pos);
+        var r = room != null ? room : com.cybersicilian.exile_core.world.RoomClimates.nearby(level, pos, true);
+        CompoundTag t = new CompoundTag();
+        t.putDouble("c", r.tempC());
+        t.putDouble("h", r.humidity());
+        t.putBoolean("indoors", room != null);
+        String[] bees = com.cybersicilian.exile_core.compat.bees.BeeRooms.bandKeys(level, pos);
+        if (bees != null) {
+            t.putString("bee_t", bees[0]);
+            t.putString("bee_h", bees[1]);
+        }
+        return t;
+    }
+
+    static Here readHere(CompoundTag t) {
+        if (!t.contains("c")) return Here.NONE;
+        return new Here(true, t.getDouble("c"), t.getDouble("h"), t.getBoolean("indoors"), t.getString("bee_t"),
+                t.getString("bee_h"));
     }
 
     // ---- Client: read ---------------------------------------------------------------------------------------
@@ -512,7 +552,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     static Home readHome(CompoundTag h) {
         if (!h.getBoolean("present")) {
             return new Home(false, false, 0, 0, -1, new int[0], List.of(), h.getDouble("score"),
-                    h.contains("mult") ? h.getDouble("mult") : 1, !h.getBoolean("unrested"));
+                    h.contains("mult") ? h.getDouble("mult") : 1, !h.getBoolean("unrested"), readHere(h.getCompound("here")));
         }
         List<HomeRoom> rooms = new ArrayList<>();
         ListTag rl = h.getList("rooms", Tag.TAG_COMPOUND);
@@ -525,7 +565,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         }
         return new Home(true, h.getBoolean("found"), h.getInt("w"), h.getInt("d"), h.contains("bed") ? h.getInt("bed") : -1,
                 h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"),
-                !h.getBoolean("unrested"));
+                !h.getBoolean("unrested"), readHere(h.getCompound("here")));
     }
 
     public SkillPage skill(Skill s) {

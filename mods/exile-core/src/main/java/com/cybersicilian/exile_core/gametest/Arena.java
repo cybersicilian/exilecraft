@@ -3,12 +3,18 @@ package com.cybersicilian.exile_core.gametest;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.commands.FillBiomeCommand;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 
 /**
@@ -76,6 +82,36 @@ public final class Arena {
     public static void clear(GameTestHelper helper, BlockPos center, int radius) {
         AABB box = new AABB(helper.absolutePos(center)).inflate(radius);
         helper.getLevel().getEntitiesOfClass(Entity.class, box, e -> !(e instanceof Player)).forEach(Entity::discard);
+    }
+
+    /**
+     * Runs {@code body} with the box {@code reach} blocks round the test's origin (heights -6 to 10) painted
+     * {@code biome}, then paints the old biome back. Biomes are read from jittered 4-block cells, so paint well past
+     * what the test reads.
+     */
+    public static void inBiome(GameTestHelper helper, ResourceKey<Biome> biome, int reach, Runnable body) {
+        ServerLevel level = helper.getLevel();
+        BlockPos from = helper.absolutePos(new BlockPos(-reach, -6, -reach)), to = helper.absolutePos(new BlockPos(reach, 10, reach));
+        Holder<Biome> before = level.getBiome(helper.absolutePos(new BlockPos(0, 2, 0)));
+        FillBiomeCommand.fill(level, from, to, level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(biome));
+        try {
+            body.run();
+        } finally {
+            FillBiomeCommand.fill(level, from, to, before);
+        }
+    }
+
+    /**
+     * A closed 7 x 7 glass room round (0, 2, 0), relative, its floor packed ice but for the middle: a room colder than
+     * any warm biome round it ({@code RoomClimates}). Open ground starts 4 blocks out.
+     */
+    public static void icedGlassRoom(GameTestHelper helper) {
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = 1; y <= 4; y++) {
+            boolean shell = Math.abs(x) == 3 || Math.abs(z) == 3 || y == 4;
+            boolean ice = !shell && y == 1 && (x != 0 || z != 0);
+            if (shell) helper.setBlock(new BlockPos(x, y, z), Blocks.GLASS);
+            else if (ice) helper.setBlock(new BlockPos(x, y, z), Blocks.PACKED_ICE);
+        }
     }
 
     private static List<ChunkPos> chunks(GameTestHelper helper, BlockPos a, BlockPos b) {

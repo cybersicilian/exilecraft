@@ -22,6 +22,8 @@ public final class BeeRooms {
     private static final String ENUMS = "com.accbdd.complicated_bees.bees.gene.enums.";
     private static final MethodHandle TEMPERATURE = fromValue("EnumTemperature");
     private static final MethodHandle HUMIDITY = fromValue("EnumHumidity");
+    private static final MethodHandle TEMPERATURE_AT = atPosition("EnumTemperature");
+    private static final MethodHandle HUMIDITY_AT = atPosition("EnumHumidity");
 
     private BeeRooms() {}
 
@@ -42,6 +44,21 @@ public final class BeeRooms {
         return r == null ? null : call(HUMIDITY, (float) r.humidity());
     }
 
+    /**
+     * What a bee at {@code pos} feels, as Complicated Bees' own lang keys ({@code gene.complicated_bees.temperature.*},
+     * {@code .humidity.*}): its position reading, so a room's through the mixins. Null without the mod. Server only;
+     * the Ledger's climate readout shows it in place of the mod's meter (#807).
+     */
+    public static String[] bandKeys(Level level, BlockPos pos) {
+        if (TEMPERATURE_AT == null || HUMIDITY_AT == null) return null;
+        try {
+            Object t = TEMPERATURE_AT.invoke(level, pos), h = HUMIDITY_AT.invoke(level, pos);
+            return new String[] {"gene.complicated_bees.temperature." + t, "gene.complicated_bees.humidity." + h};
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
     private static RoomClimate.Reading reading(Level level, BlockPos pos) {
         if (level == null || level.isClientSide() || level.getBiome(pos).is(BiomeTags.IS_NETHER)) return null;
         return RoomClimates.inRoom(level, pos);
@@ -54,6 +71,10 @@ public final class BeeRooms {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    private static MethodHandle atPosition(String type) {
+        return com.cybersicilian.exile_core.compat.ByName.method(ENUMS + type, "getFromPosition", true, ENUMS + type, Level.class, BlockPos.class);
     }
 
     private static MethodHandle fromValue(String type) {
