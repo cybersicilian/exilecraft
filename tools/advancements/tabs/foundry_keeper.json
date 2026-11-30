@@ -1,0 +1,197 @@
+{
+  "tab": "foundry_keeper",
+  "mod": "exile_frontier",
+  "act": 4,
+  "title": "The Foundry Keeper",
+  "description": "The Keeper is scrap and the Foundry's heart is cold. Below it, the way to the heat.",
+  "icon": "exile_frontier:keepers_crucible",
+  "background": "minecraft:textures/block/polished_blackstone_bricks.png",
+  "nodes": {
+    "sealed_door": {
+      "hidden": true,
+      "icon": "exile_frontier:descent_gate",
+      "title": "The sealed stair",
+      "description": "Under the Wake Hall the stair goes down and down, and stops at a door cast shut. The Foundry stone won't take a pick.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "exile_frontier:sealed",
+          "match": "descent|cast_lock|keeper_seal"
+        }
+      ],
+      "notes": [
+        "exile_frontier:descent_sealed"
+      ]
+    },
+    "keeper": {
+      "parent": "sealed_door",
+      "frame": "challenge",
+      "icon": "exile_frontier:keepers_crucible",
+      "title": "The Keeper",
+      "description": "It's cast iron and it still works, tending ledgers no one reads. It holds the Archivist in chains, and the key to every door down here.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "exile_frontier:foundry_keeper"
+        },
+        {
+          "kind": "have",
+          "match": "exile_frontier:keepers_crucible"
+        }
+      ]
+    },
+    "scorchsteel": {
+      "parent": "keeper",
+      "frame": "goal",
+      "icon": "exile_frontier:scorchsteel_ingot",
+      "title": "Scorchsteel",
+      "description": "Steel that the Keeper's furnaces made, harder than anything I've cast myself.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:scorchsteel_ingot"
+        }
+      ]
+    },
+    "nether": {
+      "parent": "keeper",
+      "frame": "goal",
+      "required": false,
+      "icon": "minecraft:obsidian",
+      "title": "Into the Nether",
+      "description": "The Keeper's fall cracked something open. Past a frame of black glass, lit, there's somewhere hotter than the foundry.",
+      "criteria": [
+        {
+          "kind": "dimension",
+          "match": "minecraft:the_nether"
+        }
+      ]
+    },
+    "foundry": {
+      "parent": "nether",
+      "frame": "goal",
+      "required": false,
+      "icon": "tconstruct:foundry_controller",
+      "title": "A hotter foundry",
+      "description": "The smeltery can't get hot enough for what's down here. Scorched brick round a fiercer controller might melt it, and mix metals the smeltery can't.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "tconstruct:foundry_controller"
+        },
+        {
+          "kind": "have",
+          "match": "alloyed:steel_ingot"
+        }
+      ]
+    },
+    "fortress": {
+      "parent": "nether",
+      "required": false,
+      "icon": "minecraft:nether_bricks",
+      "title": "Black brick halls",
+      "description": "Out over the lava there are bridges of dark brick that nobody here built. Whoever did left their dead on guard.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": "minecraft:fortress"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "frogport": {
+      "parent": "keeper",
+      "required": false,
+      "icon": "create:package_frogport",
+      "title": "Parcel post",
+      "description": "Carrying everything myself is the slow way. Things boxed and labelled could be sent along and caught at the other end.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:packager"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:package_frogport"
+        },
+        {
+          "kind": "have",
+          "match": "create:cardboard_package_*"
+        }
+      ]
+    },
+    "pylons": {
+      "after": [
+        "exile_frontier:first_spark/spark"
+      ],
+      "required": false,
+      "icon": "light_bulb_addon_create_crafts_and__addions:pylon_top",
+      "title": "High voltage",
+      "description": "Low wire loses half its power over a long run. Stepped up and strung high on steel towers, it could reach the far side of the valley.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "light_bulb_addon_create_crafts_and__addions:pylon_foot"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "light_bulb_addon_create_crafts_and__addions:transformer"
+        }
+      ]
+    },
+    "balloon": {
+      "parent": "keeper",
+      "required": false,
+      "icon": "aeronautics:adjustable_burner",
+      "title": "Hot air",
+      "description": "Heat rises. A big enough bag of it, with a burner underneath, would lift more than smoke.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "aeronautics:*_envelope"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "aeronautics:adjustable_burner"
+        }
+      ]
+    },
+    "twilight": {
+      "frame": "challenge",
+      "hidden": true,
+      "required": false,
+      "icon": "twilightforest:naga_scale",
+      "title": "The Naga",
+      "description": "A pool ringed with flowers opened onto a forest of endless dusk. Something long and scaled guards a courtyard there.",
+      "criteria": [
+        {
+          "kind": "dimension",
+          "match": "twilightforest:twilight_forest"
+        },
+        {
+          "kind": "kill",
+          "match": "twilightforest:naga"
+        }
+      ]
+    }
+  }
+}

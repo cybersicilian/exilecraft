@@ -6,6 +6,13 @@ A NeoForge 21.1 mod for Minecraft 1.21.1, made in Modlab for Minecraft.
 - `./gradlew build` builds `build/libs/` and copies the jar to `dist/exile_core.jar`.
 - Modlab's Install links `dist/exile_core.jar` into the instance's `mods/` folder; Uninstall removes only that link.
 
+## Progression on advancements (2026-11-30)
+
+The Leads quest book is gone; progression is recorded in vanilla advancements, one tab per act and per trade, with the
+player's act read from the act tabs' roots (`progress/`: `Acts`, `Progress`, `ProgressTriggers`, `ProgressTabs`,
+`ActCard`). The Ledger's Tree bookmark opens the advancement screen. Guide:
+[docs/progression/advancements.md](../../docs/progression/advancements.md).
+
 ## Jev, the judge (server only)
 
 On server start (dedicated or integrated) Exile Core installs Jev, TypeSafe System One, as `ExileServices.judge()`

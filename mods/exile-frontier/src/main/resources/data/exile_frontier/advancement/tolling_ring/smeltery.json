@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/root",
+  "display": {
+    "icon": {
+      "id": "tconstruct:smeltery_controller"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.smeltery"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.smeltery.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "tconstruct:smeltery_controller",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "minecraft:iron_ingot",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/copper"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

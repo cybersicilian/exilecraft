@@ -6,7 +6,7 @@ The wayside (2026-11-29, `main`, most of it rode in the sweeps 700a8fc0 and a99d
 
 Named geography and maps (2026-11-29, uncommitted; [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485), [#520](https://github.com/cybersicilian/friendsgiving-mc-27/issues/520)): named regions, rivers, lakes, peaks, villages and landmarks, nested; finds credit the first finder and train Exploration; compass bar and location tag; vanilla maps inked and lettered; the atlas (auto next map, minimap). Detail: [docs/worldgen.md](docs/worldgen.md), "Named geography", "Maps and the atlas".
 
-Leads, the pack's quests (2026-11-29, `main`): Core's quests in the Ledger, 43 leads in 10 chapters (Acts 2-3 lack bosses, 10-11 content). Detail and gaps: [docs/leads.md](docs/leads.md); open #259, #260, #470.
+Leads, the pack's quests (2026-11-29, `main`): Core's quests in the Ledger, 43 leads in 10 chapters (Acts 2-3 lack bosses, 10-11 content). Replaced on 2026-11-30 by advancements: [docs/progression/advancements.md](docs/progression/advancements.md); open #259, #260, #470.
 
 Ammo stores and turrets (2026-11-29, `main`, uncommitted at writing; #477, #478, #479): arrow rack, ammo crate and munitions rack (tag-filtered storage boxes; opening one refills the ammo slots), the arrow turret (Act 1) and CBC fire control (Act 3) in Core's `defense/`. Detail: [docs/ammo-and-turrets.md](docs/ammo-and-turrets.md).
 

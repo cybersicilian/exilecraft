@@ -1,0 +1,119 @@
+{
+  "tab": "slag_regent",
+  "mod": "exile_frontier",
+  "act": 5,
+  "title": "Heat and Storm",
+  "description": "Its gimbal still turns. With it, I could stay in the air.",
+  "icon": "exile_frontier:kindled_crucible",
+  "background": "minecraft:textures/block/basalt_side.png",
+  "nodes": {
+    "regent": {
+      "after": [
+        "exile_frontier:foundry_keeper/scorchsteel"
+      ],
+      "frame": "challenge",
+      "icon": "exile_frontier:kindled_crucible",
+      "title": "The Slag Regent",
+      "description": "Past the Foundry the Nether forges still burn, kept hot by an overseer made of their own slag. A crucible kindled in that heat would call it.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:kindled_crucible"
+        },
+        {
+          "kind": "kill",
+          "match": "exile_frontier:slag_regent"
+        },
+        {
+          "kind": "have",
+          "match": "exile_frontier:cinderite_ingot"
+        }
+      ]
+    },
+    "orrery": {
+      "after": [
+        "exile_frontier:foundry_keeper/keeper"
+      ],
+      "frame": "challenge",
+      "icon": "exile_frontier:storm_lens",
+      "title": "The Gale Orrery",
+      "description": "In thunderstorms on the high peaks a brass orrery spins wild, reading stars that already fell. A lens held up to the lightning would bring it in close.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "exile_frontier:storm_lens"
+        },
+        {
+          "kind": "kill",
+          "match": "exile_frontier:gale_orrery"
+        },
+        {
+          "kind": "have",
+          "match": "exile_frontier:orrery_gimbal"
+        }
+      ]
+    },
+    "aether": {
+      "parent": "orrery",
+      "frame": "goal",
+      "required": false,
+      "icon": "minecraft:glowstone",
+      "title": "Above the clouds",
+      "description": "The storm cleared, and past where it was there's another sky. Something bright and still, framed like a door, might open onto it.",
+      "criteria": [
+        {
+          "kind": "dimension",
+          "match": "aether:the_aether"
+        }
+      ]
+    },
+    "aether_dungeons": {
+      "parent": "aether",
+      "frame": "challenge",
+      "required": false,
+      "icon": "aether:sentry_stone",
+      "title": "The Slider",
+      "description": "A bronze vault in the clouds, and in it a block of stone that moves when I'm not looking, hard and fast.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "aether:slider"
+        }
+      ]
+    },
+    "rails": {
+      "parent": "regent",
+      "required": false,
+      "icon": "create:track_station",
+      "title": "Running a line",
+      "description": "Carts get stuck and roads are slow. Track between two stations, and a train that knows its stops, would bring the ore home without me.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:track_station",
+          "count": 2
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:controls"
+        }
+      ]
+    },
+    "dead_king": {
+      "frame": "challenge",
+      "hidden": true,
+      "required": false,
+      "icon": "irons_spellbooks:blood_vial",
+      "title": "The Dead King",
+      "description": "There's a crypt under the old graves, and something on a throne in it that still wears a crown.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "irons_spellbooks:dead_king"
+        }
+      ]
+    }
+  }
+}

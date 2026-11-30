@@ -1,0 +1,42 @@
+{
+  "parent": "exile_frontier:foundry_keeper/sealed_door",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:keepers_crucible"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.keeper"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.keeper.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "exile_frontier:foundry_keeper",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_frontier:keepers_crucible",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

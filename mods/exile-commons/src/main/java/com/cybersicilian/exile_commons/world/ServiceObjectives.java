@@ -14,7 +14,7 @@ public final class ServiceObjectives {
     public static void register(BiPredicate<ServerPlayer, String> source) { SOURCES.add(source); }
 
     public static boolean done(ServerPlayer player, String objective) {
-        return com.cybersicilian.exile_core.leads.ExileLeads.knows(player, objective)
+        return com.cybersicilian.exile_core.progress.Progress.knows(player, objective)
                 || SettlementData.get(player.server).hasFlag(objective)
                 || SOURCES.stream().anyMatch(source -> source.test(player, objective));
     }

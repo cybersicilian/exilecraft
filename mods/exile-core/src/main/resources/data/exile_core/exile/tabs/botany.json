@@ -1,0 +1,25 @@
+{
+  "root": "exile_core:botany/root",
+  "nodes": [
+    "exile_core:botany/petals",
+    "exile_core:botany/apothecary",
+    "exile_core:botany/mana_pool",
+    "exile_core:botany/infusion",
+    "exile_core:botany/runes",
+    "exile_core:botany/terrasteel",
+    "exile_core:botany/gaia"
+  ],
+  "required": [
+    "exile_core:botany/petals",
+    "exile_core:botany/apothecary",
+    "exile_core:botany/mana_pool",
+    "exile_core:botany/infusion",
+    "exile_core:botany/runes",
+    "exile_core:botany/terrasteel",
+    "exile_core:botany/gaia"
+  ],
+  "notes": {},
+  "flags": {
+    "resonance": "exile_core:botany/mana_pool"
+  }
+}

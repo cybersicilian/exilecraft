@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "exile_frontier:kindled_crucible"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.root"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/basalt_side.png",
+    "show_toast": false,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/sealed_door",
+          "exile_frontier:foundry_keeper/keeper",
+          "exile_frontier:foundry_keeper/scorchsteel"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

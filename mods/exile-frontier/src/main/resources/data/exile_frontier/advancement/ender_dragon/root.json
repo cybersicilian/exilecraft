@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_egg"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.root"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/end_stone.png",
+    "show_toast": false,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/three_skulls",
+          "exile_frontier:wither/wither_falls",
+          "exile_frontier:wither/beacon",
+          "exile_frontier:wither/network"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

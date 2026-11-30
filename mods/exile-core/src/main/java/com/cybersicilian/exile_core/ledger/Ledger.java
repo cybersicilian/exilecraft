@@ -58,7 +58,7 @@ public final class Ledger {
 
     /** The choices the book can make. */
     /** DRAFT's arg is the kept cards' keys joined by commas. */
-    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, PIN, CONTEST_ROOM, READ_BOOK }
+    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, CONTEST_ROOM, READ_BOOK }
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -106,11 +106,8 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /**
-     * Server to client: what the HUD shows without the book (the multiplier, how many level-up offers wait, and the
-     * pinned lead's next step, which the inventory ribbon sketches, #263).
-     */
-    public record Hud(float multiplier, float meals, float home, int drafts, boolean noCalories, Pin pin)
+    /** Server to client: what the HUD shows without the book (the multiplier, how many level-up offers wait). */
+    public record Hud(float multiplier, float meals, float home, int drafts, boolean noCalories)
             implements CustomPacketPayload {
         public static final Type<Hud> TYPE = new Type<>(id("ledger_hud"));
         public static final StreamCodec<FriendlyByteBuf, Hud> CODEC = StreamCodec.of(
@@ -120,52 +117,21 @@ public final class Ledger {
                     buf.writeFloat(h.home);
                     buf.writeVarInt(h.drafts);
                     buf.writeBoolean(h.noCalories);
-                    buf.writeUtf(h.pin.kind);
-                    buf.writeUtf(h.pin.sketch);
-                    buf.writeUtf(h.pin.match);
                 },
-                buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readBoolean(),
-                        new Pin(buf.readUtf(), buf.readUtf(), buf.readUtf())));
+                buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readBoolean()));
 
-        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, false, Pin.NONE);
+        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, false);
 
         public boolean waiting() { return drafts > 0; }
 
         /** Equal up to rounding the HUD can't show. */
         boolean sameAs(Hud o) {
             return o != null && Math.abs(multiplier - o.multiplier) < 0.005f && Math.abs(meals - o.meals) < 0.005f
-                    && Math.abs(home - o.home) < 0.005f && drafts == o.drafts && noCalories == o.noCalories
-                    && pin.equals(o.pin);
+                    && Math.abs(home - o.home) < 0.005f && drafts == o.drafts && noCalories == o.noCalories;
         }
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
-    }
-
-    /** The pinned lead's next unfinished step, as its page sketches it ("" for a part it lacks); NONE when nothing is pinned. */
-    public record Pin(String kind, String sketch, String match) {
-        public static final Pin NONE = new Pin("", "", "");
-
-        public boolean none() { return sketch.isEmpty() && match.isEmpty(); }
-
-        /** The step as the Leads page reads it, so the ribbon draws the same sketch. */
-        public LedgerView.StepLine line() {
-            return new LedgerView.StepLine(kind, sketch.isEmpty() ? null : sketch, match.isEmpty() ? null : match, null, 0, 1, null);
-        }
-
-        static Pin of(ServerPlayer player) {
-            var lp = com.cybersicilian.exile_core.leads.ExileLeads.of(player);
-            String id = lp.pinned();
-            var lead = id == null || !lp.isOpen(id) ? null : com.cybersicilian.exile_core.leads.ExileLeads.book().lead(id);
-            if (lead == null) return NONE;
-            for (int i = 0; i < lead.steps().size(); i++) {
-                var st = lead.steps().get(i);
-                if (lp.count(id, i) >= st.count()) continue;
-                return new Pin(st.kind().name().toLowerCase(Locale.ROOT), st.sketch() == null ? "" : st.sketch(),
-                        st.match() == null ? "" : st.match());
-            }
-            return NONE;
-        }
     }
 
     /**
@@ -181,25 +147,11 @@ public final class Ledger {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /**
-     * Server to client: the Leads changed (a lead written in or a step ticked: {@code small}; a lead or chapter
-     * closed: not). The HUD shows the quill mark and the Leads ribbon keeps a dot until read.
-     */
-    public record Led(boolean small) implements CustomPacketPayload {
-        public static final Type<Led> TYPE = new Type<>(id("ledger_led"));
-        public static final StreamCodec<FriendlyByteBuf, Led> CODEC = StreamCodec.of(
-                (buf, l) -> buf.writeBoolean(l.small), buf -> new Led(buf.readBoolean()));
-
-        @Override
-        public Type<? extends CustomPacketPayload> type() { return TYPE; }
-    }
-
     /** Client-side handlers, set by the client init so this class never loads client code on a server. */
     public static volatile Consumer<Pages> onPages = p -> {};
     public static volatile Consumer<Gain> onGain = g -> {};
     public static volatile Consumer<Hud> onHud = h -> {};
     public static volatile Consumer<Noted> onNoted = n -> {};
-    public static volatile Consumer<Led> onLed = l -> {};
 
     private static final Map<UUID, Hud> SENT = new HashMap<>();
 
@@ -214,8 +166,7 @@ public final class Ledger {
                 .playToClient(Pages.TYPE, Pages.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onPages.accept(msg)))
                 .playToClient(Gain.TYPE, Gain.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onGain.accept(msg)))
                 .playToClient(Hud.TYPE, Hud.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onHud.accept(msg)))
-                .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.accept(msg)))
-                .playToClient(Led.TYPE, Led.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onLed.accept(msg))));
+                .playToClient(Noted.TYPE, Noted.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> onNoted.accept(msg))));
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0) return;
             syncHud(p, false);
@@ -238,12 +189,6 @@ public final class Ledger {
         ToClient.send(player, new Noted(true));
     }
 
-    /** The Leads changed: a quill scratch for a small change (closing has its own sound), and the HUD's quill. */
-    public static void led(ServerPlayer player, boolean small) {
-        if (small) player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.3f, 1.6f);
-        ToClient.send(player, new Led(small));
-    }
-
     public static void sendPages(ServerPlayer player) {
         ToClient.send(player, new Pages(LedgerView.write(player)));
     }
@@ -252,7 +197,7 @@ public final class Ledger {
         PlayerData d = ExileXp.of(player);
         Progress p = d.progress();
         return new Hud((float) d.multiplier(), (float) d.mealsMultiplier(), (float) d.homeMultiplier(),
-                p.draftsPending(), d.starvedOfXp(), Pin.of(player));
+                p.draftsPending(), d.starvedOfXp());
     }
 
     public static void syncHud(ServerPlayer player, boolean force) {
@@ -302,11 +247,6 @@ public final class Ledger {
                 ok = s != null && SkillTable.constellation(s).map(con -> p.makeLegendary(s, con)).orElse(false);
                 said = Component.translatable(ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary",
                         SkillTable.name(arg));
-            }
-            case PIN -> {
-                var lp = com.cybersicilian.exile_core.leads.ExileLeads.of(player);
-                ok = lp.pin(arg.isEmpty() || arg.equals(lp.pinned()) ? null : arg);
-                said = Component.empty();
             }
             case CONTEST_ROOM -> {
                 int i;

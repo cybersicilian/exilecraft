@@ -1,0 +1,33 @@
+{
+  "parent": "exile_frontier:foundry_keeper/root",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:descent_gate"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.sealed_door"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.sealed_door.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "exile_frontier:sealed",
+        "match": "descent|cast_lock|keeper_seal",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

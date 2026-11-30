@@ -1,0 +1,45 @@
+{
+  "parent": "exile_commons:commons/root",
+  "display": {
+    "icon": {
+      "id": "exile_commons:charter"
+    },
+    "title": {
+      "translate": "exile_commons.adv.commons.founding"
+    },
+    "description": {
+      "translate": "exile_commons.adv.commons.founding.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_commons:charter",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/roof"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

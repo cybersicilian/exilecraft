@@ -1,6 +1,11 @@
-# The Leads plot: every chapter, Act 0 to Afterlight (draft, 2026-11-29)
+# The progression plot: every tab, Act 0 to Afterlight (draft, 2026-11-29)
 
-The plan for the quest line. [leads.md](leads.md) is the system; this is what goes in it. It answers
+**2026-11-30:** the Leads are gone; each chapter below is now an advancement tab and each lead a node (Ian: "ditch
+the quest book and all advancements"). The system is [progression/advancements.md](progression/advancements.md); the
+sources are `tools/advancements/tabs/`. What was built from this plot, and what was skipped or approximated, is in
+DESIGN-CALLS § "Progression on advancements". Read "lead" as "node" and "chapter" as "tab" below.
+
+The plan for the quest line. It answers
 [#260](https://github.com/cybersicilian/friendsgiving-mc-27/issues/260): a chapter for every act, each ending on the lead
 that opens the next. Sources: the 43 leads in the game today, the act table in
 [progression/README.md](progression/README.md), the boss ladder in [bosses/README.md](bosses/README.md), the story in

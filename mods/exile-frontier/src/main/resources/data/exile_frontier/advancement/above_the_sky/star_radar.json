@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/orbit",
+  "display": {
+    "icon": {
+      "id": "celestech:star_radar"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.star_radar"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.star_radar.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "celestech:star_radar",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

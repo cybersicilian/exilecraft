@@ -1,23 +1,8 @@
 package com.cybersicilian.exile_commons.resident.verbs;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
-
 /** The specialists' verbs' arithmetic and choices, with no Minecraft types, so they are unit tested. */
 public final class VerbRules {
     private VerbRules() {
-    }
-
-    /** An open lead the Wayfinder could name: its id, its chapter's act and its order in the chapter. */
-    public record Candidate(String id, int act, int order) {
-    }
-
-    /** The lead to name: the pinned one while it is open, else the earliest open lead by act, then order, then id. */
-    public static Optional<String> nextLead(List<Candidate> open, String pinned) {
-        if (pinned != null && open.stream().anyMatch(c -> c.id().equals(pinned))) return Optional.of(pinned);
-        return open.stream().min(Comparator.comparingInt(Candidate::act).thenComparingInt(Candidate::order)
-                .thenComparing(Candidate::id)).map(Candidate::id);
     }
 
     /**

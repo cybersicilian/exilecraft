@@ -1,0 +1,21 @@
+{
+  "root": "exile_core:critters/root",
+  "nodes": [
+    "exile_core:critters/net",
+    "exile_core:critters/jar",
+    "exile_core:critters/terrarium",
+    "exile_core:critters/companion",
+    "exile_core:critters/dig_site",
+    "exile_core:critters/moa"
+  ],
+  "required": [
+    "exile_core:critters/net",
+    "exile_core:critters/jar",
+    "exile_core:critters/terrarium",
+    "exile_core:critters/companion",
+    "exile_core:critters/dig_site",
+    "exile_core:critters/moa"
+  ],
+  "notes": {},
+  "flags": {}
+}

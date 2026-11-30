@@ -1,0 +1,31 @@
+{
+  "progress.quill": {
+    "subtitle": "exile_core.subtitle.progress.quill",
+    "sounds": [
+      {
+        "name": "minecraft:ui.cartography_table.take_result",
+        "type": "event"
+      }
+    ]
+  },
+  "progress.seal": {
+    "subtitle": "exile_core.subtitle.progress.seal",
+    "sounds": [
+      {
+        "name": "minecraft:item.honeycomb.wax_on",
+        "type": "event",
+        "volume": 0.8
+      }
+    ]
+  },
+  "progress.bell": {
+    "subtitle": "exile_core.subtitle.progress.bell",
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.use",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  }
+}

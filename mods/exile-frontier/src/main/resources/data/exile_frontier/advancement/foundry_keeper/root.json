@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "exile_frontier:keepers_crucible"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.root"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/polished_blackstone_bricks.png",
+    "show_toast": false,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/spark",
+          "exile_frontier:first_spark/drawers",
+          "exile_frontier:first_spark/monument"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

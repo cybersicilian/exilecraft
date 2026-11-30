@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    }
+  ],
+  "parent": "exile_frontier:ender_dragon/dragon_falls",
+  "display": {
+    "icon": {
+      "id": "celestech:rocket_shipyard"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.shipyard"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.shipyard.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "celestech:rocket_shipyard",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "celestech:mission_tablet",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

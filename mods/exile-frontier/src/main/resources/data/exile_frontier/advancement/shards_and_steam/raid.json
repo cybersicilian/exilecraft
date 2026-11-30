@@ -1,0 +1,40 @@
+{
+  "parent": "exile_frontier:shards_and_steam/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.raid"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.raid.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "minecraft:hero_of_the_village"
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:tolling_ring/bellbronze"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "exile_core:landfall/twist",
+  "display": {
+    "icon": {
+      "id": "exile_core:bow_drill"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.fire"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.fire.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:bow_drill",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "#minecraft:campfires",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

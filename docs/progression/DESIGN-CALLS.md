@@ -3280,3 +3280,34 @@ Ian's call: fluids keep their age, it averages out naturally, and age matters on
    keys name, a cook below the level may get suspicious stew instead (the pot's no-match result). The stockpot move's
    keys now name the `kaleidoscope_cookery:stockpot` and `flex_stockpot` machines (6 keys became 130).
 3. Both blocks joined `exile_core:kitchen/vessels`, so their last user is the cook the gate reads.
+
+## Progression on advancements; Leads and other advancements gone (30 Nov 2026)
+
+Ian: "Let's ditch the quest book and all advancements, and then use the advancement system to rework the entire
+progression system." Guide: [advancements.md](advancements.md).
+
+1. **Tabs (Ian's card).** One tab per act plus the trade tabs leads-plot.md planned. The old Leads convert one lead
+   to one node; their plot (leads-plot.md) is now the plan for the tree.
+2. **Record only (Ian's card).** Advancements record and guide. The act moved onto them (an act tab's root); the
+   readers that already used the act keep reading it. No new gate names an advancement, so README rule 12 (soft gates)
+   is untouched. A node's `after` is a criterion, not a gate on any verb: steps still count from the first login, so a
+   player who ran ahead earns the node the moment its `after` is met (the Leads' rule, kept).
+3. **Bespoke toast (Ian's card).** A parchment slip, icon and title in ink; tasks are a quill scratch, goals add a red
+   wax seal, challenges a gold seal and a low bell. Act roots show the act title card instead of a toast. Chat
+   announces challenges and act openings only (default applied).
+4. **Better Advancements (Ian's card)** draws the tree; the Ledger's old Leads ribbon opens it.
+5. **What stays as an invisible switch** (default applied): advancements with no display that aren't recipe unlocks,
+   and the `silent` list (Twilight Forest's progress locks, our boss switches under `twilightforest:exile/` and
+   `aether:exile/`), loaded without display or parent. Recipe unlocks go: EMI is the recipe viewer.
+6. **Town refusals** leave the Ledger with the Leads spread; the refusing resident and the Wayfinder's Help name
+   them (default applied). The pinned-lead ribbon (#263) goes with the spread.
+7. **Old flags** (`fire`, `pottery`, `exile_frontier:steam` …) map to their nodes in each tab's sidecar, so
+   `Progress.knows` answers the old names; new readers name the advancement.
+8. **Content built from the plot** (defaults applied, agents' choices kept): 22 tabs, 149 nodes. The 43 old leads
+   converted one to one; 50 new act nodes, all `required: false` so only the old boss chain opens the next act; 58
+   trade nodes in 12 tabs. The Aether's bosses follow the ledger's acts (the Slider at 5, the Valkyrie Queen at 6, the
+   Sun Spirit at 7), not the plot's "all at 5". Steps whose trigger doesn't exist yet are approximated by the product
+   (carry it, place it) and listed in #907; rows waiting on content (#13's Splinter Matriarch and Mossback Engine,
+   residents, invasions #422) are left out until it lands. `ender_dragon/eyes` checks standing in a stronghold
+   (vanilla's `follow_ender_eye` is stripped). An advancement the server doesn't know (its mod missing) never blocks
+   an `after` or an act's opening, as a missing lead never blocked.

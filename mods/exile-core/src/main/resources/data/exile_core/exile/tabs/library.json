@@ -1,0 +1,15 @@
+{
+  "root": "exile_core:library/root",
+  "nodes": [
+    "exile_core:library/library",
+    "exile_core:library/liquid_resonance",
+    "exile_core:library/blaze_enchanter"
+  ],
+  "required": [
+    "exile_core:library/library",
+    "exile_core:library/liquid_resonance",
+    "exile_core:library/blaze_enchanter"
+  ],
+  "notes": {},
+  "flags": {}
+}

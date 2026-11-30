@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ],
+  "parent": "exile_frontier:tolling_ring/smeltery",
+  "display": {
+    "icon": {
+      "id": "tfmg:coal_coke"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.coke"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.coke.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tfmg:coal_coke",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tfmg:cast_iron_ingot",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

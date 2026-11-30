@@ -1,0 +1,64 @@
+{
+  "parent": "exile_frontier:slag_regent/root",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:kindled_crucible"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.regent"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.regent.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_frontier:kindled_crucible",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "exile_frontier:slag_regent",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_frontier:cinderite_ingot",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:foundry_keeper/scorchsteel"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

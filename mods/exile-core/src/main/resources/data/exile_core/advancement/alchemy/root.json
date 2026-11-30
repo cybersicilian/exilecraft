@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "exile_core:draught"
+    },
+    "title": {
+      "translate": "exile_core.adv.alchemy.root"
+    },
+    "description": {
+      "translate": "exile_core.adv.alchemy.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/mud_bricks.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:clay_cauldron|exile_core:cauldron",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

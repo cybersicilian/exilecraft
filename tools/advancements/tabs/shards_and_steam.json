@@ -1,0 +1,109 @@
+{
+  "tab": "shards_and_steam",
+  "mod": "exile_frontier",
+  "act": 2,
+  "title": "Shards and Steam",
+  "description": "Steam turns the shafts now, and the grey metals have their uses. The deep water lets me breathe.",
+  "icon": "create:fluid_tank",
+  "background": "minecraft:textures/block/copper_block.png",
+  "nodes": {
+    "steam": {
+      "after": [
+        "exile_frontier:tolling_ring/bellbronze"
+      ],
+      "frame": "goal",
+      "icon": "create:fluid_tank",
+      "title": "Steam",
+      "description": "The Ring's bronze took heat without warping. A sealed tank over a fire, water fed in, and the pressure has to go somewhere: into a piston, into a shaft.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:fluid_tank"
+        },
+        {
+          "kind": "have",
+          "match": "create:steam_engine"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create:steam_engine"
+        }
+      ],
+      "flags": [
+        "steam"
+      ]
+    },
+    "grey_metals": {
+      "after": [
+        "exile_frontier:tolling_ring/bellbronze"
+      ],
+      "icon": "chemlib:lead_ingot",
+      "title": "Grey Metals",
+      "description": "Heavy grey ore in the deeper stone, and a brighter one beside it that tarnishes black in a day. Neither takes an edge. Both might be good for something else.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "chemlib:lead_ingot"
+        },
+        {
+          "kind": "have",
+          "match": "chemlib:silver_ingot"
+        }
+      ]
+    },
+    "heart_of_the_sea": {
+      "after": [
+        "exile_frontier:tolling_ring/bellbronze"
+      ],
+      "frame": "goal",
+      "icon": "minecraft:heart_of_the_sea",
+      "title": "The Heart of the Sea",
+      "description": "Old maps mark chests under the sand, and one held something that pulses like it's breathing. Ringed in prismarine, it might let me breathe too.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:heart_of_the_sea"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "minecraft:conduit"
+        }
+      ]
+    },
+    "cave_biomes": {
+      "hidden": true,
+      "required": false,
+      "icon": "alexscaves:amber_curiosity",
+      "title": "Under the under",
+      "description": "Some caves go down into places that shouldn't fit under the world: an old jungle, rock that pulls at my tools. Each has something worth bringing back.",
+      "criteria": [
+        {
+          "kind": "biome",
+          "match": "alexscaves:*"
+        },
+        {
+          "kind": "have",
+          "match": "alexscaves:amber_curiosity|alexscaves:tough_hide|alexscaves:raw_scarlet_neodymium|alexscaves:raw_azure_neodymium|alexscaves:pearl|alexscaves:caramel|alexscaves:moth_dust"
+        }
+      ]
+    },
+    "raid": {
+      "after": [
+        "exile_frontier:tolling_ring/bellbronze"
+      ],
+      "required": false,
+      "icon": "minecraft:bell",
+      "title": "Held the line",
+      "description": "The Hollowed come in a muster under banners, and they don't stop at one wave. Standing my ground until the last of them falls would be worth something.",
+      "criteria": [
+        {
+          "kind": "raw",
+          "trigger": "minecraft:hero_of_the_village"
+        }
+      ]
+    }
+  }
+}

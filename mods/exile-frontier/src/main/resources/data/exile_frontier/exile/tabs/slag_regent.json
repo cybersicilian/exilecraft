@@ -1,0 +1,18 @@
+{
+  "root": "exile_frontier:slag_regent/root",
+  "act": 5,
+  "nodes": [
+    "exile_frontier:slag_regent/regent",
+    "exile_frontier:slag_regent/orrery",
+    "exile_frontier:slag_regent/aether",
+    "exile_frontier:slag_regent/aether_dungeons",
+    "exile_frontier:slag_regent/rails",
+    "exile_frontier:slag_regent/dead_king"
+  ],
+  "required": [
+    "exile_frontier:slag_regent/regent",
+    "exile_frontier:slag_regent/orrery"
+  ],
+  "notes": {},
+  "flags": {}
+}

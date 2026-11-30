@@ -1,0 +1,43 @@
+{
+  "parent": "exile_core:landfall/twist",
+  "display": {
+    "icon": {
+      "id": "exile_core:stick_post"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.keep"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.keep.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "stockpile",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "exile_core:basket|exile_core:*_crate|exile_core:hide_sack|exile_core:crock|exile_core:storage_jar",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

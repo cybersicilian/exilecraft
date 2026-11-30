@@ -1,0 +1,123 @@
+# Progression on advancements
+
+Ian, 2026-11-30: "Let's ditch the quest book and all advancements, and then use the advancement system to rework the
+entire progression system." His calls (question cards, same day):
+
+- **Tabs**: one tab per act (Landfall … Above the Sky), each rooted at the act's opening and ending at its boss, plus
+  **trade tabs** (Kitchen, Fields, Apiary, Critters, Fishing, Alchemy, Spellcraft, Glyphcraft, Botany, the Dark Arts,
+  the Library, the Commons), as [leads-plot.md](../leads-plot.md) planned them.
+- **Record only.** Advancements track and guide. The player's act now comes from them, and what already read the act
+  (title card, fog, Tinkers world tiers, spell circles, dimension locks) reads it from them. No new gate reads an
+  advancement: soft gates stay skill-based (README rule 12).
+- **A bespoke toast**, top right, with thematic sounds (not vanilla's toast).
+- **Better Advancements** draws the tree (key L; the Ledger's bookmark opens it too).
+
+What went: the Leads quest book (the Ledger's Leads spread, its pinned-lead ribbon, `exile_core/leads`, the rules
+library's `leads` package, `tools/leads`), and every advancement of vanilla and the other mods.
+
+## What the player sees
+
+- **The tree** (L, or the Ledger's bookmark): one tab per act reached, one per trade begun. A tab appears when its root
+  is earned, or when anything in it is earned early. Nodes show the vanilla way: earned ones, and the next two rows
+  past them, unless a node is `hidden` (then it shows only once earned: the stumbled-on subjects).
+- **Run ahead freely.** Every criterion counts from the first login, whether its node shows yet or not; a node whose
+  `after` was not yet earned completes the moment it is. Criteria are sticky.
+- **The toast** (`client/progress/ExileToast`): a parchment slip top right, the node's icon and title in ink, a wax
+  seal whose colour is the frame (task: none, goal: red, challenge: gold). Sounds, `assets/exile_core/sounds.json`:
+  `exile_core:progress.task` a quill on paper, `progress.goal` the quill and a wax seal pressed, `progress.challenge` a
+  low bell. A tab root that opens an act shows no toast: the act title card (#775) is its feedback.
+- **Chat**: only challenges and act openings are announced (`announce_to_chat`); the rest stay quiet.
+
+## Stripping other advancements
+
+`AdvancementFilter` (Exile Core, a mixin at the head of `ServerAdvancementManager#apply`) filters the loaded JSON
+before it is parsed, by the rules in `data/exile_core/exile/advancement_filter.json` (merged across data packs):
+
+```json
+{ "keep": ["exile_core:*", "exile_frontier:*", "exile_commons:*"],
+  "silent": ["twilightforest:progress_*", "twilightforest:exile/*", "aether:exile/*"] }
+```
+
+- `keep`: loaded as written.
+- `silent`: loaded without `display` and `parent` (an invisible switch: no tab, no toast, no chat), for advancements
+  that code or other advancements read (Twilight Forest's progress locks, our dimension locks).
+- An advancement with **no `display`** that isn't a recipe unlock is kept as is: it is already invisible, and mods use
+  such advancements as switches.
+- Everything else is dropped, recipe unlocks (`*:recipes/*`) included (EMI is the pack's recipe viewer). The log
+  states how many were kept, silenced and dropped.
+
+## Authoring a tab
+
+Sources are `tools/advancements/tabs/<tab>.json`; `python3 tools/advancements/gen.py` writes the advancement JSON,
+the tab's sidecar and the lang, and `--check` fails when anything is stale. Never edit generated files.
+
+```json
+{
+  "tab": "landfall", "mod": "exile_core", "act": 0,
+  "title": "Landfall", "description": "Washed up with nothing.",
+  "icon": "minecraft:flint", "background": "minecraft:textures/block/sand.png",
+  "opens": [ { "kind": "hint", "trigger": "exile_frontier:wake" } ],
+  "nodes": {
+    "clay": {
+      "parent": "fire", "after": ["exile_core:landfall/stump"],
+      "frame": "task", "icon": "minecraft:clay_ball",
+      "title": "Clay", "description": "The riverbank is slick with it. Fired, it would hold water.",
+      "criteria": [ { "kind": "have", "match": "minecraft:clay_ball", "count": 4 },
+                    { "kind": "hint", "trigger": "place", "match": "exile_core:pit_kiln" } ],
+      "notes": ["exile_core:first_clay"], "flags": ["pottery"], "give": []
+    }
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `tab`, `mod` | Ids are `<mod>:<tab>/<node>`; the root is `<mod>:<tab>/root`. Output goes to that mod's resources. |
+| `act` | Act tabs only (0-10). The tab's root is the act's opening. |
+| `opens` | The root's criteria. An act tab without `opens` opens when every `required` node of the previous act's tab is earned. A trade tab needs `opens`. |
+| `any`, `frame` (tab) | On the tab: `any` makes one of `opens` enough; `frame` is the root's frame (default `task`). |
+| `parent` | The node it hangs from (default the root); a bare id is this tab's. One parent (vanilla's tree). |
+| `after` | More nodes that must be earned first, as one extra criterion. Bare ids are this tab's. |
+| `frame` | `task` (default), `goal` (a station, a material, a place), `challenge` (a boss). |
+| `hidden` | Shown only once earned. Use it for nodes found by stumbling on their subject. |
+| `any` | `true`: any one criterion completes the node (default: all). |
+| `required` | Act tabs: counts toward opening the next act (default `true`). |
+| `notes` | Hint ids written into the Ledger's Notes when earned. |
+| `flags` | Old Lead flags other systems ask for (`Progress.knows(player, "fire")`). New readers name the advancement. |
+| `give` | `item` or `item*count`, given when earned (a generated function reward). Rare; never XP or coins. |
+| `icon` | Required on every node; the item the tree and toast draw. |
+
+Criteria (`kind`), using the pack's **match grammar**: an id, a glob with `*`, a `#tag`, alternatives joined by `|`.
+
+| Kind | Fields | Trigger written | Counts |
+|---|---|---|---|
+| `have` | `match`, `count` | `exile_core:holding` | items carried across the inventory, read every 2 s |
+| `hint` | `trigger`, `match`, `count` | `exile_core:hint` | hint-trigger events (`pickup`, `place`, `craft`, `eat`, `stockpile`, `night`, `hungry`, `respawn`, other mods' `ns:name`) |
+| `kill` | `match`, `count` | `exile_core:slain` | kills by anyone within 48 blocks of the player (bosses are fought together) |
+| `skill` | `skill`, `level` | `exile_core:skill` | the skill's level, read every 2 s |
+| `biome` | `match` | `exile_core:where` | standing in a matching biome |
+| `dimension` | `match` | `exile_core:where` | being in a matching dimension |
+| `advancement` | `match` | `exile_core:earned` | having every named advancement (alternatives: any) |
+| `raw` | `trigger`, `conditions` | as given | an escape hatch for a vanilla criterion |
+
+Counted kinds keep a per-player tally keyed by trigger and match (the `exile_core:tallies` attachment), so two nodes
+counting the same thing share it. Every file whose criteria name another mod's id gets a `neoforge:mod_loaded`
+condition, so a missing mod drops the node instead of failing the load.
+
+## Code
+
+- `exile_core/progress/`: `ProgressTriggers` (the six triggers), `AdvancementFilter`, `ProgressTabs` (the sidecars in
+  `data/<ns>/exile/tabs/<tab>.json`: root, act, required nodes, notes, flags), `Acts` (the act from the act tabs'
+  roots; `Acts.of`, `Acts.listen`), `Progress` (`has`, `knows`, `next` for the Wayfinder), `ActCard` and the client's
+  `ExileToast`, `ActCardClient`, `ActFogClient`.
+- The Ledger keeps its other spreads; its bookmark where the Leads were opens the tree.
+- The Wayfinder's Help (`exile_commons` `Guide`) names the next unearned node of the player's current act and sketches
+  its icon. Town refusals are spoken by the refusing resident and by the Wayfinder; they no longer sit in the Ledger.
+- Op commands: vanilla's `/advancement grant|revoke`.
+
+## Checks
+
+`python3 tools/advancements/gen.py --check` (stale output, unknown parents or `after`, missing icons, lang), and
+`python3 tools/advancements/check_ids.py` (every item, mob and dimension a criterion names has a live ledger row or is
+one of our mods', not cut or merged; a criterion whose every alternative belongs to a later act than its tab warns).
+GameTests: `ProgressGameTest` (triggers, act from roots, filter), `ToastClientCheck` in the dev client.

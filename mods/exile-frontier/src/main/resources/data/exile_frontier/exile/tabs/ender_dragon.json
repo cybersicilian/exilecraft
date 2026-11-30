@@ -1,0 +1,22 @@
+{
+  "root": "exile_frontier:ender_dragon/root",
+  "act": 8,
+  "nodes": [
+    "exile_frontier:ender_dragon/eyes",
+    "exile_frontier:ender_dragon/dragon_falls",
+    "exile_frontier:ender_dragon/outer_end",
+    "exile_frontier:ender_dragon/void_worm",
+    "exile_frontier:ender_dragon/shipyard",
+    "exile_frontier:ender_dragon/reactor",
+    "exile_frontier:ender_dragon/airship"
+  ],
+  "required": [
+    "exile_frontier:ender_dragon/eyes",
+    "exile_frontier:ender_dragon/dragon_falls",
+    "exile_frontier:ender_dragon/outer_end"
+  ],
+  "notes": {},
+  "flags": {
+    "hardmode": "exile_frontier:ender_dragon/dragon_falls"
+  }
+}

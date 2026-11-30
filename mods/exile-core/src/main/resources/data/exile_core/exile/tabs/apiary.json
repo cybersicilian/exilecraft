@@ -1,0 +1,15 @@
+{
+  "root": "exile_core:apiary/root",
+  "nodes": [
+    "exile_core:apiary/wild_bee",
+    "exile_core:apiary/hive",
+    "exile_core:apiary/mellarium"
+  ],
+  "required": [
+    "exile_core:apiary/wild_bee",
+    "exile_core:apiary/hive",
+    "exile_core:apiary/mellarium"
+  ],
+  "notes": {},
+  "flags": {}
+}

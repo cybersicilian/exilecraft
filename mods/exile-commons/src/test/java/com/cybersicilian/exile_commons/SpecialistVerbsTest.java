@@ -5,28 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.cybersicilian.exile_commons.resident.verbs.VerbRules;
-import com.cybersicilian.exile_commons.resident.verbs.VerbRules.Candidate;
-import java.util.List;
-import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class SpecialistVerbsTest {
-    private static final List<Candidate> OPEN = List.of(
-            new Candidate("smelt_bronze", 1, 2), new Candidate("first_camp", 0, 3),
-            new Candidate("find_water", 0, 1), new Candidate("ring_bell", 1, 0));
-
-    @Test
-    void wayfinderNamesThePinnedLeadWhileItIsOpen() {
-        assertEquals(Optional.of("ring_bell"), VerbRules.nextLead(OPEN, "ring_bell"));
-    }
-
-    @Test
-    void wayfinderElseNamesTheEarliestByActThenOrder() {
-        assertEquals(Optional.of("find_water"), VerbRules.nextLead(OPEN, null));
-        assertEquals(Optional.of("find_water"), VerbRules.nextLead(OPEN, "closed_already"));
-        assertEquals(Optional.empty(), VerbRules.nextLead(List.of(), "x"));
-    }
-
     @Test
     void menderChargesByHealthAndSickness() {
         assertEquals(10, VerbRules.mendFee(4.2, 0, 2));

@@ -1,0 +1,24 @@
+{
+  "root": "exile_frontier:first_spark/root",
+  "act": 3,
+  "nodes": [
+    "exile_frontier:first_spark/spark",
+    "exile_frontier:first_spark/drawers",
+    "exile_frontier:first_spark/monument",
+    "exile_frontier:first_spark/wiring",
+    "exile_frontier:first_spark/diesel",
+    "exile_frontier:first_spark/bronze",
+    "exile_frontier:first_spark/computer",
+    "exile_frontier:first_spark/wheels",
+    "exile_frontier:first_spark/cannon"
+  ],
+  "required": [
+    "exile_frontier:first_spark/spark",
+    "exile_frontier:first_spark/drawers",
+    "exile_frontier:first_spark/monument"
+  ],
+  "notes": {},
+  "flags": {
+    "electricity": "exile_frontier:first_spark/spark"
+  }
+}

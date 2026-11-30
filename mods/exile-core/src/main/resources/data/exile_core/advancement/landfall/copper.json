@@ -1,0 +1,68 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "parent": "exile_core:landfall/clay",
+  "display": {
+    "icon": {
+      "id": "exile_core:crucible"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.copper"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.copper.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "#c:raw_materials/copper|#exile_core:pottery/native_copper",
+        "count": 2
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:crucible",
+        "count": 1
+      }
+    },
+    "c2": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:*_mould",
+        "count": 1
+      }
+    },
+    "c3": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "tconstruct:pickaxe",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "c3"
+    ]
+  ]
+}

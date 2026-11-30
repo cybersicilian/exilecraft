@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_confectionery"
+    }
+  ],
+  "parent": "exile_core:kitchen/feast",
+  "display": {
+    "icon": {
+      "id": "create:bar_of_chocolate"
+    },
+    "title": {
+      "translate": "exile_core.adv.kitchen.chocolate"
+    },
+    "description": {
+      "translate": "exile_core.adv.kitchen.chocolate.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "create:bar_of_chocolate|create_confectionery:black_chocolate|create_confectionery:white_chocolate",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:first_spark/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

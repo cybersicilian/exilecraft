@@ -1,0 +1,21 @@
+{
+  "root": "exile_frontier:above_the_sky/root",
+  "act": 9,
+  "nodes": [
+    "exile_frontier:above_the_sky/rocket",
+    "exile_frontier:above_the_sky/orbit",
+    "exile_frontier:above_the_sky/moon",
+    "exile_frontier:above_the_sky/star_radar",
+    "exile_frontier:above_the_sky/spatial",
+    "exile_frontier:above_the_sky/space_suit",
+    "exile_frontier:above_the_sky/implant"
+  ],
+  "required": [
+    "exile_frontier:above_the_sky/orbit",
+    "exile_frontier:above_the_sky/moon",
+    "exile_frontier:above_the_sky/star_radar",
+    "exile_frontier:above_the_sky/spatial"
+  ],
+  "notes": {},
+  "flags": {}
+}

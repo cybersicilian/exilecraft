@@ -1,0 +1,46 @@
+{
+  "parent": "exile_core:alchemy/root",
+  "display": {
+    "icon": {
+      "id": "exile_core:clay_cauldron"
+    },
+    "title": {
+      "translate": "exile_core.adv.alchemy.cauldron"
+    },
+    "description": {
+      "translate": "exile_core.adv.alchemy.cauldron.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "craft",
+        "match": "exile_core:draught",
+        "count": 1
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/fire",
+          "exile_frontier:tolling_ring/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

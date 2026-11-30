@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "exile_commons:copper_coin"
+    },
+    "title": {
+      "translate": "exile_commons.adv.commons.root"
+    },
+    "description": {
+      "translate": "exile_commons.adv.commons.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/spruce_planks.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_commons:copper_coin|exile_commons:charter",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

@@ -90,10 +90,10 @@ public final class ExileCore {
         com.cybersicilian.exile_core.kit.StarterKits.init(modBus);
         com.cybersicilian.exile_core.power.ExilePower.init(modBus, container);
         com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
-        com.cybersicilian.exile_core.leads.ExileLeads.init(modBus);
+        com.cybersicilian.exile_core.progress.ProgressTriggers.init(modBus);   // also the act card and the tab sidecars
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            com.cybersicilian.exile_core.leads.client.ActCardClient.init(modBus);
-            com.cybersicilian.exile_core.leads.client.ActFogClient.init();
+            com.cybersicilian.exile_core.progress.client.ActCardClient.init(modBus);
+            com.cybersicilian.exile_core.progress.client.ActFogClient.init();
         }
         com.cybersicilian.exile_core.automata.Automata.init(modBus);
 

@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "butterflies"
+    }
+  ],
+  "display": {
+    "icon": {
+      "id": "butterflies:butterfly_net"
+    },
+    "title": {
+      "translate": "exile_core.adv.critters.root"
+    },
+    "description": {
+      "translate": "exile_core.adv.critters.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/coarse_dirt.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "butterflies:butterfly_net_*|butterflies:bottled_*",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "requirements": [
+    [
+      "c0",
+      "c1"
+    ]
+  ]
+}

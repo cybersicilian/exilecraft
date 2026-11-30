@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:wither_skeleton_skull"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.wither.root"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.wither.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/soul_sand.png",
+    "show_toast": false,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:warden/deep_dark",
+          "exile_frontier:warden/warden_falls"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

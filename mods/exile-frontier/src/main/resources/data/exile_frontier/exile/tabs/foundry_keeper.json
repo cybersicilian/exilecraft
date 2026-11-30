@@ -1,0 +1,27 @@
+{
+  "root": "exile_frontier:foundry_keeper/root",
+  "act": 4,
+  "nodes": [
+    "exile_frontier:foundry_keeper/sealed_door",
+    "exile_frontier:foundry_keeper/keeper",
+    "exile_frontier:foundry_keeper/scorchsteel",
+    "exile_frontier:foundry_keeper/nether",
+    "exile_frontier:foundry_keeper/foundry",
+    "exile_frontier:foundry_keeper/fortress",
+    "exile_frontier:foundry_keeper/frogport",
+    "exile_frontier:foundry_keeper/pylons",
+    "exile_frontier:foundry_keeper/balloon",
+    "exile_frontier:foundry_keeper/twilight"
+  ],
+  "required": [
+    "exile_frontier:foundry_keeper/sealed_door",
+    "exile_frontier:foundry_keeper/keeper",
+    "exile_frontier:foundry_keeper/scorchsteel"
+  ],
+  "notes": {
+    "exile_frontier:foundry_keeper/sealed_door": [
+      "exile_frontier:descent_sealed"
+    ]
+  },
+  "flags": {}
+}

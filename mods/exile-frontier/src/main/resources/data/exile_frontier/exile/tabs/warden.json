@@ -1,0 +1,17 @@
+{
+  "root": "exile_frontier:warden/root",
+  "act": 6,
+  "nodes": [
+    "exile_frontier:warden/deep_dark",
+    "exile_frontier:warden/warden_falls",
+    "exile_frontier:warden/sculk_radar",
+    "exile_frontier:warden/otherside",
+    "exile_frontier:warden/valkyrie_queen"
+  ],
+  "required": [
+    "exile_frontier:warden/deep_dark",
+    "exile_frontier:warden/warden_falls"
+  ],
+  "notes": {},
+  "flags": {}
+}

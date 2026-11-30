@@ -1,0 +1,86 @@
+{
+  "tab": "warden",
+  "mod": "exile_frontier",
+  "act": 6,
+  "title": "The Warden",
+  "description": "The deep city is silent, and what it kept in its stone is mine to dig.",
+  "icon": "minecraft:sculk_shrieker",
+  "background": "minecraft:textures/block/deepslate_tiles.png",
+  "nodes": {
+    "deep_dark": {
+      "after": [
+        "exile_frontier:slag_regent/regent"
+      ],
+      "icon": "minecraft:echo_shard",
+      "title": "The Listening Dark",
+      "description": "Far under the deepslate the stone turns soft and blue-black, and it twitches when I step. Something down there is listening for me.",
+      "criteria": [
+        {
+          "kind": "biome",
+          "match": "minecraft:deep_dark"
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:echo_shard"
+        }
+      ]
+    },
+    "warden_falls": {
+      "parent": "deep_dark",
+      "frame": "challenge",
+      "icon": "minecraft:sculk_shrieker",
+      "title": "The Warden",
+      "description": "The shriekers call it, and it comes blind, smelling for the beat of my heart. It can't be outrun in its own halls. It might be outlasted.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "minecraft:warden"
+        }
+      ]
+    },
+    "sculk_radar": {
+      "parent": "deep_dark",
+      "required": false,
+      "icon": "create_things_and_misc:radar",
+      "title": "Listening back",
+      "description": "The sculk hears every step. Built into a dish of my own, a piece of it could tell me what's moving before it reaches me.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create_things_and_misc:radar"
+        }
+      ]
+    },
+    "otherside": {
+      "parent": "warden_falls",
+      "frame": "goal",
+      "required": false,
+      "icon": "deeperdarker:heart_of_the_deep",
+      "title": "The Otherside",
+      "description": "The Warden left something that still beats. Set in the frame at the city's heart, it might open what the city was built to keep shut.",
+      "criteria": [
+        {
+          "kind": "dimension",
+          "match": "deeperdarker:otherside"
+        }
+      ]
+    },
+    "valkyrie_queen": {
+      "after": [
+        "exile_frontier:slag_regent/aether_dungeons"
+      ],
+      "frame": "challenge",
+      "required": false,
+      "icon": "aether:angelic_stone",
+      "title": "The Valkyrie Queen",
+      "description": "Higher in the clouds there's a silver temple, and a queen with wings who won't face me until her guard has fallen.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "aether:valkyrie_queen"
+        }
+      ]
+    }
+  }
+}

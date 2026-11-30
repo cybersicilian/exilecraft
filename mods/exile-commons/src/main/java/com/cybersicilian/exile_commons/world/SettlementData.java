@@ -71,8 +71,18 @@ public final class SettlementData extends SavedData {
     }
 
     private final Map<UUID, Town> towns = new LinkedHashMap<>();
-    /** Outstanding service refusals, shown on the Core Ledger's Leads spread. */
-    public record Refusal(UUID town, UUID person, String reason, String detail) { }
+    /** An outstanding service refusal: the Wayfinder names the first one ({@code Guide}), the refuser repeats it. */
+    public record Refusal(UUID town, UUID person, String reason, String detail) {
+        /** What the player must do before the resident serves them, in one sentence. */
+        public String objective() {
+            return switch (reason) {
+                case "relationship" -> "Improve your relationship with this resident to " + detail + ", then return.";
+                case "town_need" -> "Supply the town with " + detail.replace(':', ' ') + " days of stock, then return.";
+                case "objective" -> "Complete " + detail + ", then return.";
+                default -> "Resolve the town's request: " + detail + ", then return.";
+            };
+        }
+    }
     private static final int MAX_REFUSALS_PER_PLAYER = 64;
     private final Map<UUID, List<Refusal>> refusals = new HashMap<>();
     private final List<ChunkKeeping.Claim> claims = new ArrayList<>();

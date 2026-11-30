@@ -1,0 +1,19 @@
+{
+  "root": "exile_core:dark_arts/root",
+  "nodes": [
+    "exile_core:dark_arts/dark_altar",
+    "exile_core:dark_arts/servant",
+    "exile_core:dark_arts/blood_altar",
+    "exile_core:dark_arts/sigil",
+    "exile_core:dark_arts/demon_realm"
+  ],
+  "required": [
+    "exile_core:dark_arts/dark_altar",
+    "exile_core:dark_arts/servant",
+    "exile_core:dark_arts/blood_altar",
+    "exile_core:dark_arts/sigil",
+    "exile_core:dark_arts/demon_realm"
+  ],
+  "notes": {},
+  "flags": {}
+}

@@ -113,7 +113,7 @@ public final class ExileHints {
                 trigger.equals("pickup") || trigger.equals("craft") ? Math.max(1, stack.getCount()) : 1);
     }
 
-    /** Show pickup guidance for an item received directly, without recording a ground-pickup lead. */
+    /** Show pickup guidance for an item received directly, without counting it as a ground pickup. */
     public static void acquiredHint(ServerPlayer player, ItemStack stack) {
         offerHints(player, "pickup", itemMatcher(stack));
     }
@@ -143,11 +143,11 @@ public final class ExileHints {
     }
 
     /**
-     * Fires a trigger that happened {@code amount} times (a stack of 4 picked up). Leads count every trigger,
-     * whether or not hints are switched on; the hint itself is one line, once.
+     * Fires a trigger that happened {@code amount} times (a stack of 4 picked up). Progression counts every
+     * trigger ({@code exile_core:hint} advancement criteria), whether or not hints are switched on; the hint itself is one line, once.
      */
     public static void fire(ServerPlayer player, String trigger, Predicate<String> matches, int amount) {
-        com.cybersicilian.exile_core.leads.ExileLeads.trigger(player, trigger, matches, amount);
+        com.cybersicilian.exile_core.progress.ProgressTriggers.hint(player, trigger, matches, amount);
         offerHints(player, trigger, matches);
     }
 

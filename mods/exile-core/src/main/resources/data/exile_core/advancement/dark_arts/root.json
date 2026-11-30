@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "display": {
+    "icon": {
+      "id": "goety:dark_wand"
+    },
+    "title": {
+      "translate": "exile_core.adv.dark_arts.root"
+    },
+    "description": {
+      "translate": "exile_core.adv.dark_arts.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/nether_wart_block.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "goety:dark_altar|neovitae:ara_vitae",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

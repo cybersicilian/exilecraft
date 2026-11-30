@@ -176,7 +176,7 @@ public final class IronsSpellcraftChecks {
     public static void aFireScrollWontBindBeforeItsAct(GameTestHelper h) {
         ServerPlayer p = caster(h, "spellcraft-bind");
         var fire = new io.redspace.ironsspellbooks.api.spells.SpellData(SpellRegistry.FIREBOLT_SPELL.get(), 1);
-        expectTrue(com.cybersicilian.exile_core.leads.ExileLeads.act(p) < School.FIRE.openAct(), "a fresh caster is before Act 4");
+        expectTrue(com.cybersicilian.exile_core.progress.Acts.of(p) < School.FIRE.openAct(), "a fresh caster is before Act 4");
         expectTrue(NeoForge.EVENT_BUS.post(new io.redspace.ironsspellbooks.api.events.InscribeSpellEvent(p, fire)).isCanceled(),
                 "binding Firebolt before fire's act is refused");
         p.gameMode.changeGameModeForPlayer(net.minecraft.world.level.GameType.CREATIVE);

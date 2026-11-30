@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_tinkers.bridge;
 
 import com.cybersicilian.exile_core.api.MockPlayers;
-import com.cybersicilian.exile_core.leads.ActCard;
+import com.cybersicilian.exile_core.progress.ActCard;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import dev.shadowsoffire.apotheosis.tiers.WorldTier;
 import net.minecraft.gametest.framework.GameTest;

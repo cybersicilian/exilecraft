@@ -1,0 +1,96 @@
+{
+  "root": "exile_core:landfall/root",
+  "act": 0,
+  "nodes": [
+    "exile_core:landfall/awake",
+    "exile_core:landfall/hands",
+    "exile_core:landfall/stump",
+    "exile_core:landfall/twist",
+    "exile_core:landfall/edge",
+    "exile_core:landfall/bound",
+    "exile_core:landfall/fire",
+    "exile_core:landfall/first_night",
+    "exile_core:landfall/keep",
+    "exile_core:landfall/hunt",
+    "exile_core:landfall/clay",
+    "exile_core:landfall/table",
+    "exile_core:landfall/copper",
+    "exile_core:landfall/dry",
+    "exile_core:landfall/turning",
+    "exile_core:landfall/roof",
+    "exile_core:landfall/bandage",
+    "exile_core:landfall/grave",
+    "exile_core:landfall/ride"
+  ],
+  "required": [
+    "exile_core:landfall/awake",
+    "exile_core:landfall/hands",
+    "exile_core:landfall/stump",
+    "exile_core:landfall/twist",
+    "exile_core:landfall/edge",
+    "exile_core:landfall/bound",
+    "exile_core:landfall/fire",
+    "exile_core:landfall/first_night",
+    "exile_core:landfall/keep",
+    "exile_core:landfall/hunt",
+    "exile_core:landfall/clay",
+    "exile_core:landfall/table",
+    "exile_core:landfall/copper"
+  ],
+  "notes": {
+    "exile_core:landfall/awake": [
+      "exile_frontier:wake_barrels"
+    ],
+    "exile_core:landfall/hands": [
+      "exile_core:first_log",
+      "exile_core:first_plant_fibre"
+    ],
+    "exile_core:landfall/stump": [
+      "exile_core:first_stump"
+    ],
+    "exile_core:landfall/twist": [
+      "exile_core:first_plant_fibre"
+    ],
+    "exile_core:landfall/edge": [
+      "exile_core:first_knap_stone",
+      "exile_core:first_tool_head"
+    ],
+    "exile_core:landfall/bound": [
+      "exile_core:first_tool",
+      "exile_core:first_bark_strip"
+    ],
+    "exile_core:landfall/fire": [
+      "exile_core:first_campfire"
+    ],
+    "exile_core:landfall/first_night": [
+      "exile_core:first_night"
+    ],
+    "exile_core:landfall/keep": [
+      "exile_core:first_stick_post",
+      "exile_core:first_stockpile",
+      "exile_core:first_container"
+    ],
+    "exile_core:landfall/hunt": [
+      "exile_core:first_rawhide",
+      "exile_core:first_hide"
+    ],
+    "exile_core:landfall/clay": [
+      "exile_core:first_clay",
+      "exile_core:first_unfired"
+    ],
+    "exile_core:landfall/table": [
+      "exile_core:first_meal",
+      "exile_core:first_hunger"
+    ],
+    "exile_core:landfall/copper": [
+      "exile_core:first_copper"
+    ]
+  },
+  "flags": {
+    "stump": "exile_core:landfall/stump",
+    "fire": "exile_core:landfall/fire",
+    "stockpile": "exile_core:landfall/keep",
+    "pottery": "exile_core:landfall/clay",
+    "casting": "exile_core:landfall/copper"
+  }
+}

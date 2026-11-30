@@ -1,0 +1,32 @@
+{
+  "parent": "exile_frontier:tolling_ring/night_bells",
+  "display": {
+    "icon": {
+      "id": "exile_frontier:bell_shard"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_falls"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.ring_falls.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "exile_frontier:tolling_ring",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

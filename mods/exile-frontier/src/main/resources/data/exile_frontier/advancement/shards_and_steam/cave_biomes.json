@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ],
+  "parent": "exile_frontier:shards_and_steam/root",
+  "display": {
+    "icon": {
+      "id": "alexscaves:amber_curiosity"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.shards_and_steam.cave_biomes"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.shards_and_steam.cave_biomes.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:where",
+      "conditions": {
+        "biome": "alexscaves:*"
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "alexscaves:amber_curiosity|alexscaves:tough_hide|alexscaves:raw_scarlet_neodymium|alexscaves:raw_azure_neodymium|alexscaves:pearl|alexscaves:caramel|alexscaves:moth_dust",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

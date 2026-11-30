@@ -1,0 +1,176 @@
+{
+  "tab": "first_spark",
+  "mod": "exile_frontier",
+  "act": 3,
+  "title": "First Spark",
+  "description": "Current on the wires, drawers that keep count, a pool of light, and the monument emptied.",
+  "icon": "createaddition:alternator",
+  "background": "minecraft:textures/block/redstone_block.png",
+  "nodes": {
+    "spark": {
+      "after": [
+        "exile_frontier:shards_and_steam/steam"
+      ],
+      "frame": "goal",
+      "icon": "createaddition:alternator",
+      "title": "First Spark",
+      "description": "A coil of copper spun inside a ring of bronze makes the hair on my arm stand up. Turned fast enough by a shaft, it might push something down a wire.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "createaddition:alternator"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "immersiveengineering:connector_lv"
+        },
+        {
+          "kind": "have",
+          "match": "createaddition:electric_motor"
+        }
+      ],
+      "flags": [
+        "electricity"
+      ]
+    },
+    "drawers": {
+      "after": [
+        "exile_frontier:shards_and_steam/steam"
+      ],
+      "frame": "goal",
+      "icon": "storagedrawers:oak_full_drawers_1",
+      "title": "Drawers",
+      "description": "My stockpiles sprawl. Brass slides and a little Resonium in the joints would make drawers that know how much they hold, and a controller to reach them all.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "storagedrawers:*_full_drawers_1"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "storagedrawers:controller"
+        }
+      ]
+    },
+    "monument": {
+      "after": [
+        "exile_frontier:shards_and_steam/heart_of_the_sea"
+      ],
+      "frame": "challenge",
+      "icon": "minecraft:prismarine_shard",
+      "title": "The Monument",
+      "description": "Out past the shelf there's a temple under the water, watched by grey fish with one eye. Three old ones keep it, and every one of them makes my hands slow.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "minecraft:elder_guardian",
+          "count": 3
+        }
+      ]
+    },
+    "wiring": {
+      "parent": "spark",
+      "required": false,
+      "icon": "enderio:conduit",
+      "title": "Coloured wires",
+      "description": "One wire carries one current. Sheathed and coloured, several could run side by side without crossing, each to its own machine.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "enderio:conduit",
+          "count": 16
+        }
+      ]
+    },
+    "diesel": {
+      "parent": "spark",
+      "required": false,
+      "icon": "createdieselgenerators:burner",
+      "title": "Burning oil",
+      "description": "Seeds pressed hard give up an oil that burns slow and steady. A burner fed on it wouldn't need a hand on the coal.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "createdieselgenerators:burner"
+        },
+        {
+          "kind": "have",
+          "match": "createdieselgenerators:plant_oil_bucket"
+        }
+      ]
+    },
+    "bronze": {
+      "parent": "spark",
+      "frame": "goal",
+      "required": false,
+      "icon": "alloyed:bronze_ingot",
+      "title": "Bronze",
+      "description": "Copper alone is soft. With tin in the melt it would hold an edge and ring when struck.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "alloyed:bronze_ingot"
+        }
+      ]
+    },
+    "computer": {
+      "parent": "spark",
+      "required": false,
+      "icon": "computercraft:computer_normal",
+      "title": "A thinking box",
+      "description": "Wires carry power; they could carry instructions too. A machine that follows a written program, and a screen to read it from.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "computercraft:computer_normal"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "computercraft:monitor_normal"
+        }
+      ]
+    },
+    "wheels": {
+      "parent": "spark",
+      "required": false,
+      "icon": "simulated:steering_wheel",
+      "title": "On wheels",
+      "description": "Contraptions stay where I build them. Something that pulls a whole build loose and lets me steer it would carry a workshop wherever I need one.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "simulated:physics_assembler"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "simulated:steering_wheel"
+        }
+      ]
+    },
+    "cannon": {
+      "parent": "bronze",
+      "required": false,
+      "icon": "createbigcannons:solid_shot",
+      "title": "Big guns",
+      "description": "A musket stops a man. A barrel cast thick enough, on a mount that turns, would stop a wall.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "createbigcannons:cannon_mount"
+        },
+        {
+          "kind": "have",
+          "match": "createbigcannons:solid_shot"
+        }
+      ]
+    }
+  }
+}

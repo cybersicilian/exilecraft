@@ -1,0 +1,21 @@
+{
+  "root": "exile_commons:commons/root",
+  "nodes": [
+    "exile_commons:commons/founding",
+    "exile_commons:commons/town",
+    "exile_commons:commons/calling",
+    "exile_commons:commons/shop",
+    "exile_commons:commons/deed",
+    "exile_commons:commons/rail_town"
+  ],
+  "required": [
+    "exile_commons:commons/founding",
+    "exile_commons:commons/town",
+    "exile_commons:commons/calling",
+    "exile_commons:commons/shop",
+    "exile_commons:commons/deed",
+    "exile_commons:commons/rail_town"
+  ],
+  "notes": {},
+  "flags": {}
+}

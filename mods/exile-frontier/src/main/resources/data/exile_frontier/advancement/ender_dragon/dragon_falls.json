@@ -1,0 +1,41 @@
+{
+  "parent": "exile_frontier:ender_dragon/eyes",
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_egg"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.ender_dragon.dragon_falls"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.ender_dragon.dragon_falls.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:where",
+      "conditions": {
+        "dimension": "minecraft:the_end"
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "minecraft:ender_dragon",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

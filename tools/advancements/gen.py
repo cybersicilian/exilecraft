@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""Generates the progression advancements from tools/advancements/tabs/*.json (guide: docs/progression/advancements.md).
+
+For each tab it writes, into the tab's mod's resources:
+  data/<mod>/advancement/<tab>/root.json and <tab>/<node>.json   vanilla 1.21.1 advancements
+  data/<mod>/function/adv/<tab>/<node>.mcfunction                 a node's `give` reward
+  data/<mod>/exile/tabs/<tab>.json                                the sidecar ProgressTabs reads
+  assets/<mod>/lang/en_us.json                                    every <mod>.adv.* key (others kept as they are)
+and removes generated files the sources no longer produce. Never edit the generated files.
+
+    python3 tools/advancements/gen.py           # write
+    python3 tools/advancements/gen.py --check   # write nothing; exit 1 listing what would change, or on a problem
+"""
+import argparse
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TABS = os.path.join(ROOT, "tools", "advancements", "tabs")
+MODULES = {"exile_core": "mods/exile-core", "exile_frontier": "mods/exile-frontier",
+           "exile_commons": "mods/exile-commons"}
+FRAMES = ("task", "goal", "challenge")
+OPEN_NAMESPACES = {"minecraft", "c"}
+NODE_ID = re.compile(r"[a-z0-9_.-]+")
+# kind -> (trigger written, fields a source criterion must carry)
+KINDS = {"have": ("exile_core:holding", ("match",)), "hint": ("exile_core:hint", ("trigger",)),
+         "kill": ("exile_core:slain", ("match",)), "skill": ("exile_core:skill", ("skill",)),
+         "biome": ("exile_core:where", ("match",)), "dimension": ("exile_core:where", ("match",)),
+         "advancement": ("exile_core:earned", ("match",)), "raw": (None, ("trigger",))}
+# kinds whose `match` names ids of other mods (hint triggers may be another mod's too)
+ID_KINDS = {"have", "hint", "kill", "biome", "dimension", "advancement"}
+
+
+def dump(obj):
+    return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
+
+
+def res(mod):
+    return f"{MODULES[mod]}/src/main/resources"
+
+
+def strict_pairs(pairs):
+    """object_pairs_hook that keeps order and refuses duplicate keys (a duplicate node id would vanish silently)."""
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"duplicate key {k!r}")
+        out[k] = v
+    return out
+
+
+def load_sources(problems):
+    tabs = []
+    for p in sorted(glob.glob(os.path.join(TABS, "*.json"))):
+        name = os.path.relpath(p, ROOT)
+        try:
+            t = json.load(open(p, encoding="utf-8"), object_pairs_hook=strict_pairs)
+        except ValueError as e:
+            problems.append(f"{name}: {e}")
+            continue
+        t["_file"] = name
+        tabs.append(t)
+    return tabs
+
+
+def qual(tab, ref):
+    """A bare node id is this tab's; a qualified one (`ns:tab/node`) is used as written."""
+    return ref if ":" in ref else f"{tab['mod']}:{tab['tab']}/{ref}"
+
+
+def alternatives(match):
+    return [a.strip() for a in (match or "").split("|") if a.strip()]
+
+
+def item_of(give):
+    item, _, count = give.partition("*")
+    return item.strip(), int(count) if count.strip() else 1
+
+
+def validate(tabs, problems):
+    """Structural checks across every source; returns the set of advancement ids the sources define."""
+    known, names = set(), set()
+    for t in list(tabs):
+        f = t["_file"]
+        for key in ("tab", "mod", "title", "icon"):
+            if not t.get(key):
+                problems.append(f"{f}: missing {key}")
+        if t.get("mod") not in MODULES or not t.get("tab"):
+            problems.append(f"{f}: mod {t.get('mod')!r} is not one of {sorted(MODULES)}")
+            tabs.remove(t)
+            continue
+        if (t.get("mod"), t.get("tab")) in names:
+            problems.append(f"{f}: tab {t['mod']}:{t['tab']} defined twice")
+        names.add((t.get("mod"), t.get("tab")))
+        if "act" in t and not (isinstance(t["act"], int) and 0 <= t["act"] <= 10):
+            problems.append(f"{f}: act must be 0-10")
+        if "act" not in t and not t.get("opens"):
+            problems.append(f"{f}: a trade tab needs `opens`")
+        known.add(f"{t['mod']}:{t.get('tab')}/root")
+        for nid in t.get("nodes", {}):
+            if nid == "root" or not NODE_ID.fullmatch(nid):
+                problems.append(f"{f}: bad node id {nid!r}")
+            known.add(qual(t, nid))
+    acts = [t["act"] for t in tabs if "act" in t]
+    for a in sorted(set(x for x in acts if acts.count(x) > 1)):
+        problems.append(f"act {a} has more than one tab")
+    for t in tabs:
+        f, nodes = t["_file"], t.get("nodes", {})
+        for c in t.get("opens", []):
+            check_criterion(f"{f} opens", c, problems)
+        for nid, n in nodes.items():
+            where = f"{f} {nid}"
+            for key in ("icon", "title"):
+                if not n.get(key):
+                    problems.append(f"{where}: missing {key}")
+            if n.get("frame", "task") not in FRAMES:
+                problems.append(f"{where}: frame {n['frame']!r}")
+            if "parent" in n and n["parent"] not in nodes:
+                problems.append(f"{where}: unknown parent {n['parent']}")
+            for a in n.get("after", []):
+                if qual(t, a) not in known:
+                    problems.append(f"{where}: unknown after {qual(t, a)}")
+            if not n.get("criteria") and not n.get("after"):
+                problems.append(f"{where}: no criteria")
+            for c in n.get("criteria", []):
+                check_criterion(where, c, problems)
+            for g in n.get("give", []):
+                if not re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+(\*\d+)?", g.replace(" ", "")):
+                    problems.append(f"{where}: bad give {g!r}")
+        for nid in nodes:  # parent cycles
+            seen, cur = set(), nid
+            while cur in nodes and "parent" in nodes[cur]:
+                if cur in seen:
+                    problems.append(f"{f} {nid}: parent cycle")
+                    break
+                seen.add(cur)
+                cur = nodes[cur]["parent"]
+    return known
+
+
+def check_criterion(where, c, problems):
+    kind = c.get("kind")
+    if kind not in KINDS:
+        problems.append(f"{where}: unknown kind {kind!r}")
+        return
+    for field in KINDS[kind][1]:
+        if not c.get(field):
+            problems.append(f"{where}: {kind} needs {field}")
+
+
+def criterion(c):
+    kind = c["kind"]
+    if kind == "raw":
+        out = {"trigger": c["trigger"]}
+        if "conditions" in c:
+            out["conditions"] = c["conditions"]
+        return out
+    if kind in ("have", "kill"):
+        cond = {"match": c["match"], "count": c.get("count", 1)}
+    elif kind == "hint":
+        cond = {"trigger": c["trigger"]}
+        if c.get("match"):
+            cond["match"] = c["match"]
+        cond["count"] = c.get("count", 1)
+    elif kind == "skill":
+        cond = {"skill": c["skill"], "level": c.get("level", 1)}
+    elif kind in ("biome", "dimension"):
+        cond = {kind: c["match"]}
+    else:  # advancement: every one named, or any one of alternatives
+        alts = alternatives(c["match"])
+        cond = {"advancements": alts, "any": len(alts) > 1}
+    return {"trigger": KINDS[kind][0], "conditions": cond}
+
+
+def namespaces(t, icon, criteria, gives):
+    """Other mods a file names (items, mobs, places, hint triggers): each becomes a mod_loaded condition."""
+    ids = [icon] + [item_of(g)[0] for g in gives]
+    for c in criteria:
+        if c.get("kind") in ID_KINDS:
+            ids += alternatives(c.get("match"))
+        if c.get("kind") == "hint" and ":" in c.get("trigger", ""):
+            ids.append(c["trigger"])
+    out = set()
+    for i in ids:
+        if i.startswith("#") or ":" not in i:
+            continue
+        ns = i.split(":", 1)[0]
+        if ns and "*" not in ns and ns not in OPEN_NAMESPACES and ns != t["mod"]:
+            out.add(ns)
+    return sorted(out)
+
+
+def display(icon, key, frame, *, background=None, toast=True, announce=False, hidden=False):
+    d = {"icon": {"id": icon}, "title": {"translate": key}, "description": {"translate": key + ".desc"},
+         "frame": frame}
+    if background:
+        d["background"] = background
+    d.update({"show_toast": toast, "announce_to_chat": announce, "hidden": hidden})
+    return d
+
+
+def advancement(conds, parent, disp, criteria, requirements, reward=None):
+    out = {}
+    if conds:
+        out["neoforge:conditions"] = [{"type": "neoforge:mod_loaded", "modid": ns} for ns in conds]
+    if parent:
+        out["parent"] = parent
+    out.update({"display": disp, "criteria": criteria, "requirements": requirements})
+    if reward:
+        out["rewards"] = {"function": reward}
+    return out
+
+
+def build_criteria(sources, after, any_of):
+    crit = {f"c{i}": criterion(c) for i, c in enumerate(sources)}
+    names = list(crit)
+    reqs = ([names] if names else []) if any_of else [[n] for n in names]
+    if after:
+        crit["after"] = {"trigger": "exile_core:earned", "conditions": {"advancements": after, "any": False}}
+        reqs.append(["after"])
+    return crit, reqs
+
+
+def required(t):
+    return [qual(t, nid) for nid, n in t.get("nodes", {}).items() if n.get("required", True)]
+
+
+def generate(tabs, problems):
+    """Every output file (path relative to ROOT -> text) and every mod's generated lang keys."""
+    files, lang = {}, {m: {} for m in MODULES}
+    by_act = {t["act"]: t for t in tabs if "act" in t}
+    flags_seen = {}
+    for t in tabs:
+        mod, tab, base = t["mod"], t["tab"], res(t["mod"])
+        adv_dir, act = f"{base}/data/{mod}/advancement/{tab}", t.get("act")
+        root_id, root_key = f"{mod}:{tab}/root", f"{mod}.adv.{tab}.root"
+        # the root: the tab's opening
+        opens = t.get("opens")
+        if opens:
+            crit, reqs = build_criteria(opens, [], t.get("any", False))
+        elif act == 0:
+            crit, reqs = {"c0": {"trigger": "minecraft:tick"}}, [["c0"]]
+        else:
+            prev = by_act.get(act - 1)
+            if prev is None:
+                problems.append(f"{t['_file']}: act {act} has no `opens` and no act {act - 1} tab to open from")
+                prev_req = []
+            else:
+                prev_req = required(prev) or [f"{prev['mod']}:{prev['tab']}/root"]
+            crit = {"c0": {"trigger": "exile_core:earned", "conditions": {"advancements": prev_req, "any": False}}}
+            reqs = [["c0"]]
+        frame = t.get("frame", "task")
+        is_act = act is not None
+        disp = display(t["icon"], root_key, frame, background=t.get("background"),
+                       # act roots: the act card is the feedback (act 0 opens on a new player's first tick, silently)
+                       toast=not is_act, announce=(is_act and act >= 1) or frame == "challenge")
+        files[f"{adv_dir}/root.json"] = dump(advancement(namespaces(t, t["icon"], opens or [], []), None, disp,
+                                                         crit, reqs))
+        lang[mod][root_key] = t.get("title", "")
+        lang[mod][root_key + ".desc"] = t.get("description", "")
+        # the nodes
+        side = {"root": root_id}
+        if is_act:
+            side["act"] = act
+        side.update({"nodes": [], "required": required(t), "notes": {}, "flags": {}})
+        for nid, n in t.get("nodes", {}).items():
+            node_id, key = qual(t, nid), f"{mod}.adv.{tab}.{nid}"
+            frame = n.get("frame", "task")
+            parent = qual(t, n["parent"]) if n.get("parent") else root_id
+            after = [qual(t, a) for a in n.get("after", [])]
+            crit, reqs = build_criteria(n.get("criteria", []), after, n.get("any", False))
+            gives = n.get("give", [])
+            reward = None
+            if gives:
+                reward = f"{mod}:adv/{tab}/{nid}"
+                files[f"{base}/data/{mod}/function/adv/{tab}/{nid}.mcfunction"] = "".join(
+                    f"give @s {i} {c}\n" for i, c in map(item_of, gives))
+            disp = display(n["icon"], key, frame, announce=frame == "challenge", hidden=n.get("hidden", False))
+            files[f"{adv_dir}/{nid}.json"] = dump(advancement(
+                namespaces(t, n["icon"], n.get("criteria", []), gives), parent, disp, crit, reqs, reward))
+            lang[mod][key] = n.get("title", "")
+            lang[mod][key + ".desc"] = n.get("description", "")
+            side["nodes"].append(node_id)
+            if n.get("notes"):
+                side["notes"][node_id] = list(n["notes"])
+            for fl in n.get("flags", []):
+                if fl in flags_seen:
+                    problems.append(f"{t['_file']} {nid}: flag {fl} already set by {flags_seen[fl]}")
+                flags_seen[fl] = node_id
+                side["flags"][fl] = node_id
+        files[f"{base}/data/{mod}/exile/tabs/{tab}.json"] = dump(side)
+    return files, lang
+
+
+def lang_files(lang):
+    """Each mod's en_us.json with its <mod>.adv.* keys replaced by the generated ones, other keys untouched."""
+    out = {}
+    for mod, keys in lang.items():
+        path = f"{res(mod)}/assets/{mod}/lang/en_us.json"
+        full = os.path.join(ROOT, path)
+        if not os.path.exists(full):
+            if keys:
+                out[path] = dump(keys)
+            continue
+        cur = json.load(open(full, encoding="utf-8"), object_pairs_hook=dict)
+        prefix = f"{mod}.adv."
+        merged = {k: v for k, v in cur.items() if not k.startswith(prefix)}
+        merged.update(keys)
+        out[path] = dump(merged)
+    return out
+
+
+def stale(tabs, files):
+    """Generated files on disk that the sources no longer produce (only inside the generated directories)."""
+    out = []
+    for mod in MODULES:
+        data = f"{res(mod)}/data/{mod}"
+        names = {t["tab"] for t in tabs if t["mod"] == mod}
+        names |= {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, data, "exile/tabs/*.json"))}
+        dirs = [f"{data}/advancement/{n}" for n in sorted(names)] + [f"{data}/function/adv", f"{data}/exile/tabs"]
+        for d in dirs:
+            for p in sorted(glob.glob(os.path.join(ROOT, d, "**", "*"), recursive=True)):
+                rel = os.path.relpath(p, ROOT)
+                if os.path.isfile(p) and rel not in files:
+                    out.append(rel)
+    return out
+
+
+def prune_empty(path):
+    d = os.path.dirname(os.path.join(ROOT, path))
+    while d.startswith(os.path.join(ROOT, "mods")) and os.path.isdir(d) and not os.listdir(d):
+        os.rmdir(d)
+        d = os.path.dirname(d)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--check", action="store_true", help="write nothing; exit 1 when output would change")
+    args = ap.parse_args()
+    problems = []
+    tabs = load_sources(problems)
+    validate(tabs, problems)
+    files, lang = generate(tabs, problems) if not problems else ({}, {})
+    for p in problems:
+        print("problem:", p)
+    if problems:
+        print(f"{len(problems)} problems; nothing written")
+        return 1
+    files.update(lang_files(lang))
+    changed = [p for p, text in files.items() if not os.path.exists(os.path.join(ROOT, p))
+               or open(os.path.join(ROOT, p), encoding="utf-8").read() != text]
+    removed = stale(tabs, files)
+    nodes = sum(len(t.get("nodes", {})) for t in tabs)
+    if args.check:
+        for p in changed:
+            print("stale:", p)
+        for p in removed:
+            print("not produced:", p)
+        print(f"{len(tabs)} tabs, {nodes} nodes; {len(changed)} files out of date, {len(removed)} to remove")
+        return 1 if changed or removed else 0
+    for p in changed:
+        full = os.path.join(ROOT, p)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8") as fh:
+            fh.write(files[p])
+    for p in removed:
+        os.remove(os.path.join(ROOT, p))
+        prune_empty(p)
+    print(f"{len(tabs)} tabs, {nodes} nodes; wrote {len(changed)} files, removed {len(removed)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

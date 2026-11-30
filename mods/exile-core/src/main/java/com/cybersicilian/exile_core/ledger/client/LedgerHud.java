@@ -112,7 +112,6 @@ public final class LedgerHud {
 
     static void noted(Ledger.Noted n) {
         noteUntil = System.currentTimeMillis() + NOTE_MS;
-        sealed = false;
         if (n.place()) placesUnread = true;
         else notesUnread = true;
     }
@@ -122,20 +121,6 @@ public final class LedgerHud {
 
     /** Called when the Ledger shows its Places page. */
     static void placesRead() { placesUnread = false; }
-
-    /** The Leads changed and the Leads page has not been opened since. */
-    static boolean leadsUnread;
-    /** The last change closed a lead: the quill's slip carries a red seal. */
-    static boolean sealed;
-
-    static void led(Ledger.Led l) {
-        noteUntil = System.currentTimeMillis() + NOTE_MS;
-        leadsUnread = true;
-        sealed = !l.small();
-    }
-
-    /** Called when the Ledger shows its Leads page. */
-    static void leadsRead() { leadsUnread = false; }
 
     // ---- Drawing, called by the plate --------------------------------------------------------------------------
 
@@ -190,6 +175,5 @@ public final class LedgerHud {
         g.fill(x + 1, qy + 5, x + 7, qy + 6, Bezel.fade(INK, alpha));
         g.fill(x + 1, qy + 7, x + 5, qy + 8, Bezel.fade(INK, alpha));
         for (int i = 0; i < 5; i++) g.fill(x + 6 + i, qy + 4 - i, x + 7 + i, qy + 5 - i, Bezel.fade(0xFFF4E8C8, alpha));
-        if (sealed) g.fill(x + 1, qy + 8, x + 4, qy + 11, Bezel.fade(0xFF8A2A1A, alpha));   // a lead closed: a dab of red wax
     }
 }

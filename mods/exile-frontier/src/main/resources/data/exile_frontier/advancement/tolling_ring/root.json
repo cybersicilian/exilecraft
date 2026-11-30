@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "exile_frontier:bell_shard"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.tolling_ring.root"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.tolling_ring.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/amethyst_block.png",
+    "show_toast": false,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_core:landfall/awake",
+          "exile_core:landfall/hands",
+          "exile_core:landfall/stump",
+          "exile_core:landfall/twist",
+          "exile_core:landfall/edge",
+          "exile_core:landfall/bound",
+          "exile_core:landfall/fire",
+          "exile_core:landfall/first_night",
+          "exile_core:landfall/keep",
+          "exile_core:landfall/hunt",
+          "exile_core:landfall/clay",
+          "exile_core:landfall/table",
+          "exile_core:landfall/copper"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

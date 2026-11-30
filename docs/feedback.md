@@ -59,8 +59,9 @@ is dialogue (the market stall's quote, #1112); a table of prices is a page.
 
 ## Other homes for information
 
-- **Quests are Leads** in the Ledger's Leads spread (`docs/leads.md`): a quill scratch and the HUD quill mark when
-  one changes, a red wax dab when one closes, never a toast or tracker text.
+- **Progression is advancements** (`docs/progression/advancements.md`, since 2026-11-30 in place of the Leads): one tab
+  per act and per trade, opened with L or the Ledger's Tree bookmark, and the pack's own parchment toast, never tracker
+  text.
 - **First-steps hints** are written into the Ledger's **Notes** spread (`hints/ExileHints`, data in `exile/hints/*.json`).
   The HUD shows only a quill mark. Story lines (sealed doors, Recall learned, a form taken or lifted) are hint data too,
   and so is the *why* behind a refusal the player meets again and again: fire a hint trigger beside the `Cue.no`

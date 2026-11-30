@@ -1,0 +1,67 @@
+{
+  "tab": "library",
+  "mod": "exile_core",
+  "title": "The Library",
+  "description": "Books on shelves, shelves around a table. Knowledge that settles into tools.",
+  "icon": "minecraft:bookshelf",
+  "background": "minecraft:textures/block/bookshelf.png",
+  "opens": [
+    {
+      "kind": "have",
+      "match": "#c:bookshelves"
+    }
+  ],
+  "nodes": {
+    "library": {
+      "after": [
+        "exile_frontier:first_spark/root"
+      ],
+      "frame": "goal",
+      "icon": "apothic_enchanting:apothic_enchanting_table",
+      "title": "The library",
+      "description": "A table that reads the books around it. The more shelves, the deeper it sees.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "apothic_enchanting:apothic_enchanting_table|apothic_enchanting:raven_enchanting_table"
+        },
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "#c:bookshelves",
+          "count": 8
+        }
+      ]
+    },
+    "liquid_resonance": {
+      "parent": "library",
+      "icon": "create_enchantment_industry:experience_bucket",
+      "title": "Liquid Resonance",
+      "description": "Old gear ground down gives up what was worked into it, as a bright liquid. It could be poured back into something new.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "create_enchantment_industry:experience_bucket"
+        }
+      ]
+    },
+    "blaze_enchanter": {
+      "parent": "liquid_resonance",
+      "after": [
+        "exile_frontier:foundry_keeper/root"
+      ],
+      "frame": "goal",
+      "icon": "create_enchantment_industry:blaze_enchanter",
+      "title": "The Blaze Enchanter",
+      "description": "A blaze in a cage, fed Resonance, reading from a page. It enchants faster than I can.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "create_enchantment_industry:blaze_enchanter"
+        }
+      ]
+    }
+  }
+}

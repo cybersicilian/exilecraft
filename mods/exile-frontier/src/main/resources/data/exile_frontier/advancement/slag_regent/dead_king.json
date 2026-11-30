@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "parent": "exile_frontier:slag_regent/root",
+  "display": {
+    "icon": {
+      "id": "irons_spellbooks:blood_vial"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.slag_regent.dead_king"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.slag_regent.dead_king.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:slain",
+      "conditions": {
+        "match": "irons_spellbooks:dead_king",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}

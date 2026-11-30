@@ -1,0 +1,148 @@
+{
+  "tab": "ender_dragon",
+  "mod": "exile_frontier",
+  "act": 8,
+  "title": "The Ender Dragon",
+  "description": "The Dragon is dead and the outer islands are open. The world is harder for it.",
+  "icon": "minecraft:dragon_egg",
+  "background": "minecraft:textures/block/end_stone.png",
+  "nodes": {
+    "eyes": {
+      "after": [
+        "exile_frontier:wither/wither_falls"
+      ],
+      "icon": "minecraft:ender_eye",
+      "title": "Eyes in the Frame",
+      "description": "A pearl and blaze powder make an eye that flies toward something far off and drops when it gets close. Enough of them would fill the frame it's looking for.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:ender_eye",
+          "count": 12
+        },
+        {
+          "kind": "raw",
+          "trigger": "minecraft:location",
+          "conditions": {
+            "player": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "location": {
+                    "structures": "minecraft:stronghold"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "dragon_falls": {
+      "parent": "eyes",
+      "frame": "challenge",
+      "icon": "minecraft:dragon_egg",
+      "title": "The Ender Dragon",
+      "description": "Through the frame an island floats over nothing, and something circles it, healed by crystals on the pillars.",
+      "criteria": [
+        {
+          "kind": "dimension",
+          "match": "minecraft:the_end"
+        },
+        {
+          "kind": "kill",
+          "match": "minecraft:ender_dragon"
+        }
+      ],
+      "flags": [
+        "hardmode"
+      ]
+    },
+    "outer_end": {
+      "parent": "dragon_falls",
+      "icon": "minecraft:shulker_shell",
+      "title": "The Outer Islands",
+      "description": "Past the gateway, cities of purple stone float over the void, kept by shells that pin you to the air.",
+      "criteria": [
+        {
+          "kind": "have",
+          "match": "minecraft:shulker_shell",
+          "count": 2
+        },
+        {
+          "kind": "have",
+          "match": "minecraft:dragon_breath"
+        }
+      ]
+    },
+    "void_worm": {
+      "parent": "outer_end",
+      "frame": "challenge",
+      "required": false,
+      "icon": "alexsmobs:void_worm_eye",
+      "title": "The Void Worm",
+      "description": "Out past the islands something long moves through the empty dark, and it comes back through holes it tears in the air.",
+      "criteria": [
+        {
+          "kind": "kill",
+          "match": "alexsmobs:void_worm"
+        }
+      ]
+    },
+    "shipyard": {
+      "parent": "dragon_falls",
+      "frame": "goal",
+      "required": false,
+      "icon": "celestech:rocket_shipyard",
+      "title": "A shipyard",
+      "description": "There are rocks in the sky worth mining and no one to fly to them. A yard for small rockets, and a tablet to plan where they go, would send them up without me.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "celestech:rocket_shipyard"
+        },
+        {
+          "kind": "have",
+          "match": "celestech:mission_tablet"
+        }
+      ]
+    },
+    "reactor": {
+      "parent": "dragon_falls",
+      "after": [
+        "exile_frontier:wither/current"
+      ],
+      "frame": "goal",
+      "required": false,
+      "icon": "oritech:reactor_controller",
+      "title": "Fission",
+      "description": "Some ore stays warm in my hand. Packed into rods behind thick walls, it would give more power than any engine, and punish carelessness.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "oritech:reactor_controller"
+        }
+      ]
+    },
+    "airship": {
+      "parent": "dragon_falls",
+      "after": [
+        "exile_frontier:foundry_keeper/balloon"
+      ],
+      "required": false,
+      "icon": "aeronautics:levitite",
+      "title": "Airship",
+      "description": "Hot air sinks when the burner dies. A stone that floats on its own would hold a ship up with nothing burning.",
+      "criteria": [
+        {
+          "kind": "hint",
+          "trigger": "place",
+          "match": "aeronautics:levitite|aeronautics:pearlescent_levitite"
+        }
+      ]
+    }
+  }
+}

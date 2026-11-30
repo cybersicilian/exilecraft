@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    }
+  ],
+  "parent": "exile_frontier:above_the_sky/orbit",
+  "display": {
+    "icon": {
+      "id": "celestech:implant_table"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.above_the_sky.implant"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.above_the_sky.implant.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "celestech:implant_table",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "celestech:implante_*",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

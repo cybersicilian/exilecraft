@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_tinkers.bridge;
 
-import com.cybersicilian.exile_core.leads.ActCard;
-import com.cybersicilian.exile_core.leads.ExileLeads;
+import com.cybersicilian.exile_core.progress.ActCard;
+import com.cybersicilian.exile_core.progress.Acts;
 import dev.shadowsoffire.apotheosis.tiers.WorldTier;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
@@ -19,7 +19,7 @@ public final class WorldTiers {
     public static void register(IEventBus game) {
         ActCard.listen(WorldTiers::follow);
         game.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer player) follow(player, ExileLeads.act(player));
+            if (e.getEntity() instanceof ServerPlayer player) follow(player, Acts.of(player));
         });
     }
 

@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vinery"
+    }
+  ],
+  "parent": "exile_core:fields/sow",
+  "display": {
+    "icon": {
+      "id": "vinery:red_grape"
+    },
+    "title": {
+      "translate": "exile_core.adv.fields.vineyard"
+    },
+    "description": {
+      "translate": "exile_core.adv.fields.vineyard.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "vinery:red_grape|vinery:white_grape|vinery:savanna_grapes_red|vinery:savanna_grapes_white|vinery:taiga_grapes_red|vinery:taiga_grapes_white|vinery:jungle_grapes_red|vinery:jungle_grapes_white",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "vinery:red_grapejuice|vinery:white_grapejuice|vinery:red_savanna_grapejuice|vinery:white_savanna_grapejuice",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

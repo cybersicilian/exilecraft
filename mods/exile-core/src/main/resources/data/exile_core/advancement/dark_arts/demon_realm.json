@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "parent": "exile_core:dark_arts/blood_altar",
+  "display": {
+    "icon": {
+      "id": "neovitae:bloodstone"
+    },
+    "title": {
+      "translate": "exile_core.adv.dark_arts.demon_realm"
+    },
+    "description": {
+      "translate": "exile_core.adv.dark_arts.demon_realm.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:where",
+      "conditions": {
+        "dimension": "neovitae:dungeon"
+      }
+    },
+    "after": {
+      "trigger": "exile_core:earned",
+      "conditions": {
+        "advancements": [
+          "exile_frontier:wither/root"
+        ],
+        "any": false
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "after"
+    ]
+  ]
+}

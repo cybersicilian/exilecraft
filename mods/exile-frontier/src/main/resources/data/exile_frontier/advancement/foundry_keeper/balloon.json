@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aeronautics"
+    }
+  ],
+  "parent": "exile_frontier:foundry_keeper/keeper",
+  "display": {
+    "icon": {
+      "id": "aeronautics:adjustable_burner"
+    },
+    "title": {
+      "translate": "exile_frontier.adv.foundry_keeper.balloon"
+    },
+    "description": {
+      "translate": "exile_frontier.adv.foundry_keeper.balloon.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "aeronautics:*_envelope",
+        "count": 1
+      }
+    },
+    "c1": {
+      "trigger": "exile_core:hint",
+      "conditions": {
+        "trigger": "place",
+        "match": "aeronautics:adjustable_burner",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ],
+    [
+      "c1"
+    ]
+  ]
+}

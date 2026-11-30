@@ -1,0 +1,32 @@
+{
+  "parent": "exile_core:landfall/first_night",
+  "display": {
+    "icon": {
+      "id": "exile_core:bandage"
+    },
+    "title": {
+      "translate": "exile_core.adv.landfall.bandage"
+    },
+    "description": {
+      "translate": "exile_core.adv.landfall.bandage.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "c0": {
+      "trigger": "exile_core:holding",
+      "conditions": {
+        "match": "exile_core:bandage|exile_core:splint",
+        "count": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c0"
+    ]
+  ]
+}
