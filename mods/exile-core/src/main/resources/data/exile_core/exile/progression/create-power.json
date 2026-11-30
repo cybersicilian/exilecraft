@@ -3231,6 +3231,13 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "exile_core:resonance_coil",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46
+    },
+    {
       "id": "light_bulb_addon_create_crafts_and__addions:afdd_16a",
       "act": 3,
       "change": "recipe",
