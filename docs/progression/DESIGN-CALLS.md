@@ -1677,6 +1677,17 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    Resonance never makes a screen cheaper. A level-30 offer needs 30 R held; its three-level charge at Apothic's table
    costs 15 R. Option: a higher rate, which would make Focus capacity a second gate on top of Eterna.
 
+## Exile Core HUD layout: hotbar wings (2026-11-30)
+
+1. **The HUD is two wings beside the hotbar** (Ian, 2026-11-30, question cards): the bottom-right plate was hard to read
+   at a glance and in the wrong place (it also covered the Wilderness minimap). Options were the corner plate restyled,
+   a fading corner plate, or wings; Ian picked wings. Body readings (limbs, health, stamina, air, adrenaline,
+   continence, armour) on the left, spent and learnt ones (skill, mana, calories, casts, accessories) on the right.
+2. **Look stays brass and slate** (Ian, 2026-11-30), not the Friendsgiving harvest palette of the title screen, and not
+   near-vanilla. The instrument faces (slate, dial glass, amber) stay.
+3. **Default applied: continence is a body-wing gauge**, not its own bar over the hotbar, so every reading joins one
+   instrument (`HudGauge`'s rule).
+
 ## Exile Core HUD faces (#306)
 
 1. **Dial glass is Create's Engineer's Goggles** (Ian, 2026-11-29): `hud_face/gauge` keeps `create:goggles`, the
