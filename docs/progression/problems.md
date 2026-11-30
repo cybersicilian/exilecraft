@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-16 problems, 56 roads: 28 built, 3 wired, 25 designed, 0 hole. 0 errors, 0 notes against the principle.
+16 problems, 57 roads: 29 built, 3 wired, 25 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -15,7 +15,7 @@ not the answers: anything that meets a problem's test solves it.
 | 5 | act5-bosses | fight, magic, summon, tech (4/2) | 2 of 4 |  |
 | 5 | aether-fall | alchemy, build, gear, husbandry (4/2) | 4 of 4 |  |
 | 5 | the-deep | alchemy, build, gear, knowledge, tech (5/2) | 0 of 5 |  |
-| 6 | deep-dark | fight, gear, stealth, tech (4/2) | 3 of 4 |  |
+| 6 | deep-dark | fight, gear, stealth, tech (4/2) | 4 of 5 |  |
 | 7 | renewables | husbandry, people, tech (3/3) | 3 of 3 |  |
 | 7 | wither | fight, magic, summon, tech (4/3) | 3 of 4 |  |
 | 8 | dissonance-front | alchemy, build, husbandry, tech (4/3) | 0 of 4 |  |
@@ -108,6 +108,7 @@ Get through the Deep Dark and past the Warden.
 | --- | --- | --- | --- | --- |
 | stealth | move unheard | Sneak, walk on wool, and wall a camp in soundproof glass. | `deeperdarker:otherside` | ● built |
 | gear | wear silence | An echo shard on tool or armour (Hushed): kills and footsteps send no vibration. | `tconstruct:modifiers` | ○ designed #1073 |
+| gear | hear it coming and stand in its boom | Hear it and take its boom: sculk bone on a helmet (Echolocation) lights what moves through the walls; resonarium plating (Sonic Ward) takes a fifth of the sonic boom per piece. | `tconstruct:modifiers` | ● built |
 | tech | watch and lure it with machines | The sculk radar shows sensors and the Warden on a display board; a brass speaker draws it off. | `create_things_and_misc:sculk_gadgets` | ● built |
 | fight | kill it | Kill it. | `minecraft:bosses` | ● built |
 

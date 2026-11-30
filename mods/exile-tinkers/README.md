@@ -56,6 +56,12 @@ rarity. Everything that crosses is data.
   forgiving its damage, a point of durability per bite. Gravitite (netherite tier, Act 6) carries `uplift`
   (`modifier/UpliftModifier`): a full-strength hit throws the target about three blocks up, less by knockback
   resistance. `AetherTraitGameTest` checks both (boot deferred to #632).
+- **Depth drops** (#347) are worktable modifiers, each loaded only with its mod: heavyweight `wrecking` (melee: a full
+  hit shoves harder and a wall hit hurts), corrodent teeth `burrowing` (launchers: arrows bore five blocks, dropping
+  nothing), shadow silk `shrouded` (armour: a quarter of mobs' range in the dark), abyssal amethyst `abyssal_sight`
+  (helmet: night vision under water), resonarium `sonic_ward` (armour defense slot: a fifth off `#exile_tinkers:sonic`
+  per piece) and sculk bone `echolocation` (helmet: moving creatures within 16 blocks glow). Soul crystal is Tinkers'
+  Soulbound ingredient (the pack data pack). `DepthVerbsGameTest` checks the six.
 
 ## Not in this slice
 

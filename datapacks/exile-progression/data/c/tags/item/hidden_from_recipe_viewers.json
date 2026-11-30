@@ -22258,6 +22258,10 @@
       "required": false
     },
     {
+      "id": "deeperdarker:reinforced_echo_shard",
+      "required": false
+    },
+    {
       "id": "deeperdarker:resonarium_axe",
       "required": false
     },

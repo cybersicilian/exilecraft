@@ -1154,6 +1154,70 @@
    "status": "ok"
   },
   {
+   "material": "Heavyweight (Alex's Caves)",
+   "act": 3,
+   "acts": "3",
+   "role": "Wrecking: with a chain on a melee tool, a full hit shoves harder and a target slammed into a wall takes the impact. Lead holds you still, gravitite throws up; this makes the wall the weapon",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Abyssal amethyst (Aquamirae)",
+   "act": 4,
+   "acts": "4",
+   "role": "Abyssal Sight: a helmet that sees under water as by day. Not amethyst's tuning nor amethyst bronze's broadhead",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Corrodent teeth (Alex's Caves)",
+   "act": 6,
+   "acts": "6",
+   "role": "Burrowing: a bow's or crossbow's arrows bore up to five blocks (deepslate or softer) and drop nothing, so it opens holes, not mines",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Shadow silk (Alex's Caves)",
+   "act": 6,
+   "acts": "6",
+   "role": "Shrouded: armour that hides you from mobs in the dark (a quarter of their range in light 7 or less). Hushed hides your sound; this hides your shape",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Resonarium (Deeper and Darker)",
+   "act": 6,
+   "acts": "6",
+   "role": "Sonic Ward: armour plating that takes a fifth off the Warden's sonic boom per piece (`#exile_tinkers:sonic`)",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Sculk bone (Deeper and Darker)",
+   "act": 6,
+   "acts": "6",
+   "role": "Echolocation: a helmet hears as the blind Shattered do, lighting moving creatures within 16 blocks before you strike (bellbronze's Tolling lights them when you hit); Hushed and sneaking ones stay dark",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Soul crystal (Deeper and Darker)",
+   "act": 6,
+   "acts": "6",
+   "role": "Souls: Tinkers' Soulbound (the tool stays with you through death) takes it in place of the echo shard, which keeps only Hushed",
+   "where": "gear",
+   "status": "ok (#347)"
+  },
+  {
+   "material": "Reinforced echo shard (Deeper and Darker)",
+   "act": 6,
+   "acts": "6",
+   "role": "None: the warden armour and Soul Elytra it made are cut, and the echo shard already has Hushed",
+   "where": "-",
+   "status": "cut for resonarium's Sonic Ward (#347)"
+  },
+  {
    "material": "Diamond",
    "act": 6,
    "acts": "6",
@@ -26200,12 +26264,12 @@
    "mods": 234
   },
   "ledger": {
-   "rows": 23221,
+   "rows": 23231,
    "byChange": {
-    "keep": 10073,
+    "keep": 10096,
     "loot": 520,
-    "cut": 5941,
-    "hide": 2261,
+    "cut": 5942,
+    "hide": 2247,
     "hook": 735,
     "retag": 49,
     "recipe": 1470,
@@ -26216,9 +26280,9 @@
    },
    "byActChange": {
     "1": {
-     "keep": 1882,
+     "keep": 1879,
      "hook": 87,
-     "hide": 451,
+     "hide": 443,
      "recipe": 403,
      "loot": 50,
      "worldgen": 27,
@@ -26230,10 +26294,10 @@
     },
     "2": {
      "loot": 47,
-     "keep": 824,
+     "keep": 831,
      "recipe": 58,
      "hook": 33,
-     "hide": 37,
+     "hide": 35,
      "worldgen": 14,
      "config": 13,
      "merge": 53,
@@ -26277,12 +26341,12 @@
      "cut": 3
     },
     "cut": {
-     "cut": 5931
+     "cut": 5932
     },
     "0": {
-     "hide": 949,
+     "hide": 947,
      "hook": 59,
-     "keep": 3611,
+     "keep": 3631,
      "merge": 191,
      "loot": 74,
      "config": 26,
@@ -26293,7 +26357,7 @@
      "worldgen": 39
     },
     "6": {
-     "keep": 280,
+     "keep": 279,
      "retag": 1,
      "loot": 28,
      "recipe": 24,
@@ -26322,7 +26386,7 @@
      "hook": 31,
      "recipe": 145,
      "gate": 112,
-     "hide": 221,
+     "hide": 219,
      "loot": 38,
      "worldgen": 17,
      "config": 10,
@@ -26446,7 +26510,7 @@
      "4": 74,
      "5": 87,
      "0": 10,
-     "6": 73,
+     "6": 72,
      "2": 61,
      "8": 42
     },
@@ -26505,12 +26569,12 @@
      "8": 3
     },
     "gear": {
-     "1": 143,
-     "0": 220,
+     "1": 144,
+     "0": 224,
      "4": 79,
      "8": 33,
      "3": 48,
-     "2": 38,
+     "2": 39,
      "5": 34,
      "6": 11,
      "7": 3,
@@ -26574,14 +26638,14 @@
      "9": 1
     },
     "materials": {
-     "0": 74,
-     "3": 73,
+     "0": 88,
+     "3": 71,
      "9": 76,
      "7": 83,
      "8": 39,
-     "1": 241,
+     "2": 72,
+     "1": 229,
      "5": 18,
-     "2": 68,
      "4": 52
     },
     "nature": {

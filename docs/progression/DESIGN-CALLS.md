@@ -814,6 +814,23 @@ have been loaded in a game yet.
 3. **Aquamirae's names (licence).** The Obscuria Modding License forbids presenting the mod under another name. The
    pack's rename rule therefore applies to in-game item and mob names in our resource pack only, and the mod list and
    credits keep "Aquamirae". Applied: no rename yet; the style pass does it this way.
+4. **The depth drops get modifiers, not materials** (#347, 2026-11-30). Ian's call was "do them now"; the shape is the
+   default. Each drop is a worktable modifier, not a Tinkers material: a mob drop has one verb to give, and a material
+   would need a full stat row and part art for a trait no tool head needs. Defaults applied, each reversible in
+   `mods/exile-tinkers/src/main/resources/data/exile_tinkers/recipe/modifiers/`:
+   - **Heavyweight: Wrecking** (melee, heavyweight and a chain). Not knockback alone: lead owns mass and Tinkers'
+     knockback stays the piston's. The wall impact is the verb.
+   - **Corrodent teeth: Burrowing** (bow or crossbow, three teeth): arrows bore five blocks up to deepslate's hardness and
+     drop nothing, so it never mines; ores and blocks with contents hold.
+   - **Shadow silk: Shrouded** (any armour, two silk): mobs see you at a quarter range in light 7 or less.
+   - **Abyssal amethyst: Abyssal Sight** (helmet, one): night vision only while your head is under water.
+   - **Resonarium: Sonic Ward** (armour defense slot, two): a fifth off `#exile_tinkers:sonic` per piece. Resonarium
+     was given "sound"; Hushed already owns silence and bellbronze's Tolling owns the ring, so it blocks sound instead.
+   - **Sculk bone: Echolocation** (helmet, three): the blind Shattered hear their prey; Hushed and sneaking defeat it.
+   - **Soul crystal: Soulbound.** Tinkers' own keep-through-death modifier now takes a soul crystal; the echo shard,
+     which it took before, keeps Hushed only (rule 11).
+   - **Reinforced echo shard: cut.** Its uses (warden armour, Soul Elytra) are cut; the warden carapace keeps the
+     ancient compass.
 
 ## bosses: Legendary Monsters
 

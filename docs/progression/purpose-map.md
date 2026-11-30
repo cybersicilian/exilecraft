@@ -63,16 +63,12 @@ drop becomes one roster ingredient with its own path, so the mob it comes from b
 | `mowziesmobs:naga_fang` | Naga | poison-resist brew, dart, dagger | venom; also the gear family's Venom modifier (asked) |
 | `twilightforest:exanimate_essence` | Lich | a travellers' vest modifier | Arcana reagent (its ledger row already asks Core alchemy) |
 
-### 2. Depth materials waiting on the Tinkers table (#347) (8 items)
+### 2. Depth materials given their Tinkers verbs (#347, done 30 Nov) (8 items)
 
-Each is a "Tinkers material candidate" in the ledger. Until #347 gives them a material, trait or modifier they are
-loot with no job, and the Otherside's three mobs drop only these.
-
-`alexscaves:corrodent_teeth`, `alexscaves:heavyweight`, `alexscaves:shadow_silk`, `aquamirae:abyssal_amethyst`,
-`deeperdarker:resonarium`, `deeperdarker:sculk_bone`, `deeperdarker:soul_crystal`, `deeperdarker:reinforced_echo_shard`.
-
-Proposed: one material or modifier each, by its signature verb (rule 11): heavyweight weight and knockback, corrodent
-burrowing, shadow silk darkness and stealth, resonarium sound, soul crystal souls. Whatever #347 can't place, cut.
+Settled: each is a worktable modifier in Exile Tinkers by its verb, and the Otherside's three mobs now drop something
+with a job. Heavyweight is Wrecking, corrodent teeth Burrowing, shadow silk Shrouded, abyssal amethyst Abyssal Sight,
+resonarium Sonic Ward, sculk bone Echolocation, soul crystal Tinkers' Soulbound; the reinforced echo shard is cut. The
+verbs are in [material-roles.md](material-roles.md) and the calls in `DESIGN-CALLS.md` § depths.
 
 ### 3. Broken chains: a step is missing (holes, rule 9)
 

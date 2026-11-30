@@ -45,6 +45,7 @@
       "roads": [
         {"lens": "stealth", "how": "Sneak, walk on wool, and wall a camp in soundproof glass.", "verb": "move unheard", "by": ["deeperdarker:otherside"], "status": "built"},
         {"lens": "gear", "how": "An echo shard on tool or armour (Hushed): kills and footsteps send no vibration.", "verb": "wear silence", "by": ["tconstruct:modifiers"], "status": "designed", "issue": "#1073"},
+        {"lens": "gear", "how": "Hear it and take its boom: sculk bone on a helmet (Echolocation) lights what moves through the walls; resonarium plating (Sonic Ward) takes a fifth of the sonic boom per piece.", "verb": "hear it coming and stand in its boom", "by": ["tconstruct:modifiers"], "status": "built"},
         {"lens": "tech", "how": "The sculk radar shows sensors and the Warden on a display board; a brass speaker draws it off.", "verb": "watch and lure it with machines", "by": ["create_things_and_misc:sculk_gadgets"], "status": "built"},
         {"lens": "fight", "how": "Kill it.", "verb": "kill it", "by": ["minecraft:bosses"], "status": "built"}
       ]

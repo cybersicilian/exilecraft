@@ -60,7 +60,12 @@ Changes:
   colouring recipe is off, and the temple's secret chest gives Act 6 materials in their place.
 - **Enchantments** (Catalysis, Reverberation, Sculk Smite, Volume) are already out of every pool: the vanilla family's
   enchantment tags are `replace: true` lists that do not name them. Gear verbs go through Tinkers modifiers.
-- **Materials kept** for Exile Tinkers (#347): resonarium, sculk bone, warden carapace and soul crystal.
+- **Drops given Tinkers verbs** (#347, worktable modifiers in Exile Tinkers): resonarium is Sonic Ward (armour that
+  takes a fifth off the Warden's boom per piece), sculk bone is Echolocation (a helmet that lights moving creatures),
+  soul crystal is the ingredient of Tinkers' Soulbound in the echo shard's place. The reinforced echo shard is cut (its
+  gear is gone and the echo shard has Hushed); the warden carapace keeps the ancient compass. Alex's Caves' heavyweight
+  (Wrecking), corrodent teeth (Burrowing) and shadow silk (Shrouded) and Aquamirae's abyssal amethyst (Abyssal Sight)
+  are the same kind of modifier; `material-roles.md` has each verb.
 - **Ores:** the Otherside's gloomslate and sculk-stone ores drop vanilla raw ores and exist only in that dimension, so
   `exile-ores` stays the one Overworld ore table.
 - Building blocks (echo and bloom woods, the gloomslate, sculk stone and grime palettes, soundproof glass) are decor
