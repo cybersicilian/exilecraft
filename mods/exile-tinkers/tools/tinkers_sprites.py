@@ -35,7 +35,9 @@ def rows(z: zipfile.ZipFile, part: str) -> list:
         model = json.loads(z.read(f"assets/tconstruct/models/item/{part}.json"))
     texture = next(iter(model["textures"].values()))
     ns, path = texture.split(":", 1)
-    img = Image.open(io.BytesIO(z.read(f"assets/{ns}/textures/{path}.png"))).convert("RGBA")
+    ours = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "assets", ns, "textures", path + ".png")
+    # our own sprite (the gun parts' are drawn here, #728) wins over the jar's; a Tinkers path is read from the jar (#989)
+    img = Image.open(ours if os.path.exists(ours) else io.BytesIO(z.read(f"assets/{ns}/textures/{path}.png"))).convert("RGBA")
     if img.size != (16, 16):
         sys.exit(f"{part}: expected a 16x16 sprite, got {img.size}")
     px = img.load()

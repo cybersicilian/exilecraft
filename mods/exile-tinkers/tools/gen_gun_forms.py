@@ -16,24 +16,24 @@ NS = "exile_tinkers"
 # --- the table -----------------------------------------------------------------------------------------------------
 # (id, word in the name, what it does, pattern edit, effects). An effect is (when, stat, "multiply"|"add", amount).
 
-HOUSES = [
+HOUSES = [  # edit positions placed on the drawn lock sprite (#492, #989)
     ("kickwell", "Kickwell", "Kicks you back with every shot; hits hardest fired off the ground",
-     ("spur", 13, 2), [("always", "blowback", "add", 0.6), ("always", "knockback", "add", 1.0),
+     ("spur", 11, 4), [("always", "blowback", "add", 0.6), ("always", "knockback", "add", 1.0),
                        ("airborne", "damage", "multiply", 1.6)]),
     ("steadman", "Steadman", "Settles as you keep firing: steady fire tightens it",
-     ("spur", 2, 3), [("sustained", "spread", "multiply", 0.35), ("sustained", "recoil", "multiply", 0.5)]),
+     ("spur", 0, 3), [("sustained", "spread", "multiply", 0.35), ("sustained", "recoil", "multiply", 0.5)]),
     ("harrow", "Harrow", "Fires and reloads faster on the run, but scatters",
      ("spur", 14, 7), [("running", "fire_rate", "multiply", 1.5), ("running", "reload", "multiply", 0.7),
                        ("always", "spread", "multiply", 1.25)]),
     ("lastwick", "Lastwick", "The first shot after a pause bites hardest and ricochets",
-     ("spur", 11, 0), [("patient", "damage", "multiply", 1.75), ("patient", "ricochet", "add", 1)]),
+     ("spur", 9, 2), [("patient", "damage", "multiply", 1.75), ("patient", "ricochet", "add", 1)]),
     ("spitefire", "Spitefire", "Hurt, it never runs dry and fires faster",
-     ("notch", 6, 6), [("hurt", "ammo_save", "add", 1.0), ("hurt", "fire_rate", "multiply", 1.25)]),
+     ("notch", 5, 6), [("hurt", "ammo_save", "add", 1.0), ("hurt", "fire_rate", "multiply", 1.25)]),
     ("redhand", "Redhand", "After a kill it runs hot: full auto, quick reloads",
-     ("notch", 10, 4), [("blooded", "auto", "add", 1), ("blooded", "fire_rate", "multiply", 1.4),
+     ("notch", 9, 4), [("blooded", "auto", "add", 1), ("blooded", "fire_rate", "multiply", 1.4),
                         ("blooded", "reload", "multiply", 0.5)]),
     ("bracewright", "Bracewright", "Braced, every round fires twice, tighter",
-     ("spur", 1, 10), [("braced", "projectiles", "add", 1), ("braced", "spread", "multiply", 0.6)]),
+     ("spur", 1, 12), [("braced", "projectiles", "add", 1), ("braced", "spread", "multiply", 0.6)]),
     ("endmark", "Endmark", "The last round in the gun hits for triple and goes through",
      ("notch", 12, 9), [("last_round", "damage", "multiply", 3.0), ("last_round", "piercing", "add", 2)]),
 ]
@@ -121,7 +121,8 @@ def connected(g):
     return seen == cells
 
 
-def edit(rows, op):
+def edit(rows, op, root=None):
+    """root: the anvil's lump pixel [x, y], which no edit may clear (#989)."""
     g = grid(rows)
     kind = op[0]
     if kind == "spur":  # a 2x2 lug at (x, y), joined to the body
@@ -144,6 +145,12 @@ def edit(rows, op):
         rows_with = [y for y, r in enumerate(g) if "#" in r][:op[1]]
         for y in rows_with:
             g[y] = ["."] * 16
+    elif kind == "grow" and min(y for y, r in enumerate(g) if "#" in r) == 0:
+        # a part drawn to the sprite's edge (#492) can't grow longer: it is drawn slimmer, the long bore's look (#989)
+        for r in g:
+            xs = [i for i, c in enumerate(r) if c == "#"]
+            if len(xs) >= op[1] + 3:
+                r[xs[-1]] = "."
     elif kind == "grow":  # extend the top of a diagonal part by n rows up and right
         top = min(y for y, r in enumerate(g) if "#" in r)
         for i in range(1, op[1] + 1):
@@ -156,7 +163,11 @@ def edit(rows, op):
             xs = [x for x, c in enumerate(g[y]) if c == "#"]
             if k % op[1] == 1 and len(xs) >= 3:
                 g[y][xs[len(xs) // 2]] = "."
+                if not connected(text(g)) or root == [xs[len(xs) // 2], y]:  # a hole that would cut the part in two (a thin end) is left out (#989)
+                    g[y][xs[len(xs) // 2]] = "#"
     out = text(g)
+    if root and out[root[1]][root[0]] != "#":
+        raise SystemExit(f"edit {op} clears the root {root}")
     if not connected(out):
         raise SystemExit(f"edit {op} breaks the part into pieces")
     if out == list(rows) or out in MADE:
@@ -203,14 +214,14 @@ base_lock = read("exile/forging/parts/gun_lock.json")
 base_stock = read("exile/knapping/gun_stock.json")
 
 for i, (hid, word, desc, op, fx) in enumerate(HOUSES):
-    row = dict(base_lock, pattern=edit(base_lock["pattern"], op), order=base_lock["order"] + 1 + i)
+    row = dict(base_lock, pattern=edit(base_lock["pattern"], op, base_lock["root"]), order=base_lock["order"] + 1 + i)
     write(f"exile/forging/parts/gun_lock_{hid}.json", row)
     write(f"exile_tinkers/gun_forms/lock/{hid}.json", {
         "part": "lock", "house": True, "made": {"forging": f"{NS}:parts/gun_lock_{hid}"}, "effects": effects(fx)})
     lang(f"lock/{hid}", word, desc)
 
 for i, (fid, word, desc, op, ingots, fx) in enumerate(BARRELS):
-    row = dict(base_barrel, pattern=edit(base_barrel["pattern"], op), ingots=ingots,
+    row = dict(base_barrel, pattern=edit(base_barrel["pattern"], op, base_barrel["root"]), ingots=ingots,
                order=base_barrel["order"] + 1 + i)
     write(f"exile/forging/parts/gun_barrel_{fid}.json", row)
     write(f"exile_tinkers/gun_forms/barrel/{fid}.json", {

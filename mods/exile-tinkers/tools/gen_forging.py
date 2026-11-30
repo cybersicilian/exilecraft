@@ -78,7 +78,7 @@ PARTS = [
     ("broad_axe_head", 4, [5, 5], 70),
     ("broad_blade", 4, [4, 12], 80),
     ("large_plate", 4, [8, 8], 90),
-    ("exile_tinkers:gun_barrel", 3, [6, 12], 100),   # drawn from the breech
+    ("exile_tinkers:gun_barrel", 3, [2, 13], 100),   # drawn from the breech (bottom left of the drawn sprite, #492)
     ("exile_tinkers:gun_lock", 1, [4, 6], 110),
     # Plate armor (#305): ingots as Tinkers' casts take them, the lump laid at the plate's centre.
     ("helmet_plating", 3, [7, 5], 120),
