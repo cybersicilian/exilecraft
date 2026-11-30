@@ -204,6 +204,11 @@ dependencies {
     // the dev run only with -PwithMovement.
     compileOnly 'maven.modrinth:esqWA0aQ:tkTruHIA'
     compileOnly 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
+    // The weathering wave (#648, #650): Immersive Weathering: Renewed 1.0.4 beta (project AtjxBimt, version n3NgrJOg;
+    // GPL-3.0) and its library Moonlight 3.8.5 (twkfQtEc, FhoIf5nd; LGPL-3.0). Soft: only the mixin.compat.weathering
+    // package names their classes, applied by CompatMixinPlugin when immersive_weathering is loaded.
+    compileOnly 'maven.modrinth:AtjxBimt:n3NgrJOg'
+    compileOnly 'maven.modrinth:twkfQtEc:FhoIf5nd'
     if (project.hasProperty('withMovement')) {
         localRuntime 'maven.modrinth:esqWA0aQ:tkTruHIA'
         localRuntime 'maven.modrinth:Fsvx2bdR:kMBO0X7s'

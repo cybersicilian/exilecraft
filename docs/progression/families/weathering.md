@@ -27,13 +27,20 @@ Data: `datapacks/exile-progression/data/immersive_weathering/`. Core files: `exi
 
 - **Moss, cracks and rust on modded blocks.** `tools/progression/generators/weathering/gen_weave.py` finds every
   modded block with a `mossy_`, `cracked_`, `rusty_`/`rusted_` (or thatch `weathered_`/`aged_`) twin and writes one
-  growth per pair under `block_growths/weave/`. 227 pairs: 143 crack, 77 moss, 5 rust, 2 thatch. Chipped 96,
-  Stoneworks 59, Blooming Nature 21, Create Deco 14, Twilight Forest 9, Exile Frontier 6, Macaw's Paths 5, Botania 4,
-  Meadow 3, Hearth and Timber 3, Quark 2, Alex's Caves 2, Dusty Decorations 2, Spawn 1. Rates sit near IW's own
+  growth per pair under `block_growths/weave/`. 499 pairs: 296 moss, 181 crack, 16 rust, 6 thatch. Stoneworks 137,
+  Chipped 97, Blooming Nature 60, Create Deco 56, Macaw's Paths 23, Twilight Forest 19, Macaw's Stairs 16, Goety 11,
+  Quark 11, Dusty Decorations 10, Hearth and Timber 10, Meadow 9, Botania 7, Alpine Whispers 6, Exile Frontier 6,
+  Macaw's Bridges 5, Aether 4, Eternal Nether 4, Terramity 4, Alex's Caves 2, Ascended Quark 1, Spawn 1. Rates sit near IW's own
   (moss 0.02 beside a moss source, cracks 0.02 beside a crack source, rust 0.03 beside water). The weathered twins
   join `#mossy` and `#cracked`, so they spread in turn. Rerun the script after adding a mod.
-- **Only one-state blocks.** A `target_self` growth places the target's default state, so a slab or stair would lose
-  its half and facing. Slabs, stairs, walls and pillars wait for a hook (issue below).
+- **Shaped blocks keep their shape** (#648). IW's `target_self` growth places the target's default state; Exile Core's
+  `mixin/compat/weathering/GrowthShapeMixin` copies every property the two blocks share (half, facing, stair shape,
+  wall sides, waterlogging). So the generator pairs any two blocks whose blockstate files name the same properties;
+  doors, beds and tall plants are left out (only one half would turn), and vanilla shaped sources (no blockstate file
+  in the mods folder) still wait.
+- **Mortar mends woven cracks** (#648). IW's mortar knows only its own `Crackable` blocks; Core's
+  `compat/weathering/WovenMends` mends any other `cracked_X` in `#immersive_weathering:cracked` back into its twin
+  (found by the generator's naming rule), keeping its shape, for one mortar.
 - **Bark.** Exile Tinkers already drops a bark strip whenever any axe strips any log. IW's bark drop is off
   (`axe_stripping = false`); `generic_bark = exile_tinkers:bark_strip` and the strip joins `#immersive_weathering:bark`,
   so right-clicking a stripped log with a bark strip puts its bark back, for every wood. IW's bark and scales items
@@ -97,13 +104,12 @@ ticks, which Core's warmth already reads.
 - Tool verbs check vanilla classes (`AxeItem`, `ShearsItem`, `PickaxeItem`). Tinkers tools are not those, so shearing
   moss, cracking with a pickaxe and scraping rust with an axe do nothing until the hook; steel wool still scrapes.
 - Moonlight skips Dynamic Trees' namespace, so DT's own leaves shed no piles.
-- Mortar mends only IW's own cracked blocks (code); woven modded cracked blocks need the weathering hook.
 - Foundry and forge bricks (Exile Frontier) now crack and moss. Builders may notice, and the Descent drop GameTest
   should be run once.
 
 ## Open issues (drafts in the weave report)
 
-1. Copy block properties in `target_self` growths, so slabs, stairs, walls and pillars weather, and mortar mends woven blocks.
+1. ~~Copy block properties in `target_self` growths; mortar mends woven blocks~~ (#648, done).
 2. Tinkers tools do IW's axe, shears and pickaxe verbs.
 3. IW's rain and snow ticks read Exile Core's Sky (extends #510).
 4. Dynamic Trees leaves shed IW leaf piles.

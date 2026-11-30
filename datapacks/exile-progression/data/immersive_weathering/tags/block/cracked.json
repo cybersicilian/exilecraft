@@ -390,7 +390,31 @@
       "required": false
     },
     {
+      "id": "createdeco:cracked_blue_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_blue_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_blue_brick_wall",
+      "required": false
+    },
+    {
       "id": "createdeco:cracked_blue_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dean_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dean_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dean_brick_wall",
       "required": false
     },
     {
@@ -398,7 +422,31 @@
       "required": false
     },
     {
+      "id": "createdeco:cracked_dusk_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dusk_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_dusk_brick_wall",
+      "required": false
+    },
+    {
       "id": "createdeco:cracked_dusk_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_pearl_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_pearl_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_pearl_brick_wall",
       "required": false
     },
     {
@@ -406,7 +454,31 @@
       "required": false
     },
     {
+      "id": "createdeco:cracked_scarlet_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_scarlet_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_scarlet_brick_wall",
+      "required": false
+    },
+    {
       "id": "createdeco:cracked_scarlet_bricks",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_umber_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_umber_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_umber_brick_wall",
       "required": false
     },
     {
@@ -414,7 +486,35 @@
       "required": false
     },
     {
+      "id": "createdeco:cracked_verdant_brick_slab",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_verdant_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "createdeco:cracked_verdant_brick_wall",
+      "required": false
+    },
+    {
       "id": "createdeco:cracked_verdant_bricks",
+      "required": false
+    },
+    {
+      "id": "eternalnether:cracked_withered_blackstone",
+      "required": false
+    },
+    {
+      "id": "eternalnether:cracked_withered_blackstone_slab",
+      "required": false
+    },
+    {
+      "id": "eternalnether:cracked_withered_blackstone_stairs",
+      "required": false
+    },
+    {
+      "id": "eternalnether:cracked_withered_blackstone_wall",
       "required": false
     },
     {
@@ -431,6 +531,30 @@
     },
     {
       "id": "exile_frontier:cracked_foundry_tiles",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_crag_pavement",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_crag_pavement_slab",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_marble",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_marble_slab",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_ominous_stone_bricks",
+      "required": false
+    },
+    {
+      "id": "goety:cracked_polished_ominous_stone",
       "required": false
     },
     {
@@ -554,7 +678,19 @@
       "required": false
     },
     {
+      "id": "terramity:cracked_dungeon_bricks",
+      "required": false
+    },
+    {
+      "id": "terramity:cracked_dungeon_tiles",
+      "required": false
+    },
+    {
       "id": "twilightforest:cracked_castle_brick",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_castle_brick_stairs",
       "required": false
     },
     {
@@ -562,7 +698,23 @@
       "required": false
     },
     {
+      "id": "twilightforest:cracked_etched_nagastone",
+      "required": false
+    },
+    {
       "id": "twilightforest:cracked_mazestone",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_nagastone_pillar",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_nagastone_stairs_left",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cracked_nagastone_stairs_right",
       "required": false
     },
     {
