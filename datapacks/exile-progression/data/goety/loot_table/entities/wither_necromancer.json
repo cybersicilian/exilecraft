@@ -1,6 +1,30 @@
 {
   "pools": [
     {
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance_with_enchanted_bonus",
+          "enchanted_chance": {
+            "base": 0.2,
+            "per_level_above_first": 0.1,
+            "type": "minecraft:linear"
+          },
+          "enchantment": "minecraft:looting",
+          "unenchanted_chance": 0.1
+        }
+      ],
+      "entries": [
+        {
+          "name": "goety:music_disc_wither_necromancer",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
       "entries": [
         {
           "functions": [
@@ -15,9 +39,11 @@
             {
               "count": {
                 "max": 1.0,
-                "min": 0.0
+                "min": 0.0,
+                "type": "minecraft:uniform"
               },
-              "function": "minecraft:looting_enchant"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "minecraft:blaze_rod",
@@ -41,38 +67,14 @@
             {
               "count": {
                 "max": 1.0,
-                "min": 0.0
-              },
-              "function": "minecraft:looting_enchant"
-            }
-          ],
-          "name": "minecraft:netherite_scrap",
-          "type": "minecraft:item"
-        }
-      ],
-      "rolls": 1
-    },
-    {
-      "entries": [
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 1.0,
                 "min": 0.0,
                 "type": "minecraft:uniform"
               },
-              "function": "minecraft:set_count"
-            },
-            {
-              "count": {
-                "max": 1.0,
-                "min": 0.0
-              },
-              "function": "minecraft:looting_enchant"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
-          "name": "goety:ectoplasm",
+          "name": "minecraft:netherite_scrap",
           "type": "minecraft:item"
         }
       ],
@@ -93,12 +95,42 @@
             {
               "count": {
                 "max": 1.0,
-                "min": 0.0
+                "min": 0.0,
+                "type": "minecraft:uniform"
               },
-              "function": "minecraft:looting_enchant"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "goety:grave_dust",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 1.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            },
+            {
+              "count": {
+                "max": 1.0,
+                "min": 0.0,
+                "type": "minecraft:uniform"
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
+          "name": "goety:ectoplasm",
           "type": "minecraft:item"
         }
       ],
@@ -123,7 +155,8 @@
                 "min": 0.0,
                 "type": "minecraft:uniform"
               },
-              "function": "minecraft:looting_enchant"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "minecraft:bone",
@@ -138,9 +171,14 @@
           "condition": "minecraft:killed_by_player"
         },
         {
-          "chance": 0.025,
-          "condition": "minecraft:random_chance_with_looting",
-          "looting_multiplier": 0.01
+          "condition": "minecraft:random_chance_with_enchanted_bonus",
+          "enchanted_chance": {
+            "base": 0.035,
+            "per_level_above_first": 0.01,
+            "type": "minecraft:linear"
+          },
+          "enchantment": "minecraft:looting",
+          "unenchanted_chance": 0.025
         }
       ],
       "entries": [
@@ -157,9 +195,14 @@
           "condition": "minecraft:killed_by_player"
         },
         {
-          "chance": 0.025,
-          "condition": "minecraft:random_chance_with_looting",
-          "looting_multiplier": 0.01
+          "condition": "minecraft:random_chance_with_enchanted_bonus",
+          "enchanted_chance": {
+            "base": 0.035,
+            "per_level_above_first": 0.01,
+            "type": "minecraft:linear"
+          },
+          "enchantment": "minecraft:looting",
+          "unenchanted_chance": 0.025
         }
       ],
       "entries": [

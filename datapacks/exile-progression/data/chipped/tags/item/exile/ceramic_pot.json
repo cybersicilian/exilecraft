@@ -1,8 +1,14 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:ceramic_pot",
-    "dustydecorations:glazed_ceramic_pot",
+    {
+      "id": "dustydecorations:ceramic_pot",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:glazed_ceramic_pot",
+      "required": false
+    },
     "minecraft:decorated_pot"
   ]
 }

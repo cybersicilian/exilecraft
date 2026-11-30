@@ -15,9 +15,11 @@
             {
               "count": {
                 "max": 2.0,
-                "min": 0.0
+                "min": 0.0,
+                "type": "minecraft:uniform"
               },
-              "function": "minecraft:looting_enchant"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "minecraft:blaze_rod",
@@ -36,9 +38,11 @@
             {
               "count": {
                 "max": 6.0,
-                "min": 3.0
+                "min": 3.0,
+                "type": "minecraft:uniform"
               },
-              "function": "minecraft:looting_enchant"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "minecraft:paper",
@@ -57,9 +61,11 @@
             {
               "count": {
                 "max": 2.0,
-                "min": 1.0
+                "min": 1.0,
+                "type": "minecraft:uniform"
               },
-              "function": "minecraft:looting_enchant"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "minecraft:book",

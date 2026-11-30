@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:acacia_shelf",
-    "dustydecorations:acacia_large_shelf",
-    "handcrafted:acacia_shelf"
+    {
+      "id": "candlelight:acacia_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:acacia_large_shelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:acacia_shelf",
+      "required": false
+    }
   ]
 }

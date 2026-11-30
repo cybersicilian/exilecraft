@@ -23,21 +23,66 @@
     "chipped:warted_jungle_trapdoor",
     "chipped:windowed_jungle_trapdoor",
     "chipped:woven_jungle_trapdoor",
-    "mcwtrpdoors:jungle_bamboo_trapdoor",
-    "mcwtrpdoors:jungle_bark_trapdoor",
-    "mcwtrpdoors:jungle_barn_trapdoor",
-    "mcwtrpdoors:jungle_barrel_trapdoor",
-    "mcwtrpdoors:jungle_beach_trapdoor",
-    "mcwtrpdoors:jungle_blossom_trapdoor",
-    "mcwtrpdoors:jungle_cottage_trapdoor",
-    "mcwtrpdoors:jungle_four_panel_trapdoor",
-    "mcwtrpdoors:jungle_glass_trapdoor",
-    "mcwtrpdoors:jungle_mystic_trapdoor",
-    "mcwtrpdoors:jungle_paper_trapdoor",
-    "mcwtrpdoors:jungle_ranch_trapdoor",
-    "mcwtrpdoors:jungle_swamp_trapdoor",
-    "mcwtrpdoors:jungle_tropical_trapdoor",
-    "mcwtrpdoors:jungle_whispering_trapdoor",
+    {
+      "id": "mcwtrpdoors:jungle_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:jungle_whispering_trapdoor",
+      "required": false
+    },
     "minecraft:jungle_trapdoor"
   ]
 }

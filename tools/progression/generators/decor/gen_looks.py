@@ -85,13 +85,20 @@ def chipped_tag(jar_tags, path, live):
     return {v for v in vals if v in live}
 
 
+def tag_values(ids):
+    """A group's tag entries. Chipped's and vanilla's ids are required; another mod's are optional, because one id
+    that mod doesn't register at runtime fails the whole tag and every tag that includes it (the #632 boot: Macaw's
+    nether doors missing from chipped:crimson_door took minecraft:mineable/axe down with it)."""
+    return [i if i.split(":")[0] in ("chipped", "minecraft") else {"id": i, "required": False} for i in sorted(ids)]
+
+
 def tags_out(lk, jar_tags, live, files):
     new = []
     for g in lk.groups:
         vals = (chipped_tag(jar_tags, g.chipped, live) if g.chipped else {g.base}) | set(g.members)
         for kind in ("item", "block") if g.chipped else ("item",):
             p = os.path.join(DP, f"chipped/tags/{kind}/{g.tag}.json")
-            write_json(p, {"replace": True, "values": sorted(vals)})
+            write_json(p, {"replace": True, "values": tag_values(vals)})
             files.append(os.path.relpath(p, build.ROOT))
         if not g.chipped:
             new.append(g)

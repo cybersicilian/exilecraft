@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "mcwwindows:warped_louvered_shutter",
-    "mcwwindows:warped_shutter"
+    {
+      "id": "mcwwindows:warped_louvered_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_shutter",
+      "required": false
+    }
   ]
 }

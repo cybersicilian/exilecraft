@@ -1,10 +1,25 @@
 {
   "replace": true,
   "values": [
-    "candlelight:cherry_chair",
-    "furniture:cherry_desk_chair",
-    "handcrafted:cherry_chair",
-    "kaleidoscope_cookery:chair_cherry",
-    "kaleidoscope_cookery:cook_stool_cherry"
+    {
+      "id": "candlelight:cherry_chair",
+      "required": false
+    },
+    {
+      "id": "furniture:cherry_desk_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:cherry_chair",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chair_cherry",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cook_stool_cherry",
+      "required": false
+    }
   ]
 }

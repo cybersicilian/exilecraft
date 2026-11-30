@@ -1,23 +1,77 @@
 {
   "replace": true,
   "values": [
-    "mcwwindows:stripped_warped_log_four_window",
-    "mcwwindows:stripped_warped_log_window",
-    "mcwwindows:stripped_warped_log_window2",
-    "mcwwindows:stripped_warped_stem_four_window",
-    "mcwwindows:stripped_warped_stem_window",
-    "mcwwindows:stripped_warped_stem_window2",
-    "mcwwindows:warped_four_window",
-    "mcwwindows:warped_plank_four_window",
-    "mcwwindows:warped_plank_window",
-    "mcwwindows:warped_plank_window2",
-    "mcwwindows:warped_planks_four_window",
-    "mcwwindows:warped_planks_window",
-    "mcwwindows:warped_planks_window2",
-    "mcwwindows:warped_stem_four_window",
-    "mcwwindows:warped_stem_window",
-    "mcwwindows:warped_stem_window2",
-    "mcwwindows:warped_window",
-    "mcwwindows:warped_window2"
+    {
+      "id": "mcwwindows:stripped_warped_log_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_warped_log_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_warped_log_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_warped_stem_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_warped_stem_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_warped_stem_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_plank_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_plank_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_plank_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_planks_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_planks_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_planks_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_stem_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_stem_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_stem_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:warped_window2",
+      "required": false
+    }
   ]
 }

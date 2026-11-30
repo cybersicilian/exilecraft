@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:dark_oak_shelf",
-    "dustydecorations:dark_oak_large_shelf",
-    "handcrafted:dark_oak_shelf"
+    {
+      "id": "candlelight:dark_oak_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:dark_oak_large_shelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:dark_oak_shelf",
+      "required": false
+    }
   ]
 }

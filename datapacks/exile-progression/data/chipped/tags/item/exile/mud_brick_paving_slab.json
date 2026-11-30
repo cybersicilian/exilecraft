@@ -1,9 +1,21 @@
 {
   "replace": true,
   "values": [
-    "mcwpaths:mud_brick_crystal_floor_slab",
-    "mcwpaths:mud_brick_flagstone_slab",
-    "mcwpaths:mud_brick_running_bond_slab",
-    "mcwpaths:mud_brick_windmill_weave_slab"
+    {
+      "id": "mcwpaths:mud_brick_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_windmill_weave_slab",
+      "required": false
+    }
   ]
 }

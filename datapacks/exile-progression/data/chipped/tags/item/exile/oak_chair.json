@@ -1,10 +1,25 @@
 {
   "replace": true,
   "values": [
-    "candlelight:oak_chair",
-    "furniture:oak_desk_chair",
-    "handcrafted:oak_chair",
-    "kaleidoscope_cookery:chair_oak",
-    "kaleidoscope_cookery:cook_stool_oak"
+    {
+      "id": "candlelight:oak_chair",
+      "required": false
+    },
+    {
+      "id": "furniture:oak_desk_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_chair",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chair_oak",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cook_stool_oak",
+      "required": false
+    }
   ]
 }

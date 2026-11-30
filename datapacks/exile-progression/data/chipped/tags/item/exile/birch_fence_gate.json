@@ -1,9 +1,18 @@
 {
   "replace": true,
   "values": [
-    "mcwfences:birch_curved_gate",
-    "mcwfences:birch_highley_gate",
-    "mcwfences:birch_pyramid_gate",
+    {
+      "id": "mcwfences:birch_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:birch_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:birch_pyramid_gate",
+      "required": false
+    },
     "minecraft:birch_fence_gate"
   ]
 }

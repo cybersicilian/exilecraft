@@ -1,9 +1,21 @@
 {
   "replace": true,
   "values": [
-    "candlelight:warped_big_table",
-    "candlelight:warped_table",
-    "handcrafted:warped_table",
-    "kaleidoscope_cookery:table_warped"
+    {
+      "id": "candlelight:warped_big_table",
+      "required": false
+    },
+    {
+      "id": "candlelight:warped_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:warped_table",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:table_warped",
+      "required": false
+    }
   ]
 }

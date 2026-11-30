@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "furniture:mangrove_wardrobe",
-    "mcwfurnitures:mangrove_wardrobe"
+    {
+      "id": "furniture:mangrove_wardrobe",
+      "required": false
+    },
+    {
+      "id": "mcwfurnitures:mangrove_wardrobe",
+      "required": false
+    }
   ]
 }

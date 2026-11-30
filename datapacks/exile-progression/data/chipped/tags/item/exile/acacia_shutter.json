@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "furniture:acacia_shutter",
-    "mcwwindows:acacia_louvered_shutter",
-    "mcwwindows:acacia_shutter"
+    {
+      "id": "furniture:acacia_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:acacia_louvered_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:acacia_shutter",
+      "required": false
+    }
   ]
 }

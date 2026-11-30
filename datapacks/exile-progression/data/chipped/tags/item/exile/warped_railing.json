@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:warped_banister",
-    "mcwstairs:warped_railing"
+    {
+      "id": "dustydecorations:warped_banister",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:warped_railing",
+      "required": false
+    }
   ]
 }
