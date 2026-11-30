@@ -23,7 +23,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * The niche skills trained by a state held over time, checked once a second per player (a position, a block and a
- * light lookup; no scans): Swimming, Riding, Helm, Gliding and Hitchhiking by distance, Skating by fast distance on
+ * light lookup; no scans): Swimming, Riding, Helm, Gliding and Hitchhiking by distance, driving a machine (a minecart,
+ * a train or contraption, an Offroad car: any vehicle that is no boat or mount, steered or unsteered) Exploration and
+ * Engineering by distance (#956), Skating by fast distance on
  * ice, and Spelunking, Storm Chasing, Standing Still, Fasting and Shivering by seconds spent so. A distance act pays
  * every {@link #METRES} metres and a seconds act every {@link #SECONDS} seconds, from {@code exile/act_xp/niche.json}.
  * The tally lives in memory and starts over at login, so nothing is saved.
@@ -32,7 +34,7 @@ public final class NicheTicks {
     public static final ResourceLocation SWIM = act("swim"), RIDE = act("ride"), HELM = act("helm"), GLIDE = act("glide"),
             HITCHHIKE = act("hitchhike"), SKATE = act("skate"), SPELUNK = act("spelunk"), STORM = act("storm"),
             STILL = act("stand_still"), FAST = act("fast"), SHIVER = act("shiver"),
-            INSOMNIA = act("sleepless_night"), SNEEZE = act("sneeze"), DISGUISE = act("disguise");
+            DRIVE = act("drive"), INSOMNIA = act("sleepless_night"), SNEEZE = act("sneeze"), DISGUISE = act("disguise");
     /** Persistent keys (in {@link NicheActs#memo}): the day number + 1 of the last night slept, awake at midnight. */
     static final String SLEPT = "slept", AWAKE = "awake_night", STREAK = "sleepless";
 
@@ -94,10 +96,13 @@ public final class NicheTicks {
 
         Entity vehicle = p.getVehicle();
         if (vehicle != null) {
-            boolean driving = vehicle.getControllingPassenger() == p;
-            if (!driving) t.add(p, HITCHHIKE, moved, METRES);
-            else if (vehicle instanceof Boat) t.add(p, HELM, moved, METRES);
-            else if (vehicle instanceof LivingEntity) t.add(p, RIDE, moved, METRES);
+            Entity driver = vehicle.getControllingPassenger();
+            boolean machine = !(vehicle instanceof Boat || vehicle instanceof LivingEntity);
+            if (driver == p || machine && driver == null) {
+                t.add(p, vehicle instanceof Boat ? HELM : vehicle instanceof LivingEntity ? RIDE : DRIVE, moved, METRES);
+            } else {
+                t.add(p, HITCHHIKE, moved, METRES);
+            }
         } else if (p.isFallFlying()) {
             t.add(p, GLIDE, moved, METRES);
         } else if (p.isSwimming() || p.isUnderWater()) {
