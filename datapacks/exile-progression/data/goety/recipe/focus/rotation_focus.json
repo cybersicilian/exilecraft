@@ -1,7 +1,22 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "p": {
+      "tag": "minecraft:planks"
     }
-  ]
+  },
+  "pattern": [
+    " i ",
+    "pep",
+    " i "
+  ],
+  "result": {
+    "id": "goety:rotation_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

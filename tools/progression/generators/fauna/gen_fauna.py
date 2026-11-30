@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Wire the seven wild-and-hostile mods into the pack's systems, from fauna_table.py.
+"""Wire the wild-and-hostile mods into the pack's systems, from fauna_table.py (and fauna_wave3.py, which it merges).
 
     python3 tools/progression/generators/fauna/gen_fauna.py --index DIR [--check]
 
 DIR is a content index of the mods' jars (tools/progression/index_jars.py). Writes:
   - docs/progression/ledger/fauna.csv                        every mob, item call and enchantment
-  - datapacks/exile-progression/data/<ns>/recipe/...         recipes of cut items switched off
+  - datapacks/exile-progression/data/<ns>/recipe/...         recipes of cut items, and RECIPE_CUTS, switched off
+  - datapacks/exile-progression/data/<path>                  OVERRIDES: whole files the family replaces
   - datapacks/exile-progression/data/<ns>/loot_table/...     mob loot with the cut items taken out
   - datapacks/exile-progression/data/naturalist/neoforge/biome_modifier/exile_fauna_dedupe.json
   - datapacks/exile-progression/data/exile_core/tags/item/hides.json   pelts for the hides tag
@@ -20,17 +21,18 @@ DIR is a content index of the mods' jars (tools/progression/index_jars.py). Writ
 import argparse, csv, fnmatch, glob, io, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fauna_table import (ALCHEMY, CRITTERS, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS, MIDBOSSES, MOBS,  # noqa: E402
-                         OVERHAUL_ACTS, OVERHAUL_EXTRA, TINKERS, VANITY)
+from fauna_table import (ALCHEMY, CRITTERS, CRITTERS_GONE, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS,  # noqa: E402
+                         LOOT_SWAP, LOOT_SWAP_NAMESPACES, MIDBOSSES, MOBS, OVERHAUL_ACTS, OVERHAUL_EXTRA, OVERRIDES,
+                         PLACES, RECIPE_CUTS, TINKERS, VANITY)
 from hostile_book import BOOK as LINES  # noqa: E402  (the lines' text goes into lang via book_lines.py)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data")
 NAMESPACES = ["alexsmobs", "naturalist", "friendsandfoes", "enderzoology", "endermanoverhaul", "creeperoverhaul",
-              "variantsandventures"]
+              "variantsandventures", "spawn", "species"]
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
-MECH = {"keep": "none", "hide": "datapack", "cut": "datapack", "hook": "core-hook", "worldgen": "datapack"}
+MECH = {"keep": "none", "hide": "datapack", "cut": "datapack", "hook": "core-hook", "worldgen": "datapack", "loot": "datapack"}
 CHECK = False
 STALE = []
 OWNED = []  # recipe and loot files written this run (see prune and written.txt)
@@ -194,6 +196,20 @@ def mob_rows(idx, table, gen, sp):
     return rows
 
 
+def extra_rows():
+    """Ledger rows for single recipe cuts, places and whole-file overrides (no item to expand)."""
+    rows = []
+    for rid, rep, why in RECIPE_CUTS:
+        ns, p = rid.split(":", 1)
+        rows.append([ns, "recipe:" + rid, p.replace("_", " ").capitalize(), "recipe", "-", "Recipe removed", "", "", "",
+                     "cut", "datapack", rep, why])
+    for ident, kind, act, gate, notes in PLACES:
+        rows.append([ident.split(":")[1], ident, "", kind, act, gate, "", "", "", "keep", "none", "", notes])
+    for ident, kind, act, gate, change, rep, notes, _files in OVERRIDES:
+        rows.append([ident.split(":")[1], ident, "", kind, act, gate, "", "", "", change, "datapack", rep, notes])
+    return rows
+
+
 def write_ledger(rows):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
@@ -221,7 +237,35 @@ def write_recipes(idx, final):
             OWNED.append(os.path.join(DP, ns, "recipe", p + ".json"))
             emit(OWNED[-1], js(OFF))
             n += 1
+    for rid, _rep, _why in RECIPE_CUTS:
+        ns, p = rid.split(":", 1)
+        OWNED.append(os.path.join(DP, ns, "recipe", p + ".json"))
+        emit(OWNED[-1], js(OFF))
+        n += 1
     return n
+
+
+def swap_loot(o):
+    """Swap or drop LOOT_SWAP items anywhere in a loot table (entries, groups' children). Returns (new, changed)."""
+    if isinstance(o, list):
+        out, changed = [], False
+        for e in o:
+            if isinstance(e, dict) and e.get("type") == "minecraft:item" and e.get("name") in LOOT_SWAP:
+                changed = True
+                if LOOT_SWAP[e["name"]] is None:
+                    continue
+                e = dict(e, name=LOOT_SWAP[e["name"]])
+            e, c = swap_loot(e)
+            out.append(e)
+            changed |= c
+        return out, changed
+    if isinstance(o, dict):
+        out, changed = {}, False
+        for k, v in o.items():
+            out[k], c = swap_loot(v)
+            changed |= c
+        return out, changed
+    return o, False
 
 
 def strip_loot(o, gone):
@@ -239,17 +283,30 @@ def strip_loot(o, gone):
 
 def write_loot(idx, final):
     gone = {i for i, c in final.items() if c == "cut"}
+    replaced = {f for *_row, files in OVERRIDES for f in files}
     n = 0
     for tid, t in sorted(idx["loot"].items()):
         if not isinstance(t, dict) or tid.split(":")[0] not in NAMESPACES:
             continue
+        ns, p = tid.split(":", 1)
+        if f"{ns}/loot_table/{p}.json" in replaced:
+            continue
         new, changed = strip_loot(t, gone)
+        if ns in LOOT_SWAP_NAMESPACES:
+            new, swapped = swap_loot(new)
+            changed |= swapped
         if changed:
-            ns, p = tid.split(":", 1)
             OWNED.append(os.path.join(DP, ns, "loot_table", p + ".json"))
             emit(OWNED[-1], js(new))
             n += 1
     return n
+
+
+def write_overrides():
+    for *_row, files in OVERRIDES:
+        for path, body in sorted(files.items()):
+            OWNED.append(os.path.join(DP, path))
+            emit(OWNED[-1], js(body))
 
 
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "written.txt")
@@ -321,12 +378,17 @@ def write_data(idx, table, gen, sp):
         emit(os.path.join(CORE, ns, "exile/bestiary", p + ".json"), js(page))
     crit_path = os.path.join(ROOT, "tools/guides/critters.json")
     crit = json.load(open(crit_path))
+    # A critter that leaves for its dedupe partner hands the partner its gilding.
+    gilded = {DEDUPE[c["id"]].split()[0] for c in crit["critters"] if c["id"] in CRITTERS_GONE and c.get("gild")}
+    crit["critters"] = [c for c in crit["critters"] if c["id"] not in CRITTERS_GONE]
     have = {c["id"] for c in crit["critters"]}
     for holder, ids in CRITTERS.items():
         for e in ids:
             if e not in have:
                 where = habitat_words(table[e][2]) if e in table else "the wild"
                 crit["critters"].append({"id": e, "name": name(idx, "entity", e), "holder": holder, "where": where})
+                if e in gilded:
+                    crit["critters"][-1]["gild"] = True
     emit(crit_path, js(crit))
 
 
@@ -344,8 +406,9 @@ def main():
     if missing:
         sys.exit("no scientific name in species.csv: " + ", ".join(missing))
     irows, final = item_rows(idx)
-    write_ledger(irows + mob_rows(idx, table, gen, sp))
+    write_ledger(irows + extra_rows() + mob_rows(idx, table, gen, sp))
     nr, nl = write_recipes(idx, final), write_loot(idx, final)
+    write_overrides()
     np_, nv = prune(), write_vanity(idx)
     write_data(idx, table, gen, sp)
     print(f"{len(table)} mobs, {len(irows)} item rows, {nr} recipes off, {nl} loot tables edited, "

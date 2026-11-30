@@ -1,7 +1,23 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "f": {
+      "tag": "c:gems/jade"
+    },
+    "s": {
+      "item": "goety:savage_tooth"
     }
-  ]
+  },
+  "pattern": [
+    "sfs",
+    "fef",
+    "sfs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:updraft_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

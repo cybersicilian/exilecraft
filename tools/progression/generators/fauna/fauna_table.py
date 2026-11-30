@@ -422,3 +422,22 @@ CRITTERS = {
                   "naturalist:ostrich", "alexsmobs:gazelle", "alexsmobs:kangaroo", "alexsmobs:emu", "alexsmobs:bison",
                   "alexsmobs:moose", "alexsmobs:tusklin", "friendsandfoes:moobloom"],
 }
+
+# Wave 3 (Spawn, Species): fauna_wave3.py holds their calls in these same shapes; merged here so every consumer reads
+# one table. Its new blocks (RECIPE_CUTS, PLACES, OVERRIDES, LOOT_SWAP) start empty for the seven mods above.
+import fauna_wave3 as _w3  # noqa: E402
+
+for _ns, _block in _w3.MOBS.items():
+    MOBS[_ns] = _block
+DEDUPE.update(_w3.DEDUPE)
+ITEMS += _w3.ITEMS
+ENCHANTMENTS += _w3.ENCHANTMENTS
+FOODS.update(_w3.FOODS)
+for _slot, _items in _w3.ALCHEMY.items():
+    ALCHEMY[_slot] = _items + [i for i in ALCHEMY.get(_slot, []) if i not in _items]
+TINKERS.update(_w3.TINKERS)
+CRITTERS_GONE = list(_w3.CRITTERS_GONE)
+for _holder, _ids in _w3.CRITTERS.items():
+    CRITTERS[_holder] = [e for e in CRITTERS[_holder] if e not in CRITTERS_GONE] + _ids
+RECIPE_CUTS, PLACES, OVERRIDES = _w3.RECIPE_CUTS, _w3.PLACES, _w3.OVERRIDES
+LOOT_SWAP, LOOT_SWAP_NAMESPACES = _w3.LOOT_SWAP, _w3.LOOT_SWAP_NAMESPACES

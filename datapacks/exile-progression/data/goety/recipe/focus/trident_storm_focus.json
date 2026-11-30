@@ -1,7 +1,33 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:thunderbolt_focus"
+  },
+  "craftType": "deep",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "tag": "c:tools/trident"
+    },
+    {
+      "tag": "c:storage_blocks/lapis"
+    },
+    {
+      "tag": "c:storage_blocks/copper"
+    },
+    {
+      "tag": "c:storage_blocks/copper"
+    },
+    {
+      "tag": "c:storage_blocks/lapis"
+    },
+    {
+      "tag": "c:tools/trident"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:trident_storm_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

@@ -81,7 +81,7 @@ ticks, which Core's warmth already reads.
   is woven; cut `quark:iron_plate` and `quark:rusty_iron_plate` for `immersive_weathering:plate_iron` if they turn out
   to be a second iron-plate block.
 - Autumnity's four coloured maple leaf piles stay (declined 2026-11-29: they are drawn art, and IW has no maple pile of
-  its own). Every Compat and Woodworks leaf piles and Dusty Decorations' snowy cobblestone and stone bricks: settled in
+  its own). Every Compat and Woodworks (dropped) leaf piles and Dusty Decorations' snowy cobblestone and stone bricks: settled in
   #608 and the decor family.
 - Nature: Weather2's cut sand layer names `immersive_weathering:sand_layer_block` (done).
 - Food and bark: Farmer's Delight `tree_bark` and the Exile Tinkers bark strip are two bark items (#652).

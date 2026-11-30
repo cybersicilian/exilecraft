@@ -84,15 +84,15 @@ Status key:
 | Queen's slime, cinderslime | 5 | Overslime variants | gear | C3 |
 | Knightmetal (Twilight) | 5 | Extra damage to armored targets (Twilight's own behaviour; to confirm in Tinkers) | gear | ok |
 | Fiery (Twilight) | 5 | Sets its targets alight | gear | C5 |
-| Zanite (Aether) | 5 | Plunge: a hit made while falling deals more by the distance fallen and ends the fall (#633) | gear | ok |
-| Ambrosium (Aether) | 5 | Alchemy's healing salt: mending and regeneration bases (#634) | alchemy | ok, to check against the Alchemy roster |
-| Golden amber (Aether) | 5 | Seals: an amber-sealed jar or crock stops spoilage (#634) | world | ok |
-| Icestone (Aether) | 5 | The placed cold source: cools its room's climate band (#634) | world | ok |
+| Zanite (Aether) | 5 | Cling: a zanite tool used on a block while falling bites in and stops the fall, a piton (exile_tinkers:zanite, #633). Was Plunge, which is the warhammer's Smash | gear | ok |
+| Ambrosium (Aether) | 5 | The light that burns in the Aether: ambrosium torches stay lit where every other flame is snuffed; fuels the Incubator (#634) | world | ok |
+| Golden amber (Aether) | 5 | Seals: the sealed finish at the Alchemy bench, beside beeswax (#634) | magic | open (C11) |
+| Icestone (Aether) | 5 | Freezes the fluids beside it, water to ice and lava to obsidian, which no ice does; also a room_cold source (#634) | world | ok |
 | Skyroot, holystone (Aether) | 5 | A wood species (the lightest handles) and a building stone | gear, world | ok |
 | Swet ball (Aether) | 5 | Slime (`#c:slime_balls`), plus spreading grass on dirt | world | ok |
 | Arsenic | 5 | Poison reagent | alchemy | ok |
 | Ignitium (bosses) | 6 | Fire | gear | C5 |
-| Gravitite (Aether) | 6 | Uplift: struck foes are thrown upward, Galebrass's Ballast inverted; floats when powered. Vehicle lift stays levitite's (#633) | gear | ok |
+| Gravitite (Aether) | 6 | Uplift: a full hit throws the target about three blocks up, less by knockback resistance; Galebrass's Ballast inverted (exile_tinkers:gravitite, #633). Vehicle lift stays levitite's | gear | ok |
 | Diamond | 6 | Adamant's ingredient; Diamond & Factory makes it | machine | open (C9) |
 | Emerald | 0-6 | The emerald reinforcement only. Trades and loot are gone | gear | open (C9) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
@@ -119,6 +119,7 @@ Status key:
 | Titanium, iridium, helium | 9 | Set with the CelesTech fork | machine | open (C9) |
 | Tensium, Pyrrhium, Fulgurium, Prismium, Nullium | 10 | A stored strike; Starfire heat; energy weapons; the Stellar Cannon's lens; unmaking | gear, world | ok |
 | Ender slime, Enderite | 8 | Ender-themed, no verb set for either | gear | open (C9) |
+| Enderitium (Legendary Monsters) | 8 | None: a stat tier of End tools | - | cut for platinum (2026-11-29): ore feature off, recipes off, drops become platinum (bosses family) |
 | Manasteel, terrasteel, elementium (Botania) | 3-6 | Mana's metals, used only inside Botania's chain | magic | ok, to check with the botania family |
 | Invar (CelesTech) | 9 | CelesTech's own Fe-Ni ingot (`c:ingots/invar`), in the security console | machine | open (C10) |
 | Jade (Goety) | 5 | The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8) | magic | ok |
@@ -237,7 +238,8 @@ Engine bronze is an aluminium bronze.
 - Diamond: proposed adamant's ingredient plus the gem-cutting abrasive, or narrowed to adamant alone.
 - Emerald: cut it, with the reinforcement cast from amethyst bronze alone, or give it one verb.
 - Mercury: give it one alchemy verb.
-- Ender slime and Enderite: one ender verb each, chosen with the bosses family.
+- Ender slime and Enderite: one ender verb each, chosen with the bosses family. A third ender metal, Legendary
+  Monsters' Enderitium, was cut for platinum rather than given a verb (bosses family, 2026-11-29).
 - Titanium, iridium and helium: set with the CelesTech fork.
 
 **C10. Ingredients picked for their act, not their role.** These are the recipe moves the scan turned up. Each one
@@ -294,6 +296,10 @@ swaps a material for the one whose role fits, and keeps the recipe's act by gati
     precision parts that get hot).
   - Industrial iron is still named in the borehead bearing and the rockcutting wheel. It folds into cast iron by tag,
     but both are steel's parts.
+
+**C11. Two seals: beeswax and golden amber.** Both make the Alchemy bench's sealed finish, and spoilage's SEALED
+storage is beeswax's. Options: (a) amber stays as the Aether's wax, a second source of one job; (b) amber is cut
+(hidden, and golden oak drops nothing when stripped). Applied (a) until Ian chooses (DESIGN-CALLS, aether 3).
 
 ## Keeping it true
 

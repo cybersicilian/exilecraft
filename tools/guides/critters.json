@@ -291,13 +291,6 @@
       "where": "Twilight Forest"
     },
     {
-      "id": "naturalist:ant",
-      "name": "Ant",
-      "holder": "jar",
-      "where": "plains",
-      "gild": true
-    },
-    {
       "id": "naturalist:firefly",
       "name": "Firefly",
       "holder": "jar",
@@ -309,13 +302,6 @@
       "name": "Dragonfly",
       "holder": "jar",
       "where": "swamp",
-      "gild": true
-    },
-    {
-      "id": "naturalist:snail",
-      "name": "Snail",
-      "holder": "jar",
-      "where": "forest",
       "gild": true
     },
     {
@@ -770,6 +756,116 @@
       "name": "Cygnet",
       "holder": "cage_baby",
       "where": "rivers"
+    },
+    {
+      "id": "spawn:ant",
+      "name": "Ant",
+      "holder": "jar",
+      "where": "plains, savanna, forest, ant gardens",
+      "gild": true
+    },
+    {
+      "id": "spawn:stickbug",
+      "name": "Stickbug",
+      "holder": "jar",
+      "where": "beach"
+    },
+    {
+      "id": "spawn:snail",
+      "name": "Snail",
+      "holder": "jar",
+      "where": "forest",
+      "gild": true
+    },
+    {
+      "id": "spawn:blenny",
+      "name": "Blenny",
+      "holder": "jar",
+      "where": "tide pool"
+    },
+    {
+      "id": "spawn:seahorse",
+      "name": "Seahorse",
+      "holder": "jar",
+      "where": "seagrass meadow, warm ocean, tide pool"
+    },
+    {
+      "id": "species:limpet",
+      "name": "Limpet",
+      "holder": "jar",
+      "where": "cave"
+    },
+    {
+      "id": "species:stackatick",
+      "name": "Stackatick",
+      "holder": "jar",
+      "where": "badlands, savanna"
+    },
+    {
+      "id": "spawn:hamster",
+      "name": "Hamster",
+      "holder": "cage",
+      "where": "plains, sunflower plains, meadow"
+    },
+    {
+      "id": "spawn:iguana",
+      "name": "Iguana",
+      "holder": "cage",
+      "where": "tropical island, volcanic island"
+    },
+    {
+      "id": "spawn:booby",
+      "name": "Booby",
+      "holder": "cage",
+      "where": "sandy island"
+    },
+    {
+      "id": "spawn:dodo",
+      "name": "Dodo",
+      "holder": "cage",
+      "where": "dodo island"
+    },
+    {
+      "id": "species:birt",
+      "name": "Birt",
+      "holder": "cage",
+      "where": "birch forest, old growth birch forest, forest, flower forest"
+    },
+    {
+      "id": "spawn:seal",
+      "name": "Seal",
+      "holder": "cage_baby",
+      "where": "frozen ocean, deep frozen ocean, cold island"
+    },
+    {
+      "id": "spawn:flukeshroom",
+      "name": "Flukeshroom",
+      "holder": "cage_baby",
+      "where": "mushroom fields"
+    },
+    {
+      "id": "species:flaminco",
+      "name": "Flaminco",
+      "holder": "cage_baby",
+      "where": "swamp, mangrove swamp, river, beach"
+    },
+    {
+      "id": "species:goober",
+      "name": "Goober",
+      "holder": "cage_baby",
+      "where": "paleontology dig site"
+    },
+    {
+      "id": "species:springling",
+      "name": "Springling",
+      "holder": "cage_baby",
+      "where": "paleontology dig site"
+    },
+    {
+      "id": "species:wraptor",
+      "name": "Wraptor",
+      "holder": "cage_baby",
+      "where": "warped forest, wraptor coop"
     }
   ]
 }

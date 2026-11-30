@@ -1,7 +1,33 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:frost_breath_focus"
+  },
+  "craftType": "frost",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "c:gems/diamond"
+    },
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "item": "minecraft:blue_ice"
+    },
+    {
+      "item": "minecraft:powder_snow_bucket"
+    },
+    {
+      "item": "minecraft:ghast_tear"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:frost_nova_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

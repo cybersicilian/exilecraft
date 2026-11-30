@@ -48,6 +48,12 @@ rarity. Everything that crosses is data.
 - **Bellbronze** and **Scorchsteel** (Frontier's ingots) are Tinkers materials here (tier 2 and 3, head/handle/
   binding/limb/grip), loaded only when Frontier is present. Bellbronze's head trait is `tolling` (hits ring and make
   nearby hostiles glow); Scorchsteel's is Tinkers' `scorching`.
+- **Zanite** and **gravitite** (the Aether's gem and its infused block, #633) are Tinkers materials (head, handle,
+  binding, limb), loaded only when the Aether is present, made at the part builder. Zanite (diamond tier, Act 5) carries
+  `cling` (`modifier/ClingModifier`): use the tool on a block while falling and it bites in, stopping the fall and
+  forgiving its damage, a point of durability per bite. Gravitite (netherite tier, Act 6) carries `uplift`
+  (`modifier/UpliftModifier`): a full-strength hit throws the target about three blocks up, less by knockback
+  resistance. `AetherTraitGameTest` checks both (boot deferred to #632).
 
 ## Not in this slice
 

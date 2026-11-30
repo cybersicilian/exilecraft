@@ -1,7 +1,33 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:wind_core"
+  },
+  "craftType": "sky",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "item": "minecraft:minecart"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "c:feathers"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "item": "goety:magic_emerald"
+    },
+    {
+      "tag": "c:ender_pearls"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:cyclone_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

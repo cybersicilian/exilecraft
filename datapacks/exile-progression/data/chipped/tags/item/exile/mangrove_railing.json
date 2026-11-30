@@ -1,6 +1,7 @@
 {
   "replace": true,
   "values": [
+    "dustydecorations:mangrove_banister",
     "hearth_and_timber:mangrove_railing",
     "mcwstairs:mangrove_railing"
   ]

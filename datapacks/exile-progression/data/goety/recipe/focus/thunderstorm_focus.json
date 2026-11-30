@@ -1,7 +1,36 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:lightning_focus"
+  },
+  "craftType": "storm",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "tag": "c:storage_blocks/redstone"
+    },
+    {
+      "tag": "c:tools/trident"
+    },
+    {
+      "tag": "c:storage_blocks/copper"
+    },
+    {
+      "tag": "c:storage_blocks/lapis"
+    },
+    {
+      "tag": "c:storage_blocks/copper"
+    },
+    {
+      "item": "goety:lightning_focus"
+    },
+    {
+      "tag": "c:storage_blocks/redstone"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:thunderstorm_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 5,
+  "type": "goety:ritual"
 }

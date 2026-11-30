@@ -1,7 +1,39 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:empty_focus"
+  },
+  "craftType": "end",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:blink_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

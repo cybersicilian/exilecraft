@@ -14,32 +14,33 @@
           ]},
         "dungeons": {"name": "Bronze, silver and gold dungeons: the Slider, the Valkyrie Queen, the Sun Spirit", "pillar": "fight", "act": 5,
           "role": "Three side bosses beside rungs 5, 6 and 7 (levels 40, 50, 60), each in its dungeon with a key-locked treasure chest that pays the act's Aether material and gold coins.",
+          "gap": "#635",
           "takes": [
             {"from": "aether:dimension", "via": "place", "what": "the dungeons generate only in the Aether"},
             {"from": "tconstruct:tools", "via": "gate", "what": "a Tinkers pick to hit the Slider; Act 5-7 Tinkers gear to win"}
-          ],
-          "gap": "#635"},
+          ]},
         "materials": {"name": "Zanite, gravitite, ambrosium, golden amber, icestone", "pillar": "make", "act": 5,
-          "role": "One role each: zanite is Plunge and gravitite Uplift (Tinkers traits), ambrosium Alchemy's healing salt, golden amber the seal that stops spoilage, icestone the placed cold source.",
+          "role": "One verb each: zanite is Cling (a piton that stops a fall) and gravitite Uplift (full hits throw foes up), both Exile Tinkers traits; ambrosium is the light that burns in the Aether; golden amber seals beside beeswax; icestone freezes the fluids beside it.",
+          "leaf": "materials: Tinkers heads, light, a seal and a freezer block",
           "takes": [
             {"from": "aether:dimension", "via": "place", "what": "the ores in holystone, golden oak for amber"},
-            {"from": "botania:infusion", "via": "power", "what": "gravitite ore infused into enchanted gravitite (the Altar's job)"}
-          ],
-          "gap": "#633"},
+            {"from": "botania:infusion", "via": "power", "what": "gravitite ore infused into enchanted gravitite (the Altar's job)"},
+            {"from": "tconstruct:tools", "via": "material", "what": "zanite and gravitite heads at the part builder"}
+          ]},
         "husbandry": {"name": "Moas and the Incubator; flying cows, phygs, sheepuff", "pillar": "move", "act": 5,
           "role": "The moa is the Act 5-6 mount that glides and jumps in the air, hatched only in the Incubator from eggs found in the Aether.",
+          "leaf": "a mount: it carries the player, nothing is made from it",
           "takes": [
             {"from": "aether:dimension", "via": "place", "what": "moa eggs and the Aether's animals"},
             {"from": "aether:materials", "via": "material", "what": "ambrosium to fuel the Incubator"}
-          ],
-          "leaf": "a mount: it carries the player, nothing is made from it"},
+          ]},
         "blocks": {"name": "Skyroot, holystone, aerogel, quicksoil, dungeon stone", "pillar": "build", "act": 5,
           "role": "The Aether's building palette: the lightest wood, a pale stone, blast-proof glass, the fast floor, and dungeon stone taken from the walls.",
+          "leaf": "decor: rooms count it, nothing is made from it",
           "takes": [
             {"from": "aether:dimension", "via": "place", "what": "felled and quarried there"},
             {"from": "exile_core:stations", "via": "gate", "what": "carpentry bench and masonry table"}
-          ],
-          "leaf": "decor: rooms count it, nothing is made from it"}
+          ]}
       }
     },
     "integrated_aether": {
@@ -47,11 +48,11 @@
       "subsystems": {
         "observatory": {"name": "The Meridian Observatory and the Aether outposts", "pillar": "explore", "act": 5,
           "role": "Reworks the three dungeons and adds outposts (Act 5) and the Meridian Observatory (Acts 6-7), whose Keepers guard trial-spawner wings opened with the Hours and the Meridian Key.",
+          "leaf": "a place: its chests pay out Aether materials and coins",
           "takes": [
             {"from": "aether:dimension", "via": "place", "what": "it generates in the Aether"},
             {"from": "aether:dungeons", "via": "drop", "what": "the observatory maps in silver and gold dungeon chests"}
-          ],
-          "leaf": "a place: its chests pay out Aether materials and coins"}
+          ]}
       }
     },
     "aether_enhanced_extinguishing": {
@@ -59,10 +60,10 @@
       "subsystems": {
         "extinguishing": {"name": "Torches and lanterns go out in the Aether", "pillar": "survive", "act": 5,
           "role": "A torch or lantern placed in the Aether becomes its extinguished block instead of being refused, so light there has to come from ambrosium.",
+          "leaf": "a rule of the place",
           "takes": [
             {"from": "aether:dimension", "via": "place", "what": "only in the Aether"}
-          ],
-          "leaf": "a rule of the place"}
+          ]}
       }
     }
   },

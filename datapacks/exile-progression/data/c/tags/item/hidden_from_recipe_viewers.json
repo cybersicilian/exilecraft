@@ -4418,6 +4418,10 @@
       "required": false
     },
     {
+      "id": "autumnity:chiseled_maple_bookshelf",
+      "required": false
+    },
+    {
       "id": "autumnity:chiseled_snail_shell_bricks",
       "required": false
     },
@@ -4462,7 +4466,27 @@
       "required": false
     },
     {
+      "id": "autumnity:maple_beehive",
+      "required": false
+    },
+    {
+      "id": "autumnity:maple_boards",
+      "required": false
+    },
+    {
+      "id": "autumnity:maple_bookshelf",
+      "required": false
+    },
+    {
+      "id": "autumnity:maple_chest",
+      "required": false
+    },
+    {
       "id": "autumnity:maple_furnace_boat",
+      "required": false
+    },
+    {
+      "id": "autumnity:maple_ladder",
       "required": false
     },
     {
@@ -4582,6 +4606,10 @@
       "required": false
     },
     {
+      "id": "autumnity:trapped_maple_chest",
+      "required": false
+    },
+    {
       "id": "autumnity:turkey",
       "required": false
     },
@@ -4603,6 +4631,30 @@
     },
     {
       "id": "autumnity:yellow_maple_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:barbeque_sauce",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:buffalo_sauce",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:chili_powder",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:cumin_powder",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:honey_mustard_sauce",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:pepper_powder",
       "required": false
     },
     {
@@ -10507,6 +10559,174 @@
     },
     {
       "id": "copycats:copycat_wooden_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:automatic_lure",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:barbed_lure",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:bottled_note",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:bucket_of_crab_chum",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:can",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:coconut_helmet",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:conch",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:cooked_crab",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:cooked_glow_squid_tentacles",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:cooked_pufferfish_slice",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:cooked_squid_tentacles",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:crab",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:crab_barrel",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:crab_bucket",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:crab_claw",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:crab_legs",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:crab_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:double_lure",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:fish_bones",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:fish_plaque",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:fish_stick",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:fishing_line",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:glow_squid_barrel",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:lanternfish_barrel",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:magnetic_lure",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:message_bottle",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:note",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:note_block",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:pearl",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:pearl_block",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:pearl_necklace",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:pufferfish_slice",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:raw_glow_squid_tentacles",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:raw_squid_tentacles",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:signed_note",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:squid_barrel",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:squid_kebab",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:storm_lure",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:tackle_box",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:worm",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:worm_bin",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:wormy_dirt",
       "required": false
     },
     {
@@ -22030,7 +22250,163 @@
       "required": false
     },
     {
+      "id": "dustydecorations:big_cooking_pot",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:book_stack",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:books",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:bovine_skull",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:burlap_awning",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:canine_skull",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:chiseled_seastone_bricks",
+      "required": false
+    },
+    {
       "id": "dustydecorations:coiled_rope",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:copper_frying_pan",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:copper_nugget",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:coral_embedded_seastone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:coral_embedded_seastone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:coral_embedded_seastone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:coral_embedded_seastone_bricks",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:cutting_board",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:decorative_bowl",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:dusty_decorations_barrel",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:equine_skull",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:gold_coins",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:gold_coins_block",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:honey_jar",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:iron_frying_pan",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:knife_and_cutting_board",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:nautilus_golem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:rope",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:scattered_gold_coins",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:seastone",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:seastone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:seastone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:seastone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:seastone_bricks",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:seastone_mural",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:seastone_quoin",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:seastone_slab",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:seastone_stairs",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:seastone_wall",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:smooth_seastone",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:smooth_seastone_slab",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:smooth_seastone_stairs",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:smooth_seastone_wall",
       "required": false
     },
     {
@@ -26174,6 +26550,18 @@
       "required": false
     },
     {
+      "id": "expandeddelight:crushing_mallet",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:salt",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:sweet_roll",
+      "required": false
+    },
+    {
       "id": "extendedae:drive_upgrade",
       "required": false
     },
@@ -26263,6 +26651,10 @@
     },
     {
       "id": "extendedwrenches:wrench_head_augment",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:feeding_trough",
       "required": false
     },
     {
@@ -26950,27 +27342,7 @@
       "required": false
     },
     {
-      "id": "goety:arrow_rain_focus",
-      "required": false
-    },
-    {
-      "id": "goety:banish_focus",
-      "required": false
-    },
-    {
-      "id": "goety:barricade_focus",
-      "required": false
-    },
-    {
       "id": "goety:bear_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:biomine_focus",
-      "required": false
-    },
-    {
-      "id": "goety:biting_focus",
       "required": false
     },
     {
@@ -27030,10 +27402,6 @@
       "required": false
     },
     {
-      "id": "goety:blasting_focus",
-      "required": false
-    },
-    {
       "id": "goety:blastling_servant_spawn_egg",
       "required": false
     },
@@ -27046,31 +27414,7 @@
       "required": false
     },
     {
-      "id": "goety:blazing_focus",
-      "required": false
-    },
-    {
       "id": "goety:blazing_helm",
-      "required": false
-    },
-    {
-      "id": "goety:blink_focus",
-      "required": false
-    },
-    {
-      "id": "goety:blizzard_focus",
-      "required": false
-    },
-    {
-      "id": "goety:blossoming_focus",
-      "required": false
-    },
-    {
-      "id": "goety:bolting_focus",
-      "required": false
-    },
-    {
-      "id": "goety:bombardment_focus",
       "required": false
     },
     {
@@ -27102,10 +27446,6 @@
       "required": false
     },
     {
-      "id": "goety:bouncy_bubble_focus",
-      "required": false
-    },
-    {
       "id": "goety:bound_cryologer_spawn_egg",
       "required": false
     },
@@ -27130,10 +27470,6 @@
       "required": false
     },
     {
-      "id": "goety:breeze_focus",
-      "required": false
-    },
-    {
       "id": "goety:breeze_servant_spawn_egg",
       "required": false
     },
@@ -27151,14 +27487,6 @@
     },
     {
       "id": "goety:brood_mother_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:bulwark_focus",
-      "required": false
-    },
-    {
-      "id": "goety:burrowing_focus",
       "required": false
     },
     {
@@ -27198,14 +27526,6 @@
       "required": false
     },
     {
-      "id": "goety:charge_focus",
-      "required": false
-    },
-    {
-      "id": "goety:chilling_focus",
-      "required": false
-    },
-    {
       "id": "goety:chipped_dark_anvil",
       "required": false
     },
@@ -27215,14 +27535,6 @@
     },
     {
       "id": "goety:cooking_ladle",
-      "required": false
-    },
-    {
-      "id": "goety:corruption_focus",
-      "required": false
-    },
-    {
-      "id": "goety:crafting_focus",
       "required": false
     },
     {
@@ -27299,14 +27611,6 @@
     },
     {
       "id": "goety:cursed_paladin_leggings",
-      "required": false
-    },
-    {
-      "id": "goety:cushion_focus",
-      "required": false
-    },
-    {
-      "id": "goety:cyclone_focus",
       "required": false
     },
     {
@@ -27398,10 +27702,6 @@
       "required": false
     },
     {
-      "id": "goety:discharge_focus",
-      "required": false
-    },
-    {
       "id": "goety:drowned_necromancer_servant_spawn_egg",
       "required": false
     },
@@ -27410,19 +27710,11 @@
       "required": false
     },
     {
-      "id": "goety:earth_punch_focus",
-      "required": false
-    },
-    {
       "id": "goety:eerie_pickaxe",
       "required": false
     },
     {
       "id": "goety:elder_guardian_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:electrocute_focus",
       "required": false
     },
     {
@@ -27442,14 +27734,6 @@
       "required": false
     },
     {
-      "id": "goety:end_walk_focus",
-      "required": false
-    },
-    {
-      "id": "goety:ender_chest_focus",
-      "required": false
-    },
-    {
       "id": "goety:ender_keeper_spawn_egg",
       "required": false
     },
@@ -27458,15 +27742,7 @@
       "required": false
     },
     {
-      "id": "goety:entangling_focus",
-      "required": false
-    },
-    {
       "id": "goety:envioker_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:eruption_focus",
       "required": false
     },
     {
@@ -27502,27 +27778,11 @@
       "required": false
     },
     {
-      "id": "goety:feast_focus",
-      "required": false
-    },
-    {
       "id": "goety:feline_amulet",
       "required": false
     },
     {
       "id": "goety:fell_blade",
-      "required": false
-    },
-    {
-      "id": "goety:fire_blast_focus",
-      "required": false
-    },
-    {
-      "id": "goety:fire_breath_focus",
-      "required": false
-    },
-    {
-      "id": "goety:fireball_focus",
       "required": false
     },
     {
@@ -27535,14 +27795,6 @@
     },
     {
       "id": "goety:flame_construct_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:flame_strike_focus",
-      "required": false
-    },
-    {
-      "id": "goety:flying_focus",
       "required": false
     },
     {
@@ -27562,15 +27814,7 @@
       "required": false
     },
     {
-      "id": "goety:frost_breath_focus",
-      "required": false
-    },
-    {
       "id": "goety:frost_crown",
-      "required": false
-    },
-    {
-      "id": "goety:frost_nova_focus",
       "required": false
     },
     {
@@ -27618,14 +27862,6 @@
       "required": false
     },
     {
-      "id": "goety:ghost_fire_focus",
-      "required": false
-    },
-    {
-      "id": "goety:glow_light_focus",
-      "required": false
-    },
-    {
       "id": "goety:gnasher_spawn_egg",
       "required": false
     },
@@ -27643,10 +27879,6 @@
     },
     {
       "id": "goety:grand_turban",
-      "required": false
-    },
-    {
-      "id": "goety:grapple_focus",
       "required": false
     },
     {
@@ -27687,10 +27919,6 @@
     },
     {
       "id": "goety:guardian_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:hail_focus",
       "required": false
     },
     {
@@ -27782,19 +28010,7 @@
       "required": false
     },
     {
-      "id": "goety:ice_spike_focus",
-      "required": false
-    },
-    {
-      "id": "goety:ice_storm_focus",
-      "required": false
-    },
-    {
       "id": "goety:iceologer_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:iceology_focus",
       "required": false
     },
     {
@@ -27803,18 +28019,6 @@
     },
     {
       "id": "goety:icy_spider_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:ignite_focus",
-      "required": false
-    },
-    {
-      "id": "goety:illuminate_focus",
-      "required": false
-    },
-    {
-      "id": "goety:illusion_focus",
       "required": false
     },
     {
@@ -27854,10 +28058,6 @@
       "required": false
     },
     {
-      "id": "goety:iron_hide_focus",
-      "required": false
-    },
-    {
       "id": "goety:iron_ice_axe",
       "required": false
     },
@@ -27886,31 +28086,7 @@
       "required": false
     },
     {
-      "id": "goety:killing_focus",
-      "required": false
-    },
-    {
-      "id": "goety:launch_focus",
-      "required": false
-    },
-    {
-      "id": "goety:lavaball_focus",
-      "required": false
-    },
-    {
-      "id": "goety:leaping_focus",
-      "required": false
-    },
-    {
       "id": "goety:leapleaf_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:leeching_focus",
-      "required": false
-    },
-    {
-      "id": "goety:lightning_focus",
       "required": false
     },
     {
@@ -27918,15 +28094,7 @@
       "required": false
     },
     {
-      "id": "goety:magic_bolt_focus",
-      "required": false
-    },
-    {
       "id": "goety:magic_shield",
-      "required": false
-    },
-    {
-      "id": "goety:magma_bomb_focus",
       "required": false
     },
     {
@@ -27942,19 +28110,11 @@
       "required": false
     },
     {
-      "id": "goety:mauling_focus",
-      "required": false
-    },
-    {
       "id": "goety:maverick_servant_spawn_egg",
       "required": false
     },
     {
       "id": "goety:maverick_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:meteor_shower_focus",
       "required": false
     },
     {
@@ -27967,10 +28127,6 @@
     },
     {
       "id": "goety:minister_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:monsoon_focus",
       "required": false
     },
     {
@@ -28094,10 +28250,6 @@
       "required": false
     },
     {
-      "id": "goety:overgrowth_focus",
-      "required": false
-    },
-    {
       "id": "goety:pale_crystal_ball_inventory",
       "required": false
     },
@@ -28111,10 +28263,6 @@
     },
     {
       "id": "goety:pendant_of_hunger",
-      "required": false
-    },
-    {
-      "id": "goety:phantasm_focus",
       "required": false
     },
     {
@@ -28150,10 +28298,6 @@
       "required": false
     },
     {
-      "id": "goety:poison_dart_focus",
-      "required": false
-    },
-    {
       "id": "goety:poison_quill_vine_spawn_egg",
       "required": false
     },
@@ -28166,19 +28310,7 @@
       "required": false
     },
     {
-      "id": "goety:prisma_beam_focus",
-      "required": false
-    },
-    {
       "id": "goety:prisoner_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:pulverize_focus",
-      "required": false
-    },
-    {
-      "id": "goety:quaking_focus",
       "required": false
     },
     {
@@ -28210,23 +28342,11 @@
       "required": false
     },
     {
-      "id": "goety:razor_wind_focus",
-      "required": false
-    },
-    {
       "id": "goety:reaper_servant_spawn_egg",
       "required": false
     },
     {
       "id": "goety:reaper_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:reaping_focus",
-      "required": false
-    },
-    {
-      "id": "goety:recall_focus",
       "required": false
     },
     {
@@ -28330,19 +28450,7 @@
       "required": false
     },
     {
-      "id": "goety:rotation_focus",
-      "required": false
-    },
-    {
       "id": "goety:royal_guard_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:rupture_focus",
-      "required": false
-    },
-    {
-      "id": "goety:scatter_focus",
       "required": false
     },
     {
@@ -28351,22 +28459,6 @@
     },
     {
       "id": "goety:sea_amulet",
-      "required": false
-    },
-    {
-      "id": "goety:sensing_focus",
-      "required": false
-    },
-    {
-      "id": "goety:shocking_focus",
-      "required": false
-    },
-    {
-      "id": "goety:shockwave_focus",
-      "required": false
-    },
-    {
-      "id": "goety:shredding_focus",
       "required": false
     },
     {
@@ -28402,10 +28494,6 @@
       "required": false
     },
     {
-      "id": "goety:smack_stone_focus",
-      "required": false
-    },
-    {
       "id": "goety:snapper_spawn_egg",
       "required": false
     },
@@ -28418,23 +28506,7 @@
       "required": false
     },
     {
-      "id": "goety:snaring_focus",
-      "required": false
-    },
-    {
-      "id": "goety:sonic_boom_focus",
-      "required": false
-    },
-    {
       "id": "goety:sorcerer_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:soul_bolt_focus",
-      "required": false
-    },
-    {
-      "id": "goety:soul_heal_focus",
       "required": false
     },
     {
@@ -28455,10 +28527,6 @@
     },
     {
       "id": "goety:soul_jar_wither",
-      "required": false
-    },
-    {
-      "id": "goety:soul_light_focus",
       "required": false
     },
     {
@@ -28491,14 +28559,6 @@
     },
     {
       "id": "goety:stash_urn",
-      "required": false
-    },
-    {
-      "id": "goety:steaming_focus",
-      "required": false
-    },
-    {
-      "id": "goety:stellar_focus",
       "required": false
     },
     {
@@ -28554,14 +28614,6 @@
       "required": false
     },
     {
-      "id": "goety:surging_focus",
-      "required": false
-    },
-    {
-      "id": "goety:sword_focus",
-      "required": false
-    },
-    {
       "id": "goety:taglock_jar_empty",
       "required": false
     },
@@ -28574,35 +28626,11 @@
       "required": false
     },
     {
-      "id": "goety:teeth_focus",
-      "required": false
-    },
-    {
-      "id": "goety:telekinesis_focus",
-      "required": false
-    },
-    {
-      "id": "goety:temblor_clap_focus",
-      "required": false
-    },
-    {
       "id": "goety:template_hammer",
       "required": false
     },
     {
       "id": "goety:thrash_glove",
-      "required": false
-    },
-    {
-      "id": "goety:thunderbolt_focus",
-      "required": false
-    },
-    {
-      "id": "goety:thunderstorm_focus",
-      "required": false
-    },
-    {
-      "id": "goety:tidal_focus",
       "required": false
     },
     {
@@ -28630,14 +28658,6 @@
       "required": false
     },
     {
-      "id": "goety:trembling_focus",
-      "required": false
-    },
-    {
-      "id": "goety:trident_storm_focus",
-      "required": false
-    },
-    {
       "id": "goety:troop_focus_active",
       "required": false
     },
@@ -28650,15 +28670,7 @@
       "required": false
     },
     {
-      "id": "goety:tunnel_focus",
-      "required": false
-    },
-    {
       "id": "goety:twilight_goat_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:undeath_potion",
       "required": false
     },
     {
@@ -28671,10 +28683,6 @@
     },
     {
       "id": "goety:unholy_robe",
-      "required": false
-    },
-    {
-      "id": "goety:updraft_focus",
       "required": false
     },
     {
@@ -28703,10 +28711,6 @@
     },
     {
       "id": "goety:void_crown",
-      "required": false
-    },
-    {
-      "id": "goety:void_flash_focus",
       "required": false
     },
     {
@@ -28770,14 +28774,6 @@
       "required": false
     },
     {
-      "id": "goety:water_jet_focus",
-      "required": false
-    },
-    {
-      "id": "goety:water_whip_focus",
-      "required": false
-    },
-    {
       "id": "goety:wavewhisperer_spawn_egg",
       "required": false
     },
@@ -28794,19 +28790,11 @@
       "required": false
     },
     {
-      "id": "goety:weakening_focus",
-      "required": false
-    },
-    {
       "id": "goety:web_spider_servant_spawn_egg",
       "required": false
     },
     {
       "id": "goety:web_spider_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:whirlwind_focus",
       "required": false
     },
     {
@@ -28835,10 +28823,6 @@
     },
     {
       "id": "goety:wildfire_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:wind_blast_focus",
       "required": false
     },
     {
@@ -28903,10 +28887,6 @@
     },
     {
       "id": "goety:wither_skeleton_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:wither_skull_focus",
       "required": false
     },
     {
@@ -29363,6 +29343,10 @@
     },
     {
       "id": "immersive_weathering:warped_scales",
+      "required": false
+    },
+    {
+      "id": "incubation:fried_egg",
       "required": false
     },
     {
@@ -30562,6 +30546,1410 @@
       "required": false
     },
     {
+      "id": "kaleidoscope_cookery:chili_crop",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chili_seed",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chopping_board",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_rice",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:diamond_kitchen_knife",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:farmer_boots",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:farmer_chest_plate",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:farmer_leggings",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:flour",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:fried_egg",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:gold_kitchen_knife",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:green_chili",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:iron_kitchen_knife",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:kitchen_shelf",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:lettuce",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:lettuce_crop",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:lettuce_seed",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:millstone",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:netherite_kitchen_knife",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_dough",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:red_chili",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:rice",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:rice_crop",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:rice_panicle",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:scarecrow",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:sickle",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:stove",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:straw_block",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:straw_hat",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:straw_hat_flower",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:tomato",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:tomato_crop",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:tomato_seed",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:trash_can",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:wild_rice",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:air_rune",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ambusher_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ambushers_skin",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:anchor_handle",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ancient_detonator",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ancient_dripstone_brick_pillar",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ancient_guardian_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ancient_sandstone_shard",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ancient_sandstone_shard1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ancient_spike",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilation_pursuer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilator_boots",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilator_boots1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilator_chestplate",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilator_chestplate1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilator_helmet",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilator_helmet1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilator_leggings",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilator_leggings1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilator_unknown",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:annihilator_upgrade_smithing_template",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:atm_boots1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:atmospheric_boots",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:atom_splitter",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:atom_splitter1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:atom_splitter2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:atom_splitter3",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:atom_splitter_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:atom_splitter_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:atom_splitter_3d_charging",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning3",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:axe_of_lightning3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:beheaded_knight_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:big_spike_trap_block",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:blast_proof_helmet1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:blast_proof_helmet2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:blastproof_helmet",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:blastproof_metal_scrap",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:bomber_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:bottle_of_annihilation",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:bottled_lightning",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:bronzite_axe",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:bronzite_axe_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:bronzite_axe_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:bronzite_ingot",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:bronzite_sword",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:bronzite_sword_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:bronzite_sword_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:buckler_of_annihilation",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:buckler_of_annihilation1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:buckler_of_annihilation_blocking",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chiseled_ancient_dripstone_shard",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_blade",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_blade1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_blade2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_blade_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_blade_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_blade_3d2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_bomb_projectile",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_cannon_3d2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_crystal",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_helmet1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_helmet2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_mask",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorusling_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chrosus_blade_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:cloud_block",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:cloud_bread",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:cloud_bricks",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:cloud_golem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:cloud_rod",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:corrupted_soul",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:corrupted_soul1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:crystal_of_air",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:crystal_of_sandstorm",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:custom_shield_blocking",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dark_cloud_bread",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:deactivated_guard_summoner",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:deactivated_knight_summoner",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dino_club1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dino_club2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dino_shield",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_club",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_club2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_club3d2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_club_blocking",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_helmet",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_meal",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_shield",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dune_sentinel_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ender_anchor",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ender_anchor1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ender_hammer",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ender_hammer2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderhammer3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_axe",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_block",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_gem",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_hoe",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_ingot",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_ore",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_shovel",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_sickle",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_sickle_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_sickle_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_sword",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_upgrade_smithing_template",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:endersent_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:entity_warper",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:entity_warper1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:entity_warper2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:entity_warper_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:entity_warper_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:explosive_sand",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:falling_cloud",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:falling_cloud_projectile",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:falling_cloud_small_projectile",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fatal_mortar",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fatal_mortar_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fiery_boots",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fiery_boots1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fiery_jaw",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fiery_jaw1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fiery_jaw2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fiery_jaw_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fiery_jaw_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:flame_drifter_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:flameborn_guard_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:flameborn_warrior_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fractured_apostle_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:fractured_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:frost_shield1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:frost_shield2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:frostbitten_golem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:frostbitten_shield",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:frostbitten_shield_blocking",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:frozen_rune",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:golden_halberd1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:golden_halberd2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:golden_halbert",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:golden_halbert_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:golden_halbert_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:great_frost1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:great_frost2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:guard_summoner",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:guard_summoner1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:guard_summoner2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:guard_summoner3",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:guard_summoner4",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:guard_summoner5",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:guide_book",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:hand_cannon_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:hand_cannon_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:haunted_guard_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:haunted_knight_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:heart_of_tornado",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:heartoftornado1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:hovering_hurricane_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:indestructible_block",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:knight_summoner",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:knight_summoner1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:knight_summoner2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:knight_summoner3",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:knight_summoner4",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:knight_summoner5",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:knights_sword",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:knights_sword_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:knights_sword_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:knights_sword_blade_half",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:large_shulker_shell",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:lava_eater_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:lava_eaters_skin",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:long_stick_half",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:m_anchor1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:m_anchor2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:m_anchor3",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:metal_debris",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:molten_metal_ingot",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:monstrous_anchor",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:monstrous_anchor2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:monstrous_anchor3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_chestplate",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_chestplate1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_chestplate2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_golem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer3",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer4",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:mossy_hammer5",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:nature_crystal",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:overgrown_colossus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:portal_shard",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:posessed_paladin_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:primal_ice_shard",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:purified_soul",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:raw_enderitium",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:reinforced_monstrous_anchor",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:reinforced_monstrous_anchor_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:reinforced_monstrous_anchor_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:resurrected_javelin",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:resurrected_javelin_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:resurrected_javelin_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:resurrected_javelin_3d_throw",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:resurrected_javelin_throwing",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:resurrected_knight_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:sand_cannon",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:sand_cannon1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:sapphire_helmet",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:sharp_battle_axe",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:sharp_battle_axe2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:sharp_battle_axe3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:sharp_sai",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shattered_greatsword",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shattered_greatsword1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shattered_greatsword_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shattered_greatsword_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shulker_helmet",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shulker_helmet1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shulker_mimic_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shulker_shield",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shulker_shield1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shulker_shield2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shulker_shield_blocking",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:sickle_of_harvest",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_egg1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_egg2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_egg3",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_egg4",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:skeletosaurus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:skeloraptor_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:small_spike_trap_block",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:somber_key_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:somber_key_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:somber_key_part",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:somber_trapdoor",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:somber_trapdoor1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword3",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword4",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword5",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_3d_old",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_3d_parry",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_3d_summoning",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_parry",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword_summoning",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:spike_bug_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:spiky_shield",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:spiky_shield1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:spiky_shield2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:spiky_shield3",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:spiky_shield4",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:spiky_shield_blocking",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:spiky_spear",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:spiky_spear_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:spiky_spear_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:stratling_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:swinging_axe",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:teleport_machine",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:test_eye_item",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_great_frost",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_great_frost_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_great_frost_3d2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_obliterator_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_tesseract",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_tesseract1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_tesseract2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_tesseract_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_tesseract_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:totem_of_moss",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:totem_of_moss1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:totem_of_moss2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:totem_of_moss3",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:void_entity_warper",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:void_entity_warper1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:void_entity_warper2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:void_entity_warper_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:void_entity_warper_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:void_gem",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:void_sword",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:wand_of_clouds",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:wand_of_clouds1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:wand_of_clouds2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:wand_of_clouds_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:wand_of_clouds_3d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:wandering_eye_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:warped_fungussus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:warped_mushroom_cap_part",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_abomination_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_bone",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_horn",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_ribcage",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_ribcage1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_ribcage2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_scythe",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_scythe1",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_scythe2",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_scythe_2d",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_scythe_3d2",
+      "required": false
+    },
+    {
       "id": "light_bulb_addon_create_crafts_and__addions:air_hose",
       "required": false
     },
@@ -31127,10 +32515,6 @@
     },
     {
       "id": "mcwfences:azalea_hedge",
-      "required": false
-    },
-    {
-      "id": "mcwfences:bamboo_fence",
       "required": false
     },
     {
@@ -33066,6 +34450,558 @@
       "required": false
     },
     {
+      "id": "mcwpaths:andesite_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:andesite_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:blackstone_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:deepslate_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:diorite_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:red_sandstone_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_windmill_weave_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_windmill_weave",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_windmill_weave_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:stone_windmill_weave_stairs",
+      "required": false
+    },
+    {
       "id": "mcwtrpdoors:acacia_barred_trapdoor",
       "required": false
     },
@@ -34426,6 +36362,122 @@
       "required": false
     },
     {
+      "id": "minersdelight:baked_cod_stew_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:baked_squid",
+      "required": false
+    },
+    {
+      "id": "minersdelight:bat_soup_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:beef_stew_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:beetroot_soup_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:bone_broth_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:bowl_of_stuffed_squid",
+      "required": false
+    },
+    {
+      "id": "minersdelight:cave_soup_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:chicken_soup_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:copper_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:copper_pot",
+      "required": false
+    },
+    {
+      "id": "minersdelight:fish_stew_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:glow_squid",
+      "required": false
+    },
+    {
+      "id": "minersdelight:gossypium",
+      "required": false
+    },
+    {
+      "id": "minersdelight:insect_stew_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:milk_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:moss",
+      "required": false
+    },
+    {
+      "id": "minersdelight:mushroom_stew_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:noodle_soup_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:onion_soup_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:powder_snow_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:pumpkin_soup_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:rabbit_stew_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:squid",
+      "required": false
+    },
+    {
+      "id": "minersdelight:stuffed_squid",
+      "required": false
+    },
+    {
+      "id": "minersdelight:tentacles",
+      "required": false
+    },
+    {
+      "id": "minersdelight:tentacles_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "minersdelight:vegetable_soup_cup",
+      "required": false
+    },
+    {
+      "id": "minersdelight:water_cup",
+      "required": false
+    },
+    {
       "id": "modonomicon:leaflet",
       "required": false
     },
@@ -35294,6 +37346,14 @@
       "required": false
     },
     {
+      "id": "naturalist:anglerfish",
+      "required": false
+    },
+    {
+      "id": "naturalist:anglerfish_bucket",
+      "required": false
+    },
+    {
       "id": "naturalist:anglerfish_spawn_egg",
       "required": false
     },
@@ -35366,7 +37426,19 @@
       "required": false
     },
     {
+      "id": "naturalist:clam_meat",
+      "required": false
+    },
+    {
       "id": "naturalist:clam_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_anglerfish",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_clam_meat",
       "required": false
     },
     {
@@ -35595,6 +37667,14 @@
     },
     {
       "id": "naturalist:snail/yellow",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_eggs",
+      "required": false
+    },
+    {
+      "id": "naturalist:snail_shell",
       "required": false
     },
     {
@@ -42466,6 +44546,26 @@
       "required": false
     },
     {
+      "id": "ribbits:ribbit_fisherman_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "ribbits:ribbit_gardener_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "ribbits:ribbit_merchant_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "ribbits:ribbit_nitwit_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "ribbits:ribbit_sorcerer_spawn_egg",
+      "required": false
+    },
+    {
       "id": "rocketnautics:copper_leg_thrusters",
       "required": false
     },
@@ -42723,6 +44823,614 @@
     },
     {
       "id": "sophisticatedcore:xp_bucket",
+      "required": false
+    },
+    {
+      "id": "spawn:angler_fish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:ant_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:baby_seal_bucket_water",
+      "required": false
+    },
+    {
+      "id": "spawn:baby_sunfish_bucket_baby",
+      "required": false
+    },
+    {
+      "id": "spawn:baby_sunfish_bucket_newborn",
+      "required": false
+    },
+    {
+      "id": "spawn:barbed_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:barracuda_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:blenny_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_banana",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_chorus",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_dmca",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_matcha",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_pepper",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_splotched",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_berry",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_chocolate",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_grape",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_mint",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_patrick",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_tangerine",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_floog",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_needle",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_oddball",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_snowball",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_sunset",
+      "required": false
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_venom",
+      "required": false
+    },
+    {
+      "id": "spawn:blue_footed_boots",
+      "required": false
+    },
+    {
+      "id": "spawn:bluefish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:booby_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:casting_net",
+      "required": false
+    },
+    {
+      "id": "spawn:casting_net_full",
+      "required": false
+    },
+    {
+      "id": "spawn:clam_giant_clam",
+      "required": false
+    },
+    {
+      "id": "spawn:clam_scallop",
+      "required": false
+    },
+    {
+      "id": "spawn:clam_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:clam_wedge_shell",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_baby_bucket_empty",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_baby_bucket_water",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_bucket",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_bucket_empty",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_bucket_water",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_claw",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_claw_empty",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_claw_shooting0",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_claw_shooting1",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_claw_shooting2",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_claw_shooting_template",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_claw_standby",
+      "required": false
+    },
+    {
+      "id": "spawn:coastal_crab_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:crab_boil",
+      "required": false
+    },
+    {
+      "id": "spawn:crab_boil_block",
+      "required": false
+    },
+    {
+      "id": "spawn:dodo_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:dodo_translator_worn",
+      "required": false
+    },
+    {
+      "id": "spawn:firekeeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:flukeshroom_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:hamster_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:herring_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:iguana_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:marine_iguana_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_bell",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_bowl",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_bucket",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_cauldron",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_flower_pot",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_glass_bottle",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_goat_horn",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_goat_horn_tooting",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_hopper",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_hopper_minecart",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_minecart",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_nautilus_shell",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_snail_shell",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:octopus_water_bucket",
+      "required": false
+    },
+    {
+      "id": "spawn:pilot_fish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:potted_sweet_berries",
+      "required": false
+    },
+    {
+      "id": "spawn:sea_cow_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:seahorse_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:seal_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:snail_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:spawn",
+      "required": false
+    },
+    {
+      "id": "spawn:spawn_eggs",
+      "required": false
+    },
+    {
+      "id": "spawn:spider_crab_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:stickbug_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:stranded_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:sunfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "spawn:suspicious_stick_baby",
+      "required": false
+    },
+    {
+      "id": "spawn:tuna_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:advanced_potion",
+      "required": false
+    },
+    {
+      "id": "species:bewereager_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:bewereager_wall_head",
+      "required": false
+    },
+    {
+      "id": "species:birt_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:cliff_hanger_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:coil_not_placing",
+      "required": false
+    },
+    {
+      "id": "species:coil_placing",
+      "required": false
+    },
+    {
+      "id": "species:crankbow",
+      "required": false
+    },
+    {
+      "id": "species:crankbow_pulling_0",
+      "required": false
+    },
+    {
+      "id": "species:crankbow_pulling_1",
+      "required": false
+    },
+    {
+      "id": "species:crankbow_pulling_2",
+      "required": false
+    },
+    {
+      "id": "species:crankbow_pulling_3",
+      "required": false
+    },
+    {
+      "id": "species:crankbow_pulling_4",
+      "required": false
+    },
+    {
+      "id": "species:crankbow_small_template",
+      "required": false
+    },
+    {
+      "id": "species:crankbow_standby",
+      "required": false
+    },
+    {
+      "id": "species:crankbow_template",
+      "required": false
+    },
+    {
+      "id": "species:cruncher_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:deepfish_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:droul_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:enchanted_gem_apple",
+      "required": false
+    },
+    {
+      "id": "species:flaminco_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:fractured_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:gem_apple",
+      "required": false
+    },
+    {
+      "id": "species:ghoul_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:ghoul_wall_head",
+      "required": false
+    },
+    {
+      "id": "species:goober_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:harpoon",
+      "required": false
+    },
+    {
+      "id": "species:harpoon_cast",
+      "required": false
+    },
+    {
+      "id": "species:harpoon_not_cast",
+      "required": false
+    },
+    {
+      "id": "species:large_handheld",
+      "required": false
+    },
+    {
+      "id": "species:leaf_hanger_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:limpet_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:logo",
+      "required": false
+    },
+    {
+      "id": "species:logo_trinkets",
+      "required": false
+    },
+    {
+      "id": "species:mammutilation_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:painting/the_composition",
+      "required": false
+    },
+    {
+      "id": "species:quake_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:quake_wall_head",
+      "required": false
+    },
+    {
+      "id": "species:ricoshield",
+      "required": false
+    },
+    {
+      "id": "species:ricoshield_blocking",
+      "required": false
+    },
+    {
+      "id": "species:spectralibur",
+      "required": false
+    },
+    {
+      "id": "species:spectralibur_0",
+      "required": false
+    },
+    {
+      "id": "species:spectralibur_1",
+      "required": false
+    },
+    {
+      "id": "species:spectralibur_2",
+      "required": false
+    },
+    {
+      "id": "species:spectralibur_3",
+      "required": false
+    },
+    {
+      "id": "species:spectralibur_4",
+      "required": false
+    },
+    {
+      "id": "species:spectralibur_5",
+      "required": false
+    },
+    {
+      "id": "species:spectre_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:springling_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:stackatick_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:tab",
+      "required": false
+    },
+    {
+      "id": "species:tide_monk_bucket",
+      "required": false
+    },
+    {
+      "id": "species:tide_monk_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:totem_of_dying",
+      "required": false
+    },
+    {
+      "id": "species:treeper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:trooper_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:v1",
+      "required": false
+    },
+    {
+      "id": "species:v2",
+      "required": false
+    },
+    {
+      "id": "species:v3",
+      "required": false
+    },
+    {
+      "id": "species:v4",
+      "required": false
+    },
+    {
+      "id": "species:wicked_mask_worn",
+      "required": false
+    },
+    {
+      "id": "species:wicked_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "species:wicked_wall_candle",
+      "required": false
+    },
+    {
+      "id": "species:wraptor_spawn_egg",
       "required": false
     },
     {
@@ -48710,6 +51418,26 @@
       "required": false
     },
     {
+      "id": "ubesdelight:kalan",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:rolling_pin_diamond",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:rolling_pin_gold",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:rolling_pin_iron",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:rolling_pin_netherite",
+      "required": false
+    },
+    {
       "id": "variantsandventures:gelid_spawn_egg",
       "required": false
     },
@@ -48991,266 +51719,6 @@
     },
     {
       "id": "weather2:wind_vane",
-      "required": false
-    },
-    {
-      "id": "woodworks:acacia_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:acacia_bookshelf",
-      "required": false
-    },
-    {
-      "id": "woodworks:acacia_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:acacia_ladder",
-      "required": false
-    },
-    {
-      "id": "woodworks:acacia_leaf_pile",
-      "required": false
-    },
-    {
-      "id": "woodworks:azalea_leaf_pile",
-      "required": false
-    },
-    {
-      "id": "woodworks:bamboo_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:bamboo_bookshelf",
-      "required": false
-    },
-    {
-      "id": "woodworks:bamboo_closet",
-      "required": false
-    },
-    {
-      "id": "woodworks:bamboo_ladder",
-      "required": false
-    },
-    {
-      "id": "woodworks:birch_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:birch_bookshelf",
-      "required": false
-    },
-    {
-      "id": "woodworks:birch_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:birch_ladder",
-      "required": false
-    },
-    {
-      "id": "woodworks:birch_leaf_pile",
-      "required": false
-    },
-    {
-      "id": "woodworks:cherry_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:cherry_bookshelf",
-      "required": false
-    },
-    {
-      "id": "woodworks:cherry_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:cherry_ladder",
-      "required": false
-    },
-    {
-      "id": "woodworks:cherry_leaf_pile",
-      "required": false
-    },
-    {
-      "id": "woodworks:crimson_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:crimson_bookshelf",
-      "required": false
-    },
-    {
-      "id": "woodworks:crimson_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:crimson_ladder",
-      "required": false
-    },
-    {
-      "id": "woodworks:dark_oak_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:dark_oak_bookshelf",
-      "required": false
-    },
-    {
-      "id": "woodworks:dark_oak_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:dark_oak_ladder",
-      "required": false
-    },
-    {
-      "id": "woodworks:dark_oak_leaf_pile",
-      "required": false
-    },
-    {
-      "id": "woodworks:flowering_azalea_leaf_pile",
-      "required": false
-    },
-    {
-      "id": "woodworks:jungle_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:jungle_bookshelf",
-      "required": false
-    },
-    {
-      "id": "woodworks:jungle_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:jungle_ladder",
-      "required": false
-    },
-    {
-      "id": "woodworks:jungle_leaf_pile",
-      "required": false
-    },
-    {
-      "id": "woodworks:mangrove_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:mangrove_bookshelf",
-      "required": false
-    },
-    {
-      "id": "woodworks:mangrove_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:mangrove_ladder",
-      "required": false
-    },
-    {
-      "id": "woodworks:mangrove_leaf_pile",
-      "required": false
-    },
-    {
-      "id": "woodworks:oak_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:oak_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:oak_ladder",
-      "required": false
-    },
-    {
-      "id": "woodworks:oak_leaf_pile",
-      "required": false
-    },
-    {
-      "id": "woodworks:sawmill",
-      "required": false
-    },
-    {
-      "id": "woodworks:spruce_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:spruce_bookshelf",
-      "required": false
-    },
-    {
-      "id": "woodworks:spruce_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:spruce_ladder",
-      "required": false
-    },
-    {
-      "id": "woodworks:spruce_leaf_pile",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_acacia_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_bamboo_closet",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_birch_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_cherry_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_crimson_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_dark_oak_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_jungle_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_mangrove_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_oak_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_spruce_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:trapped_warped_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:warped_beehive",
-      "required": false
-    },
-    {
-      "id": "woodworks:warped_bookshelf",
-      "required": false
-    },
-    {
-      "id": "woodworks:warped_chest",
-      "required": false
-    },
-    {
-      "id": "woodworks:warped_ladder",
       "required": false
     }
   ]

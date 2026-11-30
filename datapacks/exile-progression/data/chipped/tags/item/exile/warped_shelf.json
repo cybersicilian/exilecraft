@@ -2,6 +2,7 @@
   "replace": true,
   "values": [
     "candlelight:warped_shelf",
+    "dustydecorations:warped_large_shelf",
     "handcrafted:warped_shelf"
   ]
 }

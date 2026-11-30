@@ -1,7 +1,26 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "e": {
+      "tag": "c:ender_pearls"
+    },
+    "f": {
+      "item": "goety:glow_light_focus"
+    },
+    "g": {
+      "item": "minecraft:glowstone"
+    },
+    "s": {
+      "tag": "c:slime_balls"
     }
-  ]
+  },
+  "pattern": [
+    "gsg",
+    "efe",
+    "gsg"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:illuminate_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

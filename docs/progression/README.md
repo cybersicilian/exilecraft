@@ -129,8 +129,7 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
 
 - **Data pack** `datapacks/exile-progression/`, pack_format 48. Each mod's files go under `data/<that mod's namespace>/`
   so families never touch the same file.
-  - Remove a recipe: a file at the same path whose whole body is
-    `{"neoforge:conditions": [{"type": "neoforge:false"}]}`.
+  - Remove a recipe: a recipe rule (`data/exile_core/exile/recipe_rules/`, [docs/recipe-rules.md](../recipe-rules.md)). Generators may still write a `neoforge:false` file at the same path; `tools/progression/recipe_rules.py fold` (regen.sh runs it) moves those into `recipe_rules/progression/<namespace>.json`. A rule beats a data pack file at the same id, so restoring a removed recipe takes a `keep`. Tools that read recipes apply rules with `recipe_rules.load().drop(recipes)`.
   - Replace a recipe: a file at the same path with the new recipe (keep the same type when the station stays).
   - Loot: a file at the same `loot_table/` path. Tags: `data/<ns>/tags/...` with `"replace": false` unless replacing.
   - Shared `c:` and `minecraft:` tag files are written only by their owners: `#c:` material tags by the
@@ -189,27 +188,27 @@ configs are in `/home/user/pack-configs/server/config/`. Vanilla's data is `serv
 | `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass |
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
 | `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, paraglider, createornithopterglider (cut), create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd |
-| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, culturaldelights |
+| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, expandeddelight, kaleidoscope_cookery, culturaldelights |
 | `brewing` | brewinandchewin, vinery; the keg ferments every drink and cheese (Act 1), Vinery's barrel makes and ages wine only, vineyards by biome (`docs/guns-and-brewing.md`, #572) |
 | `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, enhancedcelestials, mysticalagriculture, cucumber, weather2, coroutil, autumnity, blueprint |
 | `weathering` | immersive_weathering; moss, cracks and rust carried to every fitting block family in the pack (`families/weathering.md`) |
-| `storage` | ae2, ae2wtlib, megacells, extendedae, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph |
+| `storage` | ae2, ae2wtlib, megacells, extendedae, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph, trashslot |
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
 | `late-tech` | oritech, celestech, creatingspace, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
 | `magic` | irons_spellbooks, irons_lib, create_enchantment_industry, patchouli, guideme |
 | `ars` | ars_nouveau, nuggets, infiniverse; one of the Resonant Art's four mods (`magic-roots.md`) |
 | `botania` | botania; one of the Resonant Art's four mods (`magic-roots.md`) |
 | `vitae` | neovitae, modonomicon; Neo Vitae stands in for Blood Magic (`magic-roots.md`) |
-| `bosses` | mowziesmobs, trek, additionalstructures, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, abridged, yungsextras |
+| `bosses` | mowziesmobs, trek, additionalstructures, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, abridged, yungsextras, tlc, legendary_monsters |
 | `twilight` | twilightforest |
 | `aether` | aether, integrated_aether, aether_enhanced_extinguishing; The Aether (Acts 5-7, opened by the Gale Orrery) with Integrated Aether's dungeons and Enhanced Extinguishing (`families/aether.md`) |
 | `depths` | aquamirae, fragmentum, deeperdarker, accdelight, alexscaves; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |
 | `fishing` | tide; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
 | `quark` | quark, zeta, supplementaries, amendments |
 | `decor` | blockrunner, handcrafted, mcwfurnitures, mcwroofs, mcwwindows, mcwfences, mcwbridges, mcwdoors, mcwstairs, mcwpaths, mcwpaintings, mcwtrpdoors, mcwholidays, mcwlights, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs |
-| `accessories` | artifacts; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
+| `accessories` | artifacts, simplehats; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
-| `fauna` | alexsmobs, amcdelight, magnumtorch, naturalist, duckling, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, hapi, yet_another_config_lib_v3; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
+| `fauna` | alexsmobs, amcdelight, magnumtorch, naturalist, duckling, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, spawn, species, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, ribbits, moremobvariants, hapi, yet_another_config_lib_v3; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
 | `wiring` | enderio, endercore; Ender IO is kept only for its energy conduits, as Exile Core's four wire colours (`docs/wiring-conduits.md`) |
 | `computers` | computercraft; CC: Tweaked's computers (Act 3), turtles and colour tier (Act 4); tool turtles take Tinkers tools, no crafting turtle (`families/computers.md`, #534) |
 | `goety` | goety; Goety - The Dark Arts as Summoning's necromancy (Acts 5-8): servants, the dark altar, its bosses and structures; its gear, accessories, brewing and elemental foci cut (`families/goety.md`) |

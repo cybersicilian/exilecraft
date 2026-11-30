@@ -1,7 +1,39 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:empty_focus"
+  },
+  "craftType": "magic",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "goety:ectoplasm"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:bulwark_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

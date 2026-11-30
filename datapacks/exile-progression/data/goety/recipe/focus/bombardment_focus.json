@@ -1,7 +1,25 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "b": {
+      "tag": "c:rods/blaze"
+    },
+    "d": {
+      "item": "minecraft:dispenser"
+    },
+    "e": {
+      "item": "goety:fireball_focus"
+    },
+    "w": {
+      "item": "goety:wind_core"
     }
-  ]
+  },
+  "pattern": [
+    "bdb",
+    "ded",
+    "bwb"
+  ],
+  "result": {
+    "id": "goety:bombardment_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

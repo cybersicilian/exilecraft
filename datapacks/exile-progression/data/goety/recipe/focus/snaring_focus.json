@@ -1,7 +1,39 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:animation_core"
+  },
+  "craftType": "end",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "item": "goety:spider_nest"
+    },
+    {
+      "item": "minecraft:slime_block"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "minecraft:slime_block"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "goety:spider_nest"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "item": "minecraft:slime_block"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:snaring_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

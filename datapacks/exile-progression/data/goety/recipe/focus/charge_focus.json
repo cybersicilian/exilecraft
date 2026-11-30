@@ -1,7 +1,23 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "f": {
+      "tag": "minecraft:wool_carpets"
+    },
+    "s": {
+      "tag": "c:ingots/copper"
     }
-  ]
+  },
+  "pattern": [
+    "sfs",
+    "fef",
+    "sfs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:charge_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

@@ -1,7 +1,39 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:fire_breath_focus"
+  },
+  "craftType": "adept_nether",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "tag": "c:storage_blocks/coal"
+    },
+    {
+      "tag": "c:rods/blaze"
+    },
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "tag": "c:storage_blocks/coal"
+    },
+    {
+      "tag": "c:rods/blaze"
+    },
+    {
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "item": "minecraft:ghast_tear"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:fire_blast_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

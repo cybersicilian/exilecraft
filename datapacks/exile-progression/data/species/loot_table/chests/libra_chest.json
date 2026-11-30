@@ -1,0 +1,121 @@
+{
+  "functions": [],
+  "pools": [
+    {
+      "bonus_rolls": 3,
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 0,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:dark_oak_log",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "functions": [
+            {
+              "count": {
+                "max": 6,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:fermented_spider_eye",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "conditions": [],
+          "functions": [
+            {
+              "components": {
+                "minecraft:banner_patterns": [
+                  {
+                    "color": "cyan",
+                    "pattern": "minecraft:rhombus"
+                  },
+                  {
+                    "color": "light_gray",
+                    "pattern": "minecraft:stripe_bottom"
+                  },
+                  {
+                    "color": "gray",
+                    "pattern": "minecraft:stripe_center"
+                  },
+                  {
+                    "color": "light_gray",
+                    "pattern": "minecraft:border"
+                  },
+                  {
+                    "color": "black",
+                    "pattern": "minecraft:stripe_middle"
+                  },
+                  {
+                    "color": "light_gray",
+                    "pattern": "minecraft:half_horizontal"
+                  },
+                  {
+                    "color": "light_gray",
+                    "pattern": "minecraft:circle"
+                  },
+                  {
+                    "color": "black",
+                    "pattern": "minecraft:border"
+                  }
+                ],
+                "minecraft:custom_name": "{\"translate\":\"block.minecraft.ominous_banner\",\"color\":\"gold\"}",
+                "minecraft:hide_additional_tooltip": {}
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:white_banner",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "options": [
+                "species:scattershot"
+              ]
+            }
+          ],
+          "name": "minecraft:book",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 1,
+        "min": -2,
+        "type": "minecraft:uniform"
+      }
+    }
+  ],
+  "type": "minecraft:chest"
+}

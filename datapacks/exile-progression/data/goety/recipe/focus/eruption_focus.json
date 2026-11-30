@@ -1,7 +1,30 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:empty_focus"
+  },
+  "craftType": "geoturgy",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "tag": "c:obsidians"
+    },
+    {
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "tag": "c:stones"
+    },
+    {
+      "tag": "c:stones"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:eruption_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

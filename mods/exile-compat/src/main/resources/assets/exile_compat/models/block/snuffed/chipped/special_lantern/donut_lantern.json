@@ -1,0 +1,7 @@
+{
+  "parent": "chipped:block/special_lantern/donut_lantern",
+  "textures": {
+    "2": "exile_compat:block/snuffed/chipped/special_lantern/donut_lantern",
+    "particle": "exile_compat:block/snuffed/chipped/special_lantern/donut_lantern"
+  }
+}

@@ -324,3 +324,22 @@ bottles).
   fields follow Create 6's processing output format.
 - Integration: the ender dust merge cycle is resolved for Garnished's crushed ender pearl (storage's direction). Food's milling rewrite to ae2:ender_dust is removed. Carry this into the food generator before re-running it.
 - Integration (wave 3, quark's request): the garnished:dye_blowing/quark/* recipes are off, because Quark's framed glass is merged into Create Framed's.
+
+## Expanded Delight and Kaleidoscope Cookery (29 Nov 2026, #590)
+
+Generator: `tools/progression/generators/food/fit_kitchen_mods.py --index DIR` (re-runnable; it owns these two mods'
+rows in `ledger/food.csv` and lists every data pack file it writes in `fit_kitchen_mods.json`). The calls are in
+`DESIGN-CALLS.md` ("mods added 2026-11-29: Expanded Delight, Kaleidoscope Cookery..."), items 1 to 4.
+
+- **Expanded Delight** (99 items): crops and cinnamon wood at Act 0 (Farming, Logging), rock salt at Act 0 (the first
+  salt, now ChemLib's), and the juicer, casks, jams, cheese and dishes at Act 1 in the kitchen. The sweet roll merges
+  into Create's, the crushing mallet is cut, and its extra FD dough recipe is off.
+- **Kaleidoscope Cookery** (242 items, 663 recipes): its dishes sit at the act of their latest ingredient (Nether
+  dishes Act 4, sculk Act 6, chorus and dragon's breath Act 8, the rest Act 1). There are 15 merges and 16 cuts (the kitchen shelf needs the cut dispenser), 4
+  hidden crop blocks and 269 station recipes off. Its 14 cuts are on FD's cutting board, oil comes from Create milling,
+  the Tinkers dagger is in its kitchen-knife tag, and its furniture stays with the decor looks pass (`ledger/decor.csv`).
+- **Left as shipped, for later passes:** Expanded Delight's peanut beside Garnished's (both are `#c:crops/peanut`;
+  Garnished's own recipes still name its peanut), its cinnamon beside Create Stats' (create-power family: merge into
+  `expandeddelight:cinnamon`), its apple juice beside Vinery's (#580), and its cheese beside Meadow's and Brewin' and
+  Chewin's (DESIGN-CALLS item 4). Kaleidoscope's crops still appear where its village crop processor places them.
+  Food table rows (calories, spoilage) fall back to vanilla nutrition until they are written (#590).

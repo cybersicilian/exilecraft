@@ -1,8 +1,0 @@
-{
-  "_comment": "Fauna: one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); its duck merges into Duckling's.",
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
-    }
-  ]
-}

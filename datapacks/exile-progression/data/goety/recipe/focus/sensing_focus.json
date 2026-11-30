@@ -1,7 +1,22 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "a": {
+      "tag": "c:gems/amethyst"
+    },
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "s": {
+      "tag": "c:dusts/redstone"
     }
-  ]
+  },
+  "pattern": [
+    "asa",
+    "ses",
+    "asa"
+  ],
+  "result": {
+    "id": "goety:sensing_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

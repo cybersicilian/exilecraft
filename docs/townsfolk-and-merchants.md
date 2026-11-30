@@ -42,6 +42,20 @@ Guarding is a duty, not a trade: a town wants one guard per eight people from fo
 `Settlement.keepWatch` drafts the jobless first, then the least practised, and stands extras down. Guards carry a
 sword, patrol the town (wider at night), and fight monsters that come near home; other folk run from them.
 
+## Shopkeepers
+
+A working townsperson keeps shop for their trade (Ian, 2026-11-29; `world/TownShop`, numbers in `economy/ShopLots`).
+They sell their trade's product out of the town's stock and buy the inputs it uses with the town's treasury, at the
+town market's price in coins. A herder, for example, sells meat and buys grain. Trades come in lots worth about 32
+copper (about ten silver for goods over a silver each), up to 16 lots a visit at the price the visit opened with, and
+every lot moves the market by exactly what changed hands. Goods above the town's tier aren't offered, a commodity is
+sold as the first item of its tag (any other item of it sells at the shop counter), and anyone the person refuses
+service (hostile, or a service gate unmet) sees every offer sold out. Guards and the jobless keep no shop.
+
+They are vanilla merchants, so right-clicking one opens Exile Core's shop window, and Fuzs' Trading Post lists every
+shopkeeper and road peddler within 24 blocks in one window. Our own `exile_commons:trade_post`, the block that sells
+piped-in goods to the town, is called the Export Post so the two aren't confused.
+
 ## Travelling merchants
 
 Merchants are lasting people, not one-off peddlers (`roads/Merchant`, rules in `MerchantRules`, glue in

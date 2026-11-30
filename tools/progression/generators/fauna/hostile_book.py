@@ -314,3 +314,7 @@ BOOK = {
     "variantsandventures:verdant": ("A skeleton that the jungle has taken root in.",
                                     "Lurks in the jungle and shoots from cover."),
 }
+
+# Wave 3 (Spawn, Species) keeps its lines in fauna_wave3_book.py; merged here so every consumer reads one BOOK.
+from fauna_wave3_book import BOOK as _W3_BOOK  # noqa: E402
+BOOK.update(_W3_BOOK)

@@ -1,7 +1,33 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:biting_focus"
+  },
+  "craftType": "magic",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "item": "goety:hunger_core"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "goety:soul_ruby"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:feast_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

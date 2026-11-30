@@ -106,14 +106,52 @@
           ]}
       }
     },
+    "spawn": {
+      "name": "Spawn",
+      "subsystems": {
+        "creatures": {"name": "Shore, sea and field animals", "pillar": "explore", "act": 0,
+          "role": "27 animals from ants, snails and hamsters to tuna, sea cows and the volcano's firekeeper: fish and clam meals, mucus and shell for alchemy, critters for jars and cages; the seal, anglerfish, clam, ant and snail are Spawn's alone.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
+            {"from": "spawn:islands", "via": "place", "what": "island, tide-pool and seagrass-meadow natives"}
+          ]},
+        "islands": {"name": "Islands, tide pools, seagrass meadows and the volcano", "pillar": "explore", "act": 2,
+          "role": "The sea's places: cold, sandy, tropical, dodo and volcanic islands, tide pools, ant mounds and the octopolis, with reefstone, date wood and heliostone to build with.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "ocean features and biomes"}
+          ]}
+      }
+    },
+    "species": {
+      "name": "Species",
+      "subsystems": {
+        "creatures": {"name": "Odd wildlife", "pillar": "explore", "act": 0,
+          "role": "Birts, flamincos, treepers, troopers, stackaticks, limpets, deepfish and the Nether's wraptor: eggs and cake for the kitchen, critters for jars and cages.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"},
+            {"from": "minecraft:nether", "via": "place", "what": "wraptors in the warped forest"}
+          ]},
+        "paleontology": {"name": "Dig sites and ancient eggs", "pillar": "explore", "act": 1,
+          "role": "Brushed dig sites give fossils and petrified eggs that hatch the goober, cruncher and springling.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "paleontology dig sites"}
+          ]},
+        "hostiles": {"name": "Night hunters and the Spectralibur chamber", "pillar": "fight", "act": 1,
+          "role": "Monsters that each fight one way: the ghoul hunts by sound, the quake returns stored damage, the wicked strengthens its allies, the droul besieges one player; their parts become Tinkers modifiers.",
+          "takes": [
+            {"from": "minecraft:mobs", "via": "place", "what": "the overworld's night spawns"},
+            {"from": "minecraft:terrain", "via": "place", "what": "the Spectralibur chamber"}
+          ]}
+      }
+    },
     "magnumtorch": {
       "name": "Magnum Torch",
       "subsystems": {
-        "ward_torch": {"name": "The ward torch", "pillar": "settle", "act": 4,
-          "role": "Keeps natural monster spawns out of a wide area anywhere, an outpost or a mine as well as a home; patrols and events still come. The hunt trophy wards one species inside a town (#299, #588).",
+        "ward_torch": {"name": "The ward torch", "pillar": "settle", "act": 9,
+          "role": "Very late tier (Act 9, Ian): keeps natural monster spawns out of a wide area anywhere, a whole base at once; patrols and events still come. Before it, hunt trophies ward towns one species at a time (#299, #588).",
           "leaf": "A protection placed in the world, not an ingredient: nothing should take from it.",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 22"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 65"},
             {"from": "exile_core:stations", "via": "gate", "what": "the Arcana bench"}
           ]}
       }
@@ -128,12 +166,25 @@
             {"from": "farmersdelight:kitchen", "via": "host", "what": "the cutting board and cooking pot"}
           ]}
       }
+    },
+    "ribbits": {
+      "name": "Ribbits",
+      "subsystems": {
+        "villages": {"name": "Ribbit villages and the Ribbits", "pillar": "settle", "act": 1,
+          "role": "Frog folk's swamp villages in the Settling ring: fishermen, gardeners, merchants and a sorcerer whose music buffs; traders once Commons turns their amethyst trades into coins (#591).",
+          "leaf": "A place: visited, traded with, nothing builds on it.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "swamps"},
+            {"from": "exile_commons:market", "via": "hook", "what": "coin trades instead of amethyst (#591)"}
+          ]}
+      }
     }
   },
   "excluded": {
     "codxlib": "Library for Alex's Mobs.",
     "resourcefulconfig": "Config library.",
     "hapi": "Library for Hybrid Birds.",
-    "yet_another_config_lib_v3": "Config library."
+    "yet_another_config_lib_v3": "Config library.",
+    "moremobvariants": "Coats and small traits on vanilla mobs by biome; no items, blocks or entities."
   }
 }

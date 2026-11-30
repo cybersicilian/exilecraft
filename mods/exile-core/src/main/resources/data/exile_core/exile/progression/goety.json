@@ -223,8 +223,11 @@
     },
     {
       "id": "goety:arrow_rain_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:awakened_emerald_block",
@@ -233,13 +236,19 @@
     },
     {
       "id": "goety:banish_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 55,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:barricade_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:bear_servant_spawn_egg",
@@ -261,13 +270,19 @@
     },
     {
       "id": "goety:biomine_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:biting_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:black_beast_cursed_armor",
@@ -374,8 +389,11 @@
     },
     {
       "id": "goety:blasting_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 55,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:blastling_servant_spawn_egg",
@@ -399,8 +417,11 @@
     },
     {
       "id": "goety:blazing_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 46,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:blazing_helm",
@@ -414,13 +435,19 @@
     },
     {
       "id": "goety:blink_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 55,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:blizzard_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:blooming_chorus_wood",
@@ -434,8 +461,11 @@
     },
     {
       "id": "goety:blossoming_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:blue_siltstone_pillar",
@@ -447,13 +477,19 @@
     },
     {
       "id": "goety:bolting_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:bombardment_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:bone_shard",
@@ -521,8 +557,11 @@
     },
     {
       "id": "goety:bouncy_bubble_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:bound_cryologer_spawn_egg",
@@ -564,8 +603,11 @@
     },
     {
       "id": "goety:breeze_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:breeze_servant_spawn_egg",
@@ -604,8 +646,11 @@
     },
     {
       "id": "goety:bulwark_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:buried_scroll",
@@ -614,8 +659,11 @@
     },
     {
       "id": "goety:burrowing_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:bygone_scroll",
@@ -690,8 +738,11 @@
     },
     {
       "id": "goety:charge_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:chill_fabric",
@@ -700,8 +751,11 @@
     },
     {
       "id": "goety:chilling_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:chipped_dark_anvil",
@@ -1439,8 +1493,11 @@
     },
     {
       "id": "goety:corruption_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:cracked_crag_pavement",
@@ -1492,8 +1549,11 @@
     },
     {
       "id": "goety:crafting_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:crag_brick_slab",
@@ -1906,13 +1966,19 @@
     },
     {
       "id": "goety:cushion_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:cyclone_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:damaged_dark_anvil",
@@ -2383,8 +2449,11 @@
     },
     {
       "id": "goety:discharge_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:drowned_necromancer_servant_spawn_egg",
@@ -2398,8 +2467,11 @@
     },
     {
       "id": "goety:earth_punch_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:ectoplasm",
@@ -2418,8 +2490,11 @@
     },
     {
       "id": "goety:electrocute_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:empty_focus",
@@ -2848,8 +2923,11 @@
     },
     {
       "id": "goety:end_walk_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 55,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:end_wall_lantern",
@@ -2861,8 +2939,11 @@
     },
     {
       "id": "goety:ender_chest_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:ender_keeper_spawn_egg",
@@ -2876,8 +2957,11 @@
     },
     {
       "id": "goety:entangling_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:envioker_spawn_egg",
@@ -2886,8 +2970,11 @@
     },
     {
       "id": "goety:eruption_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:esoteric_tesseract",
@@ -2936,8 +3023,11 @@
     },
     {
       "id": "goety:feast_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:feet_of_frog",
@@ -2956,18 +3046,27 @@
     },
     {
       "id": "goety:fire_blast_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:fire_breath_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:fireball_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:firethorn",
@@ -3001,8 +3100,11 @@
     },
     {
       "id": "goety:flame_strike_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 46,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:floral_scroll",
@@ -3011,8 +3113,11 @@
     },
     {
       "id": "goety:flying_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 9,
+      "change": "gate",
+      "skill": "channeling",
+      "level": 65,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:flying_ointment",
@@ -3071,8 +3176,11 @@
     },
     {
       "id": "goety:frost_breath_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:frost_crown",
@@ -3081,8 +3189,11 @@
     },
     {
       "id": "goety:frost_nova_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:frost_robe",
@@ -3202,8 +3313,11 @@
     },
     {
       "id": "goety:ghost_fire_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:glow_light",
@@ -3212,8 +3326,11 @@
     },
     {
       "id": "goety:glow_light_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:gnasher_spawn_egg",
@@ -3328,8 +3445,11 @@
     },
     {
       "id": "goety:grapple_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:grassy_cobbled_end_stone",
@@ -3540,8 +3660,11 @@
     },
     {
       "id": "goety:hail_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:half_jade_crystal_lamp",
@@ -3953,10 +4076,10 @@
     },
     {
       "id": "goety:hogging_focus",
-      "act": 5,
+      "act": 7,
       "change": "keep",
       "skill": "summoning",
-      "level": 30,
+      "level": 46,
       "station": "goety:dark_altar"
     },
     {
@@ -4074,13 +4197,19 @@
     },
     {
       "id": "goety:ice_spike_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:ice_storm_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:iceologer_servant_spawn_egg",
@@ -4089,8 +4218,11 @@
     },
     {
       "id": "goety:iceology_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:icy_spider_servant_spawn_egg",
@@ -4104,8 +4236,11 @@
     },
     {
       "id": "goety:ignite_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:ill_bomb",
@@ -4114,13 +4249,19 @@
     },
     {
       "id": "goety:illuminate_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:illusion_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:illusion_robe",
@@ -4212,8 +4353,11 @@
     },
     {
       "id": "goety:iron_hide_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:iron_ice_axe",
@@ -4297,8 +4441,11 @@
     },
     {
       "id": "goety:killing_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:large_chorus_fern",
@@ -4317,18 +4464,27 @@
     },
     {
       "id": "goety:launch_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:lavaball_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:leaping_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:leapleaf_spawn_egg",
@@ -4337,13 +4493,19 @@
     },
     {
       "id": "goety:leeching_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:lightning_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:lined_steep_wall",
@@ -4373,8 +4535,11 @@
     },
     {
       "id": "goety:magic_bolt_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:magic_emerald",
@@ -4398,8 +4563,11 @@
     },
     {
       "id": "goety:magma_bomb_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:magma_cube_servant_spawn_egg",
@@ -4647,8 +4815,11 @@
     },
     {
       "id": "goety:mauling_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:maverick_servant_spawn_egg",
@@ -4670,8 +4841,11 @@
     },
     {
       "id": "goety:meteor_shower_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 46,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:mid_totem",
@@ -4719,8 +4893,11 @@
     },
     {
       "id": "goety:monsoon_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:monstrous_core",
@@ -5311,8 +5488,11 @@
     },
     {
       "id": "goety:overgrowth_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:pale_crystal_ball",
@@ -5449,8 +5629,11 @@
     },
     {
       "id": "goety:phantasm_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:phantom_servant_spawn_egg",
@@ -5848,8 +6031,11 @@
     },
     {
       "id": "goety:poison_dart_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:poison_quill_seed",
@@ -6057,8 +6243,11 @@
     },
     {
       "id": "goety:prisma_beam_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:prisoner_spawn_egg",
@@ -6067,8 +6256,11 @@
     },
     {
       "id": "goety:pulverize_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:pure_unholy_blood",
@@ -6095,8 +6287,11 @@
     },
     {
       "id": "goety:quaking_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:quick_growing_kelp_spawn_egg",
@@ -6160,8 +6355,11 @@
     },
     {
       "id": "goety:razor_wind_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:reaper_servant_spawn_egg",
@@ -6175,13 +6373,19 @@
     },
     {
       "id": "goety:reaping_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:recall_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:recall_focus_active",
@@ -6410,8 +6614,11 @@
     },
     {
       "id": "goety:rotation_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:rotten_boat",
@@ -6621,8 +6828,11 @@
     },
     {
       "id": "goety:rupture_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 55,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:rusty_iron_bars",
@@ -6646,8 +6856,11 @@
     },
     {
       "id": "goety:scatter_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:sculk_converter",
@@ -6743,8 +6956,11 @@
     },
     {
       "id": "goety:sensing_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:shade_brazier",
@@ -6969,18 +7185,27 @@
     },
     {
       "id": "goety:shocking_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:shockwave_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:shredding_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:shriek_obelisk",
@@ -7348,8 +7573,11 @@
     },
     {
       "id": "goety:smack_stone_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:smooth_end_basalt_bricks",
@@ -7466,8 +7694,11 @@
     },
     {
       "id": "goety:snaring_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 55,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:snow_brick_slab",
@@ -7960,8 +8191,11 @@
     },
     {
       "id": "goety:sonic_boom_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:sorcerer_spawn_egg",
@@ -7975,8 +8209,11 @@
     },
     {
       "id": "goety:soul_bolt_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:soul_candlestick",
@@ -7995,8 +8232,11 @@
     },
     {
       "id": "goety:soul_heal_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:soul_healer",
@@ -8040,8 +8280,11 @@
     },
     {
       "id": "goety:soul_light_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:soul_mender",
@@ -8146,8 +8389,11 @@
     },
     {
       "id": "goety:steaming_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:steep_button",
@@ -8255,8 +8501,11 @@
     },
     {
       "id": "goety:stellar_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 55,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:stone_brazier",
@@ -8446,8 +8695,11 @@
     },
     {
       "id": "goety:surging_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:swarm_focus",
@@ -8459,8 +8711,11 @@
     },
     {
       "id": "goety:sword_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:taglock_jar_empty",
@@ -8502,18 +8757,27 @@
     },
     {
       "id": "goety:teeth_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:telekinesis_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:temblor_clap_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:template_explosive_fungus",
@@ -8550,18 +8814,27 @@
     },
     {
       "id": "goety:thunderbolt_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:thunderstorm_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:tidal_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:top_dirty_end_basalt",
@@ -8684,13 +8957,19 @@
     },
     {
       "id": "goety:trembling_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:trident_storm_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:troop_focus",
@@ -8717,8 +8996,11 @@
     },
     {
       "id": "goety:tunnel_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:twilight_goat_spawn_egg",
@@ -8727,8 +9009,11 @@
     },
     {
       "id": "goety:undeath_potion",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "hook",
+      "skill": "summoning",
+      "level": 55,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:unholy_blood",
@@ -8757,8 +9042,11 @@
     },
     {
       "id": "goety:updraft_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:vanguard_focus",
@@ -8785,10 +9073,10 @@
     },
     {
       "id": "goety:vexing_focus",
-      "act": 5,
+      "act": 6,
       "change": "keep",
       "skill": "summoning",
-      "level": 30,
+      "level": 38,
       "station": "goety:dark_altar"
     },
     {
@@ -8874,8 +9162,11 @@
     },
     {
       "id": "goety:void_flash_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 55,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:void_fluid",
@@ -9081,10 +9372,10 @@
     },
     {
       "id": "goety:watching_focus",
-      "act": 5,
+      "act": 8,
       "change": "keep",
       "skill": "summoning",
-      "level": 30,
+      "level": 55,
       "station": "goety:dark_altar"
     },
     {
@@ -9099,13 +9390,19 @@
     },
     {
       "id": "goety:water_jet_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:water_whip_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:wavewhisperer_spawn_egg",
@@ -9134,8 +9431,11 @@
     },
     {
       "id": "goety:weakening_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:weathered_dark_oak_fence",
@@ -9212,8 +9512,11 @@
     },
     {
       "id": "goety:whirlwind_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 6,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 38,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:whisperer_spawn_egg",
@@ -9260,8 +9563,11 @@
     },
     {
       "id": "goety:wind_blast_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 30,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:wind_blower",
@@ -9552,8 +9858,11 @@
     },
     {
       "id": "goety:wither_skull_focus",
-      "act": -1,
-      "change": "cut"
+      "act": 7,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 46,
+      "station": "goety:dark_altar"
     },
     {
       "id": "goety:withered_manuscript",

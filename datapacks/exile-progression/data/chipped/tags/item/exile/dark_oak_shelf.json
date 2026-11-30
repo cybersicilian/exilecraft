@@ -2,6 +2,7 @@
   "replace": true,
   "values": [
     "candlelight:dark_oak_shelf",
+    "dustydecorations:dark_oak_large_shelf",
     "handcrafted:dark_oak_shelf"
   ]
 }

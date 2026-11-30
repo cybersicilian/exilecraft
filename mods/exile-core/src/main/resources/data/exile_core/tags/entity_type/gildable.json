@@ -327,19 +327,11 @@
       "required": false
     },
     {
-      "id": "naturalist:ant",
-      "required": false
-    },
-    {
       "id": "naturalist:firefly",
       "required": false
     },
     {
       "id": "naturalist:dragonfly",
-      "required": false
-    },
-    {
-      "id": "naturalist:snail",
       "required": false
     },
     {
@@ -448,6 +440,14 @@
     },
     {
       "id": "friendsandfoes:crab",
+      "required": false
+    },
+    {
+      "id": "spawn:ant",
+      "required": false
+    },
+    {
+      "id": "spawn:snail",
       "required": false
     }
   ]

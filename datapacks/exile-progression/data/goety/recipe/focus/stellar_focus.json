@@ -1,7 +1,24 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:bombardment_focus"
+  },
+  "craftType": "end",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "goety:void_echo"
+    },
+    {
+      "item": "goety:void_block"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:stellar_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

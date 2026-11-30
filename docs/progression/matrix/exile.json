@@ -32,7 +32,9 @@
             {"from": "twilightforest:dimension", "via": "drop", "what": "Twilight berries, venison and dishes (foods/twilightforest.json)"},
             {"from": "naturalist:animals", "via": "drop", "what": "wild meats with calories and food poisoning"},
             {"from": "alexsmobs:creatures", "via": "drop", "what": "wild meats and fish"},
-            {"from": "tide:fishing", "via": "drop", "what": "Tide's fish"}
+            {"from": "tide:fishing", "via": "drop", "what": "Tide's fish"},
+            {"from": "spawn:creatures", "via": "drop", "what": "fish, clams, dodo and their dishes (foods/spawn.json)"},
+            {"from": "species:creatures", "via": "drop", "what": "wraptor eggs and birtday cake (foods/species.json)"}
           ]},
         "fire": {"name": "Fire and heat levels", "pillar": "make", "act": 0,
           "role": "One heat ladder (Fire, Hot, Blazing, Starfire) and one fuel table that every furnace, kiln, burner and boiler reads.",
@@ -52,7 +54,8 @@
             {"from": "chemlib:elements", "via": "material", "what": "elements and compounds as reagents"},
             {"from": "naturalist:animals", "via": "drop", "what": "fat and elastic tendon in the roster"},
             {"from": "alexsmobs:creatures", "via": "drop", "what": "the scorpion's poison gland"},
-            {"from": "quark:critters", "via": "drop", "what": "the crab's shell (as armadillo scute) and the wraith's soul bead (as gravebell) in the roster"}
+            {"from": "quark:critters", "via": "drop", "what": "the crab's shell (as armadillo scute) and the wraith's soul bead (as gravebell) in the roster"},
+            {"from": "spawn:creatures", "via": "drop", "what": "mucus (eel slime) and shell fragments (quicklime) in the roster"}
           ]},
         "stockpiles": {"name": "Stockpiles", "pillar": "store", "act": 0,
           "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network.",
@@ -193,7 +196,11 @@
             {"from": "aquamirae:ice_maze", "via": "host", "what": "a bestiary page per mob and boss"},
             {"from": "deeperdarker:otherside", "via": "host", "what": "a bestiary page per mob"},
             {"from": "crittersandcompanions:animals", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
-            {"from": "hybrid_birds:birds", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
+            {"from": "hybrid_birds:birds", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "spawn:creatures", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "species:creatures", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "species:paleontology", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"},
+            {"from": "species:hostiles", "via": "host", "what": "a bestiary page per mob, weaknesses from the Systema"}
           ]}
       }
     },

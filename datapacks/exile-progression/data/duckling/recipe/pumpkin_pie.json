@@ -1,8 +1,0 @@
-{
-  "_comment": "The crust-less pie is cut; Farmer's Delight's pie is the one.",
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
-    }
-  ]
-}

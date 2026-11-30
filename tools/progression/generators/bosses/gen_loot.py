@@ -234,6 +234,8 @@ RULES = [  # (glob, act) first match wins
     ("create_ltab:normal/legend_loot", 2), ("create_ltab:normal/rare_loot", 1), ("create_ltab:normal/*", 0),
     ("create_ltab:desert/*", 3), ("create_ltab:snow/*", 1), ("create_ltab:water/*", 1), ("create_ltab:nether/*", 4),
     ("create_ltab:evoker_*", 2),
+    # Abridged (2026-11-29) is not in the index: its two chests were rewritten with tools/progression/rewrite_loot.py
+    ("abridged:chests/pillager_bridge", 1), ("abridged:chests/badlands_mining", 3),
 ]
 def table_act(tid):
     for g, a in RULES:

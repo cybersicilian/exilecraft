@@ -1,0 +1,39 @@
+package com.cybersicilian.terramity;
+
+import com.cybersicilian.terramity.block.PortBlocks;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Terramity (Aurukel), trimmed and ported to NeoForge 1.21.1 for Friendsgiving 2027 with the author's permission.
+ * What is kept and cut is in FORK.md; the plan is issue #668.
+ */
+@Mod(Terramity.MOD_ID)
+public final class Terramity {
+    public static final String MOD_ID = "terramity";
+
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("terramity", () ->
+            CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.terramity"))
+                    .icon(() -> new ItemStack(PortBlocks.get("moonstone_bricks").get()))
+                    .displayItems((params, out) -> PortBlocks.BLOCK_ITEMS.values().forEach(item -> out.accept(item.get())))
+                    .build());
+
+    public Terramity(IEventBus modBus) {
+        PortBlocks.register(modBus);
+        TABS.register(modBus);
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    }
+}

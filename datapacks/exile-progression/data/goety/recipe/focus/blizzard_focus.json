@@ -1,7 +1,24 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:arrow_rain_focus"
+  },
+  "craftType": "frost",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "item": "goety:ice_spike_focus"
+    },
+    {
+      "tag": "c:gems/diamond"
+    },
+    {
+      "item": "minecraft:powder_snow_bucket"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:blizzard_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

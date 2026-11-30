@@ -1,7 +1,27 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:fire_breath_focus"
+  },
+  "craftType": "expert_nether",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "item": "minecraft:magma_block"
+    },
+    {
+      "tag": "c:rods/blaze"
+    },
+    {
+      "item": "goety:updraft_focus"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:flame_strike_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

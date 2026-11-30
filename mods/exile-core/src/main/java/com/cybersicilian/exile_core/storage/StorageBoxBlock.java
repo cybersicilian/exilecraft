@@ -84,6 +84,12 @@ public class StorageBoxBlock extends BaseEntityBlock {
     /** A wooden crate (a full block) rather than a basket or sack. */
     protected boolean crate() { return slots >= 6 || holds != null; }
 
+    /** Whether clients draw what it holds (racks, the brew shelf, set-down brews): its changes are sent to them. */
+    public boolean shown() { return false; }
+
+    /** The most one slot holds (the item's own stack size still caps it). */
+    public int perSlot() { return net.minecraft.world.item.Item.ABSOLUTE_MAX_STACK_SIZE; }
+
     /** Slots that take items. */
     public int slots() { return slots; }
 

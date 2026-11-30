@@ -1,6 +1,16 @@
 {
   "replace": true,
   "values": [
+    "dustydecorations:chicken_jockey_paper_lantern",
+    "dustydecorations:creeper_paper_lantern",
+    "dustydecorations:orchid_paper_lantern",
+    "dustydecorations:panda_paper_lantern",
+    "dustydecorations:paper_lantern",
+    "dustydecorations:pillager_paper_lantern",
+    "dustydecorations:sakura_paper_lantern",
+    "dustydecorations:taiga_paper_lantern",
+    "dustydecorations:villager_paper_lantern",
+    "dustydecorations:warden_paper_lantern",
     "furniture:lamp_chambray",
     "furniture:lamp_homespun",
     "furniture:lamp_jacquard",

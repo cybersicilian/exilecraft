@@ -1,7 +1,23 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "f": {
+      "tag": "c:dusts/prismarine"
+    },
+    "s": {
+      "tag": "c:gems/prismarine"
     }
-  ]
+  },
+  "pattern": [
+    "sfs",
+    "fef",
+    "sfs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:prisma_beam_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

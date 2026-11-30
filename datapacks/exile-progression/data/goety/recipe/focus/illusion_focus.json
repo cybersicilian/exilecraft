@@ -1,7 +1,39 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:animation_core"
+  },
+  "craftType": "animation",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "tag": "c:glass_blocks"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "tag": "c:glass_blocks"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "tag": "c:gems/lapis"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "tag": "c:gems/lapis"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:illusion_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

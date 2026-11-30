@@ -301,3 +301,96 @@ Mowzie's thatch.
 - **decor (Supplementaries):** none needed; its stone tiles stay as the survivor.
 - **magic:** noted: Tyros has no interim core now that cinder essence is blaze powder. Hook 1 gives both of Iron's bosses
   their cores.
+
+## Legendary Monsters
+
+Legendary Monsters 2.2.4 (`legendary_monsters`, NeoForge 1.21.1) adds 13 structures with side bosses and mini-bosses from
+Act 2 to Act 8. None is a ladder rung and none drops an act-opening core. As with Mowzie's, each boss on act N is fought
+with act N-1 gear: its locator eye needs act N-1's material. All generated files come from
+`tools/progression/generators/bosses/legendary_monsters.py`, which writes `datapacks/exile-progression/data/legendary_monsters/`
+(123 files). Ledger rows are at the end of `ledger/bosses.csv`, and the config is `pack/config/legendary_monsters-common.toml`.
+
+**What was checked (from the jar).**
+- All 277 items and blocks, the 36 mob entities (counting the Obliterator's two clones) and the 13 structures, with their
+  biome tags and structure sets.
+- All 76 loot tables (28 entity, 8 chest and the Ender Anchor's block table are overridden), the 158 recipes (64 off, 13 rewritten, 81 kept),
+  the 4 biome modifiers, and the `c:entity_type/bosses` tag (the Obliterator, Cumulonimbus and the Possessed Paladin).
+- Config: the mod registers one spec, `ModConfig$MobConfig`, as COMMON. Key names were read from the class bytes. The mod
+  has no key for party scaling or block griefing: boss block breaking follows the `mobGriefing` game rule.
+
+| Act (band) | Boss or mini-boss | Where (ring) | Summon or gate | Drops: what it unlocks |
+| --- | --- | --- | --- | --- |
+| 2 (12-20) | Ancient Guardian (mini); Ambusher and Spiky Worm mobs | Ancient Stronghold, Settling dark forests and taigas | Eye of Many Ribs (iron) | silver, lead, silver coins |
+| 3 (20-28) | Dune Sentinel (mini); the Bomber roams deserts | Ruined Pyramid, Frontier deserts | Eye of Sandstorm (electrum) | bronze, silver coins |
+| 3 | Cumulonimbus (boss); Hovering Hurricane and Stratling | Cloudy Temple, Frontier peaks and cherry groves | Eye of Air (electrum) | bronze, lapis, silver coins, disc "Advance" |
+| 4 (28-36) | Overgrown Colossus (mini) | Mossy Temple, Frontier jungles | Eye of Moss (bronze) | steel, moss, silver coins |
+| 4 | Lava Eater (mini) | its nest, Nether wastes and Incendium volcanic deltas | Eye of Magma (bronze) | blaze rods, magma cream, silver coins |
+| 4 | Warped Fungussus (mini) | its nest, warped forests (spacing 24) | none | warped wart, shroomlight, a few silver coins |
+| 5 (36-45) | Frostbitten Golem (mini) | Frostbitten Temple, Hardlands snow forests | Eye of Frost (steel) | cobalt, packed ice, gold coins |
+| 5 | Skeletosaurus (mini) | Skeletosaurus Nest, Nether | Eye of Bones (Scorchsteel) | dinosaur bones (Skeletosaurus Egg: a Skeloraptor mount), cobalt, netherite scrap, gold coins |
+| 6 (45-55) | Withered Abomination (mini) | Soul Fortress Remains, Nether | Eye of Soul (cobalt) | diamond, gold coins |
+| 7 (55-65) | Possessed Paladin (boss); the Haunted Knight and Guard duo, the Beheaded and Resurrected Knights (minis); Fractured mobs | Collapsed Kingdom under the Outlands (the Harbinger's old slot) | Eye of Ghost (echo shard) | nickel, certus, gold coins, disc; the knights drop the Somber Key halves |
+| 8 (65-75) | Chorusent (mini); Choruslings | Ancient Tower Remains, the End | Eye of Chorus (nickel) | platinum, chorus fruit, diamond chips |
+| 8 | Shulker Mimic (mini) | Shulker Tower, the End | Eye of Shulker (nickel) | shulker shells, platinum, diamond chips |
+| 8 | Annihilation Pursuer (mini); Flameborn, Flame Drifter and Wandering Eye mobs | Space Station, the End | Eye of Annihilation (nickel) | Eye Crystal, platinum, diamond chips |
+| 8 | The Obliterator (boss) | Space Station | an Eye Crystal in the Teleport Machine | platinum, diamond chips, disc |
+
+**Data pack.**
+- *Loot.* Every mob table is rewritten by hand except the Fractured Apostle's (book and paper). Each drop has its own
+  player-kill pool, plus the act's coin (copper 0-1, silver 2-4, gold 5-7, diamond chips 8+). Crafting drops whose only
+  use was cut gear become the act's material, given as `#c:` tags.
+- *Chests.* All 8 chest tables are rewritten by the bosses rule set: gear, templates and horse armour become the act's
+  material, emeralds become coins, experience bottles go, and discs move to their bosses. Enchanted golden apples stay
+  only in the Act 7 chests. The unused `abandoned_crypt` table is kept in line.
+- *Recipes.* 64 recipes are off: every weapon, armour piece, shield, tool and smithing template, the Enderitium chain, the
+  summoners and the Totem of Moss, the warpers, the Ender Anchor, the Tesseract, the Bottle of Annihilation, the
+  cut-drop conversions, the shard route to chiseled sandstone and the enderstone self-smelt.
+  - The 12 eyes keep their themed item and now need act N-1's material (pattern ` # / MEM / # `).
+  - The Annihilation Lantern is now 2 enderstone and 2 eyes of ender, making 4.
+  - The decor sets, Soul Candle, Skeletosaurus Egg and Somber Key keep the mod's recipes.
+- *World.*
+  - Seven structure biome tags are replaced with ring biomes. Terralith ids are listed with `required: false`.
+  - Enderitium ore no longer generates (`neoforge:none`). The enderstone deposit stays.
+  - Warped Fungussus nests are spread to spacing 24 and separation 12 (the mod's are 7 and 5).
+  - The Ender Anchor placed in the Space Station breaks to cobbled enderstone.
+
+**Config (fair fights).** Projectile immunity is off for every mob that has the key, including the Obliterator's first
+phase, and Cumulonimbus now takes projectile damage. Ranged is a combat class, and a boss that silently ignores arrows
+reads as cheating. Damage caps, phase resets, the leash home and the Obliterator's anti-air check stay as the mod sets
+them: each is visible and has an answer. The Somber Key's damage multiplier is 0, so it is a key and not a weapon (check
+this in game).
+
+**Cuts.**
+- All gear (rule 6), with Tinkers modifier candidates for the gear family:
+  - Axe of Lightning: Thunderstrike. The Great Frost: ice spikes. Frostbitten Shield: Rime (freeze on block).
+  - Shulker Shield: levitate the attacker. Chorus Blade: Blink. Mossy Hammer and Chestplate: Overgrowth.
+  - Monstrous Anchor: Anchorfall (leap and stun). Fiery Jaw: fire breath and push. Fiery Boots: fire trail.
+  - Soul Great Sword: a healing AoE parry. Withered Scythe: a reaping charge. Withered Ribcage: wither thorns.
+  - Dinosaur Bone Club: a shockwave ring. Golden Halberd: Bleeding. Atom Splitter: a beam.
+  - Wand of Clouds and the Tesseract: Iron's Spells spells instead.
+- Enderitium: replaced by platinum, because it has no verb (material-roles C9).
+- Summoners and the Totem of Moss: summoning is Iron's Spells'. The Guard, Knight and Mossy Golem are cut with them.
+- The entity warpers (travel), the Ender Anchor (a second respawn anchor) and the Tesseract.
+- The guide book and spawn eggs are hidden. The Teleport Machine stays as the Space Station's piece.
+
+**Hooks.**
+- The Stratling's trades are hardcoded (diamond, an emerald block, enchanted books, the Cloud Rod and the disc). An Exile
+  Core hook must replace or block them.
+- Party-size health scaling: the mod has no key, so third-party bosses need an Exile Core hook.
+
+**Near-collisions.**
+- Cumulonimbus and the Gale Orrery (rung 5) share a storm theme, but the verbs differ: laser, charge and falling clouds
+  against finding the lee.
+- The Overgrown Colossus and the Mossback Engine (Act 3) share moss. They are kept an act apart.
+- The Frostbitten Golem and Frostmaw are both Act 5 ice. Frostmaw keeps the open snow, and the temple takes the snow
+  forests.
+- The Obliterator's damage adaptation reads like Resonance's Hollow counter.
+- Not yet checked: whether the Lava Eater overlaps the Foundry Keeper's quench verb.
+
+**Requests.**
+- *gear:* the modifier candidates above.
+- *decor:* a merge check for the polished diorite pillar, chiseled diorite, the ancient dripstone set and the Soul Candle
+  against Chipped, Quark and Supplementaries.
+- *food:* a row for Infected Chorus Fruit.
+- *materials:* note in `material-roles.md` that Enderitium is cut for platinum (C9).
+- *taxonomy:* Systema rows for the 36 mobs (proposed in the hand-off report; not written here).

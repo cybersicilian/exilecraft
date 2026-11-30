@@ -293,6 +293,7 @@
     },
     "eel_slime": {
       "items": [
+        "spawn:mucus",
         "minecraft:slime_ball"
       ],
       "path": [
@@ -502,6 +503,7 @@
     },
     "quicklime": {
       "items": [
+        "spawn:shell_fragments",
         "minecraft:calcite"
       ],
       "path": [

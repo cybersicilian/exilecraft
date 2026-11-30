@@ -1,0 +1,66 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "minecraft:string",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:leather",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "exile_commons:copper_coin",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:raw_iron",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:raw_copper",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:bone",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "spawn:ant_pupa",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:melon_seeds",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:pumpkin_seeds",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:shelter_pottery_sherd",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:plenty_pottery_sherd",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "spawn:ant_pupa",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "spawn:archaeology/ant_mount_rare",
+  "type": "minecraft:archaeology"
+}

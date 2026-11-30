@@ -25,6 +25,13 @@ craters planned) and the redwood grove are not repeated here.
 | Hardlands (5 to 6) | Snowy cherry grove, snowy badlands, warped mesa, basalt cliffs, Siberian grove, snowy maple forest |
 | Outlands (7 to 9) | Alpha islands (both) |
 
+**Spawn's ten biomes** (Spawn 4.0.8, added 2026-11-29; they reach the climate map through Blueprint's biome slices and
+Lithostitched injectors). The deep warm ocean and the seagrass meadow are oceans and the rocky shore is a beach, so they
+pass through every ring like any coast. The six islands (cold, dodo, sandy, tide pool, tropical, volcanic) are land
+biomes inside the sea: they are listed in the Wake by Spawn's own tag `#spawn:is_island`, so an island keeps its biome in
+any ring instead of being held back to the Frontier or swapped. Ant Gardens, an inland biome of anthills, is a Settling
+biome (Acts 1 to 2).
+
 The amethyst rainforest is also on the Frontier's `guaranteed` list: amethyst trees are Act 2, and until now the only
 guaranteed home for them was the Outlands' amethyst canyon.
 

@@ -1,7 +1,12 @@
 {
-  "neoforge:conditions": [
+  "block_result": "minecraft:gravel",
+  "ingredient": [
     {
-      "type": "neoforge:false"
+      "tag": "c:cobblestones"
+    },
+    {
+      "item": "minecraft:blackstone"
     }
-  ]
+  ],
+  "type": "goety:pulverize"
 }

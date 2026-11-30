@@ -1,6 +1,7 @@
 {
   "replace": true,
   "values": [
+    "dustydecorations:birch_banister",
     "hearth_and_timber:birch_railing",
     "mcwstairs:birch_railing"
   ]

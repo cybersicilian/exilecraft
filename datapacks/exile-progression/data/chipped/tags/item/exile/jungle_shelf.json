@@ -2,6 +2,7 @@
   "replace": true,
   "values": [
     "candlelight:jungle_shelf",
+    "dustydecorations:jungle_large_shelf",
     "handcrafted:jungle_shelf"
   ]
 }

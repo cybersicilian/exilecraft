@@ -40,7 +40,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Act 0 storage (design bible: Storage, Inventory; #16): stockpile stakes, baskets and one wooden crate per wood,
- * the ammo stores and the gear racks, the items-only rule for chests and barrels, locked inventory rows, and the live {@code StockpileAccess}.
+ * the ammo stores, the gear racks and the brew shelf, set-down brews, the items-only rule for chests and barrels, locked inventory rows, and the live {@code StockpileAccess}.
  * ExileCore calls {@link #init} once.
  */
 public final class StorageRegistry {
@@ -103,6 +103,15 @@ public final class StorageRegistry {
             p -> new GearRackBlock(GearRackBlock.Kind.ARMOUR, p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
                     .strength(1.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
     public static final DeferredItem<BlockItem> ARMOUR_RACK_ITEM = ITEMS.registerSimpleBlockItem(ARMOUR_RACK);
+    /** Brews on two boards of three places, a few bottles of one brew to a place. Act 0, planks and sticks at the stump. */
+    public static final DeferredBlock<GearRackBlock> BREW_SHELF = BLOCKS.registerBlock("brew_shelf",
+            p -> new GearRackBlock(GearRackBlock.Kind.BREWS, p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(1.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
+    public static final DeferredItem<BlockItem> BREW_SHELF_ITEM = ITEMS.registerSimpleBlockItem(BREW_SHELF);
+    /** Up to four bottles stood on a surface ({@link SetDown}); no item of its own, the bottles are its drops. */
+    public static final DeferredBlock<GearRackBlock> SET_DOWN_BREWS = BLOCKS.registerBlock("set_down_brews",
+            p -> new GearRackBlock(GearRackBlock.Kind.SET_DOWN, p), BlockBehaviour.Properties.of().mapColor(MapColor.NONE)
+                    .instabreak().sound(SoundType.GLASS).noOcclusion().noLootTable().pushReaction(PushReaction.DESTROY));
 
     /** {@code #exile_core:racks/<kind>}: what a gear rack holds. */
     public static TagKey<Item> rackTag(String kind) {
@@ -143,6 +152,8 @@ public final class StorageRegistry {
                 valid.add(MUNITIONS_RACK.get());
                 valid.add(WEAPON_RACK.get());
                 valid.add(ARMOUR_RACK.get());
+                valid.add(BREW_SHELF.get());
+                valid.add(SET_DOWN_BREWS.get());
                 return BlockEntityType.Builder.of(StorageBoxBlockEntity::new, valid.toArray(Block[]::new)).build(null);
             });
 
@@ -160,6 +171,7 @@ public final class StorageRegistry {
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(GearRackGameTest.class));
 
         NeoForge.EVENT_BUS.register(new StorageEvents());
+        NeoForge.EVENT_BUS.addListener(SetDown::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StockpileSizeTable.INSTANCE));
         ExileServices.install(null, StockpileService.INSTANCE);
 
@@ -176,6 +188,7 @@ public final class StorageRegistry {
             e.accept(MUNITIONS_RACK_ITEM);
             e.accept(WEAPON_RACK_ITEM);
             e.accept(ARMOUR_RACK_ITEM);
+            e.accept(BREW_SHELF_ITEM);
         }
     }
 }

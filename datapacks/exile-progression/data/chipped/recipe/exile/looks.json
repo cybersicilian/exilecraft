@@ -428,9 +428,6 @@
       "tag": "chipped:exile/cherry_wardrobe"
     },
     {
-      "tag": "chipped:exile/chiseled_bookshelf"
-    },
-    {
       "tag": "chipped:exile/white_curtain"
     },
     {
@@ -723,6 +720,129 @@
     },
     {
       "tag": "chipped:exile/mossy_stone_path"
+    },
+    {
+      "tag": "chipped:exile/crimson_railing"
+    },
+    {
+      "tag": "chipped:exile/warped_railing"
+    },
+    {
+      "tag": "chipped:exile/white_cushion"
+    },
+    {
+      "tag": "chipped:exile/orange_cushion"
+    },
+    {
+      "tag": "chipped:exile/magenta_cushion"
+    },
+    {
+      "tag": "chipped:exile/light_blue_cushion"
+    },
+    {
+      "tag": "chipped:exile/yellow_cushion"
+    },
+    {
+      "tag": "chipped:exile/lime_cushion"
+    },
+    {
+      "tag": "chipped:exile/pink_cushion"
+    },
+    {
+      "tag": "chipped:exile/gray_cushion"
+    },
+    {
+      "tag": "chipped:exile/light_gray_cushion"
+    },
+    {
+      "tag": "chipped:exile/cyan_cushion"
+    },
+    {
+      "tag": "chipped:exile/purple_cushion"
+    },
+    {
+      "tag": "chipped:exile/blue_cushion"
+    },
+    {
+      "tag": "chipped:exile/brown_cushion"
+    },
+    {
+      "tag": "chipped:exile/green_cushion"
+    },
+    {
+      "tag": "chipped:exile/red_cushion"
+    },
+    {
+      "tag": "chipped:exile/black_cushion"
+    },
+    {
+      "tag": "chipped:exile/wallpaper"
+    },
+    {
+      "tag": "chipped:exile/apple_display"
+    },
+    {
+      "tag": "chipped:exile/carrot_display"
+    },
+    {
+      "tag": "chipped:exile/potato_display"
+    },
+    {
+      "tag": "chipped:exile/beetroot_display"
+    },
+    {
+      "tag": "chipped:exile/sweet_berries_display"
+    },
+    {
+      "tag": "chipped:exile/glow_berries_display"
+    },
+    {
+      "tag": "chipped:exile/cod_display"
+    },
+    {
+      "tag": "chipped:exile/salmon_display"
+    },
+    {
+      "tag": "chipped:exile/sea_pickle_display"
+    },
+    {
+      "tag": "chipped:exile/glass_buoy"
+    },
+    {
+      "tag": "chipped:exile/globe"
+    },
+    {
+      "tag": "chipped:exile/camera"
+    },
+    {
+      "tag": "chipped:exile/anchor"
+    },
+    {
+      "tag": "chipped:exile/chain"
+    },
+    {
+      "tag": "chipped:exile/cowhide_rug"
+    },
+    {
+      "tag": "chipped:exile/scarecrow"
+    },
+    {
+      "tag": "chipped:exile/garland"
+    },
+    {
+      "tag": "chipped:exile/wreath"
+    },
+    {
+      "tag": "chipped:exile/ornaments"
+    },
+    {
+      "tag": "chipped:exile/snowman"
+    },
+    {
+      "tag": "chipped:exile/sailor_flag"
+    },
+    {
+      "tag": "chipped:exile/ceramic_pot"
     }
   ]
 }

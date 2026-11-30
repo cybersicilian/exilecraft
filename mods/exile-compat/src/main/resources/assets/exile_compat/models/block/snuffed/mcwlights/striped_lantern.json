@@ -1,0 +1,7 @@
+{
+  "parent": "mcwlights:block/striped_lantern",
+  "textures": {
+    "particle": "exile_compat:block/snuffed/mcwlights/striped_lantern",
+    "lantern": "exile_compat:block/snuffed/mcwlights/striped_lantern"
+  }
+}

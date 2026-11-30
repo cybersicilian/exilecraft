@@ -59,7 +59,7 @@ window shrinks to the shop's offers, up to five rows, and scrolls past that.
 - **What sells** (`shop/ShopValues`): coins at face value; the merchant's "will buy" offers (by vanilla's trade, so
   stock, demand and XP apply); then registered `ShopValues.Buyer`s. Exile Commons registers `MarketBuyer`: its
   commodities (the market goods) **always sell, at the best rate** (Ian: "especially privileged"): each unit to the
-  town's market at its price when the player stands in a town that wants it (the Trade Post's rule: stock rises,
+  town's market at its price when the player stands in a town that wants it (the Export Post's rule: stock rises,
   the treasury pays), else at a traveller's cut (0.6 × base value). A merchant offer that pays less than the market
   is passed over. Market goods are tinted gold in the inventory and on the counter, with a "Market good" tooltip
   line; goods the merchant buys are green; counter goods nobody buys are red. Quotes come from the server
@@ -269,6 +269,10 @@ Stations come from `data/<ns>/exile/stations/*.json` (`StationAssignments`): rec
 and mods per station, with a default station for the rest. A recipe crafts only at its station; your own grid
 (`exile_core:hand`, also any vanilla crafting menu, via `CraftingMenuStationMixin`) makes the recipes named for it
 plus any one-ingredient recipe nothing names. The vanilla crafting table no longer opens; it is a part, made on a stump.
+
+## Recipe rules (2026-11-29)
+
+The pack removes recipes with rule files (`data/<ns>/exile/recipe_rules/**.json`: `remove`, `remove_types`, `remove_outputs`, `keep`), applied inside the recipe load by `mixin/RecipeManagerRulesMixin` and `crafting/rules/RecipeRuleFiles`; the matcher is `RecipeRules` in libs/exile-rules. Core's own file removes vanilla's brewing stand and cauldron (`RecipeRulesGameTest`). A rule beats a data pack file at the same id. Reference: [docs/recipe-rules.md](../../docs/recipe-rules.md).
 
 ## Resonance faces (issue #384, part of #382)
 

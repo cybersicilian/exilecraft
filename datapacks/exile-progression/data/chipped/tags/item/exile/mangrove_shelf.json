@@ -2,6 +2,7 @@
   "replace": true,
   "values": [
     "candlelight:mangrove_shelf",
+    "dustydecorations:mangrove_large_shelf",
     "handcrafted:mangrove_shelf"
   ]
 }

@@ -16,9 +16,12 @@ import glob
 import json
 import re
 from collections import defaultdict
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/progression"))
+import recipe_rules  # noqa: E402  (removals Exile Core applies from rule files)
 CORE = ROOT / "mods/exile-core/src/main/resources/data/exile_core/exile"
 OVERLAY = ROOT / "datapacks/exile-progression/data"
 CRAFTS = ("cooking", "brewing", "alchemy")
@@ -104,6 +107,7 @@ class Uses:
                 recipes[rid] = json.load(open(f, encoding="utf-8"))
             except json.JSONDecodeError:
                 continue
+        recipe_rules.load().drop(recipes)
         self.foods = foods or set()
         gone = gone or set()
         self.made: dict[str, dict[str, set[str]]] = defaultdict(lambda: {c: set() for c in CRAFTS})

@@ -64,9 +64,10 @@ public final class FieldWater {
 
     private static void onPre(CropGrowEvent.Pre e) {
         if (!(e.getLevel() instanceof ServerLevel level) || e.getResult() == CropGrowEvent.Pre.Result.DO_NOT_GROW) return;
+        // One roll for the world's pace (every crop) times irrigation's share (crops on farmland), docs/pacing.md.
         Irrigation.Field field = fieldAt(level, e.getPos(), e.getState());
-        if (field == null) return;
-        if (Irrigation.holdsBack(field, FiniteWorldTable.INSTANCE.irrigation(), level.random.nextDouble()))
+        double irrigated = field == null ? 1.0 : Irrigation.growth(field, FiniteWorldTable.INSTANCE.irrigation());
+        if (PaceTable.current().holdsBack(irrigated, level.random.nextDouble()))
             e.setResult(CropGrowEvent.Pre.Result.DO_NOT_GROW);
     }
 

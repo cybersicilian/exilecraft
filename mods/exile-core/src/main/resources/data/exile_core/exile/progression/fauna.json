@@ -1953,6 +1953,21 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "crabbersdelight:crab_bucket",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "crabbersdelight:crab_claw",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "crabbersdelight:crab_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "creeperoverhaul:badlands_creeper_spawn_egg",
       "act": 0,
       "change": "hide"
@@ -3054,10 +3069,10 @@
     },
     {
       "id": "magnumtorch:diamond_magnum_torch",
-      "act": 4,
+      "act": 9,
       "change": "recipe",
       "skill": "arcana",
-      "level": 22,
+      "level": 65,
       "station": "exile:arcana_bench"
     },
     {
@@ -3078,12 +3093,12 @@
     {
       "id": "naturalist:anglerfish",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:anglerfish_bucket",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:anglerfish_spawn_egg",
@@ -3248,7 +3263,7 @@
     {
       "id": "naturalist:clam_meat",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:clam_spawn_egg",
@@ -3258,7 +3273,7 @@
     {
       "id": "naturalist:cooked_anglerfish",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:cooked_bass",
@@ -3283,7 +3298,7 @@
     {
       "id": "naturalist:cooked_clam_meat",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:cooked_crab_meat",
@@ -3813,12 +3828,12 @@
     {
       "id": "naturalist:snail_eggs",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:snail_shell",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:snail_shell/black",
@@ -4164,6 +4179,2361 @@
       "id": "naturalist:zebra_spawn_egg",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "ribbits:brown_toadstool",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:giant_lilypad",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:maraca",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:maraca_in_hand",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_door",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_planks",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_planks_fence",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_planks_fence_gate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_planks_slab",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:mossy_oak_planks_stairs",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:red_toadstool",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:ribbit_fisherman_spawn_egg",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "ribbits:ribbit_gardener_spawn_egg",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "ribbits:ribbit_merchant_spawn_egg",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "ribbits:ribbit_nitwit_spawn_egg",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "ribbits:ribbit_sorcerer_spawn_egg",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "ribbits:swamp_daisy",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:swamp_lantern",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:toadstool",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:toadstool_stem",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "ribbits:umbrella_leaf",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:abnww/spawn/date_leaf_pile",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:algal_reefstone",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:algal_reefstone_slab",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:algal_reefstone_stairs",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:algal_reefstone_wall",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:algal_sand",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:angler_fish",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:angler_fish_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:angler_fish_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:ant_farm",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:ant_mound",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:ant_pupa",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:ant_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:anthill",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:baby_flukeshroom_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:baby_sea_cow_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:baby_seal_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:baby_seal_bucket_water",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:baby_sunfish_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:baby_sunfish_bucket_baby",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:baby_sunfish_bucket_newborn",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:barbed_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:barnacle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:barnacle_cluster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:barracuda_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:big_sea_pickle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:big_snail_shell",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:blasted_sand",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:blasted_sandstone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:blasted_sandstone_slab",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:blasted_sandstone_stairs",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:blasted_sandstone_wall",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:blenny_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:blenny_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_banana",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_chorus",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_dmca",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_matcha",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_pepper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_bunny_splotched",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_berry",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_chocolate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_grape",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_mint",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_patrick",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_star_tangerine",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_floog",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_needle",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_oddball",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_snowball",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_sunset",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:block_entity_variants/sea_urchin_venom",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:blue_footed_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "spawn:bluefish",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:bluefish_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:bluefish_roll",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:bluefish_slice",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:bluefish_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:booby_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:booby_egg_shard",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:booby_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:broad_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:canned_herring",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:captured_octopus",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:casting_net",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "spawn:casting_net_full",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "spawn:chiseled_blasted_sandstone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:clam",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:clam_case_purple",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:clam_case_red",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:clam_case_white",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:clam_case_yellow",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:clam_chowder",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:clam_giant_clam",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:clam_scallop",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:clam_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:clam_wedge_shell",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:coastal_crab_baby_bucket_empty",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:coastal_crab_baby_bucket_water",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:coastal_crab_bucket",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:coastal_crab_bucket_empty",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:coastal_crab_bucket_water",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:coastal_crab_claw",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "spawn:coastal_crab_claw_empty",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "spawn:coastal_crab_claw_shooting0",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "spawn:coastal_crab_claw_shooting1",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "spawn:coastal_crab_claw_shooting2",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "spawn:coastal_crab_claw_shooting_template",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "spawn:coastal_crab_claw_standby",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "spawn:coastal_crab_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:cooked_bluefish",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:cooked_bluefish_slice",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:cooked_clam",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:cooked_dodo",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:cooked_herring",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:cooked_herring_slice",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:cooked_tuna_chunk",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:cooked_tuna_slice",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:crab_boil",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:crab_boil_block",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:cracked_rotten_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:crown_pottery_sherd",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:cut_blasted_sandstone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:cut_blasted_sandstone_slab",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dangling_date_leaves",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_bunch",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_button",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_chest_raft",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_cookie",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_door",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_fence",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_fence_gate",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_hanging_sign",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_leaves",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_log",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_planks",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_pressure_plate",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_raft",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_sapling",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_seed",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_sign",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_slab",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_stairs",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_trapdoor",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_wall_hanging_sign",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_wall_sign",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:date_wood",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dates",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_heart_coral",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_heart_coral_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_heart_coral_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_heart_coral_wall_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_reed_coral",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_reed_coral_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_reed_coral_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_reed_coral_wall_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_sea_star",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_sea_urchin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_spike_coral",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_spike_coral_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_spike_coral_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_spike_coral_wall_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_thorn_coral",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_thorn_coral_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_thorn_coral_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_thorn_coral_wall_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_wax_coral",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_wax_coral_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_wax_coral_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dead_wax_coral_wall_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dodo",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dodo_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:dodo_translator",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:dodo_translator_worn",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:dried_hamster",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:escargot",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:fall_dragon_reeds",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:fallen_leaves",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:firekeeper_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:flukeshroom_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:fly_bottle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:ghostly_mucus_block",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:hamster_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:hamster_wheel",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:hazy_algae_block",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:heart_coral",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:heart_coral_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:heart_coral_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:heart_coral_wall_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:heart_of_the_sun",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:heliostone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:heliostone_slab",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:heliostone_stairs",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:heliostone_wall",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:herring",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:herring_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:herring_roll",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:herring_slice",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:herring_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:iguana_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:iguana_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:item_in_a_bottle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:magmatic_splatter",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:marine_iguana_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:marine_iguana_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:moonstone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:moray_crevice",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:mucus",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:mucus_block",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:music_disc_barbaric",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:music_disc_dally",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:music_disc_jammed",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:music_disc_rain",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:music_disc_rot",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:music_disc_water_horse",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:octoduct",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:octopus",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_bell",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_bowl",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_bucket",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_cauldron",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_flower_pot",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_glass_bottle",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_goat_horn",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_goat_horn_tooting",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_hopper",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_hopper_minecart",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_minecart",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_nautilus_shell",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_snail_shell",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:octopus_water_bucket",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:pigment_shifter",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:pilot_fish_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:pilot_fish_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:potted_date_sapling",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:potted_sweet_berries",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:potted_sweet_berry_bush",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:q/spawn/date_hedge",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:red_algae",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:red_algae_block",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:red_algae_carpet",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reed_coral",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reed_coral_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reed_coral_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reed_coral_wall_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reefstone",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reefstone_slab",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reefstone_stairs",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reefstone_tile_slab",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reefstone_tile_stairs",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reefstone_tile_wall",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reefstone_tiles",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:reefstone_wall",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:roasted_sunflower_seeds",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_button",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_chest_boat",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_door",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_fence",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_fence_gate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_log_anthill",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_planks",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_pressure_plate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_trapdoor",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_wall_hanging_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_wall_sign",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:rotten_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:school_pottery_sherd",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:sea_bunny",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:sea_cow_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:sea_star",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:sea_urchin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:seahorse_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:seahorse_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:seal_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:shell_fragments",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:shell_pottery_sherd",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:short_windswept_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:smooth_blasted_sandstone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:smooth_blasted_sandstone_slab",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:smooth_blasted_sandstone_stairs",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:snail_eggs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:snail_shell",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:snail_shell_tile_slab",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:snail_shell_tile_stairs",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:snail_shell_tiles",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:snail_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:spade_pottery_sherd",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:spawn",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:spawn_eggs",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:spider_crab_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:spike_coral",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:spike_coral_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:spike_coral_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:spike_coral_wall_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:spring_dragon_reeds",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:steamed_clams",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:stickbug_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:stranded_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:stripped_date_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:stripped_date_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:stripped_rotten_log",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:stripped_rotten_wood",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:summer_dragon_reeds",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:sunfish_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:sunflower",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:sunflower_plant",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:sunflower_seeds",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:sunstone",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:suspicious_stick",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:suspicious_stick_baby",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:tall_windswept_grass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:thorn_coral",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:thorn_coral_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:thorn_coral_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:thorn_coral_wall_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:trimmed_seagrass",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:tropical_wildflowers",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:tuna_chunk",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:tuna_egg_bucket",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:tuna_roll",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:tuna_sandwich",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:tuna_slice",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:tuna_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "spawn:unstable_heliostone",
+      "act": 3,
+      "change": "loot"
+    },
+    {
+      "id": "spawn:wax_coral",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:wax_coral_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:wax_coral_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:wax_coral_wall_fan",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:winter_dragon_reeds",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "spawn:zombified_flower",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:advanced_potion",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:alphacene_grass",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_grass_block",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_moss_block",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_moss_carpet",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_mushroom",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_mushroom_block",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_mushroom_growth",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:alphacene_tall_grass",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:ancient_pinecone",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:bewereager_head",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:bewereager_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:bewereager_wall_head",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:birt_dwelling",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:birt_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:birt_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:birtday_cake",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:birtday_cake_slice",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "species:bone_bark",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:bone_spike",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:bone_vertebra",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:broken_links",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "species:chaindelier",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "species:cliff_hanger_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:coil",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:coil_not_placing",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:coil_placing",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:cracked_wraptor_egg",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "species:crankbow",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "species:crankbow_pulling_0",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_pulling_1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_pulling_2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_pulling_3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_pulling_4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_small_template",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_standby",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:crankbow_template",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:cranktrap",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:cruncher_egg",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:cruncher_fossil_mount",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:cruncher_pellet",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:cruncher_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:deepfish_bucket",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:deepfish_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:deflector_dummy",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:droul_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:enchanted_gem_apple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:flaminco_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:fossil_stand",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fossilized_footprint",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fossilized_plant",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fossilized_shell",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fossilized_spike",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fossilized_vertebra",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:fractured_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:frozen_hair",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "species:frozen_meat",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "species:gem_apple",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:ghoul_head",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:ghoul_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:ghoul_tongue",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:ghoul_wall_head",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:goober_fossil_mount",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:goober_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:harpoon",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "species:harpoon_cast",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:harpoon_not_cast",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:hopeful_banner",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:hopelight",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "species:ichor",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "species:ichor_bottle",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "species:kinetic_core",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "species:large_handheld",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:leaf_hanger_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:limpet_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:logo",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:logo_trinkets",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:mammutilation_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:monster_meal",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:music_disc_dial",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:music_disc_fractured",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "species:music_disc_lapidarian",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:music_disk_spawner",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:painting/the_composition",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:petrified_egg",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:potted_trooper",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:quake_head",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:quake_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:quake_wall_head",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:red_suspicious_sand",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:ricoshield",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "species:ricoshield_blocking",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:smoke_bomb",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:sniffer_fossil_mount",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:speclight",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "species:spectralibur",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "species:spectralibur_0",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:spectralibur_1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:spectralibur_2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:spectralibur_3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:spectralibur_4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:spectralibur_5",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:spectralibur_pedestal",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "species:spectre_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:springling_egg",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:springling_fossil_mount",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:springling_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:stackatick_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:tab",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:tide_monk_bucket",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:tide_monk_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:totem_of_dying",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:treeper_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:trooper",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:trooper_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:v1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:v2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:v3",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:v4",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:werefang",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:whenEaten",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "species:wicked_candle",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:wicked_dope",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:wicked_mask",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:wicked_mask_worn",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:wicked_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:wicked_swapper",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:wicked_treat",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:wicked_wall_candle",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:wicked_wax",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "species:wraptor_egg",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "species:wraptor_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "species:youth_potion",
+      "act": 3,
+      "change": "keep"
     },
     {
       "id": "variantsandventures:gelid_spawn_egg",

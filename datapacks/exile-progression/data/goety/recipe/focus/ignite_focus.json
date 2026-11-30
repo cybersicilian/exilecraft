@@ -1,7 +1,23 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "f": {
+      "item": "minecraft:flint"
+    },
+    "s": {
+      "tag": "c:ingots/iron"
     }
-  ]
+  },
+  "pattern": [
+    "s f",
+    " e ",
+    "f s"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:ignite_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

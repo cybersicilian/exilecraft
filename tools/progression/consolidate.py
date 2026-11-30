@@ -19,6 +19,7 @@ import glob, json, os, re, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build
+import recipe_rules
 
 ROOT = build.ROOT
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -70,6 +71,7 @@ def main(argv):
             recipes.pop(r, None)
         else:
             recipes[r] = j
+    recipe_rules.load().drop(recipes)
     for p in glob.glob(os.path.join(DP, "*/tags/item/**/*.json"), recursive=True):
         rel = os.path.relpath(p, DP).split(os.sep)
         try:

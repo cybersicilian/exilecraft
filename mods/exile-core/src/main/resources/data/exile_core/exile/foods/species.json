@@ -1,0 +1,30 @@
+{
+  "species:birtday_cake_slice": {
+    "calories": 200,
+    "carbs": 4,
+    "protein": 1,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "species:cracked_wraptor_egg": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "species:ghoul_tongue": {
+    "calories": 80,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "never",
+    "poison": 0.8
+  }
+}

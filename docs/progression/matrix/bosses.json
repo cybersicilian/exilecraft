@@ -151,14 +151,14 @@
           ]}
       }
     },
-    "yungsbridges": {
-      "name": "YUNG's Bridges",
+    "abridged": {
+      "name": "Abridged",
       "subsystems": {
-        "bridges": {"name": "Bridges over rivers", "pillar": "explore", "act": 0,
-          "role": "Old stone and wood bridges over rivers: crossings and landmarks, no loot.",
-          "leaf": "A crossing and a landmark; no loot.",
+        "bridges": {"name": "Bridges over creeks, rivers and canyons", "pillar": "explore", "act": 0,
+          "role": "Eleven bridges from creek planks to canyon spans: crossings and landmarks; the pillager and badlands mining bridges keep a chest. Replaced YUNG's Bridges (Ian, 2026-11-29).",
+          "leaf": "A crossing and a landmark; two bridges keep a chest.",
           "takes": [
-            {"from": "tectonic:terrain", "via": "place", "what": "rivers"}
+            {"from": "tectonic:terrain", "via": "place", "what": "rivers and canyons"}
           ]}
       }
     },
@@ -221,6 +221,17 @@
           "role": "Small and mid-size vanilla-style finds across the biomes (camps, towers, islands, ruins), on trial through the adoption tour (#573); villages off.",
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "its biome tags; Terralith supported"}
+          ]}
+      }
+    },
+    "tlc": {
+      "name": "The Lost Castle",
+      "subsystems": {
+        "castle": {"name": "The Lost Castle", "pillar": "explore", "act": 7,
+          "role": "The End's herald: a ruined illager castle only in the Outlands ring, its throne and treasure holding Eyes of Ender and pearls, the first sign the stronghold's portal leads somewhere.",
+          "leaf": "A place: its loot ends in the player.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "Outlands land biomes"}
           ]}
       }
     }

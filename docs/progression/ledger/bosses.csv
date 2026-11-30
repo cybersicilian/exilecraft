@@ -128,15 +128,230 @@ betteroceanmonuments,loot:betteroceanmonuments:*,Ocean monuments loot,loot,5,"Oc
 betterfortresses,structure:betterfortresses:*,Nether fortresses,structure,4,Nether fortresses,,,,loot,datapack,,Act 4 like vanilla's nether_bridge table; the Wither altar sits in one (Act 7); frames hold no weapons
 betterfortresses,loot:betterfortresses:*,Nether fortresses loot,loot,4,Nether fortresses,,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
 betterendisland,structure:betterendisland:*,The End's main island and the Dragon's tower,structure,8,The End's main island and the Dragon's tower,,,,keep,none,,no loot of its own
-yungsbridges,structure:yungsbridges:*,Bridges over rivers,structure,0,Bridges over rivers,,,,keep,none,,no loot
 yungsextras,structure:yungsextras:*,Desert wells,structure,3,"Desert wells, swamp and desert decorations",,,,loot,datapack,,emeralds to coins
 yungsextras,loot:yungsextras:*,Desert wells loot,loot,3,"Desert wells, swamp and desert decorations",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
 irons_spellbooks,mob:irons_spellbooks:dead_king,The Dead King,boss,5,the phylactery re-summons him; Catacombs throne room (min ring Hardlands); level band 36-45,,,,hook,datapack,,"drops: necrotic bone (Tinkers material) 4-8, gold coins 8-14, arcane essence; core and trophy part are hooks. The loot file is magic's (irons_spellbooks namespace): pools to paste are in families/bosses.md"
 irons_spellbooks,mob:irons_spellbooks:fire_boss,Echo of Tyros,boss,5,"the Cinderous Soulcaller; the Citadel, Nether (bastion biomes); level band 36-45",,,,hook,datapack,,"drops: blazing bone (Tinkers material) 4-8, pyrium (trophy metal) 2-4, cinder essence (interim core), gold coins 8-14, Signet of the Betrayer. The loot file is magic's (irons_spellbooks namespace): pools to paste are in families/bosses.md"
 bettermineshafts,config:bettermineshafts:ore_deposits,Mineshaft ore deposits,config,-,off,,,,cut,config,datapacks/exile-ores (the one ore distribution),
+abridged,structure:abridged:*,"Bridges over creeks, rivers and canyons",structure,0,"Bridges over creeks, rivers and canyons",,,,keep,none,,replaces YUNG's Bridges; placement on Tectonic terrain to check (#596)
+abridged,loot:abridged:chests/pillager_bridge,Pillager bridge chest,loot,1,Pillager-held canyon bridges,,,,loot,datapack,,"rewritten by tools/progression/rewrite_loot.py: crossbow and trim template to act-1 ingots, emeralds to copper coins, book unenchanted (#596)"
+abridged,loot:abridged:chests/badlands_mining,Badlands mining bridge chest,loot,3,"Badlands canyons, Frontier ring",,,,loot,datapack,,"rewritten by tools/progression/rewrite_loot.py: iron pickaxe and trim template to act-3 materials, book unenchanted (#596)"
+legendary_monsters,legendary_monsters:*,Legendary Monsters (anything not listed),item,2,"LM structures, Acts 2-8",,,,keep,none,,catch-all
+legendary_monsters,legendary_monsters:*[0-9],tooltip lines (lang keys; not items),item,0,technical,,,,hide,none,,item.<id>1..5 tooltip keys the index reads as ids
+legendary_monsters,legendary_monsters:annihilator_unknown,tooltip line,item,0,technical,,,,hide,none,,lang key only
+legendary_monsters,legendary_monsters:fatal_mortar,tooltip line,item,0,technical,,,,hide,none,,lang key only
+legendary_monsters,legendary_monsters:dino_shield,tooltip line,item,0,technical,,,,hide,none,,lang key only
+legendary_monsters,legendary_monsters:somber_key_part,tooltip line,item,0,technical,,,,hide,none,,lang key only
+legendary_monsters,legendary_monsters:*_spawn_egg,Legendary Monsters spawn eggs,item,0,creative only,,,,hide,datapack,,
+legendary_monsters,legendary_monsters:*2d,2D item models,item,0,technical,,,,hide,none,,
+legendary_monsters,legendary_monsters:*3d*,3D item models,item,0,technical,,,,hide,none,,
+legendary_monsters,legendary_monsters:*_blocking,shield blocking models,item,0,technical,,,,hide,none,,
+legendary_monsters,legendary_monsters:soul_great_sword_parry,Soul Great Sword Parry,item,0,technical,,,,hide,none,,
+legendary_monsters,legendary_monsters:soul_great_sword_summoning,Soul Great Sword Summoning,item,0,technical,,,,hide,none,,
+legendary_monsters,legendary_monsters:resurrected_javelin_throwing,Resurrected Javelin Throwing,item,0,technical,,,,hide,none,,
+legendary_monsters,legendary_monsters:chorus_bomb_projectile,Chorus Bomb Projectile,item,0,technical,,,,hide,none,,
+legendary_monsters,legendary_monsters:falling_cloud_projectile,Falling Cloud Projectile,item,0,technical,,,,hide,none,,
+legendary_monsters,legendary_monsters:falling_cloud_small_projectile,Falling Cloud Small Projectile,item,0,technical,,,,hide,none,,
+legendary_monsters,legendary_monsters:test_eye_item,Test Eye Item,item,0,technical,,,,hide,none,,
+legendary_monsters,legendary_monsters:guide_book,Guide Book,item,0,technical or creative,,,,hide,datapack,,the mod's guide; the pack's guide is the bestiary
+legendary_monsters,legendary_monsters:annihilator_boots,Annihilator Boots,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:annihilator_chestplate,Annihilator Chestplate,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:annihilator_helmet,Annihilator Helmet,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:annihilator_leggings,Annihilator Leggings,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:annihilator_upgrade_smithing_template,Annihilator Upgrade Smithing Template,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:atmospheric_boots,Atmospheric Boots,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers armor modifier: air jump; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:atom_splitter,Atom Splitter,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: charged beam (ranged); recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:axe_of_lightning,Axe Of Lightning,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Thunderstrike (lightning on a charged swing); recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:blastproof_helmet,Blastproof Helmet,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:bronzite_axe,Bronzite Axe,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:bronzite_sword,Bronzite Sword,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:buckler_of_annihilation,Buckler Of Annihilation,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: parry flash; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:chorus_blade,Chorus Blade,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Blink (chorus teleport dodge); recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:chorus_cannon,Chorus Cannon,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers ranged modifier: chorus bomb; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:chorus_mask,Chorus Mask,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:dinosaur_bone_club,Dinosaur Bone Club,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: shockwave ring on slam; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:dinosaur_bone_helmet,Dinosaur Bone Helmet,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:dinosaur_bone_shield,Dinosaur Bone Shield,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:ender_hammer,Ender Hammer,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:fiery_boots,Fiery Boots,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers armor modifier: fire trail; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:fiery_jaw,Fiery Jaw,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: fire breath with a push; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:frostbitten_shield,Frostbitten Shield,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Rime (freeze the attacker on block); recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:golden_halbert,Golden Halbert,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Bleeding on crit; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:knights_sword,Knights Sword,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:monstrous_anchor,Monstrous Anchor,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Anchorfall (leap and stun); recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:mossy_chestplate,Mossy Chestplate,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers armor modifier: Overgrowth (poison thorns); recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:mossy_hammer,Mossy Hammer,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Overgrowth (poison spores on slam); recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:reinforced_monstrous_anchor,Reinforced Monstrous Anchor,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: Anchorfall (see the Monstrous Anchor); recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:resurrected_javelin,Resurrected Javelin,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers throwing modifier (javelin); recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:sand_cannon,Sand Cannon,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers ranged modifier: sand blast; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:sapphire_helmet,Sapphire Helmet,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:sharp_battle_axe,Sharp Battle Axe,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:sharp_sai,Sharp Sai,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:shattered_greatsword,Shattered Greatsword,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:shulker_helmet,Shulker Helmet,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:shulker_shield,Shulker Shield,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: levitate the attacker on block; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:sickle_of_harvest,Sickle Of Harvest,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:soul_great_sword,Soul Great Sword,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: soul parry (AoE parry that heals); recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:spiky_shield,Spiky Shield,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: thorns on block; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:spiky_spear,Spiky Spear,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:the_great_frost,The Great Frost,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: ice spikes along a slam; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:the_tesseract,The Tesseract,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier or Iron's Spells: gravity portals; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:void_sword,Void Sword,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:wand_of_clouds,Wand Of Clouds,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier or Iron's Spells spell: explosive cloud burst; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:withered_ribcage,Withered Ribcage,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers armor modifier: wither thorns; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:withered_scythe,Withered Scythe,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier: reaping charge; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:bottle_of_annihilation,Bottle Of Annihilation,item,-,removed: a thrown weapon,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers or Iron's Spells: thrown fire flask; recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:enderitium_ore,Enderitium Ore,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:raw_enderitium,Raw Enderitium,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:enderitium_gem,Enderitium Gem,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:enderitium_ingot,Enderitium Ingot,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:enderitium_block,Enderitium Block,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:enderitium_axe,Enderitium Axe,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:enderitium_hoe,Enderitium Hoe,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:enderitium_pickaxe,Enderitium Pickaxe,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:enderitium_shovel,Enderitium Shovel,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:enderitium_sword,Enderitium Sword,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:enderitium_sickle,Enderitium Sickle,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:enderitium_upgrade_smithing_template,Enderitium Upgrade Smithing Template,item,-,removed: Enderitium has no verb,,,,cut,datapack,platinum (Act 8),"ore off (neoforge:none), recipes off, out of every loot table; material-roles C9"
+legendary_monsters,legendary_monsters:anchor_handle,Anchor Handle,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Ancient Guardian's drop; out of every loot table
+legendary_monsters,legendary_monsters:chiseled_ancient_dripstone_shard,Chiseled Ancient Dripstone Shard,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Ambusher's drop; out of every loot table
+legendary_monsters,legendary_monsters:ancient_spike,Ancient Spike,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Spiky Worm's drop; out of every loot table
+legendary_monsters,legendary_monsters:ancient_sandstone_shard,Ancient Sandstone Shard,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Bomber's drop; out of every loot table
+legendary_monsters,legendary_monsters:crystal_of_sandstorm,Crystal Of Sandstorm,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Dune Sentinel's drop; out of every loot table
+legendary_monsters,legendary_monsters:air_rune,Air Rune,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Cumulonimbus's drop; out of every loot table
+legendary_monsters,legendary_monsters:cloud_rod,Cloud Rod,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Hovering Hurricane's drop; out of every loot table
+legendary_monsters,legendary_monsters:nature_crystal,Nature Crystal,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Overgrown Colossus's drop; out of every loot table
+legendary_monsters,legendary_monsters:lava_eaters_skin,Lava Eaters Skin,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Lava Eater's drop; out of every loot table
+legendary_monsters,legendary_monsters:warped_mushroom_cap_part,Warped Mushroom Cap Part,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Warped Fungussus's drop; out of every loot table
+legendary_monsters,legendary_monsters:frozen_rune,Frozen Rune,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Frostbitten Golem's drop; out of every loot table
+legendary_monsters,legendary_monsters:withered_bone,Withered Bone,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Withered Abomination's drop; out of every loot table
+legendary_monsters,legendary_monsters:corrupted_soul,Corrupted Soul,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Possessed Paladin's drop; out of every loot table
+legendary_monsters,legendary_monsters:knights_sword_blade_half,Knights Sword Blade Half,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Haunted Knight's drop; out of every loot table
+legendary_monsters,legendary_monsters:long_stick_half,Long Stick Half,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Haunted Guard's drop; out of every loot table
+legendary_monsters,legendary_monsters:metal_debris,Metal Debris,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Beheaded and Resurrected Knights's drop; out of every loot table
+legendary_monsters,legendary_monsters:chorus_crystal,Chorus Crystal,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Chorusent's drop; out of every loot table
+legendary_monsters,legendary_monsters:large_shulker_shell,Large Shulker Shell,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Shulker Mimic's drop; out of every loot table
+legendary_monsters,legendary_monsters:portal_shard,Portal Shard,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the The Obliterator's drop; out of every loot table
+legendary_monsters,legendary_monsters:ambushers_skin,Ambushers Skin,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:ancient_detonator,Ancient Detonator,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:blastproof_metal_scrap,Blastproof Metal Scrap,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:bottled_lightning,Bottled Lightning,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:bronzite_ingot,Bronzite Ingot,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:crystal_of_air,Crystal Of Air,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:dinosaur_bone_meal,Dinosaur Bone Meal,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:explosive_sand,Explosive Sand,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:heart_of_tornado,Heart Of Tornado,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:molten_metal_ingot,Molten Metal Ingot,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:primal_ice_shard,Primal Ice Shard,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:purified_soul,Purified Soul,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:void_gem,Void Gem,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:withered_horn,Withered Horn,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:cloud_bread,Cloud Bread,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:dark_cloud_bread,Dark Cloud Bread,item,-,removed: no source in 2.2.4,,,,cut,datapack,nothing (unobtainable in the mod),no recipe and no loot in the jar; hidden
+legendary_monsters,legendary_monsters:guard_summoner,Guard Summoner,item,-,removed: summoning is Iron's Spells',,,,cut,datapack,Iron's Spells summons (magic family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:knight_summoner,Knight Summoner,item,-,removed: summoning is Iron's Spells',,,,cut,datapack,Iron's Spells summons (magic family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:deactivated_guard_summoner,Deactivated Guard Summoner,item,-,removed: summoning is Iron's Spells',,,,cut,datapack,Iron's Spells summons (magic family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:deactivated_knight_summoner,Deactivated Knight Summoner,item,-,removed: summoning is Iron's Spells',,,,cut,datapack,Iron's Spells summons (magic family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:totem_of_moss,Totem Of Moss,item,-,removed: summoning is Iron's Spells',,,,cut,datapack,Iron's Spells summons (magic family),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:entity_warper,Entity Warper,item,-,removed: travel is the waystones' job,,,,cut,datapack,Waystones (travel),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:void_entity_warper,Void Entity Warper,item,-,removed: travel is the waystones' job,,,,cut,datapack,Waystones (travel),"recipe off, out of every loot table"
+legendary_monsters,legendary_monsters:ender_anchor,Ender Anchor,item,-,removed: a second respawn anchor,,,,cut,datapack,beds and vanilla respawn anchors,"recipe off, out of every loot table; the one placed in the Space Station breaks to cobbled enderstone"
+legendary_monsters,legendary_monsters:teleport_machine,Teleport Machine,item,8,Space Station only; an Eye Crystal summons the Obliterator,,,,hide,datapack,,structure piece; no recipe in the jar
+legendary_monsters,legendary_monsters:eye_crystal,Eye Crystal,item,8,Annihilation Pursuer drop,,,,keep,none,,the Obliterator's summon (into the Teleport Machine)
+legendary_monsters,legendary_monsters:somber_key_blade,Somber Key Blade,item,7,Beheaded Knight drop,,,,keep,none,,half of the Somber Key
+legendary_monsters,legendary_monsters:somber_key_ring,Somber Key Ring,item,7,Resurrected Knight drop,,,,keep,none,,half of the Somber Key
+legendary_monsters,legendary_monsters:somber_key,Somber Key,item,7,blade and ring halves,,,,keep,none,,opens the Somber Trapdoors in the Collapsed Kingdom; damage multiplier 0 in config
+legendary_monsters,legendary_monsters:dinosaur_bone,Dinosaur Bone,item,5,Skeletosaurus drop,,,,keep,none,,Skeletosaurus Egg ingredient
+legendary_monsters,legendary_monsters:skeletosaurus_egg,Skeletosaurus Egg,item,5,"two dinosaur bones, basalt and a bone block",,,,keep,none,,hatches a rideable Skeloraptor (husbandry trophy)
+legendary_monsters,legendary_monsters:infected_chorus_fruit,Infected Chorus Fruit,item,8,Chorusling drop,,,,keep,none,,food: food family row
+legendary_monsters,legendary_monsters:music_disc_advance,Music Disc Advance,item,3,Cumulonimbus drop,,,,keep,none,,
+legendary_monsters,legendary_monsters:music_disc_possessed_paladin,Music Disc Possessed Paladin,item,7,Possessed Paladin drop,,,,keep,none,,
+legendary_monsters,legendary_monsters:music_disc_obliterator,Music Disc Obliterator,item,8,The Obliterator drop,,,,keep,none,,
+legendary_monsters,legendary_monsters:annihilation_lantern,Annihilation Lantern,item,8,enderstone and an eye of ender (4); Space Station,,,,recipe,datapack,,End light; was a thrown Bottle of Annihilation (cut)
+legendary_monsters,legendary_monsters:eye_of_many_ribs,Eye Of Many Ribs,item,1,"themed item, iron and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 2)
+legendary_monsters,legendary_monsters:eye_of_sandstorm,Eye Of Sandstorm,item,2,"themed item, electrum and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 3)
+legendary_monsters,legendary_monsters:eye_of_air,Eye Of Air,item,2,"themed item, electrum and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 3)
+legendary_monsters,legendary_monsters:eye_of_moss,Eye Of Moss,item,3,"themed item, bronze and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 4)
+legendary_monsters,legendary_monsters:eye_of_magma,Eye Of Magma,item,3,"themed item, bronze and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 4)
+legendary_monsters,legendary_monsters:eye_of_frost,Eye Of Frost,item,4,"themed item, steel and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 5)
+legendary_monsters,legendary_monsters:eye_of_bones,Eye Of Bones,item,4,"themed item, Scorchsteel and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 5)
+legendary_monsters,legendary_monsters:eye_of_soul,Eye Of Soul,item,5,"themed item, cobalt and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 6)
+legendary_monsters,legendary_monsters:eye_of_ghost,Eye Of Ghost,item,6,"themed item, echo shard and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 7)
+legendary_monsters,legendary_monsters:eye_of_chorus,Eye Of Chorus,item,7,"themed item, nickel and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 8)
+legendary_monsters,legendary_monsters:eye_of_shulker,Eye Of Shulker,item,7,"themed item, nickel and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 8)
+legendary_monsters,legendary_monsters:eye_of_annihilation,Eye Of Annihilation,item,7,"themed item, nickel and an ender pearl (eye of ender for Annihilation)",,,,recipe,datapack,,locator: finds its boss's structure (Act 8)
+legendary_monsters,legendary_monsters:soul_candle,Soul Candle,item,2,the mod's recipe,,,,keep,none,,decor: merge check against Chipped/Quark/Supplementaries
+legendary_monsters,legendary_monsters:ancient_dripstone_*,decor: ancient dripstone,block,2,dripstone blocks (4); the Ancient Stronghold,,,,keep,none,,decor set; merge check with the decor family
+legendary_monsters,legendary_monsters:chiseled_ancient_dripstone_bricks,decor: chiseled ancient dripstone bricks,block,2,ancient dripstone bricks,,,,keep,none,,decor set; merge check with the decor family
+legendary_monsters,legendary_monsters:polished_diorite_pillar,decor: polished diorite pillar,block,0,polished diorite,,,,keep,none,,decor set; merge check with the decor family
+legendary_monsters,legendary_monsters:chiseled_diorite,decor: chiseled diorite,block,0,polished diorite,,,,keep,none,,decor set; merge check with the decor family
+legendary_monsters,legendary_monsters:*enderstone*,decor: enderstone,block,8,enderstone deposits in the End; Space Station,,,,keep,none,,decor set; merge check with the decor family
+legendary_monsters,legendary_monsters:ancient_dripstone_brick_pillar,Ancient Dripstone Brick Pillar,block,2,no recipe,,,,hide,datapack,,structure decor
+legendary_monsters,legendary_monsters:cloud_block,Cloud Block,block,3,structure piece; no recipe,,,,hide,datapack,,structure decor or trap
+legendary_monsters,legendary_monsters:cloud_bricks,Cloud Bricks,block,3,structure piece; no recipe,,,,hide,datapack,,structure decor or trap
+legendary_monsters,legendary_monsters:falling_cloud,Falling Cloud,block,3,structure piece; no recipe,,,,hide,datapack,,structure decor or trap
+legendary_monsters,legendary_monsters:big_spike_trap_block,Big Spike Trap Block,block,2,structure piece; no recipe,,,,hide,datapack,,structure decor or trap
+legendary_monsters,legendary_monsters:small_spike_trap_block,Small Spike Trap Block,block,2,structure piece; no recipe,,,,hide,datapack,,structure decor or trap
+legendary_monsters,legendary_monsters:swinging_axe,Swinging Axe,block,2,structure piece; no recipe,,,,hide,datapack,,structure decor or trap
+legendary_monsters,legendary_monsters:indestructible_block,Indestructible Block,block,2,structure piece; no recipe,,,,hide,datapack,,structure decor or trap
+legendary_monsters,legendary_monsters:somber_trapdoor,Somber Trapdoor,block,7,structure piece; no recipe,,,,hide,datapack,,structure decor or trap
+legendary_monsters,mob:legendary_monsters:ancient_guardian,Ancient Guardian,miniboss,2,"Ancient Stronghold, Settling dark forests and taigas; Eye of Many Ribs; level band 12-20",,,,loot,datapack,,"drops: silver, lead, silver coins"
+legendary_monsters,mob:legendary_monsters:ambusher,Ambusher,mob,2,Ancient Stronghold; level band 12-20,,,,loot,datapack,,drops: lead
+legendary_monsters,mob:legendary_monsters:spiky_bug,Spiky Worm,mob,2,Ancient Stronghold; level band 12-20,,,,loot,datapack,,drops: pointed dripstone
+legendary_monsters,mob:legendary_monsters:dune_sentinel,Dune Sentinel,miniboss,3,"Ruined Pyramid, Frontier deserts; Eye of Sandstorm; level band 20-28",,,,loot,datapack,,"drops: bronze, silver coins"
+legendary_monsters,mob:legendary_monsters:bomber,Bomber,mob,3,deserts (biome modifier); level band 20-28,,,,loot,datapack,,drops: gunpowder
+legendary_monsters,mob:legendary_monsters:cloud_golem,Cumulonimbus,boss,3,"Cloudy Temple, Frontier peaks; Eye of Air; level band 20-28",,,,loot,datapack,,"drops: bronze, lapis, silver coins, disc"
+legendary_monsters,mob:legendary_monsters:hovering_hurricane,Hovering Hurricane,mob,3,Cloudy Temple; level band 20-28,,,,loot,datapack,,drops: feathers
+legendary_monsters,mob:legendary_monsters:stratling,Stratling,mob,3,Cloudy Temple; level band 20-28,,,,keep,none,,"drops: trades: hardcoded, need a hook (mechanic row)"
+legendary_monsters,mob:legendary_monsters:overgrown_colossus,Overgrown Colossus,miniboss,4,"Mossy Temple, Frontier jungles; Eye of Moss; level band 28-36",,,,loot,datapack,,"drops: steel, moss, silver coins"
+legendary_monsters,mob:legendary_monsters:lava_eater,Lava Eater,miniboss,4,its nest in the Nether; Eye of Magma; level band 28-36,,,,loot,datapack,,"drops: blaze rods, magma cream, silver coins"
+legendary_monsters,mob:legendary_monsters:warped_fungussus,Warped Fungussus,miniboss,4,"its nest in warped forests, spacing 24; level band 28-36",,,,loot,datapack,,"drops: warped wart, shroomlight, a few silver coins"
+legendary_monsters,mob:legendary_monsters:frostbitten_golem,Frostbitten Golem,miniboss,5,"Frostbitten Temple, Hardlands snow forests; Eye of Frost; level band 36-45",,,,loot,datapack,,"drops: cobalt, packed ice, gold coins"
+legendary_monsters,mob:legendary_monsters:skeletosaurus,Skeletosaurus,miniboss,5,"Skeletosaurus Nest, Nether; Eye of Bones; level band 36-45",,,,loot,datapack,,"drops: dinosaur bones, cobalt, netherite scrap, gold coins"
+legendary_monsters,mob:legendary_monsters:skeloraptor,Skeloraptor,mob,5,hatched from a Skeletosaurus Egg; level band 36-45,,,,keep,none,,"drops: rideable, tameable"
+legendary_monsters,mob:legendary_monsters:withered_abomination,Withered Abomination,miniboss,6,"Soul Fortress Remains, Nether; Eye of Soul; level band 45-55",,,,loot,datapack,,"drops: diamond, gold coins"
+legendary_monsters,mob:legendary_monsters:posessed_paladin,Possessed Paladin,boss,7,"Collapsed Kingdom, under the Outlands; Eye of Ghost; level band 55-65",,,,loot,datapack,,"drops: nickel, certus, gold coins, disc"
+legendary_monsters,mob:legendary_monsters:haunted_knight,Haunted Knight,miniboss,7,Collapsed Kingdom (duo with the Haunted Guard); level band 55-65,,,,loot,datapack,,"drops: nickel, gold coins"
+legendary_monsters,mob:legendary_monsters:haunted_guard,Haunted Guard,miniboss,7,Collapsed Kingdom (duo with the Haunted Knight); level band 55-65,,,,loot,datapack,,"drops: nickel, gold coins"
+legendary_monsters,mob:legendary_monsters:beheaded_knight,Beheaded Knight,miniboss,7,Collapsed Kingdom; level band 55-65,,,,loot,datapack,,"drops: Somber Key blade, nickel, gold coins"
+legendary_monsters,mob:legendary_monsters:resurrected_knight,Resurrected Knight,miniboss,7,Collapsed Kingdom; level band 55-65,,,,loot,datapack,,"drops: Somber Key ring, nickel, gold coins"
+legendary_monsters,mob:legendary_monsters:fractured,Fractured,mob,7,Collapsed Kingdom; level band 55-65,,,,keep,none,,drops: mod's table
+legendary_monsters,mob:legendary_monsters:fractured_apostle,Fractured Apostle,mob,7,Collapsed Kingdom; level band 55-65,,,,keep,none,,drops: book and paper (mod's table)
+legendary_monsters,mob:legendary_monsters:endersent,Chorusent,miniboss,8,"Ancient Tower Remains, the End; Eye of Chorus; level band 65-75",,,,loot,datapack,,"drops: platinum, chorus fruit, diamond chips"
+legendary_monsters,mob:legendary_monsters:chorusling,Chorusling,mob,8,the End (biome modifier); level band 65-75,,,,loot,datapack,,drops: infected chorus fruit
+legendary_monsters,mob:legendary_monsters:shulker_mimic,Shulker Mimic,miniboss,8,"Shulker Tower, the End; Eye of Shulker; level band 65-75",,,,loot,datapack,,"drops: shulker shells, platinum, diamond chips"
+legendary_monsters,mob:legendary_monsters:annihilation_pursuer,Annihilation Pursuer,miniboss,8,"Space Station, the End; Eye of Annihilation; level band 65-75",,,,loot,datapack,,"drops: Eye Crystal, platinum, diamond chips"
+legendary_monsters,mob:legendary_monsters:the_obliterator,The Obliterator,boss,8,Space Station: an Eye Crystal into the Teleport Machine; level band 65-75,,,,loot,datapack,,"drops: platinum, diamond chips, disc"
+legendary_monsters,mob:legendary_monsters:the_obliterator_clone,Obliterator clone,mob,8,summoned by the Obliterator; level band 65-75,,,,keep,none,,drops: none
+legendary_monsters,mob:legendary_monsters:the_obliterator_clone_armed,Obliterator clone (armed),mob,8,summoned by the Obliterator; level band 65-75,,,,keep,none,,drops: none
+legendary_monsters,mob:legendary_monsters:flameborn_guard,Flameborn Guard,mob,8,Space Station; level band 65-75,,,,loot,datapack,,drops: platinum (rare)
+legendary_monsters,mob:legendary_monsters:flameborn_warrior,Flameborn Warrior,mob,8,Space Station; level band 65-75,,,,loot,datapack,,drops: platinum (rare)
+legendary_monsters,mob:legendary_monsters:flame_drifter,Flame Drifter,mob,8,Space Station; level band 65-75,,,,loot,datapack,,"drops: blaze powder, platinum (rare)"
+legendary_monsters,mob:legendary_monsters:wandering_eye,Wandering Eye,mob,8,Space Station; level band 65-75,,,,loot,datapack,,drops: ender pearl (rare)
+legendary_monsters,mob:legendary_monsters:guard,Guard,mob,-,removed: summoned by the cut Guard Summoner,,,,cut,datapack,Iron's Spells summons (magic family),no source left
+legendary_monsters,mob:legendary_monsters:knights_armor,Knight,mob,-,removed: summoned by the cut Knight Summoner,,,,cut,datapack,Iron's Spells summons (magic family),no source left
+legendary_monsters,mob:legendary_monsters:mossy_golem,Mossy Golem,mob,-,removed: summoned by the cut Totem of Moss,,,,cut,datapack,Iron's Spells summons (magic family),no source left; loot emptied
+legendary_monsters,structure:legendary_monsters:ancient_stronghold,Ancient Stronghold,structure,2,Settling dark forests and taigas,,,,worldgen,datapack,,biome tag replaced
+legendary_monsters,structure:legendary_monsters:ruined_pyramid,Ruined Pyramid,structure,3,Frontier deserts,,,,worldgen,datapack,,biome tag replaced
+legendary_monsters,structure:legendary_monsters:cloudy_temple,Cloudy Temple,structure,3,Frontier peaks and cherry groves,,,,worldgen,datapack,,biome tag replaced
+legendary_monsters,structure:legendary_monsters:mossy_temple,Mossy Temple,structure,4,Frontier jungles,,,,worldgen,datapack,,biome tag replaced
+legendary_monsters,structure:legendary_monsters:lava_eater_spawn,Lava Eater Spawn,structure,4,Nether wastes and Incendium volcanic deltas,,,,worldgen,datapack,,Incendium deltas added
+legendary_monsters,structure:legendary_monsters:warped_fungussus_nest,Warped Fungussus Nest,structure,4,"warped forests, spacing 24",,,,worldgen,datapack,,structure set respaced
+legendary_monsters,structure:legendary_monsters:frostbitten_temple,Frostbitten Temple,structure,5,Hardlands snow forests,,,,worldgen,datapack,,biome tag replaced
+legendary_monsters,structure:legendary_monsters:skeletosaurus_nest,Skeletosaurus Nest,structure,5,Nether (mod's biomes),,,,keep,none,,
+legendary_monsters,structure:legendary_monsters:soul_fortress_remains,Soul Fortress Remains,structure,6,Nether (mod's biomes),,,,keep,none,,
+legendary_monsters,structure:legendary_monsters:collapsed_kingdom,Collapsed Kingdom,structure,7,Outlands (Terralith canyons and volcanics),,,,worldgen,datapack,,biome tag replaced
+legendary_monsters,structure:legendary_monsters:ancient_tower_remains,Ancient Tower Remains,structure,8,the End (mod's biomes),,,,keep,none,,
+legendary_monsters,structure:legendary_monsters:shulker_tower,Shulker Tower,structure,8,the End (mod's biomes),,,,keep,none,,
+legendary_monsters,structure:legendary_monsters:space_station,Space Station,structure,8,the End (mod's biomes),,,,keep,none,,
+legendary_monsters,loot:legendary_monsters:*,Legendary Monsters loot tables,loot,2,LM structures and mobs,,,,loot,datapack,,"hand-written by tools/progression/generators/bosses/legendary_monsters.py: act materials, coins, discs"
+legendary_monsters,config:legendary_monsters:projectile_immunity,Projectile immunity,config,2,off for every LM mob,,,,config,config,,pack/config/legendary_monsters-common.toml: ranged players are not shut out (BRIEF rule 4)
+legendary_monsters,mechanic:legendary_monsters:stratling_trades,Stratling trades,mechanic,3,Cloudy Temple,,,,hook,core-hook,,"hardcoded trades give diamond, emerald block, enchanted books, Cloud Rod and a disc: Exile Core hook to replace or block them"
 additionalstructures,structure:additionalstructures:*,Additional Structures,structure,1,"200+ overworld structures (Ian, 2026-11-29); chests use vanilla loot tables, which the progression pack already remaps",,,,hook,datapack,,"#589: Exile Lens tour (boot test deferred to #632), spacing against YUNG's, the Commons pools and Dungeons and Taverns, adopted names (landmarks/adopted.json, #158) and ring placement"
 trek,structure:trek:overworld/*,Trek's overworld structures,structure,1,Wherever their biome is; rarer ones hold later loot,,,,loot,datapack,,"On trial (#573): Act 1 tables, rare Act 2, very rare Act 3; each goes through the adoption tour (#158)"
 trek,structure:trek:nether/*,Trek's Nether structures,structure,4,The Nether (Act 4),,,,loot,datapack,,
 trek,structure:trek:end/*,Trek's End structures,structure,7,The End (Act 7),,,,loot,datapack,,
 trek,structure:trek:village/*,Trek's villages,structure,1,Never placed,,,,worldgen,datapack,,"Villages are Commons' (#44, #131): exile-world's villages structure set lists only vanilla's"
 trek,structure:trek:monster_room/*,Trek's dungeon rooms,structure,1,Underground,,,,keep,none,,Trek replaces vanilla's monster_room features; check against YUNG's Better Dungeons on the tour (#573)
+tlc,structure:tlc:lost_castle,The Lost Castle,structure,7,"Outlands ring only (7,800 to 10,000 blocks): amethyst canyon, cloud forest, haze mountain, mirage isles, glacial chasm, alpha islands",,,,worldgen,datapack,,"The End's herald (Ian, 2026-11-29): a ruined illager castle (evokers, vindicators, witches) whose throne and treasure hold Eyes of Ender and pearls; biomes replaced, spread 160/80 chunks; Lens tour deferred to #632 (#591)"
+tlc,loot:tlc:*,Lost Castle chests,loot,7,The Lost Castle,,,,loot,datapack,,"rewritten by generators/bosses/fit_structure_mods.py: no vanilla gear, no XP bottles, emerald to gold coins, books unenchanted; herald pool in throne and treasure"

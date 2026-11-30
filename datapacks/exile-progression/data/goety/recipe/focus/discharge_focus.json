@@ -1,7 +1,39 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:charge_focus"
+  },
+  "craftType": "storm",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "tag": "c:storage_blocks/jade"
+    },
+    {
+      "tag": "c:storage_blocks/copper"
+    },
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "tag": "c:storage_blocks/copper"
+    },
+    {
+      "tag": "c:storage_blocks/redstone"
+    },
+    {
+      "tag": "c:storage_blocks/copper"
+    },
+    {
+      "tag": "c:dusts/prismarine"
+    },
+    {
+      "tag": "c:storage_blocks/copper"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:discharge_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

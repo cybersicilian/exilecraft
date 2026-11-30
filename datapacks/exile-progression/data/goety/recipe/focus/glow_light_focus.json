@@ -1,7 +1,23 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "c": {
+      "tag": "c:netherracks"
+    },
+    "e": {
+      "item": "goety:soul_light_focus"
+    },
+    "s": {
+      "tag": "c:dusts/glowstone"
     }
-  ]
+  },
+  "pattern": [
+    "csc",
+    "ses",
+    "csc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:glow_light_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

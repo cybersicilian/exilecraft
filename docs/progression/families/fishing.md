@@ -15,8 +15,8 @@ a level opens a kind of water, not a number):
 | Sea and deep water | `exile_core:fishing/sea` (saltwater, underground) | 43 | 30 | 5 |
 | Lava | `exile_core:fishing/lava` | 11 | 60, lavaproof hook, the Nether | 8 |
 | Night and storm | `exile_core:fishing/night_storm` (night-only, rain or storm, moon-phase fish) | 10 | 75 | 10 |
-| Void | `exile_core:fishing/void` | 26 | the Abyssal node (90), void hook, the End | 11 |
-| Legendary | `exile_core:fishing/legendary` (Tide's `#tide:legendary_fish`) | 7 | 99 | 11 |
+| Void | `exile_core:fishing/void` | 26 | the Abyssal node (90), void hook, the End | 10 |
+| Legendary | `exile_core:fishing/legendary` (Tide's `#tide:legendary_fish`) | 7 | 99 | 10 |
 
 Where fresh-water fish bite (#351): Exile Frontier puts every land biome of the rings into one of eight regions
 (temperate, boreal, frozen, upland, redwood, warm, arid, wet; biome tags `exile_frontier:fishing/<region>`), and 14 of

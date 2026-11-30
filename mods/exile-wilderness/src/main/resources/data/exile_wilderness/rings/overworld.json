@@ -25,7 +25,8 @@
         "terralith:rocky_shrubland",
         "exile_wilderness:sedgemere",
         "exile_wilderness:chalk_downs",
-        "exile_wilderness:hazel_coppice"
+        "exile_wilderness:hazel_coppice",
+        "#spawn:is_island"
       ],
       "mountain": [
         "minecraft:meadow"
@@ -59,7 +60,8 @@
         "terralith:brushland",
         "terralith:alpine_highlands",
         "autumnity:maple_forest",
-        "autumnity:pumpkin_fields"
+        "autumnity:pumpkin_fields",
+        "spawn:ant_gardens"
       ],
       "mountain": [
         "minecraft:windswept_hills",

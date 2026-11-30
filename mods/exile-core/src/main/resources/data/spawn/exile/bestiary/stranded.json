@@ -1,0 +1,12 @@
+{
+  "entity": "spawn:stranded",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_ocean"
+  ],
+  "drops": "spawn:entities/stranded",
+  "lore": "exile_core.bestiary.spawn.stranded.lore",
+  "behaviour": "exile_core.bestiary.spawn.stranded.behaviour"
+}

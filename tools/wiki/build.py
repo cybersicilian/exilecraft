@@ -36,6 +36,8 @@ import models as M  # noqa: E402
 import elements as E  # noqa: E402
 import makeup as MK  # noqa: E402
 import jardata as JD  # noqa: E402
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'progression'))
+import recipe_rules  # noqa: E402  (removals Exile Core applies from rule files)
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -1093,10 +1095,11 @@ def read_recipes(roots):
                 for f in rd.rglob("*.json"):
                     rid = f"{nsd.name}:{f.relative_to(rd).with_suffix('').as_posix()}"
                     seen[rid] = (f, nsd.name)  # later roots (neoforge) win over common
+    rules = recipe_rules.load()
     for rid, (f, ns) in sorted(seen.items()):
         j = f if isinstance(f, dict) else jload(f)
         if isinstance(j, dict):
-            if not loads(j):
+            if not loads(j) or rules.removes(rid, j):
                 continue
             if j.get("type") == "neoforge:conditional" and j.get("recipes"):
                 j = next((x.get("recipe", {}) for x in j["recipes"] if loads(x)), {})

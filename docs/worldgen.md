@@ -44,8 +44,9 @@ vanilla-plus blocks, but the pack ships them to both).
 | Nether | Incendium | 5.4.4 | Big, varied Nether biomes and structures | Alpha on 1.21.x; the Act 4 to 5 rework sits on it (#41) |
 | Nether | Amplified Nether | 1.2.16 | A 256-high Nether: the "bigger Nether" | Same authors as Incendium, made to stack |
 | End | Nullscape | 1.2.14 | A larger, stranger outer End for the Dragon rung | |
-| Structures | YUNG's API + Better Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island, Bridges | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families |
+| Structures | YUNG's API + Better Dungeons, Mineshafts, Strongholds, Desert Temples, Jungle Temples, Ocean Monuments, Witch Huts, Nether Fortresses, End Island | 1.21.1 NeoForge builds | Vanilla structures rebuilt, vanilla-plus | Kept because they replace rather than add: no new families |
 | Structures | Create: Let The Adventure Begin | 4.1.1 | Create-themed ruins and outposts | Needs Create (#4); fits the brass-and-copper look; loot routed through Exile Core later |
+| Structures | Abridged | 2.0.2 | Eleven bridges over creeks, rivers and canyons; two keep a chest | Replaced YUNG's Bridges (Ian, 2026-11-29): one bridge family, with canyon spans YUNG's lacked. Loot rewrite and a Tectonic placement check are #596 |
 
 Left out, and why: When Dungeons Arise (huge medieval castles; a second architectural style that doesn't fit the
 Starfall look), Towns and Towers and the other village packs (ARR or NC licences, and their houses don't follow
@@ -360,7 +361,9 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   replaces rain or the reverse. When nothing the ring allows fits, a biome that gates nothing keeps its place (the
   climate wins over the act's palette); a gating biome always gives way, to any fitting biome that gates nothing.
   `/exile_wilderness rings audit` counts the breaks against the bare climate map. Seed 2027, 96-block grid over the
-  border: before, 94% of swaps did not fit and 545 snow breaks; after, see `docs/handoff/pack-state.md`.
+  border: swaps that don't fit went from 94% to 3%, snow-for-rain breaks from 545 to 8 (the last resort is now
+  snow-safe too; measured again in #632's boot), and frozen-beside-hot pairs are no more than the climate map's own.
+  Follow-ups (startup cost, forced Wake anchors): #638.
 - **Only gating biomes are guaranteed** (Ian, 2026-11-29: "not every biome has to generate in that radius as long as
   no meaningful content is gated"). A ring's `guaranteed` list names the biomes that hold something found nowhere
   else: a boss's or landmark's site, a wood, a creature, a material. Each gets two anchor cells in its ring, sited in the

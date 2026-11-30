@@ -1,7 +1,28 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "e": {
+      "item": "goety:empty_focus"
+    },
+    "f": {
+      "tag": "c:stones"
+    },
+    "g": {
+      "tag": "c:gunpowders"
+    },
+    "p": {
+      "item": "minecraft:piston"
+    },
+    "s": {
+      "item": "goety:magic_emerald"
     }
-  ]
+  },
+  "pattern": [
+    "sps",
+    "fef",
+    "sgs"
+  ],
+  "result": {
+    "id": "goety:earth_punch_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

@@ -1,7 +1,23 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
+  "key": {
+    "e": {
+      "item": "goety:shocking_focus"
+    },
+    "f": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "s": {
+      "tag": "c:gems/diamond"
     }
-  ]
+  },
+  "pattern": [
+    "sfs",
+    "fef",
+    "sfs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:thunderbolt_focus"
+  },
+  "type": "minecraft:crafting_shaped"
 }

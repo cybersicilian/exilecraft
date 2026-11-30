@@ -161,5 +161,15 @@
   "exile_tinkers.gun.tooltip.fit": "Fit: %s",
   "exile_tinkers.gun.part.barrel": "Barrel",
   "exile_tinkers.gun.part.lock": "Lock",
-  "exile_tinkers.gun.part.stock": "Stock"
+  "exile_tinkers.gun.part.stock": "Stock",
+  "material.exile_tinkers.zanite": "Zanite",
+  "material.exile_tinkers.zanite.flavor": "Bites into the cliff",
+  "material.exile_tinkers.gravitite": "Gravitite",
+  "material.exile_tinkers.gravitite.flavor": "Falls upward",
+  "modifier.exile_tinkers.cling": "Cling",
+  "modifier.exile_tinkers.cling.flavor": "A piton in the hand",
+  "modifier.exile_tinkers.cling.description": "Use the tool on a block while falling and it bites in: the fall stops and its damage is forgiven. Costs a point of durability per bite.",
+  "modifier.exile_tinkers.uplift": "Uplift",
+  "modifier.exile_tinkers.uplift.flavor": "What goes up",
+  "modifier.exile_tinkers.uplift.description": "A full-strength hit throws the target about three blocks straight up. Knockback resistance lessens it."
 }

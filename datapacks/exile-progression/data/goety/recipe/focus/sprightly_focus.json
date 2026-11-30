@@ -7,13 +7,13 @@
       "item": "goety:ectoplasm"
     },
     "f": {
-      "item": "goety:empty_focus"
+      "item": "goety:electrocute_focus"
     },
     "g": {
       "tag": "c:glass_blocks"
     },
     "l": {
-      "item": "goety:empty_focus"
+      "item": "goety:glow_light_focus"
     }
   },
   "pattern": [

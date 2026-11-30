@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "dustydecorations:ceramic_pot",
+    "dustydecorations:glazed_ceramic_pot",
+    "minecraft:decorated_pot"
+  ]
+}

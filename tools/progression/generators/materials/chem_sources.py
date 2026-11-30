@@ -17,6 +17,7 @@ for p in glob.glob(DP+'/*/recipe/**/*.json',recursive=True):
     o=json.load(open(p))
     if any(isinstance(c,dict) and c.get('type')=='neoforge:false' for c in o.get('neoforge:conditions',[])): recs.pop(rid,None)
     else: recs[rid]=o
+sys.path.insert(0, os.path.join(REPO, "tools/progression")); import recipe_rules; recipe_rules.load().drop(recs)
 def ok(r):
     for c in r.get('neoforge:conditions',[]) or []:
         if isinstance(c,dict) and c.get('type') in ('neoforge:false','neoforge:mod_loaded'): return False

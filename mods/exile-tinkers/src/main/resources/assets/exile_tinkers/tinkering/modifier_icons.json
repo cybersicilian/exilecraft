@@ -11,5 +11,7 @@
   "exile_tinkers:rarity_uncommon": "tconstruct:gui/modifiers/gilded",
   "exile_tinkers:rarity_rare": "tconstruct:gui/modifiers/gilded",
   "exile_tinkers:rarity_epic": "tconstruct:gui/modifiers/gilded",
-  "exile_tinkers:rarity_mythic": "tconstruct:gui/modifiers/gilded"
+  "exile_tinkers:rarity_mythic": "tconstruct:gui/modifiers/gilded",
+  "exile_tinkers:cling": "tconstruct:gui/modifiers/armor/long_fall",
+  "exile_tinkers:uplift": "tconstruct:gui/modifiers/melee/knockback"
 }

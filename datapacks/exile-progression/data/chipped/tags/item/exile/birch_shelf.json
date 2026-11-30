@@ -2,6 +2,7 @@
   "replace": true,
   "values": [
     "candlelight:birch_shelf",
+    "dustydecorations:birch_large_shelf",
     "handcrafted:birch_shelf"
   ]
 }

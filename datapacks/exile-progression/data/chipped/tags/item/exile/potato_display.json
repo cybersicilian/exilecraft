@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "dustydecorations:potato_barrel",
+    "dustydecorations:potato_wicker_basket",
+    "farmersdelight:potato_crate"
+  ]
+}

@@ -1,8 +1,0 @@
-{
-  "_comment": "The pack's cake already takes #c:eggs, which holds the duck egg.",
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:false"
-    }
-  ]
-}

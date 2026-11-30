@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "dustydecorations:plain_cushion",
+    "dustydecorations:white_cushion",
+    "minecraft:white_wool"
+  ]
+}

@@ -24,6 +24,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Sophisticated Core | `sophisticated-core` | 1.21.1-1.5.43.2504 | ARR | Library for Sophisticated Backpacks |
 | Polymorph | `polymorph` | 1.1.0+1.21.1 | LGPL-3.0-or-later |  |
 | Crafting Tweaks | `crafting-tweaks` | 21.1.11+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Rotate, balance, clear and spread buttons and keys on crafting grids. Grids are bought cell by cell (#20), so check it never moves items into locked cells (#571). Needs Balm |
+| Stack Refill | `stack-refill` | 1.21.1-6.2 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Refills the hand from the inventory when its last item is used; Quark's Automatic Tool Restock is already off. Backpack and Curios check: #608. Needs Collective |
 | EMI Loot | `emi-loot` | 0.7.10+1.21+neoforge | MIT | Both sides (the server sends loot tables). Chest, block and mob drops as EMI recipes. Our mob-loot filter (LivingDropsEvent, #16) runs after loot tables, so EMI may show drops the filter strips (#588). Needs Fzzy Config |
 | EMI Ores | `emi-ores` | 1.3+1.21.1+neoforge | LGPL-3.0-only | Both sides. Ore heights and biomes read from placed features, so `datapacks/exile-ores` shows as written |
 | EMIffect | `emiffect` | 2.1.6+mc1.21.1 | MIT | Client. Status effects as EMI entries with descriptions |
@@ -35,7 +36,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | EMI For Create Stock | `emi-for-create-stock` | 1.0.8 (beta) | MIT | Client. Request and craft from EMI in Create's Stock Keeper screen |
 | EMI Patternizer | `emi-patternizer` | 1.1.3 (beta) | LGPL-3.0-only | Client. Encodes AE2 patterns from EMI's recipe tree |
 | EMI Discovery | `emi-discovery` | 2.2.0+1.21.1 | MIT | Both sides (Ian, 2026-11-29). EMI shows only items the player has held, and recipes made wholly from known items; known items are kept per player and world on the client. Advancements can unlock items, tags or mods (`config/emi_discovery/`), a hook for the acts; pre-discovered items in `config/emi_discovery_pre_discovered.json` (#588). Needs Cloth Config, already in |
-| Stack Refill | `stack-refill` | 1.21.1-6.2 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). Refills the hand from the inventory when its last item is used; Quark's Automatic Tool Restock is already off. Backpack and Curios check: #608. Needs Collective |
+| Distraction Free Recipes | `distraction-free-recipes` | 1.2.1 | LicenseRef-Tonis-MMC-License | Client (Ian, 2026-11-29). Hides EMI's item list until you search, so the inventory screen stays clean. Needs TxniLib, already in. Ships as a packwiz download, not bundled |
 
 ## Magic (rooted in tech)
 
@@ -46,13 +47,14 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Botania | `botania` (maven URL) | 1.21.1-457-SNAPSHOT | Botania License | **Pre-release**: upstream's 1.21.1 beta port, pinned to one snapshot. The working garden, from Act 3 (#382) |
 | Neo Vitae | `neovitae` | 1.21.1-1.1.54 | MIT | Blood Magic's NeoForge 1.21.1 rewrite (Blood Magic itself has no 1.21.1 release). The blood school's deep end, from Act 5 (#382) |
 | Modonomicon | `modonomicon` | 1.21.1-neoforge-1.123.1 | MIT AND CC-BY-4.0 | Library for Neo Vitae's guide book |
-| Goety - The Dark Arts | `goety` | 3.2.3 | MIT | Necromancy for the Summoning class, from Act 5 (Ian, 2026-11-29). You bind the dead as servants with summon foci in the Dark Wand, and convert living mobs at the dark altar. Its gear, accessories, brewing, elemental foci, enchanting and locating rituals and flight are cut. Bosses sit beside rungs 5-8, structures in the Frontier and Hardlands rings. Its `forge:` recipe tags are rewritten to `#c:`. Soul energy to Resonance is #645, crafting rituals to Ars' apparatus #646, in-game checks #647 (`docs/progression/families/goety.md`). A 98 MB jar (#443) |
+| Goety - The Dark Arts | `goety` | 3.2.3 | MIT | Necromancy for the Summoning class from Act 5, and magic's fourth cast mode (Ian, 2026-11-29: "Keep its spells too"). You bind the dead as servants with summon foci in the Dark Wand, convert living mobs at the dark altar, and cast its other 102 foci at their rituals' acts. The lich form is an Act 8 reward with no bodily needs (#669). Its gear, accessories, staffs, brewing, enchanting and locating rituals and broom are cut. Bosses sit beside rungs 5-8, structures in the Frontier and Hardlands rings. Its `forge:` recipe tags are rewritten to `#c:`. Soul energy to Resonance is #645, crafting rituals to Ars' apparatus #646, in-game checks #647 (`docs/progression/families/goety.md`). A 98 MB jar (#443) |
 
 ## Bosses and dungeons
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Mowzie's Mobs | `mowzies-mobs` | 1.8.2 | LicenseRef-Mowzies-Mobs-License |  |
+| Legendary Monsters | `legendary-monsters` | 2.2.4 | ARR | Sixteen side bosses in thirteen structures (Ian, 2026-11-29), placed on Acts 2 to 8 in their rings and found with locator eyes that need the previous act's metal; drops are the act's materials, coins and discs. All gear, the summoners, warpers and Enderitium are cut; projectile immunity off so archers can fight them. Bosses family (`docs/progression/families/bosses.md`); leftovers #642, #643 |
 | YUNG's Better Dungeons | `yungs-better-dungeons` | 1.21.1-NeoForge-5.1.4 | LGPL-3.0-only |  |
 | YUNG's Better Mineshafts | `yungs-better-mineshafts` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
 | YUNG's Better Strongholds | `yungs-better-strongholds` | 1.21.1-NeoForge-5.1.3 | LGPL-3.0-only |  |
@@ -62,13 +64,16 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | YUNG's Better Witch Huts | `yungs-better-witch-huts` | 1.21.1-NeoForge-4.1.1 | LGPL-3.0-only |  |
 | YUNG's Better Nether Fortresses | `yungs-better-nether-fortresses` | 1.21.1-NeoForge-3.1.5 | LGPL-3.0-only |  |
 | YUNG's Better End Island | `yungs-better-end-island` | 1.21.1-NeoForge-3.1.2 | LGPL-3.0-only |  |
-| YUNG's Bridges | `yungs-bridges` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
+| Abridged | `abridged` | 2.0.2-neoforge-21.1 | MIT | Eleven bridges over creeks, rivers and canyons; replaced YUNG's Bridges (Ian, 2026-11-29). Needs Lithostitched. The pillager and badlands mining bridges keep chests, rewritten to Acts 1 and 3; its page warns of odd placement on Tectonic terrain (checked in the #632 boot) |
 | YUNG's Extras | `yungs-extras` | 1.21.1-NeoForge-5.1.1 | LGPL-3.0-only |  |
 | Aquamirae | `aquamirae` | 7.2.13 | LicenseRef-Obscuria-Modding-License (OML 1.3: modpacks, configs and data packs allowed; no re-hosting, no rebranding of the mod itself) | The oceans at Acts 3-5 (#327): the Ice Maze, Maze Mother (Act 4 mini), Captain Cornelia (Act 5, the Shell Horn); all its gear cut, materials kept for Tinkers (#347). Ledger: depths family |
 | Alex's Caves Continued | `alexs-caves-continued` | 1.1.3+neoforge-1.21.1 | LGPL-3.0-only | Rare cave biomes (Ian, 2026-11-29). Same line as Alex's Mobs Continued. Placed like Aquamirae: not tied to rings, with act set by depth and payout. Its bosses join the bosses family, its uranium becomes the pack's one uranium, and nuke block damage is off (#574). Ledger: depths family |
 | Lootr | `lootr` | 1.21.1-1.11.38.127 | LicenseRef-All-Rights-Reserved |  |
 | Create: Let The Adventure Begin | `create-let-the-adventure-begin` | 4.1.1 | GPL-3.0-only |  |
 | Dungeons and Taverns | `dungeons-and-taverns` | v4.4.4 | LicenseRef-All-Rights-Reserved | Taverns, illager hideouts and small dungeons (Ian, 2026-11-29). ARR, kept as a download reference. **Owes its Exile Lens tour** and a check against YUNG's set and the Commons village pools before a real world is made (#569) |
+| The Lost Castle | `the-lost-castle` | 2.1.0 | LGPL-3.0-only | Server only. A ruined castle (formerly End Remastered's) as the End's herald at Act 7 (Ian, 2026-11-29). Owes its ring placement, Lens tour and loot pass (#591) |
+| Ribbits | `ribbits` | 4.1.6 | LGPL-3.0-only | Swamp villages of frog folk who trade and play music (Ian, 2026-11-29). Traders to coins or Commons townsfolk, Lens tour, Systema name (#591). Needs Geckolib and YUNG's API |
+| Magnum Torch | `magnum-torch` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). One ward torch kept, very late tier (Act 9, Ian): it stops natural monster spawns in a large area; the emerald and amethyst torches are cut (#588). Needs Puzzles Lib |
 | Trek | `trek` | B0.6.2+mod | MIT | **On trial** (Ian, 2026-11-29: "villages off"). 150+ vanilla-style structures from a datapack shipped as a jar. Its village replacement is overridden off, because villages are Commons'. Its structures go through the #158 adoption tour, then it is kept, trimmed or cut (#573) |
 | Explorify | `explorify` | v1.6.6 | LicenseRef-All-Rights-Reserved | Small vanilla-style structures across the overworld (Ian, 2026-11-29). ARR, kept as a download reference. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569) |
 | Eternal Nether | `eternal-nether` | v21.1.3-1.21.1-NeoForge | MIT | Ian asked for Bygone Nether (2026-11-29), which has no 1.21.1 build; this is its continuation. Nether mobs (Wither Skeleton Knights, Wex, Wraithers, Corpors, Piglin Hunters) and three structures at Act 4, spaced 28-32 chunks apart so they don't crowd Incendium and YUNG's fortresses. Cutlass and shield cut. Bygone Fortress Plus stays out: YUNG's owns the fortress (`docs/progression/families/nether.md`, #647) |
@@ -80,7 +85,6 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
-| Magnum Torch | `magnum-torch` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). Diamond, emerald and amethyst torches that stop natural spawns in a large area; check they do not block invasions or Frontier boss spawns (#588). Needs Puzzles Lib |
 | Variants&Ventures | `variants-and-ventures` | neoforge-1.0.30+mc1.21.1 | CC-BY-NC-ND-4.0 | Gelid, Thicket, Verdant, Murk: zombie and skeleton subspecies by biome |
 | Creeper Overhaul | `creeper-overhaul` | 4.0.6 | ARR | 16 biome creepers; last release 2025-01 |
 | Enderman Overhaul | `enderman-overhaul` | 2.0.3 | ARR | 18 biome endermen, the scarab and the spirit; 8 pearl variants to check against the Descent gate |
@@ -89,6 +93,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Alex's Mobs Continued | `alexs-mobs-continued` | 2.3.0+1.21.1-neoforge | GPL-3.0-only | The unofficial 1.21.1 continuation of Alex's Mobs (89 mobs). The Void Worm is a mid-boss or switched off |
 | Naturalist | `naturalist` | 2.0.7 (neoforge-1.21.1) | Custom (Starfish Studios) | 47 wild animals (Ian, 2026-11-29: take both it and Alex's). Ten duplicate spawns are removed and the capture net is cut (`docs/progression/families/fauna.md`) |
 | Mobs of Mythology | `mobs-of-mythology` | 3.1.0 | ARR | Eight mythic mobs (Ian, 2026-11-29): Automaton, Kobold and Kobold Warrior, Chupacabra, Drake, Sporeling, Basilisk, Pegasus. Owes Systema names, act placement and a Lens tour; its bronze ingot is folded into the pack's Act 3 bronze, and the Kobold Spear goes through the Tinkers gear rule (#604). Needs AzureLib and SmartBrainLib |
+| Species | `species` | 4.1 | ARR | 20 fictional mobs (Ian, 2026-11-29): prehistoric hatchlings (Goober, Cruncher, Springling, Mammutilation), Wraptor, Birt, Limpet, Treeper, Flaminco, hangers, Ghoul, Wicked, Quake, Spectre. All named in the Systema. Fauna family, wave 3 (`docs/progression/families/fauna.md`): Crankbow, Harpoon, Ricoshield and Spectralibur cut by the gear rule, their verbs back as Tinkers' reflecting and grapple modifiers; Wicked Mask a worn disguise; Youth Potion at Act 3; limpet ores off. Chamber reward hook #644 |
 
 ## Terraria wave
 
@@ -99,6 +104,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Enhanced Celestials | `enhanced-celestials` | 6.0.2.6 | LGPL-3.0-only | Lunar events. Exile Core adds three quiet nights (Moth Night, Glow Tide, Aurora: fewer monsters, more critters; #458). Its own blood and harvest moons stay until the boot test. The blue moon's chest luck (diamonds, enchanted gear at any act) is emptied; fit against invasions, crops and the action bar: #613 |
 | Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
 | [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Client only. Draws gilded critters gold by name (#457), and is the route for retexturing outlier mobs |
+| Ding | `ding` | 1.5.0 | LGPL-3.0-only | Ian, 2026-11-29. A sound when the game reaches the main menu, joins a server or finishes reloading resources: a long modded load tells you it's done. Client only; needs iChunUtil |
 | Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. UI kit check: #608 |
 
 ## World generation
@@ -254,7 +260,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Diagonal Windows | `diagonal-windows` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Decor (Ian, 2026-11-29, #274); panes and bars connect diagonally |
 | Macaw's Roofs | `macaws-roofs` | 2.3.2 | LicenseRef-All-Rights-Reserved | Roofs, gutters and awnings for every vanilla wood and many stones (#320); Every Compat adds roofs for modded woods. ARR: modpack use allowed with credit and a link to its Modrinth page. Thatch roofs take `#c:thatch` (Quark's) |
 | Stoneworks | `stoneworks` | v21.1.0-1.21.1-NeoForge | MPL-2.0 | Cobbled, bricks, tiles, pillars, shingles, pavers and plates for every vanilla stone, from the stonecutter (#320). Where a block already in the pack shares a name (Quark's bricks, Create's pillars, Bits 'n' Bobs and Supplementaries tiles), Stoneworks' copy is hidden; its blocks join each stone's Chipped group; needs Puzzles Lib |
-| Woodworks | `woodworks` | 4.0.2 | LicenseRef-Abnormals-License | Ian, 2026-11-29. Cut to two looks behind Chipped: boards (of planks) and wooden chiseled bookshelves. The sawmill, chests, ladders, beehives and leaf piles are off (`config/woodworks-common.toml`; Quark, Friends & Foes and the carpentry bench do those jobs), and the plain bookshelves are hidden as Quark's twins (DESIGN-CALLS, #608). Needs Blueprint |
 | Macaw's Windows | `macaws-windows` | 2.4.2 | LicenseRef-All-Rights-Reserved | Every Macaw's mod is in (Ian, 2026-11-29). Same ARR terms as Roofs: credit and a link. Not yet in the decor ledger (#570) |
 | Macaw's Fences and Walls | `macaws-fences-and-walls` | 1.2.1 | LicenseRef-All-Rights-Reserved | Ledger and overlap with Diagonal Fences/Walls: #570 |
 | Macaw's Bridges | `macaws-bridges` | 3.1.2 | LicenseRef-All-Rights-Reserved | Ledger: #570 |
@@ -267,6 +272,8 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Macaw's Holidays | `macaws-holidays` | 1.1.2 | LicenseRef-All-Rights-Reserved | Seasonal decor. Ledger: #570 |
 | Block Runner | `block-runner` | v21.1.2-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). Walking speed by block: roads are faster by job, never by look (paths quick, pavings and pavers slightly quick), in `datapacks/exile-progression/data/blockrunner/` from `looks.json` (#615) |
 | Double Doors | `double-doors` | 7.5 | LicenseRef-All-Rights-Reserved | Both sides (Ian, 2026-11-29). A pair of doors, gates or trapdoors opens together. Needs Collective. Client check: #571 |
+| Trading Post | `trading-post` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). One block that trades with every merchant within 24 blocks. In this pack those are Commons townspeople, who keep shop for their trade at their town market's prices in coins (`world/TownShop`), and Legends' road peddlers at the square. Paid from the purse like any trade window. Needs Puzzles Lib |
+| Dusty Decorations | `dusty-decorations` | 2.3.2 | MIT | Port and market decor (Ian, 2026-11-29). Needs GeckoLib. Duplicate pieces are Chipped looks of a crafted base (`looks.json`); rope, books, pans, cutting boards and gold coin piles hidden or cut; seaglass and marine fossils generate. Furniture in `furniture/dustydecorations.json`; follow-ups #667 |
 
 ## Body, movement, combat, food
 
@@ -275,23 +282,27 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | FIrst Aid New | `first-aid-new` | 1.3.6+neoforge1.21.1 | GPL-3.0-only | Per-limb health |
 | ParCool! | `parcool` | 1.21.1-4.0.2.0 | LGPL-3.0-only | Base for the Agility skill |
 | Paragliders | `paragliders` | 21.1.5 | GPL-3.0-or-later | The one glider from Act 0, made at the loom (Tailoring); rides updrafts from every heat source in the pack and Create fans (`data/paraglider/paraglider/wind_sources/`). One stamina wheel: Paraglider and ParCool both spend Exile Core's stamina meter (compat/movement), so Agility's discount covers them. Spirit Orbs from the pack's dungeons and bosses. Replaces the Create Ornithopter Glider (Ian, 2026-11-29) |
-| Jump Over Fences | `jump-over-fences` | 1.6.1 | MIT | Both sides (Ian, 2026-11-29). Players hop fences and walls with a plain jump. Animals, townsfolk and invaders still can't, so pens and walls hold. ParCool's vault is for sprinting over low cover; this is a standing hop (#647) |
+| Jump Over Fences | `jump-over-fences` | 1.6.1 | MIT | Both sides (Ian, 2026-11-29). Players hop fences and walls with a plain jump, earned at an Agility level (Ian; Core hook #670, free until it lands). Animals, townsfolk and invaders still can't, so pens and walls hold. ParCool's vault is for sprinting over low cover; this is a standing hop (#647) |
 | Better Combat | `better-combat` | 2.4.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Try first with Tinkers tools |
 | GraveStone Mod | `gravestone-mod` | neoforge-1.21.1-1.0.40 | LicenseRef-All-Rights-Reserved | Try first |
 | RightClickHarvest | `rightclickharvest` | 4.7.2+1.21.1 | MIT | Right-click harvest and replant; Farming XP and soil rules; Quark's Simple Harvest off (#101) |
 | Tide (our fork) | — (built from `mods/tide`) | 2.1.1 (upstream 876b95f) | MPL-2.0 | The one fishing engine (#322): catch tables by biome, depth, weather, time and moon, lava and void fishing, the minigame. Fork adds catch gates (Fishing opens waters by level, Exile Core) and crate catches; journal off by config (Ledger page #350); needs Cloth Config. Ledger `fishing.csv` |
 | Farmer's Delight | `farmers-delight` | 1.21.1-1.3.4 | MIT | Comfort and Nourishment cut by config |
-| [Let's Do] Vinery | `lets-do-vinery` | 1.5.6 | LicenseRef-custom | Winemaking (Ian, 2026-11-29, lean fit). The Brewin' and Chewin' keg stays the fermenter; Vinery's barrel only makes and ages wine. Apple press hidden (one cider), winemaker trader and its trees off. Food rows, Cooking XP, Serene Seasons tags and decor in the furniture catalogue (#572) |
-| Alex's Mobs Continued Delight | `alexs-mobs-continued-delight` | 1.0.1+1.21.1-neoforge | CC-BY-NC-ND-4.0 | Farmer's Delight dishes from Alex's Mobs drops; dishes from cut items get cut (#575) |
-| Alex's Caves Continued Delight | `alexs-caves-continued-delight` | 1.0.0+1.21.1-neoforge | CC-BY-NC-ND-4.0 | Farmer's Delight cuts and dishes from cave foods (#575) |
 | Ocean's Delight | `oceans-delight` | 1.0.4 | MIT | Farmer's Delight dishes from squid, guardians and the sea (Ian, 2026-11-29). Not yet in the food ledger (#577) |
 | Rustic Delight | `rustic-delight` | 1.7.1 | MIT | Bell peppers in eight colours, pancakes and cheesecakes (Ian, 2026-11-29). Coffee (Create Cafe's job), cotton, calamari, emerald trades and potions are off by config (DESIGN-CALLS, food and camp). Food ledger rows still owed (#605) |
 | Healing Campfire | `healing-campfire` | 1.21.1-7.1 | ARR | Server only (Ian, 2026-11-29). Regeneration I within 6 blocks of a *lit* campfire, for players and passive mobs. Exile Core's campfires burn out and go out in rain, so the fuel is the price (`config/serilum/healingcampfire.json`). Needs Collective |
 | Crops Love Rain | `crops-love-rain` | 3.2.2 | MIT | Server only (Ian, 2026-11-29). Crops under open rain grow faster. Kept as shipped as the wet side of the rainfall bands (#21); revisit with them so it doesn't stack with irrigation (#475) |
+| Expanded Delight | `expanded-delight` | 0.1.4-neoforge (beta) | MIT | Farmer's Delight crops and dishes (cinnamon, peanuts, sweet potatoes, chili, juices) (Ian, 2026-11-29). Not yet in the ledger (#590) |
+| Barbeque's Delight | `barbeques-delight-forge` | 1.3.0 | MIT | Grill, skewers and seasonings for Farmer's Delight (Ian, 2026-11-29). The grill is the pack's one grill, an Act 1 kitchen station; seasonings hidden (no recipes, and Core strips their effects). Food ledger and `foods/barbequesdelight.json` |
+| Crabber's Delight | `crabbers-delight` | 1.3.1 | MIT | Crab traps, palm trees and seafood dishes for Farmer's Delight (Ian, 2026-11-29). Quark owns the crab, so its crab, claw and crab items are cut and its dishes take Quark's crab legs; the trap catches only shellfish by bait (Tide is the one fishing engine); lures, worms, notes, conch, pearls and fish plaque cut; palm wood kept (`pack/config/crabbersdelight-common.toml`; follow-ups #667) |
 | Ube's Delight | `ubes-delight` | neoforge-1.21.1-0.4.15 | MIT | Filipino crops and dishes (ube, garlic, ginger, lemongrass; halo-halo, lumpia, pandesal, sisig) for Farmer's Delight, with a kalan stove and rolling pins (Ian, 2026-11-29). Jar-in-jar MidnightLib. Not yet in the food ledger (#598) |
 | Miner's Delight | `miners-delight` | 1.4.5 | LicenseRef-All-Rights-Reserved | Cave cooking for Farmer's Delight: cave carrots, arthropod, bat and squid dishes, soups in copper cups, its own copper pot (Ian, 2026-11-29). Needs Lodestone. Not yet in the food ledger (#598) |
 | Incubation | `incubation` | 1.21.1-5.0.2 | LicenseRef-Abnormals-License | Hay and twig nests that chickens lay in, egg crates, fried and scrambled eggs, village coops (Ian, 2026-11-29). Ian wants every bird to nest, not only chickens (#599). Its fried egg doubles Farmer's Delight's (#598). Needs Blueprint |
+| Kaleidoscope Cookery | `kaleidoscope-cookery` | 1.7.0-neoforge+mc1.21.1 | CC-BY-NC-SA-4.0 | Pot, stove and wok cooking with East Asian dishes (Ian, 2026-11-29). Its cookware must become a kitchen station or fold into ours, since there is one kitchen (#590) |
 | Immersive Melodies | `immersive-melodies` | 0.8.5+1.21.1 | GPL-3.0-only | Playable instruments with songs and animations, for the Bard (Ian, 2026-11-29). How they become the Bard's instruments: #576 |
+| [Let's Do] Vinery | `lets-do-vinery` | 1.5.6 | LicenseRef-custom | Winemaking (Ian, 2026-11-29, lean fit). The Brewin' and Chewin' keg stays the fermenter; Vinery's barrel only makes and ages wine. Apple press hidden (one cider), winemaker trader and its trees off. Food rows, Cooking XP, Serene Seasons tags and decor in the furniture catalogue (#572) |
+| Alex's Mobs Continued Delight | `alexs-mobs-continued-delight` | 1.0.1+1.21.1-neoforge | CC-BY-NC-ND-4.0 | Farmer's Delight dishes from Alex's Mobs drops; dishes from cut items get cut (#575) |
+| Alex's Caves Continued Delight | `alexs-caves-continued-delight` | 1.0.0+1.21.1-neoforge | CC-BY-NC-ND-4.0 | Farmer's Delight cuts and dishes from cave foods (#575) |
 | Brewin' And Chewin' | `brewin-and-chewin` | 4.5.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | The keg: fermenting drinks, cheese and preserves (needs Farmer's Delight; jar-in-jar Greenhouse Config). Ledger family `brewing`; drinks are fluids through Exile Core's beverage table |
 | Cultural Delights | `cultural-delights` | 0.19.8-1.21.1 | LicenseRef-All-Rights-Reserved | Farmer's Delight dishes and crops from around the world (Ian, 2026-11-29). Crops another mod already grows are merged into one; foods in Exile Core's food table, Cooking and Farming XP, Serene Seasons tags. Incompatible with Cook's Collection (not in the pack). Ledger family `food` |
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
@@ -351,7 +362,13 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | Simple Voice Chat | `simple-voice-chat` | neoforge-1.21.1-2.6.22 | LicenseRef-All-Rights-Reserved |  |
 | Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: in singleplayer Distant Horizons calls it before it loads and crashes world creation (#151) |
 | Auth Me | `auth-me` | 9.0.1+1.21.1 | MIT | Client only. Re-logs into a Microsoft account from the "invalid session" disconnect screen, so nobody restarts the launcher mid-session (Ian, 2026-11-29) |
+| TrashSlot | `trashslot` | 21.1.11+neoforge-1.21.1 | ARR | Both sides. A delete slot in the inventory screen (Ian, 2026-11-29); Trash Cans, the block, stays cut. UI kit check (#592). Needs Balm |
+| Fast Scrolling | `fast-scrolling` | 3.0.1 | Apache-2.0 | Client only. Smooth, fast scrolling in lists and recipe viewers (Ian, 2026-11-29). Needs Kiwi |
+| Flerovium | `flerovium` | 1.2.1 (beta) | LGPL-3.0-only | **On trial.** Client only (Ian, 2026-11-29). Faster item, particle and entity rendering (backface culling, fast math, LOD); needs Sodium, already in. Check it with Iris and Exile Lantern, Create's Flywheel contraptions and EMI's item lists (#588) |
+| Immersive UI | `immersive-ui` | 0.3.3 | ARR | Client only. Cursor item trails and wiggle, smooth hotbar selector (Ian, 2026-11-29). UI kit check (#592). Needs OctoLib |
+| Simple Hats | `simple-hats` | 1.21.1-Neo-0.4.1 | LicenseRef-Multiple | Cosmetic hats from hat bags (Ian, 2026-11-29). Slot vs the accessory pool, loot by act (#592). Needs owo-lib |
 | Chat Heads | `chat-heads` | 0.15.7 | MPL-2.0 | Client only. The speaker's head beside each chat line (Ian, 2026-11-29) |
+| What Are They Up To | `what-are-they-up-to` | 1.21.0-1.2.7 | LicenseRef-All-Rights-Reserved | Both sides. Shows what other players are doing (typing, in a menu, idle) with poses and icons above them. Needs CoroUtil, already in (Ian, 2026-11-29) |
 | Let Me Despawn | `lmd` | 1.26.11.1 | LGPL-3.0-only | Server only. Mobs that picked up an item despawn as usual, dropping it, so they don't pile up and cost ticks (Ian, 2026-11-29). Needs Almanac |
 | What Are They Up To | `what-are-they-up-to` | 1.21.0-1.2.7 | LicenseRef-All-Rights-Reserved | Both sides. Shows what other players are doing (typing, in a menu, idle) with poses and icons above them. Needs CoroUtil, already in (Ian, 2026-11-29) |
 | Scholar | `scholar` | 1.2.11 | GPL-3.0-only | Both sides (Ian, 2026-11-29). Two-page book editing and reading, formatting, dyed books, mobs that sometimes carry a book. No items or recipes of its own; kept as shipped |
@@ -383,6 +400,7 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | FerriteCore | `ferrite-core` | 7.0.3-neoforge | MIT |  |
 | Lithium | `lithium` | mc1.21.1-0.15.4-neoforge | LGPL-3.0-only |  |
 | spark | `spark` | 1.10.124-neoforge | GPL-3.0-only |  |
+| Observable | `observable` | 5.4.4+neoforge | MPL-2.0 | Ian, 2026-11-29. Its one job beside spark: it shows in the world which entities and block entities cost the server tick (an overlay), where spark samples threads. Admin use only. Needs Kotlin for Forge and Architectury API (already in) |
 | Dynamic FPS | `dynamic-fps` | 3.11.4 | MIT | Client only; less load in the background (Ian, 2026-11-29) |
 | Controlling | `controlling` | 19.0.7 | MIT | Client only; search for key bindings (Ian, 2026-11-29) |
 | Distant Horizons | `distanthorizons` | 3.3.3-1.21.1 | LGPL-3.0-only | Optional, client. Side set to client: on the server it crashed world creation through its Chunky hook (BOOT-TEST.md) |
@@ -396,7 +414,6 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | Krypton Reno | `krypton-fnp` | 0.2.28.1-1.21.1 | LGPL-3.0-only | Both sides. NeoForge port of Krypton (the original is Fabric only): leaner networking stack, less bandwidth and CPU per player (Ian, 2026-11-29) |
 | Clumps | `clumps` | 19.0.0.1 | MIT | Both sides. Experience orbs merge into one, so mob farms and Create crushers don't flood the server with orb entities (Ian, 2026-11-29) |
 | BetterF3 | `betterf3` | 11.0.3 | MIT | Client only. A sorted, coloured, configurable F3 screen. Needs Cloth Config, already in (Ian, 2026-11-29) |
-| Flerovium | `flerovium` | 1.2.1 (beta) | LGPL-3.0-only | **On trial.** Client only (Ian, 2026-11-29). Faster item, particle and entity rendering (backface culling, fast math, LOD); needs Sodium, already in. Check it with Iris and Exile Lantern, Create's Flywheel contraptions and EMI's item lists (#588) |
 
 ## Look, sound and feel (client only)
 
@@ -429,18 +446,24 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Critters and Companions | `critters-and-companions` | 2.7.0 | LicenseRef-All-Rights-Reserved | Otter, ferret, koi, dragonfly, red panda, jumping spider (silk), bugs and tameable beetles. Its snail is off |
+| More Mob Variants: Renewed | `more-mob-variants-renewed` | V1.0.0 | CC0-1.0 | Variants of the older vanilla mobs (NBT, data-driven) (Ian, 2026-11-29). A port: the original is Fabric/Forge only; taken over "Modernized" for its licence. Spawn rules vs the rings (#592) |
 | Hybrid Birds | `hybrid-birds` | mc1.21.1-1.3.4-neoforge | LicenseRef-All-Rights-Reserved | Poultry (goose, turkey, rooster, guinea fowl; its duck is off, #614) and coast and river birds (swan, puffin, seagull, pelican, albatross, peacock) |
+| Spawn | `spawn-mod` | 4.0.8-1.21.1 | ARR | Sea and coast life (seal, sunfish, tuna, herring, octopus, sea cow, seahorse, clams, crabs), ants and anthills, snails, hamsters, dodos, iguanas (Ian, 2026-11-29), with ten coast and island biomes on the act rings (`docs/biomes.md`). Keeps the seal, angler fish, clam, ant and snail over Alex's and Naturalist's; its coastal crab is off (Friends&Foes keeps it); casting net and crab claw cut. Fauna family wave 3; leftovers #644. Its land biomes need Blueprint. Needs Teal Lib |
 | Duckling | `duckling` | 5.0.1 (built for 1.21) | LicenseRef-All-Rights-Reserved | Ian, 2026-11-29. Owns the duck (Ian, #614): river ducks, Hybrid Birds' duck off and its items merged. The swamp quackling's emerald trades wait on the merchant hook (#640) |
+| Animal Feeding Trough | `animal_feeding_trough` | 1.1.2+1.21(.1)-neoforge | MIT | The one trough (Ian, 2026-11-29): livestock feed themselves from it. Act 1, Farming 10 (Husbandry when it lands, #540); Farm & Charm's feeding trough is cut. Needs Architectury API (already in) |
 
 ## Libraries and dependencies
 
 | Mod | Slug | Version | License | Needed by |
 |---|---|---|---|---|
-| Blueprint | `blueprint` | 1.21.1-8.2.0 | LicenseRef-Abnormals-License | Autumnity, Woodworks, Incubation (Team Abnormals' library; its `EggLayer` interface is the nest hook, #599) |
+| Blueprint | `blueprint` | 1.21.1-8.2.0 | LicenseRef-Abnormals-License | Autumnity, Incubation, Spawn's land biomes (Team Abnormals' library; its `EggLayer` interface is the nest hook, #599) |
 | Lodestone | `lodestonelib` | 1.21.1-1.8.2 | LGPL-3.0-only | miners-delight |
-| Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options and Crafting Tweaks; both sides since Crafting Tweaks came in (2026-11-29) |
 | Configurable | `configurable` | 3.5.3+1.21.1 | MIT | Asked for by Ian (2026-11-29); no mod in the pack needs it yet. A config library (decentralised settings) for a later mod or for ours |
 | Integrated API | `integrated-api` | 1.21.1-1.10.0 | AGPL-3.0-only | integrated-aether |
+| Kiwi | `kiwi` | 15.8.7 | MIT | For Fast Scrolling; client only |
+| OctoLib (ShatterLib) | `shatterbyte-lib` | 0.6.3.3+1.21 | ARR | For Immersive UI; client only |
+| Fzzy Config | `fzzy-config` | 0.7.7+fix1+1.21+neoforge | LicenseRef-TDL-M | emi-loot (both sides) |
+| Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options and Crafting Tweaks; both sides since Crafting Tweaks came in (2026-11-29) |
 | Moog's Structure Lib | `moogs-structure-lib` | 3.4.2 | MIT | For Moog's Voyager Structures |
 | MidnightLib | `midnightlib` | 1.10.0+1.21.1 | MIT | For Cull Leaves; client only |
 | Almanac | `almanac` | 1.26.11.1 | LGPL-3.0-only | For Let Me Despawn; server only |
@@ -459,21 +482,22 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Create: Dragons Plus | `create-dragons-plus` | 1.11.9 | LGPL-3.0-or-later | create-enchantment-industry |
 | DragonLib | `dragonlib` | 3.0.29+1.21.1-neoforge | GPL-3.0-or-later | create-pantographs-and-wires |
 | Geckolib | `geckolib` | 4.9.5 | MIT | mowzies-mobs, oritech, create-pantographs-and-wires, aquamirae, critters-and-companions, hybrid-birds |
+| Teal Lib | `teallib` | 1.3 | LicenseRef-Teal-License | spawn-mod (mob and block variants) |
 | Fragmentum | `fragmentum` | 5.4.0+1.21.1-neoforge | LicenseRef-Obscuria-Ecosystem | aquamirae |
 | Hybrid API | `hybrid-api` | 1.2.0 | MIT | hybrid-birds |
 | YetAnotherConfigLib | `yacl` | 3.8.2+1.21.1-neoforge | LGPL-3.0-or-later | critters-and-companions |
 | GlitchCore | `glitchcore` | 2.1.0.2 (beta) | LicenseRef-All-Rights-Reserved | serene-seasons |
 | GuideME | `guideme` | 21.1.22 | LicenseRef-Multiple-OSS-Licenses | ae2 |
 | JamLib | `jamlib` | 1.3.6+1.21.1 | MIT | rightclickharvest |
-| Kotlin for Forge | `kotlin-for-forge` | 5.13.0 | LGPL-2.1-only | create-track-map-unofficial-fork, create-harmonics |
-| Fzzy Config | `fzzy-config` | 0.7.7+fix1+1.21+neoforge | LicenseRef-TDL-M | emi-loot (both sides) |
+| Kotlin for Forge | `kotlin-for-forge` | 5.13.0 | LGPL-2.1-only | create-track-map-unofficial-fork, create-harmonics, observable |
+| iChunUtil | `ichunutil` | 1.0.3 | LGPL-3.0-only | ding |
 | Iron's Lib | `irons-lib` | 1.21.1-2.4.0 | LicenseRef-All-Rights-Reserved | irons-spells-n-spellbooks (missing, added at boot test) |
 | Mechanicals Lib | `mechanicals-lib` | 1.21.1-1.1.6 | LGPL-3.0-only | create-mechanical-extruder |
 | Moonlight Lib | `moonlight` | 1.21.1-3.8.5 | LicenseRef-LGPL-with-additional-dependency-clause | supplementaries |
 | Patchouli | `patchouli` | 1.21.1-93-neoforge | CC-BY-NC-SA-3.0 | apotheosis; Pulled in by Apotheosis. Its book is a screen; keep hidden per no-menus (#38) |
 | Petrolpark's Library | `petrolpark` | 1.21.1-1.5.14 (beta) | LicenseRef-All-Rights-Reserved | petrols-parts (needs >= 1.5.13) |
 | Placebo | `placebo` | 1.21.1-9.9.4 | MIT | apothic-attributes, apothic-enchanting, apothic-spawners |
-| Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | magnum-torch, better-animations-collection, diagonal-fences, diagonal-walls, diagonal-windows, stoneworks |
+| Puzzles Lib | `puzzles-lib` | v21.1.66-mc1.21.1+neoforge | MPL-2.0 | magnum-torch, better-animations-collection, diagonal-fences, diagonal-walls, diagonal-windows, stoneworks, trading-post |
 | Collective | `collective` | 8.88 | ARR | just-mob-heads, double-doors |
 | Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns |
 | Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Runs Curios items on Accessories so there is one slot screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension` |
@@ -490,7 +514,7 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Ritchie's Projectile Library | `rpl` | 2.1.2 | MIT | create-big-cannons |
 | Strut Your Stuff (Struts) | `strut-your-stuff` | 1.3.1 | MIT | create-bits-n-bobs |
 | Tom's Simple Storage Mod | `toms-storage` | 1.21-2.4.2 | MIT | create-contraption-terminals; FLAG: pulled in by Contraption Terminals; second storage network vs AE2 (#49) |
-| YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-witch-huts, yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses, yungs-bridges |
+| YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-witch-huts, yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses |
 | Zeta | `zeta` | 1.1-41 | CC-BY-NC-SA-3.0 | quark |
 
 ## CurseForge only (added with `packwiz curseforge add` on the Mac, 2026-11-28)
@@ -520,15 +544,20 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | Destroy, Northstar, Interactive, Steam 'n' Rails official, Dynamic Village, Blazing Hot | 1.20.1 only (design doc) | Out unless ported |
 | Debugify | Modrinth's 1.21.1 builds are Fabric only (Forge builds stop before 1.21) | Out (asked for 2026-11-29). It patches vanilla bugs from Mojira; no NeoForge port exists to take its place |
 | Euphonium | Its NeoForge build is a Fabric jar that needs Sinytra Connector and Forgified Fabric API | Port it natively and let it replace AmbientSounds (Ian, 2026-11-29, [#612](https://github.com/cybersicilian/friendsgiving-mc-27/issues/612)) |
+| Exordium | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
+| Grass Overhaul | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
+| Hearth & Home | Builds stop at 1.20.1 | Out (asked for 2026-11-29); Let's Do Hearth & Timber is in the pack |
 
 ## Not added on purpose
 
 Mekanism and Thermal (Oritech instead), Aquaculture 2 (Tide is the one fishing engine, #322), Cooking for Blockheads (our own kitchen),
 Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied Mekanistics, Waystones, Xaero's,
 Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, KubeJS (data packs instead).
+- Tool Trims (asked for 2026-11-29): it trims only vanilla tools, which the pack cuts, and its five chest loot tables lose to `datapacks/exile-progression`. Tinkers armor already takes trims at the Tinker Station; Tinkers tools get the same in #628 (gear design call 9).
 - Brought back 2026-11-29 (Ian): Ars Nouveau, Botania and Modonomicon (with Neo Vitae), rooted in the one magic (docs/progression/magic-roots.md, #382).
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
 - Removed 2026-11-29 (Ian): Create: Ornithopter Glider. Paragliders is the one glider (rule 1: both rode updrafts and couldn't climb). Its ledger rows stay as cuts with `replaced_by` `paraglider:paraglider`; its recipe stubs are written by `tools/progression/generators/vehicles/gen_dp.py`.
+- Woodworks (added and dropped 2026-11-29, Ian): after its duplicates were cut (sawmill, chests, ladders, beehives, leaf piles, bookshelves) only boards and wooden chiseled bookshelves were left, two looks not worth a mod (#608).
 
 ## Set aside
 

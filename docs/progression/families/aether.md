@@ -4,7 +4,7 @@ Fitted 2026-11-29 to Ian's verdicts on [the proposal](../../inspiration/2026-11-
 the Gale Orrery, gated by a dimension-lock hook, bosses as side bosses with plans later, the drafted roles and cuts.
 Ian chose 1.5.10 plus Integrated Aether over porting The Aether II (no 1.21.1 build). Ledger: `ledger/aether.csv`
 (530 rows, every one of the 629 item and block ids covered). Generator: `tools/progression/generators/aether/gen_aether.py
-INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger and the data pack files below.
+INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger, the Aether's recipe rule file and the data pack files below.
 
 ## The act ladder
 
@@ -25,7 +25,7 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger and the
   portals, Immersive Portals compatibility off (so travel fires NeoForge's event), `tools_debuff` off (Tinkers tools
   mine Aether blocks at full speed), ambrosium not edible, gummy swets feed rather than heal, no golden feather or
   valkyrie cape in loot, accessory and skins buttons hidden.
-- **Recipes** (`datapacks/exile-progression/data/aether/recipe/`, 176 removed): every gear, glove, trim, dart,
+- **Recipes** (176 removed, by Exile Core's recipe rules: `data/exile_core/exile/recipe_rules/progression/aether.json`): every gear, glove, trim, dart,
   accessory and parachute recipe; all 97 Altar repairs; the 9 Freezer recipes; the 10 Altar enchantings; the skyroot
   buckets; the book of lore. Five Altar conversions moved to Botania's mana pool (`recipe/exile/infusion/`):
   enchanted gravitite 5000 mana, golden aercloud 2000, healing stone 1500, quicksoil glass 1000, enchanted berry 500.
@@ -44,7 +44,7 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger and the
 
 | Cut | Replaced by |
 | --- | --- |
-| All Aether tools, weapons, armour, gloves and trims, darts and shooters, the phoenix bow, staffs, lances, hammers | Tinkers + Apotheosis (zanite and gravitite as materials, #633) |
+| All Aether tools, weapons, armour, gloves and trims, darts and shooters, the phoenix bow, staffs, lances, hammers | Tinkers + Apotheosis (zanite and gravitite are Exile Tinkers materials) |
 | 20 accessories (capes, pendants, rings, shield of repulsion, regeneration stone, iron bubble, golden feather) | Curios accessories (Artifacts, Exile Core's pool) |
 | Golden and cold parachutes | Aerclouds, and Exile Tinkers' wings from the Orrery Gimbal |
 | Life shards | Exile Core's food-variety hearts (#21) |
@@ -52,13 +52,23 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger and the
 | Freezer | Vanilla ice, packed ice, blue ice and obsidian |
 | Overworld ruined portals | The dimension lock |
 
-## Hooks (issues)
+## Materials (#633, #634)
 
-- #633: Exile Tinkers materials, zanite **Plunge** and gravitite **Uplift**.
-- #634: ambrosium as Alchemy's healing salt, golden amber seals (spoilage stops), icestone cools a room.
-- #635: boss plans for the Slider, Valkyrie Queen, Sun Spirit and the four Keepers.
-- #636: the in-world checks (the lock, the Slider vs Tinkers picks, the accessory tab, gravitite's tier, level bands,
-  Integrated Aether's structures and loot, extinguishing).
+| Material | Verb | Where |
+| --- | --- | --- |
+| Zanite | Cling: a zanite tool used on a block while falling bites in and stops the fall | `exile_tinkers:zanite`, `ClingModifier` |
+| Gravitite | Uplift: a full hit throws the target about three blocks up | `exile_tinkers:gravitite`, `UpliftModifier` |
+| Ambrosium | The light that burns in the Aether (its torches stay lit); the Incubator's fuel | the Aether's own |
+| Golden amber | Seals: the Alchemy bench's sealed finish, beside beeswax (C11, Ian's call) | `exile_core/exile/alchemy_finishes/aether.json` |
+| Icestone | Freezes the fluids beside it, water to ice and lava to obsidian; a `room_cold` source | the Aether's own; `exile_core:room_cold` via the data pack |
+
+Zanite, ambrosium and icestone changed from the drafts when each collided with a verb the pack already had (DESIGN-CALLS,
+aether 1-4).
+
+## Open (issues)
+
+- #635: boss plans for the Slider, Valkyrie Queen, Sun Spirit and the four Keepers (`docs/bosses/aether-side-bosses.md`).
+- #636: the in-world checks, at the #632 boot.
 
 ## Requests to other families
 

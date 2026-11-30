@@ -141,6 +141,53 @@
           ]}
       }
     },
+    "expandeddelight": {
+      "name": "Expanded Delight",
+      "subsystems": {
+        "crops": {"name": "Asparagus, sweet potato, chili, peanut, cranberries and cinnamon trees", "pillar": "settle", "act": 0,
+          "role": "Wild patches planted into fields and the cinnamon tree: the vegetables, berries and spice the kitchen lacked (#590).",
+          "takes": [
+            {"from": "minecraft:farming", "via": "place", "what": "farmland and the wild patches"},
+            {"from": "sereneseasons:seasons", "via": "hook", "what": "growing seasons"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 1"}
+          ]},
+        "salt": {"name": "Rock salt", "pillar": "make", "act": 0,
+          "role": "The pack's first salt: rock salt ore crushed on the cutting board into ChemLib sodium chloride, before Garnished's Act 3 chain.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "salt ore under the oceans"},
+            {"from": "farmersdelight:kitchen", "via": "gate", "what": "the cutting board"},
+            {"from": "tconstruct:tools", "via": "gate", "what": "a pick crushes the rock"}
+          ]},
+        "pantry": {"name": "Juicer, casks, jams, cheese and dishes", "pillar": "survive", "act": 1,
+          "role": "Two verbs no other kitchen has: the juicer presses fruit into juice, and casks age milk into cheese wheels; jams and dishes build on them.",
+          "leaf": "Eaten: the dishes end in the body through the food table.",
+          "takes": [
+            {"from": "expandeddelight:crops", "via": "material", "what": "the new crops"},
+            {"from": "expandeddelight:salt", "via": "material", "what": "salt"},
+            {"from": "farmersdelight:kitchen", "via": "part", "what": "the pot and board"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "kaleidoscope_cookery": {
+      "name": "Kaleidoscope Cookery",
+      "subsystems": {
+        "wok": {"name": "The wok, stockpot, steamer, teapot and rice bowls", "pillar": "survive", "act": 1,
+          "role": "The in-world cuisine: stir-fry in a wok with oil and the kitchen shovel, simmer under a stockpot lid, steam buns, brew tea; on any Farmer's Delight heat source, for its own dishes only.",
+          "leaf": "Eaten: the dishes end in the body through the food table.",
+          "takes": [
+            {"from": "farmersdelight:kitchen", "via": "gate", "what": "the stove (heat) and the cutting board (its cuts)"},
+            {"from": "farmersdelight:crops", "via": "material", "what": "rice, tomato"},
+            {"from": "expandeddelight:crops", "via": "material", "what": "chili"},
+            {"from": "create:processing", "via": "material", "what": "flour (#c:flours/wheat) and oil from the millstone"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
     "culturaldelights": {
       "name": "Cultural Delights",
       "subsystems": {

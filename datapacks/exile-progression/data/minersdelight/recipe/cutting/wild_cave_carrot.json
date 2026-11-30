@@ -1,0 +1,39 @@
+{
+  "ingredients": [
+    {
+      "item": "minersdelight:wild_cave_carrots"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "minecraft:string"
+      }
+    },
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "minecraft:string"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "minersdelight:cave_carrot"
+      }
+    },
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 2,
+        "id": "minersdelight:cave_carrot"
+      }
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/shear"
+  },
+  "type": "farmersdelight:cutting"
+}

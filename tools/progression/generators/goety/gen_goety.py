@@ -9,10 +9,11 @@ the jade biome tag and the switched-off natural spawns. The design is docs/progr
 that wait on Ian are in docs/progression/DESIGN-CALLS.md ("Goety"). Rerunning is safe: it rewrites the same files.
 
 Goety's one verb here is necromancy: bind the dead (and a few beasts) as servants that persist, follow, guard and take
-orders. Everything else it does belongs to another mod already and is cut: its gear (Tinkers), its accessories
-(Curios pool), its elemental foci (Iron's named spells and Ars' glyphs), its brewing (Exile alchemy), its enchanting
-rituals (Apothic Enchanting), its locating rituals and teleports (maps and the atlas), its flight (Act 9) and its
-crushing (Create).
+orders. Its other foci stay too (Ian, 2026-11-29: "Keep its spells too"): Goety is magic's fourth cast mode, a focus
+in the Dark Wand, and each focus opens at its ritual's act. The lich form stays as a late reward with no bodily needs
+(#669). Everything else belongs to another mod already and is cut: its gear (Tinkers), its accessories (Curios pool),
+its brewing (Exile alchemy), its enchanting rituals (Apothic Enchanting), its locating rituals and teleport (maps and
+the atlas), and its broom (flight waits for Act 9).
 """
 import copy, csv, glob, json, os, re, sys
 
@@ -28,12 +29,13 @@ TINKERS = "Tinkers + Apotheosis (gear family)"
 ACCESSORY = "Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)"
 SPELLS = "Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)"
 NECRO = "Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning)"
+CRAFTED = "Goety's spells: a dark altar ritual"
 ALTAR = "goety:dark_altar"
 
-# --- what stays: the necromancer's foci -------------------------------------------------------------------
-# Foci that raise, bind, call or command servants. Every other focus is an elemental, utility or movement spell that
-# Iron's Spells or Ars Nouveau already casts. The list is read from the foci's names and the servant entities;
-# what each one summons is checked in the #632 boot.
+# --- the foci -------------------------------------------------------------------------------------------------
+# Every focus stays (Ian's call, 2026-11-29). These raise, bind, call or command servants and train Summoning; the rest
+# are Goety's spells and train Channeling. The list is read from the foci's names and the servant entities; what each
+# one summons is checked at the #632 boot (#647).
 SUMMON_FOCI = {
     "rotting": "zombie servants", "osseous": "skeleton servants", "spooky": "wraith servants", "vexing": "vex servants",
     "ghastly": "mini-ghast servants", "slimy": "slime servants", "hogging": "hoglin servants",
@@ -66,7 +68,6 @@ OTHER_CUTS = {
     "haunted_broom": ("Flight waits for Act 9 (the Flügel Tiara; Exile Tinkers' wings)", "Flight"),
     "flying_ointment": ("Flight waits for Act 9 (the Flügel Tiara; Exile Tinkers' wings)", "Flight"),
     "arca_compass": ("Exile Wilderness maps and the atlas (#485, #520)", "Locates structures"),
-    "undeath_potion": ("none: hunger is the meals system's base (Exile Core)", "The lich form ignores hunger; design call Goety 3"),
     "dark_anvil": ("Tinkers repair at the forge", "Second repair route"),
     "chipped_dark_anvil": ("Tinkers repair at the forge", "Second repair route"),
     "damaged_dark_anvil": ("Tinkers repair at the forge", "Second repair route"),
@@ -84,7 +85,7 @@ CUT_RITUALS = {"goety:enchant": ("Apothic Enchanting (gear family)", "Enchanting
                "goety:locate": ("Exile Wilderness maps and the atlas (#485, #520)", "Locates a structure"),
                "goety:teleport": ("Immersive Portals and the maps (#485)", "Teleport to a waystone")}
 CUT_TYPES = {"goety:brewing": "Exile Core alchemy and the brewing family", "goety:cauldron": "Exile Core alchemy and the brewing family",
-             "goety:cauldron_sus": "Exile Core alchemy and the brewing family", "goety:pulverize": "Create's crushing wheels and millstone (one mod per job)"}
+             "goety:cauldron_sus": "Exile Core alchemy and the brewing family"}
 # Goety 3.2.3 still names 1.20 `forge:` tags, which NeoForge 21.1 leaves empty: every kept recipe is rewritten to
 # the pack's `#c:` tags (rule 7). Paths not listed keep their name under `c:`.
 FORGE_TO_C = {"cobblestone": "cobblestones", "cobblestone/mossy": "cobblestones/mossy", "glass": "glass_blocks",
@@ -190,9 +191,6 @@ def classify(d):
         if p.endswith("_spawn_egg"):
             continue
         if p.endswith("_focus"):
-            f = p[:-6]
-            if f not in SUMMON_FOCI:
-                out[p] = ("cut", SPELLS, "Elemental, utility or movement focus (cast is Iron's or Ars')")
             continue
         if RENDER_ONLY.search(p):
             out[p] = ("hide", "", "Model or state variant, never an item in hand")
@@ -265,9 +263,23 @@ def ledger_rows(d, cuts):
     rows.append(row(f"{NS}:dark_wand", "Dark Wand", "item", 5, NECRO, ALTAR, "summoning", 30,
                     notes="The necromancer's one caster: holds a focus (Iron's foci fight, Ars' wands compose, this binds)"))
     rows.append(row(f"{NS}:focus_bag", "Focus Bag", "item", 5, NECRO, notes="Carries foci"))
-    for f, what in sorted(SUMMON_FOCI.items()):
-        rows.append(row(f"{NS}:{f}_focus", name_of(d, f"{NS}:{f}_focus"), "item", 5, NECRO, ALTAR, "summoning", 30,
-                        notes=f"Necromancy: {what}. Trains Summoning (hook #99)"))
+    makers = {result_id(r): r.get("craftType") for r in d["recipes"].values() if isinstance(r, dict)}
+    for i in sorted(x for x in d["items"] if x.endswith("_focus")):
+        f = i.split(":", 1)[1][:-6]
+        act = CRAFT_ACT.get(makers.get(i), 5)
+        if f in SUMMON_FOCI:
+            rows.append(row(i, name_of(d, i), "item", act, NECRO, ALTAR, "summoning", LEVEL[act],
+                            notes=f"Necromancy: {SUMMON_FOCI[f]}. Trains Summoning (hook #99)"))
+        elif f == "flying":
+            rows.append(row(i, name_of(d, i), "item", 9, "Flight waits for Act 9; its ritual takes an elytra", ALTAR,
+                            "channeling", 65, change="gate", mech="datapack", notes="Goety spell; its ritual takes a prometheum ingot (Act 9) in place of one shulker shell"))
+        else:
+            rows.append(row(i, name_of(d, i), "item", act, f"A dark altar ritual ({makers.get(i) or 'crafted'})", ALTAR,
+                            "channeling", LEVEL[act], notes="Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"))
+    rows.append(row(f"{NS}:undeath_potion", "Potion of Transformation (the lich form)", "item", 8,
+                    "A necroturgy ritual: End Crystal, Totem of Undying, enchanted golden apple, echo shard", ALTAR,
+                    "summoning", 55, change="hook", rep="#669",
+                    notes="A lich has no bodily needs and its multiplier comes from the home alone (Ian, 2026-11-29)"))
     for p, (change, rep, why) in sorted(cuts.items()):
         i = f"{NS}:{p}"
         kind = "block" if i in d["blocks"] else "item"
@@ -333,6 +345,11 @@ def recipes(d, cuts):
         if rid.startswith("goety:summon_apostle"):
             new = copy.deepcopy(new or r)
             new["activation_item"] = {"item": "minecraft:nether_star"}
+        if rid == "goety:focus/flying_focus":  # flight waits for Act 9: one shulker shell becomes prometheum
+            new = copy.deepcopy(new or r)
+            ings = new["ingredients"]
+            k = next(n for n, x in enumerate(ings) if x.get("item") == "minecraft:shulker_shell")
+            ings[k] = {"tag": "c:ingots/prometheum"}
         if rid == "goety:convert_guardian_to_elder_guardian":
             new = copy.deepcopy(new or r)
             new["activation_item"] = {"item": "minecraft:prismarine_crystals"}
@@ -415,9 +432,7 @@ def fix_entries(entries, cut_ids, log):
 
 
 def loot(d, cuts):
-    cut_ids = {f"{NS}:{p}" for p, (c, _, _) in cuts.items()} | {f"{NS}:{f}_focus" for f in
-                                                               (i[6:-6] for i in d["items"] if i.endswith("_focus"))
-                                                               if f not in SUMMON_FOCI}
+    cut_ids = {f"{NS}:{p}" for p, (c, _, _) in cuts.items()}
     changed = {}
     for tid, t in sorted(d["loot_tables"].items()):
         if not tid.startswith(NS + ":") or not isinstance(t, dict) or tid.split(":", 1)[1].startswith("blocks/"):

@@ -2,13 +2,13 @@
 
 Ian added Goety on 2026-11-29. Goety 3.2.3 (MIT) brings 1,505 items, 836 blocks, 186 mobs, 1,674 recipes and 32
 structure sets. Most of that does jobs the pack already gives to another mod. This pass keeps the one verb nothing else
-has, and cuts the rest by the family rules (README § "Rules every family follows").
+has, keeps its spells (Ian's call), and cuts the rest by the family rules (README § "Rules every family follows").
 
 Generator: `tools/progression/generators/goety/gen_goety.py INDEX_DIR`, rerunnable. It writes `ledger/goety.csv` and
 everything under `datapacks/exile-progression/data/goety/`, plus one line in `exile_command`'s commandable tag. Matrix:
 `matrix/goety.json`.
 
-## Its one verb: bind the dead
+## Its verbs: bind the dead, and cast from a focus
 
 From Act 5, beside the blood school, a necromancer raises zombies, skeletons, wraiths, vexes and their kin as
 **servants**. Servants stay, level up, follow, guard and take orders. A conversion ritual turns a living mob into its
@@ -16,8 +16,12 @@ servant form. Iron's Raise Dead (a blood scroll from the Lich, Act 4) stays as t
 fight, while Goety binds for good. This is Summoning's dark branch. Constructs and sentries stay Summoning's tech
 branch (combat-classes.md).
 
-- **Kept:** the Dark Wand (the necromancer's one caster), the Focus Bag, 25 foci that raise, call or command servants
-  (`SUMMON_FOCI` in the generator), and the dark altar and its pedestals for summon, bind and convert rituals. Also
+- **Kept:** the Dark Wand (Goety's one caster), the Focus Bag, all 127 foci, and the dark altar and its pedestals.
+  The 25 foci in `SUMMON_FOCI` raise, call or command servants and train Summoning. The other 102 are Goety's spells
+  and train Channeling (Ian, 2026-11-29: "Keep its spells too"). That makes Goety magic's fourth cast mode, beside
+  Iron's named spells, Ars' composed spells and Neo Vitae's held sigils. Each focus opens at the act of its ritual's
+  craft type (`CRAFT_ACT`: Nether rituals at 5 or 7, sky and storm at 6, End at 8). The flight focus waits for Act 9:
+  its ritual takes a prometheum ingot in place of one shulker shell. Pulverize stays as a spell. Also
   the Totem of Souls and Soul Absorber as stand-ins (below), Goety's materials, scrolls (its research unlocks), six
   wood sets, the stone palettes and decor.
 - **Servants obey the Command Post:** `#goety:servants` joins `#exile_command:commandable`.
@@ -27,7 +31,6 @@ branch (combat-classes.md).
 
 | Cut | Replaced by | Rule |
 | --- | --- | --- |
-| 102 elemental, utility and movement foci (fireball, lightning, ice, wind, blink, flight, grapple, tunnel, crafting, ender chest, heal...) | Iron's named spells and Ars' glyphs | 1: Cast has three modes, never two for one job |
 | Robes, crowns, hats, capes, every armor set, sword, axe, scythe, dagger, hammer, mace, bow and crossbow | Tinkers + Apotheosis | 6 |
 | 11 staffs | the Dark Wand | 2: they only discount soul costs and boost schools |
 | Rings, amulets, charms, belts, the monocle, the focus pack | the Curios accessory pool | accessories are ours |
@@ -36,16 +39,22 @@ branch (combat-classes.md).
 | 54 enchanting rituals (they cost vanilla XP levels) | Apothic Enchanting | 1, 8 |
 | 20 locating rituals, the Arca Compass, the teleport ritual | the maps and the atlas (#485, #520) | 1 |
 | Haunted Broom, Flying Ointment, the flight focus | Act 9 flight (the Flügel Tiara, Exile Tinkers' wings) | finite early |
-| 82 pulverize recipes | Create's crushing wheels and millstone | 1 |
 | Dark anvils, Soul Mender, Repair Putty | Tinkers repair | 1 |
 | Villager and trader conversions (witch, warlock, ravaged, neollager, reprobate), cow-to-mooshroom, pig-to-hoglin | none: villagers are townsfolk (Exile Commons) | a ritual never turns a townsperson into a servant |
 | The storm ritual | the weather mod | weather has one owner |
-| Potion of Transformation (the lich form) | none | the lich ignores hunger, which the meals system rests on (call 3) |
 | The Black Book and Goety's Patchouli books | the Ledger | 4 |
 | Treasure Pouch | loot tables and Lootr | random loot from nothing |
 
 Hidden, not cut: spawn eggs, model and state variants (`_inventory`, `_model`, `_active` and so on), the void spawner
 (structure only), the stash urn (its recipe packs nine emeralds).
+
+## The lich form (#669)
+
+The Potion of Transformation stays as a late reward (Act 8: its ritual takes an End Crystal, a Totem of Undying and
+an enchanted golden apple). Ian, 2026-11-29: "it's a worthy reward - so their housing multiplier becomes all that
+matters anymore, and food doesn't matter. (it should also remove other human needs too)". The Exile Core hook (#669)
+turns off a lich's hunger, stomach, thirst, continence, sleep and temperature needs, and its skill multiplier comes
+from the home score alone. Until the hook lands, Goety's own lich rules apply.
 
 ## Materials, units and recipes
 
@@ -58,7 +67,7 @@ Hidden, not cut: spawn eggs, model and state variants (`_inventory`, `_model`, `
 - **Jade (rule 11):** the soul gem. It takes emerald's place in Goety's recipes. Jade ore is mined only in the
   Hardlands and Outlands mountains (`#goety:has_jade` replaced). It stays Goety's own biome modifier, not an
   `exile-ores` row, because those rows aren't bound to biomes.
-- **Kept recipes that named a cut item** take something else: a cut focus becomes the Empty Focus, black iron armour and
+- **Kept recipes that named a cut item** take something else: black iron armour and
   the shield become `#c:ingots/iron`, the leather helmet becomes `#c:leathers`, the redstone lamp (cut by vanilla)
   becomes glowstone, and the Alarming Charm becomes an echo shard.
 

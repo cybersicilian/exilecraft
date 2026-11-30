@@ -135,9 +135,9 @@ crewed-weapon reload; +30% charge strength.
 
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
-| Gunner (Create Big Cannons) | Ranging Shot: the first shell's landing corrects the next shot's aim | Crew Call: another player at your cannon loads while you aim | Grapeshot: load loose scrap as canister shot | Counter-Battery: an enemy shell that lands near you marks where it came from | Broadside: every cannon you crew fires in one volley |
+| Gunner (Create Big Cannons) | Ranging Shot: the first shell's landing corrects the next shot's aim | Crew Call: another player at your cannon loads while you aim | Clear Squib: knock a stuck shell out of a barrel without taking the cannon apart (Create Big Cannons' bag of grapeshot stays the only canister shot) | Counter-Battery: an enemy shell that lands near you marks where it came from | Broadside: every cannon you crew fires in one volley |
 | Sapper | Breaching Charge: a charge that opens a door or wall without hurting what's inside | Fuse Lore: set a charge's delay, or wire it to a trigger | Mines: bury a charge that goes off under a hostile | Defuse: disarm raiders' charges and bombs | Undermine: a charge under a structure brings its walls down in a chain |
-| Fortifier (turrets, fire control) | Field of Fire: see a turret's reach before you place it | Ammo Chain: turrets that touch share their ammo stores | Priority: choose what a turret shoots first (raiders, flyers, the largest) | Patch: repair a turret mid-raid with any metal of its tier | Killzone: mark an area, and every turret and sentry you own fires only into it until the raid ends |
+| Fortifier (turrets, fire control) | Field of Fire: see a turret's reach before you place it | Ammo Chain: turrets that touch share their ammo stores | Priority: choose what a turret shoots first (raiders, flyers, the largest) | Patch: repair a turret mid-raid with scrap of the metal its frame was built from | Killzone: mark an area, and every turret and sentry you own fires only into it until the raid ends |
 
 Mining's Blast Charges stay a mining tool. The Sapper's charges are for fights and raids.
 
@@ -181,7 +181,7 @@ costs 30% less Resonance; +30% shelf power.
 | --- | --- | --- | --- | --- | --- |
 | Enchanter (from Arcana) | Eterna Sense (carried) | Bridgework (carried) | Lift: move an enchantment from one item to another, one level lower (new; Socketwright went to Gemcutting) | Arcane Mending (carried) | Runesmith (carried) |
 | Hexer | Read Curse: see a curse before you pick an item up | Break Curse: strip a curse at the table, losing one enchantment | Turn Curse: a cursed weapon's curse falls on what it hits instead of you | Hex Ward: a warded item can't be cursed | Curse Forge: make a cursed enchantment on purpose, a strong effect with a drawback you choose |
-| Librarian | Book Binding: join two enchanted books into one | Catalogue: the Ledger lists every enchantment you've seen and where | Reroll: change an enchanting table's offers once per item | Mirror Shelf: a shelf that copies the shelf beside it | Grand Library: a room with every kind of shelf opens one enchantment above the table's cap |
+| Librarian | Catalogue: the Ledger lists every enchantment you've seen and where | Reroll: change an enchanting table's offers once per item | Mirror Shelf: a shelf that copies the shelf beside it | Index: a lectern linked to Apotheosis's library pulls any stored book by name | Grand Library: a room with every kind of shelf lets the table offer one enchantment you choose from your Catalogue |
 
 ### Gemcutting (new)
 
@@ -194,7 +194,7 @@ fossils). It rings no grid. Fixed unlocks: 1 cut common gems; 20 lift a gem from
 | --- | --- | --- | --- | --- | --- |
 | Lapidary | Cleave Rough: split a raw gem into two smaller ones | Facet Choice: choose which affix a cut favours | Recut: recut a socketed gem in place | Matched Set: gems cut from one stone, worn together, each gain a second effect | Resonant Cut: a gem cut to a Resonance pitch also serves as a crystal's fused card |
 | Setter | Socketwright: add one gem socket to an item, once (from Arcana) | Swap Setting: move a gem between items, keeping both | Bezel: a socketed gem is never lost on death | Unmake: split a combined accessory back into its parts | Inlay: set a gem into furniture: it counts as decor and sheds its effect on the room |
-| Rockhound | Geode Sense: geodes show on your vein sense | Crack Geode: open a geode with a hammer for its crystals whole | Fossil Hunter: fossils drop from deep stone, cleaned into museum pieces | Specimen Case: a cut stone in a display case counts for the museum and room value | Heartstone: find a vein's heart, one block that drops a crystal of that ore, cut as a gem (from Mining) |
+| Rockhound | Geode Sense: geodes show on your vein sense | Crack Geode: open a geode with a hammer for its crystals whole | Fossil Hunter: Species' paleontology dig sites show on your vein sense, and brushing never cracks a find | Specimen Case: a cut stone in a display case counts for the museum and room value | Heartstone: find a vein's heart, one block that drops a crystal of that ore, cut as a gem (from Mining) |
 
 Unmake breaks the rule that a combination can't be taken apart. As a capstone-tier perk it's a verb only a Setter has.
 
@@ -215,7 +215,7 @@ breeding success.
 | --- | --- | --- | --- | --- | --- |
 | Grower | Companion Planting (carried) | Cover Crops (carried) | Cold Frames (carried) | Hot Compost (carried) | Terracing (carried) |
 | Breeder | Backcross (carried) | Hand Pollination (carried) | Mutation Sense (carried) | Seed Vault: seeds kept in a seed vault never spoil and keep their line (new; Swarm Calling went to Husbandry) | Geneweaver: lock one gene so crosses can never lose it, in crops and animals (carried) |
-| Orchardist (new) | Espalier: grow a fruit tree flat against a wall | Twin Graft: graft a second fruit onto one tree | Windbreak: a hedgerow you plant shelters crops from storms | Smudge Pots: pots that save an orchard from frost | Heritage Tree: a tree you've tended for years seeds every fruit grafted onto it |
+| Orchardist (new; Dynamic Trees fruit: apples and cocoa) | Tree Sense: see a tree's age and when it will next fruit | Hand Picking: pick fruit blocks without shaking the tree, so unripe fruit stays on | Smudge Pots: pots that keep a tree setting fruit through a cold season | Windbreak: a hedge you plant keeps storms from stripping fruit | Heritage Tree: a tree you've tended drops seeds that grow true to its shape |
 
 ### Husbandry (new)
 
@@ -227,21 +227,21 @@ takes the murrain. Flat bonus: +25% animal yield; +20% breeding success.
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Herder (from Farming) | Gentle Touch (carried) | Milking Parlour (carried) | Rotational Grazing (carried) | Training (carried) | Drover (carried) |
-| Apiarist | Smoker: calm a hive to take honey without stings | Swarm Calling: split a hive into a new colony when you choose (carried) | Queen Rearing: raise a queen to start the line you choose | Pollination Routes: bees you keep pollinate crops in range | Royal Jelly: your best hives make royal jelly, an alchemy reagent with no other source |
-| Stockbreeder | Pedigree: animals you breed carry a three-generation card | Crossbreed: cross two breeds into a new line | Draft Line: breed horses and oxen strong enough to pull carts and contraptions | Wool Colours: breed sheep for natural wool colours | Wild Blood: cross a tame line with a wild animal for a breed with a wild trait |
+| Apiarist | Smoker: calm a hive to take honey without stings | Swarm Calling: split a hive into a new colony when you choose (carried) | Hive Reading: hear what a hive lacks: an old queen, the wrong climate, missing flowers | Pollination Routes: bees you keep pollinate crops in range | True Queen: a true-breeding queen you keep passes her line on without a drone |
+| Stockbreeder | Pedigree: animals you breed carry a three-generation card | Crossbreed: cross two breeds into a new line | Draft Line: breed horses and oxen strong enough to pull carts and contraptions | Hardy Line: a line bred in one climate lives there through winter without a barn | Wild Blood: cross a tame line with a wild animal for a breed with a wild trait |
 
 ### Foraging (new)
 
 Trained by picking wild plants, herbs, mushrooms and berries, and by catching critters with a bug net. Fixed
-unlocks: 1 forage; 15 the bug net (critters go into jars and terrariums); 30 herbs show their potency; 45 truffles and
+unlocks: 1 forage, and the Butterflies mod's net (critters go into bottles and terrariums); 30 herbs show their potency; 45 truffles and
 rare mushrooms; 60 see a wild plant's reagent role for Alchemy; 99 a picked patch regrows within a day. Flat bonus:
 +30% forage; +30% net catch chance.
 
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
-| Gatherer | Season Sense: the Ledger shows which wild plants are in season, and where | Forage Patch: a patch you mark shows on your map with its regrowth | Wild Cutting: take a cutting from a wild plant and grow it at home | Mycologist: grow wild mushrooms on logs you set | Rare Find: each biome's rarest herb shows itself to you once a day |
+| Gatherer | Season Sense: the Ledger shows which wild plants are in season, and where | Forage Patch: a patch you mark shows on your map with its regrowth | Wild Cutting: take a cutting from a wild plant and grow it at home | Wild Seed: wild crops you forage drop seed of a fresh line for Farming's Breeder | Rare Find: each biome's rarest herb shows itself to you once a day |
 | Bug Catcher | Net Sweep: one swing of the net catches every critter in a small arc | Critter Lure: a bait jar that draws a biome's critters at night | Terrarium: a planted terrarium keeps several critters alive together, as decor | Glowkeeper: fireflies and glow critters in jars light a room | Collector: a biome's full set of critters on display counts as a museum exhibit |
-| Wildcrafter | Dyeplants: wild plants give colours the vanilla dyes don't | Wild Fibre: nettle and reed spin into cordage at the loom | Poultice: chew herbs into a field poultice that treats a limb | Tinder: find tinder anywhere and start a fire in the rain | Off the Land: foraged food counts as cooked for meal variety |
+| Wildcrafter | Bark Tan: strip bark from wild trees to tan hides at the tanning rack, without alum | Wild Fibre: nettle and reed spin into cordage at the loom | Poultice: chew herbs into a field poultice that treats a limb | Tinder: find tinder anywhere and start a fire in the rain | Off the Land: foraged food counts as cooked for meal variety |
 
 ### Hunting (new)
 
@@ -254,7 +254,7 @@ day; 99 every kill gives a trophy-grade hide. Flat bonus: +30% hide and meat fro
 | --- | --- | --- | --- | --- | --- |
 | Tracker | Spoor: game leaves tracks you can follow on any ground | Blood Trail: a wounded animal leaves a trail | Bedding Grounds: see where a species sleeps, and when | Quarry Sign: once you've found one print of a bestiary creature, its tracks show on your map | Legendary Game: each biome's legendary animal leaves signs you can follow |
 | Stalker | Wind Sense: see the wind; game downwind can't smell you | Hide: a placed blind hides you from game | Still Hunt: standing still, you vanish from game | Clean Kill: a kill on an unaware animal is instant and spoils nothing | Apex: predators take you for one of their own and never strike first |
-| Trophy Hunter | Field Dressing: dress a kill on the spot for a better hide | Taxidermy: mount a whole animal as furniture | Trophy Score: the Ledger scores each trophy, and the mount shows it | Hunting Lodge: a room of mounted trophies is a room type for the home score | Bounty: townsfolk post bounties on dangerous animals near town, and pay you for them |
+| Trophy Hunter | Field Dressing: dress a kill on the spot for a better hide | Mount: dress any game animal for the drop its Handcrafted trophy needs at the carpentry bench | Trophy Score: the Ledger scores each trophy, and the mount shows it | Hunting Lodge: a room of mounted trophies is a room type for the home score | Bounty: townsfolk post bounties on dangerous animals near town, and pay you for them |
 
 ## Backgrounds: fifteen, one per pair of skills
 
@@ -303,3 +303,26 @@ and §7. What it found:
 | Replant as you go | The Green Thumb table effect and wild cuttings | Different: Green Thumb replants crops; Wild Cutting brings a wild plant home |
 | Gene lock | Farming's Geneweaver and an animal version | Merged: Geneweaver covers crops and animals; Stockbreeder's capstone is Wild Blood |
 | Taunts | Sentinel's War Cry and the Challenge gorget | Kept both: active and area-wide vs passive and single |
+
+## Design-rule pass (2026-11-29)
+
+Ian's standing instruction: hold every piece to the README's "Rules every family follows". Each node was checked
+against the ledgers for a mod that already does its job (rule 1) and for material picks by tier (rule 11). Changed:
+
+| Node | Rule | Was | Now |
+| --- | --- | --- | --- |
+| Siegecraft Gunner 50 | 1: Create Big Cannons' bag of grapeshot already exists | Grapeshot | Clear Squib |
+| Siegecraft Fortifier 70 | 11: a recipe picks metal by role, not tier | Patch with any metal of its tier | Patch with the frame's own metal |
+| Enchanting Librarian 15 | 1: the anvil job is the Tinkers worktable and Apotheosis | Book Binding | Catalogue moves to 15; Index at 70 plugs into Apotheosis's library |
+| Enchanting Librarian 90 | 2: one level above the cap is a number | Grand Library +1 cap | Grand Library: choose an offer from your Catalogue |
+| Gemcutting Rockhound 50 | 1: Species' dig sites are the fossil source | Fossils from deep stone | Dig sites on vein sense; brushing never cracks |
+| Foraging fixed 15 | The Butterflies net is Act 0 at level 1 | Net at 15 | Net at 1 (its XP moves from Farming to Foraging, #548) |
+| Foraging Gatherer 70 | 1: Farmer's Delight mushroom colonies | Mushrooms on logs | Wild Seed into Farming's breeding |
+| Foraging Wildcrafter 15 | 1: second dyeing routes are cut pack-wide | Dyeplants | Bark Tan |
+| Husbandry Apiarist 50, 90 | 1: Complicated Bees already breeds queens and presses royal jelly | Queen Rearing, Royal Jelly | Hive Reading, True Queen |
+| Husbandry Stockbreeder 70 | 1: dyeing is the one wool-colour route | Wool Colours | Hardy Line |
+| Hunting Trophy Hunter 30 | 1: Handcrafted trophies at the carpentry bench | Taxidermy | Mount: the drop a Handcrafted trophy needs |
+| Farming Orchardist | Lean: the pack has no grafting mod; fruit is Dynamic Trees' | Espalier, Twin Graft | Five nodes on Dynamic Trees fruit |
+
+Still to check in #547: whether Bark Tan's tanning rack and Smudge Pots' cold season exist as written (the tanning
+step and the season system are other families'), and whether bottled fireflies already give light (Glowkeeper).

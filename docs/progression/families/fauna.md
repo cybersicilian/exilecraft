@@ -146,3 +146,69 @@ butterfly switch-off came after that run, when Bok's landed on main.
   (#21).
 - Art: retexture to the pack look through Entity Texture Features (the inspiration wave), or leave them as they are.
 - Second wave: water buffalo, seal, yak and elk, bison.
+
+## Wave 3: Spawn and Species
+
+Spawn 4.0.8 (`spawn`, 27 mobs) and Species 4.1 (`species`, 20 mobs) join the table the same way as the seven before
+them. Their calls live in `tools/progression/generators/fauna/fauna_wave3.py` (same shapes as `fauna_table.py`, which
+merges it), and their bestiary lines in `fauna_wave3_book.py` (which `hostile_book.py` merges). Coverage: every
+Spawn id (315) and Species id (133) has a ledger row.
+
+### One animal, one mod
+
+`neoforge:remove_spawns` (`data/naturalist/neoforge/biome_modifier/exile_fauna_dedupe.json`) now also removes:
+
+| Removed | Kept | Why |
+| --- | --- | --- |
+| `naturalist:anglerfish` | `spawn:angler_fish` | Lure, glowing-gift blessing, deflates on land |
+| `naturalist:clam` | `spawn:clam` | Shell fragments, patterns, chowder |
+| `naturalist:ant` | `spawn:ant` | Anthills, ant mounds, pupae, decomposing |
+| `naturalist:snail` | `spawn:snail` | Shell, mucus, eggs, escargot |
+| `alexsmobs:seal` | `spawn:seal` | Rides for fish; cold islands |
+| `spawn:coastal_crab` | `friendsandfoes:crab` | F&F's claw is the pack's reach item |
+
+The removed Naturalist items that dropped only from those mobs are hidden: anglerfish (raw, cooked, bucket), clam
+meat (raw, cooked), snail shell and eggs. Their food rows stay in `foods/naturalist.json` (harmless). Spawn's crab
+items (claw and claw-powered variants are cut; the bucket and crab boil are hidden). Spawn's islands place mobs with
+their own `spawn:island_mob_spawns` features, which `remove_spawns` can't reach, so the three island feature files are
+overridden without the crab (`OVERRIDES`, `mechanic:spawn:island_crab_spawns`). Ant and snail jar rows moved to
+Spawn's ids in `tools/guides/critters.json`, keeping their gilding.
+
+### Cut, hidden or changed
+
+- Gear rule: `spawn:blue_footed_boots`, `species:crankbow`, `species:harpoon`, `species:ricoshield` and
+  `species:spectralibur` are cut (recipes off, out of loot). Two Tinkers modifiers take the verbs back cleanly:
+  `reflecting_kinetic_core` (kinetic core, broken links, kinetic core: shields) and `grapple_coil` (coil, chain, coil:
+  fishing rods), in `data/tconstruct/recipe/tools/modifiers/fauna/`. Crankbow's quick charge is Tinkers' own.
+- One catching verb: the casting net is cut (Supplementaries jars and cages, and buckets, stay). Buckets for fish
+  stay.
+- Infinite and travel rules: the Youth Potion and the unused Species items (totem of dying, gem apples, advanced
+  potion, tide monk) are hidden or gated; limpet ore shells are switched off (`mechanic:species:limpet_ores`, 17
+  files under `species/gameplay/limpet_ores/` pointing at a missing mod, which Species skips), so limpets keep plain
+  shells. Unstable heliostone drops only itself (its loot gave raw ores and diamonds every eruption).
+- Loot: in Spawn and Species chests and dig sites, emeralds become copper coins and XP bottles and vanilla shovels
+  leave (`LOOT_SWAP`, 13 tables).
+- Single recipes off (`RECIPE_CUTS`): second routes to TNT, slime balls, rotten flesh, bone meal, arrows, chain,
+  leather and wool, and the hummingbird feeder.
+- Octoduct: its dispenser (cut by the vanilla family) becomes Create's deployer (`recipe:spawn:octoduct`).
+
+### What feeds what
+
+- Food: 27 Spawn rows and 3 Species rows in `foods/{spawn,species}.json`, scaled beside vanilla's fish and meat;
+  raw fish and meat carry food poisoning (dodo 0.3).
+- Alchemy: `spawn:mucus` heads the eel slime slot and `spawn:shell_fragments` the quicklime slot.
+- Jars and cages: 7 jar critters, 5 cage critters, 6 baby-cage critters.
+- Bestiary: 47 pages (`mods/exile-core/.../data/{spawn,species}/exile/bestiary/`) with lore and behaviour; Systema
+  names for all 27 Spawn mobs and `species:fracture` (Species' rows were already there). Dedupe partners share
+  binomials (the seal is *Phoca vitulina* in both).
+- Acts: beach, field and forest critters 0; islands and tide pools 2; open and deep ocean 3; the dig-site animals,
+  hangers and stackaticks 1; ghoul, wicked and bewereager 2; droul, quake, spectre, mammutilation, firekeeper, spider
+  crab and barbed 3; wraptor 5 (warped forest).
+- Decor stays: Spawn's woods (date), reefstone, coral and heliostone sets, Species' lights and chaindeliers. Every
+  Compat completes the wood sets; Chipped is the decor-variant mod.
+
+### Gotchas
+
+- `gen_fauna.py --check` still reports the 42 stale files it did before wave 3 (wave 1's `gen.py` rows and pages are
+  not in its table). Wave 3 was generated into a scratch copy and only its additions applied; don't run it blind.
+- Mobs and loot have not been checked in a client.

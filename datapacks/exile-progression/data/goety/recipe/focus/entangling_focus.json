@@ -1,7 +1,39 @@
 {
-  "neoforge:conditions": [
+  "activation_item": {
+    "item": "goety:animation_core"
+  },
+  "craftType": "overgrown",
+  "duration": 10,
+  "ingredients": [
     {
-      "type": "neoforge:false"
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "item": "goety:venomous_fang"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "item": "goety:overgrown_roots"
+    },
+    {
+      "tag": "c:seeds"
     }
-  ]
+  ],
+  "result": {
+    "id": "goety:entangling_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
 }

@@ -40,7 +40,8 @@
             {"from": "apotheosis:dungeons", "via": "drop", "what": "enchanted books from tome towers"},
             {"from": "twilightforest:bosses", "via": "drop", "what": "naga scale, a trim material for the trim modifier"},
             {"from": "exile_core:stations", "via": "gate", "what": "the worktable at the forge"},
-            {"from": "alexsmobs:creatures", "via": "drop", "what": "crocodile and spiked scutes, rocky shells, froststalker horns and lost tentacles as modifier inputs"}
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "crocodile and spiked scutes, rocky shells, froststalker horns and lost tentacles as modifier inputs"},
+            {"from": "species:hostiles", "via": "drop", "what": "kinetic cores and broken links (reflecting) and hanger coils (grapple) as modifier inputs"}
           ]},
         "foundry": {"name": "The foundry, alloying and the Nether metals", "pillar": "make", "act": 4,
           "role": "Scorched bricks, the foundry controller and the alloyer: Act 4 alloying (steel, manyullyn, hepatizon) and every Nether, Twilight and boss metal melted into tool material.",

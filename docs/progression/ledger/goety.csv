@@ -28,31 +28,134 @@ goety,goety:totem_of_souls,Totem of Souls,item,5,Necromancy opens with the blood
 goety,goety:soul_absorber,Soul Absorber,block,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),,,,hook,none,#645,Fills soul energy from ectoplasm: after the bridge it is cut (Draw has three sources)
 goety,goety:dark_wand,Dark Wand,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,"The necromancer's one caster: holds a focus (Iron's foci fight, Ars' wands compose, this binds)"
 goety,goety:focus_bag,Focus Bag,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),,,,keep,none,,Carries foci
+goety,goety:arrow_rain_focus,Arrow Rain Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:banish_focus,Banish Focus,item,8,A dark altar ritual (end),goety:dark_altar,channeling,55,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:barricade_focus,Barricade Focus,item,5,A dark altar ritual (geoturgy),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:biomine_focus,Biomine Focus,item,5,A dark altar ritual (deep),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:biting_focus,Biting Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:blackguard_focus,Blackguard Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: a blackguard. Trains Summoning (hook #99)
+goety,goety:blasting_focus,Blasting Focus,item,8,A dark altar ritual (end),goety:dark_altar,channeling,55,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:blazing_focus,Blazing Focus,item,7,A dark altar ritual (expert_nether),goety:dark_altar,channeling,46,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:blink_focus,Blink Focus,item,8,A dark altar ritual (end),goety:dark_altar,channeling,55,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:blizzard_focus,Blizzard Focus,item,5,A dark altar ritual (frost),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:blossoming_focus,Blossoming Focus,item,5,A dark altar ritual (overgrown),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:bolting_focus,Bolting Focus,item,6,A dark altar ritual (storm),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:bombardment_focus,Bombardment Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:bouldering_focus,,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: a stone servant. Trains Summoning (hook #99)
+goety,goety:bouncy_bubble_focus,Bouncy Bubble Focus,item,5,A dark altar ritual (deep),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:breeze_focus,Breezing Focus,item,6,A dark altar ritual (sky),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:bulwark_focus,Bulwark Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:burrowing_focus,Burrowing Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:call_focus,Call Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: calls your servants to you. Trains Summoning (hook #99)
 goety,goety:carrion_focus,Carrion Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: carrion flies. Trains Summoning (hook #99)
+goety,goety:charge_focus,Charge Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:chilling_focus,Chilling Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:command_focus,Command Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: orders your servants. Trains Summoning (hook #99)
+goety,goety:corruption_focus,Corruption Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:crafting_focus,Crafting Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:cushion_focus,Cushion Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:cyclone_focus,Cyclone Focus,item,6,A dark altar ritual (sky),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:discharge_focus,Discharge Focus,item,6,A dark altar ritual (storm),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:earth_punch_focus,Earth's Punch Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:electrocute_focus,Electrocute Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:empty_focus,Empty Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: the blank focus every focus is made from. Trains Summoning (hook #99)
+goety,goety:end_walk_focus,End Walk Focus,item,8,A dark altar ritual (end),goety:dark_altar,channeling,55,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:ender_chest_focus,Ender Chest Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:entangling_focus,Entangling Focus,item,5,A dark altar ritual (overgrown),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:eruption_focus,Eruption Focus,item,5,A dark altar ritual (geoturgy),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:feast_focus,Feasting Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:fire_blast_focus,Fire Blast Focus,item,5,A dark altar ritual (adept_nether),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:fire_breath_focus,Fire Breath Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:fireball_focus,Fireball Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:flame_strike_focus,Flame Strike Focus,item,7,A dark altar ritual (expert_nether),goety:dark_altar,channeling,46,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:flying_focus,Flight Focus,item,9,Flight waits for Act 9; its ritual takes an elytra,goety:dark_altar,channeling,65,gate,datapack,,Goety spell; its ritual takes a prometheum ingot (Act 9) in place of one shulker shell
+goety,goety:frost_breath_focus,Frost Breath Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:frost_nova_focus,Frost Nova Focus,item,5,A dark altar ritual (frost),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:frostborn_focus,Frostborn Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: frost servants. Trains Summoning (hook #99)
 goety,goety:ghastly_focus,Ghastly Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: mini-ghast servants. Trains Summoning (hook #99)
+goety,goety:ghost_fire_focus,Ghost Fire Focus,item,5,A dark altar ritual (necroturgy),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:glow_light_focus,Glow Light Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:grapple_focus,Grapple Focus,item,5,A dark altar ritual (overgrown),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:guardian_focus,Guardian Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: a guardian servant. Trains Summoning (hook #99)
-goety,goety:hogging_focus,Hogging Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: hoglin servants. Trains Summoning (hook #99)
+goety,goety:hail_focus,Hail Focus,item,5,A dark altar ritual (frost),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:hogging_focus,Hogging Focus,item,7,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,46,keep,none,,Necromancy: hoglin servants. Trains Summoning (hook #99)
 goety,goety:hunting_focus,Hunting Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: warg servants. Trains Summoning (hook #99)
+goety,goety:ice_spike_focus,Ice Spike Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:ice_storm_focus,Ice Storm Focus,item,5,A dark altar ritual (frost),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:iceology_focus,Iceology Focus,item,5,A dark altar ritual (frost),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:ignite_focus,Ignite Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:illuminate_focus,Illuminate Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:illusion_focus,Mirror Focus,item,6,A dark altar ritual (animation),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:iron_hide_focus,Iron Hide Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:killing_focus,Killing Focus,item,5,A dark altar ritual (necroturgy),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:launch_focus,Launching Focus,item,6,A dark altar ritual (sky),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:lavaball_focus,Lava Bomb Focus,item,5,A dark altar ritual (adept_nether),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:leaping_focus,Leaping Focus,item,5,A dark altar ritual (overgrown),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:leeching_focus,Leeching Focus,item,5,A dark altar ritual (necroturgy),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:lightning_focus,Lightning Focus,item,6,A dark altar ritual (storm),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:magic_bolt_focus,Magic Bolt Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:magma_bomb_focus,Magma Bomb Focus,item,5,A dark altar ritual (adept_nether),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:mauling_focus,Mauling Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:meteor_shower_focus,Meteor Shower Focus,item,7,A dark altar ritual (expert_nether),goety:dark_altar,channeling,46,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:ministrous_focus,Ministrous Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: a stone ministrosity. Trains Summoning (hook #99)
+goety,goety:monsoon_focus,Monsoon Focus,item,6,A dark altar ritual (storm),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:order_focus,Order Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: sets your servants' stance. Trains Summoning (hook #99)
 goety,goety:osseous_focus,Osseous Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: skeleton servants. Trains Summoning (hook #99)
+goety,goety:overgrowth_focus,Overgrowth Focus,item,5,A dark altar ritual (overgrown),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:phantasm_focus,Phantasm Focus,item,5,A dark altar ritual (necroturgy),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:poison_dart_focus,Poison Dart Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:prisma_beam_focus,Prisma Beam Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:pulverize_focus,Pulverize Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:quaking_focus,Quaking Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:razor_wind_focus,Razor Wind Focus,item,6,A dark altar ritual (sky),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:reaping_focus,Reaping Focus,item,5,A dark altar ritual (necroturgy),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:recall_focus,Recall Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:rotation_focus,Rotation Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:rotting_focus,Rotting Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: zombie servants. Trains Summoning (hook #99)
+goety,goety:rupture_focus,Rupture Focus,item,8,A dark altar ritual (end),goety:dark_altar,channeling,55,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:scatter_focus,Scatter Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:sensing_focus,Sensing Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:shocking_focus,Shocking Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:shockwave_focus,Shockwave Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:shredding_focus,Shredding Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:skull_focus,Skull Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: haunted skulls. Trains Summoning (hook #99)
 goety,goety:slimy_focus,Slimy Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: slime servants. Trains Summoning (hook #99)
+goety,goety:smack_stone_focus,Smack Stone Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:snaring_focus,Snaring Focus,item,8,A dark altar ritual (end),goety:dark_altar,channeling,55,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:sonic_boom_focus,Sonic Boom Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:soul_bolt_focus,Soul Bolt Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:soul_heal_focus,Soul Heal Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:soul_light_focus,Soul Light Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:spooky_focus,Spooky Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: wraith servants. Trains Summoning (hook #99)
 goety,goety:sprightly_focus,Sprightly Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: sprites. Trains Summoning (hook #99)
+goety,goety:steaming_focus,Steaming Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:stellar_focus,Stellar Focus,item,8,A dark altar ritual (end),goety:dark_altar,channeling,55,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:surging_focus,Surging Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:swarm_focus,Swarm Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: an insect swarm. Trains Summoning (hook #99)
+goety,goety:sword_focus,Magic Sword Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:teeth_focus,Teeth Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:telekinesis_focus,Telekinesis Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:temblor_clap_focus,Temblor Clap Focus,item,5,A dark altar ritual (geoturgy),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:thunderbolt_focus,Thunderbolt Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:thunderstorm_focus,Thunderstorm Focus,item,6,A dark altar ritual (storm),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:tidal_focus,Tidal Focus,item,5,A dark altar ritual (deep),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:trembling_focus,Trembling Focus,item,6,A dark altar ritual (sky),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:trident_storm_focus,Trident Storm Focus,item,5,A dark altar ritual (deep),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:troop_focus,Troop Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: a troop of servants. Trains Summoning (hook #99)
+goety,goety:tunnel_focus,Tunnel Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:updraft_focus,Updraft Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:vanguard_focus,Vanguard Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: vanguard servants. Trains Summoning (hook #99)
-goety,goety:vexing_focus,Vexing Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: vex servants. Trains Summoning (hook #99)
-goety,goety:watching_focus,Watching Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: watchling servants. Trains Summoning (hook #99)
+goety,goety:vexing_focus,Vexing Focus,item,6,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,38,keep,none,,Necromancy: vex servants. Trains Summoning (hook #99)
+goety,goety:void_flash_focus,Void Flash Focus,item,8,A dark altar ritual (end),goety:dark_altar,channeling,55,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:watching_focus,Watching Focus,item,8,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,55,keep,none,,Necromancy: watchling servants. Trains Summoning (hook #99)
+goety,goety:water_jet_focus,Water Jet Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:water_whip_focus,Water Whip Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:weakening_focus,Weakening Focus,item,5,A dark altar ritual (magic),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:whirlwind_focus,Whirlwind Focus,item,6,A dark altar ritual (sky),goety:dark_altar,channeling,38,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
 goety,goety:whispering_focus,Whispering Focus,item,5,Necromancy opens with the blood school at Act 5: a dark altar ritual (Summoning),goety:dark_altar,summoning,30,keep,none,,Necromancy: whisperer servants. Trains Summoning (hook #99)
+goety,goety:wind_blast_focus,Wind Blast Focus,item,5,A dark altar ritual (crafted),goety:dark_altar,channeling,30,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:wither_skull_focus,Wither Skull Focus,item,7,A dark altar ritual (expert_nether),goety:dark_altar,channeling,46,keep,none,,"Goety spell: the fourth cast mode, a focus in the Dark Wand. Trains Channeling (hook #99)"
+goety,goety:undeath_potion,Potion of Transformation (the lich form),item,8,"A necroturgy ritual: End Crystal, Totem of Undying, enchanted golden apple, echo shard",goety:dark_altar,summoning,55,hook,none,#669,"A lich has no bodily needs and its multiplier comes from the home alone (Ian, 2026-11-29)"
 goety,goety:abyss_crown,Abyss Crown,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:abyss_robe,Abyss Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:abyss_staff,Abyss Staff,item,-,removed,,,,cut,datapack,the Dark Wand (Goety's one caster) and Tinkers foci,Staffs only discount soul costs and boost schools (rule 2)
@@ -92,11 +195,6 @@ goety,goety:arca_compass/compass_28,,item,5,not offered,,,,hide,none,,"Model or 
 goety,goety:arca_compass/compass_29,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:arca_compass/compass_30,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:arca_compass/compass_31,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:arrow_rain_focus,Arrow Rain Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:banish_focus,Banish Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:barricade_focus,Barricade Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:biomine_focus,Biomine Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:biting_focus,Biting Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:black_beast_cursed_armor,Cursed Black Beast Armor,item,-,removed,,,,cut,datapack,none: servants keep their own hide,Tiered mount armour for servants: numbers only (rule 2)
 goety,goety:black_beast_dark_armor,Dark Black Beast Armor,item,-,removed,,,,cut,datapack,none: servants keep their own hide,Tiered mount armour for servants: numbers only (rule 2)
 goety,goety:black_book,,item,5,not offered,,,,hide,none,the Ledger (Exile Core),Guide books are hidden (rule 4)
@@ -107,32 +205,17 @@ goety,goety:black_iron_leggings,Black Iron Leggings,item,-,removed,,,,cut,datapa
 goety,goety:blade_of_ender,Blade of Ender,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:blade_of_ender_inventory,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:blade_of_ender_model,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:blasting_focus,Blasting Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:blazing_focus,Blazing Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:blazing_helm,Blazing Helm,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:blink_focus,Blink Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:blizzard_focus,Blizzard Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:blossoming_focus,Blossoming Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:bolting_focus,Bolting Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:bombardment_focus,Bombardment Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:bonehead_hammer,Bonehead Hammer,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:bonehead_hammer_inventory,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:bonehead_hammer_model,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:bouncy_bubble_focus,Bouncy Bubble Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:breeze_focus,Breezing Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:brew,Witch's Brew,item,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
 goety,goety:brew_bag,Brew Bag,item,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
-goety,goety:bulwark_focus,Bulwark Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:burrowing_focus,Burrowing Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:call_focus_active,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:call_focus_inactive,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:cauldron_ladle,Cauldron Ladle,item,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
-goety,goety:charge_focus,Charge Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:chilling_focus,Chilling Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:chipped_dark_anvil,Chipped Dark Anvil,block,-,removed,,,,cut,datapack,Tinkers repair at the forge,Second repair route
 goety,goety:cooking_ladle,,item,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
-goety,goety:corruption_focus,Corruption Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:crafting_focus,Crafting Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:crone_hat,Crone Hat,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:crystal_ball_inventory,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:crystal_ball_model,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
@@ -145,8 +228,6 @@ goety,goety:cursed_paladin_boots,Cursed Paladin Boots,item,-,removed,,,,cut,data
 goety,goety:cursed_paladin_chestplate,Cursed Paladin Chestplate,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:cursed_paladin_helmet,Cursed Paladin Helmet,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:cursed_paladin_leggings,Cursed Paladin Leggings,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:cushion_focus,Cushion Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:cyclone_focus,Cyclone Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:damaged_dark_anvil,Damaged Dark Anvil,block,-,removed,,,,cut,datapack,Tinkers repair at the forge,Second repair route
 goety,goety:dark_anvil,Dark Anvil,block,-,removed,,,,cut,datapack,Tinkers repair at the forge,Second repair route
 goety,goety:dark_axe,Dark Axe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
@@ -169,38 +250,23 @@ goety,goety:death_scythe,Death Scythe,item,-,removed,,,,cut,datapack,Tinkers + A
 goety,goety:diamond_ice_axe,Diamond Ice Axe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:diamond_ravager_armor,Diamond Ravager Armor,item,-,removed,,,,cut,datapack,none: servants keep their own hide,Tiered mount armour for servants: numbers only (rule 2)
 goety,goety:diamond_trampler_armor,Diamond Trampler Armor,item,-,removed,,,,cut,datapack,none: servants keep their own hide,Tiered mount armour for servants: numbers only (rule 2)
-goety,goety:discharge_focus,Discharge Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:earth_punch_focus,Earth's Punch Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:eerie_pickaxe,Eerie Pickaxe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:electrocute_focus,Electrocute Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:empty_totem,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:end_mineral_cauldron,End Mineral Cauldron,block,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
 goety,goety:end_mud_cauldron,End Mud Cauldron,block,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
-goety,goety:end_walk_focus,End Walk Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:ender_chest_focus,Ender Chest Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:entangling_focus,Entangling Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:eruption_focus,Eruption Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:esoteric_tesseract_active,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:esoteric_tesseract_inactive,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:eternal_cauldron,Eternal Cauldron,item,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
 goety,goety:eternal_cauldron_empty,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:eternal_cauldron_filled,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:fanged_dagger,Fanged Dagger,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:feast_focus,Feasting Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:feline_amulet,Feline Amulet,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
 goety,goety:fell_blade,Fell Blade,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:fire_blast_focus,Fire Blast Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:fire_breath_focus,Fire Breath Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:fireball_focus,Fireball Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:flame_capture_empty,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:flame_capture_full,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:flame_strike_focus,Flame Strike Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:flying_focus,Flight Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:flying_ointment,Flying Ointment,item,-,removed,,,,cut,datapack,Flight waits for Act 9 (the Flügel Tiara; Exile Tinkers' wings),Flight
 goety,goety:focus_pack,Focus Pack,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
-goety,goety:frost_breath_focus,Frost Breath Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:frost_crown,Frost Crown,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:frost_nova_focus,Frost Nova Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:frost_robe,Frost Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:frost_robe_cryo,Frost Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:frost_staff,Frost Staff,item,-,removed,,,,cut,datapack,the Dark Wand (Goety's one caster) and Tinkers foci,Staffs only discount soul costs and boost schools (rule 2)
@@ -209,19 +275,15 @@ goety,goety:full_totem,,item,5,not offered,,,,hide,none,,"Model or state variant
 goety,goety:gas_brew,Witch's Gas Brew,item,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
 goety,goety:geo_robe,Geo Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:geo_staff,Geo Staff,item,-,removed,,,,cut,datapack,the Dark Wand (Goety's one caster) and Tinkers foci,Staffs only discount soul costs and boost schools (rule 2)
-goety,goety:ghost_fire_focus,Ghost Fire Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:glow_light_focus,Glow Light Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:gold_ravager_armor,Gold Ravager Armor,item,-,removed,,,,cut,datapack,none: servants keep their own hide,Tiered mount armour for servants: numbers only (rule 2)
 goety,goety:gold_trampler_armor,Gold Trampler Armor,item,-,removed,,,,cut,datapack,none: servants keep their own hide,Tiered mount armour for servants: numbers only (rule 2)
 goety,goety:grand_robe,Grand Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:grand_turban,Grand Turban,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:grapple_focus,Grapple Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:grave_glove,Grave Gloves,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:graverobber_shovel,Graverobber's Shovel,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:great_hammer,Great Hammer,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:great_hammer_inventory,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:great_hammer_model,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:hail_focus,Hail Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:haunted_broom,Haunted Broom,item,-,removed,,,,cut,datapack,Flight waits for Act 9 (the Flügel Tiara; Exile Tinkers' wings),Flight
 goety,goety:haunted_broom_inventory,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:haunted_broom_model,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
@@ -230,38 +292,20 @@ goety,goety:hunters_bow,Hunter's Bow,item,-,removed,,,,cut,datapack,Tinkers + Ap
 goety,goety:hunters_bow_pulling_0,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:hunters_bow_pulling_1,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:hunters_bow_pulling_2,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:ice_spike_focus,Ice Spike Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:ice_storm_focus,Ice Storm Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:iceology_focus,Iceology Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:ignite_focus,Ignite Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:illuminate_focus,Illuminate Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:illusion_focus,Mirror Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:illusion_robe,Illusive Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:illusion_robe_mirror,Illusive Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:infernal_tome_close,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:infernal_tome_open,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:iron_hide_focus,Iron Hide Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:iron_ice_axe,Iron Ice Axe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:iron_ravager_armor,Iron Ravager Armor,item,-,removed,,,,cut,datapack,none: servants keep their own hide,Tiered mount armour for servants: numbers only (rule 2)
 goety,goety:iron_trampler_armor,Iron Trampler Armor,item,-,removed,,,,cut,datapack,none: servants keep their own hide,Tiered mount armour for servants: numbers only (rule 2)
 goety,goety:jei_dummy/item,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:jei_dummy/none,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:jei_dummy/sacrifice,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:killing_focus,Killing Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:launch_focus,Launching Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:lavaball_focus,Lava Bomb Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:leaping_focus,Leaping Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:leeching_focus,Leeching Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:lightning_focus,Lightning Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:lingering_brew,Witch's Lingering Brew,item,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
-goety,goety:magic_bolt_focus,Magic Bolt Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:magic_shield,,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:magma_bomb_focus,Magma Bomb Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:malefic_helm,Malefic Helm,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:mauling_focus,Mauling Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:meteor_shower_focus,Meteor Shower Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:mid_totem,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:monsoon_focus,Monsoon Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:nameless_cape,Nameless Cape,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:nameless_cape_colored,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:nameless_cape_normal,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
@@ -282,23 +326,14 @@ goety,goety:ominous_charm,Ominous Charm,item,-,removed,,,,cut,datapack,"Curios a
 goety,goety:ominous_charm_empty,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:ominous_charm_filled,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:ominous_staff,Ominous Staff,item,-,removed,,,,cut,datapack,the Dark Wand (Goety's one caster) and Tinkers foci,Staffs only discount soul costs and boost schools (rule 2)
-goety,goety:overgrowth_focus,Overgrowth Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:pale_crystal_ball_inventory,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:pale_crystal_ball_model,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:pedestal_dummy,Pedestal,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:pendant_of_hunger,Pendant of Hunger,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
-goety,goety:phantasm_focus,Phantasm Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:philosophers_mace,Philosopher's Mace,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:philosophers_mace_inventory,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:philosophers_mace_model,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:poison_dart_focus,Poison Dart Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:prisma_beam_focus,Prisma Beam Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:pulverize_focus,Pulverize Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:quaking_focus,Quaking Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:rampaging_axe,Rampaging Axe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:razor_wind_focus,Razor Wind Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:reaping_focus,Reaping Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:recall_focus,Recall Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:recall_focus_active,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:recall_focus_inactive,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:reinforced_ice_axe,Reinforced Ice Axe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
@@ -315,68 +350,39 @@ goety,goety:ring_of_the_forge,Ring of the Forge,item,-,removed,,,,cut,datapack,"
 goety,goety:ring_of_thirst,Ring of Thirst,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
 goety,goety:ring_of_want,Ring of Want,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
 goety,goety:ring_of_wrecking,Ring of Wrecking,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
-goety,goety:rotation_focus,Rotation Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:rupture_focus,Rupture Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:scatter_focus,Scatter Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:scythe,Scythe Slash,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:sea_amulet,Sea Amulet,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
-goety,goety:sensing_focus,Sensing Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:shocking_focus,Shocking Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:shockwave_focus,Shockwave Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:shredding_focus,Shredding Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:smack_stone_focus,Smack Stone Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:snaring_focus,Snaring Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:sonic_boom_focus,Sonic Boom Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:soul_bolt_focus,Soul Bolt Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:soul_heal_focus,Soul Heal Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:soul_jar_cairn,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:soul_jar_drowned,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:soul_jar_mossy,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:soul_jar_regular,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:soul_jar_wither,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:soul_light_focus,Soul Light Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:soul_mender,Soul Menderer,block,-,removed,,,,cut,datapack,Tinkers repair at the forge,Repairs gear with soul energy: a second repair route
 goety,goety:spiteful_belt,Spiteful Belt,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
 goety,goety:splash_brew,Witch's Splash Brew,item,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
 goety,goety:star_amulet,Soul Shield Amulet,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
 goety,goety:stash_urn,Stash Urn,block,5,not offered,,,,hide,none,none: structure decor,Its recipe packs nine emeralds into an urn (rule 8); kept in structures
-goety,goety:steaming_focus,Steaming Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:stellar_focus,Stellar Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:storm_crown,Storm Crown,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:storm_robe,Storm Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:storm_staff,Storm Staff,item,-,removed,,,,cut,datapack,the Dark Wand (Goety's one caster) and Tinkers foci,Staffs only discount soul costs and boost schools (rule 2)
 goety,goety:stormlander,Stormlander,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:stormlander_inventory,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:stormlander_model,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:surging_focus,Surging Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:sword_focus,Magic Sword Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:taglock_jar_empty,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:taglock_jar_tagged,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:targeting_monocle,Targeting Monocle,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
-goety,goety:teeth_focus,Teeth Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:telekinesis_focus,Telekinesis Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:temblor_clap_focus,Temblor Clap Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:template_hammer,,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:thrash_glove,Thrash Gloves,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:thunderbolt_focus,Thunderbolt Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:thunderstorm_focus,Thunderstorm Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:tidal_focus,Tidal Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:transfer_scroll_signed,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:transfer_scroll_unsigned,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:treasure_pouch,Treasure Pouch,item,-,removed,,,,cut,datapack,loot tables and Lootr,Random loot from nothing
-goety,goety:trembling_focus,Trembling Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:trident_storm_focus,Trident Storm Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:troop_focus_active,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:troop_focus_inactive,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:tunnel_focus,Tunnel Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:undeath_potion,Potion of Transformation,item,-,removed,,,,cut,datapack,none: hunger is the meals system's base (Exile Core),The lich form ignores hunger; design call Goety 3
 goety,goety:unholy_hat,Unholy Hat,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:unholy_hat_halo,Unholy Hat,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:unholy_robe,Unholy Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:updraft_focus,Updraft Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:void_cauldron,Void Cauldron,block,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
 goety,goety:void_crown,Void Crown,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:void_flash_focus,Void Flash Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:void_robe,Void Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:void_spawner,Void Spawner,block,5,not offered,,,,hide,none,"Act 7 infinite sources (Mystical Agriculture, the Drygmy)","A spawner block: hidden, structure only"
 goety,goety:void_staff,Void Staff,item,-,removed,,,,cut,datapack,the Dark Wand (Goety's one caster) and Tinkers foci,Staffs only discount soul costs and boost schools (rule 2)
@@ -386,18 +392,13 @@ goety,goety:warg_dark_armor,Dark Warg Armor,item,-,removed,,,,cut,datapack,none:
 goety,goety:warlock_robe,Warlock Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:warlock_robe_dark,Warlock Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:warlock_sash,Warlock Sash,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
-goety,goety:water_jet_focus,Water Jet Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:water_whip_focus,Water Whip Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:wayfarers_belt,Wayfarer's Belt,item,-,removed,,,,cut,datapack,"Curios accessories (Artifacts and Exile Core's pool, docs/accessories.md)",Accessories are ours
 goety,goety:waystone_empty,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
 goety,goety:waystone_store,,item,5,not offered,,,,hide,none,,"Model or state variant, never an item in hand"
-goety,goety:weakening_focus,Weakening Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
-goety,goety:whirlwind_focus,Whirlwind Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:wicked_boline,Wicked Boline,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:wild_crown,Wild Crown,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:wild_robe,Wild Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:wild_staff,Wild Staff,item,-,removed,,,,cut,datapack,the Dark Wand (Goety's one caster) and Tinkers foci,Staffs only discount soul costs and boost schools (rule 2)
-goety,goety:wind_blast_focus,Wind Blast Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,goety:wind_crown,Wind Crown,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:wind_robe,Wind Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:wind_staff,Wind Staff,item,-,removed,,,,cut,datapack,the Dark Wand (Goety's one caster) and Tinkers foci,Staffs only discount soul costs and boost schools (rule 2)
@@ -407,7 +408,6 @@ goety,goety:witch_hat_hedge,Witch Hat,item,-,removed,,,,cut,datapack,Tinkers + A
 goety,goety:witch_robe,Witch Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:witch_robe_hedge,Witch Robe,item,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),All gear is Tinkers (rule 6); its metal goes to the gear family's material list
 goety,goety:witches_brew,,item,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Goety's witch brewing (one mod per job)
-goety,goety:wither_skull_focus,Wither Skull Focus,item,-,removed,,,,cut,datapack,"Iron's named spells and Ars' glyphs (the Resonant Art, magic-roots.md)","Elemental, utility or movement focus (cast is Iron's or Ars')"
 goety,mob:goety:apostle,Apostle,boss,7,"the sabbath ritual at a dark altar in the Nether, lit with a Nether Star (after the Wither); level band 55-65",,,,loot,datapack,,drops: no gear; coins by act; first-kill core is the bosses family's (#566)
 goety,mob:goety:brood_mother,Brood Mother,boss,3,"the Spider Den, Frontier ring (mini)",,,,loot,datapack,,drops: no gear; coins by act; first-kill core is the bosses family's (#566)
 goety,mob:goety:crone,Crone,boss,5,"the Blighted Shack's witch, Frontier taigas and swamps; level band 36-45",,,,loot,datapack,,drops: no gear; coins by act; first-kill core is the bosses family's (#566)
@@ -441,7 +441,6 @@ goety,recipe:goety:*,goety:teleport rituals,recipe,-,removed,,,,cut,datapack,Imm
 goety,recipe:goety:*,goety:brewing recipes,recipe,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Recipe type cut
 goety,recipe:goety:*,goety:cauldron recipes,recipe,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Recipe type cut
 goety,recipe:goety:*,goety:cauldron_sus recipes,recipe,-,removed,,,,cut,datapack,Exile Core alchemy and the brewing family,Recipe type cut
-goety,recipe:goety:*,goety:pulverize recipes,recipe,-,removed,,,,cut,datapack,Create's crushing wheels and millstone (one mod per job),Recipe type cut
 goety,recipe:goety:convert_villager*,Villager and trader conversions,recipe,-,removed,,,,cut,datapack,none: villagers are townsfolk (Exile Commons),A ritual must never turn a townsperson into a servant
 goety,recipe:goety:summon_apostle*,The sabbath (summon the Apostle),recipe,7,"the sabbath ritual at a dark altar in the Nether, lit with a Nether Star (after the Wither); level band 55-65",goety:dark_altar,,,recipe,datapack,,Lit with a Nether Star instead of a netherite ingot
 goety,recipe:goety:summon_storm,Storm ritual,recipe,-,removed,,,,cut,datapack,"the weather mod (Weather, Storms & Tornadoes)",Weather has one owner
