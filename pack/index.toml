@@ -1413,11 +1413,6 @@ hash = "c12a627fb7bf649507836e8f5760a781cdaa521649330f976c24b72186720eb9"
 metafile = true
 
 [[files]]
-file = "mods/distraction-free-recipes.pw.toml"
-hash = "820727a4852072ccad40e99d05fdab98d7d5b214ef2fa1b01fc102408b0d322c"
-metafile = true
-
-[[files]]
 file = "mods/double-doors.pw.toml"
 hash = "d3c6f05de0c03ad9782c7eeaca201d687a4ea8abeb2d3bff852786e7b00cad13"
 metafile = true
@@ -2640,11 +2635,6 @@ metafile = true
 [[files]]
 file = "mods/twilight-delight.pw.toml"
 hash = "1260d7365988c968f614711ac0fcb737ac5460c5074c8b8a1c731617863a07f6"
-metafile = true
-
-[[files]]
-file = "mods/txnilib.pw.toml"
-hash = "bbf8f2ba1e4bba18c1f61b2f003063052f56dd9951ceae3e227b6cbf9affd29f"
 metafile = true
 
 [[files]]

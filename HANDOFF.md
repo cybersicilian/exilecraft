@@ -63,6 +63,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 2026-11-30: **Singleplayer no longer freezes for minutes** ([#1072](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1072)): NTGL listed its config folder once per item on every datapack reload (about 8 minutes on the full pack). Exile Compat's `NTGL_CONFIG_LISTING` patch walks each folder once per reload. Waiting on a full-pack client to confirm the reload time and that guns still get their configs.
 
+2026-11-30: **World join no longer kicks with "Failed to encode packet custom_payload"** ([#1088](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1088)): TxniLib bundled Forgified Fabric API, whose attachment payload cannot be encoded. TxniLib and Distraction Free Recipes (its only user) are out (Ian: no Forgified Fabric API). Instances installed before this still carry both jars until packwiz-installer runs again.
+
 **2026-11-30:** Merged local `main` into `lane3/mods-a`; later main decisions supersede the lane’s earlier Immersive Engineering outputs. Progression ledger and recipe-rule checks pass; full indexed regeneration requires the pack content index.
 
 2026-11-30: **Ship and rail mods in** (Ian's links): Create: Transcontinental (worldgen railway lines, walk from Act 0, ride at Act 5), ParcoolXSable (ParCool on Sable ships), Aeronautics Player Tilt with its required Camera Sync. Rows in the vehicles and gear ledger and matrix; calls in DESIGN-CALLS § "Ship and rail mods". Not booted yet: ids, ParCool 4.0.2.0 hooks, fall mode, and Transcontinental's `bondLength` (settle before the group's world is made) are [#1055](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1055).

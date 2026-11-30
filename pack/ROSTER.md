@@ -37,7 +37,6 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | EMI For Create Stock | `emi-for-create-stock` | 1.0.8 (beta) | MIT | Client. Request and craft from EMI in Create's Stock Keeper screen |
 | EMI Patternizer | `emi-patternizer` | 1.1.3 (beta) | LGPL-3.0-only | Client. Encodes AE2 patterns from EMI's recipe tree |
 | EMI Discovery | `emi-discovery` | 2.2.0+1.21.1 | MIT | Both sides (Ian, 2026-11-29). EMI shows only items the player has held, and recipes made wholly from known items; known items are kept per player and world on the client. Advancements can unlock items, tags or mods (`config/emi_discovery/`), a hook for the acts; pre-discovered items in `config/emi_discovery_pre_discovered.json` (#588). Needs Cloth Config, already in |
-| Distraction Free Recipes | `distraction-free-recipes` | 1.2.1 | LicenseRef-Tonis-MMC-License | Client (Ian, 2026-11-29). Hides EMI's item list until you search, so the inventory screen stays clean. Needs TxniLib, already in. Ships as a packwiz download, not bundled |
 
 ## Magic (rooted in tech)
 
@@ -557,7 +556,6 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Accessories | `accessories` | 1.1.0-beta.54 | MIT | immersive-lanterns. Kept with Curios on purpose (#516): Immersive Lanterns needs it, and with the compatibility layer it is the one slot system underneath both APIs |
 | Accessories Compatibility Layer | `accessories-compat-layer` | 0.1.13 | MIT | Why Curios and Accessories can both stay (#516): it mixes into Curios (optional dependency, Curios >= 9.5.1; ours is 9.6.1) so Curios' slots, payloads and button run on Accessories, one slot system and one screen (one-mod rule). Known gaps upstream: Curios active states and `ICurioSlotExtension`; our code uses neither. Our code does use two Curios internals besides the API, `common.inventory.CurioSlot` (the inventory's accessory slots, `compat/CuriosAccessories`) and `CPacketToggleRender` (the hide toggle, `compat/client/CuriosCompat`), which the layer redirects; check both at the boot (#632) |
 | oωo (owo-lib) | `owo-lib` | 0.12.15.6-beta.1 | MIT | accessories (Modrinth does not list it; boot run 15 found it); the Aether |
-| TxniLib | `txnilib` | 1.0.24 | ? | immersive-lanterns |
 | Searchables | `searchables` | 1.0.2 | MIT | controlling; client only |
 | CreativeCore | `creativecore` | 2.13.56 | LGPL-3.0-only | ambientsounds, itemphysic-lite; client only (its network channels are registered optional, so the server needn't carry it) |
 | Konkrete | `konkrete` | 1.9.9 | Apache-2.0 | fancymenu, drippy-loading-screen; client only |
