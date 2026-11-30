@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bloomingnature:chestnut_log",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:chestnut_wood",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:stripped_chestnut_log",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:stripped_chestnut_wood",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bloomingnature:aspen_log",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:aspen_wood",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:stripped_aspen_log",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:stripped_aspen_wood",
+      "required": false
+    }
+  ]
+}

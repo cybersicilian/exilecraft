@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "goety:corrupt_chorus_log",
+      "required": false
+    },
+    {
+      "id": "goety:corrupt_chorus_wood",
+      "required": false
+    }
+  ]
+}

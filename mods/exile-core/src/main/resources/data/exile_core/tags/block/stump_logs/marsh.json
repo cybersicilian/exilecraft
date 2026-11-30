@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "goety:marsh_log",
+      "required": false
+    },
+    {
+      "id": "goety:marsh_wood",
+      "required": false
+    },
+    {
+      "id": "goety:stripped_marsh_log",
+      "required": false
+    },
+    {
+      "id": "goety:stripped_marsh_wood",
+      "required": false
+    }
+  ]
+}

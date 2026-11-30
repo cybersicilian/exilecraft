@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "expandeddelight:cinnamon_log",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:cinnamon_wood",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:stripped_cinnamon_log",
+      "required": false
+    },
+    {
+      "id": "expandeddelight:stripped_cinnamon_wood",
+      "required": false
+    }
+  ]
+}

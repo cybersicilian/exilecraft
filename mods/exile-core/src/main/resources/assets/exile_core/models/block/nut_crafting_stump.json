@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "garnished:block/nut_log",
+    "end": "garnished:block/nut_log_top"
+  }
+}

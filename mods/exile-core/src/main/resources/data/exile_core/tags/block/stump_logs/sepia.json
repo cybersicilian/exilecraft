@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "garnished:sepia_stem",
+      "required": false
+    },
+    {
+      "id": "garnished:sepia_hyphae",
+      "required": false
+    },
+    {
+      "id": "garnished:stripped_sepia_stem",
+      "required": false
+    },
+    {
+      "id": "garnished:stripped_sepia_hyphae",
+      "required": false
+    }
+  ]
+}

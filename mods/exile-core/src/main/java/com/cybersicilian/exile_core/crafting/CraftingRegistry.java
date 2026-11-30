@@ -43,8 +43,9 @@ public final class CraftingRegistry {
     private CraftingRegistry() {}
 
     /**
-     * Every wood with a stump (logical completion): vanilla's eleven, then the pack's own. A stump block is registered
-     * even when the wood's mod is absent; its recipe carries a mod_loaded condition. Third-party woods: #20 follow-up.
+     * Every wood with a stump (logical completion): vanilla's eleven, then the pack's own; the pack's third-party woods
+     * follow in {@link PackWoodStumps} (generated, #1024). A stump block is registered even when its wood's mod is
+     * absent; its source, a crafting mat laid on a log ({@link CraftingMatItem}), reads {@code exile_core:stump_logs/<wood>}.
      */
     public static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
             "cherry", "crimson", "warped", "bamboo", "redwood");
@@ -64,7 +65,7 @@ public final class CraftingRegistry {
     public static final Map<String, DeferredItem<BlockItem>> STUMP_ITEMS = new LinkedHashMap<>();
 
     static {
-        for (String wood : WOODS) {
+        for (String wood : java.util.stream.Stream.concat(WOODS.stream(), PackWoodStumps.IDS.stream()).toList()) {
             SoundType sound = switch (wood) {
                 case "crimson", "warped" -> SoundType.NETHER_WOOD;
                 case "bamboo" -> SoundType.BAMBOO_WOOD;

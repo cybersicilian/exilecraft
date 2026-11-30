@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "goety:block/marsh_log",
+    "end": "goety:block/marsh_log_top"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "spawn:rotten_log",
+      "required": false
+    },
+    {
+      "id": "spawn:rotten_wood",
+      "required": false
+    },
+    {
+      "id": "spawn:stripped_rotten_log",
+      "required": false
+    },
+    {
+      "id": "spawn:stripped_rotten_wood",
+      "required": false
+    }
+  ]
+}

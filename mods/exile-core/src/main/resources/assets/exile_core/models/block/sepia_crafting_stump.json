@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/crafting_stump",
+  "textures": {
+    "side": "garnished:block/sepia_stem",
+    "end": "garnished:block/sepia_stem_top"
+  }
+}
