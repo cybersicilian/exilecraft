@@ -71,7 +71,7 @@ single rows wherever an item has its own place on the ladder.
 Power: Create rotation for Acts 0 to 3, first electricity (Crafts and Additions) at Act 3, one FE network on the Oritech
 fork's cables from Act 7. Storage: stockpiles (0), bigger stockpiles (1), storehouses and Create vaults and Storage
 Drawers (3), Create logistics (4-5), AE2 (7, blocks in Resonium cells), quantum and dimensional (9). Heat: Fire (0),
-Hot (1, coke), Blazing (4, a blaze), Starfire (10). Nothing infinite before Act 7 (the Create cobblestone generator is
+Hot (1, coke), Blazing (4, a blaze; Source in a sorcerer burner from 7), Starfire (10). Nothing infinite before Act 7 (the Create cobblestone generator is
 allowed). The full material table, with acts, is `tools/encyclopedia/src/materials.md`
 (newer copy: `/mnt/project-files/art/design/materials.md`).
 
@@ -218,7 +218,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
 | `late-tech` | oritech, celestech, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
 | `magic` | irons_spellbooks, irons_lib, create_enchantment_industry, patchouli, guideme |
-| `ars` | ars_nouveau, nuggets, infiniverse, ars_creo; one of the Resonant Art's four mods (`magic-roots.md`) |
+| `ars` | ars_nouveau, nuggets, infiniverse, ars_creo, createarscompact; one of the Resonant Art's four mods (`magic-roots.md`) |
 | `botania` | botania; one of the Resonant Art's four mods (`magic-roots.md`) |
 | `vitae` | neovitae, modonomicon; Neo Vitae stands in for Blood Magic (`magic-roots.md`) |
 | `bosses` | mowziesmobs, trek, additionalstructures, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, abridged, yungsextras, tlc, legendary_monsters, yungsbridges, nova_structures, explorify, mvs, moogs_structures |

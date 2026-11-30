@@ -3141,6 +3141,147 @@
       "id": "ars_nouveau:yellow_sbed",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "createarscompact:abjuration_essence_crate",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "createarscompact:air_essence_crate",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "createarscompact:brass_whisk",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createarscompact:conjuration_essence_crate",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "createarscompact:earth_essence_crate",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "createarscompact:fire_essence_crate",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "createarscompact:incomplete_source_engine",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "createarscompact:manipulation_essence_crate",
+      "act": 7,
+      "change": "hide"
+    },
+    {
+      "id": "createarscompact:polished_amethyst",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createarscompact:sorcerer_blaze_burner",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46
+    },
+    {
+      "id": "createarscompact:sorcerer_cage",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createarscompact:source_casing",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createarscompact:source_encased_cogwheel",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createarscompact:source_encased_large_cogwheel",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createarscompact:source_encased_shaft",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createarscompact:source_engine",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "create:sequenced_assembly"
+    },
+    {
+      "id": "createarscompact:source_mechanical_drill",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createarscompact:source_mechanical_mixer",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createarscompact:source_mechanical_press",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createarscompact:source_mechanical_saw",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createarscompact:source_tank",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createarscompact:source_tube",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createarscompact:water_essence_crate",
+      "act": 7,
+      "change": "hide"
     }
   ]
 }

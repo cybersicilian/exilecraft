@@ -2,6 +2,44 @@
   "family": "ars",
   "about": "Ars Nouveau's job in the Resonant Art (magic-roots.md) is composed utility: forms, effects and augments combined in a spell book to shape the world, plus the Source jar, the enchanting apparatus (the one assembly station) and the ritual brazier (the one ritual system). Fighting is Iron's, single-item infusion is Botania's pool.",
   "mods": {
+    "createarscompact": {
+      "name": "Create Ars Nouveau",
+      "subsystems": {
+        "sorcerer_burner": {
+          "name": "The Sorcerer Blaze Burner: Source as Create heat",
+          "pillar": "power",
+          "act": 7,
+          "role": "A burner that burns Source from nearby jars instead of fuel: Heated, and Superheated with four source tubes, under basins and boilers. Magic's one way onto the heat ladder.",
+          "takes": [
+            {
+              "from": "ars_nouveau:source",
+              "via": "power",
+              "what": "Source drawn from jars and relays"
+            },
+            {
+              "from": "ars_nouveau:apparatus",
+              "via": "part",
+              "what": "the source tube is made at the enchanting apparatus"
+            },
+            {
+              "from": "create:processing",
+              "via": "part",
+              "what": "a precision mechanism and electron tube in the engine and tubes"
+            },
+            {
+              "from": "ae2:certus",
+              "via": "material",
+              "what": "certus quartz in the source engine (Act 7)"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Engineering 46"
+            }
+          ]
+        }
+      }
+    },
     "ars_creo": {
       "name": "Ars Creo",
       "subsystems": {

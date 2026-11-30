@@ -2151,3 +2151,13 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
    ride). The wheel is a second rotation source (rule 1), cut by a recipe rule on its id, which also catches Create Ars
    Nouveau's copy of that recipe. The wave proposed Act 6, but the mod adds no item to gate: a turret on a contraption
    works from the first turret, so the ledger says Act 3. It fills no Act 6 cell.
+3. **Create Ars Nouveau (#863): keep the Sorcerer Blaze Burner only.** Verb: Source as Create heat (Heated on Source,
+   Superheated with four source tubes), on the heat ladder beside the blaze. Act 7 by recipe, as the wave asked: certus
+   quartz (it stores Resonance charge) replaces the source gem step of the source engine that converts a burner. Cut:
+   the four Source mechanical machines and the brass whisk (rule 2, the same machine faster), the Source tank (rule 1,
+   the Source jar with the Resonance Bridge's fluid face), and its mixer recipes that make essences, pods and source
+   gems a second way (rule 1). Kept: magebloom crushing (the same recipe on a faster machine), polished amethyst, the
+   casing and encased shafts (a casing look). It also overrides seven Ars recipes, gold to brass; gold is the metal of
+   inscription and brass of mechanisms (material-roles.md), so Ars' own recipes are restored at those ids. The
+   recipes it ships for mods the pack lacks (Ars Technica, Create Ages, Starbunclemania) are removed to keep the log
+   clean.

@@ -1,9 +1,19 @@
 {
  "written": [
+  "datapacks/exile-progression/data/ars_nouveau/recipe/arcane_core.json",
+  "datapacks/exile-progression/data/ars_nouveau/recipe/arcane_pedestal.json",
+  "datapacks/exile-progression/data/ars_nouveau/recipe/basic_spell_turret.json",
+  "datapacks/exile-progression/data/ars_nouveau/recipe/dominion_wand.json",
+  "datapacks/exile-progression/data/ars_nouveau/recipe/enchanters_mirror.json",
+  "datapacks/exile-progression/data/ars_nouveau/recipe/magelight_torch.json",
+  "datapacks/exile-progression/data/ars_nouveau/recipe/redstone_relay.json",
+  "datapacks/exile-progression/data/createarscompact/recipe/source_engine.json",
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/ars_creo.json",
+  "datapacks/exile-progression/data/exile_core/exile/recipe_rules/createarscompact.json",
   "docs/progression/ledger/ars.csv",
   "docs/progression/ledger/storage.csv",
   "docs/progression/matrix/ars.json",
+  "docs/progression/matrix/create-core.json",
   "docs/progression/matrix/storage.json"
  ]
 }
