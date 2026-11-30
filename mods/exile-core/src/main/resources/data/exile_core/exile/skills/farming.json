@@ -11,7 +11,7 @@
     {
       "stat": "farming.yield",
       "at99": 0.25,
-      "text": "crop yield"
+      "text": "crop and animal yield"
     },
     {
       "stat": "farming.breeding",

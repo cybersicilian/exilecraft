@@ -11,6 +11,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.Villager;
@@ -28,6 +29,7 @@ import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
@@ -38,7 +40,8 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
  * speeds and damage. A fractional bonus is a chance of one more (0.2 is a 20% chance of an extra log), so nothing
  * fractional is ever made. Fake players (deployers, machines) earn nothing here.
  * <ul>
- *   <li>{@code farming.yield}: a ripe crop may drop one more of its first drop.</li>
+ *   <li>{@code farming.yield}: a ripe crop, or a farm animal a player kills (no pet), may drop one more of its first
+ *   drop (#744).</li>
  *   <li>{@code logging.logs}: a log may drop one more.</li>
  *   <li>{@code mining.hand_ore}: an ore broken with a pickaxe may drop one more (never under silk touch).</li>
  *   <li>{@code farming.breeding}: a breeding may bring twins.</li>
@@ -97,6 +100,18 @@ public final class SkillPassives {
         if (stat == null || !chance(p, stat)) return;
         ItemEntity first = e.getDrops().get(0);
         ItemEntity extra = new ItemEntity(e.getLevel(), first.getX(), first.getY(), first.getZ(), first.getItem().copyWithCount(1));
+        extra.setDefaultPickUpDelay();
+        e.getDrops().add(extra);
+    }
+
+    /** The animal half of {@code farming.yield}: last, so the drops are final. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onAnimalDrops(LivingDropsEvent e) {
+        if (e.isCanceled() || !(e.getSource().getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
+        if (!(e.getEntity() instanceof Animal a) || a instanceof OwnableEntity pet && pet.getOwnerUUID() != null) return;
+        if (e.getDrops().isEmpty() || !chance(p, "farming.yield")) return;
+        ItemEntity first = e.getDrops().iterator().next();
+        ItemEntity extra = new ItemEntity(a.level(), first.getX(), first.getY(), first.getZ(), first.getItem().copyWithCount(1));
         extra.setDefaultPickUpDelay();
         e.getDrops().add(extra);
     }
