@@ -47,7 +47,15 @@ public final class Congruency {
     private Congruency() {}
 
     public static List<CongruencyAudit.Gap> run(MinecraftServer server) {
-        Map<Item, Set<String>> recipeTraits = recipeTraits(server);
+        return run(server, Set.of());
+    }
+
+    /**
+     * The audit with the mods named in {@code skip} left out: their items, their recipes (by recipe or type id) and
+     * their tags. For a dev run that adds a mod without the pack's data pack, whose raw content the pack would reshape.
+     */
+    public static List<CongruencyAudit.Gap> run(MinecraftServer server, Set<String> skip) {
+        Map<Item, Set<String>> recipeTraits = recipeTraits(server, skip);
         List<CongruencyAudit.Gap> gaps = new ArrayList<>();
         CongruencyTable table = CongruencyTable.INSTANCE;
         for (Map.Entry<String, ResourceLocation> fam : table.families().entrySet()) {
@@ -55,7 +63,11 @@ public final class Congruency {
             Map<String, Set<String>> traits = new LinkedHashMap<>();
             for (Holder<Item> h : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
                 Item item = h.value();
-                traits.put(BuiltInRegistries.ITEM.getKey(item).toString(), traits(item, h, recipeTraits));
+                ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+                if (skip.contains(id.getNamespace())) continue;
+                Set<String> t = traits(item, h, recipeTraits);
+                t.removeIf(trait -> skipped(trait, skip));
+                traits.put(id.toString(), t);
             }
             gaps.addAll(CongruencyAudit.audit(fam.getKey(), traits, Set.of("item_tag:" + fam.getValue()),
                     table.exceptions(), table.threshold()));
@@ -84,12 +96,19 @@ public final class Congruency {
         return t;
     }
 
-    /** Every recipe type each item feeds or comes out of, computed once per audit. */
-    static Map<Item, Set<String>> recipeTraits(MinecraftServer server) {
+    /** A tag trait ({@code item_tag:ns:path}, {@code block_tag:ns:path}) of a skipped mod's tag. */
+    private static boolean skipped(String trait, Set<String> skip) {
+        if (!trait.startsWith("item_tag:") && !trait.startsWith("block_tag:")) return false;
+        ResourceLocation tag = ResourceLocation.tryParse(trait.substring(trait.indexOf(':') + 1));
+        return tag != null && skip.contains(tag.getNamespace());
+    }
+
+    /** Every recipe type each item feeds or comes out of, computed once per audit, leaving out the skipped mods'. */
+    static Map<Item, Set<String>> recipeTraits(MinecraftServer server, Set<String> skip) {
         Map<Item, Set<String>> out = new HashMap<>();
         for (RecipeHolder<?> r : server.getRecipeManager().getRecipes()) {
             ResourceLocation type = BuiltInRegistries.RECIPE_TYPE.getKey(r.value().getType());
-            if (type == null) continue;
+            if (type == null || skip.contains(type.getNamespace()) || skip.contains(r.id().getNamespace())) continue;
             try {
                 for (Ingredient ing : r.value().getIngredients()) {
                     for (ItemStack s : ing.getItems()) out.computeIfAbsent(s.getItem(), k -> new HashSet<>()).add("recipe_in:" + type);

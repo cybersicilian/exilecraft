@@ -49,6 +49,14 @@ neoForge {
         gameTestServer {
             type = 'gameTestServer'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // The mods an opt-in flag below adds come without the pack's data pack, so the congruency GameTest
+            // leaves them out (#1064). Each flag's mod ids, as their jars' neoforge.mods.toml name them.
+            def optional = [
+                withTide : ['tide'],
+                withMagic: ['botania', 'ars_nouveau', 'neovitae', 'patchouli', 'modonomicon', 'create',
+                            'create_dragons_plus', 'create_enchantment_industry'],
+            ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
+            systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
         data {
             data()
