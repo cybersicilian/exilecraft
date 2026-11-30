@@ -8,7 +8,8 @@ proposed verdict per group under [README.md](README.md) § "Rules every family f
 
 Group 1 is split by fit, alchemy or Tinkers (#1133); group 2 is done now under #347; group 3 is #1134; groups 4 and 5
 are #1135 (hide dev items; check each orphan, cut if no source); the audit grew to blocks, mobs and structures (#1136):
-groups 7 to 9 are #1190 to #1193.
+groups 7 to 9 are #1190 to #1193 (and #1226); Ian settled #1192 (a drop or a job in the world) and #1193
+(scenery is world dressing).
 Recorded in [DESIGN-CALLS.md](DESIGN-CALLS.md) § Content with no purpose.
 
 ## How it was found
@@ -147,17 +148,20 @@ whose names match. Checked by hand, three kept stations are idle:
 The other name matches are false: the block keeps another recipe type (the modifier worktable, the fermentation barrel,
 the vehicle assembling table) or burns fuel in code (Oritech's generator; the fuel generator itself is cut).
 
-### 8. Mobs with no job (#1192)
+### 8. Mobs with no drop and no job (#1192)
 
-63 live mobs have no drop the pack uses and no boss, bestiary, taming, trade, summon, data or `verb:` job: Goety's
-constructs and summons (24), bosses and minibosses with no drop or boss tag (11: Integrated Aether's keepers, Iron's
-dead king soul and catacomb mobs, Legendary Monsters' ambusher and fractured, Twilight Forest's adherent and cubes),
-workers and critters (Ars' golem, drygmy and weald walkers, Meadow's wooly cow, the sea bear, the lioness), and a few
-oddities. Two more drop only flagged items: the warped enderman (#647) and the Naga (#1133).
+Ian's call (30 Nov): a mob needs a drop or a job in the world (a boss, mount, worker, trader or pollinator, a summon, a
+bucket, a system that names it). A bestiary page alone is not a job. 130 live mobs have neither: 121 drop nothing, 9
+drop only flagged items (the warped enderman #647, the Naga #1133).
 
-Proposed: a bestiary page counts as a job (it fits Collecting), so a hostile mob without a drop gets a page; summons and
-workers get a `verb:` on their `mob:` row; a mob whose mod's job was cut goes with it. Asked of Ian: is "it fights you"
-a job on its own?
+- **Only a bestiary page (67):** mostly Alex's Mobs (31) and Species (9), plus Friends and Foes, Mobs of Mythology,
+  Deeper Darker and our own peddler, wanderer and wayfarer. Many have a job in code (taming, riding, a buff, trading,
+  mining): check each and mark its `mob:` row `verb:`; the rest get a pack-material drop (alchemy first, as in group 1).
+- **Nothing at all (63):** Goety's constructs and summons (24), bosses and minibosses with no drop or boss tag (11:
+  Integrated Aether's keepers, Iron's dead king soul and catacomb mobs, Legendary Monsters' ambusher and fractured,
+  Twilight Forest's adherent and cubes), workers and critters (Ars' golem, drygmy and weald walkers, Meadow's wooly cow,
+  the sea bear, the lioness), and a few oddities. Summons and workers get a `verb:`; bosses get their loot table or boss
+  tag; a mob whose mod's job was cut goes with it.
 
 ### 9. Structures: scenery and code-built (#1193)
 
@@ -166,9 +170,9 @@ named there. No structure's chest loot went hollow after the cuts. Left:
 
 - **Scenery (182):** pieces with no chest, spawner, map target or job: Additional Structures 124 (logs, bushes, bones,
   cacti, boats, camps), Moog's Voyager 35 (log piles, lanterns, stalls, statues), Trek 7, Dungeons and Taverns 4, 12
-  singles. Asked of Ian: is world dressing a job, should each earn a small find, or should the smallest go?
+  singles. Ian's call (30 Nov): world dressing; they stay as they are.
 - **Built in code (4):** `aquamirae:shipwreck`, `goety:wrecked_mansion`, `minecraft:nether_fossil`,
-  `twilightforest:swamp_hollow_tree`: the audit can't see inside; check each and mark its row.
+  `twilightforest:swamp_hollow_tree`: the audit can't see inside; check each and mark its row (#1226).
 - **Marked `verb:` (#1136):** the Twilight Forest's dark tower and Naga courtyard, the Wroughtnaut's chamber, Better
   Mineshafts, the mesa mineshaft, the beached shipwreck, the AE2 meteorite, our old well, wayside shrine, relay pylon and
   trapper's lodge, Alex's Caves' biome features and the Aether's cloud banks.

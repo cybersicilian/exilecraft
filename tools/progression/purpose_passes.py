@@ -173,8 +173,13 @@ NOT_MOB = re.compile(r"(arrow|bolt|ball|beam|cloud|gas$|burst|thrown|falling|boa
 SUMMON = re.compile(r"(servant|minion|summon|familiar|bound_|loyal_|ally|companion|clone|doppelganger|resident)")
 
 
+# A mob needs a drop or a job in the world (Ian, 30 Nov 2026, #1192): a boss, a mount, worker, trader or pollinator,
+# a summon, a bucket, a system that names it, or a `verb:`. A bestiary page alone is not a job.
+NOT_A_JOB = {"bestiary"}
+
+
 def mobs(c):
-    """Live mobs with no useful drop and no other job."""
+    """Live mobs with no useful drop and no job but a bestiary page (see NOT_A_JOB)."""
     led = Prefixed(c.rows, "mob:")
     ents = (c.w.idx or {}).get("entities", set())
     spawn_in = defaultdict(set)
@@ -196,12 +201,15 @@ def mobs(c):
             continue
         drops = c.table_items(table) | {i for t in c.tables if t.startswith(table + "/") for i in c.table_items(t)}
         useful = sorted(i for i in drops if c.useful(i))
-        if useful or mob_jobs(c, e, row):
+        jobs = mob_jobs(c, e, row)
+        if useful or jobs.keys() - NOT_A_JOB:
             continue
         spawns = ("biome" if any("biome_modifier" in k for k in c.refs.get(e, ())) else "") or \
                  ("structure" if spawn_in.get(e) else "")
-        out[e] = dict(id=e, why="hollow-drops" if drops else "no-job", row=row, spawns=spawns or "-",
-                      detail=", ".join(f"`{d}`" for d in sorted(drops)[:4]) or "drops nothing")
+        detail = ", ".join(f"`{d}`" for d in sorted(drops)[:4]) or "drops nothing"
+        if jobs:
+            detail += "; has " + ", ".join(f"{k} ({v})" if v else k for k, v in sorted(jobs.items()))
+        out[e] = dict(id=e, why="hollow-drops" if drops else "no-job", row=row, spawns=spawns or "-", detail=detail)
     return out
 
 

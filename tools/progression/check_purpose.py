@@ -25,7 +25,7 @@ hide or cut, per docs/progression/README.md "Rules every family follows".
 
 A ledger row whose notes start with `verb:` names a verified job the data can't show (a hat from a hat bag, a chip the
 implant table reads); the audit counts it as verified and skips it. purpose_passes.py adds blocks (recipe types with
-nothing left, and their machines), mobs (no useful drop and no job) and structures (hollow loot, scenery, or built in
+nothing left, and their machines), mobs (no useful drop and no job in the world; a bestiary page alone is not one) and structures (hollow loot, scenery, or built in
 code). The passes read the jars in $PACK_RUN (data json and structure NBT) and take a couple of minutes.
 """
 import os, sys
@@ -259,8 +259,8 @@ WHY = {"lost-use": "Lost its use to a cut (its only consumers were removed)",
 # (kind, why) -> heading, for the block, mob and structure passes
 OTHER = {("blocks", "machine"): "Machines whose every recipe is removed",
          ("blocks", "dead-type"): "Recipe types with every recipe removed (no machine block matched by name)",
-         ("mobs", "hollow-drops"): "Mobs that drop only flagged items and have no other job",
-         ("mobs", "no-job"): "Mobs that drop nothing and have no job",
+         ("mobs", "hollow-drops"): "Mobs that drop only flagged items (no other job)",
+         ("mobs", "no-job"): "Mobs that drop nothing (no other job)",
          ("structures", "hollow-loot"): "Structures whose chest loot is all cut or flagged",
          ("structures", "unseen"): "Structures built in code, with no job the data shows (check each; mark `verb:`)",
          ("structures", "scenery"): "Structures with no loot, spawner, map, data or ledger job (scenery), by mod"}

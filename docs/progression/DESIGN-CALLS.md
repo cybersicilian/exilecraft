@@ -3033,10 +3033,12 @@ Defaults taken in #1136 (blocks, mobs and structures; map groups 6 to 9):
   false leads were marked this way.
 - **Idle stations are cut** unless kept as decor (#1190): the Brewery kettle, Farm & Charm's cooking pan and Meadow's
   cooking frame lost every recipe to "one cooking pot" and the keg.
-- **A bestiary page counts as a mob's job**, and so does being a summon or worker named in a `verb:`; mobs with neither
-  and no drop are leads (#1192). Asked of Ian: is fighting alone a job?
-- **Scenery is listed, not judged** (#1193): 182 structures with no chest, spawner or job wait for Ian's call on world
-  dressing.
+- **Ian's call (30 Nov): a mob needs a drop or a job in the world** (#1192): a boss, a mount, worker, trader or
+  pollinator, a summon, a bucket, or a system that names it. A bestiary page alone is not a job. A mob with neither gets
+  a pack-material drop (alchemy first, as in group 1), a `verb:` on its `mob:` row once its job is checked, or goes with
+  its mod's cut job.
+- **Ian's call (30 Nov): scenery is world dressing** (#1193). The 182 structures with no chest, spawner or job stay as
+  they are; the audit lists them and judges nothing.
 
 ## Accessory slots: only the pack's kinds (30 Nov 2026)
 
