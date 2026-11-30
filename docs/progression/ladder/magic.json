@@ -120,11 +120,10 @@
       "notes": "Utherium's block under the pool corrupts instead (its gear role is Rotbane, fight 4). The fire foci (Cinder wand, Ember brazier) wait on #736."
     },
     "5": {
-      "verb": "Bind the dead: Goety's Dark Wand raises zombies, skeletons and wraiths as servants that stay, level and obey; jade is the soul gem in its foci, cursed metal binds a servant in cages and golem cores, and dark alloy and pale steel carry the chain's later foci.",
+      "verb": "Bind the dead: Goety's Dark Wand raises zombies, skeletons and wraiths as servants that stay, level and obey; jade is the soul gem in its foci, cursed metal binds a servant in cages and golem cores, and is the chain's one metal.",
       "materials": [
         "jade",
-        "cursed metal",
-        "dark alloy"
+        "cursed metal"
       ],
       "gate": "the Overworld bosses (Slag Regent, Gale Orrery); Hardlands jade; Summoning 30",
       "by": [

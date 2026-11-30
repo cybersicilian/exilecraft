@@ -94,7 +94,7 @@ Status key:
 | Utherium (Undergarden) | 4 | Rotbane: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool | gear | ok (#616) |
 | Rogdorium (Undergarden) | 4 | The purifying catalyst: a rogdorium block under a mana pool (it was the infuser's fuel) | magic | ok |
 | Cloggrum (Undergarden) | 4 | The way home: the Crumbling Catalyst. Otherwise Undergarden decor (bars, tiles, lanterns); not a Tinkers tier | world | ok (undergarden call 2) |
-| Regalium (Undergarden) | 4 | The Stoneborn's barter crystal | world | open (#617) |
+| Regalium (Undergarden) | 4 | The Stoneborn's barter crystal: what the Undergarden's one market pays in, never coin and never melted to coin (#617) | world | ok |
 | Cobalt | 5 | Light, fast heads | gear | ok |
 | Manyullyn | 5 | Insatiable: each hit in a fight hits harder than the last | gear | ok (C1 applied) |
 | Hepatizon | 5 | Recurrent: a hit taken raises its protection for a while (armor); Momentum on tools (Tinkers' own) | gear | ok (C2 applied) |
@@ -145,7 +145,7 @@ Status key:
 | Invar (CelesTech) | 9 | Merged into steel: the security console takes steel (C10j) | none | resolved (C10j) |
 | Jade (Goety) | 5 | The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8) | magic | ok |
 | Cursed metal (Goety) | 5 | Binds a servant: cursed cages, bars and golem cores | magic | ok |
-| Dark alloy, pale steel (Goety) | 5-6 | Goety's later metals, used only inside its chain | magic | open (gear family: Tinkers candidates, or merge into cursed metal; families/goety.md) |
+| Dark alloy, pale steel (Goety) | 5-6 | None left: their gear, anvils and scythes are cut (rule 6), and the chains and shackles repeat cursed metal's binding | none | merged into cursed metal (default, 2026-11-30; data in #1083) |
 
 ## Ingredient roles
 

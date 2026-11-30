@@ -621,6 +621,14 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
     alternator, lead-sheathed wire, gold-and-ink spell books, Prometheum portal frame, iron-brass-Prometheum storage,
     steel rails, cast iron cookware and cannon mounts, iron drawers, invar into steel). The moves still open are #1083.
 
+19. **Goety's dark alloy and pale steel (material roles, rule 11).** Their uses are Goety's dark gear, anvil and
+    scythes (all cut: rule 6, Tinkers repair) plus dungeon chains, ominous shackles, the saddle and the mandala, which
+    repeat cursed metal's job (binding a servant). Options: (a) merge both into cursed metal: their kept recipes take a
+    cursed ingot, the ingots and blocks are hidden; (b) make one a Tinkers material with its own verb. **Default
+    applied: (a)** in material-roles.md; the recipe and hide moves are in #1083.
+20. **Regalium's job (#617).** Applied: the Stoneborn's barter crystal, the Undergarden's one market currency, never
+    coin and never melted to coin (rule: coins can't be made). Its row is `ok`.
+
 ## nature
 
 1. **Redwood and Dynamic Trees.** Our redwoods grow 1x1 to 7x7 trunks from GregTech-style squares, and elders are

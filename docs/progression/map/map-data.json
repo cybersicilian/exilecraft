@@ -1005,9 +1005,9 @@
    "material": "Regalium (Undergarden)",
    "act": 4,
    "acts": "4",
-   "role": "The Stoneborn's barter crystal",
+   "role": "The Stoneborn's barter crystal: what the Undergarden's one market pays in, never coin and never melted to coin (#617)",
    "where": "world",
-   "status": "open (#617)"
+   "status": "ok"
   },
   {
    "material": "Cobalt",
@@ -1413,9 +1413,9 @@
    "material": "Dark alloy, pale steel (Goety)",
    "act": 5,
    "acts": "5-6",
-   "role": "Goety's later metals, used only inside its chain",
-   "where": "magic",
-   "status": "open (gear family: Tinkers candidates, or merge into cursed metal; families/goety.md)"
+   "role": "None left: their gear, anvils and scythes are cut (rule 6), and the chains and shackles repeat cursed metal's binding",
+   "where": "none",
+   "status": "merged into cursed metal (default, 2026-11-30; data in #1083)"
   }
  ],
  "subsystems": [
@@ -25226,11 +25226,10 @@
     "also": null
    },
    "5": {
-    "verb": "Bind the dead: Goety's Dark Wand raises zombies, skeletons and wraiths as servants that stay, level and obey; jade is the soul gem in its foci, cursed metal binds a servant in cages and golem cores, and dark alloy and pale steel carry the chain's later foci.",
+    "verb": "Bind the dead: Goety's Dark Wand raises zombies, skeletons and wraiths as servants that stay, level and obey; jade is the soul gem in its foci, cursed metal binds a servant in cages and golem cores, and is the chain's one metal.",
     "materials": [
      "jade",
-     "cursed metal",
-     "dark alloy"
+     "cursed metal"
     ],
     "gate": "the Overworld bosses (Slag Regent, Gale Orrery); Hardlands jade; Summoning 30",
     "status": "built",
