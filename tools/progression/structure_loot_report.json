@@ -1,10 +1,10 @@
 {
  "summary": {
-  "tables": 966,
+  "tables": 975,
   "by_place": {
    "overworld": 743,
    "the Aether": 59,
-   "the End": 34,
+   "the End": 43,
    "the Nether": 80,
    "the Otherside": 6,
    "the Twilight Forest": 44
@@ -18545,6 +18545,140 @@
    "changes": [
     "emerald->coin",
     "late minecraft:gold_ingot"
+   ]
+  },
+  "mes:archaeology/end_sand": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "archaeology",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": []
+  },
+  "mes:end_common": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle",
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "mes:end_rare": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:spire_armor_trim_smithing_template"
+   ]
+  },
+  "mes:end_uncommon": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "enchant stripped minecraft:book",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:spire_armor_trim_smithing_template"
+   ]
+  },
+  "mes:mega_ship_barrel": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": []
+  },
+  "mes:mega_ship_barrel_empty": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": []
+  },
+  "mes:mega_ship_barrel_empty_rare": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "cut minecraft:experience_bottle"
+   ]
+  },
+  "mes:mega_ship_crate": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "enchant stripped minecraft:book"
+   ]
+  },
+  "mes:mega_ship_treasure": {
+   "from": "MoogsEndStructures-universal-1.21-2.1.1.jar",
+   "base": "mod",
+   "place": "the End",
+   "kind": "chest",
+   "tier": null,
+   "acts": [
+    8
+   ],
+   "changes": [
+    "gear minecraft:diamond_boots",
+    "gear minecraft:diamond_chestplate",
+    "gear minecraft:diamond_helmet",
+    "gear minecraft:diamond_leggings",
+    "gear minecraft:diamond_pickaxe",
+    "gear minecraft:diamond_sword",
+    "gear minecraft:iron_boots",
+    "gear minecraft:iron_chestplate",
+    "gear minecraft:iron_helmet",
+    "gear minecraft:iron_leggings",
+    "gear minecraft:iron_pickaxe",
+    "gear minecraft:iron_sword",
+    "gear minecraft:silence_armor_trim_smithing_template",
+    "gear minecraft:spire_armor_trim_smithing_template",
+    "gear minecraft:ward_armor_trim_smithing_template"
    ]
   }
  }

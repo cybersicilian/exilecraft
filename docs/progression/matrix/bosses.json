@@ -2,6 +2,30 @@
   "family": "bosses",
   "about": "The world stack and the bosses that live in it: Tectonic and Terralith shape the overworld, Incendium, Amplified Nether and Nullscape the other dimensions, YUNG's and LTAB place the structures, Mowzie's adds the Act 4-5 overworld bosses, and Lootr makes every chest per player. Structures feed the rest through their loot (act materials and coins) and their places.",
   "mods": {
+    "mes": {
+      "name": "MES - Moog's End Structures",
+      "subsystems": {
+        "end_structures": {
+          "name": "End structures: citadels, spires, crashed ships, shrines",
+          "pillar": "explore",
+          "act": 8,
+          "role": "Twenty-odd vanilla-block structures on the outer End islands, each with Act 8 loot: the reason to travel the End after the dragon.",
+          "takes": [
+            {
+              "from": "nullscape:outer_end",
+              "via": "place",
+              "what": "the outer islands they stand on"
+            },
+            {
+              "from": "lootr:per_player_loot",
+              "via": "host",
+              "what": "every chest is per player"
+            }
+          ],
+          "leaf": "places to find: their loot is the act's own"
+        }
+      }
+    },
     "tectonic": {
       "name": "Tectonic",
       "subsystems": {

@@ -84,6 +84,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Explorify | `explorify` | v1.6.6 | LicenseRef-All-Rights-Reserved | Small vanilla-style structures across the overworld (Ian, 2026-11-29). ARR, kept as a download reference. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569) |
 | Eternal Nether | `eternal-nether` | v21.1.3-1.21.1-NeoForge | MIT | Ian asked for Bygone Nether (2026-11-29), which has no 1.21.1 build; this is its continuation. Nether mobs (Wither Skeleton Knights, Wex, Wraithers, Corpors, Piglin Hunters) and three structures at Act 4, spaced 28-32 chunks apart so they don't crowd Incendium and YUNG's fortresses. Cutlass and shield cut. Bygone's fortress intersects YUNG's (Ian): YUNG's layout, with the Knights and Wex in its spawn pool (`docs/progression/families/nether.md`, #647) |
 | MVS - Moog's Voyager Structures | `moogs-voyager-structures` | 5.1.3 | MIT | Large and small structures across the overworld (Ian, 2026-11-29). Needs Moog's Structure Lib. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569); its config pack can thin it |
+| MES - Moog's End Structures | `mes-moogs-end-structures` | 2.1.1 | LGPL-3.0 | 25 vanilla-block End structures (Phantom Citadel, Ender Spire, crashed mega ships, Manuscript Shrine): Act 8's things to find, kept to the outer islands (its biome tag narrowed). Loot rebuilt to Act 8 by structure_loot.py; Lootr makes chests per player. Placement on Nullscape's islands is a playtest check (#867, #672) |
 
 ## Hostile and wild
 

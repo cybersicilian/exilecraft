@@ -32,6 +32,7 @@
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/ars_creo.json",
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/createarscompact.json",
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/not_enough_glyphs.json",
+  "datapacks/exile-progression/data/mes/tags/worldgen/biome/has_structure/end_biomes.json",
   "datapacks/exile-progression/data/not_enough_glyphs/recipe/glyph_contingency_blink.json",
   "datapacks/exile-progression/data/not_enough_glyphs/recipe/glyph_contingency_death.json",
   "datapacks/exile-progression/data/not_enough_glyphs/recipe/glyph_contingency_fall.json",
@@ -60,8 +61,10 @@
   "datapacks/exile-progression/data/toomanyglyphs/recipe/glyph_ray.json",
   "datapacks/exile-progression/data/toomanyglyphs/recipe/glyph_reverse_direction.json",
   "docs/progression/ledger/ars.csv",
+  "docs/progression/ledger/bosses.csv",
   "docs/progression/ledger/storage.csv",
   "docs/progression/matrix/ars.json",
+  "docs/progression/matrix/bosses.json",
   "docs/progression/matrix/create-core.json",
   "docs/progression/matrix/storage.json"
  ]

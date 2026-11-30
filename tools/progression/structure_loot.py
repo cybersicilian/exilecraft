@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild every structure's loot for the act of the place it stands in.
 
-    python3 tools/progression/structure_loot.py [--run PACK_RUN] [--index INDEX_DIR] [--check]
+    python3 tools/progression/structure_loot.py [--run PACK_RUN] [--index INDEX_DIR] [--check] [--only GLOB ...]
 
 Reads every chest, archaeology and pot loot table the installed pack ships (PACK_RUN/client/mods and server/mods,
 default pack-run, plus Minecraft's own jar; MC_JAR overrides it) and writes each one to
@@ -18,6 +18,9 @@ condition, and rings whose copies come out the same share one. In another dimens
 With --index (a content index, tools/progression/index_jars.py), an item entry naming an item no indexed jar
 registers is dropped: a mod's table can name an item it never registers (Spawn's anthill and spawn:roly_poly, #835),
 and one such entry fails the whole table at load. Pass the same --index to --check.
+
+--only GLOB... (last on the line) rebuilds just the tables those globs match (`mes:*` for one new mod) and keeps
+every other table and report entry as it is, so a pack-run that lacks some jars can't drop their tables.
 
 Writes structure_loot_report.json (each table's place, acts and changes). --check writes nothing: it exits 1 if a
 written table is missing or out of date, or if any written pool holds gear, an emerald, a cut item or an item of a
@@ -303,14 +306,15 @@ def main(argv):
     check = "--check" in argv
     if "--index" in argv:
         REGISTERED.update(registered(argv[argv.index("--index") + 1]))
+    only = argv[argv.index("--only") + 1:] if "--only" in argv else None
     cfg = json.load(open(CONFIG))
     G.load_ledger(LEDGER)
     check_install(run)
     tables = shipped(run)
-    report, stale, bad, by_place = {}, [], [], {}
+    report, stale, bad = {}, [], []
     for tid in sorted(set(tables) | {t for t in G.CUSTOM if place_of(t, cfg) and t.split(":")[1].startswith("chests/")}):
         place = place_of(tid, cfg)
-        if place is None:
+        if place is None or (only and not any(fnmatch.fnmatchcase(tid, g) for g in only)):
             continue
         jar, shipped_tbl = tables.get(tid, ("-", None))
         base, source = base_of(tid, shipped_tbl, save=not check)
@@ -318,7 +322,6 @@ def main(argv):
         tbl, groups, changes = build(tid, base, kind, place, tier, cfg)
         report[tid] = {"from": jar, "base": source, "place": place[0], "kind": kind, "tier": tier,
                        "acts": [g[1] for g in groups], "changes": changes}
-        by_place[place[0]] = by_place.get(place[0], 0) + 1
         text = dump(tbl)
         path = dest(tid)
         if check:
@@ -329,14 +332,20 @@ def main(argv):
             with open(path, "w") as f:
                 f.write(text)
         bad += [f"{tid}: {v}" for v in sorted(set(violations(groups)))]
-    summary = {"tables": len(report), "by_place": dict(sorted(by_place.items())),
-               "hand_made_bases": sum(1 for r in report.values() if r["base"] != "mod"),
-               "graded_by_ring": sum(1 for r in report.values() if r["place"] == "overworld" and len(r["acts"]) > 1)}
-    if not check:
+    if only and not check:
+        report = {**previous(), **report}  # the tables --only left alone keep their entries
+    elif not check:
         for tid in sorted(set(previous()) - set(report)):  # written by an earlier run, out of scope now
             path = dest(tid)
             if os.path.isfile(path) and json.load(open(path)).get("_comment", "").startswith(MARK):
                 os.remove(path); print("removed", tid)
+    by_place = {}
+    for r in report.values():
+        by_place[r["place"]] = by_place.get(r["place"], 0) + 1
+    summary = {"tables": len(report), "by_place": dict(sorted(by_place.items())),
+               "hand_made_bases": sum(1 for r in report.values() if r["base"] != "mod"),
+               "graded_by_ring": sum(1 for r in report.values() if r["place"] == "overworld" and len(r["acts"]) > 1)}
+    if not check:
         with open(REPORT, "w") as f:
             json.dump({"summary": summary, "tables": report}, f, indent=1)
             f.write("\n")
