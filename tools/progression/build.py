@@ -42,7 +42,7 @@ def families_from_readme():
     for line in sec.splitlines():
         m = re.match(r"\|\s*`([a-z0-9-]+)`\s*\|(.*)\|\s*$", line)
         if m:
-            names = re.findall(r"\b([a-z0-9_]+)\b", m.group(2).split(";")[0])
+            names = re.findall(r"\b([a-z0-9_]+)\b", re.sub(r"\([^)]*\)", "", m.group(2).split(";")[0]))  # "(cut)" is a note
             fam[m.group(1)] = [n for n in names if n not in ("and", "our", "fork", "in", "mods", "oritech_fork", "bundled", "every", "owns")]
     return fam
 

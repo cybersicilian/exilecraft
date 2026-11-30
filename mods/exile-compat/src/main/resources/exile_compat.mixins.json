@@ -19,7 +19,10 @@
     "numismatics.GlobalBankManagerMixin",
     "numismatics.CoinBagSlotMixin",
     "numismatics.CoinDisplaySlotMixin",
-    "tradingpost.TradingPostHallMixin"
+    "tradingpost.TradingPostHallMixin",
+    "undergarden.DenizenSpearGoalMixin",
+    "undergarden.DenizenThrowMixin",
+    "moremobvariants.ServerPayloadsMixin"
   ],
   "client": [
     "SableStandupPortalMixin"

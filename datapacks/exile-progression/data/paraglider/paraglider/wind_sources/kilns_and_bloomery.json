@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "block": [
+        "exile_core:kiln_hatch",
+        "exile_core:pit_kiln"
+      ],
+      "properties": {
+        "lit": "true"
+      }
+    },
+    {
+      "block": [
+        "exile_core:blast_furnace"
+      ],
+      "properties": {
+        "heat": "2"
+      }
+    },
+    {
+      "block": [
+        "exile_core:blast_furnace"
+      ],
+      "properties": {
+        "heat": "3"
+      }
+    }
+  ]
+}

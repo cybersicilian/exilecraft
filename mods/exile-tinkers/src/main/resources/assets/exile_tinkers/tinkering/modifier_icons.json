@@ -4,6 +4,10 @@
     "tconstruct:gui/modifiers/plus"
   ],
   "exile_tinkers:tolling": "tconstruct:gui/modifiers/glowing",
+  "exile_tinkers:thunderstrike": "tconstruct:gui/modifiers/melee/channeling",
+  "exile_tinkers:manaborne": "tconstruct:gui/modifiers/unbreakable",
+  "exile_tinkers:terra_beam": "tconstruct:gui/modifiers/melee/piercing",
+  "exile_tinkers:pixie_kin": "tconstruct:gui/modifiers/luck",
   "exile_tinkers:socket": [
     "apotheosis:items/sigil_of_socketing",
     "tconstruct:gui/modifiers/book"

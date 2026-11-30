@@ -8,6 +8,7 @@
 - Munitions rack: an iron frame with two shelves of shells lying side-on (steel body, red band, brass nose).
 - Arrow turret: board housing with an iron-banded arrow slit; on top, a crossbow seen from above.
 - Fire control: an iron casing with a range dial and a lamp (lit while it fires the cannon); on top, a sight.
+- Coin turret: a riveted iron drum with a brass muzzle; on top, a brass coin slot over the feed (#505).
 
 Each design is a 16x16 ASCII stamp; a character names a material and a shade, and faces get clumpy noise.
 Writes mods/exile-core/src/main/resources/assets/exile_core/textures/block/<name>.png.
@@ -233,6 +234,42 @@ DESIGNS = {
         "IIIIIIIkIIIIIIIi",
         "IHiIIIIkIIIIIHii",
         "IiIIIIIkIIIIIiIi",
+        "kiiiiiiiiiiiiiik",
+    ],
+    "coin_turret_side": [
+        "kkkkkkkkkkkkkkkk",
+        "LIIIIIIIIIIIIIIi",
+        "LIHIIIIIIIIIIHIi",
+        "LIIIIIbbbbIIIIIi",
+        "LIIIIbBBBBbIIIIi",
+        "LIIIbBbkkbBbIIIi",
+        "LIIIbBkkkkBbIIIi",
+        "LIIIbBkkkkBbIIIi",
+        "LIIIbBbkkbBbIIIi",
+        "LIIIIbBBBBbIIIIi",
+        "LIIIIIbbbbIIIIIi",
+        "LIHIIIIIIIIIIHIi",
+        "LIIIIIIIIIIIIIIi",
+        "kkkkkkkkkkkkkkkk",
+        "LIkHkHkHkHkHkHIi",
+        "kiiiiiiiiiiiiiik",
+    ],
+    "coin_turret_top": [
+        "LIIIIIIIIIIIIIIk",
+        "IHiIIIIIIIIIIHii",
+        "IiIIIIIIIIIIIiIi",
+        "IIIIIIIIIIIIIIIi",
+        "IIIIIbbbbbbIIIIi",
+        "IIIIbBBBBBBbIIIi",
+        "IIIIbBkkkkBbIIIi",
+        "IIIIbBkkkkBbIIIi",
+        "IIIIbBkkkkBbIIIi",
+        "IIIIbBkkkkBbIIIi",
+        "IIIIbBBBBBBbIIIi",
+        "IIIIIbbbbbbIIIIi",
+        "IIIIIIIIIIIIIIIi",
+        "IHiIIIIIIIIIIHii",
+        "IiIIIIIIIIIIIiIi",
         "kiiiiiiiiiiiiiik",
     ],
 }

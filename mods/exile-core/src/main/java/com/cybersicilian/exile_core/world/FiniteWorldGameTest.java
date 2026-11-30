@@ -15,6 +15,7 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -74,5 +75,22 @@ public final class FiniteWorldGameTest {
             else if (after != before) h.fail("Crowded cows bred: " + before + " -> " + after + " (cap " + cap + ")");
             else h.succeed();
         });
+    }
+
+    /** A spawner makes its quota, then refuses and its cage goes out: no mob left to show (#778). */
+    @GameTest(template = "empty")
+    public static void spawnerRunsDry(GameTestHelper h) {
+        FiniteWorldTable.SpawnerLimit limit = FiniteWorldTable.INSTANCE.spawners();
+        if (!limit.enabled()) { h.succeed(); return; }
+        BlockPos at = new BlockPos(0, 1, 0);
+        h.setBlock(at, Blocks.SPAWNER);
+        if (!(h.getBlockEntity(at) instanceof SpawnerBlockEntity spawner)) { h.fail("No spawner block entity"); return; }
+        spawner.setEntityId(EntityType.ZOMBIE, h.getLevel().getRandom());
+        for (int i = 0; i < limit.maxSpawns(); i++)
+            if (!DrySpawners.spend(spawner)) { h.fail("Refused spawn " + (i + 1) + " of " + limit.maxSpawns()); return; }
+        if (DrySpawners.spend(spawner)) h.fail("Spawned past its quota of " + limit.maxSpawns());
+        else if (DrySpawners.left(spawner) != 0) h.fail("Dry spawner reports " + DrySpawners.left(spawner) + " left");
+        else if (spawner.getSpawner().getOrCreateDisplayEntity(h.getLevel(), h.absolutePos(at)) != null) h.fail("The dry cage still shows a mob");
+        else h.succeed();
     }
 }

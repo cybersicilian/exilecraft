@@ -41,6 +41,10 @@ needs act N-1's material, and its core is what act N's tech (or the next boss's 
 | 5 | Umvuthi, the Sunbird | Umvuthana Grove, Hardlands savannas | enter the grove; Sun's Blessing for 7 gold coins | gold, cobalt; core is a hook |
 | 5 | Tongbi, the Sculptor | Monastery, Hardlands peaks | a Bluff Rod, then the climb | cobalt, amethyst; core is a hook |
 | 5 | Ghost of Captain Cornelia (Aquamirae) | the Ice Maze | the Shell Horn (maze captains on frozen pirate ships), blown near maze water | Frozen Key (opens the frozen chest), cobalt, treasure pouches, gold coins; her Tidepiercer is cut (Frontier's CutDrops) |
+
+| 5 | Forgotten Guardian (The Undergarden, mini) | the Undergarden's catacombs, below the deep mine | the Undergarden portal (a steel Catalyst on deepslate masonry, Act 4) | the forgotten ingot, the Undergarden's core: Tinkers material (#616); gold coins, the Relict disc; undergarden family |
+| 6 (45-55) | Ignis | Burning Arena, Nether | Eye of Flame; Burning Ashes on the Altar of Fire | Ignitium: the Wither altar's summon (request), Tinkers material |
+| 6 | Scylla | Acropolis, warm ocean | Eye of Storm (cobalt) | Essence of the Storm: Stormcall modifier or lightning focus |
 | 6 | The Hovering Inferno (Incendium, mini) | Forbidden Castle, Nether | none | Act 5 materials (its named vanilla weapons are gone) |
 | 6 | The Warden (rung 6) | Ancient City | the Sculk Tuning Bell (Frontier hook) | the Heart of the Deep, which is the Echo Heart: it lights the Otherside portal (Deeper and Darker, #328) |
 | 6 | Stalker (Deeper and Darker, mini) | the Otherside's ancient temples | none | soul crystal: Tinkers material candidate (#347) |
@@ -126,6 +130,8 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
 6. **Boss refights and second cores.**
    What: decide whether a refight (Cataclysm's respawner, the phylactery) pays a second core; today it does. Where:
    Frontier or Core boss data. Done when the rule is set.
+   **Rule set (2026-11-29, DESIGN-CALLS bosses 9):** once per player; a refight pays only the repeat table. What is
+   left is the per-player record of cores taken (a Core loot condition), filed as its own hook.
 7. **Ancient Factory and Harbinger tour check.**
    What: the factory's start is underground; with its tag on Outlands surface biomes it must still find a start; check
    the Harbinger's wake item. Where: world generation's Exile Lens tour. Done when the tour finds a factory and wakes it.

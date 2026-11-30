@@ -1,0 +1,25 @@
+{
+  "ingredients": [
+    [
+      {
+        "item": "garnished:ungarnished_peanut"
+      },
+      {
+        "item": "expandeddelight:peanut"
+      }
+    ],
+    {
+      "amount": 250,
+      "fluid": "garnished:garnish",
+      "type": "fluid_stack"
+    }
+  ],
+  "results": [
+    {
+      "item": {
+        "id": "garnished:peanut"
+      }
+    }
+  ],
+  "type": "create:filling"
+}

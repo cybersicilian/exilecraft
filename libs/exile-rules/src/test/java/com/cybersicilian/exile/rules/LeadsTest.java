@@ -222,4 +222,17 @@ class LeadsTest {
         assertEquals("minecraft:stick", have("minecraft:stick", 1).sketch());
         assertNull(have("#minecraft:logs", 1).sketch());
     }
+
+    @Test
+    void theActIsOnePastTheLatestClosedChapter() {
+        LeadBook book = new LeadBook(List.of(LANDFALL, TOLLING), List.of());
+        LeadProgress p = new LeadProgress();
+        assertEquals(0, book.act(p));
+        p.restoreChapterClosed("c:landfall");
+        assertEquals(1, book.act(p));
+        p.restoreChapterClosed("c:tolling");
+        assertEquals(2, book.act(p));
+        p.restoreChapterClosed("c:gone");
+        assertEquals(2, book.act(p), "a chapter no longer in the book counts for nothing");
+    }
 }

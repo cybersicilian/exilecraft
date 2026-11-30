@@ -1,0 +1,26 @@
+{
+  "conditions": {
+    "block": [
+      "farmersdelight:stove",
+      "kaleidoscope_cookery:stove",
+      "farm_and_charm:stove",
+      "herbalbrews:stove",
+      "meadow:stove_tiles_wood",
+      "candlelight:bamboo_stove",
+      "candlelight:basalt_stove",
+      "candlelight:cobblestone_stove",
+      "candlelight:deepslate_stove",
+      "candlelight:end_stove",
+      "candlelight:granite_stove",
+      "candlelight:mud_stove",
+      "candlelight:quartz_stove",
+      "candlelight:red_nether_bricks_stove",
+      "candlelight:sandstone_stove",
+      "candlelight:stone_bricks_stove"
+    ],
+    "properties": {
+      "lit": "true"
+    }
+  },
+  "height": 8
+}

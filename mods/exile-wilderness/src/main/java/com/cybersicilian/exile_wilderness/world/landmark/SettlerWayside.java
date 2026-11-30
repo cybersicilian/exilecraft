@@ -111,14 +111,17 @@ final class SettlerWayside {
             pl.set(0, 3, z, Blocks.SPRUCE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
         }
         pl.set(0, 4, 0, Blocks.SPRUCE_SLAB.defaultBlockState());
-        // Someone may still come by.
+        // Someone may still come by. A tended shrine keeps a Wayside Statue in its niche (Paragliders: four Spirit Orbs
+        // buy a heart there, #653), its candles lit either side; without Paragliders it keeps its candle and flowers.
         boolean tended = rnd.nextInt(3) == 0;
-        pl.set(0, 1, 0, Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.CANDLES, 1 + rnd.nextInt(4)).setValue(CandleBlock.LIT, tended));
+        BlockState candle = Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.CANDLES, 1 + rnd.nextInt(4)).setValue(CandleBlock.LIT, tended);
+        BlockState statue = tended ? WaysideStatue.facing(pl.turn(Direction.SOUTH)) : null;
+        pl.set(0, 1, 0, statue != null ? statue : candle);
         pl.set(0, 0, 1, Ruin.stair(pl, Blocks.STONE_BRICK_STAIRS.defaultBlockState(), Direction.NORTH, false));
         Block[] pots = {Blocks.POTTED_CORNFLOWER, Blocks.POTTED_POPPY, Blocks.POTTED_DANDELION, Blocks.POTTED_OXEYE_DAISY,
                 Blocks.POTTED_AZURE_BLUET, Blocks.POTTED_DEAD_BUSH};
-        pl.set(-2, 0, 0, pots[tended ? rnd.nextInt(pots.length - 1) : pots.length - 1].defaultBlockState());
-        pl.set(2, 0, 0, pots[tended ? rnd.nextInt(pots.length - 1) : pots.length - 1].defaultBlockState());
+        pl.set(-2, 0, 0, statue != null ? candle : pots[tended ? rnd.nextInt(pots.length - 1) : pots.length - 1].defaultBlockState());
+        pl.set(2, 0, 0, statue != null ? candle : pots[tended ? rnd.nextInt(pots.length - 1) : pots.length - 1].defaultBlockState());
         pl.footing(-2, 0, 0, Blocks.COBBLESTONE.defaultBlockState(), 3);
         pl.footing(2, 0, 0, Blocks.COBBLESTONE.defaultBlockState(), 3);
         Ruin.weather(pl, rnd, -2, 0, -2, 2, 4, 2, tended ? 0.02f : 0.12f, 0.1f, (x, z) -> x == 0 && z == 0);

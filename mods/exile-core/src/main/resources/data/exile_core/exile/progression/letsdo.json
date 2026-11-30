@@ -1141,10 +1141,7 @@
     {
       "id": "bakery:pancake",
       "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "bakery:pudding",
@@ -8666,18 +8663,12 @@
     {
       "id": "farm_and_charm:oat_pancake",
       "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "farm_and_charm:oat_pancake_block",
       "act": 0,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 1,
-      "station": "exile:kitchen"
+      "change": "merge"
     },
     {
       "id": "farm_and_charm:oat_seeds",
@@ -13907,10 +13898,7 @@
     {
       "id": "herbalbrews:stove",
       "act": 1,
-      "change": "hook",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "hide"
     },
     {
       "id": "herbalbrews:tea_blossom",
@@ -16746,13 +16734,6 @@
       "level": 1
     },
     {
-      "id": "wildernature:cooked_turkey_meat",
-      "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
-    },
-    {
       "id": "wildernature:cooked_venison",
       "act": 0,
       "change": "keep",
@@ -16985,25 +16966,6 @@
       "change": "keep",
       "skill": "exploration",
       "level": 1
-    },
-    {
-      "id": "wildernature:turkey_egg",
-      "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
-    },
-    {
-      "id": "wildernature:turkey_meat",
-      "act": 0,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 1
-    },
-    {
-      "id": "wildernature:turkey_spawn_egg",
-      "act": 0,
-      "change": "hide"
     },
     {
       "id": "wildernature:venison",

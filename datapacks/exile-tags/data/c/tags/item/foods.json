@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "#c:foods/banana",
+      "required": false
+    },
+    {
       "id": "#c:foods/blueberry",
       "required": false
     },
@@ -22,19 +26,7 @@
       "required": false
     },
     {
-      "id": "#c:foods/fig",
-      "required": false
-    },
-    {
-      "id": "#c:foods/kiwi",
-      "required": false
-    },
-    {
-      "id": "#c:foods/lemon",
-      "required": false
-    },
-    {
-      "id": "#c:foods/lychee",
+      "id": "#c:foods/grape",
       "required": false
     },
     {
@@ -42,19 +34,7 @@
       "required": false
     },
     {
-      "id": "#c:foods/orange",
-      "required": false
-    },
-    {
-      "id": "#c:foods/peach",
-      "required": false
-    },
-    {
       "id": "#c:foods/peanut",
-      "required": false
-    },
-    {
-      "id": "#c:foods/persimmon",
       "required": false
     },
     {
@@ -63,10 +43,6 @@
     },
     {
       "id": "#c:foods/strawberry",
-      "required": false
-    },
-    {
-      "id": "#c:foods/tentacles",
       "required": false
     },
     {

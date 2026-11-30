@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butterflies:silk",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:silk",
+      "required": false
+    }
+  ]
+}

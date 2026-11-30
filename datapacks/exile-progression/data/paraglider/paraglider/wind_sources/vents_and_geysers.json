@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "block": [
+        "deeperdarker:gloomy_geyser",
+        "alexscaves:geothermal_vent",
+        "alexscaves:geothermal_vent_medium",
+        "alexscaves:geothermal_vent_thin",
+        "twilightforest:smoker",
+        "twilightforest:fire_jet",
+        "twilightforest:brazier"
+      ]
+    },
+    {
+      "block": [
+        "twilightforest:encased_smoker"
+      ],
+      "properties": {
+        "active": "true"
+      }
+    },
+    {
+      "block": [
+        "twilightforest:encased_fire_jet"
+      ],
+      "properties": {
+        "state": "flame"
+      }
+    }
+  ],
+  "height": 16
+}

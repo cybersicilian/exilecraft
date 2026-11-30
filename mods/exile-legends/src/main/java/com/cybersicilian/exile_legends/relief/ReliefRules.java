@@ -24,6 +24,12 @@ public final class ReliefRules {
     /** A lapsed ask that got less than this share leaves the town feeling abandoned. */
     public static final double ABANDONED_SHARE = 0.5;
     public static final int COMMUNITY_HIT = 5;
+    /** A neighbour on the road sends at most this share of what it holds above its own target... */
+    public static final double AID_SHARE = 0.5;
+    /** ...and all neighbours together fill at most this share of an ask: the rest is the players' to bring. */
+    public static final double AID_CAP = 0.5;
+    /** Standing two towns gain toward each other when one sends the other aid (TownTies). */
+    public static final int AID_STANDING = 10;
 
     /** The disasters a town can suffer, by the word the notices and the Chronicle use. */
     public enum Disaster {
@@ -104,6 +110,17 @@ public final class ReliefRules {
     /** A lapsed relief ask that got less than half of what was asked: the town was left to it. */
     public static boolean abandoned(int delivered, int amount) {
         return delivered < amount * ABANDONED_SHARE;
+    }
+
+    /**
+     * What a neighbour sends toward one relief ask (#511): half its surplus over its own {@code target}, no more than
+     * what is left under the aid cap once {@code aided} has come from other neighbours. Zero with no surplus.
+     */
+    public static int aid(double stock, double target, int askAmount, int aided) {
+        double surplus = stock - target;
+        if (surplus <= 0) return 0;
+        int room = (int) Math.floor(askAmount * AID_CAP) - aided;
+        return (int) Math.max(0, Math.min(Math.floor(surplus * AID_SHARE), room));
     }
 
     /** Whether a town last struck by this kind on {@code lastDay} is struck anew on {@code today}. */

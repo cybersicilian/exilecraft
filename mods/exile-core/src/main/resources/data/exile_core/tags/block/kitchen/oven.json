@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "minecraft:furnace",
-    "minecraft:smoker"
+    "minecraft:smoker",
+    {
+      "id": "culturaldelights:oven",
+      "required": false
+    }
   ]
 }

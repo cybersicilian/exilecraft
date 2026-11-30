@@ -1057,7 +1057,7 @@ DYE_SETS = [("handcrafted", "{c}_cushion", None), ("handcrafted", "{c}_sheet", N
             ("dndecor", "{c}_large_metal_girder", "dndecor:large_metal_girder"), ("dndecor", "{c}_sheet_metal", None),
             ("dndecor", "{c}_small_deepslate_tiles", "dndecor:small_deepslate_tiles"),
             ("dndecor", "{c}_stone_metal", "dndecor:stone_metal"), ("dndecor", "{c}_velvet_block", None),
-            ("dndesires", "{c}_asphalt", "dndesires:asphalt"),
+            ("dndesires", "{c}_asphalt", "createdieselgenerators:asphalt_block"),  # #861: the plain block is Diesel's
             ("bits_n_bobs", "{c}_large_nixie_tube", "bits_n_bobs:large_nixie_tube"),
             ("bits_n_bobs", "{c}_nixie_board", "bits_n_bobs:nixie_board"), ("createframed", "{c}_package", None)]
 

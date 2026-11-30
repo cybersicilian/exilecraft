@@ -58,3 +58,7 @@
 [entries.wood_type.mcwwindows]
 	pane_window = false
 # #570 end
+
+# Vinery's dark cherry wood is cut to vanilla cherry (food family, Vinery #572), so Every Compat makes no blocks from it (#621).
+[types.wood_type.vinery]
+	dark_cherry = false

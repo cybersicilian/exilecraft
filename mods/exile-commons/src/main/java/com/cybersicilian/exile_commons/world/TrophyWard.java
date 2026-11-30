@@ -4,7 +4,10 @@ import com.cybersicilian.exile_core.cue.Cue;
 
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.hunt.Ward;
+import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.room.RoomsAt;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import java.util.ArrayList;
@@ -39,12 +42,16 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * <p>Each {@link Settlement} keeps its {@link Ward}; this keeps an immutable index from species to the towns that
  * ward it, rebuilt only when a trophy goes up or comes down. The spawn check is one lookup in that index, safe from
  * world-generation threads, and nothing ticks.
+ *
+ * <p>The founding rule (#367): a trophy wards only from the moment it is hung inside a town. One already hanging when
+ * a charter founds the town around it wards nothing until it is taken down and hung again, because finding it would
+ * mean scanning the town's blocks, and nothing here scans or ticks.
  */
 public final class TrophyWard {
     /** A town that wards a species: enough to test a spawn position against its bounds. */
     record Warded(String dimension, BlockPos center) {
         boolean contains(String dim, BlockPos pos) {
-            return dimension.equals(dim) && center.distSqr(pos) <= (double) SettlementData.TOWN_RADIUS * SettlementData.TOWN_RADIUS;
+            return dimension.equals(dim) && TownGround.inColumn(center.getX(), center.getZ(), pos.getX(), pos.getZ());
         }
     }
 
@@ -94,6 +101,8 @@ public final class TrophyWard {
         Optional<SettlementData.Town> town = data.townAt(level, pos);
         town.ifPresent(t -> {
             t.settlement.ward.mount(species.get().toString(), pos(pos));
+            // One room scan, on hanging only: a trophy hung in a museum is also a donation (#756).
+            if (RoomsAt.typeNear(level, pos).orElse(null) == RoomType.MUSEUM) t.settlement.exhibit(species.get().toString());
             changed(data);
         });
         if (by != null) {

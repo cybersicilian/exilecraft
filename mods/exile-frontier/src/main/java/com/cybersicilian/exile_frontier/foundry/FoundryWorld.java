@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.entity.MobSpawnType;
@@ -25,6 +26,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Builds the Sunken Foundry the first time a world starts, makes its Wake Hall the world spawn, and seats its
  * two captives; then builds the Nether landing below it once its chunks have generated in the background.
+ * On a dedicated server the Foundry waits for its own chunks the same way, so neither build runs into the
+ * watchdog (#833).
  */
 public final class FoundryWorld {
     private FoundryWorld() {
@@ -34,6 +37,14 @@ public final class FoundryWorld {
     private static final TicketType<ChunkPos> LANDING_TICKET =
             TicketType.create("exile_frontier_nether_landing", Comparator.comparingLong(ChunkPos::toLong));
     private static final int LANDING_HALF = 4;
+    /** Holds the Foundry's chunks loaded while they generate in the background, on a dedicated server's first start. */
+    private static final TicketType<ChunkPos> FOUNDRY_TICKET =
+            TicketType.create("exile_frontier_foundry", Comparator.comparingLong(ChunkPos::toLong));
+    /** Chunks out from the centre the build writes into: the labyrinth's stone block, the Wake Hall and its grove. */
+    private static final int FOUNDRY_CHUNKS = (Math.max(FoundryLabyrinth.SPAN, FoundryBuilder.WAKE_R + WakeGrove.REACH) >> 4) + 1;
+    private static final ChunkPos CENTRE = new ChunkPos(0, 0);
+    /** True while the Foundry's ticket is held and it waits to be built; main thread only. */
+    private static boolean pendingFoundry;
     /** The landing's centre chunk while its ticket is held; main thread only. */
     @Nullable
     private static ChunkPos pendingLanding;
@@ -43,9 +54,49 @@ public final class FoundryWorld {
         MinecraftServer server = event.getServer();
         FoundryData town = FoundryData.get(server);
         if (!town.foundryBuilt()) {
-            buildFoundry(server, town);
+            if (server.isDedicatedServer()) {
+                // Generating some eighty chunks and building in them on this tick, beside every other mod's
+                // start-up work, passed the watchdog's 60 s on the full pack (#833). Load them in the background
+                // and build on the tick they're all in; a player who logs in first wakes in a pod once it's built.
+                pendingFoundry = true;
+                server.overworld().getChunkSource().addRegionTicket(FOUNDRY_TICKET, CENTRE, FOUNDRY_CHUNKS, CENTRE);
+            } else {
+                // Single player and the GameTest server have no watchdog, and their first player or test wants it.
+                buildFoundry(server, town);
+            }
         }
         prepareNetherLanding(server, town);
+    }
+
+    private static void buildPendingFoundry(MinecraftServer server) {
+        ServerLevel overworld = server.overworld();
+        if (!allLoaded(overworld, -FOUNDRY_CHUNKS, FOUNDRY_CHUNKS, -FOUNDRY_CHUNKS, FOUNDRY_CHUNKS)) {
+            return;
+        }
+        FoundryData town = FoundryData.get(server);
+        if (!town.foundryBuilt()) {
+            buildFoundry(server, town);
+            CryoData cryo = CryoData.get(server);
+            for (ServerPlayer player : overworld.players()) {
+                if (!player.isSpectator() && cryo.iteration(player.getUUID()) == 0) {
+                    CryoWake.wake(player); // logged in before there was a pod to wake in
+                }
+            }
+        }
+        overworld.getChunkSource().removeRegionTicket(FOUNDRY_TICKET, CENTRE, FOUNDRY_CHUNKS, CENTRE);
+        pendingFoundry = false;
+    }
+
+    /** Whether every chunk from (minX, minZ) to (maxX, maxZ), inclusive, is loaded and full. */
+    private static boolean allLoaded(ServerLevel level, int minX, int maxX, int minZ, int maxZ) {
+        for (int cx = minX; cx <= maxX; cx++) {
+            for (int cz = minZ; cz <= maxZ; cz++) {
+                if (level.getChunkSource().getChunkNow(cx, cz) == null) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private static void buildFoundry(MinecraftServer server, FoundryData town) {
@@ -84,23 +135,23 @@ public final class FoundryWorld {
 
     @SubscribeEvent
     public static void serverTick(ServerTickEvent.Post event) {
+        MinecraftServer server = event.getServer();
+        if (pendingFoundry) {
+            buildPendingFoundry(server);
+        }
         ChunkPos centre = pendingLanding;
         if (centre == null) {
             return;
         }
-        MinecraftServer server = event.getServer();
         ServerLevel nether = server.getLevel(Level.NETHER);
         if (nether == null) {
             pendingLanding = null;
             return;
         }
         BlockPos at = DescentGateBlock.LANDING;
-        for (int cx = (at.getX() - LANDING_HALF) >> 4; cx <= (at.getX() + LANDING_HALF) >> 4; cx++) {
-            for (int cz = (at.getZ() - LANDING_HALF) >> 4; cz <= (at.getZ() + LANDING_HALF) >> 4; cz++) {
-                if (nether.getChunkSource().getChunkNow(cx, cz) == null) {
-                    return;
-                }
-            }
+        if (!allLoaded(nether, (at.getX() - LANDING_HALF) >> 4, (at.getX() + LANDING_HALF) >> 4,
+                (at.getZ() - LANDING_HALF) >> 4, (at.getZ() + LANDING_HALF) >> 4)) {
+            return;
         }
         FoundryData town = FoundryData.get(server);
         if (town.netherLanding() == null) {
@@ -114,6 +165,7 @@ public final class FoundryWorld {
     @SubscribeEvent
     public static void serverStopped(ServerStoppedEvent event) {
         pendingLanding = null;
+        pendingFoundry = false;
     }
 
     private static void seat(ServerLevel level, String rawId, BlockPos at) {

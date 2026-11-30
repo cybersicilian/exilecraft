@@ -46,6 +46,8 @@ public final class SettlementData extends SavedData {
         /** Specialist wares sold today ("exile_frontier:peddler#0" to count), and the settlement day they count for. */
         public final Map<String, Integer> waresSold = new HashMap<>();
         public long waresDay;
+        /** The vanilla village type it was founded from ("desert", "snow"), whose accent its folk wear; "" for none. */
+        public String village = "";
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
@@ -351,6 +353,7 @@ public final class SettlementData extends SavedData {
         tag.putString("name", s.name);
         tag.putString("dim", t.dimension);
         tag.putLong("center", t.center.asLong());
+        if (!t.village.isEmpty()) tag.putString("village", t.village);
         tag.putLong("treasury", s.market.treasury());
         tag.putInt("freeBedrooms", s.freeBedrooms);
         tag.putDouble("safety", s.safety);
@@ -418,6 +421,9 @@ public final class SettlementData extends SavedData {
             trophies.add(tt);
         });
         tag.put("trophies", trophies);
+        ListTag exhibited = new ListTag();
+        s.exhibited.forEach(sp -> exhibited.add(StringTag.valueOf(sp)));
+        tag.put("exhibited", exhibited);
         return tag;
     }
 
@@ -441,6 +447,7 @@ public final class SettlementData extends SavedData {
         }
         for (Tag f : tag.getList("features", Tag.TAG_STRING)) s.features.add(f.getAsString());
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
+        t.village = tag.getString("village");
         CompoundTag accounts = tag.getCompound("accounts");
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
         CompoundTag returns = tag.getCompound("specialistReturns");
@@ -478,6 +485,7 @@ public final class SettlementData extends SavedData {
             BlockPos at = BlockPos.of(tt.getLong("pos"));
             s.ward.mount(tt.getString("species"), new Pos(at.getX(), at.getY(), at.getZ()));
         }
+        for (Tag sp : tag.getList("exhibited", Tag.TAG_STRING)) s.exhibited.add(sp.getAsString());
         return t;
     }
 

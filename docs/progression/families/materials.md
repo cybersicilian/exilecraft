@@ -257,6 +257,13 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
 - Veins for coal, gold, nether gold, redstone, lapis, glowstone, quartz, diamond, hardened diamond, emerald and
   netherite → their finite ores. These were removed.
 
+**Alex's Caves uranium** (the depths family's merges, `families/depths.md` § "One uranium"; recorded here for #621):
+
+- `alexscaves:uranium` → `oritech:raw_uranium`; `uranium_shard` → `chemlib:uranium_nugget`; `block_of_uranium` →
+  `chemlib:uranium_metal_block`. Six recipes off (the shard and raw loop, the raw block pair, ore-to-raw smelting).
+- `alexscaves:radrock_uranium_ore` is the Toxic Caves' uranium deposit at Act 8, a `hook` on the Act 8 mining tier
+  (`mechanic:tconstruct:mining_tier_8`): it joins that tier's tag once the tier exists.
+
 ## Hooks (each can become an issue)
 
 1. **Chemist's Chart (#34).**

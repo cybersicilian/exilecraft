@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "block": [
+        "supplementaries:fire_pit",
+        "irons_spellbooks:brazier",
+        "irons_spellbooks:brazier_soul"
+      ],
+      "properties": {
+        "lit": "true"
+      }
+    },
+    {
+      "block": [
+        "barbequesdelight:grill"
+      ],
+      "properties": {
+        "has_campfire": "true"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # The Echoes of the fallen stars
 
-**Rung / act / level band:** rung 11, Afterlight (optional, after the Hollow Star), Act 10 (the final act) in the Dark Realm, monster
+**Rung / act / level band:** Afterlight (optional, after the Hollow Star, past rung 10), Act 10 (the final act) in the Dark Realm, monster
 level 100 (band 95-100). **Fight:** three separate fights, any order, each 5-6 minutes (target 5.5 for four on-band
 players), 3 phases each (100-50%, 50-25%, 25-0%), as the Reach bosses before them; Dissonant changes the third.
 **Status:** new (issue #182).
@@ -418,7 +418,7 @@ Exile Core's Adrenaline (its burst dodge through attacks) is on in Dissonant and
 | Dissonant modifier (that Echo's own) | Dissonant and Hollow only, one | 25% |
 
 Death sets `boss/echo_fall`, `boss/echo_chord` or `boss/echo_voice`, calls `Resonance.bossFell`, and adds the star
-to the Realm's sky. The three Echoes join `Recurrence.LADDER` at rung 11, before the Archon, in the order Fall,
+to the Realm's sky. The three Echoes join `Recurrence.LADDER` after the Hollow Star, before the Archon, in the order Fall,
 Chord, Voice.
 
 ## Sound
