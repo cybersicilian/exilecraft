@@ -138871,6 +138871,81 @@
       "id": "stoneworks:tuff_tiles",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_legends:chronicle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:carving_chisel",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:memorial_stone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:memorial_plaque",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:display_case",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:census_board",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:notice_board",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:coffin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:headstone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:rat_trap",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:betrothal_ring",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:raider_trophy",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:wet_stone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:seep",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:rat_spawn_egg",
+      "act": 0,
+      "change": "hide"
     }
   ]
 }
