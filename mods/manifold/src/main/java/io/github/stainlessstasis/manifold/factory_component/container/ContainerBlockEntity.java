@@ -25,6 +25,7 @@ public class ContainerBlockEntity extends FactoryBlockEntity<Container> implemen
     public static final int SLOT_COUNT = 27;
 
     private Container container;
+    private @Nullable ContainerItemHandler itemHandler;
 
     public ContainerBlockEntity(BlockPos pos, BlockState state) {
         super(ManifoldBlockEntities.CONTAINER.get(), pos, state);
@@ -43,8 +44,15 @@ public class ContainerBlockEntity extends FactoryBlockEntity<Container> implemen
         container = network.getOrCreateContainer(
                 GlobalPos.of(serverLevel.dimension(), getBlockPos()), () -> new Container(SLOT_COUNT));
 
+        itemHandler = new ContainerItemHandler(container, serverLevel::getGameTime, this::setChanged);
+
         relink(network);
         FactoryLinking.relinkNeighbors(serverLevel, getBlockPos());
+    }
+
+    /** The item edge for {@code Capabilities.ItemHandler.BLOCK}; null on the client and before load. */
+    public @Nullable ContainerItemHandler getItemHandler() {
+        return itemHandler;
     }
 
     public void relink(FactoryNetwork network) {
