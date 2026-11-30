@@ -166,8 +166,10 @@ def modifier(name, biomes, feature):
 modifier("loose_rocks", "#minecraft:is_overworld", "loose_rock")
 modifier("loose_rocks_riverbank", "#minecraft:is_river", "loose_rock_riverbank")
 modifier("loose_rocks_beach", "#minecraft:is_beach", "loose_rock_riverbank")
-for b in ["forest", "taiga", "jungle"]:
-    modifier(f"fallen_sticks_{b}", f"#minecraft:is_{b}", "fallen_sticks")
+# One modifier over the union: a biome in two of the tags (the redwood grove is forest and taiga) would otherwise get
+# the feature twice, which is a feature-order cycle (#199).
+modifier("fallen_sticks", {"type": "neoforge:or", "values": [f"#minecraft:is_{b}" for b in ["forest", "taiga", "jungle"]]},
+         "fallen_sticks")
 
 # ---- recipes: handles, bindings, shafts and fletching off the crafting grid (no part builder at Act 0)
 def part(item, material, count=1):

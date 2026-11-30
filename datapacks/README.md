@@ -9,6 +9,9 @@
   and later the artificer ruins and village pieces (`docs/worldgen.md`).
 - `tools/check_datapacks.py`: run `python3 datapacks/tools/check_datapacks.py` before committing. It checks every
   JSON parses, every feature reference resolves, each ore block is placed once, and no vanilla ore feature is left on.
+- `tools/feature_order.py`: finds feature-order cycles in the overworld without a boot (vanilla data, the pack's jars,
+  our mods and data packs, JSON biome modifiers applied); run it after adding a mod that adds biomes or features.
+  Usage in its docstring.
 
 To verify in game: Create's biome modifier names (`zinc_ore`, `striated_ores_overworld`) are from Create 6 for 1.21.1
 and should be checked against its jar when Create joins the pack (#4).
