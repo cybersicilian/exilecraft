@@ -1,0 +1,20 @@
+{
+  "key": {
+    "F": {
+      "item": "goety:empty_focus"
+    },
+    "P": {
+      "item": "goety:pale_steel_ingot"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PFP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:soul_healer"
+  },
+  "type": "minecraft:crafting_shaped"
+}

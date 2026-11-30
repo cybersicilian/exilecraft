@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/silver"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "T": {
+      "item": "minecraft:fire_charge"
+    }
+  },
+  "pattern": [
+    "GTG",
+    "SLS",
+    "SLS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "magnumtorch:diamond_magnum_torch"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "key": {
+    "b": {
+      "item": "goety:cursed_bars"
+    },
+    "c": {
+      "item": "goety:shade_stone_chiseled"
+    },
+    "e": {
+      "item": "goety:ectoplasm"
+    },
+    "f": {
+      "item": "minecraft:fire_charge"
+    },
+    "h": {
+      "item": "goety:magic_emerald"
+    },
+    "r": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "bfb",
+    "ehe",
+    "crc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:ice_bouquet_trap"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,36 @@
+{
+  "activation_item": {
+    "item": "minecraft:book"
+  },
+  "craftType": "adept_nether",
+  "duration": 10,
+  "ingredients": [
+    {
+      "item": "minecraft:crying_obsidian"
+    },
+    {
+      "item": "minecraft:crying_obsidian"
+    },
+    {
+      "item": "goety:magic_emerald"
+    },
+    {
+      "item": "goety:magic_emerald"
+    },
+    {
+      "tag": "c:rods/blaze"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "goety:empty_focus"
+    }
+  ],
+  "result": {
+    "id": "goety:infernal_tome"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
+}

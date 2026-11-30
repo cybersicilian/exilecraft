@@ -105,6 +105,29 @@
             {"from": "minecraft:terrain", "via": "place", "what": "biome modifiers place them"}
           ]}
       }
+    },
+    "magnumtorch": {
+      "name": "Magnum Torch",
+      "subsystems": {
+        "ward_torch": {"name": "The ward torch", "pillar": "settle", "act": 4,
+          "role": "Keeps natural monster spawns out of a wide area anywhere, an outpost or a mine as well as a home; patrols and events still come. The hunt trophy wards one species inside a town (#299, #588).",
+          "leaf": "A protection placed in the world, not an ingredient: nothing should take from it.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Arcana 22"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the Arcana bench"}
+          ]}
+      }
+    },
+    "amcdelight": {
+      "name": "Alex's Mobs Continued Delight",
+      "subsystems": {
+        "dishes": {"name": "Alex's Mobs dishes", "pillar": "survive", "act": 1,
+          "role": "Farmer's Delight cuts and dishes from Alex's Mobs drops.",
+          "takes": [
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "meats, fish and shells"},
+            {"from": "farmersdelight:kitchen", "via": "host", "what": "the cutting board and cooking pot"}
+          ]}
+      }
     }
   },
   "excluded": {

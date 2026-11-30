@@ -202,6 +202,27 @@
             {"from": "minecraft:end", "via": "place", "what": "the End dimension"}
           ]}
       }
+    },
+    "additionalstructures": {
+      "name": "Additional Structures",
+      "subsystems": {
+        "structures": {"name": "Overworld structures", "pillar": "explore", "act": 1,
+          "role": "200+ ruins, towers and camps across the overworld whose chests roll the remapped vanilla tables: places to find, named as our landmarks once adopted (#589).",
+          "gap": "#589",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "across the overworld rings"}
+          ]}
+      }
+    },
+    "trek": {
+      "name": "Trek",
+      "subsystems": {
+        "structures": {"name": "Trek's structures (on trial)", "pillar": "explore", "act": 1,
+          "role": "Small and mid-size vanilla-style finds across the biomes (camps, towers, islands, ruins), on trial through the adoption tour (#573); villages off.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "its biome tags; Terralith supported"}
+          ]}
+      }
     }
   },
   "excluded": {

@@ -1,0 +1,20 @@
+{
+  "ingredients": [
+    {
+      "item": "born_in_chaos_v1:ethereal_spirit"
+    },
+    {
+      "item": "born_in_chaos_v1:fire_dust"
+    }
+  ],
+  "result": {
+    "id": "goety:ectoplasm"
+  },
+  "type": "minecraft:crafting_shapeless",
+  "neoforge:conditions": [
+    {
+      "modid": "born_in_chaos_v1",
+      "type": "neoforge:mod_loaded"
+    }
+  ]
+}

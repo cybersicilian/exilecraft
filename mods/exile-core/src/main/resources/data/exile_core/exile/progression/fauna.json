@@ -1537,6 +1537,422 @@
       "change": "keep"
     },
     {
+      "id": "amcdelight:animal_fat",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:banana_bread",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:blubber",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:bug_skewer",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:calamari",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:catfish_gumbo",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:catfish_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_catfish_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_fish_fillet",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_fowl_cut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_game_cut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_kangaroo_cuts",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_lobster_meat",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_moose_cuts",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_predator_cut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_reptile_cut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_shark_steak",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cooked_small_game_cut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cosmic_chowder",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:cosmic_cod_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:emu_omelette",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:farseer_confit",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:fish_fillet",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:flying_fish_roll",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:fowl_cut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:fried_calamari",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:game_cut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:gongylidia_risotto",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:hemolymph_jelly",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:jungle_fruit_bowl",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:kangaroo_cuts",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:kangaroo_stew",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:lobster_bisque",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:lobster_meat",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:mimicream_trifle",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:moose_cuts",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:moose_roast",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:orca_platter",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:predator_cut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:rainbow_jelly_parfait",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:rendered_blubber",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:reptile_cut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:serpent_soup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:shark_steak",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:sliced_banana",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:small_game_cut",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:soul_broth",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:straddlite_stew",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:sunbird_roast",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:tendon_jerky",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:tiger_curry",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "amcdelight:void_worm_terrine",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
       "id": "creeperoverhaul:badlands_creeper_spawn_egg",
       "act": 0,
       "change": "hide"
@@ -2499,7 +2915,7 @@
     {
       "id": "hybrid_birds:cooked_duck",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "hybrid_birds:cooked_egg",
@@ -2529,17 +2945,17 @@
     {
       "id": "hybrid_birds:duck",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "hybrid_birds:duck_egg",
       "act": 0,
-      "change": "keep"
+      "change": "merge"
     },
     {
       "id": "hybrid_birds:duck_spawn_egg",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "hybrid_birds:goose",
@@ -2630,6 +3046,24 @@
       "id": "hybrid_birds:turkey_spawn_egg",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "magnumtorch:amethyst_magnum_torch",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "magnumtorch:diamond_magnum_torch",
+      "act": 4,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 22,
+      "station": "exile:arcana_bench"
+    },
+    {
+      "id": "magnumtorch:emerald_magnum_torch",
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "naturalist:alligator_egg",

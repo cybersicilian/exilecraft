@@ -718,10 +718,10 @@
       "where": "snowy woods"
     },
     {
-      "id": "hybrid_birds:duck",
+      "id": "duckling:duck",
       "name": "Duck",
       "holder": "cage",
-      "where": "rivers and swamps"
+      "where": "rivers"
     },
     {
       "id": "hybrid_birds:goose",

@@ -108359,6 +108359,499 @@
       "id": "stoneworks:tuff_tiles",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "woodworks:acacia_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:acacia_boards",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:acacia_bookshelf",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "woodworks:acacia_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:acacia_ladder",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:acacia_leaf_pile",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:azalea_leaf_pile",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:bamboo_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:bamboo_bookshelf",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "woodworks:bamboo_closet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:bamboo_ladder",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:birch_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:birch_boards",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:birch_bookshelf",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "woodworks:birch_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:birch_ladder",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:birch_leaf_pile",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:cherry_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:cherry_boards",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:cherry_bookshelf",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "woodworks:cherry_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:cherry_ladder",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:cherry_leaf_pile",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:chiseled_acacia_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:chiseled_bamboo_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:chiseled_birch_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:chiseled_cherry_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:chiseled_crimson_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:chiseled_dark_oak_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:chiseled_jungle_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:chiseled_mangrove_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:chiseled_oak_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:chiseled_spruce_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:chiseled_warped_bookshelf",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:crimson_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:crimson_boards",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:crimson_bookshelf",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "woodworks:crimson_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:crimson_ladder",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:dark_oak_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:dark_oak_boards",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:dark_oak_bookshelf",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "woodworks:dark_oak_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:dark_oak_ladder",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:dark_oak_leaf_pile",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:flowering_azalea_leaf_pile",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:jungle_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:jungle_boards",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:jungle_bookshelf",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "woodworks:jungle_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:jungle_ladder",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:jungle_leaf_pile",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:mangrove_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:mangrove_boards",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:mangrove_bookshelf",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "woodworks:mangrove_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:mangrove_ladder",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:mangrove_leaf_pile",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:oak_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:oak_boards",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:oak_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:oak_ladder",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:oak_leaf_pile",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:sawmill",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:spruce_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:spruce_boards",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:spruce_bookshelf",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "woodworks:spruce_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:spruce_ladder",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:spruce_leaf_pile",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_acacia_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_bamboo_closet",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_birch_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_cherry_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_crimson_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_dark_oak_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_jungle_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_mangrove_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_oak_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_spruce_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:trapped_warped_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:warped_beehive",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:warped_boards",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "woodworks:warped_bookshelf",
+      "act": 4,
+      "change": "hide"
+    },
+    {
+      "id": "woodworks:warped_chest",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "woodworks:warped_ladder",
+      "act": -1,
+      "change": "cut"
     }
   ]
 }

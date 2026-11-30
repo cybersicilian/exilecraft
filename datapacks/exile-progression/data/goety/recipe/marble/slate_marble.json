@@ -1,0 +1,20 @@
+{
+  "key": {
+    "l": {
+      "tag": "c:gems/lapis"
+    },
+    "m": {
+      "item": "goety:marble"
+    }
+  },
+  "pattern": [
+    " m ",
+    "mlm",
+    " m "
+  ],
+  "result": {
+    "count": 4,
+    "id": "goety:slate_marble"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -109,6 +109,10 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 7. **Macaw's Holidays: seasonal or gated (#570).** Applied: gated like the rest, at the station of its material, by its
    inputs' act (most of it Act 0); nothing is limited to a season.
 
+## fauna
+
+1. **Quackling trades.** Duckling's quackling, a fisherman duck in swamps, trades in emeralds, which the pack cuts. Options: a general Core hook that turns any mod merchant's emerald trades into coins; cut the quackling. Default: keep it, with the hook pending (#640).
+
 ## food
 
 1. **Knives become Tinkers daggers.** Options: keep FD knives as kitchen tools (not weapons); cut to the dagger. Recommend
@@ -414,6 +418,215 @@ applied by config; the boot check is deferred to #632.
    and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
    replaces those).
 
+## mods added 2026-11-29 (WATUT, Macaw's, Cull Leaves, Crafting Tweaks, Double Doors, Immersive Melodies, Ocean's Delight, Explorify, MVS)
+
+Ian asked for each of these by name; the calls below settle how they fit the rules. Defaults are applied.
+
+1. **Connected textures are Athena's, not Continuity's.** Continuity has no native NeoForge build (its NeoForge jar is
+   the Fabric mod wrapped for Sinytra Connector). Ian chose Athena, already in for Oritech and Chipped: our blocks get
+   `athena:ctm` blockstates, and OptiFine-format resource packs won't connect.
+2. **One leaf culler: Cull Leaves.** More Culling stays for item frames, paintings, signs, rain and beacon beams, with
+   its leaves mode at `DEFAULT` (vanilla), so the two never cull the same faces (rule 1).
+3. **One way to open double doors: Double Doors.** Quark's "Double Door Opening" tweak is off (`quark-common.toml`,
+   quark ledger row).
+4. **Immersive Melodies plays the Bard's songs; Tinkers still builds the instruments.** Rule 6 and combat-classes.md
+   ("every instrument is a Tinkers build") hold. Its trumpet and lute are `hook` rows that stand in for the Exile
+   Tinkers Brass horn and Lute (#542); the other nine instruments are gated voices of the same two verbs (calls,
+   held songs). Nothing is Act 0: Ian cut the Hide drum so Performance starts at Act 1. Metals by role: brass for
+   calls (brass is the instrument metal), steel strings for held songs. **Ian's call, open:** what the nine extra
+   voices become once the horn and lute exist (#576).
+5. **Ocean's Delight is the sea's kitchen.** Kept, verb: cooking the catch. Act 1 at the kitchen like Farmer's
+   Delight; fugu needs Cooking 15 (a poisonous fish prepared); guardian dishes are Act 5 (guardians live only at ocean
+   monuments) and the Elder Guardian's are its Act 5 trophy feast (Warm Belly). Nutrition in
+   `exile/foods/oceansdelight.json`.
+6. **Kept with one verb each:** WATUT (see what other players are doing), Crafting Tweaks (rearrange a crafting grid;
+   bought cells must stay locked, #571), Explorify and Moog's Voyager Structures (places to find; spacing and overlap
+   with the other structure mods is #569). The ten Macaw's mods are settled in the decor ledger (#570).
+
+## mods added 2026-11-29: Woodworks, Stack Refill, Perception, Effect Timer Plus (#608)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
+applied; the boot check is deferred to #632.
+
+1. **Woodworks is cut down to two looks** (rule 1 and the looks rule, #615). Almost every piece duplicates one the pack
+   already settled, so it is off in `pack/config/woodworks-common.toml` and cut in the decor ledger: the sawmill (the
+   carpentry bench shapes wood), wooden chests, trapped chests and the bamboo closet (as Quark's variant chests, #16),
+   ladders (Quark's), beehives (Friends & Foes'), leaf piles (Quark's leaf carpets) and its village swaps (Commons
+   owns villages). Kept: boards, a look of each wood's planks in Chipped's planks group, and wooden chiseled
+   bookshelves, a look of the vanilla chiseled bookshelf; both are made at a carpenter's table, their own recipes off.
+   The plain wooden bookshelves share the chiseled ones' switch, so they stay registered and are hidden as duplicates
+   of Quark's bookshelf of the same wood. Option for Ian: drop the mod, since two looks are all it now brings.
+   Every Compat's Woodworks copies for modded woods (`everycomp:abnww/...`) are not handled yet (#608).
+2. **Stack Refill is kept as shipped.** Its verb is refilling the hand from the inventory when the last item of a stack
+   is used. Quark's Automatic Tool Restock is already off, so it is the one refill.
+3. **Perception is kept as shipped** (client only). It adds projectile and entity trails and a directional shake from
+   loud sounds. It has no items. Its fps cost goes into the #36 budget, and turning the shake down is a player setting.
+4. **Effect Timer Plus is kept as shipped** (client only). It adds a countdown and strength on status effect icons
+   and nothing else. Its look against the UI kit is checked with the other HUD pieces (#592).
+
+## mods added 2026-11-29: Magnum Torch, Additional Structures, Flerovium and the EMI plugins (#588, #589)
+
+Ian asked for Magnum Torch, Additional Structures, Flerovium, EMI Discovery and the EMI plugins that suit the pack. Defaults are applied in `ledger/fauna.csv`, `ledger/bosses.csv`, `datapacks/exile-progression/data/magnumtorch/` and `pack/config/magnumtorch-server.toml`.
+
+1. **Magnum Torch next to the hunt trophy's ward.** Both keep spawns out: the trophy (#299) wards one hunted species
+   inside a town's 96 blocks, the torch every natural monster within 64 blocks anywhere. Options: (a) keep both, the
+   torch for outposts, mines and homesteads, the trophy for towns and the wild a player has hunted; (b) the torch works
+   only outside a settlement (a Commons hook), so towns stay the trophy's; (c) cut the torch, the trophy is the one
+   ward. Default: (a), and the question goes to Ian, since the torch was his request.
+2. **One torch, not three.** The emerald torch (animals) is cut: no emeralds (rule 8), and stopping animal spawns works
+   against Husbandry and the wild. The amethyst torch (squid and fish) is cut: nothing needs it, and aquatic mobs feed
+   Tide and the bestiary. Both name the trophy ward as their replacement.
+3. **The ward torch's recipe and act.** Silver (its role is mirrors and wards) and gold (the sigil) round a log, lit by
+   a fire charge, at the Arcana bench, Arcana 22: Act 4, the act of the fire charge. Diamond leaves the recipe (its role
+   is precise cuts). The name stays Diamond Magnum Torch until a lang override is worth it.
+4. **What the torch blocks.** Natural spawns only: patrols (the Hollowed) and structure spawns (portal piglins) are
+   taken off its defaults, so the Hollow Star's servants still walk, as with the trophy ward. Our invasions, boss
+   summons and Frontier events don't spawn as natural, so it can't stop them (to see in the boot after the wave, #632).
+5. **EMI Discovery, as it comes.** EMI shows an item once a player has held it, and recipes made only from known items.
+   No pre-discovered list and no advancement unlocks: what a player holds already follows the acts, and Act 0's
+   knapping and stump recipes show as soon as a stick and a flint are picked up. Blackout mode off (unknown items stay
+   hidden, not silhouetted). Options for later: silhouettes as a tease of what an act holds; act advancements
+   unlocking a tier's items.
+6. **The EMI plugins are views.** EMI Loot, EMI Ores, EMIffect, Universal Enchantment Info, EMI Professions, Extra Mod
+   Integrations, Let's Do EMI Compat, EMI: Create Schematics, EMI For Create Stock and EMI Patternizer add no content,
+   so they need no ledger rows. Each shows one thing EMI didn't: drops, ore heights, effects, enchantments,
+   workstations, other mods' recipes, Let's Do recipes, schematics, the Stock Keeper's requests, AE2 patterns. Left
+   out: EMI Enchanting (UEI does it), JEI/REI/EMI WorldGen (EMI Ores does it), EMI++ and Reliable EMI (both rework
+   EMI's screen), EMILink and EMI Trades Reborn (few users), Distraction Free Recipes.
+7. **Additional Structures.** Kept as structures: it ships no loot tables of its own, so its chests roll the vanilla
+   tables the progression pack already remaps. The Lens tour, spacing, adopted names and ring placement are #589.
+8. **Flerovium.** Kept on trial, client only: a renderer, no content.
+
+## mods added 2026-11-29: Vinery, Trek, Alex's Caves and the Alex's Delight bridges (#572-#575)
+
+Ian chose each fit on a question card (lean Vinery, Trek on trial with villages off, Alex's Caves on the depths plan,
+both Delight bridges). The calls below are the defaults applied; any of them can be reversed.
+
+1. **Vinery: one verb, aging.** Brewin' and Chewin's keg stays the one fermenter. Vinery's fermentation barrel makes
+   only wine, and wine ages only in storage (`ageOnlyInStorage = true`): racks and the wine box, faster underground or
+   roofed. That cellar is its signature. The barrel takes iron hoops like the keg (material roles), and when a wine
+   finishes it trains its brewer's Cooking (`VineryBarrelMixin`, the `kitchen/vessels` tag). Stomping in the grapevine
+   pot gives no XP of its own: the wine it leads to does.
+2. **Vinery: one mod per job.** Mead merges into the keg's mead and cider into Garnished's cider. The apple press, apple
+   juice and apple wine are cut. Vinery's apple and dark cherry trees are off (Dynamic Trees owns trees), so the dark
+   cherry wood family, its furniture, cherries and the five wines made from cherries or apple wine are hidden. Winemaker armour and
+   the straw hat are cut for Tinkers, and the tooltips the hat gated show for everyone. The wandering winemaker never
+   spawns, and the winemaker villager becomes a Commons cook (with no emerald trades). Kept: grapes by biome (summer
+   and autumn crops in Serene Seasons), stems and lattices, the pot, the barrel, 18 wines, racks, and decor in the
+   furniture catalogue. Wines are bottles, not fluids, because the age is stored on the bottle. Chorus wine is Act 7
+   and Cristel Act 4, by their inputs.
+3. **Vinery's wine effects stay** for now. They are drink buffs that grow with age, not flasks. If the alchemy family
+   finds an effect that a flask already gives, that wine merges into the flask.
+4. **Trek: villages off, loot held to the acts.** exile-world's `minecraft:villages` structure set lists only vanilla's
+   villages, and as a world data pack it loads above Trek's copy, so Trek's village/* structures never place (in dev,
+   where Exile Lens carries exile-world as mod resources, the order is the mod order: check it on the tour). Trek's 100
+   other chest tables go through the bosses loot rules: Act 1, rare Act 2, very rare Act 3, Nether Act 4, End Act 7.
+   Its edits to outposts, strongholds, end cities and monster rooms stay for the trial. Check strongholds against
+   YUNG's Better Strongholds and the monster rooms against Better Dungeons on the tour (#573).
+5. **Alex's Caves: act by cave.** Magnetic, Primordial and Candy are Act 2, Abyssal Chasm Act 4, Toxic Caves Act 5 and
+   Forlorn Hollows Act 6. Each cave's chests and mobs drop that act's materials (59 tables). Bosses sit at their
+   cave's act: Luxtructosaurus 2, Hullbreaker 4, Tremorzilla 5, Forsaken 6. Their bands are the bosses family's (#574).
+6. **Alex's Caves: gear is Tinkers.** Its 24 weapons and armour pieces are cut, each with the verb a Tinkers modifier
+   could carry on, and diving gear goes to Create's. The hazmat suit is a `hook`: it stays until a Tinkers hazmat
+   modifier lands, because the Toxic Caves need radiation protection today (never leave a hole).
+7. **Alex's Caves: no craters.** Nukes and Tremorzilla's beam break no blocks and drop nothing. Loot has no
+   enchantments (Apotheosis owns enchanting), and cabin maps aren't sold (townsfolk and merchants trade). There is one
+   uranium already: Alex's Caves tags its uranium `c:`, and Almost Unified folds it onto the pack's item. The
+   Toxic Caves' radrock uranium ore is the cave's own place, not a second ore table.
+8. **The Delight bridges are kept.** Neither uses an item the ledger cuts. Their foods get rows by kind (raw cut,
+   cooked, dish, jerky, sweet, fruit, set to the vanilla reference foods), not balanced one by one.
+
+## mods added 2026-11-29: Woodworks, Stack Refill, Perception, Effect Timer Plus (#608)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
+applied; the boot check is deferred to #632.
+
+1. **Woodworks is cut down to two looks** (rule 1 and the looks rule, #615). Almost every piece duplicates one the pack
+   already settled, so it is off in `pack/config/woodworks-common.toml` and cut in the decor ledger: the sawmill (the
+   carpentry bench shapes wood), wooden chests, trapped chests and the bamboo closet (as Quark's variant chests, #16),
+   ladders (Quark's), beehives (Friends & Foes'), leaf piles (Quark's leaf carpets) and its village swaps (Commons
+   owns villages). Kept: boards, a look of each wood's planks in Chipped's planks group, and wooden chiseled
+   bookshelves, a look of the vanilla chiseled bookshelf; both are made at a carpenter's table, their own recipes off.
+   The plain wooden bookshelves share the chiseled ones' switch, so they stay registered and are hidden as duplicates
+   of Quark's bookshelf of the same wood. Option for Ian: drop the mod, since two looks are all it now brings.
+   Every Compat's Woodworks copies for modded woods (`everycomp:abnww/...`) are not handled yet (#608).
+2. **Stack Refill is kept as shipped.** Its verb is refilling the hand from the inventory when the last item of a stack
+   is used. Quark's Automatic Tool Restock is already off, so it is the one refill.
+3. **Perception is kept as shipped** (client only). It adds projectile and entity trails and a directional shake from
+   loud sounds. It has no items. Its fps cost goes into the #36 budget, and turning the shake down is a player setting.
+4. **Effect Timer Plus is kept as shipped** (client only). It adds a countdown and strength on status effect icons
+   and nothing else. Its look against the UI kit is checked with the other HUD pieces (#592).
+
+## mods added 2026-11-29: Expanded Delight, Kaleidoscope Cookery, Simple Hats, Ribbits, The Lost Castle, More Mob Variants, TrashSlot (#590-#592)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generators:
+`tools/progression/generators/food/fit_kitchen_mods.py` (food ledger rows and data pack) and
+`tools/progression/generators/bosses/fit_structure_mods.py` (loot and placement). Boot check deferred to #632.
+
+1. **Expanded Delight keeps its crops, cinnamon wood, juicer and casks.** The juicer is the juice verb (fruit and
+   sugar pressed into a bottle; it already replaces Farmer's Delight's pot melon juice), and the casks are the cheese
+   verb (milk ages into a wheel). Those fill the food family's gaps: berry juice and jam, goat milk, cheese. Its salt
+   merges into ChemLib sodium chloride, so rock salt is the pack's first salt (crushed with a Tinkers pickaxe on the
+   cutting board), before Garnished's Act 3 chain. Its crushing mallet is cut (rule 6), its sweet roll is Create's,
+   and its salted hand dough is off (Create dough is the one dough).
+2. **Kaleidoscope Cookery keeps its in-world cookware for its own dishes.** The wok (stir-fry with oil and the
+   kitchen shovel), stockpot, steamer, teapot and rice bowls run on any Farmer's Delight heat source. Its stove,
+   millstone and chopping board are cut for FD's stove, Create's millstone and FD's cutting board. Its 14 cuts move
+   to the cutting board, and its flour and oil move to Create milling. Its rice, tomato, lettuce, chili, flour, dough,
+   fried egg, cooked rice and straw bale merge into the pack's own versions, and the tags that only it filled now
+   hold the pack's item. Its knives, sickle, farmer clothes and straw hats are cut (rule 6), its trash can goes for
+   TrashSlot, and its scarecrow for Farm & Charm's. 268 station recipes are off: the ones that only repeat another
+   station's job. That covers the wok cooking vanilla meat, the millstone grinding ores, gems, emeralds and dyes, and
+   the drying tray turning mud into clay or dyeing concrete.
+3. **One wok: Kaleidoscope's or Wok & Bowl's.** Both add a wok and a stir-fry cuisine. Options: (a) Kaleidoscope's
+   in-world wok, with Wok & Bowl's dishes folded in or cut in #579; (b) Wok & Bowl's. Recommend (a): Kaleidoscope's
+   wok is cooked in the world, not in a menu (rule 4), and has about 200 recipes. Default: Kaleidoscope's wok kept,
+   with Wok & Bowl left to #579.
+4. **One cheese: Expanded Delight's casks, Meadow's wheels or Brewin' and Chewin's wheels.** Options: keep the cask
+   (milk ages in a cask), keep Meadow's cheese forms, or keep Brewin' and Chewin's ripening wheels. Recommend the cask:
+   it is the only one with no menu, and it already makes goat cheese. Default: the casks are kept, and the other two
+   are left to their own passes (#579 for Meadow).
+5. **The Lost Castle is the End's herald.** It stands only in the Outlands ring (Act 7): amethyst canyon (guaranteed
+   there), cloud forest, haze mountain, mirage isles, glacial chasm and alpha islands. It spawns 160 chunks apart (the
+   mod ships 300). Its chests lose vanilla gear and XP bottles, and the emerald becomes gold coins. Its throne and
+   treasure chests gain Eyes of Ender and pearls. Option: give it an Act 8 key instead, if the End's opening should
+   need one.
+6. **Ribbits keep their swamp villages (Act 1).** Their chests are rewritten for Act 1. The Ribbit is *Ranidomus
+   cantor*. Their trades are hard-coded in Java, for amethyst shards plus enchanted gear, so they need an Exile
+   Commons hook to turn them into coin trades (the ledger row is `hook`, #591). Until the hook lands they trade as
+   shipped.
+7. **Simple Hats, More Mob Variants and TrashSlot are kept as shipped.** Hats are vanity in their own Curios slot,
+   not the accessory pool. The variants are coats on vanilla mobs, with no new entities. TrashSlot does the delete
+   job of the cut Trash Cans.
+
+## goety and the 2026-11-29 adds: Goety, Eternal Nether, Weapon Master, Explosive Enhancement, Jump Over Fences (#645-#647)
+
+1. **Goety's scope: necromancy only.** Goety brings 127 foci, a witch-brewing system, enchanting and locating
+   rituals, a broom, staffs, robes and weapons. Options: (a) keep only what binds the dead (25 summon and command
+   foci, the Dark Wand, the dark altar's summon, bind and convert rituals), and cut the rest for the mods that own
+   those jobs; (b) keep its spells as a fourth way to cast. Recommend (a): magic-roots says three cast modes, never two
+   for one job. Default applied: (a), with 102 foci cut (families/goety.md).
+2. **Iron's Raise Dead stays beside Goety.** It is a scroll that summons for one fight (Act 4, from the Lich), while
+   Goety's servants stay. Options: keep both, or cut Raise Dead so undead summoning has one owner. Default: keep both,
+   because a short-lived summon is a different verb.
+3. **The lich form (Potion of Transformation) is cut.** A lich ignores hunger, which the meals and home multiplier
+   rest on. Option: keep it at Act 7 as the necromancer's capstone, with a Core hook that keeps a lich's food rules.
+   Default: cut.
+4. **Villagers are never ritual fodder.** Goety's villager and trader conversions are cut, because villagers are
+   Exile Commons townsfolk. Default applied.
+5. **The Apostle comes after the Wither.** The sabbath ritual now takes a Nether Star instead of a netherite ingot, so
+   Goety's top boss is a rung-7 side boss. Option: keep the netherite ingot (rung 5). Default: Nether Star.
+6. **The dark altar keeps living rituals only.** Its crafting rituals move to Ars' apparatus (#646). Until then the
+   altar still crafts. Default: hook.
+7. **Goety's structures by ring.** The dark ones (crypts, graveyards, keeps, manors) are in the Hardlands (Acts 5-6)
+   and the small ones (spider den, mangrove tower, blighted shack) in the Frontier. Natural spawns are off. Default
+   applied; tuned in the #569 tour.
+8. **Bygone Nether is Eternal Nether.** Bygone Nether has no 1.21.1 build, and Eternal Nether is its maintained
+   continuation. The Bygone fortress (Bygone Fortress Plus) stays out for YUNG's. Default applied.
+9. **Weapon Master, Explosive Enhancement and Jump Over Fences are kept as shipped.** Weapon Master's banner and back
+   slots are checked against backpacks and the banner cloaks at the boot (#647). Jump Over Fences stays a free hop,
+   not gated behind Agility: it only removes a friction, and animals, townsfolk and invaders still can't hop. Option:
+   gate it behind Agility with a Core hook.
 
 ## The 2026-11-29 wave: Paragliders, Immersive Weathering, Autumnity, Cultural Delights
 

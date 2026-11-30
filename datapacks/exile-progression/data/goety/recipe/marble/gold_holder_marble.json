@@ -1,0 +1,18 @@
+{
+  "key": {
+    "g": {
+      "tag": "c:ingots/gold"
+    },
+    "m": {
+      "item": "goety:marble"
+    }
+  },
+  "pattern": [
+    "gmg"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:gold_holder_marble"
+  },
+  "type": "minecraft:crafting_shaped"
+}

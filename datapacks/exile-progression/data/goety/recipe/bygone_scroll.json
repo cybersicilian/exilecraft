@@ -1,0 +1,30 @@
+{
+  "activation_item": {
+    "item": "goety:withered_manuscript"
+  },
+  "craftType": "expert_nether",
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "minecraft:soul_fire_base_blocks"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "tag": "c:rods/blaze"
+    },
+    {
+      "item": "goety:ectoplasm"
+    }
+  ],
+  "result": {
+    "id": "goety:bygone_scroll"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
+}

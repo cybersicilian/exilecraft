@@ -1072,8 +1072,6 @@
   "exile_core.bestiary.crittersandcompanions.sea_bunny.behaviour": "Crawls on the sea floor; bottled, its slime makes a block.",
   "exile_core.bestiary.crittersandcompanions.dumbo_octopus.lore": "It flaps its ear-fins through the water like a lost kite.",
   "exile_core.bestiary.crittersandcompanions.dumbo_octopus.behaviour": "Gives a drowning swimmer a bubble of air.",
-  "exile_core.bestiary.hybrid_birds.duck.lore": "A good duck pond feeds a household: eggs, meat and down.",
-  "exile_core.bestiary.hybrid_birds.duck.behaviour": "Swims and dabbles on rivers; lays eggs.",
   "exile_core.bestiary.hybrid_birds.goose.lore": "A goose is a better watchman than most dogs.",
   "exile_core.bestiary.hybrid_birds.goose.behaviour": "Honks at what comes near; lays eggs.",
   "exile_core.bestiary.hybrid_birds.turkey.lore": "A turkey fed well becomes a feast.",
@@ -2042,5 +2040,9 @@
   "exile_core.spellcraft.school.fire": "Fire",
   "exile_core.spellcraft.school.blood": "Blood",
   "exile_core.spellcraft.school.eldritch": "Eldritch",
-  "exile_core.spellcraft.school.ender": "Ender"
+  "exile_core.spellcraft.school.ender": "Ender",
+  "exile_core.bestiary.duckling.duck.lore": "A good duck pond feeds a household: eggs, meat and down.",
+  "exile_core.bestiary.duckling.duck.behaviour": "Swims and dabbles in rivers, white or mallard; lays eggs.",
+  "exile_core.bestiary.duckling.quackling.lore": "A duck in a fisherman's hat, wandering the swamps with its rod.",
+  "exile_core.bestiary.duckling.quackling.behaviour": "Fishes from the bank and trades its catch; fond of holiday fruit cake."
 }

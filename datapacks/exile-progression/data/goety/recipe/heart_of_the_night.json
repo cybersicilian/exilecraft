@@ -1,0 +1,40 @@
+{
+  "activation_item": {
+    "item": "goety:soul_emerald"
+  },
+  "craftType": "necroturgy",
+  "duration": 10,
+  "ingredients": [
+    {
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "goety:grave_dust"
+    },
+    {
+      "tag": "c:slime_balls"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:daylight_detector"
+    },
+    {
+      "tag": "minecraft:beds"
+    }
+  ],
+  "research": "forbidden",
+  "result": {
+    "id": "goety:heart_of_the_night"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
+}

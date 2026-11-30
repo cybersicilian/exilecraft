@@ -1,0 +1,8 @@
+{
+  "cookingTime": 20,
+  "ingredient": {
+    "tag": "c:stones"
+  },
+  "result": "goety:shade_stone",
+  "type": "goety:cursed_infuser_recipes"
+}

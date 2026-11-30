@@ -37,10 +37,13 @@
   },
   "cook": {
     "poi": [
-      "minecraft:butcher"
+      "minecraft:butcher",
+      "vinery:winemaker_poi"
     ],
     "held": "minecraft:bread",
-    "villagers": []
+    "villagers": [
+      "vinery:winemaker"
+    ]
   },
   "butcher": {
     "poi": [

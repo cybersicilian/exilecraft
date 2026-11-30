@@ -1,0 +1,39 @@
+{
+  "activation_item": {
+    "tag": "goety:rotting_focus"
+  },
+  "craftType": "necroturgy",
+  "duration": 10,
+  "ingredients": [
+    {
+      "item": "goety:cursed_cage"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "goety:shade_stone"
+    },
+    {
+      "tag": "goety:shade_stone"
+    },
+    {
+      "tag": "minecraft:soul_fire_base_blocks"
+    },
+    {
+      "tag": "c:cobblestones/mossy"
+    },
+    {
+      "item": "goety:grave_dust"
+    },
+    {
+      "item": "minecraft:podzol"
+    }
+  ],
+  "result": {
+    "id": "goety:shade_gravestone"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
+}

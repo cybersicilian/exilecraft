@@ -142,3 +142,67 @@ deeperdarker,structure:deeperdarker:ancient_temple,Ancient Temple,structure,6,th
 deeperdarker,loot:deeperdarker:*,Deeper and Darker chests and drops,loot,6,the Otherside,,,,loot,datapack,,"diamond gear and templates out (Act 6 materials in their place), enchantments stripped"
 deeperdarker,mechanic:deeperdarker:template_loot_modifiers,Gear templates added to vanilla chests,mechanic,-,removed,,,,cut,datapack,Tinkers + Apotheosis (gear family),four loot modifiers set to never fire; carapace and Heart of the Deep stay
 deeperdarker,config:deeperdarker:snapper_books,Sculk Snapper enchanted books,config,-,snapperDropLimit = 0,,,,cut,config,Tinkers modifiers (gear family),pack/config/deeperdarker-common.toml
+accdelight,accdelight:*,,item,2,"Cutting board and cooking pot, from cave foods (act of the cave)",exile:kitchen,cooking,5,keep,none,,Farmer's Delight cuts and dishes from Alex's Caves foods; food rows in exile_core/exile/foods/accdelight.json
+alexscaves,alexscaves:*,,item,2,Fallback: found in Alex's Caves' cave biomes (act by cave),,,,keep,none,,Fallback for every Alex's Caves id; specific rows below
+alexscaves,alexscaves:raw_scarlet_neodymium,,item,2,Magnetic Caves,,,,keep,none,,
+alexscaves,alexscaves:raw_azure_neodymium,,item,2,Magnetic Caves,,,,keep,none,,
+alexscaves,alexscaves:scarlet_neodymium_ingot,,item,2,Magnetic Caves,,,,keep,none,,
+alexscaves,alexscaves:azure_neodymium_ingot,,item,2,Magnetic Caves,,,,keep,none,,
+alexscaves,alexscaves:amber_curiosity,,item,2,Primordial Caves,,,,keep,none,,
+alexscaves,alexscaves:tough_hide,,item,2,Primordial Caves,,,,keep,none,,
+alexscaves,alexscaves:heavy_bone,,item,2,Primordial Caves,,,,keep,none,,
+alexscaves,alexscaves:sea_glass_shards,,item,4,Abyssal Chasm,,,,keep,none,,
+alexscaves,alexscaves:pearl,,item,4,Abyssal Chasm,,,,keep,none,,
+alexscaves,alexscaves:submarine,,item,4,Abyssal Chasm,,,,keep,none,,
+alexscaves,alexscaves:uranium,,item,5,Toxic Caves (one uranium: Almost Unified),,,,keep,none,,
+alexscaves,alexscaves:uranium_shard,,item,5,Toxic Caves,,,,keep,none,,
+alexscaves,alexscaves:sulfur_dust,,item,5,Toxic Caves,,,,keep,none,,
+alexscaves,alexscaves:radon_bottle,,item,5,Toxic Caves,,,,keep,none,,
+alexscaves,alexscaves:fissile_core,,item,5,Toxic Caves,,,,keep,none,,
+alexscaves,alexscaves:pure_darkness,,item,6,Forlorn Hollows,,,,keep,none,,
+alexscaves,alexscaves:shadow_silk,,item,6,Forlorn Hollows,,,,keep,none,,
+alexscaves,alexscaves:occult_gem,,item,6,Forlorn Hollows,,,,keep,none,,
+alexscaves,biome:alexscaves:magnetic_caves,Magnetic Caves,biome,2,Under any ring: cave biomes follow the terrain,,,,loot,datapack,,"Pays scarlet and azure neodymium, magnets; its chests and mobs drop Act 2 materials (gen_loot rules)"
+alexscaves,biome:alexscaves:primordial_caves,Primordial Caves,biome,2,Under any ring: cave biomes follow the terrain,,,,loot,datapack,,"Pays amber, tough hide, heavy bone, pewen wood; its chests and mobs drop Act 2 materials (gen_loot rules)"
+alexscaves,biome:alexscaves:candy_cavity,Candy Cavity,biome,2,Under any ring: cave biomes follow the terrain,,,,loot,datapack,,Pays sweets and gelatin; its chests and mobs drop Act 2 materials (gen_loot rules)
+alexscaves,biome:alexscaves:abyssal_chasm,Abyssal Chasm,biome,4,Under any ring: cave biomes follow the terrain,,,,loot,datapack,,"Pays sea glass, pearls, the submarine; its chests and mobs drop Act 4 materials (gen_loot rules)"
+alexscaves,biome:alexscaves:toxic_caves,Toxic Caves,biome,5,Under any ring: cave biomes follow the terrain,,,,loot,datapack,,"Pays uranium, sulfur, radon, fission; its chests and mobs drop Act 5 materials (gen_loot rules)"
+alexscaves,biome:alexscaves:forlorn_hollows,Forlorn Hollows,biome,6,Under any ring: cave biomes follow the terrain,,,,loot,datapack,,"Pays pure darkness, shadow silk; its chests and mobs drop Act 6 materials (gen_loot rules)"
+alexscaves,mob:alexscaves:luxtructosaurus,Luxtructosaurus,mob,2,Primordial Caves' volcano,,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
+alexscaves,mob:alexscaves:hullbreaker,Hullbreaker,mob,4,Abyssal Chasm,,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
+alexscaves,mob:alexscaves:tremorzilla,Tremorzilla,mob,5,"Toxic Caves: hatched from an egg and tamed, its beam breaks no blocks",,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
+alexscaves,mob:alexscaves:forsaken,Forsaken,mob,6,"Forlorn Hollows, called with the ominous catalyst",,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
+alexscaves,alexscaves:primitive_club,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Stun (dazes on a heavy hit); recipe off, out of every loot table"
+alexscaves,alexscaves:limestone_spear,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:extinction_spear,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Extinction (fang strikes from the ground); recipe off, out of every loot table"
+alexscaves,alexscaves:frostmint_spear,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:ortholance,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Ortholance (dash and wave strikes); recipe off, out of every loot table"
+alexscaves,alexscaves:dreadbow,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Dread (arrows split into dread darts); recipe off, out of every loot table"
+alexscaves,alexscaves:desolate_dagger,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Desolate (summons spectral daggers); recipe off, out of every loot table"
+alexscaves,alexscaves:sharpened_candy_cane,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:sea_staff,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Bubble bolts (abyssal channeling); recipe off, out of every loot table"
+alexscaves,alexscaves:sugar_staff,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:raygun,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Ray (a gamma beam; Oritech energy weapons may already carry it); recipe off, out of every loot table"
+alexscaves,alexscaves:galena_gauntlet,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Magnetism (pulls and throws blocks); recipe off, out of every loot table"
+alexscaves,alexscaves:resistor_shield,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Polarity (repels attackers); recipe off, out of every loot table"
+alexscaves,alexscaves:quarry_smasher,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:primordial_helmet,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:primordial_tunic,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:primordial_pants,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:gingerbread_helmet,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:gingerbread_chestplate,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:gingerbread_leggings,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:gingerbread_boots,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:rainbounce_boots,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Bounce; recipe off, out of every loot table"
+alexscaves,alexscaves:hood_of_darkness,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
+alexscaves,alexscaves:cloak_of_darkness,,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Flight in the dark (Create's jetpack and elytra fly elsewhere); recipe off, out of every loot table"
+alexscaves,alexscaves:diving_helmet,,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
+alexscaves,alexscaves:diving_chestplate,,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
+alexscaves,alexscaves:diving_leggings,,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
+alexscaves,alexscaves:diving_boots,,item,-,removed: diving gear,,,,cut,datapack,create:copper_diving_helmet (Create's diving gear),"recipe off, out of every loot table"
+alexscaves,alexscaves:hazmat_mask,,item,5,Toxic Caves (Act 5): kept until a Tinkers hazmat modifier lands,,,,hook,datapack,Tinkers armour with a hazmat modifier (gear family),Never leave a hole: radiation needs protection today. Recipe and loot stay until the hook lands
+alexscaves,alexscaves:hazmat_chestplate,,item,5,Toxic Caves (Act 5): kept until a Tinkers hazmat modifier lands,,,,hook,datapack,Tinkers armour with a hazmat modifier (gear family),Never leave a hole: radiation needs protection today. Recipe and loot stay until the hook lands
+alexscaves,alexscaves:hazmat_leggings,,item,5,Toxic Caves (Act 5): kept until a Tinkers hazmat modifier lands,,,,hook,datapack,Tinkers armour with a hazmat modifier (gear family),Never leave a hole: radiation needs protection today. Recipe and loot stay until the hook lands
+alexscaves,alexscaves:hazmat_boots,,item,5,Toxic Caves (Act 5): kept until a Tinkers hazmat modifier lands,,,,hook,datapack,Tinkers armour with a hazmat modifier (gear family),Never leave a hole: radiation needs protection today. Recipe and loot stay until the hook lands
+alexscaves,alexscaves:spawn_egg_*,,item,0,No source,,,,hide,none,,
+alexscaves,config:alexscaves:nuke,Nuclear bomb and Tremorzilla's beam,config,5,Toxic Caves,,,,config,config,,"No block damage, no drops (alexscaves-general.toml)"

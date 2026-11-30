@@ -1,0 +1,25 @@
+{
+  "key": {
+    "C": {
+      "item": "minecraft:fire_charge"
+    },
+    "F": {
+      "tag": "minecraft:logs"
+    },
+    "P": {
+      "item": "goety:steep_planks"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "FFF",
+    " P "
+  ],
+  "result": {
+    "id": "goety:steep_firewood"
+  },
+  "type": "minecraft:crafting_shaped"
+}

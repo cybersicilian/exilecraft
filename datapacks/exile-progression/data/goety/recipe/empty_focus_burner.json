@@ -1,0 +1,8 @@
+{
+  "cookingTime": 60,
+  "ingredient": {
+    "tag": "c:gems/amethyst"
+  },
+  "result": "goety:empty_focus",
+  "type": "goety:cursed_infuser_recipes"
+}

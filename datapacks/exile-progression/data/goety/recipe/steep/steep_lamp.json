@@ -1,0 +1,23 @@
+{
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "I": {
+      "tag": "c:ingots/gold"
+    },
+    "R": {
+      "item": "goety:steep_wood_slab"
+    }
+  },
+  "pattern": [
+    " R ",
+    "IGI",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:steep_lamp"
+  },
+  "type": "minecraft:crafting_shaped"
+}

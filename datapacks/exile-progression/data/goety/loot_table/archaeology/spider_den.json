@@ -1,0 +1,100 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "minecraft:amethyst_shard",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:bone",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:flint",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:redstone",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:copper_ingot",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:gunpowder",
+          "type": "minecraft:item",
+          "weight": 20
+        },
+        {
+          "name": "minecraft:raw_gold",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:raw_iron",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:name_tag",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:iron_ingot",
+          "type": "minecraft:item",
+          "weight": 7
+        },
+        {
+          "name": "minecraft:gold_ingot",
+          "type": "minecraft:item",
+          "weight": 7
+        },
+        {
+          "name": "minecraft:lapis_lazuli",
+          "type": "minecraft:item",
+          "weight": 7
+        },
+        {
+          "name": "minecraft:brick",
+          "type": "minecraft:item",
+          "weight": 7
+        },
+        {
+          "name": "minecraft:tnt",
+          "type": "minecraft:item",
+          "weight": 7
+        },
+        {
+          "name": "exile_commons:silver_coin",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "exile_commons:silver_coin",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "minecraft:skeleton_skull",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "minecraft:creeper_head",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "type": "minecraft:archaeology"
+}

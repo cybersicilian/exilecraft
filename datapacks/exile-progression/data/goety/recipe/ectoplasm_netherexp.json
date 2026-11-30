@@ -1,0 +1,25 @@
+{
+  "key": {
+    "b": {
+      "item": "minecraft:bucket"
+    },
+    "e": {
+      "item": "goety:ectoplasm"
+    }
+  },
+  "pattern": [
+    "eee",
+    "ebe",
+    "eee"
+  ],
+  "result": {
+    "id": "netherexp:ectoplasm_bucket"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "modid": "netherexp",
+      "type": "neoforge:mod_loaded"
+    }
+  ]
+}

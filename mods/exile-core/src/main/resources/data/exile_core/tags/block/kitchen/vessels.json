@@ -4,6 +4,10 @@
     {
       "id": "brewinandchewin:keg",
       "required": false
+    },
+    {
+      "id": "vinery:fermentation_barrel",
+      "required": false
     }
   ]
 }

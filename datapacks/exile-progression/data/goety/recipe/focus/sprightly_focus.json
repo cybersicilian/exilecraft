@@ -1,0 +1,29 @@
+{
+  "key": {
+    "c": {
+      "item": "goety:animation_core"
+    },
+    "e": {
+      "item": "goety:ectoplasm"
+    },
+    "f": {
+      "item": "goety:empty_focus"
+    },
+    "g": {
+      "tag": "c:glass_blocks"
+    },
+    "l": {
+      "item": "goety:empty_focus"
+    }
+  },
+  "pattern": [
+    "efe",
+    "gcg",
+    "ele"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:sprightly_focus"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,23 @@
+{
+  "key": {
+    "r": {
+      "item": "dungeonnowloading:spawner_fragment"
+    }
+  },
+  "pattern": [
+    "rrr",
+    "rrr",
+    "rrr"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:cursed_ingot"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "modid": "dungeonnowloading",
+      "type": "neoforge:mod_loaded"
+    }
+  ]
+}

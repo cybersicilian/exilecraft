@@ -1,0 +1,17 @@
+{
+  "count": 1,
+  "ingredient": {
+    "item": "minecraft:purpur_block"
+  },
+  "result": "goety:purpur_wall",
+  "type": "minecraft:stonecutting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "cataclysm",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ]
+}

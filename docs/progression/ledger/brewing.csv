@@ -36,3 +36,62 @@ brewinandchewin,recipe:brewinandchewin:pouring/*,Keg pouring,recipe,1,"A contain
 brewinandchewin,mechanic:brewinandchewin:keg_temperature,Keg temperature,mechanic,1,"Heat sources minus freeze sources in a 5x5x5 cube, plus biome and dimension",brewinandchewin:keg,,,retag,datapack,,Exile Core's pit kiln joins #farmersdelight:heat_sources (lit only); campfires were in
 brewinandchewin,fluid:brewinandchewin:*,Brewin' and Chewin' fluids,fluid,1,Fermented in the keg,brewinandchewin:keg,,,retag,datapack,,"Fluid tags for scarlet cheese, grenadine and saccharine rum fixed"
 brewinandchewin,effect:brewinandchewin:*,"Tipsy, Intoxication, Raging, Sweet Heart",effect,1,Drinking,,,,keep,none,,Intoxication's saturation block is moot (Exile Core keeps saturation at 0); Tipsy is ale's small buff and cost
+vinery,vinery:*,,item,1,"Fallback: Act 1, the vineyard and the barrel",,,,keep,none,,Fallback for every Vinery id; specific rows below
+vinery,vinery:*grape*,"Grapes, seeds, bushes and bags",item,0,Wild grape bushes by biome; seeds replant them,,farming,1,keep,none,,"Signature verb: the vine. Grapes grow on bushes, grapevine stems and lattices; Serene Seasons: summer and autumn"
+vinery,vinery:*_lattice,Lattices,block,0,Planks and sticks,,,,keep,none,,The trellis a vine climbs; also decor
+vinery,vinery:grapevine_stem,Grapevine Stem,block,0,Planted from seeds,,farming,1,keep,none,,
+vinery,vinery:grapevine_pot,Grapevine Pot,block,0,Slabs and planks,,,,keep,none,,Stomp grapes into juice by jumping (skeuomorphic: no screen)
+vinery,vinery:*grapejuice,Grape juices,item,0,Stomped in the grapevine pot,vinery:grapevine_pot,,,keep,none,,Fruit-group food until fermented
+vinery,vinery:fermentation_barrel,Fermentation Barrel,block,1,"A barrel, iron hoops (#c:ingots/iron) and stick legs",exile:carpentry_bench,construction,5,recipe,datapack,,"Makes wine only (the keg ferments everything else). Cooking XP to its brewer when a wine finishes (Exile Core VineryBarrelMixin, the kitchen/vessels tag)"
+vinery,vinery:wine_bottle,Wine Bottle,item,1,Glass bottles,,,,keep,none,,The empty bottle a wine needs
+vinery,vinery:red_wine,Red Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:noir_wine,Noir Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:strad_wine,Strad Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:solaris_wine,Solaris Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:mellohi_wine,Mellohi Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:clark_wine,Clark Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:glowing_wine,Glowing Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:eiswein,Eiswein,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:kelp_cider,Kelp Cider,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:stal_wine,Stal Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:chenet_wine,Chenet Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:jo_special_mixture,Jo Special Mixture,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:creepers_crush,Creepers Crush,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:villagers_fright,Villagers Fright,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:magnetic_wine,Magnetic Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,recipe,datapack,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils; iron takes #c:ingots/iron
+vinery,vinery:aegis_wine,Aegis Wine,item,1,Fermented in the barrel from grape juice,vinery:fermentation_barrel,cooking,5,recipe,datapack,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils; iron takes #c:ingots/iron
+vinery,vinery:cristel_wine,Cristel Wine,item,4,Fermented in the barrel from grape juice with Nether goods (Act 4),vinery:fermentation_barrel,cooking,22,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:chorus_wine,Chorus Wine,item,7,"Fermented in the barrel from grape juice with chorus fruit (the End, Act 7)",vinery:fermentation_barrel,cooking,46,keep,none,,Ages in a wine rack or wine box (ageOnlyInStorage); never spoils
+vinery,vinery:*_wine_rack_*,Wine racks,block,1,Planks and a glass pane,,,,keep,none,,"Signature verb: aging. Wine ages only in storage, faster underground or roofed (the cellar)"
+vinery,vinery:wine_box,Wine Box,block,1,Slabs and a glass pane,,,,keep,none,,Carries aging wine
+vinery,vinery:storage_pot,,block,0,Vanilla-style recipe,,,,keep,none,,Decor (furniture catalogue exile_core/exile/furniture/vinery.json)
+vinery,vinery:basket,,block,0,Vanilla-style recipe,,,,keep,none,,Decor (furniture catalogue exile_core/exile/furniture/vinery.json)
+vinery,vinery:flower_box,,block,0,Vanilla-style recipe,,,,keep,none,,Decor (furniture catalogue exile_core/exile/furniture/vinery.json)
+vinery,vinery:flower_pot_big,,block,0,Vanilla-style recipe,,,,keep,none,,Decor (furniture catalogue exile_core/exile/furniture/vinery.json)
+vinery,vinery:stackable_log,,block,0,Vanilla-style recipe,,,,keep,none,,Decor (furniture catalogue exile_core/exile/furniture/vinery.json)
+vinery,vinery:window,,block,0,Vanilla-style recipe,,,,keep,none,,Decor (furniture catalogue exile_core/exile/furniture/vinery.json)
+vinery,vinery:window_block,,block,0,Vanilla-style recipe,,,,keep,none,,Decor (furniture catalogue exile_core/exile/furniture/vinery.json)
+vinery,vinery:*_slab,,block,0,Vanilla-style recipe,,,,keep,none,,"Logical completion for dirt, grass and path"
+vinery,vinery:loam*,,block,0,Vanilla-style recipe,,,,keep,none,,"Logical completion for dirt, grass and path"
+vinery,vinery:apple_*,"Apple juice, mash, wine, wood and leaves",item,1,No source,,,,hide,datapack,,Apple trees are off (Dynamic Trees owns trees); apple wine goes with cider
+vinery,vinery:mead,Mead,item,1,merged,,,,merge,datapack,brewinandchewin:mead,One mead: the keg's
+vinery,vinery:apple_cider,Cider,item,1,merged,,,,merge,datapack,garnished:apple_cider,"One cider: Garnished's fluid, which Farmer's Delight's cider already pours from"
+vinery,vinery:apple_press,Apple Press,block,1,cut with cider,,,,cut,datapack,garnished:apple_cider,
+vinery,vinery:*dark_cherry*,"Dark cherry wood, furniture and barrel",block,1,No source,,,,hide,datapack,,Vinery's trees are off (Dynamic Trees owns trees). Furniture comes from the decor mods
+vinery,vinery:*cherry,Cherries,item,1,No source,,,,hide,datapack,,"From dark cherry leaves, which no longer generate"
+vinery,vinery:cherry_bag,Cherry Bag,block,1,No source,,,,hide,datapack,,
+vinery,vinery:cherry_wine,,item,1,No source: needs cherries or apple wine,,,,hide,datapack,,
+vinery,vinery:bolvar_wine,,item,1,No source: needs cherries or apple wine,,,,hide,datapack,,
+vinery,vinery:lilitu_wine,,item,1,No source: needs cherries or apple wine,,,,hide,datapack,,
+vinery,vinery:bottle_mojang_noir,,item,1,No source: needs cherries or apple wine,,,,hide,datapack,,
+vinery,vinery:jellie_wine,,item,1,No source: needs cherries or apple wine,,,,hide,datapack,,
+vinery,vinery:straw_hat,,item,-,Gear rule: armour comes from Tinkers,,,,cut,datapack,Tinkers armour (gear family),Info tooltips show without the hat (needStrawHat = false)
+vinery,vinery:winemaker_apron,,item,-,Gear rule: armour comes from Tinkers,,,,cut,datapack,Tinkers armour (gear family),Info tooltips show without the hat (needStrawHat = false)
+vinery,vinery:winemaker_leggings,,item,-,Gear rule: armour comes from Tinkers,,,,cut,datapack,Tinkers armour (gear family),Info tooltips show without the hat (needStrawHat = false)
+vinery,vinery:winemaker_boots,,item,-,Gear rule: armour comes from Tinkers,,,,cut,datapack,Tinkers armour (gear family),Info tooltips show without the hat (needStrawHat = false)
+vinery,vinery:wandering_winemaker_spawn_egg,,item,1,No source,,,,hide,config,,The winemaker never spawns (Commons merchants carry wine); the banner is an advancement trophy
+vinery,vinery:mule_spawn_egg,,item,1,No source,,,,hide,config,,The winemaker never spawns (Commons merchants carry wine); the banner is an advancement trophy
+vinery,vinery:vinery_standard,,item,1,No source,,,,hide,config,,The winemaker never spawns (Commons merchants carry wine); the banner is an advancement trophy
+vinery,vinery:vinery_wall_standard,,item,1,No source,,,,hide,config,,The winemaker never spawns (Commons merchants carry wine); the banner is an advancement trophy
+vinery,mob:vinery:wandering_winemaker,Wandering Winemaker and its mule,mob,1,Spawn chance 0,,,,config,config,exile_commons:merchant,Merchants replace wandering traders
+vinery,mob:vinery:winemaker,Winemaker villager,mob,1,Becomes a Commons cook,,,,config,config,exile_commons:cook,Its emerald trades are emptied in vinery-common.toml

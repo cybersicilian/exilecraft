@@ -1,0 +1,68 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": {
+        "max": 0.0,
+        "min": 0.0,
+        "type": "minecraft:uniform"
+      },
+      "entries": [
+        {
+          "name": "goety:cross_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "goety:dead_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "goety:haunt_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "goety:night_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "goety:soul_pottery_sherd",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "goety:occult_fabric",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "goety:cursed_ingot",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "exile_commons:silver_coin",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "goety:empty_focus",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "goety:forbidden_piece",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 1.0,
+        "min": 1.0,
+        "type": "minecraft:uniform"
+      }
+    }
+  ],
+  "type": "minecraft:archaeology"
+}

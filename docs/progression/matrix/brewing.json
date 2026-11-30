@@ -1,0 +1,38 @@
+{
+  "family": "brewing",
+  "mods": {
+    "brewinandchewin": {
+      "name": "Brewin' and Chewin'",
+      "subsystems": {
+        "keg": {"name": "The keg: fermenting and cheese", "pillar": "survive", "act": 1,
+          "role": "The pack's one fermenter: drinks and cheese from four ingredients and a base fluid at a temperature; fermenting trains Cooking.",
+          "takes": [
+            {"from": "farmersdelight:crops", "via": "part", "what": "crops and mushrooms as ingredients"},
+            {"from": "exile_core:fire", "via": "hook", "what": "heat sources: lit campfires and the pit kiln"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Construction 5 for the keg"}
+          ]}
+      }
+    },
+    "vinery": {
+      "name": "[Let's Do] Vinery",
+      "subsystems": {
+        "vineyard": {"name": "Grapes, vines and lattices", "pillar": "settle", "act": 0,
+          "role": "The vine: wild grapes by biome, replanted on stems and lattices, in season (summer and autumn).",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "wild grape bushes in plains, jungle, savanna and taiga"},
+            {"from": "sereneseasons:seasons", "via": "gate", "what": "grapes grow in summer and autumn"}
+          ]},
+        "winemaking": {"name": "Stomping, the fermentation barrel and the wine cellar", "pillar": "survive", "act": 1,
+          "role": "Aging: grapes stomped to juice, fermented to wine in the barrel, and wine that grows stronger only while it rests in racks, fastest in a cellar.",
+          "takes": [
+            {"from": "vinery:vineyard", "via": "part", "what": "grapes, stomped into juice", "items": ["vinery:red_grape", "vinery:red_grapejuice"]},
+            {"from": "exile_core:skills", "via": "gate", "what": "Construction 5 for the barrel; wine trains Cooking"},
+            {"from": "exile_core:food", "via": "hook", "what": "wines never spoil; grapes and juice are fruit"}
+          ]}
+      }
+    }
+  },
+  "excluded": {
+
+  }
+}

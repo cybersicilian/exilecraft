@@ -1,0 +1,26 @@
+{
+  "key": {
+    "b": {
+      "item": "minecraft:blaze_powder"
+    },
+    "g": {
+      "tag": "c:ingots/gold"
+    },
+    "h": {
+      "item": "minecraft:goat_horn"
+    },
+    "n": {
+      "item": "minecraft:netherite_scrap"
+    }
+  },
+  "pattern": [
+    "nbg",
+    "bhb",
+    "gbn"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:blazing_horn"
+  },
+  "type": "minecraft:crafting_shaped"
+}

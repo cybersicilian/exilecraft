@@ -121,6 +121,9 @@ Status key:
 | Ender slime, Enderite | 8 | Ender-themed, no verb set for either | gear | open (C9) |
 | Manasteel, terrasteel, elementium (Botania) | 3-6 | Mana's metals, used only inside Botania's chain | magic | ok, to check with the botania family |
 | Invar (CelesTech) | 9 | CelesTech's own Fe-Ni ingot (`c:ingots/invar`), in the security console | machine | open (C10) |
+| Jade (Goety) | 5 | The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8) | magic | ok |
+| Cursed metal (Goety) | 5 | Binds a servant: cursed cages, bars and golem cores | magic | ok |
+| Dark alloy, pale steel (Goety) | 5-6 | Goety's later metals, used only inside its chain | magic | open (gear family: Tinkers candidates, or merge into cursed metal; families/goety.md) |
 
 ## Ingredient roles
 

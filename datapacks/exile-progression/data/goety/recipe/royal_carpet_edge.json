@@ -1,0 +1,18 @@
+{
+  "key": {
+    "c": {
+      "item": "goety:royal_carpet"
+    },
+    "g": {
+      "tag": "c:nuggets/gold"
+    }
+  },
+  "pattern": [
+    "gc"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:royal_carpet_edge"
+  },
+  "type": "minecraft:crafting_shaped"
+}

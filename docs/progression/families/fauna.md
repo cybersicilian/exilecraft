@@ -100,7 +100,8 @@ The inspiration wave (`docs/inspiration/2026-11-29-games-and-mods.md`) confirmed
 
 | Animal | Kept | Switched off | How |
 | --- | --- | --- | --- |
-| Duck, turkey | Hybrid Birds (its duck and goose lay eggs, its turkey fattens, and the turducken) | Naturalist | Naturalist's own `blacklist/blacklist_<mob>` biome tags take `#minecraft:is_overworld` |
+| Duck | Duckling (white and mallard ducks in rivers; Ian, 2026-11-29, #614) | Naturalist, Hybrid Birds | Hybrid Birds' by `duckling/neoforge/biome_modifier/one_duck.json`; its and Naturalist's duck meat and eggs merge into Duckling's, and the turducken takes Duckling's duck |
+| Turkey | Hybrid Birds (its goose lays eggs, its turkey fattens, and the turducken) | Naturalist | Naturalist's own `blacklist/blacklist_<mob>` biome tags take `#minecraft:is_overworld` |
 | Dragonfly | Critters and Companions (its wings tame the jumping spider; it wears armour) | Naturalist | as above. This loses Naturalist's froglass, which only its dragonfly drops |
 | Crab | Quark (already ledgered) | Naturalist | as above |
 | Rat | Exile Legends (the vermin `VerminSpawner` sends to food stores) | Naturalist | as above, with its caught rat |

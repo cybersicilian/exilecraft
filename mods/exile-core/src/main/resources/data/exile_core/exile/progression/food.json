@@ -12897,6 +12897,206 @@
       "skill": "construction",
       "level": 15,
       "station": "exile:masonry_table"
+    },
+    {
+      "id": "oceansdelight:baked_tentacle_on_a_stick",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:bowl_of_guardian_soup",
+      "act": 5,
+      "change": "gate",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:braised_sea_pickle",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:cabbage_wrapped_elder_guardian",
+      "act": 5,
+      "change": "gate",
+      "skill": "cooking",
+      "level": 35,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:cooked_elder_guardian_slice",
+      "act": 5,
+      "change": "gate",
+      "skill": "cooking",
+      "level": 35,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:cooked_guardian_tail",
+      "act": 5,
+      "change": "gate",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:cooked_stuffed_cod",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:cooked_stuffed_squid",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:cut_tentacles",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:elder_guardian_roll",
+      "act": 5,
+      "change": "gate",
+      "skill": "cooking",
+      "level": 35,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:elder_guardian_slab",
+      "act": 5,
+      "change": "gate",
+      "skill": "cooking",
+      "level": 35,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:elder_guardian_slice",
+      "act": 5,
+      "change": "gate",
+      "skill": "cooking",
+      "level": 35,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:fugu_roll",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:fugu_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:guardian",
+      "act": 5,
+      "change": "gate",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:guardian_soup",
+      "act": 5,
+      "change": "gate",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:guardian_tail",
+      "act": 5,
+      "change": "gate",
+      "skill": "cooking",
+      "level": 30,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:honey_fried_kelp",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:kelp_encrusted_cod",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:seagrass_salad",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:squid_rings",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:stuffed_cod",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:stuffed_squid",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:tentacle_on_a_stick",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "oceansdelight:tentacles",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
     }
   ]
 }

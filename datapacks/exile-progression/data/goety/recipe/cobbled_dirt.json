@@ -1,0 +1,28 @@
+{
+  "key": {
+    "C": {
+      "item": "minecraft:dirt"
+    },
+    "D": {
+      "item": "minecraft:cobblestone"
+    }
+  },
+  "pattern": [
+    "CD",
+    "DC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:cobbled_dirt"
+  },
+  "type": "minecraft:crafting_shaped",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "caverns_and_chasms",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "key": {
+    "#": {
+      "tag": "c:ingots/gold"
+    },
+    "$": {
+      "item": "goety:marble"
+    }
+  },
+  "pattern": [
+    "#$#",
+    "$ $",
+    "#$#"
+  ],
+  "result": {
+    "count": 4,
+    "id": "goety:gold_covered_marble"
+  },
+  "type": "minecraft:crafting_shaped"
+}

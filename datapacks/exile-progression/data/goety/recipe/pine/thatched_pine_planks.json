@@ -1,0 +1,20 @@
+{
+  "group": "bark",
+  "key": {
+    "#": {
+      "item": "goety:pine_slab"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "#s#",
+    "s s",
+    "#s#"
+  ],
+  "result": {
+    "id": "goety:thatched_pine_planks"
+  },
+  "type": "minecraft:crafting_shaped"
+}

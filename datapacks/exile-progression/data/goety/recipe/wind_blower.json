@@ -1,0 +1,29 @@
+{
+  "key": {
+    "f": {
+      "tag": "minecraft:wooden_fences"
+    },
+    "j": {
+      "item": "goety:jade"
+    },
+    "r": {
+      "tag": "c:dusts/redstone"
+    },
+    "s": {
+      "tag": "goety:shade_stone"
+    },
+    "w": {
+      "item": "goety:wind_core"
+    }
+  },
+  "pattern": [
+    "fff",
+    "jwj",
+    "srs"
+  ],
+  "result": {
+    "count": 3,
+    "id": "goety:wind_blower"
+  },
+  "type": "minecraft:crafting_shaped"
+}

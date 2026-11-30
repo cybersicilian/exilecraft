@@ -309,10 +309,10 @@ alexsmobs,enchantment:alexsmobs:board_return,,enchantment,-,"Not on any table, t
 alexsmobs,enchantment:alexsmobs:lavawax,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 alexsmobs,enchantment:alexsmobs:serpentfriend,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
 alexsmobs,enchantment:alexsmobs:straddle_jump,,enchantment,-,"Not on any table, trade or loot: the vanilla family's enchantment tags leave it out",,,,cut,datapack,nothing: no Tinkers counterpart,
-naturalist,naturalist:duck,Raw Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,hybrid_birds:duck,
-naturalist,naturalist:cooked_duck,Cooked Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,hybrid_birds:cooked_duck,
-naturalist,naturalist:duck_egg,Duck Egg (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,hybrid_birds:duck_egg,
-naturalist,naturalist:duck_bucket,Bucket of Duckling,item,-,Its duck never spawns,,,,cut,datapack,hybrid_birds:duck,Ducklings come from Hybrid Birds' duck
+naturalist,naturalist:duck,Raw Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:raw_duck,
+naturalist,naturalist:cooked_duck,Cooked Duck (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:cooked_duck,
+naturalist,naturalist:duck_egg,Duck Egg (Naturalist),item,-,Its duck never spawns,,,,cut,datapack,duckling:duck_egg,
+naturalist,naturalist:duck_bucket,Bucket of Duckling,item,-,Its duck never spawns,,,,cut,datapack,duckling:duck,Ducklings come from Duckling's duck
 naturalist,naturalist:duck_spawn_egg,Duck Spawn Egg,item,0,Creative only,,,,hide,datapack,,
 naturalist,naturalist:turkey_spawn_egg,Turkey Spawn Egg,item,0,Creative only,,,,hide,datapack,,
 naturalist,naturalist:crab_spawn_egg,Crab Spawn Egg,item,0,Creative only,,,,hide,datapack,,
@@ -358,9 +358,9 @@ naturalist,naturalist:clam_meat,Clam Meat,item,0,"Hunting, fishing or livestock;
 naturalist,naturalist:cooked_clam_meat,Cooked Clam Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (140 kcal)
 naturalist,naturalist:crab_meat,Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
 naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
-duckling,mob:duckling:duck,Duck (Duckling),mob,0,Spawns: rivers (#c:is_river),,,,keep,none,,"Ian asked for it (2026-11-29). One animal, one mod: Hybrid Birds owns the duck today; which one keeps it is open (#614)"
-duckling,mob:duckling:quackling,Quackling,mob,0,"Spawns: swamps, rare",,,,keep,none,,A swamp duck; no Hybrid Birds twin
-duckling,duckling:*,"Duckling items (duck meat, duck egg, holiday fruit cake)",item,0,Livestock: Duckling ducks; cooked at a campfire,,,,keep,none,,Overlaps Hybrid Birds' duck meat and eggs until #614 settles who owns the duck
+duckling,mob:duckling:duck,Duck (Duckling),mob,0,Spawns: rivers (#c:is_river),,,,keep,none,,"Owns the duck (Ian, 2026-11-29, #614; one animal, one mod): Hybrid Birds' duck spawn is off and its meat and eggs merge here"
+duckling,mob:duckling:quackling,Quackling,mob,0,"Spawns: swamps, rare",,,,hook,core-hook,exile_core merchant hook (#640),"Fisherman duck of the swamps (keep: it fishes and trades its catch). Its trades are coded in emeralds, which the pack cuts; they become coins with the general merchant hook (#640)"
+duckling,duckling:*,"Duckling items (duck meat, duck egg, holiday fruit cake)",item,0,Livestock and hunting: Duckling ducks; duck cooked at a campfire; fruit cake at the kitchen,,,,keep,none,,The pack's duck meat and duck egg (Hybrid Birds' and Naturalist's merge here). Food rows in foods/duckling.json
 duckling,duckling:*_spawn_egg,Duckling spawn eggs,item,0,Creative only,,,,hide,datapack,,
 crittersandcompanions,mob:crittersandcompanions:otter,Otter,mob,0,Spawns: rivers,,,,keep,none,,"Opens fished clams for pearls (the design's oyster pearls: trade, Apotheosis gem bases)"
 crittersandcompanions,mob:crittersandcompanions:ferret,Ferret,mob,0,"Spawns: plains, forests; tamed with rabbit",,,,keep,none,,Hunts chickens and rabbits; digs up loot when fed
@@ -378,7 +378,7 @@ crittersandcompanions,mob:crittersandcompanions:shima_enaga,Shima Enaga,mob,0,Sp
 crittersandcompanions,mob:crittersandcompanions:sea_bunny,Sea Bunny,mob,0,Spawns: oceans,,,,keep,none,,Slime (a bottle of it)
 crittersandcompanions,mob:crittersandcompanions:dumbo_octopus,Dumbo Octopus,mob,1,Spawns: temperate and warm oceans,,,,keep,none,,Gives a drowning player an air bubble
 crittersandcompanions,mob:crittersandcompanions:snail,Snail (Critters),mob,-,Never spawns,,,,cut,config,naturalist:snail,Naturalist's snail stays
-hybrid_birds,mob:hybrid_birds:duck,Duck,mob,0,"Spawns: rivers, swamps",,,,keep,none,,"Livestock: duck, eggs, feathers; owns ducks over Naturalist's"
+hybrid_birds,mob:hybrid_birds:duck,Duck,mob,0,"Spawns: rivers, swamps (spawn removed)",,,,worldgen,datapack,duckling:duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); duckling/neoforge/biome_modifier/one_duck.json, page moved to Duckling's"
 hybrid_birds,mob:hybrid_birds:goose,Goose,mob,0,"Spawns: rivers, taiga",,,,keep,none,,"Livestock: goose, eggs, feathers (down for bedding)"
 hybrid_birds,mob:hybrid_birds:turkey,Turkey,mob,0,"Spawns: forests, taiga, plains",,,,keep,none,,Livestock: fattened on wheat for more meat; the Friendsgiving bird (turducken)
 hybrid_birds,mob:hybrid_birds:rooster,Rooster,mob,0,"Spawns: plains, forests",,,,keep,none,,"Chicken meat, feathers; waking near one gives Rooster's Calling"
@@ -397,7 +397,7 @@ crittersandcompanions,crittersandcompanions:silk,Silk,item,1,Jumping spiders,,,,
 crittersandcompanions,crittersandcompanions:pearl,Pearl,item,0,Otters open fished clams,,,,keep,none,,Trade good; Apotheosis gem base candidate
 crittersandcompanions,crittersandcompanions:*_spawn_egg,Spawn eggs,item,0,Creative only,,,,hide,datapack,,
 hybrid_birds,hybrid_birds:*_spawn_egg,Spawn eggs,item,0,Creative only,,,,hide,datapack,,
-hybrid_birds,hybrid_birds:turducken,Turducken,item,0,"Workbench: turkey, duck and chicken",,,,keep,none,,A feast dish for the Friendsgiving table; complex-tier food row
+hybrid_birds,hybrid_birds:turducken,Turducken,item,0,"Workbench: turkey, Duckling's raw duck and chicken",,,,keep,none,,A feast dish for the Friendsgiving table; complex-tier food row
 crittersandcompanions,crittersandcompanions:acorn,Acorn,item,0,Oak leaves,,,,keep,none,,Weevil taming; the design's acorn feed and flour
 crittersandcompanions,crittersandcompanions:acorn_hat,Acorn Hat,item,0,Workbench: acorns,,,,keep,none,,Cosmetic
 crittersandcompanions,crittersandcompanions:clam,Clam (fished),item,0,Fishing in rivers,,,,keep,none,,Otters open it for a pearl
@@ -409,8 +409,8 @@ crittersandcompanions,crittersandcompanions:silk_lead,Silk Lead,item,1,Workbench
 crittersandcompanions,crittersandcompanions:snail_slime_bottle,Snail Slime Bottle,item,-,Its snail never spawns,,,,cut,datapack,minecraft:slime_ball,
 hybrid_birds,hybrid_birds:*_egg,Bird eggs,item,0,Laid by the bird; thrown to hatch,,,,keep,none,,Hybrid Birds' egg tag takes #c:eggs
 hapi,hapi:creature_net,Creature Net,item,0,Workbench,,,,keep,none,,HAPI's net; check it does not do the capture net's job twice
-hybrid_birds,hybrid_birds:duck,Duck,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (240 kcal)
-hybrid_birds,hybrid_birds:cooked_duck,Cooked Duck,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (340 kcal)
+hybrid_birds,hybrid_birds:duck,Duck,item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:raw_duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); its cooking recipes off"
+hybrid_birds,hybrid_birds:cooked_duck,Cooked Duck,item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:cooked_duck,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); its cooking recipes off"
 hybrid_birds,hybrid_birds:goose,Goose,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (260 kcal)
 hybrid_birds,hybrid_birds:cooked_goose,Cooked Goose,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (360 kcal)
 hybrid_birds,hybrid_birds:turkey,Turkey,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (240 kcal)
@@ -420,3 +420,12 @@ hybrid_birds,hybrid_birds:cooked_puffin,Cooked Puffin,item,0,"Hunting, fishing o
 hybrid_birds,hybrid_birds:cooked_egg,Cooked Egg,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (150 kcal)
 hybrid_birds,hybrid_birds:cooked_turducken,Cooked Turducken,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/hybrid_birds.json (1600 kcal)
 crittersandcompanions,crittersandcompanions:koi_fish,Koi Fish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/crittersandcompanions.json (150 kcal)
+hybrid_birds,hybrid_birds:duck_egg,Duck Egg (Hybrid Birds),item,0,Not offered: see replaced_by,,,,merge,datapack,duckling:duck_egg,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614)"
+hybrid_birds,hybrid_birds:duck_spawn_egg,Duck Spawn Egg (Hybrid Birds),item,0,Creative only,,,,hide,datapack,,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614)"
+hybrid_birds,recipe:hybrid_birds:turducken,Turducken,recipe,0,"Turkey, Duckling's raw duck and chicken",,,,recipe,datapack,,"one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614); the turducken_ingredients tag too"
+duckling,recipe:duckling:cake,Cake with a duck egg,recipe,-,Recipe removed,,,,cut,datapack,minecraft:cake,"One recipe per output: the pack's cake takes #c:eggs, which holds the duck egg"
+duckling,recipe:duckling:pumpkin_pie,Crust-less pumpkin pie with a duck egg,recipe,-,Recipe removed,,,,cut,datapack,farmersdelight:pumpkin_pie_from_pie_crust,The crust-less pie is cut (vanilla family)
+magnumtorch,magnumtorch:diamond_magnum_torch,Diamond Magnum Torch,block,4,"Silver (wards) and gold (the sigil) round a log, lit by a fire charge (Act 4); Arcana 22",exile:arcana_bench,arcana,22,recipe,datapack,,"The ward torch (Ian, 2026-11-29): keeps every natural monster spawn out of an ellipsoid 64 blocks across and 32 high, anywhere. Patrols, structure and event spawns still come (pack/config/magnumtorch-server.toml). The hunt trophy (#299) wards one species inside a town; whether both stay is DESIGN-CALLS fauna (#588)"
+magnumtorch,magnumtorch:emerald_magnum_torch,Emerald Magnum Torch,block,-,No emeralds (rule 8); stopping animal spawns works against Husbandry and the wild,,,,cut,datapack,mechanic:trophy_ward,"Its job (keep a species away) is the hunt trophy's ward, species by species (#299)"
+magnumtorch,magnumtorch:amethyst_magnum_torch,Amethyst Magnum Torch,block,-,Stops squid and fish spawning: nothing in the pack needs that,,,,cut,datapack,mechanic:trophy_ward,Aquatic spawns feed Tide and the bestiary; a species that must go is warded by its trophy (#299)
+amcdelight,amcdelight:*,,item,1,"Cutting board and cooking pot, from Alex's Mobs drops",exile:kitchen,cooking,5,keep,none,,Farmer's Delight cuts and dishes from Alex's Mobs foods; food rows in exile_core/exile/foods/amcdelight.json

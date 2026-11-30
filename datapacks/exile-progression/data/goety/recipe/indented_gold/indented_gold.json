@@ -1,0 +1,8 @@
+{
+  "cookingTime": 20,
+  "ingredient": {
+    "tag": "c:storage_blocks/gold"
+  },
+  "result": "goety:indented_gold",
+  "type": "goety:cursed_infuser_recipes"
+}

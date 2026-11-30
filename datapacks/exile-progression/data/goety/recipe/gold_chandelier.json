@@ -1,0 +1,20 @@
+{
+  "key": {
+    "G": {
+      "item": "goety:gold_candlestick"
+    },
+    "I": {
+      "tag": "c:storage_blocks/gold"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GIG",
+    "GGG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:gold_chandelier"
+  },
+  "type": "minecraft:crafting_shaped"
+}

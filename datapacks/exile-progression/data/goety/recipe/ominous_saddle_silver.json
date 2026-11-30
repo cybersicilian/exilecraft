@@ -1,0 +1,40 @@
+{
+  "activation_item": {
+    "item": "minecraft:saddle"
+  },
+  "craftType": "forge",
+  "duration": 30,
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/silver"
+    },
+    {
+      "item": "minecraft:chain"
+    },
+    {
+      "item": "minecraft:chain"
+    },
+    {
+      "item": "minecraft:chain"
+    },
+    {
+      "item": "minecraft:chain"
+    }
+  ],
+  "research": "ravaging",
+  "result": {
+    "id": "goety:ominous_saddle"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "tag": "c:storage_blocks/silver",
+        "type": "neoforge:tag_empty"
+      }
+    }
+  ]
+}

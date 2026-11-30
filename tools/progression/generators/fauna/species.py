@@ -119,8 +119,8 @@ SPECIES = [
      "Gives a drowning player an air bubble"),
     (C, "snail", "Snail (Critters)", "-", "creature", "cut", "Never spawns", "Naturalist's snail stays"),
     # --- Hybrid Birds: poultry and the coast's birds ------------------------------------------------------------
-    (H, "duck", "Duck", 0, "creature", "keep", "Spawns: rivers, swamps",
-     "Livestock: duck, eggs, feathers; owns ducks over Naturalist's"),
+    (H, "duck", "Duck", 0, "creature", "cut", "Spawn removed",
+     "Duckling owns the duck (Ian, 2026-11-29, #614); fauna.csv and duckling/.../one_duck.json carry it"),
     (H, "goose", "Goose", 0, "creature", "keep", "Spawns: rivers, taiga",
      "Livestock: goose, eggs, feathers (down for bedding)"),
     (H, "turkey", "Turkey", 0, "creature", "keep", "Spawns: forests, taiga, plains",
@@ -142,10 +142,10 @@ SPECIES = [
 
 # Items that need more than a plain keep: (id, name, act, gate, change, replaced_by, notes)
 ITEMS = [
-    (f"{N}:duck", "Raw Duck (Naturalist)", "-", "Its duck never spawns", "cut", f"{H}:duck", ""),
-    (f"{N}:cooked_duck", "Cooked Duck (Naturalist)", "-", "Its duck never spawns", "cut", f"{H}:cooked_duck", ""),
-    (f"{N}:duck_egg", "Duck Egg (Naturalist)", "-", "Its duck never spawns", "cut", f"{H}:duck_egg", ""),
-    (f"{N}:duck_bucket", "Bucket of Duckling", "-", "Its duck never spawns", "cut", "hybrid_birds:duck", "Ducklings come from Hybrid Birds' duck"),
+    (f"{N}:duck", "Raw Duck (Naturalist)", "-", "Its duck never spawns", "cut", f"duckling:raw_duck", ""),
+    (f"{N}:cooked_duck", "Cooked Duck (Naturalist)", "-", "Its duck never spawns", "cut", f"duckling:cooked_duck", ""),
+    (f"{N}:duck_egg", "Duck Egg (Naturalist)", "-", "Its duck never spawns", "cut", f"duckling:duck_egg", ""),
+    (f"{N}:duck_bucket", "Bucket of Duckling", "-", "Its duck never spawns", "cut", "duckling:duck", "Ducklings come from Duckling's duck"),
     (f"{N}:duck_spawn_egg", "Duck Spawn Egg", 0, "Creative only", "hide", "", ""),
     (f"{N}:turkey_spawn_egg", "Turkey Spawn Egg", 0, "Creative only", "hide", "", ""),
     (f"{N}:crab_spawn_egg", "Crab Spawn Egg", 0, "Creative only", "hide", "", ""),

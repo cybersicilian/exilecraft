@@ -1120,5 +1120,71 @@
     "value": 4,
     "room": "any",
     "act": 4
+  },
+  "woodworks:chiseled_acacia_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "woodworks:chiseled_bamboo_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "woodworks:chiseled_birch_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "woodworks:chiseled_cherry_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "woodworks:chiseled_crimson_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "woodworks:chiseled_dark_oak_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "woodworks:chiseled_jungle_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "woodworks:chiseled_mangrove_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "woodworks:chiseled_oak_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "woodworks:chiseled_spruce_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "woodworks:chiseled_warped_bookshelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
   }
 }

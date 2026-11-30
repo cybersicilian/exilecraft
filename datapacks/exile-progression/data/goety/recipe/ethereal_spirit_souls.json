@@ -1,0 +1,14 @@
+{
+  "cookingtime": 50,
+  "ingredient": {
+    "item": "born_in_chaos_v1:ethereal_spirit"
+  },
+  "soulIncrease": 5,
+  "type": "goety:soul_absorber_recipes",
+  "neoforge:conditions": [
+    {
+      "modid": "born_in_chaos_v1",
+      "type": "neoforge:mod_loaded"
+    }
+  ]
+}

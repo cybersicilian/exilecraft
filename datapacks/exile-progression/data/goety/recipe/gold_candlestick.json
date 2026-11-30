@@ -1,0 +1,23 @@
+{
+  "key": {
+    "C": {
+      "tag": "minecraft:candles"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "S": {
+      "tag": "c:nuggets/gold"
+    }
+  },
+  "pattern": [
+    "C",
+    "S",
+    "G"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:gold_candlestick"
+  },
+  "type": "minecraft:crafting_shaped"
+}

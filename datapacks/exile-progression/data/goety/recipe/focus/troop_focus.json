@@ -1,0 +1,24 @@
+{
+  "activation_item": {
+    "item": "goety:call_focus"
+  },
+  "craftType": "magic",
+  "duration": 10,
+  "ingredients": [
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "goety:waystone"
+    }
+  ],
+  "result": {
+    "id": "goety:troop_focus"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
+}

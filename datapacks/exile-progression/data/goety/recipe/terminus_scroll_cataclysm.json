@@ -1,0 +1,31 @@
+{
+  "activation_item": {
+    "item": "goety:shrouded_blueprint"
+  },
+  "craftType": "forge",
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "cataclysm:monstrous_horn"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "goety:ectoplasm"
+    }
+  ],
+  "research": "warred",
+  "result": {
+    "id": "goety:terminus_scroll"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual",
+  "neoforge:conditions": [
+    {
+      "modid": "cataclysm",
+      "type": "neoforge:mod_loaded"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Alex's Caves, fitted to the pack (#574, docs/progression/DESIGN-CALLS.md). Keys left out keep the defaults.
+
+[mob-behavior]
+	# Tremorzilla's beam burns, but it breaks no blocks.
+	devastating_tremorzilla_beam = false
+	tremorzilla_beam_breaks_blocks = false
+
+[item-behavior]
+	# The nuclear bomb is a blast and fallout, not a crater: no block breaks (resistance cap 0) and nothing drops.
+	nuke_max_block_explosion_resistance = 0
+	nuke_spawn_item_drops = false
+
+[vanilla-changes]
+	# Apotheosis owns enchanting; townsfolk replace villagers and merchants replace wandering traders.
+	enchantments_in_loot = false
+	cartographers_sell_cabin_maps = false
+	wandering_traders_sell_cabin_maps = false

@@ -1,0 +1,24 @@
+{
+  "key": {
+    "b": {
+      "tag": "c:ingots/gold"
+    },
+    "c": {
+      "tag": "minecraft:coals"
+    },
+    "m": {
+      "item": "minecraft:magma_block"
+    },
+    "s": {
+      "tag": "goety:marble_slabs"
+    }
+  },
+  "pattern": [
+    "bcb",
+    "sms"
+  ],
+  "result": {
+    "id": "goety:marble_brazier"
+  },
+  "type": "minecraft:crafting_shaped"
+}

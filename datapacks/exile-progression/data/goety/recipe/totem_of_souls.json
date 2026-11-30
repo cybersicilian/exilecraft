@@ -1,0 +1,26 @@
+{
+  "key": {
+    "e": {
+      "item": "goety:magic_emerald"
+    },
+    "g": {
+      "tag": "c:ingots/gold"
+    },
+    "l": {
+      "tag": "c:gems/lapis"
+    },
+    "s": {
+      "item": "minecraft:soul_lantern"
+    }
+  },
+  "pattern": [
+    "ege",
+    "gsg",
+    "lgl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:totem_of_souls"
+  },
+  "type": "minecraft:crafting_shaped"
+}

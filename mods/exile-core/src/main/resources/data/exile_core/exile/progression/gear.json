@@ -1568,6 +1568,94 @@
       "change": "keep"
     },
     {
+      "id": "immersive_melodies:bagpipe",
+      "act": 1,
+      "change": "gate",
+      "skill": "summoning",
+      "level": 5,
+      "station": "exile:loom"
+    },
+    {
+      "id": "immersive_melodies:didgeridoo",
+      "act": 1,
+      "change": "gate",
+      "skill": "summoning",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "immersive_melodies:ender_bass",
+      "act": 4,
+      "change": "gate",
+      "skill": "summoning",
+      "level": 25,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "immersive_melodies:flute",
+      "act": 1,
+      "change": "gate",
+      "skill": "summoning",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "immersive_melodies:handpan",
+      "act": 4,
+      "change": "gate",
+      "skill": "summoning",
+      "level": 20,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "immersive_melodies:lute",
+      "act": 4,
+      "change": "hook",
+      "skill": "summoning",
+      "level": 20,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "immersive_melodies:piano",
+      "act": 4,
+      "change": "gate",
+      "skill": "summoning",
+      "level": 25,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "immersive_melodies:tiny_drum",
+      "act": 1,
+      "change": "gate",
+      "skill": "summoning",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "immersive_melodies:triangle",
+      "act": 1,
+      "change": "gate",
+      "skill": "summoning",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "immersive_melodies:trumpet",
+      "act": 1,
+      "change": "hook",
+      "skill": "summoning",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "immersive_melodies:vielle",
+      "act": 4,
+      "change": "gate",
+      "skill": "summoning",
+      "level": 20,
+      "station": "exile:carpentry_bench"
+    },
+    {
       "id": "minecraft:arrow",
       "act": 0,
       "change": "hide"

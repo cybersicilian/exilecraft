@@ -1,0 +1,40 @@
+{
+  "activation_item": {
+    "tag": "c:storage_blocks/redstone"
+  },
+  "craftType": "forge",
+  "duration": 10,
+  "ingredients": [
+    {
+      "tag": "c:obsidians"
+    },
+    {
+      "item": "goety:cursed_metal_block"
+    },
+    {
+      "tag": "c:obsidians"
+    },
+    {
+      "item": "goety:cursed_metal_block"
+    },
+    {
+      "tag": "c:obsidians"
+    },
+    {
+      "item": "goety:cursed_metal_block"
+    },
+    {
+      "tag": "c:obsidians"
+    },
+    {
+      "item": "goety:cursed_metal_block"
+    }
+  ],
+  "research": "terminus",
+  "result": {
+    "id": "goety:reinforced_redstone_block"
+  },
+  "ritual_type": "goety:craft",
+  "soulCost": 1,
+  "type": "goety:ritual"
+}

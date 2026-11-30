@@ -1,0 +1,20 @@
+{
+  "key": {
+    "E": {
+      "tag": "c:ender_pearls"
+    },
+    "P": {
+      "item": "goety:end_stone_pillar"
+    }
+  },
+  "pattern": [
+    "PEP",
+    "PEP",
+    "PEP"
+  ],
+  "result": {
+    "count": 6,
+    "id": "goety:infused_end_stone_pillar"
+  },
+  "type": "minecraft:crafting_shaped"
+}

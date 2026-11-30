@@ -1,0 +1,22 @@
+# Vinery, fitted to the pack (#572, docs/progression/DESIGN-CALLS.md). Keys left out keep Vinery's defaults.
+
+[Wine]
+	# The cellar is the verb: wine ages only in racks, the wine box or placed, faster underground or roofed.
+	ageOnlyInStorage = true
+
+["Wandering Trader"]
+	# Commons merchants replace wandering traders and carry wine (docs/townsfolk-and-merchants.md).
+	spawnChance = 0
+	spawnWithMules = false
+
+["Villager Trades"]
+	# Winemaker villagers become Commons cooks on join; no emerald trades (rule 8).
+	level1Trades = []
+	level2Trades = []
+	level3Trades = []
+	level4Trades = []
+	level5Trades = []
+
+["Info Tooltips"]
+	# The straw hat is cut (Tinkers is the gear), so the tooltips show without it.
+	needStrawHat = false
