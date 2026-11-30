@@ -230,7 +230,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | Create Big Cannons | `create-big-cannons` | 5.11.7 | LicenseRef-Create-Big-Cannons-License |  |
 | Create Guardian Beam Defense | `create-guardian-beam-defense` | 1.3.7.1b-1.21.1 (beta) | AGPL-3.0-only |  |
-| Create Stuff 'N Additions | `create-stuff-additions` | 2.1.4.b | LicenseRef-All-Rights-Reserved | Its tools become Tinkers modifiers (gear rule) |
 | Create Goggles | `create-goggles` | 6.1.1 (beta) | MIT | Goggles become a Tinkers helmet modifier |
 
 ## Guns (put together on the Tinkers assembly bench; docs/guns-and-brewing.md)
@@ -616,6 +615,7 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 - Create: Harmonics (`create-harmonics`; cut 2026-11-30, Ian): on first launch it stops at a "Some libraries are missing" screen to download yt-dlp and FFmpeg, outside binaries a player shouldn't have to fetch. Its one verb (the andesite jukebox playing the brass ethereal record) goes with it; vanilla jukeboxes stay, and Kotlin for Forge stays for its other users.
 - Create Ore Excavation (#1043; cut 2026-11-30): its endless ore veins break finite early and repeat Immersive Engineering's excavator, the pack's one vein system (finite mineral veins, Act 6); zinc and lead come from exile-ores. Every recipe was off and every item hidden before the jar left.
 - Unloaded for being outside progression (#1105; cut 2026-11-30, Ian: "remove from the loading and storage anything that is outside of the progression"): every item each of these brings was already cut in the ledger, and no kept mod needs them, so their blocks, states, models and worldgen no longer load. Create: Stats & Power (`create-graphs-power`; a third power network with RPM/su/FE readouts, 188 blocks and 78k block states), Create: Power Grid (`power-grid`; a second electricity simulation), Create: Better Motors (`create-better-motors`; stat tiers of the Crafts & Additions motor) with Better Library, its only user, Create: Wooden Sails (`create-wooden-sails`; Things and Misc's sails are the one set), Create: Power Loader (`create-power-loader`; chunk keeping is Exile Commons'), Create: Mixed Casing (`create-mixed-casing`; Create Encased covers every wood), Create Chromatic Return (`create-chromatic-return`; Create's own refined radiance and shadow steel) Create: Metallurgy (`create-metallurgy`; the Tinkers smeltery and foundry are the one melting and casting system) and Create: Better Material (`create-better-material`; tuff crushing is Create's own, and its lava-and-cobblestone tuff was an ore generator). `tools/progression/unload.py` finds the next ones.
+- Create Stuff 'N Additions (#1106; cut 2026-11-30): its gadgets, tools and armor were cut for Tinkers; the brass cube merges into Create's brass block, and its nine kept recipes (coral revival, sponge filling and pressing, crying obsidian and name tags by haunting) use only Create's and vanilla's recipe types, so `datapacks/exile-progression/data/create_sa/recipe` serves them without the jar.
 
 ## Set aside
 

@@ -201,10 +201,6 @@ file = "config/create-server.toml"
 hash = "31395bafe1af4b7f6495e4065333e143ff0a73011b189ac7a4cbd1e64cbf3286"
 
 [[files]]
-file = "config/create-stuff-additions.toml"
-hash = "efbed55b82939d5d6d79ecc52a8dbf1a5537d35d7619de75c460676d1e572265"
-
-[[files]]
 file = "config/create-track-map.json"
 hash = "834b19288393b575fafd4f8cccf1d26d1b304272cad31fab2473d867e500a6f2"
 
@@ -278,7 +274,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "c78bd1d581534649f1e579014bf270b68e5f99cd18fdb53476dfcb5d3533dc24"
+hash = "3804c6404b15f7c08aa7856e950c9980e37411d9215e09f3642082610b2afa88"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -1237,11 +1233,6 @@ metafile = true
 [[files]]
 file = "mods/create-steam-n-rails-1.21.1.pw.toml"
 hash = "84cff9a09538552608e32a14b4f7f37d5ac0f4cface3953e68c3af5104217554"
-metafile = true
-
-[[files]]
-file = "mods/create-stuff-additions.pw.toml"
-hash = "2244c6c580c41f432e02bc82a6f78af0b1777de42400d1e5b702208376c56c6f"
 metafile = true
 
 [[files]]
