@@ -28,6 +28,12 @@ the last measurement showed, and what keeps the pack inside the budget.
 |---|---|---|---|---|
 | Dedicated server, idle, 167 mods | 8 GB | about 1.5 GB old generation after 2.5 h | 2.9 GB | Fits with room |
 | Client + integrated server, fresh world at spawn, 191 jars | 8 GB | **4.1 GB** (three full GCs: 4,097, 4,104, 4,073 MB) | 8.7 GB in world, **14.5 GB peak** while loading | Fits, about 4 GB headroom |
+| Dedicated server, full pack (about 580 entries), fresh world, 90 s after Done (2026-11-30) | 8 GB | **3.7 GB** with the memory savers below (3,696 to 3,758 MB); 3,755 to 3,774 MB without | not taken | Fits, about 4 GB headroom |
+
+The 30 Nov server run (#1047) used the same install and seed twice, changing only the FerriteCore and ModernFix
+options below: about 1% smaller, because the largest cost is the pack's 4.6 million block states (about 520 MB for
+the state objects alone) and their item stacks, which those options do not remove. The client was not re-measured
+(#443).
 
 - Client start to title screen took about 7 minutes; the heap grew to 7.7 GB committed during resource loading, but
   most of it was garbage: mixed collections left 4.6 to 4.9 GB, and the full GCs in the world left 4.1 GB.
@@ -42,8 +48,12 @@ the last measurement showed, and what keeps the pack inside the budget.
 ## What keeps it inside
 
 - ModernFix, FerriteCore, Lithium, Entity Culling and ImmediatelyFast are in the pack (`pack/ROSTER.md`,
-  "Performance and shaders"), all at their defaults. ModernFix's `dynamic_resources` (load block and item models on
-  demand) is off; it is the first lever if the client's live set grows (baked models are likely the largest part of it; not yet profiled).
+  "Performance and shaders"). Changed from their defaults: ModernFix `dynamic_resources` (load block and item models
+  on demand) and `deduplicate_location` (share ResourceLocation strings), in `config/modernfix-mixins.properties`, and
+  FerriteCore `compactFastMap` (smaller block-state maps), in `config/ferritecore-mixin.toml`. FerriteCore's
+  `useSmallThreadingDetector` stays off (FerriteCore warns of rare crashes).
+- Simulation distance 8 for new players (`config/defaultoptions/options.txt`); the host's integrated server ticks
+  every player's chunks, so this is the host's biggest lever on tick time.
 - Render distance 12 is the default the budget is measured at. Distant Horizons is out (30 Nov 2026), so no far-terrain
   LODs or their worker threads count against it.
 - A mod that pushes the live set above about 6 GB (75% of the cap) needs a measurement and a decision before it

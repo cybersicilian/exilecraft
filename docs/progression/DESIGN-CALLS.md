@@ -3165,3 +3165,17 @@ Defaults taken without asking (`families/factory-sim.md` § Applied); Ian can ov
    clearsight makes invisible creatures shimmer, soulsight trails soul fire over the undead and the place you last died,
    the weatherglass reads the coming weather on the action bar every 30 s. Silvertongue takes a tenth off per grade, up
    to half, at villagers and Exile Commons' shops and market stalls.
+
+## Performance defaults (30 Nov 2026)
+
+Calls from the performance pass. Measurements are in `docs/memory-budget.md`.
+
+1. **Simulation distance 8 by default** (`pack/config/defaultoptions/options.txt`, applied on a player's first launch).
+   The group plays on one host's world over e4mc, and that host ticks the chunks around every player: vanilla's 12
+   is 625 chunks a player, 8 is 289. Render distance stays 12, so the view is unchanged; farms, mobs and machines
+   beyond 128 blocks of every player pause. Players can raise it in Video Settings.
+2. **FerriteCore `compactFastMap` and ModernFix `deduplicate_location` on** (#1047). FerriteCore's
+   `useSmallThreadingDetector` and ModernFix's `dynamic_entity_renderers`, `faster_item_rendering` and
+   `clear_mixin_classinfo` stay off: each mod warns of crashes with other mods, and the pack has 559 mods.
+   CC: Tweaked's start-up tab build, which passed the watchdog on the full pack (#833), is handled by #968's
+   on-demand build (`CC_TABS_ON_DEMAND`).

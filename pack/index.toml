@@ -281,6 +281,10 @@ file = "config/defaultoptions/keybindings.txt"
 hash = "c78bd1d581534649f1e579014bf270b68e5f99cd18fdb53476dfcb5d3533dc24"
 
 [[files]]
+file = "config/defaultoptions/options.txt"
+hash = "c402465b389607f17ecd45b44d5aef66a3750cef2d1c435189aaf81b667715b8"
+
+[[files]]
 file = "config/drippyloadingscreen/options.txt"
 hash = "dcb9881a4f40f55345246f24f6cc62ba288b069e9c863d0b376583900734bd67"
 
@@ -373,6 +377,10 @@ file = "config/farmersdelight-common.toml"
 hash = "a0316f4935c5d7139246d87ba8cd951db6bd74b3e30f65f0d34da84c792813df"
 
 [[files]]
+file = "config/ferritecore-mixin.toml"
+hash = "f5a3c70a9c40ca80f4a838b78a464a73c16432ef2beb3a6b6ef6917094d1d5f0"
+
+[[files]]
 file = "config/firstaid-client.toml"
 hash = "01fcc9998866c514830b7e7b64bf1b249421f289e49f56091110120613ea2bcd"
 
@@ -450,7 +458,7 @@ hash = "1273731e4ddab4d41eb6edbdbbe347d3cc9082bf7e238150e8533191c4ad46e1"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "cba8ce3da513bff078f3499f1e335c4cd77dd47fd8ddef3e8e1ccbbe121c19ad"
+hash = "daf868a8dad85c20068a7e1f31ac81cb1838aff2aa9342c131d4067e757eca2d"
 
 [[files]]
 file = "config/mowziesmobs-common.toml"
