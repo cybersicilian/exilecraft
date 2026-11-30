@@ -42,7 +42,9 @@ class ScalingTest {
     void actBandsCoverOneToHundred() {
         assertEquals(0, Scaling.actForLevel(1));
         assertEquals(4, Scaling.actForLevel(30));
-        assertEquals(11, Scaling.actForLevel(100));
+        assertEquals(10, Scaling.actForLevel(90));
+        assertEquals(10, Scaling.actForLevel(100));
+        assertEquals(11, Scaling.ACT_BANDS.length);
     }
 
     @Test
@@ -52,7 +54,7 @@ class ScalingTest {
         assertEquals(1_234_567, p.totalCopper());
         assertEquals("copper", Coins.topCoinForAct(0));
         assertEquals("silver", Coins.topCoinForAct(4));
-        assertEquals("diamond", Coins.topCoinForAct(11));
+        assertEquals("diamond", Coins.topCoinForAct(10));
         assertEquals(18, Inventory.slotsForAct(0));
         assertEquals(27, Inventory.slotsForAct(3));
         assertEquals(54, Inventory.slotsForAct(9));
