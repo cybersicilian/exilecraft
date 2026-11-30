@@ -376,7 +376,7 @@ legendary_monsters,legendary_monsters:chiseled_ancient_dripstone_shard,Chiseled 
 legendary_monsters,legendary_monsters:ancient_spike,Ancient Spike,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Spiky Worm's drop; out of every loot table
 legendary_monsters,legendary_monsters:ancient_sandstone_shard,Ancient Sandstone Shard,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Bomber's drop; out of every loot table
 legendary_monsters,legendary_monsters:crystal_of_sandstorm,Crystal Of Sandstorm,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Dune Sentinel's drop; out of every loot table
-legendary_monsters,legendary_monsters:air_rune,Air Rune,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Cumulonimbus's drop; out of every loot table
+legendary_monsters,legendary_monsters:air_rune,Air Rune,item,3,Cumulonimbus drop,,,,keep,none,,"Exile Tinkers Thunderstrike modifier, with two copper ingots (#765, #849)"
 legendary_monsters,legendary_monsters:cloud_rod,Cloud Rod,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Hovering Hurricane's drop; out of every loot table
 legendary_monsters,legendary_monsters:nature_crystal,Nature Crystal,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Overgrown Colossus's drop; out of every loot table
 legendary_monsters,legendary_monsters:lava_eaters_skin,Lava Eaters Skin,item,-,removed: its only use was cut gear,,,,cut,datapack,act material in its boss's loot,was the Lava Eater's drop; out of every loot table
@@ -458,7 +458,7 @@ legendary_monsters,mob:legendary_monsters:ambusher,Ambusher,mob,2,Ancient Strong
 legendary_monsters,mob:legendary_monsters:spiky_bug,Spiky Worm,mob,2,Ancient Stronghold; level band 12-20,,,,loot,datapack,,drops: pointed dripstone
 legendary_monsters,mob:legendary_monsters:dune_sentinel,Dune Sentinel,miniboss,3,"Ruined Pyramid, Frontier deserts; Eye of Sandstorm; level band 20-28",,,,loot,datapack,,"drops: bronze, silver coins"
 legendary_monsters,mob:legendary_monsters:bomber,Bomber,mob,3,deserts (biome modifier); level band 20-28,,,,loot,datapack,,drops: gunpowder
-legendary_monsters,mob:legendary_monsters:cloud_golem,Cumulonimbus,boss,3,"Cloudy Temple, Frontier peaks; Eye of Air; level band 20-28",,,,loot,datapack,,"drops: bronze, lapis, silver coins, disc"
+legendary_monsters,mob:legendary_monsters:cloud_golem,Cumulonimbus,boss,3,"Cloudy Temple, Frontier peaks; Eye of Air; level band 20-28",,,,loot,datapack,,"drops: bronze, lapis, air rune, silver coins, disc"
 legendary_monsters,mob:legendary_monsters:hovering_hurricane,Hovering Hurricane,mob,3,Cloudy Temple; level band 20-28,,,,loot,datapack,,drops: feathers
 legendary_monsters,mob:legendary_monsters:stratling,Stratling,mob,3,Cloudy Temple; level band 20-28,,,,keep,none,,"drops: trades: hardcoded, need a hook (mechanic row)"
 legendary_monsters,mob:legendary_monsters:overgrown_colossus,Overgrown Colossus,miniboss,4,"Mossy Temple, Frontier jungles; Eye of Moss; level band 28-36",,,,loot,datapack,,"drops: steel, moss, silver coins"
