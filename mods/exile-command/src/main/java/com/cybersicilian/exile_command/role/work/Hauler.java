@@ -132,6 +132,7 @@ public final class Hauler extends Work {
         } else {
             BlockPos drop = dropOff();
             if (!walk(drop, 2.5)) return true;
+            // Fill the stores at the drop-off before more distant ones.
             ItemStack rest = CoreStores.put(level, drop, NEAR_STORES, carried);
             if (!rest.isEmpty()) rest = CoreStores.put(level, drop, STORES, rest);
             if (!rest.isEmpty()) setDown(rest);

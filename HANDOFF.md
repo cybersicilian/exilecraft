@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 02:28 MST, by codex-mcp-client: Resolved the in-progress origin/main merge into modular golems, retaining newer pack content and both hauler improvements. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 02:38 MST, by codex-mcp-client: Resolved the current main merge; kept the food ledger's new ordering, hauler cleanup and current manifest. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -58,7 +58,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-11-30: Modular Golems 3.2.1 and L2 Library 3.0.10 join Summoning as fighting constructs; worker golems remain separate. Remaining integration is tracked in [#629](https://github.com/cybersicilian/friendsgiving-mc-27/issues/629); in-world checks remain under #632. The branch is being reconciled with current origin/main.
+2026-11-30: Modular Golems 3.2.1 and L2 Library 3.0.10 join Summoning as fighting constructs; worker golems remain separate. Remaining integration is tracked in [#629](https://github.com/cybersicilian/friendsgiving-mc-27/issues/629); in-world checks remain under #632. The branch includes the latest merged main changes.
 
 2026-11-29 late evening. **Phase:** wire every piece in, then hold it to the content design rules in `docs/progression/README.md` (AGENTS.md, "Boot tests are back; keep applying the design rules"). Ian lifted the boot pause for the consolidated boot, [#632](https://github.com/cybersicilian/friendsgiving-mc-27/issues/632). Its server boot (runs 632-1 to 632-5 in `pack/BOOT-TEST.md`) reaches Done and holds, but only with More Mob Variants set aside ([#631](https://github.com/cybersicilian/friendsgiving-mc-27/issues/631)) and the tick watchdog off: a fresh world's first tick passes 60 s ([#833](https://github.com/cybersicilian/friendsgiving-mc-27/issues/833)). The boot found that Goety's overrides came from its dead 1.20 data tree (indexer fixed; the other affected families are [#834](https://github.com/cybersicilian/friendsgiving-mc-27/issues/834)), and that our Chipped groups broke `minecraft:mineable/axe`; both are fixed. Other mods' data errors are [#835](https://github.com/cybersicilian/friendsgiving-mc-27/issues/835). The client boot and the in-world checks the absorbed issues list are still to run, so most of what is below is still **not yet seen in a world**.
 
@@ -271,11 +271,11 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-30 02:38 MST** · codex-mcp-client · `h-b567db` — Resolved the current main merge; kept the food ledger's new ordering, hauler cleanup and current manifest. **Next:** Composite can merge the branch; Modular Golems integration remains #629 and in-world checks #632.
 - **2026-11-30 02:28 MST** · codex-mcp-client · `h-6245ed` — Resolved the in-progress origin/main merge into modular golems, retaining newer pack content and both hauler improvements. **Next:** Composite can merge the branch after verification; remaining construct integration is #629 and in-world checks are #632.
 - **2026-11-30 02:22 MST** · codex-mcp-client · `h-c33699` — Merged main into the Modular Golems branch, preserving newer pack changes and golem integration. **Next:** Composite can merge the resolved branch; remaining golem integration is #629 and boot checks are deferred to #632.
 - **2026-11-29 21:18 MST** · local-agent-mode-eng-journal · `h-96fcc2` — Mod wave 1129f on main (37404969): Create: Aeroworks, Streams Reflowing, CC:C Bridge (Animatronic + Target only), Mystical Agradditions (Insanium Act 9, boss seeds, paxels from grist blocks), Farmer's Spell (Gluttony school + arcane pot; gear, orbs, rings, st… **Next:** #895 in-world checks at the next boot; #896 measure Async, keep or drop; #897 name tag rename from the hand in Exile Core. **Issues:** opened #895, #896, #897.
 - **2026-11-29 20:53 MST** · local-agent-mode-eng-journal · `h-36d67a` — Reconciled the diverged main (#746) by merging, not force-pushing. **Next:** #697: install the 15 missing jars, re-run regen.sh without REGEN_ALLOW_MISSING, and fold Superb Warfare's removals. **Issues:** closed #746.
-- **2026-11-29 17:07 MST** · local-agent-mode-eng-journal · `h-a58fd5` — Modular Golems 3.2.1 (+ L2 Library 3.0.10) added as Summoning's constructs (fight, never work; worker golems unchanged), commit ac7657d4 on branch claude/modular-golems (worktree ../fg-modular-golems), rebased on main 609b15bd. **Next:** Land claude/modular-golems on main (main checkout has other sessions' uncommitted edits to HANDOFF.md, DESIGN-CALLS.md, cuts.md, ROSTER.md, pack/index.toml, pack/pack.toml, so it was not fast-forward… **Issues:** opened #629.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
