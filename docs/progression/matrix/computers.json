@@ -2,6 +2,35 @@
   "family": "computers",
   "about": "CC: Tweaked as the pack's programmable control layer (#534): Lua computers and monitors at Act 3 read and drive Create, Crafts & Additions and Oritech blocks; turtles and the colour tier at Act 4. Tool turtles take Tinkers tools (mining, felling, digging, farming, fighting); no crafting turtle.",
   "mods": {
+    "cccbridge": {
+      "name": "CC:C Bridge",
+      "subsystems": {
+        "bridge": {
+          "name": "Animatronics and Display Link reading",
+          "pillar": "build",
+          "act": 3,
+          "role": "Lua reads any Display Link source through the Target block and poses Animatronic puppets.",
+          "takes": [
+            {
+              "from": "computercraft:computers",
+              "via": "host",
+              "what": "the computer that drives them"
+            },
+            {
+              "from": "create:logistics",
+              "via": "part",
+              "what": "the display sources the Target block reads"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Engineering 15"
+            }
+          ],
+          "leaf": "automation and show: nothing is made from it"
+        }
+      }
+    },
     "computercraft": {
       "name": "CC: Tweaked",
       "subsystems": {

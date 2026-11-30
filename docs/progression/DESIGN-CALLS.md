@@ -737,9 +737,11 @@ Players never see the full list (discovery first, above), so the list no longer 
 
 What every skill still needs (Ian's bar), checked before it lands:
 
-- **Meaningful progression:** trained by at least one action no other skill trains (rule: every action trains exactly
-  one skill, so a niche skill owns a narrow action or carves one out of a broad skill, named in its row), and fixed
-  unlocks at levels from 1 to 99, at least one at each tier (20, 45, 70) and one at 99.
+- **Meaningful progression:** trained by a named action, and fixed unlocks at levels from 1 to 99, at least one at
+  each tier (20, 45, 70) and one at 99. An action may train several skills at once (Ian, 2026-11-29: "actions can
+  train multiple skills simultaneously, as long as those two skills are distinct themselves"), so a niche skill can
+  share an action with a core skill. Distinct means its own verbs, perks and bonus stat: no skill is another's
+  subset or rename.
 - **Perks:** at least one branch, every node a verb (the skills tab's rule), none repeating another skill's node or a
   feat.
 - **A passive scaling bonus:** a flat bonus row (one or two stats at 99) that `skills/SkillPassives` reads.
@@ -756,6 +758,31 @@ Defaults set:
 7. **Code follows the data.** `Skill` in `libs/exile-rules` is a closed enum of the 21; #548 makes the skill set
    come from the skill JSON so a new skill is one file, not a code change.
 8. **Comedic still means a verb.** A joke skill earns its laugh from what you can do, not from numbers or text alone.
+9. **The touchstone is Dungeon Crawler Carl** (Ian, 2026-11-29): narrow skills trained by doing the thing, often
+   absurd, each announced when found. Our names and lines are our own; nothing is lifted from the books.
+10. **Every skill gets a discovery line.** The Ledger's toast when a skill first gains XP reads one dry line in an
+    announcer's voice (`"discovered"` in the skill's JSON). It is text on the discovery that already happens, so it
+    adds no system. Drafts: [skills-niche.md](skills-niche.md).
+11. **Ian kept all sixteen of the first wave** on question cards: Falling, Running Away, Last Legs, Bomb Squad,
+    Improvised Weapons, Trapfinding, Rummaging, Vandalism, Gossip, Carousing, Eating, Napping, Firemaking, Petting,
+    Swimming and Riding. Building them is #836; Helm, Pest Control and Stargazing wait on the bench, #837.
+12. **Wave 2: Ian kept all fifteen** ([skills-niche-2.md](skills-niche-2.md)): the bench's Helm, Pest Control and
+    Stargazing, plus Digging, Spelunking, Storm Chasing, Gliding, Getting Lost, Disguise, Photography, Licking, Waste
+    Management, Hugging, Freeloading and Coaching. That makes 31 niche skills beside the 30 core. Building them is #894.
+    Two hooks are new: a "made by" mark on dishes and beds (Freeloading), and sneak-use with an empty hand split by
+    target (animal pets, player hugs, block licks) through `exile_keys`.
+13. **Wave 3: Ian kept all fifteen** ([skills-niche-3.md](skills-niche-3.md)): Hosting, Gift Giving, Hitchhiking,
+    Middle Management, Pickpocketing, Cursed, Reading, Tidying, Undertaking, Pyrotechnics, Bartering, Dodging,
+    Skating, Shivering and Fasting. That makes 46 niche skills. Building them is #903. Defaults set: Pickpocketing
+    works on townsfolk and hostiles, never players; Middle Management trains the employer while work still trains
+    the worker; Undertaking waits on GraveStone letting a friend open a grave.
+14. **Wave 4: 100+ skills, with serious ones to deepen systems** (Ian: "I'd like 100+ skills please. Feel free to
+    add some more serious ones out to deepen systems"). He kept all thirty: eighteen serious
+    ([skills-niche-4.md](skills-niche-4.md), #904: Hydrology, Gardening, Bushcraft, Masonry, Logistics, Caravaneering,
+    Salvage, Programming, Pottery, Fermentation, Preserving, Dyeing, Property, Curating, Watchkeeping, Musicianship,
+    Teaching, Cybernetics) and twelve comedic ([skills-niche-5.md](skills-niche-5.md), #905). That makes 76 niche
+    skills and 106 in all. Defaults set: Teaching never adds XP or levels; Cybernetics never writes levels; Salvage
+    stays apart from research teardown; Allergies' sneeze is the one new effect, kept small.
 
 ## acts 5-9 kits (#533)
 

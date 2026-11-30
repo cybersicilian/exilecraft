@@ -2,6 +2,35 @@
   "family": "nature",
   "about": "Living things and the calendar: Dynamic Trees is the one tree system (growth and felling), Serene Seasons the one season clock, Complicated Bees the one breeding and genetics system, Bok's Butterflies the bug collecting.",
   "mods": {
+    "mysticalagradditions": {
+      "name": "Mystical Agradditions",
+      "subsystems": {
+        "insanium": {
+          "name": "Insanium and the boss seeds",
+          "pillar": "make",
+          "act": 9,
+          "role": "A sixth grist above pure grist that grows the boss materials (Nether Stars, Dragon Eggs, Gaia Spirits), plus one paxel per grist.",
+          "takes": [
+            {
+              "from": "mysticalagriculture:resource_crops",
+              "via": "host",
+              "what": "the infusion altar, grist and farmland"
+            },
+            {
+              "from": "oritech:machines",
+              "via": "material",
+              "what": "a Prometheum ingot per Insanium"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Farming 65"
+            }
+          ],
+          "leaf": "boss materials without the fight, at the end of the ladder"
+        }
+      }
+    },
     "dynamictrees": {
       "name": "Dynamic Trees",
       "subsystems": {

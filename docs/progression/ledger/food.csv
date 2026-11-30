@@ -1974,3 +1974,39 @@ culturaldelights,mechanic:culturaldelights:drinks,,mechanic,1,Bottled drinks,,,,
 culturaldelights,mechanic:culturaldelights:worldgen,,mechanic,0,"Wild crops, trees, salt by biome tag",,,,worldgen,datapack,,"Kept: they attach by biome tags, so they follow the ring plan. Wild corn off (F&C's). Lemon trees use a literal vanilla savanna list: custom savannas lack them (nature family)"
 culturaldelights,mechanic:culturaldelights:harvest,,mechanic,1,Right Click Harvest,,,,retag,datapack,,Cucumbers and eggplants by RCH; bean vines picked by their own right-click (request: rightclickharvest:blacklist); fruiting leaves by their own right-click
 culturaldelights,"loot:minecraft:entities/{squid,glow_squid}",,loot,0,CD replaces vanilla squid loot (no ink),,,,loot,datapack,,Request: restore vanilla tables so squid drop ink; Miner's Delight cuts squid for food
+farmers_spell,farmers_spell:*,,item,3,"Act 3 arcane kitchen, Cooking 15",farmers_spell:alchemist_pot,cooking,15,keep,none,,"Fallback. Keep (Ian): the arcane kitchen. Dishes from Iron's essences, vials and elixirs; some need a school's spells known. Nutrition in exile/foods/farmers_spell.json"
+farmers_spell,mechanic:farmers_spell_gluttony,School of Gluttony,mechanic,3,Foodgeist spice (farmers_spell:gluttony_focus) at the scroll forge,irons_spellbooks:scroll_forge,channeling,15,retag,datapack,,"Keep (Ian): a school beside Iron's: goodberry, wicked apple, frying pan, seal coat, brining ward, butcher's fury, altar bloom, ubiquitous. Opens at Act 3 with the arcane pot; the Foodgeist (which drops the spice) is its mob"
+farmers_spell,farmers_spell:affinity_ring_glutton,Gluttonous Bond Ring,item,-,Cut,,,,cut,datapack,Channeling flat bonus,"rule 2: +1 spell level, numbers"
+farmers_spell,farmers_spell:affinity_ring_gluttony,,item,3,Creative only,,,,hide,none,,"internal, a spell projectile, a spawn egg or marked WIP"
+farmers_spell,farmers_spell:alchemist_pot,Arcane Cooking Pot,item,3,Arcane ingots around a cooking pot; Cooking 15,exile:kitchen,cooking,15,keep,none,,Keep. Verb: cooking with magic: the pot reads which schools you know. The one magic pot; Farmer's Delight's pot stays the plain one
+farmers_spell,farmers_spell:bad_apple,,block,3,Creative only,,,,hide,none,,"internal, a spell projectile, a spawn egg or marked WIP"
+farmers_spell,farmers_spell:boreal_knife,Boreal Paring Knife,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:cherry_spoon,Cherrywood Ladle,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:chiseled_ember_block,Chiseled Ember Block,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
+farmers_spell,farmers_spell:cinderous_stove,Cindersoul Stove,item,-,Cut,,,,cut,datapack,farmersdelight:stove,"a second stove, as Goety's Delight's"
+farmers_spell,farmers_spell:decrepit_scrap,Tattered Scrap,item,-,Cut,,,,cut,datapack,farmersdelight:stove,its one use was the cut stove
+farmers_spell,farmers_spell:echoing_knife,Echo Dagger,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:ember_bars,Ember Bars,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
+farmers_spell,farmers_spell:ember_block,Ember Block,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
+farmers_spell,farmers_spell:ember_block_slab,Ember Slab,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
+farmers_spell,farmers_spell:ember_pillar,Ember Pillar,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
+farmers_spell,farmers_spell:foodgeist_ring,Foodgeist Ring,item,-,Cut,,,,cut,datapack,Channeling flat bonus,rule 2: numbers on a ring
+farmers_spell,farmers_spell:foodgeist_spawn_egg,Foodgeist Spawn Egg,item,3,Creative only,,,,hide,none,,"internal, a spell projectile, a spawn egg or marked WIP"
+farmers_spell,farmers_spell:glutton_rune,Glutton Rune,item,3,The arcane pot,farmers_spell:alchemist_pot,channeling,15,keep,none,,"the school's rune, as Iron's"
+farmers_spell,farmers_spell:gluttony_chef_apron,Gluttonous Chef Apron,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:gluttony_chef_boots,Gluttonous Chef Boots,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:gluttony_chef_hat,Gluttonous Chef Hat,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:gluttony_chef_leggings,Gluttonous Chef Trousers,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:gluttony_upgrade_orb,Glutton Upgrade Orb,item,-,Cut,,,,cut,datapack,Channeling flat bonus (magic.csv),"rule 2: an upgrade orb, cut as Iron's are"
+farmers_spell,farmers_spell:glyphed_ember_block,Glyphed Ember Block,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
+farmers_spell,farmers_spell:gospel,Gospel Butterknife,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:grow_knife,Harvest Sickle,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:hell_knife,Inferno Chef's Blade,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:icebreaker_bread,Icebreaker Bread (WIP),item,3,Creative only,,,,hide,none,,"internal, a spell projectile, a spawn egg or marked WIP"
+farmers_spell,farmers_spell:iris_fork,Iris Tine Fork,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:mithril_knife,Mithril Knife,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:polished_ember_block,Polished Ember Block,item,4,"Cinder essence (fire, Act 4)",exile:masonry_table,construction,22,keep,none,,decor: the Cinderous Vault's stone
+farmers_spell,farmers_spell:scroll_gluttony,,item,3,Creative only,,,,hide,none,,"internal, a spell projectile, a spawn egg or marked WIP"
+farmers_spell,farmers_spell:twilight_blade,Twilight Slasher,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: stat gear; Farmer's Delight's knife is the kitchen's
+farmers_spell,farmers_spell:upgrade_orb_gluttony,Gluttony Upgrade Orb,item,-,Cut,,,,cut,datapack,Channeling flat bonus (magic.csv),"rule 2: an upgrade orb, cut as Iron's are"
+farmers_spell,farmers_spell:wheat_book,Recipe Tome,item,3,Baked in the arcane pot,farmers_spell:alchemist_pot,cooking,15,keep,none,,"Keep: Gluttony's spellbook, baked from dough; a knife cuts it back into dough and arcane essence. Its slots against the Tinkers tomes: check at #632"

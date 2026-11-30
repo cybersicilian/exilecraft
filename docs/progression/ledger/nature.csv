@@ -895,3 +895,87 @@ autumnity,autumnity:*snail_shell*,"Snail shell blocks, bricks and tiles",block,-
 autumnity,autumnity:snail_shell_chestplate*,Snail shell chestplate,item,-,Cut (rule 6: no other mods' gear),,,,cut,datapack,Tinkers armor,Ask gear: a 'shell' modifier (crouch to take less damage) could carry the idea
 autumnity,autumnity:*_spawn_egg,Spawn eggs,item,0,Creative only,,,,hide,none,,
 blueprint,blueprint:template_chest,Template chest,block,0,Blueprint's technical block,,,,hide,none,,Library (Autumnity's); not an item in play
+exile_core,exile_core:pyrite_cube,Pyrite Cube,block,0,"A specimen: Overworld stone, y -32 to 64, broken by hand with a pick",,mining,1,keep,none,,"#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn"
+exile_core,exile_core:quartz_point,Quartz Point,block,0,"A specimen: Overworld stone, y 0 to 128, broken by hand with a pick",,mining,1,keep,none,,"#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn"
+exile_core,exile_core:malachite,Malachite,block,0,"A specimen: Copper ore, y -16 to 112, broken by hand with a pick",,mining,1,keep,none,,"#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn"
+exile_core,exile_core:geode_nodule,Geode Nodule,block,0,"A specimen: Overworld stone below y 0, broken by hand with a pick",,mining,1,keep,none,,"#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn"
+exile_core,exile_core:fossil,Fossil,block,0,"A specimen: Sandstone, y 0 to 128, broken by hand with a pick",,mining,1,keep,none,,"#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn"
+exile_core,exile_core:beryl_crystal,Beryl Crystal,block,0,"A specimen: Mountain stone above y 64, broken by hand with a pick",,mining,1,keep,none,,"#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn"
+mysticalagradditions,mysticalagradditions:*,Mystical Agradditions,item,9,Insanium; Farming 65,,farming,65,keep,none,,"Fallback. Keep (Ian): Insanium, a sixth grist, and the boss seeds it grows"
+mysticalagradditions,mysticalagradditions:awakened_draconium_crux,Awakened Draconium Crux,item,-,Hidden: its mod is not in the pack,,,,hide,datapack,,no recipe without its source mod
+mysticalagradditions,mysticalagradditions:awakened_supremium_paxel,Awakened Supremium Paxel,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),awakened supremium is cut in Mystical Agriculture
+mysticalagradditions,mysticalagradditions:creative_essence,Creative Essence,item,-,Creative only,,,,hide,datapack,,creative item
+mysticalagradditions,mysticalagradditions:dragon_egg_chunk,Dragon Egg Chunk,item,9,Dropped by its crop,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagradditions:dragon_egg_crux,Dragon Egg Crux,item,9,"Insanium grist, diamond blocks and the boss material",,farming,65,keep,none,,the crop's soil block
+mysticalagradditions,mysticalagradditions:dragon_scale,Dragon Scale,item,9,Dropped by the Ender Dragon,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagradditions:end_inferium_ore,End Inferium Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
+mysticalagradditions,mysticalagradditions:end_prosperity_ore,End Prosperity Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
+mysticalagradditions,mysticalagradditions:gaia_spirit_crux,Gaia Spirit Crux,item,9,"Insanium grist, diamond blocks and the boss material",,farming,65,keep,none,,the crop's soil block
+mysticalagradditions,mysticalagradditions:imperium_apple,Imperium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:imperium_coal,Imperium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:imperium_coal_block,Imperium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:imperium_paxel,Imperium Paxel,item,8,Three blocks of bolted grist on two sticks; Farming 55,,farming,55,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:inferium_apple,Inferium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:inferium_coal,Inferium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:inferium_coal_block,Inferium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:inferium_paxel,Inferium Paxel,item,7,Three blocks of coarse grist on two sticks; Farming 46,,farming,46,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:insanium_apple,Insanium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:insanium_block,Insanium Block,item,9,Insanium grist,,farming,65,keep,none,,
+mysticalagradditions,mysticalagradditions:insanium_coal,Insanium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:insanium_coal_block,Insanium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:insanium_essence,Insanium Essence,item,9,Four pure grist around a Prometheum ingot (Act 9); Farming 65,,farming,65,recipe,datapack,,"Verb (rule 2): the boss seeds. Nether Star, Dragon Egg and Gaia Spirit seeds take it"
+mysticalagradditions,mysticalagradditions:insanium_farmland,Insanium Farmland,item,9,Insanium grist,,farming,65,keep,none,,
+mysticalagradditions,mysticalagradditions:insanium_gemstone,Insanium Gemstone,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:insanium_gemstone_block,Insanium Gemstone Block,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:insanium_ingot,Insanium Ingot,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:insanium_ingot_block,Insanium Ingot Block,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:insanium_nugget,Insanium Nugget,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_imperium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_imperium_bucket,Molten Imperium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_inferium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_inferium_bucket,Molten Inferium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_prudentium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_prudentium_bucket,Molten Prudentium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_soulium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_soulium_bucket,Molten Soulium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_supremium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_supremium_bucket,Molten Supremium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_tertium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_tertium_bucket,Molten Tertium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:nether_inferium_ore,Nether Inferium Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
+mysticalagradditions,mysticalagradditions:nether_prosperity_ore,Nether Prosperity Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
+mysticalagradditions,mysticalagradditions:nether_star_crux,Nether Star Crux,item,9,"Insanium grist, diamond blocks and the boss material",,farming,65,keep,none,,the crop's soil block
+mysticalagradditions,mysticalagradditions:nether_star_shard,Nether Star Shard,item,9,Dropped by its crop,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagradditions:neutronium_crux,Neutronium Crux,item,-,Hidden: its mod is not in the pack,,,,hide,datapack,,no recipe without its source mod
+mysticalagradditions,mysticalagradditions:nitro_crystal_crux,Nitro Crystal Crux,item,-,Hidden: its mod is not in the pack,,,,hide,datapack,,no recipe without its source mod
+mysticalagradditions,mysticalagradditions:prudentium_apple,Prudentium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:prudentium_coal,Prudentium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:prudentium_coal_block,Prudentium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:prudentium_paxel,Prudentium Paxel,item,7,Three blocks of sifted grist on two sticks; Farming 50,,farming,50,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:supremium_apple,Supremium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:supremium_coal,Supremium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:supremium_coal_block,Supremium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:supremium_paxel,Supremium Paxel,item,8,Three blocks of pure grist on two sticks; Farming 60,,farming,60,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:tertium_apple,Tertium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:tertium_coal,Tertium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:tertium_coal_block,Tertium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:tertium_paxel,Tertium Paxel,item,7,Three blocks of fine grist on two sticks; Farming 54,,farming,54,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:withering_soul,Withering Soul,item,9,Dropped by the Wither,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagriculture:awakened_draconium_crop,,block,-,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:awakened_draconium_essence,,item,-,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:awakened_draconium_seeds,,item,-,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:dragon_egg_crop,,block,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows dragon egg
+mysticalagradditions,mysticalagriculture:dragon_egg_essence,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows dragon egg
+mysticalagradditions,mysticalagriculture:dragon_egg_seeds,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows dragon egg
+mysticalagradditions,mysticalagriculture:gaia_spirit_crop,,block,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows gaia spirit
+mysticalagradditions,mysticalagriculture:gaia_spirit_essence,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows gaia spirit
+mysticalagradditions,mysticalagriculture:gaia_spirit_seeds,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows gaia spirit
+mysticalagradditions,mysticalagriculture:nether_star_crop,,block,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows nether star
+mysticalagradditions,mysticalagriculture:nether_star_essence,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows nether star
+mysticalagradditions,mysticalagriculture:nether_star_seeds,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows nether star
+mysticalagradditions,mysticalagriculture:neutronium_crop,,block,-,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:neutronium_essence,,item,-,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:neutronium_seeds,,item,-,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:nitro_crystal_crop,,block,-,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:nitro_crystal_essence,,item,-,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:nitro_crystal_seeds,,item,-,Hidden: its mod is not in the pack,,,,hide,none,,

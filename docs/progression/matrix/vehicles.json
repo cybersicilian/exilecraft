@@ -2,6 +2,40 @@
   "family": "vehicles",
   "about": "Travel and base defence. The paraglider (Act 0) and the jetpack (Act 4) are personal; Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3. Aeronautics, Simulated, Offroad and Sable are set aside (#203), so built physics vehicles wait.",
   "mods": {
+    "aeroworks": {
+      "name": "Create: Aeroworks",
+      "subsystems": {
+        "cockpit": {
+          "name": "Gyroscopes, servos and the cockpit",
+          "pillar": "move",
+          "act": 4,
+          "role": "Keeps an airship level and flies it from a desk of levers, joysticks, yokes and throttles on redstone links.",
+          "takes": [
+            {
+              "from": "aeronautics:airships",
+              "via": "host",
+              "what": "the assembled ship it steadies and steers"
+            },
+            {
+              "from": "create:kinetics",
+              "via": "power",
+              "what": "rotation for the gyroscope"
+            },
+            {
+              "from": "create:signals",
+              "via": "hook",
+              "what": "module outputs on redstone link frequencies"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Engineering 22"
+            }
+          ],
+          "leaf": "control: nothing is made from it"
+        }
+      }
+    },
     "create_hypertube": {
       "name": "Create: Hypertubes",
       "subsystems": {

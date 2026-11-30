@@ -255,3 +255,7 @@ create_hypertube,create_hypertube:*,Create: Hypertubes,block,3,"Act 3 brass: bra
 create_hypertube,create_hypertube:coghweel_hole,,block,3,Internal,,,,hide,none,,a placed-state block or a sequenced-assembly intermediate
 create_hypertube,create_hypertube:tube_path,,block,3,Internal,,,,hide,none,,a placed-state block or a sequenced-assembly intermediate
 create_hypertube,create_hypertube:tube_scanner_unfinished,Unfinished Tube Scanner,item,3,Internal,,,,hide,none,,a placed-state block or a sequenced-assembly intermediate
+aeroworks,aeroworks:*,Create: Aeroworks cockpit parts,block,4,Engineering 22,exile:engineering_bench,engineering,22,keep,none,,"Keep. Verb: flying a ship from a cockpit. The control desk and stand take modules (lever, button, keypad, pedal, joystick, wheel, yoke, throttle quadrant); outputs ride Create's redstone links. Copper and dyed modules are looks"
+aeroworks,aeroworks:gyroscope,Gyroscope,item,4,Engineering 22; runs on rotation,exile:engineering_bench,engineering,22,keep,none,,"Keep. Verb: holding a ship level. Strength from input RPM; an analog signal frees an axis so the ship can roll and pitch, then settles"
+aeroworks,aeroworks:mechanical_servo,Mechanical Servo,item,4,Engineering 22,exile:engineering_bench,engineering,22,keep,none,,"Keep: turns a link signal into a set angle (stepper: steps), for control surfaces"
+aeroworks,aeroworks:stepper_servo,Stepper Servo,item,4,Engineering 22,exile:engineering_bench,engineering,22,keep,none,,"Keep: turns a link signal into a set angle (stepper: steps), for control surfaces"
