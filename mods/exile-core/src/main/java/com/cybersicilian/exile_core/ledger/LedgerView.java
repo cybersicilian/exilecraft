@@ -37,6 +37,13 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                          List<TableLine> table, List<ChapterPage> leads, String pinned, Home home,
                          List<LedgerPlaces.Place> places, BestiaryView bestiary, List<LibraryPage.Book> library) {
 
+    private static final List<java.util.function.BiConsumer<ServerPlayer, ListTag>> LEAD_PROVIDERS = new ArrayList<>();
+
+    /** Add server-sourced chapters to the Leads spread when the book is opened. */
+    public static void registerLeadProvider(java.util.function.BiConsumer<ServerPlayer, ListTag> provider) {
+        LEAD_PROVIDERS.add(provider);
+    }
+
     /** One step of a lead as the page draws it: a sketch, a tally ({@code have} of {@code need}), a caption. */
     public record StepLine(String kind, String sketch, String match, String trigger, int have, int need, String text) {
         public boolean done() { return have >= need; }
@@ -344,6 +351,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             ct.put("leads", all);
             chapters.add(ct);
         }
+        for (var provider : LEAD_PROVIDERS) provider.accept(player, chapters);
         t.put("leads", chapters);
         if (lp.pinned() != null) t.putString("pinned", lp.pinned());
     }

@@ -194,16 +194,17 @@ public final class DailyTick {
         for (SettlementData.Town town : data.towns()) {
             if (town.dimension.equals(from.dimension)) places.add(place(town));
         }
-        Migration.destination(place(from), places, Set.of()).flatMap(p -> data.town(p.id())).ifPresent(to -> {
-            from.settlement.remove(id).ifPresent(person -> {
-                com.cybersicilian.exile_commons.town.TownEvents.left(from.settlement, person, "migrated");
-                to.settlement.people.add(person);
-                to.settlement.freeBedrooms--;
-                person.ownsBedroom = true; // a grown child leaving home gets a room of their own there
-                entity.setHome(to.center);
-                data.setDirty();
-            });
-        });
+        if (entity.isMigrating()) return;
+        Set<UUID> rail = new java.util.HashSet<>();
+        for (var link : data.links()) {
+            if (link.built != com.cybersicilian.exile_commons.town.Transport.Kind.TRAIN || !link.inRange()) continue;
+            UUID other = link.a.equals(from.settlement.id) ? link.b
+                    : link.b.equals(from.settlement.id) ? link.a : null;
+            if (other != null && from.settlement.features.contains("train_station")
+                    && data.town(other).map(t -> t.settlement.features.contains("train_station")).orElse(false)) rail.add(other);
+        }
+        Migration.destination(place(from), places, rail).flatMap(p -> data.town(p.id()))
+                .ifPresent(to -> entity.migrateTo(to.settlement.id));
     }
 
     private static Migration.Place place(SettlementData.Town town) {

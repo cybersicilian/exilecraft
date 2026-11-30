@@ -53,6 +53,9 @@ metals: copper ball, then lead (Act 2), then steel core (Act 4).
 | Lock | binding | forged small parts; later locks take Create's precision mechanism as a fitting | fire rate, reload, misfire |
 | Stock | handle (wood or bone) | carved on the carving block (#403) | spread, recoil, handling |
 
+**Forms.** Each part is forged or carved to a form, the lock's form is the gun's house, the gun is named and
+coloured by its parts and grade, and parts (relics from bosses) are the gun loot: [gun-forms.md](gun-forms.md).
+
 **Plans.** The assembly bench already lists the tools a set of laid parts makes, from Tinkers' recipes. Guns add a
 second source: data files `data/<ns>/exile_tinkers/gun_plans/<gun>.json` naming the output gun, its parts and any
 fittings (Create parts, an air tank, a clockwork component) and their act gate. The bench shows guns among the tools,

@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_tinkers.compat.ntgl;
 
+import com.cybersicilian.exile.rules.gunsmithing.GunForm;
 import com.cybersicilian.exile.rules.gunsmithing.GunStats;
 import com.cybersicilian.exile_tinkers.gunsmith.GunAdapter;
 import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
+import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
 import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
 import com.cybersicilian.exile_tinkers.vise.ItemFitter;
 import com.cybersicilian.exile_tinkers.vise.Vise;
@@ -56,7 +58,9 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
     }
 
     @Override
-    public void built(ItemStack gun, GunStats.Scale scale, HolderLookup.Provider registries) {
+    public void built(ItemStack gun, GunBuild build, HolderLookup.Provider registries) {
+        // NTGL takes its numbers once, here: only the forms' always-on multipliers reach it (docs/gun-forms.md)
+        GunStats.Scale scale = GunForm.fold(build.scale(), GunForm.changes(build.effects(), GunForm.Shot.IDLE));
         CompoundTag base = ((WeaponItem) gun.getItem()).getConfig().serializeNBT(registries);
         CompoundTag override = new CompoundTag();
         CompoundTag general = base.getCompound("General");

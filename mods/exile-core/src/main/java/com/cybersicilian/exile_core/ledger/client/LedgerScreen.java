@@ -579,7 +579,7 @@ public final class LedgerScreen extends Screen {
         int x = rp(), y = pageTop();
         y = wrap(g, Component.translatable(l.title()), x, y, PAGE_W - 18, l.closed() ? FADED : INK);
         g.fill(x, y + 1, x + PAGE_W - 6, y + 2, PAPER_EDGE);
-        if (!l.closed()) {   // the ribbon: pin this lead (or take the ribbon out)
+        if (!l.closed() && !l.id().startsWith("external/")) {   // external objectives cannot be pinned in LeadProgress
             boolean pinned = l.id().equals(view.pinned());
             int rx = x + PAGE_W - 14, ry = pageTop() - 4;
             g.fill(rx, ry, rx + 6, ry + 12, pinned ? RED_INK : PAPER_EDGE);
