@@ -1642,6 +1642,11 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    a rate for their own currency item. An emerald offer whose goods are a cut item (`c:hidden_from_recipe_viewers`) is
    dropped. Legendary Monsters' Stratling's emerald-block trades go that way once its gear is cut; its diamond and
    book trades are not money and stay its ledger row's business.
+3. **A Ribbit's amethyst shard is 25 copper, on a Ribbit only (#591).** Ribbits trade in amethyst shards, which are
+   a material everywhere else, so `exile/merchant_coins/ribbits.json` names its merchant (`merchants`, new): the rate
+   applies to `ribbits:ribbit` alone. A quarter of an emerald's silver coin, since a geode gives shards by the dozen.
+   Their enchanted gear for amethyst is vanilla gear (cut), so those offers go and the Ribbit keeps its goods trades.
+   Tune the rate in that file.
 
 ## Enhanced Celestials (#613)
 
