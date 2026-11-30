@@ -370,6 +370,30 @@ def fit_mes(d, idx):
         leaf="places to find: their loot is the act's own")}})
     return len(rows)
 
+# ---------------------------------------------------------------- Wither: Reincarnated (bosses, #869)
+
+WR = "witherreincarnated"
+
+
+@fit(WR, "witherreincarnated")
+def fit_wither_reincarnated(d, idx):
+    rows = [row(WR, f"mechanic:{WR}_fight", "The Wither, reworked", "boss", 7, "Summoned at the Nether fortress altar "
+                "(Act 7, Frontier's arena)", change="keep", notes="Try. Verb: the Act 7 rung's fight made worth the "
+                "rung: a first phase that wrecks terrain, a laser, a charge a shield stuns, skulls you knock back, "
+                "nearby undead possessed. Its defaults stay (600 health, no fire through mob griefing). Drops are "
+                "the Wither's own: the Nether Star (Act 7: starsteel, the beacon, the AE2 controller); the vanilla "
+                "entity table stays empty. The first phase against the arena and land claims is a playtest check "
+                "(#672)")]
+    W.write_ledger("bosses", rows, {WR})
+    W.write_matrix("bosses", WR, {"name": "Wither: Reincarnated", "subsystems": {"wither_fight": sub(
+        "The Wither's fight, reworked", "fight", 7,
+        "Turns the Act 7 boss into a fight of phases: terrain-wrecking, a laser, a shield-stunned charge, deflectable "
+        "skulls and possessed undead, in Frontier's altar arena.",
+        [take("minecraft:bosses", "host", "the vanilla Wither it reworks, and its Nether Star"),
+         take("exile_frontier:bosses", "place", "the fortress altar arena and its summon")],
+        leaf="a fight: the Nether Star it drops reaches Act 7 through minecraft:bosses")}})
+    return len(rows)
+
 # ---------------------------------------------------------------- main
 
 

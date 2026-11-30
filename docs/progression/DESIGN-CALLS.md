@@ -1936,3 +1936,8 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
    `#minecraft:is_end`, the dragon's island too, so it is narrowed to the outer End's four biomes (and
    `#c:is_outer_end_island`). Its nine loot tables join the End place in `structure_loot.json` and are rebuilt to
    Act 8; `structure_loot.py` gained `--only GLOB` so one new mod's tables can be rebuilt without a full pack-run.
+7. **Wither: Reincarnated (#869): try.** Verb: the Act 7 rung's fight made memorable and fair (bosses are the
+   exception to lean). It adds no items: the Nether Star stays the Wither's own drop and feeds Act 7 (starsteel, the
+   beacon, the AE2 controller); the vanilla entity table stays empty. Its config stays at defaults; its toggles
+   (`disable_wither_laser_attack`, `vanilla_wither_phases`, `wither_changes_time` and others in
+   `witherreincarnated-common.toml`) are the fallback if the playtest finds the first phase too rough on the arena.
