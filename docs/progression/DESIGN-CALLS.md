@@ -307,6 +307,10 @@ The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-
 6. **Socketing moves to the vise.** Prying is free, but below Gemcutting 20 it cracks the gem. The Sigil of Withdrawal
    is the paid way to lift gems whole. The Vials of Extraction and Expulsion are cut (one job each). The smithing table
    refuses gems. Default applied.
+   Built in #685 (`bridge/GemSetting`). Defaults it adds: a cracked gem leaves one gem dust; the Sigil of Socketing
+   stops at two sockets, Apotheosis's own cap for it; Arcana stands in for Gemcutting until #548 adds the skill;
+   Socketwright waits for #548's perks. Apotheosis 8.9 (1.21.1) has no vials at all, so their cut is ledger-only, and
+   the Sigil of Unnaming does the unnaming.
 7. **The Salvaging Table stays** for now. Breaking affixed gear into rarity materials is a different job; whether the
    grindstone takes it over is a separate call.
 
