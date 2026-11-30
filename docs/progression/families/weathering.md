@@ -73,8 +73,10 @@ Kept by default: tallow waxing (beside honeycomb), green dye from moss clumps, b
 ## Weather and climate
 
 IW reads `level.isRaining()` for its rain and snow ticks, rust, frost, icicles, thin ice and sandstorms. Under
-Weather, Storms and Tornadoes that is always false, so every rain or snow growth is dead and only `block_tick` and
-`clear_sky` run. The fix is the same as #510: ask Exile Core's Sky about rain at the block. Water rust, moss, cracks,
+Weather, Storms and Tornadoes that is always false, so every rain or snow growth was dead. Exile Core's
+`mixin/compat/weathering/*RainMixin` (#650) redirects each of those checks to `Sky.rainingNear` (and
+`Sky.thunderingNear`) at the block, or over the chunk's middle for the sky tick; IW's `isRainingAt` calls already ask
+the Sky (#481). Water rust, moss, cracks,
 leaf piles and frost by cold still work. IW's frost and icicles use the biome's snow temperature, which Serene Seasons
 moves in winter (not checked in game). IW's Serene Seasons compat is an empty stub. Icicles freeze with vanilla freeze
 ticks, which Core's warmth already reads.
@@ -111,7 +113,7 @@ ticks, which Core's warmth already reads.
 
 1. ~~Copy block properties in `target_self` growths; mortar mends woven blocks~~ (#648, done).
 2. Tinkers tools do IW's axe, shears and pickaxe verbs.
-3. IW's rain and snow ticks read Exile Core's Sky (extends #510).
+3. ~~IW's rain and snow ticks read Exile Core's Sky~~ (#650, done; frosty windows of heated rooms stay optional, item 6).
 4. Dynamic Trees leaves shed IW leaf piles.
 5. IW soils in Core's soil model (#21).
 6. Frost on the windows of heated rooms (optional).
