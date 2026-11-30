@@ -6,6 +6,9 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.accessory.AccessoryPool;
 import com.cybersicilian.exile_core.accessory.AccessoryRegistry;
 import com.cybersicilian.exile_core.accessory.Fused;
+import com.cybersicilian.exile_core.inventory.AccessorySlots;
+import com.cybersicilian.exile_core.inventory.BodySlots;
+import com.cybersicilian.exile_core.inventory.ExileInventoryMenu;
 import com.cybersicilian.exile_core.spellcraft.Concentrating;
 import com.cybersicilian.exile_core.spellcraft.SpellcraftTestKit;
 import java.util.Optional;
@@ -77,6 +80,33 @@ public final class CuriosAccessoryGameTest {
                 "taking the combined accessory off takes its parts off");
         helper.assertTrue(player.getInventory().items.stream().noneMatch(s -> s.has(AccessoryRegistry.MIRROR.get())),
                 "no mirror reached the inventory");
+        helper.succeed();
+    }
+
+    /**
+     * #1094: shift-clicking an accessory from the hotbar puts it in the inventory's accessory column. The column's
+     * Curios slots once lacked their active states, and CurioSlot.set threw on them. Passes as skipped if no item fits
+     * an open place.
+     */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
+    public static void shiftClickWearsAnAccessory(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        List<AccessorySlots.Place> column = AccessorySlots.column(player);
+        ItemStack accessory = column.stream().filter(AccessorySlots.Place::open)
+                .flatMap(place -> BuiltInRegistries.ITEM.stream().map(ItemStack::new)
+                        .filter(s -> BodySlots.armourFor(player, s) < 0
+                                && CuriosApi.isStackValid(new SlotContext(place.type(), player, place.index(), false, true), s)))
+                .findFirst().orElse(ItemStack.EMPTY);
+        if (accessory.isEmpty()) {
+            helper.succeed();
+            return;
+        }
+        player.getInventory().setItem(0, accessory.copyWithCount(1));
+        ExileInventoryMenu menu = new ExileInventoryMenu(0, player.getInventory(), column);
+        menu.quickMoveStack(player, ExileInventoryMenu.HOTBAR);
+        helper.assertTrue(player.getInventory().getItem(0).isEmpty(), "the accessory left the hotbar");
+        helper.assertTrue(menu.slots.subList(ExileInventoryMenu.ACCESSORIES, menu.slots.size()).stream()
+                .anyMatch(s -> s.getItem().is(accessory.getItem())), "the accessory is worn in the column");
         helper.succeed();
     }
 

@@ -95,7 +95,9 @@ public final class CuriosAccessories implements AccessorySlots.Source {
     public Slot slot(Player player, AccessorySlots.Place place, int x, int y) {
         ICurioStacksHandler stacks = CuriosApi.getCuriosInventory(player).flatMap(h -> h.getStacksHandler(place.type())).orElse(null);
         if (stacks == null || place.index() >= stacks.getSlots()) return null;
+        // The constructor Curios' own menu uses: the shorter one leaves the slot's active states null, and
+        // CurioSlot.set reads them, so a shift-click into the column crashed (#1094).
         return new CurioSlot(player, stacks.getStacks(), place.index(), place.type(), x, y, stacks.getRenders(),
-                stacks.canToggleRendering());
+                stacks.getActiveStates(), stacks.canToggleRendering(), false, false);
     }
 }
