@@ -92,29 +92,7 @@ Exile: SCP merge (2026-11-30): preserved the branch’s carbuncle and Composer w
 
 **Waiting on Ian:** verdicts on the inspiration waves (#274, #451, #473, #533), boss calls (#566), the perk-tree draft (#547).
 
-**Detail:** each entry's full text as of the third trim is in [docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md](docs/handoff/pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md); earlier detail in [docs/handoff/pack-state.md](docs/handoff/pack-state.md) and [the 2026-11-29 snapshot](docs/handoff/current-state-2026-11-29.md). The 29 Nov 13:41 recovery left safety refs `refs/rescue/tree-20261129` and tag `rescue/stash-20261129-1341`.
-- Mod waves 1129d and 1129f (2026-11-29, Ian's lists): what came in, what was left out and why are in [1129d](docs/progression/design-calls-mod-wave-1129d.md) and [1129f](docs/progression/design-calls-mod-wave-1129f.md), with their generators in `tools/progression/generators/_waves/`. Open: 1129d's checks on #632, Biomancy into SCP [#757](https://github.com/cybersicilian/friendsgiving-mc-27/issues/757), 1129f's checks [#895](https://github.com/cybersicilian/friendsgiving-mc-27/issues/895), Async on trial [#896](https://github.com/cybersicilian/friendsgiving-mc-27/issues/896), the name tag port [#897](https://github.com/cybersicilian/friendsgiving-mc-27/issues/897).
-- The orchard (2026-11-29, Ian: "fruit trees / grafting are a want"): Fruits Delight added; grafting (scion leaves + Dynamic Trees seed + straw, Farming 10) is the way to a fruit tree. `fit_fruits_delight.py`; DESIGN-CALLS "fruit trees and grafting"; boot #632. #696 done: picking pays Farming XP (`"use"` entries in `exile/skill_xp`), a graft needs Farming 10 at the workbench and trains Farming (new Core table `exile/recipe_skills`, `RecipeSkills`), one cranberry (Expanded Delight's), and every Fruits Delight plant row has a climate band for #21. Ledger levels stay descriptive pack-wide: Ian's call, #803.
-
-Pack 0.2.0 test build (2026-11-29, `main` 172be5fd): a ready-to-play instance at `~/Documents/Projects/fg27-build/instances/fg27-0.2.0`, launcher profile "Friendsgiving 2027 · 0.2.0 test"; how to rebuild it is in [detail](docs/handoff/pack-state/08-moved-from-handoffmd-current-state-2026-11-29-fourth-pass.md). Ian's playtest is the check, then #632.
-
-- Townsfolk family life (#674, 2026-11-29, MCA Reborn as the design reference). Legends `talk/` is a sneak-use talk parchment whose options are data. Legends `family/` covers marriage by any `#exile_legends:proposal_rings` ring, household pregnancy (PG: nothing happens to anyone's body), births through Commons `Settlement.bear`, coming of age, and a family tree that outlives death. Commons children don't work or stand guard and share a room. The unit tests pass. The in-game look waits for the single boot #632, and follow-ups are #682.
-**Issue clean-up (2026-11-29 evening).** Every open issue was classified against origin/main. Close to 200 were closed with evidence. In-game checks moved to the 0.2.0 playtest checklist #672 and boot-only checks to #632; their GameTest runs are listed there too.
-
-Twelve agent lanes worked the rest and all of their commits are on `main`. New problems the lanes found are issues #730, #742-#743, #750-#756 and #760-#783. Partial issues stay open with a comment saying what is left. Lane `pack-manifest-main` (#631, #108, #637, #120 slice) is based on local main and lands only after local main is pushed.
-
-Ian's calls, recorded on each issue:
-- #451 and #274: agents settle the rows by the design rules.
-- #657: Autumnity is the turkey dish and Hybrid Birds the turkey mob.
-- #503: all twelve microbiomes.
-- #522: all five specimens join Exile: SCP.
-- #273: closed, rectangles only.
-- #17: stays parked.
-- #547: the perk trees wait for his review of perk-trees-30.md.
-
-Next wave: run the lane brief again on what is still open, smallest first, after the usage window resets (2026-12-01 21:00 MST). Things to know first:
-- Regenerate outputs with `build.py --index <dir>`, where the index comes from `tools/progression/index_pack.sh <dir> <run>` and `<run>/client/mods` points at the 0.2.0 instance's mods. pack-run lacks three jars (#537).
-- Never use `git stash` in a lane: the stash list is shared across worktrees.
+**Older detail** (29 Nov: the mod waves, the orchard, the 0.2.0 test build, townsfolk family life, the issue clean-up and lane notes) moved to [pack-state/11](docs/handoff/pack-state/11-moved-from-handoffmd-current-state-2026-11-30.md).
 
 ## Triage
 
@@ -128,24 +106,6 @@ Next wave: run the lane brief again on what is still open, smallest first, after
 - Agents: [#698](https://github.com/cybersicilian/friendsgiving-mc-27/issues/698) small: the shopkeepers (`TownShop`, `ShopLots`, `TownShopGameTest`) are only untracked files and unpushed commit b6b958b0; land them, then #593's toolsmith GameTest; done when `TownShopGameTest` passes on main.
 - Agents: [#664](https://github.com/cybersicilian/friendsgiving-mc-27/issues/664) small: `KeepsState` for the turret, ramp and fish display block entities, then `keeps_state.py` into CI; done when it exits 0 in checks.yml.
 - Agents: [#675](https://github.com/cybersicilian/friendsgiving-mc-27/issues/675) medium: generator and checker drift (vitae_gen, materials, check_holes, check_merges, weave, matrix.md); done when every rerun is an empty diff.
-- Agents: [#663](https://github.com/cybersicilian/friendsgiving-mc-27/issues/663) small: Iron's reports Firebolt as evocation on the dev server; done when a GameTest asserts fire.
-- Agents: #480 medium (client): boot with WS&T, tour each storm, spark-profile one; done when the boot test passes and particle rates are set.
-- Agents: [#499](https://github.com/cybersicilian/friendsgiving-mc-27/issues/499) small (dev client, then Ian): look pass on the `wayside` tour, tune spacing and loot; done when the shots pass and docs/worldgen.md records the tuning.
-- Agents: [#476](https://github.com/cybersicilian/friendsgiving-mc-27/issues/476) small (dev client): first look at the Wake biomes (`-PlensTour=wake`) and the void beyond the border; done when the issue's boxes are ticked.
-- Agents: [#581](https://github.com/cybersicilian/friendsgiving-mc-27/issues/581) medium: Let's Do biomes into the rings through Biolith, trees against Dynamic Trees; done when each biome has a ring or is off and a fresh world generates cleanly. Then [#584](https://github.com/cybersicilian/friendsgiving-mc-27/issues/584), [#583](https://github.com/cybersicilian/friendsgiving-mc-27/issues/583).
-- Agents: [#599](https://github.com/cybersicilian/friendsgiving-mc-27/issues/599) large: every Aves species lays into Incubation's nests through a taxonomy-driven `EggLayer`, with 19 new eggs; done when a GameTest shows a non-chicken bird filling a nest and hatching.
-- Agents: [#574](https://github.com/cybersicilian/friendsgiving-mc-27/issues/574) small: Alex's Caves is wired (loot by cave act, gear cut, hazmat a hook, no craters); left are boss bands in docs/bosses and Systema names in tools/bestiary; done when both are in and `gen_systema.py --check` passes.
-- Agents: [#573](https://github.com/cybersicilian/friendsgiving-mc-27/issues/573) medium (dev client, after #632): Trek trial (villages off, loot held to the acts); done when the keep, trim or cut verdict is in ROSTER.md and docs/worldgen.md.
-- Agents: [#615](https://github.com/cybersicilian/friendsgiving-mc-27/issues/615) medium: looks pass follow-ups (Every Compat and Let's Do woods into `looks.json`, oak looks refused, a bench check in game); done when its boxes are ticked.
-- Agents: [#644](https://github.com/cybersicilian/friendsgiving-mc-27/issues/644) small: fauna wave 3 leftovers (Spectralibur chamber hook, limpet ores call, older mods' loot swaps, fracture page); done when each is fixed or ruled in fauna.md.
-- Agents: [#642](https://github.com/cybersicilian/friendsgiving-mc-27/issues/642) medium (dev client): Legendary Monsters' Lens ring tour, party-size scaling hook, block-breaking call, merge checks; done when the tour is made and each item is fixed, hooked or ruled.
-- Agents: [#731](https://github.com/cybersicilian/friendsgiving-mc-27/issues/731) large: the Valkyrie Queen's Tilt and Core's `ParryWindow` (docs/bosses/aether-side-bosses.md), first of the Aether reworks; done when the fight runs as planned and `ParryWindow` has a GameTest.
-- Agents: [#671](https://github.com/cybersicilian/friendsgiving-mc-27/issues/671) medium: Core writes monster levels at spawn from dimension and structure bands; done when a silver-dungeon mob is 45-55.
-- Agents: [#697](https://github.com/cybersicilian/friendsgiving-mc-27/issues/697) small (needs the jars, a download Ian approves): install the 15 manifest jars installed nowhere (Goety, Decocraft, Fruits Delight, Superb Warfare, wave 1129d…), rebuild the index, re-run `regen.sh` without `REGEN_ALLOW_MISSING`, fold Superb Warfare's removals, judge the tag audit's `new-material` lines; done when `regen.sh --check` passes on a full index.
-- Agents: [#906](https://github.com/cybersicilian/friendsgiving-mc-27/issues/906) medium, after #13: trade chapters in Leads (`kind: trade`, lead `act`), then the data in docs/leads-plot.md (#260); done when a trade chapter writes in and shows after the act chapters.
-- Agents: [#1048](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1048) medium: Exile Command's volley (F) and shield-wall (B) orders from Villager Recruits; done when `RtsGameTest` shows a volley landing with no mob, a wall blocking arrows, and an off-land volley refused. Then [#1049](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1049) (squads with upkeep), which needs no game slot until its GameTest.
-- Agents: [#1052](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1052) small: rerun `gen_slots.py` (ten mods' per-kind slots still on the player); done when `--check` passes and each override is looked at.
-- Agents: [#1053](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1053) small: one melon juice fluid (ours or Delightful Creators'); done when `gen_beverages.py --scan` needs no hand edit.
 - Human (Ian): [#566](https://github.com/cybersicilian/friendsgiving-mc-27/issues/566) small: calls on the boss plans (first-kill drops, side-boss roster rows, rung-5+ phase counts, the slag wave, then up to three per boss in `docs/bosses/README.md`); done when each verdict is in its plan.
 - Human (Ian): [#547](https://github.com/cybersicilian/friendsgiving-mc-27/issues/547) medium: adjust the rough perk-tree draft (docs/progression/perk-trees-30.md); then an agent folds it into the skills tab (the code landed in #548); done when the skills tab has 30 skills and no banner.
 - Human (Ian): [#803](https://github.com/cybersicilian/friendsgiving-mc-27/issues/803) small: should ledger skill levels gate crafting pack-wide (build writes `exile/recipe_skills`) or stay opt-in? Done when the call is in DESIGN-CALLS.

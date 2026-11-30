@@ -1,5 +1,26 @@
 # Triage backlog
 
+## Moved from HANDOFF.md Triage (2026-11-30)
+
+- Agents: [#663](https://github.com/cybersicilian/friendsgiving-mc-27/issues/663) small: Iron's reports Firebolt as evocation on the dev server; done when a GameTest asserts fire.
+- Agents: #480 medium (client): boot with WS&T, tour each storm, spark-profile one; done when the boot test passes and particle rates are set.
+- Agents: [#499](https://github.com/cybersicilian/friendsgiving-mc-27/issues/499) small (dev client, then Ian): look pass on the `wayside` tour, tune spacing and loot; done when the shots pass and docs/worldgen.md records the tuning.
+- Agents: [#476](https://github.com/cybersicilian/friendsgiving-mc-27/issues/476) small (dev client): first look at the Wake biomes (`-PlensTour=wake`) and the void beyond the border; done when the issue's boxes are ticked.
+- Agents: [#581](https://github.com/cybersicilian/friendsgiving-mc-27/issues/581) medium: Let's Do biomes into the rings through Biolith, trees against Dynamic Trees; done when each biome has a ring or is off and a fresh world generates cleanly. Then [#584](https://github.com/cybersicilian/friendsgiving-mc-27/issues/584), [#583](https://github.com/cybersicilian/friendsgiving-mc-27/issues/583).
+- Agents: [#599](https://github.com/cybersicilian/friendsgiving-mc-27/issues/599) large: every Aves species lays into Incubation's nests through a taxonomy-driven `EggLayer`, with 19 new eggs; done when a GameTest shows a non-chicken bird filling a nest and hatching.
+- Agents: [#574](https://github.com/cybersicilian/friendsgiving-mc-27/issues/574) small: Alex's Caves is wired (loot by cave act, gear cut, hazmat a hook, no craters); left are boss bands in docs/bosses and Systema names in tools/bestiary; done when both are in and `gen_systema.py --check` passes.
+- Agents: [#573](https://github.com/cybersicilian/friendsgiving-mc-27/issues/573) medium (dev client, after #632): Trek trial (villages off, loot held to the acts); done when the keep, trim or cut verdict is in ROSTER.md and docs/worldgen.md.
+- Agents: [#615](https://github.com/cybersicilian/friendsgiving-mc-27/issues/615) medium: looks pass follow-ups (Every Compat and Let's Do woods into `looks.json`, oak looks refused, a bench check in game); done when its boxes are ticked.
+- Agents: [#644](https://github.com/cybersicilian/friendsgiving-mc-27/issues/644) small: fauna wave 3 leftovers (Spectralibur chamber hook, limpet ores call, older mods' loot swaps, fracture page); done when each is fixed or ruled in fauna.md.
+- Agents: [#642](https://github.com/cybersicilian/friendsgiving-mc-27/issues/642) medium (dev client): Legendary Monsters' Lens ring tour, party-size scaling hook, block-breaking call, merge checks; done when the tour is made and each item is fixed, hooked or ruled.
+- Agents: [#731](https://github.com/cybersicilian/friendsgiving-mc-27/issues/731) large: the Valkyrie Queen's Tilt and Core's `ParryWindow` (docs/bosses/aether-side-bosses.md), first of the Aether reworks; done when the fight runs as planned and `ParryWindow` has a GameTest.
+- Agents: [#671](https://github.com/cybersicilian/friendsgiving-mc-27/issues/671) medium: Core writes monster levels at spawn from dimension and structure bands; done when a silver-dungeon mob is 45-55.
+- Agents: [#697](https://github.com/cybersicilian/friendsgiving-mc-27/issues/697) small (needs the jars, a download Ian approves): install the 15 manifest jars installed nowhere (Goety, Decocraft, Fruits Delight, Superb Warfare, wave 1129d…), rebuild the index, re-run `regen.sh` without `REGEN_ALLOW_MISSING`, fold Superb Warfare's removals, judge the tag audit's `new-material` lines; done when `regen.sh --check` passes on a full index.
+- Agents: [#906](https://github.com/cybersicilian/friendsgiving-mc-27/issues/906) medium, after #13: trade chapters in Leads (`kind: trade`, lead `act`), then the data in docs/leads-plot.md (#260); done when a trade chapter writes in and shows after the act chapters.
+- Agents: [#1048](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1048) medium: Exile Command's volley (F) and shield-wall (B) orders from Villager Recruits; done when `RtsGameTest` shows a volley landing with no mob, a wall blocking arrows, and an off-land volley refused. Then [#1049](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1049) (squads with upkeep), which needs no game slot until its GameTest.
+- Agents: [#1052](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1052) small: rerun `gen_slots.py` (ten mods' per-kind slots still on the player); done when `--check` passes and each override is looked at.
+- Agents: [#1053](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1053) small: one melon juice fluid (ours or Delightful Creators'); done when `gen_beverages.py --scan` needs no hand edit.
+
 ## Moved from HANDOFF.md Triage (2026-11-29)
 
 Agents:
