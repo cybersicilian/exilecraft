@@ -98,7 +98,7 @@ public final class SkillsGameTest {
     }
 
     /** Joins a player, runs {@code act} after {@code delay} ticks, and checks that {@code skill} gained XP. */
-    static void gains(GameTestHelper helper, String name, Skill skill, int delay, Consumer<ServerPlayer> act) {
+    public static void gains(GameTestHelper helper, String name, Skill skill, int delay, Consumer<ServerPlayer> act) {
         ServerPlayer p = MockPlayers.join(helper, name);
         long before = ExileXp.of(p).xp(skill);
         helper.runAfterDelay(delay, () -> {

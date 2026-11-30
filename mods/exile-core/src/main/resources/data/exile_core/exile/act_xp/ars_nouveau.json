@@ -1,4 +1,7 @@
 {
-  "_note": "Ars Nouveau acts (#99, ActXpTable): casting a spell trains Channeling, a little more per glyph.",
-  "ars_nouveau:cast": { "skill": "channeling", "xp": 1, "per_level": 0.5 }
+  "_note": "Ars Nouveau acts (#99, #1030, ActXpTable): casting a spell trains Channeling, a little more per glyph; the enchanting apparatus (a craft started), the scribe's table (a glyph set, paid with its experience) and the ritual brazier (a ritual started) train Arcana, from mixin/compat/ars.",
+  "ars_nouveau:cast": { "skill": "channeling", "xp": 1, "per_level": 0.5 },
+  "ars_nouveau:apparatus": { "skill": "arcana", "xp": 6 },
+  "ars_nouveau:scribe": { "skill": "arcana", "xp": 8 },
+  "ars_nouveau:ritual": { "skill": "arcana", "xp": 8 }
 }

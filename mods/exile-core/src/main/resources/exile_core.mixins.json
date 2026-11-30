@@ -7,6 +7,7 @@
     "ItemStackBrokenMixin",
     "EnchantActMixin",
     "CraftedByActMixin",
+    "RecipeCraftedActMixin",
     "PiglinBarterMixin",
     "MelodyPlayMixin",
     "CreateTrainStopMixin",

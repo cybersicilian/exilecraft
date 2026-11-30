@@ -1,0 +1,7 @@
+{
+  "_note": "Botania's stations (#1030, event/StationActs.crafted): a recipe the station credits to a player pays its recipe type's row, the recipe id as subject. Shaping with mana trains Arcana.",
+  "botania:mana_infusion": { "skill": "arcana", "xp": 3 },
+  "botania:petal_apothecary": { "skill": "arcana", "xp": 4 },
+  "botania:runic_altar": { "skill": "arcana", "xp": 6 },
+  "botania:terrestrial_agglomeration_plate": { "skill": "arcana", "xp": 12 }
+}
