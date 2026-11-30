@@ -2,7 +2,8 @@
 
 Each mod page gets a "Place in the pack" table: its subsystems with pillar, act and role, what each takes from the
 rest of the pack and what it feeds (the inverse of every other subsystem's takes). A mod whose content was cut says
-why. The matrix itself is checked by tools/progression/check_matrix.py; this only reads it.
+why. The matrix itself is checked by tools/progression/check_matrix.py; this only reads it. The player build (not
+--reference) keeps a skill gate's link but not its text, which names the skill and level (discovery-first, #741).
 """
 from __future__ import annotations
 
@@ -25,6 +26,11 @@ def _load() -> list[dict]:
 def sections(data: dict) -> Sections:
     mod_slug = {p["m"]: p["s"] for p in data["pages"] if p["k"] == "mod" and p.get("m")}
     families = _load()
+    quiet = set() if data["meta"].get("reference") else {"exile_core:skills"}  # links whose 'what' names a skill
+
+    def what(t: dict) -> str:
+        return "" if t.get("from") in quiet else t.get("what", "")
+
     names: dict[str, str] = {}  # "ns:sub" -> subsystem name
     feeds: dict[str, list[tuple[str, str, str]]] = defaultdict(list)  # "ns:sub" -> [(consumer, via, what)]
     for fam in families:
@@ -32,7 +38,7 @@ def sections(data: dict) -> Sections:
             for sk, s in m["subsystems"].items():
                 names[f"{ns}:{sk}"] = s["name"]
                 for t in s.get("takes", []):
-                    feeds[t["from"]].append((f"{ns}:{sk}", t.get("via", ""), t.get("what", "")))
+                    feeds[t["from"]].append((f"{ns}:{sk}", t.get("via", ""), what(t)))
 
     def ref(key: str) -> str:
         ns = key.split(":", 1)[0]
@@ -54,7 +60,7 @@ def sections(data: dict) -> Sections:
                     "<th>Role</th><th>Takes</th><th>Feeds</th></tr></thead><tbody>"]
             for sk, s in m["subsystems"].items():
                 key = f"{ns}:{sk}"
-                takes = [(t["from"], t.get("via", ""), t.get("what", "")) for t in s.get("takes", [])]
+                takes = [(t["from"], t.get("via", ""), what(t)) for t in s.get("takes", [])]
                 fed = links(feeds.get(key, []))
                 if fed == "—" and s.get("leaf"):
                     fed = f"<i>{esc(s['leaf'])}</i>"

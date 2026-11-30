@@ -42,6 +42,7 @@ A page made from data merges with a design-document row of the same name (case, 
 ```
 python3 tools/wiki/build.py            # writes the static site to tools/wiki/dist/ and a data snapshot to .cache/
 python3 tools/wiki/build.py --check    # report only
+python3 tools/wiki/build.py --reference --out /tmp/wiki-ref   # the reference build: with the skill, perk and feat pages (for us)
 python3 tools/wiki/sitegen.py          # re-render the pages from .cache/ without reading the jars (seconds, after icons are cached)
 python3 tools/wiki/check_links.py      # every local href and src in dist/ resolves (CI runs it)
 python3 tools/wiki/fetch_jars.py       # client + mod jars into tools/wiki/.jars (build.py reads that folder by default)
@@ -51,6 +52,8 @@ python3 tools/wiki/build.py --ledger-root ../other-checkout   # read the ledger 
 ```
 
 Python 3.12+, no packages. `dist/` and `.cache/` are gitignored.
+
+**Two builds (Ian, #741).** Skills are discovery-first, so the default build, the one CI publishes, is the player build: no skill, perk or feat pages, no skill named with a level in a ledger gate or note, no Skill rows in infoboxes, no per-skill machine XP, and the matrix's skill gates without their text (`player_build()` in `build.py`). `--reference` keeps all of it. The family pages' design prose is not rewritten.
 
 **Output.** `dist/<slug>.html` for every page and guide, `cat-<slug>.html` per category, `index.html`, `all.html`, `search.html`, `random.html`, `404.html`; `icons/<hash>.png`; `art/`; `wiki.css` and `wiki.js` (from `web/`); `search.json`, the search index, fetched only when someone first searches; `makeup.json`. A page view loads its HTML (median about 8 KB), the shared CSS and JS, and the icons it shows, lazily. Old links (`index.html#slug`) redirect to `slug.html`.
 
