@@ -104,6 +104,15 @@ def read_index(index_dir):
     return jars, blocks
 
 
+def ours(item):
+    """A `recipe:ns:path` row our own data packs serve (datapacks/*/data/ns/recipe/path.json) needs no jar: Chromatic
+    Return's create:mixing recipes make Create's refined radiance without Chromatic Return."""
+    if not item.startswith("recipe:") or "*" in item:
+        return False
+    ns, _, path = item[len("recipe:"):].partition(":")
+    return bool(glob.glob(os.path.join(REPO, "datapacks", "*", "data", ns, "recipe", path + ".json")))
+
+
 def jars_to_drop(idx, rows, per, jar_ns, mod_dirs):
     in_pack = jars_in_pack()
     mods = read_jar_mods(mod_dirs)
@@ -115,12 +124,15 @@ def jars_to_drop(idx, rows, per, jar_ns, mod_dirs):
         ns_ids[ns] |= ids
     live_rows = defaultdict(list)  # mod -> rows that keep a mechanic, recipe, loot or the like
     for r in rows:
-        if r["item"].startswith(build.PREFIXES) and r["change"] not in JAR_OUT:
+        if r["item"].startswith(build.PREFIXES) and r["change"] not in JAR_OUT and not ours(r["item"]):
             live_rows[r["mod"]].append(r["item"])
     out_jars = {}
+    all_modids = set(mods)
     for jar, nss in jar_ns.items():
         if jar not in in_pack:
             continue
+        # judge a jar on its own namespaces: Mixed Casing also registers a few create: ids
+        nss = {n for n in nss if n in modids[jar] or n not in all_modids} or nss
         ids = set().union(*(ns_ids[n] for n in nss))
         # the ledger's mod column is a mod id or a namespace (immersive_portals_core registers immersive_portals:)
         if ids and all(per.get(i, {}).get("change") in JAR_OUT for i in ids) \
