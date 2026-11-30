@@ -10,9 +10,10 @@ replacements for the Altar, the loot rewrites and the tags. The design and Ian's
 docs/inspiration/2026-11-29-the-aether.md and docs/progression/families/aether.md. Rerunning is safe: it rewrites the
 same files.
 """
-import copy, csv, glob, json, os, re, sys
+import copy, glob, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from structure_tables import report, skip  # noqa: E402  (structure chests are structure_loot.py's, #726)
+from ledger_rows import upsert  # noqa: E402  (other tools' rows in aether.csv survive a rerun, #1021)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -282,6 +283,7 @@ def recipes(a):
         t, out, path = r.get("type", ""), result_id(r) or "", rid.split(":", 1)[1]
         gone = (t in ("aether:repairing", "aether:freezing", "aether:enchanting", "aether:accessory_freezable")
                 or GEAR.match(out) or ACCESSORIES.match(out) or out in OTHER_CUTS or out in LOOT_DROP or out == "aether:book_of_lore"
+                or VANILLA_GEAR.match(out)  # vanilla shields etc. (no vanilla gear, README rule)
                 or (t == "minecraft:smithing_transform" and GEAR.match(out or "")))
         if not gone:
             continue
@@ -387,10 +389,8 @@ def main(argv):
     if missing:
         sys.exit(f"index lacks {sorted(missing)}")
     rows = ledger_rows(jars)
-    with open(LEDGER, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLS)
-        w.writeheader()
-        w.writerows(rows)
+    mods = {r["mod"] for r in rows}
+    upsert(LEDGER, rows, owned=lambda r: r["mod"] in mods)
     removed, infused = recipes(jars["aether"])
     la = loot(jars["aether"], "aether")
     li = loot(jars["integrated_aether"], "integrated_aether")
