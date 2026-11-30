@@ -54,8 +54,8 @@ public final class TownShop {
         Townsperson p = s.person(person).orElse(null);
         Profession job = p == null || p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job == null) return stall;
-        offer(stall, s, job.product(), ShopLots.Side.SELLS);
-        job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS));
+        // Vanilla merchant offers settle after goods have moved and cannot reserve stockpile capacity.
+        // Leave them unavailable until the transfer can be checked atomically. The market counter remains usable.
         return stall;
     }
 
