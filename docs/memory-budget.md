@@ -42,8 +42,17 @@ the last measurement showed, and what keeps the pack inside the budget.
 ## What keeps it inside
 
 - ModernFix, FerriteCore, Lithium, Entity Culling and ImmediatelyFast are in the pack (`pack/ROSTER.md`,
-  "Performance and shaders"), all at their defaults. ModernFix's `dynamic_resources` (load block and item models on
-  demand) is off; it is the first lever if the client's live set grows (baked models are likely the largest part of it; not yet profiled).
+  "Performance and shaders"). ModernFix's `dynamic_resources` is **on** (`pack/config/modernfix-mixins.properties`,
+  #1047): block and item models are baked when the world first shows them. A mod that reads every model in
+  `ModelEvent.ModifyBakingResult` defeats it, because ModernFix bakes and pins each model it is asked for there; ModernFix
+  logs a per-mod breakdown ("Posting dynamic ModelEvent.ModifyBakingResult ... took"). Our mods wrap models through
+  ModernFix's `onBakedModelLoad` instead (Exile Core's swinging doors, `SwingModelsOnDemand`).
+- **Block states are the budget's biggest line.** Each state costs roughly 400 to 500 bytes of heap for the whole game
+  (the state, its shapes and caches, its model key and variant string) before any model. Exile Core's state census
+  (`logs/exile-blockstates.tsv`, written at every server start: per mod, then the top 200 blocks) names the cost. Every
+  Compat is the largest source; its cuts sit in `everycomp-hazardous.toml` (the only file it reliably honours) and are
+  listed in DESIGN-CALLS § "The 8 GB client budget".
+- Every Compat generates its assets in `CACHED` mode (on disk, read like any pack), not `ALWAYS` (held in the heap).
 - Render distance 12 is the default the budget is measured at. Distant Horizons is out (30 Nov 2026), so no far-terrain
   LODs or their worker threads count against it.
 - A mod that pushes the live set above about 6 GB (75% of the cap) needs a measurement and a decision before it

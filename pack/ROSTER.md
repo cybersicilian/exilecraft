@@ -285,7 +285,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Bedspreads | `bedspreads` | 7.0.0+1.21.1 | LGPL-3.0-or-later | Both sides (Ian's list, 2026-11-29). A banner's pattern laid over a bed in the grid, taken back by crafting the bed alone |
 | Amendments | `amendments` | 1.21-2.3.1 | LicenseRef-Supplementaries-Team-License-1.1 |  |
 | Quark | `quark` | 4.1-489 | CC-BY-NC-SA-3.0 | Most modules off; keep building blocks and small world touches |
-| Every Compat (Wood Good) | `every-compat` | 1.21-2.11.62 | ? | Every wood gets every wood block in every mod (#88); needs Moonlight |
+| Every Compat (Wood Good) | `every-compat` | 1.21-2.11.62 | ? | Every wood gets every wood block in every mod (#88); needs Moonlight. 8 GB budget (#1047): no Chipped modules and no Quark posts for modded woods (`everycomp-hazardous.toml`), generated assets cached on disk (`CACHED`) |
 | Chipped | `chipped` | 4.0.2 | ARR | Basis for chisel decoration; its bench screens are an allowed menu (Ian). Variants for our woods and stones (#91) |
 | Handcrafted | `handcrafted` | 4.0.3 | LicenseRef-Terrarium-Licence | The pack's first furniture mod: every piece is gated in `exile/progression/decor.json` (carpentry bench, masonry table, loom) and scored in `exile/furniture/handcrafted.json`; trims score as plain blocks. Macaw's covers only the pieces it lacks. Furniture tiers are checked against unlock acts by `tools/progression/check_furniture.py` |
 | Macaw's Furniture | `macaws-furniture` | 3.4.1 | LicenseRef-All-Rights-Reserved | ARR; private fork allowed if needed |

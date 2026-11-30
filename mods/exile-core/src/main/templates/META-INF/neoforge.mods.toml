@@ -11,6 +11,9 @@ authors="${mod_authors}"
 description='''
 ${mod_name}, made in Modlab.
 '''
+# ModernFix calls this as it bakes each model on demand (dynamic resources): swinging doors wrap only the models the
+# world shows, instead of every door state in the game (#1047). Ignored when ModernFix is absent.
+"modernfix:integration" = { client_entrypoint = "com.cybersicilian.exile_core.client.motion.SwingModelsOnDemand" }
 
 [[dependencies.${mod_id}]]
     modId="neoforge"

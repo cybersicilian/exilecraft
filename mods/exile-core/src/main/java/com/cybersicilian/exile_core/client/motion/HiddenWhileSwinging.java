@@ -57,9 +57,25 @@ final class HiddenWhileSwinging extends BakedModelWrapper<BakedModel> {
                 && !(block instanceof EntityBlock);
     }
 
-    /** Wraps every state model of every block that can swing; tags are not loaded yet, so the tag is checked later. */
+    /**
+     * One model as it is baked: wrapped when its block can swing, else returned as it is. The lazy path, for ModernFix's
+     * dynamic resources ({@link SwingModelsOnDemand}); {@link #wrap} is the eager path for a game that bakes everything.
+     */
+    static BakedModel wrapIfSwinging(ModelResourceLocation key, BakedModel model) {
+        if (model == null || model instanceof HiddenWhileSwinging || ModelResourceLocation.INVENTORY_VARIANT.equals(key.variant())) return model;
+        Block block = BuiltInRegistries.BLOCK.getOptional(key.id()).orElse(null);
+        return block != null && canSwing(block) ? new HiddenWhileSwinging(model) : model;
+    }
+
+    /**
+     * Wraps every state model of every block that can swing; tags are not loaded yet, so the tag is checked later.
+     * Skipped under ModernFix's dynamic resources, whose event map bakes and pins each model it is asked for: with every
+     * door, trapdoor and gate of every wood at 32 to 64 states, that pinned a few hundred thousand models (#1047). There
+     * {@link SwingModelsOnDemand} wraps each one as it is baked instead.
+     */
     static void wrap(ModelEvent.ModifyBakingResult e) {
         Map<ModelResourceLocation, BakedModel> models = e.getModels();
+        if (models.getClass().getName().startsWith("org.embeddedt.modernfix.")) return;
         for (Block block : BuiltInRegistries.BLOCK) {
             if (!canSwing(block)) continue;
             for (BlockState state : block.getStateDefinition().getPossibleStates()) {

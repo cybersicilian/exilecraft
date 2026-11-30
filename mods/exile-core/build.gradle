@@ -145,6 +145,9 @@ dependencies {
     // compat/weather2 names its classes, behind ModList.isLoaded("weather2"). Same versions as pack/mods/weather2.pw.toml.
     compileOnly 'maven.modrinth:dv5SFk5T:yjf2exnB'
     compileOnly 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
+    // ModernFix 5.28.0 (project nmDcB62a, version bxqTIGhS; LGPL-3.0): its client integration API, so swinging doors wrap
+    // their models as ModernFix bakes them on demand (client/motion/SwingModelsOnDemand, #1047). Same as pack/mods/modernfix.pw.toml.
+    compileOnly 'maven.modrinth:nmDcB62a:bxqTIGhS'
     // Serene Seasons 10.1.0.9 (project e0bNACJD, version pHEgQQUE; ARR): the season, for wildfire's drying (compat/sereneseasons).
     compileOnly 'maven.modrinth:e0bNACJD:pHEgQQUE'
     // Mystical Agriculture 8.0.29 (project C95ReXie, version 4Wc9oVPI; MIT) and Cucumber 8.0.16 (Rw1NrDzF, 8421rqFF; MIT):
