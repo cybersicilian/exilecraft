@@ -200,22 +200,6 @@
             {
               "add": false,
               "count": {
-                "max": 10.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:arrow",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
-          "functions": [
-            {
-              "add": false,
-              "count": {
                 "max": 3.0,
                 "min": 1.0,
                 "type": "minecraft:uniform"

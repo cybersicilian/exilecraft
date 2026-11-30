@@ -183,6 +183,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                 if (!out.isEmpty()) {
                     if (!player.getAbilities().instabuild) stack.shrink(1);
                     msg = Component.translatable("exile_core.alchemy.bottled", out.getHoverName());
+                    com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "craft", out.copy());   // the first brew: how to keep it
                     give(player, out);
                     level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1f);
                 } else {

@@ -8,7 +8,9 @@ docs/progression/ledger/nether.csv and, under datapacks/exile-progression/data/e
 the wider structure spacing. Notes: docs/progression/families/nether.md. Rerunning is safe.
 
 Bygone Nether itself has no 1.21.1 build; Eternal Nether carries its mobs and three structures on. Its reworked
-fortress (Bygone Fortress Plus) stays out: YUNG's Better Nether Fortresses owns the fortress (one mod per job).
+fortress (Bygone Fortress Plus) has no build either, so the two intersect (Ian, 2026-11-29): YUNG's Better Nether
+Fortresses keeps the fortress layout, and Bygone's knights and Wex join its spawn pool. Run with an index that also
+holds the YUNG's Better Nether Fortresses jar to write that override.
 """
 import copy, csv, glob, json, os, sys
 
@@ -24,15 +26,30 @@ LOOT_DROP = {"minecraft:experience_bottle", "minecraft:enchanted_book"}
 # Spacing 12 put a structure every few hundred blocks beside Incendium, Amplified Nether and YUNG's fortresses.
 SPACING = {"catacomb": (28, 10), "citadel": (32, 12), "piglin_manor": (28, 10)}
 MOBS = {
-    "wither_skeleton_knight": (4, "Soul sand valley Catacombs", "mob"),
+    "wither_skeleton_knight": (4, "Soul sand valley Catacombs and YUNG's fortresses", "mob"),
     "wither_skeleton_horse": (4, "ridden by the Wither Skeleton Knights", "mob"),
-    "wex": (4, "Catacombs", "mob"),
+    "wex": (4, "Catacombs and YUNG's fortresses", "mob"),
     "wraither": (4, "soul sand valleys", "mob"),
     "corpor": (4, "Catacombs", "mob"),
     "piglin_hunter": (4, "Piglin Manors, crimson forests", "mob"),
     "piglin_prisoner": (4, "Catacomb cells: free one", "mob"),
     "warped_enderman": (5, "the Citadel only, warped forests; Enderman Overhaul owns the biome's endermen (#647)", "mob"),
 }
+
+
+# Bygone's fortress mobs in YUNG's fortress (Ian: "intersect"): added to its monster pool, wither skeletons thinned.
+FORTRESS = "worldgen/betterfortresses:structure/fortress"
+FORTRESS_ADD = [{"type": f"{NS}:wither_skeleton_knight", "weight": 4, "minCount": 1, "maxCount": 2},
+                {"type": f"{NS}:wex", "weight": 3, "minCount": 1, "maxCount": 2}]
+FORTRESS_WEIGHT = {"minecraft:wither_skeleton": 5}
+
+
+def load_fortress(index_dir):
+    for p in glob.glob(os.path.join(index_dir, "*.json")):
+        d = json.load(open(p, encoding="utf-8"))
+        if FORTRESS in d.get("worldgen", {}):
+            return d["worldgen"][FORTRESS]
+    return None
 
 
 def load(index_dir):
@@ -128,6 +145,19 @@ def loot(d):
     return changed
 
 
+def fortress(index_dir):
+    v = load_fortress(index_dir)
+    if v is None:
+        return False
+    v = copy.deepcopy(v)
+    pool = v["spawn_overrides"]["monster"]["spawns"]
+    for e in pool:
+        e["weight"] = FORTRESS_WEIGHT.get(e["type"], e["weight"])
+    pool += [e for e in FORTRESS_ADD if all(x["type"] != e["type"] for x in pool)]
+    write(os.path.join(DP, "betterfortresses", "worldgen/structure/fortress.json"), v)
+    return True
+
+
 def world(d):
     for s, (sp, sep) in SPACING.items():
         v = copy.deepcopy(d["worldgen"][f"worldgen/{NS}:structure_set/{s}"])
@@ -144,6 +174,16 @@ def main(argv):
         w.writerows(rows)
     changed = loot(d)
     world(d)
+    if fortress(argv[0]):
+        rows.append(row("structure:betterfortresses:fortress", "YUNG's Nether fortress", "structure", 4, NETHER,
+                        change="worldgen", mech="datapack",
+                        notes="Bygone's Wither Skeleton Knights and Wex join its monster pool (Ian: intersect)"))
+        with open(LEDGER, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=COLS)
+            w.writeheader()
+            w.writerows(rows)
+    else:
+        print("no YUNG's fortress in the index: its spawn override was not written")
     print(f"{len(rows)} ledger rows, {len(changed)} loot tables cleaned: {changed}")
 
 

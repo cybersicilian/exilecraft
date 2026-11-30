@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.storage;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.alchemy.AlchemyComponents;
+import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.mojang.authlib.GameProfile;
 import java.util.Map;
@@ -75,6 +77,64 @@ public final class GearRackGameTest {
         h.destroyBlock(WEAPONS);
         h.assertItemEntityPresent(Items.IRON_SWORD, WEAPONS, 2.0);
         h.succeed();
+    }
+
+    /**
+     * Brews (the potion shelf and set-down bottles): a shelf place takes a held stack of one brew up to eight, a second
+     * brew goes to its own place, and a sword is refused; sneak-using a brew on the ground stands it there, a second
+     * joins it, and an empty hand takes them back until the bottles are gone.
+     */
+    @GameTest(template = "stockpile_ground")
+    public static void brewsStackOnTheShelfAndStandWhereSetDown(GameTestHelper h) {
+        FakePlayer p = player(h);
+        BlockPos shelf = new BlockPos(2, 1, 2);
+        h.setBlock(shelf, StorageRegistry.BREW_SHELF.get().defaultBlockState());
+        StorageBoxBlockEntity box = box(h, shelf);
+
+        ItemStack calm = brew("calm", 5);
+        use(h, p, shelf, calm);
+        if (count(h, shelf) != 1 || held(h, shelf).getCount() != 5 || !calm.isEmpty()) {
+            throw new GameTestAssertException("five of one brew should share one place: " + contents(h, shelf));
+        }
+        use(h, p, shelf, brew("ward", 3));
+        ItemStack more = brew("calm", 10);
+        use(h, p, shelf, more);
+        int calmPlace = -1;
+        for (int i = 0; i < box.getContainerSize(); i++) if (box.getItem(i).getCount() == 8) calmPlace = i;
+        if (count(h, shelf) != 2 || calmPlace < 0 || more.getCount() != 7) {
+            throw new GameTestAssertException("the calm place should fill to eight and the ward take its own: " + contents(h, shelf));
+        }
+        use(h, p, shelf, new ItemStack(Items.IRON_SWORD));
+        if (count(h, shelf) != 2) throw new GameTestAssertException("the shelf took a sword");
+
+        BlockPos ground = new BlockPos(4, 0, 2), stood = ground.above();
+        p.setShiftKeyDown(true);
+        ItemStack two = brew("calm", 2);
+        for (int i = 0; i < 2; i++) setDown(h, p, i == 0 ? ground : stood, two, i == 0 ? Direction.UP : Direction.NORTH);
+        if (!h.getBlockState(stood).is(StorageRegistry.SET_DOWN_BREWS.get()) || count(h, stood) != 2 || !two.isEmpty()) {
+            throw new GameTestAssertException("two sneak-uses should stand two bottles on the ground: " + h.getBlockState(stood));
+        }
+        p.setShiftKeyDown(false);
+        for (int i = 0; i < 2; i++) setDown(h, p, stood, ItemStack.EMPTY, Direction.NORTH);
+        if (!h.getBlockState(stood).isAir() || p.getInventory().countItem(AlchemyRegistry.DRAUGHT.get()) != 2) {
+            throw new GameTestAssertException("an empty hand should take both bottles back and leave nothing standing");
+        }
+        h.succeed();
+    }
+
+    private static ItemStack brew(String effect, int n) {
+        ItemStack s = new ItemStack(AlchemyRegistry.DRAUGHT.get(), n);
+        s.set(AlchemyRegistry.BREW.get(), new AlchemyComponents.Brew("draught", "water",
+                java.util.List.of(new AlchemyComponents.BrewEffect(effect, 1, 0f)), false, false, java.util.List.of(), 0, 0, 0L));
+        return s;
+    }
+
+    /** Uses {@code stack} on the top or front of the block at {@code rel}, a little off its middle. */
+    private static void setDown(GameTestHelper h, FakePlayer p, BlockPos rel, ItemStack stack, Direction face) {
+        p.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockPos abs = h.absolutePos(rel);
+        Vec3 at = Vec3.atLowerCornerOf(abs).add(0.3, face == Direction.UP ? 1.0 : 0.2, 0.3);
+        p.gameMode.useItemOn(p, h.getLevel(), stack, InteractionHand.MAIN_HAND, new BlockHitResult(at, face, abs, false));
     }
 
     private static FakePlayer player(GameTestHelper h) {

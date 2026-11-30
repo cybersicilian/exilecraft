@@ -22,3 +22,4 @@ includeBuild 'mods/exile-ramps'      // Eco-style ramps for anything with stairs
 includeBuild 'mods/exile-compat'     // compat patches between third-party mods (Immersive Portals x Sable)
 includeBuild 'mods/exile-lens'      // dev only: camera tours for judging world generation
 includeBuild 'mods/exile-command'   // the Command Post: a tactical view to direct townspeople (docs/invasions-and-command.md)
+includeBuild 'mods/terramity'       // Terramity (Aurukel), a trimmed port with permission (#668)

@@ -57,6 +57,11 @@
             {"from": "quark:critters", "via": "drop", "what": "the crab's shell (as armadillo scute) and the wraith's soul bead (as gravebell) in the roster"},
             {"from": "spawn:creatures", "via": "drop", "what": "mucus (eel slime) and shell fragments (quicklime) in the roster"}
           ]},
+        "racks": {"name": "Racks and the brew shelf", "pillar": "store", "act": 0,
+          "role": "Storage you can see: weapons, armour and brews kept where they show (the brew shelf, bottles set down on a surface), read by nearby storage.",
+          "takes": [
+            {"from": "exile_core:alchemy", "via": "host", "what": "brews stacked on the shelf and stood on surfaces (#686)"}
+          ]},
         "stockpiles": {"name": "Stockpiles", "pillar": "store", "act": 0,
           "role": "Act 0-1 storage: marked piles in the world that settlements and recipes can read, before any chest network.",
           "takes": [

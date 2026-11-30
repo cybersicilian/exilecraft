@@ -3,7 +3,7 @@
 Ian, 2026-11-29: "Let's figure out more invasions / raid type events and flesh that out, as well as content that
 comes from it and the base defense system."
 
-This builds on [invasions-and-command.md](invasions-and-command.md) (the invasion framework, the Hollowed Muster and
+This builds on [warfare.md](warfare.md) (Superb Warfare's fortifications, traps, crewed guns and towers), [invasions-and-command.md](invasions-and-command.md) (the invasion framework, the Hollowed Muster and
 the Command Post) and [ammo-and-turrets.md](ammo-and-turrets.md) (ammo stores and the turret core). It answers the
 first two open calls on #423 (more invasions; who moves in after a victory) and gathers the per-rung events already
 sketched in [the Acts 5 onward mechanics](inspiration/2026-11-29-acts-5-onward-mechanics.md) (#533) into one roster.
@@ -172,16 +172,16 @@ The defence system is this table: one answer per threat, each something built in
 
 | Threat | The answer | From |
 | --- | --- | --- |
-| Fighters | Walls, light, guards, turrets | Acts 0 to 1 |
+| Fighters | Walls, light, guards, turrets; barbed wire and claymores make the killing ground, mortars break waves outside | Acts 0 to 4 |
 | Breachers | Stone walls; Macaw's portcullis for the gate, wired to the alarm bell | Act 1 |
 | Climbers | A one-block lip; **barbed coping** | Act 2 |
 | Sappers | Three blocks of foundation, or water or lava under the wall; the **listening drum** warns | Act 3 |
 | Thieves | **Strongboxes**; guards posted at the stores; haulers bring back what thieves drop | Act 4 |
-| Arsonists | Stone and tile roofs, water, menders | Act 5 |
+| Arsonists | Stone and tile roofs, water, menders; from Act 7 the CIWS shoots their fire down (Superb Warfare) | Act 5 |
 | Fliers | Roofed walks; the **storm lens**; archers | Act 5 |
 | Listeners | **Dampers** on machines; the alarm bell or a lure arrow at a killing ground | Act 6 |
 | Polluter-hunters | Scrubbers; turrets at the stacks | Act 7 |
-| Bombards | A sortie from the Command Post; counter-fire with the **spotter's glass** | Act 8 |
+| Bombards | A sortie from the Command Post (Superb Warfare's vehicles, Act 9); counter-fire with the **spotter's glass** and mortars; the CIWS shoots shells down | Act 8 |
 
 ### The defence ladder, act by act
 
@@ -190,13 +190,13 @@ What a town can field, from the existing docs plus the pieces above (new ones in
 | Act | Walls and gates | Turrets and sentries | People |
 | --- | --- | --- | --- |
 | 0 | Palisade, light | Arrow rack | |
-| 1 | Stone walls, Macaw's portcullis, **alarm bell** | Arrow turret, gun turret (#478) | The watch, the Command Post, **the Wallwright** |
+| 1 | Stone walls, Macaw's portcullis, **alarm bell**, barbed wire | Arrow turret, gun turret (#478) | The watch, the Command Post, **the Wallwright** |
 | 2 | **Barbed coping** | | |
-| 3 | **Listening drum** | CBC fire control, Guardian Beam, Ars turrets (#384), Spark post | Menders and haulers |
-| 4 | **Strongbox** | Frost spire | |
-| 5 | Stone roofs | **Pitch arrows**, **storm lens**, Grave bell | |
+| 3 | **Listening drum**, sandbags, dragon teeth, claymores, C4 | CBC fire control, Guardian Beam, Ars turrets (#384), Spark post | Menders and haulers |
+| 4 | **Strongbox** | Frost spire, mortar, Type-63 rocket battery | |
+| 5 | Stone roofs | **Pitch arrows**, **storm lens**, Grave bell, TOW | |
 | 6 | **Damper** | Lure arrow (Trapper) | |
-| 7 | Scrubbers | Storm coil, wireless resupply | **The Hollowed defector** |
+| 7 | Scrubbers | Storm coil, wireless resupply, H/PJ-11 CIWS | **The Hollowed defector** |
 | 8 | | **Spotter's glass**, Perch crystal | |
 
 ### New pieces

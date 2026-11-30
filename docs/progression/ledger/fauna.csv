@@ -628,3 +628,26 @@ crabbersdelight,mob:crabbersdelight:crab,Crab,mob,-,"Never spawns: one animal, o
 crabbersdelight,crabbersdelight:crab_spawn_egg,Crab Spawn Egg,item,0,Creative only,,,,hide,datapack,,
 crabbersdelight,crabbersdelight:crab_bucket,Bucket of Crab,item,0,"Needs a Crabber's crab, which never spawns",,,,hide,datapack,,
 crabbersdelight,crabbersdelight:crab_claw,Crab Claw,item,-,Cut: no gear outside Tinkers,,,,cut,datapack,Tinkers reach modifier (gear family),Rule 6: a held item adding block and entity reach. Gear family: Tinkers' reach is the home for the idea; a Quark crab shell could be its ingredient (idea only)
+mobs_of_mythology,mobs_of_mythology:*,,item,1,Dropped by its mob,,,,keep,none,,Catch-all; rows below override
+mobs_of_mythology,mobs_of_mythology:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
+mobs_of_mythology,mobs_of_mythology:wendigo_spawn_egg,Wendigo Spawn Egg,item,0,"Registered, but nothing in the mod gives it",,,,hide,datapack,,Unfinished mob in 3.1.0: an egg with no entity name
+mobs_of_mythology,mobs_of_mythology:mythical_guide_book,,item,0,Guide books are hidden (rule 4),,,,hide,datapack,the Ledger's bestiary,
+mobs_of_mythology,mobs_of_mythology:kobold_spear,Kobold Spear,item,-,"Gear rule: weapons, armour and tools come from Tinkers",,,,cut,datapack,Tinkers spears,Kobold Warriors' 20% drop leaves their loot
+mobs_of_mythology,mobs_of_mythology:bronze_ingot,Bronze Ingot,item,3,Automatons drop 3-5,,,,keep,none,,"Tagged c:ingots/bronze, so Almost Unified folds it into the pack's one bronze; its copper-and-iron recipe is cut"
+mobs_of_mythology,mobs_of_mythology:bronze_block,Bronze Block,block,3,Nine bronze ingots,,,,keep,none,,Tagged c:storage_blocks/bronze (Almost Unified)
+mobs_of_mythology,mobs_of_mythology:bronze_block_cut,,item,3,A bronze block,,,,keep,none,,Decor
+mobs_of_mythology,mobs_of_mythology:cut_bronze_block,Cut Bronze Block,block,3,A bronze block,,,,keep,none,,Decor
+mobs_of_mythology,mobs_of_mythology:gear,Automaton Gear,item,3,Automatons drop 0-2; or four bronze ingots,,,,keep,none,,The automaton's part
+mobs_of_mythology,mobs_of_mythology:automaton_head,Automaton Head,item,3,"Automatons, as a head",,,,keep,none,,Trophy
+mobs_of_mythology,mobs_of_mythology:basilisk_head,Basilisk Head,item,3,"Basilisks, as a head",,,,keep,none,,Trophy
+mobs_of_mythology,mobs_of_mythology:drake_egg,,item,3,Drakes in the badlands and deserts,,,,keep,none,,Hatches a tameable drake
+mobs_of_mythology,recipe:mobs_of_mythology:bronze_ingot,Bronze ingot,recipe,-,Recipe removed,,,,cut,datapack,the pack's bronze (Act 3 alloy),"Shapeless four copper and four iron: a second bronze route, and the wrong alloy (rules 1 and 7)"
+mobs_of_mythology,structure:mobs_of_mythology:automaton_structure,,structure,3,"Mountains (rare: spacing 50, frequency 0.1)",,,,keep,none,,An automaton's ruin; its guardian drops bronze and gears
+mobs_of_mythology,mob:mobs_of_mythology:automaton,Automaton,mob,3,Found in automaton structure; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Golemus aeneus
+mobs_of_mythology,mob:mobs_of_mythology:basilisk,Basilisk,mob,3,Found in badlands; level band 30,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Petrophthalmus rex
+mobs_of_mythology,mob:mobs_of_mythology:chupacabra,Chupacabra,mob,1,"Found in temperate/overworld, hot/overworld; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Caprisuga nocturna
+mobs_of_mythology,mob:mobs_of_mythology:drake,Drake,mob,3,"Found in badlands, desert; level band 30",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Drakon minor
+mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overworld, swamp; level band 10",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Koboldus palustris
+mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 20",,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Koboldus palustris bellator
+mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain; level band 20,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Equus alatus
+mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,0,Found in swamp; level band 1,,,,hook,core-hook,Bestiary entry (Exile Core #19),Scientific name Amanita ambulans

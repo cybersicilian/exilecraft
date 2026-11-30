@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "crabbersdelight:cooked_clam_meat",
+      "required": false
+    },
+    {
+      "id": "duckling:cooked_duck",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:cooked_bacon",
+      "required": false
+    },
+    {
+      "id": "wildernature:cooked_venison",
+      "required": false
+    }
+  ]
+}

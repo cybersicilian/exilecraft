@@ -48,6 +48,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Neo Vitae | `neovitae` | 1.21.1-1.1.54 | MIT | Blood Magic's NeoForge 1.21.1 rewrite (Blood Magic itself has no 1.21.1 release). The blood school's deep end, from Act 5 (#382) |
 | Modonomicon | `modonomicon` | 1.21.1-neoforge-1.123.1 | MIT AND CC-BY-4.0 | Library for Neo Vitae's guide book |
 | Goety - The Dark Arts | `goety` | 3.2.3 | MIT | Necromancy for the Summoning class from Act 5, and magic's fourth cast mode (Ian, 2026-11-29: "Keep its spells too"). You bind the dead as servants with summon foci in the Dark Wand, convert living mobs at the dark altar, and cast its other 102 foci at their rituals' acts. The lich form is an Act 8 reward with no bodily needs (#669). Its gear, accessories, staffs, brewing, enchanting and locating rituals and broom are cut. Bosses sit beside rungs 5-8, structures in the Frontier and Hardlands rings. Its `forge:` recipe tags are rewritten to `#c:`. Soul energy to Resonance is #645, crafting rituals to Ars' apparatus #646, in-game checks #647 (`docs/progression/families/goety.md`). A 98 MB jar (#443) |
+| Goety's Delight | `goetydelight` | 1.5.0 | LGPL-2.1 | The necromancer's kitchen for Farmer's Delight (Ian, 2026-11-29): dishes from Goety's larder (ectoplasm, corpse maggots, spider eggs, the ectoplasmic melon) at Act 5, ritual dishes and feasts at the dark altar (#646), and five farming foci for the Dark Wand. Its knives, sword, brushes, stoves, cursed pot, marble set, dolls, smithing shortcuts, echo shard and soul-enchant rituals are cut (`fit_goetydelight.py`). In-game checks #680 |
 
 ## Bosses and dungeons
 
@@ -76,7 +77,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Magnum Torch | `magnum-torch` | v21.1.1-1.21.1-NeoForge | MPL-2.0 | Both sides (Ian, 2026-11-29). One ward torch kept, very late tier (Act 9, Ian): it stops natural monster spawns in a large area; the emerald and amethyst torches are cut (#588). Needs Puzzles Lib |
 | Trek | `trek` | B0.6.2+mod | MIT | **On trial** (Ian, 2026-11-29: "villages off"). 150+ vanilla-style structures from a datapack shipped as a jar. Its village replacement is overridden off, because villages are Commons'. Its structures go through the #158 adoption tour, then it is kept, trimmed or cut (#573) |
 | Explorify | `explorify` | v1.6.6 | LicenseRef-All-Rights-Reserved | Small vanilla-style structures across the overworld (Ian, 2026-11-29). ARR, kept as a download reference. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569) |
-| Eternal Nether | `eternal-nether` | v21.1.3-1.21.1-NeoForge | MIT | Ian asked for Bygone Nether (2026-11-29), which has no 1.21.1 build; this is its continuation. Nether mobs (Wither Skeleton Knights, Wex, Wraithers, Corpors, Piglin Hunters) and three structures at Act 4, spaced 28-32 chunks apart so they don't crowd Incendium and YUNG's fortresses. Cutlass and shield cut. Bygone Fortress Plus stays out: YUNG's owns the fortress (`docs/progression/families/nether.md`, #647) |
+| Eternal Nether | `eternal-nether` | v21.1.3-1.21.1-NeoForge | MIT | Ian asked for Bygone Nether (2026-11-29), which has no 1.21.1 build; this is its continuation. Nether mobs (Wither Skeleton Knights, Wex, Wraithers, Corpors, Piglin Hunters) and three structures at Act 4, spaced 28-32 chunks apart so they don't crowd Incendium and YUNG's fortresses. Cutlass and shield cut. Bygone's fortress intersects YUNG's (Ian): YUNG's layout, with the Knights and Wex in its spawn pool (`docs/progression/families/nether.md`, #647) |
 | MVS - Moog's Voyager Structures | `moogs-voyager-structures` | 5.1.3 | MIT | Large and small structures across the overworld (Ian, 2026-11-29). Needs Moog's Structure Lib. Owes the same Exile Lens tour and overlap check as Dungeons and Taverns (#569); its config pack can thin it |
 
 ## Hostile and wild
@@ -92,7 +93,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 | Ender Zoology | `ender-zoology` | v21.1.4-1.21.1-NeoForge | CC0-1.0 | Fallen Knights, Wither Witches, Dire Wolves; Hunting Bow and its enchantments cut (fauna family) |
 | Alex's Mobs Continued | `alexs-mobs-continued` | 2.3.0+1.21.1-neoforge | GPL-3.0-only | The unofficial 1.21.1 continuation of Alex's Mobs (89 mobs). The Void Worm is a mid-boss or switched off |
 | Naturalist | `naturalist` | 2.0.7 (neoforge-1.21.1) | Custom (Starfish Studios) | 47 wild animals (Ian, 2026-11-29: take both it and Alex's). Ten duplicate spawns are removed and the capture net is cut (`docs/progression/families/fauna.md`) |
-| Mobs of Mythology | `mobs-of-mythology` | 3.1.0 | ARR | Eight mythic mobs (Ian, 2026-11-29): Automaton, Kobold and Kobold Warrior, Chupacabra, Drake, Sporeling, Basilisk, Pegasus. Owes Systema names, act placement and a Lens tour; its bronze ingot is folded into the pack's Act 3 bronze, and the Kobold Spear goes through the Tinkers gear rule (#604). Needs AzureLib and SmartBrainLib |
+| Mobs of Mythology | `mobs-of-mythology` | 3.1.0 | ARR | Eight mythic mobs (Ian, 2026-11-29), wired in the fauna ledger with Systema names: Sporeling (Act 0), Chupacabra and Kobold (1), Kobold Warrior and Pegasus (2), Drake, Basilisk and the Automaton of its mountain ruins (3). The Automaton's bronze folds into the pack's bronze and its copper-and-iron bronze recipe is cut; the Kobold Spear is cut (gear rule) and Kobold Warriors drop copper coins for emeralds (#604). Needs AzureLib and SmartBrainLib |
 | Species | `species` | 4.1 | ARR | 20 fictional mobs (Ian, 2026-11-29): prehistoric hatchlings (Goober, Cruncher, Springling, Mammutilation), Wraptor, Birt, Limpet, Treeper, Flaminco, hangers, Ghoul, Wicked, Quake, Spectre. All named in the Systema. Fauna family, wave 3 (`docs/progression/families/fauna.md`): Crankbow, Harpoon, Ricoshield and Spectralibur cut by the gear rule, their verbs back as Tinkers' reflecting and grapple modifiers; Wicked Mask a worn disguise; Youth Potion at Act 3; limpet ores off. Chamber reward hook #644 |
 
 ## Terraria wave
@@ -224,6 +225,12 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Iron's Arms 'n Artifice | `irons-artifice` | 1.21.1-1.2.0 | LicenseRef-All-Rights-Reserved | Hand guns, black powder to clockwork (Acts 1-5). Guns come from the bench (Exile Tinkers gun plans), modifiers are seated at the gunsmith's vise; its G menu is refused server-side; hats cut (gear rule). Needs Geckolib and Iron's Lib |
 | Create: Gunsmithing | `cgs` | 1.4.9 | GPL-2.0-or-later | Create-driven heavy guns: nailgun, gatling, blazegun, launcher (Acts 3-5); flintlock, revolver, shotgun and hammer cut; ores and worldgen off, materials merged; attachments at the vise (every gun's attachment screen off) |
 | NTGL | `ntgl` | 1.21.1-3.2.0 | LGPL-2.1-or-later | Create: Gunsmithing's gun runtime; its workbench and example guns cut |
+
+## Warfare (base defence; docs/warfare.md)
+
+| Mod | Slug | Version | License | Notes |
+|---|---|---|---|---|
+| Superb Warfare | `superb-warfare` | 0.8.9.2-hotfix | GPL-3.0-only | Barbed wire (1); sandbags, dragon teeth, claymore, C4 (3); mortar, rocket battery (4); TOW (5); CIWS (7, shoots down incoming fire); Wave-Force (9); every vehicle (9-10). Cut: hand guns, perks (become vise modifiers), naval guns, laser tower (Guardian Beam), EDD, radar, anti-tank mines, ores, motors (merged), gear. Needs Kotlin for Forge |
 
 ## Create addons: building, decor and food
 
@@ -558,6 +565,7 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
 - Removed 2026-11-29 (Ian): Create: Ornithopter Glider. Paragliders is the one glider (rule 1: both rode updrafts and couldn't climb). Its ledger rows stay as cuts with `replaced_by` `paraglider:paraglider`; its recipe stubs are written by `tools/progression/generators/vehicles/gen_dp.py`.
 - Woodworks (added and dropped 2026-11-29, Ian): after its duplicates were cut (sawmill, chests, ladders, beehives, leaf piles, bookshelves) only boards and wooden chiseled bookshelves were left, two looks not worth a mod (#608).
+- Convenient Decor (asked for 2026-11-29, left out by Ian): Fabric 1.21.1 only, no NeoForge build, and All Rights Reserved, so no port (#601).
 
 ## Set aside
 

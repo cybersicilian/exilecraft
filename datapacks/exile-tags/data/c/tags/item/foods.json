@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:foods/blueberry",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cassava",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_eggs",
+      "required": false
+    },
+    {
+      "id": "#c:foods/cooked_rice",
+      "required": false
+    },
+    {
+      "id": "#c:foods/milk",
+      "required": false
+    },
+    {
+      "id": "#c:foods/peanut",
+      "required": false
+    },
+    {
+      "id": "#c:foods/strawberry",
+      "required": false
+    },
+    {
+      "id": "#c:foods/tentacles",
+      "required": false
+    },
+    {
+      "id": "#c:foods/tropical_fish",
+      "required": false
+    }
+  ]
+}

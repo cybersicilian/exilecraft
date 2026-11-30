@@ -473,6 +473,10 @@ file = "config/storagedrawers-common.v2.toml"
 hash = "c424e3d6c905d58146ba73224434d48f1d4f679b1bc31c5c6dce2ea8df118ac8"
 
 [[files]]
+file = "config/superbwarfare-server.toml"
+hash = "1b766e5dc7d0015a2ff66c6cc286e7d9f7ecbc5f5f5930617a22c309f4896f19"
+
+[[files]]
 file = "config/supplementaries-common.toml"
 hash = "480eff8494a95152f44c7dbedb0d96301ef82a629f6cdd6f71772321921fbba5"
 
@@ -1491,6 +1495,11 @@ hash = "e41fde783f2f9c53e3b4f887cd05f5063c758810a07e97f1710aa679874a9cc6"
 metafile = true
 
 [[files]]
+file = "mods/goetydelight.pw.toml"
+hash = "7d97b0212702fbbe3c50394e4ec3b364328e80bfe536b6778b3957f8c783d95c"
+metafile = true
+
+[[files]]
 file = "mods/gravestone-mod.pw.toml"
 hash = "d18f1ea4c6c1c2f99f18a8725d11e14c93abd29988df24c967794fc52e9c969c"
 metafile = true
@@ -2218,6 +2227,11 @@ metafile = true
 [[files]]
 file = "mods/strut-your-stuff.pw.toml"
 hash = "aa89e067824ca42d818a81a6d02ce5296ce662d834c35dd2ff0d81189d3bc3f9"
+metafile = true
+
+[[files]]
+file = "mods/superb-warfare.pw.toml"
+hash = "de7d408caa68736d7d304cfe8c9fb2cbe5c60d93bd02bbb2972bc68e4cda4eba"
 metafile = true
 
 [[files]]

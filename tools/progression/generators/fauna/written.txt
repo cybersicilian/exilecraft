@@ -26,6 +26,8 @@ datapacks/exile-progression/data/endermanoverhaul/loot_table/entities/end_island
 datapacks/exile-progression/data/endermanoverhaul/loot_table/entities/warped_forest_enderman.json
 datapacks/exile-progression/data/endermanoverhaul/recipe/corrupted_blade.json
 datapacks/exile-progression/data/endermanoverhaul/recipe/corrupted_shield.json
+datapacks/exile-progression/data/mobs_of_mythology/loot_table/entities/kobold_warrior.json
+datapacks/exile-progression/data/mobs_of_mythology/recipe/bronze_ingot.json
 datapacks/exile-progression/data/naturalist/recipe/capture_net.json
 datapacks/exile-progression/data/naturalist/recipe/cooked_anglerfish.json
 datapacks/exile-progression/data/naturalist/recipe/cooked_anglerfish_from_campfire_cooking.json

@@ -31,7 +31,7 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger, the Ae
   enchanted gravitite 5000 mana, golden aercloud 2000, healing stone 1500, quicksoil glass 1000, enchanted berry 500.
   Kept: the Incubator, placement conversions and bans, icestone freezing, swet-ball grass spreading, ambrosium on grass.
 - **Loot** (22 Aether and 26 Integrated Aether tables): gear, accessories, parachutes, life shards, skyroot buckets,
-  XP bottles and potions out; emeralds and diamonds to gold coins. The three dungeon reward chests also pay gold coins
+  XP bottles, potions and vanilla arrows out; emeralds and diamonds to gold coins. The three dungeon reward chests also pay gold coins
   plus the act's material (zanite 4-8, enchanted gravitite 2-4, ambrosium blocks 2-4).
 - **Tags.** `aether:slider_damaging_items` gains Tinkers' pickaxe, sledge hammer, vein hammer and pickadze
   (`required: false`). `minecraft:needs_diamond_tool` gains gravitite ore (the Aether gave it iron), a minecraft tag
@@ -67,7 +67,8 @@ aether 1-4).
 
 ## Open (issues)
 
-- #635: boss plans for the Slider, Valkyrie Queen, Sun Spirit and the four Keepers (`docs/bosses/aether-side-bosses.md`).
+- #635: boss plans for the Slider, Valkyrie Queen, Sun Spirit and the four Keepers are drafted in
+  [`docs/bosses/aether-side-bosses.md`](../../bosses/aether-side-bosses.md); each fight's verdict is Ian's.
 - #636: the in-world checks, at the #632 boot.
 
 ## Requests to other families

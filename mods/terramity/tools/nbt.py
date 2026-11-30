@@ -80,11 +80,16 @@ def _write(f, t, v):
 
 def load(path):
     """Returns (root_name, root_compound) from a gzipped .nbt file."""
-    with gzip.open(path, 'rb') as g:
-        f = io.BytesIO(g.read())
+    with open(path, 'rb') as f:
+        return loads(f.read())
+
+
+def loads(data):
+    """Returns (root_name, root_compound) from gzipped .nbt bytes."""
+    f = io.BytesIO(gzip.decompress(data))
     (t,) = struct.unpack('>b', f.read(1))
     if t != COMPOUND:
-        raise ValueError('%s: root is not a compound' % path)
+        raise ValueError('root is not a compound')
     name = _read_string(f)
     return name, _read(f, COMPOUND)
 

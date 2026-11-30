@@ -92,6 +92,7 @@ check (#569).
   Absorber are the stand-in (`hook`). Afterwards the Absorber is cut, because Draw has three sources.
 - **#646:** Goety's crafting rituals move to Ars' apparatus. The dark altar keeps summon, bind and convert rituals,
   which need a living mob.
+- **#669:** the lich form in Exile Core (above).
 - **#647:** in-game checks at the #632 boot: what each kept focus summons, Goety's configs (raid waves, the lich and
   villager conversion off by config too), the Command Post, the 98 MB jar against the memory budget (#443), and its
   "Resonance Crystal" block renamed in #385.

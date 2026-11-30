@@ -5,9 +5,9 @@
   "ingredient": {
     "tag": "c:foods/tentacles"
   },
+  "type": "minecraft:smelting",
   "result": {
     "count": 1,
     "id": "minersdelight:baked_tentacles"
-  },
-  "type": "minecraft:smelting"
+  }
 }

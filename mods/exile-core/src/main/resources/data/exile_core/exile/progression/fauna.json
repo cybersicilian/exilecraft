@@ -3081,6 +3081,111 @@
       "change": "cut"
     },
     {
+      "id": "mobs_of_mythology:automaton_head",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "mobs_of_mythology:automaton_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mobs_of_mythology:basilisk_head",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "mobs_of_mythology:basilisk_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mobs_of_mythology:bronze_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "mobs_of_mythology:bronze_block_cut",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "mobs_of_mythology:bronze_ingot",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "mobs_of_mythology:chupacabra_meat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "mobs_of_mythology:chupacabra_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mobs_of_mythology:cooked_chupacabra_meat",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "mobs_of_mythology:cut_bronze_block",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "mobs_of_mythology:drake_egg",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "mobs_of_mythology:drake_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mobs_of_mythology:gear",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "mobs_of_mythology:kobold_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mobs_of_mythology:kobold_spear",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mobs_of_mythology:kobold_warrior_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mobs_of_mythology:mythical_guide_book",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mobs_of_mythology:pegasus_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mobs_of_mythology:sporeling_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mobs_of_mythology:wendigo_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "naturalist:alligator_egg",
       "act": 0,
       "change": "keep"

@@ -30,7 +30,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data")
 NAMESPACES = ["alexsmobs", "naturalist", "friendsandfoes", "enderzoology", "endermanoverhaul", "creeperoverhaul",
-              "variantsandventures", "spawn", "species"]
+              "variantsandventures", "spawn", "species", "mobs_of_mythology"]
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 MECH = {"keep": "none", "hide": "datapack", "cut": "datapack", "hook": "core-hook", "worldgen": "datapack", "loot": "datapack"}
 CHECK = False

@@ -75,6 +75,8 @@
     "exile_core:ammo_crate",
     "exile_core:munitions_rack",
     "exile_core:weapon_rack",
-    "exile_core:armour_rack"
+    "exile_core:armour_rack",
+    "exile_core:brew_shelf",
+    "exile_core:set_down_brews"
   ]
 }

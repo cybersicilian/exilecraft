@@ -2819,8 +2819,18 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:brew_shelf",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:munitions_rack",
       "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:set_down_brews",
+      "act": 0,
       "change": "keep"
     },
     {

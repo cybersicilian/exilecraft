@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "meadow:goat_cheese_slice",
+      "required": false
+    }
+  ]
+}

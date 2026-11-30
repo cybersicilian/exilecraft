@@ -94,11 +94,6 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:arrow",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
           "name": "aether:sentry_stone",
           "type": "minecraft:item"
         }

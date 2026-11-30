@@ -8,9 +8,11 @@
     "minersdelight:copper_cup",
     "minersdelight:copper_pot",
     "minersdelight:create/*",
+    "minersdelight:cutting/baked_squid",
     "minersdelight:cutting/glow_squid",
     "minersdelight:cutting/moss",
     "minersdelight:cutting/squid",
+    "minersdelight:string_from_gossypium",
     "minersdelight:tentacles_on_a_stick"
   ]
 }

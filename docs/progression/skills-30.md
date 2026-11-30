@@ -44,7 +44,7 @@ Each skill keeps the constellation shape: a free root and three branches of five
 | Cooking | Cooking | No change |
 | Construction | Building and furnishing | No change |
 | Tailoring | Cloth and leather | No change |
-| **Gemcutting** | Cutting gems, sockets, accessory combinations, rockhounding finds | New; takes Arcana's Socketwright and Mining's Heartstone |
+| **Gemcutting** | Cutting gems on the lapidary wheel, setting them at the vise, jewels on the assembly bench, accessory combinations, rockhounding finds ([gemcutting-and-jewelry.md](../gemcutting-and-jewelry.md)) | New; takes Arcana's Socketwright and Mining's Heartstone |
 
 ### Settle
 

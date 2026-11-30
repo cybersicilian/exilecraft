@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "terramity:block/polished_igneostone_tiles",
+    "particle": "terramity:block/polished_igneostone_tiles"
+  },
+  "render_type": "solid"
+}

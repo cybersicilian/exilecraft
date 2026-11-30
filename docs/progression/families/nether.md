@@ -2,7 +2,9 @@
 
 Ian asked for Bygone Nether on 2026-11-29. It has no NeoForge 1.21.1 build. Eternal Nether 21.1.3 (MIT) is its
 continuation and carries the mobs and three of the structures on. Bygone's reworked fortress (Bygone Fortress Plus)
-stays out, because YUNG's Better Nether Fortresses owns the fortress (one mod per job).
+has no build either, so it intersects YUNG's Better Nether Fortresses (Ian, 2026-11-29): YUNG's keeps the layout, and
+Bygone's Wither Skeleton Knights (weight 4) and Wex (3) join its monster pool, with wither skeletons thinned from 8 to
+5. The generator writes `data/betterfortresses/worldgen/structure/fortress.json` when its index holds YUNG's jar.
 
 Generator: `tools/progression/generators/nether/gen_nether.py INDEX_DIR`. Ledger: `ledger/nether.csv`. Matrix:
 `matrix/nether.json`.
@@ -12,6 +14,7 @@ Generator: `tools/progression/generators/nether/gen_nether.py INDEX_DIR`. Ledger
   Piglin Hunters. The Citadel (warped forests, Act 5) holds the warped endermen.
 - **Spacing:** the mod spaces each structure 12 chunks apart. Here the Catacombs and Manors are 28 (separation 10) and
   the Citadel 32 (12), so they don't crowd Incendium, Amplified Nether and YUNG's fortresses.
+- **Open (#647):** the fortress pool in game: knights on horses inside YUNG's corridors may need a lower weight.
 - **Cut:** the Cutlass and the Gilded Netherite Shield (rule 6). The two chests lose their vanilla diamond gear and the
   golden sword, and diamonds become silver coins.
 - **Kept:** the withered blackstone and warped nether brick sets (masonry table), soul stone, withered bone (Nether

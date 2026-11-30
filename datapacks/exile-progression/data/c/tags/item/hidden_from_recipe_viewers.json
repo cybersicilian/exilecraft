@@ -28926,6 +28926,274 @@
       "required": false
     },
     {
+      "id": "goetydelight:apocalyptium_ingot_brush",
+      "required": false
+    },
+    {
+      "id": "goetydelight:apocalyptium_knife",
+      "required": false
+    },
+    {
+      "id": "goetydelight:blue_marble",
+      "required": false
+    },
+    {
+      "id": "goetydelight:cursed_ingot_knife",
+      "required": false
+    },
+    {
+      "id": "goetydelight:cursed_ingot_pot",
+      "required": false
+    },
+    {
+      "id": "goetydelight:cursed_metal_brush",
+      "required": false
+    },
+    {
+      "id": "goetydelight:custom_doll",
+      "required": false
+    },
+    {
+      "id": "goetydelight:dark_brush",
+      "required": false
+    },
+    {
+      "id": "goetydelight:dark_knife",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll/custom_doll",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_5152",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_bai",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_baka",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_dimspector",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_djm",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_dwky",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_fish",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_fox",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_haozi",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_htohtosgoy",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_item",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_kunkun",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_kunzhong",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_lamiao",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_lll252",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_m3",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_maid1",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_maid2",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_moon",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_p0",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_p7",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_sim",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_skillupper",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_sky",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_vblackcat",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_windis",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_xiaoarin",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_yushi",
+      "required": false
+    },
+    {
+      "id": "goetydelight:doll_zswj",
+      "required": false
+    },
+    {
+      "id": "goetydelight:dripmarble_block",
+      "required": false
+    },
+    {
+      "id": "goetydelight:false_proverbs_inventory",
+      "required": false
+    },
+    {
+      "id": "goetydelight:false_proverbs_model",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ghost_farmer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "goetydelight:goetydelight_icon",
+      "required": false
+    },
+    {
+      "id": "goetydelight:jungle_marble",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_button",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_door",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_fence",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_fence_gate",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_focus",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_op_sword",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_slab",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_stairs",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_trapdoor",
+      "required": false
+    },
+    {
+      "id": "goetydelight:marble_wall",
+      "required": false
+    },
+    {
+      "id": "goetydelight:menu",
+      "required": false
+    },
+    {
+      "id": "goetydelight:nether_marble",
+      "required": false
+    },
+    {
+      "id": "goetydelight:night_stove",
+      "required": false
+    },
+    {
+      "id": "goetydelight:not_anything",
+      "required": false
+    },
+    {
+      "id": "goetydelight:pointed_dripmarble",
+      "required": false
+    },
+    {
+      "id": "goetydelight:restaurant",
+      "required": false
+    },
+    {
+      "id": "goetydelight:shade_stove",
+      "required": false
+    },
+    {
+      "id": "goetydelight:silt_marble_heavy",
+      "required": false
+    },
+    {
+      "id": "goetydelight:spectre_knife",
+      "required": false
+    },
+    {
+      "id": "goetydelight:venomous_spider_knife",
+      "required": false
+    },
+    {
       "id": "guideme:guide",
       "required": false
     },
@@ -36475,6 +36743,50 @@
     },
     {
       "id": "minersdelight:water_cup",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:automaton_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:basilisk_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:chupacabra_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:drake_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:kobold_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:kobold_spear",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:kobold_warrior_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:mythical_guide_book",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:pegasus_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:sporeling_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:wendigo_spawn_egg",
       "required": false
     },
     {
@@ -46003,6 +46315,1094 @@
     },
     {
       "id": "storagedrawers:upgrade_status_level2",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:aa_12",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:aa_12_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ak_12",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ak_12_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ak_47",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ak_47_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ammo_perk_data_chip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ancient_cpu",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:annihilator_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ap_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:aqua_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:awm",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:awm_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:backpack_linked_magazine",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:battle_of_wits",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:beast",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:beast_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:biogas_generator",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:bl_132_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:blade_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:blu_43_mine",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:blueprint_research_table",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:bocek",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:bocek_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:boost_research_module",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:brain_storm",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:buckshot",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cast_no_shadows",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cemented_carbide_action",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cemented_carbide_axe",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cemented_carbide_barrel",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cemented_carbide_hammer",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cemented_carbide_hoe",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cemented_carbide_pickaxe",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cemented_carbide_shovel",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cemented_carbide_spring",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cemented_carbide_sword",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cemented_carbide_trigger",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:coal_iron_powder",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:coal_powder",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:common_blueprint_data_chip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:common_material_pack",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:copper_plate",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:creative_ammo_box",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:creative_charging_station",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:creative_superb_item_interface",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:crowbar",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:crust",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:crystal_action",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:crystal_barrel",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:crystal_spring",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:crystal_trigger",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:cupid_arrow",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:damage_perk_data_chip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:data_chip_substrate",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:deepslate_galena_ore",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:deepslate_scheelite_ore",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:deepslate_silver_ore",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:desperado",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:devotion",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:devotion_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:diamond_hammer",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:directional_research_module",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:dog_tag",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:dps_generator_deployer",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:eager_edge",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:edd",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:effective_research_module",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:electric_baton",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:empty_gun",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:empty_perk",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:engineering_plastic",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:enlargement_research_module",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:epic_blueprint_data_chip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:epic_material_pack",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:fair_means",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:field_doctor",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:firefly",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:fourth_times_charm",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:fumo_25",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:functional_perk_data_chip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:galena",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:galena_ore",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ge_helmet_m_35",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:glock_17",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:glock_17_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:glock_18",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:glock_18_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:golden_hammer",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:gutshot_straight",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:hammer",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:hand_grenade",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:handgun_ammo",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:handgun_ammo_box",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:handsome_goggles",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:he_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:head_seeker",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:heal_clip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:high_impact_reserves",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:hk_416",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:hk_416_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:homemade_shotgun",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:hpj_11_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:hunting_rifle",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:hunting_rifle_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:igla_9k38",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:igla_9k38_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:incendiary_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:insidious",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:insidious_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:intelligent_chip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:iron_action",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:iron_barrel",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:iron_powder",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:iron_spring",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:iron_trigger",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:javelin",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:javelin_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:javelin_missile",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:jhp_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:jump_pad",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:k_98",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:k_98_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:kill_clip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:killing_tally",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:knife",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:large_battery_pack",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:large_motor",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:lead_block",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:legendary_blueprint_data_chip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:legendary_material_pack",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:longer_wire",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:lucky_container",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:lunge_mine",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_1911",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_1911_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_2_hb",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_2_hb_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_4",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_4_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_60",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_60_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_79",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_79_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_870",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_870_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_98b",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:m_98b_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:magnificent_howl",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:marlin",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:marlin_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:medical_kit",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:medium_battery_pack",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:micro_missile",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:military_shovel",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:minigun",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:minigun_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:mk_14",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:mk_14_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:mk_42_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:mle_1934_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:monster_hunter",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:mosin_nagant",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:mosin_nagant_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:motor",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:mp_443",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:mp_443_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:mp_5",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:mp_5_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:netherite_action",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:netherite_barrel",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:netherite_hammer",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:netherite_spring",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:netherite_trigger",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ntw_20",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ntw_20_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:one_two_punch",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:parachute",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:phase_penetrating_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:phosphorus_flame_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:poisonous_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:potion_mortar_shell",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:powerful_attraction",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:powerful_cooler",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ptkm_1r",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:qbz_191",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:qbz_191_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:qbz_95",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:qbz_95_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ql_1031",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ql_1031_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:rare_blueprint_data_chip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:rare_material_pack",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:raw_galena_block",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:raw_scheelite_block",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:raw_silver",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:raw_silver_block",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:reforging",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:reforging_table",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:regeneration",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:repair_tool",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:rgo_grenade",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:riot_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:rpg",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:rpg_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:rpg_rocket_standard",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:rpg_rocket_tbg",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:rpk",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:rpk_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ru_chest_6b43",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ru_helmet_6b47",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:scheelite",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:scheelite_ore",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:secondary_cataclysm",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:secondary_cataclysm_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:senpai_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:sentinel",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:sentinel_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:shortcut_pack",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:shotgun_ammo",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:shotgun_ammo_box",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:silver_block",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:silver_bullet",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:silver_ingot",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:silver_ore",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:sks",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:sks_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:slime_covered_leather",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:sniper_ammo",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:sniper_ammo_box",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:steel_action",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:steel_barrel",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:steel_block",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:steel_coil_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:steel_hammer",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:steel_ingot",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:steel_pipe",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:steel_plate",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:steel_spring",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:steel_trigger",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:subsistence",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:super_star_shooter",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:super_star_shooter_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:superb_blueprint_data_chip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:superb_material_pack",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:svd",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:svd_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:t_baton",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:target_deployer",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:target_lock",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:taser",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:taser_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:taser_electrode",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:thermal_imaging_goggles",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:tm_62",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:trachelium",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:trachelium_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:transcript",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:tungsten_block",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:tungsten_ingot",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:tungsten_powder",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:turbo_charger",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:us_chest_iotv",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:us_helmet_pasgt",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:vector",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:vector_blueprint",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:vehicle_gun",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:virtual_blueprint_data_chip",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:virtual_material_pack",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:volt_overload",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:vorpal_weapon",
       "required": false
     },
     {

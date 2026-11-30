@@ -1,0 +1,17 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "aircraft",
+  "inputs": [
+    "72 superbwarfare:small_battery_pack",
+    "24 #c:storage_blocks/steel",
+    "3 superbwarfare:heavy_armament_module",
+    "640 #minecraft:wool",
+    "5 oritech:motor",
+    "5 superbwarfare:large_propeller",
+    "minecraft:flower_pot",
+    "minecraft:white_tulip"
+  ],
+  "result": {
+    "entity": "superbwarfare:kirov"
+  }
+}

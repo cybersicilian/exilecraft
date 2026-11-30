@@ -130,21 +130,6 @@
           "functions": [
             {
               "count": {
-                "max": 12,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:arrow",
-          "type": "minecraft:item",
-          "weight": 8
-        },
-        {
-          "functions": [
-            {
-              "count": {
                 "max": 6,
                 "min": 2,
                 "type": "minecraft:uniform"

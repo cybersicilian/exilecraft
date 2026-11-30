@@ -1,0 +1,10 @@
+{
+  "entity": "mobs_of_mythology:drake",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_badlands",
+    "#c:is_desert"
+  ]
+}

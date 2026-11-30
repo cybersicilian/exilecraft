@@ -12,7 +12,6 @@ deletes those files again on the next run, so a run is a clean regeneration.
 """
 import json
 import re
-import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -24,7 +23,6 @@ LEDGER = HERE / 'ported-files.txt'
 NS = 'terramity'
 
 sys.path.insert(0, str(HERE))
-import nbt  # noqa: E402
 import structures  # noqa: E402
 
 
@@ -55,6 +53,13 @@ class Writer:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)
         self.written.append(rel)
+
+    def path(self, rel):
+        """A path to write rel to, recorded in the ledger; for writers that need a file, not bytes."""
+        out = RES / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        self.written.append(rel)
+        return out
 
     def json(self, rel, obj):
         self.bytes(rel, (json.dumps(obj, indent=2, ensure_ascii=False) + '\n').encode('utf-8'))
@@ -131,7 +136,7 @@ def port_assets(jar, w, blocks, items, entities):
 
 
 def port_lang(jar, w, blocks, items, entities, extra_keys):
-    wanted = {f'block.{NS}.{b}' for b in blocks} | {f'item.{NS}.{i}' for i in items + blocks}
+    wanted = {f'block.{NS}.{b}' for b in blocks} | {f'item.{NS}.{i}' for i in items}
     wanted |= {f'entity.{NS}.{e}' for e in entities} | set(extra_keys)
     for n in jar.glob(f'assets/{NS}/lang/', '.json'):
         lang = jar.json(n)
@@ -177,13 +182,23 @@ def port_recipes(jar, w, kept):
         print('recipes left out (ingredient cut):', '; '.join(skipped))
 
 
-def port_block_loot(jar, w, blocks):
+def self_drop(bid):
+    return {'type': 'minecraft:block', 'random_sequence': f'{NS}:blocks/{bid}', 'pools': [{
+        'rolls': 1.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
+        'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{bid}'}]}]}
+
+
+def port_block_loot(jar, w, blocks, kept):
+    """Upstream's block tables, less cut drops; a block whose only drop was cut drops itself instead."""
     for bid in blocks:
         n = f'data/{NS}/loot_tables/blocks/{bid}.json'
-        if jar.has(n):
-            w.json(f'data/{NS}/loot_table/blocks/{bid}.json', jar.json(n))
-        else:
-            print('loot: no upstream table for', bid)
+        table = jar.json(n) if jar.has(n) else None
+        if table is not None:
+            dropped = structures.filter_loot(table, kept)
+            if dropped and not table['pools']:
+                print(f'loot blocks/{bid}: drops itself (its drop {", ".join(dropped)} is cut)')
+                table = None
+        w.json(f'data/{NS}/loot_table/blocks/{bid}.json', table or self_drop(bid))
 
 
 TAG_BY_SHAPE = {'slab': ['minecraft:slabs'], 'stairs': ['minecraft:stairs'], 'wall': ['minecraft:walls'],
@@ -220,7 +235,7 @@ def main():
     port_assets(jar, w, blocks, items, entities)
     port_lang(jar, w, blocks, items, entities, keep.get('lang', []))
     port_recipes(jar, w, blocks + items)
-    port_block_loot(jar, w, blocks)
+    port_block_loot(jar, w, blocks, set(blocks + items))
     write_block_tags(w, table)
     structures.port(jar, w, keep.get('structures', {}), set(blocks), set(entities))
     for sound in keep.get('sounds', []):

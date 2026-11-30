@@ -7,7 +7,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -31,6 +33,14 @@ public final class Terramity {
     public Terramity(IEventBus modBus) {
         PortBlocks.register(modBus);
         TABS.register(modBus);
+        modBus.addListener(Terramity::commonSetup);
+    }
+
+    private static void commonSetup(FMLCommonSetupEvent event) {
+        // TerraBlender is optional: without it the Scorched Caves simply don't generate.
+        if (ModList.get().isLoaded("terrablender")) {
+            event.enqueueWork(com.cybersicilian.terramity.world.ScorchedCavesRegion::register);
+        }
     }
 
     public static ResourceLocation id(String path) {

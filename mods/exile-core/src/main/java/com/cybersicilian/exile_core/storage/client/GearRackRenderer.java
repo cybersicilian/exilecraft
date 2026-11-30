@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.storage.client;
 
+import com.cybersicilian.exile_core.alchemy.client.BrewBottles;
 import com.cybersicilian.exile_core.storage.GearRackBlock;
 import com.cybersicilian.exile_core.storage.StorageBoxBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -14,9 +15,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What a gear rack holds, drawn where it hangs (#389): a weapon rack's four pieces upright side by side, blade or head
- * up, against its board; an armour rack's set down its post, head to feet, facing out. Other storage boxes draw
- * nothing here.
+ * What a rack holds, drawn where it is kept (#389): a weapon rack's four pieces upright side by side, blade or head
+ * up, against its board; an armour rack's set down its post, head to feet, facing out; a brew shelf's places as small
+ * groups of bottles on its two boards; set-down brews one bottle to a corner ({@link BrewBottles}). Other storage
+ * boxes draw nothing here.
  */
 public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlockEntity> {
     public GearRackRenderer(BlockEntityRendererProvider.Context ctx) {}
@@ -28,23 +30,44 @@ public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlo
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(-state.getValue(GearRackBlock.FACING).toYRot()));
-        for (int i = 0; i < GearRackBlock.PLACES; i++) {
+        GearRackBlock.Kind kind = rack.kind();
+        int seed = (int) box.getBlockPos().asLong();
+        for (int i = 0; i < kind.places(); i++) {
             ItemStack stack = box.getItem(i);
             if (stack.isEmpty()) continue;
+            int col = i % kind.cols, row = i / kind.cols;
             pose.pushPose();
-            if (rack.kind() == GearRackBlock.Kind.WEAPONS) {
-                // across the board, left to right as you face it; a sword's icon runs corner to corner, so turn it upright
-                pose.translate(-0.375 + i * 0.25, 0.55, 0.06);
-                pose.mulPose(Axis.ZP.rotationDegrees(45));
-                pose.scale(0.7f, 0.7f, 0.7f);
-            } else {
-                pose.translate(0, 0.86 - i * 0.24, 0.12);
-                pose.scale(0.42f, 0.42f, 0.42f);
+            switch (kind) {
+                case WEAPONS -> {
+                    // across the board, left to right as you face it; a sword's icon runs corner to corner, so turn it upright
+                    pose.translate(-0.375 + col * 0.25, 0.55, 0.06);
+                    pose.mulPose(Axis.ZP.rotationDegrees(45));
+                    pose.scale(0.7f, 0.7f, 0.7f);
+                    item(box, stack, pose, buffers, light, seed + i);
+                }
+                case ARMOUR -> {
+                    pose.translate(0, 0.86 - row * 0.24, 0.12);
+                    pose.scale(0.42f, 0.42f, 0.42f);
+                    item(box, stack, pose, buffers, light, seed + i);
+                }
+                case BREWS -> {
+                    // three places across the 14-pixel inside, standing on the top board (row 0) or the bottom one
+                    pose.translate(((col + 0.5) / kind.cols - 0.5) * 14 / 16.0, row == 0 ? 8 / 16.0 : 1 / 16.0, -3.5 / 16.0);
+                    BrewBottles.group(stack, 0.55, pose, buffers, light, box.getLevel(), seed + i);
+                }
+                case SET_DOWN -> {
+                    // one to a corner: row 0 is the front, toward the side the group faces
+                    pose.translate(col == 0 ? -0.22 : 0.22, 0, row == 0 ? 0.2 : -0.2);
+                    BrewBottles.bottle(stack, 1.0, pose, buffers, light, box.getLevel(), seed + i);
+                }
             }
-            Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY,
-                    pose, buffers, box.getLevel(), (int) box.getBlockPos().asLong() + i);
             pose.popPose();
         }
         pose.popPose();
+    }
+
+    private static void item(StorageBoxBlockEntity box, ItemStack stack, PoseStack pose, MultiBufferSource buffers, int light, int seed) {
+        Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY,
+                pose, buffers, box.getLevel(), seed);
     }
 }

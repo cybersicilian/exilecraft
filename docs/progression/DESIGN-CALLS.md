@@ -167,6 +167,29 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
    Tinker Station (#628). Armor trims already work on traveler's, plate and slime armor (`TrimGameTest`); the smithing
    table does not take Tinkers armor.
 
+## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
+
+The agents' defaults under Ian's direction. Each is applied in `docs/gemcutting-and-jewelry.md`, and code follows in
+#683-#685.
+
+1. **Gems drop rough.** Options: (a) the same Apotheosis item, uncut until a component marks it cut; (b) a new rough
+   item for every gem kind; (c) no rough stones, with cutting only upgrading rarity. Recommend (a): it adds no items,
+   and the perk tree already cuts raw gems. Default applied: (a).
+2. **The pattern comes from the rarity, not from a choice.** The stone shows what it can become (cabochon up to
+   brilliant), so no menu or cycling is needed. The Lapidary 30 perk (Facet Choice) is the only choice. Default
+   applied.
+3. **A poor cut costs a rarity, not a number.** Grinding past the line drops one rarity, and grinding through the
+   middle gives dust. The cut grade feeds the jewel's grade under the existing `ToolGrade` rule. Default applied.
+4. **Jewels are Tinkers builds**: band, setting and chain are parts on the existing stat types, made at the anvil or in
+   a clay mould and seated on the assembly bench. The settings are the sockets. Default applied.
+5. **Only silver and electrum bands have a verb** (warding; Resonance for spell gems), taken from material roles. Other
+   metals give plain bands until #404 gives them a worn verb. Default applied.
+6. **Socketing moves to the vise.** Prying is free, but below Gemcutting 20 it cracks the gem. The Sigil of Withdrawal
+   is the paid way to lift gems whole. The Vials of Extraction and Expulsion are cut (one job each). The smithing table
+   refuses gems. Default applied.
+7. **The Salvaging Table stays** for now. Breaking affixed gear into rarity materials is a different job; whether the
+   grindstone takes it over is a separate call.
+
 ## late-tech
 
 1. **Which mod owns space.** (a) Cosmonautics owns crewed rockets, orbit and the Moon; CelesTech owns uncrewed missions,
@@ -663,17 +686,18 @@ Added at Ian's request on 2026-11-29 and fitted under the wire-in pass. Generato
    to the cutting board, and its flour and oil move to Create milling. Its rice, tomato, lettuce, chili, flour, dough,
    fried egg, cooked rice and straw bale merge into the pack's own versions, and the tags that only it filled now
    hold the pack's item. Its knives, sickle, farmer clothes and straw hats are cut (rule 6), its trash can goes for
-   TrashSlot, and its scarecrow for Farm & Charm's. 269 station recipes are off: the ones that only repeat another
+   TrashSlot, its scarecrow for Farm & Charm's, and its kitchen shelf (it needs the cut dispenser) for Handcrafted's
+   shelves. 269 station recipes are off: the ones that only repeat another
    station's job. That covers the wok cooking vanilla meat, the millstone grinding ores, gems, emeralds and dyes, and
    the drying tray turning mud into clay or dyeing concrete.
 3. **One wok: Kaleidoscope's or Wok & Bowl's.** Both add a wok and a stir-fry cuisine. Options: (a) Kaleidoscope's
    in-world wok, with Wok & Bowl's dishes folded in or cut in #579; (b) Wok & Bowl's. Recommend (a): Kaleidoscope's
-   wok is cooked in the world, not in a menu (rule 4), and has about 200 recipes. Default: Kaleidoscope's wok kept,
-   with Wok & Bowl left to #579.
+   wok is cooked in the world, not in a menu (rule 4), and has about 200 recipes. **Decided (Ian, 29 Nov 2026): (a),
+   Kaleidoscope's wok.** Wok & Bowl's wok and stir-fry dishes are cut or folded in by its pass (#579).
 4. **One cheese: Expanded Delight's casks, Meadow's wheels or Brewin' and Chewin's wheels.** Options: keep the cask
    (milk ages in a cask), keep Meadow's cheese forms, or keep Brewin' and Chewin's ripening wheels. Recommend the cask:
-   it is the only one with no menu, and it already makes goat cheese. Default: the casks are kept, and the other two
-   are left to their own passes (#579 for Meadow).
+   it is the only one with no menu, and it already makes goat cheese. **Decided (Ian, 29 Nov 2026): the casks.** Meadow's
+   and Brewin' and Chewin's cheeses merge into the cask's in their own passes (#579 for Meadow).
 5. **The Lost Castle is the End's herald.** It stands only in the Outlands ring (Act 7): amethyst canyon (guaranteed
    there), cloud forest, haze mountain, mirage isles, glacial chasm and alpha islands. It spawns 160 chunks apart (the
    mod ships 300). Its chests lose vanilla gear and XP bottles, and the emerald becomes gold coins. Its throne and
@@ -712,7 +736,9 @@ Ruled by Ian, 2026-11-29 (question cards): calls 1, 3 and 9 below.
    applied; tuned in the #569 tour.
 8. **Bygone Nether is Eternal Nether.** Bygone Nether has no 1.21.1 build, and Eternal Nether is its maintained
    continuation. Bygone's fortress (Bygone Fortress Plus) against YUNG's Better Nether Fortresses: Ian answered
-   "intersect", which is waiting on what he means. Until then YUNG's fortress stands alone.
+   "intersect", then picked "Bygone mobs in YUNG's": Bygone Fortress Plus has no 1.21.1 build, so YUNG's keeps the
+   fortress layout and Eternal Nether's Wither Skeleton Knights (weight 4) and Wex (3) join its monster pool, with
+   wither skeletons thinned from 8 to 5 (`data/betterfortresses/worldgen/structure/fortress.json`).
 9. **The fence hop is earned through Agility (Ian).** Jump Over Fences stays, and an Exile Core hook (#670) gates the
    hop by Agility level (default 10). Until it lands the hop is free. Weapon Master and Explosive Enhancement are kept
    as shipped. Weapon Master's banner and back slots are checked at the boot (#647).
@@ -776,6 +802,10 @@ Ian asked for these four; the calls below were made against the rules and are ap
    made). Kept as its own verbs: corrugated metal that rusts, copper lamps that weather, seaglass beachcombing (the only
    glass found, not smelted), marine fossils, quoins, the cash register (a shop till) and the Nautilus Golem (a
    player-built sea guard, Act 1). Seastone has no recipe or worldgen upstream: hidden as creative-only.
+8. **The Nautilus Golem joins the golem automata** (Ian: "Bring it into the functional golems pane"). Its verb is guard
+   at sea: it follows boats as its mod has it, and a charged Resonance cell makes it a guard toward town Safety (the
+   `automata/guard` tag), so a harbour can be guarded from the water. Its cell isn't drawn on its GeckoLib model yet (#676).
+9. **Convenient Decor is left out** (Ian): Fabric only, All Rights Reserved, no port (#601).
 
 ## aether (#633-#636)
 
@@ -806,3 +836,126 @@ Ian asked for these four; the calls below were made against the rules and are ap
    Crankbow, Harpoon, Ricoshield and Spectralibur cut to Tinkers (their verbs carried by the quick-charge, grapple and
    reflecting modifiers), the Wicked Mask kept as a disguise, not armour. Its 20 mobs carry Systema names
    (`tools/bestiary/species.csv`).
+## mods added 2026-11-29: Ube's Delight, Miner's Delight, Incubation (#598, #599)
+
+Ian asked for all three ("Ube's Delight plz", "AND Miner's Delight", Incubation "extended to all birds"). Fitted under
+the wire-in pass by `tools/progression/generators/food/fit_ube_miners_incubation.py`. Boot check deferred to #632.
+
+1. **Ube's Delight keeps its crops, crates, dishes and the baking mat.** Verb: Filipino cooking, and rolling dough flat
+   on a mat. One rolling pin, the wooden one: the iron, gold, diamond and netherite pins are stat tiers (rule 6). Its
+   kalan is a second stove, cut for Farmer's Delight's (as Kaleidoscope's was). Baking-mat recipes for vanilla bread,
+   cake, cookies, pies, pasta and dough repeat the crafting grid and are off. Let's Do Bakery's rolling pin still
+   doubles the wooden one; settle which stays in #579.
+2. **Miner's Delight keeps the cave larder.** Verb: cooking what caves give, meaning cave carrots, arthropods, bat
+   wings, spider legs and silverfish eggs. Ocean's Delight owns squid (Crabber's tentacles went the same way), so
+   Miner's whole squid and glow squid drops are off (7 loot modifiers). Its tentacles, stuffed squid and tentacle on a
+   stick merge into Ocean's. Baked tentacles, takoyaki and the squid sandwich stay and take Ocean's tentacles through
+   `c:foods/tentacles`.
+3. **Miner's copper pot is cut** for Farmer's Delight's cooking pot. It was a second pot serving the same soups in
+   copper cups, so the cups and the 15 cup soups merge into their bowls. Option: bring it back if a portable-meal verb
+   (soup carried into the mine) is wanted.
+4. **Gossypium (cotton) is off,** as Rustic Delight's was (#605). The wild cave carrot now yields carrots only. Its moss
+   item only remade moss carpet and mossy blocks: cut.
+5. **Incubation keeps its hay and twig nests** (verb: birds lay into them; every bird, #599), egg crates and scrambled
+   eggs. Its fried egg is Farmer's Delight's. Farm & Charm's chicken nest is a second nest: settle it in #579.
+
+## warfare
+
+Superb Warfare, added 2026-11-29 for base defence (`docs/warfare.md`). Ruled by Ian the same day: every vehicle stays,
+late (Acts 9-10); all four defence groups go in; every perk becomes a gun modifier at the vise (#609). The calls below
+are the design-rule pass that followed (defaults applied in `ledger/warfare.csv` and `warfare_gen.py`).
+
+1. **Laser tower cut for Guardian Beam.** Both are self-aiming beams that need no ammunition (rule 1). Options: (a) cut
+   the laser tower; (b) cut Guardian Beam Defense's turrets. Applied: (a); Guardian Beam is Create-powered and already
+   on the ladder at Acts 3 and 5.
+2. **The CIWS is Act 7 and shoots down incoming fire.** Its verb is `superbwarfare:destroyable_projectile`: it
+   intercepts missiles and bombs, and the pack adds ghast and blaze fireballs and wither skulls to the tag, so it answers
+   the Cinder Host's fire and, once they exist, the Starfall bombards' shells (add their entity to the tag, #557).
+   Fliers are the storm lens's at Act 5, so the CIWS waits for Act 7 (Oritech motor, the FE grid). Option: Act 5 as
+   Storm Night's anti-air. Applied: Act 7.
+3. **EDD cut for the claymore; FuMO25 radar cut for fire control.** Each repeats a kept piece (a tripwire charge; a
+   fire-control system). Applied: cut.
+4. **Sandbags and dragon teeth at Act 3, not 1.** Sandbags take blast resistance 20 (stone bricks 6) and dragon teeth
+   500, for sand and paper or smooth stone. At Act 1 they would make the Undermining (Act 3) trivial before it comes.
+   Applied: Act 3, the Undermining's act; barbed wire stays Act 1.
+5. **Metals by role, not as act gates (rule 11).** The first pass added cobalt, titanium and prometheum to the
+   assembling table's recipes as act gates. Now: motors are the pack's (Crafts and Additions' electric motor for the
+   small one, Oritech's nickel motor for the large); battery packs are lead-acid (lead for iron); the Annihilator's
+   and heavy armament's netherite is cemented carbide (tungsten: carbide armor); plastic before Act 7 is copper for
+   the detonator (a switch) and brass for the monitor and drone (instruments). The acts are held by Engineering's
+   level by act at the assembling table. #611 (an Act 10 metal) is moot.
+6. **One battery pack.** The medium and large packs are the small pack ×9 and ×36 with bigger numbers (rule 2).
+   Applied: cut, and recipes take 9 or 36 small packs.
+7. **Explosions break no blocks.** `explosion_destroy` and projectile block damage off, and vehicles crush only soft
+   blocks, so the pack's own mortars, mines and tanks never breach a wall. Option: keep block damage for C4 (demolition).
+   Applied: off; C4's verb is a remote blast that spares the wall.
+8. **The vehicle assembling table keeps its menu (rule 4).** It takes six to eight stacks of parts per build; no in-world
+   bench in the pack does that. Option: build emplacements on Create's mechanical crafters. Applied: the menu stays.
+9. **Vehicles beside Create Aeronautics.** Both make vehicles (rule 1). Ian kept every Superb Warfare vehicle; the split
+   recorded is that Aeronautics builds transport from blocks, and Superb Warfare's are the armed, armored war machines
+   of Acts 9-10.
+
+## mods added 2026-11-29: Goety's Delight (#680)
+
+Ian chose to add it (question card, 2026-11-29). Settled by `tools/progression/generators/food/fit_goetydelight.py`;
+rows in `ledger/food.csv`, removals in the hand rule file `exile_core/exile/recipe_rules/goetydelight.json`.
+
+1. **Keep the necromancer's kitchen** (verb: cooking Goety's larder). Its dishes cook on Farmer's Delight's pot and
+   board from ectoplasm, corpse maggots, spider eggs and the ectoplasmic melon, so they open with necromancy at Act 5
+   (Cooking 30). Ritual-made dishes and feasts stay at the dark altar and move with Goety's crafting rituals (#646).
+   Nutrition by kind in `exile/foods/goetydelight.json`; drinks count as sweets until the beverage family takes them.
+2. **Keep its five farming foci** (grass cutting, hoe, laowang, love and fertility, rich soil) as Goety spells at the
+   dark altar, Channeling, like Goety's own foci.
+3. **Cut, rule 6:** five knives and the Marble OP Sword (gear family); three brushes are the vanilla brush in metal.
+4. **Cut, one mod per job:** the night and shade stoves (Farmer's Delight's stove), the cursed ingot pot (the cooking
+   pot), the marble set, dripmarble and the marble focus (Goety owns marble), the 28 dolls (head cosmetics: Simple Hats).
+5. **Cut, rules 1, 5 and 8:** smithing shortcuts to crying obsidian, dark metal and the pithos; the echo shard rituals;
+   the soul affix, healing and mending enchant rituals; its potion amplifier and goety:brewing recipe go with Goety's
+   brewing.
+6. **Ectoplasmic melon fields** (its one structure) keep the mod's placement until the rings place it; checked with the
+   other in-game checks (boot test deferred to #632).
+
+## fauna: Mobs of Mythology (#604)
+
+Wired through `tools/progression/generators/fauna/fauna_wave3.py` on 2026-11-29 (wire-in pass; boot check deferred to
+#632). Defaults applied in the fauna ledger and data pack.
+
+1. **Acts by danger and place.** Sporeling 0 (swamp, harmless), Chupacabra and Kobold 1, Kobold Warrior and Pegasus 2,
+   Drake, Basilisk and Automaton 3. None is a boss: they are ordinary monsters of their act, so the bosses family is
+   unchanged. Option: make the Automaton the guardian mini-boss of its ruin if a play-test finds it too easy.
+2. **One bronze.** Its shapeless four-copper-four-iron bronze ingot is cut (rules 1 and 7). Its ingot and block stay as
+   `#c:` bronze, which Almost Unified folds into the pack's bronze. Automatons, rare in mountain ruins, drop 3-5 ingots:
+   a finite Act 3 find, not a second alloy route.
+3. **Gear and coins.** The Kobold Spear is cut (rule 6; Tinkers spears). Kobold Warriors' emeralds become copper coins
+   (rule 8). The mythical guide book is hidden (rule 4), and so is the unfinished Wendigo's spawn egg.
+4. **Mounts stay.** The Pegasus can be ridden and the Drake and Basilisk can be tamed, as shipped. Check the Pegasus's
+   flight against the travel acts (Aeronautics and the Gale Orrery's wings) in the boot after the wave (#632).
+
+## alchemy: brews in the world, the brew shelf and set-down bottles (#686)
+
+Ian asked for placeable potions and a potion shelf that shows what it holds, with potions stackable on the shelf. The
+pack's potions are Exile Core's brews (flasks, draughts and coatings, `BrewItem`), not vanilla potions.
+
+1. **Built in Exile Core, on the armory racks.** No pack mod places our brews: Supplementaries' item shelf is cut
+   (Handcrafted's shelves are the display shelf), Amendments places no bottles, Macaw's Holidays' potions are fixed
+   decor, and Ars Nouveau's potion jar holds vanilla potion liquid. The shelf and the set-down group are two more kinds
+   of `GearRackBlock` (`BREWS`, `SET_DOWN`), so they share the racks' storage box, client sync, renderer and the
+   items-only and nearby-storage rules.
+2. **Keep the brew shelf; its verb is keeping brews in sight, stacked.** Handcrafted's shelves stay the shelf for
+   showing any one item. The brew shelf holds only `#exile_core:racks/brews`, and nearby storage and the recipe rack
+   read it, as they read the weapon rack.
+3. **"Stackable" means bottles of one brew share a place.** A place holds up to 8 (a sensible default), capped by the
+   brew's own stack size: draughts and coatings stack to 16 already, and flasks stay one to a place because each carries
+   its own charges. The shelf draws one, two or three bottles per place. One use puts in as many as fit, an empty hand
+   takes one back, and sneaking opens the row (fewer clicks).
+4. **Setting down: sneak-use a brew on the top of a block,** up to four to a block, one to a corner. The group has no
+   item or recipe; the bottles are its drops. It can be walked through and is knocked over when the block below goes.
+   The tag is the extension point: vanilla potions stay out because there is no brewing stand.
+5. **A brew's liquid is coloured by its brew, not its kind.** `BrewItem.tint` now picks one of 12 muted mid shades of
+   palette ramps by the first effect. Sludge stays sludge green, and a brew with no effect is glass-coloured water. It
+   was red for flasks, blue for draughts and amber for coatings, and that blue and amber sat inside the Resonance and
+   ember colours the Cohesion rules keep for glow. The vessel's shape now shows the kind, both on the icon and on the
+   shelf.
+6. **No Chipped or per-wood variants.** Every rack is a single block in oak planks and stripped oak, and crates are the
+   per-wood storage. If per-wood racks are wanted, they come for all the racks at once.
+7. **Act 0**, from planks and sticks at the stump, as the weapon rack is: the clay cauldron makes draughts at Act 0.

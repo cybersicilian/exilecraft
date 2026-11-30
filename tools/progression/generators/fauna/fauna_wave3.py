@@ -1,4 +1,4 @@
-"""Fauna wave 3: Spawn 4.0.8 (`spawn`) and Species 4.1 (`species`), in the same shapes as fauna_table.py.
+"""Fauna wave 3: Spawn 4.0.8 (`spawn`), Species 4.1 (`species`) and Mobs of Mythology 3.1.0 (`mobs_of_mythology`), in the same shapes as fauna_table.py.
 
 fauna_table.py merges every block below into its own tables, so gen_fauna.py, hostile_book.py and book_lines.py treat
 the two mods like the seven before them. What is new here, and general enough for any later wave:
@@ -65,6 +65,16 @@ bewereager 2 m minecraft:overworld
 cliff_hanger 1 m minecraft:overworld
 leaf_hanger 1 m minecraft:swamp,minecraft:mangrove_swamp,minecraft:lush_caves
 flaminco 0 c minecraft:swamp,minecraft:mangrove_swamp,minecraft:river,minecraft:beach
+""",
+    "mobs_of_mythology": """
+sporeling 0 c #c:is_swamp
+chupacabra 1 m #c:is_temperate/overworld,#c:is_hot/overworld
+kobold 1 m #c:is_wet/overworld,#c:is_swamp
+kobold_warrior 2 m #c:is_wet/overworld,#c:is_swamp
+pegasus 2 c #c:is_mountain
+drake 3 m #c:is_badlands,#c:is_desert
+basilisk 3 m #c:is_badlands
+automaton 3 m mobs_of_mythology:automaton_structure
 """,
 }
 
@@ -183,6 +193,21 @@ ITEMS = [
     ("species:advanced_potion", "hide", "-", UNUSED, "", "No lang, loot or recipe in 4.1"),
     ("species:tide_monk_*", "hide", "-", UNUSED, "", "Unfinished mob: no lang and no spawn"),
     ("species:fractured_spawn_egg", "hide", 0, "Creative only", "", "The Fracture has no natural spawn"),
+    # Mobs of Mythology 3.1.0 (Ian, 2026-11-29; #604): catch-all first, later rows win
+    ("mobs_of_mythology:*", "keep", 1, "Dropped by its mob", "", "Catch-all; rows below override"),
+    ("mobs_of_mythology:*_spawn_egg", "hide", 0, "Creative only", "", "Every mob has its own mob: row"),
+    ("mobs_of_mythology:wendigo_spawn_egg", "hide", "-", UNUSED, "", "Unfinished mob in 3.1.0: an egg with no entity name"),
+    ("mobs_of_mythology:mythical_guide_book", "hide", "-", "Guide books are hidden (rule 4)", "the Ledger's bestiary", ""),
+    ("mobs_of_mythology:kobold_spear", "cut", "-", GEAR, "Tinkers spears", "Kobold Warriors' 20% drop leaves their loot"),
+    ("mobs_of_mythology:bronze_ingot", "keep", 3, "Automatons drop 3-5", "",
+     "Tagged c:ingots/bronze, so Almost Unified folds it into the pack's one bronze; its copper-and-iron recipe is cut"),
+    ("mobs_of_mythology:bronze_block", "keep", 3, "Nine bronze ingots", "", "Tagged c:storage_blocks/bronze (Almost Unified)"),
+    ("mobs_of_mythology:bronze_block_cut", "keep", 3, "A bronze block", "", "Decor"),
+    ("mobs_of_mythology:cut_bronze_block", "keep", 3, "A bronze block", "", "Decor"),
+    ("mobs_of_mythology:gear", "keep", 3, "Automatons drop 0-2; or four bronze ingots", "", "The automaton's part"),
+    ("mobs_of_mythology:automaton_head", "keep", 3, "Automatons, as a head", "", "Trophy"),
+    ("mobs_of_mythology:basilisk_head", "keep", 3, "Basilisks, as a head", "", "Trophy"),
+    ("mobs_of_mythology:drake_egg", "keep", 3, "Drakes in the badlands and deserts", "", "Hatches a tameable drake"),
     # Naturalist items left with no source by the dedupe above
     ("naturalist:anglerfish", "hide", "-", "Only Naturalist's anglerfish dropped it; Spawn's angler fish replaces it", "spawn:angler_fish", ""),
     ("naturalist:cooked_anglerfish", "hide", "-", "Only Naturalist's anglerfish dropped it; Spawn's angler fish replaces it", "spawn:angler_fish", ""),
@@ -211,6 +236,8 @@ RECIPE_CUTS = [
     ("species:bone_meal_from_werefang", "minecraft:bone_meal", "Second recipe for bone meal"),
     ("species:chain_from_broken_links", "minecraft:chain", "Second recipe for chain, past the forge"),
     ("species:leather_from_frozen_meat", "minecraft:leather", "Leather is tanned on the drying rack"),
+    ("mobs_of_mythology:bronze_ingot", "the pack's bronze (Act 3 alloy)",
+     "Shapeless four copper and four iron: a second bronze route, and the wrong alloy (rules 1 and 7)"),
     ("species:brown_wool_from_frozen_hair", "minecraft:white_wool (dyed)", "Second recipe for wool"),
 ]
 
@@ -232,6 +259,8 @@ PLACES = [
     ("structure:species:wraptor_coop", "structure", 5, "Warped forest", "Wraptors and their eggs"),
     ("structure:species:spectralibur_chamber", "structure", 3, "Forests", "The spectre challenge; its sword is a hook row"),
     ("structure:species:libra", "structure", 1, "Taiga, mountains and dark forest", "Its chest loses the XP bottle"),
+    ("structure:mobs_of_mythology:automaton_structure", "structure", 3, "Mountains (rare: spacing 50, frequency 0.1)",
+     "An automaton's ruin; its guardian drops bronze and gears"),
 ]
 
 # Whole files the family replaces: (ledger id, kind, act, gate, change, replaced_by, notes, {data path: body}).
@@ -276,7 +305,7 @@ OVERRIDES = [
 ]
 
 # Loot of these namespaces: emeralds become copper coins (rule 8), XP bottles and vanilla gear leave (rules 6 and 8).
-LOOT_SWAP_NAMESPACES = ("spawn", "species")
+LOOT_SWAP_NAMESPACES = ("spawn", "species", "mobs_of_mythology")
 LOOT_SWAP = {"minecraft:emerald": "exile_commons:copper_coin", "minecraft:experience_bottle": None,
              "minecraft:golden_shovel": None, "minecraft:iron_shovel": None}
 
@@ -308,6 +337,9 @@ FOODS = {
         "ghoul_tongue": (80, 0, 4, 1, 0, "raw", "never", 0.8),
         "cracked_wraptor_egg": _COOKED(300, 12, 8, 2),
         "birtday_cake_slice": (200, 4, 1, 2, 0, "cooked", "cooked", 0),
+    },
+    "mobs_of_mythology": {
+        "chupacabra_meat": _RAW_MEAT(240, 10, 5), "cooked_chupacabra_meat": _COOKED(360, 14, 7),
     },
 }
 

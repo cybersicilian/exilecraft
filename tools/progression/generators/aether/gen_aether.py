@@ -37,7 +37,8 @@ OTHER_CUTS = {
 }
 LOOT_DROP = {"minecraft:experience_bottle", "minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_potion",
              "aether:golden_parachute", "aether:cold_parachute", "aether:life_shard", "aether:skyroot_poison_bucket",
-             "aether:skyroot_remedy_bucket", "aether:skyroot_bucket"}
+             "aether:skyroot_remedy_bucket", "aether:skyroot_bucket",
+             "minecraft:arrow"}  # vanilla arrows are hidden: Tinkers arrows replace them (vanilla ledger)
 VANILLA_GEAR = re.compile(r"^minecraft:(\w+_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|shield|trident|mace|fishing_rod)$")
 
 # The Altar's conversions, now in Botania's mana pool (mana per item).

@@ -13,6 +13,8 @@
    - [Build environment notes (moved from HANDOFF.md, 2026-11-29)](pack-state/04-moved-from-handoffmd-open-work-2026-11-29.md#build-environment-notes-moved-from-handoffmd-2026-11-29)
    - [Earlier state notes (2026-11-29)](pack-state/04-moved-from-handoffmd-open-work-2026-11-29.md#earlier-state-notes-2026-11-29)
 5. [Merged branches' status (2026-11-29)](pack-state/05-merged-branches-status-2026-11-29.md)
+6. [Moved from HANDOFF.md Current state (2026-11-29, third pass)](pack-state/06-moved-from-handoffmd-current-state-2026-11-29-third-pass.md)
+7. [Moved from HANDOFF.md Open work (2026-11-29, third pass)](pack-state/07-moved-from-handoffmd-open-work-2026-11-29-third-pass.md)
 
 
 ## Current state detail, 2026-11-29

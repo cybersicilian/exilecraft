@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bakery:dough",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:dough",
+      "required": false
+    }
+  ]
+}

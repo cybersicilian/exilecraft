@@ -56,6 +56,10 @@ among worn accessories for its own finds the mirror and runs it. The combined ac
 to a mirror (wear, a part used up) is written back to it first (`libs/exile-rules/.../accessory/Mirrors`,
 `compat/CuriosFusedMirrors`). A combination can't be taken apart, as in Terraria.
 
+## Jewelry
+
+Rings, pendants and circlets are accessories the player builds from Tinkers parts on the assembly bench. Their gems are set at the vise, and a jewel can be a part in a combination ([gemcutting-and-jewelry.md](gemcutting-and-jewelry.md), #684).
+
 ## Content
 
 Artifacts (MIT) gives about 45 Terraria-style accessories found in loot, campsites and mimics; their acts, cuts and
