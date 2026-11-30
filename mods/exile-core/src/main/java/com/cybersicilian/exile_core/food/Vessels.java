@@ -56,8 +56,8 @@ public final class Vessels {
     /**
      * The soft Cooking gate on a vessel's batch (#1085): Farmer's Delight's pot cooks on its own, so the gate the grid
      * crafts have ({@link RecipeSkills}, README rule 12) is paid as the meal finishes. True when a recipe_skills rule
-     * names {@code recipe} and the brewer, below its level, botches it ({@link RecipeSkills.Rule#reach}): the brewer is
-     * told and keeps the rule's XP, and the caller takes the meal back (the ingredients are spent). A batch with no
+     * names {@code recipe} and the brewer, below its level, botches it ({@link RecipeSkills.Rule#reach}): the vessel
+     * knocks for the brewer ({@link RecipeSkills#botched}), who keeps the rule's XP, and the caller takes the meal back (the ingredients are spent). A batch with no
      * brewer online never botches.
      */
     public static boolean botches(BlockEntity vessel, ResourceLocation recipe) {

@@ -54,14 +54,17 @@ Refusals and glances go only to the acting player; successes are heard by all ne
 | `Words.letter(player, title, from, body)` | news from elsewhere (an outpost's upkeep) | a sealed letter in the pack, with a rustle |
 | `Cue.no(player, entity)` | a creature won't (turns away, refuses service) | the knock and dust at its head |
 
-Bubbles are dialogue only, never figures or instructions; lists and figures go on a page.
+Bubbles are dialogue only, never figures or instructions; lists and figures go on a page. A merchant naming a price
+is dialogue (the market stall's quote, #1112); a table of prices is a page.
 
 ## Other homes for information
 
 - **Quests are Leads** in the Ledger's Leads spread (`docs/leads.md`): a quill scratch and the HUD quill mark when
   one changes, a red wax dab when one closes, never a toast or tracker text.
 - **First-steps hints** are written into the Ledger's **Notes** spread (`hints/ExileHints`, data in `exile/hints/*.json`).
-  The HUD shows only a quill mark. Story lines (sealed doors, Recall learned) are hint data too.
+  The HUD shows only a quill mark. Story lines (sealed doors, Recall learned, a form taken or lifted) are hint data too,
+  and so is the *why* behind a refusal the player meets again and again: fire a hint trigger beside the `Cue.no`
+  (a craft below its skill, a Trading Post outside a Market Hall) and the Notes say it once.
 - **The HUD** (`ledger/client/LedgerClient`): skill ticker is icon plus bar; a red bookmark flutters when picks wait;
   sickness is coloured drops by the body figure; the full adrenaline bar glints.
 - **Readable things are drawn on the block**: memorial and headstone text (`exile_legends/memorial/client/CarvedTextRenderer`).

@@ -3013,3 +3013,28 @@ are cut, item by item (#1134).
 3. **Ian's call:** a shield in the shield slot blocks as if held when the off hand is empty (drawn into the off hand
    for the block, back afterwards). Default applied: any item that can shield-block fits; the main hand's own use
    always comes first. See docs/accessories.md.
+
+## On-screen text from the 30 Nov wave, made diegetic (#1112, 30 Nov 2026)
+
+The action-bar audit (`tools/pack-audit/action_bar.py`, #518) failed on 22 calls. Every one became a Cue or Ledger
+note; none was allow-listed. Defaults applied:
+
+1. **The market stall's merchant quotes aloud.** "Bread, 3c apiece. I've 12 left." is a speech bubble over the merchant
+   (`Cue.say`), and the selected good shows as a ghost over the counter. A spoken price is dialogue, not a HUD figure
+   (`docs/feedback.md` now says so).
+2. **Why a refusal happened goes into the Ledger once.** The knock (`Cue.no`) is the feedback every time; the rule
+   behind it is a hint the first time: a craft below its skill (stump grid and cooking vessels, which also says what
+   the old "Botched it" line said, that practice steadies it) and a Trading Post outside a Market Hall (what a hall
+   needs). The skill and level a recipe wants are not shown at the moment of refusal; the Ledger's skill pages hold
+   them.
+3. **Flames in thin air fizzle** (hiss and smoke) when placed or relit in a flameless biome, instead of a line.
+4. **The weatherglass draught shows the sky to come** within five minutes, only to the drinker: drips before rain,
+   more as it nears; a far rumble too before a storm; glints of sun before the rain clears. Settled weather shows
+   nothing. The minutes and the season turn are no longer read out.
+5. **Plain knocks:** a full warband refusing a new member (at the member), a spell circle beyond the caster's or pen's
+   reach, and a spent found card fizzling in a cast. The factory port's role shows on its face; the wrench adds a
+   dust mark.
+6. **Forms' lines are Ledger notes,** not purple chat: `exile/hints/forms.json` (triggers `exile_core:form_gained`,
+   `form_cured`), so a form file no longer carries `gained` / `cured` text.
+7. **Allowed as text:** `/graphics` answers through its command source (a command's reply), and the Breeder's Loupe
+   reading opens as a parchment page (`Cue.read`), the home for lists and figures.
