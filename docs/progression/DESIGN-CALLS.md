@@ -2383,3 +2383,8 @@ update). One call per mod; each names the mod's one verb.
    looks of the lamp job Macaw's owns (decor 4-6), kept because they are the string's own lights. The ladder has no
    recipe (a creative reach helper) and is hidden. Act 1 from its iron and gold nuggets; glowstone is only the
    optional twinkle (Act 4), checked in its recipe code (`FLCraftingRecipes`: glowstone is an auxiliary ingredient).
+9. **Banner Flags (#880): keep.** Verb: a banner flies from a pole as a waving flag; hunt banners fly over a town,
+   as #299 planned. A data pack in a NeoForge jar: no items, one mechanic row. Its own hidden trigger advancements run
+   its functions and stay; the visible "Gurkis Datapacks" tab of tips is hidden (rule 4: the Ledger explains), by
+   overriding its nine `gurkis` advancements with no display and an impossible criterion. Cost: a tick function that
+   runs every tick and walks the flag item displays every seventh; fine for a town's flags, checked at #672.

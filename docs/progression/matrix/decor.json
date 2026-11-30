@@ -2,6 +2,25 @@
   "family": "decor",
   "about": "Building blocks and furniture. Each mod brings one verb: Handcrafted furnishes, Macaw's fills the pieces Handcrafted lacks, Chipped varies a block's look, Chisels & Bits carves it, FramedBlocks shapes a frame that copies any look, Copycats+ puts a look on a working Create part, Every Compat completes every wood, and the Create addons dress Create's metals and parts. Most are sinks: they end in rooms (exile_core:home counts them through exile/furniture/<mod>.json).",
   "mods": {
+    "bannerflags": {
+      "name": "Banner Flags",
+      "subsystems": {
+        "flags": {
+          "name": "Banners flown as flags",
+          "pillar": "build",
+          "act": 0,
+          "role": "Any banner, hunt banners included, placed on a pole flies as a waving flag.",
+          "takes": [
+            {
+              "from": "minecraft:building",
+              "via": "host",
+              "what": "a banner and a fence, wall or pole to fly it from"
+            }
+          ],
+          "leaf": "a look: the banner stays a banner"
+        }
+      }
+    },
     "fairylights": {
       "name": "Fairy Lighting",
       "subsystems": {

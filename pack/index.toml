@@ -760,6 +760,11 @@ hash = "fc8954e0d3fa66b917d2c84ee04d07b073a9eb6f719d09e1ff85527c1d61a10e"
 metafile = true
 
 [[files]]
+file = "mods/banner-flags.pw.toml"
+hash = "7492e147749b34eff686d3da300a0b98ce0b030be431e57e2feb392540b4c68b"
+metafile = true
+
+[[files]]
 file = "mods/barbeques-delight-forge.pw.toml"
 hash = "1b8eb6843f324324f30e7d135e25ab89939e93ddd91421282fb6f0f358ec50c1"
 metafile = true
