@@ -219,14 +219,17 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
 Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can be reversed in `fauna_wave3.py`.
 
 1. **Limpet ore shells.** Species' limpets grow coal, lapis, emerald and diamond shells: a renewable ore source from
-   Act 1. Options: off for good; off until an Act 7 hook brings them back; keep. Default: off (plain shells), the
-   hook to decide.
+   Act 1. Options: off for good; off until an Act 7 hook brings them back; keep. Ruled (#644): off for good, coal,
+   amethyst and Alex's Caves uranium too. Ores are finite before Act 7, and from Act 7 the renewable ore is Mystical
+   Agriculture's crops (one mod per job).
 2. **Volcano minerals.** Unstable heliostone dropped raw ores and diamonds every eruption. Options: drop itself only;
    keep a small mineral drop. Default: itself only.
 3. **Worn items kept as verbs.** The dodo translator (talk to dodos) and the wicked mask (a disguise) are worn but give
    no armour, so they stay. Options: keep; cut under the gear rule. Default: keep.
 4. **Spectralibur.** Cut as a sword, but the Spectralibur Chamber hands it over in code and the spectres come from it.
-   Options: a Core hook that swaps the reward; leave the chamber's reward as a cut item. Default: cut, hook pending.
+   Options: a Core hook that swaps the reward; leave the chamber's reward as a cut item. Default: the chamber keeps
+   handing it over (rule 9) until gear's summoning modifier exists (#623); the Core hook that swaps the reward lands
+   with it.
 5. **Spawn's fish meat beside Tide's fishing.** Bluefish, herring and tuna meat, rolls and cans join the food tables.
    Options: keep both; fold Spawn's fish into Tide's catches. Default: keep both.
 6. **Two octopuses.** Alex's mimic octopus and Spawn's octopus are different animals with different verbs. Default:
@@ -1722,7 +1725,7 @@ playtest is the confirmation.
 1. **Food and brewing.** Vinery's wine effects stay as ageing's payoff, minus Mojang Noir's experience effect (rule 8).
    Vinery's dark cherry cellar furniture stays, on vanilla cherry planks. Lilac stands in for lavender in Create Cafe's
    lavender tea.
-2. **Fauna.** The feeding trough stays, with a breeding-cap hook. Species' limpets carry coal and amethyst only. Tamed
+2. **Fauna.** The feeding trough stays, with a breeding-cap hook. Species' limpets keep plain shells (#644). Tamed
    wolves still turn into bewereagers at full moon. The Wicked Mask stays as a disguise. Spectralibur stays as the
    chamber's prize until its Tinkers modifier exists.
 3. **Nature.** The pig iron crop is hidden (pig iron is merged into cast iron). Moth silk and spider silk share a

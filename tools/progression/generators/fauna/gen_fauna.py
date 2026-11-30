@@ -314,6 +314,18 @@ def strip_loot(o, gone):
     return dict(o, pools=pools), changed
 
 
+# tools/progression/structure_loot.py owns every chest, archaeology and pot table it has written (its _comment starts
+# with this mark): it already takes out gear, emeralds and XP by act, so this generator never writes or prunes them.
+STRUCTURE_LOOT = "Structure loot (tools/progression/structure_loot.py)"
+
+
+def structure_owned(path):
+    try:
+        return json.load(open(path, encoding="utf-8")).get("_comment", "").startswith(STRUCTURE_LOOT)
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def write_loot(idx, final):
     gone = {i for i, c in final.items() if c == "cut"}
     replaced = {f for *_row, files in OVERRIDES for f in files}
@@ -322,7 +334,7 @@ def write_loot(idx, final):
         if not isinstance(t, dict) or tid.split(":")[0] not in NAMESPACES:
             continue
         ns, p = tid.split(":", 1)
-        if f"{ns}/loot_table/{p}.json" in replaced:
+        if f"{ns}/loot_table/{p}.json" in replaced or structure_owned(os.path.join(DP, ns, "loot_table", p + ".json")):
             continue
         new, changed = strip_loot(t, gone)
         if ns in LOOT_SWAP_NAMESPACES:
@@ -350,7 +362,8 @@ def prune():
     sessions write into the same mod folders, so only files listed in written.txt (this generator's own) go."""
     before = set(open(MANIFEST).read().split()) if os.path.exists(MANIFEST) else set()
     now = {os.path.relpath(f, ROOT) for f in OWNED}
-    gone = sorted(f for f in before - now if os.path.exists(os.path.join(ROOT, f)))
+    gone = sorted(f for f in before - now if os.path.exists(os.path.join(ROOT, f))
+                  and not structure_owned(os.path.join(ROOT, f)))
     for f in gone:
         if CHECK:
             STALE.append(f + " (would be removed)")
