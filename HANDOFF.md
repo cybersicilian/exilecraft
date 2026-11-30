@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 13:25 MST, by local-agent-mode-eng-journal: Unloaded what sits outside progression (#1105): nine jars whose every id the ledger cut or merged left the pack (Create: Stats & Power, Power Grid, Better Motors + Better Library, Wooden Sails, Power Loader, Mixed Casin… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 13:29 MST, by local-agent-mode-eng-journal: Terraria audit (#1183): every boss, biome, event, item family, NPC and mechanic of Terraria 1.4.4 and its biggest mods (Calamity, Thorium, Spirit, Starlight River, Avalon, Redemption, SotS, Polarities, Stars Above, Infe… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -259,11 +259,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
-- **2026-11-30 13:25 MST** · local-agent-mode-eng-journal · `h-2ea639` — Unloaded what sits outside progression (#1105): nine jars whose every id the ledger cut or merged left the pack (Create: Stats & Power, Power Grid, Better Motors + Better Library, Wooden Sails, Power Loader, Mixed Casing, Chromatic Return, Create: Metallurgy,… **Next:** #1106: decide the mostly-cut mods (Ender IO, Create Stuff Additions, New Age) and the big cut sets by verified config unregistration (StateCensus, #1047) or a jar drop. **Issues:** opened #1105, #1106; closed #1105.
-- **2026-11-30 13:18 MST** · local-agent-mode-eng-journal · `h-8a52a1` — Acts get Age names (Ian 2026-11-30): 0 Copper, 1 Brass, 2 Silver, 3 Electric, 4 Steel, 5 Alloy, 6 Echo, 7 Silicon, 8 Void, 9 Orbital, 10 Starfire. **Next:** Land branch claude/act-ages-af3a52 into main (ff or rebase; map-data.json/ledger.json may need a regenerate after rebase).
-- **2026-11-30 13:18 MST** · local-agent-mode-eng-journal · `h-6fa0e3` — #1137: reviewed every rule-1 cut with a cross-lens replaced_by (6,626 cut rows; ~1,100 cross-lens on paper in 615 groups). **Next:** #1155: settle the Wixie (restore without potion brewing, or cut the kept Wixie's Enchanting Apparatus) and Ars Additions' locate ritual (its jar isn't in the content index). **Issues:** opened #1155; closed #1137.
-- **2026-11-30 13:09 MST** · local-agent-mode-eng-journal · `h-e0ef00` — #1112 fixed: the action-bar audit passes with no new allow-list entries. **Next:** Look at these cues in a world during #632's client check (stall quote bubble, weatherglass drips, Trading Post knock and Ledger note). **Issues:** closed #1112.
-- **2026-11-30 12:51 MST** · local-agent-mode-eng-journal · `h-b84199` — Ian ruled that rule 13 overrides rule 1 ("Let 13 override 1"). **Next:** #1137: review the rule-1 cuts in cuts.md whose replaced_by is a different lens, restore the ones that are real roads, and add them to problems.json. **Issues:** opened #1137.
+- **2026-11-30 13:29 MST** · local-agent-mode-eng-journal · `h-399df4` — Terraria audit (#1183): every boss, biome, event, item family, NPC and mechanic of Terraria 1.4.4 and its biggest mods (Calamity, Thorium, Spirit, Starlight River, Avalon, Redemption, SotS, Polarities, Stars Above, Infernum, Fargo's, QoL mods), 399 rows in do…
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
