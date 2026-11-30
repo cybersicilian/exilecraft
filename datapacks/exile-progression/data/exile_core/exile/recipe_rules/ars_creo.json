@@ -1,0 +1,8 @@
+{
+  "remove": [
+    "ars_creo:starbuncle_wheel"
+  ],
+  "remove_outputs": [
+    "ars_creo:starbuncle_wheel"
+  ]
+}

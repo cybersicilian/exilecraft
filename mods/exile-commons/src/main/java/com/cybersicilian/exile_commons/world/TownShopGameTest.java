@@ -5,6 +5,11 @@ import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile.rules.body.Sicknesses;
+import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.Shop;
 import com.mojang.authlib.GameProfile;
@@ -37,16 +42,19 @@ public final class TownShopGameTest {
     private static final BlockPos AT = new BlockPos(1, 2, 1);
     private static final GameProfile CUSTOMER =
             new GameProfile(UUID.fromString("7c0d0000-0000-4000-8000-00000000500c"), "town_shop_test");
+    private static final GameProfile GRIMY =
+            new GameProfile(UUID.fromString("7c0d0000-0000-4000-8000-00000000500d"), "town_shop_grimy");
     private static final long TREASURY = 5_000;
 
     private TownShopGameTest() {}
 
     /** A town with a herder in it, meat in stock and no grain, and the herder standing at {@code AT}. */
-    private record Shop1(SettlementData.Town town, Townsperson person, TownspersonEntity entity) {
-        Market market() { return town.settlement.market; }
+    public record Shop1(SettlementData.Town town, Townsperson person, TownspersonEntity entity) {
+        public Market market() { return town.settlement.market; }
     }
 
-    private static Shop1 shop(GameTestHelper helper, String profession) {
+    /** Also the fixture of other mods' shop tests (Exile Tinkers' toolsmith). */
+    public static Shop1 shop(GameTestHelper helper, String profession) {
         ServerLevel level = helper.getLevel();
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, helper.absolutePos(AT), "Shop Test");
         Townsperson person = new Townsperson(UUID.randomUUID(), null);
@@ -66,7 +74,7 @@ public final class TownShopGameTest {
         return new Shop1(town, person, e);
     }
 
-    private static ServerPlayer customer(GameTestHelper helper, long purse) {
+    public static ServerPlayer customer(GameTestHelper helper, long purse) {
         ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), CUSTOMER);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         p.getInventory().clearContent();
@@ -148,6 +156,45 @@ public final class TownShopGameTest {
         else helper.succeed();
     }
 
+    /** Hygiene (#909): a grimy customer pays more for the same meat; grimy and sick, the herder won't serve them. */
+    @GameTest(template = "empty")
+    public static void aGrimyCustomerPaysMoreAndAGrimySickOneIsTurnedAway(GameTestHelper helper) {
+        Shop1 s = shop(helper, "herder");
+        Item meat = goods("meat");
+        ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), GRIMY);
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        PlayerData d = ExileXp.of(p);
+        Sicknesses ill = ExileBody.data(p).sicknesses();
+        try {
+            d.setGrimy(false);
+            ill.cure(Sickness.Cure.RESTORATIVE_FLASK);
+            long clean = meatPrice(s, p, meat);
+            d.setGrimy(true);
+            long grimy = meatPrice(s, p, meat);
+            ill.sicken(Sickness.FOOD_POISONING, ExileBody.cfg());
+            s.entity().setTradingPlayer(p);
+            boolean refused = s.entity().getOffers().stream().allMatch(MerchantOffer::isOutOfStock);
+            s.entity().setTradingPlayer(null);
+            if (clean <= 0 || grimy <= clean) helper.fail("Grimy meat should cost more: " + clean + "c clean, " + grimy + "c grimy");
+            else if (!refused) helper.fail("A grimy, sick customer should find the shop shut to them");
+            else helper.succeed();
+        } finally {
+            d.setGrimy(false);
+            ill.cure(Sickness.Cure.RESTORATIVE_FLASK);
+        }
+    }
+
+    /** What the herder asks this customer for a lot of meat, in copper. */
+    private static long meatPrice(Shop1 s, ServerPlayer p, Item meat) {
+        s.entity().setTradingPlayer(p);
+        MerchantOffers offers = s.entity().getOffers();
+        int i = find(offers, meat, null);
+        long copper = i < 0 ? -1 : Purse.value(offers.get(i).getCostA()) * offers.get(i).getCostA().getCount()
+                + Purse.value(offers.get(i).getCostB()) * offers.get(i).getCostB().getCount();
+        s.entity().setTradingPlayer(null);
+        return copper;
+    }
+
     @GameTest(template = "empty")
     public static void theJoblessAndGuardsKeepNoShop(GameTestHelper helper) {
         if (!shop(helper, null).entity().getOffers().isEmpty()) helper.fail("The jobless keep no shop");
@@ -155,7 +202,7 @@ public final class TownShopGameTest {
         else helper.succeed();
     }
 
-    private static long coinsIn(ServerPlayer p) {
+    public static long coinsIn(ServerPlayer p) {
         long v = 0;
         for (ItemStack st : p.getInventory().items) v += Purse.value(st) * st.getCount();
         return v;

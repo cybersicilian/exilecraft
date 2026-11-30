@@ -179,6 +179,42 @@ class TownTest {
     }
 
     @Test
+    void migrantsPreferATownTheirsStandsWellWith() {
+        Migration.Place home = new Migration.Place(UUID.randomUUID(), 0, 0, 20, 0);
+        Migration.Place happier = new Migration.Place(UUID.randomUUID(), 200, 0, 60, 1);
+        Migration.Place friend = new Migration.Place(UUID.randomUUID(), 300, 0, 55, 1);
+        Migration.Place gloomy = new Migration.Place(UUID.randomUUID(), 100, 0, 25, 1);
+        List<Migration.Place> all = List.of(happier, friend, gloomy);
+        assertEquals(happier.id(), Migration.destination(home, all, Set.of(), (a, b) -> 0).orElseThrow().id());
+        Migration.Ties aided = (a, b) -> b.equals(friend.id()) || a.equals(friend.id()) ? 20 : 0;
+        assertEquals(friend.id(), Migration.destination(home, all, Set.of(), aided).orElseThrow().id());
+        Migration.Ties fond = (a, b) -> b.equals(gloomy.id()) ? 1000 : 0;
+        assertEquals(happier.id(), Migration.destination(home, all, Set.of(), fond).orElseThrow().id(),
+                "standing never makes a town that isn't better enough a destination");
+    }
+
+    @Test
+    void feelingsFadeDailyExceptForABond() {
+        Settlement s = new Settlement(UUID.randomUUID(), "Fadewick", 0);
+        Townsperson ada = new Townsperson(UUID.randomUUID(), null);
+        s.people.add(ada);
+        UUID friend = UUID.randomUUID(), foe = UUID.randomUUID(), spouse = UUID.randomUUID();
+        ada.relationships.put(friend, 30);
+        ada.relationships.put(foe, -1);
+        ada.relationships.put(spouse, 95);
+        Relationship.Bond before = Relationship.bond;
+        Relationship.bond = (person, player) -> player.equals(spouse);
+        try {
+            s.drift();
+        } finally {
+            Relationship.bond = before;
+        }
+        assertEquals(29, ada.relationship(friend));
+        assertFalse(ada.relationships.containsKey(foe), "a feeling faded to neutral is forgotten");
+        assertEquals(95, ada.relationship(spouse));
+    }
+
+    @Test
     void relationshipsMoveAndGateService() {
         UUID player = UUID.randomUUID();
         Townsperson smith = new Townsperson(UUID.randomUUID(), "exile_frontier:tinker_smith");

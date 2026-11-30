@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.SoundType;
@@ -17,14 +18,15 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /**
- * Puts back what mobs and explosions took out of the town ({@link DamageLedger}): takes the block from the stores
- * near the gap, carries it there in hand and sets it as it was. A gap someone else has since filled is struck off.
+ * Puts back what mobs, explosions and fire took out of the town ({@link DamageLedger}): walks to the store near the
+ * gap that holds the block, takes it there, carries it to the gap in hand and sets it as it was. A gap someone else
+ * has since filled is struck off.
  */
 public final class Mender extends Work {
     /** How far a mender looks for gaps... */
     public static final int RANGE = 48;
-    /** ...and how far round a gap it looks for the block to fill it. */
-    public static final int STORES = 32;
+    /** ...and how far round a gap it looks for the block to fill it (round the gap's cell, as the panel counts). */
+    public static final int STORES = DamageLedger.STORES;
     private static final int LOOK = 16;
 
     /** An item the stores lacked is not asked for again for 10 seconds. */
@@ -34,6 +36,8 @@ public final class Mender extends Work {
     private static final int GAVE_UP_FOR = 6000;
     private final java.util.Map<Long, Long> gaveUpAt = new java.util.HashMap<>();
     private DamageLedger.Damage job;
+    /** The store it is walking to for the block; null once it has the block in hand, or needs none. */
+    private BlockPos store;
     private ItemStack carried = ItemStack.EMPTY;
     private boolean lacking;
 
@@ -65,14 +69,14 @@ public final class Mender extends Work {
                     lacking = true;
                     continue;
                 }
-                ItemStack got = CoreStores.take(level, d.pos(), STORES, s -> s.is(d.cost()), 1);
-                if (got.isEmpty()) {
+                java.util.Optional<BlockPos> at = CoreStores.locate(level, DamageLedger.storesCentre(d.pos()), STORES,
+                        s -> s.is(d.cost()));
+                if (at.isEmpty()) {
                     lackedAt.put(d.cost(), level.getGameTime());
                     lacking = true;
                     continue;
                 }
-                carried = got;
-                hold(got.copyWithCount(1));
+                store = at.get();
             }
             job = d;
             return true;
@@ -87,8 +91,21 @@ public final class Mender extends Work {
     @Override
     public boolean tick() {
         if (job == null) return false;
-        if (!walk(job.pos(), 3.0)) return true;
         ServerLevel level = (ServerLevel) mob.level();
+        if (store != null) {
+            if (!walk(store, 2.5)) return true;
+            Item cost = job.cost();
+            ItemStack got = CoreStores.take(level, store, 1, s -> s.is(cost), 1);
+            store = null;
+            if (got.isEmpty()) { // someone took it first: look again
+                job = null;
+                return false;
+            }
+            carried = got;
+            hold(got.copyWithCount(1));
+            return true;
+        }
+        if (!walk(job.pos(), 3.0)) return true;
         place(level, job);
         BlockState s = job.state();
         if (s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER) {
@@ -124,12 +141,13 @@ public final class Mender extends Work {
             if (!rest.isEmpty()) mob.spawnAtLocation(rest);
         }
         carried = ItemStack.EMPTY;
+        store = null;
         job = null;
     }
 
     @Override
     public Task task() {
-        return Task.REPAIRING; // it took the block from the stores when it set off
+        return store != null ? Task.FETCHING : Task.REPAIRING;
     }
 
     @Override

@@ -405,6 +405,8 @@
   "exile_core.gear.broken": "Broken — repair at a suitable station",
   "exile_core.hint.first_log": "A log. Put it in the one square of your own grid to make a crafting stump. Two sticks over two logs make a campfire.",
   "exile_core.hint.first_stump": "A stump to work on. A log makes planks, two planks make sticks. Two sticks stacked make a handle, two cordage a binding, planks and sticks crossed a pattern.",
+  "exile_core.hint.first_work_crate": "A Work Crate. Set it against a station and a hired hand draws from it or fills it. Sneak-use with an empty hand turns the charcoal mark: an arrow down is in, an arrow up is out. Sneak-use holding something sets a sample on the lid: on an in crate it means keep this stocked, on an out crate beside a crafting station it means make this. Hoppers and Create fill in crates and empty out crates.",
+  "exile_core.hint.first_command_post_work": "From the post, select townsfolk and right-click a station in sight to set them to work there. Each morning they take a day's wage in coins from the station's in crates: what their trade would earn in a day at their level, at least a copper. Three days unpaid in a row and they quit.",
   "exile_core.hint.first_stockpile": "A stockpile. Set blocks down inside the cordon and they are stored and counted; set the same block on one to pile up to eight in a cell. Right-click a corner post to see what is there.",
   "exile_core.hint.first_campfire": "A cold fire. Hold use on it with a bow drill (two sticks and cordage) until the tinder catches. The light gives it two minutes; use sticks, logs or anything that burns on it to keep it going. Rain will put it out.",
   "exile_core.hint.first_meal": "Eat a different dish next time. The body counts variety, and pays it back.",

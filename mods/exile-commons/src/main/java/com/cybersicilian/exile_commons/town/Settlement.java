@@ -138,6 +138,7 @@ public final class Settlement {
         updateNeeds(goods, food[0], (int) food[1], food[2]);
         chooseJobs(goods, professions);
         keepWatch();
+        drift();
         comeOfAge();
         Optional<UUID> newcomer = grow(goods, ids, specialistArrival);
         Optional<UUID> migrant = pickMigrant();
@@ -322,6 +323,15 @@ public final class Settlement {
      * Keeps {@link Duties#guardsWanted} guards: drafts the jobless first, then the lowest-skilled workers; stands the
      * newest guards down when there are too many.
      */
+    /** Feelings fade a point a day toward neutral ({@link Relationship.Event#DAILY_DRIFT}), except where a bond keeps them. */
+    public void drift() {
+        for (Townsperson p : people) {
+            p.relationships.replaceAll((player, v) -> Relationship.bond.keeps(p.id, player) ? v
+                    : Relationship.apply(v, Relationship.Event.DAILY_DRIFT));
+            p.relationships.values().removeIf(v -> v == 0);
+        }
+    }
+
     public void keepWatch() {
         int wanted = Duties.guardsWanted(population(), rooms.getOrDefault(RoomType.GUARDHOUSE, 0));
         List<Townsperson> guards = people.stream().filter(p -> Duties.GUARD.equals(p.profession)).toList();

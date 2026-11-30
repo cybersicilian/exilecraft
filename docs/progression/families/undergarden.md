@@ -28,7 +28,7 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
 
 - **All gear cut** (gear rule): cloggrum, froststeel, utherium, forgotten and ancient tools and armour, the battleaxes,
   the cloggrum shield, the slingshot, the spear and the forgotten upgrade template. Recipes are off, and loot tables
-  give the table's act materials in their place. Their verbs go to Exile Tinkers (#616): Chill (froststeel), Rotbane
+  give the table's act materials in their place. Their verbs go to Exile Tinkers (#616): Shatter (froststeel; Chill was Tinkers' Freezing), Rotbane
   (utherium against `#undergarden:rotspawn`), and one for forgotten metal (its tools check `c:bosses`).
 - **Enchantments** Longevity, Ricochet and Self Sling go with the slingshot. They are not in the enchanting tags,
   which are `replace: true` lists.
@@ -82,8 +82,8 @@ The Forgotten Guardian is an Act 5 mini-boss beside the Overworld bosses, not a 
 
 ## Open
 
-- #616: Exile Tinkers materials from froststeel, utherium and forgotten metal. Once forgotten metal is one, the
-  Forgotten's pickaxe and broad axe heads in `SPAWN_GEAR` switch to it.
+- #616 (landed): Exile Tinkers materials froststeel (Shatter), utherium (Rotbane) and forgotten metal (Homeground); the
+  Forgotten's pickaxe and broad axe heads in `SPAWN_GEAR` are forgotten metal. Cloggrum stays a building metal.
 - #617: Stoneborn trades in coins and acts; regalium's job.
 - Boot test deferred to #632 (boot tests paused by Ian, 2026-11-29).
 - A full `tools/progression/regen.sh` from an installed pack. This change took only the Undergarden's outputs from an

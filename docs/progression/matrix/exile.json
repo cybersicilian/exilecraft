@@ -132,6 +132,15 @@
           "leaf": "A look: nothing takes from it.",
           "takes": [
             {"from": "exile_core:ledger", "via": "gate", "what": "the act, from the leads' closed chapters"}
+          ]},
+        "station_work": {"name": "Station workers and Work Crates", "pillar": "settle", "act": 1,
+          "role": "Townspeople hired from the Command Post work the same hand-worked stations a player does, drawing from and filling chalked Work Crates for a daily coin wage (docs/station-work.md): the pack's one way to staff a workshop.",
+          "leaf": "A service: what a worker makes goes into the out crate as the station's own output, so the station's links carry it on, not this one.",
+          "takes": [
+            {"from": "exile_core:stations", "via": "hook", "what": "the stations they work, through the Workable contract"},
+            {"from": "exile_commons:towns", "via": "hook", "what": "the townspeople who take the job"},
+            {"from": "exile_commons:market", "via": "hook", "what": "the daily coin wage"},
+            {"from": "exile_core:stockpiles", "via": "hook", "what": "haulers fill in crates from the stores and empty out crates into them"}
           ]}
       }
     },

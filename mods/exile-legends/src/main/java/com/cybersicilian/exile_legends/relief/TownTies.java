@@ -10,7 +10,8 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 /**
  * How two towns stand toward each other (#511): one number per pair, the same both ways, raised when one sends the
- * other aid. Later readers: refugees preferring friendly towns, merchant circuits, road building. Keyed by settlement.
+ * other aid and lowered when a town's relief lapses unmet (#901). Migrants prefer friendly towns (Commons'
+ * {@code Migration.ties} reads it); later readers: merchant circuits, road building. Keyed by settlement.
  */
 public final class TownTies extends SavedData {
     private static final String NAME = "exile_legends_town_ties";
@@ -27,6 +28,11 @@ public final class TownTies extends SavedData {
 
     public int standing(UUID a, UUID b) {
         return standing.getOrDefault(key(a, b), 0);
+    }
+
+    /** Neglect: standing falls by {@code by} (it may go below 0). */
+    public void lower(UUID a, UUID b, int by) {
+        raise(a, b, -by);
     }
 
     public void raise(UUID a, UUID b, int by) {

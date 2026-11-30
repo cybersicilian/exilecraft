@@ -23,7 +23,7 @@ One heat ladder runs through every fire in the pack, set by the fuel table (`exi
 | --- | --- | --- | --- | --- |
 | Fire | Wood, charcoal, coal | 0 | Tin, lead, zinc, copper, silver, gold, bronze, brass, cast iron | Heated |
 | Hot | Coke, lava (finite before Act 7) | 1 | Iron | Heated |
-| Blazing | A blaze in the burner, blaze powder | 4 | Steel, cobalt, netherite, platinum, the Nether alloys | Superheated |
+| Blazing | A blaze in the burner, blaze powder; from Act 7 also Source in a Sorcerer Blaze Burner (Create Ars Nouveau: Heated on Source, Superheated with four source tubes) | 4 | Steel, cobalt, netherite, platinum, the Nether alloys | Superheated |
 | Starfire | Pyrrhium, fuel-free | 10 | The Reach exotics and space metals | Superheated |
 
 The furnace, Create's burner and Tinkers' heaters all read this ladder, so there is no separate hearth block. Forging heats a blank in whatever fire you have. One change to Create: its burner burns coal without a blaze for Heated from Act 1, so brass is possible before the Nether opens. A captured blaze makes it Superheated from Act 4, and Pyrrhium makes it Superheated with no fuel at Act 10.

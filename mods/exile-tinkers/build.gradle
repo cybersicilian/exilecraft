@@ -151,7 +151,9 @@ dependencies {
     // composite build; Frontier needs Exile Core and Exile Commons at runtime.
     compileOnly "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
     localRuntime "com.cybersicilian.exile_frontier:exile_frontier:0.1.0"
-    // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive.
+    // Frontier requires Exile Commons at runtime (its townsfolk), and localRuntime is not transitive. Compiled
+    // against only for ToolsmithShopGameTest (#754), which reuses Commons' shop fixture; nothing in the jar names it.
+    compileOnly "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
     localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
     // -PwithTide (dev only): the Tide fork's jar (build mods/tide first, FORK.md) and Cloth Config 15.0.140 (Modrinth
