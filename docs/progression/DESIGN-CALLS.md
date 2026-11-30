@@ -1779,6 +1779,10 @@ Defaults applied, Ian to confirm; the row-by-row table is in `docs/inspiration/2
    Engineering 5 do those jobs), its kiln (the pit kiln and Core's kiln fire clay), its clay plate and its clay armour
    (rule 6). Its porcelain and coloured bricks are looks of the brick job, in one Chipped group, with their own recipes
    off. Ceramics is not in the manifest yet, so adding it with these rows is its own issue.
+   **Superseded (#856, 30 Nov):** Ceramics stays out. Meadow's wooden bucket already carries water and milk at Act 0
+   and breaks on lava (letsdo ledger), so the clay bucket would be a second way (rule 1); and Ceramics 1.9.0 needs
+   Slime Knights' Mantle, which shares the mod id `mantle` with Neo Tinkers' Neo Mantle (27 Mantle classes it calls
+   are missing there), so the two cannot load together. See "Mod verdicts, wave 3 mods-b" 12.
 
 ## Dungeons and Taverns: acts, rings and loot (#569)
 
@@ -2400,3 +2404,10 @@ update). One call per mod; each names the mod's one verb.
    item) stays beside it. Rule 1 says one armour display: the vanilla armour stand keeps its row while Mannequins is a
    release candidate (never leave a hole); when the trial passes, the stand's recipe goes, replaced by the mannequin.
    Its pose editor is a screen, allowed as a tool's settings (rule 4), like the Chipped benches.
+12. **Ceramics (#856): cut, not added.** The clay bucket's verb, water carried before iron, is already Meadow's
+   wooden bucket (Act 0, planks, breaks on lava), which #776's call missed; one mod per job (rule 1). It also cannot
+   load: Ceramics 1.9.0 (the only NeoForge 1.21.1 build) requires Slime Knights' Mantle, and the pack's Neo Mantle
+   (Neo Tinkers' library) registers the same mod id `mantle` but lacks 27 of the Mantle classes Ceramics calls
+   (`BlockEntityPacket`, the deferred-register holders and more), so pinning both is a duplicate-mod crash and
+   pinning either alone breaks one. Its other pieces were already cut by #776. Reopen only if Neo Tinkers moves to
+   upstream Mantle.
