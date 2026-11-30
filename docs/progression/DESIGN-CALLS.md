@@ -2209,3 +2209,11 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
     plates (not constantan), the preheater an LV coil (not the furnace heater and pipe), the survey tools leather
     (not hemp fabric). Treated wood (Act 3) takes TFMG's creosote. Sheet metal, metal posts and IE concrete are
     kept as looks; folding them into Chipped groups is a follow-up.
+
+5. **The Undergarden's metals (#616).** Froststeel's verb is **Shatter** (half again the damage on a target with frost
+   on it), not Chill, which was Tinkers' Freezing: Freezing sets the frost and froststeel breaks it. Utherium keeps
+   **Rotbane** (+3 damage to rotspawn) and forgotten metal gets **Homeground** (+3 damage to the Undergarden's
+   creatures outside `c:bosses`, +4 mining speed in its stone), which is what the forgotten tools did. Froststeel and
+   forgotten metal are forged (Act 4 cold-quenched, Act 5 hot-worked at a seething blaze); utherium is a crystal like
+   zanite. Cloggrum stays a building metal (undergarden call 2). The Forgotten's pickaxe and broad axe have
+   forgotten-metal heads. Options: froststeel as an ice cutter (ice drops whole), or Chill kept and Freezing hidden.
