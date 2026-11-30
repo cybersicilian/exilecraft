@@ -121,4 +121,13 @@ class FishingRulesTest {
         assertFalse(FishingRules.lineSnaps(true, 0.01, false), "a boat at rest is a fine place to fish");
         assertFalse(FishingRules.lineSnaps(false, 0.3, false), "only a boat");
     }
+
+    @Test
+    void trapsThinAChunksStockAndItComesBackSlowly() {
+        assertEquals(FishingRules.TRAP_STOCK, FishingRules.trapStock(FishingRules.TRAP_STOCK, 0));
+        assertEquals(0, FishingRules.trapStock(0, FishingRules.TRAP_REFILL_TICKS - 1), "nothing back before a refill");
+        assertEquals(1, FishingRules.trapStock(0, FishingRules.TRAP_REFILL_TICKS));
+        assertEquals(FishingRules.TRAP_STOCK, FishingRules.trapStock(2, 1_000_000), "never above the stock");
+        assertEquals(3, FishingRules.trapStock(3, -50), "time running back adds nothing");
+    }
 }

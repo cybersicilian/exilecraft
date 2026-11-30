@@ -166,6 +166,9 @@ drop only flagged items (the warped enderman #647, the Naga #1133).
   the sea bear, the lioness), and a few oddities. Summons and workers get a `verb:`; bosses get their loot table or boss
   tag; a mob whose mod's job was cut goes with it.
 
+Settled (Ian, 30 Nov): [mob-uses-and-factions.md](../mob-uses-and-factions.md) gives most of them a use: pelts (#1236),
+drops (#1237), `verb:` jobs and gildable critters (#1238), and factions with standing (#1239, #1240).
+
 ### 9. Structures: scenery and code-built (#1193)
 
 The structure pass follows each structure's jigsaw pools into its NBT pieces and reads the chest tables and spawner mobs

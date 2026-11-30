@@ -132,6 +132,21 @@ public final class FishingRules {
         return inBoat && boatSpeed > UNDER_WAY && !seaLegs;
     }
 
+    /** Fish a chunk's water holds for traps (Fish Traps, Netter 50, #1062): each trap catch takes one. */
+    public static final int TRAP_STOCK = 8;
+    /** Ticks for one fish to come back to a chunk's trap stock (a quarter of a day). */
+    public static final long TRAP_REFILL_TICKS = 6000;
+
+    /**
+     * A chunk's trap stock {@code elapsed} ticks after it stood at {@code was}: one fish back per
+     * {@link #TRAP_REFILL_TICKS}, never above {@link #TRAP_STOCK}. Traps thin the local water (rule 5, finite early);
+     * fish ponds are the endless source, at Act 7.
+     */
+    public static int trapStock(int was, long elapsed) {
+        long back = Math.max(0, elapsed) / TRAP_REFILL_TICKS;
+        return (int) Math.min(TRAP_STOCK, Math.max(0, was) + back);
+    }
+
     /** The water a Tide fishing medium stands for, by its id's path ({@code lava}, {@code void}); anything else is RIVER. */
     public static Water forMedium(String path) {
         return switch (path) {

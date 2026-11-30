@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.compat;
 
 import com.cybersicilian.exile.rules.EngineeringLedger;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.cif.TrapWater;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
@@ -31,6 +32,9 @@ public final class CompatAttachments {
     /** On a machine's block entity: the player who placed it, so its first runs pay them. */
     public static final Supplier<AttachmentType<UUID>> MACHINE_OWNER = TYPES.register("machine_owner",
             () -> AttachmentType.builder(() -> Util.NIL_UUID).serialize(UUIDUtil.CODEC).build());
+
+    /** Per chunk: Fish Traps' nets not yet on a contraption, and the fish left for traps ({@code compat/cif}, #1062). */
+    public static final Supplier<AttachmentType<TrapWater>> TRAP_WATER = TYPES.register("trap_water", TrapWater::type);
 
     private CompatAttachments() {}
 }
