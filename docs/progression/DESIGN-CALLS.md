@@ -3248,3 +3248,13 @@ Ian's call: fluids keep their age, it averages out naturally, and age matters on
 4. **Limits.** Another mod's tank that does not extend NeoForge's `FluidTank` keeps the day of what was there first
    (it still mixes, because sameness ignores the batch). Fluids carry no storage climate: a tank is not a cellar
    (Spoilage.Storage applies to items in rooms, not fluids), so a tank holds soup at room rate.
+
+## Soft Cooking gate on the stove and the stockpot (#1085, 30 Nov 2026)
+
+1. **Farm & Charm's stove** pays the gate as the dish leaves it, as the Farmer's Delight pot does: fine dining's keys
+   now name the `farm_and_charm:stove` machine (Candlelight's seven stove dishes; 17 keys became 24). Below Cooking 15
+   the finished dish may botch: it is taken back from the output slot, its ingredients spent.
+2. **Kaleidoscope's stockpot** botches into its own failed dish: when the lid goes on and the pot settles a recipe its
+   keys name, a cook below the level may get suspicious stew instead (the pot's no-match result). The stockpot move's
+   keys now name the `kaleidoscope_cookery:stockpot` and `flex_stockpot` machines (6 keys became 130).
+3. Both blocks joined `exile_core:kitchen/vessels`, so their last user is the cook the gate reads.

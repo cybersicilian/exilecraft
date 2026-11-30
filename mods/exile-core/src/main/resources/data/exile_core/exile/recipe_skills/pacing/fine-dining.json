@@ -19,6 +19,13 @@
     "farm_and_charm:exile/roaster/omelet",
     "farm_and_charm:exile/roaster/pasta_broccoli",
     "farm_and_charm:exile/roaster/pasta_with_bolognese",
-    "farm_and_charm:exile/roaster/roasted_lamb_with_lettuce"
+    "farm_and_charm:exile/roaster/roasted_lamb_with_lettuce",
+    "farm_and_charm:stove/beef_wellington",
+    "farm_and_charm:stove/chicken_alfredo",
+    "farm_and_charm:stove/chicken_with_vegetables",
+    "farm_and_charm:stove/lasagne",
+    "farm_and_charm:stove/pork_ribs",
+    "farm_and_charm:stove/roastbeef_with_glazed_carrots",
+    "farm_and_charm:stove/tropical_fish_supreme"
   ]
 }

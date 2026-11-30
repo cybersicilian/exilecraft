@@ -23,6 +23,8 @@
     "VineryBarrelMixin",
     "VineryStompMixin",
     "CookingPotMealMixin",
+    "StoveMealMixin",
+    "StockpotBotchMixin",
     "FluidStackBatchMixin",
     "FluidTankBatchMixin",
     "CreateEmptyingBatchMixin",

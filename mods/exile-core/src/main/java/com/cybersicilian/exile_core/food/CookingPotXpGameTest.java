@@ -94,6 +94,18 @@ public final class CookingPotXpGameTest {
         }
     }
 
+    /** #1085: the stove's fine-dining dishes and the stockpot's broths are keyed, so their hooks have a rule to pay. */
+    @GameTest(template = "empty")
+    public static void stoveAndStockpotDishesAreKeyed(GameTestHelper helper) {
+        for (String id : new String[] {"farm_and_charm:stove/chicken_alfredo", "farm_and_charm:stove/chicken_with_vegetables",
+                "kaleidoscope_cookery:flex_stockpot/borscht",
+                "kaleidoscope_cookery:stockpot/beef_noodle"}) {
+            RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(ResourceLocation.parse(id));
+            if (rule == null || rule.skill() != Skill.COOKING) { helper.fail("no Cooking rule names " + id); return; }
+        }
+        helper.succeed();
+    }
+
     private static int batches(BlockEntity pot, ServerPlayer cook, ResourceLocation recipe) {
         pot.setData(ExileFood.VESSEL_COOK, cook.getUUID());
         int botched = 0;
