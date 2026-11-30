@@ -86,7 +86,7 @@ Status key:
 | Fiery (Twilight) | 5 | Sets its targets alight | gear | C5 |
 | Zanite (Aether) | 5 | Cling: a zanite tool used on a block while falling bites in and stops the fall, a piton (exile_tinkers:zanite, #633). Was Plunge, which is the warhammer's Smash | gear | ok |
 | Ambrosium (Aether) | 5 | The light that burns in the Aether: ambrosium torches stay lit where every other flame is snuffed; fuels the Incubator (#634) | world | ok |
-| Golden amber (Aether) | 5 | Seals: the sealed finish at the Alchemy bench, beside beeswax (#634) | magic | open (C11) |
+| Golden amber (Aether) | 5 | Seals: the sealed finish at the Alchemy bench, beside beeswax (#634); Ian kept it (C11) | magic | ok |
 | Icestone (Aether) | 5 | Freezes the fluids beside it, water to ice and lava to obsidian, which no ice does; also a room_cold source (#634) | world | ok |
 | Skyroot, holystone (Aether) | 5 | A wood species (the lightest handles) and a building stone | gear, world | ok |
 | Swet ball (Aether) | 5 | Slime (`#c:slime_balls`), plus spreading grass on dirt | world | ok |
@@ -299,7 +299,7 @@ swaps a material for the one whose role fits, and keeps the recipe's act by gati
 
 **C11. Two seals: beeswax and golden amber.** Both make the Alchemy bench's sealed finish, and spoilage's SEALED
 storage is beeswax's. Options: (a) amber stays as the Aether's wax, a second source of one job; (b) amber is cut
-(hidden, and golden oak drops nothing when stripped). Applied (a) until Ian chooses (DESIGN-CALLS, aether 3).
+(hidden, and golden oak drops nothing when stripped). **Settled: (a)**, Ian, 2026-11-29 (DESIGN-CALLS, aether 3).
 
 ## Keeping it true
 

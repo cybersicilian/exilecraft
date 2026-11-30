@@ -59,7 +59,7 @@ INDEX_DIR` (index_jars.py output for the three jars) rewrites the ledger, the Ae
 | Zanite | Cling: a zanite tool used on a block while falling bites in and stops the fall | `exile_tinkers:zanite`, `ClingModifier` |
 | Gravitite | Uplift: a full hit throws the target about three blocks up | `exile_tinkers:gravitite`, `UpliftModifier` |
 | Ambrosium | The light that burns in the Aether (its torches stay lit); the Incubator's fuel | the Aether's own |
-| Golden amber | Seals: the Alchemy bench's sealed finish, beside beeswax (C11, Ian's call) | `exile_core/exile/alchemy_finishes/aether.json` |
+| Golden amber | Seals: the Alchemy bench's sealed finish, beside beeswax (C11; Ian kept it) | `exile_core/exile/alchemy_finishes/aether.json` |
 | Icestone | Freezes the fluids beside it, water to ice and lava to obsidian; a `room_cold` source | the Aether's own; `exile_core:room_cold` via the data pack |
 
 Zanite, ambrosium and icestone changed from the drafts when each collided with a verb the pack already had (DESIGN-CALLS,
@@ -67,8 +67,10 @@ aether 1-4).
 
 ## Open (issues)
 
-- #635: boss plans for the Slider, Valkyrie Queen, Sun Spirit and the four Keepers are drafted in
-  [`docs/bosses/aether-side-bosses.md`](../../bosses/aether-side-bosses.md); each fight's verdict is Ian's.
+- Boss reworks ([plans](../../bosses/aether-side-bosses.md); Ian chose (b) for all seven and the Keepers split,
+  2026-11-29): the Valkyrie Queen and Core's `ParryWindow` #731, the Slider #732, the four Keepers #734, the Sun Spirit
+  #733, a gem per player #739.
+- #671: monster levels by dimension and structure (the act bands have no effect until it lands).
 - #636: the in-world checks, at the #632 boot.
 
 ## Requests to other families
@@ -80,5 +82,5 @@ aether 1-4).
 
 ## Design calls
 
-None open: Ian settled the act, gate, bosses and roles on 2026-11-29. Defaults applied without a call: reward-chest
+None open: Ian settled the act, gate, bosses, roles, the boss reworks and the Keeper split on 2026-11-29. Defaults applied without a call: reward-chest
 counts, mana costs, food numbers, Mining XP, and diamonds in Act 7 tables also becoming coins (no extra diamond source).

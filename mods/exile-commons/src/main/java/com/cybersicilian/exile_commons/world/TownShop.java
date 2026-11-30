@@ -2,6 +2,11 @@ package com.cybersicilian.exile_commons.world;
 
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
+import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.resident.ResidentDefinition;
+import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
+import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
+import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_commons.economy.ShopLots;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Profession;
@@ -16,10 +21,12 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
@@ -29,17 +36,23 @@ import net.minecraft.world.item.trading.MerchantOffers;
  * stock and buys the inputs it uses with the town's treasury, at the town market's prices in pack coins
  * ({@link ShopLots}). Goods their town is too small to trade in are not offered. The offers are vanilla
  * {@link MerchantOffer}s, so a townsperson's own trade window (Exile Core's shop), Fuzs' Trading Post and anything
- * else that trades with a {@link net.minecraft.world.item.trading.Merchant} all see the same shop.
+ * else that trades with a {@link net.minecraft.world.item.trading.Merchant} all see the same shop. A specialist also
+ * keeps their own shop: the town goods they deal in and their wares ({@link ResidentDefinition.Ware}).
  *
  * <p>A commodity is a tag of goods; a shopkeeper deals in the tag's first item. Selling any other item of the tag
  * goes through the shop counter, which takes every market good ({@code MarketBuyer}).
  */
 public final class TownShop {
-    /** One visit's offers and the lot behind each, built at game time {@code builtAt}. */
-    public record Stall(MerchantOffers offers, Map<MerchantOffer, ShopLots.Lot> lots, long builtAt) {
+    /** One visit's offers and the lot or ware behind each, built at game time {@code builtAt}. */
+    public record Stall(MerchantOffers offers, Map<MerchantOffer, ShopLots.Lot> lots, Map<MerchantOffer, WareLot> wares,
+                        long builtAt) {
         static Stall empty(long at) {
-            return new Stall(new MerchantOffers(), new IdentityHashMap<>(), at);
+            return new Stall(new MerchantOffers(), new IdentityHashMap<>(), new IdentityHashMap<>(), at);
         }
+    }
+
+    /** A specialist's ware on offer this visit: its key in the town's daily tally and what one sale pays. */
+    public record WareLot(String key, long copper) {
     }
 
     private TownShop() {
@@ -52,11 +65,42 @@ public final class TownShop {
         if (town.isEmpty()) return stall;
         Settlement s = town.get().settlement;
         Townsperson p = s.person(person).orElse(null);
-        Profession job = p == null || p.profession == null ? null : DailyTick.professions.get(p.profession);
+        if (p == null) return stall;
+        if (p.isSpecialist()) specialistShop(level, town.get(), p, stall);
+        Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job == null) return stall;
         offer(stall, s, job.product(), ShopLots.Side.SELLS);
         job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS));
         return stall;
+    }
+
+    /**
+     * A specialist's own shop, Terraria style: the town goods they deal in (from its stock), then their wares, each
+     * opened by its progression flag, restocked at dawn and priced by the seller's mood.
+     */
+    private static void specialistShop(ServerLevel level, SettlementData.Town town, Townsperson p, Stall stall) {
+        ResourceLocation id = ResourceLocation.tryParse(p.specialist);
+        ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
+        if (def == null) return;
+        Settlement s = town.settlement;
+        def.goods().forEach(commodity -> offer(stall, s, commodity, ShopLots.Side.SELLS));
+        town.rollWares(s.day);
+        List<ResidentDefinition.Ware> wares = def.wares();
+        for (int i = 0; i < wares.size(); i++) {
+            ResidentDefinition.Ware ware = wares.get(i);
+            if (ware.after().isPresent() && !SpecialistArrivals.flag(level, ware.after().get())) continue;
+            Item item = BuiltInRegistries.ITEM.getOptional(ware.item()).orElse(Items.AIR);
+            String key = p.specialist + "#" + i;
+            int left = ware.perDay() - town.waresSold.getOrDefault(key, 0);
+            if (item == Items.AIR || left <= 0) continue;
+            long copper = ShopLots.warePrice(ware.copper(), Market.priceLevel(), Mood.priceFactor(p.needs.mood()));
+            List<ShopLots.Coin> coins = ShopLots.cost(copper);
+            Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
+            MerchantOffer o = new MerchantOffer(cost(coins.get(0)), second,
+                    new ItemStack(item, Math.max(1, ware.count())), 0, left, 0, 0F);
+            stall.offers().add(o);
+            stall.wares().put(o, new WareLot(key, copper));
+        }
     }
 
     /**
@@ -65,10 +109,17 @@ public final class TownShop {
      */
     public static void settle(ServerLevel level, UUID person, Stall stall, MerchantOffer offer, @Nullable Player customer) {
         ShopLots.Lot lot = stall.lots().get(offer);
+        WareLot ware = stall.wares().get(offer);
         Optional<SettlementData.Town> town = townOf(level, person);
-        if (lot == null || town.isEmpty()) return;
+        if ((lot == null && ware == null) || town.isEmpty()) return;
         Settlement s = town.get().settlement;
-        ShopLots.apply(s.market, lot);
+        if (ware != null) {
+            s.market.addTreasury(ware.copper()); // the coins go to the town, so none are made
+            town.get().rollWares(s.day);
+            town.get().waresSold.merge(ware.key(), 1, Integer::sum);
+        } else {
+            ShopLots.apply(s.market, lot);
+        }
         if (customer != null) s.person(person).ifPresent(p -> p.feel(customer.getUUID(), Relationship.Event.TRADE));
         stall.lots().forEach((o, l) -> {
             if (l.side() == ShopLots.Side.BUYS && l.copper() > s.market.treasury()) o.setToOutOfStock();

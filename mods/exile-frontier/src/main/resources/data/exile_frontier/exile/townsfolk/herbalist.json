@@ -1,0 +1,62 @@
+{
+  "name": "Herbalist",
+  "order": 25,
+  "arrival": {
+    "kind": "flag",
+    "flag": "boss/tolling_ring"
+  },
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.herbalist.greet.1",
+      "exile_frontier.herbalist.greet.2",
+      "exile_frontier.herbalist.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "farmersdelight:cabbage_seeds",
+      "count": 4,
+      "copper": 20
+    },
+    {
+      "item": "farmersdelight:tomato_seeds",
+      "count": 4,
+      "copper": 20
+    },
+    {
+      "item": "farmersdelight:rice",
+      "count": 4,
+      "copper": 20
+    },
+    {
+      "item": "minecraft:melon_seeds",
+      "count": 4,
+      "copper": 30
+    },
+    {
+      "item": "minecraft:cocoa_beans",
+      "count": 4,
+      "copper": 40
+    },
+    {
+      "item": "minecraft:bamboo",
+      "count": 4,
+      "copper": 30
+    },
+    {
+      "item": "minecraft:cactus",
+      "count": 2,
+      "copper": 30
+    }
+  ],
+  "likes": [
+    "farmer",
+    "#minecraft:is_forest"
+  ],
+  "dislikes": [
+    "exile_frontier:gunsmith",
+    "exile_frontier:sapper"
+  ]
+}

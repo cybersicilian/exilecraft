@@ -1,0 +1,41 @@
+{
+  "name": "Zoologist",
+  "order": 45,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "supplementaries:jar",
+      "supplementaries:cage"
+    ]
+  },
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.zoologist.greet.1",
+      "exile_frontier.zoologist.greet.2",
+      "exile_frontier.zoologist.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "supplementaries:jar",
+      "count": 1,
+      "copper": 40
+    },
+    {
+      "item": "supplementaries:cage",
+      "count": 1,
+      "copper": 150,
+      "after": "boss/tolling_ring",
+      "per_day": 2
+    }
+  ],
+  "likes": [
+    "shepherd",
+    "exile_frontier:herbalist"
+  ],
+  "dislikes": [
+    "butcher"
+  ]
+}

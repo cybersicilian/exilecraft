@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
+import com.cybersicilian.exile_commons.town.Affinities;
 import com.cybersicilian.exile_commons.town.Duties;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,14 +25,16 @@ import net.minecraft.world.item.Items;
 
 /**
  * Where each profession works and what it carries: {@code data/<ns>/exile/workplaces/*.json}, profession id to
- * {@code {"poi": [poi type ids], "held": item id, "villagers": [villager profession ids], "duty": bool}}. Later files
- * override a profession; duties feed {@link Duties#ids}. Work sites are vanilla points of interest, so finding one costs a lookup in the POI index, not a scan.
+ * {@code {"poi": [poi type ids], "held": item id, "villagers": [villager profession ids], "duty": bool, "core": bool,
+ * "likes": [...], "dislikes": [...]}}. Later files override a profession; duties feed {@link Duties#ids}. A core trade
+ * (Minecraft's base professions) needs nothing but a free bedroom and its work site to send a founder to town; likes
+ * feed {@link Affinities}. Work sites are vanilla points of interest, so finding one costs a lookup in the POI index, not a scan.
  */
 public final class Workplaces extends SimpleJsonResourceReloadListener {
     public static final Workplaces INSTANCE = new Workplaces();
 
     public record Workplace(List<ResourceLocation> poi, Optional<ResourceLocation> held, List<ResourceLocation> villagers,
-                            boolean duty) {
+                            boolean duty, boolean core) {
     }
 
     private volatile Map<String, Workplace> byProfession = Map.of();
@@ -43,6 +46,7 @@ public final class Workplaces extends SimpleJsonResourceReloadListener {
     @Override
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         Map<String, Workplace> next = new HashMap<>();
+        Map<String, Affinities.Affinity> likes = new HashMap<>();
         files.forEach((file, json) -> {
             try {
                 json.getAsJsonObject().entrySet().forEach(e -> {
@@ -50,18 +54,32 @@ public final class Workplaces extends SimpleJsonResourceReloadListener {
                     JsonObject o = e.getValue().getAsJsonObject();
                     next.put(e.getKey(), new Workplace(ids(o, "poi"),
                             o.has("held") ? Optional.ofNullable(ResourceLocation.tryParse(o.get("held").getAsString())) : Optional.empty(),
-                            ids(o, "villagers"), o.has("duty") && o.get("duty").getAsBoolean()));
+                            ids(o, "villagers"), flag(o, "duty"), flag(o, "core")));
+                    Affinities.Affinity a = new Affinities.Affinity(strings(o, "likes"), strings(o, "dislikes"));
+                    if (a.isEmpty()) likes.remove(e.getKey());
+                    else likes.put(e.getKey(), a);
                 });
             } catch (RuntimeException ex) {
                 ExileCommons.LOG.error("Workplaces {} is invalid: {}", file, ex.toString());
             }
         });
         byProfession = Map.copyOf(next);
+        Affinities.setTrades(likes);
         Set<String> duties = new HashSet<>();
         next.forEach((id, w) -> {
             if (w.duty()) duties.add(id);
         });
         Duties.ids = duties.isEmpty() ? Set.of(Duties.GUARD) : Set.copyOf(duties);
+    }
+
+    private static boolean flag(JsonObject o, String key) {
+        return o.has(key) && o.get(key).getAsBoolean();
+    }
+
+    private static Set<String> strings(JsonObject o, String key) {
+        Set<String> out = new HashSet<>();
+        if (o.has(key)) o.getAsJsonArray(key).forEach(el -> out.add(el.getAsString()));
+        return out;
     }
 
     private static List<ResourceLocation> ids(JsonObject o, String key) {
@@ -81,6 +99,15 @@ public final class Workplaces extends SimpleJsonResourceReloadListener {
     public boolean worksAt(String profession, Holder<PoiType> type) {
         return of(profession).map(w -> type.unwrapKey().map(k -> w.poi().contains(k.location())).orElse(false))
                 .orElse(false);
+    }
+
+    /** Core trades and their work sites, by trade id in order. */
+    public Map<String, List<ResourceLocation>> coreTrades() {
+        Map<String, List<ResourceLocation>> out = new java.util.TreeMap<>();
+        byProfession.forEach((id, w) -> {
+            if (w.core() && !w.duty() && !w.poi().isEmpty()) out.put(id, w.poi());
+        });
+        return out;
     }
 
     /** The item a profession carries at work, when it exists in this pack. */

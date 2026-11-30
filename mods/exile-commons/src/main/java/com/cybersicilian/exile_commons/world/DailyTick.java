@@ -79,7 +79,10 @@ public final class DailyTick {
     public static void runDay(MinecraftServer server, SettlementData data, long day) {
         for (SettlementData.Town town : data.towns()) {
             Optional<ServerLevel> world = level(server, town.dimension);
-            world.ifPresent(l -> town.settlement.guards = guards(l, town));
+            world.ifPresent(l -> {
+                town.settlement.guards = guards(l, town);
+                com.cybersicilian.exile_commons.resident.CoreArrivals.survey(l, town);
+            });
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
                     () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
             world.ifPresent(l -> {

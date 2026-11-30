@@ -30,6 +30,14 @@ villager's trade becomes a Commons profession (`data/exile_commons/exile/workpla
 lists), so every vanilla trade has a job, a work site (its job block, through the POI index) and an outfit. A
 village's own iron golem becomes its first guard; golems players build stay golems. Vanilla trading goes with them.
 
+## Who moves in
+
+Terraria style (Ian, 2026-11-29): each dawn a town with a free bedroom takes one newcomer. A specialist whose condition
+holds comes first, then a founder of a core trade (Minecraft's base professions) whose work site stands in town, with
+nothing else asked; anyone else comes only to a fed, content town. Kinds like or dislike neighbours and land, which
+moves mood and so prices, and specialists keep shops that grow down the boss ladder. The roster, with each one's
+verb and arrival, is [townsfolk-roster.md](townsfolk-roster.md).
+
 ## A townsperson's day
 
 `DayPlan` sets the phases (wake, work, market, evening, sleep), each person a little early or late. `FolkDay` moves
@@ -82,3 +90,4 @@ so the existing walker machinery shows them when a player is near, and nothing t
 - Not yet seen in a client with the pack (#25): looks, the day, sleeping, guards fighting, merchants at a square.
 - Villager biome types (desert, snow, taiga...) do not yet change outfits.
 - Specialists have no personal names.
+- Specialists' own verbs (#702, #724) and the core trades' product collisions (#701).

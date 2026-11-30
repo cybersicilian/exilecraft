@@ -996,6 +996,10 @@ Echoes.
 
 ## Recommendations at a glance
 
+**Ian's verdicts, 2026-11-29: (b) for all seven, and the Keepers split** (Winds and Tides at Act 6, Suns and the
+Meridian at Act 7). Build issues: the Queen and `ParryWindow` #731, the Slider #732, the Keepers #734, the Sun Spirit
+#733, the gem drops #739, the Keepers' levels #671.
+
 | Fight | Set piece | Recommended | Cost of the pick |
 | --- | --- | --- | --- |
 | Slider | The Compactor: the room closes in | (b) mixin | about a week and a half |

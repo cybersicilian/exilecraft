@@ -820,18 +820,21 @@ Ian asked for these four; the calls below were made against the rules and are ap
 
 1. **Zanite's verb.** Drafted as Plunge (a falling hit), but the warhammer's Smash already is the falling hit. **Applied:
    Cling**, a piton: use a zanite tool on a block while falling and it bites in, stopping the fall. The Aether's hazard is
-   falling off islands, and no other material catches you. Alternative: zanite as a plain Act 5 head with no trait.
+   falling off islands, and no other material catches you. **Ian kept Cling (2026-11-29).**
 2. **Ambrosium's verb.** Drafted as Alchemy's healing salt, but salts turn the recipe map by an angle, so a healing salt
    would be a number. **Applied: the light that burns in the Aether** (its torches stay lit where every flame is snuffed)
    and the Incubator's fuel, both the Aether's own. No code.
 3. **Golden amber.** Drafted as seals that stop spoilage, which is beeswax's job (Spoilage SEALED). **Applied: kept as
-   the Aether's wax**, the sealed finish at the Alchemy bench beside beeswax (`alchemy_finishes/aether.json`), flagged
-   C11. Its only other use, golden darts, is cut. Alternative: cut it (hidden, and golden oak drops nothing when stripped).
-   **Ian's call.**
+   the Aether's wax**, the sealed finish at the Alchemy bench beside beeswax (`alchemy_finishes/aether.json`). Its only
+   other use, golden darts, is cut. **Ian kept it as the Aether's wax (2026-11-29)**, which settles C11.
 4. **Icestone's verb.** Drafted as the placed cold source, which ice and packed ice already are (`room_cold`). **Applied:
    freezes the fluids beside it**, water to ice and lava to obsidian (the Aether's own, kept), and it joins `room_cold`.
-5. **Boss plans** (`docs/bosses/aether-side-bosses.md`, #635): each fight's verdict, kept as a side boss, reworked or made
-   a rung, is Ian's.
+5. **Boss plans** (`docs/bosses/aether-side-bosses.md`, #635). **Ian, 2026-11-29: all seven get the (b) rework**, the
+   three dungeon bosses as mixins and the four Keepers as our own entities over vanilla rigs. Build order: the Valkyrie
+   Queen with Core's `ParryWindow` (#731), the Slider (#732), the four Keepers (#734), the Sun Spirit last (#733). Drops:
+   #739.
+6. **The Keepers split** (Ian, 2026-11-29): Winds and Tides wake at Act 6, Suns and the Meridian at Act 7, each pair on
+   its own Hours, instead of all four at once on one summit (a structure edit, #734).
 
 ## mods added 2026-11-29: Species and Animal Feeding Trough (#578)
 
