@@ -1341,9 +1341,65 @@
       "change": "hide"
     },
     {
+      "id": "create_hypertube:hypertube",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_accelerator",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_entrance",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_funnel",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_junction",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:redstone_detector_tube_attachment",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "create_hypertube:tube_path",
       "act": 3,
       "change": "hide"
+    },
+    {
+      "id": "create_hypertube:tube_scanner_attachment",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
     },
     {
       "id": "create_hypertube:tube_scanner_unfinished",

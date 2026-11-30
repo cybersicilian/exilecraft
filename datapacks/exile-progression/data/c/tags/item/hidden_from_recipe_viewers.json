@@ -4638,6 +4638,30 @@
       "required": false
     },
     {
+      "id": "ascended_quark:phoenix_flamerang",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:quicksoil_framed_glass",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:quicksoil_framed_glass_pane",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:skyroot_chest",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:trapped_skyroot_chest",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:valkyrie_pickarang",
+      "required": false
+    },
+    {
       "id": "astikorcartsredux:acacia_reaper",
       "required": false
     },

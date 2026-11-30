@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "#c:gems/jade",
+      "required": false
+    },
+    {
       "id": "#c:gems/resonium",
       "required": false
     },

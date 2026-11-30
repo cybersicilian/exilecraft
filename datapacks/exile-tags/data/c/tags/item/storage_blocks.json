@@ -22,10 +22,6 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/lead",
-      "required": false
-    },
-    {
       "id": "#c:storage_blocks/neodymium",
       "required": false
     },
@@ -46,19 +42,11 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/silver",
-      "required": false
-    },
-    {
       "id": "#c:storage_blocks/tin",
       "required": false
     },
     {
       "id": "#c:storage_blocks/titanium",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/tungsten",
       "required": false
     },
     {

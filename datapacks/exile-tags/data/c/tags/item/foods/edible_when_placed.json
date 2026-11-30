@@ -14,6 +14,10 @@
       "required": false
     },
     {
+      "id": "decocraft:apple_pie",
+      "required": false
+    },
+    {
       "id": "oceansdelight:stuffed_squid",
       "required": false
     },
