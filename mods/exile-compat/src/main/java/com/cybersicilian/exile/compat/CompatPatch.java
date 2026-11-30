@@ -56,7 +56,12 @@ public enum CompatPatch {
      * shield; Ian, 2026-11-30), whichever mod adds others ({@code accessories.PlayerSlots}); and what the cut kinds
      * held goes in the pool instead ({@code accessories.PoolKinds}).
      */
-    ACCESSORIES_PLAYER_SLOTS("PlayerSlotsMixin", null, Mods.ACCESSORIES, Mods.EXILE_CORE);
+    ACCESSORIES_PLAYER_SLOTS("PlayerSlotsMixin", null, Mods.ACCESSORIES, Mods.EXILE_CORE),
+    /**
+     * Manifold's factories pollute Exile Core's air, loaded or not ({@code manifold.ManifoldAir}, #1145). No mixin: the
+     * bridge installs Manifold's pollution sink.
+     */
+    MANIFOLD_POLLUTION(Set.of(), null, Mods.MANIFOLD, Mods.EXILE_CORE);
 
     private final Set<String> mixins;
     private final Optional<String> replaces;
@@ -102,6 +107,7 @@ public enum CompatPatch {
         public static final String COROUTIL = "coroutil";
         public static final String CC_TWEAKED = "computercraft";
         public static final String ACCESSORIES = "accessories";
+        public static final String MANIFOLD = "manifold";
 
         private Mods() {
         }
