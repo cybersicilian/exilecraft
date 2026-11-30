@@ -8,12 +8,15 @@ Writes the data pack files of vinery, oceansdelight, amcdelight, accdelight (and
 Exile Core foods/skill_xp/furniture files, their configs, and replaces those four mods' rows in
 docs/progression/ledger/food.csv (other rows are kept as they are). Safe to re-run. The data is in delights_data.py.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import csv, copy, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import delights_data as D
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
-IDX = sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else "/home/user/content-index"
+IDX = sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else _IDX
 DP = ROOT + "/datapacks/exile-progression/data/"
 CORE = ROOT + "/mods/exile-core/src/main/resources/data/exile_core/exile/"
 LEDGER = ROOT + "/docs/progression/ledger/food.csv"

@@ -2,10 +2,13 @@
 """Vanilla family: rewrite every non-block vanilla loot table so it is act-correct, has no vanilla gear, no emeralds,
 no XP bottles, no vanilla enchanted books or brewed potions, and (structure chests) gives coins. Writes only tables
 that change, into datapacks/exile-progression/data/minecraft/loot_table/. Run from the repo root."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import copy, json, os, re, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
-IDX = "/home/user/content-index/"
+IDX = _IDX + "/"
 
 
 def _index(name):

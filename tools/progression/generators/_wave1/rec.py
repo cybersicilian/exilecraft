@@ -1,6 +1,9 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json,sys,re
 f=sys.argv[1]; skip=set(sys.argv[2].split(',')) if len(sys.argv)>2 else set()
-d=json.load(open('/home/user/content-index/'+f))
+d=json.load(open(_IDX + '/'+f))
 def short(o):
     s=json.dumps(o)
     s=re.sub(r'"(item|tag|id|fluid)": ','',s)

@@ -2,10 +2,13 @@
 """Vanilla family, Wave 2: the minecraft: recipes and tags written by hand rather than from loot.
 Run from the repo root: python3 tools/progression/generators/vanilla/vanilla_recipes.py
 Writes into datapacks/exile-progression/data/minecraft/{recipe,tags}/. Reads the content index for the tag unions."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import glob, json, os
 
 ROOT = "."
-IDX = "/home/user/content-index/"
+IDX = _IDX + "/"
 DP = os.path.join(ROOT, "datapacks/exile-progression/data/minecraft")
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 NOTE = "Vanilla family (docs/progression/families/vanilla.md): "

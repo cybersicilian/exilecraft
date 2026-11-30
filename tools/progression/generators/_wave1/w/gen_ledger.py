@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Bosses family ledger: docs/progression/ledger/bosses.csv (globs first, specific rows after: later rows win)."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 import csv, json, os
-REPO = "/home/user/friendsgiving-mc-27"
+REPO = _REPO
 OUT = os.path.join(REPO, "docs/progression/ledger/bosses.csv")
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 LV = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75, 11: 85}

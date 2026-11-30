@@ -1,5 +1,8 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import json, os
-D = "/home/user/friendsgiving-mc-27/datapacks/exile-progression/data/twilightforest"
+D = _REPO + "/datapacks/exile-progression/data/twilightforest"
 def w(p, o):
     f = os.path.join(D, p); os.makedirs(os.path.dirname(f), exist_ok=True)
     json.dump(o, open(f, "w"), indent=2); open(f, "a").write("\n")
@@ -33,7 +36,7 @@ o = json.load(open("stal/large_hollow_hill.json"))
 o["ore_stalactites"] = [s for s in o["ore_stalactites"] if "diamond" not in s and "emerald" not in s]
 w("twilight/stalactites/large_hollow_hill.json", o)
 # TF's own ore generation and oreberry bushes off: the one ore table decides
-IDX = json.load(open("/home/user/content-index/twilightforest-1.21.1-4.8.3345-universal.json"))["worldgen"]
+IDX = json.load(open(_IDX + "/twilightforest-1.21.1-4.8.3345-universal.json"))["worldgen"]
 off = [k.split("placed_feature/")[1] for k in IDX if "twilightforest:placed_feature/" in k and ("legacy_" in k or "oreberries" in k)]
 for p in off:
     feat = IDX["worldgen/twilightforest:placed_feature/" + p]["feature"]

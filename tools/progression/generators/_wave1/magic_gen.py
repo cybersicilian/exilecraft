@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Generate the magic family's data pack files (recipes, tags, loot, worldgen) from the content index.
 Run: python3 -I magic_gen.py   (writes into the repository)."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import json, os, copy, re
 
-REPO = "/home/user/friendsgiving-mc-27"
-IDX = "/home/user/content-index"
+REPO = _REPO
+IDX = _IDX
 DP = os.path.join(REPO, "datapacks/exile-progression/data")
 ISS = json.load(open(os.path.join(IDX, "irons_spellbooks-1.21.1-3.16.4.json")))
 CEI = json.load(open(os.path.join(IDX, "create-enchantment-industry-2.4.2.json")))

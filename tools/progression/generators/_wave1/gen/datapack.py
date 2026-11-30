@@ -1,8 +1,11 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import json, os, copy
-REPO='/home/user/friendsgiving-mc-27'
+REPO=_REPO
 DP=REPO+'/datapacks/exile-progression/data'
-Q=json.load(open('/home/user/content-index/Quark-4.1-489.json'))
-S=json.load(open('/home/user/content-index/supplementaries-1.21.1-4.1.4-neoforge.json'))
+Q=json.load(open(_IDX + '/Quark-4.1-489.json'))
+S=json.load(open(_IDX + '/supplementaries-1.21.1-4.1.4-neoforge.json'))
 def w(rel, obj):
     p=os.path.join(DP, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(obj, open(p,'w'), indent=2); open(p,'a').write('\n'); print('wrote', rel)

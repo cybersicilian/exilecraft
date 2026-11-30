@@ -1,6 +1,9 @@
 """Gear wave 3 consolidation: run from datapacks/exile-progression/data. Reads the content index for originals."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import glob, json, os
-IDX = "/home/user/content-index"
+IDX = _IDX
 R = {}
 for f in glob.glob(os.path.join(IDX, "*.json")):
     d = json.load(open(f))

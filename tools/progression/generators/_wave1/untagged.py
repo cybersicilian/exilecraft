@@ -1,5 +1,8 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json,glob,os,re,collections
-IDX='/home/user/content-index'
+IDX=_IDX
 ct=json.load(open('ctags.json'))
 tagged=set()
 for k,d in ct.items():

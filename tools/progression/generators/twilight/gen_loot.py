@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Rewrite Twilight Forest loot tables for the act ladder; writes only tables that change."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import copy, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from structure_tables import report, skip  # noqa: E402  (structure chests are structure_loot.py's, #726)
 
-IDX = json.load(open("/home/user/content-index/twilightforest-1.21.1-4.8.3345-universal.json"))
+IDX = json.load(open(_IDX + "/twilightforest-1.21.1-4.8.3345-universal.json"))
 LT = IDX["loot_tables"]
-DP = "/home/user/friendsgiving-mc-27/datapacks/exile-progression/data/twilightforest/loot_table"
+DP = _REPO + "/datapacks/exile-progression/data/twilightforest/loot_table"
 SCR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "loot_changed.json")
 
 def act_of(path):

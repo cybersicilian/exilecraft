@@ -11,6 +11,9 @@ ledger, so they never count; nor do the bows, crossbows and tridents of a mob-eq
 which the mob's AI needs (AI_RANGED; tools/progression/scrub_gear_loot.py rebuilds the rest as Tinkers gear). Exit 1
 when anything is found, unless --report.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../progression'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import glob, json, os, re, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -87,7 +90,7 @@ def disabled(table):
 
 
 def main(argv):
-    idx = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
+    idx = argv[argv.index("--index") + 1] if "--index" in argv else _IDX
     run = argv[argv.index("--run") + 1] if "--run" in argv else os.path.join(ROOT, "pack-run")
     w = world.load(idx)
     cut = lambda i: GEAR.match(i) and i in w.cut  # noqa: E731

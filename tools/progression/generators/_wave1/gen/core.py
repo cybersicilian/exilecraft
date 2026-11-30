@@ -1,5 +1,8 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 import json, os
-REPO='/home/user/friendsgiving-mc-27'
+REPO=_REPO
 CORE=REPO+'/mods/exile-core/src/main/resources/data/exile_core/exile'
 S='/tmp/claude-0/-home-user/8e631c1a-66c1-558e-bfdc-5ddcc23f8b21/scratchpad/'
 q=[l.strip() for l in open(S+'quark_ids.txt')]

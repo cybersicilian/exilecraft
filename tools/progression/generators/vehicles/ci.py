@@ -1,5 +1,8 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json,sys,glob,os
-IDX="/home/user/content-index"
+IDX=_IDX
 def load(name):
     f=[x for x in glob.glob(IDX+"/*.json") if os.path.basename(x).startswith(name)][0]
     return json.load(open(f))

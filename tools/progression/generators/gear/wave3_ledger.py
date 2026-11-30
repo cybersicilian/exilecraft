@@ -1,6 +1,9 @@
 """Gear wave 3 ledger patch (consolidation): run after wave2_ledger.py. Idempotent."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 import csv, os, sys
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/user/friendsgiving-mc-27"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else _REPO
 P = os.path.join(ROOT, "docs/progression/ledger/gear.csv")
 rows = list(csv.DictReader(open(P)))
 F = list(rows[0].keys())

@@ -3,13 +3,16 @@
 
     python3 tools/progression/check_merges.py [--index DIR]
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build
 
 
 def main(argv):
-    idx = build.load_index(argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index")
+    idx = build.load_index(argv[argv.index("--index") + 1] if "--index" in argv else _IDX)
     rows, _ = build.read_rows()
     last = {}
     for r in rows:

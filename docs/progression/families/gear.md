@@ -14,7 +14,7 @@ vanilla's tools, weapons and armor. Ledger: `ledger/gear.csv` (598 rows). Audite
 - Apotheosis' 176 recipes, 15 loot tables, 96 affix loot entries, 48 gear sets, 36 wanderer trades, structures (tome
   towers, boss dungeons, rogue spawners), rarities and world tiers; Apothic Enchanting's 59 recipes and shelves.
 - Every recipe of Create SA (91), Goggles (36), First Aid (7), ParCool (10), GraveStone (1); the installed configs of
-  each mod (keys verified against `/home/user/pack-configs/server/config/`).
+  each mod (keys verified against `pack-run/server/config/`).
 - Requests to gear in `families/*.md` (bosses, decor, late-tech, magic, nature, quark, storage, vehicles).
 
 ## Act ladder

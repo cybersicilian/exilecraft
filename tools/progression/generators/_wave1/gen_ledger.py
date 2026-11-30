@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Write docs/progression/ledger/gear.csv. Order matters: later rows win over earlier ones for the same id."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 import csv, sys
 sys.path.insert(0, "/tmp/claude-0/-home-user/8e631c1a-66c1-558e-bfdc-5ddcc23f8b21/scratchpad")
-OUT = "/home/user/friendsgiving-mc-27/docs/progression/ledger/gear.csv"
+OUT = _REPO + "/docs/progression/ledger/gear.csv"
 LV = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75, 11: 85}
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 rows = []

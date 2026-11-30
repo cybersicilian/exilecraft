@@ -4,12 +4,15 @@
     python3 tools/progression/generators/food/build_food.py   (reads foods.py beside it and the content index)
 Rewrites docs/progression/ledger/food.csv and every food-family file it lists; safe to re-run.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX, PACK_RUN as _PACK_RUN, REPO as _REPO  # noqa: E402  (#1042)
 import csv, copy, fnmatch, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import foods as F
 
-REPO = "/home/user/friendsgiving-mc-27"
-IDX = "/home/user/content-index/"
+REPO = _REPO
+IDX = _IDX + "/"
 DP = REPO + "/datapacks/exile-progression/data/"
 CORE = REPO + "/mods/exile-core/src/main/resources/data/exile_core/exile/"
 JARS = {"farmersdelight": "FarmersDelight-1.21.1-1.3.4.json", "garnished": "garnished-2.1.9.2+1.21.1-neoforged.json",
@@ -632,7 +635,7 @@ wt(REPO + "/pack/config/farmersdelight-common.toml", """# Farmer's Delight: only
 \t# Comfort and Nourishment are cut: foods give calories, nutrients and table effects only
 \tenableVanillaSoupExtraEffects = false
 """)
-rch = open("/home/user/pack-configs/server/config/rightclickharvest.json5").read()
+rch = open(_PACK_RUN + "/server/config/rightclickharvest.json5").read()
 rch = rch.replace('"harvestInRadius": true', '"harvestInRadius": false')
 rch = rch.replace('"hasUserBeenWarnedForNotUsingHoe": false', '"hasUserBeenWarnedForNotUsingHoe": true')
 rch = "// RightClickHarvest (food family): radius harvest off (the Tinkers kama and scythe harvest areas); no hoe, no hunger or vanilla XP cost (Core calories and Farming XP, #101)\n" + rch

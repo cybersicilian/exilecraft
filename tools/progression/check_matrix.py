@@ -18,6 +18,9 @@ is a declared root) and useful (some other subsystem takes from it, or it is a d
   seams       recipe links between two mods that no declared link explains (information only)
 Writes docs/progression/matrix.md (or --out). Exits 1 on any unplaced, invalid, MISSING, act (ACT) or orphan line.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import glob, json, os, sys
 from collections import Counter, defaultdict
 from types import SimpleNamespace
@@ -90,7 +93,7 @@ def main(argv):
             assert json.loads(text) == json.load(open(p, encoding="utf-8")), p
             open(p, "w", encoding="utf-8").write(text)
         return 0
-    idxdir = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
+    idxdir = argv[argv.index("--index") + 1] if "--index" in argv else _IDX
     out = argv[argv.index("--out") + 1] if "--out" in argv else REPORT
     fams, subs, mods, excluded = load_matrix()
     w = world.load(idxdir)

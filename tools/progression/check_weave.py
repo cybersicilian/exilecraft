@@ -16,6 +16,9 @@ pack's disabled ones, plus its own). Reports:
 Writes the report to docs/progression/weave.md (or --out) and exits 1 when a part or product hand-off is MISSING or ACT,
 or a seam is ONE-WAY.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json, os, sys
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -88,7 +91,7 @@ def direction(h):
 
 
 def main(argv):
-    idxdir = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
+    idxdir = argv[argv.index("--index") + 1] if "--index" in argv else _IDX
     spec = json.load(open(argv[argv.index("--weave") + 1] if "--weave" in argv else WEAVE, encoding="utf-8"))
     out = argv[argv.index("--out") + 1] if "--out" in argv else REPORT
     industry, roots = spec["industry"], set(spec.get("roots", []))

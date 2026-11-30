@@ -1,3 +1,6 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 import json,csv,re
 exec(open('gen_ledger.py').read())
 A=json.load(open('acts.json'))['act']; IDS=json.load(open('allids.json'))
@@ -122,7 +125,7 @@ for k,why in UFd.items():
 for k,a,g in [('compacting_calcite',0,'Bone meal and gravel'),('compacting_deepslate',1,'Stone and lava (finite)'),('crushing_brownmushroom',0,''),('crushing_redmushroom',0,''),('crushing_deadcorals',0,''),
               ('crushing_cryingobsidian',4,'Crying obsidian (finite)'),('mixing_dripstone',0,'Calcite and water'),('splashing_terracotta',0,'Washes dye off')]:
     R(uf,f'recipe:{uf}:{k}',a,g,kind='recipe')
-with open('/home/user/friendsgiving-mc-27/docs/progression/ledger/create-core.csv','w',newline='') as f:
+with open(_REPO + '/docs/progression/ledger/create-core.csv','w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=['mod','item','name','kind','act','gate','station','skill','level','change','mechanism','replaced_by','notes'])
     w.writeheader()
     for r in ROWS:

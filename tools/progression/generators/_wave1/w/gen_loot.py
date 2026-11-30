@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Bosses family: write act-appropriate loot table overrides, recipe removals and rewrites, and biome tags into
 datapacks/exile-progression. Run from anywhere; writes into the repo. Re-runnable (overwrites its own files)."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import json, os, re, fnmatch, copy, sys
 
-REPO = "/home/user/friendsgiving-mc-27"
+REPO = _REPO
 DP = os.path.join(REPO, "datapacks/exile-progression/data")
-IDX = "/home/user/content-index"
+IDX = _IDX
 JARS = {
     "cataclysm": "L_Ender_s_Cataclysm_1.21.1-3.33.json",
     "mowziesmobs": "mowziesmobs-1.21.1-1.8.2.json",

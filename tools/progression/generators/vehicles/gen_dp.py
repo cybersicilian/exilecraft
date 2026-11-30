@@ -1,3 +1,6 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 import json, os, copy
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -5,7 +8,7 @@ from ci import load, flat
 R={}
 for j in ['bellsandwhistles','create-aeronautics-bundled','createbigcannons','create_jetpack','pantographs','Create-Guardian','railways-']:
     for s_ in flat(load(j)): R.update(s_.get('recipes',{}))
-DP='/home/user/friendsgiving-mc-27/datapacks/exile-progression/data'
+DP=_REPO + '/datapacks/exile-progression/data'
 written=[]
 def path(rid, kind='recipe'):
     ns,p=rid.split(':',1)

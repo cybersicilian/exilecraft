@@ -1,5 +1,8 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json,glob,os,re,collections,sys
-IDX='/home/user/content-index'
+IDX=_IDX
 KINDS=['ingots','nuggets','dusts','plates','gems','storage_blocks','raw_materials','ores','rods','wires','gears','sheets']
 res=collections.defaultdict(lambda: collections.defaultdict(set))  # (kind,mat)->ns->ids
 def walk(d,jar):

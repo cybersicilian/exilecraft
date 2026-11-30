@@ -17,7 +17,7 @@ create_ultimate_factory, mechanicals, struts.
 - Loot: the family has only block loot (self-drops) plus Petrolpark's developer-badge tables; nothing to change.
   Experience nuggets were the only out-of-rule drop (from crushing).
 - Worldgen: only Create's zinc and striated layers, both world generation's (`datapacks/exile-ores`, untouched).
-- Every config key set below exists in `/home/user/pack-configs/server/config/`.
+- Every config key set below exists in `pack-run/server/config/`.
 
 ## Act ladder
 

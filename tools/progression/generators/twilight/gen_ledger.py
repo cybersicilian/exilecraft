@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Generate docs/progression/ledger/twilight.csv (Twilight Forest). Later rows win over earlier ones."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import csv, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
 OUT = os.path.join(ROOT, "docs/progression/ledger/twilight.csv")
 # The content index folder: first argument, else $EXILE_INDEX (tools/progression/index_pack.sh writes it)
-IDX_DIR = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("EXILE_INDEX", "/home/user/content-index")
+IDX_DIR = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("EXILE_INDEX", _IDX)
 IDX = json.load(open(os.path.join(IDX_DIR, "twilightforest-1.21.1-4.8.3345-universal.json")))
 PAGES = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/twilightforest/exile/bestiary")
 LANG = IDX["lang"]

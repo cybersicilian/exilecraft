@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Generate the late-tech family's ledger, data pack overrides and Core data.
-Run from anywhere: python3 gen.py  (writes into /home/user/friendsgiving-mc-27)."""
+Run from anywhere: python3 gen.py  (writes into the repository root)."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import json, os, re, csv, copy, fnmatch
 
-REPO = "/home/user/friendsgiving-mc-27"
-IDX = "/home/user/content-index"
+REPO = _REPO
+IDX = _IDX
 DP = os.path.join(REPO, "datapacks/exile-progression/data")
 FALSE = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 PRESENT = {"create", "ae2", "irons_spellbooks", "extendedae", "tconstruct", "tfmg", "chemlib", "minecraft"}

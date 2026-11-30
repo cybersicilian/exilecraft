@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Generate the materials family: ledger rows, data pack files, configs, Core data.
 Run with -I from the scratchpad. Writes into the repo partition only."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import csv, fnmatch, json, os, re, sys
 from collections import OrderedDict
 
-REPO = "/home/user/friendsgiving-mc-27"
-IDX = "/home/user/content-index"
+REPO = _REPO
+IDX = _IDX
 DP = REPO + "/datapacks/exile-progression/data"
 LV = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75, 11: 85}
 FALSE = {"neoforge:conditions": [{"type": "neoforge:false"}]}

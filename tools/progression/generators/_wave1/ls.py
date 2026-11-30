@@ -1,6 +1,9 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json,sys
 from collections import Counter
-d=json.load(open("/home/user/content-index/"+sys.argv[1]+".json"))
+d=json.load(open(_IDX + "/"+sys.argv[1]+".json"))
 print("=====",sys.argv[1], [m['id'] for m in d.get("mods")])
 lang=d.get("lang",{})
 for i in sorted(set(d.get("items",[]))|set(d.get("blocks",[]))):

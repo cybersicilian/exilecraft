@@ -185,7 +185,7 @@ roots), warning about any `pack/mods` jar that isn't installed. `tools/progressi
 `pack-run/content-index` and regenerates (or checks) every generated progression file from it. Each
 `OUT_DIR/<jar>.json` lists that jar's mods, items, blocks, en_us names (`lang`), recipes (full JSON), loot tables (full
 JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.json`. Pass the folder to the tools as
-`--index DIR`; some older generators still default to `/home/user/content-index`. The installed default configs are in
+`--index DIR`; the others read `$CONTENT_INDEX`, else `pack-run/content-index` (`tools/progression/repo_paths.py`). The installed default configs are in
 `pack-run/server/config/`.
 
 ## Decisions since the doc copy

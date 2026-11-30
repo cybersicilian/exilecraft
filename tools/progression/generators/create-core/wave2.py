@@ -6,12 +6,15 @@
 Run after the first-pass generators (gen_dp.py, gen_core.py, gen_ledger2.py in this folder, which were run from a
 scratch folder holding the content-index helpers). Writes data pack recipe files and edits the create-core ledger.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import csv, json, os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/create-core.csv")
-IDX = "/home/user/content-index/create-1.21.1-6.0.10.json"
+IDX = _IDX + "/create-1.21.1-6.0.10.json"
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 
 

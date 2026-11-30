@@ -1,6 +1,9 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import json, glob, os, re, csv, sys
 # CONTENT_INDEX: a full content index (tools/progression/index_pack.sh); the repo is the one this file is in
-IDX=os.environ.get("CONTENT_INDEX","/home/user/content-index"); REPO=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../../..")); DP=REPO+"/datapacks/exile-progression/data"
+IDX=_IDX; REPO=_REPO; DP=REPO+"/datapacks/exile-progression/data"
 recs={}; tags={}
 def walk(d):
     recs.update(d.get('recipes',{}))
