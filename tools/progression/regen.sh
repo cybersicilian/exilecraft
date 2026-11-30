@@ -37,6 +37,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
   python3 tools/progression/recipe_rules.py check || status=1
   python3 tools/progression/scrub_gear_loot.py --run "$RUN" --check || status=1
+  python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1
   python3 tools/tags/audit_tags.py --index "$IDX" --check || status=1
   exit $status
 fi
@@ -47,4 +48,5 @@ python3 tools/progression/fixup_datapack.py
 python3 tools/progression/recipe_rules.py fold --index "$IDX"
 python3 tools/tags/audit_tags.py --index "$IDX" --write
 python3 tools/progression/build.py --index "$IDX" --check --verify
+python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN"
 echo "regenerated; review with git diff, then run python3 datapacks/tools/check_datapacks.py"
