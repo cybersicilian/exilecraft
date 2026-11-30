@@ -149,6 +149,10 @@ file = "config/betterdeserttemples/neoforge-1_21/itemframes.json"
 hash = "2e575b1cd82d87acd8cef382a2d6f8279c0eaa2f37b668fd46a768bc58db5fcc"
 
 [[files]]
+file = "config/betterfishtanks-common.toml"
+hash = "0d042452c1655c8aea9b15560a12ce31bfdeb2d85884eb43e3e1a636b62bb6b3"
+
+[[files]]
 file = "config/betterfortresses/neoforge-1_21/itemframes.json"
 hash = "898348f5f86ac54fdc853e1c145b1e2ea346c8901ab8ae1819dca6af80185d86"
 
@@ -2065,6 +2069,11 @@ metafile = true
 [[files]]
 file = "mods/merequester.pw.toml"
 hash = "b93a8c2cb2ec7515207f9ad906cb9a500744f7d270c6409ddbf2dd1a02640daa"
+metafile = true
+
+[[files]]
+file = "mods/mes-moogs-end-structures.pw.toml"
+hash = "66e27964c598c333a9082695989d293e554c42a8a295c6cfdc56685bb01d0f4e"
 metafile = true
 
 [[files]]
