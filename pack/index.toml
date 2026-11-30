@@ -847,11 +847,6 @@ hash = "6dc15ecea75abc93e4cf68e023cab9f008a1660bfa01785c26c076cc9dd178f4"
 metafile = true
 
 [[files]]
-file = "mods/better-library.pw.toml"
-hash = "73f6336113170bc505939f265477717afbeefd46d92b4f70b0bbccb41163ca71"
-metafile = true
-
-[[files]]
 file = "mods/betterf3.pw.toml"
 hash = "c9aca350959a8936b054c7164fb55d789ab1e0d38cff2af48b78f70af2bc0c6d"
 metafile = true
@@ -1057,16 +1052,6 @@ hash = "a1676d6720ff8a2427aa52eda47d2a51ae5aaaf77ac8b0635978999d0634ec75"
 metafile = true
 
 [[files]]
-file = "mods/create-better-material.pw.toml"
-hash = "66db0bb06dc3a1d63d7115246ce83ad04524f8664e896700c218def38dfdd8e7"
-metafile = true
-
-[[files]]
-file = "mods/create-better-motors.pw.toml"
-hash = "fb928ecc6d5804458593bf58736930a517ccf9eabc0de1aa2269fa598dcbe274"
-metafile = true
-
-[[files]]
 file = "mods/create-big-cannons.pw.toml"
 hash = "a0e9ff95570cd9af3374ca8b44aa095447baf94e565f46ae99819d52a9b48dc1"
 metafile = true
@@ -1084,11 +1069,6 @@ metafile = true
 [[files]]
 file = "mods/create-cafe.pw.toml"
 hash = "b79238bd1e524932445f1eadbb6d4944a0890189f8ffc9499662db98c14aac63"
-metafile = true
-
-[[files]]
-file = "mods/create-chromatic-return.pw.toml"
-hash = "46acaf89c1e93534d16900132ebace9a2e081b9a7afb1c4fdf4e247ebd9d6ac2"
 metafile = true
 
 [[files]]
@@ -1177,11 +1157,6 @@ hash = "5de2bbab0826b5241e16746b0b739ca5169b0a9df38181d58e8519e6ea7f535f"
 metafile = true
 
 [[files]]
-file = "mods/create-graphs-power.pw.toml"
-hash = "61b72f5bcf0391532aa9345791362bb6f7ed08aacad602b50b519fc95a5b6f31"
-metafile = true
-
-[[files]]
 file = "mods/create-guardian-beam-defense.pw.toml"
 hash = "adad52f3c6aaca9125efd69b00c6c4584fa4aa6d11e18a629433cb503b7440af"
 metafile = true
@@ -1212,18 +1187,8 @@ hash = "6e064a3988937e06dfa307c8c395c73461819f9135197bc30563c6f13d1f1da4"
 metafile = true
 
 [[files]]
-file = "mods/create-metallurgy.pw.toml"
-hash = "12a90beeb5a46b46dfdc7ba2a5510107fbc60915e6cf1af129d365e20b99ce2d"
-metafile = true
-
-[[files]]
 file = "mods/create-misc-and-things.pw.toml"
 hash = "055a23471c72576d1f79e2edcd6a20bcaa59ac70c84480fc10069c6469b3f528"
-metafile = true
-
-[[files]]
-file = "mods/create-mixed-casing.pw.toml"
-hash = "f9c3390fd46f6a64e0620264b5a4812d034f00a99aed25e735fae2081979fbb2"
 metafile = true
 
 [[files]]
@@ -1244,11 +1209,6 @@ metafile = true
 [[files]]
 file = "mods/create-pattern-schematics.pw.toml"
 hash = "faddfa6807d11014c93bbfd8e543e8843e6d44e53f70d54e0b7e3e95766d2021"
-metafile = true
-
-[[files]]
-file = "mods/create-power-loader.pw.toml"
-hash = "d1a7402cc94a8a857d380f68bb9a19d8981a2b3223068a53d9054e97232f4167"
 metafile = true
 
 [[files]]
@@ -1299,11 +1259,6 @@ metafile = true
 [[files]]
 file = "mods/create-ultimate-factory.pw.toml"
 hash = "34d808989e71221b8e01a44bc8031f20af1c94981acb0cba4669e0e58be69629"
-metafile = true
-
-[[files]]
-file = "mods/create-wooden-sails.pw.toml"
-hash = "01b6757ad7dbf1b9942a444ef876b38c1c4184546f92223a7498d3cdd435ce72"
 metafile = true
 
 [[files]]
@@ -2369,11 +2324,6 @@ metafile = true
 [[files]]
 file = "mods/polymorph.pw.toml"
 hash = "152769b5dfbb92a836634e315898b23b6a555c60b6f05ddf38c00085f2b784f6"
-metafile = true
-
-[[files]]
-file = "mods/power-grid.pw.toml"
-hash = "22cf5579fbc67af2ac84358af3c390c6235fabd6cd6cc3828021349b588f4bdb"
 metafile = true
 
 [[files]]

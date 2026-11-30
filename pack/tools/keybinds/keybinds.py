@@ -41,7 +41,6 @@ REMAP = {
     "key.twilightforest.swap_hotbar": (U, "duplicate of Quark's hotbar swap"),
     "key.twilightforest.zoom": (U, "Z is the Tinkers helmet"),
     "key.creategbd.beam_reactor_toggle": (U, "one machine's toggle; bind it if you build one"),
-    "key.create_stats.cine_camera_record": (U, "camera tool only"),
     "key.parcool.dodge": (U, "Exile Core's adrenaline dodge (X) is the pack's one dodge"),
     "key.parcool.hide_in_block": (U, "C is crawl, always live"),
     "key.loadToolbarActivator": (U, "creative hotbar saving; the pack is survival"),
@@ -71,9 +70,6 @@ REMAP = {
     "key.jetpack.toggle_active.description": ("key.keyboard.j:ALT", "G is accessories; J is the Ledger"),
     "key.jetpack.toggle_hover.description": ("key.keyboard.h:ALT", "H is wounds"),
     # A rule may not take chat or movement keys, so these tool keys sit on Alt even with the rule.
-    "powergrid.keyinfo.place_trace": ("key.keyboard.t:ALT", "T is chat"),
-    "powergrid.keyinfo.delete_area": ("key.keyboard.d:ALT", "D is strafe right"),
-    "powergrid.keyinfo.pick_component": ("key.keyboard.s:ALT", "S is walk back"),
     # Both shift keys of a vehicle on C would tie with the vehicle console's C.
     "tfmg.keyinfo.transmission_shift_up": ("key.keyboard.page.up", "C and V are the console's; Page Up/Down shift gears"),
     "tfmg.keyinfo.transmission_shift_down": ("key.keyboard.page.down", "C is the console's third key"),

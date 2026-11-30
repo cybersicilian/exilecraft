@@ -3057,3 +3057,30 @@ note; none was allow-listed. Defaults applied:
 3. Defaults applied (not Ian's calls, change freely): order of work 2, 4, 1, 3, 6, 5 (cheapest and fewest-clicks
    first); only Core's appliances hold batches, another mod's leaves it at the table; bare hands always stroke, the
    alchemy paddle and bellows strike harder; the progress glance stays beside the done signals.
+
+## Unloading what sits outside progression (#1105, 30 Nov 2026)
+
+Ian: "go through and remove from the loading and storage anything that is outside of the progression of the modpack so
+we can save on those resources (and then everything that in turn generates from those)".
+
+1. **Nine jars leave the pack.** Every id each brings was already cut or merged in the ledger and no kept mod requires
+   it: Create: Stats & Power (188 blocks, 78k block states, its berry worldgen and helmets), Power Grid, Better Motors
+   with Better Library (its only user), Wooden Sails, Power Loader, Mixed Casing, Chromatic Return, Create: Metallurgy
+   and Create: Better Material. Their merge targets (Create Encased gearboxes, Alloyed steel, ChemLib dusts and
+   tungsten, Create's refined radiance and shadow steel) are other mods' items and stay. Chromatic Return's three
+   recipe overrides stay: they are plain `create:mixing` recipes that make Create's refined radiance, shadow steel and
+   chromatic compound, and need no jar.
+2. **What a jar drop takes with it.** Its configs, keybind defaults and contextual-key rules, Almost Unified
+   priorities and Paraglider wind sources naming its blocks (an unknown block can fail the whole wind file). Ledger
+   rows, recipe rules and generated tables stay as history; family generators now read a missing jar as empty
+   (`repo_paths.index_json`) instead of crashing.
+3. **Every Compat follows the ledger.** Its blacklist now carries a generated section: Quark's variant and Lootr chests
+   and leaf carpets (cut by Quark config, so their modded-wood copies are too), Ender IO's silent pressure plates,
+   Railways' TFC tracks, and the Crabber's Delight palm and Twilight mangrove wood types (merged) beside Vinery's dark
+   cherry. Default: an original counts as out when cut, or hidden with a `replaced_by`. A hide with no replacement
+   stays: Dynamic Trees branches are hidden because they are world blocks, and blacklisting them would strip
+   dynamic trees from modded woods; Iron's wisewood is structure-only but obtainable, so its furniture stays.
+4. **Left for follow-ups** (#1105 notes): mods with a few live ids among many cut ones (Ender IO keeps its conduits,
+   Create Stuff Additions its brass cube, New Age its solar plate); per-mod config switches that might unregister
+   hidden blocks rather than hide them (each needs a boot to confirm). Macaw's classic trapdoor is blacklisted for
+   modded woods by hand though the ledger now keeps it (`recipe`): a logical-completion gap for the decor family.

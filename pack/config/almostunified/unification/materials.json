@@ -14,15 +14,12 @@
     "createdeco",
     "createbigcannons",
     "pantographsandwires",
-    "powergrid",
     "createcasing",
     "rocketnautics",
     "celestech",
     "garnished",
-    "createmetallurgy",
     "createbb",
-    "createmadlab",
-    "createchromaticreturn"
+    "createmadlab"
   ],
   "priority_overrides": {
     "c:dusts/steel": "alloyed",

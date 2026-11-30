@@ -3,7 +3,7 @@
 Run with -I from the scratchpad. Writes into the repo partition only."""
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
-from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO, index_json as _index_json  # noqa: E402  (#1042)
 import csv, fnmatch, json, os, re, sys
 from collections import OrderedDict
 
@@ -35,7 +35,7 @@ def R(mod, item, name, kind, act, gate, change, station="", skill="", mech="data
 
 
 def load(jar):
-    return json.load(open(os.path.join(IDX, jar)))
+    return _index_json(jar, IDX)
 
 
 J = {

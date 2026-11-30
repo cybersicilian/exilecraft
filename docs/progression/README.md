@@ -224,6 +224,13 @@ No KubeJS (ROSTER.md: data packs instead). In order of preference:
   Oritech, AE2, CelesTech, Cosmonautics), each tier's signature parts going into the next tier's. A recipe change to a
   machine in those mods must keep every hand-off: run `python3 tools/progression/check_weave.py --index DIR`, which
   writes `weave.md` (hand-offs, who takes parts from whom, islands) and fails on a broken one.
+- **Unloading** (#1105, `tools/progression/unload.py`; regen.sh runs it): content outside progression still costs heap
+  and disk while it loads (#1047), so it leaves the load. A jar whose every id is cut or merged, with no live mechanic or
+  recipe row for its mod and no kept mod requiring it, is dropped (`packwiz remove`, ROSTER's "Not added on purpose");
+  `unload.py --check` lists any still in `pack/mods`. Every Compat copies wood blocks onto every modded wood, so an
+  entry set whose vanilla-wood originals are cut (or hidden for a named `replaced_by`) and a wood type whose planks are
+  cut, merged or hidden for a replacement go in the generated section of `pack/config/everycomp-hazardous.toml`. A
+  `hide` with no `replaced_by` (a world-only block, a creative block, an intermediate) keeps loading.
 - **Config** `pack/config/<file>` for common, client and server configs alike. NeoForge 21.1 reads server configs from `config/` (a world's `serverconfig/` only overrides them), and `defaultconfigs/` only seeds a file that does not exist yet, so a pack value there never reaches an instance that already ran.
   Write only the keys the pack changes, with a comment saying why; NeoForge fills in the rest.
 - **Exile Core data** (per-mod files only): `exile/skill_xp/<mod>.json`, `exile/recipe_skills/<mod>.json`, `exile/furniture/<mod>.json`,

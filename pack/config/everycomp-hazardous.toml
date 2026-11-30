@@ -9,7 +9,14 @@
 	#        "biomesoplenty:redwood"		COMMENT: exclude redwood from Wood Mod for any module
 	#    ]
 	#
-	blacklist = []
+	blacklist = [
+		# unload.py begin (generated from the ledger, #1105)
+		# Wood types whose planks the ledger cuts, merges, or hides for a named replacement
+		"crabbersdelight:palm",
+		"twilightforest:mangrove",
+		"vinery:dark_cherry",
+		# unload.py end
+	]
 
 [leavestype]
 	#Exclude LeavesType from all of Modules
@@ -89,7 +96,19 @@
 		"mcwfences:hedge",
 		"mcwtrpdoors:barred_trapdoor",
 		"mcwtrpdoors:classic_trapdoor",
-		"mcwwindows:pane_window"
+		"mcwwindows:pane_window",
+		# unload.py begin (generated from the ledger, #1105)
+		# Entry sets whose vanilla-wood originals the ledger cuts, or hides for a named replacement
+		"enderio:silent_pressure_plate",
+		"quark:chest",
+		"quark:leaf_carpet",
+		"quark:lootr_chest",
+		"quark:trapped_chest",
+		"quark:trapped_lootr_chest",
+		"railways:track_tfc",
+		"railways:track_tfc_narrow",
+		"railways:track_tfc_wide",
+		# unload.py end
 	]
 
 [module]

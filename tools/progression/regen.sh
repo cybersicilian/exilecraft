@@ -9,7 +9,9 @@
 # hidden-from-EMI tag, exile_core/exile/progression/<family>.json, cuts.md, coverage.md, and Artifacts' loot held to
 # the acts by tools/accessories/gen_artifact_loot.py), rebuilds cut vanilla gear in loot as Tinkers gear
 # (scrub_gear_loot.py), runs fixup_datapack.py, folds removal files into recipe rules
-# (recipe_rules.py), regenerates the shared-tag gap-fill pack (tools/tags/audit_tags.py), and confirms a second pass would change
+# (recipe_rules.py), regenerates the shared-tag gap-fill pack (tools/tags/audit_tags.py), writes Every Compat's
+# blacklist of out-of-progression woods and entry sets and lists jars outside progression (unload.py, #1105), and
+# confirms a second pass would change
 # nothing. With --check it writes nothing and exits 1 when any generated file differs from a
 # regeneration, which is how a hand merge of those files gets caught. PACK_RUN defaults to pack-run at the repository
 # root (pack/tools/boot-test.sh installs it). Never regenerate from a partial index: index_pack.sh warns about every
@@ -41,6 +43,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/progression/scrub_gear_loot.py --run "$RUN" --check || status=1
   python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1
   python3 tools/tags/audit_tags.py --index "$IDX" --check || status=1
+  python3 tools/progression/unload.py --index "$IDX" --mods "$RUN/server/mods" --mods "$RUN/client/mods" --check || status=1
   exit $status
 fi
 python3 tools/progression/pacing.py apply --index "$IDX"   # the pacing overlay: generators may have written rows back
@@ -50,6 +53,7 @@ python3 tools/progression/scrub_gear_loot.py --run "$RUN"
 python3 tools/progression/fixup_datapack.py
 python3 tools/progression/recipe_rules.py fold --index "$IDX"
 python3 tools/tags/audit_tags.py --index "$IDX" --write
+python3 tools/progression/unload.py --index "$IDX" --mods "$RUN/server/mods" --mods "$RUN/client/mods" --write  # #1105
 python3 tools/progression/build.py --index "$IDX" --check --verify
 python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN"
 echo "regenerated; review with git diff, then run python3 datapacks/tools/check_datapacks.py"

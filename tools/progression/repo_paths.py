@@ -24,3 +24,15 @@ def _repo_root() -> str:
 REPO = _repo_root()
 PACK_RUN = os.environ.get("PACK_RUN") or os.path.join(REPO, "pack-run")
 CONTENT_INDEX = os.environ.get("CONTENT_INDEX") or os.path.join(PACK_RUN, "content-index")
+
+
+def index_json(name: str, index: str = None) -> dict:
+    """The content index entry for one jar (`<name>.json`), or an empty entry when the jar has left the pack, so a
+    family generator that still names a dropped mod's rows keeps running (#1105)."""
+    import json
+    path = os.path.join(index or CONTENT_INDEX, name if name.endswith(".json") else name + ".json")
+    if not os.path.isfile(path):
+        return {"items": [], "blocks": [], "recipes": {}, "tags": {}, "lang": {}, "loot_tables": {}, "worldgen": {},
+                "advancements": {}, "jarjar": {}, "mods": []}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
