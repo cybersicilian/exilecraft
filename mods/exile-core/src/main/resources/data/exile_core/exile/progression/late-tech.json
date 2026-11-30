@@ -354,7 +354,7 @@
     {
       "id": "celestech:deepslate_spodumene_ore",
       "act": 8,
-      "change": "hook",
+      "change": "worldgen",
       "skill": "mining",
       "level": 55
     },
@@ -2564,7 +2564,7 @@
     {
       "id": "celestech:spodumene_ore",
       "act": 8,
-      "change": "hook",
+      "change": "worldgen",
       "skill": "mining",
       "level": 55
     },
@@ -3302,7 +3302,7 @@
     {
       "id": "oritech:deepslate_nickel_ore",
       "act": 7,
-      "change": "hook",
+      "change": "worldgen",
       "skill": "mining",
       "level": 46
     },
@@ -3316,7 +3316,7 @@
     {
       "id": "oritech:deepslate_uranium_ore",
       "act": 8,
-      "change": "hook",
+      "change": "worldgen",
       "skill": "mining",
       "level": 55
     },
@@ -3415,7 +3415,7 @@
     {
       "id": "oritech:endstone_platinum_ore",
       "act": 8,
-      "change": "hook",
+      "change": "worldgen",
       "skill": "mining",
       "level": 55
     },
@@ -4085,7 +4085,7 @@
     {
       "id": "oritech:nickel_ore",
       "act": 7,
-      "change": "hook",
+      "change": "worldgen",
       "skill": "mining",
       "level": 46
     },
@@ -5269,7 +5269,7 @@
     {
       "id": "rocketnautics:deepslate_titanium_ore",
       "act": 8,
-      "change": "hook"
+      "change": "worldgen"
     },
     {
       "id": "rocketnautics:engine_nozzle",
@@ -5607,7 +5607,7 @@
     {
       "id": "rocketnautics:titanium_ore",
       "act": 8,
-      "change": "hook"
+      "change": "worldgen"
     },
     {
       "id": "rocketnautics:titanium_sheet",
