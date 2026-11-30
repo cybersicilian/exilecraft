@@ -460,8 +460,7 @@
       "act": 4,
       "change": "recipe",
       "skill": "smithing",
-      "level": 22,
-      "station": "create:mechanical_mixer"
+      "level": 22
     },
     {
       "id": "alloyed:steel_knife",

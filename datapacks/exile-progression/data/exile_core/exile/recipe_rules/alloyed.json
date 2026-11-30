@@ -1,0 +1,6 @@
+{
+  "_comment": "#797 (DESIGN-CALLS \u00a7 Immersive Engineering, call 2a): IE's blast furnace is the one steel recipe at Act 4; the superheated-mixer steel is cut.",
+  "remove": [
+    "alloyed:mixing/steel_ingot"
+  ]
+}
