@@ -38,8 +38,10 @@ import makeup as MK  # noqa: E402
 import jardata as JD  # noqa: E402
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'progression'))
 import recipe_rules  # noqa: E402  (removals Exile Core applies from rule files)
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'encyclopedia'))
+import player as PLAYER  # noqa: E402  (the Compendium's player pass over the design document, #839)
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -216,14 +218,18 @@ def md_table(rows: list[str]) -> str:
 # ---------------------------------------------------------------- the design document
 
 class Doc:
-    """The design document's tabs, split into sections by heading."""
+    """The design document's tabs, split into sections by heading. `player` is the Compendium's player pass
+    (book.json "player"): given, each tab's text goes through it first, so no skill or perk is named (#741, #839)."""
 
-    def __init__(self, src: Path):
+    def __init__(self, src: Path, player: dict | None = None):
         self.sections: dict[tuple[str, str], str] = {}
         self.order: list[tuple[str, str]] = []
         for f in sorted(src.glob("*.md")):
             heading, buf = None, []
-            for line in f.read_text(encoding="utf-8").split("\n"):
+            text = f.read_text(encoding="utf-8")
+            if player is not None:
+                text = PLAYER.apply(player, f.name, text)[0]
+            for line in text.split("\n"):
                 m = re.match(r"^(#{1,4})\s+(.*)$", line.strip())
                 if m:
                     if heading:
@@ -240,7 +246,8 @@ class Doc:
         self.order.append(key)
 
     def get(self, fname, heading) -> str | None:
-        return self.sections.get((fname, heading))
+        # the player pass drops a skill named in brackets after a heading ("Wands, staves and tomes (Channeling)")
+        return self.sections.get((fname, heading)) or self.sections.get((fname, re.sub(r"\s*\([^)]*\)$", "", heading)))
 
     def table(self, fname, heading):
         body = self.get(fname, heading)
@@ -665,6 +672,20 @@ def read_bedrock(folder: Path) -> int:
             W.geo.setdefault(f"minecraft:bedrock/{name}", g)
             n += 1
     return n
+
+
+def check_bedrock(folder: Path) -> None:
+    """Read the Bedrock samples from the jars folder, else from the cache fetch_jars.py keeps (tools/wiki/.jars), and
+    warn when a model a {like} look or a vanilla mob portrait needs is missing: those sprites drop silently (#840)."""
+    for f in dict.fromkeys([folder, HERE / ".jars" / "bedrock"]):
+        if read_bedrock(f):
+            break
+    want = {lk["like"] for lk in CONF.get("looks", {}).values() if isinstance(lk, dict) and lk.get("like")} | set(MOB_ALIAS.values())
+    missing = sorted(m for m in want if f"minecraft:bedrock/{m}" not in W.geo)
+    if missing:
+        WARN.insert(0, f"{len(missing)} of {len(want)} Bedrock mob models missing ({', '.join(missing[:8])}"
+                       f"{', ...' if len(missing) > 8 else ''}): their {{like}} looks and vanilla mob portraits drop. "
+                       f"Fetch them: python3 tools/wiki/fetch_jars.py --bedrock")
 
 
 # vanilla mobs drawn with another mob's model
@@ -2295,6 +2316,38 @@ def merge_drops(drops: list) -> list:
     return out
 
 
+DISCOVERY = ("skill", "perk", "feat")  # discovery-first (#741): only the reference build shows them
+
+
+def player_build() -> int:
+    """The player build, the default and the one CI publishes: skills are discovery-first (DESIGN-CALLS, #741), so it
+    has no skill, perk or feat page, names no skill with a level in a ledger gate or note (item pages and the ledger
+    tables), shows no Skill row in an infobox, and drops per-skill machine XP; main() also leaves out the ledger notes
+    and design calls guides. --reference keeps them all. Returns how
+    many pages left."""
+    names = sorted({p["t"] for p in W.pages.values() if p["k"] == "skill"}, key=len, reverse=True)
+    gone = [k for k, p in W.pages.items() if p["k"] in DISCOVERY]
+    for k in gone:
+        del W.pages[k]
+    named = re.compile(r"[,;]?\s*\b(?:" + "|".join(map(re.escape, names)) + r")(?: level)? \d+\b") if names else None
+
+    def scrub(row: dict):
+        row.pop("skill", None)
+        row.pop("level", None)
+        for k in ("gate", "notes"):
+            if named and row.get(k):
+                row[k] = re.sub(r"^[,;:\s]+|[,;:\s]+$", "", re.sub(r"\s+([,;.)])", r"\1", named.sub("", row[k])))
+    for p in W.pages.values():
+        p.pop("mxp", None)
+        p["ib"] = [row for row in p["ib"] if row[0] not in ("Skill", "Skill level")]
+        if p.get("led"):
+            scrub(p["led"])
+    for rows in LEDGER_CHANGES.values():
+        for r in rows:
+            scrub(r)
+    return len(gone)
+
+
 def finalize(doc: Doc, vanilla_ok: bool):
     # Recipes -> crafted-from / used-in (before filtering and clustering, so pages recipes create are filtered and clustered too).
     for i, r in enumerate(W.recipes):
@@ -2635,7 +2688,7 @@ def build_navs() -> dict:
     navs["materials"] = {"t": "Materials", "g": act_sort(by(lambda p: p["k"] == "material", act_label))}
     navs["food"] = {"t": "Food", "g": by(lambda p: p["k"] == "food", lambda p: pretty((p.get("food") or {}).get("tier", "") or p.get("sub") or "Dishes"))}
     navs["species"] = {"t": "Flora and fauna", "g": act_sort(by(lambda p: p["k"] == "species", act_label))}
-    navs["feats"] = {"t": "Feats and backgrounds", "g": by(lambda p: p["k"] in ("feat", "background"), lambda p: TYPE_LABEL[p["k"]])}
+    navs["feats"] = {"t": "Feats and backgrounds" if any(p["k"] == "feat" for p in W.pages.values()) else "Backgrounds", "g": by(lambda p: p["k"] in ("feat", "background"), lambda p: TYPE_LABEL[p["k"]])}
     for sk in [p for p in W.pages.values() if p["k"] == "skill"]:
         g = defaultdict(list)
         for pk in W.pages.values():
@@ -2807,10 +2860,13 @@ def makeup_file(makeups: dict[str, list[str]], elements: list[dict]) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--reference", action="store_true",
+                    help="the reference build: keep the skill, perk and feat pages and skill names (the default player build drops them, #741)")
     ap.add_argument("--out", default=str(HERE / "dist"), help="where the static site goes (cleared first)")
     ap.add_argument("--vanilla", default=CONF.get("vanilla_assets"))
     ap.add_argument("--jars", help="a folder of mod jars (tools/wiki/fetch_jars.py) for third-party names, models and textures")
     ap.add_argument("--makeup-out", help="also write the item makeups Exile Core's tooltips read, e.g. mods/exile-core/src/main/resources/assets/exile_core/makeup.json")
+    ap.add_argument("--makeup-missing", help="write the ids of the item pages with no makeup to this file, one a line (#373)")
     ap.add_argument("--ledger-root", help="a checkout whose docs/progression ledger (and exile-progression data pack) to read, e.g. an unmerged branch")
     a = ap.parse_args()
 
@@ -2826,11 +2882,13 @@ def main() -> int:
     read_portraits()
     read_vanilla(a.vanilla)
     read_jars(a.jars or (str(HERE / '.jars') if (HERE / '.jars').is_dir() else None))
-    read_bedrock(Path(a.jars or HERE / '.jars') / 'bedrock')
+    check_bedrock(Path(a.jars or HERE / '.jars') / 'bedrock')
     for k, v in W.jar_tags.items():  # the mods' tags, then the repository's (which may replace them)
         W.tags[k] |= v
     read_tags(ALL_ROOTS)
-    doc = Doc((HERE / CONF["design_src"]).resolve())
+    design = (HERE / CONF["design_src"]).resolve()
+    book = design.parent / "book.json"
+    doc = Doc(design, None if a.reference or not book.is_file() else json.loads(book.read_text(encoding="utf-8")).get("player", {}))
     read_lang_entries()
     read_our_mods()
     n_ledger = read_ledger()
@@ -2844,10 +2902,13 @@ def main() -> int:
     read_machine_xp()
     read_design_tables(doc)
     read_pack()
+    hidden_skill_pages = 0 if a.reference else player_build()  # before the ledger tables are drawn
     ledger_mod_pages()
     finalize(doc, bool(a.vanilla))
     data = export()
     data["guides"] = guides(doc)
+    if not a.reference:  # the ledger notes and design calls are our design notes and name skills freely (#741)
+        data["guides"] = [g for g in data["guides"] if g.get("grp") != "ledger"]
     makeups = item_makeups(data["pages"])
     data["elements"] = element_table(data["pages"], doc, makeups)
     for p in data["pages"]:
@@ -2861,7 +2922,7 @@ def main() -> int:
     mk_file = makeup_file(makeups, data["elements"])
     data["meta"] = {"title": CONF["title"], "tagline": CONF["tagline"], "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                     "rev": git_rev(), "ledger_rows": n_ledger, "design_doc": CONF["design_doc"], "compendium": CONF["compendium"],
-                    "gallery": CONF["gallery"], "vanilla": bool(a.vanilla)}
+                    "gallery": CONF["gallery"], "vanilla": bool(a.vanilla), "reference": bool(a.reference)}
     tex = {t: (v if isinstance(v, bytes) else v.read_bytes()) for t in sorted(W.used_tex) if (v := W.tex.get(t)) is not None}
     tex.update({"portrait:" + k: f.read_bytes() for k, f in W.portraits.items()})
     quads = {k: W.quads[k] for k in sorted(W.used_quads) if W.quads.get(k)}
@@ -2872,7 +2933,14 @@ def main() -> int:
         counts[p["k"]] += 1
     report = (f"{len(data['pages'])} pages ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))}), "
               f"{len(data['recipes'])} recipes, {len(data['guides'])} guides, {len(tex)} textures, {len(quads)} models, ledger rows {n_ledger}; "
+              f"{'reference build' if a.reference else f'player build ({hidden_skill_pages} skill, perk and feat pages left out)'}; "
               f"makeups for {sum(1 for p in data['pages'] if p.get('mk'))} of {sum(1 for p in data['pages'] if p.get('id') and is_thing(p))} item pages, {len(mk_file['items'])} ids in all")
+    no_mk = sorted(p["id"] for p in data["pages"] if p.get("id") and is_thing(p) and not p.get("mk"))
+    if no_mk:  # what #373 still has to cover, by mod
+        by_ns = Counter(ns_of(i) for i in no_mk).most_common()
+        report += f" (none yet: {', '.join(f'{n} {c}' for n, c in by_ns[:10])}{', ...' if len(by_ns) > 10 else ''})"
+    if a.makeup_missing:
+        Path(a.makeup_missing).write_text("".join(i + "\n" for i in no_mk), encoding="utf-8")
     mk_json = json.dumps(mk_file, indent=0, ensure_ascii=False, sort_keys=False)
     if a.makeup_out:
         Path(a.makeup_out).write_text(mk_json, encoding="utf-8")

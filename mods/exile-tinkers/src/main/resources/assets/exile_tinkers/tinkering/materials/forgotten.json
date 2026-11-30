@@ -2,5 +2,22 @@
   "color": "FF7FD1B4",
   "fallbacks": [
     "metal"
-  ]
+  ],
+  "generator": {
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {
+          "000": "FF13302F",
+          "063": "FF1F4A44",
+          "102": "FF2F6B5E",
+          "140": "FF46907C",
+          "178": "FF6FB79E",
+          "216": "FFA3DCC4",
+          "255": "FFE2F7EC"
+        }
+      }
+    }
+  }
 }

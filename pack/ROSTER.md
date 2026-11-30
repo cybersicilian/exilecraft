@@ -118,7 +118,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | Enhanced Celestials | `enhanced-celestials` | 6.0.2.6 | LGPL-3.0-only | Lunar events. Exile Core adds three quiet nights (Moth Night, Glow Tide, Aurora: fewer monsters, more critters; #458). Its own blood and harvest moons stay until the boot test. The blue moon's chest luck (diamonds, enchanted gear at any act) is emptied; fit against invasions, crops and the action bar: #613 |
 | Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
-| [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Client only. Draws gilded critters gold by name (#457), and is the route for retexturing outlier mobs |
 | Ding | `ding` | 1.5.0 | LGPL-3.0-only | Ian, 2026-11-29. A sound when the game reaches the main menu, joins a server or finishes reloading resources: a long modded load tells you it's done. Client only; needs iChunUtil |
 | Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. Kept as shipped (#608, DESIGN-CALLS); its overlay against the UI kit is #592 |
 

@@ -24942,6 +24942,10 @@
       "required": false
     },
     {
+      "id": "dndesires:gold_mixer",
+      "required": false
+    },
+    {
       "id": "dndesires:gold_whisk",
       "required": false
     },
@@ -24975,6 +24979,10 @@
     },
     {
       "id": "dndesires:haunting_sail",
+      "required": false
+    },
+    {
+      "id": "dndesires:industrial_fan",
       "required": false
     },
     {
@@ -58182,6 +58190,10 @@
       "required": false
     },
     {
+      "id": "tide:angling_table",
+      "required": false
+    },
+    {
       "id": "tide:aquathorn_spawn_egg",
       "required": false
     },
@@ -58203,6 +58215,10 @@
     },
     {
       "id": "tide:black_crappie_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:blazing_fishing_rod",
       "required": false
     },
     {
@@ -58262,6 +58278,10 @@
       "required": false
     },
     {
+      "id": "tide:crystal_fishing_rod",
+      "required": false
+    },
+    {
       "id": "tide:crystal_shrimp_spawn_egg",
       "required": false
     },
@@ -58286,6 +58306,10 @@
       "required": false
     },
     {
+      "id": "tide:diamond_fishing_rod",
+      "required": false
+    },
+    {
       "id": "tide:dragon_fish_spawn_egg",
       "required": false
     },
@@ -58299,6 +58323,10 @@
     },
     {
       "id": "tide:dutchman_sock_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:echo_fishing_rod",
       "required": false
     },
     {
@@ -58354,6 +58382,10 @@
       "required": false
     },
     {
+      "id": "tide:golden_fishing_rod",
+      "required": false
+    },
+    {
       "id": "tide:great_white_shark_spawn_egg",
       "required": false
     },
@@ -58362,11 +58394,19 @@
       "required": false
     },
     {
+      "id": "tide:honeycomb_fishing_rod",
+      "required": false
+    },
+    {
       "id": "tide:incandescent_larva_spawn_egg",
       "required": false
     },
     {
       "id": "tide:inferno_guppy_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:iron_fishing_rod",
       "required": false
     },
     {
@@ -58418,6 +58458,10 @@
       "required": false
     },
     {
+      "id": "tide:midas_fishing_rod",
+      "required": false
+    },
+    {
       "id": "tide:mirage_catfish_spawn_egg",
       "required": false
     },
@@ -58431,6 +58475,10 @@
     },
     {
       "id": "tide:neptune_koi_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:netherite_fishing_rod",
       "required": false
     },
     {
@@ -58455,6 +58503,10 @@
     },
     {
       "id": "tide:pluto_snail_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:prismarine_fishing_rod",
       "required": false
     },
     {
@@ -58526,11 +58578,19 @@
       "required": false
     },
     {
+      "id": "tide:stone_fishing_rod",
+      "required": false
+    },
+    {
       "id": "tide:sturgeon_spawn_egg",
       "required": false
     },
     {
       "id": "tide:sun_emblem_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:sunflower_fishing_rod",
       "required": false
     },
     {
@@ -58547,6 +58607,10 @@
     },
     {
       "id": "tide:vengeance_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "tide:village_fishing_rod",
       "required": false
     },
     {

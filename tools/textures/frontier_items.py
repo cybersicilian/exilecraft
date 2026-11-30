@@ -342,7 +342,7 @@ def main() -> None:
     imgs = sprites()
     for name, im in imgs.items():
         im.save(OUT / f"{name}.png")
-    relics.block_maps(OUT.parent / "block")
+    relics.block_maps(OUT.parent / "block", RAMPS)
     if args.sheet:
         build_sheet(imgs, args.sheet)
     print(f"{len(imgs)} sprites -> {OUT}")

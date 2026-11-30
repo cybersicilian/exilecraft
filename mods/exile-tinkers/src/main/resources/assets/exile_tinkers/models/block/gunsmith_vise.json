@@ -1,10 +1,10 @@
 {
   "parent": "block/block",
   "textures": {
-    "particle": "block/anvil",
-    "base": "block/anvil",
-    "jaw": "block/iron_block",
-    "screw": "block/chain"
+    "particle": "exile_tinkers:block/vise_base",
+    "base": "exile_tinkers:block/vise_base",
+    "jaw": "exile_tinkers:block/vise_jaw",
+    "screw": "exile_tinkers:block/vise_screw"
   },
   "elements": [
     {

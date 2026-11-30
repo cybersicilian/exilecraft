@@ -2105,7 +2105,8 @@ cut or moved rows in the ledger; check_holes adds no hole.
    Parts' steps (its slides are made from them); Bells and Whistles' door steps are cut. Grab rails, pilots and the
    rest of Bells and Whistles stay.
 9. **D&D's faster machines.** The golden mixer (with its whisk), the industrial fan and the gatling breaker are cut
-   under rule 2: each only ran Create's mixer, fan or drill recipes faster.
+   under rule 2: each only ran Create's mixer, fan or drill recipes faster. The big-grid recipes (#700) that later brought the
+   mixer and the fan back under `exile_core:big_grid/` ids are removed, and their ledger rows are cut (#994).
 10. **Bees.** Settled by nature hook 8: vanilla bees fold into Complicated Bees' one genome. Recorded only.
 11. **Nine-of-a-crop blocks.** Both stay: Farmer's Delight crates and Garnished nut sacks hold different crops, so no
     crop has two storage blocks.
@@ -2166,6 +2167,11 @@ Trophies on stands (Supplementaries pedestals and statues, Mannequins) are still
    pay their own per-tree Logging when felled. Nature hook 9 (#812) covers the DT species half.
 2. **The Starfall Wiki has two builds (#741).** The player build, the default and the one CI publishes, has no skill,
    perk or feat pages and no skill names in gate lines (discovery-first). A reference build keeps them, for us.
+   The Compendium follows (#839, default call): its player build rewrites every skill, perk and branch mention in the
+   design tabs as practice ("with practice", "practised farmers"), drops the Alchemy skill section and every table's
+   Skill column, and `--reference` keeps the design text. The rewrites live in `tools/encyclopedia/book.json` → `player`.
+   The wiki's player build also leaves out the Ledger notes guides (`docs/progression/families/*.md` and this file):
+   they are our design notes and name skills about 110 times; the reference build keeps them (#741, default call).
 3. **Ledger levels stay descriptive (#803).** Only crafts that need a gate get an `exile/recipe_skills` rule (grafting
    at Farming 10 is the first). `build.py` does not write gates from the ledger, so no balance pass blocks on it.
 4. **Unmerged session branches merge now.** `claude/paragliders-weathering-wave` and `claude/undergarden` (PR #630)

@@ -1,18 +1,20 @@
 """Append Cultural Delights rows to docs/progression/ledger/food.csv (idempotent: drops old culturaldelights rows).
-Usage: python3 -I ledger_culturaldelights.py WORKTREE SCRATCH"""
+Usage: python3 -I ledger_culturaldelights.py WORKTREE CD_JAR_DIR   (the unzipped culturaldelights jar, as for
+gen_culturaldelights.py; run that first). Names come from the jar's lang file; the stations that make each dish from
+the jar's recipes laid over by the data pack's, less what the recipe rules remove (#969)."""
 import csv, glob, io, json, os, re, sys
 
-WT, SC = sys.argv[1], sys.argv[2]
+WT, JAR = sys.argv[1], sys.argv[2]
+sys.path.insert(0, os.path.join(WT, "tools/progression"))
+import recipe_rules  # noqa: E402
 CSV = os.path.join(WT, "docs/progression/ledger/food.csv")
 EX = os.path.join(WT, "mods/exile-core/src/main/resources/data/exile_core/exile")
-JAR = os.path.join(SC, "cd-jar")
 CD = "culturaldelights:"
 DRINKS = {"cola", "ginger_beer", "lemonade", "tequila", "gin", "brandy", "whiskey", "lemon_liqueur", "butterbeer",
           "mojito", "margarita"}   # Exile Core drink fluids (#659; gen_culturaldelights.py)
-idx = json.load(open(os.path.join(SC, "index/culturaldelights-1.21.1-0.19.8.json")))
-lang = idx["lang"]
+lang = json.load(open(os.path.join(JAR, "assets/culturaldelights/lang/en_us.json"), encoding="utf-8-sig"))
 foods = json.load(open(os.path.join(EX, "foods/culturaldelights.json")))
-stations = json.load(open(os.path.join(SC, "cd-weave/stations.json")))
+RULES = recipe_rules.load([os.path.join(WT, "datapacks/exile-progression/data")])
 
 
 def name(i):
@@ -28,14 +30,20 @@ for base in (os.path.join(JAR, "data/culturaldelights/recipe"),
     for f in glob.glob(base + "/**/*.json", recursive=True):
         files[os.path.relpath(f, base)] = f
 bodies = []
-for rel, f in files.items():
+stations = {}  # dish path -> the recipe types (short) that make it
+for rel, f in sorted(files.items()):
     s = open(f, encoding="utf-8-sig").read()
-    if '"neoforge:false"' in s:
+    if '"neoforge:false"' in s or RULES.removes_by_id(CD + rel[:-5]):
         continue
     r = json.loads(s)
     res = json.dumps(r.get("result") or r.get("results"))
     ins = s.replace(res, "")
-    bodies.append((re.findall(r"culturaldelights:([a-z_]+)", res), ins))
+    # a keg drink comes out as the Exile Core fluid of the same name (#659)
+    outs = re.findall(r"culturaldelights:([a-z_]+)", res) + [d for d in re.findall(r"exile_core:([a-z_]+)", res) if d in DRINKS]
+    bodies.append((outs, ins))
+    for o in outs:
+        stations.setdefault(o, set()).add(r.get("type", "").split(":")[-1])
+stations = {k: sorted(v) for k, v in stations.items()}
 changed = True
 while changed:
     changed = False
@@ -48,9 +56,9 @@ while changed:
 rows = []
 
 
-def add(item, kind, act, gate, station="", skill="", level="", change="keep", mech="none", rep="", notes=""):
-    rows.append(["culturaldelights", item, name(item) if ":" in item and "*" not in item else "", kind, act, gate,
-                 station, skill, level, change, mech, rep, notes])
+def add(item, kind, act, gate, station="", skill="", level="", change="keep", mech="none", rep="", notes="", label=None):
+    label = label if label is not None else name(item) if ":" in item and "*" not in item else ""
+    rows.append(["culturaldelights", item, label, kind, act, gate, station, skill, level, change, mech, rep, notes])
 
 
 add(CD + "*", "block", 1, "Fallback: Act 1 kitchen, Cooking 5", "exile:kitchen", "cooking", 5, notes=
@@ -198,15 +206,18 @@ for i, f in foods.items():
     if "fermenting" in st:
         ch, mech = "recipe", "datapack"
         n += ". Vat recipe rewritten for the keg"
-    if i.split(":")[1] in DRINKS:   # #659: the drink is an Exile Core fluid first, a bottle when served
+    if i.split(":")[1] in DRINKS and "fermenting" not in st:   # lemonade: the pot's bottle is also the fluid
+        n += f"; also the fluid exile_core:{i.split(':')[1]}, which a keg, spout or drain bottles and empties (#659)"
+    elif i.split(":")[1] in DRINKS:   # #659: the drink is an Exile Core fluid first, a bottle when served
         n += f"; makes the fluid exile_core:{i.split(':')[1]}, which a keg, spout or drain bottles and empties (#659)"
     add(i, "item", a, gate, station, "cooking", lvl, ch, mech, notes=n)
 
 # ---- mechanics
-add("mechanic:culturaldelights:food_effects", "mechanic", "-", "Cheesy, intoxication, speed, FD comfort and nourishment from eating",
-    change="cut", mech="core-hook", rep="Exile Core table effects and calories (#660)",
+add("mechanic:culturaldelights:food_effects", "mechanic", "-",
+    "Cheesy, intoxication, speed, FD comfort and nourishment from eating", label="Eat effects of its dishes", change="cut", mech="core-hook", rep="Exile Core table effects and calories (#660)",
     notes="exile/food_effect_strip/culturaldelights.json: EatEffectMixin skips the eat effects of every CD food (none kept)")
-add("mechanic:culturaldelights:farmer_trades", "mechanic", 1, "An emerald for its crops (code)", change="keep", mech="core-hook",
+add("mechanic:culturaldelights:farmer_trades", "mechanic", 1, "An emerald for its crops (code)", label="Farmer villager trades",
+    change="keep", mech="core-hook",
     notes="Exile Core shop/MerchantCoins (#640) turns the emerald into coins when a player opens the trade; offers of cut items are dropped (#660)")
 add("mechanic:culturaldelights:drinks", "mechanic", 1, "Drinks as fluids", change="keep", mech="core-hook",
     notes="Exile Core registers a fluid for each of CD's own drinks (food/Beverages FLUIDS); the beverage table gives "
@@ -225,11 +236,16 @@ def rank(r):
     return 0 if i == CD + "*" else 1 if ("*" in i and not i.startswith("recipe:")) else 2
 rows.sort(key=rank)
 
-# ---- write
+# ---- write: in place of the old rows (at the end when there were none), keeping the file's line ending
 with open(CSV, encoding="utf-8", newline="") as fh:
-    keep = [l for l in fh.read().splitlines() if not l.startswith("culturaldelights,")]
+    text = fh.read()
+eol = "\r\n" if "\r\n" in text else "\n"
+lines = text.splitlines()
+at = next((n for n, l in enumerate(lines) if l.startswith("culturaldelights,")), len(lines))
+keep = [l for l in lines if not l.startswith("culturaldelights,")]
 buf = io.StringIO()
-csv.writer(buf, lineterminator="\r\n").writerows(rows)
-with open(CSV, "w", encoding="utf-8", newline="") as fh:  # the ledger uses CRLF (csv module default)
-    fh.write("\r\n".join(keep) + "\r\n" + buf.getvalue())
+csv.writer(buf, lineterminator=eol).writerows(rows)
+new = buf.getvalue().splitlines()
+with open(CSV, "w", encoding="utf-8", newline="") as fh:
+    fh.write(eol.join(keep[:at] + new + keep[at:]) + eol)
 print(len(rows), "rows; act3:", sorted(act3))

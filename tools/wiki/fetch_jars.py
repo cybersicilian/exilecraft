@@ -3,6 +3,7 @@
 geometry (bedrock-samples), for the wiki's sprites and 3D icons.
 
     python3 tools/wiki/fetch_jars.py [DEST]     # default tools/wiki/.jars (gitignored)
+    python3 tools/wiki/fetch_jars.py --bedrock [DEST]   # only the Bedrock samples (a local build reading pack-run's jars)
 
 Modrinth files come from their download url; CurseForge files from the forgecdn edge path built from the file id.
 Files already present with the right hash are kept, so a cached folder only fetches what changed."""
@@ -11,7 +12,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DEST = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / ".jars"
+ARGS = [x for x in sys.argv[1:] if x != "--bedrock"]
+DEST = Path(ARGS[0]) if ARGS else Path(__file__).resolve().parent / ".jars"
 MC = "1.21.1"
 
 
@@ -69,7 +71,7 @@ def bedrock_jobs():
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
     (DEST / "bedrock").mkdir(exist_ok=True)
-    js = list(jobs()) + list(bedrock_jobs())
+    js = ([] if "--bedrock" in sys.argv else list(jobs())) + list(bedrock_jobs())
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(lambda j: (j[0], fetch(*j)), js))
     bad = [(n, r) for n, r in res if r not in ("ok", "cached")]
