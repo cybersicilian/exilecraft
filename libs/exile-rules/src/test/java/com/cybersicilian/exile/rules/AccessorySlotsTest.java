@@ -20,6 +20,21 @@ class AccessorySlotsTest {
     }
 
     @Test
+    void thePoolTakesEveryKindButWingsAmmoShieldsAndOwnSlots() {
+        for (String taken : new String[] {"curio", "ring", "necklace", "hat", "hand", "charm", "cape", "belt", "atlas",
+                "informational", "aether:gloves_slot", "aether:shield_slot", "aether:pendant_slot"})
+            assertTrue(Accessories.poolTakes(taken), taken);
+        for (String apart : new String[] {"back", "ammo", "bullets", "shield", "spellbook", "linked_typewriter", "fused"})
+            assertFalse(Accessories.poolTakes(apart), apart);
+    }
+
+    @Test
+    void thePoolIsNotAnotherKind() {
+        for (String pool : new String[] {"curio", "pocket", "any", "back"}) assertFalse(Accessories.otherKind(pool), pool);
+        assertTrue(Accessories.otherKind("aether:gloves_slot"));
+    }
+
+    @Test
     void wornShieldDrawsOnlyIntoAnEmptyOffHand() {
         assertTrue(WornShield.draws(true, true));
         assertFalse(WornShield.draws(false, true));

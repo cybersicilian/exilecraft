@@ -3020,6 +3020,13 @@ are cut, item by item (#1134).
 3. **Ian's call:** a shield in the shield slot blocks as if held when the off hand is empty (drawn into the off hand
    for the block, back afterwards). Default applied: any item that can shield-block fits; the main hand's own use
    always comes first. See docs/accessories.md.
+4. **Ian's call:** the generic slots take any accessory but wings, ammo and shields. Defaults applied: packs stay on
+   the back with the wings (one worn pack); the spellbook and the Linked Typewriter stay in their own slots, since
+   their mods read nothing else; items made only for cut kinds (the Aether's gloves, pendants, rings, capes and shield
+   of repulsion; Accessories-only hats and belts) go in the pool, asked of Accessories' own rules
+   (`accessories.PoolKinds`).
+5. **Default, Ian asked:** no atlas slot. The atlas works from anywhere in the inventory, so a slot of its own adds
+   nothing; it may go in a generic slot. Its old `atlas` slot (Exile Wilderness) is cut with the rest.
 
 ## On-screen text from the 30 Nov wave, made diegetic (#1112, 30 Nov 2026)
 

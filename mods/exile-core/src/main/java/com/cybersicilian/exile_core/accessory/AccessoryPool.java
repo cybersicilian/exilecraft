@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.accessory;
 
+import com.cybersicilian.exile.rules.Accessories;
 import java.util.Set;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
@@ -12,8 +13,9 @@ import net.minecraft.world.item.ItemStack;
 /**
  * The accessory pool (design call 4, docs/progression/DESIGN-CALLS.md; Ian, 29 Nov 2026): every accessory of every mod
  * goes in one generic pool of slots, not in per-kind slots (ring, necklace, belt...). The exceptions keep their own
- * slot: packs (a backpack, the elytra, the glider) on the back, Iron's spellbook (casting reads its own slot), and the
- * slots other mods use as machinery rather than for wearing ({@link #OWN_SLOTS}). The accessory mod decides what fits
+ * slot: packs (a backpack, the elytra, the glider) on the back, arrows and rounds, the shield, Iron's spellbook (casting
+ * reads its own slot), and the slots other mods use as machinery rather than for wearing ({@link #OWN_SLOTS}). Everything
+ * else any accessory mod makes goes in the pool (Ian, 2026-11-30: "any non wing, non ammo, non-shield"). The accessory mod decides what fits
  * ({@code compat/CuriosPool}); without one, only {@link #EXTRA} does. Both sides; no accessory mod classes here.
  */
 public final class AccessoryPool {
@@ -23,14 +25,8 @@ public final class AccessoryPool {
     public static final String BACK = "back";
     /** The hidden slot type where a combined accessory's parts are worn ({@code compat/CuriosFusedMirrors}). */
     public static final String FUSED = "fused";
-    /**
-     * Slot types that keep their own slot and never send their items to the pool: the back, Iron's spellbook, the
-     * hidden parts slot, the ammo and bullet slots (arrows and rounds are carried, not worn), the worn shield
-     * ({@code gear/WornShield}), and Neo Vitae's
-     * sentient armour sockets (opened by its armour, not worn).
-     */
-    public static final Set<String> OWN_SLOTS =
-            Set.of(BACK, "spellbook", FUSED, "ammo", "bullets", "shield", "sentient_armour_socket", "linked_typewriter");
+    /** Slot types whose items stay out of the pool ({@link Accessories#APART}: wings and packs, ammo, shields...). */
+    public static final Set<String> OWN_SLOTS = Accessories.APART;
     /** Items that go in the pool though no accessory mod tags them. */
     public static final TagKey<Item> EXTRA = TagKey.create(Registries.ITEM, AccessoryRegistry.id("accessories"));
     /** Items that never go in the pool, whatever their tags. */
@@ -38,11 +34,21 @@ public final class AccessoryPool {
 
     private static volatile Predicate<ItemStack> fits = stack -> stack.is(EXTRA) && !stack.is(REFUSED);
     private static volatile BiPredicate<Player, ItemStack> wearer = (player, stack) -> false;
+    private static volatile Predicate<ItemStack> more = stack -> false;
 
     private AccessoryPool() {}
 
     /** Set once at setup by the accessory mod's compat. */
     public static void provide(Predicate<ItemStack> pool) { fits = pool; }
+
+    /**
+     * Set once at setup by a second accessory mod's compat (Exile Compat, for Accessories): whether that mod makes the
+     * stack for a slot kind the pool takes ({@link Accessories#otherKind}), such as the Aether's gloves and pendants.
+     */
+    public static void provideMore(Predicate<ItemStack> other) { more = other; }
+
+    /** Whether a second accessory mod makes the stack for a kind the pool takes. */
+    public static boolean madeForMore(ItemStack stack) { return more.test(stack); }
 
     /**
      * Set once at setup by the accessory mod's compat: {@code wear} moves one of the stack into a free pool slot (on
