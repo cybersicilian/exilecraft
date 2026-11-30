@@ -1,0 +1,79 @@
+{
+  "skill": "bushcraft",
+  "area": "odd",
+  "discovered": "New skill: Bushcraft. You slept outside on purpose. Again.",
+  "trained_by": "making camp in the wild: setting down a tent or bedroll more than 64 blocks from any home or town and using it for the night (tent placed, then the wake-up).",
+  "stations": "None",
+  "root": {
+    "name": "Bushcraft",
+    "text": "Free: names Bushcraft as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "bushcraft.rest_nights_camp",
+      "at99": 0.3,
+      "text": "rest from nights at camp"
+    },
+    {
+      "stat": "bushcraft.camp_gear_weighs",
+      "at99": 0.5,
+      "text": "camp gear weighs less"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Good Spot: see where the ground is flat, dry and sheltered enough to pitch"
+    },
+    {
+      "level": 45,
+      "text": "Strike Camp: pack a whole camp (tent, bedroll, grill) into one bundle in one go"
+    },
+    {
+      "level": 70,
+      "text": "Lean-To: raise a shelter of branches and leaves where you stand, without a tent"
+    },
+    {
+      "level": 99,
+      "text": "Base Camp: a camp you've used three nights counts as a home for the XP multiplier"
+    }
+  ],
+  "branches": [
+    {
+      "id": "wild_camp",
+      "name": "Wild Camp",
+      "nodes": [
+        {
+          "id": "bear_bag",
+          "name": "Bear Bag",
+          "text": "food hung from a tree at camp can't be raided by animals",
+          "level": 15
+        },
+        {
+          "id": "trench_the_tent",
+          "name": "Trench the Tent",
+          "text": "rain doesn't soak a tent you pitched",
+          "level": 30
+        },
+        {
+          "id": "camp_kitchen",
+          "name": "Camp Kitchen",
+          "text": "cook any campfire dish at camp without a pan",
+          "level": 50
+        },
+        {
+          "id": "leave_no_trace",
+          "name": "Leave No Trace",
+          "text": "strike camp and nothing can track you from it",
+          "level": 70
+        },
+        {
+          "id": "old_haunt",
+          "name": "Old Haunt",
+          "text": "wild animals near a camp you use often grow used to you and stay close",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

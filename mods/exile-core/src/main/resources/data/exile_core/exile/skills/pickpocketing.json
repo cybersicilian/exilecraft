@@ -1,0 +1,79 @@
+{
+  "skill": "pickpocketing",
+  "area": "odd",
+  "discovered": "New skill: Pickpocketing. What's theirs is yours. Briefly.",
+  "trained_by": "lifting an item from a townsfolk unseen (sneak-use from behind with an empty hand; caught, they hold a grudge). Never from players.",
+  "stations": "None",
+  "root": {
+    "name": "Pickpocketing",
+    "text": "Free: names Pickpocketing as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "pickpocketing.grudge_caught",
+      "at99": 0.5,
+      "text": "less grudge when caught"
+    },
+    {
+      "stat": "pickpocketing.lifted_items_sell",
+      "at99": 0.2,
+      "text": "lifted items sell for more"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Light Touch: see what a townsfolk carries before you try"
+    },
+    {
+      "level": 45,
+      "text": "Plant: slip an item into someone's pocket instead"
+    },
+    {
+      "level": 70,
+      "text": "Shadow: a townsfolk you follow at a distance doesn't notice for a minute"
+    },
+    {
+      "level": 99,
+      "text": "Master Thief: lift one drop from a boss mid-fight"
+    }
+  ],
+  "branches": [
+    {
+      "id": "sticky_fingers",
+      "name": "Sticky Fingers",
+      "nodes": [
+        {
+          "id": "bump",
+          "name": "Bump",
+          "text": "bump into a mark and lift while you apologise",
+          "level": 15
+        },
+        {
+          "id": "clean_hands",
+          "name": "Clean Hands",
+          "text": "a lifted item loses its owner's mark, so nobody can tell it was theirs",
+          "level": 30
+        },
+        {
+          "id": "pocket_a_mob",
+          "name": "Pocket a Mob",
+          "text": "lift what a living hostile carries: a skeleton's arrows, a zombie's held item",
+          "level": 50
+        },
+        {
+          "id": "innocent_face",
+          "name": "Innocent Face",
+          "text": "once a day, caught, you talk your way out with no grudge",
+          "level": 70
+        },
+        {
+          "id": "reverse_pickpocket",
+          "name": "Reverse Pickpocket",
+          "text": "slip a lit bomb into a foe's pocket",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

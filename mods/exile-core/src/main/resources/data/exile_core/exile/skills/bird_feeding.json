@@ -1,0 +1,79 @@
+{
+  "skill": "bird_feeding",
+  "area": "odd",
+  "discovered": "New skill: Bird Feeding. They're not your friends. They're here for the seeds.",
+  "trained_by": "feeding wild birds: Naturalist's songbirds, parrots, chickens that aren't yours (entity interact with seeds in hand). Petting pets; Husbandry keeps livestock.",
+  "stations": "None",
+  "root": {
+    "name": "Bird Feeding",
+    "text": "Free: names Bird Feeding as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "bird_feeding.drops_birds",
+      "at99": 0.5,
+      "text": "drops from birds"
+    },
+    {
+      "stat": "bird_feeding.birds_flee",
+      "at99": 0.5,
+      "text": "birds flee you less"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Birdseed: scattered seeds draw every bird within 16 blocks"
+    },
+    {
+      "level": 45,
+      "text": "Early Warning: birds you've fed flutter up when a hostile comes near"
+    },
+    {
+      "level": 70,
+      "text": "Messenger: a bird you've fed carries a small item to a friend"
+    },
+    {
+      "level": 99,
+      "text": "Flock: a cloud of fed birds follows you and pecks at whatever attacks you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "bird_brain",
+      "name": "Bird Brain",
+      "nodes": [
+        {
+          "id": "birdsong",
+          "name": "Birdsong",
+          "text": "whistle a bird's call and it comes to you",
+          "level": 15
+        },
+        {
+          "id": "molt",
+          "name": "Molt",
+          "text": "fed birds drop feathers where you stand",
+          "level": 30
+        },
+        {
+          "id": "scout_bird",
+          "name": "Scout Bird",
+          "text": "send a bird ahead and see what it sees for a few seconds",
+          "level": 50
+        },
+        {
+          "id": "trinket",
+          "name": "Trinket",
+          "text": "a fed bird sometimes brings you a nugget or a seed you've never seen",
+          "level": 70
+        },
+        {
+          "id": "murmuration",
+          "name": "Murmuration",
+          "text": "the flock blots out the sky and blinds the foes beneath it",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -98,7 +98,7 @@ public final class SkillsGameTest {
     }
 
     /** Joins a player, runs {@code act} after {@code delay} ticks, and checks that {@code skill} gained XP. */
-    private static void gains(GameTestHelper helper, String name, Skill skill, int delay, Consumer<ServerPlayer> act) {
+    static void gains(GameTestHelper helper, String name, Skill skill, int delay, Consumer<ServerPlayer> act) {
         ServerPlayer p = MockPlayers.join(helper, name);
         long before = ExileXp.of(p).xp(skill);
         helper.runAfterDelay(delay, () -> {
@@ -117,7 +117,7 @@ public final class SkillsGameTest {
         });
     }
 
-    private static Zombie foe(GameTestHelper helper) {
+    static Zombie foe(GameTestHelper helper) {
         Zombie z = helper.spawn(EntityType.ZOMBIE, new BlockPos(1, 2, 1));
         z.setNoAi(true);
         return z;

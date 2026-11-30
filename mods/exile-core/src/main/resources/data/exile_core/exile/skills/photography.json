@@ -1,0 +1,79 @@
+{
+  "skill": "photography",
+  "area": "odd",
+  "discovered": "New skill: Photography. Pics, or it didn't happen.",
+  "trained_by": "the first photo of each mob kind, biome, structure and boss (Exposure's capture).",
+  "stations": "None",
+  "root": {
+    "name": "Photography",
+    "text": "Free: names Photography as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "photography.shots_film_roll",
+      "at99": 0.3,
+      "text": "shots per film roll"
+    },
+    {
+      "stat": "photography.flash_range",
+      "at99": 0.5,
+      "text": "flash range"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Viewfinder: the camera names what's in frame"
+    },
+    {
+      "level": 45,
+      "text": "Flash: a flash in the dark blinds what it hits for a moment"
+    },
+    {
+      "level": 70,
+      "text": "Wanted Poster: give a town board a photo of a mob kind and WilderNature posts a bounty on it"
+    },
+    {
+      "level": 99,
+      "text": "Portrait: hang a framed photo of a townsfolk in their home and they like you for it"
+    }
+  ],
+  "branches": [
+    {
+      "id": "paparazzi",
+      "name": "Paparazzi",
+      "nodes": [
+        {
+          "id": "candid",
+          "name": "Candid",
+          "text": "a photo doesn't alert what you shoot",
+          "level": 15
+        },
+        {
+          "id": "long_lens",
+          "name": "Long Lens",
+          "text": "read a far structure's name through the lens",
+          "level": 30
+        },
+        {
+          "id": "spirit_photography",
+          "name": "Spirit Photography",
+          "text": "a photo shows ghosts and invisible things nearby",
+          "level": 50
+        },
+        {
+          "id": "postcard",
+          "name": "Postcard",
+          "text": "send a photo to an ally and its place marks their map",
+          "level": 70
+        },
+        {
+          "id": "photo_finish",
+          "name": "Photo Finish",
+          "text": "a print of a boss you beat sells to any town for a fortune in its act's coin",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}
