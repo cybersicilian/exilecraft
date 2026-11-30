@@ -2194,3 +2194,10 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
    Otherside frame) in their palettes, and the frame's shape is the playtest's check. Its five new tables are tiered
    Act 6 in `structure_loot.json`, as vanilla's ancient city chests are, and rebuilt with `--only`. Its illager
    mansion tables duplicate Dungeons and Taverns' own, which the pack already rebuilds, so nothing changes there.
+9. **Better Fishtanks (#873): try at Act 4.** Verb: keep live fish. The tank (workbench), aquarist table (carpentry
+   bench) and fish bag are gated on Fishing 22; decor and fish food come from the table. Hooks: Tide's fish (not its
+   sharks or boss fish) and the pack's small water critters join `betterfishtanks:catchable_fish`; its mini shrimp,
+   added to the vanilla fish table, becomes a Tide catch through Tide's own auto fish data. Its egg drops are set in
+   `betterfishtanks-common.toml` to sea things (no diamonds, emeralds, books or hearts of the sea), the emerald cave
+   decor is cut, and the aquarist villager is a Commons fisher, so its random fish bag (a trade) is hidden. That the
+   config's `[eggLoot]` section is kept on load is a boot check (#632).

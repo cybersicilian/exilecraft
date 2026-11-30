@@ -225,11 +225,11 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `twilight` | twilightforest |
 | `aether` | aether, integrated_aether, aether_enhanced_extinguishing; The Aether (Acts 5-7, opened by the Gale Orrery) with Integrated Aether's dungeons and Enhanced Extinguishing (`families/aether.md`) |
 | `depths` | aquamirae, fragmentum, deeperdarker, alexscaves; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |
-| `fishing` | tide, create_integrated_farming; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
+| `fishing` | tide, create_integrated_farming, betterfishtanks, mint_lib; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
 
 | `depths` | aquamirae, fragmentum, deeperdarker; the Ice Maze (Acts 3-5) and the Otherside (Act 6), #327 #328 |
 | `undergarden` | undergarden; the deep layer below the deep mine (Act 4, its catacombs Act 5), #331 (`families/undergarden.md`) |
-| `fishing` | tide; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
+| `fishing` | tide, betterfishtanks, mint_lib; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
 | `quark` | quark, zeta, supplementaries, amendments |
 | `decor` | blockrunner, handcrafted, mcwfurnitures, mcwroofs, mcwwindows, mcwfences, mcwbridges, mcwdoors, mcwstairs, mcwpaths, mcwpaintings, mcwtrpdoors, mcwholidays, mcwlights, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs, decocraft |
 | `accessories` | artifacts, simplehats; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |

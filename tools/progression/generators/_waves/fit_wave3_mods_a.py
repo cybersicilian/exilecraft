@@ -426,6 +426,99 @@ def fit_ancient_city_overhaul(d, idx):
         leaf="a place to find: its loot is the act's own")}})
     return len(rows)
 
+# ---------------------------------------------------------------- Better Fishtanks (fishing, #873)
+
+BFT = "betterfishtanks"
+TIDE_AQUATIC = "mods/tide/src/generated-1.21.1/resources/data/minecraft/tags/entity_type/aquatic.json"
+BFT_BIG = ("shark", "whale", "manta_ray", "darkness_eater", "abyss_angler", "judgment_fish", "vengeance")
+# The pack's small water critters that live on (kept or hooked in their ledgers), beside Tide's fish
+BFT_CRITTERS = [
+    "crittersandcompanions:koi_fish", "crittersandcompanions:dumbo_octopus", "alexscaves:lanternfish",
+    "alexscaves:tripodfish", "alexscaves:sweetish_fish", "alexsmobs:blobfish", "alexsmobs:catfish",
+    "alexsmobs:comb_jelly", "alexsmobs:devils_hole_pupfish", "alexsmobs:flying_fish", "alexsmobs:lobster",
+    "alexsmobs:mantis_shrimp", "alexsmobs:mimic_octopus", "naturalist:bass", "naturalist:jellyfish",
+    "naturalist:piranha", "naturalist:ray", "naturalist:starfish", "spawn:bluefish", "spawn:clam", "spawn:octopus",
+    "spawn:pilot_fish", "spawn:spider_crab", "species:deepfish", "quark:crab", "friendsandfoes:crab",
+    "undergarden:gwibling"]
+
+
+def bft_catchable():
+    tide = json.load(open(os.path.join(W.ROOT, TIDE_AQUATIC)))["values"]
+    fish = [e for e in tide if isinstance(e, str) and not any(b in e for b in BFT_BIG)]
+    return fish + BFT_CRITTERS
+
+
+@fit(BFT, "betterfishtanks")
+def fit_better_fishtanks(d, idx):
+    lvl = LEVEL[4]
+    tank = "Glass panes and an iron ingot at the workbench, Fishing %d" % lvl
+    rows = []
+    for i in W.ids(d):
+        p, name, kind = i.split(":")[1], W.name_of(d, BFT, i), W.kind_of(d, i)
+        if p == "fish_tank_block":
+            rows.append(row(BFT, i, name, kind, 4, tank, "exile:workbench", "fishing", lvl, change="gate",
+                            mech="datapack", notes="Keep. Verb: keep live fish: water or lava, fish breed when fed and "
+                            "lay eggs. The jar's next size (Supplementaries' jar holds one critter as a display)"))
+        elif p == "aquarist_table":
+            rows.append(row(BFT, i, name, kind, 4, "Planks, sticks and a crafting table at the carpentry bench, "
+                            "Fishing %d" % lvl, "exile:carpentry_bench", "fishing", lvl, change="gate", mech="datapack",
+                            notes="Makes tank decor and fish food, and opens fish eggs. Its aquarist villager is a "
+                            "Commons fisher (exile_commons workplaces)"))
+        elif p.startswith("fish_bag"):
+            rows.append(row(BFT, i, name, kind, 4, "String and dried kelp at the workbench, Fishing %d" % lvl,
+                            "exile:workbench", "fishing", lvl, change="gate", mech="datapack",
+                            notes="Carries a live fish or water critter to a tank (betterfishtanks:catchable_fish "
+                            "takes Tide's fish and the pack's water critters)"))
+        elif p in ("icon", "translucent_lava_block", "deco_cave_block"):
+            rows.append(row(BFT, i, name, kind, 0, "Not obtainable: a model block (tab icon, a tank's lava, a decor "
+                            "base)", change="hide", mech="datapack"))
+        elif p.endswith("_container_block"):
+            rows.append(row(BFT, i, name, kind, 4, "Its container, placed", notes="Fish food on a shelf"))
+        elif p == "random_fish_bag":
+            rows.append(row(BFT, i, name, kind, 0, "Not obtainable: the aquarist's trade, and aquarists are Commons "
+                            "fishers", change="hide", mech="datapack", notes="rule 8: no emerald trades"))
+        elif "emerald" in p:
+            rows.append(cut_row(BFT, i, name, kind, "the diamond, lapis, redstone and amethyst caves",
+                                "Emerald blocks are not in the pack (rule 8)"))
+        elif p.endswith("_fish_egg"):
+            rows.append(row(BFT, i, name, kind, 4, "Laid by fed fish in a tank", notes="Opened at the aquarist table "
+                            "for sea things (betterfishtanks-common.toml [eggLoot]: no diamonds, emeralds, books or "
+                            "hearts of the sea)", change="config", mech="config"))
+        elif p in ("raw_minishrimp", "cooked_minishrimp"):
+            rows.append(row(BFT, i, name, kind, 0, "A Tide catch in any overworld water (Tide makes fish data for it "
+                            "from the vanilla fish table it joins)" if p.startswith("raw") else "Raw mini shrimp, "
+                            "cooked", "", "fishing" if p.startswith("raw") else "", 1 if p.startswith("raw") else "",
+                            notes="Fish food; c:shrimp"))
+        elif p in ("pellet_mix", "glass_container", "guide_book") or p.endswith("_container"):
+            rows.append(row(BFT, i, name, kind, 4, "Its own recipe (wheat and fish, glass and a slab, or kelp, "
+                            "flakes, pellets and shrimp in a glass container)", notes="Fish food and its manual; "
+                            "useful only beside a tank"))
+        else:
+            rows.append(row(BFT, i, name, kind, 4, "At the aquarist table", notes="Tank decor"))
+    rows.append(row(BFT, "structure:betterfishtanks:aquarist_house_plains", "Aquarist house", "structure", 0,
+                    "Plains villages", change="keep", notes="Its table and tanks are the find; its aquarist is a "
+                    "Commons fisher"))
+    rows.append(row("mint_lib", "mint_lib:template_spawn_egg", "Template Spawn Egg", "item", 0,
+                    "Not obtainable: a library's template", change="hide", mech="datapack",
+                    notes="MINT Lib is Better Fishtanks' library"))
+    W.write_ledger("fishing", rows, {BFT, "mint_lib"})
+    W.write(os.path.join(W.DP, "betterfishtanks/tags/entity_type/catchable_fish.json"), {
+        "_comment": "Generated by fit_wave3_mods_a.py (#873): Tide's fish (not its sharks or bosses) and the pack's "
+        "small water critters go in a tank.",
+        "replace": False, "values": [{"id": e, "required": False} for e in bft_catchable()]})
+    W.write_matrix("fishing", BFT, {"name": "Better Fishtanks", "subsystems": {"tanks": sub(
+        "Fish tanks", "settle", 4,
+        "A living tank: water or lava, decor, and fish that breed when fed and lay eggs to open for sea things. "
+        "The terrarium's next size after the jar.",
+        [take("tide:fishing", "host", "Tide's fish live in a tank; mini shrimp become a Tide catch"),
+         take("alexsmobs:creatures", "host", "small sea creatures go in a tank"),
+         take("naturalist:animals", "host", "small sea creatures go in a tank"),
+         take("crittersandcompanions:animals", "host", "koi and the dumbo octopus"),
+         take("exile_core:skills", "gate", "Fishing %d" % lvl),
+         take("exile_core:stations", "gate", "the workbench and the carpentry bench")],
+        leaf="a display: it shows the fish it keeps")}})
+    return len(rows)
+
 # ---------------------------------------------------------------- main
 
 

@@ -27,6 +27,7 @@
   "datapacks/exile-progression/data/arsomega/recipe/glyph_propagate_projectile.json",
   "datapacks/exile-progression/data/arsomega/recipe/glyph_propagate_self.json",
   "datapacks/exile-progression/data/arsomega/recipe/glyph_propagate_underfoot.json",
+  "datapacks/exile-progression/data/betterfishtanks/tags/entity_type/catchable_fish.json",
   "datapacks/exile-progression/data/createarscompact/recipe/source_engine.json",
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/ars_additions.json",
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/ars_creo.json",
@@ -62,10 +63,12 @@
   "datapacks/exile-progression/data/toomanyglyphs/recipe/glyph_reverse_direction.json",
   "docs/progression/ledger/ars.csv",
   "docs/progression/ledger/bosses.csv",
+  "docs/progression/ledger/fishing.csv",
   "docs/progression/ledger/storage.csv",
   "docs/progression/matrix/ars.json",
   "docs/progression/matrix/bosses.json",
   "docs/progression/matrix/create-core.json",
+  "docs/progression/matrix/fishing.json",
   "docs/progression/matrix/storage.json"
  ]
 }
