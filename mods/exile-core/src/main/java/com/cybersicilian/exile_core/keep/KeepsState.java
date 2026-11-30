@@ -23,8 +23,11 @@ public interface KeepsState {
     /** Save keys holding contents that spill on breaking; they never travel on the item. */
     default Set<String> spilledKeys() { return Set.of(); }
 
-    /** True when the block drops its own item in code (not through its loot table); only creative is then added. */
+    /** True when the block drops its own item in code (not through its loot table), so no loot is touched. */
     default boolean dropsItselfInCode() { return false; }
+
+    /** True when that code drop runs in creative too, so nothing is added there either (our own blocks do this). */
+    default boolean dropsInCreative() { return dropsItselfInCode(); }
 
     /** A block entity that keeps nothing on an item, for a stated reason (a worksite, an unbreakable fixture). */
     @Retention(RetentionPolicy.SOURCE)
