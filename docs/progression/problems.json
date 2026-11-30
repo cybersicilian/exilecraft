@@ -162,6 +162,31 @@
         {"lens": "magic", "how": "The Sorcerer Blaze Burner's Source engine heats the Mega Foundry; Resonance charges the Discharge Tower.", "verb": "power it with magic", "by": ["exile_frontier:reach_gates", "ars_nouveau:source"], "status": "designed", "issue": "#1131"}
       ],
       "gap": "#1131"
+    },
+    {
+      "id": "the-deep",
+      "act": 5,
+      "problem": "Go deep under the sea (the Drowned Resonator, the Abyssal Chasm), where breath drains faster and pressure builds the deeper and darker it gets.",
+      "test": "water depth below the surface and the light level there (Core's AREA exposure trigger, #1169)",
+      "roads": [
+        {"lens": "gear", "how": "Tinkers breathing and tank modifiers on a helmet carry air down.", "verb": "wear your air", "by": ["tconstruct:modifiers"], "status": "designed", "issue": "#1170"},
+        {"lens": "build", "how": "A sealed room on the sea floor holds air: a diving bell you build and come back to.", "verb": "build a pocket of air", "by": ["exile_core:home"], "status": "designed", "issue": "#1170"},
+        {"lens": "alchemy", "how": "A breath draught slows the drain for a dive.", "verb": "drink before the dive", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#1170"},
+        {"lens": "tech", "how": "A submarine carries you, your air and your light down.", "verb": "pilot down", "status": "designed", "issue": "#1170"},
+        {"lens": "knowledge", "how": "A sounding chart shows where the shelves and air pockets are, so you plan the dive.", "verb": "chart the descent", "status": "designed", "issue": "#1170"}
+      ]
+    },
+    {
+      "id": "dissonance-front",
+      "act": 8,
+      "problem": "Hold back the Dissonance, the sour ground that spreads by contact and spreads faster once the Seal breaks.",
+      "test": "contact: sour ground spreads into touching soil and stone; air gaps, running water and bellbronze don't carry it",
+      "roads": [
+        {"lens": "tech", "how": "Run a Harmonizer to tune sour ground back.", "verb": "tune it back", "status": "designed", "issue": "#13"},
+        {"lens": "build", "how": "Cut a trench, leave an air gap or edge the border in bellbronze.", "verb": "cut it off", "status": "designed", "issue": "#13"},
+        {"lens": "husbandry", "how": "Plant chime lilies along the edge; ground they root in holds.", "verb": "plant a hedge that holds", "status": "designed", "issue": "#13"},
+        {"lens": "alchemy", "how": "Splash a tuned solution on the front to clean a patch at once.", "verb": "splash it clean", "by": ["exile_core:alchemy"], "status": "designed", "issue": "#13"}
+      ]
     }
   ]
 }

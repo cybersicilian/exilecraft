@@ -5,7 +5,7 @@ principle (`README.md` § Principles): aim for roads from two lenses from Act 4 
 a distinct thing to do, and the game tests a condition, not a key item. The roads below are known examples,
 not the answers: anything that meets a problem's test solves it.
 
-14 problems, 47 roads: 28 built, 3 wired, 16 designed, 0 hole. 0 errors, 0 notes against the principle.
+16 problems, 56 roads: 28 built, 3 wired, 25 designed, 0 hole. 0 errors, 0 notes against the principle.
 
 ## Summary
 
@@ -14,9 +14,11 @@ not the answers: anything that meets a problem's test solves it.
 | 4 | nether-heat | alchemy, build, gear, move (4/2) | 4 of 4 |  |
 | 5 | act5-bosses | fight, magic, summon, tech (4/2) | 2 of 4 |  |
 | 5 | aether-fall | alchemy, build, gear, husbandry (4/2) | 4 of 4 |  |
+| 5 | the-deep | alchemy, build, gear, knowledge, tech (5/2) | 0 of 5 |  |
 | 6 | deep-dark | fight, gear, stealth, tech (4/2) | 3 of 4 |  |
 | 7 | renewables | husbandry, people, tech (3/3) | 3 of 3 |  |
 | 7 | wither | fight, magic, summon, tech (4/3) | 3 of 4 |  |
+| 8 | dissonance-front | alchemy, build, husbandry, tech (4/3) | 0 of 4 |  |
 | 8 | dragon | fight, magic, tech (3/3) | 2 of 3 |  |
 | 8 | end-void | alchemy, build, gear, magic, move (5/3) | 4 of 5 |  |
 | 8 | radiation | alchemy, build, knowledge (3/3) | 1 of 3 |  |
@@ -82,6 +84,20 @@ Keep your footing on the sky islands, where falling off is the hazard.
 | husbandry | raise and ride a gliding mount | Raise and ride a moa, which glides down from any height. | `aether:husbandry` | ● built |
 | build | bridge the gap | Bridge the islands in skyroot and holystone. | `aether:blocks` | ● built |
 
+## Act 5: the-deep
+
+Go deep under the sea (the Drowned Resonator, the Abyssal Chasm), where breath drains faster and pressure builds the deeper and darker it gets.
+
+**Test:** water depth below the surface and the light level there (Core's AREA exposure trigger, #1169)
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| gear | wear your air | Tinkers breathing and tank modifiers on a helmet carry air down. | `tconstruct:modifiers` | ○ designed #1170 |
+| build | build a pocket of air | A sealed room on the sea floor holds air: a diving bell you build and come back to. | `exile_core:home` | ○ designed #1170 |
+| alchemy | drink before the dive | A breath draught slows the drain for a dive. | `exile_core:alchemy` | ○ designed #1170 |
+| tech | pilot down | A submarine carries you, your air and your light down. |  | ○ designed #1170 |
+| knowledge | chart the descent | A sounding chart shows where the shelves and air pockets are, so you plan the dive. |  | ○ designed #1170 |
+
 ## Act 6: deep-dark
 
 Get through the Deep Dark and past the Warden.
@@ -121,6 +137,19 @@ Beat the Wither's phased fight at the fortress altar.
 | magic | cast and ward | Spells and wards. | `irons_spellbooks:spells`, `irons_spellbooks:wards` | ● built |
 | summon | command a raised host | A raised host of Goety's servants. | `goety:necromancy` | ● built |
 | tech | emplace artillery first | Artillery set up before the summon. | `createbigcannons:artillery` | ○ designed #1130 |
+
+## Act 8: dissonance-front
+
+Hold back the Dissonance, the sour ground that spreads by contact and spreads faster once the Seal breaks.
+
+**Test:** contact: sour ground spreads into touching soil and stone; air gaps, running water and bellbronze don't carry it
+
+| Lens | Verb | Road | Delivered by | Status |
+| --- | --- | --- | --- | --- |
+| tech | tune it back | Run a Harmonizer to tune sour ground back. |  | ○ designed #13 |
+| build | cut it off | Cut a trench, leave an air gap or edge the border in bellbronze. |  | ○ designed #13 |
+| husbandry | plant a hedge that holds | Plant chime lilies along the edge; ground they root in holds. |  | ○ designed #13 |
+| alchemy | splash it clean | Splash a tuned solution on the front to clean a patch at once. | `exile_core:alchemy` | ○ designed #13 |
 
 ## Act 8: dragon
 

@@ -3084,3 +3084,29 @@ we can save on those resources (and then everything that in turn generates from 
    Create Stuff Additions its brass cube, New Age its solar plate); per-mod config switches that might unregister
    hidden blocks rather than hide them (each needs a boot to confirm). Macaw's classic trapdoor is blacklisted for
    modded woods by hand though the ledger now keeps it (`recipe`): a logical-completion gap for the decor family.
+
+## Terraria and its mods (audit, 30 Nov 2026, #1183)
+
+Ian: "Let's exhaustively audit Terraria (and its biggest mods) content, and figure out how we can fit that into our
+progression and narrative." The audit is [terraria/README.md](terraria/README.md), with 399 rows in four slices. It
+finds that the pack has most of Terraria already; the gaps are verbs no system teaches yet. Calls, each with the
+recommended default (applied only in the docs and issues; nothing is built yet):
+
+1. **The Hollowed's boss** (#1163): the Cairn-Speaker at Act 7, won by turning its followers. Default: in.
+2. **Travel between towns** (#1180): restored relay pylons as wake points, and Recall may step to them. Default: (c);
+   #29's no-teleport rule otherwise stands.
+3. **Charged weapons** (#1173): charge cells as a third ammo kind for guns and turrets only; the 28 Nov cut of
+   powered tools and armour stands. Default: in.
+4. **The Dissonance** (#13): spreads by contact, held by terrain and several lenses (`problems.json`
+   `dissonance-front`). Default: in.
+5. **The Deep** (#1170): breath, pressure and light by depth at Act 5, on Core's AREA trigger (#1169). Default: in.
+6. **Challenge nights and events** (#1171, #1172): the Long Toll, the Wreckers, the Sour Moon in place of Enhanced
+   Celestials' blood moon. Default: in.
+7. **Capstones and keepsakes** (#1175, #1167, #1176): Lineage at the Starforge, the Hollow relic, Heart Containers
+   fitted at the pod. Default: in.
+8. **Town finds** (#1179, #1174, #1181): sealed vaults that answer a condition, carried instruments on the HUD; music
+   cylinders only if Ian wants the set. Default: vaults and instruments in, cylinders out.
+
+Defaults with no call: invasion leaders become barred minibosses (#1166), the Thrummother gets Settling sites (#53),
+the Occultor changes verb rather than the Meridian (#1168), mob statues stay decor, no tax dividend, nothing new in
+Act 5.
