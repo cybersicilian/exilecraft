@@ -2,6 +2,63 @@
   "family": "ars",
   "about": "Ars Nouveau's job in the Resonant Art (magic-roots.md) is composed utility: forms, effects and augments combined in a spell book to shape the world, plus the Source jar, the enchanting apparatus (the one assembly station) and the ritual brazier (the one ritual system). Fighting is Iron's, single-item infusion is Botania's pool.",
   "mods": {
+    "ars_additions": {
+      "name": "Ars Additions",
+      "subsystems": {
+        "ender_jar": {
+          "name": "The Ender Source Jar: one Source pool everywhere",
+          "pillar": "magic",
+          "act": 8,
+          "role": "Every Ender Source Jar opens onto one shared pool, so Source stored at the base is spent anywhere: Ars' Act 8 vessel.",
+          "takes": [
+            {
+              "from": "ars_nouveau:source",
+              "via": "part",
+              "what": "a Source jar is its base"
+            },
+            {
+              "from": "minecraft:end",
+              "via": "material",
+              "what": "ender pearls and popped chorus fruit"
+            }
+          ],
+          "leaf": "a vessel the player draws on: Source, not items"
+        },
+        "retaliate": {
+          "name": "Retaliate: a spell aimed at your attacker",
+          "pillar": "magic",
+          "act": 8,
+          "role": "A tier III glyph that sends the spell to whatever last hurt you.",
+          "takes": [
+            {
+              "from": "ars_nouveau:glyphs",
+              "via": "host",
+              "what": "scribed into the archmage book"
+            }
+          ],
+          "leaf": "a spell the player casts"
+        },
+        "wixie_apparatus": {
+          "name": "Wixie's Enchanting Apparatus: the apparatus automated",
+          "pillar": "magic",
+          "act": 4,
+          "role": "A wixie charm turns an enchanting apparatus into one that crafts its recipes on a signal from linked storage.",
+          "takes": [
+            {
+              "from": "ars_nouveau:apparatus",
+              "via": "host",
+              "what": "the apparatus it automates"
+            },
+            {
+              "from": "ars_nouveau:workers",
+              "via": "host",
+              "what": "the wixie charm"
+            }
+          ],
+          "leaf": "automation of an existing station: it makes nothing new"
+        }
+      }
+    },
     "not_enough_glyphs": {
       "name": "Not Enough Glyphs",
       "subsystems": {

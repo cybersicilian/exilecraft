@@ -218,7 +218,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
 | `late-tech` | oritech, celestech, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |
 | `magic` | irons_spellbooks, irons_lib, create_enchantment_industry, patchouli, guideme |
-| `ars` | ars_nouveau, nuggets, infiniverse, ars_creo, createarscompact, not_enough_glyphs; one of the Resonant Art's four mods (`magic-roots.md`) |
+| `ars` | ars_nouveau, nuggets, infiniverse, ars_creo, createarscompact, not_enough_glyphs, ars_additions; one of the Resonant Art's four mods (`magic-roots.md`) |
 | `botania` | botania; one of the Resonant Art's four mods (`magic-roots.md`) |
 | `vitae` | neovitae, modonomicon; Neo Vitae stands in for Blood Magic (`magic-roots.md`) |
 | `bosses` | mowziesmobs, trek, additionalstructures, incendium, nullscape, amplified_nether, terralith, tectonic, lithostitched, create_ltab, lootr, immersive_portals_core, betterdungeons, bettermineshafts, betterstrongholds, betteroceanmonuments, betterdeserttemples, betterjungletemples, betterwitchhuts, betterfortresses, betterendisland, abridged, yungsextras, tlc, legendary_monsters, yungsbridges, nova_structures, explorify, mvs, moogs_structures |

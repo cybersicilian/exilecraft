@@ -3974,6 +3974,370 @@
       "required": false
     },
     {
+      "id": "ars_additions:advanced_dominion_wand",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ancient_codex_entry",
+      "required": false
+    },
+    {
+      "id": "ars_additions:archwood_chain",
+      "required": false
+    },
+    {
+      "id": "ars_additions:archwood_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:archwood_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:codex_entry",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_polished_sourcestone",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_polished_sourcestone_large_bricks",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_polished_sourcestone_small_bricks",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_polished_sourcestone_wall",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_sourcestone",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_sourcestone_large_bricks",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_sourcestone_small_bricks",
+      "required": false
+    },
+    {
+      "id": "ars_additions:cracked_sourcestone_wall",
+      "required": false
+    },
+    {
+      "id": "ars_additions:dispel_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ender_mask_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:exploration_warp_scroll",
+      "required": false
+    },
+    {
+      "id": "ars_additions:fall_prevention_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:fire_resistance_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:glyph_mark",
+      "required": false
+    },
+    {
+      "id": "ars_additions:glyph_recall",
+      "required": false
+    },
+    {
+      "id": "ars_additions:golden_chain",
+      "required": false
+    },
+    {
+      "id": "ars_additions:golden_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:golden_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:golden_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:handy_haversack",
+      "required": false
+    },
+    {
+      "id": "ars_additions:handy_haversack_filled",
+      "required": false
+    },
+    {
+      "id": "ars_additions:handy_haversack_open",
+      "required": false
+    },
+    {
+      "id": "ars_additions:imbued_spell_parchment",
+      "required": false
+    },
+    {
+      "id": "ars_additions:lost_codex_entry",
+      "required": false
+    },
+    {
+      "id": "ars_additions:magebloom_carpet",
+      "required": false
+    },
+    {
+      "id": "ars_additions:magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:memory_crystal",
+      "required": false
+    },
+    {
+      "id": "ars_additions:nexus_warp_scroll",
+      "required": false
+    },
+    {
+      "id": "ars_additions:night_vision_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:polished_sourcestone_chain",
+      "required": false
+    },
+    {
+      "id": "ars_additions:polished_sourcestone_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:polished_sourcestone_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:powdered_snow_walk_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ritual_chunk_loading",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ritual_locate_structure",
+      "required": false
+    },
+    {
+      "id": "ars_additions:sonic_boom_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:soul_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:source_spawner",
+      "required": false
+    },
+    {
+      "id": "ars_additions:sourcestone_chain",
+      "required": false
+    },
+    {
+      "id": "ars_additions:sourcestone_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:sourcestone_magelight_lantern",
+      "required": false
+    },
+    {
+      "id": "ars_additions:stabilized_warp_index",
+      "required": false
+    },
+    {
+      "id": "ars_additions:thread_reach",
+      "required": false
+    },
+    {
+      "id": "ars_additions:undying_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:unstable_reliquary",
+      "required": false
+    },
+    {
+      "id": "ars_additions:void_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:warp_index",
+      "required": false
+    },
+    {
+      "id": "ars_additions:warp_nexus",
+      "required": false
+    },
+    {
+      "id": "ars_additions:water_breathing_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_00",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_01",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_02",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_03",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_04",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_05",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_06",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_07",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_08",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_09",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_10",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_11",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_12",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_13",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_14",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_15",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_16",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_17",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_18",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_19",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_20",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_21",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_22",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_23",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_24",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_25",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_26",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_27",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_28",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_29",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_30",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_31",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wayfinder/wayfinder_blank",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wither_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:xp_jar",
+      "required": false
+    },
+    {
       "id": "ars_creo:starbuncle_wheel",
       "required": false
     },

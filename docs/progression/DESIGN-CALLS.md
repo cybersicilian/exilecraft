@@ -2168,3 +2168,15 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
    cut gear and emerald become an armour stand, an iron ingot and an item frame (rules 6 and 8). Cut: the Spell Binder
    (a second spell book), Plow (the hoe's and Harvest's job) and its armour threads (Ars' threads are cut). The wave
    placed it at Acts 7-8; most of its glyphs are tier I and II, so it fills Acts 3-5 as well as 8.
+5. **Ars Additions (#865): three pieces.** The Ender Source Jar (verb: one Source pool reachable from every Ender jar;
+   Act 8 by its popped chorus fruit), Retaliate (the spell lands on whoever last hurt you; tier III, its netherite
+   sword becomes an ingot) and the Wixie Enchanting Apparatus (the apparatus automated). The apparatus is made in the
+   world from a wixie charm, so it comes at Act 4 with the apparatus, not 8. Also kept under rule 3: the sourcestone
+   and smooth sourcestone wall, button, door and trapdoor, which Ars' own family lacks. Cut by one `ars_additions:*`
+   rule with a `keep` list: Mark, Recall, the reliquary, warp scrolls and the nexus (no teleport, #29), the warp index
+   (AE2's wireless terminal), the chunk-load ritual (Outpost Deeds), the locate ritual and wayfinder (survey maps),
+   the twelve charms (the accessory pool), the haversack, the XP jar (rule 8), the source spawner (rule 5), the
+   advanced dominion wand (rule 2), the memory crystal, the imbued parchment, the reach thread, codex pages, its
+   lanterns, chains, carpet and cracked stone (Immersive Weathering cracks stone). Its three structure sets are at
+   frequency 0. Its Minecraft range is `[1.21,1.21.1)` in every release; others run it on 1.21.1, so the #632 boot
+   confirms it loads.

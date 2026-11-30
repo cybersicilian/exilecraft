@@ -1,5 +1,9 @@
 {
  "written": [
+  "datapacks/exile-progression/data/ars_additions/recipe/glyph_retaliate.json",
+  "datapacks/exile-progression/data/ars_additions/worldgen/structure_set/arcane_library.json",
+  "datapacks/exile-progression/data/ars_additions/worldgen/structure_set/nexus_tower.json",
+  "datapacks/exile-progression/data/ars_additions/worldgen/structure_set/ruined_portal.json",
   "datapacks/exile-progression/data/ars_controle/recipe/glyph_filter_random.json",
   "datapacks/exile-progression/data/ars_elemental/recipe/glyph_arc_projectile.json",
   "datapacks/exile-progression/data/ars_elemental/recipe/glyph_homing_projectile.json",
@@ -24,6 +28,7 @@
   "datapacks/exile-progression/data/arsomega/recipe/glyph_propagate_self.json",
   "datapacks/exile-progression/data/arsomega/recipe/glyph_propagate_underfoot.json",
   "datapacks/exile-progression/data/createarscompact/recipe/source_engine.json",
+  "datapacks/exile-progression/data/exile_core/exile/recipe_rules/ars_additions.json",
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/ars_creo.json",
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/createarscompact.json",
   "datapacks/exile-progression/data/exile_core/exile/recipe_rules/not_enough_glyphs.json",
