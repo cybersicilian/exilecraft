@@ -3088,6 +3088,25 @@ Defaults taken by the rule "one verb each", recorded in each item's ledger row:
 - New brews go to the tincture map (Act 2) when the water map has no room, and brews added to an extra base later
   (`alchemy_more.LATE`) take free spots around its shipped nodes instead of nudging them.
 
+## Mob uses and factions (30 Nov 2026)
+
+Design: [docs/mob-uses-and-factions.md](../mob-uses-and-factions.md), from the purpose audit's 130 mobs (#1192). Ian:
+"give uses to all of those; even if it is just decorative pelts … doesn't have to be every one … consider how we can
+have some of them be factions that tie into base defense and the empire building side."
+
+1. **Ian's call: factions turn friendly by reputation, not a truce.** Each town holds a standing with each invasion
+   force, raised by trade and gifts of its wants, lowered by kills on the town's land. Friendly (25): no bands or
+   muster there, and a member moves in. Allied (60): its fighters can join squads, paid in its wants ([#1239](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1239)).
+2. **Ian's call: all four friendly sides.** The Deep Ones, the Umvuthana, the kobolds, and the piglin prisoner as the
+   Cinder Host's resident. The Hush, the Gleaning and the Cinder Host stay locked hostile (default).
+3. **Ian's call: the Drowned Muster** is the 14th invasion: Deep Ones from the water at seaside towns, Act 4
+   ([#1240](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1240)).
+4. **Ian's call: pelts tan to leather or dry into rugs**; one rug tinted from the spawn egg for every species, and
+   own art for the big five (tiger, snow leopard, gorilla, elephant, rhinoceros) ([#1236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1236)).
+5. **Defaults:** drops reuse the mod's own item where one exists, new items only where none does (four: snapper scute,
+   basilisk eye, hanger silk, grave dust) ([#1237](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1237)); jobs only code shows get a `verb:` row after a check,
+   critters go to `#exile_core:gildable` ([#1238](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1238)); a dozen odd ones are left as leads (doc § 5).
+
 ## Accessory slots: only the pack's kinds (30 Nov 2026)
 
 1. **Ian's call:** a player has 3 to 6 generic accessory slots, the coin purse, 1 to 3 arrow slots, 1 to 3 bullet slots

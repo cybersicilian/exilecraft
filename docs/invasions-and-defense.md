@@ -79,7 +79,7 @@ reaches the edge of town teleports away and its stack is gone, counted in the sa
 
 ## The roster
 
-Thirteen designs. The first is built; the rest are data on the framework above once their mobs exist.
+Fourteen designs (the Drowned Muster added 2026-11-30, [mob-uses-and-factions.md](mob-uses-and-factions.md), #1240; factions' standing, #1239). The first is built; the rest are data on the framework above once their mobs exist.
 
 | # | Invasion | Act | When | Who comes | Verb (what it tests) | Target |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -96,6 +96,7 @@ Thirteen designs. The first is built; the rest are data on the framework above o
 | 11 | **Hangar crews** (three) | 9 | First when its hangar opens, then recurs | The war engine's crew | An exam: two earlier verbs at once (below) | Centre |
 | 12 | **Reach incursions** (four) | 10 | First when its key is taken, then recurs | The Reach's mobs, with its hazard over the town for the night | Defend under the Reach's hazard | Centre |
 | 13 | **The Last Muster** | 11 | First when the fourth key is taken, then recurs until the Hollow Star falls | Every Hollowed role at once; Hollowed defectors fight for the town | The final exam | Centre |
+| 14 | **The Drowned Muster** | 4 | New moon, seaside towns | Deep Ones: deep ones, knights, mages | Hold the water side (sea wall, harbour chain) | Centre |
 
 Notes, one per row:
 
