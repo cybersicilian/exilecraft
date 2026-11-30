@@ -500,11 +500,8 @@
     },
     {
       "id": "apotheosis:vial_of_unnaming",
-      "act": 3,
-      "change": "keep",
-      "skill": "alchemy",
-      "level": 15,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apotheosis:youthful_spawner_rune",
@@ -3304,11 +3301,8 @@
     },
     {
       "id": "tconstruct:blank_cast",
-      "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "tconstruct:part_builder"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "tconstruct:blank_red_sand_cast",
@@ -4583,10 +4577,7 @@
     {
       "id": "tconstruct:flint_shuriken",
       "act": 0,
-      "change": "keep",
-      "skill": "polearms",
-      "level": 1,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "tconstruct:foundry_controller",
@@ -6482,10 +6473,7 @@
     {
       "id": "tconstruct:quartz_shuriken",
       "act": 4,
-      "change": "keep",
-      "skill": "polearms",
-      "level": 22,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "tconstruct:queens_slime_block",
@@ -8606,8 +8594,8 @@
     },
     {
       "id": "tconstruct:tool_forge",
-      "act": 1,
-      "change": "keep"
+      "act": 3,
+      "change": "hide"
     },
     {
       "id": "tconstruct:tool_handle",

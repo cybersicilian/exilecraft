@@ -552,3 +552,4 @@ ascended_quark,ascended_quark:trapped_skyroot_chest,Trapped Skyroot Chest,item,-
 ascended_quark,ascended_quark:valkyrie_pickarang,Valkyrie Pickarang,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: a thrown tool
 ascended_quark,ascended_quark:zanite_button,Zanite Button,item,5,Zanite and a wooden button,exile:workbench,engineering,30,hook,core-hook,wiring (#22),as Quark's iron and gold buttons
 aether,structure:aether:large_aercloud,,structure,5,The Aether,,,,keep,none,,verb: terrain: a cloud bank in the Aether sky
+integrated_aether,integrated_aether:keepers_seal,Keeper's Seal,item,7,Nothing gives it,,,,hide,datapack,,"Registered but unused: the Keepers drop victory medals (spawners/meridian/keeper) and the mod hides the seal from JEI itself (purpose audit, #1135)"

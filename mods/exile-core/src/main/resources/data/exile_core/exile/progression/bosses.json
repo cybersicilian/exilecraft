@@ -27,6 +27,11 @@
       "change": "hook"
     },
     {
+      "id": "exile_frontier:housing_ledger",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "immersive_portals:command_stick",
       "act": -1,
       "change": "cut"

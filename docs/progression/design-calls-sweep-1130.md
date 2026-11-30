@@ -168,3 +168,29 @@ an earlier road; the grilled tuna moves to Act 5, since Tide's `#tide:cookable/g
 Cook's Table is Act 0, not Act 1: the kitchen's first dishes (bread, stews, roasts) are Act 0, so a later table would
 make every one of them late. Its recipe is two wooden slabs and a bowl on two logs at the crafting stump, beside the
 Prep Table (slabs on logs) and the Chemist's Bench (bricks and a slab on logs). The workshop baseline is unchanged.
+
+## Unobtainable kept items, settled (#1135, group 5)
+
+Defaults taken while checking how a player gets each item the purpose audit called an orphan:
+
+1. **A lang key with nothing registered is a hide row, not a recipe.** Most of the list were names a jar ships with
+   no item behind them: Oritech's fine wire and machine plating (the plating is the block), Create Gunsmithing's
+   barrel, sturdy barrel and iron sight, Crabber's Delight's arid and soggy flesh, Naturalist's cattail, cattail
+   fluff and duckweed, Aquamirae's Niveis tear, Iron's ice spider pheromones, Apotheosis' vial of unnaming (cut, as
+   its other vials), Goety's pure unholy blood (a display name) and soul energy (a HUD model), Tinkers' tool forge
+   (the Tinkers' Anvil under that name). Stale keys from mods outside the pack (create_addon, voidvanguards,
+   spiritcompanions, dnt arrows) need no row: the audit no longer reads them as items.
+2. **The old Tinkers shurikens are hidden.** Nothing makes the flint or quartz shuriken in this Tinkers; the
+   modular Shuriken built at the tinker station is the throwing star.
+3. **Items whose only maker or use was cut go with it.** Goety's resilience lotion (only the witch's cauldron made
+   it) and end mud bottle (only fills the end mud cauldron) are hidden with Goety's witch brewing. Twilight's cube
+   talisman (WIP) and four-leaf clover, Tinkers' gold blank cast and Integrated Aether's keeper's seal have no source
+   and no job, and are hidden.
+4. **Code-given items keep a `verb:` row:** Tinkers' modifier crystal (worktable extracting and enchantment
+   converting), Goety's howling soul and hurricane core (your servant drops it and it revives them), Quark's
+   bottled cloud (a bottle at cloud height).
+5. **The housing ledger's leftovers are deleted.** The item left Frontier with the townsfolk move to Commons; its
+   model, texture, lang key and art entry stayed behind. Housing is a page of the Ledger.
+
+Naturalist's cattail row had claimed the design's reed (thatch, paper, bedding) and duckweed duck feed; neither
+exists in Naturalist 2.0.7 and nothing in the pack used them, so no hole opens.

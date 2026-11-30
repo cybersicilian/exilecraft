@@ -1540,6 +1540,11 @@
       "change": "keep"
     },
     {
+      "id": "crabbersdelight:arid_flesh",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "crabbersdelight:crab_bucket",
       "act": 0,
       "change": "hide"
@@ -1548,6 +1553,11 @@
       "id": "crabbersdelight:crab_claw",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "crabbersdelight:soggy_flesh",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "creeperoverhaul:badlands_creeper_spawn_egg",
@@ -2935,12 +2945,12 @@
     {
       "id": "naturalist:cattail",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:cattail_fluff",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:chrysalis",
@@ -3125,7 +3135,7 @@
     {
       "id": "naturalist:duckweed",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:elephant_spawn_egg",

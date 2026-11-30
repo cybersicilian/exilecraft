@@ -1123,7 +1123,7 @@
     {
       "id": "twilightforest:cube_talisman",
       "act": 4,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "twilightforest:cut_mazestone",
@@ -1808,9 +1808,7 @@
     {
       "id": "twilightforest:four_leaf_clover",
       "act": 4,
-      "change": "keep",
-      "skill": "farming",
-      "level": 22
+      "change": "hide"
     },
     {
       "id": "twilightforest:fugu_jerky",

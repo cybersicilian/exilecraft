@@ -3985,7 +3985,7 @@
     {
       "id": "aquamirae:niveis_tear",
       "act": 4,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "aquamirae:oxygen_tank",

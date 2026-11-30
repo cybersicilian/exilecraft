@@ -1273,7 +1273,7 @@
     {
       "id": "irons_spellbooks:ice_spider_pheromones",
       "act": 2,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:ice_spider_spawn_egg",

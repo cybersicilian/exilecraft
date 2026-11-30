@@ -2719,10 +2719,7 @@
     {
       "id": "goety:end_mud_bottle",
       "act": 8,
-      "change": "keep",
-      "skill": "construction",
-      "level": 55,
-      "station": "exile:masonry_table"
+      "change": "hide"
     },
     {
       "id": "goety:end_mud_bucket",
@@ -6265,7 +6262,7 @@
     {
       "id": "goety:pure_unholy_blood",
       "act": 5,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "goety:purpur_end_rod_block",
@@ -6509,7 +6506,7 @@
     {
       "id": "goety:resilience_lotion",
       "act": 5,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "goety:resonance_crystal",
@@ -8228,7 +8225,7 @@
     {
       "id": "goety:soul_energy",
       "act": 5,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "goety:soul_heal_focus",

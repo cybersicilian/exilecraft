@@ -145,7 +145,7 @@ quark,quark:root*,Roots,block,1,The Glimmering Weald,,,,keep,none,,
 quark,quark:chorus_*,Chorus vegetation,block,8,The End,,,,keep,none,,
 quark,quark:myalite_crystal,Myalite crystal,block,8,Spiral Spires (End),,,,keep,none,,
 quark,quark:cloud,Cloud,block,0,Bottled cloud,,,,keep,none,,Temporary building aid
-quark,quark:bottled_cloud,Bottled cloud,item,0,A bottle filled at cloud height,,,,keep,none,,"Place a block in mid-air: a small building aid, nothing else does it"
+quark,quark:bottled_cloud,Bottled cloud,item,0,A bottle filled at cloud height,,,,keep,none,,"verb: a glass bottle used at cloud height (y 191-196, quark-common tools.bottled_cloud) fills it in code; it places a block in mid-air, a small building aid nothing else gives (purpose audit, #1135)"
 quark,quark:abacus*,Abacus,item,1,"Iron, planks and sticks at the carpentry bench",exile:carpentry_bench,construction,5,keep,none,,"Measures block distances: a builder's tool, not tiered gear"
 quark,quark:trowel,Trowel,item,1,Iron and a stick at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,"Places a random block from the hotbar: a builder's tool, not tiered gear (no mining, no combat)"
 quark,quark:torch_arrow,Torch arrow,item,0,An arrow and a torch,exile:workbench,archery,1,keep,none,,Ammo for Tinkers bows; gear family to confirm ammo stays outside the gear rule

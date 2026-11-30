@@ -3611,10 +3611,7 @@
     {
       "id": "oritech:fine_wire",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "oritech:fluid_pipe",
@@ -4059,10 +4056,7 @@
     {
       "id": "oritech:machine_plating",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "oritech:machine_plating_block",

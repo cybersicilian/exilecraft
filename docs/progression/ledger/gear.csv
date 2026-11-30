@@ -270,8 +270,8 @@ tconstruct,tconstruct:swasher,Swasher,item,3,Blade and launcher; Blades,tconstru
 tconstruct,tconstruct:melting_pan,Melting Pan,item,4,Melts drops; needs the foundry's heat,tconstruct:tinker_station,smithing,22,keep,,,
 tconstruct,tconstruct:minotaur_axe,Minotaur Axe,item,5,Twilight Forest compat axe; Blades,tconstruct:tinker_station,smithing,30,keep,,,
 tconstruct,tconstruct:vein_hammer,Vein Hammer,item,-,Veining duplicates FTB Ultimine (Mining sets the one range),,,,cut,datapack,ftbultimine (range from Mining level) with tconstruct:sledge_hammer,recipe tools/building/vein_hammer removed
-tconstruct,tconstruct:flint_shuriken,Flint Shuriken,item,0,Flint,exile:workbench,polearms,1,keep,,,
-tconstruct,tconstruct:quartz_shuriken,Quartz Shuriken,item,4,Nether quartz,exile:workbench,polearms,22,keep,,,
+tconstruct,tconstruct:flint_shuriken,Flint Shuriken,item,0,No recipe in this Tinkers,,,,hide,datapack,tconstruct:shuriken,"Nothing makes the old flint shuriken in this Tinkers; the modular Shuriken (tools/building/shuriken, flint at the tinker station) is the throwing star (purpose audit, #1135)"
+tconstruct,tconstruct:quartz_shuriken,Quartz Shuriken,item,4,No recipe in this Tinkers,,,,hide,datapack,tconstruct:shuriken,"Nothing makes the old quartz shuriken in this Tinkers; the modular Shuriken is the throwing star (purpose audit, #1135)"
 tconstruct,tconstruct:crystalshot,Crystalshot,item,5,Crystalshot ability (manyullyn),,,,keep,,,
 tconstruct,tconstruct:sky_staff,Sky Staff,item,2,"Rose gold, skyroot, sky slime crystal; a Tinkers-built focus",tconstruct:tinker_station,smithing,10,keep,,,magic family: candidate focus for Iron's Spells
 tconstruct,tconstruct:earth_staff,Earth Staff,item,5,"Cobalt, greenheart, earth slime crystal",tconstruct:tinker_station,smithing,30,keep,,,
@@ -327,7 +327,7 @@ tconstruct,tconstruct:blazewood*,Blazewood,block,4,Decorative; the blazewood mat
 tconstruct,tconstruct:dragon_scale,Dragon Scale,item,8,Ender Dragon drop; dragonborn and draconic modifiers (material cut),,,,keep,,,
 tconstruct,tconstruct:jeweled_apple,Jeweled Apple,item,6,Apple cast in molten diamond (Act 6),tconstruct:smeltery_controller,smithing,38,keep,,,
 tconstruct,tconstruct:silky_cloth,Silky Cloth,item,2,Cobweb with molten rose gold,tconstruct:smeltery_controller,smithing,10,keep,,,
-tconstruct,tconstruct:modifier_crystal,Modifier Crystal,item,2,"Extracted at the worktable, or converted from an enchanted book (Tinkers' own enchantment converting)",tconstruct:modifier_worktable,arcana,10,keep,,,
+tconstruct,tconstruct:modifier_crystal,Modifier Crystal,item,2,"Extracted at the worktable, or converted from an enchanted book (Tinkers' own enchantment converting)",tconstruct:modifier_worktable,arcana,10,keep,,,"verb: made at the modifier worktable: tools/modifiers/worktable/extract/* pulls a modifier off a tool and enchantment_converting/* turns an enchantment into one (the crystal is built in code, so the recipes name no output); applied to a tool at the tinker station (purpose audit, #1135)"
 tconstruct,tconstruct:iron_reinforcement,Iron Reinforcement,item,1,Cast from iron,tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:seared_reinforcement,Seared Reinforcement,item,1,Cast from seared,tconstruct:smeltery_controller,smithing,5,keep,,,
 tconstruct,tconstruct:slimesteel_reinforcement,Slimesteel Reinforcement,item,1,Cast from slimesteel,tconstruct:smeltery_controller,smithing,5,keep,,,
@@ -508,7 +508,7 @@ apotheosis,apotheosis:sigil_of_malice,Sigil of Malice,item,4,Sigil; Act 4,,,,kee
 apotheosis,apotheosis:sigil_of_supremacy,Sigil of Supremacy,item,8,Sigil; Act 8,,,,keep,,,
 apotheosis,apotheosis:vial_of_extraction,Vial of Arcane Extraction,item,-,Prying at the vise lifts gems out (#685),,,,cut,none,prying at exile_tinkers:gunsmith_vise,Not an item in Apotheosis 8.9 (1.21.1); the Sigil of Withdrawal is the paid route
 apotheosis,apotheosis:vial_of_expulsion,Vial of Searing Expulsion,item,-,Prying at the vise lifts gems out (#685),,,,cut,none,prying at exile_tinkers:gunsmith_vise,Not an item in Apotheosis 8.9 (1.21.1); Gemcutting decides whether a pried gem survives
-apotheosis,apotheosis:vial_of_unnaming,Vial of Unnaming,item,3,Unnaming,exile:alchemy_bench,alchemy,15,keep,,,
+apotheosis,apotheosis:vial_of_unnaming,Vial of Unnaming,item,-,Not an item in Apotheosis 8.9,,,,cut,none,apotheosis:sigil_of_unnaming,"Not an item in Apotheosis 8.9: a leftover lang key; the Sigil of Unnaming does its job (purpose audit, #1135)"
 apotheosis,apotheosis:lucky_foot,Lucky Rabbit's Foot,item,1,Loot,,,,keep,,,
 apotheosis,apotheosis:star_cube,Star Cube,item,7,Loot,,,,keep,,,
 apotheosis,apotheosis:ender_lead,Ender Lead (Apotheosis),item,8,Legacy copy; no recipe makes it,,,,merge,none,apothic_enchanting:ender_lead,wave 3 consolidation
@@ -805,3 +805,5 @@ exile_core,exile_core:roasting_hearth,Roasting Hearth,block,0,Bricks on the stum
 exile_core,exile_core:retort,Retort,block,1,Glass and copper on the stump; distils over the lab's fire,,construction,1,keep,none,,#1120
 exile_core,exile_core:cupel_hearth,Cupel Hearth,block,2,Bricks and bone ash on the stump; cupels lead into silver over the lab's fire,,construction,1,keep,none,,#1120
 exile_core,exile_core:tannin,Tannin,item,0,Leaching tub: bark strips in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,ChemLib has none (#1120); iron-gall ink (#1124)
+tconstruct,tconstruct:blank_cast,Blank Gold Cast,item,0,Nothing makes it: only the sand and red sand blanks have recipes,,,,hide,datapack,tconstruct:blank_sand_cast,"Nothing makes or takes the gold blank cast in this Tinkers; the sand blanks (casts/single_use/blank) are the blank casts (purpose audit, #1135)"
+tconstruct,tconstruct:tool_forge,Tool Forge,block,3,Not a block in this Tinkers,,,,hide,none,tconstruct:tinkers_anvil,"Not a registered block: a leftover lang key. The Tool Forge is the Tinkers' Anvil, crafted under that name by tables/tinkers_forge (purpose audit, #1135)"

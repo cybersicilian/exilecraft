@@ -68,7 +68,7 @@ irons_spellbooks,irons_spellbooks:frozen_bone,Frozen Bone,item,2,"strays, ice sp
 irons_spellbooks,irons_spellbooks:permafrost_shard,Permafrost Shard,item,2,impaled icebreaker,,,,keep,none,,
 irons_spellbooks,irons_spellbooks:icy_fang,Icy Fang,item,-,removed,,,,cut,datapack,Exile Core coatings (#63),"Wave 3: only brewed ice venom, which fed cut items"
 irons_spellbooks,irons_spellbooks:ice_venom_vial,Ice Venom Vial,item,-,removed,,,,cut,datapack,Exile Core coatings (#63),Wave 3: a dead end once the boreal blade and ice book are cut
-irons_spellbooks,irons_spellbooks:ice_spider_pheromones,Ice Spider Pheromones,item,2,ice spiders,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:ice_spider_pheromones,Ice Spider Pheromones,item,2,Not an item in Iron's Spells 3.16.4,,,,hide,none,,"Not a registered item in Iron's Spells 3.16.4: a model and lang key only (purpose audit, #1135)"
 irons_spellbooks,irons_spellbooks:divine_pearl,Divine Pearl,item,2,gold + amethyst; holy focus,,,,keep,none,,
 irons_spellbooks,irons_spellbooks:blood_vial,Blood Vial,item,5,blood cauldron; blood focus,,,,keep,none,,
 irons_spellbooks,irons_spellbooks:energized_core,Energized Core,item,1,-,,,,hide,datapack,,No use left once the staffs are cut

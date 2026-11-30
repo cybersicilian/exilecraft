@@ -3774,6 +3774,10 @@
       "required": false
     },
     {
+      "id": "apotheosis:vial_of_unnaming",
+      "required": false
+    },
+    {
       "id": "apotheosis:youthful_spawner_rune",
       "required": false
     },
@@ -3871,6 +3875,10 @@
     },
     {
       "id": "aquamirae:maze_rose",
+      "required": false
+    },
+    {
+      "id": "aquamirae:niveis_tear",
       "required": false
     },
     {
@@ -8710,6 +8718,14 @@
       "required": false
     },
     {
+      "id": "cgs:barrel",
+      "required": false
+    },
+    {
+      "id": "cgs:barrel_sturdy",
+      "required": false
+    },
+    {
       "id": "cgs:bayonet",
       "required": false
     },
@@ -8775,6 +8791,10 @@
     },
     {
       "id": "cgs:hammer_stone",
+      "required": false
+    },
+    {
+      "id": "cgs:iron_sight",
       "required": false
     },
     {
@@ -12886,6 +12906,10 @@
       "required": false
     },
     {
+      "id": "crabbersdelight:arid_flesh",
+      "required": false
+    },
+    {
       "id": "crabbersdelight:automatic_lure",
       "required": false
     },
@@ -13083,6 +13107,10 @@
     },
     {
       "id": "crabbersdelight:signed_note",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:soggy_flesh",
       "required": false
     },
     {
@@ -24758,6 +24786,10 @@
       "required": false
     },
     {
+      "id": "exile_frontier:housing_ledger",
+      "required": false
+    },
+    {
       "id": "exile_legends:rat_spawn_egg",
       "required": false
     },
@@ -26394,6 +26426,10 @@
       "required": false
     },
     {
+      "id": "goety:end_mud_bottle",
+      "required": false
+    },
+    {
       "id": "goety:end_mud_cauldron",
       "required": false
     },
@@ -26978,6 +27014,10 @@
       "required": false
     },
     {
+      "id": "goety:pure_unholy_blood",
+      "required": false
+    },
+    {
       "id": "goety:quick_growing_kelp_spawn_egg",
       "required": false
     },
@@ -27051,6 +27091,10 @@
     },
     {
       "id": "goety:reprobate_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "goety:resilience_lotion",
       "required": false
     },
     {
@@ -27175,6 +27219,10 @@
     },
     {
       "id": "goety:soul_absorber",
+      "required": false
+    },
+    {
+      "id": "goety:soul_energy",
       "required": false
     },
     {
@@ -30462,6 +30510,10 @@
       "required": false
     },
     {
+      "id": "integrated_aether:keepers_seal",
+      "required": false
+    },
+    {
       "id": "interiors:black_cushion",
       "required": false
     },
@@ -31219,6 +31271,10 @@
     },
     {
       "id": "irons_spellbooks:ice_spider_den_map",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ice_spider_pheromones",
       "required": false
     },
     {
@@ -42146,6 +42202,14 @@
       "required": false
     },
     {
+      "id": "naturalist:cattail",
+      "required": false
+    },
+    {
+      "id": "naturalist:cattail_fluff",
+      "required": false
+    },
+    {
       "id": "naturalist:chrysalis",
       "required": false
     },
@@ -42211,6 +42275,10 @@
     },
     {
       "id": "naturalist:duck_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:duckweed",
       "required": false
     },
     {
@@ -45322,6 +45390,10 @@
       "required": false
     },
     {
+      "id": "oritech:fine_wire",
+      "required": false
+    },
+    {
       "id": "oritech:fluid_pipe",
       "required": false
     },
@@ -45439,6 +45511,10 @@
     },
     {
       "id": "oritech:machine_core_hidden",
+      "required": false
+    },
+    {
+      "id": "oritech:machine_plating",
       "required": false
     },
     {
@@ -52686,6 +52762,10 @@
       "required": false
     },
     {
+      "id": "tconstruct:blank_cast",
+      "required": false
+    },
+    {
       "id": "tconstruct:budding_blood_slime_crystal",
       "required": false
     },
@@ -52723,6 +52803,10 @@
     },
     {
       "id": "tconstruct:fantastic_foundry",
+      "required": false
+    },
+    {
+      "id": "tconstruct:flint_shuriken",
       "required": false
     },
     {
@@ -52982,6 +53066,10 @@
       "required": false
     },
     {
+      "id": "tconstruct:quartz_shuriken",
+      "required": false
+    },
+    {
       "id": "tconstruct:skull",
       "required": false
     },
@@ -53011,6 +53099,10 @@
     },
     {
       "id": "tconstruct:tinkers_gadgetry",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tool_forge",
       "required": false
     },
     {
@@ -55798,6 +55890,10 @@
       "required": false
     },
     {
+      "id": "twilightforest:cube_talisman",
+      "required": false
+    },
+    {
       "id": "twilightforest:damaged_keepsake_casket",
       "required": false
     },
@@ -56059,6 +56155,10 @@
     },
     {
       "id": "twilightforest:fortification_scepter",
+      "required": false
+    },
+    {
+      "id": "twilightforest:four_leaf_clover",
       "required": false
     },
     {
