@@ -102,10 +102,16 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
    benches, EMI, inventory). Guide books and quest books are hidden (the Ledger replaces them).
 5. **Finite early.** No infinite resource before Act 7 except Create's cobblestone generator. Infinite fluids, ore
    generators, mob farms in a box, item duplicators and free power all wait for Act 7 or Hardmode, or are cut.
-6. **No vanilla gear.** All tools, weapons and armor are Tinkers with Apotheosis. Other mods' gear is cut or becomes a
-   Tinkers material or modifier. Each family cuts its own mods' gear (recipes and loot) and asks the gear family, in its
-   notes, for any Tinkers material or modifier that should carry the idea on; the gear family owns vanilla's gear,
-   the Tinkers material table and the Apotheosis side. Loot tables you own lose every tool, weapon and armor item.
+6. **No vanilla gear.** Tools, weapons and armor are Tinkers with Apotheosis, or **prefabs and legendaries** (Ian,
+   2026-11-30): gear from another mod that keeps a verb no Tinkers build has (guns are the first). A prefab is a fixed
+   design built from graded parts; a legendary is a one-off from a boss or a structure. Either one stays, as long as it
+   fits the same systems as Tinkers gear: a quality grade (`ToolGrade`), named materials that bring their traits and
+   repair metal, Apotheosis affixes and sockets, and a plan on the assembly bench or Tinker Station (or, for a
+   legendary, its own source). The full contract is in `DESIGN-CALLS.md` § gear, call 10. Gear that brings no such
+   verb is cut or becomes a Tinkers material or modifier. Each family cuts its own mods' plain gear (recipes and loot)
+   and asks the gear family, in its notes, for any Tinkers material, modifier or prefab plan that should carry the
+   idea on. The gear family owns vanilla's gear, the Tinkers material table, the prefab contract and the Apotheosis
+   side. Loot tables you own lose every vanilla tool, weapon and armor item.
 7. **Pack materials and units.** Recipes use `#c:` tags (Almost Unified picks the one item), never a specific item from
    another mod. One item per element (ChemLib) and per alloy. Energy in J and W, fluids in mB (`#35`); fuels come from
    the one fuel table.
