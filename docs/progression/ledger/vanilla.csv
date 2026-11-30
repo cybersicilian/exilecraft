@@ -670,7 +670,7 @@ minecraft,mob:minecraft:bat,Bat,mob,0,Spawns: caves,,,,keep,none,,Critter: jar o
 minecraft,mob:minecraft:squid,Squid,mob,0,Spawns: oceans and rivers,,,,keep,none,,
 minecraft,mob:minecraft:cod,Cod,mob,0,Spawns: oceans,,,,keep,none,,Fish follow water temperature (#21)
 minecraft,mob:minecraft:salmon,Salmon,mob,0,"Spawns: rivers, cold oceans",,,,keep,none,,
-minecraft,mob:minecraft:bee,Bee,mob,0,Spawns: flower and birch forests,,,,keep,none,,Genetics may move to Complicated Bees
+minecraft,mob:minecraft:bee,Bee,mob,0,Spawns: flower and birch forests,,,,keep,none,,Scooped with Complicated Bees' scoop: a princess and drone of the common species (#811)
 minecraft,mob:minecraft:snow_golem,Snow Golem,mob,0,Spawns: player-built,,,,keep,none,,
 minecraft,mob:minecraft:fox,Fox,mob,1,Spawns: taiga (Settling ring),,,,keep,none,,
 minecraft,mob:minecraft:glow_squid,Glow Squid,mob,1,Spawns: underwater caves,,,,keep,none,,

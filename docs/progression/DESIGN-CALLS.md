@@ -2882,3 +2882,5 @@ the measure of success is the curve.
    is stop growth). They sit on the tincture map at Act 2 (the old dendro row's act). Splashed, a tonic runs down a
    trunk to roots up to 12 blocks below; drunk, it reaches every tree rooted within the instant's radius, eight at
    most. Defaults.
+3. **A vanilla bee is the common species.** Scooped, it is a princess and drone of `complicated_bees:common`; the
+   biome species come from the nests. Babies are left alone. Default; Ian may want biome species instead.

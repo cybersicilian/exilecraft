@@ -61,7 +61,7 @@ complicated_bees,complicated_bees:bee_nest,Wild bee nest,block,0,"Found in plain
 complicated_bees,complicated_bees:princess,Princess,item,0,From a wild nest,,farming,1,keep,none,,
 complicated_bees,complicated_bees:drone,Drone,item,0,From a wild nest,,farming,1,keep,none,,
 complicated_bees,complicated_bees:queen,Queen,item,2,A princess and a drone in an apiary,,farming,10,keep,none,,
-complicated_bees,complicated_bees:scoop,Scoop,item,0,Sticks and wool,,farming,1,keep,none,,A utility like shears: asked the gear family whether it becomes a Tinkers tool
+complicated_bees,complicated_bees:scoop,Scoop,item,0,Sticks and wool,,farming,1,keep,none,,A utility like shears: asked the gear family whether it becomes a Tinkers tool. Takes wild nests and vanilla bees (#811)
 complicated_bees,complicated_bees:comb,Combs,item,2,Apiary output,create:mechanical_press,farming,10,recipe,datapack,,"Pressed on Create (one recipe per comb, Oritech centrifuge repeats it at Act 7); ore combs give no ore"
 complicated_bees,complicated_bees:beeswax,Beeswax,item,2,Pressing combs,,,,keep,none,,"The one wax: seals jars and casks (SEALED rate), the Sealed brew finish; asked materials for #c:wax"
 complicated_bees,complicated_bees:honey_droplet,Honey droplet,item,2,Pressing combs,,,,keep,none,,Three plus a bottle make minecraft:honey_bottle
@@ -152,7 +152,7 @@ complicated_bees,recipe:complicated_bees:mutation/mineral/*,Mineral-bee mutation
 complicated_bees,mechanic:bee_genetics,"Diploid genetics, Ledger odds",mechanic,2,Apiary,,,,hook,fork,One genome in exile-rules with the Complicated Bees fork (#54),"Visible genes, odds before committing, pity floor, no line extinction, chunk catch-up"
 complicated_bees,mechanic:gene_lab,Gene lab (sample and imprint alleles),mechanic,7,Oritech fork,,,,hook,fork,Oritech fork gene lab (#54),
 complicated_bees,mechanic:bee_effects,"Hive effects (aggressive, venomous, flaming, beatific, explorer, tribute, resurrection...)",mechanic,2,Species,,,,keep,none,,Check in the fork that tribute and resurrection make no gear or ore
-complicated_bees,mechanic:vanilla_bees,Vanilla bees and hives,mechanic,0,Wild hives robbed for honeycomb and honey; the crafted beehive is the Act 1 skep,,,,hook,fork,Vanilla bees become Complicated Bees' common wild species in the fork (#54),Wave 2 decision: vanilla bees stay as the Act 0-1 wild honey source; the vanilla family keeps their rows
+complicated_bees,mechanic:vanilla_bees,Vanilla bees and hives,mechanic,0,"Wild hives robbed for honeycomb and honey; a vanilla bee scooped is a princess and drone of the common species; the crafted beehive is the Act 1 skep",,farming,1,keep,core-hook,,"#811: Core's compat/bees/WildBees turns a scooped vanilla bee into Complicated Bees' common species (genes and all), and the scoop is a critter catcher, so the catch is a bestiary study. Vanilla bees stay the Act 0-1 wild honey source"
 complicated_bees,complicated_bees:pearl_shard,Pearl shard,item,-,Mysterious combs,,,,cut,datapack,minecraft:ender_pearl,Wave 3 fold: pressing a mysterious comb gives the pearl at a quarter of the shard chance
 complicated_bees,recipe:complicated_bees:shard_to_pearl,Shards to ender pearl,recipe,-,-,,,,cut,datapack,recipe:complicated_bees:pressing/mysterious_comb,
 complicated_bees,complicated_bees:woven_mesh,Woven mesh,item,-,Nine silk wisps,,,,cut,datapack,complicated_bees:silk_wisp,Wave 3 fold: its last use (silky upgrade) takes silk wisps; apiarist armor is cut

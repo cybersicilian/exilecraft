@@ -126,6 +126,10 @@ sets for the woods below. **Gaps (no species exists):**
    What: vanilla bees become Complicated Bees' common wild species; the crafted beehive is the Act 1 skep until the fork
    adds one. Why: design "vanilla bees become the common wild species". Where: the fork (#54). Done when a vanilla
    bee yields a princess and drone with genes.
+   **Done 2026-11-30 (in Core, not the fork):** the scoop used on an adult vanilla bee takes it whole as a princess and
+   a drone of `complicated_bees:common` with that species' genes (`compat/bees/WildBees`); the scoop is in
+   `#exile_core:critter_catchers`, so the catch is a study of the bee's page. The species is fixed (common) rather
+   than read from the biome: the nests already give the biome species.
 9. **Dynamic Trees species for the woods that have none**
    What: species for redwood (design call 1), Garnished's nut trees and sepia, Tinkers' slime trees and Twilight
    Forest's woods, or a recorded exception each. Why: logical completion (every wood gets a species). Where: a small

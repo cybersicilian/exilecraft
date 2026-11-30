@@ -76,7 +76,10 @@ public final class ExileCompat {
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
         if (mods.isLoaded(com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.MODID)) com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.init(game);
-        if (mods.isLoaded("complicated_bees")) com.cybersicilian.exile_core.compat.bees.BeeRooms.tests(modBus);   // #751
+        if (mods.isLoaded("complicated_bees")) {
+            com.cybersicilian.exile_core.compat.bees.BeeRooms.tests(modBus);   // #751
+            com.cybersicilian.exile_core.compat.bees.WildBees.init(game);      // vanilla bees are the common species (#811)
+        }
         if (mods.isLoaded(DYNAMIC_TREES)) modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(TreeTonicsGameTest.class));   // #809
         if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // a lich has no bodily needs (#669)
