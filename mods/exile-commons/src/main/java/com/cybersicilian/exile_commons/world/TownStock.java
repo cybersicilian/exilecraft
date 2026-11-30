@@ -30,6 +30,12 @@ public final class TownStock {
         });
     }
 
+    /** Takes up to {@code count} items of {@code commodity} from the town's storage; returns how many it took. */
+    public static int take(ServerLevel level, SettlementData.Town town, String commodity, int count, boolean simulate) {
+        return ExileServices.stockpiles().take(level, min(level, town), max(level, town),
+                s -> EconomyData.commodityFor(s).filter(c -> c.id().equals(commodity)).isPresent(), count, simulate).getCount();
+    }
+
     /** Returns how much of this stack did not fit. */
     public static ItemStack put(ServerLevel level, SettlementData.Town town, ItemStack stack, boolean simulate) {
         return ExileServices.stockpiles().put(level, min(level, town), max(level, town), stack.copy(), simulate);

@@ -11,6 +11,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -22,7 +23,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 public final class TradePostGameTest {
     private TradePostGameTest() {}
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "trade_post")
     public static void factoryOutputSellsToNearestTown(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
@@ -32,7 +33,11 @@ public final class TradePostGameTest {
         near.settlement.market.addTreasury(5000);
         ItemStack grain = new ItemStack(TownShop.goods("grain").orElseThrow());
         Commodity commodity = EconomyData.commodityFor(grain).orElseThrow();
-        near.settlement.market.setStock(commodity.id(), 0);
+        // The near town's stock is its storage's, and other tests' chests may stand on its ground: compare before and
+        // after. Alone in its batch, so no other test moves grain while this one waits.
+        helper.setBlock(new BlockPos(1, 2, 3), Blocks.CHEST);
+        TownStock.refresh(level, near);
+        double nearStock = near.settlement.market.stock(commodity.id());
         double farStock = far.settlement.market.stock(commodity.id());
         long price = near.settlement.market.price(commodity, near.settlement.target(commodity));
         long treasury = near.settlement.market.treasury();
@@ -53,7 +58,7 @@ public final class TradePostGameTest {
                 proceeds += coins.getCount() * Coins.Kind.values()[i].value;
             }
             if (!items.getStackInSlot(0).isEmpty() || proceeds != price
-                    || near.settlement.market.stock(commodity.id()) != 1
+                    || near.settlement.market.stock(commodity.id()) != nearStock + 1
                     || near.settlement.market.treasury() != treasury - price
                     || far.settlement.market.stock(commodity.id()) != farStock) {
                 helper.fail("Export did not pay the nearest town's market price: proceeds=" + proceeds + ", price=" + price);

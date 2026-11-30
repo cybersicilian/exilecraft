@@ -20,9 +20,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
@@ -68,8 +70,11 @@ public final class TradingPostGameTest {
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, at, "Market Test");
         Market market = town.settlement.market;
         market.addTreasury(TREASURY - market.treasury());
-        market.setStock("meat", 40);
-        market.setStock("grain", 0);
+        // A town's stock is what its storage holds (#1002): a chest under the spot with 40 meat.
+        level.setBlockAndUpdate(at.below(2), Blocks.CHEST.defaultBlockState());
+        if (level.getBlockEntity(at.below(2)) instanceof ChestBlockEntity chest) {
+            chest.setItem(0, new ItemStack(TownShop.goods("meat").orElseThrow(), 40));
+        }
         return town;
     }
 
@@ -151,9 +156,10 @@ public final class TradingPostGameTest {
                 return;
             }
             int units = offers.get(sells).getResult().getCount();
-            int made = Shop.trade(p, sells, false);
             Market market = town.settlement.market;
-            if (made != 1 || market.stock("meat") != 40 - units || market.treasury() <= TREASURY) {
+            double before = market.stock("meat");
+            int made = Shop.trade(p, sells, false);
+            if (made != 1 || market.stock("meat") != before - units || market.treasury() <= TREASURY) {
                 helper.fail("A trade at the hall made " + made + ", meat stock " + market.stock("meat")
                         + ", treasury " + market.treasury());
                 return;

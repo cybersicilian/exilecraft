@@ -30,7 +30,7 @@ public final class ToolsmithShopGameTest {
     @GameTest(template = "empty")
     public static void aToolsmithSellsAWholeTinkersToolForCoins(GameTestHelper helper) {
         TownShopGameTest.Shop1 s = TownShopGameTest.shop(helper, "toolsmith");
-        s.market().setStock("tools", 10);
+        TownShopGameTest.stock(helper, "tools", 10);   // in the town's storage, which is its stock (#1002)
         Item tool = TownShop.goods("tools").orElse(null);
         if (!(tool instanceof IModifiable)) {
             helper.fail("The tools commodity should deal in a Tinkers tool first, not " + tool);

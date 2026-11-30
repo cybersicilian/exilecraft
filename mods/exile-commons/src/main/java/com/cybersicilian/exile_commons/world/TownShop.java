@@ -79,12 +79,38 @@ public final class TownShop {
         Settlement s = town.get().settlement;
         Townsperson p = s.person(person).orElse(null);
         if (p == null) return stall;
+        TownStock.refresh(level, town.get());   // the market's stock is what the town's storage holds
         if (p.isSpecialist()) specialistShop(level, town.get(), p, stall, markup);
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
-        if (job == null) return stall;
-        // Vanilla merchant offers settle after goods have moved and cannot reserve stockpile capacity.
-        // Leave them unavailable until the transfer can be checked atomically. The market counter remains usable.
+        if (job != null) {
+            offer(stall, s, job.product(), ShopLots.Side.SELLS, markup);
+            job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, markup));
+        }
+        check(level, town.get(), stall);
         return stall;
+    }
+
+    /**
+     * Sells out every lot the town's storage can't move right now: goods sold must be in it, goods bought must fit
+     * (#1002). A vanilla trade hands its goods over before {@link #settle} runs and can't be undone, so the
+     * townsperson checks this each time the trade screen asks for the offers ({@code getOffers}), which it does just
+     * before it fills the result slot; the shop's one-click trade ({@code Shop.trade}) then checks, hands over and
+     * settles in the same tick, so storage can't change in between.
+     */
+    public static void check(ServerLevel level, UUID person, Stall stall) {
+        townOf(level, person).ifPresent(town -> check(level, town, stall));
+    }
+
+    private static void check(ServerLevel level, SettlementData.Town town, Stall stall) {
+        stall.lots().forEach((o, lot) -> {
+            if (!o.isOutOfStock() && !movable(level, town, lot)) o.setToOutOfStock();
+        });
+    }
+
+    private static boolean movable(ServerLevel level, SettlementData.Town town, ShopLots.Lot lot) {
+        if (lot.side() == ShopLots.Side.SELLS) return TownStock.take(level, town, lot.commodity(), lot.units(), true) == lot.units();
+        Item item = goods(lot.commodity()).orElse(null);
+        return item != null && TownStock.put(level, town, new ItemStack(item, lot.units()), true).isEmpty();
     }
 
     /**
@@ -169,12 +195,16 @@ public final class TownShop {
             town.get().rollWares(s.day);
             town.get().waresSold.merge(ware.key(), 1, Integer::sum);
         } else {
+            // Goods move with the lot: out of the town's storage, or into it (#1002); check made sure they can.
+            if (lot.side() == ShopLots.Side.SELLS) TownStock.take(level, town.get(), lot.commodity(), lot.units(), false);
+            else goods(lot.commodity()).ifPresent(item -> TownStock.put(level, town.get(), new ItemStack(item, lot.units()), false));
             ShopLots.apply(s.market, lot);
         }
         if (customer != null) s.person(person).ifPresent(p -> p.feel(customer.getUUID(), Relationship.Event.TRADE));
         stall.lots().forEach((o, l) -> {
             if (l.side() == ShopLots.Side.BUYS && l.copper() > s.market.treasury()) o.setToOutOfStock();
         });
+        check(level, town.get(), stall);
         SettlementData.get(level.getServer()).setDirty();
     }
 

@@ -332,6 +332,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
     @Override public MerchantOffers getOffers() {
         if (!(level() instanceof ServerLevel server) || bound) return stall != null ? stall.offers() : new MerchantOffers();
         if (stall == null || (customer == null && stall.builtAt() != server.getGameTime())) stall = TownShop.open(server, getUUID(), customer);
+        else if (customer != null) TownShop.check(server, getUUID(), stall);   // what storage can move right now
         return stall.offers();
     }
 

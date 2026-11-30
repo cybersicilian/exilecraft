@@ -25,6 +25,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -40,6 +42,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class TownShopGameTest {
     private static final BlockPos AT = new BlockPos(1, 2, 1);
+    /** The town's storage: a chest beside the shopkeeper (a town's stock is what its storage holds, #1002). */
+    private static final BlockPos STORE = new BlockPos(1, 2, 3);
     private static final GameProfile CUSTOMER =
             new GameProfile(UUID.fromString("7c0d0000-0000-4000-8000-00000000500c"), "town_shop_test");
     private static final GameProfile GRIMY =
@@ -48,7 +52,11 @@ public final class TownShopGameTest {
 
     private TownShopGameTest() {}
 
-    /** A town with a herder in it, meat in stock and no grain, and the herder standing at {@code AT}. */
+    /**
+     * A town with a herder in it, 40 meat and no grain in its storage (a chest at {@code STORE}, with room to
+     * spare), and the herder standing at {@code AT}. Tests run side by side and a town's ground is wide, so a
+     * town's stock may count a neighbour's chest too: assertions compare stock before and after.
+     */
     public record Shop1(SettlementData.Town town, Townsperson person, TownspersonEntity entity) {
         public Market market() { return town.settlement.market; }
     }
@@ -62,8 +70,7 @@ public final class TownShopGameTest {
         town.settlement.people.add(person);
         Market market = town.settlement.market;
         market.addTreasury(TREASURY - market.treasury());
-        market.setStock("meat", 40);
-        market.setStock("grain", 0);
+        helper.setBlock(STORE, Blocks.CHEST);
         TownspersonEntity e = CommonsRegistries.TOWNSPERSON.get().create(level);
         e.setUUID(person.id);
         e.setOutfit(profession);
@@ -71,7 +78,21 @@ public final class TownShopGameTest {
         e.moveTo(p.x, p.y, p.z, 0F, 0F);
         e.setNoAi(true);
         level.addFreshEntity(e);
-        return new Shop1(town, person, e);
+        Shop1 shop = new Shop1(town, person, e);
+        stock(helper, "meat", 40);
+        return shop;
+    }
+
+    /** Puts {@code count} of a commodity's goods (made whole, as a shop sells them) in the fixture's chest. */
+    public static void stock(GameTestHelper helper, String commodity, int count) {
+        Item item = goods(commodity);
+        ChestBlockEntity chest = (ChestBlockEntity) helper.getBlockEntity(STORE);
+        for (int slot = 0; count > 0 && slot < chest.getContainerSize(); slot++) {
+            if (!chest.getItem(slot).isEmpty()) continue;
+            int n = Math.min(count, item.getDefaultMaxStackSize());
+            chest.setItem(slot, com.cybersicilian.exile_core.gear.Wares.make(item, n));
+            count -= n;
+        }
     }
 
     public static ServerPlayer customer(GameTestHelper helper, long purse) {
@@ -112,13 +133,15 @@ public final class TownShopGameTest {
         p.containerMenu = new MerchantMenu(1, p.getInventory(), s.entity());
 
         int meatUnits = offers.get(sells).getResult().getCount();
+        double meatBefore = s.market().stock("meat"), grainBefore = s.market().stock("grain");
+        int chestMeat = countIn(helper, meat);
         long purse = Purse.balance(p);
         if (Shop.trade(p, sells, false) != 1) {
             helper.fail("Buying meat from the herder didn't go through");
             return;
         }
         long paid = purse - Purse.balance(p);
-        if (p.getInventory().countItem(meat) != meatUnits || s.market().stock("meat") != 40 - meatUnits
+        if (p.getInventory().countItem(meat) != meatUnits || s.market().stock("meat") != meatBefore - meatUnits
                 || s.market().treasury() != TREASURY + paid || paid <= 0) {
             helper.fail("Buying " + meatUnits + " meat for " + paid + "c left stock " + s.market().stock("meat")
                     + " and treasury " + s.market().treasury());
@@ -133,12 +156,16 @@ public final class TownShopGameTest {
             return;
         }
         long got = Purse.balance(p) + coinsIn(p) - before;
-        if (s.market().stock("grain") != grainUnits || s.market().treasury() != TREASURY + paid - got || got <= 0) {
+        if (s.market().stock("grain") != grainBefore + grainUnits || s.market().treasury() != TREASURY + paid - got || got <= 0) {
             helper.fail("Selling " + grainUnits + " grain for " + got + "c left stock " + s.market().stock("grain")
                     + " and treasury " + s.market().treasury());
             return;
         }
-        if (s.person().relationship(p.getUUID()) <= 0) helper.fail("Trading didn't count with the herder");
+        TownStock.refresh(helper.getLevel(), s.town());
+        if (s.market().stock("meat") != meatBefore - meatUnits || s.market().stock("grain") != grainBefore + grainUnits)
+            helper.fail("The goods didn't move in the town's storage: meat " + s.market().stock("meat") + ", grain "
+                    + s.market().stock("grain") + " (chest had " + chestMeat + " meat, now " + countIn(helper, meat) + ")");
+        else if (s.person().relationship(p.getUUID()) <= 0) helper.fail("Trading didn't count with the herder");
         else helper.succeed();
         s.entity().setTradingPlayer(null);
     }
@@ -200,6 +227,10 @@ public final class TownShopGameTest {
         if (!shop(helper, null).entity().getOffers().isEmpty()) helper.fail("The jobless keep no shop");
         else if (!shop(helper, "guard").entity().getOffers().isEmpty()) helper.fail("Guards keep no shop");
         else helper.succeed();
+    }
+
+    private static int countIn(GameTestHelper helper, Item item) {
+        return ((ChestBlockEntity) helper.getBlockEntity(STORE)).countItem(item);
     }
 
     public static long coinsIn(ServerPlayer p) {
