@@ -1,0 +1,12 @@
+{
+  "entity": "undergarden:smog_mog",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "undergarden:barren_abyss",
+    "undergarden:smog_spires"
+  ],
+  "drops": "undergarden:entities/smog_mog",
+  "lore": "exile_core.bestiary.undergarden.smog_mog.lore",
+  "behaviour": "exile_core.bestiary.undergarden.smog_mog.behaviour"
+}

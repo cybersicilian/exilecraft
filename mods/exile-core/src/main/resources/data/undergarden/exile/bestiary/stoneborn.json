@@ -1,0 +1,19 @@
+{
+  "entity": "undergarden:stoneborn",
+  "kind": "townsfolk",
+  "act": 4,
+  "habitat": [
+    "undergarden:dense_forest",
+    "undergarden:forgotten_field",
+    "undergarden:gronglegrowth",
+    "undergarden:smogstem_forest",
+    "undergarden:wigglewood_forest"
+  ],
+  "drops": "undergarden:entities/stoneborn",
+  "resistances": [
+    "blunt",
+    "blades"
+  ],
+  "lore": "exile_core.bestiary.undergarden.stoneborn.lore",
+  "behaviour": "exile_core.bestiary.undergarden.stoneborn.behaviour"
+}

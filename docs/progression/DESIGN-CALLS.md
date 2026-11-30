@@ -598,22 +598,65 @@ have been loaded in a game yet.
 
 ## bosses: Legendary Monsters
 
-1. **The Obliterator at Act 8 or Act 9.** Its summon (the Annihilation Pursuer's Eye Crystal into the Space Station's
-   Teleport Machine) is reachable as soon as the End is. Options: (a) Act 8 with the Space Station; (b) Act 9, which needs
-   a hook to gate the machine. Applied: (a).
-2. **Projectile immunity.** Options: keep the mod's defaults (most bosses ignore projectiles, and Cumulonimbus takes no
-   projectile damage); or turn immunity off everywhere. Applied: off everywhere, so archers are not shut out.
-3. **Skeletosaurus Egg and the Skeloraptor.** Options: keep the mount as a husbandry trophy; or cut it. Applied: kept.
-4. **The Somber Key.** Options: keep it as the Collapsed Kingdom's key with no damage; or cut it with the gear. Applied:
-   kept as a key, with its damage multiplier set to 0. That this removes the damage is still to be checked in game.
-5. **Enderitium.** Options: keep it as an End Tinkers material; or cut it for platinum. Applied: cut (no verb; C9).
-6. **Warped Fungussus density.** The mod spaces the nests 7 chunks apart. Applied: spacing 24 and separation 12.
-7. **The Collapsed Kingdom's ring.** Options: the Hardlands; or the Outlands, filling the Harbinger's Act 7 slot. Applied:
-   the Outlands (Terralith canyon and volcanic biomes).
-8. **The Mossy Golem pet, Knight and Guard.** Options: keep them as tamed allies; or cut them, since summoning is Iron's
-   Spells'. Applied: cut.
-9. **The Ender Anchor.** Options: keep it as the End's respawn point; or cut it. Applied: cut. Beds and vanilla anchors
-   stay.
+## undergarden
+
+1. **The Forgotten Guardian is an Act 5 mini-boss, not a rung.** The Undergarden's core (the forgotten ingot) comes
+   from it, in the catacombs. Options: (a) a mini-boss beside the Act 5 Overworld bosses; (b) a rung of its own on the
+   Recurrence ladder, with a boss plan in `docs/bosses/`. Recommend and applied: (a). The ladder's rungs stay ours, and
+   the layer stays small.
+2. **Cloggrum is a building metal, not a Tinkers tier.** Its tools were plain iron-tier stats with no verb, and stat-only
+   tiers are collisions. Options: (a) keep it for Undergarden building blocks and the Crumbling Catalyst only; (b) merge
+   it into iron (its ore drops raw iron); (c) give it a Tinkers trait. Recommend and applied: (a). #616 can reopen it.
+3. **The portal is built from deepslate masonry.** `undergarden:portal_frame_blocks` is replaced by deepslate and
+   depthrock bricks and tiles, so the way down is built where the deep mine ends. Options: (a) as applied; (b) also
+   require the frame to be below a depth line (an Exile Core hook on the Catalyst); (c) the mod's default, stone
+   bricks anywhere. Recommend and applied: (a). (b) is worth doing once #321 sets the deep mine's depth line.
+4. **The infuser becomes mana infusions.** Its purifying and corrupting recipes duplicate Botania's pool, the one
+   single-item infuser. Options: (a) cut it and run its four recipes in a mana pool, with a rogdorium block (purifying)
+   or a utherium block (corrupting) as the catalyst; (b) keep it as an Undergarden-only machine with a menu. Applied:
+   (a). It is in-world, it reuses the pool, and it keeps rogdorium's job.
+5. **Regalium is the Stoneborn's currency.** They sell discs, seeds and blisterbombs for it, and buy iron, gold and
+   diamonds for it, in code. That is a second barter currency beside the coins, and its diamond trade is above Act 4.
+   Applied: kept as a `hook` row until #617 moves the trades to coins and Act 4 goods. Regalium's role is the
+   Stoneborn's barter crystal until then.
+6. **Spawn gear is Tinkers builds, through Tinkers' own mob equipment.** Ian asked (2026-11-29) for the Forgotten's and
+   Denizens' gear to become Tinkers equivalents. Tinkers already does this job: `tinkering/mob_equipment` runs on
+   `FinalizeSpawnEvent`, after the mob's own `finalizeSpawn`, and replaces each slot whose item matches with a built
+   tool. So it takes data only, no new code (rule 1). The swaps live in `SPAWN_GEAR` (the Undergarden generator).
+   - **Forgotten** (Act 5, "armour and bone"): steel heads on bone handles, and steel plate armour with steel maille.
+     The miner's forgotten pickaxe becomes a pickaxe, the champion's cloggrum battleaxe a broad axe, the cloggrum
+     sword a sword and the cloggrum axe a hand axe. Ancient and cloggrum armour become plate helmet, chestplate and
+     leggings. Steel is the Act 4 metal that cloggrum stood beside. Forgotten metal heads come once #616 makes it a
+     Tinkers material.
+   - **Denizens** (Act 4): their wooden sword and axe become wooden Tinkers ones, the same mapping the gear ledger
+     uses for vanilla tools. Their spear becomes a stone-tipped Tinkers javelin (rock head, wood handle, limb and grip).
+   - **The javelin is thrown.** `DenizenSpearAttackGoal` throws only while the Undergarden spear itself is held, so
+     Exile Compat carries two mixins (`CompatPatch.UNDERGARDEN_DENIZEN_SPEARS`, active only with the Undergarden
+     loaded). The goal also accepts `#exile_compat:denizen_spears` (the spear and `tconstruct:javelin`), and the
+     thrown spear carries a copy of the held javelin, so it flies as one. The projectile keeps the mod's damage and
+     can't be picked up, because a mob threw it. Ian chose the mixin over keeping the spear mob-only (2026-11-29).
+   - Dropped gear: the mobs keep their default drop chances. At Act 5, a damaged steel tool is in act.
+## food and camp: Rustic Delight, Healing Campfire, Crops Love Rain, Scholar (#605)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
+applied by config; the boot check is deferred to #632.
+
+1. **Rustic Delight keeps its bell peppers, pancakes and cheesecakes, and turns off its coffee, cotton and calamari**
+   (rule 1). Create Cafe owns coffee, and HerbalBrews brews it too. Cotton only made string, paper and canvas, and
+   each of those already has its own way. Squid already drop calamari through Alex's Mobs Continued Delight.
+   Villager and wandering trader trades are off (rule 8), and so are its potions (no brewing stand).
+   `pack/config/rusticdelight-common.toml`. Option: bring cotton back if a later system needs a farmed fibre with a
+   verb of its own. The food ledger rows (calories, station, act) are still owed (#605).
+2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
+   It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
+   what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
+3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
+   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
+   don't stack past the band.
+4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
+   and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
+   replaces those).
+
 
 ## invasions and base defence
 
@@ -799,28 +842,6 @@ Ian asked for each of these by name; the calls below settle how they fit the rul
 6. **Kept with one verb each:** WATUT (see what other players are doing), Crafting Tweaks (rearrange a crafting grid;
    bought cells must stay locked, #571), Explorify and Moog's Voyager Structures (places to find; spacing and overlap
    with the other structure mods is #569). The ten Macaw's mods are settled in the decor ledger (#570).
-
-## food and camp: Rustic Delight, Healing Campfire, Crops Love Rain, Scholar (#605)
-
-Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
-applied by config; the boot check is deferred to #632.
-
-1. **Rustic Delight keeps its bell peppers, pancakes and cheesecakes, and turns off its coffee, cotton and calamari**
-   (rule 1). Create Cafe owns coffee, and HerbalBrews brews it too. Cotton only made string, paper and canvas, and
-   each of those already has its own way. Squid already drop calamari through Alex's Mobs Continued Delight.
-   Villager and wandering trader trades are off (rule 8), and so are its potions (no brewing stand).
-   `pack/config/rusticdelight-common.toml`. Option: bring cotton back if a later system needs a farmed fibre with a
-   verb of its own. The food ledger rows (calories, station, act) are still owed (#605).
-2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
-   It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
-   what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
-3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
-   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
-   don't stack past the band.
-4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
-   and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
-   replaces those).
-
 
 ## mods added 2026-11-29: Magnum Torch, Additional Structures, Flerovium and the EMI plugins (#588, #589)
 

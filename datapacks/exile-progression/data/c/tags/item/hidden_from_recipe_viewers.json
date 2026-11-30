@@ -56254,6 +56254,286 @@
       "required": false
     },
     {
+      "id": "undergarden:ancient_chestplate",
+      "required": false
+    },
+    {
+      "id": "undergarden:ancient_helmet",
+      "required": false
+    },
+    {
+      "id": "undergarden:ancient_leggings",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_axe",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_battleaxe",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_battleaxe_in_hand",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_boots",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_bucket",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_chestplate",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_helmet",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_hoe",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_leggings",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_pickaxe",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_shield",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_shield_blocking",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_shovel",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_sword",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_axe",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_battleaxe",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_battleaxe_in_hand",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_hoe",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_pickaxe",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_shovel",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_sword",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_upgrade_smithing_template",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_axe",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_boots",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_chestplate",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_helmet",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_hoe",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_leggings",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_pickaxe",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_shovel",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_sword",
+      "required": false
+    },
+    {
+      "id": "undergarden:infuser",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_0",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_1",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_2",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_blisterberry_0",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_blisterberry_1",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_blisterberry_2",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_gooball_0",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_gooball_1",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_gooball_2",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_gronglet_0",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_gronglet_1",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_gronglet_2",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_rogdoric_gronglet_0",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_rogdoric_gronglet_1",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_rogdoric_gronglet_2",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_self_0",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_self_1",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_self_2",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_utheric_gronglet_0",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_utheric_gronglet_1",
+      "required": false
+    },
+    {
+      "id": "undergarden:slingshot_pulling_utheric_gronglet_2",
+      "required": false
+    },
+    {
+      "id": "undergarden:spear",
+      "required": false
+    },
+    {
+      "id": "undergarden:spear3d",
+      "required": false
+    },
+    {
+      "id": "undergarden:spear3d_throwing",
+      "required": false
+    },
+    {
+      "id": "undergarden:undergarden_portal",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_axe",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_boots",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_chestplate",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_helmet",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_hoe",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_leggings",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_shovel",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_sword",
+      "required": false
+    },
+    {
       "id": "variantsandventures:gelid_spawn_egg",
       "required": false
     },

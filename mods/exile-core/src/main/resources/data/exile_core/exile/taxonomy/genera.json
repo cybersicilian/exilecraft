@@ -3,7 +3,8 @@
     "Animalia",
     "Actinopterygii",
     "Ophidiiformes",
-    "Abyssopiscidae"
+    "Abyssopiscidae",
+    "Anguilliformes"
   ],
   "Acer": [
     "Plantae",
@@ -2884,5 +2885,65 @@
     "Liliopsida",
     "Alismatales",
     "Zosteraceae"
+  ],
+  "Bruta": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Suidae"
+  ],
+  "Gargulus": [
+    "Machinae",
+    "Golemata",
+    "Golemiformes",
+    "Gargulidae"
+  ],
+  "Habitor": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Camelidae"
+  ],
+  "Incola": [
+    "Animalia",
+    "Mammalia",
+    "Primates",
+    "Vicanidae"
+  ],
+  "Limax": [
+    "Animalia",
+    "Gastropoda",
+    "Stylommatophora",
+    "Limacidae"
+  ],
+  "Lithogenes": [
+    "Elementa",
+    "Lithozoa",
+    "Lapidiformes",
+    "Lithogenidae"
+  ],
+  "Oblitus": [
+    "Necrota",
+    "Revenantia",
+    "Ambulatores",
+    "Oblitidae"
+  ],
+  "Putridus": [
+    "Necrota",
+    "Revenantia",
+    "Ambulatores",
+    "Putridae"
+  ],
+  "Rosor": [
+    "Animalia",
+    "Mammalia",
+    "Rodentia",
+    "Muridae"
+  ],
+  "Tenebrana": [
+    "Animalia",
+    "Amphibia",
+    "Anura",
+    "Ranidae"
   ]
 }
