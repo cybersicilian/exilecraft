@@ -1073,6 +1073,21 @@ def add_recipe(rid: str, j: dict, mod: str, into: list | None = None):
                 s = slot_from(v)
                 if s:
                     ins.append(s)
+        # Tinkers casting: molten metal poured over a cast ({"fluid": {"name", "amount"}}); the cast is kept, not used up
+        fl = j.get("fluid")
+        if isinstance(fl, dict) and isinstance(fl.get("name") or fl.get("fluid"), str):
+            ins.append({"fl": full(fl.get("name") or fl.get("fluid")), **({"n": fl["amount"]} if fl.get("amount") else {})})
+        # Create's sequenced assembly: what each step adds goes in too (the transitional item is the base, not a part),
+        # once per loop (#1071)
+        trans = (j.get("transitional_item") or {}).get("id") or (j.get("transitional_item") or {}).get("item")
+        for step in j.get("sequence") or []:
+            for x in (step.get("ingredients") or [])[1:] if isinstance(step, dict) else []:
+                sl = slot_from(x)
+                if not sl or (trans and sl.get("o") == [full(trans)]):
+                    continue
+                if j.get("loops", 1) > 1:
+                    sl["n"] = sl.get("n", 1) * j["loops"]
+                ins.append(sl)
         # merge repeats (four amethyst slots -> amethyst x4)
         merged: list[dict] = []
         for s in ins:
