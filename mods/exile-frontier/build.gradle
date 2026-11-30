@@ -68,6 +68,13 @@ neoForge {
     }
 }
 
+// The GameTest server keeps its world between runs, so the second run found the Keeper already fallen and the
+// Archivist gone (#1022). It gets a world of its own (runServer's run/world is left alone), wiped before each run.
+neoForge.runs.gameTestServer.programArguments.addAll '--world', 'gametestworld'
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst { delete file('run/gametestworld') }
+}
+
 configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
