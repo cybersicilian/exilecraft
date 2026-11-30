@@ -480,5 +480,42 @@
         "male": 1
       }
     ]
+  },
+  "accents": {
+    "desert": [
+      {
+        "texture": "exile_commons:textures/entity/folk/accent/headscarf.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "snow": [
+      {
+        "texture": "exile_commons:textures/entity/folk/accent/fur_collar.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "taiga": [
+      {
+        "texture": "exile_commons:textures/entity/folk/accent/dark_fur_collar.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "savanna": [
+      {
+        "texture": "exile_commons:textures/entity/folk/accent/straw_hat.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "jungle": [
+      {
+        "texture": "exile_commons:textures/entity/folk/accent/straw_hat.png",
+        "female": 1,
+        "male": 1
+      }
+    ]
   }
 }

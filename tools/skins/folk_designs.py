@@ -350,6 +350,29 @@ OUTFITS = {f.__name__: f for f in (commoner_linen, commoner_tunic, commoner_jerk
 HAIR_WEIGHTS = {"cropped": (0, 3), "parted": (1, 2), "bob": (3, 0), "long": (3, 1), "tied": (2, 1), "curly": (2, 2),
                 "balding": (0, 1), "braid": (3, 0), "bun": (2, 0), "cropped_beard": (0, 3)}
 
+# ---- village accents (#453): one piece over the outfit, by the vanilla village type a town was founded from
+
+def headscarf(L: Layer, s: int):
+    hat(L, "hood", "cream", s)
+
+
+def fur_collar(L: Layer, s: int):
+    scarf(L, "white", s, tail=0)
+
+
+def dark_fur_collar(L: Layer, s: int):
+    scarf(L, "brown", s, tail=0)
+
+
+def straw_hat(L: Layer, s: int):
+    hat(L, "brimmed", "straw", s, band="brown")
+
+
+# village type -> [(accent, weights)]; plains and swamp villages wear none
+ACCENTS = {"desert": [("headscarf", BOTH)], "snow": [("fur_collar", BOTH)], "taiga": [("dark_fur_collar", BOTH)],
+           "savanna": [("straw_hat", BOTH)], "jungle": [("straw_hat", BOTH)]}
+ACCENT_DESIGNS = {f.__name__: f for f in (headscarf, fur_collar, dark_fur_collar, straw_hat)}
+
 # Frontier's specialists as finished skins: tone, eyes, hair style, hair colour, outfit, female (slim).
 SPECIALISTS = {
     "mender": ("light", "green", "braid", "auburn", mender, True),

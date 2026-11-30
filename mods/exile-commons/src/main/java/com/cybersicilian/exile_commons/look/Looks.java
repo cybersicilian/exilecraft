@@ -14,14 +14,16 @@ import java.util.function.ToIntFunction;
 /**
  * What people in the world can look like, and how one person's look is chosen. A look is four layers drawn on the
  * player model: a body (skin, face, build), hair (a grey texture tinted by a colour), and an outfit chosen by role
- * (a profession, "merchant", "" for common folk). Every choice is weighted per sex and seeded by the person's id, so
+ * (a profession, "merchant", "" for common folk), and an optional accent by the vanilla village type the person's town
+ * was founded from (a desert headscarf, a snowy fur collar; #453). Every choice is weighted per sex and seeded by the person's id, so
  * a person always looks the same and their sex agrees with their name ({@link #female}).
  *
  * <p>Tables come from {@code assets/<ns>/exile_looks/*.json} and merge: lists append, outfit roles append. Written by
  * tools/skins/build.py. No Minecraft types; texture ids are strings.
  */
-public record Looks(List<Option> bodies, List<Option> hair, List<Colour> hairColours, Map<String, List<Option>> outfits) {
-    public static final Looks EMPTY = new Looks(List.of(), List.of(), List.of(), Map.of());
+public record Looks(List<Option> bodies, List<Option> hair, List<Colour> hairColours, Map<String, List<Option>> outfits,
+                    Map<String, List<Option>> accents) {
+    public static final Looks EMPTY = new Looks(List.of(), List.of(), List.of(), Map.of(), Map.of());
 
     /** A weighted choice. {@code slim} is the texture for the slim (female) build, or the same as {@code texture}. */
     public record Option(String texture, String slim, int female, int male) {
@@ -37,9 +39,9 @@ public record Looks(List<Option> bodies, List<Option> hair, List<Colour> hairCol
     public record Colour(int rgb, int weight) {
     }
 
-    /** One person's look. {@code outfit} is already the texture for their build, or empty. */
+    /** One person's look. {@code outfit} is already the texture for their build, or empty; so is {@code accent}. */
     public record Look(boolean female, Optional<String> body, Optional<String> hair, int hairColour,
-                       Optional<String> outfit) {
+                       Optional<String> outfit, Optional<String> accent) {
     }
 
     /** A person's sex, from their id alone, so every mod that draws or names them agrees. */
@@ -48,29 +50,36 @@ public record Looks(List<Option> bodies, List<Option> hair, List<Colour> hairCol
     }
 
     public Look pick(UUID id, String role) {
+        return pick(id, role, "");
+    }
+
+    /** As {@link #pick(UUID, String)}, with the accent worn in villages of type {@code village} ("" or unknown: none). */
+    public Look pick(UUID id, String role, String village) {
         boolean f = female(id);
         Optional<String> body = choose(bodies, o -> o.weight(f), mix(id, 1)).map(Option::texture);
         Optional<String> hairTex = choose(hair, o -> o.weight(f), mix(id, 2)).map(Option::texture);
         int colour = choose(hairColours, Colour::weight, mix(id, 3)).map(Colour::rgb).orElse(0x6E4A30);
         List<Option> worn = outfits.getOrDefault(role == null ? "" : role, outfits.getOrDefault("", List.of()));
         Optional<String> outfit = choose(worn, o -> o.weight(f), mix(id, 4)).map(o -> o.forBuild(f));
-        return new Look(f, body, hairTex, colour, outfit);
+        List<Option> accented = accents.getOrDefault(village == null ? "" : village, List.of());
+        Optional<String> accent = choose(accented, o -> o.weight(f), mix(id, 5)).map(o -> o.forBuild(f));
+        return new Look(f, body, hairTex, colour, outfit, accent);
     }
 
     public Looks merge(Looks other) {
-        Map<String, List<Option>> o = new LinkedHashMap<>();
-        outfits.forEach((k, v) -> o.computeIfAbsent(k, x -> new ArrayList<>()).addAll(v));
-        other.outfits.forEach((k, v) -> o.computeIfAbsent(k, x -> new ArrayList<>()).addAll(v));
         return new Looks(join(bodies, other.bodies), join(hair, other.hair), join(hairColours, other.hairColours),
-                Map.copyOf(o));
+                joinRoles(outfits, other.outfits), joinRoles(accents, other.accents));
+    }
+
+    private static Map<String, List<Option>> joinRoles(Map<String, List<Option>> a, Map<String, List<Option>> b) {
+        Map<String, List<Option>> o = new LinkedHashMap<>();
+        a.forEach((k, v) -> o.computeIfAbsent(k, x -> new ArrayList<>()).addAll(v));
+        b.forEach((k, v) -> o.computeIfAbsent(k, x -> new ArrayList<>()).addAll(v));
+        return Map.copyOf(o);
     }
 
     public static Looks parse(JsonObject json) {
-        Map<String, List<Option>> outfits = new LinkedHashMap<>();
-        if (json.has("outfits")) {
-            json.getAsJsonObject("outfits").entrySet()
-                    .forEach(e -> outfits.put(e.getKey(), options(e.getValue().getAsJsonArray())));
-        }
+        Map<String, List<Option>> outfits = roles(json, "outfits"), accents = roles(json, "accents");
         List<Colour> colours = new ArrayList<>();
         if (json.has("hair_colours")) {
             for (JsonElement el : json.getAsJsonArray("hair_colours")) {
@@ -80,7 +89,15 @@ public record Looks(List<Option> bodies, List<Option> hair, List<Colour> hairCol
             }
         }
         return new Looks(json.has("bodies") ? options(json.getAsJsonArray("bodies")) : List.of(),
-                json.has("hair") ? options(json.getAsJsonArray("hair")) : List.of(), colours, outfits);
+                json.has("hair") ? options(json.getAsJsonArray("hair")) : List.of(), colours, outfits, accents);
+    }
+
+    private static Map<String, List<Option>> roles(JsonObject json, String key) {
+        Map<String, List<Option>> out = new LinkedHashMap<>();
+        if (json.has(key)) {
+            json.getAsJsonObject(key).entrySet().forEach(e -> out.put(e.getKey(), options(e.getValue().getAsJsonArray())));
+        }
+        return out;
     }
 
     private static List<Option> options(JsonArray array) {
