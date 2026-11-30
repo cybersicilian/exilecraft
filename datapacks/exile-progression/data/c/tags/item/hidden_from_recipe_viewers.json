@@ -49170,6 +49170,10 @@
       "required": false
     },
     {
+      "id": "oritech:framed_superconductor",
+      "required": false
+    },
+    {
       "id": "oritech:framed_superconductor_connection",
       "required": false
     },
@@ -49455,6 +49459,10 @@
     },
     {
       "id": "oritech:superconductor_connection",
+      "required": false
+    },
+    {
+      "id": "oritech:superconductor_duct_block",
       "required": false
     },
     {
