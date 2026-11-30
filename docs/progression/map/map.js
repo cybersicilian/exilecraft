@@ -58,7 +58,7 @@ function renderLadder() {
   const { acts, subsystems } = PM.data;
   const maxLedger = Math.max(...acts.map(a => Object.values(PM.data.stats.ledger.byActChange[String(a.act)] || {}).reduce((x, y) => x + y, 0)));
   let html = `<colgroup><col class="lab">${acts.map(() => '<col class="act">').join("")}</colgroup><thead><tr><th class="rowlab">Act</th>`;
-  html += acts.map(a => `<th class="acthead" scope="col"><span class="num">${a.act}</span><span class="nm">${esc(a.name)}</span>
+  html += acts.map(a => `<th class="acthead" scope="col"><span class="num">${a.act}</span><span class="nm">${esc(a.name)}</span><span class="age">${esc(a.age)}</span>
     <span class="meta"><span class="tag" title="Monster level band">Lv ${esc(a.band)}</span><span class="tag coin">${esc(a.coin)}</span><span class="tag" title="Default skill level for this act's gates">Skill ${a.skill}</span></span></th>`).join("");
   html += "</tr></thead><tbody>";
   for (const [label, fn] of BANDS) {

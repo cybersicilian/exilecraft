@@ -3,6 +3,7 @@
   {
    "act": 0,
    "name": "Landfall",
+   "age": "Copper Age",
    "opens": "start",
    "materials": "stone, flint, wood, copper, clay, andesite alloy",
    "coin": "Copper",
@@ -17,6 +18,7 @@
   {
    "act": 1,
    "name": "The Tolling Ring",
+   "age": "Brass Age",
    "opens": "Cracked Tuning Fork at night",
    "materials": "iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop)",
    "coin": "Copper",
@@ -31,6 +33,7 @@
   {
    "act": 2,
    "name": "Splinter Matriarch",
+   "age": "Silver Age",
    "opens": "three Discord Hearts",
    "materials": "Shardglass, lead, silver, rose gold, electrum",
    "coin": "Silver",
@@ -45,6 +48,7 @@
   {
    "act": 3,
    "name": "Mossback Engine",
+   "age": "Electric Age",
    "opens": "shrine heart repaired",
    "materials": "Verdigris, bronze, Resonium (refined), amethyst bronze",
    "coin": "Silver",
@@ -59,6 +63,7 @@
   {
    "act": 4,
    "name": "Foundry Keeper",
+   "age": "Steel Age",
    "opens": "the Sunken Foundry",
    "materials": "Nether metals, steel, Scorchsteel, obsidian, blaze heat",
    "coin": "Silver",
@@ -73,6 +78,7 @@
   {
    "act": 5,
    "name": "Overworld bosses",
+   "age": "Alloy Age",
    "opens": "their structures",
    "materials": "cobalt, Nether alloys, netherite, manyullyn, hepatizon",
    "coin": "Gold",
@@ -87,6 +93,7 @@
   {
    "act": 6,
    "name": "The Warden",
+   "age": "Echo Age",
    "opens": "Sculk Tuning Bell",
    "materials": "echo-bearing ores",
    "coin": "Gold",
@@ -101,6 +108,7 @@
   {
    "act": 7,
    "name": "The Wither",
+   "age": "Silicon Age",
    "opens": "fortress altar",
    "materials": "Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources",
    "coin": "Gold",
@@ -115,6 +123,7 @@
   {
    "act": 8,
    "name": "The Ender Dragon (Hardmode)",
+   "age": "Void Age",
    "opens": "the End",
    "materials": "End and asteroid ores, platinum",
    "coin": "Platinum",
@@ -129,6 +138,7 @@
   {
    "act": 9,
    "name": "Second wave",
+   "age": "Orbital Age",
    "opens": "Second Starfall",
    "materials": "space metals, prometheum",
    "coin": "Platinum",
@@ -143,6 +153,7 @@
   {
    "act": 10,
    "name": "The final act: the four Reaches and the Dark Realm",
+   "age": "Starfire Age",
    "opens": "each Reach's tech gate; then the four keys from the Stellar Cannon",
    "materials": "Tensium, Pyrrhium, Fulgurium, Prismium; Nullium",
    "coin": "Platinum",
@@ -26264,9 +26275,9 @@
    "mods": 234
   },
   "ledger": {
-   "rows": 23231,
+   "rows": 23248,
    "byChange": {
-    "keep": 10096,
+    "keep": 10112,
     "loot": 520,
     "cut": 5942,
     "hide": 2247,
@@ -26275,12 +26286,12 @@
     "recipe": 1470,
     "config": 88,
     "gate": 1027,
-    "merge": 878,
+    "merge": 879,
     "worldgen": 179
    },
    "byActChange": {
     "1": {
-     "keep": 1879,
+     "keep": 1883,
      "hook": 87,
      "hide": 443,
      "recipe": 403,
@@ -26317,7 +26328,7 @@
     },
     "5": {
      "loot": 84,
-     "keep": 510,
+     "keep": 514,
      "hide": 153,
      "retag": 3,
      "recipe": 52,
@@ -26346,7 +26357,7 @@
     "0": {
      "hide": 947,
      "hook": 59,
-     "keep": 3631,
+     "keep": 3636,
      "merge": 191,
      "loot": 74,
      "config": 26,
@@ -26382,7 +26393,7 @@
      "retag": 4
     },
     "3": {
-     "keep": 981,
+     "keep": 984,
      "hook": 31,
      "recipe": 145,
      "gate": 112,
@@ -26390,7 +26401,7 @@
      "loot": 38,
      "worldgen": 17,
      "config": 10,
-     "merge": 60,
+     "merge": 61,
      "cut": 1,
      "retag": 10
     },
@@ -26526,10 +26537,10 @@
      "9": 2
     },
     "fauna": {
-     "0": 260,
-     "1": 132,
-     "5": 25,
-     "3": 127,
+     "0": 265,
+     "1": 136,
+     "5": 29,
+     "3": 131,
      "8": 13,
      "2": 67,
      "4": 4,

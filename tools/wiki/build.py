@@ -38,6 +38,7 @@ import makeup as MK  # noqa: E402
 import jardata as JD  # noqa: E402
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'progression'))
 import recipe_rules  # noqa: E402  (removals Exile Core applies from rule files)
+from acts import acts as declared_acts  # noqa: E402  (the Acts table: names and Ages)
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'encyclopedia'))
 import player as PLAYER  # noqa: E402  (the Compendium's player pass over the design document, #839)
 import zipfile
@@ -59,6 +60,7 @@ TYPE_LABEL = {
     "set": "Sets", "structure": "Structures", "mechanic": "Mechanics",
 }
 ACT_NAMES: dict[int, str] = {}
+ACT_AGES: dict[int, str] = {a.act: a.age for a in declared_acts()}  # docs/progression/README.md § Acts
 
 
 # ---------------------------------------------------------------- helpers
@@ -1612,7 +1614,10 @@ def read_design_tables(doc: Doc):
                     continue
                 ACT_NAMES[n] = re.sub(r"^\d+\s*", "", title)
                 key = f"act:{n}"
-                p = W.page(key, t=f"Act {n}: {ACT_NAMES[n]}", k="act", a=n)
+                age = ACT_AGES.get(n)
+                p = W.page(key, t=f"Act {n}: {ACT_NAMES[n]}" + (f", the {age}" if age else ""), k="act", a=n)
+                if age:
+                    W.add_ib(p, "Age", esc(age))
                 W.by_norm[norm(f"act {n}")] = key
             else:
                 if not title or len(title) > 80:

@@ -17,8 +17,8 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Draws the act title card ({@link ActCard}): letterbox bars slide in like the kill cam's, a small "Act 3" and the
- * act's name in the lower bar, a low bell, then all of it slides out. It waits while a kill cam plays.
+ * Draws the act title card ({@link ActCard}): letterbox bars slide in like the kill cam's, a small "Act 3 · the
+ * Electric Age" (lang {@code exile_core.act.<n>.age}) and the act's name in the lower bar, a low bell, then all of it slides out. It waits while a kill cam plays.
  */
 public final class ActCardClient {
     static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "act_card");
@@ -63,7 +63,8 @@ public final class ActCardClient {
         int alpha = (int) (255 * eased) << 24;
         if ((alpha >>> 24) < 8) return;
         int y = g.guiHeight() - bar + (bar - mc.font.lineHeight * 3) / 2;
-        g.drawCenteredString(mc.font, Component.translatable("exile_core.act_card.act", act), g.guiWidth() / 2, y, 0xB8B0A0 | alpha);
+        g.drawCenteredString(mc.font, Component.translatable("exile_core.act_card.act_age", act,
+                Component.translatable("exile_core.act." + act + ".age")), g.guiWidth() / 2, y, 0xB8B0A0 | alpha);
         g.pose().pushPose();
         g.pose().translate(g.guiWidth() / 2.0F, y + mc.font.lineHeight + 3, 0);
         g.pose().scale(1.5F, 1.5F, 1.0F);
