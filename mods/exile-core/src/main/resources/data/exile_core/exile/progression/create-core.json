@@ -16304,8 +16304,8 @@
     },
     {
       "id": "petrolsparts:friction_heater",
-      "act": 4,
-      "change": "config",
+      "act": -1,
+      "change": "cut",
       "skill": "engineering",
       "level": 22,
       "station": "exile:engineering_bench"

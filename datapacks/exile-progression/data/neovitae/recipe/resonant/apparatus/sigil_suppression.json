@@ -13,7 +13,7 @@
   "keepNbtOfReagent": false,
   "pedestalItems": [
     {
-      "item": "neovitae:sigil_void"
+      "item": "ars_nouveau:glyph_evaporate"
     },
     {
       "tag": "c:gems/certus_quartz"

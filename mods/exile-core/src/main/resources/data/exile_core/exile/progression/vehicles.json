@@ -886,11 +886,8 @@
     },
     {
       "id": "bellsandwhistles:andesite_door_step",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bellsandwhistles:andesite_grab_rails",
@@ -918,11 +915,8 @@
     },
     {
       "id": "bellsandwhistles:brass_door_step",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bellsandwhistles:brass_grab_rails",
@@ -950,11 +944,8 @@
     },
     {
       "id": "bellsandwhistles:copper_door_step",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bellsandwhistles:copper_grab_rails",
@@ -1038,11 +1029,8 @@
     },
     {
       "id": "bellsandwhistles:metro_window",
-      "act": 5,
-      "change": "keep",
-      "skill": "construction",
-      "level": 30,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "bellsandwhistles:ornate_iron_trapdoor",

@@ -35,6 +35,9 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "dndesires"
+    },
+    {
+      "type": "neoforge:false"
     }
   ]
 }

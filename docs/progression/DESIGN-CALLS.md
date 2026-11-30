@@ -1739,3 +1739,37 @@ suite) and the mods already pinned are left as they are.
 7. **Waiting:** the radrock uranium ore joins the Act 8 mining tier tag when that tier exists
    (`mechanic:tconstruct:mining_tier_8`); the Exposure camera, film and lightroom station rows wait on the big-grid
    station files (#700, on main only); the steel wire item is its own issue. The lute strings keep `#c:nuggets/steel`.
+
+## Rule 1 overlaps from the matrix (#432)
+
+Each overlap the compatibility matrix found, ruled by its smallest fix. Applied rows are recipes off in the data pack and
+cut or moved rows in the ledger; check_holes adds no hole.
+
+1. **Fan sanding.** Dragons Plus' fan sanding is the one; D&D's sanding sail is cut (`fan_catalyst/sanding_sail` off).
+2. **Heated basin.** Petrol's friction heater is cut (no verb past the blaze burner); the blaze burner (Act 1) and
+   Diesel's liquid burner (Act 3) stay.
+3. **Endless base ore.** The four ore-stone extruding recipes (asurine, crimsite, ochrum, veridium) are off. At Act 8
+   Oritech's deep drill is the copper and iron source; Ore Excavation keeps its zinc, lead and water veins, and its
+   copper and iron veins and drilling recipes are off. One endless source per ore.
+4. **Double jump.** Botania's Cirrus Amulet stays; Ars' jump ring is cut.
+5. **Void a fluid.** Ars' Evaporate glyph (Act 3) is the one; Neo Vitae's void sigil is cut. The Sigil of Suppression
+   takes the Evaporate glyph on its pedestal where the void sigil was.
+6. **Traveller's gear.** Settled by twilight call 4 (fold its verbs into the magic accessories, draughts and perks);
+   the ledger rows stay hooks until #126 does it.
+7. **Item-vault skins.** Design n Decor's containers stay (many D&D recipes take them); Create Deco's 16 shipping
+   containers are cut: their crafting, vault-dyeing, dye-blowing and wash recipes are off.
+8. **Train-car pieces.** Windows: Train Parts' sliding window; Bells and Whistles' metro window is cut. Steps: Train
+   Parts' steps (its slides are made from them); Bells and Whistles' door steps are cut. Grab rails, pilots and the
+   rest of Bells and Whistles stay.
+9. **D&D's faster machines.** The golden mixer (with its whisk), the industrial fan and the gatling breaker are cut
+   under rule 2: each only ran Create's mixer, fan or drill recipes faster.
+10. **Bees.** Settled by nature hook 8: vanilla bees fold into Complicated Bees' one genome. Recorded only.
+11. **Nine-of-a-crop blocks.** Both stay: Farmer's Delight crates and Garnished nut sacks hold different crops, so no
+    crop has two storage blocks.
+12. **Chocolate.** `create:bar_of_chocolate` is the one plain bar (Confectionery has no second plain bar); Garnished's
+    coated nuts and Confectionery's glazed goods are different dishes. Recorded only.
+13. **Linked controls.** Create: Connected's 17 linked levers, buttons and the like move to Act 4 (engineering 22),
+    beside the redstone links.
+14. **Asphalt.** Diesel's crude-oil asphalt block is the one mix; D&D's mix is off and its colours take Diesel's block
+    through `#dndesires:asphalts`.
+15. **Drying racks.** Already done: Petrolpark's rack is off; Twilight's stays.
