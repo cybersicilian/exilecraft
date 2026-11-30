@@ -5782,10 +5782,10 @@
     },
     {
       "id": "species:deflector_dummy",
-      "act": 2,
+      "act": 3,
       "change": "keep",
       "skill": "construction",
-      "level": 10,
+      "level": 15,
       "station": "exile:workbench"
     },
     {
@@ -5868,7 +5868,7 @@
     },
     {
       "id": "species:ghoul_tongue",
-      "act": 1,
+      "act": 3,
       "change": "keep"
     },
     {
@@ -5923,7 +5923,7 @@
     },
     {
       "id": "species:kinetic_core",
-      "act": 2,
+      "act": 3,
       "change": "keep"
     },
     {

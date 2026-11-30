@@ -1,8 +1,8 @@
 {
   "entity": "endermanoverhaul:soulsand_valley_enderman",
   "kind": "monster",
-  "act": 8,
-  "level": 80,
+  "act": 5,
+  "level": 50,
   "habitat": [
     "#endermanoverhaul:soulsand_valley_spawns"
   ],

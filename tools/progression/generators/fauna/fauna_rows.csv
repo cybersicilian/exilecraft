@@ -41,10 +41,10 @@ naturalist,naturalist:blobfish,Blobfish,item,0,"Hunting, fishing or livestock; c
 naturalist,naturalist:cooked_blobfish,Cooked Blobfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
 naturalist,naturalist:crab_meat,Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
 naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
-species,species:deflector_dummy,Deflector Dummy,item,2,"A kinetic core (quake), a carved pumpkin and a slab",exile:workbench,construction,10,keep,none,,"Powered, it soaks 80 damage"
-species,species:ghoul_*head,Ghoul Head,block,1,A fed cruncher's pellet of ghoul remains,,,,keep,none,,Furniture: trophy
+species,species:deflector_dummy,Deflector Dummy,item,3,"A kinetic core (quake), a carved pumpkin and a slab",exile:workbench,construction,15,keep,none,,"Powered, it soaks 80 damage"
+species,species:ghoul_*head,Ghoul Head,block,3,A fed cruncher's pellet of ghoul remains,,,,keep,none,,Furniture: trophy
 species,species:bewereager_*head,Bewereager Head,block,1,A fed cruncher's pellet of bewereager remains,,,,keep,none,,Furniture: trophy; missing from #neoforge:heads (request)
-species,species:quake_*head,Quake Head,block,2,A fed cruncher's pellet of quake remains,,,,keep,none,,Furniture: trophy
+species,species:quake_*head,Quake Head,block,3,A fed cruncher's pellet of quake remains,,,,keep,none,,Furniture: trophy
 species,species:ancient_pinecone,Ancient Pinecone,item,1,Dropped by treepers,,,,keep,none,,"Planted, a trooper grows"
 species,species:trooper,Trooper,block,1,A planted ancient pinecone,,,,keep,none,,
 species,species:potted_trooper,Potted Trooper,block,1,A trooper in a flower pot,,,,keep,none,,Furniture: decor
@@ -92,7 +92,7 @@ species,species:spectralibur_pedestal,Spectralibur Pedestal,block,2,The chamber'
 species,species:werefang,Werefang,item,1,Dropped by bewereagers,,,,keep,none,,"Bone meal, cranktraps, wicked treats"
 species,species:cranktrap,Cranktrap,block,1,Werefangs and iron (#c:ingots/iron),exile:forge,smithing,5,recipe,datapack,,"A placed jaw trap, not hand gear"
 species,species:coil,Coil,item,1,Dropped by hangers,,,,keep,none,,A line strung between two points
-species,species:kinetic_core,Kinetic Core,item,2,Dropped by quakes,,,,keep,none,,
+species,species:kinetic_core,Kinetic Core,item,3,Dropped by quakes,,,,keep,none,,
 species,species:broken_links,Broken Links,item,2,Dropped by spectres,,,,keep,none,,Two make two chain: salvage of a chain drop
 species,species:chaindelier,Chaindelier,block,2,"Broken links, chain and candles",,,,keep,none,,Furniture: lamp
 species,species:hopelight,Hopelight,block,2,Broken links and glass panes,,,,keep,none,,Furniture: lamp; dyeable
@@ -100,12 +100,12 @@ species,species:speclight,Speclight,block,2,Broken links and a torch,,,,keep,non
 species,species:wicked_*candle,Wicked Candle,block,1,The wicked's head: a fed cruncher's pellet,,,,keep,none,,Furniture: lamp
 species,species:music_disc_dial,Music Disc (Dial),item,6,Disc fragments (ancient cities) around a birt egg,,,,keep,none,,
 species,species:music_disc_lapidarian,Music Disc (Lapidarian),item,1,Dig site epic finds,,,,keep,none,,
-species,species:music_disk_spawner,Music Disk (Spawner),item,2,Dropped by quakes,,,,keep,none,,
+species,species:music_disk_spawner,Music Disk (Spawner),item,3,Dropped by quakes,,,,keep,none,,
 species,species:wicked_mask,Wicked Mask,item,1,Wicked wax and string,exile:loom,tailoring,5,keep,none,,"Disguise, no armour; a design call"
 species,species:smoke_bomb,Smoke Bomb,item,1,Wicked wax and gunpowder,,,,keep,none,,Thrown
 species,species:wicked_swapper,Wicked Swapper,item,1,Wicked wax and an ender pearl,,,,keep,none,,Thrown: swaps places
 species,species:monster_meal,Monster Meal,item,1,Wicked wax and rotten flesh,exile:kitchen,cooking,5,keep,none,,Food row in foods/species.json (120 kcal); a random Wicked effect
-species,species:ghoul_tongue,Ghoul Tongue,item,1,Dropped by ghouls,,,,keep,none,,"Food row in foods/species.json (90 kcal, never eat); Alchemy request"
+species,species:ghoul_tongue,Ghoul Tongue,item,3,Dropped by ghouls,,,,keep,none,,"Food row in foods/species.json (90 kcal, never eat); Alchemy request"
 species,species:wicked_wax,Wicked Wax,item,1,Dropped by the wicked,,,,keep,none,,
 species,species:wicked_dope,Wicked Dope,item,1,Wicked wax around a bone,exile:alchemy_bench,alchemy,5,keep,none,,A tonic: raises the levels of your Wicked effects
 species,species:wicked_treat,Wicked Treat,item,1,Werefangs and wicked wax,,,,keep,none,,Fed to a mob

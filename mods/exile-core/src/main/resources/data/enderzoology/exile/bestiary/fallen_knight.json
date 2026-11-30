@@ -1,8 +1,8 @@
 {
   "entity": "enderzoology:fallen_knight",
   "kind": "monster",
-  "act": 2,
-  "level": 20,
+  "act": 3,
+  "level": 30,
   "habitat": [
     "minecraft:overworld"
   ],

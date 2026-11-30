@@ -28,4 +28,12 @@ class RingPickTest {
         assertTrue(RingPick.in(List.of("wake"), null, true));
         assertFalse(RingPick.in(List.of("outlands"), null, false));
     }
+
+    @Test
+    void aRingFloorAllowsItsRingAndOutward() {
+        assertFalse(RingPick.atOrBeyond(0, 2));
+        assertFalse(RingPick.atOrBeyond(1, 2));
+        assertTrue(RingPick.atOrBeyond(2, 2));
+        assertTrue(RingPick.atOrBeyond(4, 2));
+    }
 }

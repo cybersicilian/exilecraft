@@ -187,6 +187,14 @@ OVERHAUL_ACTS = [("end", 8), ("crimson", 5), ("warped", 5), ("nether", 5), ("sou
                  ("hills", 2), ("windswept", 2), ("desert", 1), ("badlands", 1), ("jungle", 1), ("bamboo", 1),
                  ("swamp", 1), ("savann", 1), ("mushroom", 1), ("beach", 0), ("birch", 0), ("dark_oak", 0),
                  ("flower", 0)]
+# Ring floors (#1087): creatures that roam everywhere (night hunters, ocean and cave dwellers) or whose drops open later,
+# held to an act and spawning naturally only from that act's ring outward (Exile Wilderness RingFloors reads the
+# exile_wilderness:ring_floor/<ring> tags gen_fauna writes from this). Danger rises with distance: a brave player meets
+# them early by going out. Enderman Overhaul's are the ones whose pearls open later (summoner 4, bubble 3, icy 2).
+RING_FLOORS = {"species:ghoul": 3, "species:quake": 3, "enderzoology:fallen_knight": 3, "enderzoology:fallen_mount": 3,
+               "enderzoology:dire_wolf": 3, "variantsandventures:murk": 3, "variantsandventures:thicket": 3,
+               "endermanoverhaul:dark_oak_enderman": 4, "endermanoverhaul:coral_enderman": 3,
+               "endermanoverhaul:snowy_enderman": 2}
 OVERHAUL_EXTRA = {"endermanoverhaul:scarab": (1, ["#c:is_desert"]),
                   "endermanoverhaul:spirit": (5, ["minecraft:soul_sand_valley"])}
 

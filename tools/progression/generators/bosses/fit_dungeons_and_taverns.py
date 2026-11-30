@@ -29,14 +29,12 @@ import gen_loot as G  # noqa: E402  (rules only)
 sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
 import structure_loot as SL  # noqa: E402  (the one writer of structure tables; we take only what it leaves)
 from ledger_rows import upsert  # noqa: E402
+from rings import RINGS, RNAME, RING_ACT, Rings, load_index_biomes  # noqa: E402  (shared with gen_fauna, #1087)
 
 NS = "nova_structures"
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/bosses.csv")
 REPORT = os.path.join(HERE, "fit_dungeons_and_taverns.json")
-RINGS = json.load(open(os.path.join(ROOT, "mods/exile-wilderness/src/main/resources/data/exile_wilderness/rings/overworld.json")))
-RNAME = [r["name"].capitalize() for r in RINGS["rings"]]
-RING_ACT = [0, 1, 3, 5, 7]  # the first act of each ring (the rings file's comment)
 BAND = ["1-5", "5-12", "12-20", "20-28", "28-36", "36-45", "45-55", "55-65", "65-75"]
 CMT = "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): "
 
@@ -77,27 +75,6 @@ SPREAD = {"deepslate_camp": (40, 16), "underground_house": (40, 16)}
 TRADER_WORDS = ("tavern", "remnant")  # taverns and remnant towns keep villagers and a quest trader (emeralds: #619)
 
 # ------------------------------------------------------------------------------------------------ reading
-def load_index_biomes(idx):
-    """The pack's biome tags, and the biomes it registers (D&T's tags name many from mods not in the pack)."""
-    bt, known = defaultdict(set), set()
-    for f in glob.glob(os.path.join(idx, "*.json")):
-        try:
-            d = json.load(open(f))
-        except (OSError, ValueError):
-            continue
-        known |= {k[len("worldgen/"):].replace(":biome/", ":", 1) for k in (d.get("worldgen") or {}) if ":biome/" in k}
-        for t, v in (d.get("tags") or {}).items():
-            if "worldgen/biome/" in t:
-                ns, p = t.split(":", 1)
-                bt[ns + ":" + p.split("worldgen/biome/", 1)[1]] |= {x if isinstance(x, str) else x.get("id", "") for x in v}
-    for f in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data/*/tags/worldgen/biome/**/*.json"), recursive=True):
-        ns, p = f.split("/data/")[1].split("/")[0], f.split("/worldgen/biome/")[1][:-5]
-        bt[ns + ":" + p] |= {x if isinstance(x, str) else x.get("id", "") for x in json.load(open(f)).get("values", [])}
-    for f in glob.glob(os.path.join(ROOT, "mods/*/src/main/resources/data/*/worldgen/biome/*.json")):
-        known.add(f.split("/data/")[1].split("/")[0] + ":" + os.path.basename(f)[:-5])
-    return bt, known
-
-
 def nbt(buf):
     f = io.BytesIO(buf)
     def u(fmt): return struct.unpack(">" + fmt, f.read(struct.calcsize(fmt)))[0]
@@ -197,38 +174,6 @@ class Jar:
 
 
 # ------------------------------------------------------------------------------------------------ rings and acts
-WATER = ("ocean", "river", "beach", "shore", "cave", "deep_dark", "dripstone", "lush")
-NETHER = {"nether_wastes", "crimson_forest", "warped_forest", "soul_sand_valley", "basalt_deltas"}
-END = {"the_end", "end_highlands", "end_midlands", "small_end_islands", "end_barrens"}
-
-
-class Rings:
-    def __init__(s, bt, known):
-        s.bt, s.known, s.of = bt, known, {}
-        for i, r in enumerate(RINGS["rings"]):
-            for b in r["land"] + r["mountain"]:
-                for x in s.biomes(b):
-                    s.of.setdefault(x, i)
-    def biomes(s, spec, seen=None):
-        seen = set() if seen is None else seen
-        if isinstance(spec, list):
-            return set().union(*(s.biomes(x, seen) for x in spec)) if spec else set()
-        if isinstance(spec, dict): spec = spec.get("id", "")
-        if not spec.startswith("#"): return {spec} & s.known
-        if spec in seen: return set()
-        seen.add(spec)
-        return set().union(set(), *(s.biomes(v, seen) for v in s.bt.get(spec[1:], ())))
-    def ring(s, b):
-        ns, p = b.split(":", 1)
-        if b in s.of: return s.of[b]
-        if (ns == "minecraft" and p in NETHER) or ns in ("incendium", "amplified_nether", "eternal_nether"): return "nether"
-        if (ns == "minecraft" and p in END) or ns == "nullscape": return "end"
-        if any(w in p for w in WATER) or ns == "minecraft": return 0  # water follows the terrain; vanilla land is listed
-        return RINGS["unlisted_from"]
-    @staticmethod
-    def wet(b): return any(w in b.split(":", 1)[1] for w in WATER)
-
-
 def plan(jar, rings):
     sets = defaultdict(list)
     for sid in jar.ids("structure_set"):

@@ -1,8 +1,8 @@
 {
   "entity": "naturalist:firefly",
   "kind": "creature",
-  "act": 0,
-  "level": 1,
+  "act": 1,
+  "level": 10,
   "habitat": [
     "#c:is_swamp",
     "#c:is_mushroom",

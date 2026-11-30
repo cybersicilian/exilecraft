@@ -26,4 +26,9 @@ public final class RingPick {
     public static boolean in(List<String> rings, String ring, boolean whenNone) {
         return ring == null ? whenNone : rings.contains(ring);
     }
+
+    /** Whether a place in ring {@code ring} is at or beyond a creature's ring floor ({@link RingFloors}). */
+    public static boolean atOrBeyond(int ring, int floor) {
+        return ring >= floor;
+    }
 }

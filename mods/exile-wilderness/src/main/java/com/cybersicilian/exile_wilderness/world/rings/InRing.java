@@ -56,14 +56,21 @@ public record InRing(List<String> rings, boolean whenNone) implements LootItemCo
 
     /** The ring's name at a position, or null where the level has no ring layout (or there is no position). */
     static String ringAt(ServerLevel level, Vec3 at) {
-        if (at == null || !(level.getChunkSource().getGenerator().getBiomeSource() instanceof RingBiomeSource source)) {
+        if (at == null) {
             return null;
         }
-        RingLayout layout = source.layout();
-        if (layout == null) {
-            return null;
-        }
-        int ring = layout.ringOf(layout.cellAt((int) Math.floor(at.x), (int) Math.floor(at.z)));
-        return layout.ringName(RingPick.clamp(ring, layout.ringCount()));
+        RingLayout layout = layoutOf(level);
+        return layout == null ? null : layout.ringName(ringIndex(layout, at.x, at.z));
+    }
+
+    /** The level's ring layout, or null where it has none (the Nether, a flat test world). */
+    static RingLayout layoutOf(ServerLevel level) {
+        return level.getChunkSource().getGenerator().getBiomeSource() instanceof RingBiomeSource source
+                ? source.layout() : null;
+    }
+
+    /** The ring index a column counts as ({@link RingPick#clamp}: past the border it is the last ring). */
+    static int ringIndex(RingLayout layout, double x, double z) {
+        return RingPick.clamp(layout.ringOf(layout.cellAt((int) Math.floor(x), (int) Math.floor(z))), layout.ringCount());
     }
 }

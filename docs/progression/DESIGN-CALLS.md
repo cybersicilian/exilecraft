@@ -2884,3 +2884,24 @@ the measure of success is the curve.
    most. Defaults.
 3. **A vanilla bee is the common species.** Scooped, it is a princess and drone of `complicated_bees:common`; the
    biome species come from the nests. Babies are left alone. Default; Ian may want biome species instead.
+
+## Wild creatures by where they spawn (#1087, 30 Nov 2026)
+
+1. **A creature's act is at least its habitat's ring act.** `gen_fauna.py` raises each creature to the act of the
+   nearest ring any of its land biomes appears in (`tools/progression/rings.py`, shared with the Dungeons and Taverns
+   fit): jungle, desert, badlands and mangrove creatures are Frontier (Act 3), mushroom fields Outlands (Act 7). Rivers
+   and shores follow the land around them; caves, oceans and unlisted biomes prove nothing (Act 0). Only raises, so
+   Wake and Settling creatures keep their acts. Fauna's live Act 0-1 rows went from 295 to 257.
+2. **Roamers are held by ring floors, not walls.** Night hunters and other everywhere-spawners (Species' ghoul and
+   quake, Ender Zoology's fallen knight, its mount and the dire wolf, Variants and Ventures' murk and thicket) are
+   Act 3 and spawn naturally only from the Frontier ring outward (`fauna_table.RING_FLOORS`, the
+   `exile_wilderness:ring_floor/<ring>` tags, Exile Wilderness `RingFloors`). Spawners, structures and eggs are
+   untouched. Their drops (ghoul tongue and head, quake head, kinetic core, the Spawner disc, the deflector dummy)
+   follow to Act 3.
+3. **Enderman Overhaul's endermen sit at their biome's act, not all at 8.** The generator matched "end" inside every
+   "enderman", so all twenty were Act 8 (level band 80). Now: by biome word, then the ring rule. Those whose pearls open
+   later get a ring floor: dark oak (summoner pearl) Act 4 from the Frontier, coral (bubble pearl) Act 3 from the
+   Frontier, snowy (icy pearl) Act 2 from the Settling.
+4. **Fauna level bands stay labels.** The fauna rows write `level band N`, which `build.py` does not read (it takes
+   `A-B`), so these creatures still level with the player outside banded places. Moving fauna onto real `A-B` bands
+   is its own change.
