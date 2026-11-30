@@ -3038,3 +3038,15 @@ note; none was allow-listed. Defaults applied:
    `form_cured`), so a form file no longer carries `gained` / `cured` text.
 7. **Allowed as text:** `/graphics` answers through its command source (a command's reply), and the Breeder's Loupe
    reading opens as a parchment page (`Cue.read`), the home for lists and figures.
+
+## Workshops in the world (30 Nov 2026)
+
+1. **Ian's call:** all six shared changes go into the workshop mechanism: the batch sits in the appliance, a recipe
+   rack on the table, one stroke verb per appliance, the world as conditions (water, heat rungs, light, chimney),
+   townsfolk and Create work the appliances, done shows in the world. docs/workshops-in-the-world.md, #1156-#1161.
+2. **Ian's call:** none of it may change progression, the early game above all. Applied as the guard in that doc:
+   nothing new is required, the old way keeps working, strokes speed and never gate. Checked by
+   `tools/progression/check_workshops.py` against `docs/progression/workshops-baseline.json`.
+3. Defaults applied (not Ian's calls, change freely): order of work 2, 4, 1, 3, 6, 5 (cheapest and fewest-clicks
+   first); only Core's appliances hold batches, another mod's leaves it at the table; bare hands always stroke, the
+   alchemy paddle and bellows strike harder; the progress glance stays beside the done signals.
