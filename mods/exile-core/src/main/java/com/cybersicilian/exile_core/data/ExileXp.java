@@ -34,6 +34,7 @@ public final class ExileXp {
         data.lastTrained = skill;
         showBar(player, skill);
         com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, given, gain.leveled());
+        com.cybersicilian.exile_core.event.NicheActs.taught(player, skill);
         return given;
     }
 

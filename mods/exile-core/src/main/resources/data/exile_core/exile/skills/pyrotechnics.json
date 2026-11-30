@@ -1,0 +1,79 @@
+{
+  "skill": "pyrotechnics",
+  "area": "odd",
+  "discovered": "New skill: Pyrotechnics. Ooh. Aah.",
+  "trained_by": "launching fireworks, more for shapes you've never launched (firework use; crossbow shot).",
+  "stations": "None",
+  "root": {
+    "name": "Pyrotechnics",
+    "text": "Free: names Pyrotechnics as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "pyrotechnics.firework_damage",
+      "at99": 0.3,
+      "text": "firework damage"
+    },
+    {
+      "stat": "pyrotechnics.gunpowder_rocket",
+      "at99": 0.3,
+      "text": "less gunpowder per rocket"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Signal Flare: a firework you launch shows on your allies' maps"
+    },
+    {
+      "level": 45,
+      "text": "Grand Finale: launch a whole stack at once"
+    },
+    {
+      "level": 70,
+      "text": "Rocket Jump: a firework under your feet launches you skyward"
+    },
+    {
+      "level": 99,
+      "text": "Sky Writing: your fireworks can spell a word"
+    }
+  ],
+  "branches": [
+    {
+      "id": "showman",
+      "name": "Showman",
+      "nodes": [
+        {
+          "id": "crowd_pleaser",
+          "name": "Crowd Pleaser",
+          "text": "townsfolk who watch your show like you more",
+          "level": 15
+        },
+        {
+          "id": "scatter",
+          "name": "Scatter",
+          "text": "a firework into a crowd of mobs scatters them",
+          "level": 30
+        },
+        {
+          "id": "fuse_timing",
+          "name": "Fuse Timing",
+          "text": "choose exactly how high a rocket bursts",
+          "level": 50
+        },
+        {
+          "id": "homing_rocket",
+          "name": "Homing Rocket",
+          "text": "a crossbow firework curves after the foe you looked at",
+          "level": 70
+        },
+        {
+          "id": "finale",
+          "name": "Finale",
+          "text": "a show of thirty rockets at night calls every townsfolk outside, and hostiles flee the light",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

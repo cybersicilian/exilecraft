@@ -1,0 +1,39 @@
+{
+  "_comment": "Carbuncle flesh: the binding grip, along eel slime's (sticky, slowing) way but further. The Composer's organ: a long hum, south and east, toward the steadying draughts.",
+  "ingredients": {
+    "carbuncle_flesh": {
+      "items": [
+        "exile_scp:raw_carbuncle"
+      ],
+      "path": [
+        [
+          -1.2,
+          1.8
+        ],
+        [
+          -0.8,
+          0.4
+        ]
+      ]
+    },
+    "composer_organ": {
+      "items": [
+        "exile_scp:composer_organ"
+      ],
+      "path": [
+        [
+          0.5,
+          -2.5
+        ],
+        [
+          1.5,
+          -1.0
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    }
+  }
+}

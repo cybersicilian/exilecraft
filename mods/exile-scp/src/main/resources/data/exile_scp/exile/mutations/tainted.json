@@ -1,0 +1,11 @@
+{
+  "_comment": "Fouled by the order's last works: its grip poisons and fire does nothing. Appears in the Sunken Foundry once it is a structure (exile_frontier:sunken_foundry); until then only from a spawner, egg or command.",
+  "epithet": "infectus",
+  "rules": [
+    "poisons_on_hit",
+    "fire_immune"
+  ],
+  "structures": [
+    "exile_frontier:sunken_foundry"
+  ]
+}

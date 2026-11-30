@@ -1,0 +1,79 @@
+{
+  "skill": "standing_still",
+  "area": "odd",
+  "discovered": "New skill: Standing Still. You did nothing, beautifully.",
+  "trained_by": "doing nothing at all for ten seconds or more: no move, no swing, no use, not seated (on the stamina tick). Sitting is Napping's.",
+  "stations": "None",
+  "root": {
+    "name": "Standing Still",
+    "text": "Free: names Standing Still as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "standing_still.mana_regained_still",
+      "at99": 0.5,
+      "text": "mana regained while still"
+    },
+    {
+      "stat": "standing_still.detection_range_still",
+      "at99": 0.3,
+      "text": "less detection range while still"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Part of the Scenery: standing still, mobs that haven't noticed you go on not noticing"
+    },
+    {
+      "level": 45,
+      "text": "Wait for It: standing still, you strike first at the next mob that walks into your reach"
+    },
+    {
+      "level": 70,
+      "text": "Statue: stand still long enough and birds land on you, townsfolk walk round you, and hostiles walk past"
+    },
+    {
+      "level": 99,
+      "text": "Eye of Calm: standing still, the sounds around you tell you where every mob within 24 blocks is"
+    }
+  ],
+  "branches": [
+    {
+      "id": "patience",
+      "name": "Patience",
+      "nodes": [
+        {
+          "id": "steady",
+          "name": "Steady",
+          "text": "standing still, sway and aim wobble stop",
+          "level": 15
+        },
+        {
+          "id": "moss",
+          "name": "Moss",
+          "text": "stand still for a minute and moss grows on you, hiding you in caves and forests",
+          "level": 30
+        },
+        {
+          "id": "waiting_game",
+          "name": "Waiting Game",
+          "text": "a mob searching for you gives up sooner while you stand still",
+          "level": 50
+        },
+        {
+          "id": "coiled",
+          "name": "Coiled",
+          "text": "after a minute standing still, your first hit staggers",
+          "level": 70
+        },
+        {
+          "id": "immovable_object",
+          "name": "Immovable Object",
+          "text": "a charging mob that hits you while you stand still stops dead and falls over",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

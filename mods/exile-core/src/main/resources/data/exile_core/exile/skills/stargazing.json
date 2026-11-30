@@ -1,0 +1,79 @@
+{
+  "skill": "stargazing",
+  "area": "odd",
+  "discovered": "New skill: Stargazing. The sky is enormous and has no idea who you are.",
+  "trained_by": "looking at the night sky through a spyglass, once per direction per night (spyglass use, aimed above the horizon).",
+  "stations": "None",
+  "root": {
+    "name": "Stargazing",
+    "text": "Free: names Stargazing as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "stargazing.spyglass_zoom",
+      "at99": 0.3,
+      "text": "spyglass zoom"
+    },
+    {
+      "stat": "stargazing.falling_star_chance",
+      "at99": 0.5,
+      "text": "falling star chance"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Tell the Time: one look at the sky gives you the exact hour"
+    },
+    {
+      "level": 45,
+      "text": "Moon Lore: see how tonight's moon changes the mobs"
+    },
+    {
+      "level": 70,
+      "text": "Falling Star: spot one and see where it lands; it leaves a rock holding a raw gem of your act"
+    },
+    {
+      "level": 99,
+      "text": "Navigator: by the stars, mark where you stand on any map at night, even unmapped land"
+    }
+  ],
+  "branches": [
+    {
+      "id": "night_sky",
+      "name": "Night Sky",
+      "nodes": [
+        {
+          "id": "north_star",
+          "name": "North Star",
+          "text": "one star always points north",
+          "level": 15
+        },
+        {
+          "id": "make_a_wish",
+          "name": "Make a Wish",
+          "text": "wish on a falling star and your next catch, harvest or chest gives its best",
+          "level": 30
+        },
+        {
+          "id": "meteor_watch",
+          "name": "Meteor Watch",
+          "text": "a night of watching can bring one more falling star",
+          "level": 50
+        },
+        {
+          "id": "lunar_calendar",
+          "name": "Lunar Calendar",
+          "text": "see the moon's phase for the next seven nights",
+          "level": 70
+        },
+        {
+          "id": "star_crossed",
+          "name": "Star-Crossed",
+          "text": "two players stargazing together each get a wish",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

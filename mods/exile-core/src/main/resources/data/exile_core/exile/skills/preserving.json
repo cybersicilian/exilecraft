@@ -1,0 +1,79 @@
+{
+  "skill": "preserving",
+  "area": "odd",
+  "discovered": "New skill: Preserving. Food goes bad. You've decided to fight time itself.",
+  "trained_by": "salting, smoking, drying and pickling food so it keeps (Let's Do Smoker's station, Twilight Forest's drying rack, the larder's salt cure). Cooking also trains on smoking and drying.",
+  "stations": "None",
+  "root": {
+    "name": "Preserving",
+    "text": "Free: names Preserving as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "preserving.spoilage_food_preserved",
+      "at99": 0.3,
+      "text": "less spoilage on food you preserved"
+    },
+    {
+      "stat": "preserving.smoker_drying_rack",
+      "at99": 0.3,
+      "text": "smoker and drying-rack speed"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Shelf Life: see how long any food has before it turns"
+    },
+    {
+      "level": 45,
+      "text": "Root Cellar: a cool, dark room you stock counts as a larder"
+    },
+    {
+      "level": 70,
+      "text": "Travel Rations: food you pack in a cloth bundle doesn't turn until it's opened"
+    },
+    {
+      "level": 99,
+      "text": "Sealed in Wax: food you seal in wax never turns"
+    }
+  ],
+  "branches": [
+    {
+      "id": "larder",
+      "name": "Larder",
+      "nodes": [
+        {
+          "id": "brine",
+          "name": "Brine",
+          "text": "a pail of salt water cures fish as they sit in it",
+          "level": 15
+        },
+        {
+          "id": "jerky",
+          "name": "Jerky",
+          "text": "meat you smoke weighs almost nothing in your pack",
+          "level": 30
+        },
+        {
+          "id": "waxed_rind",
+          "name": "Waxed Rind",
+          "text": "cheese and sausage you've waxed keep hung in any room",
+          "level": 50
+        },
+        {
+          "id": "cut_away",
+          "name": "Cut Away",
+          "text": "trim the turned part off spoiling food and keep the rest",
+          "level": 70
+        },
+        {
+          "id": "siege_stores",
+          "name": "Siege Stores",
+          "text": "a full larder you stocked feeds the town through a siege, and no townsfolk go hungry while it lasts",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "skill": "musicianship",
+  "area": "odd",
+  "discovered": "New skill: Musicianship. You've learned three chords. The neighbours have learned to leave.",
+  "trained_by": "playing a song through on an Immersive Melodies instrument outside a fight, more for a song you've never played (the song's end). Performance trains in a fight.",
+  "stations": "None",
+  "root": {
+    "name": "Musicianship",
+    "text": "Free: names Musicianship as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "musicianship.coin_busking",
+      "at99": 0.3,
+      "text": "coin from busking"
+    },
+    {
+      "stat": "musicianship.instrument_wear",
+      "at99": 0.3,
+      "text": "less instrument wear"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "By Ear: hear a song once and you can play it"
+    },
+    {
+      "level": 45,
+      "text": "Busking: play in a town square, and townsfolk drop coin in your open case"
+    },
+    {
+      "level": 70,
+      "text": "Shanty: hired townsfolk in earshot keep their pace all day without tiring"
+    },
+    {
+      "level": 99,
+      "text": "Composer: write a song of your own on Scholar paper, and anyone who plays it hears your name"
+    }
+  ],
+  "branches": [
+    {
+      "id": "repertoire",
+      "name": "Repertoire",
+      "nodes": [
+        {
+          "id": "campfire_song",
+          "name": "Campfire Song",
+          "text": "play by a lit campfire with others around, and everyone warms and cheers up",
+          "level": 15
+        },
+        {
+          "id": "serenade",
+          "name": "Serenade",
+          "text": "play under a townsfolk's window and they like you more",
+          "level": 30
+        },
+        {
+          "id": "encore",
+          "name": "Encore",
+          "text": "a crowd that heard you once comes back, bringing friends",
+          "level": 50
+        },
+        {
+          "id": "perfect_pitch",
+          "name": "Perfect Pitch",
+          "text": "hear which note a note block plays, and tune one by ear",
+          "level": 70
+        },
+        {
+          "id": "town_song",
+          "name": "Town Song",
+          "text": "a song you compose and play before a whole town becomes its anthem, sung at work and on the walls",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -192,6 +192,12 @@
       "gild": true
     },
     {
+      "id": "exile_scp:carbuncle",
+      "name": "Carbuncle",
+      "holder": "cage",
+      "where": "dark ceilings deep underground; feed it raw meat to keep it"
+    },
+    {
       "id": "twilightforest:raven",
       "name": "Raven",
       "holder": "cage",
