@@ -31,6 +31,7 @@ off("brewing_stand", "the brewing stand is cut (flasks at the alchemy bench). Ex
 off("gyrofuge_panel", "Complicated Bees' recipe in the minecraft namespace; nature cuts the gyrofuge panel.")
 off("netherite_drill_smithing", "Create Ore Excavation's recipe in the minecraft namespace; materials cuts its drills.")
 off("pumpkin_pie", "the crust-less pie is gone; Farmer's Delight's pie with a crust is the one (food family).")
+off("hopper_minecart", "placed hoppers move nothing (Exile Core), so the hopper cart is cut; Create's chutes and funnels move items (#959).")
 
 # --- recipes that needed cut items (check_holes cut-used) ---
 for stick, x in (("carrot_on_a_stick", "minecraft:carrot"), ("warped_fungus_on_a_stick", "minecraft:warped_fungus")):

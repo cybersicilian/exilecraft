@@ -37,7 +37,7 @@ BULBS = [f"minecraft:{w}{a}copper_bulb" for w in ("", "waxed_") for a in ("", "e
 CUT = set(SWAP) | set(BULBS)
 # Create's smart observer is made from an observer; it takes redstone dust instead (the electron tube stays).
 SPECIAL = {"create:crafting/logistics/content_observer": {"minecraft:observer": {"tag": "c:dusts/redstone"}}}
-ALSO_OFF = ["minecraft:redstone"]  # Block of Redstone -> 9 dust
+ALSO_OFF = ["minecraft:redstone", "minecraft:crafter"]  # Block of Redstone -> 9 dust; the crafter is cut for Create's (#959)
 RESULT_KEYS = ("result", "results", "output", "outputs")
 
 

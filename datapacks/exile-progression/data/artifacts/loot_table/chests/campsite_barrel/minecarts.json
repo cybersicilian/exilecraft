@@ -114,8 +114,9 @@
           "name": "minecraft:furnace_minecart"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:hopper_minecart"
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         }
       ],
       "name": "minecarts",
@@ -207,8 +208,9 @@
           "name": "minecraft:furnace_minecart"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:hopper_minecart"
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true
         }
       ],
       "name": "minecarts",
@@ -334,7 +336,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:hopper_minecart"
+          "name": "minecraft:netherite_scrap"
         }
       ],
       "name": "minecarts",
@@ -488,8 +490,9 @@
           "name": "minecraft:furnace_minecart"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:hopper_minecart"
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true
         }
       ],
       "name": "minecarts",

@@ -65,6 +65,7 @@
     "SlotPositionAccess",
     "FishingHookAccess",
     "RetiredFurnaceMixin",
+    "RetiredHopperMixin",
     "PortalGateMixin",
     "TwilightPortalLitMixin",
     "RecipeManagerRulesMixin",

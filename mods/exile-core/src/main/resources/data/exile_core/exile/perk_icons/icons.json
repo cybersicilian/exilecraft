@@ -145,7 +145,7 @@
     "engineering.lightning_tamer": "minecraft:lightning_rod",
     "engineering.plumb_line": "minecraft:string",
     "engineering.belt_sense": "minecraft:rail",
-    "engineering.dual_patterns": "minecraft:crafter",
+    "engineering.dual_patterns": "create:mechanical_crafter",
     "engineering.blueprints": "minecraft:map",
     "engineering.factory_mind": "minecraft:hopper",
     "exploration.triangulate": "minecraft:spyglass",

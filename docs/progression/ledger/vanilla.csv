@@ -346,9 +346,9 @@ minecraft,minecraft:moving_piston,Moving Piston,block,-,technical block of the c
 minecraft,minecraft:note_block,Note Block,block,1,Planks and redstone,exile:carpentry_bench,construction,5,keep,none,,
 minecraft,minecraft:dispenser,Dispenser,block,-,Cut: Create does this job,,,,cut,datapack,create:deployer,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
 minecraft,minecraft:dropper,Dropper,block,-,Cut: Create does this job,,,,cut,datapack,create:andesite_funnel,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
-minecraft,minecraft:hopper,Hopper,block,1,Iron and a chest; still an ingredient in 21 recipes,exile:engineering_bench,engineering,5,hook,core-hook,create:chute and create:andesite_funnel,Design removes hoppers for Create's funnels and chutes (#22): the hook switches off its transfer; the item stays an ingredient
-minecraft,minecraft:hopper_minecart,Minecart with Hopper,item,1,A hopper on a minecart,exile:engineering_bench,engineering,5,hook,core-hook,create:chute and create:andesite_funnel,
-minecraft,minecraft:crafter,Crafter,block,1,"Iron, a crafting table and a dropper",exile:engineering_bench,engineering,5,hook,core-hook,create:mechanical_crafter,Automation is one pattern system (Create's crafters); cut once late-tech drops it from oritech:crafting/assembler(alt)
+minecraft,minecraft:hopper,Hopper,block,1,Iron and a chest; still an ingredient in 21 recipes,exile:engineering_bench,engineering,5,keep,none,,"An ingredient only: placed, it moves nothing (Exile Core's RetiredHopperMixin, #959); create:chute and create:andesite_funnel move items"
+minecraft,minecraft:hopper_minecart,Minecart with Hopper,item,-,Cut: a hopper that moves nothing,,,,cut,datapack,create:chute and create:andesite_funnel,Recipe removed (#959); structure loot rolls the act's materials instead
+minecraft,minecraft:crafter,Crafter,block,-,Cut: Create's crafters do this job,,,,cut,datapack,create:mechanical_crafter,"Automation is one pattern system (Create's crafters); recipe removed (#959), no recipe takes it"
 minecraft,minecraft:tnt,TNT,block,1,Gunpowder and sand,exile:engineering_bench,engineering,5,keep,none,,
 minecraft,minecraft:tnt_minecart,Minecart with TNT,item,1,TNT on a minecart,exile:engineering_bench,engineering,5,keep,none,,
 minecraft,minecraft:sculk_sensor,Sculk Sensor,block,6,The Deep Dark (Act 6); a vibration trigger,,,,keep,none,,
@@ -806,7 +806,7 @@ minecraft,mechanic:infinite_lava,Infinite lava,mechanic,-,Lava source conversion
 minecraft,mechanic:chest_blocks,Chest blocks,mechanic,0,"Chests, barrels, shulker boxes and ender chests refuse placeable blocks",,,,hook,core-hook,stockpiles and storehouses (#16),
 minecraft,mechanic:crafting_grid,Crafting grid,mechanic,0,The inventory grid becomes 1x1; stations own the grids,,,,hook,core-hook,exile stations and CraftGrid (#20),Core: inventory grid locked to its top-left cell; vanilla crafting menus make only your own grid's recipes (exile/stations)
 minecraft,mechanic:redstone,Redstone,mechanic,1,"Dust, repeaters, comparators, observers",,,,hook,core-hook,Terraria-style wiring (#22),Not cut until wiring lands
-minecraft,mechanic:hoppers,Hoppers,mechanic,1,Hopper item transfer,,,,hook,core-hook,Create funnels and chutes (#22),
+minecraft,mechanic:hoppers,Hoppers,mechanic,-,Hopper item transfer off,,,,cut,core-hook,Create funnels and chutes,Done: Exile Core's RetiredHopperMixin (#959)
 minecraft,mechanic:bed_respawn,Bed respawn,mechanic,0,Beds set a respawn point; the world spawn is your cryopod,,,,keep,none,,Frontier CryoWake
 minecraft,mechanic:respawn_anchor,Respawn anchor,mechanic,5,A Nether respawn point,,,,keep,none,,Design call
 minecraft,mechanic:maps,Maps,mechanic,1,Vanilla maps and compasses,,,,hook,core-hook,the Ledger map (#51),

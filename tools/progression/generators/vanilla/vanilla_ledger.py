@@ -203,12 +203,12 @@ R("note_block", "Note Block", "block", 1, "Planks and redstone", CARP, "construc
 R("dispenser", "Dispenser", "block", 1, "Cobblestone, string and redstone (recipe rewritten: the bow is cut)", ENG, "engineering",
   change="recipe", mech="datapack", notes="Also overrides Incendium's minecraft:dispenser")
 R("dropper", "Dropper", "block", 1, "Cobblestone and redstone", ENG, "engineering")
-R("hopper", "Hopper", "block", 1, "Iron and a chest; still an ingredient in 21 recipes", ENG, "engineering", change="hook", mech="core-hook",
-  rep="create:chute and create:andesite_funnel", notes="Design removes hoppers for Create's funnels and chutes (#22): the hook switches off its transfer; the item stays an ingredient")
-R("hopper_minecart", "Minecart with Hopper", "item", 1, "A hopper on a minecart", ENG, "engineering", change="hook", mech="core-hook",
-  rep="create:chute and create:andesite_funnel")
-R("crafter", "Crafter", "block", 1, "Iron, a crafting table and a dropper", ENG, "engineering", change="hook", mech="core-hook",
-  rep="create:mechanical_crafter", notes="Automation is one pattern system (Create's crafters); cut once late-tech drops it from oritech:crafting/assembler(alt)")
+R("hopper", "Hopper", "block", 1, "Iron and a chest; still an ingredient in 21 recipes", ENG, "engineering",
+  notes="An ingredient only: placed, it moves nothing (Exile Core's RetiredHopperMixin, #959); create:chute and create:andesite_funnel move items")
+R("hopper_minecart", "Minecart with Hopper", "item", "-", "Cut: a hopper that moves nothing", change="cut", mech="datapack",
+  rep="create:chute and create:andesite_funnel", notes="Recipe removed (#959); structure loot rolls the act's materials instead")
+R("crafter", "Crafter", "block", "-", "Cut: Create's crafters do this job", change="cut", mech="datapack",
+  rep="create:mechanical_crafter", notes="Automation is one pattern system (Create's crafters); recipe removed (#959), no recipe takes it")
 R("tnt", "TNT", "block", 1, "Gunpowder and sand", ENG, "engineering")
 R("tnt_minecart", "Minecart with TNT", "item", 1, "TNT on a minecart", ENG, "engineering")
 R("sculk_sensor", "Sculk Sensor", "block", 6, "The Deep Dark (Act 6); a vibration trigger")
@@ -548,7 +548,7 @@ MECH = [
  ("chest_blocks", 0, "Chests, barrels, shulker boxes and ender chests refuse placeable blocks", "hook", "core-hook", "stockpiles and storehouses (#16)", ""),
  ("crafting_grid", 0, "The inventory grid becomes 1x1; stations own the grids", "hook", "core-hook", "exile stations and CraftGrid (#20)", ""),
  ("redstone", 1, "Dust, repeaters, comparators, observers", "hook", "core-hook", "Terraria-style wiring (#22)", "Not cut until wiring lands"),
- ("hoppers", 1, "Hopper item transfer", "hook", "core-hook", "Create funnels and chutes (#22)", ""),
+ ("hoppers", "-", "Hopper item transfer off", "cut", "core-hook", "Create funnels and chutes", "Done: Exile Core's RetiredHopperMixin (#959)"),
  ("bed_respawn", 0, "Beds set a respawn point; the world spawn is your cryopod", "keep", "none", "", "Frontier CryoWake"),
  ("respawn_anchor", 5, "A Nether respawn point", "keep", "none", "", "Design call"),
  ("maps", 1, "Vanilla maps and compasses", "hook", "core-hook", "the Ledger map (#51)", ""),

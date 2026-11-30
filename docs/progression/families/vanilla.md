@@ -107,12 +107,16 @@ templates belong to the gear family, so this ledger has no rows for them.
    - Why: the design removes hoppers in favour of Create's funnels and chutes.
    - Where: Exile Core, cancelling the hopper block entity's transfer and the hopper minecart's.
    - Done when: a placed hopper moves nothing. #22.
+   - State: done (#959). Exile Core's `RetiredHopperMixin` cancels the hopper's push, pull and item pickup; the hopper
+     minecart is cut outright (recipe removed, hidden) rather than hooked.
 2. **Cut the crafter**
    - What: `minecraft:crafter` goes from hook to cut, its recipe removed.
    - Why: there is one automation pattern system, and Create's crafters already do the job.
    - Where: late-tech replaces `minecraft:crafter` in `oritech:crafting/assembler` and `assembleralt`; then the
      vanilla ledger row and a disable file here.
    - Done when: no recipe uses the crafter and the vanilla row reads cut.
+   - State: done (#959). The recipe is removed by rule; the mechanist's work block, the engineering calling station
+     and the Dual Patterns perk icon point at `create:mechanical_crafter`.
 3. **Finite spawners**
    - What: dungeon spawners and trial spawners stop after a spawn budget.
    - Why: a spawner, or a trial spawner after its cooldown, is a mob farm in a box before Act 7.
@@ -251,7 +255,7 @@ run from the repo root). The older `vanilla-family-x7/` copy there is superseded
 - Magic asked about Iron's `soak_crying_obsidian`. It stays, since obsidian is already Act 4.
 
 **late-tech**
-- Swap the crafter out of the Oritech assembler recipes (hook 2).
+- Swap the crafter out of the Oritech assembler recipes (hook 2). Done.
 - `oritech:deepdrill/emerald` stays off: Mystical Agriculture's seed is the one renewable emerald (Act 8).
 
 **materials**

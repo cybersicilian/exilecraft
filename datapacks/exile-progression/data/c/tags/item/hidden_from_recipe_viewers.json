@@ -40798,6 +40798,10 @@
       "required": false
     },
     {
+      "id": "minecraft:crafter",
+      "required": false
+    },
+    {
       "id": "minecraft:crafting_table",
       "required": false
     },
@@ -40975,6 +40979,10 @@
     },
     {
       "id": "minecraft:hoglin_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:hopper_minecart",
       "required": false
     },
     {

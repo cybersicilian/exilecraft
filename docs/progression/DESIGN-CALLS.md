@@ -2574,6 +2574,11 @@ In-world checks: #1055.
   in the tag, Almost Unified picks it (`c:plates/iridium` priority override) and ChemLib's merges into it. If an
   iridium element source is ever added (asteroid ore, Act 8-9), the plate can be split again. Tin oxide dust was never
   sourceless: tin stone's loot table drops it.
+- **Hoppers keep their item, lose their job; the hopper cart and crafter are cut (#959).** 21 recipes take a hopper
+  as a part, so the item stays (crafted at the engineering bench) and Exile Core's `RetiredHopperMixin` stops a placed
+  hopper pushing, pulling or picking up. A cart of a hopper that does nothing has no use, so it is cut with the crafter
+  (Create's mechanical crafter is the one pattern system). Default applied; the alternative, cutting the hopper item and
+  repointing its 21 consumers, costs more for no player-facing gain.
 
 ## Pacing: spreading early content, soft gates (30 Nov 2026)
 

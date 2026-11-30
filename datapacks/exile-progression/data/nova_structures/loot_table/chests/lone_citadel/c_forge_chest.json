@@ -849,8 +849,9 @@
           "name": "minecraft:rail"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:hopper_minecart"
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
         },
         {
           "type": "minecraft:item",
@@ -930,7 +931,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/zinc",
+          "name": "c:ingots/tin",
           "expand": true,
           "functions": [
             {
@@ -960,7 +961,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/tin",
+          "name": "c:ingots/brass",
           "expand": true,
           "functions": [
             {
@@ -975,7 +976,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/brass",
+          "name": "c:ingots/iron",
           "expand": true,
           "functions": [
             {
@@ -1363,8 +1364,9 @@
           "name": "minecraft:rail"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:hopper_minecart"
+          "type": "minecraft:tag",
+          "name": "c:ingots/electrum",
+          "expand": true
         },
         {
           "type": "minecraft:item",
@@ -1489,7 +1491,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/electrum",
+          "name": "c:gems/lapis",
           "expand": true,
           "functions": [
             {
@@ -1906,7 +1908,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:hopper_minecart"
+          "name": "minecraft:netherite_scrap"
         },
         {
           "type": "minecraft:item",
@@ -2030,8 +2032,9 @@
           "name": "minecraft:gold_nugget"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -2480,8 +2483,9 @@
           "name": "minecraft:rail"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:hopper_minecart"
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true
         },
         {
           "type": "minecraft:item",

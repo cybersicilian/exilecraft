@@ -1193,9 +1193,9 @@
     7
    ],
    "changes": [
+    "cut minecraft:hopper_minecart",
     "late minecraft:chest_minecart",
     "late minecraft:furnace_minecart",
-    "late minecraft:hopper_minecart",
     "late minecraft:minecart",
     "late minecraft:rail"
    ]
@@ -13129,6 +13129,7 @@
    ],
    "changes": [
     "cut minecraft:flint_and_steel",
+    "cut minecraft:hopper_minecart",
     "cut minecraft:shears",
     "gear minecraft:bow",
     "gear minecraft:chainmail_boots",
@@ -13154,7 +13155,6 @@
     "late minecraft:furnace_minecart",
     "late minecraft:gold_ingot",
     "late minecraft:gold_nugget",
-    "late minecraft:hopper_minecart",
     "late minecraft:iron_block",
     "late minecraft:iron_ingot",
     "late minecraft:iron_nugget",

@@ -2313,11 +2313,8 @@
     },
     {
       "id": "minecraft:crafter",
-      "act": 1,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:crafting_table",
@@ -4372,18 +4369,15 @@
     {
       "id": "minecraft:hopper",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 5,
       "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:hopper_minecart",
-      "act": 1,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "minecraft:horn_coral",

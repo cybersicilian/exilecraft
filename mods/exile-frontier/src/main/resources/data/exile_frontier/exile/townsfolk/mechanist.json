@@ -5,7 +5,7 @@
     "flag": "rescued/mechanist",
     "kind": "flag"
   },
-  "work_block": "minecraft:crafter",
+  "work_block": "create:mechanical_crafter",
   "skin": "exile_frontier:textures/entity/resident/mechanist.png",
   "room": "bedroom",
   "dialogue": {
