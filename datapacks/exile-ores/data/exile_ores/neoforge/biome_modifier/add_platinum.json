@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#minecraft:is_end",
+      {
+        "type": "neoforge:not",
+        "value": "minecraft:the_end"
+      }
+    ]
+  },
+  "features": "exile_ores:platinum",
+  "step": "underground_ores"
+}

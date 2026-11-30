@@ -3346,6 +3346,14 @@
       "change": "merge"
     },
     {
+      "id": "culturaldelights:ash_brick_counter",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
+    },
+    {
       "id": "culturaldelights:avocado",
       "act": 3,
       "change": "keep",
@@ -3358,9 +3366,29 @@
       "change": "hide"
     },
     {
+      "id": "culturaldelights:avocado_crate",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
       "id": "culturaldelights:avocado_leaf_carpet",
       "act": 1,
       "change": "hide"
+    },
+    {
+      "id": "culturaldelights:avocado_leaves",
+      "act": 3,
+      "change": "keep",
+      "skill": "logging",
+      "level": 15
+    },
+    {
+      "id": "culturaldelights:avocado_log",
+      "act": 3,
+      "change": "keep",
+      "skill": "logging",
+      "level": 15
     },
     {
       "id": "culturaldelights:avocado_pit",
@@ -3385,12 +3413,25 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "culturaldelights:avocado_wood",
+      "act": 3,
+      "change": "keep",
+      "skill": "logging",
+      "level": 15
+    },
+    {
       "id": "culturaldelights:bamboo_mat",
       "act": 1,
       "change": "hide"
     },
     {
       "id": "culturaldelights:bean_bag",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "culturaldelights:bean_crate",
       "act": 1,
       "change": "keep",
       "station": "exile:workbench"
@@ -3410,12 +3451,131 @@
       "level": 5
     },
     {
+      "id": "culturaldelights:beanstalk",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_button",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
       "id": "culturaldelights:beanstalk_cabinet",
       "act": 1,
       "change": "keep",
       "skill": "construction",
       "level": 5,
       "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "culturaldelights:beanstalk_chest_raft",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_door",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_fence",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_fence_gate",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_hanging_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_leaf",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_planks",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_pressure_plate",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_raft",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_slab",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_stairs",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_trapdoor",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_wall_hanging_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:beanstalk_wall_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
     },
     {
       "id": "culturaldelights:beef_burrito",
@@ -3442,6 +3602,14 @@
       "skill": "cooking",
       "level": 5,
       "station": "brewinandchewin:keg"
+    },
+    {
+      "id": "culturaldelights:brick_counter",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
     },
     {
       "id": "culturaldelights:budding_beans",
@@ -3683,6 +3851,12 @@
       "level": 5
     },
     {
+      "id": "culturaldelights:cucumber_crate",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
       "id": "culturaldelights:cucumber_seeds",
       "act": 1,
       "change": "keep",
@@ -3747,6 +3921,12 @@
       "skill": "cooking",
       "level": 15,
       "station": "exile:kitchen"
+    },
+    {
+      "id": "culturaldelights:eggplant_crate",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "culturaldelights:eggplant_parmesan",
@@ -3839,6 +4019,13 @@
       "level": 15
     },
     {
+      "id": "culturaldelights:fruiting_lemon_leaves",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
       "id": "culturaldelights:gin",
       "act": 1,
       "change": "recipe",
@@ -3901,12 +4088,32 @@
       "level": 5
     },
     {
+      "id": "culturaldelights:lemon_crate",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
+    },
+    {
+      "id": "culturaldelights:lemon_leaves",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
       "id": "culturaldelights:lemon_liqueur",
       "act": 1,
       "change": "recipe",
       "skill": "cooking",
       "level": 5,
       "station": "brewinandchewin:keg"
+    },
+    {
+      "id": "culturaldelights:lemon_log",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
     },
     {
       "id": "culturaldelights:lemon_muffin",
@@ -3921,6 +4128,13 @@
       "act": 1,
       "change": "keep",
       "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:lemon_wood",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
       "level": 5
     },
     {
@@ -4016,6 +4230,12 @@
       "skill": "cooking",
       "level": 5,
       "station": "brewinandchewin:keg"
+    },
+    {
+      "id": "culturaldelights:pickle_crate",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "culturaldelights:pickled_egg",
@@ -4171,6 +4391,14 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "culturaldelights:silt_brick_counter",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:masonry_table"
+    },
+    {
       "id": "culturaldelights:smoked_corn",
       "act": 1,
       "change": "hide"
@@ -4233,6 +4461,13 @@
       "act": 1,
       "change": "keep",
       "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "culturaldelights:stripped_beanstalk",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
       "level": 5
     },
     {
@@ -4320,6 +4555,12 @@
       "change": "keep",
       "skill": "farming",
       "level": 15
+    },
+    {
+      "id": "culturaldelights:white_eggplant_crate",
+      "act": 1,
+      "change": "keep",
+      "station": "exile:workbench"
     },
     {
       "id": "culturaldelights:white_eggplants",
@@ -5639,6 +5880,206 @@
       "id": "farm_and_charm:feeding_trough",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "farmers_spell:affinity_ring_glutton",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:affinity_ring_gluttony",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "farmers_spell:alchemist_pot",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "farmers_spell:bad_apple",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "farmers_spell:boreal_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:cherry_spoon",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:chiseled_ember_block",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "farmers_spell:cinderous_stove",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:decrepit_scrap",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:echoing_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:ember_bars",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "farmers_spell:ember_block",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "farmers_spell:ember_block_slab",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "farmers_spell:ember_pillar",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "farmers_spell:foodgeist_ring",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:foodgeist_spawn_egg",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "farmers_spell:glutton_rune",
+      "act": 3,
+      "change": "keep",
+      "skill": "channeling",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:gluttony_chef_apron",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:gluttony_chef_boots",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:gluttony_chef_hat",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:gluttony_chef_leggings",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:gluttony_upgrade_orb",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:glyphed_ember_block",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "farmers_spell:gospel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:grow_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:hell_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:icebreaker_bread",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "farmers_spell:iris_fork",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:mithril_knife",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:polished_ember_block",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:masonry_table"
+    },
+    {
+      "id": "farmers_spell:scroll_gluttony",
+      "act": 3,
+      "change": "hide"
+    },
+    {
+      "id": "farmers_spell:twilight_blade",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:upgrade_orb_gluttony",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "farmers_spell:wheat_book",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
     },
     {
       "id": "farmersdelight:acacia_cabinet",

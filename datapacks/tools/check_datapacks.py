@@ -55,14 +55,23 @@ for name, d in placed.items():
 
 ore_blocks = {}
 feature_blocks = {}
+def placed_blocks(d):
+    """The blocks an ore feature places: minecraft:ore's targets, or a mod patch type's block ids (config keys ending
+    in "Id", as Oritech's uranium_patch names its ore and crystal)."""
+    if not d:
+        return []
+    if d.get("type") == "minecraft:ore":
+        return [t["state"]["Name"] for t in d["config"]["targets"]]
+    if not str(d.get("type", "")).startswith("minecraft:"):
+        return [v for k, v in d.get("config", {}).items() if k.endswith("Id") and isinstance(v, str) and ":" in v]
+    return []
+
 for name, d in configured.items():
-    if d and d.get("type") == "minecraft:ore":
-        for t in d["config"]["targets"]:
-            b = t["state"]["Name"]
-            if b in ore_blocks:
-                errors.append(f"{b} is placed by both {ore_blocks[b]} and {name}")
-            ore_blocks[b] = name
-            feature_blocks.setdefault(name, set()).add(b)
+    for b in placed_blocks(d):
+        if b in ore_blocks:
+            errors.append(f"{b} is placed by both {ore_blocks[b]} and {name}")
+        ore_blocks[b] = name
+        feature_blocks.setdefault(name, set()).add(b)
 
 ours = {name.split(":", 1)[0] for name in placed}  # namespaces whose features our data packs define
 removed = {"#minecraft:is_overworld": set(), "#minecraft:is_nether": set()}

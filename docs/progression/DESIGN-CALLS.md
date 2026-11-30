@@ -1931,6 +1931,15 @@ build them, and cuts the rest by data once the jar is in (`immersiveengineering`
    transformers are cut; (c) CA's at Act 3 and IE's from Act 4 for higher ratings (two systems for one job).
    **Recommend (a)**: Ian named the coils, and it leaves one overhead wire system across the acts. Default applied:
    (a) when the IE family lands.
+5. **IE's decor as looks (#996).** Sixteen Chipped groups (`tools/progression/generators/decor/looks.json`), each
+   made from the piece the pack already crafts: IE's steel door, trapdoor, fence, catwalk, catwalk stairs, ladders and
+   steel sheet metal (block and slab) are looks of Alloyed's steel set (tinkering table); IE's plain, brick, tile,
+   chiseled, pillar and sprayed concrete and their slabs, stairs and walls are looks of TFMG's concrete, and IE's
+   reinforced concrete of TFMG's rebar concrete (mason table); the sixteen painted sheet metals are looks of IE's iron
+   sheet metal. Their own recipes are off (61 pieces, 103 recipes). **Kept apart**, each with its own job: steel
+   scaffolding (the excavator's frame, Act 6), leaded concrete (it shields radiation, #938), each metal's sheet metal
+   (that metal's cladding; no other mod makes it), the aluminium set (Act 9), and posts, wallmounts, slopes,
+   windows, signs and concrete sheets and quarters (no other mod makes those shapes).
 
 ## table effects and flask verbs (#97)
 
@@ -2488,3 +2497,17 @@ update). One call per mod; each names the mod's one verb.
 
 - **Armor stand (#886):** when the Mannequins trial ends as a keep, the vanilla armor stand recipe is cut.
 - **Radiation sickness (#875):** cured by a dedicated alchemy brew (iodine / rad-away), not by the town healer (#1037).
+
+## Wilderness, wave 3 (30 Nov 2026)
+
+Draft numbers under rule 10; tune in playtest (#672).
+
+1. **Specimens:** tors in granite give quartz point or beryl crystal; in andesite, pyrite cube. Erratics: diorite gives quartz point, tuff a geode nodule, deepslate a pyrite cube. 3% of top cells.
+2. **Deadfall critters:** stag beetles (30%); redwood deadfalls banana slugs and stag beetles (35%); at most 2 per log, never despawn.
+3. **Crater lake catch (#789):** rainbow trout 30, brook trout 20, crystalline carp 12, sturgeon 5, within 12 blocks of tuff above y 63.
+4. **Warm springs (#786):** the outdoor reading is at least 15 C within 6 blocks sideways and 3 up or down of still water on calcite (`exile_core:warm_spring_bed`).
+5. **Salt licks (#787):** wild grazers visit at dawn (22500-1000) and dusk (11500-13500) from up to 24 blocks and stay about 20 s; a lick is calcite or Expanded Delight / Meadow salt ore.
+6. **Ribbits (#591):** an amethyst shard is 25 copper, scoped to Ribbits only (MerchantCoins `merchants`).
+7. **Guide books** (Alex's Caves cave book, Book of Lore) are kept out of structure chests, like cut items.
+8. **Surface ore samples (#792, #793, #777):** the sample block lives in Exile Core; Wilderness's feature places it (Wilderness can't depend on exile-tinkers).
+9. **Blooming Nature trees (#581):** aspen, baobab, cypress and larch are switched off as static trees and come in as Dynamic Trees species through our addon (#812), per Ian's DT call.

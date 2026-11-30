@@ -366,6 +366,30 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "aeroworks:gyroscope",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:mechanical_servo",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:stepper_servo",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "astikorcartsredux:acacia_animal_cart",
       "act": 1,
       "change": "recipe",
@@ -4667,12 +4691,67 @@
       "change": "cut"
     },
     {
+      "id": "paraglider:deku_leaf",
+      "act": 0,
+      "change": "recipe"
+    },
+    {
+      "id": "paraglider:deku_leaf_on",
+      "act": 0,
+      "change": "recipe"
+    },
+    {
+      "id": "paraglider:enduring_elixir_1",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:enduring_elixir_2",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:enduring_elixir_3",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:enduring_mixture",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:energizing_elixir_1",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:energizing_elixir_2",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:energizing_elixir_3",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:energizing_mixture",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "paraglider:essence",
       "act": -1,
       "change": "cut"
     },
     {
       "id": "paraglider:goddess_statue",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "paraglider:goron_goddess_statue",
       "act": 0,
       "change": "keep"
     },
@@ -4687,6 +4766,11 @@
       "change": "cut"
     },
     {
+      "id": "paraglider:kakariko_goddess_statue",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "paraglider:paraglider",
       "act": 0,
       "change": "recipe",
@@ -4698,6 +4782,11 @@
       "id": "paraglider:paraglider_on",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "paraglider:rito_goddess_statue",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "paraglider:spirit_orb",

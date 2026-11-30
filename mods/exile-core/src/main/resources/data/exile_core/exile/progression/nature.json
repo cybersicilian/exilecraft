@@ -14,6 +14,36 @@
       "change": "keep"
     },
     {
+      "id": "autumnity:chiseled_maple_bookshelf",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "autumnity:chiseled_snail_shell_bricks",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:cooked_turkey",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:cooked_turkey_piece",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:cupric_jack_o_lantern",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "autumnity:ender_jack_o_lantern",
+      "act": 1,
+      "change": "hide"
+    },
+    {
       "id": "autumnity:foul_berries",
       "act": 1,
       "change": "keep",
@@ -24,6 +54,13 @@
       "id": "autumnity:foul_berry_basket",
       "act": 1,
       "change": "hide"
+    },
+    {
+      "id": "autumnity:foul_berry_bush",
+      "act": 1,
+      "change": "retag",
+      "skill": "farming",
+      "level": 5
     },
     {
       "id": "autumnity:foul_berry_bush_pips",
@@ -42,6 +79,16 @@
       "skill": "cooking",
       "level": 5,
       "station": "exile:kitchen"
+    },
+    {
+      "id": "autumnity:large_cupric_jack_o_lantern_slice",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "autumnity:large_ender_jack_o_lantern_slice",
+      "act": 1,
+      "change": "hide"
     },
     {
       "id": "autumnity:large_jack_o_lantern_slice",
@@ -65,6 +112,22 @@
       "station": "exile:workbench"
     },
     {
+      "id": "autumnity:large_redstone_jack_o_lantern_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "autumnity:large_soul_jack_o_lantern_slice",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:workbench"
+    },
+    {
       "id": "autumnity:maple_beehive",
       "act": 1,
       "change": "hide"
@@ -75,14 +138,75 @@
       "change": "hide"
     },
     {
+      "id": "autumnity:maple_boat",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_bookshelf",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "autumnity:maple_button",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
       "id": "autumnity:maple_chest",
       "act": 1,
       "change": "hide"
     },
     {
+      "id": "autumnity:maple_chest_boat",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_door",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_fence",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_fence_gate",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
       "id": "autumnity:maple_furnace_boat",
       "act": 1,
       "change": "hide"
+    },
+    {
+      "id": "autumnity:maple_hanging_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "autumnity:maple_ladder",
@@ -98,9 +222,183 @@
       "station": "exile:loom"
     },
     {
+      "id": "autumnity:maple_leaf_carpet",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "autumnity:maple_leaf_pile",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "autumnity:maple_leaves",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "autumnity:maple_log",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_planks",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_pressure_plate",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_sapling",
+      "act": 1,
+      "change": "retag",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "autumnity:maple_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_slab",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_stairs",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_trapdoor",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_wall_hanging_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_wall_sign",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:maple_wood",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:orange_maple_leaf_carpet",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "autumnity:orange_maple_leaf_pile",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "autumnity:orange_maple_leaves",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "autumnity:orange_maple_sapling",
+      "act": 1,
+      "change": "retag",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "autumnity:painting/pumpkin",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:painting/snail",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile:carpentry_bench"
+    },
+    {
       "id": "autumnity:pancake",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "autumnity:potted_autumn_crocus",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "autumnity:potted_foul_berries",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "autumnity:potted_maple_sapling",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "autumnity:potted_orange_maple_sapling",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "autumnity:potted_red_maple_sapling",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "autumnity:potted_yellow_maple_sapling",
+      "act": 1,
+      "change": "keep"
     },
     {
       "id": "autumnity:pumpkin_bread",
@@ -111,11 +409,201 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "autumnity:red_maple_leaf_carpet",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "autumnity:red_maple_leaf_pile",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "autumnity:red_maple_leaves",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "autumnity:red_maple_sapling",
+      "act": 1,
+      "change": "retag",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "autumnity:redstone_jack_o_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:workbench"
+    },
+    {
       "id": "autumnity:sap_bottle",
       "act": 1,
       "change": "keep",
       "skill": "farming",
       "level": 5
+    },
+    {
+      "id": "autumnity:sappy_maple_log",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "autumnity:sappy_maple_wood",
+      "act": 1,
+      "change": "keep",
+      "skill": "logging",
+      "level": 5
+    },
+    {
+      "id": "autumnity:snail_goo",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_goo_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_brick_slab",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_brick_stairs",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_brick_wall",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_bricks",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_amethyst_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_copper_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_diamond_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_emerald_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_gold_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_iron_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_lapis_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_netherite_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_quartz_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_redstone_trim",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_piece",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_tile_slab",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_tile_stairs",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_tile_wall",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_shell_tiles",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:snail_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "autumnity:soul_jack_o_lantern",
+      "act": 4,
+      "change": "keep",
+      "skill": "construction",
+      "level": 22,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "autumnity:stripped_maple_log",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
+    },
+    {
+      "id": "autumnity:stripped_maple_wood",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile:carpentry_bench"
     },
     {
       "id": "autumnity:swirl_banner_pattern",
@@ -131,6 +619,13 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "autumnity:tall_foul_berry_bush",
+      "act": 1,
+      "change": "retag",
+      "skill": "farming",
+      "level": 5
+    },
+    {
       "id": "autumnity:trapped_maple_chest",
       "act": 1,
       "change": "hide"
@@ -141,9 +636,48 @@
       "change": "cut"
     },
     {
+      "id": "autumnity:turkey_egg",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "autumnity:turkey_egg_crate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "autumnity:turkey_piece",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "autumnity:turkey_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "autumnity:yellow_maple_leaf_carpet",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "autumnity:yellow_maple_leaf_pile",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "autumnity:yellow_maple_leaves",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "autumnity:yellow_maple_sapling",
+      "act": 1,
+      "change": "retag",
+      "skill": "farming",
+      "level": 5
     },
     {
       "id": "blueprint:template_chest",
@@ -8042,6 +8576,13 @@
       "level": 1
     },
     {
+      "id": "exile_genomics:breeders_loupe",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 1
+    },
+    {
       "id": "exile_wilderness:cassiterite_ore",
       "act": 1,
       "change": "keep"
@@ -8201,6 +8742,331 @@
       "change": "keep"
     },
     {
+      "id": "mysticalagradditions:awakened_draconium_crux",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagradditions:awakened_supremium_paxel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:creative_essence",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagradditions:dragon_egg_chunk",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagradditions:dragon_egg_crux",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagradditions:dragon_scale",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagradditions:end_inferium_ore",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:end_prosperity_ore",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:gaia_spirit_crux",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagradditions:imperium_apple",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:imperium_coal",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:imperium_coal_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:imperium_paxel",
+      "act": 8,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagradditions:inferium_apple",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:inferium_coal",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:inferium_coal_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:inferium_paxel",
+      "act": 7,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 46
+    },
+    {
+      "id": "mysticalagradditions:insanium_apple",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:insanium_block",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagradditions:insanium_coal",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:insanium_coal_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:insanium_essence",
+      "act": 9,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagradditions:insanium_farmland",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagradditions:insanium_gemstone",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:insanium_gemstone_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:insanium_ingot",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:insanium_ingot_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:insanium_nugget",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_imperium",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_imperium_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_inferium",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_inferium_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_prudentium",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_prudentium_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_soulium",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_soulium_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_supremium",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_supremium_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_tertium",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:molten_tertium_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:nether_inferium_ore",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:nether_prosperity_ore",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:nether_star_crux",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagradditions:nether_star_shard",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagradditions:neutronium_crux",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagradditions:nitro_crystal_crux",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagradditions:prudentium_apple",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:prudentium_coal",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:prudentium_coal_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:prudentium_paxel",
+      "act": 7,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 50
+    },
+    {
+      "id": "mysticalagradditions:supremium_apple",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:supremium_coal",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:supremium_coal_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:supremium_paxel",
+      "act": 8,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagradditions:tertium_apple",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:tertium_coal",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:tertium_coal_block",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "mysticalagradditions:tertium_paxel",
+      "act": 7,
+      "change": "recipe",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagradditions:withering_soul",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
       "id": "mysticalagriculture:absorption_i_augment",
       "act": -1,
       "change": "cut"
@@ -8224,6 +9090,27 @@
       "id": "mysticalagriculture:absorption_v_augment",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "mysticalagriculture:adamant_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:adamant_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:adamant_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
     },
     {
       "id": "mysticalagriculture:air_agglomeratio",
@@ -8275,6 +9162,27 @@
       "level": 65
     },
     {
+      "id": "mysticalagriculture:ambrosium_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:ambrosium_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:ambrosium_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
       "id": "mysticalagriculture:amethyst_bronze_crop",
       "act": 7,
       "change": "keep",
@@ -8311,6 +9219,27 @@
     },
     {
       "id": "mysticalagriculture:amethyst_seeds",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
+    },
+    {
+      "id": "mysticalagriculture:andesite_alloy_crop",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
+    },
+    {
+      "id": "mysticalagriculture:andesite_alloy_essence",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
+    },
+    {
+      "id": "mysticalagriculture:andesite_alloy_seeds",
       "act": 7,
       "change": "keep",
       "skill": "farming",
@@ -8380,6 +9309,21 @@
       "id": "mysticalagriculture:augment",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "mysticalagriculture:awakened_draconium_crop",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:awakened_draconium_essence",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:awakened_draconium_seeds",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:awakened_supremium_axe",
@@ -8572,6 +9516,27 @@
       "change": "cut"
     },
     {
+      "id": "mysticalagriculture:azure_neodymium_crop",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:azure_neodymium_essence",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:azure_neodymium_seeds",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
       "id": "mysticalagriculture:basalt_crop",
       "act": 7,
       "change": "keep",
@@ -8606,6 +9571,27 @@
       "id": "mysticalagriculture:basalz_seeds",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "mysticalagriculture:bellbronze_crop",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:bellbronze_essence",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:bellbronze_seeds",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
     },
     {
       "id": "mysticalagriculture:blank_record",
@@ -8740,6 +9726,27 @@
       "level": 54
     },
     {
+      "id": "mysticalagriculture:cast_iron_crop",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:cast_iron_essence",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:cast_iron_seeds",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
       "id": "mysticalagriculture:certus_quartz_crop",
       "act": 7,
       "change": "keep",
@@ -8774,6 +9781,90 @@
       "id": "mysticalagriculture:chicken_seeds",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "mysticalagriculture:chromatic_compound_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:chromatic_compound_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:chromatic_compound_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:cinderite_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:cinderite_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:cinderite_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:cinderslime_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:cinderslime_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:cinderslime_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:cloggrum_crop",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:cloggrum_essence",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:cloggrum_seeds",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
     },
     {
       "id": "mysticalagriculture:coal_crop",
@@ -8967,6 +10058,27 @@
       "change": "cut"
     },
     {
+      "id": "mysticalagriculture:cursed_metal_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:cursed_metal_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:cursed_metal_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
       "id": "mysticalagriculture:cyanite_crop",
       "act": 8,
       "change": "hide"
@@ -8974,16 +10086,12 @@
     {
       "id": "mysticalagriculture:cyanite_essence",
       "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 60
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:cyanite_seeds",
       "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 60
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:dark_steel_crop",
@@ -9091,12 +10199,50 @@
     {
       "id": "mysticalagriculture:draconium_essence",
       "act": 8,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:draconium_seeds",
+      "act": 8,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:dragon_egg_crop",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:dragon_egg_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:dragon_egg_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:duratium_crop",
+      "act": 8,
       "change": "keep",
       "skill": "farming",
       "level": 60
     },
     {
-      "id": "mysticalagriculture:draconium_seeds",
+      "id": "mysticalagriculture:duratium_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:duratium_seeds",
       "act": 8,
       "change": "keep",
       "skill": "farming",
@@ -9157,6 +10303,27 @@
       "change": "keep",
       "skill": "farming",
       "level": 46
+    },
+    {
+      "id": "mysticalagriculture:echo_shard_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:echo_shard_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:echo_shard_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
     },
     {
       "id": "mysticalagriculture:electrum_crop",
@@ -9307,6 +10474,27 @@
       "id": "mysticalagriculture:energetic_alloy_seeds",
       "act": 8,
       "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:energite_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:energite_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:energite_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
     },
     {
       "id": "mysticalagriculture:energized_steel_crop",
@@ -9616,9 +10804,72 @@
       "change": "hide"
     },
     {
+      "id": "mysticalagriculture:forgotten_metal_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:forgotten_metal_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:forgotten_metal_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:froststeel_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:froststeel_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:froststeel_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
       "id": "mysticalagriculture:furnace",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "mysticalagriculture:gaia_spirit_crop",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:gaia_spirit_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:gaia_spirit_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
     },
     {
       "id": "mysticalagriculture:ghast_crop",
@@ -9678,6 +10929,27 @@
       "level": 55
     },
     {
+      "id": "mysticalagriculture:golden_amber_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:golden_amber_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:golden_amber_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
       "id": "mysticalagriculture:grains_of_infinity_crop",
       "act": 7,
       "change": "hide"
@@ -9712,6 +10984,27 @@
       "change": "keep",
       "skill": "farming",
       "level": 54
+    },
+    {
+      "id": "mysticalagriculture:gravitite_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:gravitite_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:gravitite_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
     },
     {
       "id": "mysticalagriculture:guide_book",
@@ -9859,6 +11152,27 @@
       "change": "keep",
       "skill": "farming",
       "level": 46
+    },
+    {
+      "id": "mysticalagriculture:icestone_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:icestone_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:icestone_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
     },
     {
       "id": "mysticalagriculture:imperium_axe",
@@ -10363,6 +11677,27 @@
       "level": 54
     },
     {
+      "id": "mysticalagriculture:jade_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:jade_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:jade_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
       "id": "mysticalagriculture:jump_boost_i_augment",
       "act": -1,
       "change": "cut"
@@ -10460,6 +11795,27 @@
       "change": "keep",
       "skill": "farming",
       "level": 50
+    },
+    {
+      "id": "mysticalagriculture:lithium_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:lithium_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:lithium_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
     },
     {
       "id": "mysticalagriculture:luck_i_augment",
@@ -10751,6 +12107,27 @@
       "level": 50
     },
     {
+      "id": "mysticalagriculture:nether_star_crop",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:nether_star_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:nether_star_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
       "id": "mysticalagriculture:netherite_crop",
       "act": 8,
       "change": "keep",
@@ -10770,6 +12147,42 @@
       "change": "keep",
       "skill": "farming",
       "level": 60
+    },
+    {
+      "id": "mysticalagriculture:nethersteel_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:nethersteel_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:nethersteel_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:neutronium_crop",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:neutronium_essence",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:neutronium_seeds",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:nickel_crop",
@@ -10805,16 +12218,27 @@
     {
       "id": "mysticalagriculture:niotic_crystal_essence",
       "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 60
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:niotic_crystal_seeds",
       "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 60
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:nitro_crystal_crop",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:nitro_crystal_essence",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:nitro_crystal_seeds",
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:no_fall_damage_augment",
@@ -10995,6 +12419,27 @@
       "change": "keep",
       "skill": "farming",
       "level": 54
+    },
+    {
+      "id": "mysticalagriculture:prometheum_crop",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:prometheum_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:prometheum_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
     },
     {
       "id": "mysticalagriculture:prosperity_block",
@@ -11254,6 +12699,27 @@
       "change": "hide"
     },
     {
+      "id": "mysticalagriculture:pyrium_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:pyrium_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:pyrium_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
       "id": "mysticalagriculture:quartz_enriched_iron_crop",
       "act": 7,
       "change": "hide"
@@ -11371,6 +12837,48 @@
       "change": "hide"
     },
     {
+      "id": "mysticalagriculture:refined_radiance_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:refined_radiance_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:refined_radiance_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:regalium_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:regalium_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:regalium_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
       "id": "mysticalagriculture:rock_crystal_crop",
       "act": 8,
       "change": "hide"
@@ -11378,16 +12886,33 @@
     {
       "id": "mysticalagriculture:rock_crystal_essence",
       "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 60
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:rock_crystal_seeds",
       "act": 8,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:rogdorium_crop",
+      "act": 8,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:rogdorium_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:rogdorium_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
     },
     {
       "id": "mysticalagriculture:rose_gold_crop",
@@ -11413,17 +12938,23 @@
     {
       "id": "mysticalagriculture:rubber_crop",
       "act": 7,
-      "change": "hide"
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
     },
     {
       "id": "mysticalagriculture:rubber_essence",
       "act": 7,
-      "change": "hide"
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
     },
     {
       "id": "mysticalagriculture:rubber_seeds",
       "act": 7,
-      "change": "hide"
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
     },
     {
       "id": "mysticalagriculture:ruby_crop",
@@ -11439,6 +12970,27 @@
       "id": "mysticalagriculture:ruby_seeds",
       "act": 8,
       "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:salt_crop",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
+    },
+    {
+      "id": "mysticalagriculture:salt_essence",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
+    },
+    {
+      "id": "mysticalagriculture:salt_seeds",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 50
     },
     {
       "id": "mysticalagriculture:saltpeter_crop",
@@ -11477,6 +13029,48 @@
       "change": "hide"
     },
     {
+      "id": "mysticalagriculture:scarlet_neodymium_crop",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:scarlet_neodymium_essence",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:scarlet_neodymium_seeds",
+      "act": 7,
+      "change": "keep",
+      "skill": "farming",
+      "level": 54
+    },
+    {
+      "id": "mysticalagriculture:scorchsteel_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:scorchsteel_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:scorchsteel_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
       "id": "mysticalagriculture:sculk_crop",
       "act": 7,
       "change": "keep",
@@ -11501,6 +13095,27 @@
       "id": "mysticalagriculture:seed_reprocessor",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "mysticalagriculture:shadow_steel_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:shadow_steel_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
+    },
+    {
+      "id": "mysticalagriculture:shadow_steel_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 60
     },
     {
       "id": "mysticalagriculture:sheep_crop",
@@ -11723,18 +13338,18 @@
     },
     {
       "id": "mysticalagriculture:soularium_crop",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:soularium_essence",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:soularium_seeds",
-      "act": -1,
-      "change": "cut"
+      "act": 8,
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:soulium_block",
@@ -11919,16 +13534,12 @@
     {
       "id": "mysticalagriculture:spirited_crystal_essence",
       "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 60
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:spirited_crystal_seeds",
       "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 60
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:squid_crop",
@@ -12514,6 +14125,48 @@
       "change": "cut"
     },
     {
+      "id": "mysticalagriculture:titanium_crop",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:titanium_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:titanium_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:tungsten_crop",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:tungsten_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:tungsten_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
       "id": "mysticalagriculture:turtle_crop",
       "act": -1,
       "change": "cut"
@@ -12546,16 +14199,12 @@
     {
       "id": "mysticalagriculture:uraninite_essence",
       "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 60
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:uraninite_seeds",
       "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 60
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:uranium_crop",
@@ -12573,6 +14222,27 @@
     },
     {
       "id": "mysticalagriculture:uranium_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:utherium_crop",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:utherium_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:utherium_seeds",
       "act": 8,
       "change": "keep",
       "skill": "farming",
@@ -12709,16 +14379,33 @@
     {
       "id": "mysticalagriculture:yellorium_essence",
       "act": 8,
-      "change": "keep",
-      "skill": "farming",
-      "level": 60
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:yellorium_seeds",
       "act": 8,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:zanite_crop",
+      "act": 8,
       "change": "keep",
       "skill": "farming",
-      "level": 60
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:zanite_essence",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
+    },
+    {
+      "id": "mysticalagriculture:zanite_seeds",
+      "act": 8,
+      "change": "keep",
+      "skill": "farming",
+      "level": 55
     },
     {
       "id": "mysticalagriculture:zinc_crop",
