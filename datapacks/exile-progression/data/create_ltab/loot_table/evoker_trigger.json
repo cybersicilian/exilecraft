@@ -255,6 +255,11 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
           "weight": 2
         },
         {
@@ -606,6 +611,11 @@
       },
       "bonus_rolls": 0.3,
       "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 3
+        },
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
@@ -995,6 +1005,11 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
           "weight": 2
         },
         {
@@ -1376,6 +1391,11 @@
       },
       "bonus_rolls": 0.3,
       "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 3
+        },
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
@@ -1790,6 +1810,11 @@
       },
       "bonus_rolls": 0.3,
       "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 3
+        },
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
