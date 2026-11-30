@@ -20,6 +20,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 /** Loads every mutation file ({@code data/<namespace>/exile/mutations/<id>.json}) and picks one for a spawn point. */
@@ -52,8 +53,18 @@ public final class Mutations extends SimpleJsonResourceReloadListener {
         if (BY_ID.isEmpty()) return null;
         Holder<Biome> biome = level.getBiome(pos);
         String specimen = BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
+        BlockState below = level.getBlockState(pos.below());
+        BlockState above = level.getBlockState(pos.above());
         return MutationPicker.pick(BY_ID.values(), specimen, entry -> biomeMatches(biome, entry),
-                entry -> inStructure(level, pos, entry), random.nextDouble());
+                entry -> inStructure(level, pos, entry), entry -> blockMatches(below, entry) || blockMatches(above, entry),
+                random.nextDouble());
+    }
+
+    private static boolean blockMatches(BlockState state, String entry) {
+        ResourceLocation id = ResourceLocation.tryParse(entry.startsWith("#") ? entry.substring(1) : entry);
+        if (id == null) return false;
+        return entry.startsWith("#") ? state.is(TagKey.create(Registries.BLOCK, id))
+                : BuiltInRegistries.BLOCK.getKey(state.getBlock()).equals(id);
     }
 
     private static boolean biomeMatches(Holder<Biome> biome, String entry) {

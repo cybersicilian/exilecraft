@@ -23,7 +23,7 @@ class MutationTest {
     private static final Mutation FUNGAL = parse("exile_scp:fungal",
             "{\"epithet\":\"fungicola\",\"rules\":[\"slows_nearby\",\"fire_weak\"],\"biomes\":[\"minecraft:lush_caves\",\"#c:is_mushroom\"],\"extra_loot\":\"exile_scp:mutations/fungal\"}");
     private static final Mutation TAINTED = parse("exile_scp:tainted",
-            "{\"epithet\":\"infectus\",\"rules\":[\"poisons_on_hit\",\"fire_immune\"],\"structures\":[\"exile_frontier:sunken_foundry\"],\"specimens\":[\"exile_scp:carbuncle\"]}");
+            "{\"epithet\":\"infectus\",\"rules\":[\"poisons_on_hit\",\"fire_immune\"],\"structures\":[\"exile_frontier:sunken_foundry\"],\"ground\":[\"#exile_scp:tainted_ground\"],\"specimens\":[\"exile_scp:carbuncle\"]}");
 
     @Test
     void parsesRulesPlacesAndLoot() {
@@ -59,6 +59,16 @@ class MutationTest {
         assertNull(MutationPicker.pick(all, "exile_scp:pest", b -> false, "exile_frontier:sunken_foundry"::equals, 0.5),
                 "the tainted form is the carbuncle's only");
         assertNull(MutationPicker.pick(all, "exile_scp:carbuncle", "minecraft:plains"::equals, s -> false, 0.5));
+    }
+
+    @Test
+    void picksByTheGroundItStandsOnOrGrips() {
+        List<Mutation> all = List.of(FUNGAL, TAINTED);
+        assertEquals(List.of("#exile_scp:tainted_ground"), TAINTED.ground());
+        assertEquals(TAINTED, MutationPicker.pick(all, "exile_scp:carbuncle", b -> false, s -> false,
+                "#exile_scp:tainted_ground"::equals, 0.5));
+        assertNull(MutationPicker.pick(all, "exile_scp:carbuncle", b -> false, s -> false, "#minecraft:dirt"::equals, 0.5));
+        assertTrue(FUNGAL.ground().isEmpty(), "no ground list means the ground never picks it");
     }
 
     @Test

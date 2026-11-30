@@ -19,15 +19,17 @@ public final class MutationPicker {
      * @param specimen   the specimen's entity id
      * @param inBiome    true for a biome entry (an id or a {@code #tag}) the spawn point's biome matches
      * @param inStructure true for a structure id whose piece contains the spawn point
+     * @param onGround   true for a block entry (an id or a {@code #tag}) the specimen stands on or clings to
      * @param roll       a number in [0, 1) choosing among several matches by weight
      */
     public static Mutation pick(Collection<Mutation> all, String specimen, Predicate<String> inBiome,
-                                Predicate<String> inStructure, double roll) {
+                                Predicate<String> inStructure, Predicate<String> onGround, double roll) {
         List<Mutation> matches = new ArrayList<>();
         int total = 0;
         for (Mutation m : all) {
             if (!m.fits(specimen)) continue;
-            if (m.biomes().stream().anyMatch(inBiome) || m.structures().stream().anyMatch(inStructure)) {
+            if (m.biomes().stream().anyMatch(inBiome) || m.structures().stream().anyMatch(inStructure)
+                    || m.ground().stream().anyMatch(onGround)) {
                 matches.add(m);
                 total += m.weight();
             }
@@ -39,5 +41,11 @@ public final class MutationPicker {
             if (at < 0) return m;
         }
         return matches.get(matches.size() - 1);
+    }
+
+    /** {@link #pick} for a place with no ground entries to test. */
+    public static Mutation pick(Collection<Mutation> all, String specimen, Predicate<String> inBiome,
+                                Predicate<String> inStructure, double roll) {
+        return pick(all, specimen, inBiome, inStructure, g -> false, roll);
     }
 }
