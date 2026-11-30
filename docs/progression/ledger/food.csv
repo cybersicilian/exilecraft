@@ -1811,7 +1811,7 @@ rusticdelight,rusticdelight:potato_salad,Potato Salad,item,1,"By hand: potato, o
 culturaldelights,culturaldelights:*,,block,1,"Fallback: Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Fallback for every Cultural Delights id; specific rows below. Its job: world cuisines from five new crops (cucumber, eggplant, beans, avocado, lemon) plus agave and mint"
 culturaldelights,culturaldelights:*avocado_l*,,block,3,Avocado tree wood and leaves (jungles),,logging,15,keep,none,,Wood set; request: Every Compat completes it (#88)
 culturaldelights,culturaldelights:*avocado_wood,,block,3,Avocado tree wood,,logging,15,keep,none,,
-culturaldelights,culturaldelights:*lemon_l*,,block,1,Lemon tree wood and leaves (savannas),,logging,5,keep,none,,Wood set; request: Every Compat completes it (#88)
+culturaldelights,culturaldelights:*lemon_l*,,block,1,Lemon tree wood and leaves (every #c:is_savanna biome; #661),,logging,5,keep,none,,Wood set; request: Every Compat completes it (#88)
 culturaldelights,culturaldelights:*lemon_wood,,block,1,Lemon tree wood,,logging,5,keep,none,,
 culturaldelights,culturaldelights:fruiting_*_leaves,,block,1,Fruiting leaves: right-click to pick the fruit,,farming,5,keep,none,,
 culturaldelights,culturaldelights:*_crate,,block,1,Nine of a crop in a crate (storage block),exile:workbench,,,keep,none,,Corn crate merged (row above)
@@ -1854,6 +1854,8 @@ culturaldelights,culturaldelights:smoked_corn,Smoked Corn,item,1,No source,,,,hi
 culturaldelights,culturaldelights:fried_eggplant_pasta,,item,1,No source,,,,hide,none,,No recipe or loot in the jar; hidden from EMI
 culturaldelights,culturaldelights:avocado_bundle,Avocado Bundle,item,1,No source,,,,hide,none,,No recipe or loot in the jar; hidden from EMI
 culturaldelights,culturaldelights:avocado_leaf_carpet,,item,1,No source,,,,hide,none,,No recipe or loot in the jar; hidden from EMI
+culturaldelights,mechanic:culturaldelights:food_effects,Eat effects of its dishes,mechanic,-,"Cheesy, intoxication, speed, FD comfort and nourishment from eating",,,,cut,core-hook,"Exile Core table effects and calories (#660)","exile/food_effect_strip/culturaldelights.json: EatEffectMixin skips the eat effects of every CD food (none kept)"
+culturaldelights,mechanic:culturaldelights:farmer_trades,Farmer villager trades,mechanic,1,An emerald for its crops (code),,,,keep,core-hook,,"Exile Core shop/MerchantCoins (#640) turns the emerald into coins when a player opens the trade; offers of cut items are dropped (#660)"
 culturaldelights,culturaldelights:vat,Vat,block,-,Cut: the keg is the one fermenter,,,,cut,datapack,brewinandchewin:keg,"Vat recipe and every aging/* vat recipe removed; CD's unique drinks are keg recipes (cold keg for chilling, warm for distilling)"
 culturaldelights,recipe:culturaldelights:tofu/*,,recipe,-,Tofu stand-ins for meat,,,,cut,datapack,the meat recipe of each dish,Nine second routes to dishes that already have one (rule 1)
 culturaldelights,"recipe:culturaldelights:{cooking/milk_from_beans,cooking/raw_pasta,baking/eggplant_parmesan}",,recipe,-,Second routes,,,,cut,datapack,"the first route (milk bucket, FD raw pasta, the parmesan feast)",Removed by same-path files
@@ -1872,8 +1874,8 @@ culturaldelights,culturaldelights:avocado,Avocado,item,3,Avocado trees in jungle
 culturaldelights,culturaldelights:avocado_pit,Avocado Pit,item,3,Avocado trees in jungles (Frontier); fruit on fruiting leaves,,farming,15,keep,none,,Request: nature family adds a Dynamic Trees species (Garnished nut tree precedent)
 culturaldelights,culturaldelights:avocado_sapling,Avocado Sapling,item,3,Avocado trees in jungles (Frontier); fruit on fruiting leaves,,farming,15,keep,none,,Request: nature family adds a Dynamic Trees species (Garnished nut tree precedent)
 culturaldelights,culturaldelights:cut_avocado,Cut Avocado,item,3,Avocado trees in jungles (Frontier); fruit on fruiting leaves,,farming,15,keep,none,,Request: nature family adds a Dynamic Trees species (Garnished nut tree precedent)
-culturaldelights,culturaldelights:lemon,Lemon,item,1,Lemon trees in savannas (Settling); fruit on fruiting leaves,,farming,5,keep,none,,Request: nature family adds a Dynamic Trees species
-culturaldelights,culturaldelights:lemon_sapling,Lemon Sapling,item,1,Lemon trees in savannas (Settling); fruit on fruiting leaves,,farming,5,keep,none,,Request: nature family adds a Dynamic Trees species
+culturaldelights,culturaldelights:lemon,Lemon,item,1,Lemon trees in every savanna (#c:is_savanna; #661); fruit on fruiting leaves,,farming,5,keep,none,,Request: nature family adds a Dynamic Trees species
+culturaldelights,culturaldelights:lemon_sapling,Lemon Sapling,item,1,Lemon trees in every savanna (#c:is_savanna; #661); fruit on fruiting leaves,,farming,5,keep,none,,Request: nature family adds a Dynamic Trees species
 culturaldelights,culturaldelights:agave,Agave,item,1,Wild agave in savannas (Settling),,farming,5,keep,none,,Tequila's base; alchemy ingredient
 culturaldelights,culturaldelights:mint,Mint,item,1,Wild mint on mountains (Settling highlands),,farming,5,keep,none,,Mojito and curry herb; alchemy ingredient
 culturaldelights,culturaldelights:cucumbers,Cucumbers,block,1,"Crop, wild plant or pot",,farming,5,keep,none,,Seasons: culturaldelights:seasons/* tags; skill_xp/culturaldelights.json pays farming XP

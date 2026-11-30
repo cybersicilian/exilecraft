@@ -864,7 +864,7 @@ autumnity,autumnity:large_maple_boat,Large maple boat,item,1,Boatload's recipe o
 autumnity,autumnity:maple_leaf_banner_pattern,Banner pattern (maple leaf),item,1,Maple hut chests,exile:loom,tailoring,5,keep,none,,
 autumnity,autumnity:swirl_banner_pattern,Banner pattern (swirl),item,-,Cut: made from snail shell pieces,,,,cut,datapack,minecraft:flower_banner_pattern,Autumnity's snail is off
 autumnity,autumnity:painting/*,"Paintings (pumpkin, snail)",item,0,Painting variants: the vanilla painting places them,exile:carpentry_bench,construction,1,keep,none,,
-autumnity,autumnity:autumn_crocus,Autumn crocus,block,1,Maple forests and pumpkin fields,,farming,5,keep,none,,Magenta dye; Create milling; a suspicious stew of Foul Taste
+autumnity,autumnity:autumn_crocus,Autumn crocus,block,1,Maple forests and pumpkin fields,,farming,5,keep,datapack,,"Magenta dye; Create milling; a suspicious stew of Foul Taste; on the Alchemy map as colchicine, a poison (exile/alchemy_ingredients/autumnity.json, #658)"
 autumnity,autumnity:*foul_berry_bush,Foul berry bushes,block,1,Maple forests; plant foul berries,,farming,5,retag,datapack,,Serene Seasons summer and autumn; Farming XP when ripe (skill_xp/autumnity.json); RightClickHarvest picks them
 autumnity,autumnity:foul_berries,Foul berries,item,1,Picked from foul berry bushes,,farming,5,keep,none,,Food row in foods/autumnity.json; plants a bush; eating gives Foul Taste
 autumnity,autumnity:foul_berry_pips,Foul berry pips,item,1,Berry Good's recipe only (not in the pack),,,,hide,none,,Foul berries plant the bush themselves
@@ -875,7 +875,7 @@ autumnity,autumnity:syrup_bottle,Syrup bottle,item,1,"Sap boiled over a fire (fu
 autumnity,autumnity:pumpkin_bread,Pumpkin bread,item,1,"Syrup, a pumpkin and two wheat",exile:kitchen,cooking,5,keep,none,,Food row; a Cook's Table dish
 autumnity,autumnity:pancake,Pancake (Autumnity),block,-,Cut: one pancake,,,,cut,datapack,supplementaries:pancake,Supplementaries' stackable pancake takes Autumnity's syrup as a topping
 autumnity,recipe:autumnity:sugar_from_sap_bottle,Sugar from sap,recipe,-,Removed,,,,cut,datapack,minecraft:sugar_cane,One way to make sugar: sap goes to syrup
-autumnity,mechanic:foul_taste,Foul Taste,mechanic,1,Eat foul berries or foul soup,,cooking,5,keep,none,,Autumnity's effect: you can eat when full and the next meal fills more. Exile Core's calories may not see the extra (check with the food model)
+autumnity,mechanic:foul_taste,Foul Taste,mechanic,1,Eat foul berries or foul soup,,cooking,5,keep,none,,"Ruled (#658): kept for its one working half. Eat when full works under Exile Core (canEat is vanilla's gauge, which Core fills from calories), so a full reserve still takes a meal's nutrients and variety; the extra hunger it adds is cosmetic, since Core rewrites the vanilla food level from calories every second. No calorie bonus (lean; DESIGN-CALLS wave 8)"
 autumnity,mechanic:extension_potion,Potion of Extension,mechanic,-,"Cut: brewed from snail goo, which is gone",,,,cut,none,exile_core alchemy (the cauldron map),Its brewing-stand recipe can't be made without the snail; the Extension effect could join the cauldron map (issue)
 autumnity,autumnity:large_pumpkin_slice,Giant pumpkin slice,block,0,Four pumpkins; wild in pumpkin fields,exile:workbench,construction,1,keep,none,,Eight slices build a 2x2x2 giant pumpkin
 autumnity,autumnity:carved_large_pumpkin_slice,Carved giant pumpkin slice,block,0,Shears on a giant pumpkin slice,,,,keep,none,,

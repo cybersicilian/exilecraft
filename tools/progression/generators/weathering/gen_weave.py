@@ -6,8 +6,9 @@
 IW's own moss, crack and rust pairs are hard-coded BiMaps (Mossable/Crackable/Rustable); its tags `mossable`,
 `crackable`, `rustable` drive nothing for other mods. Its data-driven `block_growths` can turn a ticking block into
 another (`target_self`), so every modded weathered pair whose two blocks already exist becomes one growth file. A
-`target_self` growth places the target's default state, so only blocks with no block-state properties are paired
-(slabs, stairs, walls and pillars would lose their shape; that waits for a hook, see the family notes).
+`target_self` growth places the target's default state, but Exile Core's GrowthShapeMixin (#648) copies every property
+the two blocks share, so shaped pairs (slabs, stairs, walls, pillars) are paired when both blocks have the same
+block-state properties. Two-block shapes (doors, beds, tall plants) are left out: only one half would turn.
 
 Pairs are found by name inside one mod (or a mod's weathered copy of a vanilla block): mossy_X, cracked_X, rusty_X or
 rusted_X, weathered_X (thatch only). Pairs that IW already weathers, and snowy/sandy copies (IW owns those), are left
@@ -16,6 +17,7 @@ pairs and the dynamic bark ids (Moonlight names them immersive_weathering:<ns>/<
 """
 import glob, json, os, re, sys, zipfile
 
+TWO_BLOCK = re.compile(r"_(door|bed|tall_\w+)$")
 SHAPED = re.compile(r"_(slab|stairs|stair|wall|fence|fence_gate|door|trapdoor|button|pressure_plate|pillar|pane|bars|"
                     r"bridge|bridge_pier|bridge_stair|pier|railing|balcony|platform|path|carpet|layer|vertical_slab|"
                     r"stairs_left|stairs_right)$")
@@ -72,15 +74,30 @@ class States:
         except Exception:
             return None
 
-    def simple(self, bid):
-        """True when the block has one state (no properties), so a growth can place its default safely."""
+    def props(self, bid):
+        """The block-state property names, read from its blockstate file, or None when unknown.
+
+        Vanilla blockstates aren't in the mods folder: a vanilla block counts as one-state unless its name is shaped."""
         if bid.startswith("minecraft:"):
-            return not SHAPED.search(bid.split(":")[1])
+            return None if SHAPED.search(bid.split(":")[1]) else frozenset()
         s = self.raw(bid)
         if s is None:
-            return False
-        v = s.get("variants")
-        return v is not None and list(v.keys()) == [""]
+            return None
+        names = set()
+        for key in (s.get("variants") or {}):
+            names.update(kv.split("=")[0] for kv in key.split(",") if "=" in kv)
+        for part in s.get("multipart") or []:
+            when = part.get("when") or {}
+            for cond in when.get("OR", when.get("AND", [when])):
+                names.update(cond)
+        if not s.get("variants") and not s.get("multipart"):
+            return None
+        return frozenset(names)
+
+    def same_shape(self, a, b):
+        """True when a growth from a to b keeps the shape: both blocks have the same properties (#648)."""
+        pa, pb = self.props(a), self.props(b)
+        return pa is not None and pa == pb
 
 
 def find_pairs(blocks, states):
@@ -101,9 +118,9 @@ def find_pairs(blocks, states):
             src = next((c for c in cands if c in blocks), None)
             if not src or src in IW_HANDLED.get(kind, ()) or src in SKIP_PAIR:
                 continue
-            if SHAPED.search(base) or SHAPED.search(src.split(":")[1]):
+            if TWO_BLOCK.search(base) or TWO_BLOCK.search(src.split(":")[1]):
                 continue
-            if states.simple(src) and states.simple(b):
+            if states.same_shape(src, b):
                 pairs.append((kind, src, b))
     return pairs
 

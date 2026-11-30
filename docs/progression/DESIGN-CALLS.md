@@ -672,10 +672,13 @@ have been loaded in a game yet.
    single-item infuser. Options: (a) cut it and run its four recipes in a mana pool, with a rogdorium block (purifying)
    or a utherium block (corrupting) as the catalyst; (b) keep it as an Undergarden-only machine with a menu. Applied:
    (a). It is in-world, it reuses the pool, and it keeps rogdorium's job.
-5. **Regalium is the Stoneborn's currency.** They sell discs, seeds and blisterbombs for it, and buy iron, gold and
-   diamonds for it, in code. That is a second barter currency beside the coins, and its diamond trade is above Act 4.
-   Applied: kept as a `hook` row until #617 moves the trades to coins and Act 4 goods. Regalium's role is the
-   Stoneborn's barter crystal until then.
+5. **Regalium is the Stoneborn's currency.** They sell discs, seeds, shard torches and blisterbombs for it, and buy
+   iron, gold, diamonds, utherium blocks and two discs with it, in code (11 offers, checked in the jar, #617).
+   Applied (#617): kept as their barter crystal, its one verb, so the trades use an Act 4 material and no cut item;
+   it is not money, and no market buys it, so selling metals to a Stoneborn never makes coins. Buying diamonds (Act 6)
+   is a sink, not a source, so it stays. The other way: give `undergarden:regalium_crystal` a rate in
+   `exile/merchant_coins/` (Exile Core's MerchantCoins then prices every Stoneborn offer in coins), and regalium needs a
+   new job or becomes a market gem.
 6. **Spawn gear is Tinkers builds, through Tinkers' own mob equipment.** Ian asked (2026-11-29) for the Forgotten's and
    Denizens' gear to become Tinkers equivalents. Tinkers already does this job: `tinkering/mob_equipment` runs on
    `FinalizeSpawnEvent`, after the mob's own `finalizeSpawn`, and replaces each slot whose item matches with a built
@@ -1161,7 +1164,7 @@ Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Crea
    the Horned Statue (emerald bargains, rule 8) are cut; Paraglider no longer charges running and swimming.
 2. **Heart Containers kept** at Paraglider's cap of 10 extra hearts, from Spirit Orbs at Wayside Statues (#653).
    A second heart source beside Vitality and food variety; a cap of 5 is the alternative.
-3. **Updrafts**: every heat source in the pack and any upward encased fan (#654 for spinning-only); lava lifts 4 blocks so
+3. **Updrafts**: every heat source in the pack and any upward encased fan (spinning-only still open); lava lifts 4 blocks so
    lava seas can't be flown. Spirit Orbs: YUNG's 25%, Dungeons and Taverns and Mowzie's 50%, the Sunken Foundry vault
    always, act and Twilight bosses 4 (one heart).
 4. **Weathering reaches only one-state blocks** until #648; rates follow IW's own. IW's lava-and-water stone generators
@@ -1180,6 +1183,13 @@ Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Crea
    14 aging recipes moved to the keg); CD's oven bakes only its own dishes (its copies of Farmer's Delight, Brewin' and
    Create bakes are off, and the seven FD recipes and vanilla's stews, fermented spider eye and squid loot it overrode
    are restored); its drinks stay bottles until #659.
+8. **Foul Taste is half cosmetic** (#658). Eating when full works under Core's calories (nutrients and variety still
+   land); the extra hunger it adds to the next meal is overwritten by Core's gauge. Default applied: no calorie bonus
+   (lean). The other way: a Core hook adding half the next meal's calories again while Foul Taste is on. The autumn
+   crocus is colchicine on the Alchemy map, a southward poison bending toward the oil map's bane.
+9. **Glider gusts** (#654). A perked glider gets a gust every half second: a quarter of the wind's speed for each tick
+   since the last, capped at 0.45 blocks a tick across the ground (a strong front carries you, a breeze nudges you).
+   Tune `GliderGusts.SHARE` and `TOP_SPEED` in Exile Core's `compat/movement`.
 
 ## new mods, 2026-11-29: Abridged, Barbeque's Delight, Crabber's Delight, Dusty Decorations (#595, #596, #597, #600)
 

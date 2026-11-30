@@ -78,7 +78,8 @@ helmet -> the turret. Creative physics staff.
    polluting bases from Act 3; turret damage scales with the raid's act band. Why: base defense is tied to pollution
    (Abiotic ideas). Where: Core pollution, Frontier spawns, `creategbd` config. Done when a polluting base draws a
    raid that a basic turret can hold.
-7. **Glider perk rides the wind.** What: the Outfitter perk Glider (Tailoring 70) lets the Paraglider ride Weather2
+7. **Glider perk rides the wind** (done, #654: `compat/movement/GliderGusts`; encased fans that lift only while
+   spinning are still open). What: the Outfitter perk Glider (Tailoring 70) lets the Paraglider ride Weather2
    wind gusts sideways. Why: the perk's old job (the Ornithopter recipe) is gone with the cut. Where: Core perk verbs,
    `skills/tailoring.json`, compat/weather2. Done when a glider with the perk drifts with a gust and one without does
    not.
@@ -289,4 +290,7 @@ Ian: "Paraglider early, cut glider". Paragliders replaces the Ornithopter Glider
 - **Spirit Orbs**: one loot-modifier file per structure family in `data/paraglider/loot_modifiers/exile/` (YUNG's,
   Dungeons and Taverns, the Sunken Foundry vault, Mowzie's chests) and four per act boss and Twilight boss. Four buy a
   Heart Container at a Wayside Statue (renamed Goddess Statue). Stamina Vessels, elixirs and the Horned Statue are cut.
+- **Where the statues stand** (#653): villages and Tarrey Town (Paragliders' own), the niche of a tended wayside shrine
+  (a third of them; Exile Wilderness `SettlerWayside`), and every new town: placing an Exile Commons charter sets the
+  town's statue down beside it to raise in the square.
 
