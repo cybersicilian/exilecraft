@@ -1,0 +1,54 @@
+{
+  "conditions": [
+    {
+      "block": [
+        "create:blaze_burner",
+        "powergrid:basin_heater",
+        "create_new_age:heater",
+        "createaddition:liquid_blaze_burner",
+        "createdieselgenerators:burner"
+      ],
+      "properties": {
+        "blaze": "fading"
+      }
+    },
+    {
+      "block": [
+        "create:blaze_burner",
+        "powergrid:basin_heater",
+        "create_new_age:heater",
+        "createaddition:liquid_blaze_burner",
+        "createdieselgenerators:burner"
+      ],
+      "properties": {
+        "blaze": "kindled"
+      }
+    },
+    {
+      "block": [
+        "create:blaze_burner",
+        "powergrid:basin_heater",
+        "create_new_age:heater",
+        "createaddition:liquid_blaze_burner",
+        "createdieselgenerators:burner"
+      ],
+      "properties": {
+        "blaze": "seething"
+      }
+    },
+    {
+      "block": [
+        "create:lit_blaze_burner"
+      ]
+    },
+    {
+      "block": [
+        "create_stats:biofuel_burner",
+        "createdieselgenerators:burner"
+      ],
+      "properties": {
+        "lit": "true"
+      }
+    }
+  ]
+}

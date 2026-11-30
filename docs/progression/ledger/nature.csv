@@ -203,7 +203,7 @@ weather2,weather2:weather_deflector,Weather deflector,machine,4,Steel and precis
 weather2,weather2:wind_turbine,Wind turbine,machine,-,Not in the pack,,,,cut,datapack,createaddition (Create windmill and alternator),A second FE source; FE comes from rotation through the alternator. Its FE per tick is also 0 in config
 weather2,weather2:wind_vane,Wind vane,decor,-,Not in the pack,,,,cut,datapack,supplementaries:wind_vane,One wind vane in the pack (Supplementaries')
 weather2,weather2:anemometer,Anemometer,decor,-,Not in the pack,,,,cut,datapack,weather2:weather_forecast,The forecast block reads the weather; one instrument
-weather2,weather2:sand_layer,Sand layer,block,-,Not in the pack,,,,cut,datapack,minecraft:sand,Sand buildup is off in config
+weather2,weather2:sand_layer,Sand layer,block,-,Not in the pack,,,,cut,datapack,immersive_weathering:sand_layer_block,Sand buildup is off in config; Immersive Weathering's sand layers are the one sand layer
 weather2,weather2:weather_machine,Weather machine,machine,3,Creative only (no recipe),,,,hide,none,,A creative toy that spawns storms at will
 coroutil,mechanic:library,CoroUtil (library),mechanic,0,A library; nothing to unlock,,,,keep,none,,Weather2's library; no content
 exile_wilderness,biome:exile_wilderness:sedgemere,Sedgemere,biome,0,"Wake ring (guaranteed); TerraBlender swamp slot",,,,keep,none,,"River flats: pools with mud and clay banks, rush beds (docs/biomes.md, #334)"
@@ -608,3 +608,57 @@ mysticalagriculture,mysticalagriculture:spirited_crystal_seeds,Spirited crystal 
 mysticalagriculture,mysticalagriculture:spirited_crystal_essence,Spirited crystal grist,item,8,Grows from spirited crystal seeds,,farming,60,keep,none,,
 mysticalagriculture,mysticalagriculture:uraninite_seeds,Uraninite seeds,item,8,Infusion: four uraninite and four pure grist around a seed blank,,farming,60,keep,none,,
 mysticalagriculture,mysticalagriculture:uraninite_essence,Uraninite grist,item,8,Grows from uraninite seeds,,farming,60,keep,none,,
+autumnity,mechanic:autumn_biomes,Maple forest and pumpkin fields,mechanic,1,"Settling ring (1,200 to 3,000 blocks): Blueprint's biome slice, kept to the ring by Exile Wilderness",,exploration,5,worldgen,datapack,,"Blueprint places them in a cold, low-weirdness niche of one slice in six (autumnity:autumn, weight 20 of 120) over Terralith's map, which keeps every other column; the ring layer allows them from the Settling ring and guarantees two maple forest anchors (rings/overworld.json). Their trees are static Autumnity maples until a Dynamic Trees species exists (nature hook 10)"
+autumnity,mechanic:maple_trees_in_vanilla_forests,Maples and spotted maples in vanilla forests,mechanic,-,Removed: the biome modifiers are neoforge:none,,,,cut,datapack,autumnity:maple_forest,"They added static trees to Dynamic Trees' forests, flower forests, windswept forests, dark forests and taiga (Act 0); maples now grow only in their own biome"
+autumnity,structure:autumnity:maple_hut,Maple hut,structure,1,Maple forests and pumpkin fields (Settling ring),,exploration,5,keep,none,,"A witch's cottage with a black cat; adopted as a Settler landmark (adopted.json, coordinator)"
+autumnity,loot:autumnity:chests/maple_hut,Maple hut chest,loot,1,The maple hut,,,,loot,datapack,,"Snail goo (cut) and glowstone dust (Nether, Act 4) removed; the maple leaf banner pattern, sap, foul berries and farm goods stay"
+autumnity,autumnity:*maple*,Maple wood set,block,1,Felled from Settling ring maple forests; the set at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,"Logs, wood, stripped, planks, stairs, slab, fence, gate, door, trapdoor, pressure plate, button, signs, hanging signs, boat and chest boat. Logging XP and fuel through #minecraft:logs and #minecraft:planks; Every Compat completes Chipped, Macaw's, Handcrafted, Farmer's Delight cabinets, Quark, Create windows and Storage Drawers; Tinkers takes the planks as wood"
+autumnity,autumnity:*maple_leaves,"Maple leaves (green, orange, red, yellow)",block,1,Maple forests,,farming,5,keep,none,,Compostable (Autumnity's data map); drop their own sapling
+autumnity,autumnity:*maple_sapling,Maple saplings,block,1,Drop from maple leaves,,farming,5,retag,datapack,,"Serene Seasons: spring and autumn, like every sapling; not a Dynamic Trees seed yet (nature hook 10)"
+autumnity,autumnity:potted_*,Potted plants,block,1,"Place a sapling, crocus or foul berries in a flower pot",,,,keep,none,,technical block
+autumnity,autumnity:*maple_leaf_pile,Maple leaf piles,block,1,Maple leaves in your own grid (four piles make the leaves); fallen in maple forests,,,,keep,none,,The pack's one set of maple leaf piles (woodworks:leaf_piles); Immersive Weathering's generated piles must skip Autumnity's leaves
+autumnity,autumnity:*maple_leaf_carpet,Maple leaf carpets,block,1,Lang key only: Autumnity 6.0.1 registers no leaf carpet,,,,hide,none,,Not a block in this version
+autumnity,autumnity:sappy_maple_*,Sappy maple log and wood,block,1,On wild maples; or a sap bottle on stripped maple,,logging,5,keep,none,,A glass bottle on it draws sap
+autumnity,autumnity:sap_bottle,Sap bottle,item,1,A glass bottle on a sappy maple log,,farming,5,keep,none,,Boiled into syrup
+autumnity,autumnity:maple_chest,Maple chest,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,Chests are vanilla's (Quark's variant chests are off too)
+autumnity,autumnity:trapped_maple_chest,Trapped maple chest,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,Chests are vanilla's
+autumnity,autumnity:*maple_bookshelf,Maple bookshelves,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,Every Compat's Quark module makes maple's bookshelf like every modded wood's (check on the first boot)
+autumnity,autumnity:maple_ladder,Maple ladder,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,Every Compat's Quark module makes maple's ladder (check on the first boot)
+autumnity,autumnity:maple_beehive,Maple beehive,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,The vanilla beehive is the one Act 1 skep
+autumnity,autumnity:maple_boards,Maple boards,block,1,Woodworks' recipe only (not in the pack),,,,hide,none,,
+autumnity,autumnity:maple_furnace_boat,Maple boat with furnace,item,1,Boatload's recipe only (not in the pack),,,,hide,none,,
+autumnity,autumnity:large_maple_boat,Large maple boat,item,1,Boatload's recipe only (not in the pack),,,,hide,none,,
+autumnity,autumnity:maple_leaf_banner_pattern,Banner pattern (maple leaf),item,1,Maple hut chests,exile:loom,tailoring,5,keep,none,,
+autumnity,autumnity:swirl_banner_pattern,Banner pattern (swirl),item,-,Cut: made from snail shell pieces,,,,cut,datapack,minecraft:flower_banner_pattern,Autumnity's snail is off
+autumnity,autumnity:painting/*,"Paintings (pumpkin, snail)",item,0,Painting variants: the vanilla painting places them,exile:carpentry_bench,construction,1,keep,none,,
+autumnity,autumnity:autumn_crocus,Autumn crocus,block,1,Maple forests and pumpkin fields,,farming,5,keep,none,,Magenta dye; Create milling; a suspicious stew of Foul Taste
+autumnity,autumnity:*foul_berry_bush,Foul berry bushes,block,1,Maple forests; plant foul berries,,farming,5,retag,datapack,,Serene Seasons summer and autumn; Farming XP when ripe (skill_xp/autumnity.json); RightClickHarvest picks them
+autumnity,autumnity:foul_berries,Foul berries,item,1,Picked from foul berry bushes,,farming,5,keep,none,,Food row in foods/autumnity.json; plants a bush; eating gives Foul Taste
+autumnity,autumnity:foul_berry_pips,Foul berry pips,item,1,Berry Good's recipe only (not in the pack),,,,hide,none,,Foul berries plant the bush themselves
+autumnity,autumnity:foul_berry_bush_pips,Foul berry pips (block),block,1,Lang key and model only,,,,hide,none,,technical block
+autumnity,autumnity:foul_berry_basket,Basket of foul berries,block,1,Berry Good's recipe only (not in the pack),,,,hide,none,,
+autumnity,autumnity:foul_soup,Foul soup,item,1,"Two foul berries, a spider eye and a bowl",exile:kitchen,cooking,5,keep,none,,Food row; a Cook's Table dish (kitchen_recipes/autumnity.json)
+autumnity,autumnity:syrup_bottle,Syrup bottle,item,1,"Sap boiled over a fire (furnace, campfire or the Cook's Table pot)",exile:kitchen,cooking,5,keep,none,,The pack's one maple syrup: a topping on Supplementaries' pancakes (supplementaries:pancake_syrup) and the sweetener in pumpkin bread; food row
+autumnity,autumnity:pumpkin_bread,Pumpkin bread,item,1,"Syrup, a pumpkin and two wheat",exile:kitchen,cooking,5,keep,none,,Food row; a Cook's Table dish
+autumnity,autumnity:pancake,Pancake (Autumnity),block,-,Cut: one pancake,,,,cut,datapack,supplementaries:pancake,Supplementaries' stackable pancake takes Autumnity's syrup as a topping
+autumnity,recipe:autumnity:sugar_from_sap_bottle,Sugar from sap,recipe,-,Removed,,,,cut,datapack,minecraft:sugar_cane,One way to make sugar: sap goes to syrup
+autumnity,mechanic:foul_taste,Foul Taste,mechanic,1,Eat foul berries or foul soup,,cooking,5,keep,none,,Autumnity's effect: you can eat when full and the next meal fills more. Exile Core's calories may not see the extra (check with the food model)
+autumnity,mechanic:extension_potion,Potion of Extension,mechanic,-,"Cut: brewed from snail goo, which is gone",,,,cut,none,exile_core alchemy (the cauldron map),Its brewing-stand recipe can't be made without the snail; the Extension effect could join the cauldron map (issue)
+autumnity,autumnity:large_pumpkin_slice,Giant pumpkin slice,block,0,Four pumpkins; wild in pumpkin fields,exile:workbench,construction,1,keep,none,,Eight slices build a 2x2x2 giant pumpkin
+autumnity,autumnity:carved_large_pumpkin_slice,Carved giant pumpkin slice,block,0,Shears on a giant pumpkin slice,,,,keep,none,,
+autumnity,autumnity:large_jack_o_lantern_slice,Giant jack o'lantern slice,block,0,A carved slice and a torch,exile:workbench,construction,1,keep,none,,
+autumnity,autumnity:*soul_jack_o_lantern*,Soul jack o'lanterns,block,4,"A carved pumpkin or slice and a soul torch (soul soil, Nether)",exile:workbench,construction,22,keep,none,,Blue soul light; keeps piglins off
+autumnity,autumnity:*redstone_jack_o_lantern*,Redstone jack o'lanterns,block,1,A carved pumpkin or slice and a redstone torch,exile:workbench,construction,5,keep,none,,Lit by a redstone signal; follows the redstone torch when wiring replaces it (#22)
+autumnity,autumnity:*cupric_jack_o_lantern*,Cupric jack o'lanterns,block,1,Caverns and Chasms' torch only (not in the pack),,,,hide,none,,
+autumnity,autumnity:*ender_jack_o_lantern*,Ender jack o'lanterns,block,1,Endergetic's torch only (not in the pack),,,,hide,none,,
+autumnity,mob:autumnity:turkey,Turkey (Autumnity),mob,-,Never spawns: its biome modifier is off,,,,cut,datapack,hybrid_birds:turkey,Hybrid Birds owns the turkey (ROSTER: one mod per animal); Systema Meleagris gallopavo kept for the record
+autumnity,autumnity:turkey,Raw turkey (placed),block,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey,
+autumnity,autumnity:turkey_piece,Raw turkey piece,item,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey,
+autumnity,autumnity:cooked_turkey*,Cooked turkey and pieces,block,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:cooked_turkey,Design call: Autumnity's placed roast as the Friendsgiving centrepiece
+autumnity,autumnity:turkey_egg*,Turkey egg and crate,item,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey_egg,
+autumnity,mob:autumnity:snail,Snail (Autumnity),mob,-,Never spawns: its biome modifier is off,,,,cut,datapack,naturalist:snail,Naturalist owns the snail (ROSTER); Systema Cepaea nemoralis kept for the record
+autumnity,autumnity:snail_goo*,Snail goo and goo block,block,-,Its snail never spawns,,,,cut,datapack,minecraft:slime_ball,
+autumnity,autumnity:*snail_shell*,"Snail shell blocks, bricks and tiles",block,-,Its snail never spawns,,,,cut,datapack,naturalist:snail_shell,Naturalist's shellstone family is the shell stone (rule 11)
+autumnity,autumnity:snail_shell_chestplate*,Snail shell chestplate,item,-,Cut (rule 6: no other mods' gear),,,,cut,datapack,Tinkers armor,Ask gear: a 'shell' modifier (crouch to take less damage) could carry the idea
+autumnity,autumnity:*_spawn_egg,Spawn eggs,item,0,Creative only,,,,hide,none,,
+blueprint,blueprint:template_chest,Template chest,block,0,Blueprint's technical block,,,,hide,none,,Library (Autumnity's); not an item in play

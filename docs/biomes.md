@@ -20,7 +20,7 @@ craters planned) and the redwood grove are not repeated here.
 | Ring | Added |
 |---|---|
 | Wake (0) | Shield clearing, rocky shrubland; sunflower plains moved in from the Settling |
-| Settling (1 to 2) | Lavender valley, moonlight valley, cold shrubland, brushland, alpine highlands |
+| Settling (1 to 2) | Lavender valley, moonlight valley, cold shrubland, brushland, alpine highlands; Autumnity's maple forest and pumpkin fields (2026-11-29) |
 | Frontier (3 to 4) | Sakura valley, hot shrubland, arid highlands, rocky jungle, lush desert, red oasis, amethyst rainforest, jungle mountains, white cliffs, stony spires |
 | Hardlands (5 to 6) | Snowy cherry grove, snowy badlands, warped mesa, basalt cliffs, Siberian grove, snowy maple forest |
 | Outlands (7 to 9) | Alpha islands (both) |
@@ -170,8 +170,8 @@ than vanilla features can do (the cone, the crater, the sinkhole) are small Java
 
 ## Not taken
 
-Kinds of place in both catalogues that we already have, or that break the look: maple and autumn forests
-(Terralith, Serene Seasons' autumn), lavender and flower fields (Terralith), cherry and blossom groves (vanilla,
+Maple forests and pumpkin fields came in with Autumnity (Ian, 2026-11-29) and sit in the Settling.
+Kinds of place in both catalogues that we already have, or that break the look: lavender and flower fields (Terralith), cherry and blossom groves (vanilla,
 Terralith), redwoods (ours), volcanic biomes and calderas (Terralith's are whole biomes; small cones and craters are microbiomes, above), floating and crystal biomes, and glowing or
 candy-coloured forests (vanilla-plus rule). Cave biomes: Terralith already has eleven, and caves follow the terrain
 in every ring, so a cave biome of ours couldn't be tied to an act.

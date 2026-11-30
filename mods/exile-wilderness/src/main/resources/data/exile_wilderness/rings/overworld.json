@@ -57,7 +57,9 @@
         "terralith:moonlight_valley",
         "terralith:cold_shrubland",
         "terralith:brushland",
-        "terralith:alpine_highlands"
+        "terralith:alpine_highlands",
+        "autumnity:maple_forest",
+        "autumnity:pumpkin_fields"
       ],
       "mountain": [
         "minecraft:windswept_hills",
@@ -69,7 +71,8 @@
         "minecraft:dark_forest",
         "minecraft:swamp",
         "minecraft:taiga",
-        "minecraft:savanna"
+        "minecraft:savanna",
+        "autumnity:maple_forest"
       ]
     },
     {

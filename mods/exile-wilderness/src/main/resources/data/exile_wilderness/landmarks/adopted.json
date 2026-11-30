@@ -474,6 +474,14 @@
         "The Raided Works at %s"
       ],
       "label": "Pillaged Works"
+    },
+    "autumnity:maple_hut": {
+      "culture": "settler",
+      "titles": [
+        "%s Maple Hut",
+        "The Witch's Cottage of %s"
+      ],
+      "label": "Maple Hut"
     }
   }
 }

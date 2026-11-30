@@ -84,6 +84,30 @@
     {
       "id": "garnished:walnut_sapling",
       "required": false
+    },
+    {
+      "id": "autumnity:maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:yellow_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berry_bush",
+      "required": false
+    },
+    {
+      "id": "autumnity:tall_foul_berry_bush",
+      "required": false
     }
   ]
 }

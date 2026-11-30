@@ -1,0 +1,27 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "experience": 0.0,
+  "ingredients": [
+    {
+      "item": "culturaldelights:tequila"
+    },
+    {
+      "tag": "c:fruits/lemon"
+    },
+    {
+      "tag": "c:dusts/salt"
+    },
+    []
+  ],
+  "result": {
+    "count": 1,
+    "id": "culturaldelights:margarita"
+  },
+  "temperature": 2,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    }
+  ]
+}

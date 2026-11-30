@@ -1,6 +1,6 @@
 {
   "family": "food",
-  "about": "The kitchen mods. One job each: Farmer's Delight is the hand kitchen of Acts 0-2, Garnished is nuts and the only cuisine past the Overworld, Confectionery is chocolate and caramel as Create fluids, Create Cafe is drinks. Every dish has calories and a spoil time in Exile Core's one food table, so they all end in the body.",
+  "about": "The kitchen mods. One job each: Farmer's Delight is the hand kitchen of Acts 0-2, Garnished is nuts and the only cuisine past the Overworld, Confectionery is chocolate and caramel as Create fluids, Create Cafe is drinks, Cultural Delights is world cuisines from its own five crops. Every dish has calories and a spoil time in Exile Core's one food table, so they all end in the body.",
   "mods": {
     "farmersdelight": {
       "name": "Farmer's Delight",
@@ -138,6 +138,50 @@
           "takes": [
             {"from": "minecraft:farming", "via": "hook", "what": "ripe vanilla and modded crops"},
             {"from": "exile_core:skills", "via": "hook", "what": "Farming XP through the break event"}
+          ]}
+      }
+    },
+    "culturaldelights": {
+      "name": "Cultural Delights",
+      "subsystems": {
+        "crops": {"name": "Cucumbers, eggplants, beans, avocado and lemon trees, agave, mint, salt", "pillar": "settle", "act": 1,
+          "role": "Five new crops, two herbs and two fruit trees found wild in the Settling ring (swamps, dark forests, savannas, highlands) and the Frontier jungles (eggplant, avocado); cave salt that regrows as spikes. Corn, butter, cheese, cinnamon, ginger and squid are other mods' items.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "wild patches and trees by biome tag; salt deposits in dripstone caves"},
+            {"from": "minecraft:farming", "via": "place", "what": "farmland, and ropes or sticks for bean vines"},
+            {"from": "sereneseasons:seasons", "via": "hook", "what": "each crop's growing seasons (culturaldelights:seasons tags)"},
+            {"from": "rightclickharvest:harvest", "via": "hook", "what": "cucumbers and eggplants are picked by right-click"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 5; Farming 15 for the jungle crops"}
+          ]},
+        "kitchen": {"name": "World dishes: tacos, burritos, curries, rolls, toasts, muffins and the oven", "pillar": "survive", "act": 1,
+          "role": "Mexican, Japanese, Indian, British and American dishes from the new crops on Farmer's Delight's stations, plus a brick oven for its own bakes; complex plates carry table effects.",
+          "leaf": "Eaten: the dishes end in the body through the food table.",
+          "takes": [
+            {"from": "culturaldelights:crops", "via": "material", "what": "cucumber, eggplant, beans, avocado, lemon, mint"},
+            {"from": "farmersdelight:crops", "via": "material", "what": "tomato, onion, cabbage, rice"},
+            {"from": "minecraft:farming", "via": "material", "what": "meat, eggs, milk, wheat, potatoes, corn (Farm & Charm's, #c:crops/corn)"},
+            {"from": "minecraft:fishing", "via": "material", "what": "fish for tacos, fish and chips and rolls"},
+            {"from": "farmersdelight:kitchen", "via": "gate", "what": "the cutting board and cooking pot"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen (the oven is a kitchen oven)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5, 15"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories, spoilage and table effects for every dish"}
+          ]},
+        "drinks": {"name": "Keg drinks: cola, ginger beer, spirits, cocktails, vinegar and pickles", "pillar": "survive", "act": 1,
+          "role": "CD's own drinks, moved from its vat to the one fermenter (Brewin' and Chewin's keg): a cold keg chills, a warm keg distils. Beer, vodka, mead, rum, wine and cider are other mods' drinks.",
+          "leaf": "Drunk: the drinks end in the body through the food table.",
+          "takes": [
+            {"from": "culturaldelights:crops", "via": "material", "what": "agave, lemon, mint, cucumbers"},
+            {"from": "minecraft:farming", "via": "material", "what": "sugar, apples, sweet berries, wheat, potatoes, eggs, milk"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the keg (exile_core:kitchen/vessels)"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories for every drink; drink fluids still to come"}
+          ]},
+        "woods": {"name": "Beanstalk, lemon and avocado wood", "pillar": "build", "act": 1,
+          "role": "Three wood sets: the beanstalk grown from magic beans, and the two fruit trees; planks, doors, signs, rafts, a cabinet and brick counters.",
+          "leaf": "Built with: wood and kitchen furniture for homes.",
+          "takes": [
+            {"from": "culturaldelights:crops", "via": "material", "what": "beans for magic beans; the fruit trees"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench and masonry table"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Logging 5"}
           ]}
       }
     }

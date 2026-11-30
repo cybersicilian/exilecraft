@@ -193,6 +193,24 @@ What sits in a vanity place is drawn instead of the armour under it and gives no
 - Not checked in a client yet: the slot frames, the cloak's look (pattern side and mirroring), and how other players
   see it.
 
+## One stamina wheel (2026-11-29)
+
+Paragliders and ParCool spend from Exile Core's stamina meter (`stamina/Stamina`), so one bar covers sprinting,
+swimming, jumping, melee, gliding and parkour, and Agility's `agility.stamina_cost` discount applies to all of them.
+Both are soft dependencies (`compileOnly`; `-PwithMovement` adds them to the dev run).
+
+- `compat/movement/SharedWheel`: the bridge. Their units are scaled by 0.1 (a 1000-point Paraglider wheel is Exile's
+  100-point bar). A run-dry latch keeps a mod's "empty" state until the bar is full again, as Paraglider always did.
+  `Spend` is the client-to-server payload for ParCool's client-side costs; the server clamps it to the bar.
+- `compat/movement/ParagliderStamina`: a `@ParagliderPlugin` stamina factory; Paraglider finds it by annotation.
+  Its takes become spends on the server; its gives are refused (Exile regenerates); its wheel is hidden.
+- `compat/movement/ParCoolStamina`: ParCool's stamina type `exile_core:stamina` (selected in
+  `pack/config/parcool-server.toml`). It registers on ParCool's own mod bus, so Exile Core must load before ParCool
+  (`ordering="BEFORE"` in `neoforge.mods.toml`) and `ExileCompat` must call `ParCoolStamina.init`.
+- `assets/paraglider/lang/en_us.json`: the Deku Leaf is the Leaf Glider, Goddess Statues are Wayside Statues, and
+  their styles are Timber, Gilt and Flower.
+- Not checked in a game yet: the ParCool bus order, the glide drain and the hidden wheels.
+
 ## See-through portals ([#48](https://github.com/cybersicilian/friendsgiving-mc-27/issues/48))
 
 Every way into another dimension is a seamless, see-through Immersive Portals doorway: you see the far side and walk

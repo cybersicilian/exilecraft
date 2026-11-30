@@ -100,6 +100,8 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Dynamic Trees - Terralith | `dynamic-trees-terralith` | 1.3.0 | MIT |  |
 | Dynamic Trees - Quark | `dynamic-trees-quark` | 2.6.1 | MIT |  |
 | Serene Seasons | `serene-seasons` | 10.1.0.9 (beta) | LicenseRef-All-Rights-Reserved | Climate layer with Exile Core |
+| Autumnity | `autumnity` | 1.21.1-6.0.1 | LicenseRef-Abnormals-License | Maple forests and pumpkin fields (Ian, 2026-11-29): biomes placed in the ring layout, maple as a full wood family, foods in Exile Core's food table, snails and turkeys in the bestiary. Needs Blueprint. Ledger family `nature` |
+| Immersive Weathering: Renewed | `immersive-weather-renewed` | V1.0.4-NeoForge (beta) | LGPL-3.0-only | **Pre-release**, a community port of MehVahdJukaar's Immersive Weathering (the original has no NeoForge 1.21.1 build). Moss, cracks, rust, bark, leaf piles, frost and soot, extended to every fitting block family in the pack, not only vanilla's (Ian, 2026-11-29: "weave this through ALL the content"). Needs Moonlight. Ledger family `weathering` |
 
 ## Tech: late tier and space
 
@@ -173,7 +175,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create Aeronautics | `create-aeronautics` | 1.3.3+mc1.21.1 | LicenseRef-Simulated-Project-License | Ships, propellers and the Eco-style work vehicles (#381). Back 2026-11-29 (Ian) |
 | Sable | `sable` | 2.0.6+mc1.21.1 | LicenseRef-PolyForm-Shield-License-1.0.0 | Aeronautics' physics. One substep per tick (`pack/config/sable-server.toml`); `exile_compat` skips the step in a dimension with nothing to simulate (#203) |
 | Create: Ballast | `create-ballast` | 0.1.1 | LicenseRef-All-Rights-Reserved |  |
-| Create: Ornithopter Glider | `create-ornithopter-glider` | 1.2.1+1.21.1 | MIT |  |
 | Create Jetpack | `create-jetpack` | 5.2.1 | LicenseRef-Custom |  |
 | Steam 'n' Rails Neoforge | `create-steam-n-rails-1.21.1` | 0.2.1+neoforge-mc1.21.1 | LGPL-3.0-or-later | Unofficial 1.21.1 port; test first |
 | Create Train Parts | `create-train-parts` | 0.6.1 | MIT |  |
@@ -253,6 +254,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | FIrst Aid New | `first-aid-new` | 1.3.6+neoforge1.21.1 | GPL-3.0-only | Per-limb health |
 | ParCool! | `parcool` | 1.21.1-4.0.2.0 | LGPL-3.0-only | Base for the Agility skill |
+| Paragliders | `paragliders` | 21.1.5 | GPL-3.0-or-later | The one glider from Act 0, made at the loom (Tailoring); rides updrafts from every heat source in the pack and Create fans (`data/paraglider/paraglider/wind_sources/`). One stamina wheel: Paraglider and ParCool both spend Exile Core's stamina meter (compat/movement), so Agility's discount covers them. Spirit Orbs from the pack's dungeons and bosses. Replaces the Create Ornithopter Glider (Ian, 2026-11-29) |
 | Better Combat | `better-combat` | 2.4.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Try first with Tinkers tools |
 | GraveStone Mod | `gravestone-mod` | neoforge-1.21.1-1.0.40 | LicenseRef-All-Rights-Reserved | Try first |
 | RightClickHarvest | `rightclickharvest` | 4.7.2+1.21.1 | MIT | Right-click harvest and replant; Farming XP and soil rules; Quark's Simple Harvest off (#101) |
@@ -264,6 +266,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Alex's Mobs Continued Delight | `alexs-mobs-continued-delight` | 1.0.1+1.21.1-neoforge | CC-BY-NC-ND-4.0 | Farmer's Delight dishes from Alex's Mobs drops; dishes from cut items get cut (#575) |
 | Alex's Caves Continued Delight | `alexs-caves-continued-delight` | 1.0.0+1.21.1-neoforge | CC-BY-NC-ND-4.0 | Farmer's Delight cuts and dishes from cave foods (#575) |
 | Brewin' And Chewin' | `brewin-and-chewin` | 4.5.0+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | The keg: fermenting drinks, cheese and preserves (needs Farmer's Delight; jar-in-jar Greenhouse Config). Ledger family `brewing`; drinks are fluids through Exile Core's beverage table |
+| Cultural Delights | `cultural-delights` | 0.19.8-1.21.1 | LicenseRef-All-Rights-Reserved | Farmer's Delight dishes and crops from around the world (Ian, 2026-11-29). Crops another mod already grows are merged into one; foods in Exile Core's food table, Cooking and Farming XP, Serene Seasons tags. Incompatible with Cook's Collection (not in the pack). Ledger family `food` |
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
 | Complicated Bees | `complicated-bees` | 1.21.1-3.6.2 | MIT | Upstream for now; private fork planned (#54) |
 | Mystical Agriculture | `mystical-agriculture` | 8.0.29 | MIT | Resource crops from Act 7 (#332): star grit from a Nether Star is the way in; grades of grist on Acts 7-8; gear, souls, mob crops, ores and stat-tier machines cut; retextured and renamed by Exile Core |
@@ -338,6 +341,7 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 |---|---|---|---|---|
 | FancyMenu | `fancymenu` | 3.11.0 | DSMSL v3.1 | Title screen in the UI kit: `config/fancymenu/customization/exile_title_screen.txt`, art in `config/fancymenu/assets/` (drawn by `tools/ui-kit-screens.py`). License read 2026-11-29: modpacks may reference it from Keksuccino's Modrinth or CurseForge pages but must never bundle the jar, so it stays a packwiz download and never goes in an export's overrides |
 | Drippy Loading Screen | `drippy-loading-screen` | 3.1.5 | DSMSL v3 | Loading screens in the UI kit: `config/drippyloadingscreen/options.txt` (early window) and the `drippy_loading_overlay` layout. Same license terms as FancyMenu |
+| Seamless Loading Screen | `seamless-loading-screen` | 2.2.1+1.21 | MIT | Client (Ian, 2026-11-29). Shows a screenshot of where you left while the world loads. `config/seamless_loading_screen.json`: on for servers too (its default is off, and the group plays on one), tinted the UI kit's leather brown, blurred, world icons updated. Drippy keeps the resource-load overlay; this one covers joining a world. Needs YACL, already in |
 | Sound Physics Remastered | `sound-physics-remastered` | neoforge-1.21.1-1.5.2 (beta) | GPL-3.0-only | Reverb and muffling: caves, halls and the Foundry sound like what they are. Reverb rays cut from 32 x 4 to 24 x 3 for the budget (`config/sound_physics_remastered/`). Hooks Simple Voice Chat |
 | AmbientSounds | `ambientsounds` | 6.3.11 | LGPL-3.0-only | Background sound by biome and time of day. Frontier's biomes are covered by their tags (Verdigris Wilds is `#is_jungle`, Redwood Grove `#is_taiga`), so no engine override is needed; the Reaches get entries when their dimensions exist |
 | Presence Footsteps (NeoForge port) | `presence-footsteps-forge` | 1.1.0 | MIT | Footsteps by the material underfoot. An unofficial port: watch its cost with many mobs |
@@ -364,6 +368,8 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Mod | Slug | Version | License | Needed by |
 |---|---|---|---|---|
 | Balm | `balm` | 21.0.67+neoforge-1.21.1 | LicenseRef-All-Rights-Reserved | For Default Options and Crafting Tweaks; both sides since Crafting Tweaks came in (2026-11-29) |
+| Blueprint | `blueprint` | 1.21.1-8.2.0 | LicenseRef-Abnormals-License | Autumnity |
+| Configurable | `configurable` | 3.5.3+1.21.1 | MIT | Asked for by Ian (2026-11-29); no mod in the pack needs it yet. A config library (decentralised settings) for a later mod or for ours |
 | Moog's Structure Lib | `moogs-structure-lib` | 3.4.2 | MIT | For Moog's Voyager Structures |
 | MidnightLib | `midnightlib` | 1.10.0+1.21.1 | MIT | For Cull Leaves; client only |
 | Almanac | `almanac` | 1.26.11.1 | LGPL-3.0-only | For Let Me Despawn; server only |
@@ -439,6 +445,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | Create: Overdrive | Only modpacks by that name on Modrinth (no addon) | Out until the addon is identified |
 | Destroy, Northstar, Interactive, Steam 'n' Rails official, Dynamic Village, Blazing Hot | 1.20.1 only (design doc) | Out unless ported |
 | Debugify | Modrinth's 1.21.1 builds are Fabric only (Forge builds stop before 1.21) | Out (asked for 2026-11-29). It patches vanilla bugs from Mojira; no NeoForge port exists to take its place |
+| Euphonium | Its NeoForge build is a Fabric jar that needs Sinytra Connector and Forgified Fabric API | Port it natively and let it replace AmbientSounds (Ian, 2026-11-29, [#612](https://github.com/cybersicilian/friendsgiving-mc-27/issues/612)) |
 
 ## Not added on purpose
 
@@ -447,6 +454,7 @@ Advent of Ascension, Trash Cans, AdvancedAE, Applied Flux, ME Requester, Applied
 Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per route and breaks Dynamic Trees), Rechiseled (Chipped instead, #91), MineColonies, When Dungeons Arise, KubeJS (data packs instead).
 - Brought back 2026-11-29 (Ian): Ars Nouveau, Botania and Modonomicon (with Neo Vitae), rooted in the one magic (docs/progression/magic-roots.md, #382).
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
+- Removed 2026-11-29 (Ian): Create: Ornithopter Glider. Paragliders is the one glider (rule 1: both rode updrafts and couldn't climb). Its ledger rows stay as cuts with `replaced_by` `paraglider:paraglider`; its recipe stubs are written by `tools/progression/generators/vehicles/gen_dp.py`.
 
 ## Set aside
 

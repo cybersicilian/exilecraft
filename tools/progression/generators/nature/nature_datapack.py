@@ -91,16 +91,16 @@ for k,v in wg.items():
 SS="sereneseasons"
 def opt(ids): return [{"id":i,"required":False} for i in ids]
 blocks={
- "spring":["farmersdelight:cabbages","farmersdelight:wild_cabbages","farmersdelight:onions","farmersdelight:wild_onions","farmersdelight:wild_carrots","farmersdelight:wild_potatoes",
+ "spring":["autumnity:maple_sapling","autumnity:red_maple_sapling","autumnity:orange_maple_sapling","autumnity:yellow_maple_sapling","farmersdelight:cabbages","farmersdelight:wild_cabbages","farmersdelight:onions","farmersdelight:wild_onions","farmersdelight:wild_carrots","farmersdelight:wild_potatoes",
            "supplementaries:flax","supplementaries:wild_flax","create_stats:strawberry_crop","garnished:bok_choy_plant","exile_wilderness:redwood_sapling",
            "garnished:nut_sapling","garnished:almond_sapling","garnished:cashew_sapling","garnished:chestnut_sapling","garnished:hazelnut_sapling","garnished:macadamia_sapling",
            "garnished:peanut_sapling","garnished:pecan_sapling","garnished:pistachio_sapling","garnished:walnut_sapling",
            "quark:blue_blossom_sapling","quark:lavender_blossom_sapling","quark:orange_blossom_sapling","quark:red_blossom_sapling","quark:yellow_blossom_sapling"],
- "summer":["farmersdelight:tomatoes","farmersdelight:budding_tomatoes","farmersdelight:tomatoes_on_rope","farmersdelight:wild_tomatoes","farmersdelight:onions","farmersdelight:wild_onions",
+ "summer":["autumnity:foul_berry_bush","autumnity:tall_foul_berry_bush","farmersdelight:tomatoes","farmersdelight:budding_tomatoes","farmersdelight:tomatoes_on_rope","farmersdelight:wild_tomatoes","farmersdelight:onions","farmersdelight:wild_onions",
            "farmersdelight:rice","farmersdelight:rice_panicles","farmersdelight:wild_rice","supplementaries:rope_tomatoes","supplementaries:stick_tomatoes",
            "supplementaries:flax","supplementaries:wild_flax","createcafe:cassava_crop","createcafe:coffee_crop","create_stats:strawberry_crop","create_stats:blueberry_bush",
            "createbb:ephedra_crop_block","createmadlab:ergot_infested_wheat"],
- "autumn":["farmersdelight:cabbages","farmersdelight:wild_cabbages","farmersdelight:onions","farmersdelight:wild_onions","farmersdelight:wild_carrots","farmersdelight:wild_beetroots",
+ "autumn":["autumnity:maple_sapling","autumnity:red_maple_sapling","autumnity:orange_maple_sapling","autumnity:yellow_maple_sapling","autumnity:foul_berry_bush","autumnity:tall_foul_berry_bush","farmersdelight:cabbages","farmersdelight:wild_cabbages","farmersdelight:onions","farmersdelight:wild_onions","farmersdelight:wild_carrots","farmersdelight:wild_beetroots",
            "createcafe:coffee_crop","create_stats:blueberry_bush","createmadlab:ergot_infested_wheat","garnished:bok_choy_plant","exile_wilderness:redwood_sapling",
            "garnished:nut_sapling","garnished:almond_sapling","garnished:cashew_sapling","garnished:chestnut_sapling","garnished:hazelnut_sapling","garnished:macadamia_sapling",
            "garnished:peanut_sapling","garnished:pecan_sapling","garnished:pistachio_sapling","garnished:walnut_sapling"],
@@ -108,9 +108,9 @@ blocks={
  "year_round":["farmersdelight:brown_mushroom_colony","farmersdelight:red_mushroom_colony","oritech:wither_crop_block","quark:ancient_sapling"],
 }
 items={
- "spring":["farmersdelight:cabbage_seeds","farmersdelight:onion","supplementaries:flax_seeds","create_stats:strawberry","garnished:bok_choy_seeds","garnished:nut_sapling","exile_wilderness:redwood_sapling"],
- "summer":["farmersdelight:tomato_seeds","farmersdelight:onion","farmersdelight:rice","supplementaries:flax_seeds","createcafe:cassava_seeds","createcafe:coffee_seeds","create_stats:strawberry","create_stats:blueberry","createbb:ephedra_seeds"],
- "autumn":["farmersdelight:cabbage_seeds","farmersdelight:onion","createcafe:coffee_seeds","create_stats:blueberry","garnished:bok_choy_seeds","garnished:nut_sapling","exile_wilderness:redwood_sapling"],
+ "spring":["autumnity:maple_sapling","autumnity:red_maple_sapling","autumnity:orange_maple_sapling","autumnity:yellow_maple_sapling","farmersdelight:cabbage_seeds","farmersdelight:onion","supplementaries:flax_seeds","create_stats:strawberry","garnished:bok_choy_seeds","garnished:nut_sapling","exile_wilderness:redwood_sapling"],
+ "summer":["autumnity:foul_berries","farmersdelight:tomato_seeds","farmersdelight:onion","farmersdelight:rice","supplementaries:flax_seeds","createcafe:cassava_seeds","createcafe:coffee_seeds","create_stats:strawberry","create_stats:blueberry","createbb:ephedra_seeds"],
+ "autumn":["autumnity:maple_sapling","autumnity:red_maple_sapling","autumnity:orange_maple_sapling","autumnity:yellow_maple_sapling","autumnity:foul_berries","farmersdelight:cabbage_seeds","farmersdelight:onion","createcafe:coffee_seeds","create_stats:blueberry","garnished:bok_choy_seeds","garnished:nut_sapling","exile_wilderness:redwood_sapling"],
  "winter":["exile_wilderness:redwood_sapling"],
  "year_round":["farmersdelight:brown_mushroom_colony","farmersdelight:red_mushroom_colony"],
 }

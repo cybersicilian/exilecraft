@@ -158,7 +158,7 @@ Each was checked on Modrinth on 2026-11-29 for a NeoForge 1.21.1 build.
 
 **Borrowed without the mod.** Voice Chat Interaction has no NeoForge 1.21.1 build. Its idea is that your voice sets off sculk sensors and wakes the Warden. That suits rung 6, and it is one event hook in Core on Simple Voice Chat's server API: in an Ancient City, talking is a risk.
 
-**Left out.** Gateways to Eternity is a second encounter system beside Frontier's bosses and raids. Ping Wheel's radial menu breaks the no-menus rule, and Chalk does the lasting marks. Easy Anvils: anvils belong to Tinkers and Apotheosis. Immersive Weathering and Vertical Slabs have no NeoForge 1.21.1 build. AppleSkin: the HUD is ours.
+**Left out.** Gateways to Eternity is a second encounter system beside Frontier's bosses and raids. Ping Wheel's radial menu breaks the no-menus rule, and Chalk does the lasting marks. Easy Anvils: anvils belong to Tinkers and Apotheosis. Vertical Slabs has no NeoForge 1.21.1 build. (Immersive Weathering was listed here too; a community port, Immersive Weathering: Renewed, went in on 2026-11-29 at Ian's request.) AppleSkin: the HUD is ours.
 
 ### Designs for the accepted rows
 

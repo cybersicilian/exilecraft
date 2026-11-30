@@ -21,6 +21,8 @@
 	# Ender Watcher, Redstone Randomizer, Obsidian Plate, Metal Buttons and Gravisand stay on until wiring lands (#22): hook rows.
 
 [building]
+	# Fallen-leaf layers are Immersive Weathering's leaf piles (rule 1; they fall from every tree on their own; weathering family).
+	"Leaf Carpet" = false
 	# One rope: Supplementaries' (Quark's already steps aside when Supplementaries is loaded; this makes it explicit).
 	Rope = false
 	# Wood-variant chests: chests are vanilla's (Act 0), blocks go in stockpiles; Every Compat is not asked for chests either.
