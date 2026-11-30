@@ -15361,7 +15361,7 @@
     {
       "id": "numismatics:andesite_depositor",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15369,7 +15369,7 @@
     {
       "id": "numismatics:bank_terminal",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15390,7 +15390,7 @@
     {
       "id": "numismatics:black_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15398,7 +15398,7 @@
     {
       "id": "numismatics:black_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15414,14 +15414,14 @@
     {
       "id": "numismatics:blaze_banker",
       "act": 4,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 22
     },
     {
       "id": "numismatics:blue_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15429,7 +15429,7 @@
     {
       "id": "numismatics:blue_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15445,7 +15445,7 @@
     {
       "id": "numismatics:brass_depositor",
       "act": 4,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 22,
       "station": "exile:engineering_bench"
@@ -15453,7 +15453,7 @@
     {
       "id": "numismatics:brown_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15461,7 +15461,7 @@
     {
       "id": "numismatics:brown_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15492,7 +15492,7 @@
     {
       "id": "numismatics:cyan_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15500,7 +15500,7 @@
     {
       "id": "numismatics:cyan_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15516,7 +15516,7 @@
     {
       "id": "numismatics:gray_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15524,7 +15524,7 @@
     {
       "id": "numismatics:gray_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15540,7 +15540,7 @@
     {
       "id": "numismatics:green_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15548,7 +15548,7 @@
     {
       "id": "numismatics:green_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15564,7 +15564,7 @@
     {
       "id": "numismatics:light_blue_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15572,7 +15572,7 @@
     {
       "id": "numismatics:light_blue_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15588,7 +15588,7 @@
     {
       "id": "numismatics:light_gray_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15596,7 +15596,7 @@
     {
       "id": "numismatics:light_gray_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15612,7 +15612,7 @@
     {
       "id": "numismatics:lime_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15620,7 +15620,7 @@
     {
       "id": "numismatics:lime_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15636,7 +15636,7 @@
     {
       "id": "numismatics:magenta_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15644,7 +15644,7 @@
     {
       "id": "numismatics:magenta_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15660,7 +15660,7 @@
     {
       "id": "numismatics:orange_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15668,7 +15668,7 @@
     {
       "id": "numismatics:orange_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15684,7 +15684,7 @@
     {
       "id": "numismatics:pink_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15692,7 +15692,7 @@
     {
       "id": "numismatics:pink_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15708,7 +15708,7 @@
     {
       "id": "numismatics:purple_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15716,7 +15716,7 @@
     {
       "id": "numismatics:purple_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15732,7 +15732,7 @@
     {
       "id": "numismatics:red_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15740,7 +15740,7 @@
     {
       "id": "numismatics:red_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15756,7 +15756,7 @@
     {
       "id": "numismatics:salepoint",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15779,7 +15779,7 @@
     {
       "id": "numismatics:vendor",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15787,7 +15787,7 @@
     {
       "id": "numismatics:white_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15795,7 +15795,7 @@
     {
       "id": "numismatics:white_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15811,7 +15811,7 @@
     {
       "id": "numismatics:yellow_authorized_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
@@ -15819,7 +15819,7 @@
     {
       "id": "numismatics:yellow_card",
       "act": 2,
-      "change": "hook",
+      "change": "gate",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"
