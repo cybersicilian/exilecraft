@@ -53,6 +53,24 @@ neighbours) is general; what it fires is a `Launcher` per `Ammo.Kind`:
 Exile-rules `Turrets` keeps the rules: target choice, the ballistic aim for an arrow's arc, and the fire interval.
 Turret kills train nothing (a machine; the ledger's Guardian Beam row says the same).
 
+## Trap mode: turrets as structure traps (designed, #1197)
+
+Ian, 2026-11-30, asked how structures should make dart traps once the dispenser was cut: "Use our turret system from
+base defence?" The same core, in a mode only structure templates set (a block-state or NBT flag):
+
+- **It targets players**, in its cone or on a plate or tripwire signal at its back, in place of `Enemy` mobs. That is
+  the one predicate that changes; range, cooldown and the `Launcher` stay as they are.
+- **A tell before it fires**: a click and a puff of dust about 10 ticks before the shot. Every trap can be read in time
+  (the boss brief's fairness rule, used for traps).
+- **Finite.** It draws from a hidden ammo store behind the wall, filled by the template. Darts are tipped arrows on the
+  arrow launcher; flame and bolts can come later as launchers. A store emptied by a player who digs round to it spends
+  the trap.
+- **World-only.** No recipe, and it drops nothing when broken.
+- Ways past it that differ in what the player does: dodge the tell, block its line, empty its store, or set it off
+  with something thrown.
+- A template processor swaps the dispensers in YUNG's and Terramity's templates for trap turrets. Users: the desert
+  pyramid (#1196), the Sunken Foundry (#1198), the jungle temples, the Act 9 hangars.
+
 ## Decisions (Ian, 2026-11-29)
 
 - Build both turrets now: the arrow turret and CBC fire control.

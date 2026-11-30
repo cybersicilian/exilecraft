@@ -3147,10 +3147,11 @@ finds that the pack has most of Terraria already; the gaps are verbs no system t
    as designed in `docs/inspiration/2026-11-29-acts-5-onward.md`).
 
 9. **Structures** (Ian's follow-up: a trap-filled pyramid, a dungeon that looks like one; `terraria/structures.md`).
-   The pyramid (#1196): YUNG's Better Desert Temples back on, rethemed, with three pieces of ours and the Reliquary
-   kept as the small tomb (default), or the Reliquary grown in code. The Foundry (#1198): dressing and layout (default)
-   or dressing only, with per-player chests. Dart traps (#1197): a world-only dispenser that drops nothing (default) or
-   our own dart slit.
+   The pyramid (#1196): **YUNG's Better Desert Temples back on**, rethemed, with three pieces of ours and the
+   Reliquary kept as the small tomb; **no guardian**, the traps and the star chart are the challenge. The Foundry
+   (#1198): **dressing and layout** (long and sloping halls, an atrium), with per-player chests. Traps (#1197): Ian,
+   "Use our turret system from base defence?": **a trap mode on the turret core**, which targets players in its cone
+   after a tell and draws from a hidden ammo store, swapped in for the templates' dispensers. The dispenser stays cut.
 
 Defaults with no call: invasion leaders become barred minibosses (#1166), the Thrummother gets Settling sites (#53),
 the Occultor changes verb rather than the Meridian (#1168), mob statues stay decor, no tax dividend, nothing new in

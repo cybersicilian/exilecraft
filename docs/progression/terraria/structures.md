@@ -145,15 +145,15 @@ lightning strikes more often; the tuning spire on the cap draws it). Two copies 
    boot check (#632); the star-chart door is our addition on its last piece.
 5. **The Hollowed tunnel.** A crude side tunnel from a collapsed dune into the middle gallery: the stealth or dig
    road, which skips two trap rooms but runs through a husk nest.
-6. **The deep chamber.** The muffled star in a cradle of sand and lead, four chests, the guardian. Below it a sandfall
+6. **The deep chamber.** The muffled star in a cradle of sand and lead, four chests. No guardian (Ian). Below it a sandfall
    pit drops into a cave: the underground-desert beat, and the way out.
 
 **Traps, all readable before they fire** (Ian's boss rule, extended to traps: fair as the player sees it):
 
 | Trap | Trigger | Tell | Answers (any that meets the condition) |
 | --- | --- | --- | --- |
-| Dart slit | stone pressure plate | Slits at ankle height; the plate sits on a chiseled glyph tile | Step round it, break the plate from range, block the slit, take it on a shield |
-| Flame slit | tripwire | The string shows; soot streaks under the slit | Cut the string, fire resistance, a bucket |
+| Trap turret, darts | stone pressure plate, or its sight cone | A brass muzzle at ankle height; a click and a puff of dust about 10 ticks before it fires | Step round it, block its line, take it on a shield, or dig round and empty its hidden ammo store |
+| Trap turret, flame (a later launcher) | tripwire | The string shows; soot streaks under the muzzle | Cut the string, fire resistance, a bucket, empty its store |
 | Sand fall | plate | Vanilla falling-dust particles drift from the sand overhead | Don't stand under it, prop the ceiling, run |
 | Spike pit | cracked sandstone floor | Cracked tiles in a line; a hollow step sound | Jump, bridge, slow fall; pointed dripstone points up at the bottom |
 | Crushing corridor (YUNG) | timed | Grinding sound, scrape marks | Time the gap |
@@ -169,22 +169,18 @@ Artifacts set (Cloud in a Bottle, Helium Flamingo, Aqua-Dashers, Bunny Hoppers; 
 That's Terraria's sandstorm-bottle and flying-carpet role. It also holds a Spirit Orb and a Starwatch chart page. No
 vanilla gear. YUNG's own tables carry a golden sword, diamond horse armour and emeralds; the remap must keep them out.
 
-**The guardian** (optional, Call 2). A mini-guardian, not a rung. A sand-wrapped warden chained to a great balance in
-the deep chamber. **Verb: tip the scales.** On its plinth it can't be hurt. Load the far pan past its weight and the
-chain hauls it into the air, where its core is open. The pan leaks sand, so the lift lasts only a few seconds. The
-test is a weight: blocks, loot from the chests, a friend standing on the pan, a summoned creature. Anything heavy
-counts. It doesn't collide with the ladder (`docs/bosses/README.md`): the Keeper is lured under a sluice, the Dragon is
-winched by harpoon, the Regent's dampers are cranked; nothing else is won with weight.
+**No guardian** (Ian, 2026-11-30). The traps and the star chart are the whole challenge. (The sketch had a small
+off-ladder guardian, "tip the scales": a warden on a balance, beaten by loading the far pan. It is not kept.)
 
-**Build path (recommended: retheme YUNG's, keep the Reliquary).**
+**Build path (Ian's choice: retheme YUNG's, keep the Reliquary).**
 1. Turn the set back on: undo the frequency-0 override in Exile Wilderness data. Give it a ring floor (biome tag
    or `data/exile_wilderness/rings/structures.json`) and an `adopted.json` entry for name, title and map record.
    Change the `bosses.csv` rows 125-126 from `cut` to `loot`.
 2. A Lithostitched processor addition on `betterdeserttemples:main`: swap its concrete and wool accents and banners
    to the ruin palette (verdigris, cut copper, the `ruin` decor palette's roles), and swap any block the ledger cuts.
 3. Add three pieces to its pools (sand-fall gallery, Hollowed tunnel, star chamber) as NBT in exile-wilderness,
-   through Lithostitched's pool additions (check its modifier list in the boot). Its `mobs/pharaoh` element becomes
-   the guardian's spawn point; husks get a Systema name.
+   through Lithostitched's pool additions (check its modifier list in the boot). Its `mobs/pharaoh` element is dropped (no
+   guardian); husks get a Systema name. A processor swaps the templates' dispensers for trap turrets (#1197).
 4. The Reliquary stays as the small tomb (brush the drift, beat one plate). Its verb is different, so the two count
    as two roads under the many-roads principle, not a duplicate.
 - **Alternative:** grow `ReliquaryBuilder` (151 lines) in code into the full pyramid. That gives full control and
@@ -237,13 +233,14 @@ lava glow through floor grates on forge layers, soul lanterns rarely on the deep
 8 blocks, with dark gaps between. Candle clusters double as spawn anchors (Terraria's water candle):
 `FoundrySpawns` prefers a dark cell within 12 blocks of one. Light then tells you where monsters come from.
 
-**Traps** (one shared block with the pyramid; see Call 5):
-- Plate-and-slit halls: dart slits in long halls, on stone pressure plates that sit on chiseled tiles.
+**Traps** (the same trap turrets as the pyramid; Call 5):
+- Plate-and-turret halls: trap turrets in long halls, on stone pressure plates that sit on chiseled tiles, each fed
+  from an ammo store behind the wall that a player can dig to and empty.
 - Spike pits: a cracked-tile floor over a pit of upward pointed dripstone (vanilla, kept). A new `PIT` kind beside
   the existing `COLLAPSE`.
 - Steam vents on forge layers, if the fumarole vent block from `docs/biomes.md` is built (it puffs steam on a timer you
   can see).
-- The Rivet Sentry from #56 is the mob version of the dart slit: one look, two forms.
+- The Rivet Sentry from #56 is the mob version of the trap turret: one look, two forms.
 
 **Denizens.** #56's roster goes in through the existing data (`foundry_spawns/<level>.json`). Add a level key per
 room kind (cells, ossuary, archive) and per act for the deep layers (`deep_act8` after the Second Starfall). That
@@ -271,29 +268,29 @@ first into layout, passages and rooms, each under 600 lines, per #602), `Foundry
    Half its stone family is never placed. Sketch 2.
 3. **Trap primitives are thin across the pack.** Dispenser and piston are cut for Create (`vanilla.csv` l.342, 347),
    and Supplementaries' redstone blocks are off (`pack/config/supplementaries-common.toml`). The pyramid, the
-   Foundry, the jungle temple's swaps and the hangars all need one shared dart-slit answer (Call 5).
+   Foundry, the jungle temple's swaps and the hangars all need one shared answer: the turret core's trap mode (Call 5, #1197).
 4. **Foundry denizens are vanilla stand-ins** (#56 open). The labyrinth won't feel like its own place until they land.
 5. **Foundry chests are shared vanilla chests** in the structure every player starts in, though Lootr is in the pack.
-6. **"Key from elsewhere" structures are designed, not built.** The biome-key vaults (Acts 5-9), the Terramity Trial
+6. **"Key from elsewhere" structures are designed, not built.** The Foundry's Cast Lock vaults (as designed; the ring vaults, #1179, were not kept), the Terramity Trial
    Spire (S5), the hangar keys (Act 9). The verb exists only as the Cast Key, found in the Foundry itself.
 7. **Nothing changes in the Foundry after the Second Starfall.** Terraria's dungeon gets new monsters after Plantera.
    One roster file per act fixes it.
 8. **No sky chest before the Aether.** The overworld's only floating-island piece is the Act 9 Skyland anchor; flight
    items have no early reward to fly to. Low priority: the Aether covers it at Acts 5-7.
 
-## Calls for Ian
+## Calls for Ian (ruled 2026-11-30)
 
-1. **How to build the pyramid.** (a) Turn YUNG's Better Desert Temples back on and retheme it with processors and
-   three of our own pieces, keeping the Reliquary as the small tomb. (b) Grow the Reliquary in code into the full
-   pyramid and leave YUNG's off. (c) Make the Reliquary the cap and put YUNG's rooms under it. **Default: (a).** It's
-   the cheapest, its loot is already remapped, and the two verbs differ (trap run versus brushing).
-2. **A guardian in the pyramid?** (a) None: the traps and the puzzle are the challenge. (b) A mini-guardian, "tip the
-   scales". (c) Reuse a Legendary Monsters boss. **Default: (b)**, kept small and off the ladder.
-3. **How far the Foundry rework goes.** (a) Dressing only: palette, room kinds, traps, lighting, on the current
-   lattice. (b) Also the layout: long halls, sloping halls, one atrium. **Default: (b).** "Look more dungeon like" is
-   mostly about shape. Only new worlds get it either way.
-4. **Lootr chests in the Foundry** (per-player loot)? **Default: yes.**
-5. **Dart traps.** (a) Re-allow the vanilla dispenser as a world-only trap block: a `hide` row, drops nothing, no
-   recipe. YUNG's and Terramity's templates then work as shipped. (b) Our own small dart-slit block (bolt and flame
-   forms) in Exile Wilderness, swapped in by processor. **Default: (a)** for zero code. The risk: when wiring replaces
-   redstone (#22), the dust that drives these traps must keep working in placed structures. If it won't, (b).
+1. **How to build the pyramid.** Ruled: **(a)**, turn YUNG's Better Desert Temples back on, retheme it with processors
+   and three pieces of ours, and keep the Reliquary as the small tomb. (b) was growing the Reliquary in code; (c) the
+   Reliquary as the cap over YUNG's rooms.
+2. **A guardian in the pyramid?** Ruled: **none**. The traps and the puzzle are the challenge.
+3. **How far the Foundry rework goes.** Ruled: **(b)**, the dressing and the layout (long halls, sloping halls, one
+   atrium). Only new worlds get it.
+4. **Lootr chests in the Foundry** (per-player loot): **yes** (the default, with (b)).
+5. **Dart traps.** Ruled, Ian's own option: **"Use our turret system from base defence?"** The turret core
+   (`exile_core/defense/TurretBlockEntity`, `Turrets` in exile-rules) gets a **trap mode**, set only by structure
+   templates. It targets players in its cone or on a plate signal in place of `Enemy` mobs, gives a click and a puff
+   of dust about 10 ticks before it fires, draws from a hidden ammo store behind the wall (finite, and emptied by a
+   player who digs round to it), and drops nothing. Darts are tipped arrows on the arrow launcher; flame and bolts can
+   come later as launchers. A processor swaps YUNG's and Terramity's dispensers for trap turrets, so the dispenser stays
+   cut and wiring (#22) never has to drive placed redstone (#1197).

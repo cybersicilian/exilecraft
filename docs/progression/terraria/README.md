@@ -33,8 +33,8 @@ The pack already has most of Terraria. About three in four rows are covered or p
 built. Count is not the problem either: besides the 22 rungs the pack has about 70 side fights, and Act 5 alone has
 about 20. What is missing are **verbs no system teaches yet**:
 
-- **A boss you win by talking, a boss you fish up, a boss that runs from you.** Every boss today is beaten by
-  fighting. Terraria's cultists, ocean boss and alien probe teach the other three lessons.
+- **A boss you fish up, a boss that runs from you.** Terraria's ocean boss and alien probe teach lessons no fight of
+  ours does. (A boss won by talking, the cultists' shape, was weighed and not kept: Ian, 2026-11-30.)
 - **A place that changes how you breathe.** Calamity's abyss drains breath by depth and darkness, and we have no
   place-based hazard at all. The cause is one missing hook: Exile Core's exposure model can only dose from a block
   nearby, broken or used, never from *where you are* (#1169).
@@ -43,8 +43,9 @@ about 20. What is missing are **verbs no system teaches yet**:
 - **Events that end on a boss, and a challenge night you choose.** None of our invasions ends on a boss, and there is
   no repeatable, escalating night like Terraria's two holiday moons.
 - **Carried knowledge.** Terraria's info accessories work from your pocket. Ours read out only while held.
-- **Town reasons:** bounties on rare creatures, bestiary completion that pays, locked vaults, and somewhere to wake
-  besides the Wake Hall.
+- **Town reasons:** bounties on rare creatures and bestiary completion that pays. (Locked vaults and wake points at
+  town pylons were weighed and not kept.)
+- **Set pieces:** a trap-filled pyramid, and a Sunken Foundry that reads as a dungeon (Ian's follow-up; § Structures).
 
 Almost everything else either fits a system we have or is skipped for a stated reason. The skips are mostly stat-only
 items (rule 2), duplication and infinite resources before Act 7 (rule 5), a second currency or second meter (rule 1),
@@ -69,7 +70,7 @@ changes the world is the Dragon.
 | The dungeon's guardian | Beat the guardian to open the dungeon | | The Foundry Keeper opens the Sunken Foundry | 4 |
 | The underworld boss | The last boss before Hardmode | Brimstone, the underworld rework | The Slag Regent in the Nether; the Gale Orrery in the sky | 5 |
 | | | More bosses before Hardmode | The Warden, the Wither, and pinned mods' bosses (Mowzie's, Twilight Forest, Goety, Iron's) | 5 to 7 |
-| The cultist at the dungeon door | Faithful who serve the end | | **The Cairn-Speaker** (new, #1163), as the Hollowed's own boss | 7 |
+| The cultist at the dungeon door | Faithful who serve the end | | None: the Wither stays the Hollowed's boss (Ian, 2026-11-30: #1163 not kept) | 7 |
 | Hardmode: the world changes, new ores appear | The world gets harder and richer | Calamity's astral meteor | The Seal breaks; the Second Starfall, the Starwake against the Dissonance, ore around meteors | 8 to 9 |
 | The ocean boss fished up with bait | Fish the boss up | Calamity's sea serpents and sea duke | **A boss catch** for the water bosses we have (new, #1165) | 4 to 5 |
 | The gel queen of the Hallow | Optional | | The Gleam Consort (side) | 9 |
@@ -95,11 +96,11 @@ the *beats*:
 
 | Terraria or mod beat | What it means there | Our thread | What we do |
 | --- | --- | --- | --- |
-| The cultists at the dungeon door work to bring the final boss | People who worship the end | **The Hollowed** | Their arc has no climax: raiders in Acts 1 to 6, defectors from Act 7. **The Cairn-Speaker** (#1163) gives them one. Right after the Wither falls, it calls the faithful to prove the creed still holds. You can win the fight by turning its followers, and those followers are the first defectors, so the defector arc starts in a fight you chose to win by talking |
+| The cultists at the dungeon door work to bring the final boss | People who worship the end | **The Hollowed** | Raiders in Acts 1 to 6, defectors from Act 7, as the story doc writes it. Their climax is the Wither they built, and after it the defectors who move in, with no fight of their own (a Hollowed boss, #1163, was not kept) |
 | A message announces each world change | The world tells you something changed | The sky (each act's row in the story doc) | The sky does it, without words. At most a one-line notice in the Ledger's voice at the three world changes (the Starfall nights begin, the Seal breaks, the stars come back) |
 | Calamity's engineer built the mechanical bosses and talks through lab terminals | An absent maker who left war machines and logs | **The order**, the Archon | Already ours: the hangar logs at Act 9 and the Pod Log. Borrow the terminal: each hangar's log is a lectern that the war engine's death unlocks, in the Archon's voice (data on the lore-book format, #45) |
 | The alien probe flees to call its fleet | The world's watchers report you | **The Starwatch** | **The Surveyor** (#1164): the astronomers' instruments still report the Second Starfall to no one, and the first report in centuries is about you |
-| Calamity's witch turns on her master and moves in | An enemy changes sides | The Hollowed defectors | Already designed (#557). The Cairn-Speaker's fall is when their greetings change |
+| Calamity's witch turns on her master and moves in | An enemy changes sides | The Hollowed defectors | Already designed (#557): after the Wither falls, some Hollowed stop believing and move in |
 | The Dryad reports how far the evil has spread | Someone measures the world for you | The Starwatch, the Dissonance | The Astronomer or a survey post reads out the world's Dissonance share, a measurement the Harmonizer work already makes |
 | The gods you fight were once good | Bosses are fallen guardians | **The Reaches** | Already ours: each Reach boss is its star's keeper gone sour |
 | The evil spreads, the Hallow fights it, and you purify | The land itself is a front | **The Hollow Star** | Already ours from Act 8 (the Starwake). Before that, the Dissonance is something you *contain* (#13 comment) |
@@ -116,12 +117,11 @@ NPC. Where its shapes come in, they become conditions:
 
 | Terraria's key | Our condition | Issue |
 | --- | --- | --- |
-| A biome key opens a biome chest | A vault door answers a tuning at its plate, delivered power, or force (which burns the archive page). The cast key is one way to give the tuning | #1179 |
 | A summon item calls the challenge moon | "A toll loud enough at night" at a place: any loud enough source calls it | #1171 |
 | Bait and a biome summon the ocean boss | Lure, water body, depth and moon together; any lure that meets them works | #1165 |
-| Defeat the cultist's followers | The ward holds while followers chant; anything that stops the chanting (turned, silenced, out of earshot, asleep) breaks it | #1163 |
 | The probe escapes | A live transmitter reaches a live dish; jam, break, kill or block it | #1164 |
 | Abyss gear | Breath, pressure and light at a depth; anything that brings air or light down answers it | #1170 |
+| A dart trap's arrow | A trap turret reads as a turret: it fires after a tell at whoever is in its cone, from a hidden store; dodge the tell, block its line or empty its store | #1197 |
 | Bounty proof is the kill | Proof of the species: a kill, a sketch, a print or a jarred specimen | #1177 |
 
 ## Structures: the pyramid and the dungeon
@@ -138,7 +138,7 @@ earlier "covered" rows were wrong, and are now partial:
   Erg (Acts 3 to 4) and gives it our story: the order buried a still-ringing fallen star under the sand to muffle it
   from the Hollow Star. The Starwatch's star chart is the puzzle that opens the deep chamber, and dead Hollowed
   robbers left a dig tunnel as a second way in. Seven traps, each with a tell before it fires. The deep chamber always
-  holds one movement accessory. An optional small guardian off the ladder: *tip the scales* (#1196).
+  holds one movement accessory. No guardian (#1196).
 - **The dungeon.** The Sunken Foundry reads as a mine or a factory. It is cast as one solid block and carved into 5 to
   9 block rooms, with 3 by 4 tubes that bend once. Every room has workshop props and one lantern. The monsters are
   vanilla stand-ins (#56), and the chests are shared vanilla ones although Lootr is in the pack. Half the Foundry stone
@@ -147,77 +147,54 @@ earlier "covered" rows were wrong, and are now partial:
   a pattern store and the Cast Lock vaults. It adds long halls, sloping halls and one atrium; lighting by room kind;
   plate traps and spike pits; monster rosters by room and by act (new ones after the Second Starfall, as Terraria's
   dungeon changes after its jungle boss); a see-through portcullis at the Keeper's gate; and per-player chests (#1198).
-- **Traps need a primitive.** The dispenser and piston are cut for Create, and Supplementaries' redstone blocks are
-  off. The default is a world-only dispenser that drops nothing; our own dart slit if wiring (#22) breaks it (#1197).
+- **Traps are turrets.** The dispenser and piston are cut for Create, and Supplementaries' redstone blocks are off.
+  Ian's answer: our base-defence turrets. The turret core gets a trap mode: it targets players in its cone after a
+  tell and draws from a hidden ammo store, which a player can dig round to and empty (#1197).
+
+Ian ruled: retheme YUNG's with no guardian; rework the Foundry's dressing and layout; per-player chests; trap turrets.
 
 ## The build list
 
-The ranked gaps from all four slices, merged and deduplicated. *Default* means the slice's recommendation is applied
-unless Ian says otherwise; *call* means it waits on his verdict.
+The ranked gaps from all five slices, merged and deduplicated. *State* is Ian's ruling of 2026-11-30 (*kept* or
+*not kept*) or, where there was no call, *default* (the slice's recommendation, applied).
 
 | # | What | Act | The verb | Size | Owner | Issue | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Place-based exposure trigger (AREA) | all | A dose from where you are, not what is near | S | Core | #1169 | default (the enabler for 2, 7 and the designed ash air, smog and muffling) |
-| 2 | The Deep | 5 | Bring air and light down, or build them there | M | Core, Frontier | #1170 | call |
-| 3 | The Cairn-Speaker | 7 | Win its congregation | M | Frontier | #1163 | call |
-| 4 | Contain the Dissonance by contact | 2, 8 | Decide where the sour ground stops | S | Frontier | #13 (comment) | call |
+| 2 | The Deep | 5 | Bring air and light down, or build them there | M | Core, Frontier | #1170 | kept |
+| 3 | The Cairn-Speaker | 7 | Win its congregation | M | Frontier | #1163 | not kept (#1163 closed; the Wither stays theirs) |
+| 4 | Contain the Dissonance by contact | 2, 8 | Decide where the sour ground stops | S | Frontier | #13 (comment) | kept |
 | 5 | Invasion leaders become barred minibosses | 4, 5, 7, 8 | Each event ends on its leader's verb | S | Legends, Frontier | #1166 | default |
 | 6 | The Thrummother gets Settling-ring sites | 2 | (unchanged: read her dance) | S | Frontier | #53 (comment) | default |
-| 7 | The Long Toll | 6, 7 | Choose the night and how deep to hold | M | Legends | #1171 | call |
-| 8 | The Surveyor | 9 | Run it down before it reports | M | Frontier | #1164 | call |
-| 9 | A boss catch | 4, 5 | Fish the boss up | S | Tide, Frontier | #1165 | default (the three water bosses only) |
-| 10 | Rare-creature bounties | 1+ | Hunt or record one named rare creature | S-M | Legends | #1177 | default |
+| 7 | The Long Toll | 6, 7 | Choose the night and how deep to hold | M | Legends | #1171 | kept |
+| 8 | The Surveyor | 9 | Run it down before it reports | M | Frontier | #1164 | kept |
+| 9 | A boss catch | 4, 5 | Fish the boss up | S | Tide, Frontier | #1165 | kept (the three water bosses) |
+| 10 | Rare-creature bounties | 1+ | Hunt or record one named rare creature | S-M | Legends | #1177 | kept |
 | 11 | Museum prestige opens shops | 2+ | Completion pays | S | Commons | #1178 | default |
-| 12 | Carried instruments feed the HUD; an instrument case | 1 to 6 | Carry once, read always | S-M | Core | #1174 | call |
-| 13 | Sealed archive vaults that answer a condition | 3 to 6 | Open it by tuning, power or force | M | Wilderness | #1179 | call |
-| 14 | The Wreckers, the Backlash, the Sour Moon, sour rain | 2 to 7 | Wall the shore; guard a working machine; a sour night; a dosing storm | S each | Legends, Core | #1172 | call (the Wreckers and the moon) |
-| 15 | Charge cells as a third ammo kind | 3, 7 | Arm from your grid | M | Tinkers, Core | #1173 | call (reopens part of the powered-gear cut) |
-| 16 | Relay pylons as wake points; Recall may step to them | 4, 5 | Wake where the town is happy | M | Commons | #1180 | call (touches #29's no-teleport rule) |
-| 17 | Lineage at the Starforge | 10 | One tool that remembers every keeper | M | Tinkers | #1175 | call |
-| 18 | Worn flask, hearts fitted at the pod, a fed fairy | 1 to 10 | Small conveniences with a story | S each | Core | #1176 | default, hearts a call |
-| 19 | Flail and yoyo on existing parts | 2 | Whirl and hurl; steer a tethered blade | S | Tinkers | #542 (comment) | call |
-| 20 | The Hollow relic | all | Prove it in Hollow | S | Frontier | #1167 | call |
+| 12 | Carried instruments feed the HUD; an instrument case | 1 to 6 | Carry once, read always | S-M | Core | #1174 | kept |
+| 13 | Sealed archive vaults that answer a condition | 3 to 6 | Open it by tuning, power or force | M | Wilderness | #1179 | not kept (#1179 closed; the Foundry's Cast Locks stay as designed) |
+| 14 | The Wreckers, the Backlash, the Sour Moon, sour rain | 2 to 7 | Wall the shore; guard a working machine; a sour night; a dosing storm | S each | Legends, Core | #1172 | kept (the Wreckers and the Sour Moon) |
+| 15 | Charge cells as a third ammo kind | 3, 7 | Arm from your grid | M | Tinkers, Core | #1173 | kept (cells only; the powered tools and armour cut stands) |
+| 16 | Relay pylons as wake points; Recall may step to them | 4, 5 | Wake where the town is happy | M | Commons | #1180 | not kept (#1180 closed; #29 stands) |
+| 17 | Lineage at the Starforge | 10 | One tool that remembers every keeper | M | Tinkers | #1175 | kept |
+| 18 | Worn flask, hearts fitted at the pod, a fed fairy | 1 to 10 | Small conveniences with a story | S each | Core | #1176 | kept (hearts at the pod); the rest default |
+| 19 | Flail and yoyo on existing parts | 2 | Whirl and hurl; steer a tethered blade | S | Tinkers | #542 (comment) | default |
+| 20 | The Hollow relic | all | Prove it in Hollow | S | Frontier | #1167 | not kept (#1167 closed) |
 | 21 | Named quest fish of the day; regional crates | 0 to 5 | Catch today's fish; fish a region for its goods | S | Tide, Commons | #1182 | default |
-| 22 | Terrarium room, festivals, town pets, underground trader, blade in the stone, music cylinders | 0 to 3 | Small town life and finds | S each | Core, Commons, Legends, Wilderness | #1181 | default, music a call |
+| 22 | Terrarium room, festivals, town pets, underground trader, blade in the stone, biome music disks | 0 to 3 | Small town life and finds | S each | Core, Commons, Legends, Wilderness | #1181 | default; music becomes **biome music disks** (Ian's own option) |
 | 23 | The Occultor and the Meridian share a verb | 7, 10 | (collision fix) | S | Frontier | #1168 | default: the Occultor changes |
 | 24 | Starfall nights: race to the hot crater | 1, 8 | Get there before it cools | M | Frontier | #952 (comment) | already planned |
 | 25 | Wiring, lean first slice | 3 | Wire a signal to a door or a block | L | Core | #22 (comment) | already planned |
-| 26 | The trap-filled pyramid | 3, 4 | Read each trap's tell; solve the star chart; tip the scales | M | Wilderness | #1196 | Ian's ask; build path a call |
-| 27 | The Sunken Foundry reads as a dungeon | 0 to 4 | Halls, cells, cisterns and vaults; traps; per-player chests; rosters by act | M-L | Frontier | #1198 | Ian's ask; layout a call |
-| 28 | A dart-trap primitive for structures | all | (enabler for 26 and 27) | S | Wilderness, vanilla family | #1197 | call |
+| 26 | The trap-filled pyramid | 3, 4 | Read each trap's tell; solve the star chart | M | Wilderness | #1196 | kept: retheme YUNG's, no guardian |
+| 27 | The Sunken Foundry reads as a dungeon | 0 to 4 | Halls, cells, cisterns and vaults; traps; per-player chests; rosters by act | M-L | Frontier | #1198 | kept: dressing and layout, per-player chests |
+| 28 | Trap mode for the turret core | all | Fire at players after a tell, from a hidden store (enabler for 26 and 27) | S | Core | #1197 | kept: the turret core's trap mode (Ian's idea) |
 
 The tracker for all of them is #1183.
 
-## Calls for Ian
+## Calls for Ian (ruled)
 
-Each slice ends with its own calls (twenty in all). These are the ones that are truly his. The rest carry the
-slice's recommended default, listed under *State* above.
-
-1. **The Hollowed's boss** (#1163): (a) the Cairn-Speaker, won by turning its followers; (b) a plain Hollowed
-   war-priest fight; (c) none, the Wither is their boss. Recommend (a).
-2. **Travel between towns** (#1180, #29): (a) #29 as it stands: trains, carts, gliders, and Recall only after the
-   Recurrence; (b) restored pylons as wake points only; (c) (b), and Recall may step to them; (d) Recall earlier
-   (Act 5) with (c). Recommend (c).
-3. **Charged weapons** (#1173): (a) keep the 28 Nov cut, so Fulgurium's weapons at Act 10 stay the only charged gear;
-   (b) cells as a third ammo kind for guns and turrets only; (c) reopen powered tools and armour as prefabs.
-   Recommend (b).
-4. **The Dissonance** (#13): (a) slow spread, Harmonizer only; (b) spread by contact, which terrain and several lenses
-   can stop; (c) off by default. Recommend (b).
-5. **The Deep** (#1170): (a) a depth hazard at Act 5 with a sealed-room diving bell; (b) no rule, so the oceans stay
-   their mods' content. Recommend (a).
-6. **Challenge nights and new events** (#1171, #1172): the Long Toll; the Wreckers as a fourteenth invasion; the Sour
-   Moon in place of Enhanced Celestials' blood moon. Recommend all three.
-7. **Capstones and keepsakes** (#1175, #1167, #1176): Lineage at the Starforge; the Hollow relic; Heart Containers
-   fitted at the pod. Recommend all three.
-8. **Town finds** (#1179, #1174, #1181): sealed vaults; carried instruments on the HUD; music cylinders. Recommend
-   vaults and instruments; music cylinders only if you want another collection set.
-9. **The pyramid** (#1196): (a) turn YUNG's Better Desert Temples back on, retheme it and add three pieces of ours,
-   keeping the Reliquary as the small tomb; (b) grow the Reliquary into the full pyramid in code; (c) the Reliquary as
-   the cap with YUNG's rooms under it. Recommend (a), with the small guardian.
-10. **The Foundry rework** (#1198): (a) dressing only, on today's lattice; (b) dressing and layout (long and sloping
-   halls, an atrium). Recommend (b), and per-player chests. Either way only new worlds get it.
-11. **Dart traps** (#1197): (a) the dispenser back as a world-only trap block that drops nothing; (b) our own dart
-   slit. Recommend (a), and (b) if wiring (#22) can't drive placed traps.
+Ian ruled every call on 2026-11-30. The record is [DESIGN-CALLS.md](../DESIGN-CALLS.md) § "Terraria and its mods" and
+#1183; *State* in the build list above follows it.
 
 Smaller defaults, open to override: mob statues stay decor and Act 7's infinite mob drops come only from bestiary
 data cores; no tax or charter dividend (rule 8, active play); no boss duo, hidden superboss, Rage meter,
