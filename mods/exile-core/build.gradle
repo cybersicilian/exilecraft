@@ -56,6 +56,7 @@ neoForge {
                 withMagic: ['botania', 'ars_nouveau', 'neovitae', 'patchouli', 'modonomicon', 'create',
                             'create_dragons_plus', 'create_enchantment_industry'],
                 withCelestech: ['celestech'],
+                withLetsDo: ['herbalbrews', 'vinery', 'foundation', 'architectury'],
             ].findAll { flag, ids -> project.hasProperty(flag) }.values().flatten()
             systemProperty 'exile.congruency.optionalMods', optional.join(',')
         }
@@ -125,6 +126,15 @@ dependencies {
     if (project.hasProperty('withCC')) localRuntime 'maven.modrinth:gu7yAYhd:2jhB1Ii4'
     // Pack-pinned Farmer's Delight 1.3.4 (Modrinth R2OftAxM, version XTVZDOol), optional: CookingPotMealMixin's target (#497).
     if (project.hasProperty('withFarmersDelight')) localRuntime 'maven.modrinth:R2OftAxM:XTVZDOol'
+    // Pack-pinned Let's Do HerbalBrews 1.1.4 (Eh11TaTm/kGYbyn9P) and Vinery 1.5.6 (1DWmBJVA/NmoLFrhq) with Foundation
+    // 1.1.0 (fUmGbGfK/eJNr3phb) and Architectury 13.0.12 (lhGA9TYQ/xGfBrBzj), optional: HandFedGameTest's kettle and
+    // barrel cases (world/WorldlyVessels, #993).
+    if (project.hasProperty('withLetsDo')) {
+        localRuntime 'maven.modrinth:Eh11TaTm:kGYbyn9P'
+        localRuntime 'maven.modrinth:1DWmBJVA:NmoLFrhq'
+        localRuntime 'maven.modrinth:fUmGbGfK:eJNr3phb'
+        localRuntime 'maven.modrinth:lhGA9TYQ:xGfBrBzj'
+    }
     // Other pack mods this one integrates with go here, e.g. compileOnly for an API, localRuntime to test with it.
     // First Aid New 1.3.6+neoforge1.21.1 (project yNbhkSj2, version WLe7DUE0; API LGPL-2.1, mod GPL-3.0).
     // A soft dependency: only body/compat names its classes, behind ModList.isLoaded("firstaid").

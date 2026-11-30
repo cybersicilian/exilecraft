@@ -7,6 +7,12 @@
     { "id": "farmersdelight:tomatoes", "required": false },
     { "id": "farmersdelight:tomatoes_on_rope", "required": false },
     { "id": "create_stats:blueberry_bush", "required": false },
-    { "id": "ars_nouveau:sourceberry_bush", "required": false }
+    { "id": "ars_nouveau:sourceberry_bush", "required": false },
+    { "id": "vinery:red_grape_bush", "required": false },
+    { "id": "vinery:white_grape_bush", "required": false },
+    { "id": "vinery:savanna_grape_bush_red", "required": false },
+    { "id": "vinery:savanna_grape_bush_white", "required": false },
+    { "id": "vinery:taiga_grape_bush_red", "required": false },
+    { "id": "vinery:taiga_grape_bush_white", "required": false }
   ]
 }

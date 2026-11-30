@@ -105,6 +105,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
         com.cybersicilian.exile_core.keep.KeptState.init(modBus);
         com.cybersicilian.exile_core.world.FiniteWorld.init(modBus);
+        com.cybersicilian.exile_core.world.WorldlyVessels.init(modBus);
         // The data tables a recipe viewer reads, shared with joining clients (viewer/ViewerTables).
         com.cybersicilian.exile_core.viewer.ViewerTables.init(modBus);
         com.cybersicilian.exile_core.viewer.ViewerTables.shareCore();

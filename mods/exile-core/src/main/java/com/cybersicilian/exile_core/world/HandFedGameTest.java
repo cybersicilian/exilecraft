@@ -10,7 +10,9 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -22,8 +24,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * The keg used by hand (#498): wheat laid in goes to its inputs, an empty hand takes it back. Names the keg by id
- * only, so the test passes (skips) without Brewin' and Chewin'.
+ * The keg used by hand (#498): wheat laid in goes to its inputs, an empty hand takes it back. Let's Do's tea kettle
+ * and fermentation barrel through the handlers {@link WorldlyVessels} gives them (#993): one item laid in through the
+ * top, the finished goods taken from the bottom. Names every vessel by id only, so each test passes (skips) without its
+ * mod; {@code -PwithLetsDo} puts HerbalBrews and Vinery on the GameTest server.
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -59,6 +63,55 @@ public final class HandFedGameTest {
             HandFed.use(helper.getLevel(), pos, player, InteractionHand.MAIN_HAND);
             if (!player.getMainHandItem().is(Items.WHEAT) || !top.getStackInSlot(0).isEmpty()) {
                 helper.fail("An empty hand should take the wheat back");
+                return;
+            }
+            helper.succeed();
+        });
+    }
+
+    /** Wheat goes to the kettle's first ingredient slot (1); a cup of tea in its output (0) comes out to the hand. */
+    @GameTest(template = "empty")
+    public static void teaKettleTakesAndGivesByHand(GameTestHelper helper) {
+        layInAndServe(helper, "herbalbrews:tea_kettle", new ItemStack(Items.WHEAT, 3), 1, 0);
+    }
+
+    /** An empty wine bottle goes to the barrel's bottle slot (4); a finished wine in its output (5) comes out. */
+    @GameTest(template = "empty")
+    public static void fermentationBarrelTakesAndGivesByHand(GameTestHelper helper) {
+        Item bottle = BuiltInRegistries.ITEM.get(ResourceLocation.parse("vinery:wine_bottle"));
+        layInAndServe(helper, "vinery:fermentation_barrel", new ItemStack(bottle, 3), 4, 5);
+    }
+
+    private static void layInAndServe(GameTestHelper helper, String vessel, ItemStack held, int inputSlot, int outputSlot) {
+        Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(vessel));
+        if (block == Blocks.AIR || held.isEmpty()) {
+            helper.succeed();
+            return;
+        }
+        Arena.whenLoaded(helper, new BlockPos(-1, 0, -1), new BlockPos(3, 3, 3), () -> {
+            BlockPos rel = new BlockPos(1, 2, 1), pos = helper.absolutePos(rel);
+            helper.setBlock(rel, block);
+            if (!(helper.getLevel().getBlockEntity(pos) instanceof Container inv)) {
+                helper.fail(vessel + " has no container block entity");
+                return;
+            }
+            Item laid = held.getItem();
+            ServerPlayer player = FakePlayerFactory.get(helper.getLevel(), BREWER);
+            player.setItemInHand(InteractionHand.MAIN_HAND, held);
+            if (!HandFed.use(helper.getLevel(), pos, player, InteractionHand.MAIN_HAND)) {
+                helper.fail(vessel + " took nothing by hand: no item handler on its top");
+                return;
+            }
+            if (!inv.getItem(inputSlot).is(laid) || player.getMainHandItem().getCount() != 2) {
+                helper.fail("One " + laid + " should sit in " + vessel + "'s slot " + inputSlot + ", two in the hand");
+                return;
+            }
+            ItemStack finished = new ItemStack(Items.POTION);
+            inv.setItem(outputSlot, finished.copy());
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            HandFed.use(helper.getLevel(), pos, player, InteractionHand.MAIN_HAND);
+            if (!player.getMainHandItem().is(Items.POTION) || !inv.getItem(outputSlot).isEmpty()) {
+                helper.fail("An empty hand should take " + vessel + "'s finished goods from its bottom");
                 return;
             }
             helper.succeed();
