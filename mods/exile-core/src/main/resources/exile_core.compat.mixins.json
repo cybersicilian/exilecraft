@@ -6,6 +6,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "astikor.UsePlowCriterionMixin",
+    "astikor.SeedDrillPlaceCriterionMixin",
     "computercraft.TurtleToolDamageMixin",
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
