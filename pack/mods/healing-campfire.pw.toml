@@ -1,6 +1,6 @@
 name = "Healing Campfire"
 filename = "healingcampfire-1.21.1-7.1.jar"
-side = "server"
+side = "both"
 
 [download]
 url = "https://cdn.modrinth.com/data/kOuPUitF/versions/E9jEONlE/healingcampfire-1.21.1-7.1.jar"

@@ -1,6 +1,6 @@
 name = "Almanac"
 filename = "almanac-neoforge-1.21.1-1.26.11.1.jar"
-side = "server"
+side = "both"
 
 [download]
 url = "https://cdn.modrinth.com/data/Gi02250Z/versions/hvOxynOa/almanac-neoforge-1.21.1-1.26.11.1.jar"
