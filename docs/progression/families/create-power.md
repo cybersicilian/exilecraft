@@ -30,7 +30,7 @@ rotation and gave 720 kW). With `fe_at_max_rpm = 96`, the alternator gives 144 k
 192 kW for 164 kW of rotation (85%), so a motor driving an alternator loses 25%. The electric pump now draws 12 kW
 instead of 240 kW.
 
-Kept per job: **wire** CA connectors and spools; **alternator and motor** CA; **battery** CA modular accumulator (Act 3),
+Kept per job: **wire** IE's LV and MV coils and connectors (CA's connectors, festive spool and redstone relay cut 2026-11-30, #1044, IE call 4a; CA's spools stay as the coil part in its machines); **alternator and motor** CA; **battery** CA modular accumulator (Act 3),
 Advanced Electricity HV battery (Act 4, HV only); **charger** CA tesla coil; **lamps and fittings** Advanced
 Electricity; **solar** New Age basic solar heating plate; **wind** Create's windmill bearing into a CA alternator;
 **liquid-fuel heater** Diesel's burner; **combustion engine** Diesel's engine and modular engine; **fission** Oritech's

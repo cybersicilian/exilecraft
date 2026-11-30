@@ -24,12 +24,6 @@
   "createaddition:modular_accumulator": {
     "build": 10
   },
-  "createaddition:connector": {
-    "build": 2
-  },
-  "createaddition:large_connector": {
-    "build": 3
-  },
   "createaddition:portable_energy_interface": {
     "build": 8
   }

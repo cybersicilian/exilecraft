@@ -17250,6 +17250,10 @@
       "required": false
     },
     {
+      "id": "createaddition:connector",
+      "required": false
+    },
+    {
       "id": "createaddition:connector_old",
       "required": false
     },
@@ -17274,11 +17278,23 @@
       "required": false
     },
     {
+      "id": "createaddition:festive_spool",
+      "required": false
+    },
+    {
       "id": "createaddition:gold_goblet",
       "required": false
     },
     {
+      "id": "createaddition:large_connector",
+      "required": false
+    },
+    {
       "id": "createaddition:liquid_blaze_burner",
+      "required": false
+    },
+    {
+      "id": "createaddition:redstone_relay",
       "required": false
     },
     {
@@ -17287,6 +17303,10 @@
     },
     {
       "id": "createaddition:seed_oil_bucket",
+      "required": false
+    },
+    {
+      "id": "createaddition:small_light_connector",
       "required": false
     },
     {
@@ -33647,10 +33667,6 @@
     },
     {
       "id": "immersiveengineering:redstone_acid_fluid_block",
-      "required": false
-    },
-    {
-      "id": "immersiveengineering:redstone_breaker",
       "required": false
     },
     {

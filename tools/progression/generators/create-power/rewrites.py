@@ -3,6 +3,8 @@ T = lambda t: {"tag": t}
 I = lambda i: {"item": i}
 
 # --- Crafts & Additions: bronze (Act 3) gates the network
+for _rid in ("small_light_connector", "redstone_relay"):
+    REWRITES[f"createaddition:crafting/{_rid}"] = None  # cut with CA's wire network (#1044, IE call 4a)
 REWRITES["createaddition:mechanical_crafting/alternator"] = {
     "type": "create:mechanical_crafting", "category": "misc", "accept_mirrored": True,
     "key": {"A": I("create:andesite_alloy"), "I": T("c:plates/bronze"), "R": T("c:rods/iron"), "S": I("createaddition:copper_spool")},
@@ -11,23 +13,14 @@ REWRITES["createaddition:mechanical_crafting/electric_motor"] = {
     "type": "create:mechanical_crafting", "category": "misc", "accept_mirrored": True,
     "key": {"A": I("create:andesite_alloy"), "B": T("c:plates/bronze"), "C": I("createaddition:capacitor"), "R": T("c:rods/iron"), "S": I("createaddition:copper_spool")},
     "pattern": ["  A  ", " BSB ", "BSRSB", " BCB "], "result": {"id": "createaddition:electric_motor", "count": 1}}
-REWRITES["createaddition:crafting/connector"] = {
-    "type": "minecraft:crafting_shapeless", "category": "misc",
-    "ingredients": [T("c:rods/copper"), T("c:ingots/bronze"), T("c:slime_balls")],
-    "result": {"id": "createaddition:connector", "count": 3}}
-REWRITES["createaddition:crafting/large_connector"] = {
-    "type": "minecraft:crafting_shapeless", "category": "misc",
-    "ingredients": [T("createaddition:large_connector_usable_rods"), T("c:ingots/bronze"), T("c:ingots/bronze"), T("c:slime_balls")],
-    "result": {"id": "createaddition:large_connector", "count": 2}}
+REWRITES["createaddition:crafting/connector"] = None  # cut with CA's wire network (#1044, IE call 4a)
+REWRITES["createaddition:crafting/large_connector"] = None  # cut with CA's wire network (#1044, IE call 4a)
 for n, pat in (("capacitor_1", ["Z", "C", "T"]), ("capacitor_2", ["C", "Z", "T"])):
     REWRITES[f"createaddition:crafting/{n}"] = {
         "type": "minecraft:crafting_shaped", "category": "misc",
         "key": {"C": T("c:plates/copper"), "Z": T("c:plates/zinc"), "B": T("c:plates/bronze"), "T": I("minecraft:redstone_torch")},
         "pattern": [pat[0] + "B", pat[1] + " ", pat[2] + " "], "result": {"id": "createaddition:capacitor", "count": 1}}
-REWRITES["createaddition:crafting/festive_spool"] = {
-    "type": "minecraft:crafting_shapeless", "category": "misc",
-    "ingredients": [I("createaddition:copper_spool"), T("c:dusts/redstone"), T("c:dyes/green")],
-    "result": {"id": "createaddition:festive_spool", "count": 1}}
+REWRITES["createaddition:crafting/festive_spool"] = None  # cut with CA's wire network (#1044, IE call 4a)
 REWRITES["createaddition:crafting/biomass_pallet_block"] = {
     "type": "minecraft:crafting_shaped", "category": "building",
     "key": {"#": I("createbiomass:bio_pellet")}, "pattern": ["###", "###", "###"],

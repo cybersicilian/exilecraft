@@ -1931,7 +1931,10 @@ build them, and cuts the rest by data once the jar is in (`immersiveengineering`
    and overhead wire are cut (IE's first piece then opens at Act 3); (b) CA's stays and IE's coils, connectors and
    transformers are cut; (c) CA's at Act 3 and IE's from Act 4 for higher ratings (two systems for one job).
    **Recommend (a)**: Ian named the coils, and it leaves one overhead wire system across the acts. Default applied:
-   (a) when the IE family lands.
+   (a) when the IE family lands. Applied 2026-11-30 (#1044): CA's connectors, festive spool and redstone relay are cut
+   (recipes removed by rule, hidden); IE's LV connector, relay and coil open at Act 3, its redstone breaker comes back
+   as the line's redstone switch, every row that named a CA connector names IE's, and CA's copper, gold and electrum
+   spools stay as the coil part of CA's machines and Better Motors.
 5. **IE's decor as looks (#996).** Sixteen Chipped groups (`tools/progression/generators/decor/looks.json`), each
    made from the piece the pack already crafts: IE's steel door, trapdoor, fence, catwalk, catwalk stairs, ladders and
    steel sheet metal (block and slab) are looks of Alloyed's steel set (tinkering table); IE's plain, brick, tile,

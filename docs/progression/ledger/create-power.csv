@@ -11,17 +11,17 @@ createaddition,createaddition:gold_*,"Gold rod, wire, spool",item,2,Gold (Act 2)
 createaddition,createaddition:electrum_*,"Electrum ingot, nugget, block, sheet, rod, wire, spool",item,2,"Electrum (Au + Ag, Act 2) from the mixer",create:mechanical_mixer,smithing,10,keep,none,,"One electrum: Almost Unified picks the item (materials family). If it picks another mod's, these become merge"
 createaddition,createaddition:electrum_amulet,Pale Gold Amulet,item,-,Cut (gear and accessory rule),,,,cut,datapack,Exile Frontier accessories (Curios),Accessories are Frontier's; ask gear family for an idea carry-over
 createaddition,createaddition:spool,Empty Spool,item,1,Iron (Act 1),exile:engineering_bench,engineering,5,keep,none,,
-createaddition,createaddition:copper_spool,Copper Spool,item,1,Copper wire (Act 1); only useful with connectors (Act 3),exile:engineering_bench,engineering,5,keep,none,,"THE wire: one overhead FE line for the pack (Power Grid, New Age, Stats, Better Motors and Advanced Electricity cables cut)"
-createaddition,createaddition:festive_spool,Festive Spool,item,3,"Copper spool, redstone, green dye",exile:engineering_bench,engineering,15,recipe,datapack,,Biomass replaced by green dye (CA biomass cut)
-createaddition,createaddition:connector,Small Connector,block,3,Engineering 15; bronze (Act 3) in place of andesite alloy,exile:engineering_bench,engineering,15,recipe,datapack,,First FE network. From Act 7 the Oritech fork's cables join the same FE network (design call)
-createaddition,createaddition:large_connector,Large Connector,block,3,Engineering 15; bronze (Act 3); gold or electrum rods,exile:engineering_bench,engineering,15,recipe,datapack,,
-createaddition,createaddition:small_light_connector,Small Connector With Light,block,3,A connector and glass,exile:engineering_bench,engineering,15,gate,none,,
+createaddition,createaddition:copper_spool,Copper Spool,item,1,Copper wire (Act 1),exile:engineering_bench,engineering,5,keep,none,,"A coil of copper wire: the part in the alternator, motor, pump, tesla coil and portable energy interface. Overhead wire is IE's LV coil (#1044, IE call 4a)"
+createaddition,createaddition:festive_spool,Festive Spool,item,-,Cut: IE's coils are the one overhead wire (IE call 4a),,,,cut,datapack,fairylights:hanging_lights,"#1044: recipe removed by rule, hidden; CA's wire network goes with its connectors"
+createaddition,createaddition:connector,Small Connector,block,-,Cut: IE's coils are the one overhead wire (IE call 4a),,,,cut,datapack,immersiveengineering:connector_lv,"#1044: recipe removed by rule, hidden; CA's wire network goes with its connectors"
+createaddition,createaddition:large_connector,Large Connector,block,-,Cut: IE's coils are the one overhead wire (IE call 4a),,,,cut,datapack,immersiveengineering:connector_mv,"#1044: recipe removed by rule, hidden; CA's wire network goes with its connectors"
+createaddition,createaddition:small_light_connector,Small Connector With Light,block,-,Cut: IE's coils are the one overhead wire (IE call 4a),,,,cut,datapack,immersiveengineering:connector_lv,"#1044: recipe removed by rule, hidden; CA's wire network goes with its connectors"
 createaddition,createaddition:capacitor,Capacitor,item,3,Copper and zinc plates with a bronze plate (Act 3),exile:engineering_bench,engineering,15,recipe,datapack,,Gates every powered machine of the family to Act 3
 createaddition,createaddition:modular_accumulator,Accumulator,block,3,Capacitor (Act 3) and electrum wire,exile:workbench,engineering,15,gate,none,,"THE battery from Act 3 (Advanced Electricity's low-voltage battery, Power Grid, Stats banks cut); Oritech's join at Act 7; ring 4 recipe (#700)"
 createaddition,createaddition:accumulator,Accumulator (legacy),block,3,"Legacy block, no recipe",,,,hide,none,createaddition:modular_accumulator,
 createaddition,createaddition:tesla_coil,Tesla Coil,block,3,Engineering 15 at the mechanical crafter; capacitor (Act 3),create:mechanical_crafter,engineering,15,gate,none,,The one charging machine (New Age's energisers cut). Charging deoxidizes copper (electro-reduction) and charges certus (AE2)
 createaddition,createaddition:portable_energy_interface,Portable Energy Interface,block,3,Copper spool and brass casing,exile:engineering_bench,engineering,15,gate,none,,Powers contraptions (new place: a moving machine)
-createaddition,createaddition:redstone_relay,Redstone Relay,block,3,Connector and electron tube,exile:engineering_bench,engineering,15,hook,core-hook,Exile Core wiring (#22),A switch on the FE line; stays redstone-driven until wiring replaces redstone
+createaddition,createaddition:redstone_relay,Redstone Relay,block,-,Cut: IE's coils are the one overhead wire (IE call 4a),,,,cut,datapack,immersiveengineering:redstone_breaker,"#1044: recipe removed by rule, hidden; CA's wire network goes with its connectors"
 createaddition,createaddition:barbed_wire,Barbed Wire,block,1,Iron wire (Act 1),exile:workbench,construction,5,keep,none,,Passive fence that hurts; the powered one is Advanced Electricity's electric fence
 createaddition,createaddition:digital_adapter,Digital Adapter,block,3,"Engineering 15; a wired modem, a brass plate and a redstone torch",exile:engineering_bench,engineering,15,keep,none,,"Lets a computer read and set FE, stress and speed on Crafts & Additions blocks (computers family, #534)"
 createaddition,createaddition:creative_energy,Creative Generator,block,0,Creative only,,,,hide,none,,
@@ -62,8 +62,8 @@ create_new_age,create_new_age:*motor*,New Age motors and extensions,block,-,Cut:
 create_new_age,create_new_age:generator_coil,Generator Coil,block,-,Cut: second alternator,,,,cut,datapack,createaddition:alternator,
 create_new_age,create_new_age:carbon_brushes,Carbon Brushes,block,-,Cut with the generator coil,,,,cut,datapack,createaddition:alternator,
 create_new_age,create_new_age:*magnet*,"Magnets, magnetite block",block,-,Cut with the generator coil; magnetite is iron ore (ore data pack),,,,cut,datapack,createaddition:alternator,Its magnetite blobs no longer generate (biome modifier set to none)
-create_new_age,create_new_age:*wire*,New Age wires,item,-,Cut: second wire system,,,,cut,datapack,createaddition:copper_spool,
-create_new_age,create_new_age:electrical_connector,Electrical Connector,block,-,Cut: second connector,,,,cut,datapack,createaddition:connector,
+create_new_age,create_new_age:*wire*,New Age wires,item,-,Cut: second wire system,,,,cut,datapack,immersiveengineering:wirecoil_copper,
+create_new_age,create_new_age:electrical_connector,Electrical Connector,block,-,Cut: second connector,,,,cut,datapack,immersiveengineering:connector_lv,
 create_new_age,create_new_age:overcharged_*,"Overcharged iron, gold, diamond and sheets",item,-,Cut with the energisers,,,,cut,datapack,createaddition:tesla_coil,
 create_new_age,create_new_age:*circuit,Blank and Copper Circuit,item,-,Cut: second circuit part,,,,cut,datapack,create:electron_tube,
 create_new_age,create_new_age:heater,Heater,block,-,Cut: FE-to-heat for boilers repeats the burner,,,,cut,datapack,createdieselgenerators:burner,
@@ -218,9 +218,9 @@ light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:low_voltage_battery,Low Voltage Battery,block,-,Cut: second battery,,,,cut,datapack,createaddition:modular_accumulator,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:solar_panel*,"Solar panels (small, medium, large)",block,-,"Cut: one solar generator, and free power waits for Act 7",,,,cut,datapack,create_new_age:basic_solar_heating_plate,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:wind_turbine_*,"Wind turbines (small, medium, large)",block,-,Cut: wind is Create's windmill,,,,cut,datapack,create:windmill_bearing and createaddition:alternator,
-light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:subsea_*,Subsea Cable and Converter,block,-,Cut: a second cable,,,,cut,datapack,createaddition:large_connector,
-light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:wall_cable,Power Cable (concealed),block,-,Cut: a second cable,,,,cut,datapack,createaddition:connector (and the Oritech fork's cables from Act 7),
-light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:cable_*,"Cable Drum, Cable Clip",item,-,Cut with the cables,,,,cut,datapack,createaddition:copper_spool,
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:subsea_*,Subsea Cable and Converter,block,-,Cut: a second cable,,,,cut,datapack,immersiveengineering:connector_mv,
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:wall_cable,Power Cable (concealed),block,-,Cut: a second cable,,,,cut,datapack,immersiveengineering:connector_lv (and the Oritech fork's cables from Act 7),
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:cable_*,"Cable Drum, Cable Clip",item,-,Cut with the cables,,,,cut,datapack,immersiveengineering:wirecoil_copper,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:charging_station,Charging Station,block,-,Cut: second charger,,,,cut,datapack,createaddition:tesla_coil,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:diving_*,"Diving suit, helmet, leggings, boots",item,-,Cut (gear rule),,,,cut,datapack,Tinkers armor (gear family),
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:oxygen_tank*,Oxygen tanks,item,-,Cut with the diving suit,,,,cut,datapack,Tinkers armor (gear family),
@@ -243,7 +243,7 @@ light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:circuit_*,"Circuit boards, PC Workbench",item,-,Cut: a menu computer system with no job in the pack,,,,cut,datapack,the Ledger and Create's display boards (in-world surfaces),
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:security_camera,Security Camera,item,-,Cut: a menu computer system with no job in the pack,,,,cut,datapack,the Ledger and Create's display boards (in-world surfaces),
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:controller,Control Panel,item,-,Cut: a menu computer system with no job in the pack,,,,cut,datapack,minecraft:lever (Exile Core wiring later),
-light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:relay,Relay,item,-,Cut: duplicate part or tool,,,,cut,datapack,createaddition:redstone_relay,
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:relay,Relay,item,-,Cut: duplicate part or tool,,,,cut,datapack,immersiveengineering:redstone_breaker,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:resistor,Resistor,item,-,Cut: duplicate part or tool,,,,cut,datapack,create:electron_tube,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:transistor,Transistor,item,-,Cut: duplicate part or tool,,,,cut,datapack,create:electron_tube,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:capacitor,Electrolytic Capacitor,item,-,Cut: duplicate part or tool,,,,cut,datapack,createaddition:capacitor,
@@ -251,18 +251,18 @@ light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:screwdriver,Electrician's Screwdriver,item,-,Cut: duplicate part or tool,,,,cut,datapack,create:wrench,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:electric_valve,Electric Valve,item,-,Cut: duplicate part or tool,,,,cut,datapack,create:fluid_valve,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:valve_actuator,Valve Actuator,item,-,Cut: duplicate part or tool,,,,cut,datapack,create:fluid_valve,
-light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:power_box,Power Box,item,-,Cut: duplicate part or tool,,,,cut,datapack,createaddition:connector,"Power Box powers Refurbished Furniture, not in the pack"
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:power_box,Power Box,item,-,Cut: duplicate part or tool,,,,cut,datapack,immersiveengineering:connector_lv,"Power Box powers Refurbished Furniture, not in the pack"
 light_bulb_addon_create_crafts_and__addions,mechanic:ae_grid_chunk_loading,Power grids keep their chunks loaded,mechanic,-,Cut: chunk keeping is Exile Commons',,,,cut,config,Exile Commons' Outpost Deed,Config gridChunkLoading = false
 light_bulb_addon_create_crafts_and__addions,mechanic:ae_overload_and_voltage,"Wire overload, fuses, LV/HV",mechanic,3,CA wires overheat past their rating; fuses and transformers protect,,engineering,15,keep,config,,"The verb that makes copper, gold and electrum wire differ"
 create_better_motors,create_better_motors:*,Better Motors,block,-,Cut: stat tiers of the CA motor,,,,cut,datapack,createaddition:electric_motor,Tiers are bigger numbers only (rule 2). Recommend dropping the jar
 create_better_motors,create_better_motors:*alternator*,"Andesite, Copper, Brass Alternators and upgrades",block,-,Cut: stat tiers of the CA alternator,,,,cut,datapack,createaddition:alternator,
-create_better_motors,create_better_motors:heavy_connector,Heavy Connector,block,-,Cut: third connector,,,,cut,datapack,createaddition:large_connector,
+create_better_motors,create_better_motors:heavy_connector,Heavy Connector,block,-,Cut: third connector,,,,cut,datapack,immersiveengineering:connector_mv,
 create_better_motors,create_better_motors:multimeter,Multimeter,block,-,Cut: shows FE,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:power_meter,
 create_better_motors,create_better_motors:*reggarfonite*,Reggarfonite ore and metal,block,-,Cut: not a pack material; ore no longer generates,,,,cut,datapack,the materials table (no reggarfonite),Biome modifier set to none
 create_better_motors,create_better_motors:*lava*,"Lava Quartz, Lava Tube",item,-,Cut with the motors,,,,cut,datapack,createaddition:electric_motor,
 powergrid,powergrid:*,Power Grid,block,-,Cut: a second electricity system (voltage and current simulation),,,,cut,datapack,createaddition (the one FE network) and Advanced Electricity's fittings,Recommend dropping the jar
-powergrid,powergrid:*wire*,"Wires, wire connectors, wire cutters",item,-,Cut: second wire system,,,,cut,datapack,createaddition:copper_spool,
-powergrid,powergrid:*cord*,Cords and string lights,item,-,Cut: second wire system,,,,cut,datapack,createaddition:festive_spool,
+powergrid,powergrid:*wire*,"Wires, wire connectors, wire cutters",item,-,Cut: second wire system,,,,cut,datapack,immersiveengineering:wirecoil_copper,
+powergrid,powergrid:*cord*,Cords and string lights,item,-,Cut: second wire system,,,,cut,datapack,fairylights:hanging_lights,
 powergrid,powergrid:generator_*,"Generator housing, rotors, commutators, clutch",block,-,Cut: second alternator,,,,cut,datapack,createaddition:alternator,
 powergrid,powergrid:vertical_generator_housing,Vertical Generator Housing,block,-,Cut: second alternator,,,,cut,datapack,createaddition:alternator,
 powergrid,powergrid:*motor,Electric and constant-speed motors,block,-,Cut: second motor,,,,cut,datapack,createaddition:electric_motor,
@@ -283,9 +283,9 @@ powergrid,powergrid:growth_lamp,Growth Lamp,item,-,Cut: crops grow by sunlight a
 powergrid,powergrid:zinc_sheet,Zinc Sheet,item,-,Cut: second zinc sheet,,,,cut,datapack,chemlib:zinc_plate,
 powergrid,mechanic:powergrid_circuits,"Circuit design, logic parts, punch cards",mechanic,-,"Cut: logic is redstone, then Exile Core wiring",,,,cut,datapack,redstone and Create logistics (Exile Core wiring #22 later),
 create_stats,create_stats:*,Stats & Power,block,-,"Cut: its displays speak RPM, su and FE (no unit setting), and it brings a third power network",,,,cut,datapack,createaddition and Advanced Electricity (power); create:display_link and create:display_board (readouts),Recommend dropping the jar
-create_stats,create_stats:*wire*,Wires,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:copper_spool,
-create_stats,create_stats:*cable*,Cables,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:copper_spool,
-create_stats,create_stats:*connector*,Power connectors,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:connector,
+create_stats,create_stats:*wire*,Wires,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:wirecoil_copper,
+create_stats,create_stats:*cable*,Cables,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:wirecoil_copper,
+create_stats,create_stats:*connector*,Power connectors,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:connector_lv,
 create_stats,create_stats:*dynamo*,Dynamos,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:alternator,
 create_stats,create_stats:*breaker*,Breakers,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:breaker_16a,
 create_stats,create_stats:*outlet*,Outlets,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:wall_socket,
@@ -304,7 +304,7 @@ create_stats,create_stats:*_panel,Home and security panels,block,-,Cut with Stat
 create_stats,create_stats:*sensor,Sensors,block,-,Cut with Stats & Power,,,,cut,datapack,create:smart_observer,
 create_stats,create_stats:*_powered_door,Powered doors,block,-,Cut with Stats & Power,,,,cut,datapack,vanilla and decor doors,
 create_stats,create_stats:*upgrade*,Slot and stack upgrades,block,-,Cut with Stats & Power,,,,cut,datapack,stockpile tiers (storage family),
-create_stats,create_stats:*insulator,Porcelain and unfired insulators,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:connector,
+create_stats,create_stats:*insulator,Porcelain and unfired insulators,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:connector_lv,
 create_stats,create_stats:*switch,Switches,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:light_switch,
 create_stats,create_stats:*bezel,Monitor bezel,block,-,Cut with Stats & Power,,,,cut,datapack,create:display_board,
 create_stats,create_stats:industrial_alternator,Industrial Alternator,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:alternator,
@@ -355,7 +355,7 @@ create_stats,create_stats:dispatch_board,Dispatch Board,block,-,Cut with Stats &
 create_stats,create_stats:freight_manifest_clipboard,Freight Manifest Clipboard,block,-,Cut with Stats & Power,,,,cut,datapack,create:clipboard,
 create_stats,create_stats:track_feeder,Track Feeder,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:portable_energy_interface,
 create_stats,create_stats:current_collector,Current Collector,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:portable_energy_interface,
-create_stats,create_stats:section_insulator,Section Insulator,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:connector,
+create_stats,create_stats:section_insulator,Section Insulator,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:connector_lv,
 create_stats,create_stats:battle_screen_display,Battle Bridge,block,-,Cut with Stats & Power,,,,cut,datapack,create:display_board,
 create_stats,create_stats:damage_observer,Section Marker,block,-,Cut with Stats & Power,,,,cut,datapack,create:display_link,
 create_stats,create_stats:cine_camera,Cine Camera,block,-,Cut with Stats & Power,,,,cut,datapack,none needed (no job in the pack),
@@ -373,9 +373,9 @@ create_stats,create_stats:spark_crown*,Spark Crown (chunk loader),block,-,Cut wi
 create_stats,create_stats:students_manual,Student's Manual (guide book),block,-,Cut with Stats & Power,,,,cut,datapack,the Ledger,
 create_stats,create_stats:slag,Slag,block,-,Cut with Stats & Power,,,,cut,datapack,the processing chain's slag (materials family),
 create_stats,create_stats:refined_copper*,"Refined copper, sheet",block,-,Cut with Stats & Power,,,,cut,datapack,#c:ingots/copper,
-create_stats,create_stats:appliance_cord,Appliance Cord,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:copper_spool,
+create_stats,create_stats:appliance_cord,Appliance Cord,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:wirecoil_copper,
 create_stats,create_stats:hv_line,HV Line,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:electrum_spool,
-create_stats,create_stats:incomplete_*,Incomplete parts,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:copper_spool,
+create_stats,create_stats:incomplete_*,Incomplete parts,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:wirecoil_copper,
 create_stats,create_stats:biofuel_burner,Biofuel Burner,block,-,Cut with Stats & Power,,,,cut,datapack,createdieselgenerators:burner,
 create_stats,create_stats:compacted_biofuel,Compacted Biofuel,block,-,Cut with Stats & Power,,,,cut,datapack,createbiomass:bio_pellet,
 create_stats,create_stats:conductors_lens,Conductor's Lens,block,-,Cut with Stats & Power,,,,cut,datapack,create:goggles,
@@ -389,10 +389,10 @@ create_stats,create_stats:rotary_dimmer_*,Dimmers,block,-,Cut with Stats & Power
 create_stats,create_stats:load_balancer,Load Balancer,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:distribution_box,
 create_stats,create_stats:overflow_gate,Overflow Gate,block,-,Cut with Stats & Power,,,,cut,datapack,create:smart_chute,
 create_stats,create_stats:factory_logic_controller,Factory Logic Controller,block,-,Cut with Stats & Power,,,,cut,datapack,Create logistics (Exile Core wiring later),
-create_stats,create_stats:universal_power_coupler,Universal Power Coupler,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:connector,
-create_stats,create_stats:bus_duct,Bus Duct,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:large_connector,
-create_stats,create_stats:busbar_trunk,Busbar Trunk,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:large_connector,
-create_stats,create_stats:conduit_junction_box,Conduit Junction Box,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:connector,
+create_stats,create_stats:universal_power_coupler,Universal Power Coupler,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:connector_lv,
+create_stats,create_stats:bus_duct,Bus Duct,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:connector_mv,
+create_stats,create_stats:busbar_trunk,Busbar Trunk,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:connector_mv,
+create_stats,create_stats:conduit_junction_box,Conduit Junction Box,block,-,Cut with Stats & Power,,,,cut,datapack,immersiveengineering:connector_lv,
 create_stats,create_stats:contactor,Contactor,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:main_switch,
 create_stats,create_stats:isolator_switch,Isolator Switch,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:main_switch,
 create_stats,create_stats:wire_terminal_junction,Wire Terminal Junction,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:terminal_strip,

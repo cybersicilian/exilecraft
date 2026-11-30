@@ -20,7 +20,7 @@
         {
           "kind": "trigger",
           "trigger": "place",
-          "match": "createaddition:connector",
+          "match": "immersiveengineering:connector_lv",
           "text": "exile_frontier.lead.spark.step1"
         },
         {

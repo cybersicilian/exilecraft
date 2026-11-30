@@ -2008,11 +2008,8 @@
     },
     {
       "id": "createaddition:connector",
-      "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createaddition:connector_old",
@@ -2158,11 +2155,8 @@
     },
     {
       "id": "createaddition:festive_spool",
-      "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createaddition:gold_goblet",
@@ -2219,11 +2213,8 @@
     },
     {
       "id": "createaddition:large_connector",
-      "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createaddition:liquid_blaze_burner",
@@ -2248,11 +2239,8 @@
     },
     {
       "id": "createaddition:redstone_relay",
-      "act": 3,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createaddition:rolling_mill",
@@ -2282,11 +2270,8 @@
     },
     {
       "id": "createaddition:small_light_connector",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createaddition:spool",

@@ -1986,8 +1986,11 @@
     },
     {
       "id": "immersiveengineering:redstone_breaker",
-      "act": -1,
-      "change": "cut"
+      "act": 3,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:engineering_bench"
     },
     {
       "id": "immersiveengineering:redstone_state_cell",
