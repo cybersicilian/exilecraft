@@ -200,15 +200,16 @@ def worldgen_and_tags():
     T = os.path.join(DP, "tags")
     dump(os.path.join(T, "item/corn_kernels.json"),
          {"replace": False, "values": [{"id": "farm_and_charm:kernels", "required": False}]})
+    # white eggplants grow on the eggplants crop; Cultural Delights has no white_eggplants block
     seasons = {  # (blocks, items)
         "spring": (["beans", "budding_beans", "rope_beans", "stick_beans", "wild_beans", "mint"],
                    ["beans", "mint"]),
         "summer": (["beans", "budding_beans", "rope_beans", "stick_beans", "wild_beans", "cucumbers",
-                    "wild_cucumbers", "eggplants", "white_eggplants", "wild_eggplants", "mint", "agave",
+                    "wild_cucumbers", "eggplants", "wild_eggplants", "mint", "agave",
                     "avocado_sapling", "avocado_pit", "lemon_sapling"],
                    ["beans", "cucumber_seeds", "eggplant_seeds", "mint", "agave", "avocado_pit",
                     "avocado_sapling", "lemon_sapling"]),
-        "autumn": (["eggplants", "white_eggplants", "wild_eggplants", "agave"],
+        "autumn": (["eggplants", "wild_eggplants", "agave"],
                    ["eggplant_seeds", "agave"]),
     }
     for s, (blocks, items) in seasons.items():
@@ -332,7 +333,7 @@ def exile_core():
     bev.update({CD + d: {"fluid": F + d, "mb": 250, "container": BOTTLE} for d in DRINKS})
     dump(os.path.join(EX, "beverages/culturaldelights.json"), bev)
     farm = {}
-    for b in ["cucumbers", "eggplants", "white_eggplants", "beans", "rope_beans", "stick_beans"]:
+    for b in ["cucumbers", "eggplants", "beans", "rope_beans", "stick_beans"]:
         farm[CD + b] = {"xp": 3, "calories": 2}
     for b in ["wild_cucumbers", "wild_eggplants", "wild_beans"]:
         farm[CD + b] = {"xp": 2, "calories": 1}

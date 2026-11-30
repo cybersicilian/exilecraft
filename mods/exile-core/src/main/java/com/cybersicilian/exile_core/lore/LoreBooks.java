@@ -68,7 +68,7 @@ public final class LoreBooks {
                     JsonObject o = json.getAsJsonObject();
                     String kind = o.get("kind").getAsString();
                     if (!KINDS.contains(kind)) throw new IllegalArgumentException("unknown kind " + kind);
-                    Skill skill = kind.equals("treatise") ? Skill.byId(o.get("skill").getAsString()).orElseThrow() : null;
+                    Skill skill = kind.equals("treatise") ? Skill.require(o.get("skill").getAsString()) : null;
                     ResourceLocation entity = o.has("entity") ? ResourceLocation.parse(o.get("entity").getAsString()) : null;
                     List<String> text = new ArrayList<>();
                     o.getAsJsonArray("text").forEach(page -> text.add(page.getAsString()));
