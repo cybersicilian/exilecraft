@@ -45,6 +45,7 @@
   "minecraft:end_rod": {"category": "lamp", "value": 2, "room": "any", "act": 8},
   "minecraft:beacon": {"category": "decor", "value": 10, "room": "any", "act": 7},
   "minecraft:conduit": {"category": "decor", "value": 6, "room": "any", "act": 2},
+  "exile_core:head_mug": {"category": "trophy", "value": 3, "room": "any", "act": 0},
   "minecraft:skeleton_skull": {"category": "trophy", "value": 3, "room": "any", "act": 0},
   "minecraft:skeleton_wall_skull": {"category": "trophy", "value": 3, "room": "any", "act": 0},
   "minecraft:zombie_head": {"category": "trophy", "value": 3, "room": "any", "act": 0},

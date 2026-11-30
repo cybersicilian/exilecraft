@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "exile_core:block/head_mug"},
+    "facing=east": {"model": "exile_core:block/head_mug", "y": 90},
+    "facing=south": {"model": "exile_core:block/head_mug", "y": 180},
+    "facing=west": {"model": "exile_core:block/head_mug", "y": 270}
+  }
+}

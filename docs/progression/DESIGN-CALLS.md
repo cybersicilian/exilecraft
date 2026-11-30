@@ -2384,6 +2384,7 @@ Ian: "make sure Mystic Ag is thoroughly supported throughout all the new content
 4. **Cast iron.** It now has its own crop; the pig iron crop stays hidden (nature design call 1 settled).
 5. **Rubber.** `c:rubbers` holds the rubber sheet, so MA's rubber crop opens (Act 7). Applied.
 
+
 ## alchemy wave 2 verbs (#718, wave 3 magic lane, 30 Nov 2026)
 
 Defaults under rules 2 and 10 (verbs, sensible numbers); tune in playtest (#672).
