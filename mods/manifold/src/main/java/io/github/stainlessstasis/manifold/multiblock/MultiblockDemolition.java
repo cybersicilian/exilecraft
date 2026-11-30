@@ -46,7 +46,9 @@ public final class MultiblockDemolition {
                 }
             }
             if (!level.getBlockState(controllerPos).isAir()) {
-                level.removeBlock(controllerPos, false);
+                // Friendsgiving (#1260): broken through a filler, the building drops itself (its loot table) like its
+                // controller would. The build gun demolishes through demolishFillers and refunds instead.
+                level.destroyBlock(controllerPos, true);
             }
         } finally {
             IN_PROGRESS.remove(level);
