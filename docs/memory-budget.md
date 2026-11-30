@@ -45,6 +45,26 @@ the state objects alone) and their item stacks, which those options do not remov
   adds the server-side chunks around them to the host's heap), and the client-only live set when joining a
   dedicated server. These are #443.
 
+## Singleplayer smoothness (2026-11-30, #1047)
+
+The choppiness was the heap, not the renderer. In singleplayer at 8 GB the live set sat at 6.5 to 7.7 GB, so G1 ran a
+full collection about every 4 s, each freezing the game for about 3.5 s, and the integrated server fell behind ("Can't
+keep up"). Measured with `CLIENT_TOUR=mods/exile-lens/tours/smooth.json pack/tools/boot-client.sh`, `CLIENT_JVM`
+adding a GC log and a JFR recording (`jfr view allocation-by-site`), and `jcmd <pid> GC.class_histogram` in the world.
+
+| Run | Live set at load | Live set in world | Full GCs |
+|---|---|---|---|
+| Before the cuts | 6.5 to 7.7 GB | at the cap | about 3.5 s every 4 s |
+| After the first cuts (Every Compat trimmed, Distant Horizons and Diagonal Walls/Windows out, swinging doors lazy) | 3.7 GB | 5.0 to 5.6 GB, growing to about 6.1 GB | 2 to 5 s, every few minutes |
+| After the garbage cuts below | not measured: agent test runs are on hold, Ian tests | | |
+
+The second row ran on a machine at load average about 62, so its lag numbers are pessimistic. The garbage cuts
+(DESIGN-CALLS § "The 8 GB client budget", items 8 to 10) remove the largest allocation sources JFR found:
+Gears n' Kinetics' block and item remapping mixins (about 50 GB of garbage per 20 minutes), Iris's `ResourceLocation`
+injects (22 GB), Advanced Electricity's camera texture sampler (froze the render thread after join and pinned every
+block model), and DataFixerUpper's rewrite caches (about 0.45 GB held after old structure templates are upgraded;
+Exile Core's `DfuCacheTrim` lets them go every 5 minutes).
+
 ## What keeps it inside
 
 - ModernFix, FerriteCore, Lithium, Entity Culling and ImmediatelyFast are in the pack (`pack/ROSTER.md`,
@@ -65,6 +85,10 @@ the state objects alone) and their item stacks, which those options do not remov
 - Every Compat generates its assets in `CACHED` mode (on disk, read like any pack), not `ALWAYS` (held in the heap).
 - Render distance 12 is the default the budget is measured at. Distant Horizons is out (30 Nov 2026), so no far-terrain
   LODs or their worker threads count against it.
+- **Garbage counts as much as the live set.** A mixin `@Inject` on a hot method allocates a callback object per call;
+  on `Block`, `BlockState`, `ItemStack` or `ResourceLocation` methods that is gigabytes a minute, and G1 then runs
+  full collections. Exile Compat replaces or cancels such mixins (`CompatPatch`, MixinSquared) and uses
+  `@ModifyReturnValue`, which allocates nothing. A JFR `allocation-by-site` view names the culprit.
 - A mod that pushes the live set above about 6 GB (75% of the cap) needs a measurement and a decision before it
   goes in; the boot test's GC log is the first place to see it.
 
