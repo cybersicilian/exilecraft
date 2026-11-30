@@ -3,6 +3,7 @@ package com.cybersicilian.exile_command.role;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.compat.CommonsRoles;
 import java.util.Optional;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.PathfinderMob;
 import net.neoforged.fml.ModList;
@@ -20,9 +21,31 @@ public final class Roles {
         return RoleDefaults.INSTANCE.of(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString(), profession(mob));
     }
 
-    /** Sets a unit's role from a post; the unit drops what it was doing for the new role. */
+    /** Sets a unit's role from a post; the unit drops what it was doing for the new role (and any station). */
     public static void set(PathfinderMob mob, RoleKind role) {
         mob.setData(CommandRegistries.ROLE, role);
+        if (role != RoleKind.WORKER) mob.removeData(CommandRegistries.STATION);
+        mob.getNavigation().stop();
+        task(mob, Task.IDLE);
+    }
+
+    /** Gives a unit a station to work (a WORK order): its role becomes WORKER and any standing order ends. */
+    public static void assign(PathfinderMob mob, BlockPos station) {
+        mob.removeData(CommandRegistries.ORDER);
+        mob.setData(CommandRegistries.STATION, station.immutable());
+        set(mob, RoleKind.WORKER);
+    }
+
+    /** The station a worker works, if it has one. */
+    public static Optional<BlockPos> station(PathfinderMob mob) {
+        return mob.hasData(CommandRegistries.STATION) ? Optional.of(mob.getData(CommandRegistries.STATION)) : Optional.empty();
+    }
+
+    /** Takes a worker off its station: it goes back to its default role. Anyone else keeps theirs. */
+    public static void unassign(PathfinderMob mob) {
+        if (role(mob) != RoleKind.WORKER) return;
+        mob.removeData(CommandRegistries.STATION);
+        mob.removeData(CommandRegistries.ROLE);
         mob.getNavigation().stop();
         task(mob, Task.IDLE);
     }

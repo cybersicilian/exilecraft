@@ -10,7 +10,10 @@ public final class RolesInit {
     }
 
     public static void init(IEventBus modBus, IEventBus game) {
-        modBus.addListener((RegisterGameTestsEvent e) -> e.register(RoleGameTest.class));
+        modBus.addListener((RegisterGameTestsEvent e) -> {
+            e.register(RoleGameTest.class);
+            e.register(StationHandGameTest.class);
+        });
         game.addListener((AddReloadListenerEvent e) -> e.addListener(RoleDefaults.INSTANCE));
         game.addListener(RoleGoal::onJoin);
         game.addListener(DamageHooks::onDetonate);

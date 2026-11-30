@@ -1375,3 +1375,55 @@ fruitsdelight,fruitsdelight:pineapple_crate,Pineapple Crate,item,0,Nine of its f
 fruitsdelight,fruitsdelight:pineapple_sapling,Pineapple Sapling,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"
 fruitsdelight,fruitsdelight:potted_apple_sapling,Potted Apple Sapling,block,-,Cut,,,,cut,datapack,dynamictrees:apple_oak_seed,the cut apple sapling's pot
 fruitsdelight,fruitsdelight:wild_pineapple,Wild Pineapple,item,0,Wild patches; planted and grown in season,,farming,1,keep,none,,"Bushes and melons are crops, not grafted"
+seeddelight,seeddelight:*,,item,1,"Fallback: Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Keep: forage foods from rosehips, cherries and pinecones, and dishes from them and from acorns, sunflower seeds and pine nuts. Nutrition in exile/foods/seeddelight.json"
+seeddelight,seeddelight:acorn,Acorn,item,0,Merged into crittersandcompanions:acorn,,,,merge,datapack,crittersandcompanions:acorn,its recipes are off; recipes that took it take the pack's item
+seeddelight,seeddelight:acorn_bag,Bag of Acorn,item,0,Nine of its forage at the workbench,exile:workbench,,,keep,none,,storage block of its forage
+seeddelight,seeddelight:cherry,Cherry,item,0,Cut from cherry leaves (half the time) on the cutting board with a knife,farmersdelight:cutting_board,farming,1,keep,none,,herbarium row #598
+seeddelight,seeddelight:cherry_crate,Cherry Crate,item,0,Nine of its forage at the workbench,exile:workbench,,,keep,none,,storage block of its forage
+seeddelight,seeddelight:cherry_wine,Cherry Wine,item,-,Cut,,,,cut,datapack,brewinandchewin keg; vinery wine racks,a pot is not a fermenter: the keg ferments and wine ages in racks (Vinery call)
+seeddelight,seeddelight:fried_sunflower_seed,Fried Sunflower Seed,item,0,Merged into spawn:roasted_sunflower_seeds,,,,merge,datapack,spawn:roasted_sunflower_seeds,its recipes are off; recipes that took it take the pack's item
+seeddelight,seeddelight:pine_needle_wine,Pine Needle Wine,item,-,Cut,,,,cut,datapack,brewinandchewin keg; vinery wine racks,as the cherry wine
+seeddelight,seeddelight:pine_nut_kernel,Pine Nut Kernel,item,0,Merged into alexscaves:pine_nuts,,,,merge,datapack,alexscaves:pine_nuts,its recipes are off; recipes that took it take the pack's item
+seeddelight,seeddelight:pinecone,Pinecone,item,0,Cut from a spruce sapling on the cutting board with a knife,farmersdelight:cutting_board,farming,1,keep,none,,herbarium row #598
+seeddelight,seeddelight:pinecone_bag,Bag of Pinecone,item,0,Nine of its forage at the workbench,exile:workbench,,,keep,none,,storage block of its forage
+seeddelight,seeddelight:rosehip,Rosehip,item,0,Cut from a rose bush on the cutting board with a knife,farmersdelight:cutting_board,farming,1,keep,none,,herbarium row #598
+seeddelight,seeddelight:rosehip_crate,Rosehip Crate,item,0,Nine of its forage at the workbench,exile:workbench,,,keep,none,,storage block of its forage
+seeddelight,seeddelight:rosehip_pie,Rosehip Pie,item,1,A placed pie and its slices,exile:kitchen,cooking,5,keep,none,,"a placed pie, cut into slices"
+seeddelight,seeddelight:rosehip_pie_slice_1,Rosehip Pie Slice 1,item,1,A placed pie and its slices,exile:kitchen,cooking,5,hide,none,,placed-pie states
+seeddelight,seeddelight:rosehip_pie_slice_2,Rosehip Pie Slice 2,item,1,A placed pie and its slices,exile:kitchen,cooking,5,hide,none,,placed-pie states
+seeddelight,seeddelight:rosehip_pie_slice_3,Rosehip Pie Slice 3,item,1,A placed pie and its slices,exile:kitchen,cooking,5,hide,none,,placed-pie states
+seeddelight,seeddelight:sunflower_seed,Sunflower Seed,item,0,Merged into spawn:sunflower_seeds,,,,merge,datapack,spawn:sunflower_seeds,its recipes are off; recipes that took it take the pack's item
+delightfulcreators,delightfulcreators:*,,item,3,"Act 3 Create kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,"Keep: the Create rung of Farmer's Delight's kitchen. Soups and stews as fluids from the mixer, bottled into bowls by the spout; dishes by sequenced assembly; the kitchen pot and board stay the hand route and pay Cooking XP. It also makes mixer versions of pot recipes at load (CookingPotFallbackRecipes): check what EMI shows at #632"
+delightfulcreators,delightfulcreators:apple_cider_bucket,Apple Cider Bucket,item,-,Cut,,,,cut,datapack,garnished:apple_cider,one cider fluid: Garnished's (Vinery call)
+delightfulcreators,delightfulcreators:hot_cocoa_bucket,Hot Cocoa Bucket,item,-,Cut,,,,cut,datapack,create_confectionery:hot_chocolate,one hot chocolate fluid: Confectionery's
+delightfulcreators,delightfulcreators:incomplete_apple_pie,Incomplete Apple Pie,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_bacon_and_eggs,Incomplete Bacon And Eggs,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_bacon_sandwich,Incomplete Bacon Sandwich,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_chicken_sandwich,Incomplete Chicken Sandwich,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_dumplings,Incomplete Dumplings,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_egg_sandwich,Incomplete Egg Sandwich,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_fried_rice,Incomplete Fried Rice,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_fruit_salad,Incomplete Fruit Salad,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_grilled_salmon,Incomplete Grilled Salmon,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_hamburger,Incomplete Hamburger,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_honey_glazed_ham,Incomplete Honey Glazed Ham,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_horse_feed,Incomplete Horse Feed,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_mixed_salad,Incomplete Mixed Salad,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_mushroom_rice,Incomplete Mushroom Rice,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_mutton_wrap,Incomplete Mutton Wrap,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_nether_salad,Incomplete Nether Salad,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_pasta_dish,Incomplete Pasta Dish,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_pasta_with_meatballs,Incomplete Pasta With Meatballs,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_pasta_with_mutton_chop,Incomplete Pasta With Mutton Chop,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_pumpkin_pie,Incomplete Pumpkin Pie,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_rice_roll_medley,Incomplete Rice Roll Medley,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_roast_chicken,Incomplete Roast Chicken,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_roasted_mutton_chops,Incomplete Roasted Mutton Chops,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_shepherds_pie,Incomplete Shepherds Pie,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_squid_ink_pasta,Incomplete Squid Ink Pasta,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_steak_and_potatoes,Incomplete Steak And Potatoes,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_stuffed_potato,Incomplete stuffed potato,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_stuffed_pumpkin,Incomplete Stuffed Pumpkin,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_sweet_berry_cheesecake,Incomplete Sweet Berry Cheesecake,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:incomplete_vegetable_noodles,Incomplete Vegetable Noodles,item,3,Sequenced assembly intermediate,,,,hide,none,,Create hides its own intermediates the same way
+delightfulcreators,delightfulcreators:mechanical_cutter,Mechanical Cutter,item,3,"Andesite casing, a shaft and iron plates",exile:workbench,engineering,15,keep,none,,"Keep. Verb: the cutting board's cuts on a belt, the Act 3 rung of the board (the board with a dagger stays the hand route)"

@@ -2,6 +2,35 @@
   "family": "aether",
   "about": "The Aether is the open sky above the storm, beside the ladder at Acts 5-7, one rung behind the Twilight Forest. The Gale Orrery's fall opens it (an Exile Core dimension lock on travel); its three dungeons run beside rungs 5, 6 and 7, and Integrated Aether reshapes them and adds the Meridian Observatory. Its gear and accessories are cut; zanite and gravitite become Tinkers materials.",
   "mods": {
+    "ascended_quark": {
+      "name": "Ascended Quark",
+      "subsystems": {
+        "blocks": {
+          "name": "Quark's block families in Aether materials",
+          "pillar": "build",
+          "act": 5,
+          "role": "Completes the Aether's palette with Quark's shapes: skyroot posts, hedges, ladders and vertical slabs, icestone and quicksoil brick families, holystone vertical slabs, the ambrosium lamp.",
+          "takes": [
+            {
+              "from": "aether:blocks",
+              "via": "material",
+              "what": "skyroot, holystone, icestone, quicksoil, aerogel"
+            },
+            {
+              "from": "quark:building_blocks",
+              "via": "host",
+              "what": "Quark's shapes and its Variant flags"
+            },
+            {
+              "from": "exile_core:stations",
+              "via": "gate",
+              "what": "the carpentry bench and masonry table"
+            }
+          ],
+          "leaf": "building blocks: rooms score them"
+        }
+      }
+    },
     "aether": {
       "name": "The Aether",
       "subsystems": {

@@ -2,6 +2,85 @@
   "family": "food",
   "about": "The kitchen mods. One job each: Farmer's Delight is the hand kitchen of Acts 0-2, Garnished is nuts and the only cuisine past the Overworld, Confectionery is chocolate and caramel as Create fluids, Create Cafe is drinks. Every dish has calories and a spoil time in Exile Core's one food table, so they all end in the body.",
   "mods": {
+    "seeddelight": {
+      "name": "Seed Delight",
+      "subsystems": {
+        "forage": {
+          "name": "Rosehips, cherries, pinecones and seed dishes",
+          "pillar": "survive",
+          "act": 0,
+          "role": "Forage cut on the board from rose bushes, cherry leaves and spruce saplings, cooked with acorns, sunflower seeds and pine nuts into jams, teas, pies and nut dishes.",
+          "takes": [
+            {
+              "from": "minecraft:farming",
+              "via": "material",
+              "what": "rose bushes, cherry leaves, saplings, pumpkin and melon seeds"
+            },
+            {
+              "from": "crittersandcompanions:animals",
+              "via": "material",
+              "what": "acorns from oak leaves"
+            },
+            {
+              "from": "spawn:creatures",
+              "via": "material",
+              "what": "sunflower seeds and roasted seeds (Spawn's sunflower)"
+            },
+            {
+              "from": "alexscaves:caves",
+              "via": "material",
+              "what": "pine nuts: a spruce pinecone cracks into them from Act 0",
+              "optional": true
+            },
+            {
+              "from": "farmersdelight:kitchen",
+              "via": "part",
+              "what": "the cutting board and cooking pot"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Cooking 5"
+            }
+          ],
+          "leaf": "dishes end in the body through the food table"
+        }
+      }
+    },
+    "delightfulcreators": {
+      "name": "Delightful Creators",
+      "subsystems": {
+        "kitchen": {
+          "name": "Farmer's Delight by Create: soup fluids, assembled dishes, the mechanical cutter",
+          "pillar": "survive",
+          "act": 3,
+          "role": "The Act 3 machine rung of the hand kitchen: the mixer makes soups as fluids, the spout bowls them, sequenced assembly builds Farmer's Delight's dishes and the mechanical cutter runs the board's cuts on a belt.",
+          "takes": [
+            {
+              "from": "farmersdelight:kitchen",
+              "via": "part",
+              "what": "the dishes and intermediates it automates"
+            },
+            {
+              "from": "create:kinetics",
+              "via": "power",
+              "what": "rotation for the mixer, deployers and cutter"
+            },
+            {
+              "from": "create:processing",
+              "via": "part",
+              "what": "the mixer, spout and deployer recipes"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Cooking 15"
+            }
+          ],
+          "leaf": "its dishes are Farmer's Delight's, already in the food table"
+        }
+      }
+    },
     "farmersdelight": {
       "name": "Farmer's Delight",
       "subsystems": {

@@ -203,7 +203,11 @@ def fold(index_dir=None, only=None):
         with open(p, encoding="utf-8") as f:
             existing[os.path.basename(p)[:-5]] = json.load(f).get("remove", [])
     pats = [x for v in existing.values() for x in v]
-    removed = {r for _, r in files} | {x for x in pats if "*" not in x}
+    # A folded id whose data pack file is a live recipe again was rewritten by its generator after the fold: it is
+    # kept now, so it leaves the rule (#711). Globs stay; a glob catching a live recipe still fails below.
+    dp_live = {r for _, r, j in recipe_files(DP) if not is_removal(j)}
+    revived = {x for x in pats if "*" not in x and x in dp_live}
+    removed = {r for _, r in files} | ({x for x in pats if "*" not in x} - revived)
     globs = {x for x in pats if "*" in x}
     live = set()
     for base in data_roots():
@@ -237,7 +241,8 @@ def fold(index_dir=None, only=None):
             f.write("\n")
     for p, _ in files:
         os.remove(p)
-    print(f"folded {len(files)} removal files; {len(removed)} removed ids as {len(new)} patterns in {len(byns)} files")
+    print(f"folded {len(files)} removal files; {len(removed)} removed ids as {len(new)} patterns in {len(byns)} files"
+          + (f"; {len(revived)} ids live again left the rules" if revived else ""))
 
 
 def main(argv):

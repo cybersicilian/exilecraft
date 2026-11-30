@@ -201,6 +201,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Ornithopter Glider | `create-ornithopter-glider` | 1.2.1+1.21.1 | MIT |  |
 | Create Jetpack | `create-jetpack` | 5.2.1 | LicenseRef-Custom |  |
 | Steam 'n' Rails Neoforge | `create-steam-n-rails-1.21.1` | 0.2.1+neoforge-mc1.21.1 | LGPL-3.0-or-later | Unofficial 1.21.1 port; test first |
+| Create: Hypertubes | `hypertube` | 0.6.1 | Apache-2.0 | Both sides (Ian's list, 2026-11-29). Ride a powered glass tube between entrances in a base, from Act 3 (brass, Engineering 15). Trains stay the long haul. In active development upstream (docs/progression/design-calls-mod-wave-1129d.md) |
 | Create Train Parts | `create-train-parts` | 0.6.1 | MIT |  |
 | Create: Bells & Whistles | `bellsandwhistles` | v0.4.7-1.21.1 | GPL-3.0-or-later |  |
 | Create: Blocks & Bogies | `blocks-bogies` | 1.0.8-1.21.1 | LGPL-3.0-only |  |
@@ -246,6 +247,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create: Harmonics | `create-harmonics` | 1.1.8 | MIT |  |
 | Create: Framed | `create-framed` | 1.8.2+1.21.1 | MIT |  |
 | Create: Garnished | `create-garnished` | 2.1.9.2+1.21.1-neoforged | MIT |  |
+| Delightful Creators | `delightful-creators` | 1.2.1 | CC0-1.0 | Both sides (Ian's list, 2026-11-29). The Act 3 Create rung of Farmer's Delight: soups as mixer fluids, dishes by sequenced assembly, the mechanical cutter for the board's cuts. Its cider and hot cocoa fluids are cut for Garnished's and Confectionery's. It also adds mixer versions of pot recipes at load: EMI check at #632 (docs/progression/design-calls-mod-wave-1129d.md) |
 | Create Confectionery | `create-confectionery` | 1.1.3.b | MIT |  |
 | Create Cafe | `create-cafe` | 1.4.3 | GPL-2.0-only |  |
 
@@ -254,6 +256,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Supplementaries | `supplementaries` | 1.21.1-4.1.4 | LicenseRef-Supplementaries-Team-License | Sacks, safes, cannon, slingshot, globe and redstone cut by config |
+| Bedspreads | `bedspreads` | 7.0.0+1.21.1 | LGPL-3.0-or-later | Both sides (Ian's list, 2026-11-29). A banner's pattern laid over a bed in the grid, taken back by crafting the bed alone |
 | Amendments | `amendments` | 1.21-2.3.1 | LicenseRef-Supplementaries-Team-License-1.1 |  |
 | Quark | `quark` | 4.1-489 | CC-BY-NC-SA-3.0 | Most modules off; keep building blocks and small world touches |
 | Every Compat (Wood Good) | `every-compat` | 1.21-2.11.62 | ? | Every wood gets every wood block in every mod (#88); needs Moonlight |
@@ -317,6 +320,8 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Bok's Banging Butterflies | `boks-butterflies` | 7.10.12 | MIT on Modrinth; its jar's mods.toml says All Rights Reserved | Bug collecting (#314): net, bottled critters as decor 2, jar_catchable for Supplementaries jars; peacemaker lair loose of gear and XP (nature ledger) |
 | Carry On | `carry-on` | 2.2.6 | LGPL-3.0-only | Blocks only (entity whitelist empty), Lootr containers forbidden; Construction gates the weight (#298) |
 | Just Mob Heads | `just-mob-heads` | 1.21.1-9.7 | ARR | Random drops off (chance 0); heads drop every 50 kills as hunt trophies that ward towns (#299) |
+| Seed Delight | `seed-delight` | 1.0.1 | GPL-3.0-only | Both sides (Ian's list, 2026-11-29). Rosehips, cherries and pinecones cut on Farmer's Delight's board, and about 25 jams, teas, pies and nut dishes. Its acorn is Critters and Companions', its sunflower seeds Spawn's, its pine nuts Alex's Caves'; its two pot wines are cut (the keg ferments). Cherries come off cherry leaves on the board, since its own leaf drop sits at a 1.20 path (docs/progression/design-calls-mod-wave-1129d.md) |
+| Distracting Trims | `distracting-trims` | 21.1.1 | ARR | Both sides (Ian's list, 2026-11-29). A gold trim inlaid on Tinkers armour keeps piglins neutral, as gold armour would: gold's piglin role on the pack's real armour (rule 6). Tag `distractingtrims:distracts_piglins` holds gold only. Needs Bookshelf and Prickle |
 
 ## Let's Do (satisfyu), 2026-11-29
 
@@ -357,6 +362,7 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | Immersive Portals - Sodium/Iris/DH Compat Fork (CurseForge 1611989) | `immersive-portals-sodium-iris-dh-compat-fork` | 6.0.7 | Apache-2.0 | The fork, not upstream 6.0.7: upstream's Sodium mixin crashes the client on joining a world with Sodium 0.8.13 (#425). Only its Sodium, Iris and Distant Horizons compat classes differ. Every way into another dimension uses it (Exile Core `compat/portals`); needs our `exile_compat` alongside Sable (#107); in-play checks #150 |
 | Deeper and Darker | `deeperdarker` | 1.4.1-neoforge-1.21.1 | AGPL-3.0-only | The Otherside, the Warden's realm at Act 6 (#328): its Ancient City portal opens with the Heart of the Deep, the Warden's drop (rung 6's Echo Heart). Resonarium and Warden gear, Sonorous Staff and Soul Elytra cut; sculk transmitters cut for Create's redstone link. Ledger: depths family |
 | The Aether | `aether` | 1.21.1-1.5.10-neoforge | LicenseRef-Custom | The sky world beside the ladder at Acts 5-7 (Ian, 2026-11-29), opened by the Gale Orrery: the glowstone portal carries only players with `aether:exile/orrery_slain` (Exile Core dimension lock, `exile/dimension_locks/aether.json`). Slider, Valkyrie Queen and Sun Spirit are side bosses beside rungs 5-7 (plans #635). All gear and accessories cut; zanite (Plunge) and gravitite (Uplift) become Tinkers materials (#633); Altar and Freezer cut, Altar conversions in Botania's mana pool. Embeds Accessories, Cumulus and Nitrogen; needs owo-lib. Newest NeoForge 1.21.1 build (The Aether II has none). Ledger: aether family; world checks #636 |
+| Ascended Quark | `ascended-quark` | 1.21.1-1.1.7 | LGPL-3.0-only | Both sides (Ian's list, 2026-11-29). Quark's block families in Aether materials at Act 5: skyroot posts, hedges, ladders and vertical slabs, icestone and quicksoil bricks, holystone vertical slabs, the ambrosium lamp (rule 3). Every Compat leaves Quark pieces for Aether woods to it. Flamerang and pickarang (gear), skyroot chests and framed glass cut (docs/progression/design-calls-mod-wave-1129d.md) |
 | Integrated Aether | `integrated-aether` | 1.0.2+1.21.1-neoforge | LicenseRef-All-Rights-Reserved | Reworks the three Aether dungeons, adds outposts (Act 5) and the Meridian Observatory with its four Keepers (Acts 6-7). Loot stripped of gear, emeralds to gold coins. Uses Create and Supplementaries in its builds (both in the pack) |
 | Aether Addon: Enhanced Extinguishing | `aether-enhanced-extinguishing` | 1.21.1-1.0.0-neoforge | LicenseRef-Custom | Placed torches and lanterns go out in the Aether instead of being refused (asked for by the Module extension session, which extends it pack-wide) |
 
@@ -520,6 +526,8 @@ with the hostile and wild mobs above; where this wave and that fauna pass disagr
 | Tom's Simple Storage Mod | `toms-storage` | 1.21-2.4.2 | MIT | create-contraption-terminals; FLAG: pulled in by Contraption Terminals; second storage network vs AE2 (#49) |
 | YUNG's API | `yungs-api` | 1.21.1-NeoForge-5.1.9 | LGPL-3.0-only | yungs-better-witch-huts, yungs-better-end-island, yungs-extras, yungs-better-nether-fortresses |
 | Zeta | `zeta` | 1.1-41 | CC-BY-NC-SA-3.0 | quark |
+| Bookshelf | `bookshelf-lib` | 21.1.81 | LGPL-2.1-only | distracting-trims |
+| Prickle | `prickle` | 21.1.11 | LGPL-2.1-only | distracting-trims (Bookshelf's config library) |
 
 ## CurseForge only (added with `packwiz curseforge add` on the Mac, 2026-11-28)
 
@@ -550,6 +558,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | Exordium | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
 | Grass Overhaul | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
 | Hearth & Home | Builds stop at 1.20.1 | Out (asked for 2026-11-29); Let's Do Hearth & Timber is in the pack |
+| Biomancy | Forge 1.20.1 only (Modrinth), MIT | Out as a mod (Ian, 2026-11-29): its ideas (flesh machines, bio-mutation) fold into Exile: SCP instead of a port (#757) |
 
 ## Not added on purpose
 
@@ -561,6 +570,7 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 - Removed 2026-11-29 (progression ledger, materials design call 3): Create: Broken Bad (both builds) and Create: Mad Lab, because drug synthesis has no place on the acts. Their reagents are ChemLib compounds and their effects are Exile Core flasks.
 - Woodworks (added and dropped 2026-11-29, Ian): after its duplicates were cut (sawmill, chests, ladders, beehives, leaf piles, bookshelves) only boards and wooden chiseled bookshelves were left, two looks not worth a mod (#608).
 - Convenient Decor (asked for 2026-11-29, left out by Ian): Fabric 1.21.1 only, no NeoForge build, and All Rights Reserved, so no port (#601).
+- Asked for 2026-11-29, left out as overlaps (docs/progression/design-calls-mod-wave-1129d.md): Create: Copper & Zinc (renewable copper and zinc from veridium and asurine, the exact route cut under rule 5), Copper Age Backport (Friends&Foes owns the copper golem; its shelves and copper chests repeat Handcrafted and storage; its copper gear is cut; a beta), Aquaculture 2 (Tide is the one fishing engine, as above) and Fishermen's Trap (a second way to catch fish beside Tide; Crabber's trap is the bait trap, for shellfish).
 
 ## Set aside
 

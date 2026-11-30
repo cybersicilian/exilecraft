@@ -4,6 +4,7 @@ import com.cybersicilian.exile_command.logic.ScreenRect;
 import com.cybersicilian.exile_command.logic.Stance;
 import com.cybersicilian.exile_command.net.CommandNetwork;
 import com.cybersicilian.exile_command.net.UnitState;
+import com.cybersicilian.exile_command.compat.CoreWork;
 import com.cybersicilian.exile_command.order.OrderKind;
 import com.cybersicilian.exile_command.logic.Footprint;
 import com.cybersicilian.exile_command.order.Sight;
@@ -34,7 +35,7 @@ import org.lwjgl.glfw.GLFW;
  * a digit stores a group, the digit recalls it (twice turns to it), Tab shows the roster.
  */
 final class TacticalInput {
-    static final int MOVE_MARK = 0xFF7FD4FF, ATTACK_MARK = 0xFFFF5555, PATROL_MARK = 0xFFFFD27F;
+    static final int MOVE_MARK = 0xFF7FD4FF, ATTACK_MARK = 0xFFFF5555, PATROL_MARK = 0xFFFFD27F, WORK_MARK = 0xFF9FFF7F;
     private static final double CLICK_SLOP = 4, TURN_PER_PIXEL = 0.3, GRAB_PER_PIXEL = 0.004;
     private static final long DOUBLE_CLICK_MS = 300;
 
@@ -197,7 +198,10 @@ final class TacticalInput {
         lastClickAt = now;
     }
 
-    /** Right click: attack the hostile under the cursor, else move to the ground there (shift queues it). */
+    /**
+     * Right click: attack the hostile under the cursor; else, on a station (a kiln's hatch, a grindstone), set the
+     * selected townspeople to work it; else move to the ground there (shift queues it).
+     */
     private void order(double x, double y) {
         Minecraft mc = Minecraft.getInstance();
         Vec3[] ray = TacticalView.ray(x, y, screen.width, screen.height);
@@ -214,6 +218,9 @@ final class TacticalInput {
         if (foe != null && (ground == null || foe.distanceToSqr(ray[0]) < ground.getLocation().distanceToSqr(ray[0]))) {
             send(OrderKind.ATTACK, foe.blockPosition(), foe.getId(), false, Stance.DEFENSIVE);
             screen.mark(foe.position(), ATTACK_MARK);
+        } else if (ground != null && CoreWork.loaded() && CoreWork.isStation(mc.level, ground.getBlockPos())) {
+            send(OrderKind.WORK, ground.getBlockPos(), -1, false, Stance.DEFENSIVE);
+            screen.mark(Vec3.atCenterOf(ground.getBlockPos()), WORK_MARK);
         } else {
             place(OrderKind.MOVE, x, y);
         }

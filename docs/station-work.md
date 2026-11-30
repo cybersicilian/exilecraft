@@ -96,6 +96,27 @@ holds blocks. The mark is texture, not the carved-text renderer.
 
 ### 3. The Worker role (Exile Command)
 
+Built in #689 (`exile_command` `role/work/StationHand`, `compat/CoreWork`, `compat/CommonsRoles`; the WORK order
+in `order/Orders`, the right-click in `client/TacticalInput`, the station column in `client/RosterPanel`; test
+`role/StationHandGameTest`). What landed, and the defaults it took:
+
+- Right-clicking a block that `Workables.is` calls a station (the client asks Core directly) sends `WORK` instead of
+  `MOVE`. The server takes only townspeople from the selection and needs the station in sight from the post (a ray to
+  just outside one of its faces). `Roles.assign` saves the station (`CommandRegistries.STATION`) and sets `WORKER`;
+  `RELEASE` calls `Roles.unassign`, which drops both so the job's default role comes back. The roster's role cycle
+  skips `WORKER`, and setting it there is refused.
+- `StationHand` stands within 2.5 blocks of the station and steps it through `CoreWork.step`: 10 ticks after a load or
+  a take, a paced stroke after a stroke, 40 ticks before looking again when the station is burning, short, full or
+  blocked. A stroke trains the station's skill by 1 profession XP. A station that is gone ends the job.
+- Cues: when the task turns to waiting for materials, `Cue.want` shows the missing input over the in crate; when it
+  turns to output full, `Cue.no` knocks on the out crate. The "ghost of what it makes" on assigning is not built: a
+  station doesn't say what it makes until it is loaded.
+- Commons' hire and release (#690) aren't called yet. Until then a worker's own day plan still runs outside the work
+  phase, the station isn't on the town's books, and there is no wage. `Task.UNPAID` is appended, unused until #690.
+- Layout: the faces of a built kiln's shell are wall, but its edges and corners aren't. A hatch in the middle of a face
+  has only its front free, room for one crate. Set it beside an edge of the face, and the edge cell beside it takes the
+  second crate.
+
 - **Assigning, from the post only (Ian):** select units in the view and right-click a station. A new `OrderKind.WORK`
   is appended at the end, since the network form is the ordinal. The unit's role becomes `RoleKind.WORKER`, and the
   station's position is saved on it as an attachment. Release clears both and the unit goes back to its default role.

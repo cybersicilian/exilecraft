@@ -1,0 +1,26 @@
+{
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "farmersdelight:cabbage_leaf"
+    },
+    {
+      "item": "farmersdelight:cabbage_leaf"
+    },
+    {
+      "item": "crittersandcompanions:acorn"
+    },
+    {
+      "item": "crittersandcompanions:acorn"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "seeddelight:stir_fried_cabbage_with_acorn"
+  },
+  "type": "farmersdelight:cooking"
+}

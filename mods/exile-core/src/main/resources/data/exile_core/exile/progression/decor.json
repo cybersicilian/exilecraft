@@ -22,6 +22,14 @@
       "change": "hide"
     },
     {
+      "id": "bedspreads:decorated_bed",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
+    },
+    {
       "id": "bits_n_bobs:andesite_encased_flanged_cogwheel",
       "act": 0,
       "change": "keep",

@@ -374,7 +374,7 @@ ORI_OFF_IDS = [
     # wave 2: raw mithril is cut by magic; the assembler had two recipes
     "grinder/compat/ironsspellbooks/rawmithril", "pulverizer/compat/ironsspellbooks/rawmithril", "crafting/assembleralt",
     # wave 2, create-power (R1): Diesel's engine is the one combustion engine; biodiesel is Diesel's
-    "crafting/fuelgen", "centrifuge/fluid/biofuel", "refinery/biodiesel",
+    "crafting/fuelgen", "centrifuge/fluid/biofuel",  # refinery/biodiesel is back (Ian, 29 Nov): reads #c:biodiesel
     *[k.split(":", 1)[1] for k in ORI["recipes"] if k.startswith("oritech:fuelgen/")],
     # wave 3: the steam engine's fuel, the wheat bale's uses, the second biopolymer route from a block
     "steamgen/steameng", "biogen/packedwheat", "centrifuge/fluid/biopolymer", "centrifuge/fluid/biopolymer_bioblock",
@@ -499,8 +499,9 @@ row(O, "recipe:oritech:centrifuge/clump/*", "-", "none", "cut", "Dry clump refin
     replaced_by="recipe:oritech:centrifuge/fluid/clump/* (wash) and clumpacid (leach)", notes="One refine step; the dry variant was a third route.")
 row(O, "recipe:oritech:fuelgen/*", "-", "none", "cut", "Fuel generator fuels", "recipe", mechanism="datapack",
     replaced_by="createdieselgenerators:diesel_engine", notes="Wave 2 (create-power, R1): the fuel generator is cut.")
-row(O, "recipe:oritech:refinery/biodiesel", "-", "none", "cut", "Biofuel to diesel", "recipe", mechanism="datapack",
-    replaced_by="createdieselgenerators:biodiesel", notes="Wave 2 (create-power, R1): biodiesel is Diesel's; Oritech's refinery keeps crude to heavy oil to diesel.")
+row(O, "recipe:oritech:refinery/biodiesel", 7, "Engineering 46", "recipe", "Biodiesel refining", "recipe", station="oritech:refinery_block",
+    skill="engineering", level=46, mechanism="datapack",
+    notes="The farm's feed into the one refinery (Ian, 29 Nov 2026): reads #c:biodiesel; see the ledger row.")
 row(O, "recipe:oritech:centrifuge/fluid/biofuel", "-", "none", "cut", "Biomass to biofuel", "recipe", mechanism="datapack",
     replaced_by="createdieselgenerators:biodiesel", notes="Wave 2 (create-power, R1).")
 row(O, "recipe:oritech:refinery/rawsheol/*", "-", "none", "cut", "Raw ore to clumps in sheol fire", "recipe", mechanism="datapack",

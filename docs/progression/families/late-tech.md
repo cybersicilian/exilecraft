@@ -224,8 +224,9 @@ CelesTech). Cosmonautics: jetpack and leg thrusters (wings).
   adds no refinery, fuel or fuel recipe. Gasoline is cut on Diesel's side; Oritech makes none.
 - **create-power under R1 (done)**: `oritech:fuel_generator_block` is cut for `createdieselgenerators:diesel_engine`
   (the one combustion engine, rotation into the CA alternator), with `crafting/fuelgen` and all `fuelgen/*`; the
-  centrifuge biofuel line is cut (`centrifuge/fluid/biofuel`, `refinery/biodiesel`; `still_biofuel` and its bucket
-  are cut for Diesel's biodiesel). Nothing kept used the generator or liquid biofuel as an input. Solid biofuel stays: it
+  centrifuge biofuel recipe is cut (`centrifuge/fluid/biofuel`; `still_biofuel` and its bucket are cut for Diesel's
+  biodiesel). `refinery/biodiesel` is back (Ian, 29 Nov 2026) and reads `#c:biodiesel`: the farm's renewable feed
+  into the one refinery, diesel and naphtha only (create-power § Biofuel refining). Solid biofuel stays: it
   feeds the bio generator and biopolymer for biosteel. Core's `machine_xp/oritech.json` drops the fuel generator.
   Oritech's FE generators left at Act 7 are the basic, lava and steam generators.
 - **Holes**: `check_holes.py --family late-tech` reports none (the mithril recipes are removed; the hunter, tree feller,

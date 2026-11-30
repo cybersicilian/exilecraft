@@ -7,10 +7,14 @@ Reads docs/progression/weave.json (the declared spine) and the effective recipes
 pack's disabled ones, plus its own). Reports:
   part hand-offs  OK, MISSING (no enabled recipe makes `to` from `from`), ACT (the part arrives after the thing it
                   goes into) or UNINDEXED (an id no indexed jar registers, so it can't be checked)
+  products        a machine of one mod makes another mod's part: OK or MISSING (no enabled recipe of type `by` makes `to`)
+  seams           each declared pair of mods hands off both ways (a part, product or flow from each side to the other);
+                  a direction with none is ONE-WAY
   matrix          which industry mod takes parts from which (an ingredient counts as a part when every item it can be
                   is one mod's: a specific item or a one-mod tag; shared #c: materials are not hand-offs)
   islands         industry mods, other than the roots, that take no part from any other industry mod
-Writes the report to docs/progression/weave.md (or --out) and exits 1 when a part hand-off is MISSING or ACT.
+Writes the report to docs/progression/weave.md (or --out) and exits 1 when a part or product hand-off is MISSING or ACT,
+or a seam is ONE-WAY.
 """
 import json, os, sys
 from collections import Counter, defaultdict
@@ -63,6 +67,24 @@ def check_part(w, makers, h):
     return "OK", f"`{sorted(hits)[0]}`" + (f" (Act {a} into Act {b})" if a is not None and b is not None else "")
 
 
+def check_product(w, h):
+    """A machine recipe type of one mod (`by`) makes another mod's item (`to`)."""
+    if h["to"] not in w.items:
+        return "UNINDEXED", ""
+    hits = sorted(rid for rid, j in w.recipes.items() if isinstance(j, dict) and j.get("type") == h["by"] and w.enabled(j)
+                  and h["to"] in world.recipe_io(j, w)[0])
+    return ("OK", f"`{hits[0]}`") if hits else ("MISSING", f"no enabled {h['by']} recipe makes it")
+
+
+def direction(h):
+    """(supplier mod, consumer mod) of a hand-off."""
+    if h["kind"] == "part":
+        return h["from"].split(":")[0], h["to"].split(":")[0]
+    if h["kind"] == "product":
+        return h["by"].split(":")[0], h["to"].split(":")[0]
+    return h["from"], h["to"]
+
+
 def main(argv):
     idxdir = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
     spec = json.load(open(argv[argv.index("--weave") + 1] if "--weave" in argv else WEAVE, encoding="utf-8"))
@@ -80,9 +102,33 @@ def main(argv):
         failed += status in ("MISSING", "ACT")
         lines.append(f"| {status} | `{h['from']}` | `{h['to']}` | {note} | {h['why']} |")
 
+    lines += ["", "## Products (one mod's machine makes another mod's part)", "", "| | Machine | Makes | Recipe | Why |", "| --- | --- | --- | --- | --- |"]
+    status_of = {}
+    for h in spec["handoffs"]:
+        if h["kind"] == "part":
+            status_of[id(h)] = check_part(w, makers, h)[0]
+    for h in (h for h in spec["handoffs"] if h["kind"] == "product"):
+        status, note = check_product(w, h)
+        status_of[id(h)] = status
+        failed += status == "MISSING"
+        lines.append(f"| {status} | `{h['by']}` | `{h['to']}` | {note} | {h['why']} |")
+
     lines += ["", "## Flows (in the world, checked in game)", "", "| Carrier | From | Into | How | Check |", "| --- | --- | --- | --- | --- |"]
     for h in (h for h in spec["handoffs"] if h["kind"] == "flow"):
         lines.append(f"| {h['carrier']} | {industry.get(h['from'], h['from'])} | {industry.get(h['to'], h['to'])} | {h['how']} | {h.get('issue', '')} |")
+
+    lines += ["", "## Seams (each pair hands off both ways)", "",
+              "A direction counts a part or product hand-off that checks OK, or a declared flow.", "",
+              "| | Seam | One way | The other way |", "| --- | --- | --- | --- |"]
+    for a, b in spec.get("seams", []):
+        ways = []
+        for s_, c_ in ((a, b), (b, a)):
+            hs = [h for h in spec["handoffs"] if direction(h) == (s_, c_) and status_of.get(id(h), "OK") == "OK"]
+            ways.append(f"{industry.get(s_, s_)} → {industry.get(c_, c_)}: " + (
+                f"{len(hs)} ({hs[0]['kind']}: {hs[0].get('why') or hs[0].get('how')})" if hs else "none"))
+        one_way = any(x.endswith(": none") for x in ways)
+        failed += one_way
+        lines.append(f"| {'ONE-WAY' if one_way else 'OK'} | {industry.get(a, a)} ↔ {industry.get(b, b)} | {ways[0]} | {ways[1]} |")
 
     lines += ["", "## Who takes parts from whom", "",
               "Recipes whose output belongs to the row's mod and that take at least one part of the column's mod.", "",
@@ -102,7 +148,7 @@ def main(argv):
     open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print(f"{sum(1 for l in lines if l.startswith('| OK'))} OK, {failed} failing; islands: {', '.join(islands) or 'none'}; wrote {os.path.relpath(out, world.ROOT)}")
     for l in lines:
-        if l.startswith(("| MISSING", "| ACT", "| UNINDEXED")):
+        if l.startswith(("| MISSING", "| ACT", "| UNINDEXED", "| ONE-WAY")):
             print(l)
     return 1 if failed else 0
 

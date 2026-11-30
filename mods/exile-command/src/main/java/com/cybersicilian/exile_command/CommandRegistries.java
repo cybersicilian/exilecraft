@@ -44,6 +44,9 @@ public final class CommandRegistries {
     public static final Supplier<AttachmentType<com.cybersicilian.exile_command.role.RoleKind>> ROLE = ATTACHMENTS.register("role",
             () -> AttachmentType.builder(() -> com.cybersicilian.exile_command.role.RoleKind.CIVILIAN)
                     .serialize(com.cybersicilian.exile_command.role.RoleKind.CODEC).build());
+    /** The station a worker was given (role WORKER, a WORK order); absent for every other unit. */
+    public static final Supplier<AttachmentType<net.minecraft.core.BlockPos>> STATION = ATTACHMENTS.register("station",
+            () -> AttachmentType.builder(() -> net.minecraft.core.BlockPos.ZERO).serialize(net.minecraft.core.BlockPos.CODEC).build());
     /** What a unit is doing now, for the roster; not saved. */
     public static final Supplier<AttachmentType<com.cybersicilian.exile_command.role.Task>> TASK = ATTACHMENTS.register("task",
             () -> AttachmentType.builder(() -> com.cybersicilian.exile_command.role.Task.IDLE).build());

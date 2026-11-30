@@ -1049,3 +1049,52 @@ spawn in it. Format and rules: `docs/bestiary.md` § "Which creatures a world sh
    names their dimension or structure.
 3. **Studied always shows.** A creature met through a spawn egg or a command keeps its page in a world that could
    not spawn it.
+
+## Dungeons and Taverns: acts, rings and loot (#569)
+
+Fitted under the wire-in pass by `tools/progression/generators/bosses/fit_dungeons_and_taverns.py` (namespace
+`nova_structures`; ledger rows in `bosses.csv`). It takes the jar's 96 structures and 270 loot tables. Boot test and Lens
+tour deferred to #632.
+
+1. **A structure's act is its earliest ring.** That ring comes from the structure's own biomes in
+   `rings/overworld.json`. The Nether gives Act 4, the End Act 8, and the keep and the piglin donjon Act 5. Each table
+   takes the lowest act of the live structures that reach it: through their templates' chests and trial spawners, or
+   through another table. Most of the remnant towns, ruin towns, wild ruins, taverns and firewatch towers stand in
+   the Wake, so their chests are Act 0.
+2. **Ring floors where the fight belongs farther out.** A floor is a biome tag, `nova_structures:exile_ring/<name>`,
+   holding the structure's own biomes from that ring outward. Options considered: (a) floor the keyed and boss
+   structures; (b) floor nothing and hold only the loot. Recommend (a), applied:
+   - the five combat shrines climb a tier per act: tiers 1 and 2 from the Settling ring, 3 and 4 from the Frontier, 5
+     from the Hardlands;
+   - the shrine tower and the Hollowed's camp, hideout and manor start in the Settling ring; so do the witch villa and
+     the creeping crypt (Act 2);
+   - the toxic lair and the badlands outpost start in the Frontier (Act 3);
+   - the stray fort and the lone citadel start in the Hardlands (Act 5), in its guaranteed snowy plains and snowy taiga.
+3. **Under water and under ground, the act is set by hand.** Oceans, rivers and caves pass every ring, so a biome floor
+   cannot hold them. The bunker, deepslate camp, underground house, undead crypt and conduit ruin are Act 1. The trident
+   trial monument is Act 3: a deep-ocean trial (drowned, guardians, a boss key) that needs water breathing and a way
+   down. Option: a Core hook that floors ocean and cave structures by distance (#618's "hook 2" lists the monument).
+4. **Duplicates cut for ours, one structure per job.**
+   - D&T's birch, jungle and swamp villages are cut: villages are Commons' (#44, #131), and vanilla's stay until
+     settlements generate.
+   - Its six wells go for the wayside Old Well, the mangrove witch hut for the Hedge House, and the remnant bee keeper
+     for the wayside Apiary.
+   - Its second set of vanilla mesa mineshafts beside the badlands outpost is off; YUNG's Better Mineshafts do that job.
+   - Kept, because nothing of ours does their job yet: the taverns, firewatch towers, illager manor (it shares
+     vanilla's mansion set) and End castle, lighthouse and ship.
+5. **Two underground spreads thinned (finite early).** The deepslate camp (15/7 chunks) and the underground house
+   (20/10) put an Act 1 chest under every few hundred blocks of every ring. Both are now 40/16.
+6. **Loot by the place it stands in.** `tools/progression/structure_loot.py` writes every D&T chest, pot,
+   archaeology and trial spawner table (228), graded by the ring each chest stands in. So the ring floors above are
+   what put a fort's chests at its act. This generator writes only the 42 tables that writer leaves alone:
+   - the seven mob equipment tables are emptied (no vanilla gear, rule 6), as the vanilla family does for trial
+     chambers;
+   - keys, special items and mob drops are rewritten by gen_loot.py's rules. Only the three tipped-arrow tables
+     changed: vanilla arrows give way to the act's materials, since Tinkers arrows replace them.
+7. **D&T's `minecraft:` loot tables are new paths.** The 19 tables cover the manor, its fortress pieces, the jungle and
+   swamp houses and the `archaelogy` ruins (D&T's spelling). None collides with the vanilla family's tables, and
+   structure_loot.py grades them; its Nether glob takes `nether_fortress/*`. D&T's overrides of the
+   `woodland_mansions` set (it adds the manor) and of `village_taiga`'s biomes are left as shipped. Its
+   `eye_of_ender_located` tag gains the End castle, which only matters in the End.
+8. **Still open:** the tavern and remnant villagers trade for emeralds (#619). Templates still place cut stations,
+   emerald blocks and vanilla gear on display (#620). The Lens tour is deferred to #632.
