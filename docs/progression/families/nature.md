@@ -367,7 +367,7 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
 | Autumnity | Owner | What happens |
 | --- | --- | --- |
 | Turkey (mob, raw and roast, pieces, eggs) | Hybrid Birds (ROSTER: one mod per animal) | Spawn modifier off, so chickens stay; recipes removed; items cut |
-| Snail, snail goo, snail shell blocks | Naturalist (snail, shellstone family) | Spawn modifier off; recipes removed; items cut; the Extension potion (snail goo) goes with it |
+| Snail, snail goo, snail shell blocks | Spawn (snail, shell; #657) | Spawn modifier off; recipes removed; items cut; the Extension potion (snail goo) goes with it |
 | Snail shell chestplate | Tinkers armor (rule 6) | Cut |
 | Pancake | Supplementaries' pancake, which takes Autumnity's syrup as a topping | Recipe removed |
 | Sugar from sap | Sugar cane | Recipe removed; sap goes to syrup |
@@ -401,5 +401,5 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
    turkey roost; Hybrid Birds' turkey would then be cut.
 5. **Which ring.** Default applied: Settling (Act 1), by climate. The Wake would put the autumn country at the start,
    but its niche is the cold band, so most anchors there would be forced.
-6. **Autumnity's snail.** Default applied: cut (Naturalist owns the snail). The other way: keep it as a second,
+6. **Autumnity's snail.** Default applied: cut (Spawn owns the snail since the Spawn pass, #657). The other way: keep it as a second,
    larger species (*Cepaea nemoralis*, the grove snail) for its sticky goo; its shell blocks would still be cut.

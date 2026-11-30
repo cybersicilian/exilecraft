@@ -41,6 +41,9 @@ MERGES = {
     "herbalbrews:coffee_beans": "createcafe:coffee_beans",
     "meadow:alpine_salt": "chemlib:sodium_chloride_dust",
     "wildernature:thick_leather": "minecraft:leather",
+    # One pancake (#657, the default owner): Supplementaries' stackable pancake, which takes Autumnity's syrup.
+    "bakery:pancake": "supplementaries:pancake", "farm_and_charm:oat_pancake": "supplementaries:pancake",
+    "farm_and_charm:oat_pancake_block": "supplementaries:pancake",
 }
 # Crabber's Delight's palm set merges into Beachparty's (Ian: "Beachparty's" palm), suffix for suffix.
 PALM = ["boat", "button", "chest_boat", "door", "fence", "fence_gate", "hanging_sign", "leaves", "log", "planks",

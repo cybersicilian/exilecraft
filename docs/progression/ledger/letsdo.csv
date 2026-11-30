@@ -143,7 +143,7 @@ bakery,bakery:linzer_tart,Linzer Tart,block,0,"Act 0 kitchen, Cooking 1",exile:k
 bakery,bakery:linzer_tart_slice,Slice of Linzer Tart,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 bakery,bakery:milk_bread,Milk Bread,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 bakery,bakery:misslilitu_biscuit,MissLilitu Biscuit,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:pancake,Pancake,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+bakery,bakery:pancake,Pancake,item,0,Merged into supplementaries:pancake,,,,merge,datapack,supplementaries:pancake,Recipes off; recipes that took it take the pack's item
 bakery,bakery:pudding,Pudding,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 bakery,bakery:pudding_slice,Slice of Pudding,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 bakery,bakery:rolling_pin,Rolling Pin,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
@@ -1124,8 +1124,8 @@ farm_and_charm,farm_and_charm:oat,Oat,item,0,"Act 0 fields, Farming 1",,farming,
 farm_and_charm,farm_and_charm:oat_bag,Oat Bag,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:oat_ball,Oat Bale,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 farm_and_charm,farm_and_charm:oat_crop,Oat Crop,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-farm_and_charm,farm_and_charm:oat_pancake,Oat Pancake,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-farm_and_charm,farm_and_charm:oat_pancake_block,Oat Pancake,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+farm_and_charm,farm_and_charm:oat_pancake,Oat Pancake,item,0,Merged into supplementaries:pancake,,,,merge,datapack,supplementaries:pancake,Recipes off; recipes that took it take the pack's item
+farm_and_charm,farm_and_charm:oat_pancake_block,Oat Pancake,block,0,Merged into supplementaries:pancake,,,,merge,datapack,supplementaries:pancake,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:oat_seeds,Oat Seeds,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
 farm_and_charm,farm_and_charm:oatmeal_with_strawberries,Oatmeal with Strawberries,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 farm_and_charm,farm_and_charm:onion,Onion,item,0,Merged into farmersdelight:onion,,,,merge,datapack,farmersdelight:onion,Recipes off; recipes that took it take the pack's item
@@ -2171,7 +2171,6 @@ wildernature,wildernature:cod_catcher_banner,Cod-Catcher Banner,block,-,Cut,,,,c
 wildernature,wildernature:cod_catcher_wall_banner,Cod-Catcher Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 wildernature,wildernature:cooked_bison_meat,Cooked Bison Meat,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:cooked_cassowary_meat,Cooked Cassowary Meat,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:cooked_turkey_meat,Cooked Turkey Meat,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:cooked_venison,Cooked Venison,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:deer_spawn_egg,Deer Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:deer_trophy,Deer Trophy,block,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
@@ -2214,9 +2213,6 @@ wildernature,wildernature:tooting_bison_horn,Tooting Bison Horn,item,0,"Act 0 fi
 wildernature,wildernature:tracking_order,Tracking Order,item,-,Cut,,,,cut,datapack,Exile Commons bounties; Just Mob Heads trophies (#299),Rule 8: its rewards are XP; one bounty and one trophy system
 wildernature,wildernature:truffle,Truffle,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:truffle_bag,Truffle Bag,block,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:turkey_egg,Turkey Egg,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:turkey_meat,Turkey Meat,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
-wildernature,wildernature:turkey_spawn_egg,Turkey Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 wildernature,wildernature:venison,Venison,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:woodmeal,Woodmeal,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wok_and_bowl,wok_and_bowl:bamboo_steamer,Bamboo Steamer,item,-,Cut,,,,cut,datapack,kaleidoscope_cookery:steamer,"One steamer: its dumplings, buns and rice steam in Kaleidoscope's"

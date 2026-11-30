@@ -4774,6 +4774,10 @@
       "required": false
     },
     {
+      "id": "bakery:pancake",
+      "required": false
+    },
+    {
       "id": "bakery:wandering_baker_spawn_egg",
       "required": false
     },
@@ -27859,6 +27863,14 @@
     },
     {
       "id": "farm_and_charm:netherite_cleaver",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:oat_pancake",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:oat_pancake_block",
       "required": false
     },
     {
@@ -56854,6 +56866,10 @@
       "required": false
     },
     {
+      "id": "wildernature:cooked_turkey_meat",
+      "required": false
+    },
+    {
       "id": "wildernature:deer_spawn_egg",
       "required": false
     },
@@ -56971,6 +56987,14 @@
     },
     {
       "id": "wildernature:tracking_order",
+      "required": false
+    },
+    {
+      "id": "wildernature:turkey_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:turkey_meat",
       "required": false
     },
     {

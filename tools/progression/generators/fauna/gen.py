@@ -24,7 +24,7 @@ SPAWNS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "spawns.json")
 COLUMNS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism",
            "replaced_by", "notes"]
 OWNER = {"duck": "duckling:duck", "turkey": "hybrid_birds:turkey",
-         "dragonfly": "crittersandcompanions:dragonfly", "crab": "quark:crab", "snail": "naturalist:snail",
+         "dragonfly": "crittersandcompanions:dragonfly", "crab": "quark:crab", "snail": "spawn:snail",
          "butterfly": "butterflies:*", "caterpillar": "butterflies:*", "rat": "exile_legends:rat"}
 
 
