@@ -31,11 +31,20 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class NicheTicks {
     public static final ResourceLocation SWIM = act("swim"), RIDE = act("ride"), HELM = act("helm"), GLIDE = act("glide"),
             HITCHHIKE = act("hitchhike"), SKATE = act("skate"), SPELUNK = act("spelunk"), STORM = act("storm"),
-            STILL = act("stand_still"), FAST = act("fast"), SHIVER = act("shiver");
+            STILL = act("stand_still"), FAST = act("fast"), SHIVER = act("shiver"),
+            INSOMNIA = act("sleepless_night"), SNEEZE = act("sneeze"), DISGUISE = act("disguise");
+    /** Persistent keys (in {@link NicheActs#memo}): the day number + 1 of the last night slept, awake at midnight. */
+    static final String SLEPT = "slept", AWAKE = "awake_night", STREAK = "sleepless";
 
     static final double METRES = 50, TELEPORT = 64, SKATE_SPEED = 4, MOVED = 0.01;
     static final int SECONDS = 30, STILL_AFTER = 10;
     static final float HUNGRY = 0.25F;
+    static final int MIDNIGHT_FROM = 17_000, MIDNIGHT_TO = 19_000, DAY = 24_000;
+    static final int POLLEN_RANGE = 3, POLLEN_SAMPLES = 6, POLLEN_FLOWERS = 2, SNEEZE_ODDS = 40;
+    static final double SNEEZE_NUDGE = 0.15;
+
+    static final int DISGUISE_EVERY = 5;
+    static final double DISGUISE_RANGE = 8;
 
     private static final Map<UUID, Tally> TALLIES = new ConcurrentHashMap<>();
 
@@ -47,6 +56,7 @@ public final class NicheTicks {
         ResourceKey<Level> dim;
         float yRot, xRot;
         int stillFor;
+        long day = -1;
         final Map<ResourceLocation, Double> sums = new HashMap<>();
 
         /** Adds {@code amount} to {@code act}; pays once per {@code every}, keeping the rest. */
@@ -110,5 +120,59 @@ public final class NicheTicks {
 
         if (ExileXp.of(p).calories().fraction() < HUNGRY) t.add(p, FAST, 1, SECONDS);
         if (p.getTicksFrozen() > 0 || p.isInPowderSnow) t.add(p, SHIVER, 1, SECONDS);
+        night(p, t);
+        if (p.tickCount % (20 * DISGUISE_EVERY) == 0 && disguised(p)) t.add(p, DISGUISE, DISGUISE_EVERY, SECONDS);
+        if (pollen(p) && p.getRandom().nextInt(SNEEZE_ODDS) == 0) sneeze(p);
+    }
+
+    /** Insomnia: awake at midnight and no night slept, counted at dawn; level is the nights in a row. */
+    private static void night(ServerPlayer p, Tally t) {
+        if (p.level().dimension() != Level.OVERWORLD) return;
+        long time = p.level().getDayTime();
+        long day = time / DAY;
+        long tod = time % DAY;
+        var memo = NicheActs.memo(p);
+        if (tod >= MIDNIGHT_FROM && tod < MIDNIGHT_TO && !p.isSleeping()) memo.putLong(AWAKE, day + 1);
+        if (t.day >= 0 && day > t.day) {   // dawn since the last second
+            boolean sleepless = memo.getLong(AWAKE) == t.day + 1 && memo.getLong(SLEPT) != t.day + 1;
+            int streak = sleepless ? memo.getInt(STREAK) + 1 : 0;
+            memo.putInt(STREAK, streak);
+            if (sleepless) ActXpTable.award(p, INSOMNIA, null, streak);
+            int implants = com.cybersicilian.exile_core.implant.Implants.count(p);   // Cybernetics: a credit per implant
+            if (implants > 0) ActXpTable.award(p, NicheActs.IMPLANTS, null, implants);
+        }
+        t.day = day;
+    }
+
+    /** Disguise: a mob's head on, hostiles about, and none of them after you. Public so GameTests can check it. */
+    public static boolean disguised(ServerPlayer p) {
+        if (!NicheActs.wears(p, net.minecraft.tags.ItemTags.SKULLS)) return false;
+        var near = p.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(DISGUISE_RANGE),
+                m -> m instanceof net.minecraft.world.entity.monster.Enemy && m.isAlive());
+        return !near.isEmpty() && near.stream().noneMatch(m -> m.getTarget() == p);
+    }
+
+    /** Allergies: a few sampled blocks around the player's feet, enough of them flowers, in pollen season. */
+    private static boolean pollen(ServerPlayer p) {
+        var season = com.cybersicilian.exile_core.world.weather.Wildfires.season(p.level());   // NONE: no seasons mod, any time
+        if (season != com.cybersicilian.exile.rules.weather.Wildfire.Season.SPRING
+                && season != com.cybersicilian.exile.rules.weather.Wildfire.Season.NONE) return false;
+        BlockPos feet = p.blockPosition();
+        int flowers = 0;
+        for (int i = 0; i < POLLEN_SAMPLES && flowers < POLLEN_FLOWERS; i++) {
+            BlockPos at = feet.offset(p.getRandom().nextInt(2 * POLLEN_RANGE + 1) - POLLEN_RANGE, 0,
+                    p.getRandom().nextInt(2 * POLLEN_RANGE + 1) - POLLEN_RANGE);
+            if (p.level().getBlockState(at).is(BlockTags.FLOWERS)) flowers++;
+        }
+        return flowers >= POLLEN_FLOWERS;
+    }
+
+    /** A sneeze: a sound, a little stagger, and Allergies XP. Public so GameTests can sneeze on cue. */
+    public static void sneeze(ServerPlayer p) {
+        p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.PANDA_SNEEZE,
+                net.minecraft.sounds.SoundSource.PLAYERS, 1F, 1.4F);
+        p.push(-p.getLookAngle().x * SNEEZE_NUDGE, 0, -p.getLookAngle().z * SNEEZE_NUDGE);
+        p.hurtMarked = true;
+        ActXpTable.award(p, SNEEZE, null, 0);
     }
 }

@@ -4,6 +4,11 @@ import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.house.HouseData;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.function.BiPredicate;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -83,10 +88,17 @@ public final class NicheActs {
             FEED_BIRD = act("feed_bird"), EXTERMINATE = act("exterminate"), COACH = act("coach"),
             STARGAZE = act("stargaze"), FIREWORK = act("firework"), SNOWBALL = act("snowball_hit"), DIG = act("dig"),
             GIFT = act("gift"), AMBUSHED = act("ambushed"), CLUMSY = act("clumsy"), JUNK_ARMOUR = act("junk_armour"),
-            CURSED = act("cursed"), TEACH = act("teach"), VANDALIZE = act("vandalize"), DISARM = act("disarm_trap");
+            CURSED = act("cursed"), TEACH = act("teach"), VANDALIZE = act("vandalize"), DISARM = act("disarm_trap"),
+            CAROUSE = act("carouse"), SPIT = act("spit_seeds"), DODGE = act("dodge"),
+            LANDFILL = act("landfill"), FORM_CLAY = act("form_clay"), FIRE_CLAY = act("fire_clay"), HOARD = act("hoard"),
+            CURATE = act("curate"), IMPLANTS = act("implants"), GOSSIP = act("gossip"), TIDY = act("tidy"),
+            GARDEN = act("garden"), FREELOAD = act("freeload"), HOST = act("host");
 
     public static final TagKey<EntityType<?>> VERMIN = TagKey.create(Registries.ENTITY_TYPE, id("vermin"));
     public static final TagKey<Item> JUNK = TagKey.create(Registries.ITEM, id("improvised_armour"));
+    public static final TagKey<Item> ALCOHOL = TagKey.create(Registries.ITEM, id("drinks/alcoholic"));
+    static final TagKey<Item> FRUIT = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "foods/fruit"));
+    static final TagKey<Item> BERRIES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "foods/berry"));
     public static final TagKey<net.minecraft.world.level.block.Block> BREAKABLES =
             TagKey.create(Registries.BLOCK, id("niche/breakables"));
     public static final TagKey<net.minecraft.world.level.block.Block> TRAPS = TagKey.create(Registries.BLOCK, id("niche/traps"));
@@ -97,6 +109,10 @@ public final class NicheActs {
     static final int COACH_IDLE_TICKS = 200, TEACH_GAP = 10;
     static final long HOUR = 72_000, GIFT_GAP = 12_000, LICK_GAP = 200, TEACH_GAP_TICKS = 600;
     static final float LOOK_UP = -30F;
+    static final double DODGE_RANGE = 3;
+    static final long GUEST_GAP = 6_000;
+    public static final long TIDY_GAP = 100;
+    static final long DODGE_GAP = 40;
 
     private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path); }
 
@@ -114,14 +130,42 @@ public final class NicheActs {
         ActXpTable.award((ServerPlayer) player, act, subject, level);
     }
 
-    static CompoundTag memo(Entity e) {
+    /**
+     * The door for Core systems that train a niche skill at their own success point (a landfill taking garbage, clay
+     * formed, a kiln emptied, a home rescanned, a quick stack): one call, the act's row in {@code act_xp/niche.json}
+     * says which skill and how much. Machines and townsfolk (no real player) train nothing.
+     */
+    public static void credit(@Nullable Player player, ResourceLocation act, @Nullable ResourceLocation subject, int level) {
+        if (real(player)) pay(player, act, subject, level);
+    }
+
+    /** Reads what a player wears as an accessory; the Curios compat installs it (none: nothing is worn there). */
+    private static volatile BiPredicate<LivingEntity, TagKey<Item>> wornAccessory = (who, tag) -> false;
+
+    public static void provideWornAccessory(BiPredicate<LivingEntity, TagKey<Item>> worn) { wornAccessory = worn; }
+
+    /** Whether {@code who} wears something in {@code tag}, in an armour slot or as an accessory. */
+    public static boolean wears(LivingEntity who, TagKey<Item> tag) {
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if (slot.isArmor() && who.getItemBySlot(slot).is(tag)) return true;
+        }
+        return wornAccessory.test(who, tag);
+    }
+
+    /** The owner of the home whose bounds hold {@code pos}, if any. */
+    static Optional<UUID> homeOwnerAt(Level level, BlockPos pos) {
+        if (level.getServer() == null) return Optional.empty();
+        return HouseData.get(level.getServer()).ownerAt(level.dimension().location().toString(), pos);
+    }
+
+    public static CompoundTag memo(Entity e) {
         CompoundTag root = e.getPersistentData();
         if (!root.contains("exile_niche")) root.put("exile_niche", new CompoundTag());
         return root.getCompound("exile_niche");
     }
 
     /** True (and remembers now) when {@code key} was last marked at least {@code gap} ticks ago. */
-    static boolean rationed(Entity holder, String key, long gap) {
+    public static boolean rationed(Entity holder, String key, long gap) {
         long now = holder.level().getGameTime();
         CompoundTag m = memo(holder);
         if (m.contains(key) && now - m.getLong(key) < gap) return false;
@@ -130,7 +174,7 @@ public final class NicheActs {
     }
 
     /** True (and remembers today) when {@code key} wasn't marked today. */
-    static boolean oncePerDay(Entity holder, String key) {
+    public static boolean oncePerDay(Entity holder, String key) {
         long today = holder.level().getDayTime() / 24_000L + 1;   // +1 so 0 means "never"
         CompoundTag m = memo(holder);
         if (m.getLong(key) == today) return false;
@@ -187,12 +231,7 @@ public final class NicheActs {
             Vec3 to = foe.position().subtract(p.position()).normalize();
             if (p.getLookAngle().dot(to) < 0 || !p.hasLineOfSight(foe)) pay(p, AMBUSHED, type(foe), 0);
         }
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.isArmor() && p.getItemBySlot(slot).is(JUNK)) {
-                pay(p, JUNK_ARMOUR, item(p.getItemBySlot(slot)), 0);
-                break;
-            }
-        }
+        if (wears(p, JUNK)) pay(p, JUNK_ARMOUR, null, 0);
         if (cursed(p)) pay(p, CURSED, null, 0);
     }
 
@@ -246,6 +285,9 @@ public final class NicheActs {
         if (held.getItem() instanceof ShovelItem && state.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
             pay(e.getPlayer(), DIG, block(state), 0);
         }
+        if (held.is(Items.SHEARS) && state.is(BlockTags.LEAVES) && ownHome(e.getPlayer(), e.getPos())) {
+            pay(e.getPlayer(), GARDEN, block(state), 0);
+        }
         boolean smash = state.is(BREAKABLES), trap = state.is(TRAPS);
         if ((smash || trap) && inStructure(e.getPlayer().level(), e.getPos())) {
             pay(e.getPlayer(), smash ? VANDALIZE : DISARM, block(state), 0);
@@ -254,12 +296,46 @@ public final class NicheActs {
 
     // ---- town life and outdoors ---------------------------------------------------------------------------------
 
-    /** Eating: finishing anything with food in it; level is its nutrition. */
+    /**
+     * Eating (anything with food in it; level is its nutrition), Carousing (an alcoholic drink, {@code
+     * #exile_core:drinks/alcoholic}) and Seed Spitting (fruit or berries: the habit trains it; the spit itself is its
+     * level-20 unlock).
+     */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onEat(LivingEntityUseItemEvent.Finish e) {
         if (!real(e.getEntity())) return;
-        var food = e.getItem().get(net.minecraft.core.component.DataComponents.FOOD);
-        if (food != null) pay(e.getEntity(), EAT, item(e.getItem()), food.nutrition());
+        ItemStack used = e.getItem();
+        var food = used.get(net.minecraft.core.component.DataComponents.FOOD);
+        if (food != null) pay(e.getEntity(), EAT, item(used), food.nutrition());
+        if (used.is(ALCOHOL)) pay(e.getEntity(), CAROUSE, item(used), 0);
+        if (used.is(FRUIT) || used.is(BERRIES) || used.is(Items.MELON_SLICE)) pay(e.getEntity(), SPIT, item(used), 0);
+        if (food != null) guest((ServerPlayer) e.getEntity(), e.getEntity().blockPosition());
+    }
+
+    /**
+     * Freeloading and Hosting: eating (or sleeping) in another player's home trains the guest's Freeloading and, when the
+     * host is online, the host's Hosting, once per pair per five minutes. (The draft's "made by" mark on dishes would
+     * split dish stacks by cook; the home is the lean stand-in.)
+     */
+    private static void guest(ServerPlayer guest, BlockPos at) {
+        Optional<UUID> owner = homeOwnerAt(guest.level(), at);
+        if (owner.isEmpty() || owner.get().equals(guest.getUUID())) return;
+        if (!rationed(guest, "guest:" + owner.get(), GUEST_GAP)) return;
+        pay(guest, FREELOAD, null, 0);
+        credit(guest.server.getPlayerList().getPlayer(owner.get()), HOST, null, 0);
+    }
+
+    /** Gardening: flowers, saplings and hedges planted in your own home's bounds. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (e.isCanceled() || !real(e.getEntity())) return;
+        BlockState placed = e.getPlacedBlock();
+        boolean green = placed.is(BlockTags.FLOWERS) || placed.is(BlockTags.SAPLINGS) || placed.is(BlockTags.LEAVES);
+        if (green && ownHome(e.getEntity(), e.getPos())) pay(e.getEntity(), GARDEN, block(placed), 0);
+    }
+
+    private static boolean ownHome(Entity player, BlockPos pos) {
+        return homeOwnerAt(player.level(), pos).map(player.getUUID()::equals).orElse(false);
     }
 
     /** Napping: sleeping through a night. */
@@ -267,7 +343,11 @@ public final class NicheActs {
     public void onNightSlept(SleepFinishedTimeEvent e) {
         if (!(e.getLevel() instanceof ServerLevel level)) return;
         for (ServerPlayer p : level.players()) {
-            if (real(p) && p.isSleepingLongEnough()) pay(p, SLEEP, null, 0);
+            if (real(p) && p.isSleepingLongEnough()) {
+                pay(p, SLEEP, null, 0);
+                memo(p).putLong(NicheTicks.SLEPT, level.getDayTime() / 24_000L + 1);
+                p.getSleepingPos().ifPresent(bed -> guest(p, bed));
+            }
         }
     }
 
@@ -321,6 +401,17 @@ public final class NicheActs {
         if (e.getLevel().isClientSide() || e.loadedFromDisk() || !(e.getEntity() instanceof FireworkRocketEntity rocket)) return;
         Entity owner = rocket.getOwner();
         if (real(owner) && !((Player) owner).isFallFlying()) pay(owner, FIREWORK, null, 0);
+    }
+
+    /** Dodging: a hunting mob's shot landing within a few blocks of the player it hunts, and missing them. */
+    @SubscribeEvent
+    public void onMiss(ProjectileImpactEvent e) {
+        if (e.getProjectile().level().isClientSide() || !(e.getProjectile().getOwner() instanceof Mob shooter)) return;
+        if (!real(shooter.getTarget()) || e.getRayTraceResult() instanceof EntityHitResult hit && hit.getEntity() == shooter.getTarget()) return;
+        ServerPlayer p = (ServerPlayer) shooter.getTarget();
+        if (p.position().distanceTo(e.getRayTraceResult().getLocation()) <= DODGE_RANGE && rationed(p, "dodge", DODGE_GAP)) {
+            pay(p, DODGE, type(e.getProjectile()), 0);
+        }
     }
 
     /** Snowball Fights: your snowball hitting another player. */

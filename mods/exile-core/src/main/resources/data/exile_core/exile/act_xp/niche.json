@@ -36,5 +36,22 @@
   "exile_core:storm": { "skill": "storm_chasing", "xp": 5 },
   "exile_core:stand_still": { "skill": "standing_still", "xp": 2 },
   "exile_core:fast": { "skill": "fasting", "xp": 3 },
-  "exile_core:shiver": { "skill": "shivering", "xp": 3 }
+  "exile_core:shiver": { "skill": "shivering", "xp": 3 },
+  "exile_core:carouse": { "skill": "carousing", "xp": 4 },
+  "exile_core:spit_seeds": { "skill": "seed_spitting", "xp": 2 },
+  "exile_core:dodge": { "skill": "dodging", "xp": 4 },
+  "exile_core:sleepless_night": { "skill": "insomnia", "xp": 6, "per_level": 2 },
+  "exile_core:sneeze": { "skill": "allergies", "xp": 3 },
+  "exile_core:landfill": { "skill": "waste_management", "xp": 2, "per_level": 0.25 },
+  "exile_core:form_clay": { "skill": "pottery", "xp": 4 },
+  "exile_core:fire_clay": { "skill": "pottery", "xp": 2, "per_level": 1 },
+  "exile_core:hoard": { "skill": "hoarding", "xp": 6, "per_level": 3 },
+  "exile_core:curate": { "skill": "curating", "xp": 5 },
+  "exile_core:implants": { "skill": "cybernetics", "xp": 2, "per_level": 2 },
+  "exile_core:gossip": { "skill": "gossip", "xp": 4 },
+  "exile_core:tidy": { "skill": "tidying", "xp": 2 },
+  "exile_core:disguise": { "skill": "disguise", "xp": 5 },
+  "exile_core:garden": { "skill": "gardening", "xp": 3 },
+  "exile_core:freeload": { "skill": "freeloading", "xp": 4 },
+  "exile_core:host": { "skill": "hosting", "xp": 5 }
 }

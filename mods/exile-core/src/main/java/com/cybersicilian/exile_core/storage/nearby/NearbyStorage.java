@@ -201,6 +201,9 @@ public final class NearbyStorage {
             inv.items.set(i, left);
         }
         if (moved > 0) {
+            if (com.cybersicilian.exile_core.event.NicheActs.rationed(p, "tidy", com.cybersicilian.exile_core.event.NicheActs.TIDY_GAP)) {
+                com.cybersicilian.exile_core.event.NicheActs.credit(p, com.cybersicilian.exile_core.event.NicheActs.TIDY, null, 0);
+            }
             inv.setChanged();
             p.level().playSound(null, p.blockPosition(), SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, 0.7f, 1f);
         }

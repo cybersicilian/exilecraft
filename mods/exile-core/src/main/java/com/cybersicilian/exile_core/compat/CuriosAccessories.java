@@ -40,6 +40,7 @@ public final class CuriosAccessories implements AccessorySlots.Source {
         BackSlot.provideWear(CuriosAccessories::wear);
         AccessorySlots.provide(new CuriosAccessories());
         Concentrating.spellguard(p -> worn(p, Concentrating.SPELLGUARD));
+        com.cybersicilian.exile_core.event.NicheActs.provideWornAccessory(CuriosAccessories::worn);   // Disguise, Improvised Armour
     }
 
     /** Whether {@code entity} wears an item of {@code tag} in any Curios slot. */

@@ -12,7 +12,9 @@ Tables:
   (`exile_core:hunt`, `breed`, `shear`, `mend`, `horn`, `charge`, `enchant`) are fired by `event/SkillActs` (#548).
   Niche skills' acts (`exile_core:fall`, `eat`, `pet`, `dig`, `swim`, ... 37 in all) are fired by `event/NicheActs`
   (events) and `event/NicheTicks` (once a second: distances, darkness, storms, hunger) and paid from
-  `act_xp/niche.json`. Niche skills still without a hook: #999 (Core systems), #1000 (other mods).
+  `act_xp/niche.json`. Core systems credit theirs through `NicheActs.credit` at their own success point (landfill,
+  clay forming, kilns, the home rescan's `house/HomeCollections`, Talk, quick stack); Curios supplies worn
+  accessories (`NicheActs.provideWornAccessory`). Niche skills still without a hook: #1000 (other mods), #1008 (systems not built yet).
 - `tags/item/weapons/{blades,blunt,polearms}.json` (all train Warrior; the kind picks Warrior's moves),
   `tags/item/weapons/guns.json` (shots with one in hand train Gunnery), `tags/entity_type/projectiles/thrown.json`
   (Throwing) and `projectiles/guns.json` (rounds, Gunnery): combat class. Modded entries are `required: false`, so a

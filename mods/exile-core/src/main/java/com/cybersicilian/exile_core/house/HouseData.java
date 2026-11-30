@@ -136,6 +136,14 @@ public final class HouseData extends SavedData {
 
     Collection<House> all() { return houses.values(); }
 
+    /** The owner of the found home whose bounds hold {@code p} in dimension {@code dim}, if any (niche skills, #999). */
+    public java.util.Optional<UUID> ownerAt(String dim, BlockPos p) {
+        for (House h : houses.values()) {
+            if (h.found() && h.bounds.length >= 6 && h.near(dim, p, 0)) return java.util.Optional.of(h.owner);
+        }
+        return java.util.Optional.empty();
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag list = new ListTag();
