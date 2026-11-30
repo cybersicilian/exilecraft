@@ -743,6 +743,17 @@ Ian chose to add a fruit-tree mod (skills call 3 above). Applied by `tools/progr
    `c:foods/blueberry` beside Twilight Forest's and Create Stats'.
 8. **Orchardist branch** (`perk-trees-30.md`): Tree Sense, Shake the Tree, Smudge Pots, Topworking, Twin Graft. Windbreak
    is cut (no storm strips fruit), and so is Heritage Tree (grafting already grows true).
+9. **Picking trains Farming; grafting is a Farming craft** (#696). Fruit picked from leaves and ripe bushes pays Farming
+   XP the way breaking a ripe crop does: `"use"` entries in `exile/skill_xp/fruitsdelight.json`. A graft needs
+   Farming 10 at the workbench and trains Farming, not Construction. This is Core's new opt-in table
+   `exile/recipe_skills`. Ledger levels elsewhere stay descriptive; whether to enforce them pack-wide is Ian's call
+   (#803).
+10. **One cranberry** (rule 1, #696). Fruits Delight's cranberry, bush and crate merge into Expanded Delight's
+    cranberries, cranberry plant and bag. Fruits Delight's cranberry dishes read `c:foods/fruits/cranberry`, which now
+    holds Expanded Delight's berry, so they stay.
+11. **Climate bands** (#21, #696). Each Fruits Delight plant's band is its own biome group (warm, hot-humid, cold,
+    desert, beach) plus its season. It is noted on its ledger row for #21's crop-climate layer to read; no new format
+    is invented before that layer exists.
 
 ## acts 5-9 kits (#533)
 
