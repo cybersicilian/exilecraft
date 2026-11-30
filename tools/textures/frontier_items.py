@@ -210,34 +210,6 @@ def tuned_core() -> Frames:
     return frames
 
 
-# ---------------------------------------------------------------- Ledger: Housing
-
-# Digits leather (cover), p-v parchment (label, page edges), y ink (the house), P-U brass (the strap).
-LEDGER = [
-    "................",
-    "................",
-    "..00000000000...",
-    "..03155555540q..",
-    "..03143333320rq.",
-    "..0314uuuuu20rq.",
-    "..0314uuyuu20rq.",
-    "..0314uyyyu20rq.",
-    "..0314uyuyt20rq.",
-    "..0314ttttPPPPP.",
-    "..03143333SSRQP.",
-    "..0314333QPPPPP.",
-    "..03122222220rq.",
-    "..00000000000rq.",
-    "...qrrrrrrrrrq..",
-    "....qqqqqqqqqq..",
-]
-
-
-def housing_ledger() -> Canvas:
-    return ascii_canvas(LEDGER, {**pal("leather", DIGITS), **pal("parchment", "pqrstuv"), "y": ("ink", 2),
-                                 **pal("brass", "PQRSTU")})
-
-
 # ---------------------------------------------------------------- Cast Key
 
 # Digits iron (shaft and bit), P-U brass (the bow).
@@ -283,8 +255,8 @@ def strip(frames: Frames) -> Image.Image:
 def sprites() -> dict[str, Image.Image]:
     scorch, glow = scorchsteel()
     singles: dict[str, Callable[[], Canvas]] = {
-        "bellbronze_ingot": bellbronze_ingot, "bell_shard": bell_shard, "housing_ledger": housing_ledger,
-        "cast_key": cast_key, "cracked_tuning_fork": relics.cracked_tuning_fork, "storm_lens": relics.storm_lens,
+        "bellbronze_ingot": bellbronze_ingot, "bell_shard": bell_shard, "cast_key": cast_key,
+        "cracked_tuning_fork": relics.cracked_tuning_fork, "storm_lens": relics.storm_lens,
         "orrery_gimbal": relics.orrery_gimbal, "regents_ember": relics.regents_ember,
         "cinderite_ingot": lambda: relics.cinderite_ingot(ingot("cinderite", BELL_SHADES)),
     }
@@ -298,7 +270,7 @@ def sprites() -> dict[str, Image.Image]:
 COMPARE = {
     "bellbronze_ingot": ["gold_ingot", "copper_ingot"], "scorchsteel_ingot": ["netherite_ingot", "iron_ingot"],
     "bell_shard": ["prismarine_shard"], "keepers_crucible": ["lava_bucket"], "tuned_core": ["heart_of_the_sea"],
-    "housing_ledger": ["book"], "cast_key": ["trial_key"], "cracked_tuning_fork": ["brush"],
+    "cast_key": ["trial_key"], "cracked_tuning_fork": ["brush"],
     "storm_lens": ["spyglass"], "orrery_gimbal": ["clock_00"], "regents_ember": ["blaze_powder"],
     "cinderite_ingot": ["brick", "copper_ingot"], "kindled_crucible": ["lava_bucket"],
 }

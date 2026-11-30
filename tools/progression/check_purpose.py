@@ -168,6 +168,8 @@ def index_extras(idxdir):
     def walk(d):
         blocks.update(d.get("blocks", []))
         mod_ids.update(m.get("id", "") for m in d.get("mods", []))
+        # Our source folders' entries carry no mods.toml, so their registered ids' namespaces stand in for mod ids
+        mod_ids.update(i.split(":")[0] for i in d.get("items", []) + d.get("blocks", []) if ":" in i)
         for k in d.get("lang", {}):
             p = k.split(".")
             if p[0] in ("item", "block") and len(p) == 3:
