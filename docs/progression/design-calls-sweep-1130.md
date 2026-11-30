@@ -448,3 +448,17 @@ system gets built.
    Resonance machine or focus crystal exists; Liquid Resonance is a Create mixer recipe), `engineering.machine_speed`
    (each machine mod ticks its own way; a hook per mod is more than a small change), `exploration.survey_radius` (the
    map item that draws survey layers isn't built, #520), `tailoring.quality` (no tailoring quality grades exist).
+
+## Defaults taken without a card (30 Nov, late)
+
+Ian declined the question card, so the recommended defaults stand. Each is reversible; change it on its issue.
+
+1. **#1267, Engineering's breakdown lines become wrench and build verbs:** Field Repair fixes a broken contraption
+   block on the spot, diagnose reads a machine's stress or throughput, Engineering XP comes from building and
+   wrenching machines, and Overclock costs fuel or stress instead of wear.
+2. **#1266, spare parts stays Engineering's passive:** it is the same "spare one" verb that Construction, Tailoring and
+   Cooking use at their stations.
+3. **#1259, First Aid's knockdown notice stays:** it shows once per player per world, until confirmed. It is the only
+   place the knockdown odds are shown.
+4. **#1232, classic trapdoors stay vanilla-wood only:** Every Compat's Chipped module stays off, which keeps the 8 GB
+   budget (#1047).
