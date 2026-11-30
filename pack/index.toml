@@ -317,6 +317,10 @@ file = "config/everycomp-hazardous.toml"
 hash = "7e8df9a267ddb4e190ea9ac04e356610b93419f36ac79d455db1e8801226692a"
 
 [[files]]
+file = "config/exile_compat/unload.json"
+hash = "7c807ecf06a959cf22e343fc452846567435f265891c45f4da7187018814fbb6"
+
+[[files]]
 file = "config/exposure-server.toml"
 hash = "ecb881cf0f8827931c9a148b41d4d84dab760b0863c34ea8abaee08b4f9f09af"
 
