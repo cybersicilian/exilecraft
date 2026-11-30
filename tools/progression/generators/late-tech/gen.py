@@ -643,10 +643,10 @@ for i in cids:
             notes="Gases are fluids in sealed vessels carried by Create (materials). Stays until the fork checks CelesTech's gases are fluid stacks Create can move, and its recipes stop asking for these pipes; tank tiers II-V are stat tiers (rule 2).")
     elif p.startswith("creative_") or p in ("machine_part", "machine_volume", "celda_contencion_llena", "fantasma"):
         row(C, i, 8, "not obtainable", "hide", nm, "block", mechanism="datapack", notes="Creative or technical.")
-    elif p == "holotablet":  # design call late-tech 10: CelesTech's displays at the top of the ladder
+    elif p == "holotablet":  # design call late-tech 14: CelesTech's displays at the top of the ladder
         row(C, i, 8, "Engineering 55; platinum and a basic circuit", "gate", nm, "item", skill="engineering", level=55,
             mechanism="datapack",
-            notes="Act 8 handheld display (design call late-tech 10): telemetry from linked machines, missions, the atlas and the meteorite impact log the tracking antenna fills, with its HUD route. "
+            notes="Act 8 handheld display (design call late-tech 14): telemetry from linked machines, missions, the atlas and the meteorite impact log the tracking antenna fills, with its HUD route. "
                   "Recipe: the book becomes a basic circuit and the redstone a platinum ingot. Not handed out on first join (config). Its Wiki and Blueprints apps are guide content (rule 4): the fork removes them (#707).")
     elif p.endswith("_spawn_egg"):
         row(C, i, 9, "not obtainable", "hide", nm, "item", mechanism="datapack")
@@ -790,7 +790,7 @@ row(C, "fluid:celestech:oxygen", 8, "Engineering 55; the PEM electrolyzer", "mer
 for _g, _a in (("helium", 9), ("argon", 8), ("nitrogen", 8)):
     row(C, "fluid:celestech:" + _g, _a, "CelesTech machines (code)", "hook", _g.title(), "fluid", mechanism="fork",
         replaced_by="chemlib:" + _g, notes="Wave 3b: merges into ChemLib's once the fork makes CelesTech's code-made gases ChemLib's and its recipes accept #c:" + _g + " (hook 6). The fluid tag already holds both.")
-_ht = copy.deepcopy(CEL["recipes"]["celestech:mesa/holotableta"])  # design call late-tech 10
+_ht = copy.deepcopy(CEL["recipes"]["celestech:mesa/holotableta"])  # design call late-tech 14
 _ht["pattern"] = ["CVC", "CNC", "CPC"]
 _ht["key"] = {"C": {"tag": "c:ingots/copper"}, "V": {"tag": "c:glass_blocks/colorless"},
               "N": {"item": "celestech:basic_circuit"}, "P": {"tag": "c:ingots/platinum"}}
