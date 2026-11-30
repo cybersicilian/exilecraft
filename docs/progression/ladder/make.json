@@ -32,7 +32,20 @@
         "tfmg:industry"
       ],
       "status": "built",
-      "notes": "Brass for mechanisms, copper wire for every later coil, iron for housings, cast iron for stoves, engine blocks and big pipes."
+      "notes": "Brass for mechanisms, copper wire for every later coil, iron for housings, cast iron for stoves, engine blocks and big pipes.",
+      "also": [
+        {
+          "verb": "Leach and boil: wood ash leached to lye at the alchemy bench, lye and fat boiled to soap, which clears dye off any item.",
+          "materials": [
+            "lye"
+          ],
+          "gate": "the alchemy bench",
+          "by": [
+            "supplementaries:soap"
+          ],
+          "status": "built"
+        }
+      ]
     },
     "2": {
       "verb": "Refine a minor metal out of an ore: crushed galena heated over a bone-ash cupel gives up its silver, the pack's first refining step.",
@@ -62,7 +75,20 @@
         "computercraft:network"
       ],
       "status": "built",
-      "notes": "Bronze, the other Act 3 alloy, is placed on the Move ladder (ship fittings, the physics assembler)."
+      "notes": "Bronze, the other Act 3 alloy, is placed on the Move ladder (ship fittings, the physics assembler).",
+      "also": [
+        {
+          "verb": "Push and pull metal: neodymium magnets from the Magnetic Caves push or pull up to 27 metal blocks, a contraption with no shafts.",
+          "materials": [
+            "neodymium"
+          ],
+          "gate": "the Magnetic Caves (Act 3)",
+          "by": [
+            "alexscaves:tech"
+          ],
+          "status": "built"
+        }
+      ]
     },
     "4": {
       "verb": "Make steel in a blast furnace: a brick multiblock reduces iron with coke into the pack's one steel, the metal of every part under load from here on.",

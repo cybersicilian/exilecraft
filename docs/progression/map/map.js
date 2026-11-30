@@ -71,7 +71,8 @@ function renderLadder() {
     for (const a of acts) {
       const here = subsystems.filter(s => s.pillar === pid && s.act === a.act);
       const t = ((PM.data.tiers || {})[pid] || {})[String(a.act)];
-      const verb = t ? `<p class="verb st-${esc(t.status || "hole")}" title="${esc([t.status, t.issue, t.gate].filter(Boolean).join(" · "))}">${esc(t.verb || "")}${t.materials && t.materials.length ? `<small>${esc(t.materials.join(", "))}</small>` : ""}</p>` : "";
+      const line = e => `<p class="verb st-${esc(e.status || "hole")}" title="${esc([e.status, e.issue, e.gate].filter(Boolean).join(" · "))}">${esc(e.verb || "")}${e.materials && e.materials.length ? `<small>${esc(e.materials.join(", "))}</small>` : ""}</p>`;
+      const verb = t ? [t, ...(t.also || [])].map(line).join("") : "";
       html += `<td>${verb}${here.length ? `<span class="count">${here.length}</span><div class="chips">${here.map(chip).join("")}</div>` : (verb ? "" : '<span class="faint">·</span>')}</td>`;
     }
     html += "</tr>";

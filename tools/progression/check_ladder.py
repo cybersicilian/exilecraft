@@ -80,27 +80,29 @@ def check(ladder, rows, subs, mods):
             if not c:
                 problems.append(f"{where}: no cell")
                 continue
-            for k in ("verb", "gate", "status"):
-                if not c.get(k):
-                    problems.append(f"{where}: no {k}")
-            if c.get("status") not in STATUS:
-                problems.append(f"{where}: status `{c.get('status')}` is not one of {', '.join(STATUS)}")
-            if c.get("status") in OPEN and not re.match(r"^#\d+", c.get("issue", "")):
-                problems.append(f"{where}: a {c.get('status')} cell names its issue")
-            for ref in c.get("by", []):
-                key, why = resolve(ref, subs, mods)
-                if not key:
-                    problems.append(f"{where}: by {why}")
-                elif (sub_act(subs[key]) or 0) > a:
-                    problems.append(f"{where}: `{key}` opens at Act {subs[key]['act']}, after this cell")
-            for m in c.get("materials", []):
-                hits = sorted(set(index.get(m.lower(), [])))
-                if len(hits) != 1:
-                    problems.append(f"{where}: material `{m}` names {len(hits)} role rows")
-                    continue
-                if rows[hits[0]]["act"] > a:
-                    problems.append(f"{where}: material `{m}` is Act {rows[hits[0]]['act']}, after this cell")
-                used[hits[0]].append((p, a))
+            entries = [(where, c)] + [(f"{where} also {i + 1}", e) for i, e in enumerate(c.get("also", []))]
+            for w, e in entries:
+                for k in ("verb", "gate", "status") if e is c else ("verb", "status"):
+                    if not e.get(k):
+                        problems.append(f"{w}: no {k}")
+                if e.get("status") not in STATUS:
+                    problems.append(f"{w}: status `{e.get('status')}` is not one of {', '.join(STATUS)}")
+                if e.get("status") in OPEN and not re.match(r"^#\d+", e.get("issue", "")):
+                    problems.append(f"{w}: a {e.get('status')} entry names its issue")
+                for ref in e.get("by", []):
+                    key, why = resolve(ref, subs, mods)
+                    if not key:
+                        problems.append(f"{w}: by {why}")
+                    elif (sub_act(subs[key]) or 0) > a:
+                        problems.append(f"{w}: `{key}` opens at Act {subs[key]['act']}, after this cell")
+                for m in e.get("materials", []):
+                    hits = sorted(set(index.get(m.lower(), [])))
+                    if len(hits) != 1:
+                        problems.append(f"{w}: material `{m}` names {len(hits)} role rows")
+                        continue
+                    if rows[hits[0]]["act"] > a:
+                        problems.append(f"{w}: material `{m}` is Act {rows[hits[0]]['act']}, after this cell")
+                    used[hits[0]].append((p, a))
         for k in acts:
             if not k.isdigit() or int(k) not in ACTS:
                 problems.append(f"{p}: act `{k}` is not 0 to 10")
@@ -142,6 +144,10 @@ def render(ladder, rows, used, problems):
             verb = c.get("verb", "") + (f" _{c['notes']}_" if c.get("notes") else "")
             by = ", ".join(f"`{b}`" for b in c.get("by", []))
             L.append(f"| {a} | {verb} | {', '.join(c.get('materials', []))} | {c.get('gate', '')} | {by} | {st} |")
+            for e in c.get("also", []):
+                est = STATUS.get(e.get("status"), "✗") + " " + e.get("status", "hole") + (f" {e['issue']}" if e.get("issue") else "")
+                eby = ", ".join(f"`{b}`" for b in e.get("by", []))
+                L.append(f"| {a} also | {e.get('verb', '')} | {', '.join(e.get('materials', []))} | {e.get('gate', '')} | {eby} | {est} |")
     return "\n".join(L) + "\n"
 
 

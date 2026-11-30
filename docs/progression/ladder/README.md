@@ -49,6 +49,9 @@ is checked: every cell is filled, every material is used for its role somewhere 
   - `designed`: decided and written down, not built; `issue` names the work.
   - `hole`: nothing yet; `issue` names the design work. The goal is no holes.
 - **issue**: required for `wired`, `designed` and `hole`.
+- **also** (optional): a second track in the same pillar and act, such as alchemy beside spells in Magic. A list of
+  entries with the same keys (`verb`, `materials`, `gate`, `by`, `status`, `issue`; `gate` optional), checked the same way.
+  The cell's own verb stays the pillar's headline for the act.
 
 ## Rules the checker holds
 

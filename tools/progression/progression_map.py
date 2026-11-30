@@ -167,7 +167,7 @@ def tiers() -> dict[str, dict]:
     out = {}
     for f in sorted(glob.glob(str(PROG / "ladder" / "*.json"))):
         doc = json.loads(Path(f).read_text(encoding="utf-8"))
-        out[doc.get("pillar", Path(f).stem)] = {k: {x: c.get(x) for x in ("verb", "materials", "gate", "status", "issue")}
+        out[doc.get("pillar", Path(f).stem)] = {k: {x: c.get(x) for x in ("verb", "materials", "gate", "status", "issue", "also")}
                                                 for k, c in doc.get("acts", {}).items()}
     return out
 
