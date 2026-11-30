@@ -141,7 +141,7 @@ tide,tide:weather_radio,Weather Radio,item,3,Tide's recipe,,,,keep,none,,Reads t
 tide,tide:small_cooked_fish,Small Cooked Fish,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
 tide,tide:cooked_fish,Cooked Fish,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
 tide,tide:large_cooked_fish,Large Cooked Fish,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
-tide,tide:grilled_tuna,Grilled Tuna,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
+tide,tide:grilled_tuna,Grilled Tuna,item,5,"A tuna (Fishing 30, Act 5) over a fire",exile:kitchen,cooking,30,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json); Tide's #tide:cookable/grilled_tuna holds only the tuna, so the dish is the tuna's act (#1162)"
 tide,tide:cooked_fish_slice,Cooked Fish Slice,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
 tide,tide:fish_slice,Fish Slice,item,0,Cut from a fish,,,,keep,none,,Food row
 tide,tide:fish_bone,Fish Bone,item,0,Fishing junk,,,,keep,none,,Bone meal

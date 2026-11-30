@@ -2032,10 +2032,10 @@
     },
     {
       "id": "tide:grilled_tuna",
-      "act": 0,
+      "act": 5,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 30,
       "station": "exile:kitchen"
     },
     {

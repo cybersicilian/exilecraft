@@ -5078,6 +5078,13 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "exile_core:cooks_table",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1
+    },
+    {
       "id": "exile_core:space_ration",
       "act": 9,
       "change": "keep",

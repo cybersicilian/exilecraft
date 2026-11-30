@@ -525,7 +525,7 @@ minecraft,minecraft:beef,Beef,item,0,"Food: raw from the world, cooked at the ki
 minecraft,minecraft:beetroot,Beetroot,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:beetroot_soup,Beetroot Soup,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:bread,Bread,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
-minecraft,minecraft:cake,Cake,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cake,Cake,item,1,"Baked at the kitchen's oven from milk (a bucket, Act 1), sugar, eggs and wheat (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,5,keep,none,,"Act 1 by its milk (#1162)"
 minecraft,minecraft:carrot,Carrot,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:chicken,Chicken,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:cod,Cod,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
@@ -536,7 +536,7 @@ minecraft,minecraft:cooked_mutton,Cooked Mutton,item,0,"Food: raw from the world
 minecraft,minecraft:cooked_porkchop,Cooked Porkchop,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:cooked_rabbit,Cooked Rabbit,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:cooked_salmon,Cooked Salmon,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
-minecraft,minecraft:cookie,Cookie,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cookie,Cookie,item,1,"Baked at the kitchen's oven from wheat and cocoa beans (Act 1) (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,5,keep,none,,"Act 1 by its cocoa (#1162)"
 minecraft,minecraft:honey_bottle,Honey Bottle,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:mushroom_stew,Mushroom Stew,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:mutton,Mutton,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,

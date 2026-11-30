@@ -161,3 +161,10 @@ diamond lens (diamond's precise cuts) and a resonance cell with electrum contact
 (Act 6); the star chart is paper inked with legendary ink, glow ink for the stars and dragon's breath (Act 8, after
 the dragon). The ledger levels are the act's usual Exploration level; the layer each tool opens still needs its own
 level (15, 30, 50, 70).
+
+## Kitchen dishes at their ingredients' act; the Cook's Table at Act 0 (#1162)
+Defaults taken (no card): the cake and the cookie move to Act 1, the act of their milk and cocoa, rather than gaining
+an earlier road; the grilled tuna moves to Act 5, since Tide's `#tide:cookable/grilled_tuna` holds only the tuna. The
+Cook's Table is Act 0, not Act 1: the kitchen's first dishes (bread, stews, roasts) are Act 0, so a later table would
+make every one of them late. Its recipe is two wooden slabs and a bowl on two logs at the crafting stump, beside the
+Prep Table (slabs on logs) and the Chemist's Bench (bricks and a slab on logs). The workshop baseline is unchanged.
