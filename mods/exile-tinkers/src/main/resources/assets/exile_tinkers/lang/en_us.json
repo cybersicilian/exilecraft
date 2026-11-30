@@ -201,5 +201,8 @@
   "modifier.exile_tinkers.cling.description": "Use the tool on a block while falling and it bites in: the fall stops and its damage is forgiven. Costs a point of durability per bite.",
   "modifier.exile_tinkers.uplift": "Uplift",
   "modifier.exile_tinkers.uplift.flavor": "What goes up",
-  "modifier.exile_tinkers.uplift.description": "A full-strength hit throws the target about three blocks straight up. Knockback resistance lessens it."
+  "modifier.exile_tinkers.uplift.description": "A full-strength hit throws the target about three blocks straight up. Knockback resistance lessens it.",
+  "modifier.exile_tinkers.lead_lined": "Lead-lined",
+  "modifier.exile_tinkers.lead_lined.flavor": "Heavy, and quiet inside",
+  "modifier.exile_tinkers.lead_lined.description": "Shields Resonance: Arcana machines you work sicken you a tenth as fast."
 }
