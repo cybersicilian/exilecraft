@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 13:09 MST, by local-agent-mode-eng-journal: #1112 fixed: the action-bar audit passes with no new allow-list entries. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 13:18 MST, by local-agent-mode-eng-journal: #1137: reviewed every rule-1 cut with a cross-lens replaced_by (6,626 cut rows; ~1,100 cross-lens on paper in 615 groups). Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -256,6 +256,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-30 13:18 MST** · local-agent-mode-eng-journal · `h-6fa0e3` — #1137: reviewed every rule-1 cut with a cross-lens replaced_by (6,626 cut rows; ~1,100 cross-lens on paper in 615 groups). **Next:** #1155: settle the Wixie (restore without potion brewing, or cut the kept Wixie's Enchanting Apparatus) and Ars Additions' locate ritual (its jar isn't in the content index). **Issues:** opened #1155; closed #1137.
 - **2026-11-30 13:09 MST** · local-agent-mode-eng-journal · `h-e0ef00` — #1112 fixed: the action-bar audit passes with no new allow-list entries. **Next:** Look at these cues in a world during #632's client check (stall quote bubble, weatherglass drips, Trading Post knock and Ledger note). **Issues:** closed #1112.
 - **2026-11-30 12:51 MST** · local-agent-mode-eng-journal · `h-b84199` — Ian ruled that rule 13 overrides rule 1 ("Let 13 override 1"). **Next:** #1137: review the rule-1 cuts in cuts.md whose replaced_by is a different lens, restore the ones that are real roads, and add them to problems.json. **Issues:** opened #1137.
 <!-- /composite:deltas -->
