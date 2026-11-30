@@ -44,6 +44,7 @@ public final class TinkersModifiers {
         event.registerExpected(SHRINK_TIGHT);
         event.registerExpected(Kindling.KINDLING);
         event.registerExpected(LeadLining.LEAD_LINED);
+        event.registerExpected(Conduction.LIGHTNING_ROD);
         RARITIES.forEach(event::registerExpected);
     }
 

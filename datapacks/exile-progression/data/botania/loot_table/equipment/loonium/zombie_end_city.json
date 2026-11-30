@@ -1,0 +1,93 @@
+{
+  "type": "minecraft:equipment",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "tconstruct:sword",
+                    "weight": 4,
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:wood"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:wood"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:item",
+                    "name": "tconstruct:sword",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:cobalt"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:wood"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:wood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "functions": [
+                  {
+                    "conditions": [
+                      {
+                        "chance": 0.3,
+                        "condition": "minecraft:random_chance"
+                      }
+                    ],
+                    "function": "minecraft:enchant_randomly",
+                    "options": "#minecraft:on_random_loot"
+                  }
+                ],
+                "rolls": 1.0
+              }
+            ]
+          }
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "botania:equipment/loonium/armor_end_city"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

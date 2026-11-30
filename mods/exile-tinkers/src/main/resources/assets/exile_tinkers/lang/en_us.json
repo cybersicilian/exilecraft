@@ -261,5 +261,8 @@
   "exile_tinkers.gun.rarity.fine": "Fine",
   "exile_tinkers.gun.rarity.superior": "Superior",
   "exile_tinkers.gun.rarity.masterwork": "Masterwork",
-  "exile_tinkers.gun.rarity.relic": "Relic"
+  "exile_tinkers.gun.rarity.relic": "Relic",
+  "modifier.exile_tinkers.lightning_rod": "Lightning Rod",
+  "modifier.exile_tinkers.lightning_rod.flavor": "Let it find the copper first",
+  "modifier.exile_tinkers.lightning_rod.description": "In a thunderstorm, a strike your metal gear draws lands on the rod and does no harm."
 }

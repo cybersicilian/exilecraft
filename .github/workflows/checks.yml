@@ -24,5 +24,13 @@ jobs:
         run: python3 tools/pack-audit/lang_keys.py
       - name: Every block entity keeps its state on the item or says why (#664)
         run: python3 tools/pack-audit/keeps_state.py
+      - name: No vanilla gear in recipes or loot (#844; needs a content index and pack-run, skipped without them)
+        run: |
+          idx="${EXILE_INDEX:-content-index}"; run="${EXILE_PACK_RUN:-pack-run}"
+          if [ -d "$idx" ] && [ -d "$run" ]; then
+            python3 tools/pack-audit/no_vanilla_gear.py --index "$idx" --run "$run"
+          else
+            echo "no content index at $idx or pack-run at $run: no_vanilla_gear.py skipped (regen.sh --check runs it)"
+          fi
       - name: Pack-audit regression tests
         run: python3 -m unittest discover -s tools/pack-audit -p 'test_*.py' -v

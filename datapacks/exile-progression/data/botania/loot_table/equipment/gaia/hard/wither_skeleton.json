@@ -6,7 +6,26 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:stone_sword"
+          "name": "tconstruct:sword",
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:rock"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0

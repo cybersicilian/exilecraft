@@ -16,7 +16,7 @@
       "materials": [
         {
           "type": "tconstruct:fixed",
-          "material": "tconstruct:gold"
+          "material": "tconstruct:rose_gold"
         },
         {
           "type": "tconstruct:fixed",
