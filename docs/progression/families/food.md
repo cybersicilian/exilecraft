@@ -271,8 +271,13 @@ not in the pack.
 - **Removed second routes:** nine tofu stand-ins, milk from beans, raw pasta, the baked eggplant parmesan plate (the
   feast serves it), the vat's poisonous potato and rotten tomato. CD overrides FD's pie crust to need its butter, so
   `culturaldelights:pie_crust_alt` now carries FD's own recipe (wheat around a milk) until that override is lifted.
-- **No emeralds:** magic beans take glow berries in place of the emerald. CD's farmer villager emerald trades are code
-  (hook).
+- **No emeralds:** magic beans take glow berries in place of the emerald. CD's farmer villager emerald trades (code,
+  `VillagerTradesEvent`: an emerald for its crops) become coins through Exile Core's `shop/MerchantCoins` (#640), like
+  every other merchant's; an offer of a cut item is dropped (#660).
+- **No eat effects (#660):** `exile/food_effect_strip/culturaldelights.json` (Exile Core `food/FoodEffectStrip`,
+  `mixin/EatEffectMixin`) skips every effect a CD food would apply when eaten (cheesy, intoxication, speed, FD comfort
+  and nourishment, and its few harmful ones: raw-food poisoning is Core's one mechanism). The mechanism is the food
+  family's hook 1 (#84): one file per mod, with a `keep` list for exempt foods.
 - **The oven** stays as a kitchen oven for its own bakes (muffins, crackers, wafer, rustic loaf, sausages and mash,
   chips with cheese, the butterscotch pie). Its copies of FD, B&C and Create dishes are other namespaces' files
   (request to remove them).
