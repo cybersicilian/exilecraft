@@ -10,6 +10,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -132,6 +133,17 @@ public final class ViseGameTest {
             helper.succeed();
             return;
         }
+        try {
+            unseatLastNtgl(helper);
+        } catch (GameTestAssertException e) {
+            throw e;
+        } catch (RuntimeException | LinkageError e) {   // the runner logs only the name otherwise (#971)
+            ExileTinkers.LOGGER.error("viseUnseatsTheLastNtglAttachment threw", e);
+            helper.fail(e.toString());
+        }
+    }
+
+    private static void unseatLastNtgl(GameTestHelper helper) {
         ServerPlayer smith = FakePlayerFactory.getMinecraft(helper.getLevel());
         BlockPos at = new BlockPos(1, 1, 1);
         helper.setBlock(at, Vise.VISE.get());
@@ -142,8 +154,9 @@ public final class ViseGameTest {
         }
         List<Item> seated = new java.util.ArrayList<>();
         for (int n = 0; n < 2; n++) {
-            ItemStack next = BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(vise::takes).findFirst()
-                    .orElse(ItemStack.EMPTY);
+            // The vise takes one fitting per attachment type, so the second differs in type from the first.
+            ItemStack next = BuiltInRegistries.ITEM.stream().filter(i -> !seated.contains(i)).map(ItemStack::new)
+                    .filter(vise::takes).findFirst().orElse(ItemStack.EMPTY);
             if (next.isEmpty() || !vise.lay(smith, next.copy()) || !vise.strike(smith)) {
                 helper.fail("could not seat attachment " + (n + 1) + " on the nailgun (seated " + seated + ")");
                 return;

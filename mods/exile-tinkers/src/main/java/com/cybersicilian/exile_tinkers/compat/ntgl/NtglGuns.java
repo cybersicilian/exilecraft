@@ -17,9 +17,14 @@ import com.nukateam.ntgl.common.util.util.WeaponStateHelper;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
@@ -37,6 +42,11 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
     public com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.GUNSMITHING; }
 
     private static final NtglGuns INSTANCE = new NtglGuns();
+    /**
+     * Custom-data key for the order fittings were seated in. NTGL keeps attachments in a compound keyed by type, whose
+     * key order is a hash map's, so "the last seated" can't be read back from it (#971).
+     */
+    private static final String ORDER = "exile_tinkers_seated";
 
     private NtglGuns() {
     }
@@ -114,6 +124,10 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
         List<ItemStack> on = new ArrayList<>(WeaponStateHelper.getAttachmentItems(held, registries));
         on.add(fitting.copyWithCount(1));
         WeaponStateHelper.writeAttachments(on, new WeaponData(held, null, registries));
+        List<String> order = order(held);
+        order.remove(type(fitting));
+        order.add(type(fitting));
+        order(held, order);
         return true;
     }
 
@@ -124,8 +138,42 @@ public final class NtglGuns implements GunAdapter, ItemFitter {
         if (on.isEmpty()) {
             return ItemStack.EMPTY;
         }
-        ItemStack last = on.removeLast();
+        List<String> order = order(held);
+        ItemStack last = on.getLast();   // a gun seated before the order was kept: NTGL's own order
+        for (int i = order.size() - 1; i >= 0; i--) {
+            String key = order.get(i);
+            ItemStack match = on.stream().filter(s -> key.equals(type(s))).findFirst().orElse(null);
+            if (match != null) {
+                last = match;
+                break;
+            }
+        }
+        on.remove(last);
         WeaponStateHelper.writeAttachments(on, new WeaponData(held, null, registries));
+        order.remove(type(last));
+        order(held, order);
         return last;
+    }
+
+    /** An attachment's type: NTGL's key for it in the gun's attachments compound. */
+    private static String type(ItemStack fitting) {
+        return fitting.getItem() instanceof IAttachment<?> a ? a.getType().toString() : "";
+    }
+
+    /** The types seated on {@code gun}, first seated first, as {@link #ORDER} keeps them. */
+    private static List<String> order(ItemStack gun) {
+        List<String> out = new ArrayList<>();
+        CompoundTag tag = gun.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        for (Tag t : tag.getList(ORDER, Tag.TAG_STRING)) out.add(t.getAsString());
+        return out;
+    }
+
+    private static void order(ItemStack gun, List<String> types) {
+        ListTag list = new ListTag();
+        types.forEach(t -> list.add(StringTag.valueOf(t)));
+        CustomData.update(DataComponents.CUSTOM_DATA, gun, tag -> {
+            if (types.isEmpty()) tag.remove(ORDER);
+            else tag.put(ORDER, list);
+        });
     }
 }
