@@ -1435,6 +1435,11 @@ hash = "5a96006110f4cdd98460a994373153909a5f0bf6cb68c5ac3a64adbda86eb302"
 metafile = true
 
 [[files]]
+file = "mods/l2library.pw.toml"
+hash = "2b8d7b374452719fd2590becfeed14004c5567dddf1561bccb00be096f6184de"
+metafile = true
+
+[[files]]
 file = "mods/lets-do-alpine-whispers.pw.toml"
 hash = "1e4078278d88d4d8113b2df2689e700673b71c08a1c14fb1c28c59cb01ae7e56"
 metafile = true
@@ -1652,6 +1657,11 @@ metafile = true
 [[files]]
 file = "mods/modonomicon.pw.toml"
 hash = "895b41750406b96342b8f3e875a4764e96f4450461e663ecf8d7fe7c7f519867"
+metafile = true
+
+[[files]]
+file = "mods/modular-golems.pw.toml"
+hash = "e9d8adaeb3efbd253c4f6c26d91231c24a15a5b7fc055b50ef864c8db3d2128b"
 metafile = true
 
 [[files]]

@@ -112,7 +112,8 @@ The foci, tomes and accessories are the Magic tab's, with magic-by-act's fixes. 
 
 ### Summoning and Bard
 
-Constructs are the Magic tab's. This pass gives whips and the four sentries their acts and adds the Bard's
+Constructs are the Magic tab's, built with Modular Golems (metal, humanoid and dog golems from parts, each metal its own
+trait; #629). This pass gives whips and the four sentries their acts and adds the Bard's
 instruments, which train Performance. The two instruments have two song shapes, calls and held songs, so each is
 its own verb:
 
