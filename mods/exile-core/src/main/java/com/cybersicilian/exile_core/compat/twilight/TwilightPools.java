@@ -12,7 +12,10 @@ import java.lang.reflect.Method;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,6 +29,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -196,9 +200,18 @@ public final class TwilightPools {
         if (lock == null) return true;
         AdvancementHolder needed = player.server.getAdvancements().get(lock);
         if (needed == null || player.getAdvancements().getOrStartProgress(needed).isDone()) return true;
-        Cue.no(player);   // not yet worthy: the pool refuses
+        long now = player.serverLevel().getGameTime();
+        Long last = REFUSED.put(player.getUUID(), now);
+        if (last == null || now - last >= REFUSE_EVERY) {
+            // not yet worthy: the knock, and a ghost of the lock advancement's icon (the boss's trophy)
+            Cue.want(player, Cue.hands(player), needed.value().display().map(d -> d.getIcon()).orElse(ItemStack.EMPTY));
+        }
         return false;
     }
+
+    /** When each refused player was last told, so standing in the pool knocks once every two seconds, not every tick. */
+    private static final Map<UUID, Long> REFUSED = new ConcurrentHashMap<>();
+    private static final long REFUSE_EVERY = 40;
 
     /** Twilight Forest's public statics, found once by name. */
     private static final class Reflect {

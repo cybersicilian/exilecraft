@@ -143,6 +143,13 @@ public class CoinItem extends Item {
             data.economy().forgeryCaught(value);
             town.settlement.people.forEach(p -> p.feel(player.getUUID(), Relationship.Event.COUNTERFEIT));
             Cue.no(player, pos);   // caught: the coin is gone and the townsfolk remember (no chat line, docs/feedback.md)
+            // the nearest townsperson cries it out
+            TownspersonEntity witness = server.getNearestEntity(TownspersonEntity.class,
+                    net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat(), player,
+                    pos.getX(), pos.getY(), pos.getZ(), new net.minecraft.world.phys.AABB(pos).inflate(16));
+            if (witness != null) {
+                Cue.say(witness, Component.translatable("message.exile_commons.forgery.caught", town.settlement.name));
+            }
             server.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4f, 1.8f);
         } else {
             data.deposit(town, player.getUUID(), value);

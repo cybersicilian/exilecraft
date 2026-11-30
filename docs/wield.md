@@ -12,7 +12,9 @@ in the class:
 - attack speed is cut by `slow_per_level` for every level short, never more than `max_slow` (a transient
   `exile_core:wield_slow` ATTACK_SPEED modifier, ADD_MULTIPLIED_TOTAL; not applied to bows, whose draw is not slowed);
 - the stack's enchantments read as none (NeoForge `GetEnchantmentLevelEvent`), unless the gap is within `effects_grace`;
-- you get one action bar message (`exile_core.wield.too_heavy` / `strained`).
+- once per weapon you feel it rather than read it: a knock when its enchantments are off, a dull clank when it is only
+  slowed, and a dial at your hands (`Cue.glance`, PROGRESS, the weapon in its face) filled to the share of the need your
+  skill meets. The tooltip and the Ledger say the level it needs.
 
 Tinkers modifiers and Apotheosis affixes are not enchantments and are not switched off.
 Nothing is written to the item; leave the hand or level up and it is whole again.

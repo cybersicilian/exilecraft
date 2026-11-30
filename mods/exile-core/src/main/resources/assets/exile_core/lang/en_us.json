@@ -841,8 +841,6 @@
   "item.exile_core.sextant": "Sextant",
   "item.exile_core.resonance_theodolite": "Resonance Theodolite",
   "item.exile_core.star_chart": "Star Chart",
-  "exile_core.wield.too_heavy": "%1$s needs %2$s %3$s (you have %4$s): it swings slower and its enchantments do nothing",
-  "exile_core.wield.strained": "%1$s needs %2$s %3$s (you have %4$s): it swings slower",
   "item.exile_core.optic_lens": "Optic Lens",
   "item.exile_core.core_regulator": "Core Regulator",
   "item.exile_core.servo": "Servo",

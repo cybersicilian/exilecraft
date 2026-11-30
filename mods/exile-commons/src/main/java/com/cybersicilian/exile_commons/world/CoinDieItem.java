@@ -47,7 +47,9 @@ public class CoinDieItem extends Item {
         ItemStack ingots = player.getOffhandItem();
         Optional<Forgery.Blank> blank = blankFor(ingots);
         if (blank.isEmpty()) {
-            Cue.no(player, ctx.getClickedPos());   // no blank for these ingots in the off hand
+            // no blank for these ingots in the off hand: a ghost of each blank the die takes, in turn, over the anvil
+            Cue.want(player, ctx.getClickedPos(), EconomyData.blanks().values().stream()
+                    .flatMap(b -> java.util.Arrays.stream(Cue.of(ingotTag(b))).limit(1)).toArray(ItemStack[]::new));
             return InteractionResult.FAIL;
         }
         Forgery.Blank b = blank.get();
@@ -77,12 +79,25 @@ public class CoinDieItem extends Item {
     static Optional<Forgery.Blank> blankFor(ItemStack ingots) {
         if (ingots.isEmpty()) return Optional.empty();
         return EconomyData.blanks().values().stream()
-                .filter(b -> ingots.is(TagKey.create(Registries.ITEM, ResourceLocation.parse(b.ingotTag()))))
+                .filter(b -> ingots.is(ingotTag(b)))
                 .findFirst();
+    }
+
+    static TagKey<Item> ingotTag(Forgery.Blank b) {
+        return TagKey.create(Registries.ITEM, ResourceLocation.parse(b.ingotTag()));
+    }
+
+    static Component kindName(Forgery.Blank b) {
+        return CommonsRegistries.coin(b.kind()).getDescription();
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("item.exile_commons.coin_die.tip").withStyle(net.minecraft.ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("message.exile_commons.forgery.no_blank").withStyle(net.minecraft.ChatFormatting.GRAY));
+        for (Forgery.Blank b : EconomyData.blanks().values()) {
+            tooltip.add(Component.translatable("message.exile_commons.forgery.too_low", b.minSmithing(), kindName(b))
+                    .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        }
     }
 }

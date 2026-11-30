@@ -109,7 +109,7 @@
   "message.exile_commons.account.withdrawn": "Withdrew %1$s from your account at %2$s",
   "message.exile_commons.forgery.no_blank": "Hold blanks in your off hand: tin for silver, brass for gold, quartz for diamond chips",
   "message.exile_commons.forgery.too_low": "Striking a convincing %2$s needs Smithing %1$s",
-  "message.exile_commons.forgery.caught": "%1$s's clerk bites a coin and calls the watch: %2$s in forged coin confiscated. The town won't forget it",
+  "message.exile_commons.forgery.caught": "Forged coin! Call the watch. %1$s won't forget this.",
   "command.exile_commons.economy": "Price level %1$s (heading to %2$s, %3$s%% this week). Money in circulation %4$s; the economy holds %5$s. Forged coin passed %6$s, caught %7$s",
   "exile_commons.arrival.bedroom": "a free bedroom",
   "exile_commons.arrival.work_site": "a %s in town",
