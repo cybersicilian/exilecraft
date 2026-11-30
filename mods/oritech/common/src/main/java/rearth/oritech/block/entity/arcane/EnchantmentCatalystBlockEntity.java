@@ -1,5 +1,6 @@
 package rearth.oritech.block.entity.arcane;
 
+import rearth.oritech.util.Ghosts;
 import dev.architectury.registry.menu.ExtendedMenuProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -339,6 +340,11 @@ public class EnchantmentCatalystBlockEntity extends BaseSoulCollectionEntity
     @Override
     public EnergyApi.EnergyStorage getEnergyStorage(Direction direction) {
         return energyStorage;
+    }
+    
+    @Override
+    public @Nullable List<ItemStack> getGhostItems(int slot) { // Friendsgiving 2027 (#277)
+        return slot == 0 ? Ghosts.of(Items.ENCHANTED_BOOK) : null;
     }
     
     @Override

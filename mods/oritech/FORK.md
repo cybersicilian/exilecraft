@@ -95,3 +95,9 @@ changes what data cannot:
    counts so the `.mcmeta` files stay: the molten metals in neutral greys for their tints, Sheol fire on the `ember`
    ramp, strange matter on a new `strange_matter` ramp. `--check` fails if any is stale. Still upstream's:
    `fluid_molten` (heavy oil, naphtha), `fluid_steam` and `fluid_strange_pale_2` (32 colours each).
+12. **Ghost icons (#277).** An empty machine slot that waits for one kind of item shows a faint picture of it, drawn
+   by Exile Core's `GhostIcons` (the pack-wide rule). `util/Ghosts` registers a rule into it by reflection (Exile Core
+   stays a soft dependency, as in `Cues`), and a machine names its slots' ghosts in `ScreenProvider.getGhostItems`:
+   the basic generator's fuel (`Ghosts.fuel()`, the pack's solid fuel), the bio generator's and reactor fuel port's
+   recipe inputs, the absorber port's coolant tag, the fertilizer's fertilizer tag, the catalyst's enchanted book, and
+   the small tank's empty and full bucket. A rule, not `getNoItemIcon` sprites, so fuel looks the same in every screen.

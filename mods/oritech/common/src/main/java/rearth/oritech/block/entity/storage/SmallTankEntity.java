@@ -1,5 +1,7 @@
 package rearth.oritech.block.entity.storage;
 
+import net.minecraft.world.item.Items;
+import rearth.oritech.util.Ghosts;
 import dev.architectury.hooks.fluid.FluidStackHooks;
 import dev.architectury.registry.menu.ExtendedMenuProvider;
 import net.minecraft.core.BlockPos;
@@ -206,6 +208,11 @@ public class SmallTankEntity extends NetworkedBlockEntity implements FluidApi.Bl
     @Override
     public ItemApi.InventoryStorage getInventoryStorage(Direction direction) {
         return inventory;
+    }
+    
+    @Override
+    public @Nullable List<ItemStack> getGhostItems(int slot) { // Friendsgiving 2027 (#277)
+        return slot == 0 ? Ghosts.of(Items.BUCKET) : slot == 1 ? Ghosts.of(Items.WATER_BUCKET) : null; // empty to fill, full to drain
     }
     
     @Override

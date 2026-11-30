@@ -6,9 +6,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
 import rearth.oritech.Oritech;
+import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.fluid.FluidApi;
 
 import java.util.List;
@@ -99,6 +101,14 @@ public interface ScreenProvider {
     
     default BarConfiguration getFluidConfiguration() {
         return new BarConfiguration(147, 6, 21, 74);
+    }
+    
+    /**
+     * Friendsgiving 2027 (#277): what an empty slot of this machine shows while it waits for its one kind of item
+     * (see {@link Ghosts}), or null for a slot that takes anything. Called on the client, by inventory slot index.
+     */
+    default @Nullable List<ItemStack> getGhostItems(int slot) {
+        return null;
     }
     
     default Optional<String> getWikiLink() {

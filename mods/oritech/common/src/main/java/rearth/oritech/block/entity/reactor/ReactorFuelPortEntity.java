@@ -1,5 +1,6 @@
 package rearth.oritech.block.entity.reactor;
 
+import rearth.oritech.util.Ghosts;
 import dev.architectury.registry.menu.ExtendedMenuProvider;
 import io.netty.buffer.Unpooled;
 import org.jetbrains.annotations.Nullable;
@@ -136,6 +137,11 @@ public class ReactorFuelPortEntity extends BlockEntity implements ExtendedMenuPr
     @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new OritechScreenHandler(syncId, playerInventory, this);
+    }
+    
+    @Override
+    public @Nullable List<ItemStack> getGhostItems(int slot) { // Friendsgiving 2027 (#277)
+        return slot == 0 ? Ghosts.inputs(level, RecipeContent.REACTOR) : null;
     }
     
     @Override

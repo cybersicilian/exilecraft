@@ -11,6 +11,7 @@ import org.lwjgl.glfw.GLFW;
 import rearth.oritech.api.networking.NetworkManager;
 import rearth.oritech.block.entity.augmenter.PlayerAugments;
 import rearth.oritech.client.cablesurfer.ClientZiplineHandler;
+import rearth.oritech.util.Ghosts;
 import rearth.oritech.client.cablesurfer.ZiplineFxHandler;
 import rearth.oritech.client.init.ModRenderers;
 import rearth.oritech.client.init.ModScreens;
@@ -31,6 +32,7 @@ public final class OritechClient {
         
         Oritech.LOGGER.info("Oritech client initialization");
         ModScreens.registerScreens();
+        Ghosts.register(); // Friendsgiving 2027 (#277): ghost icons through Exile Core
         
         KeyMappingRegistry.register(AUGMENT_SELECTOR);
         

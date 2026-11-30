@@ -1,5 +1,8 @@
 package rearth.oritech.block.entity.generators;
 
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+import rearth.oritech.util.Ghosts;
 import rearth.oritech.init.OritechConfig;
 import rearth.oritech.Oritech;
 import rearth.oritech.block.base.entity.MultiblockGeneratorBlockEntity;
@@ -52,6 +55,11 @@ public class BioGeneratorEntity extends MultiblockGeneratorBlockEntity {
     @Override
     public InventorySlotAssignment getSlotAssignments() {
         return new InventorySlotAssignment(0, 1, 1, 0);
+    }
+    
+    @Override
+    public @Nullable List<ItemStack> getGhostItems(int slot) { // Friendsgiving 2027 (#277)
+        return slot == 0 ? Ghosts.inputs(level, RecipeContent.BIO_GENERATOR) : null;
     }
     
     @Override

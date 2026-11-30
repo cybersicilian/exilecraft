@@ -1,5 +1,8 @@
 package rearth.oritech.block.entity.interaction;
 
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+import rearth.oritech.util.Ghosts;
 import dev.architectury.fluid.FluidStack;
 import dev.architectury.hooks.fluid.FluidStackHooks;
 import net.minecraft.core.BlockPos;
@@ -63,6 +66,11 @@ public class FertilizerBlockEntity extends ItemEnergyFrameInteractionBlockEntity
     protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
         super.loadAdditional(nbt, registryLookup);
         fluidStorage.readNbt(nbt, "");
+    }
+    
+    @Override
+    public @Nullable List<ItemStack> getGhostItems(int slot) { // Friendsgiving 2027 (#277)
+        return slot == 0 ? Ghosts.tagged(TagContent.CONVENTIONAL_FERTILIZER) : null;
     }
     
     @Override

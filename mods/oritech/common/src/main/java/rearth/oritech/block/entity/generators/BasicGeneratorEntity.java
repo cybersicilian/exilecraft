@@ -1,5 +1,8 @@
 package rearth.oritech.block.entity.generators;
 
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+import rearth.oritech.util.Ghosts;
 import dev.architectury.registry.fuel.FuelRegistry;
 import rearth.oritech.init.OritechConfig;
 import rearth.oritech.Oritech;
@@ -75,6 +78,11 @@ public class BasicGeneratorEntity extends UpgradableGeneratorBlockEntity {
     @Override
     public InventorySlotAssignment getSlotAssignments() {
         return new InventorySlotAssignment(0, 1, 1, 0);
+    }
+    
+    @Override
+    public @Nullable List<ItemStack> getGhostItems(int slot) { // Friendsgiving 2027 (#277)
+        return slot == 0 ? Ghosts.fuel() : null;
     }
     
     @Override
