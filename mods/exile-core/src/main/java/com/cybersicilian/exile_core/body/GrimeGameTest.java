@@ -39,4 +39,20 @@ public final class GrimeGameTest {
             MockPlayers.leave(player);
         }
     }
+
+    /** A client told a player is grimy tints their skin brown, and back to white once told they washed (#908). */
+    @GameTest(template = "empty")
+    public static void grimySkinTints(GameTestHelper helper) {
+        ServerPlayer player = MockPlayers.join(helper, "tinted");
+        try {
+            GrimeSync.received(new GrimeSync.Sync(player.getUUID(), true));
+            helper.assertTrue(GrimeSync.tint(player, -1) == GrimeSync.TINT, "grimy skin renders brown");
+            helper.assertTrue(GrimeSync.tint(player, 0x80FFFFFF) >>> 24 == 0x80, "the tint keeps alpha (invisibility)");
+            GrimeSync.received(new GrimeSync.Sync(player.getUUID(), false));
+            helper.assertTrue(GrimeSync.tint(player, -1) == -1, "washed skin renders white");
+            helper.succeed();
+        } finally {
+            MockPlayers.leave(player);
+        }
+    }
 }

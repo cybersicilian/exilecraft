@@ -81,6 +81,7 @@
   ],
   "client": [
     "ActionBarMixin",
+    "GrimeTintMixin",
     "CampfireFlamesMixin",
     "CampfireSmokeMixin",
     "SwingStartMixin",

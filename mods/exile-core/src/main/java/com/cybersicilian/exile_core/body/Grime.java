@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
@@ -32,7 +33,7 @@ import org.joml.Vector3f;
  * {@code #exile_core:hygiene/grimy} blocks (a composter), or wading in {@code #c:is_swamp} water. Field-dressing and
  * corpses call {@link #soil} from their own systems. A soap ({@code #exile_core:hygiene/soaps}) used on yourself, or
  * standing in the rain, washes it off. While grimy, brown motes drift off you now and then; FoodEvents adds the
- * grimy-hands poisoning chance.
+ * grimy-hands poisoning chance, and {@link GrimeSync} tints a grimy player's skin brown for everyone who sees them.
  */
 public final class Grime {
     public static final TagKey<Item> GRIMY_ITEMS = TagKey.create(Registries.ITEM, id("hygiene/grimy"));
@@ -45,7 +46,8 @@ public final class Grime {
 
     private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, path); }
 
-    public static void init() {
+    public static void init(IEventBus modBus) {
+        GrimeSync.init(modBus);
         NeoForge.EVENT_BUS.addListener((ItemEntityPickupEvent.Post e) -> {
             if (e.getPlayer() instanceof ServerPlayer p && e.getOriginalStack().is(GRIMY_ITEMS)) soil(p);
         });
@@ -79,6 +81,7 @@ public final class Grime {
         PlayerData d = ExileXp.of(player);
         if (d.grimy()) return;
         d.setGrimy(true);
+        GrimeSync.changed(player);
         Cue.burst(player.serverLevel(), player.position().add(0, 1, 0), SoundEvents.MUD_STEP, 0.6f, 0.8f, GRIME, 8);
     }
 
@@ -87,6 +90,7 @@ public final class Grime {
         PlayerData d = ExileXp.of(player);
         if (!d.grimy()) return;
         d.setGrimy(false);
+        GrimeSync.changed(player);
         Cue.burst(player.serverLevel(), player.position().add(0, 1, 0), SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, 0.7f, 1.2f,
                 ParticleTypes.BUBBLE_POP, 10);
     }
