@@ -18,9 +18,11 @@ and tier unlocks. What of it the pack keeps, merges or cuts is a design call for
 ## Build
 
 Java 21, ModDevGradle 2, NeoForge 21.1.267, Parchment 2024.11.17, like `mods/manifold`. Depends on Manifold
-(`io.github.stainlessstasis:manifold`), resolved from the included build: the root composite includes both, and
-`settings.gradle` here includes `../manifold` for a build on its own. Manifold is not jar-in-jar'd: the pack installs
-`manifold.jar` beside `satiscraftory.jar`.
+(`io.github.stainlessstasis:manifold`) and Resource Nodes (`com.jamming_dino.jd_resource_nodes:jd_resource_nodes`,
+`mods/resource-nodes`, Apache-2.0, which a GPLv3 mod may use), both required and resolved from included builds:
+`settings.gradle` here includes `../manifold` and `../resource-nodes` (substituted by hand: its root project is named
+after its folder). Neither is jar-in-jar'd: the pack installs `manifold.jar` and `jd_resource_nodes.jar` beside
+`satiscraftory.jar`.
 
     ./gradlew -p mods/satiscraftory build     # writes dist/satiscraftory.jar
     ./gradlew :satiscraftory:compileJava      # the same from the root composite
@@ -83,6 +85,33 @@ Client side:
   burns (a lit furnace's rate). New Satiscraftory machines add a file, not code.
 - The creative tab lists Manifold's grid interface (the FE edge).
 
+- **One node system (#1141).** Satiscraftory's own nodes are off: its biome modifiers are `neoforge:none`,
+  `generateResourceNodes` defaults to false and the guaranteed iron node near spawn follows it. Its node blocks
+  (`satiscraftory:iron_resource_node`, `copper_resource_node`) stay registered for old worlds; they have no items.
+  The miner mines Resource Nodes' nodes instead: placed within 5 blocks of a `jd_resource_nodes` node no other
+  miner mines, it links to the nearest (`MinerNodeLinks`, one server-wide saved file: the node, its item and purity,
+  and the miner's strain account). Its producer gets a node meter (`NodeHarvestMeter`, a Manifold `RunMeter` that
+  also passes pollution on): each item is `1 / yield` of a harvest of strain, the next item takes `refill / yield`
+  ticks at the strain the node now carries, and a spent node stops the miner. So the miner mines exactly as fast as
+  the node refills (purity yield, strain stretch), keeps running unloaded on the engine, and every second while both
+  are loaded it settles the strain it owes (`NodeStrainAccess.addStrain`) and takes back the node's real strain, so a
+  pressurizer's relief or a player's hand harvest counts. The Mk1 miner's own 20-tick interval no longer applies.
+  Drill particles come from the node's ore.
+- **Items onto the pack's tags (#1141).** `iron_plate`, `iron_rod`, `copper_sheet` and `wire` are in `c:plates/iron`,
+  `c:rods/iron`, `c:plates/copper` and `c:wires/copper` (`src/main/resources/data/c/tags/item/`), so Almost Unified
+  folds them into the pack's items and hides them; their crafting recipes are gone. The constructor's machine recipes
+  name the pack's items (the engine matches item ids, so they use Almost Unified's preferred item of each tag).
+  `screws` stay (no live screw in the pack: `tfmg:screw` is cut) and the `cable` stays (the grid's power link); both
+  craft from tags. The scanner, build gun and cable cutter recipes take tags.
+- **Tier unlocks cut (#1141).** `TierUnlocks.isTierReachedOnServer` is always true and the build gun offers every
+  building; research (#1145), recipes and building costs set progression. Manifold's consumer (a void sink) is out of
+  the build gun's catalogue and has no building cost.
+- **Building costs take tags.** A `building_costs` input is `{"itemId", "amount"}` (upstream's form) or
+  `{"tag", "amount"}` (`building/CostInput`): any item of the tag pays it, a refund gives the tag's first item. The
+  costs pay in each act's materials: miner, container, biomass burner, power pole at Act 6; belt Mk1, splitter,
+  merger, constructor at 7; belt Mk2 at 8; belt Mk3 at 9 (the files are the numbers).
+- **Loot tables (#1260).** The miner, belts, power pole and biomass burner drop themselves (and Manifold's blocks).
+
 ## Stubbed (TODO)
 
 - **Resource scanner pulse.** `ScanEffectRenderer` drew a full-screen pass with a 26.1 `RenderPipeline`, GPU
@@ -93,8 +122,13 @@ Client side:
 
 ## Known gaps (to check in a dev client)
 
-- Nothing client-side has run yet: models, animations, HUDs, the build menu and the miner screen compile against the
-  shims but are unchecked by eye. Neither has the world generation of resource nodes.
+- Nothing has run yet (no game runs, 2026-11-30): models, animations, HUDs, the build menu and the miner screen
+  compile against the shims but are unchecked by eye; the miner on a Resource Nodes node, its strain settling, the
+  tag costs and the loot tables are compiled only.
+- The resource scanner and `/findnode` still look in Satiscraftory's own node index, which no longer grows: they find
+  nothing in a new world until they read Resource Nodes' nodes.
+- A miner's strain account is per miner; if its node is broken for good while the miner is unloaded, the miner learns
+  it at its next settle (when loaded) and goes idle.
 
 ## Updating from upstream
 

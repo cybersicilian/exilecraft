@@ -38,7 +38,10 @@ Ian: throughput "should deplete" and "can be remediated with Act 7+ technology";
   take strain off: at its rated draw a node holds steady at its pure rate, so a node becomes infinite only by
   spending power, from Act 7.
 - **Harvesters.** By hand and Create drills (Acts 0+, live), the Satiscraftory miner (Act 6, simulated). Mining a
-  node trains Mining like ore.
+  node trains Mining like ore. *Built 2026-11-30 (#1141):* the miner mines as fast as its node refills (yield per
+  refill, stretched by strain, stopped when spent), runs on unloaded on the engine, and settles the strain with the
+  node through `NodeStrainAccess.addStrain` while both are loaded; one miner per node. Its edge over a drill is that
+  it is simulated (unloaded, lanes, the grid), not speed; a faster miner tier would be a design call.
 - **Scanner.** The mod's V-key scanner is off; Satiscraftory's resource scanner item finds nodes and shows purity
   (Exploration).
 
@@ -48,15 +51,16 @@ Ian: throughput "should deplete" and "can be remediated with Act 7+ technology";
 | --- | --- | --- | --- |
 | Resource scanner | Keep (finds nodes and shows purity; its shader is adapted from Scannable, credited) | 1 | knowledge: sweep for nodes |
 | Build gun | Keep (place from your inventory at reach, a material cost; demolish for a refund) | 2 | build: place at range |
-| Miner on a node | Keep, mines Resource Nodes' nodes into the engine | 6 | tech: simulated extraction |
+| Miner on a node | Keep, mines Resource Nodes' nodes into the engine (built: at the node's refill rate) | 6 | tech: simulated extraction |
 | Container (rate-limited bridge) | Keep: the engine's edge to chests, Create funnels and AE2 | 6 | tech |
 | Biomass burner | Keep: the engine grid's first generator, fed from the fuel table's organic fuels | 6 | husbandry: burn the harvest |
 | Power poles and cables | Keep: the engine's grid (W, FE at its edges); IE overhead wire stays Acts 3-6 | 6 | tech: simulated power |
 | Lane belts, splitters, mergers | Keep (Ian: lanes from Act 7) | 7 | tech: simulated long-haul throughput |
 | Machine (constructor) | Keep, recipes from pack data; its recipe menu stays until stations pick recipes by out-crate sample (#693) | 7 | tech |
-| Its resource nodes | Merge into Resource Nodes (one node system) | - | |
-| Its plates, rods, screws, wire, cable | Merge into the pack's `#c:` items; screws stay if nothing makes them (an iron part) | - | |
-| Its tier unlocks | Cut: research does it (below) | - | |
+| Its resource nodes | Merge into Resource Nodes (one node system). Built: its worldgen off, node blocks kept for old worlds (no items) | - | |
+| Its plates, rods, wire | Merge into `#c:plates/iron`, `#c:rods/iron`, `#c:plates/copper`, `#c:wires/copper` (built; Almost Unified folds and hides them) | - | |
+| Its screws, cable | Keep: screws (no live screw; `tfmg:screw` is cut) pay miner and belt Mk2 costs; the cable is the grid's power link | 6 | tech |
+| Its tier unlocks | Cut: research does it (below). Built: every building is in reach; building costs in each act's materials are the gate | - | |
 | Its flat MW power | Cut: W and FE (#35) | - | |
 
 ## MineTorio: the audit
