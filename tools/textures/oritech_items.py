@@ -4,8 +4,10 @@ Dusts are a heap of grains (Mystical Agriculture's heap, so every dust in the pa
 small heap; ingots the Frontier ingot; and clumps, small clumps, gems, nuggets, raw chunks and pellets are drawn
 here. Each shape is shaded once and coloured through the material's palette.json ramp, so two items of one material
 share a ramp and two materials of one kind share a silhouette. Every fluid's bucket is one iron pail drawn here,
-filled with that fluid's ramp (#799). Machines' model atlases and Oritech's components are out of this slice;
-its tools, armour and paints are hidden by the gear rule.
+filled with that fluid's ramp (#799). The 23 shown components are drawn as shape families in
+oritech_components.py (#1065). Every item drawn here is one still frame, so an upstream `.png.mcmeta` beside it is
+removed (and `--check` reports one left behind). Machines' model atlases are out of this slice; its tools, armour
+and paints are hidden by the gear rule.
 
     python3 tools/textures/oritech_items.py                      # write the textures
     python3 tools/textures/oritech_items.py --sheet review.png   # plus before/after at 8x and a hotbar
@@ -26,6 +28,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from frontier_items import INGOT  # noqa: E402
 from mystical_agriculture_items import HEAP, SMALL_HEAP, heap  # noqa: E402
+from oritech_components import COMPONENTS  # noqa: E402
 from pixel_style import Canvas  # noqa: E402
 from sprite_kit import dome_shade, hotbar, mask_of, review_sheet, speckle, stack  # noqa: E402
 
@@ -142,6 +145,7 @@ def nodules(spec: list[tuple[float, float, float]], mat: str, seed: int) -> Canv
 def images() -> dict[str, Image.Image]:
     out = {name: draw(kind, mat, 500 + i).render(RAMPS) for i, (name, (kind, mat)) in enumerate(sorted(ITEMS.items()))}
     out.update({name: bucket(fluid).render(RAMPS) for name, fluid in BUCKETS.items()})
+    out.update({name: draw_component().render(RAMPS) for name, draw_component in COMPONENTS.items()})
     return out
 
 
@@ -162,13 +166,15 @@ def main() -> None:
     imgs, stale = images(), []
     for name, img in imgs.items():
         path = ROOT / REL / f"{name}.png"
+        meta = path.with_name(path.name + ".mcmeta")  # upstream animation strips; ours are one frame
         buf = io.BytesIO()
         img.save(buf, "PNG")
         if args.check:
-            if not path.exists() or path.read_bytes() != buf.getvalue():
+            if not path.exists() or path.read_bytes() != buf.getvalue() or meta.exists():
                 stale.append(name)
         else:
             path.write_bytes(buf.getvalue())
+            meta.unlink(missing_ok=True)
     if args.sheet:
         rows = [(n, [("before", before(n)), ("after", imgs[n])]) for n in imgs]
         bars = [hotbar([imgs[n] for n in list(imgs)[i:i + 9]]) for i in range(0, len(imgs), 9)]

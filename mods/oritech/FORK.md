@@ -84,9 +84,12 @@ changes what data cannot:
 10. **Material items redrawn (#585).** `tools/textures/oritech_items.py` redraws the 40 material items (dusts and small
    dusts, clumps and small clumps, gems, ingots, nuggets, raw chunks, pellets) as our own shapes, one per kind, each
    coloured through its material's `palette.json` ramp (plutonium and prometheum ramps added there). `--check` fails
-   if any is stale; `--sheet` writes before/after at 8x and hotbars. The style audit flags none of them. Still
-   upstream's art: components (tools, armour and paints are hidden by the gear rule). Every fluid's bucket (17) is
-   one iron pail drawn by the same script, filled with the fluid's ramp (#799).
+   if any is stale; `--sheet` writes before/after at 8x and hotbars. The style audit flags none of them. Every
+   fluid's bucket (17) is one iron pail drawn by the same script, filled with the fluid's ramp (#799). The 23 shown
+   components are drawn as shape families in `tools/textures/oritech_components.py` (#1065): cans (batteries, motor,
+   resin tin, dubious container, weed killer, filament spool), chips, rounds, tubes, lumps and plates; their
+   upstream animation `.mcmeta` files are removed, since every drawn item is one frame (ender, carbon, circuit and
+   banana ramps added). Tools, armour and paints are hidden by the gear rule and keep upstream's art.
 11. **Fluids redrawn (#800).** `tools/textures/oritech_fluids.py` redraws `molten_metal`, `molten_metal_flow`,
    `fluid_roiling_plasma` and `fluid_strange_mixture` as looping clumps cut by rank (no gradients), with the same frame
    counts so the `.mcmeta` files stay: the molten metals in neutral greys for their tints, Sheol fire on the `ember`
