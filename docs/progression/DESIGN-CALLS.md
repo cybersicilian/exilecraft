@@ -709,6 +709,11 @@ Defaults set:
 11. **Ian kept all sixteen of the first wave** on question cards: Falling, Running Away, Last Legs, Bomb Squad,
     Improvised Weapons, Trapfinding, Rummaging, Vandalism, Gossip, Carousing, Eating, Napping, Firemaking, Petting,
     Swimming and Riding. Building them is #836; Helm, Pest Control and Stargazing wait on the bench, #837.
+12. **Wave 2: Ian kept all fifteen** ([skills-niche-2.md](skills-niche-2.md)): the bench's Helm, Pest Control and
+    Stargazing, plus Digging, Spelunking, Storm Chasing, Gliding, Getting Lost, Disguise, Photography, Licking, Waste
+    Management, Hugging, Freeloading and Coaching. That makes 31 niche skills beside the 30 core. Building them is #894.
+    Two hooks are new: a "made by" mark on dishes and beds (Freeloading), and sneak-use with an empty hand split by
+    target (animal pets, player hugs, block licks) through `exile_keys`.
 
 ## acts 5-9 kits (#533)
 
