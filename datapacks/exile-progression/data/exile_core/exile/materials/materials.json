@@ -146,7 +146,7 @@
       "mineral": "Galena PbS",
       "act": "2",
       "frees": "Pb, S; refining over bone ash yields silver",
-      "notes": "Not placed yet. The only silver source besides gold, so it backs the Act 2 silver coin"
+      "notes": "Placed by TFMG (tfmg:lead_ore). Cupelled in a heated mixer over bone (the cupel), crushed galena gives lead and silver nuggets: silver's main source, with washed crushed gold (#1078)"
     },
     {
       "id": "amethyst",

@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_lead"
+    },
+    {
+      "tag": "c:bones"
+    }
+  ],
+  "results": [
+    {
+      "id": "chemlib:lead_ingot"
+    },
+    {
+      "id": "chemlib:silver_nugget",
+      "count": 3
+    }
+  ]
+}
