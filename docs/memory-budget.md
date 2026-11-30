@@ -44,8 +44,8 @@ the last measurement showed, and what keeps the pack inside the budget.
 - ModernFix, FerriteCore, Lithium, Entity Culling and ImmediatelyFast are in the pack (`pack/ROSTER.md`,
   "Performance and shaders"), all at their defaults. ModernFix's `dynamic_resources` (load block and item models on
   demand) is off; it is the first lever if the client's live set grows (baked models are likely the largest part of it; not yet profiled).
-- Render distance 12 is the default the budget is measured at. Distant Horizons keeps its LODs on disk
-  (`config/DistantHorizons.toml`, 4 worker threads).
+- Render distance 12 is the default the budget is measured at. Distant Horizons is out (30 Nov 2026), so no far-terrain
+  LODs or their worker threads count against it.
 - A mod that pushes the live set above about 6 GB (75% of the cap) needs a measurement and a decision before it
   goes in; the boot test's GC log is the first place to see it.
 

@@ -407,7 +407,7 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 |---|---|---|---|---|
 | e4mc | `e4mc` | 6.2.3-neoforge | MIT |  |
 | Simple Voice Chat | `simple-voice-chat` | neoforge-1.21.1-2.6.22 | LicenseRef-All-Rights-Reserved |  |
-| Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: in singleplayer Distant Horizons calls it before it loads and crashes world creation (#151) |
+| Chunky | `chunky` | 1.4.23 | GPL-3.0-only | Server only: pre-generation is a server job (it once crashed singleplayer world creation through Distant Horizons, now cut, #151) |
 | Auth Me | `auth-me` | 9.0.1+1.21.1 | MIT | Client only. Re-logs into a Microsoft account from the "invalid session" disconnect screen, so nobody restarts the launcher mid-session (Ian, 2026-11-29) |
 | TrashSlot | `trashslot` | 21.1.11+neoforge-1.21.1 | ARR | Both sides. A delete slot in the inventory screen (Ian, 2026-11-29); Trash Cans, the block, stays cut. UI kit check (#592). Needs Balm |
 | Mouse Tweaks | `mouse-tweaks` | 2.26.1 | BSD-3-Clause | Client only (#882). Drag to spread or gather a stack, scroll to move items, in every screen we keep (inventory, chests, stations with slots). Defaults kept. Check it beside the 1x1 inventory and pack frames at #672 (Inventory Profiles Next was left out for clashing with them) |
@@ -455,13 +455,12 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | Observable | `observable` | 5.4.4+neoforge | MPL-2.0 | Ian, 2026-11-29. Its one job beside spark: it shows in the world which entities and block entities cost the server tick (an overlay), where spark samples threads. Admin use only. Needs Kotlin for Forge and Architectury API (already in) |
 | Dynamic FPS | `dynamic-fps` | 3.11.4 | MIT | Client only; less load in the background (Ian, 2026-11-29) |
 | Controlling | `controlling` | 19.0.7 | MIT | Client only; search for key bindings (Ian, 2026-11-29) |
-| Distant Horizons | `distanthorizons` | 3.3.3-1.21.1 | LGPL-3.0-only | Optional, client. Side set to client: on the server it crashed world creation through its Chunky hook (BOOT-TEST.md) |
 | More Culling | `moreculling` | 1.0.11 | GPL-3.0-only | Client only. Culls hidden faces of item frames, paintings, signs, rain and beacon beams. Its leaves mode stays at `DEFAULT` (vanilla), so Cull Leaves owns leaf culling. Entity Culling keeps entities and block entities, so the jobs differ (#324). Its manifest declares Minecraft `[1.21,1.21.1)`: check it loads (#571, boot deferred to #632) |
 | Cull Leaves | `cull-leaves` | 4.1.1+1.21.1-neoforge | MIT | Client only (Ian, 2026-11-29). Draws leaves inside a canopy as solid, so forests cost less. The one leaf culler: More Culling keeps its leaves mode at vanilla (#571). Needs MidnightLib |
 | Sodium Extra | `sodium-extra` | 0.9.5 | LGPL-3.0-only | Client only. More of Sodium's switches (animations, particles, fog, weather). Pinned to 0.9.5: 0.9.6 betas need Sodium 0.8.14 betas exactly, the pack keeps Sodium's 0.8.13 release (#324) |
 | Reese's Sodium Options | `reeses-sodium-options` | 2.2.6 | MIT | Client only. The one video-settings screen, with search. Pinned to 2.2.6 for Sodium 0.8.13, as above (#324) |
 | FastSuite | `fastsuite` | 1.21.1-6.0.7 | ARR | Both sides. Cached recipe lookups for crafters, furnaces and Create; pays off on the server's MSPT (#324). Needs Placebo, already in |
-| Noisium | `noisium` | 2.3.0+mc1.21-1.21.1 | LGPL-3.0-only | **On trial.** Both sides (singleplayer generates terrain too). Faster noise generation for Chunky pre-generation. Its seed check against Tectonic, Lithostitched and Distant Horizons is #345; no real world is pre-generated until it passes (#324) |
+| Noisium | `noisium` | 2.3.0+mc1.21-1.21.1 | LGPL-3.0-only | **On trial.** Both sides (singleplayer generates terrain too). Faster noise generation for Chunky pre-generation. Its seed check against Tectonic and Lithostitched is #345; no real world is pre-generated until it passes (#324) |
 | Better Beds | `better-beds` | 1.4.0 | MIT | **On trial.** Client only. Beds draw as baked models, not block entities, which helps towns full of homes. Bedspreads draws on the bed block entity, so check the two together if Bedspreads comes in (#324) |
 | Clumps | `clumps` | 19.0.0.1 | MIT | Both sides. Experience orbs merge into one, so mob farms and Create crushers don't flood the server with orb entities (Ian, 2026-11-29) |
 | BetterF3 | `betterf3` | 11.0.3 | MIT | Client only. A sorted, coloured, configurable F3 screen. Needs Cloth Config, already in (Ian, 2026-11-29) |

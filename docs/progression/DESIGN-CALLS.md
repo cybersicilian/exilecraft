@@ -2642,3 +2642,12 @@ records the principle; `pacing.json` holds the moves; `tools/progression/pacing.
    stays. The Python mirror (`recipe_rules.Rules.removes`) checked every result and now matches.
 3. **check_datapacks refuses our own recipe for a cut item** (#922): Core would drop it silently. The two it found
    (Bits 'n' Bobs' brass lamp and Copycats' iron door, both off by the mod's config) are deleted.
+
+## Distant Horizons cut (30 Nov 2026)
+
+1. **Cut, both sides** (Ian: "Let's ditch distant horizons"). It was an optional client mod held to the fps budget
+   (#36); it had already crashed singleplayer world creation through Chunky (#151) and needed its own config to stop
+   it generating full terrain on the integrated server. Act staging's fog (`ActStaging`) and render distance now set
+   how far a player sees. Chunky stays server-only for pre-generation; Noisium's seed check (#345) no longer covers it.
+2. **Exile Lantern keeps its DH programs** (`gbuffers_dh.glsl`, behind Iris's `DISTANT_HORIZONS` macro): they compile
+   out without DH and cost nothing, so a player who adds DH to their own instance still gets matching far terrain.

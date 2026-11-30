@@ -50,7 +50,8 @@ of the view (Ian, 2026-11-29: the old always-on haze read as "screen shake... to
 `dh_terrain` and `dh_water` (`program/gbuffers_dh.glsl`) draw DH's far land with the shared lighting, no maps or
 shadows. Composite reads `dhDepthTex0/1` where the near world is empty and fogs far land with the same `fogFor()`;
 `fogFar()` pushes the fog's closing edge out to DH's render distance. Everything is behind Iris's `DISTANT_HORIZONS`
-macro, so the pack is unchanged without DH. Not yet compiled by Iris; fps cost not measured (#232).
+macro, so the pack is unchanged without DH. The modpack no longer ships DH (cut 30 Nov 2026); the programs stay for
+anyone who adds it to their own instance. Not yet compiled by Iris; fps cost not measured (#232).
 
 ## Keys
 

@@ -1,10 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/DistantHorizons.toml"
-hash = "148f9a7ec7df7c040d29ce928f9fb96b34f7fa9881b73ab21d63f0d116fc0919"
-
-[[files]]
 file = "config/Weather2/Misc.toml"
 hash = "77050defce166a13edd0cbd6dd7a24d71708f61bb76d952c105f2c075dc0e21e"
 
@@ -1395,11 +1391,6 @@ metafile = true
 [[files]]
 file = "mods/display-delight.pw.toml"
 hash = "063634f47239896738fe3c27d33e3449f6f69cdef4400e2852240b2acf5fdfab"
-metafile = true
-
-[[files]]
-file = "mods/distanthorizons.pw.toml"
-hash = "a822d412837ad23bbc29bc14870d4bdb61353691b06dc549121dd0d6ea24b992"
 metafile = true
 
 [[files]]

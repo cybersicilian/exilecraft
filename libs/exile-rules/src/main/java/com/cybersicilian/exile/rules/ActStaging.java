@@ -3,7 +3,7 @@ package com.cybersicilian.exile.rules;
 /**
  * Act staging (#774; SevTech wave): the world opens up as the acts go by. The overworld's terrain fog starts close
  * and widens with each act, so early on the frontier is the next hill, not the horizon. It is a look, never a gate:
- * chunks still load and Distant Horizons still draws past it.
+ * chunks still load past it.
  *
  * <p>{@link #fogFraction} is the share of the player's own render distance at which fog closes in: Act 0 sees a bit
  * over half, each act adds about a tenth, and from Act 5 the fog sits where vanilla puts it.

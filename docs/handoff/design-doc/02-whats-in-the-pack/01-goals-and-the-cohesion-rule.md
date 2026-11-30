@@ -133,7 +133,7 @@ Ian approved these, each checked against the one-mod rule and the no-menus rule 
 | Simple Voice Chat | In | Proximity voice for a friend group |
 | Polymorph | In | Settles recipe conflicts that unification leaves |
 | Chunky | In | Server pre-generation for the finite world |
-| Distant Horizons | In, optional | Client-only far terrain, if it passes the fps budget |
+| Distant Horizons | Dropped | Ian, 30 Nov 2026: far terrain is not worth its cost; render distance and fog set the view |
 | Better Combat | Try first | Weapon-class swings suit the combat skills; needs a test with Tinkers tools |
 | A gravestone mod | Try first | Items wait where you died. The alternative is that death costs calories and durability |
 | Modonomicon | Dropped | Its books are screens. The Ledger is built instead as an Exile Core book held open in first person, as no-menus requires |
