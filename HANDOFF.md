@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 15:35 MST, by local-agent-mode-eng-journal: Energy wires and facades rebuilt as Exile Core's own blocks (one exile_core:wire_bundle: four colours that never join, 10,000 FE/t per connection, wrench-set sides, redstone breaker, four facade kinds); Ender IO and End… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 15:42 MST, by local-agent-mode-eng-journal: Progression now runs on advancements. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -229,17 +229,9 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-30 15:42 MST** · local-agent-mode-eng-journal · `h-897846` — Progression now runs on advancements. **Next:** #1251 needs a client check (Ian; the test hold is on): the toast's look and sound, Better Advancements' tabs, and a fresh world getting act 0 then act 1. **Issues:** opened #1251; closed #906.
 - **2026-11-30 15:35 MST** · local-agent-mode-eng-journal · `h-ee1f47` — Energy wires and facades rebuilt as Exile Core's own blocks (one exile_core:wire_bundle: four colours that never join, 10,000 FE/t per connection, wrench-set sides, redstone breaker, four facade kinds); Ender IO and Ender Core left the pack; ledger, matrix (e… **Next:** Client look at the wires and facades (#1252). **Issues:** opened #1252; closed #1230.
 - **2026-11-30 15:33 MST** · local-agent-mode-eng-journal · `h-a7d6bb` — Terramity's pink_fairy client crash (#668) was a stale dist jar built before the fairy commit; the source is fine, nothing removed.
-- **2026-11-30 14:35 MST** · local-agent-mode-eng-journal · `h-6feb50` — Worn tools don't place (#1229): Exile Core's gear/WornPlacement stops a block item that gained durability in use (a loose rock, flint or cobblestone worn as a hammerstone) from placing, via RightClickBlock setUseItem(FALSE) so the knapping strike still runs. **Next:** Nothing left for #1229. **Issues:** opened #1229; closed #1229.
-- **2026-11-30 14:34 MST** · local-agent-mode-eng-journal · `h-5a9212` — The crafting stump comes from a crafting mat, not a recipe. **Next:** At the #632 boot: peel a log, make the mat, lay it, and check that the stump faces you and the first-stump hint and lead step fire. **Issues:** opened #1243.
-- **2026-11-30 14:30 MST** · local-agent-mode-eng-journal · `h-a4e587` — No static trees in any overworld biome (#1235, 65a0c2c6). **Next:** Pack boot look at #632: dynamic trees in a Blooming Nature biome and the hazel coppice, no static ones; then close #1235. **Issues:** opened #1235.
-- **2026-11-30 14:29 MST** · local-agent-mode-eng-journal · `h-1fb332` — Ian settled the audit's mob and structure calls. **Issues:** opened #1226, #1236, #1237, #1238, #1239, #1240; closed #1192, #1193.
-- **2026-11-30 14:11 MST** · local-agent-mode-eng-journal · `h-11a582` — Purpose audit group 1 (#1133): the 19 mob drops orphaned by gear and brewing cuts each got one job. **Issues:** closed #1133.
-- **2026-11-30 14:06 MST** · local-agent-mode-eng-journal · `h-8d861a` — Factory games into the progression: one simulation engine (Manifold ported to 1.21.1, MIT; 9 JUnit tests and a GameTest across unloaded chunks pass), Satiscraftory ported (GPLv3, builds, client unchecked), the Resource Nodes fork with depleting throughput, op… **Next:** #1141 Satiscraftory onto the pack (W/FE at the PowerGrid hook, its nodes into Resource Nodes, #c: items); #1143 two clocks; #1144 adapters; #1225 dev-client look through the game slot; #1221 node pla… **Issues:** opened #1115, #1116, #1117, #1118, #1139, #1140, #1141, #1142, #1143, #1144, #1145, #1146, #1147, #1148, #1194, #1195, #1221, #1222, #1224, #1225; closed #1140.
-- **2026-11-30 13:58 MST** · local-agent-mode-eng-journal · `h-5f29c3` — #347 done: the eight depth drops have Tinkers verbs. **Next:** Check the six worktable recipes and Soulbound's soul crystal in a pack boot (#632): the drops aren't on the dev runtime, so only a boot proves the recipes load. **Issues:** closed #347.
-- **2026-11-30 13:35 MST** · local-agent-mode-eng-journal · `h-e8164d` — Purpose audit (#1136) now covers blocks (idle stations, dead recipe types), mobs (no drop and no boss/bestiary/taming/ecology job) and structures (hollow loot, scenery, code-built). **Issues:** opened #1190, #1191, #1192, #1193; closed #1136.
-- **2026-11-30 13:29 MST** · local-agent-mode-eng-journal · `h-399df4` — Terraria audit (#1183): every boss, biome, event, item family, NPC and mechanic of Terraria 1.4.4 and its biggest mods (Calamity, Thorium, Spirit, Starlight River, Avalon, Redemption, SotS, Polarities, Stars Above, Infernum, Fargo's, QoL mods), 399 rows in do…
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
