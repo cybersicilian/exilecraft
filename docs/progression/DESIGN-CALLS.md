@@ -1689,3 +1689,31 @@ the design rules, and each accepted row gets its own issue. The doc's "Proposed"
    one trough).
 6. **Matrix.** Act 9 Move takes the Flügel Tiara and CelesTech's asteroid missions; Act 9 Build stays empty. Each
    accepted row adds its subsystem to the matrix when its issue lands, not before (the matrix lists what is in).
+
+## games-and-mods wave, the rows left open (#274)
+
+Ian handed the rows still without his verdict to agents on 2026-11-29, under the design rules and his guidance for
+this wave: lean additions over elaborate new systems. Settled rows in `docs/inspiration/2026-11-29-games-and-mods.md`
+§ "Settled by agents". Rows Ian already called (Parts 3, 6 and 8, the six bundles of Part 5, the client performance
+suite) and the mods already pinned are left as they are.
+
+1. **Ideas (Part 1).** The deep mine (#321) and the museum (#365, #756) were already in, and the notes for friends are
+   Chalk. **In:** thermals and lightning (idea 9): two small Core climate hooks, a thermal over a campfire, forge or
+   lava lifts a glider, and a thunderstorm strikes a player carrying exposed metal unless a copper rod modifier draws
+   it. **Folded into the Reaches (#434):** one building rule per Reach (idea 5), as the Reaches' own design, not an
+   issue here. **Out (each a new system):** constellations from crater shrines (the skill draft replaced perk trees),
+   the rumor map (a second Ledger record beside the Chronicle), crater digs (a second dungeon), town laws and winter
+   heat (a law book beside mood), treasure trails (a step-chain system), and prosthetics before implants (a second
+   body layer before #22's implants).
+2. **In (small mods):** Chalk (Act 0, marks on any face from soft chalk), Fairy Lighting (festival decor), Snow Under
+   Trees (server only, with Serene Seasons), Banner Flags (the hunt banners fly), Fast Item Frames (museum labels and
+   shop counters), Mouse Tweaks, Create: Train Perspective and Better Clouds (client feel, each inside the fps budget,
+   #36), Simple Backups (the server's world backups).
+3. **Try:** Mannequins (a release candidate; armour on show and a training dummy that gives no XP) and Nyf's Spiders
+   (behaviour only; spiders climb).
+4. **Out.** Comforts (Let's Do Camping's sleeping bag and tent are the outpost bed, rule 1). Create: Sound of Steam
+   (Create: Harmonics is the organ, rule 1). Mutant Monsters (a year without a release; Dissonance elites are
+   Frontier's). Shoulder Surfing, Camera Overhaul and Snow! Real Magic! (not in the approved look pass; the last changes
+   blocks on the server). LambDynamicLights (Sodium Dynamic Lights is the one dynamic light, for the belt lantern).
+   Simple Clouds (Better Clouds took its place). Spawn Animations (a custom licence for a look only). Dark Paintings
+   (Macaw's Paintings is the painting set, rule 1). YUNG's Menu Tweaks (FancyMenu themes those screens).
