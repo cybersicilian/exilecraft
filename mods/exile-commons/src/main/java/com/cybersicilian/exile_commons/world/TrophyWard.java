@@ -43,9 +43,9 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * ward it, rebuilt only when a trophy goes up or comes down. The spawn check is one lookup in that index, safe from
  * world-generation threads, and nothing ticks.
  *
- * <p>The founding rule (#367): a trophy wards only from the moment it is hung inside a town. One already hanging when
- * a charter founds the town around it wards nothing until it is taken down and hung again, because finding it would
- * mean scanning the town's blocks, and nothing here scans or ticks.
+ * <p>The founding rule (#367): trophies already hanging when a town is founded around them ward it from that day.
+ * Founding looks once at the block entities of the town's loaded chunks ({@link #mountHanging}); heads and banners
+ * are block entities, so it never reads the town's blocks one by one. Nothing ticks.
  */
 public final class TrophyWard {
     /** A town that wards a species: enough to test a spawn position against its bounds. */
@@ -110,6 +110,29 @@ public final class TrophyWard {
             else Cue.no(by, pos); // The trophy is mounted, but wards no town here.
         }
         return town;
+    }
+
+    /**
+     * A town has just been founded: every trophy already hanging in its loaded chunks wards it. Returns how many
+     * mounted. Only hanging counts as a museum donation, so none of these does.
+     */
+    public static int mountHanging(ServerLevel level, SettlementData.Town town) {
+        int r = TownGround.RADIUS, n = 0;
+        BlockPos c = town.center;
+        for (int cx = (c.getX() - r) >> 4; cx <= (c.getX() + r) >> 4; cx++) {
+            for (int cz = (c.getZ() - r) >> 4; cz <= (c.getZ() + r) >> 4; cz++) {
+                if (!level.hasChunk(cx, cz)) continue;
+                for (BlockPos p : List.copyOf(level.getChunk(cx, cz).getBlockEntities().keySet())) {
+                    if (!TownGround.inColumn(c.getX(), c.getZ(), p.getX(), p.getZ())) continue;
+                    Optional<ResourceLocation> species = HuntTrophies.mountedAt(level, p);
+                    if (species.isEmpty()) continue;
+                    town.settlement.ward.mount(species.get().toString(), pos(p));
+                    n++;
+                }
+            }
+        }
+        if (n > 0) changed(SettlementData.get(level.getServer()));
+        return n;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

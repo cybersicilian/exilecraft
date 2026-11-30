@@ -160,6 +160,7 @@ public final class SettlementData extends SavedData {
         Town t = new Town(s, level.dimension().location().toString(), center.immutable());
         towns.put(s.id, t);
         setDirty();
+        TrophyWard.mountHanging(level, t); // trophies already hanging ward the new town (#367)
         return t;
     }
 

@@ -30,6 +30,8 @@ public final class ReliefRules {
     public static final double AID_CAP = 0.5;
     /** Standing two towns gain toward each other when one sends the other aid (TownTies). */
     public static final int AID_STANDING = 10;
+    /** Standing a town loses toward each road neighbour when its relief lapses unmet (#901). */
+    public static final int LAPSE_STANDING = 5;
 
     /** The disasters a town can suffer, by the word the notices and the Chronicle use. */
     public enum Disaster {

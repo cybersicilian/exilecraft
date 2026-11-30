@@ -101,4 +101,26 @@ public final class ReliefGameTest {
             RoadLinks.source = before;
         }
     }
+
+    /** #901: relief that lapses unmet lowers the struck town's standing with its road neighbour. */
+    @GameTest(template = "empty")
+    public static void lapsedReliefLowersStandingWithTheNeighbours(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        MinecraftServer server = level.getServer();
+        SettlementData.Town struck = SettlementData.get(server).found(level, h.absolutePos(new BlockPos(1, 2, 1)), "Drywell");
+        SettlementData.Town other = SettlementData.get(server).found(level, h.absolutePos(new BlockPos(1, 2, 1)).east(400), "Farwell");
+        RoadLinks.Source before = RoadLinks.source;
+        RoadLinks.source = data -> List.of(new RoadPlanner.LinkView(struck.settlement.id, other.settlement.id, 400, "road", 64));
+        try {
+            long day = com.cybersicilian.exile_legends.folk.Towns.day(server);
+            Ask ask = new Ask(ReeveData.get(server).newId(), struck.settlement.id, "grain", 20, day, day, "flood");
+            int was = TownTies.get(server).standing(struck.settlement.id, other.settlement.id);
+            ReliefHooks.closed(server, struck, ask, false);
+            int now = TownTies.get(server).standing(struck.settlement.id, other.settlement.id);
+            if (now != was - ReliefRules.LAPSE_STANDING) h.fail("standing should fall by " + ReliefRules.LAPSE_STANDING + ": " + was + " -> " + now);
+            else h.succeed();
+        } finally {
+            RoadLinks.source = before;
+        }
+    }
 }
