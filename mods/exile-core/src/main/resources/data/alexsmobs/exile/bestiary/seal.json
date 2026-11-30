@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:seal",
+  "kind": "creature",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "#c:is_snowy"
+  ],
+  "drops": "alexsmobs:entities/seal",
+  "lore": "exile_core.bestiary.alexsmobs.seal.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.seal.behaviour"
+}

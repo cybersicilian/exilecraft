@@ -1,0 +1,14 @@
+{
+  "entity": "endermanoverhaul:scarab",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert"
+  ],
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.scarab.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.scarab.behaviour"
+}

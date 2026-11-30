@@ -1,67 +1,70 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Twilight Forest, Act 4.",
+  "type": "minecraft:chest",
+  "random_sequence": "twilightforest:fancy_well",
   "pools": [
     {
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 15.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
+                "min": 5.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_nugget",
-          "type": "minecraft:item"
+          "name": "minecraft:gold_nugget"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 12.0,
-                "min": 6.0,
-                "type": "minecraft:uniform"
+                "min": 6.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_nugget",
-          "type": "minecraft:item"
+          "name": "minecraft:iron_nugget"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 7.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
+                "min": 4.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:string",
-          "type": "minecraft:item"
+          "name": "minecraft:string"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 20.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
+                "min": 5.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:stick",
-          "type": "minecraft:item"
+          "name": "minecraft:stick"
         }
       ],
       "rolls": 4.0
@@ -70,72 +73,72 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:bucket",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:bucket"
         },
         {
-          "name": "minecraft:water_bucket",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:water_bucket"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 7.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "twilightforest:raw_ironwood",
-          "type": "minecraft:item"
+          "name": "twilightforest:raw_ironwood"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 5.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
+                "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:iron_ingot",
-          "type": "minecraft:item"
+          "name": "minecraft:iron_ingot"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 4.0,
-                "min": 2.0,
-                "type": "minecraft:uniform"
+                "min": 2.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:gold_ingot",
-          "type": "minecraft:item"
+          "name": "minecraft:gold_ingot"
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 8.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
+                "min": 4.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:copper_ingot",
-          "type": "minecraft:item"
+          "name": "minecraft:copper_ingot"
         }
       ],
       "rolls": 2.0
@@ -144,62 +147,120 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "twilightforest:music_disc_steps",
+          "type": "minecraft:empty",
+          "weight": 75
+        },
+        {
           "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 75
+        },
+        {
+          "type": "minecraft:item",
+          "name": "twilightforest:music_disc_steps",
           "weight": 50
         },
         {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "weight": 25,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "max": 9.0,
-                "min": 4.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 9
+              }
             }
-          ],
-          "name": "exile_commons:silver_coin",
-          "type": "minecraft:item",
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
+          "weight": 25,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "max": 5.0,
-                "min": 3.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "exile_commons:silver_coin",
           "type": "minecraft:item",
-          "weight": 25
-        },
-        {
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 17.0,
-                "min": 5.0,
-                "type": "minecraft:uniform"
+                "min": 5.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "twilightforest:transformation_powder",
-          "type": "minecraft:item",
           "weight": 25
         }
       ],
       "rolls": 1.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 15,
+                "max": 40
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ]
     }
-  ],
-  "random_sequence": "twilightforest:fancy_well",
-  "type": "minecraft:chest"
+  ]
 }

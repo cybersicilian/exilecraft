@@ -30,7 +30,37 @@ public enum LandmarkKind {
             13, 16, 14, 0, ReliquaryBuilder::build),
     /** Replaces the igloo: a trapper's lodge sunk in the snow, with a cold cellar under the floor. */
     TRAPPER_LODGE("trapper_lodge", LandmarkNames.Culture.SETTLER, List.of("%s Lodge", "The Trapper's Lodge at %s", "%s Fur Post"),
-            9, 10, 10, 0, TrapperLodgeBuilder::build);
+            9, 10, 10, 0, TrapperLodgeBuilder::build),
+
+    // The wayside (docs/worldgen.md, "The wayside"): small traces of people, far more common than landmarks and
+    // placed by vanilla's random spread rather than by ring. They are not announced or recorded: a camp is a find,
+    // not a place on the map.
+    /** A survivors' camp gone cold: a dead fire, a bedroll under a lean-to, a pack left behind. */
+    COLD_CAMP("cold_camp", LandmarkNames.Culture.SETTLER, List.of("%s Camp"), 6, 4, 6, Siting.WAYSIDE_FLAT, SettlerWayside::coldCamp),
+    /** A roadside shrine: a stone niche, candles someone may still light, an offering. */
+    WAYSIDE_SHRINE("wayside_shrine", LandmarkNames.Culture.SETTLER, List.of("%s Shrine"), 3, 4, 6, Siting.WAYSIDE_FLAT, SettlerWayside::shrine),
+    /** A well head over a shaft that already reaches the water table (fluids are finite). */
+    OLD_WELL("old_well", LandmarkNames.Culture.SETTLER, List.of("%s Well"), 3, 48, 6, Siting.WAYSIDE_FLAT, SettlerWayside::well),
+    /** A hunter's raised stand at a forest edge, with a ladder, a railing and a drying rack below. */
+    HUNTERS_STAND("hunters_stand", LandmarkNames.Culture.SETTLER, List.of("%s Stand"), 4, 4, 10, Siting.WAYSIDE_FLAT, SettlerWayside::huntersStand),
+    /** A beekeeper's yard: hives on posts with their bees, flowers, a shed with the honey. */
+    APIARY("apiary", LandmarkNames.Culture.SETTLER, List.of("%s Apiary"), 6, 4, 6, Siting.WAYSIDE_FLAT, HusbandryWayside::apiary),
+    /** A dry-stone sheepfold with its flock, a trough and the hay. */
+    SHEEPFOLD("sheepfold", LandmarkNames.Culture.SETTLER, List.of("%s Fold"), 7, 4, 5, Siting.WAYSIDE_FLAT, HusbandryWayside::sheepfold),
+    /** A line of the Artificers' relay pylons along a ridge, pointing at the Foundry; more of them fallen the farther out. */
+    RELAY_PYLON("relay_pylon", LandmarkNames.Culture.ARTIFICER, List.of("%s Relay"), 40, 4, 14, Siting.WAYSIDE_HIGH, RelayPylonBuilder::build),
+    /** A surveyor's post fallen in: a cold lamp, a chart table and the last survey note. */
+    SURVEY_POST("survey_post", LandmarkNames.Culture.ARTIFICER, List.of("Survey Post %s"), 5, 4, 7, Siting.WAYSIDE_FLAT, SurveyPostBuilder::build);
+
+    /**
+     * How a kind picks its spot and whether it is announced. wetDepth: how deep water may stand over the ground (0:
+     * dry ground only). maxSlope: the most the ground may rise or fall across the footprint (0: any slope; the
+     * highest spot wins). announce: shown as a title and recorded on the player when first walked into.
+     */
+    record Siting(int wetDepth, int maxSlope, boolean announce) {
+        static final Siting WAYSIDE_FLAT = new Siting(0, 2, false);
+        static final Siting WAYSIDE_HIGH = new Siting(0, 0, false);
+    }
 
     /** Lays the blocks. Called once per chunk the landmark touches; must be deterministic in its random source. */
     public interface Builder {
@@ -45,9 +75,16 @@ public enum LandmarkKind {
     final int above;
     /** How deep the water may stand over the ground where it's built (0: dry ground only; a stilt house allows some). */
     final int wetDepth;
+    final int maxSlope;
+    final boolean announce;
     final Builder builder;
 
     LandmarkKind(String id, LandmarkNames.Culture culture, List<String> titles, int reach, int below, int above, int wetDepth,
+                 Builder builder) {
+        this(id, culture, titles, reach, below, above, new Siting(wetDepth, 0, true), builder);
+    }
+
+    LandmarkKind(String id, LandmarkNames.Culture culture, List<String> titles, int reach, int below, int above, Siting siting,
                  Builder builder) {
         this.id = id;
         this.culture = culture;
@@ -55,7 +92,9 @@ public enum LandmarkKind {
         this.reach = reach;
         this.below = below;
         this.above = above;
-        this.wetDepth = wetDepth;
+        this.wetDepth = siting.wetDepth();
+        this.maxSlope = siting.maxSlope();
+        this.announce = siting.announce();
         this.builder = builder;
     }
 

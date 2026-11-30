@@ -21,6 +21,15 @@ class CallingTest {
                     new CallingRules.NeedEntry("minecraft:gold_ingot", 2, 4)),
             List.of(new CallingRules.NeedEntry("minecraft:diamond", 1, 1)));
 
+    /** #172: grief from a failed calling is a mood offset that lasts GRIEF_DAYS, then ends. */
+    @Test
+    void griefLastsItsDaysThenEnds() {
+        assertEquals(0, CallingRules.griefOffset(null, 10));
+        assertEquals(CallingRules.GRIEF, CallingRules.griefOffset(10L + CallingRules.GRIEF_DAYS, 10));
+        assertEquals(CallingRules.GRIEF, CallingRules.griefOffset(10L + CallingRules.GRIEF_DAYS, 10 + CallingRules.GRIEF_DAYS - 1));
+        assertEquals(0, CallingRules.griefOffset(10L + CallingRules.GRIEF_DAYS, 10 + CallingRules.GRIEF_DAYS));
+    }
+
     @Test
     void onlyHighCraftSkillIsCalled() {
         CallingRules.Candidate low = new CallingRules.Candidate(UUID.randomUUID(), UUID.randomUUID(), Map.of("smithing", 20));

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ESE",
+    "SDS",
+    "ESE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:tertium_essence"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "D": {
+      "tag": "c:gems/fluix"
+    }
+  },
+  "result": {
+    "id": "mysticalagriculture:inferium_growth_accelerator",
+    "count": 3
+  }
+}

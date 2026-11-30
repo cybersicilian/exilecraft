@@ -1,0 +1,135 @@
+package com.cybersicilian.exile_commons.economy;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * A townsperson's shop in numbers, with no Minecraft types: what one trade (a lot) of a commodity holds and costs at
+ * the town market's prices, and how its price is paid in coins. A shopkeeper sells their trade's product out of the
+ * town's stock and buys the inputs their trade uses with the town's treasury (Ian, 2026-11-29), so every trade moves
+ * the same market the Export Post, the shop counter and the daily step move.
+ *
+ * <p>A lot is priced unit by unit as the stock moves, the way {@link Market#sellToTown} and
+ * {@link Market#buyFromTown} price a sale, and that price holds for the visit: a customer may take up to
+ * {@link #MAX_LOTS} lots before the shopkeeper prices again. Cheap goods come in lots worth about
+ * {@link #SMALL_LOT} copper, goods over a silver each in lots worth about {@link #LARGE_LOT}, so a price is never
+ * a handful of coins rounded badly.
+ */
+public final class ShopLots {
+    /** Copper a lot of cheap goods is worth, roughly. */
+    public static final long SMALL_LOT = 32;
+    /** Copper a lot of goods dearer than a silver each is worth, roughly: ten silver, so rounding stays near 5%. */
+    public static final long LARGE_LOT = 1000;
+    /** Lots one visit can take at the price it opened with. */
+    public static final int MAX_LOTS = 16;
+    /** A shopkeeper buys an input until the town holds this many times its target stock. */
+    public static final double WANT = 2.0;
+    /** Coins stack to a hundred. */
+    public static final int COIN_STACK = 100;
+
+    /** Which way the goods go: the shopkeeper sells them to the player, or buys them from the player. */
+    public enum Side { SELLS, BUYS }
+
+    /**
+     * One kind of trade at a shop: {@code units} of {@code commodity} for {@code copper}, at most {@code uses}
+     * times this visit. For {@link Side#BUYS} the copper is what the payout coins are worth.
+     */
+    public record Lot(Side side, String commodity, int units, long copper, int uses) {}
+
+    /** A stack of coins. */
+    public record Coin(Coins.Kind kind, int count) {
+        public long value() {
+            return kind.value * count;
+        }
+    }
+
+    private ShopLots() {
+    }
+
+    /** The lot a shopkeeper sells from the town's stock, if the town has a whole lot to spare. */
+    public static Optional<Lot> sells(Market market, Commodity c, double target, int maxStack) {
+        double stock = market.stock(c.id());
+        int units = Math.min(units(unit(c, stock, target), maxStack), (int) Math.floor(stock));
+        if (units < 1) return Optional.empty();
+        long total = 0;
+        for (int i = 0; i < units; i++) total += unit(c, stock - i, target);
+        long copper = value(cost(total));
+        int uses = (int) Math.min(MAX_LOTS, Math.floor(stock / units));
+        return Optional.of(new Lot(Side.SELLS, c.id(), units, copper, uses));
+    }
+
+    /** The lot a shopkeeper buys for the town, while the town wants more and its treasury can pay. */
+    public static Optional<Lot> buys(Market market, Commodity c, double target, int maxStack) {
+        double stock = market.stock(c.id());
+        double wanted = WANT * target - stock;
+        int units = Math.min(units(unit(c, stock, target), maxStack), (int) Math.floor(wanted));
+        if (units < 1) return Optional.empty();
+        long total = 0;
+        for (int i = 0; i < units; i++) total += unit(c, stock + i, target);
+        long copper = payout(total).value();
+        long uses = Math.min(MAX_LOTS, Math.min((long) Math.floor(wanted / units), market.treasury() / copper));
+        return uses < 1 ? Optional.empty() : Optional.of(new Lot(Side.BUYS, c.id(), units, copper, (int) uses));
+    }
+
+    /** One lot changing hands: the town's stock and treasury move by exactly the lot. */
+    public static void apply(Market market, Lot lot) {
+        boolean sold = lot.side() == Side.SELLS;
+        market.addStock(lot.commodity(), sold ? -lot.units() : lot.units());
+        market.addTreasury(sold ? lot.copper() : -lot.copper());
+    }
+
+    /** Units in a lot of goods at this unit price. */
+    static int units(long unitPrice, int maxStack) {
+        long per = unitPrice >= Coins.SILVER ? LARGE_LOT : SMALL_LOT;
+        long n = (per + unitPrice - 1) / Math.max(1, unitPrice);
+        return (int) Math.max(1, Math.min(Math.max(1, maxStack), n));
+    }
+
+    /**
+     * Coins a buyer pays for {@code copper}, in at most two stacks (a trade asks for two costs): the largest kind
+     * it reaches and the next one down, rounded up to the smaller coin.
+     */
+    public static List<Coin> cost(long copper) {
+        Coins.Kind[] kinds = Coins.Kind.values();
+        int k = 0;
+        while (k + 1 < kinds.length && kinds[k + 1].value <= copper) k++;
+        long top = Math.max(1, copper / kinds[k].value);
+        if (k == 0) return List.of(new Coin(kinds[0], (int) Math.min(top, COIN_STACK)));
+        long rest = copper - top * kinds[k].value;
+        long low = (rest + kinds[k - 1].value - 1) / kinds[k - 1].value;
+        if (low >= COIN_STACK) {
+            top++;
+            low = 0;
+        }
+        Coin a = new Coin(kinds[k], (int) Math.min(top, COIN_STACK));
+        return low == 0 ? List.of(a) : List.of(a, new Coin(kinds[k - 1], (int) low));
+    }
+
+    /** The one stack a seller is paid for {@code copper}: the smallest kind that fits a stack, to the nearest coin. */
+    public static Coin payout(long copper) {
+        Coins.Kind[] kinds = Coins.Kind.values();
+        int k = 0;
+        while (k + 1 < kinds.length && copper > (long) COIN_STACK * kinds[k].value) k++;
+        long n = Math.round((double) copper / kinds[k].value);
+        return new Coin(kinds[k], (int) Math.max(1, Math.min(COIN_STACK, n)));
+    }
+
+    static long value(List<Coin> coins) {
+        long v = 0;
+        for (Coin c : coins) v += c.value();
+        return v;
+    }
+
+    /** A unit's price at a stock level, at the server's price level, as {@link Market#price} has it. */
+    static long unit(Commodity c, double stock, double target) {
+        return PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock, target), Market.priceLevel());
+    }
+
+    /**
+     * What a specialist's ware costs today: its base copper at the server's price level, cheaper from a happy seller
+     * and dearer from an unhappy one ({@code Mood.priceFactor}); never less than one copper.
+     */
+    public static long warePrice(long copper, double priceLevel, double moodFactor) {
+        return Math.max(1, Math.round(copper * priceLevel * moodFactor));
+    }
+}

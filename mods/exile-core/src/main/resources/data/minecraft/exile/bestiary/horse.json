@@ -1,0 +1,13 @@
+{
+  "entity": "minecraft:horse",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_savanna",
+    "minecraft:plains",
+    "minecraft:sunflower_plains"
+  ],
+  "drops": "minecraft:entities/horse",
+  "lore": "exile_core.bestiary.minecraft.horse.lore",
+  "behaviour": "exile_core.bestiary.minecraft.horse.behaviour"
+}

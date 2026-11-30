@@ -1,4 +1,9 @@
 {
+  "merchant_began": "{name} set up as a travelling merchant in {town}.",
+  "merchant_arrived": "{name}, a travelling merchant, came into {to} from {from}.",
+  "merchant_escorted": "{who} walked {name} the merchant from {from} safe into {to}.",
+  "merchant_robbed": "{who} killed {name}, a travelling merchant, on the way from {from} to {to}.",
+  "merchant_lost": "{name}, a travelling merchant bound for {to}, never got there.",
   "peddler_arrived": "a peddler from {from} reached {to} with {goods}.",
   "peddler_escorted": "{who} walked a peddler from {from} safe into {to}.",
   "peddler_robbed": "{who} robbed a peddler on the road from {from} to {to}.",

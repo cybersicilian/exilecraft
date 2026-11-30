@@ -29,7 +29,7 @@
       "name": "Hedge chemist",
       "head_start": [
         "alchemy",
-        "cooking"
+        "foraging"
       ],
       "trait": "flasks_hold_one_more_charge",
       "trait_text": "Flasks hold one more charge",
@@ -64,8 +64,8 @@
       "id": "sellsword",
       "name": "Sellsword",
       "head_start": [
-        "blades",
-        "defense"
+        "warrior",
+        "sentinel"
       ],
       "trait": "a_better_first_sword_head",
       "trait_text": "A better first sword head",
@@ -77,7 +77,7 @@
       "name": "Fisher",
       "head_start": [
         "fishing",
-        "polearms"
+        "throwing"
       ],
       "trait": "reads_the_weather_a_day_ahead",
       "trait_text": "Reads the weather a day ahead",
@@ -103,8 +103,8 @@
         "channeling",
         "arcana"
       ],
-      "trait": "starts_with_a_spark_wand",
-      "trait_text": "Starts with a spark wand",
+      "trait": "starts_with_three_lightning_scro",
+      "trait_text": "Starts with three lightning scrolls",
       "flaw": "thin_blooded",
       "flaw_text": "Resonance sickness sets in sooner"
     },
@@ -113,12 +113,72 @@
       "name": "Drifter",
       "head_start": [
         "tailoring",
-        "agility"
+        "trade"
       ],
       "trait": "starts_with_a_bedroll_and_a_patc",
       "trait_text": "Starts with a bedroll and a patched pack",
       "flaw": "rootless",
       "flaw_text": "a home's multiplier builds up slower"
+    },
+    {
+      "id": "gunhand",
+      "name": "Gunhand",
+      "head_start": [
+        "gunnery",
+        "gunsmithing"
+      ],
+      "trait": "starts_with_a_flintlock_and_a_po",
+      "trait_text": "Starts with a flintlock and a pouch of rounds",
+      "flaw": "powder_deaf",
+      "flaw_text": "you hear mobs' footsteps from half as far"
+    },
+    {
+      "id": "chorister",
+      "name": "Chorister",
+      "head_start": [
+        "performance",
+        "warding"
+      ],
+      "trait": "inspiration_starts_each_fight_ha",
+      "trait_text": "Inspiration starts each fight half full",
+      "flaw": "soft_hands",
+      "flaw_text": "tools wear 15% faster"
+    },
+    {
+      "id": "garrison_artificer",
+      "name": "Garrison artificer",
+      "head_start": [
+        "summoning",
+        "siegecraft"
+      ],
+      "trait": "starts_with_a_wound_construct_co",
+      "trait_text": "Starts with a wound construct core",
+      "flaw": "stiff",
+      "flaw_text": "10% less stamina"
+    },
+    {
+      "id": "jeweller",
+      "name": "Jeweller",
+      "head_start": [
+        "gemcutting",
+        "enchanting"
+      ],
+      "trait": "sees_gem_grades_from_day_one",
+      "trait_text": "Sees gem grades from day one",
+      "flaw": "delicate",
+      "flaw_text": "15% more fall damage"
+    },
+    {
+      "id": "stockman",
+      "name": "Stockman",
+      "head_start": [
+        "husbandry",
+        "hunting"
+      ],
+      "trait": "starts_with_a_herding_dog",
+      "trait_text": "Starts with a herding dog",
+      "flaw": "smells_of_the_byre",
+      "flaw_text": "game spooks from farther"
     }
   ]
 }

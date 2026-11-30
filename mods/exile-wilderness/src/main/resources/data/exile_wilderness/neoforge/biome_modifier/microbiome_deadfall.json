@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/deadfall",
+  "features": "exile_wilderness:deadfall",
+  "step": "vegetal_decoration"
+}

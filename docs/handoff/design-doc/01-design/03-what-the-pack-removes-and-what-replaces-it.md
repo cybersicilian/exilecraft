@@ -11,7 +11,7 @@ Each removal has a replacement that fits the rest of the pack, so nothing leaves
 | Mending, Bottle o' Enchanting, the grindstone's XP | Tinkers repair and Smithing perks | Mending leaves the enchantment pool. |
 | Create: Enchantment Industry's liquid XP | Liquid Resonance | Same machines; the fluid comes from Resonance machines, not from mobs. |
 | Vanilla tools, weapons and armor | Tinkers gear with Apotheosis on top | As the plan's gear rule says. |
-| Emeralds and emerald trading | Copper, silver, gold and platinum coins | The villages thread owns prices. Create: Numismatics leaves the roster. |
+| Emerald trading (the emerald stays as a gem) | Copper, silver and gold coins and diamond chips | The villages thread owns prices. Create: Numismatics' own coins are hidden; its machines stay, on the four coins (#507). |
 | Chests holding blocks | Stockpiles and storehouses for blocks; chests for everything else | See "Storage" below. |
 | Infinite water and lava sources | Finite fluids, wells and pumps | See "Finite world" below. |
 | Free automated farms | Farms that need soil, feed, space and upkeep | See "Finite world" below. |
@@ -152,16 +152,19 @@ Most vanilla redstone content goes, and a Terraria-style wiring system replaces 
 - **Removed:** redstone dust, repeaters, comparators and observers, plus hoppers in favour of Create's funnels and chutes. Redstone ore stays as an ore, and the dust is a crafting material for wire and electronics.
 - **On the map:** the wrench, red wire and switches at Act 1; all four colours, timers and actuators at Act 3; logic gates and Create's redstone links as wireless wiring at Act 4; and compact circuit boards later, with [Create: Circuit Board](https://github.com/cubypig/Create-Circuit-Board) (NeoForge 1.21.1) as a candidate.
 
-No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power stays separate: FE runs on cables from its own mods, and rotation runs on Create's shafts.
+No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power stays separate: FE runs on the energy wires, and rotation runs on Create's shafts.
+
+**Energy wires.** FE has one carrier: energy wires on Ender IO's conduits, in the same four colours (red, blue, green and yellow). All four share one block and never join, so four power networks can run through one wall, hidden behind facades and shown by the wrench like signal wires. They arrive at Act 3 with Crafts & Additions' first electricity, carry 10,000 FE/t each, and replace Oritech's and CelesTech's cables; the rest of Ender IO (its machines and its item, fluid and redstone conduits) is cut. Signal wiring stays Exile Core's own, above.
 
 ### Vehicles
 
-Vehicles carry goods and do work, as in Eco, and you build them yourself. There's one vehicle family: simple carts from Exile Core early on, then vehicles built block by block on [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) (NeoForge 1.21.1, 1.3.3), which builds cars, trucks, planes and airships as physical contraptions. [Create: Vehicle Surplus](https://github.com/PhlompfDev/CreateVehicleSurplus) (MIT) adds fuel tanks, a differential and a gearshift transmission. Create Aeronautics uses its own Simulated Project License, which we check before it goes in.
+Vehicles carry goods and do work, as in Eco, and you build them yourself. There's one vehicle family: animal-drawn carts from [AstikorCarts Redux](https://modrinth.com/mod/astikorcarts-redux) early on, then vehicles built block by block on [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) (NeoForge 1.21.1, 1.3.3), which builds cars, trucks, planes and airships as physical contraptions. [Create: Vehicle Surplus](https://github.com/PhlompfDev/CreateVehicleSurplus) (MIT) adds fuel tanks, a differential and a gearshift transmission. Create Aeronautics uses its own Simulated Project License, which we check before it goes in.
 
 | Act | Vehicle | Does |
 | --- | --- | --- |
-| 0 | Hand cart | Carries a small stockpile of blocks; costs calories to push |
-| 1 | Ox cart and wagon | Larger loads, pulled by livestock that needs feed |
+| 0 | Hand cart (planned) | Carries a small stockpile of blocks; costs calories to push |
+| 1 | AstikorCarts Redux animal and supply carts | Larger loads, pulled by livestock that needs feed |
+| 1 | Mounts and pack animals | A plain saddle anyone crafts (leather over cordage, a copper nugget); tamed, chested donkeys, mules and llamas count as nearby storage; [Horseman](https://modrinth.com/mod/horseman) keeps a horse where you leave it; a horse walking a [Create Horse Power](https://modrinth.com/mod/create-horse-power) mill turns a shaft before water wheels |
 | 3 | Steam tractor (built on Aeronautics) | Pulls work heads: plow, seeder, harvester |
 | 4 | Skid steer and excavator | A digging bucket and a loader, for moving earth and mining |
 | 5 | Create trains | Bulk haulage between storehouses and towns |

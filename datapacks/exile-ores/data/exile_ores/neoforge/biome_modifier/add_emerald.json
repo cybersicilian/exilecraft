@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_mountain",
+  "features": "exile_ores:emerald",
+  "step": "underground_ores"
+}

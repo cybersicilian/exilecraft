@@ -1,7 +1,7 @@
 package com.cybersicilian.exile_commons.economy;
 
 /**
- * The pack's trade money: copper, silver, gold and platinum coins, 100 of each worth one of the next.
+ * The pack's trade money: copper, silver and gold coins and diamond chips, 100 of each worth one of the next.
  * All amounts in code are a count of copper. The arithmetic is Exile Core's ({@link com.cybersicilian.exile.rules.Coins},
  * one system per job); this adds the coin kinds, the item-facing split and the short text Commons shows.
  */
@@ -9,11 +9,11 @@ public final class Coins {
     public static final long COPPER = 1L;
     public static final long SILVER = 100L;
     public static final long GOLD = 100L * SILVER;
-    public static final long PLATINUM = 100L * GOLD;
+    public static final long DIAMOND = 100L * GOLD;
 
     /** Coin kinds from smallest to largest. */
     public enum Kind {
-        COPPER(Coins.COPPER, "c"), SILVER(Coins.SILVER, "s"), GOLD(Coins.GOLD, "g"), PLATINUM(Coins.PLATINUM, "p");
+        COPPER(Coins.COPPER, "c"), SILVER(Coins.SILVER, "s"), GOLD(Coins.GOLD, "g"), DIAMOND(Coins.DIAMOND, "d");
 
         public final long value;
         public final String suffix;
@@ -27,13 +27,13 @@ public final class Coins {
     private Coins() {
     }
 
-    /** Splits an amount into the fewest coins: {copper, silver, gold, platinum}. */
+    /** Splits an amount into the fewest coins: {copper, silver, gold, diamond}. */
     public static long[] split(long copper) {
         com.cybersicilian.exile.rules.Coins.Purse p = com.cybersicilian.exile.rules.Coins.split(copper);
-        return new long[] {p.copper(), p.silver(), p.gold(), p.platinum()};
+        return new long[] {p.copper(), p.silver(), p.gold(), p.diamond()};
     }
 
-    /** Total value of a coin count {copper, silver, gold, platinum}. */
+    /** Total value of a coin count {copper, silver, gold, diamond}. */
     public static long total(long[] counts) {
         long sum = 0;
         for (int i = 0; i < 4; i++) {

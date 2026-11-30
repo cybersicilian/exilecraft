@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "c:glass_blocks"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "tag": "c:glass_blocks"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "tag": "c:gems/lapis"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "tag": "c:gems/lapis"
+    }
+  ],
+  "reagent": {
+    "item": "goety:animation_core"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:illusion_focus"
+  },
+  "sourceCost": 10
+}

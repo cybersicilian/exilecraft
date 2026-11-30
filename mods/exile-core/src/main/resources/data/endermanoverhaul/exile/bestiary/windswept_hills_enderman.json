@@ -1,0 +1,18 @@
+{
+  "entity": "endermanoverhaul:windswept_hills_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:windswept_hills_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/windswept_hills_enderman",
+  "weaknesses": [
+    "blades"
+  ],
+  "resistances": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.windswept_hills_enderman.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.windswept_hills_enderman.behaviour"
+}

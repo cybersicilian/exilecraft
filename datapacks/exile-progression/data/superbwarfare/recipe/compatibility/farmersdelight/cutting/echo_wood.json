@@ -1,0 +1,35 @@
+{
+  "ingredients": [
+    {
+      "item": "deeperdarker:echo_wood"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "farmersdelight",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "deeperdarker:stripped_echo_wood"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "exile_tinkers:bark_strip"
+      }
+    }
+  ],
+  "sound": {
+    "sound_id": "minecraft:item.axe.strip"
+  },
+  "tool": {
+    "action": "axe_strip",
+    "type": "farmersdelight:item_ability"
+  },
+  "type": "farmersdelight:cutting"
+}

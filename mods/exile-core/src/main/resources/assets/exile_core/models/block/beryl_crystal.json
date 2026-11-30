@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/specimen",
+  "textures": {
+    "stone": "minecraft:block/emerald_block",
+    "particle": "minecraft:block/emerald_block"
+  }
+}

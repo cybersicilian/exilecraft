@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:mangrove_chair",
+      "required": false
+    },
+    {
+      "id": "furniture:mangrove_desk_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:mangrove_chair",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chair_mangrove",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cook_stool_mangrove",
+      "required": false
+    }
+  ]
+}

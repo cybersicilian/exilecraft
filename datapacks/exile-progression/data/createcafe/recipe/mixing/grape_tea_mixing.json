@@ -2,7 +2,7 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "tag": "c:foods/grape"
+      "tag": "c:grapes"
     },
     {
       "amount": 250,
@@ -13,15 +13,6 @@
       "amount": 250,
       "fluid": "create_confectionery:caramel",
       "type": "neoforge:single"
-    }
-  ],
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:not",
-      "value": {
-        "tag": "c:foods/grape",
-        "type": "neoforge:tag_empty"
-      }
     }
   ],
   "results": [

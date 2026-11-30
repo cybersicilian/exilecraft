@@ -1,0 +1,21 @@
+{
+  "skill": "farming",
+  "entries": {
+    "bloomingnature:dry_bush": {
+      "xp": 3,
+      "calories": 2
+    },
+    "bloomingnature:potted_dry_bush": {
+      "xp": 3,
+      "calories": 2
+    },
+    "bloomingnature:wild_sunflower": {
+      "xp": 2,
+      "calories": 1
+    },
+    "bloomingnature:wild_vines": {
+      "xp": 2,
+      "calories": 1
+    }
+  }
+}

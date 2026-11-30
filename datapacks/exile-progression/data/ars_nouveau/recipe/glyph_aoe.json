@@ -1,0 +1,13 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:firework_star"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_aoe"
+  },
+  "type": "ars_nouveau:glyph"
+}

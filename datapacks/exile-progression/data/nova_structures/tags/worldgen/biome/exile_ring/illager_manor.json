@@ -1,0 +1,14 @@
+{
+  "_comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): nova_structures:illager_manor's own biomes from the Settling ring outward (Act 2); optional entries, so a biome a run lacks never breaks the load.",
+  "replace": true,
+  "values": [
+    {
+      "id": "minecraft:dark_forest",
+      "required": false
+    },
+    {
+      "id": "terralith:mirage_isles",
+      "required": false
+    }
+  ]
+}

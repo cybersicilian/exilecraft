@@ -1,0 +1,18 @@
+{
+  "entity": "minecraft:bee",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:meadow",
+    "minecraft:cherry_grove",
+    "minecraft:mangrove_swamp"
+  ],
+  "lore": "exile_core.bestiary.minecraft.bee.lore",
+  "behaviour": "exile_core.bestiary.minecraft.bee.behaviour"
+}

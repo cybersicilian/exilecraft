@@ -9,12 +9,45 @@ import com.cybersicilian.exile.rules.JudgeService;
 public final class ExileServices {
     private static volatile JudgeService judge = JudgeService.NONE;
     private static volatile StockpileAccess stockpiles = StockpileAccess.NONE;
+    private static volatile com.cybersicilian.exile.rules.RoomTyper roomTyper = com.cybersicilian.exile.rules.RoomTyper.HINTS;
+    private static volatile TrophyWards trophyWards = TrophyWards.NONE;
+    private static volatile MultiblockAccess multiblocks = MultiblockAccess.NONE;
+    private static volatile PollutionAccess pollution = PollutionAccess.NONE;
 
     private ExileServices() {}
+
+    /** Mounted hunt trophies (#299); {@link TrophyWards#NONE} until Exile Commons installs its settlements' wards. */
+    public static TrophyWards trophyWards() { return trophyWards; }
+
+    public static void installTrophyWards(TrophyWards w) {
+        trophyWards = w == null ? TrophyWards.NONE : w;
+    }
 
     public static JudgeService judge() { return judge; }
 
     public static StockpileAccess stockpiles() { return stockpiles; }
+
+    /** Names what a room is for. Exile Commons installs its rules and judge here; without it, furniture hints. */
+    public static com.cybersicilian.exile.rules.RoomTyper roomTyper() { return roomTyper; }
+
+    /** Exile Commons calls this once at construction; null restores the furniture-hint typer. */
+    public static void installRoomTyper(com.cybersicilian.exile.rules.RoomTyper t) {
+        roomTyper = t == null ? com.cybersicilian.exile.rules.RoomTyper.HINTS : t;
+    }
+
+    public static MultiblockAccess multiblocks() { return multiblocks; }
+
+    /** Set by Exile Core's multiblock framework when the mod loads (#16). */
+    public static void installMultiblocks(MultiblockAccess m) {
+        multiblocks = m == null ? MultiblockAccess.NONE : m;
+    }
+
+    public static PollutionAccess pollution() { return pollution; }
+
+    /** Set by Exile Core's pollution system (#16); null turns it back to {@link PollutionAccess#NONE}. */
+    public static void installPollution(PollutionAccess p) {
+        pollution = p == null ? PollutionAccess.NONE : p;
+    }
 
     /** Sets the judge; null or {@link JudgeService#NONE} turns it off. Exile Core's JevSetup calls it on server start and stop (#62). */
     public static void installJudge(JudgeService j) {

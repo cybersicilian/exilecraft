@@ -1,0 +1,11 @@
+{
+  "entity": "crittersandcompanions:stick_bug",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_forest",
+    "#c:is_lush"
+  ],
+  "lore": "exile_core.bestiary.crittersandcompanions.stick_bug.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.stick_bug.behaviour"
+}

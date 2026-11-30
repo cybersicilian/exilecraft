@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:cherry_bench",
+      "required": false
+    },
+    {
+      "id": "handcrafted:cherry_bench",
+      "required": false
+    }
+  ]
+}

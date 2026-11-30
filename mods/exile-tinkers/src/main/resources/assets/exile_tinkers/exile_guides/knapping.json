@@ -1,0 +1,17 @@
+{
+  "category": "exile_tinkers:knapping",
+  "steps": [
+    {
+      "items": [
+        "#exile_tinkers:knapping_stones"
+      ]
+    },
+    {},
+    {
+      "items": [
+        "#exile_tinkers:hammerstones"
+      ]
+    },
+    {}
+  ]
+}

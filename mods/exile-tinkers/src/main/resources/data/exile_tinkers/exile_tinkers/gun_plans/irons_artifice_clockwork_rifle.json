@@ -1,0 +1,12 @@
+{
+  "output": "irons_artifice:clockwork_rifle",
+  "act": 5,
+  "fittings": [
+    {
+      "item": "irons_artifice:clockwork_components"
+    },
+    {
+      "tag": "c:ingots/cobalt"
+    }
+  ]
+}

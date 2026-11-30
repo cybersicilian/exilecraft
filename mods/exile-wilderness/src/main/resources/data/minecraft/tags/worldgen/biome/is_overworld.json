@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "exile_wilderness:redwood_grove"
+    "exile_wilderness:redwood_grove",
+    "exile_wilderness:sedgemere",
+    "exile_wilderness:chalk_downs",
+    "exile_wilderness:hazel_coppice"
   ]
 }

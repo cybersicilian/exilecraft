@@ -18,5 +18,8 @@ includeBuild 'mods/exile-commons'
 includeBuild 'mods/exile-frontier'
 includeBuild 'mods/exile-legends'     // the living world: Chronicle, storied items, townsfolk memories, travelers (#153)
 includeBuild 'mods/exile-wilderness'  // redwoods and wild biomes (docs/worldgen.md)
+includeBuild 'mods/exile-ramps'      // Eco-style ramps for anything with stairs, with corners
 includeBuild 'mods/exile-compat'     // compat patches between third-party mods (Immersive Portals x Sable)
 includeBuild 'mods/exile-lens'      // dev only: camera tours for judging world generation
+includeBuild 'mods/exile-command'   // the Command Post: a tactical view to direct townspeople (docs/invasions-and-command.md)
+includeBuild 'mods/terramity'       // Terramity (Aurukel), a trimmed port with permission (#668)

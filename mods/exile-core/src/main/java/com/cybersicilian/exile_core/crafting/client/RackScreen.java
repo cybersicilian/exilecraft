@@ -58,6 +58,18 @@ public final class RackScreen extends Screen {
     @Override
     public boolean isPauseScreen() { return false; }
 
+    /** A plain dim, no blur, so the stump and the hovered card's ghost on it stay in view. */
+    @Override
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        renderTransparentBackground(g);
+    }
+
+    @Override
+    public void removed() {
+        StumpGhost.clear();
+        super.removed();
+    }
+
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
@@ -72,6 +84,7 @@ public final class RackScreen extends Screen {
             g.drawCenteredString(font, Component.translatable("exile_core.crafting.rack.empty"), left + w / 2, top + h / 2 - 4, FAINT);
         }
         int hovered = cardAt(mouseX, mouseY);
+        StumpGhost.show(pos, hovered >= 0 ? cards.get(hovered) : null);
         for (int slot = 0; slot < COLS * ROWS; slot++) {
             int i = scroll * COLS + slot;
             if (i >= cards.size()) break;
@@ -110,7 +123,7 @@ public final class RackScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         int i = cardAt(mouseX, mouseY);
         if (i < 0) return super.mouseClicked(mouseX, mouseY, button);
-        PacketDistributor.sendToServer(new RackPayloads.Pick(pos, cards.get(i).recipe(), hasShiftDown()));
+        PacketDistributor.sendToServer(new RackPayloads.Pick(pos, cards.get(i).recipe(), hasShiftDown(), cards.get(i).kind()));
         onClose();
         return true;
     }

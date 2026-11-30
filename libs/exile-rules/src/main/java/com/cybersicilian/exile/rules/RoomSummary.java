@@ -18,15 +18,24 @@ import java.util.TreeSet;
  * @param windows    glass blocks in the walls
  * @param doors      doors into the room
  * @param crops      crop or farmland blocks inside or under a glass roof
+ * @param climate    what moves the room's temperature and humidity; read it with {@link RoomClimate#read}
  */
 public record RoomSummary(int volume, Map<String, Integer> furniture, Map<String, Integer> hints,
                           Map<String, Integer> materials, Set<String> workBlocks, int light, int windows, int doors,
-                          int crops) {
+                          int crops, RoomClimate.Effects climate) {
     public RoomSummary {
         furniture = Map.copyOf(furniture);
         hints = Map.copyOf(hints);
         materials = Map.copyOf(materials);
         workBlocks = Set.copyOf(workBlocks);
+        if (climate == null) climate = RoomClimate.Effects.NONE;
+    }
+
+    /** A summary with no climate scan (tests, callers that only type rooms). */
+    public RoomSummary(int volume, Map<String, Integer> furniture, Map<String, Integer> hints,
+                       Map<String, Integer> materials, Set<String> workBlocks, int light, int windows, int doors,
+                       int crops) {
+        this(volume, furniture, hints, materials, workBlocks, light, windows, doors, crops, RoomClimate.Effects.NONE);
     }
 
     public int count(String category) {

@@ -1,0 +1,22 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwfences:bamboo_horse_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_picket_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_stockade_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_wired_fence",
+      "required": false
+    },
+    "minecraft:bamboo_fence"
+  ]
+}

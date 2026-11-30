@@ -1,0 +1,78 @@
+{
+  "_comment": "Blocks other mods let you wear as a hat; decorations, not accessories (docs/accessories.md)",
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:naga_trophy",
+      "required": false
+    },
+    {
+      "id": "twilightforest:lich_trophy",
+      "required": false
+    },
+    {
+      "id": "twilightforest:minoshroom_trophy",
+      "required": false
+    },
+    {
+      "id": "twilightforest:hydra_trophy",
+      "required": false
+    },
+    {
+      "id": "twilightforest:knight_phantom_trophy",
+      "required": false
+    },
+    {
+      "id": "twilightforest:ur_ghast_trophy",
+      "required": false
+    },
+    {
+      "id": "twilightforest:alpha_yeti_trophy",
+      "required": false
+    },
+    {
+      "id": "twilightforest:snow_queen_trophy",
+      "required": false
+    },
+    {
+      "id": "twilightforest:quest_ram_trophy",
+      "required": false
+    },
+    {
+      "id": "twilightforest:cicada",
+      "required": false
+    },
+    {
+      "id": "twilightforest:firefly",
+      "required": false
+    },
+    {
+      "id": "twilightforest:moonworm",
+      "required": false
+    },
+    {
+      "id": "twilightforest:creeper_skull_candle",
+      "required": false
+    },
+    {
+      "id": "twilightforest:piglin_skull_candle",
+      "required": false
+    },
+    {
+      "id": "twilightforest:player_skull_candle",
+      "required": false
+    },
+    {
+      "id": "twilightforest:skeleton_skull_candle",
+      "required": false
+    },
+    {
+      "id": "twilightforest:wither_skeleton_skull_candle",
+      "required": false
+    },
+    {
+      "id": "twilightforest:zombie_skull_candle",
+      "required": false
+    }
+  ]
+}

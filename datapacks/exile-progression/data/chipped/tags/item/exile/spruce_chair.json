@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:spruce_chair",
+      "required": false
+    },
+    {
+      "id": "furniture:spruce_desk_chair",
+      "required": false
+    },
+    {
+      "id": "handcrafted:spruce_chair",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:chair_spruce",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cook_stool_spruce",
+      "required": false
+    }
+  ]
+}

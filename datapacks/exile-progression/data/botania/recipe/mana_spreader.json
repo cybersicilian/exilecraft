@@ -1,0 +1,48 @@
+{
+  "category": "redstone",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "gardenofglass"
+        ]
+      }
+    }
+  ],
+  "group": "botania:spreader",
+  "key": {
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "P": {
+      "tag": "botania:petals"
+    },
+    "W": {
+      "tag": "botania:livingwood_logs"
+    },
+    "R": {
+      "tag": "c:dusts/resonium"
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "gardenofglass",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "pattern": [
+    "WWW",
+    "CPR",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:mana_spreader"
+  },
+  "type": "minecraft:crafting_shaped"
+}

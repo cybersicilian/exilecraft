@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "exile_tinkers:block/gunsmith_vise"
+    },
+    "facing=east": {
+      "model": "exile_tinkers:block/gunsmith_vise",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "exile_tinkers:block/gunsmith_vise",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "exile_tinkers:block/gunsmith_vise",
+      "y": 270
+    }
+  }
+}

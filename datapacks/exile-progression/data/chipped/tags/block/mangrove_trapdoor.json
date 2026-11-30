@@ -1,0 +1,83 @@
+{
+  "replace": true,
+  "values": [
+    "chipped:airy_mangrove_trapdoor",
+    "chipped:barred_mangrove_trapdoor",
+    "chipped:checkered_mangrove_trapdoor",
+    "chipped:classic_mangrove_trapdoor",
+    "chipped:classic_windowed_mangrove_trapdoor",
+    "chipped:cobweb_mangrove_trapdoor",
+    "chipped:golden_barred_mangrove_trapdoor",
+    "chipped:heavy_mangrove_trapdoor",
+    "chipped:iron_barred_mangrove_trapdoor",
+    "chipped:leafy_mangrove_trapdoor",
+    "chipped:meshed_mangrove_trapdoor",
+    "chipped:overgrown_mangrove_trapdoor",
+    "chipped:pointless_mangrove_trapdoor",
+    "chipped:slotted_mangrove_trapdoor",
+    "chipped:solid_mangrove_trapdoor",
+    "chipped:suspicious_mangrove_trapdoor",
+    "chipped:twisted_mangrove_trapdoor",
+    "chipped:vined_mangrove_trapdoor",
+    "chipped:warted_mangrove_trapdoor",
+    "chipped:windowed_mangrove_trapdoor",
+    "chipped:woven_mangrove_trapdoor",
+    {
+      "id": "mcwtrpdoors:mangrove_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:mangrove_whispering_trapdoor",
+      "required": false
+    },
+    "minecraft:mangrove_trapdoor"
+  ]
+}

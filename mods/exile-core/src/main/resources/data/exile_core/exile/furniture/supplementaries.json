@@ -39,7 +39,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 0
+    "act": 1
   },
   "supplementaries:clock_block": {
     "category": "decor",
@@ -87,19 +87,13 @@
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 0
+    "act": 4
   },
   "supplementaries:candelabra": {
     "category": "lamp",
     "value": 2,
     "room": "any",
-    "act": 0
-  },
-  "supplementaries:candle_holder": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 0
+    "act": 2
   },
   "supplementaries:awning_black": {
     "category": "decor",
@@ -304,126 +298,6 @@
     "value": 1,
     "room": "any",
     "act": 0
-  },
-  "supplementaries:candle_holder_black": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_blue": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_brown": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_cupric": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_cyan": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_ender": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_gray": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_green": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_light_blue": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_light_gray": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_lime": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_magenta": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_orange": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_pink": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_purple": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_red": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_soul": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_spectacle": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_white": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
-  },
-  "supplementaries:candle_holder_yellow": {
-    "category": "lamp",
-    "value": 2,
-    "room": "any",
-    "act": 1
   },
   "supplementaries:copper_sconce": {
     "category": "lamp",

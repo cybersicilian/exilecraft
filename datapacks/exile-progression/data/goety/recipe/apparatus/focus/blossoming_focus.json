@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "goety:overgrown_roots"
+    },
+    {
+      "item": "goety:animation_core"
+    },
+    {
+      "tag": "c:seeds"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "goety:corpse_blossom"
+    }
+  ],
+  "reagent": {
+    "item": "goety:poison_dart_focus"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:blossoming_focus"
+  },
+  "sourceCost": 10
+}

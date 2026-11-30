@@ -1,0 +1,15 @@
+{
+  "entity": "creeperoverhaul:beach_creeper",
+  "kind": "monster",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_beach"
+  ],
+  "drops": "creeperoverhaul:entities/beach_creeper",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.beach_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.beach_creeper.behaviour"
+}

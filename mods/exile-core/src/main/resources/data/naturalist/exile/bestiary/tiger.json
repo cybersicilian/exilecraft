@@ -1,0 +1,24 @@
+{
+  "entity": "naturalist:tiger",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle",
+    "#c:is_swamp",
+    "#minecraft:is_badlands",
+    "#minecraft:is_jungle",
+    "#minecraft:is_mountain",
+    "minecraft:cherry_grove",
+    "minecraft:dark_forest",
+    "minecraft:desert",
+    "minecraft:grove",
+    "minecraft:mangrove_swamp",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_slopes",
+    "minecraft:swamp"
+  ],
+  "drops": "naturalist:entities/tiger",
+  "lore": "exile_core.bestiary.naturalist.tiger.lore",
+  "behaviour": "exile_core.bestiary.naturalist.tiger.behaviour"
+}

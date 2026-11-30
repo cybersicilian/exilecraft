@@ -1,0 +1,5 @@
+{
+  "_comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): mob equipment emptied: no vanilla gear (rule 6), as the vanilla family does for trial chambers.",
+  "type": "minecraft:equipment",
+  "pools": []
+}

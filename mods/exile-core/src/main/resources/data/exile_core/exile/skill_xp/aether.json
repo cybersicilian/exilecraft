@@ -1,0 +1,44 @@
+{
+ "skill": "mining",
+ "entries": {
+  "aether:holystone": {
+   "xp": 1,
+   "calories": 2
+  },
+  "aether:mossy_holystone": {
+   "xp": 1,
+   "calories": 2
+  },
+  "aether:icestone": {
+   "xp": 4,
+   "calories": 3
+  },
+  "aether:ambrosium_ore": {
+   "xp": 14,
+   "calories": 4
+  },
+  "aether:zanite_ore": {
+   "xp": 26,
+   "calories": 5
+  },
+  "aether:gravitite_ore": {
+   "xp": 45,
+   "calories": 6
+  },
+  "aether:skyroot_log": {
+   "skill": "logging",
+   "xp": 4,
+   "calories": 3
+  },
+  "aether:golden_oak_log": {
+   "skill": "logging",
+   "xp": 8,
+   "calories": 3
+  },
+  "aether:berry_bush": {
+   "skill": "farming",
+   "xp": 3,
+   "calories": 1
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "_doc": "A builder's commission (#459): Exile Commons commission/Commission.java reads it.",
+  "by": "exile_frontier:builder",
+  "title": "exile_frontier.commission.warm_kitchen",
+  "room": "kitchen",
+  "min_score": 6,
+  "windows": 1,
+  "furniture": {
+    "stove": 1,
+    "seat": 2
+  },
+  "reward": "minecraft:heart_pottery_sherd"
+}

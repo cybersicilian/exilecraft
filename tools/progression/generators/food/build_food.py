@@ -264,9 +264,11 @@ L(CC, "effect:create_confectionery:*", 3, "Food buffs", "hook", mech="core-hook"
 # ---------------------------------------------------------------- Create Cafe
 CF = "createcafe"
 L(CF, "createcafe:*", 3, "Fallback: Act 3 Create kitchen, Cooking 15", station="exile:kitchen", skill="cooking", level=15, kind="block")
-ABSENT = {"aloe", "apricot", "avocado", "barberry", "blood", "cherry", "citron", "coconut", "dragonfruit", "durian", "fig", "gooseberry", "grape", "grapefruit",
-          "guava", "jackfruit", "kiwi", "lavender", "lemon", "lime", "lychee", "mana", "mana_berry", "mandarin", "papaya", "passionfruit", "peach", "persimmon",
-          "pineapple", "plum", "pomegranate", "pomelo", "redlove", "starfruit", "tamarind", "yucca", "orange", "blood_orange"}
+# Fruits Delight (2026-11-29) brings durian, fig, kiwi, lemon, lychee, orange, peach, persimmon and pineapple:
+# fit_fruits_delight.py keeps those teas and bridges their c:fruits/<t> tags
+ABSENT = {"aloe", "apricot", "avocado", "barberry", "blood", "cherry", "citron", "coconut", "dragonfruit", "gooseberry", "grape", "grapefruit",
+          "guava", "jackfruit", "lavender", "lime", "mana", "mana_berry", "mandarin", "papaya", "passionfruit",
+          "plum", "pomegranate", "pomelo", "redlove", "starfruit", "tamarind", "yucca", "blood_orange"}
 for t in sorted(ABSENT):
     L(CF, f"createcafe:{t}_tea*", 3, "Tea of a fruit the pack lacks", "hide", mech="none",
       notes="Its fruit tag is empty in this pack, so the mod's own tag_empty conditions already skip the recipe; hidden so EMI does not list it")
@@ -635,13 +637,13 @@ rch = rch.replace('"harvestInRadius": true', '"harvestInRadius": false')
 rch = rch.replace('"hasUserBeenWarnedForNotUsingHoe": false', '"hasUserBeenWarnedForNotUsingHoe": true')
 rch = "// RightClickHarvest (food family): radius harvest off (the Tinkers kama and scythe harvest areas); no hoe, no hunger or vanilla XP cost (Core calories and Farming XP, #101)\n" + rch
 wt(REPO + "/pack/config/rightclickharvest.json5", rch)
-wt(REPO + "/pack/defaultconfigs/garnished-server.toml", """# Garnished: only the keys the pack changes (food family)
+wt(REPO + "/pack/config/garnished-server.toml", """# Garnished: only the keys the pack changes (food family)
 
 [item]
 \t# Foods give calories, nutrients and table effects, not potion effects (cinder nuts and dishes)
 \tconditionalEffectsUponConsumption = false
 """)
-wt(REPO + "/pack/defaultconfigs/createcafe-server.toml", """# Create Cafe: only the keys the pack changes (food family)
+wt(REPO + "/pack/config/createcafe-server.toml", """# Create Cafe: only the keys the pack changes (food family)
 
 ["Server Config"]
 \t# Drinks give no lasting buff; 1 is the smallest allowed value until Exile Core strips food effects

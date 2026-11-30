@@ -1,0 +1,17 @@
+{
+  "entity": "minecraft:blaze",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "minecraft:fortress"
+  ],
+  "drops": "minecraft:entities/blaze",
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.minecraft.blaze.lore",
+  "behaviour": "exile_core.bestiary.minecraft.blaze.behaviour"
+}

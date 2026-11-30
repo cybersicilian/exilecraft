@@ -1,0 +1,16 @@
+{
+  "_comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): every structure in it is cut; frequency 0 keeps the set valid.",
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 10387312,
+    "separation": 8,
+    "spacing": 34,
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "nova_structures:village_swamp",
+      "weight": 1
+    }
+  ]
+}

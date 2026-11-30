@@ -1,0 +1,62 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "gardenofglass"
+        ]
+      }
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "botania:petals/gray"
+    },
+    {
+      "tag": "botania:petals/gray"
+    },
+    {
+      "tag": "botania:petals/yellow"
+    },
+    {
+      "tag": "botania:petals/green"
+    },
+    {
+      "tag": "botania:petals/red"
+    },
+    {
+      "item": "botania:rune_of_pride"
+    },
+    {
+      "item": "botania:rune_of_greed"
+    },
+    {
+      "item": "botania:redstone_root"
+    },
+    {
+      "tag": "c:dusts/pixie"
+    },
+    {
+      "tag": "c:ingots/platinum"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "modid": "gardenofglass",
+        "type": "neoforge:mod_loaded"
+      }
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "botania:orechid"
+  },
+  "reagent": {
+    "tag": "botania:seed_apothecary_reagent"
+  },
+  "type": "botania:petal_apothecary"
+}

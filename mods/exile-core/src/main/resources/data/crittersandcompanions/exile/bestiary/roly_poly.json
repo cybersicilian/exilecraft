@@ -1,0 +1,12 @@
+{
+  "entity": "crittersandcompanions:roly_poly",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_forest",
+    "#c:is_lush",
+    "#c:is_swamp"
+  ],
+  "lore": "exile_core.bestiary.crittersandcompanions.roly_poly.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.roly_poly.behaviour"
+}

@@ -1,0 +1,10 @@
+{
+  "entity": "minecraft:camel",
+  "kind": "creature",
+  "act": 3,
+  "habitat": [
+    "minecraft:village_desert"
+  ],
+  "lore": "exile_core.bestiary.minecraft.camel.lore",
+  "behaviour": "exile_core.bestiary.minecraft.camel.behaviour"
+}

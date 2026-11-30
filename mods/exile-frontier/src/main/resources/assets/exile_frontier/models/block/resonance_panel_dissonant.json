@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "exile_frontier:block/resonance_panel_dissonant",
+    "side": "exile_frontier:block/cryopod_frame",
+    "top": "exile_frontier:block/cryopod_frame"
+  }
+}

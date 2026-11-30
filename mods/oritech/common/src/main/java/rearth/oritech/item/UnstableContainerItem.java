@@ -1,5 +1,6 @@
 package rearth.oritech.item;
 
+import rearth.oritech.util.Cues;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.block.entity.storage.UnstableContainerBlockEntity;
@@ -117,7 +118,7 @@ public class UnstableContainerItem extends Item implements GeoItem {
             var worldPos = targetBlockPos.offset(offset);
             var candidateState = context.getLevel().getBlockState(worldPos);
             if (!candidateState.canBeReplaced() && !offset.equals(new Vec3i(0, -1, 0))) {   // ignore below block for dragon egg support blocks
-                context.getPlayer().sendSystemMessage(Component.translatable("text.oritech.unstable_container_blocked"));
+                Cues.no(context.getPlayer(), worldPos);
                 ParticleContent.HighlightBlock(context.getLevel(), Vec3.atLowerCornerOf(worldPos));
                 return InteractionResult.FAIL;
             }

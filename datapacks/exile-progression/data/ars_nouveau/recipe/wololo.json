@@ -1,0 +1,25 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:abjuration_essence"
+    },
+    {
+      "tag": "c:dyes"
+    },
+    {
+      "tag": "c:dyes"
+    },
+    {
+      "tag": "c:dyes"
+    },
+    {
+      "tag": "irons_spellbooks:evocation_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:wololo"
+  },
+  "type": "ars_nouveau:glyph"
+}

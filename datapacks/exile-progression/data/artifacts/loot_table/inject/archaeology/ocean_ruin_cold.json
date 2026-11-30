@@ -1,0 +1,37 @@
+{
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:chest",
+  "random_sequence": "artifacts:inject/archaeology/ocean_ruin_cold",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/lucky_scarf"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/fire_gauntlet"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/anglers_hat"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/digging_claws"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/antidote_vessel"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/withered_bracelet"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

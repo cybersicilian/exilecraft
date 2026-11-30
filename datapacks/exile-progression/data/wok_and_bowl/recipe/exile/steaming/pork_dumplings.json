@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ],
+  "type": "kaleidoscope_cookery:steamer",
+  "ingredient": {
+    "item": "wok_and_bowl:raw_pork_dumplings"
+  },
+  "result": {
+    "count": 1,
+    "id": "wok_and_bowl:pork_dumplings"
+  }
+}

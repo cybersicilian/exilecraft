@@ -24,7 +24,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  *   <li>{@link Mode#HOLLOW}: Dissonant, and each boss learns one counter to how you fight it.</li>
  * </ul>
  * The mode can be raised at any time and lowered only while no boss has fallen since the last change, so a
- * group can't drop it for one hard fight and raise it again. Set with {@code /resonance <mode>} (operators).
+ * group can't drop it for one hard fight and raise it again. The group sets it at the Wake Hall's Resonance panel
+ * ({@link ResonancePanelBlock}); operators can also use {@code /resonance <mode>}. Boss bars name the mode.
  * Dissonant and Hollow also turn on Exile Core's Adrenaline meter (its {@code exileAdrenaline} game rule).
  */
 public final class Resonance extends SavedData {
@@ -77,6 +78,33 @@ public final class Resonance extends SavedData {
 
     public Mode current() {
         return mode;
+    }
+
+    /** The next mode up, wrapping from Hollow back to Standard (the panel's one press). */
+    public static Mode next(Mode from) {
+        Mode[] all = Mode.values();
+        return all[(from.ordinal() + 1) % all.length];
+    }
+
+    /**
+     * Changes the world's mode and tells everyone, as the panel and the command both do. False (and nothing
+     * changes) when the change would lower the mode after a boss has fallen.
+     */
+    public static boolean set(MinecraftServer server, Mode to) {
+        if (!get(server).change(to)) {
+            return false;
+        }
+        applyAdrenaline(server, to);
+        server.getPlayerList().broadcastSystemMessage(Component.translatable(
+                "exile_frontier.resonance.set." + to.id()), false);
+        return true;
+    }
+
+    /** A boss bar's title: the boss's name, with the mode after it in Dissonant and Hollow. */
+    public static Component barName(net.minecraft.world.entity.Entity boss) {
+        Mode m = mode(boss.level().getServer());
+        return m == Mode.STANDARD ? boss.getDisplayName()
+                : Component.translatable("exile_frontier.resonance.bar", boss.getDisplayName(), m.label());
     }
 
     /** True if the change is allowed (and made). */
@@ -142,15 +170,11 @@ public final class Resonance extends SavedData {
                                         "exile_frontier.resonance.unknown", raw));
                                 return 0;
                             }
-                            MinecraftServer server = ctx.getSource().getServer();
-                            if (!get(server).change(to)) {
+                            if (!set(ctx.getSource().getServer(), to)) {
                                 ctx.getSource().sendFailure(Component.translatable(
                                         "exile_frontier.resonance.locked"));
                                 return 0;
                             }
-                            applyAdrenaline(server, to);
-                            server.getPlayerList().broadcastSystemMessage(Component.translatable(
-                                    "exile_frontier.resonance.set." + to.id()), false);
                             return 1;
                         })));
     }

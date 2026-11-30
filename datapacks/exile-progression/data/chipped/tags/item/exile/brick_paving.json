@@ -1,0 +1,45 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:brick_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:brick_windmill_weave",
+      "required": false
+    }
+  ]
+}

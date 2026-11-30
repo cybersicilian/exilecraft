@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "NSN"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "immersive_melodies:piano"
+  }
+}

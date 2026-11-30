@@ -1,0 +1,40 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "tag": "c:ingots/iron"
+    },
+    "b": {
+      "item": "ae2:quartz_glass"
+    },
+    "c": {
+      "item": "createaddition:capacitor"
+    }
+  },
+  "pattern": [
+    "abbba",
+    "WPcPW",
+    "abbba"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:energy_acceptor"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ]
+}

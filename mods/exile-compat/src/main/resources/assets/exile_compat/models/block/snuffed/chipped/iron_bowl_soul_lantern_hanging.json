@@ -1,0 +1,6 @@
+{
+  "parent": "chipped:block/iron_bowl_soul_lantern_hanging",
+  "textures": {
+    "0": "exile_compat:block/snuffed/chipped/soul_lantern/iron_bowl_soul_lantern"
+  }
+}

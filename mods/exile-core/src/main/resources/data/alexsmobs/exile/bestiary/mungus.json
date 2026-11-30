@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:mungus",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "minecraft:mushroom_fields"
+  ],
+  "drops": "alexsmobs:entities/mungus",
+  "lore": "exile_core.bestiary.alexsmobs.mungus.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.mungus.behaviour"
+}

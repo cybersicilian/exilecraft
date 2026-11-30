@@ -1,5 +1,6 @@
 package rearth.oritech.block.blocks.storage;
 
+import rearth.oritech.util.Cues;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.block.base.entity.ExpandableEnergyStorageBlockEntity;
 import rearth.oritech.block.entity.storage.LargeStorageBlockEntity;
@@ -78,7 +79,7 @@ public class LargeStorageBlock extends SmallStorageBlock {
             }
             
             if (!isAssembled) {
-                player.sendSystemMessage(Component.translatable("message.oritech.machine.missing_core"));
+                Cues.want(player, pos, new net.minecraft.world.item.ItemStack(rearth.oritech.init.BlockContent.MACHINE_CORE_1));
                 return InteractionResult.SUCCESS;
             }
             

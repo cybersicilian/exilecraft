@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "oritech:accelerator_ring"
+    },
+    "b": {
+      "item": "create:content_observer"
+    }
+  },
+  "pattern": [
+    "ab "
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:accelerator_sensor"
+  },
+  "type": "minecraft:crafting_shaped"
+}

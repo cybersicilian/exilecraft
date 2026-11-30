@@ -1,0 +1,15 @@
+{
+  "entity": "creeperoverhaul:hills_creeper",
+  "kind": "monster",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "#c:is_hill"
+  ],
+  "drops": "creeperoverhaul:entities/hills_creeper",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.hills_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.hills_creeper.behaviour"
+}

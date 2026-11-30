@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_frontier:cobbled_foundry_stone"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:cobbled_foundry_stone_stairs",
+    "count": 4
+  }
+}

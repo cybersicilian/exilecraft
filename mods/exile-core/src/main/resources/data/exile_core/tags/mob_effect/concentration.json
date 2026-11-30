@@ -1,0 +1,58 @@
+{
+  "_comment": "Sustained self-buffs under concentration (docs/progression/spellcraft.md, Casting feel): one at a time with sigils and Ars zones; a second ends the first. Iron's own buffs, optional so Core loads without Iron's.",
+  "replace": false,
+  "values": [
+    {
+      "id": "irons_spellbooks:abyssal_shroud",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:angel_wings",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:charged",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:echoing_strikes",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:evasion",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:fortify",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:hastened",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:heartstop",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:oakskin",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:planar_sight",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:spider_aspect",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:thunderstorm",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:true_invisibility",
+      "required": false
+    }
+  ]
+}

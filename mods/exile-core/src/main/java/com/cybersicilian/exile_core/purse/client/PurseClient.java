@@ -31,6 +31,7 @@ public final class PurseClient {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(PurseClient::render);
         NeoForge.EVENT_BUS.addListener(PurseClient::click);
+        com.cybersicilian.exile_core.shop.client.ShopClient.init();
     }
 
     static boolean shows(Screen s) {
@@ -44,7 +45,7 @@ public final class PurseClient {
     /** How many of each coin the purse holds, copper first. */
     public static long[] counts() {
         Coins.Purse p = Coins.split(Purse.ClientState.copper());
-        return new long[] {p.copper(), p.silver(), p.gold(), p.platinum()};
+        return new long[] {p.copper(), p.silver(), p.gold(), p.diamond()};
     }
 
     static void render(ScreenEvent.Render.Post event) {
@@ -66,15 +67,18 @@ public final class PurseClient {
         long[] counts = counts();
         int hovered = -1;
         for (int i = 0; i < 4; i++) {
-            int kind = 3 - i; // platinum on top
+            int kind = 3 - i; // diamond chips on top
             int cy = y + 6 + i * ROW;
             ItemStack coin = Purse.coin(Purse.Kind.values()[kind], 1);
             if (coin.isEmpty()) continue;
             boolean none = counts[kind] == 0;
             g.renderItem(coin, x + 5, cy);
-            if (none) g.fill(x + 5, cy, x + 21, cy + 16, 0x88402A18);
             String n = counts[kind] > 999 ? "999+" : Long.toString(counts[kind]);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200); // above the item, as vanilla draws stack counts
+            if (none) g.fill(x + 5, cy, x + 21, cy + 16, 0x88402A18);
             g.drawString(mc.font, n, x + 22 - mc.font.width(n), cy + 9, none ? 0xFF8A7560 : 0xFFFFF0D0, true);
+            g.pose().popPose();
             if (inside(event.getMouseX(), event.getMouseY(), x + 3, cy - 1, W - 6, ROW - 1)) hovered = kind;
         }
         g.pose().popPose();
@@ -120,7 +124,7 @@ public final class PurseClient {
     public static String format(long copper) {
         Coins.Purse p = Coins.split(copper);
         StringBuilder sb = new StringBuilder();
-        if (p.platinum() > 0) sb.append(p.platinum()).append("p ");
+        if (p.diamond() > 0) sb.append(p.diamond()).append("d ");
         if (p.gold() > 0) sb.append(p.gold()).append("g ");
         if (p.silver() > 0) sb.append(p.silver()).append("s ");
         if (p.copper() > 0 || sb.isEmpty()) sb.append(p.copper()).append("c");

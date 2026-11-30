@@ -1,0 +1,25 @@
+{
+  "category": "misc",
+  "group": "botania:metamorphic_apothecary",
+  "key": {
+    "C": {
+      "item": "botania:cobbled_mycelite"
+    },
+    "P": {
+      "tag": "botania:petals"
+    },
+    "R": {
+      "tag": "c:dusts/resonium"
+    }
+  },
+  "pattern": [
+    "CPC",
+    " R ",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:mycelite_petal_apothecary"
+  },
+  "type": "minecraft:crafting_shaped"
+}

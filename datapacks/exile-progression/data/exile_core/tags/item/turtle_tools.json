@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#exile_core:turtle_tools/mining",
+    "#exile_core:turtle_tools/felling",
+    "#exile_core:turtle_tools/digging",
+    "#exile_core:turtle_tools/farming",
+    "#exile_core:turtle_tools/fighting"
+  ]
+}

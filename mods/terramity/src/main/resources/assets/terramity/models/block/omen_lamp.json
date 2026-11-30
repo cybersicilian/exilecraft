@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "terramity:block/omen_lamp",
+    "particle": "terramity:block/omen_lamp"
+  },
+  "render_type": "solid"
+}

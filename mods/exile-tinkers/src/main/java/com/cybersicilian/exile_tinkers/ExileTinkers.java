@@ -3,6 +3,7 @@ package com.cybersicilian.exile_tinkers;
 import com.cybersicilian.exile_tinkers.bridge.AccessoryCategory;
 import com.cybersicilian.exile_tinkers.bridge.ApothBridge;
 import com.cybersicilian.exile_tinkers.bridge.BridgeTables;
+import com.cybersicilian.exile_tinkers.bridge.ResonanceCosts;
 import com.cybersicilian.exile_tinkers.compat.FoundryBreakers;
 import com.cybersicilian.exile_tinkers.modifier.TinkersModifiers;
 import com.cybersicilian.exile_tinkers.registry.TinkersItems;
@@ -28,16 +29,28 @@ public final class ExileTinkers {
     public ExileTinkers(IEventBus modBus, ModContainer container) {
         TinkersItems.register(modBus);
         com.cybersicilian.exile_tinkers.act0.Act0.register(modBus);
+        com.cybersicilian.exile_tinkers.forge.Forge.register(modBus);
+        com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
+        com.cybersicilian.exile_tinkers.gunsmith.Gunsmith.register(modBus);
+        com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
+        com.cybersicilian.exile_tinkers.look.Looks.register(modBus);
+        com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
         modBus.addListener(TinkersModifiers::register);
         modBus.addListener(AccessoryCategory::register);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(ApothBridge.class);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.ThunderstrikeModifier::spareWielder);
         BridgeTables.register(NeoForge.EVENT_BUS);
+        ResonanceCosts.register(NeoForge.EVENT_BUS);
         LOGGER.info("Exile Tinkers loading");
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(FoundryBreakers::hookFrontier);
+        com.cybersicilian.exile_tinkers.compat.TinkersWares.register();
+        com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
+        com.cybersicilian.exile_tinkers.modifier.Conduction.register();
     }
 
     public static ResourceLocation id(String path) {

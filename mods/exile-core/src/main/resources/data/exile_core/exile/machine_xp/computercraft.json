@@ -1,0 +1,29 @@
+{
+  "computercraft:computer_normal": {
+    "build": 8
+  },
+  "computercraft:computer_advanced": {
+    "build": 10
+  },
+  "computercraft:turtle_normal": {
+    "build": 10
+  },
+  "computercraft:turtle_advanced": {
+    "build": 12
+  },
+  "computercraft:wired_modem_full": {
+    "build": 2
+  },
+  "computercraft:redstone_relay": {
+    "build": 4
+  },
+  "computercraft:printer": {
+    "build": 4
+  },
+  "computercraft:disk_drive": {
+    "build": 2
+  },
+  "computercraft:speaker": {
+    "build": 2
+  }
+}

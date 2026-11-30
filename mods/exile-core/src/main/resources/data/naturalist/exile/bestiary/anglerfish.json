@@ -1,0 +1,16 @@
+{
+  "entity": "naturalist:anglerfish",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_deep_ocean",
+    "#minecraft:is_ocean"
+  ],
+  "drops": "naturalist:entities/anglerfish",
+  "lore": "exile_core.bestiary.naturalist.anglerfish.lore",
+  "behaviour": "exile_core.bestiary.naturalist.anglerfish.behaviour",
+  "weaknesses": [
+    "lightning"
+  ]
+}

@@ -1,0 +1,306 @@
+package com.cybersicilian.exile_core.smelting;
+
+import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.FACING;
+import static com.cybersicilian.exile_core.smelting.BlastFurnaceBlock.HEAT;
+
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.pottery.BlastRules;
+import com.cybersicilian.exile.rules.pottery.Chamber;
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.fire.FuelTable;
+import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.pottery.KilnRecipes;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.items.IItemHandler;
+
+/**
+ * The blast furnace's hearth (docs/progression/vanilla-rework.md, section 2). Ore and coke dropped down the shaft
+ * land here and are taken in; a bellows pump banks a few seconds of blast; while the blast runs on burning coke the
+ * heat climbs ({@link BlastRules}), and at white heat ore turns to metal, more at once in a taller shaft. An empty
+ * hand taps the metal out of the front. Without its shaft it is only a hearth: no blast, and it cools.
+ */
+@KeepsState.Exempt("A worksite: breaking the hearth drops its charge, fuel is spent, metal is dropped.")
+public class BlastFurnaceBlockEntity extends BlockEntity {
+    /** Most fuel energy it banks (about sixteen coke). */
+    private static final int MAX_FUEL = 16 * 3200;
+    private static final double XP_PER_INGOT = 2.0;
+
+    private final List<ItemStack> charge = new ArrayList<>();
+    private final List<ItemStack> metal = new ArrayList<>();
+    private int fuel, blast, work, height;
+    private double celsius = BlastRules.AMBIENT;
+    private final IItemHandler handler = new Handler();
+
+    public BlastFurnaceBlockEntity(BlockPos pos, BlockState state) {
+        super(SmeltingRegistry.BLAST_FURNACE_BE.get(), pos, state);
+    }
+
+    public double celsius() { return celsius; }
+    public int height() { return height; }
+    public IItemHandler handler() { return handler; }
+
+    private int charged() {
+        int n = 0;
+        for (ItemStack s : charge) n += s.getCount();
+        return n;
+    }
+
+    private boolean formed() { return height >= BlastRules.MIN_HEIGHT; }
+
+    Chamber.Scan scan() {
+        Chamber.Scan s = BlastFurnaceBlock.scan(level, worldPosition);
+        height = s.formed() ? s.box().sizeY() : 0;
+        return s;
+    }
+
+    // --- taking in what falls down the shaft ------------------------------------------------------------------
+
+    private void takeFalling() {
+        if (level == null) return;
+        for (ItemEntity e : level.getEntitiesOfClass(ItemEntity.class, new AABB(worldPosition.above()))) {
+            ItemStack s = e.getItem();
+            int took = take(s, false);
+            if (took > 0) {
+                s.shrink(took);
+                if (s.isEmpty()) e.discard();
+                else e.setItem(s);
+                level.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.2f, 1.6f);
+            }
+        }
+    }
+
+    /** Takes as much of the stack as it can (fuel first, then ore); returns how many. */
+    int take(ItemStack s, boolean simulate) {
+        if (s.isEmpty() || !formed()) return 0;
+        if (s.is(SmeltingRegistry.BLAST_FUELS)) {
+            int e = FuelTable.energy(s);
+            if (e <= 0) return 0;
+            int n = Math.min(s.getCount(), Math.max(0, (MAX_FUEL - fuel) / e));
+            if (n > 0 && !simulate) {
+                fuel += n * e;
+                setChanged();
+            }
+            return n;
+        }
+        if (KilnRecipes.metal(level, s).isEmpty()) return 0;
+        int n = Math.min(s.getCount(), BlastRules.capacity(height) - charged());
+        if (n > 0 && !simulate) {
+            add(charge, s.copyWithCount(n));
+            changed();
+        }
+        return Math.max(0, n);
+    }
+
+    /** Banks fuel energy directly, for the GameTest where no coke item is loaded. */
+    void stoke(int energy) {
+        fuel = Math.min(MAX_FUEL, fuel + energy);
+    }
+
+    // --- the bellows and the tap ------------------------------------------------------------------------------
+
+    public void pump(ServerPlayer player) {
+        Chamber.Scan s = scan();
+        if (!s.formed()) {
+            Cue.no(player, worldPosition);
+            return;
+        }
+        blast = BlastRules.pump(blast);
+        if (level instanceof ServerLevel sl) {
+            Direction f = getBlockState().getValue(FACING);
+            sl.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 0.6f);
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, worldPosition.getX() + 0.5,
+                    worldPosition.getY() + height + 1.2, worldPosition.getZ() + 0.5, 6, 0.15, 0.1, 0.15, 0.02);
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, worldPosition.getX() + 0.5 + f.getStepX() * 0.6,
+                    worldPosition.getY() + 0.3, worldPosition.getZ() + 0.5 + f.getStepZ() * 0.6, 3, 0.1, 0.1, 0.1, 0.01);
+        }
+        status(player);
+    }
+
+    /** An empty hand: tap the metal out of the front, else read the hearth. */
+    public void handUse(ServerPlayer player) {
+        if (!metal.isEmpty()) {
+            int n = 0;
+            for (ItemStack s : metal) {
+                n += s.getCount();
+                if (!player.getInventory().add(s.copy())) player.drop(s.copy(), false);
+            }
+            metal.clear();
+            ExileXp.award(player, Skill.SMITHING, n * XP_PER_INGOT);
+            if (level != null) level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 1.2f);
+            changed();
+            return;
+        }
+        Chamber.Scan s = scan();
+        if (!s.formed()) {
+            Cue.no(player, worldPosition);
+            return;
+        }
+        status(player);
+    }
+
+    private void status(ServerPlayer player) {
+        Cue.glance(player, worldPosition, Cue.Gauge.HEAT,
+                (celsius - BlastRules.AMBIENT) / (BlastRules.PEAK - BlastRules.AMBIENT), charge.toArray(ItemStack[]::new));
+    }
+
+    // --- the fire ---------------------------------------------------------------------------------------------
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, BlastFurnaceBlockEntity be) {
+        long t = level.getGameTime();
+        if (t % 40 == 0) be.scan();
+        if (t % 10 == 0) be.takeFalling();
+        boolean blowing = be.blast > 0 && be.fuel > 0 && be.formed();
+        if (be.blast > 0) be.blast--;
+        if (blowing) be.fuel = Math.max(0, be.fuel - BlastRules.BURN_PER_TICK);
+        else if (be.fuel > 0 && be.celsius > BlastRules.AMBIENT && t % 4 == 0) be.fuel--;
+        be.celsius = BlastRules.step(be.celsius, blowing, be.fuel > 0);
+        if (BlastRules.smelting(be.celsius) && !be.charge.isEmpty()) {
+            be.work += BlastRules.parallel(be.height);
+            while (be.work >= BlastRules.SMELT_TICKS && !be.charge.isEmpty()) {
+                be.work -= BlastRules.SMELT_TICKS;
+                be.smeltOne();
+            }
+        } else if (be.charge.isEmpty()) {
+            be.work = 0;
+        }
+        int stage = BlastRules.stage(be.celsius);
+        if (stage != state.getValue(HEAT)) level.setBlock(pos, state.setValue(HEAT, stage), Block.UPDATE_ALL);
+        if (t % 100 == 0) be.setChanged();
+    }
+
+    private void smeltOne() {
+        ItemStack ore = charge.get(0);
+        ItemStack out = KilnRecipes.metal(level, ore);
+        ore.shrink(1);
+        if (ore.isEmpty()) charge.remove(0);
+        if (!out.isEmpty()) add(metal, out);
+        changed();
+    }
+
+    void dropAll() {
+        if (level == null) return;
+        for (ItemStack s : charge) Block.popResource(level, worldPosition, s.copy());
+        for (ItemStack s : metal) Block.popResource(level, worldPosition, s.copy());
+        charge.clear();
+        metal.clear();
+    }
+
+    private static void add(List<ItemStack> into, ItemStack s) {
+        for (ItemStack have : into) {
+            if (ItemStack.isSameItemSameComponents(have, s) && have.getCount() < have.getMaxStackSize()) {
+                int move = Math.min(s.getCount(), have.getMaxStackSize() - have.getCount());
+                have.grow(move);
+                s.shrink(move);
+                if (s.isEmpty()) return;
+            }
+        }
+        if (!s.isEmpty()) into.add(s);
+    }
+
+    private void changed() {
+        setChanged();
+        if (level != null && !level.isClientSide()) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    // --- automation: chutes charge it, funnels take the metal -------------------------------------------------
+
+    private final class Handler implements IItemHandler {
+        @Override public int getSlots() { return 1 + metal.size(); }
+
+        @Override public ItemStack getStackInSlot(int slot) {
+            return slot == 0 || slot > metal.size() ? ItemStack.EMPTY : metal.get(slot - 1);
+        }
+
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (slot != 0) return stack;
+            if (height == 0) scan();
+            int took = take(stack, simulate);
+            return took <= 0 ? stack : stack.copyWithCount(stack.getCount() - took);
+        }
+
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if (slot == 0 || slot > metal.size() || amount <= 0) return ItemStack.EMPTY;
+            ItemStack s = metal.get(slot - 1);
+            ItemStack out = s.copyWithCount(Math.min(amount, s.getCount()));
+            if (!simulate) {
+                s.shrink(out.getCount());
+                if (s.isEmpty()) metal.remove(slot - 1);
+                changed();
+            }
+            return out;
+        }
+
+        @Override public int getSlotLimit(int slot) { return 64; }
+
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return slot == 0; }
+    }
+
+    // --- saving -----------------------------------------------------------------------------------------------
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("charge", save(charge, registries));
+        tag.put("metal", save(metal, registries));
+        tag.putInt("fuel", fuel);
+        tag.putInt("blast", blast);
+        tag.putInt("work", work);
+        tag.putInt("height", height);
+        tag.putDouble("celsius", celsius);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        load(tag.getList("charge", Tag.TAG_COMPOUND), charge, registries);
+        load(tag.getList("metal", Tag.TAG_COMPOUND), metal, registries);
+        fuel = tag.getInt("fuel");
+        blast = tag.getInt("blast");
+        work = tag.getInt("work");
+        height = tag.getInt("height");
+        celsius = tag.contains("celsius") ? tag.getDouble("celsius") : BlastRules.AMBIENT;
+    }
+
+    private static ListTag save(List<ItemStack> list, HolderLookup.Provider registries) {
+        ListTag out = new ListTag();
+        for (ItemStack s : list) if (!s.isEmpty()) out.add(s.save(registries));
+        return out;
+    }
+
+    private static void load(ListTag in, List<ItemStack> into, HolderLookup.Provider registries) {
+        into.clear();
+        for (int i = 0; i < in.size(); i++) ItemStack.parse(registries, in.getCompound(i)).ifPresent(into::add);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+}

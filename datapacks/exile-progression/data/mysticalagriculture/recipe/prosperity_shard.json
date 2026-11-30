@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CNC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:gems/certus_quartz"
+    },
+    "N": {
+      "tag": "c:nether_stars"
+    }
+  },
+  "result": {
+    "id": "mysticalagriculture:prosperity_shard",
+    "count": 16
+  }
+}

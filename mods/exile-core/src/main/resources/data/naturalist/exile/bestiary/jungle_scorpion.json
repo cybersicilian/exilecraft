@@ -1,0 +1,16 @@
+{
+  "entity": "naturalist:jungle_scorpion",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle",
+    "#minecraft:is_jungle"
+  ],
+  "drops": "naturalist:entities/jungle_scorpion",
+  "lore": "exile_core.bestiary.naturalist.jungle_scorpion.lore",
+  "behaviour": "exile_core.bestiary.naturalist.jungle_scorpion.behaviour",
+  "weaknesses": [
+    "blunt"
+  ]
+}

@@ -1,5 +1,16 @@
 # Agent instructions
 
+## One modded Minecraft at a time
+
+**One modded Minecraft per machine (Ian, 29 Nov 2026).** Parallel agents each starting a dev client, GameTest server or pack server swamped the Mac (11 game JVMs, load average past 200). Before `runClient`, `runServer`, `runGameTestServer`, `runData` or `pack/tools/boot-test.sh`, the launch waits for the machine's game slot (`tools/game-slot/game-slot.sh`; it lists who holds it). GameTest servers have a second slot of their own (Ian, #902), so one game plus one GameTest run at most. Stop your game as soon as you have what you need, and never leave a client or server running at the end of a turn. Run tasks get the wait through `tools/game-slot/game-slot.init.gradle`: install it once with `tools/game-slot/install.sh` (links it into `~/.gradle/init.d`), or pass `-I tools/game-slot/game-slot.init.gradle`. `EXILE_GAME_SLOTS` and `EXILE_GAMETEST_SLOTS` raise the limits only when Ian says so; `EXILE_GAME_SLOT_WAIT` (seconds, default 1800) sets the wait.
+
+## Boot tests are back; keep applying the design rules
+
+**Ian, 29 Nov 2026:** the boot-test pause ("skip boot tests and just get it all wired in, and then start aggressively applying our content design principles") was lifted when he said to run the single boot, [#632](https://github.com/cybersicilian/friendsgiving-mc-27/issues/632). Boots, `runClient`, `runServer` and GameTests run again, always through the one game slot (above). What stays:
+
+1. **Wire it all in.** Finish the integration you're on: configs, tags, recipes, gating, hiding, and the progression matrix and ledger rows. Then land it.
+2. **Apply the content design rules aggressively.** Hold every piece of content to `docs/progression/README.md` § "Rules every family follows". In short: one mod per job; verbs, not numbers; logical completion; skeuomorphic first; finite early; no vanilla gear; pack materials; no XP or emeralds; never leave a hole; don't block on balance; every material has its own role. Also keep proposals lean: small additions that plug into systems we already have. Settle each piece as keep (name its one verb), merge, gate, hide or cut. Use sensible defaults, and record real choices in `docs/progression/DESIGN-CALLS.md`. Ask Ian only the choices that are truly his, batched as question cards.
+
 ## Handoff policy
 
 Any repository you work in must stay in a state where another agent (Claude, Codex, Gemini, Antigravity, or a human) can pick up the work cold, with no access to this conversation. Two things make that true, and you maintain both:

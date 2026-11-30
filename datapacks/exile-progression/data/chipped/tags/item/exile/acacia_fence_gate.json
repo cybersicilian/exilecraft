@@ -1,0 +1,18 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwfences:acacia_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:acacia_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:acacia_pyramid_gate",
+      "required": false
+    },
+    "minecraft:acacia_fence_gate"
+  ]
+}

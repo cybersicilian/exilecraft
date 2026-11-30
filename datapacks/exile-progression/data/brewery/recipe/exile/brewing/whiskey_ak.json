@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    }
+  ],
+  "type": "brewinandchewin:fermenting",
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "#c:water"
+    },
+    "unit": "millibuckets"
+  },
+  "experience": 0.0,
+  "fermenting_time": 9600,
+  "ingredients": [
+    {
+      "item": "brewery:dried_oat"
+    },
+    {
+      "item": "brewery:dried_corn"
+    },
+    {
+      "item": "farm_and_charm:yeast"
+    }
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "exile_core:whiskey_ak"
+  },
+  "unit": "millibuckets"
+}

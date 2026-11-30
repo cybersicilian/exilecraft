@@ -1,0 +1,6 @@
+{
+  "parent": "dustydecorations:block/warden_paper_lantern",
+  "textures": {
+    "particle": "exile_compat:block/snuffed/dustydecorations/item/warden_paper_lantern"
+  }
+}

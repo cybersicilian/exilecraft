@@ -1,0 +1,15 @@
+{
+  "entity": "alexsmobs:leafcutter_ant",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle"
+  ],
+  "drops": "alexsmobs:entities/leafcutter_ant",
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.leafcutter_ant.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.leafcutter_ant.behaviour"
+}

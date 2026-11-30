@@ -1,0 +1,11 @@
+{
+  "entity": "crittersandcompanions:leaf_insect",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_forest",
+    "#c:is_jungle"
+  ],
+  "lore": "exile_core.bestiary.crittersandcompanions.leaf_insect.lore",
+  "behaviour": "exile_core.bestiary.crittersandcompanions.leaf_insect.behaviour"
+}

@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -102,7 +103,7 @@ public final class AlchemyEvents {
         if (state.is(Blocks.BREWING_STAND)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.FAIL);
-            if (!e.getLevel().isClientSide()) e.getEntity().displayClientMessage(Component.translatable("exile_core.alchemy.no_brewing_stand"), true);
+            if (e.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, e.getPos());   // brewing is the cauldron's
             return;
         }
         if (!state.is(BlockTags.CAULDRONS)) return;

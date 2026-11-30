@@ -1,0 +1,101 @@
+{
+  "replace": true,
+  "values": [
+    "chipped:barred_dark_oak_door",
+    "chipped:beach_dark_oak_door",
+    "chipped:boarded_dark_oak_door",
+    "chipped:dual_paneled_dark_oak_door",
+    "chipped:fortified_dark_oak_door",
+    "chipped:gated_dark_oak_door",
+    "chipped:glass_dark_oak_door",
+    "chipped:heavy_dark_oak_door",
+    "chipped:overgrown_dark_oak_door",
+    "chipped:paper_dark_oak_door",
+    "chipped:pressed_dark_oak_door",
+    "chipped:screen_dark_oak_door",
+    "chipped:secret_dark_oak_door",
+    "chipped:shack_dark_oak_door",
+    "chipped:sliding_dark_oak_door",
+    "chipped:supported_dark_oak_door",
+    "chipped:tile_windowed_dark_oak_door",
+    "chipped:tiled_dark_oak_door",
+    "chipped:windowed_dark_oak_door",
+    {
+      "id": "mcwdoors:dark_oak_bamboo_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_bark_glass_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_barn_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_barn_glass_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_classic_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_cottage_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_four_panel_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_japanese2_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_japanese_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_modern_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_mystic_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_nether_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_stable_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_stable_head_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_swamp_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_tropical_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_waffle_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_western_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:dark_oak_whispering_door",
+      "required": false
+    },
+    "minecraft:dark_oak_door"
+  ]
+}

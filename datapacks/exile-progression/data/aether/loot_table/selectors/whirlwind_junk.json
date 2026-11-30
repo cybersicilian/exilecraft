@@ -1,0 +1,66 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "name": "exile_commons:gold_coin",
+          "type": "minecraft:item"
+        },
+        {
+          "name": "minecraft:iron_ingot",
+          "type": "minecraft:item",
+          "weight": 4
+        },
+        {
+          "name": "minecraft:gold_ingot",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "minecraft:coal",
+          "type": "minecraft:item",
+          "weight": 9
+        },
+        {
+          "name": "minecraft:pumpkin",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:gravel",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "minecraft:clay",
+          "type": "minecraft:item",
+          "weight": 11
+        },
+        {
+          "name": "minecraft:stick",
+          "type": "minecraft:item",
+          "weight": 12
+        },
+        {
+          "name": "minecraft:flint",
+          "type": "minecraft:item",
+          "weight": 14
+        },
+        {
+          "name": "minecraft:oak_log",
+          "type": "minecraft:item",
+          "weight": 17
+        },
+        {
+          "name": "minecraft:sand",
+          "type": "minecraft:item",
+          "weight": 20
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "aether:selectors/whirlwind_junk",
+  "type": "minecraft:selector"
+}

@@ -1,0 +1,12 @@
+{
+  "entity": "minecraft:evoker",
+  "kind": "monster",
+  "act": 2,
+  "habitat": [
+    "minecraft:mansion",
+    "#minecraft:village"
+  ],
+  "drops": "minecraft:entities/evoker",
+  "lore": "exile_core.bestiary.minecraft.evoker.lore",
+  "behaviour": "exile_core.bestiary.minecraft.evoker.behaviour"
+}

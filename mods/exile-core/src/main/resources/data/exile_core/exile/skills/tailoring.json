@@ -141,20 +141,26 @@
         {
           "id": "pouches",
           "name": "Pouches",
-          "text": "belt pouches that hold flasks or ammo outside the bag",
-          "level": 50
+          "text": "belt pouches that hold flasks or ammo outside the bag, and sewn pockets: your second row of your own (+9 slots)",
+          "level": 50,
+          "grants": {
+            "inventory.rows": 1
+          }
         },
         {
           "id": "glider",
           "name": "Glider",
-          "text": "a cloth glider that rides updrafts",
+          "text": "the paraglider rides the wind's gusts",
           "level": 70
         },
         {
           "id": "expedition_kit",
           "name": "Expedition Kit",
-          "text": "one bundle that unfolds into tent, bedroll and campfire",
-          "level": 90
+          "text": "one bundle that unfolds into tent, bedroll and campfire, and deep pockets: your third row of your own (+9 slots)",
+          "level": 90,
+          "grants": {
+            "inventory.rows": 1
+          }
         }
       ]
     }

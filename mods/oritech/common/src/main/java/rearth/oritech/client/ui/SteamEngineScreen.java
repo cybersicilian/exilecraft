@@ -1,5 +1,6 @@
 package rearth.oritech.client.ui;
 
+import rearth.oritech.util.EnergyUnits;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import rearth.oritech.api.screen.Insets;
@@ -70,7 +71,7 @@ public class SteamEngineScreen extends UpgradableOritechScreen<SteamEngineScreen
             speedLabel.setText(Component.translatable("title.oritech.machine_speed", speed));
         if (efficiencyLabel != null)
             efficiencyLabel.setText(Component.translatable("title.oritech.machine_efficiency", efficiency));
-        productionLabel.setText(Component.translatable("title.oritech.machine_energy_production", rfProduced));
+        productionLabel.setText(Component.translatable("title.oritech.machine_energy_production", EnergyUnits.watts(rfProduced)));
         steamConsumptionLabel.setText(Component.translatable("title.oritech.steam_consumption", totalSteamUsage));
     }
     

@@ -1,0 +1,22 @@
+{
+  "key": {
+    "F": {
+      "item": "alexscaves:fissile_core"
+    },
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "R": {
+      "tag": "alexscaves:storage_blocks/redstone"
+    }
+  },
+  "pattern": [
+    " F ",
+    "PRP",
+    " P "
+  ],
+  "result": {
+    "id": "alexscaves:remote_detonator"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,13 @@
+{
+  "_doc": "A builder's commission (#459): Exile Commons commission/Commission.java reads it.",
+  "by": "exile_frontier:builder",
+  "title": "exile_frontier.commission.reading_study",
+  "room": "study",
+  "min_score": 6,
+  "light": 10,
+  "furniture": {
+    "desk": 1,
+    "shelf": 2
+  },
+  "reward": "minecraft:globe_banner_pattern"
+}

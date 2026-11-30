@@ -1,0 +1,15 @@
+{
+  "_comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): thinned from 20/10 to 40/16 chunks (finite early).",
+  "structures": [
+    {
+      "structure": "nova_structures:underground_house",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "spacing": 40,
+    "separation": 16,
+    "salt": 23094,
+    "type": "minecraft:random_spread"
+  }
+}

@@ -23,6 +23,9 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.cybersicilian.exile_legends.raids.invasion.InvasionCommands;
+import com.cybersicilian.exile_legends.raids.invasion.InvasionDefinitions;
+import com.cybersicilian.exile_legends.raids.invasion.InvasionManager;
 
 /** The raider who got away (Living world tab, idea 6). {@link #init} is the one line ExileLegends calls. */
 public final class RaidsInit {
@@ -41,6 +44,7 @@ public final class RaidsInit {
     }
 
     public static void init(IEventBus modBus) {
+        RaidDirector.addSource(ThreatPressure.POLLUTION);
         ITEMS.register(modBus);
         COMPONENTS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
@@ -53,6 +57,13 @@ public final class RaidsInit {
         game.addListener(RaidManager::onDeath);
         game.addListener(RaidManager::onIncomingDamage);
         game.addListener(RaidManager::onJoin);
+        // Invasions: the Terraria-style event above a band (docs/invasions-and-command.md).
+        game.addListener((AddReloadListenerEvent e) -> e.addListener(InvasionDefinitions.INSTANCE));
+        game.addListener((RegisterCommandsEvent e) -> InvasionCommands.register(e.getDispatcher()));
+        game.addListener(InvasionManager::onServerTick);
+        game.addListener(InvasionManager::onDeath);
+        game.addListener(InvasionManager::onJoin);
+        game.addListener(InvasionManager::onStopping);
     }
 
     /** Raid leader names: data/&lt;ns&gt;/legends/raids/*.json with "first" and "second" lists, merged. */

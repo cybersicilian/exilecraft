@@ -18,6 +18,23 @@ class CraftGridTest {
     }
 
     @Test
+    void backpackGridIsTwoByTwoThenFourByFour() {
+        CraftGrid made = CraftGrid.square(CraftGrid.backpackRing(false));
+        assertEquals(4, made.size());
+        assertTrue(made.fits(new String[]{"PP", "PP"}), "a crafting-table shape fits as made");
+        assertFalse(made.fits(new String[]{"PPP"}));
+        assertTrue(made.buyable().isEmpty(), "the backpack's grid buys no cells");
+
+        CraftGrid upgraded = CraftGrid.square(CraftGrid.backpackRing(true));
+        assertEquals(16, upgraded.size());
+        assertEquals(4, upgraded.ring());
+        assertTrue(upgraded.fits(new String[]{"PPP", "P P", "PPP"}));
+        assertTrue(upgraded.fits(new String[]{"PPPP", "P  P", "P  P", "PPPP"}));
+        assertFalse(upgraded.fits(new String[]{"PPPPP"}));
+        assertTrue(upgraded.buyable().isEmpty());
+    }
+
+    @Test
     void playerGridIsOneCell() {
         CraftGrid g = new CraftGrid(1);
         assertEquals(1, g.size());

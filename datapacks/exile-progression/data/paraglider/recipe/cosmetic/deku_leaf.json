@@ -1,0 +1,13 @@
+{
+  "type": "paraglider:cosmetic",
+  "category": "misc",
+  "input": {
+    "tag": "paraglider:paragliders"
+  },
+  "reagents": [
+    {
+      "tag": "minecraft:leaves"
+    }
+  ],
+  "result": "paraglider:deku_leaf"
+}

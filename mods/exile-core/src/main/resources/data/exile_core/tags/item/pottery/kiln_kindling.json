@@ -20,6 +20,10 @@
     },
     "minecraft:short_grass",
     "minecraft:fern",
-    "minecraft:dead_bush"
+    "minecraft:dead_bush",
+    {
+      "id": "#immersive_weathering:leaf_piles",
+      "required": false
+    }
   ]
 }

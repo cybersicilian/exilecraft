@@ -1,0 +1,38 @@
+{
+  "_comment": "Pack weave (docs/progression/families/weathering.md): dustydecorations:corrugated_metal_stairs weathers into dustydecorations:rusted_corrugated_metal_stairs.",
+  "growth_chance": 0.03,
+  "target_self": true,
+  "owners": [
+    "dustydecorations:corrugated_metal_stairs"
+  ],
+  "replacing_target": {
+    "predicate_type": "minecraft:always_true"
+  },
+  "position_predicates": [
+    {
+      "type": "pos_random",
+      "rarity": 2
+    }
+  ],
+  "growth_for_face": [
+    {
+      "growth": [
+        {
+          "data": {
+            "block": {
+              "Name": "dustydecorations:rusted_corrugated_metal_stairs"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "area_condition": {
+    "type": "neighbor_based_generation",
+    "must_have": {
+      "predicate_type": "immersive_weathering:fluid_match",
+      "fluids": "#minecraft:water"
+    }
+  }
+}

@@ -71,19 +71,156 @@ configurations {
 }
 
 repositories {
-    // Modrinth's maven, for First Aid New (the pack's one health mod; Exile Core's body reads its damage model).
+    exclusiveContent {
+        forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
+        filter { includeGroup 'curse.maven' }
+    }
+    // Modrinth's maven, for the pack-pinned optional integrations.
     exclusiveContent {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
     }
+    // BlameJared's maven, for Botania: its 1.21.1 port is upstream's beta, published only as snapshots there.
+    exclusiveContent {
+        forRepository { maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' } }
+        filter { includeGroup 'vazkii.botania' }
+    }
 }
 
 dependencies {
+    // Pack-pinned AstikorCarts, optional for the cart integration GameTest.
+    if (project.hasProperty('withAstikor')) localRuntime 'maven.modrinth:mnLFouB0:JtPCk233'
+    // Match the pack's pinned Neo Tinkers and Neo Mantle for the crucible integration GameTest.
+    if (project.hasProperty('withTinkers')) {
+        localRuntime 'curse.maven:neotinkers-1809650:9674115'
+        localRuntime 'curse.maven:neomantle-1809664:9645601'
+    }
+    // Pack-pinned CC: Tweaked 1.122.0 (Modrinth gu7yAYhd, version 2jhB1Ii4), optional: TurtleToolDamageMixin's target.
+    if (project.hasProperty('withCC')) localRuntime 'maven.modrinth:gu7yAYhd:2jhB1Ii4'
+    // Pack-pinned Farmer's Delight 1.3.4 (Modrinth R2OftAxM, version XTVZDOol), optional: CookingPotMealMixin's target (#497).
+    if (project.hasProperty('withFarmersDelight')) localRuntime 'maven.modrinth:R2OftAxM:XTVZDOol'
     // Other pack mods this one integrates with go here, e.g. compileOnly for an API, localRuntime to test with it.
     // First Aid New 1.3.6+neoforge1.21.1 (project yNbhkSj2, version WLe7DUE0; API LGPL-2.1, mod GPL-3.0).
     // A soft dependency: only body/compat names its classes, behind ModList.isLoaded("firstaid").
     compileOnly 'maven.modrinth:yNbhkSj2:WLe7DUE0'
     localRuntime 'maven.modrinth:yNbhkSj2:WLe7DUE0'
+    // Ender IO 8.2.14-beta (project 49ZofO4f, version dwJgjnxp; Unlicense): the energy conduits, as four wire colours.
+    // Soft: only compat/enderio names its classes, behind ModList.isLoaded("enderio"). Same version as pack/mods/enderio.pw.toml.
+    compileOnly 'maven.modrinth:49ZofO4f:dwJgjnxp'
+    // In the dev run only with -PwithEnderIO (runs EnergyWireGameTest): without the pack's data pack, all of Ender IO's
+    // machines and recipes are live there and skew the congruency audit the other GameTests check.
+    if (project.hasProperty('withEnderIO')) localRuntime 'maven.modrinth:49ZofO4f:dwJgjnxp'
+    // Curios API 9.6.1+1.21.1 (project vvuO3ImH, version 8lywiRts; LGPL-3.0): the ammo slots are its `ammo` slot type.
+    // Soft: only compat/curios names its classes, behind ModList.isLoaded("curios"). Same version as pack/mods/curios.pw.toml.
+    compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
+    localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
+    // Weather, Storms & Tornadoes 1.21.0-2.8.7 (Weather2, project dv5SFk5T, version yjf2exnB; ARR) and its library
+    // CoroUtil 1.21.0-1.3.8 (project rLLJ1OZM, version H2YXCYUY; ARR): the pack's weather engine. Soft: only
+    // compat/weather2 names its classes, behind ModList.isLoaded("weather2"). Same versions as pack/mods/weather2.pw.toml.
+    compileOnly 'maven.modrinth:dv5SFk5T:yjf2exnB'
+    compileOnly 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
+    // Serene Seasons 10.1.0.9 (project e0bNACJD, version pHEgQQUE; ARR): the season, for wildfire's drying (compat/sereneseasons).
+    compileOnly 'maven.modrinth:e0bNACJD:pHEgQQUE'
+    compileOnly 'maven.modrinth:4ZVIxU8x:9DZs33ZX'   // Goety 3.2.3 (MIT): its lich (#669) and soul energy as Resonance (#645), behind ModList/CompatMixinPlugin (compat/goety)
+    // In the dev run only with -PwithWeather2 (runs Weather2GameTest), so storms never touch the other GameTests.
+    if (project.hasProperty('withWeather2')) {
+        localRuntime 'maven.modrinth:dv5SFk5T:yjf2exnB'
+        localRuntime 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
+    }
+    // Guns (branch claude/gunsmithing pins them): Iron's Arms 'n Artifice 1.21.1-1.2.0 (project yOy4oSzi, version ulTMIOdu;
+    // ARR) and NTGL 3.2.0 (project 5m2kV8xK, version zd7xJnqO; LGPL-2.1+, Create: Gunsmithing's gun runtime). compileOnly
+    // for the bullet-slot hooks in compat/guns, which are @Pseudo mixins: they apply only when the mod is there.
+    compileOnly 'maven.modrinth:yOy4oSzi:ulTMIOdu'
+    compileOnly 'maven.modrinth:5m2kV8xK:zd7xJnqO'
+
+    // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
+    // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
+    compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    localRuntime 'maven.modrinth:fRiHVvU7:5sIPA1To'
+    // In the dev run only with -PwithRamps (runs RecipeRackGameTest's ramp case, #398): Exile Ramps' jar, built first
+    // with `./gradlew :exile-ramps:jar`. Core never compiles against Ramps; the rack reads its recipe like any other.
+    if (project.hasProperty('withRamps')) {
+        localRuntime fileTree(dir: '../exile-ramps/build/libs', include: 'exile_ramps-*.jar', exclude: '*-sources.jar')
+    }
+    // Iron's Spells 3.16.4 and Iron's Lib 2.4.0, matching pack/mods/*.pw.toml.
+    // Only compat/client/IronsSpellbooksCompat names Iron's API, behind its loaded-mod guard.
+    compileOnly 'maven.modrinth:s4OWxYQQ:Gzh2DpBL'
+    localRuntime 'maven.modrinth:s4OWxYQQ:Gzh2DpBL'
+    localRuntime 'maven.modrinth:9nfaJPtX:26w23ufT'
+    // Iron's development-runtime companions, also pinned to the pack.
+    localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT' // GeckoLib
+    localRuntime 'maven.modrinth:gedNE4y2:HJZB6bmA' // playerAnimator
+    // Curios (declared above, for the ammo slots) also lets the inventory screen show accessory slots.
+    // Sophisticated Backpacks 3.26.23 and Core 1.5.43 (the pack's pins): the worn pack's rows show in the inventory.
+    compileOnly 'maven.modrinth:TyCTlI4b:8YikAvYD'
+    compileOnly 'maven.modrinth:nmoqTijg:h272jVeM'
+    // Carry On 2.2.6.13 (project joEfVgkn, version PV8oLZ1q; LGPL-3.0). A soft dependency: only carry/ names its
+    // classes, behind ModList.isLoaded("carryon"); Construction gates what it can lift (#298).
+    compileOnly 'maven.modrinth:joEfVgkn:PV8oLZ1q'
+    // Just Mob Heads 1.21.1-9.7 (project jzTUm9hE, version B2kIPB5a; ARR, compiled against, never bundled): hunt
+    // trophies for vanilla mobs are its heads. Only hunt/MobHeadsCompat names its classes, behind
+    // ModList.isLoaded("justmobheads").
+    compileOnly 'maven.modrinth:jzTUm9hE:B2kIPB5a'
+    // Botania 1.21.1-457 snapshot 20261116.071116-33 (Botania License), the same jar as pack/mods/botania.pw.toml.
+    // Soft: only compat/botania names its classes, behind ModList.isLoaded("botania") and CEI (Liquid Resonance).
+    compileOnly('vazkii.botania:botania-neoforge-1.21.1:457-20261116.071116-33') { transitive = false } // its POM names JEI, Curios, Patchouli: pinned here instead
+    // Ars Nouveau 5.13.5 (project TKB6INcv, version ALmdjtiq; ARR, pack use allowed) and Neo Vitae 1.1.54 (project
+    // rvaW4C93, version AMCHcyqH; MIT), as pinned in pack/mods/. Soft: only compat/ars and compat/vitae name their
+    // classes, behind ModList.isLoaded and CEI.
+    compileOnly 'maven.modrinth:TKB6INcv:ALmdjtiq'
+    compileOnly 'maven.modrinth:rvaW4C93:AMCHcyqH'
+    compileOnly 'maven.modrinth:8BmcQJ2H:fTQxFFMT'   // GeckoLib 4.9.5: Neo Vitae's altar tile implements its GeoBlockEntity
+    // In the dev run only with -PwithMagic (runs ResonanceFaceGameTest, #384): the three magic mods and their
+    // libraries (Patchouli 1.21.1-93, GeckoLib 4.9.5, Modonomicon 1.123.1), plus Create 6.0.10, Create Dragons Plus
+    // 1.11.9 and Create: Enchantment Industry 2.4.2 for Liquid Resonance and a Create tank. Opt-in like Ender IO:
+    // without the pack's data pack their recipes skew the congruency audit the other tests check.
+    if (project.hasProperty('withMagic')) {
+        localRuntime('vazkii.botania:botania-neoforge-1.21.1:457-20261116.071116-33') { transitive = false }
+        localRuntime 'maven.modrinth:TKB6INcv:ALmdjtiq'   // Ars Nouveau 5.13.5
+        localRuntime 'maven.modrinth:rvaW4C93:AMCHcyqH'   // Neo Vitae 1.1.54
+        localRuntime 'maven.modrinth:nU0bVIaL:BIogJv2D'   // Patchouli 1.21.1-93
+        localRuntime 'maven.modrinth:8BmcQJ2H:fTQxFFMT'   // GeckoLib 4.9.5
+        localRuntime 'maven.modrinth:692GClaE:B0Pncoub'   // Modonomicon 1.123.1
+        localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'   // Create 6.0.10
+        localRuntime 'maven.modrinth:dzb1a5WV:b0u9vk8C'   // Create Dragons Plus 1.11.9
+        localRuntime 'maven.modrinth:JWGBpFUP:qUpvzZ83'   // Create: Enchantment Industry 2.4.2
+    }
+    // Immersive Portals 6.0.7 (project zf4Szzx2, version HbBv6YVB; Apache-2.0): see-through portals (compat/portals). The
+    // pack ships the Sodium/Iris/DH compat fork of the same 6.0.7 (pack/mods/immersive-portals-sodium-iris-dh-compat-fork),
+    // whose API classes are byte-identical to this jar. Soft: only compat/portals/ImmersivePortalsBridge names its
+    // classes, behind ModList.isLoaded("immersive_portals_core"); mixin/PortalGateMixin is a @Pseudo mixin.
+    compileOnly 'maven.modrinth:zf4Szzx2:HbBv6YVB'
+    // Golem automata (automata/). Friends&Foes neoforge-5.0.5 (project BOCJKD49, version SHNibBGE; CC-BY-NC-ND-4.0):
+    // its tuff and copper golems are bodies. Soft: only compat/friendsandfoes names its classes. In the dev run only with
+    // -PwithFriendsAndFoes (it needs Resourceful Lib 3.0.12, project G1hIVOrD, version x99nCLTm).
+    compileOnly 'maven.modrinth:BOCJKD49:SHNibBGE'
+    if (project.hasProperty('withFriendsAndFoes')) {
+        localRuntime 'maven.modrinth:BOCJKD49:SHNibBGE'
+        localRuntime 'maven.modrinth:G1hIVOrD:x99nCLTm'
+    }
+    // The one stamina wheel (compat/movement; Ian, 2026-11-29: "Paraglider early, cut glider"). Paragliders 21.1.5
+    // (project esqWA0aQ, version tkTruHIA; GPL-3.0) finds its plugin by annotation; ParCool 4.0.2.0 (project Fsvx2bdR,
+    // version kMBO0X7s; GPL-3.0) gets the exile_core:stamina type. Soft: only compat/movement names their classes. In
+    // the dev run only with -PwithMovement.
+    compileOnly 'maven.modrinth:esqWA0aQ:tkTruHIA'
+    compileOnly 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
+    // The weathering wave (#648, #650): Immersive Weathering: Renewed 1.0.4 beta (project AtjxBimt, version n3NgrJOg;
+    // GPL-3.0) and its library Moonlight 3.8.5 (twkfQtEc, FhoIf5nd; LGPL-3.0). Soft: only the mixin.compat.weathering
+    // package names their classes, applied by CompatMixinPlugin when immersive_weathering is loaded.
+    compileOnly 'maven.modrinth:AtjxBimt:n3NgrJOg'
+    compileOnly 'maven.modrinth:twkfQtEc:FhoIf5nd'
+    if (project.hasProperty('withMovement')) {
+        localRuntime 'maven.modrinth:esqWA0aQ:tkTruHIA'
+        localRuntime 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
+    }
+    // Iron's Spells (compileOnly above) also winds a Resonance cell from its mana bar (compat/irons).
+    // Plain JUnit for logic with no Minecraft types, such as the HUD strip's layout (#678).
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

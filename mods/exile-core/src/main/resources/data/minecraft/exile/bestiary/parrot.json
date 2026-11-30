@@ -1,0 +1,12 @@
+{
+  "entity": "minecraft:parrot",
+  "kind": "creature",
+  "act": 3,
+  "habitat": [
+    "minecraft:bamboo_jungle",
+    "minecraft:jungle"
+  ],
+  "drops": "minecraft:entities/parrot",
+  "lore": "exile_core.bestiary.minecraft.parrot.lore",
+  "behaviour": "exile_core.bestiary.minecraft.parrot.behaviour"
+}

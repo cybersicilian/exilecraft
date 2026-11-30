@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:sandstone_crystal_floor_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_flagstone_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_running_bond_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_strewn_rocky_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:sandstone_windmill_weave_path",
+      "required": false
+    }
+  ]
+}

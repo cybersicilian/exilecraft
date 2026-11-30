@@ -5,6 +5,8 @@ import com.cybersicilian.exile.rules.Spoilage;
 import com.cybersicilian.exile_core.food.ExileFood;
 import com.cybersicilian.exile_core.food.FoodStacks;
 import com.cybersicilian.exile_core.food.FoodStamp;
+import com.cybersicilian.exile.rules.RoomClimate;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -18,10 +20,16 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * A crock's or storage jar's contents (By hand tab: the first containers that slow spoilage). Items only: placeable
  * blocks belong in a stockpile (Design tab: Storage). Food ages slower inside: each slot remembers the day its stack
  * went in, and a stack coming out has its batch day moved later by the container's rate (rules:
- * {@link Spoilage#rate(Spoilage.Storage, Spoilage.Container)}), so food in a crock ages half as fast. The room is
- * taken as warm until Core reads a room's climate.
+ * {@link Spoilage#rate(Spoilage.Storage, Spoilage.Container)}), so food in a crock ages half as fast. The room's
+ * climate (#436) sets the room rate: a crock in a cellar keeps twice as long, one in a hot desert hut less. The room
+ * is read when a stack leaves, at a day's average sun, and that rate covers all the days it was stored.
  */
 public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState {
+    /** How long a room reading stands before the crock scans again (ticks); hoppers pull often. */
+    private static final long ROOM_REFRESH_TICKS = 1200;
+    private Spoilage.Storage roomStorage = Spoilage.Storage.WARM;
+    private long roomReadAt = Long.MIN_VALUE;
+
     @Override
     public java.util.Set<String> spilledKeys() { return java.util.Set.of("items", "stored_day"); }
 
@@ -44,13 +52,24 @@ public class PotteryStorageBlockEntity extends BlockEntity implements KeepsState
 
     private long today() { return level == null ? 0L : FoodStacks.today(level); }
 
+    /** The room's storage band, from the room scan at most once a minute; warm with no level. */
+    public Spoilage.Storage roomStorage() {
+        if (level == null) return Spoilage.Storage.WARM;
+        long now = level.getGameTime();
+        if (roomReadAt == Long.MIN_VALUE || now - roomReadAt >= ROOM_REFRESH_TICKS) {
+            roomStorage = RoomClimates.at(level, worldPosition, RoomClimate.AVERAGE_SUN).storage();
+            roomReadAt = now;
+        }
+        return roomStorage;
+    }
+
     /** A stack leaving the container: its batch day catches up with the slower ageing inside. */
     private ItemStack settle(ItemStack stack, int slot) {
         FoodStamp s = stack.get(ExileFood.STAMP.get());
         if (s == null) return stack;
         long days = today() - storedDay[slot];
         if (days <= 0) return stack;
-        long day = Spoilage.leaveStorage(s.batchDay(), days, Spoilage.rate(Spoilage.Storage.WARM, container));
+        long day = Spoilage.leaveStorage(s.batchDay(), days, Spoilage.rate(roomStorage(), container));
         stack.set(ExileFood.STAMP.get(), new FoodStamp(day, s.grade(), s.cookLevel(), s.freshDays(), s.rotDays(), s.rots()));
         return stack;
     }

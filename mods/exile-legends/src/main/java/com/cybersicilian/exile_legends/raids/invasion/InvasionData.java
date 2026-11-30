@@ -1,0 +1,166 @@
+package com.cybersicilian.exile_legends.raids.invasion;
+
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.UUID;
+import javax.annotation.Nullable;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.saveddata.SavedData;
+
+/** The invasion heralded or under way (one at a time on a server) and when each last ended; saved with the overworld. */
+public final class InvasionData extends SavedData {
+    private static final String NAME = "exile_legends_invasions";
+
+    /** An invasion announced for the next night. */
+    public record Herald(String id, UUID town, long day, double angle) {
+    }
+
+    /** One invader still on the field: its points, the wave it came with, and where it was last seen. */
+    public static final class Member {
+        public final int points;
+        public final int wave;
+        public final boolean breacher;
+        public long lastPos;
+
+        public Member(int points, int wave, boolean breacher, long lastPos) {
+            this.points = points;
+            this.wave = wave;
+            this.breacher = breacher;
+            this.lastPos = lastPos;
+        }
+    }
+
+    public static final class Active {
+        public final UUID runId;
+        public final String id;
+        public final UUID town;
+        public final String dimension;
+        public final int centerX, centerY, centerZ;
+        public final long startDay;
+        public final double firstAngle;
+        public int wavesSent;
+        public int lastWavePoints;
+        public long lastWaveTick;
+        public int sentPoints;
+        public int killedPoints;
+        public final Map<UUID, Member> alive = new LinkedHashMap<>();
+
+        public Active(UUID runId, String id, UUID town, String dimension, int x, int y, int z, long startDay,
+                      double firstAngle) {
+            this.runId = runId;
+            this.id = id;
+            this.town = town;
+            this.dimension = dimension;
+            this.centerX = x;
+            this.centerY = y;
+            this.centerZ = z;
+            this.startDay = startDay;
+            this.firstAngle = firstAngle;
+        }
+
+        /** Points still alive from the last wave sent. */
+        public int fieldPoints() {
+            int p = 0;
+            for (Member m : alive.values()) if (m.wave == wavesSent - 1) p += m.points;
+            return p;
+        }
+    }
+
+    public final Map<String, Long> lastEnded = new HashMap<>();
+    @Nullable
+    public Herald herald;
+    @Nullable
+    public Active active;
+    public long lastRollDay = -1;
+
+    public static InvasionData get(MinecraftServer server) {
+        return server.overworld().getDataStorage().computeIfAbsent(
+                new SavedData.Factory<>(InvasionData::new, InvasionData::load, null), NAME);
+    }
+
+    /** Whether an invasion is heralded or under way, so the nightly raid band stays home. */
+    public boolean busy() {
+        return herald != null || active != null;
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        CompoundTag ended = new CompoundTag();
+        lastEnded.forEach(ended::putLong);
+        tag.put("lastEnded", ended);
+        tag.putLong("lastRollDay", lastRollDay);
+        if (herald != null) {
+            CompoundTag h = new CompoundTag();
+            h.putString("id", herald.id());
+            h.putUUID("town", herald.town());
+            h.putLong("day", herald.day());
+            h.putDouble("angle", herald.angle());
+            tag.put("herald", h);
+        }
+        if (active != null) {
+            Active a = active;
+            CompoundTag c = new CompoundTag();
+            c.putUUID("run", a.runId);
+            c.putString("id", a.id);
+            c.putUUID("town", a.town);
+            c.putString("dim", a.dimension);
+            c.putIntArray("center", new int[]{a.centerX, a.centerY, a.centerZ});
+            c.putLong("startDay", a.startDay);
+            c.putDouble("firstAngle", a.firstAngle);
+            c.putInt("wavesSent", a.wavesSent);
+            c.putInt("lastWavePoints", a.lastWavePoints);
+            c.putLong("lastWaveTick", a.lastWaveTick);
+            c.putInt("sent", a.sentPoints);
+            c.putInt("killed", a.killedPoints);
+            ListTag members = new ListTag();
+            a.alive.forEach((u, m) -> {
+                CompoundTag mt = new CompoundTag();
+                mt.putUUID("u", u);
+                mt.putInt("p", m.points);
+                mt.putInt("w", m.wave);
+                mt.putBoolean("b", m.breacher);
+                mt.putLong("at", m.lastPos);
+                members.add(mt);
+            });
+            c.put("alive", members);
+            tag.put("active", c);
+        }
+        return tag;
+    }
+
+    private static InvasionData load(CompoundTag tag, HolderLookup.Provider registries) {
+        InvasionData d = new InvasionData();
+        CompoundTag ended = tag.getCompound("lastEnded");
+        for (String k : ended.getAllKeys()) d.lastEnded.put(k, ended.getLong(k));
+        d.lastRollDay = tag.contains("lastRollDay") ? tag.getLong("lastRollDay") : -1;
+        if (tag.contains("herald")) {
+            CompoundTag h = tag.getCompound("herald");
+            d.herald = new Herald(h.getString("id"), h.getUUID("town"), h.getLong("day"), h.getDouble("angle"));
+        }
+        if (tag.contains("active")) {
+            CompoundTag c = tag.getCompound("active");
+            int[] at = c.getIntArray("center");
+            if (at.length == 3) {
+                Active a = new Active(c.getUUID("run"), c.getString("id"), c.getUUID("town"), c.getString("dim"),
+                        at[0], at[1], at[2], c.getLong("startDay"), c.getDouble("firstAngle"));
+                a.wavesSent = c.getInt("wavesSent");
+                a.lastWavePoints = c.getInt("lastWavePoints");
+                a.lastWaveTick = c.getLong("lastWaveTick");
+                a.sentPoints = c.getInt("sent");
+                a.killedPoints = c.getInt("killed");
+                for (Tag t : c.getList("alive", Tag.TAG_COMPOUND)) {
+                    CompoundTag mt = (CompoundTag) t;
+                    a.alive.put(mt.getUUID("u"), new Member(mt.getInt("p"), mt.getInt("w"), mt.getBoolean("b"),
+                            mt.getLong("at")));
+                }
+                d.active = a;
+            }
+        }
+        return d;
+    }
+}

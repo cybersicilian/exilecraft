@@ -14,8 +14,8 @@ public final class Relationship {
 
     /** What moves a relationship, and by how much. */
     public enum Event {
-        TRADE(1), WORK_ORDER_DONE(8), LIKED_GIFT(5), DEFENDED_TOWN(10), DAILY_DRIFT(0),
-        BROKEN_ORDER(-10), THEFT(-25), HARMED(-40), TOWN_STARVED(-3);
+        TRADE(1), COURTED(3), WORK_ORDER_DONE(8), LIKED_GIFT(5), DEFENDED_TOWN(10), RELIEF(12), DAILY_DRIFT(0),
+        BROKEN_ORDER(-10), COUNTERFEIT(-20), THEFT(-25), PARTED(-30), HARMED(-40), TOWN_STARVED(-3);
 
         public final int delta;
 

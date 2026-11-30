@@ -1,0 +1,12 @@
+{
+  "entity": "butterflies:hairstreak",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#c:is_plains",
+    "#c:is_swamp"
+  ],
+  "lore": "exile_core.bestiary.butterflies.hairstreak.lore",
+  "behaviour": "exile_core.bestiary.butterflies.hairstreak.behaviour"
+}

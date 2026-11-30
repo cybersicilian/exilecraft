@@ -1,0 +1,20 @@
+{
+  "group": "upper_lower",
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "tag": "c:thatch"
+    }
+  },
+  "pattern": [
+    "  W",
+    "WWS"
+  ],
+  "result": {
+    "count": 3,
+    "id": "mcwroofs:thatch_upper_lower_roof"
+  },
+  "type": "minecraft:crafting_shaped"
+}

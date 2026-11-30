@@ -1,32 +1,38 @@
 {
   "replace": true,
   "values": [
-    "granite",
-    "chipped:granite_mini_tiles",
-    "chipped:granite_pillar_top",
-    "chipped:granite_scales",
     "chipped:angry_granite",
     "chipped:blank_granite_carving",
+    "chipped:bordered_granite",
+    "chipped:brick_bordered_granite",
     "chipped:carved_granite",
     "chipped:checkered_granite_tiles",
-    "chipped:cobbled_granite",
-    "chipped:cracked_granite_bricks",
     "chipped:cracked_disordered_granite_bricks",
     "chipped:cracked_flat_granite_tiles",
     "chipped:creeper_granite_carving",
     "chipped:crying_granite",
+    "chipped:curly_granite_pillar",
     "chipped:cut_blank_granite",
-    "chipped:glad_granite",
+    "chipped:cut_granite_column",
     "chipped:duh_granite",
+    "chipped:edged_granite_bricks",
     "chipped:engraved_granite",
     "chipped:eroded_granite",
     "chipped:etched_granite_bricks",
+    "chipped:fine_granite_pillar",
     "chipped:flat_granite_tiles",
+    "chipped:glad_granite",
+    "chipped:granite_mini_tiles",
+    "chipped:granite_pillar_top",
+    "chipped:granite_scales",
     "chipped:inlayed_granite",
     "chipped:inscribed_granite",
     "chipped:layed_granite_bricks",
     "chipped:loded_granite",
+    "chipped:massive_granite_bricks",
     "chipped:offset_granite_bricks",
+    "chipped:ornate_granite_pillar",
+    "chipped:overlapping_granite_tiles",
     "chipped:pillar_granite_bricks",
     "chipped:prismal_granite_remnants",
     "chipped:rough_granite",
@@ -34,13 +40,19 @@
     "chipped:runic_carved_granite",
     "chipped:sad_granite",
     "chipped:sanded_granite",
+    "chipped:simple_granite_pillar",
+    "chipped:smooth_granite_column",
     "chipped:smooth_inlayed_granite",
     "chipped:smooth_ringed_granite",
     "chipped:smoothed_double_inlayed_granite",
     "chipped:spider_granite_carving",
     "chipped:spiraled_granite",
     "chipped:stacked_granite_bricks",
+    "chipped:thick_inlayed_granite",
+    "chipped:tiled_bordered_granite",
     "chipped:tiled_granite",
+    "chipped:tiled_granite_column",
+    "chipped:tiny_brick_bordered_granite",
     "chipped:tiny_granite_bricks",
     "chipped:tiny_layered_granite_bricks",
     "chipped:tiny_layered_granite_slabs",
@@ -49,20 +61,45 @@
     "chipped:vertical_cut_granite",
     "chipped:vertical_disordered_granite_bricks",
     "chipped:weathered_granite",
-    "chipped:bordered_granite",
-    "chipped:brick_bordered_granite",
-    "chipped:cut_granite_column",
-    "chipped:edged_granite_bricks",
-    "chipped:overlapping_granite_tiles",
-    "chipped:smooth_granite_column",
-    "chipped:thick_inlayed_granite",
-    "chipped:tiled_granite_column",
-    "chipped:tiled_bordered_granite",
-    "chipped:tiny_brick_bordered_granite",
-    "chipped:curly_granite_pillar",
-    "chipped:fine_granite_pillar",
-    "chipped:ornate_granite_pillar",
-    "chipped:simple_granite_pillar",
-    "chipped:massive_granite_bricks"
+    {
+      "id": "granite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:chiseled_granite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cobbled_granite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_granite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_granite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_plates",
+      "required": false
+    },
+    {
+      "id": "stoneworks:granite_shingles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_granite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_granite_bricks",
+      "required": false
+    }
   ]
 }

@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butterflies:butterfly_origami_black",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_blue",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_brown",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_cyan",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_gray",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_green",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_light_blue",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_light_gray",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_lime",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_magenta",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_orange",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_pink",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_purple",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_red",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_white",
+      "required": false
+    },
+    {
+      "id": "butterflies:butterfly_origami_yellow",
+      "required": false
+    }
+  ]
+}

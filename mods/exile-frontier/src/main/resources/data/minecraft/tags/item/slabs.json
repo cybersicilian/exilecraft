@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "exile_frontier:cobbled_foundry_stone_slab",
+    "exile_frontier:polished_foundry_stone_slab",
+    "exile_frontier:foundry_brick_slab",
+    "exile_frontier:foundry_tile_slab",
+    "exile_frontier:cobbled_forge_stone_slab",
+    "exile_frontier:polished_forge_stone_slab",
+    "exile_frontier:forge_brick_slab",
+    "exile_frontier:forge_tile_slab"
+  ]
+}

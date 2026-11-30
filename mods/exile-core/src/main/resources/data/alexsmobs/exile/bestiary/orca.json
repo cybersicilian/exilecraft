@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:orca",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "#c:is_ocean"
+  ],
+  "drops": "alexsmobs:entities/orca",
+  "lore": "exile_core.bestiary.alexsmobs.orca.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.orca.behaviour"
+}

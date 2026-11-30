@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yyy",
+    "xsx",
+    "yyy"
+  ],
+  "key": {
+    "x": {
+      "tag": "c:glass_blocks"
+    },
+    "y": {
+      "item": "ars_nouveau:archwood_slab"
+    },
+    "s": {
+      "tag": "c:gems/source"
+    }
+  },
+  "result": {
+    "id": "ars_nouveau:source_jar",
+    "count": 1
+  }
+}

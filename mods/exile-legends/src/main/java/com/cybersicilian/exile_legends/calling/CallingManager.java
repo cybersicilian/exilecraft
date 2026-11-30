@@ -1,7 +1,10 @@
 package com.cybersicilian.exile_legends.calling;
 
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.gear.Wares;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
@@ -154,8 +157,6 @@ public final class CallingManager {
         c.needs.addAll(needs);
         c.dimension = p.level().dimension().location().toString();
         data.callings.add(c);
-        p.sendSystemMessage(Component.translatable("message.exile_legends.calling.player", skill, c.deadline())
-                .withStyle(ChatFormatting.LIGHT_PURPLE));
         ItemStack note = book(c);
         if (!p.getInventory().add(note)) p.drop(note, false);
         p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.5F, 0.6F);
@@ -236,9 +237,8 @@ public final class CallingManager {
                 int took = c.deliver(i, held.getCount(), player.getUUID());
                 held.shrink(took);
                 data.setDirty();
-                player.sendSystemMessage(Component.translatable("message.exile_legends.calling.delivered", took,
-                        describe(n.what), c.makerName));
                 level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6F, 0.8F);
+                if (!c.complete()) Cue.glance(player, pos, Cue.Gauge.PROGRESS, share(c), held.copyWithCount(1));
                 if (c.complete()) succeed(level, data, c, pos);
                 return;
             }
@@ -247,13 +247,25 @@ public final class CallingManager {
     }
 
     private static void showList(ServerPlayer player, Calling c) {
-        player.sendSystemMessage(Component.translatable("message.exile_legends.calling.list", c.makerName, c.deadline())
-                .withStyle(ChatFormatting.LIGHT_PURPLE));
+        List<Component> page = new java.util.ArrayList<>();
+        page.add(Component.translatable("message.exile_legends.calling.list", c.makerName, c.deadline())
+                .withStyle(ChatFormatting.DARK_PURPLE));
         for (Calling.Need n : c.needs) {
-            MutableComponent line = Component.literal(" - " + n.delivered + "/" + n.count + " ").append(describe(n.what));
+            MutableComponent line = Component.literal("- " + n.delivered + "/" + n.count + " ").append(describe(n.what));
             if (n.rare) line.append(Component.translatable("message.exile_legends.calling.rare").withStyle(ChatFormatting.GOLD));
-            player.sendSystemMessage(line.withStyle(n.met() ? ChatFormatting.DARK_GRAY : ChatFormatting.GRAY));
+            page.add(n.met() ? line.withStyle(ChatFormatting.STRIKETHROUGH, ChatFormatting.DARK_GRAY) : line);
         }
+        Cue.read(player, page);
+    }
+
+    /** How much of everything asked has been brought, 0..1. */
+    static double share(Calling c) {
+        int got = 0, all = 0;
+        for (Calling.Need n : c.needs) {
+            got += Math.min(n.delivered, n.count);
+            all += n.count;
+        }
+        return all == 0 ? 1 : got / (double) all;
     }
 
     static boolean matches(ItemStack stack, String what) {
@@ -301,7 +313,7 @@ public final class CallingManager {
                 "depicts", r == null || r.depicts().isEmpty() ? "nothing anyone remembers" : r.depicts()), people, true);
     }
 
-    /** The relic: a base item from the trait's list, named, with the scene it depicts and its verb in its lore. */
+    /** The relic: a base item from the trait's list (made whole by Core's Wares), named, with the scene it depicts and its verb in its lore. */
     static ItemStack makeRelic(MinecraftServer server, Calling c, String place) {
         List<RelicForge.Scene> scenes = new ArrayList<>();
         List<Chronicle.Entry> recent = ChronicleData.get(server).chronicle.page(e -> e.day() >= 0, 0, 100);
@@ -312,7 +324,7 @@ public final class CallingManager {
         ResourceLocation baseId = ResourceLocation.tryParse(plan.base());
         Item base = baseId == null ? Items.COMPASS : BuiltInRegistries.ITEM.get(baseId);
         if (base == Items.AIR) base = Items.COMPASS;
-        ItemStack stack = new ItemStack(base);
+        ItemStack stack = Wares.make(base, 1);   // a Tinkers tool base comes with real materials (Exile Tinkers)
         Relic relic = new Relic(plan.name(), c.makerName, plan.depicts(), plan.entryId(), plan.trait(),
                 ChronicleData.day(server));
         stack.set(CallingInit.RELIC.get(), relic);
@@ -328,6 +340,28 @@ public final class CallingManager {
         return stack;
     }
 
+    /** Commons' absence rule (#172): a townsperson answering an open calling is at their station, not their job. */
+    static boolean away(Settlement s, Townsperson p) {
+        return server().map(server -> CallingData.get(server).openFor(p.id).filter(c -> !c.player).isPresent()).orElse(false);
+    }
+
+    /** Commons' mood modifier: a maker grieving a failed calling. */
+    static double moodOffset(Settlement s, Townsperson p) {
+        return server().map(server -> {
+            CallingData d = CallingData.get(server);
+            Long until = d.griefUntil.get(p.id);
+            if (until != null && s.day >= until) {
+                d.griefUntil.remove(p.id);
+                d.setDirty();
+            }
+            return CallingRules.griefOffset(until, s.day);
+        }).orElse(0.0);
+    }
+
+    private static Optional<MinecraftServer> server() {
+        return Optional.ofNullable(net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer());
+    }
+
     private static void fail(MinecraftServer server, SettlementData towns, Calling c) {
         c.status = Calling.Status.FAILED;
         ServerLevel level = level(server, c.dimension);
@@ -336,7 +370,7 @@ public final class CallingManager {
         if (c.player) {
             ServerPlayer p = server.getPlayerList().getPlayer(c.maker);
             if (p != null) {
-                p.sendSystemMessage(Component.translatable("message.exile_legends.calling.faded").withStyle(ChatFormatting.DARK_PURPLE));
+                p.playNotifySound(SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.8F, 0.6F);
                 at = p.blockPosition();
             }
             ChronicleData.record(level, "calling_failed_player", at, Map.of("who", c.makerName), List.of(c.maker), false);
@@ -346,15 +380,13 @@ public final class CallingManager {
         if (town.isEmpty()) return;
         Settlement s = town.get().settlement;
         if (CallingRules.leavesOnFailure(RNG)) {
-            s.remove(c.maker); // Commons' leave: the bedroom frees up
+            s.remove(c.maker).ifPresent(p -> TownEvents.left(s, p, "calling_failed")); // the bedroom frees up
             ChronicleData.record(level, "calling_failed_left", at, Map.of("who", c.makerName, "town", s.name),
                     List.of(c.maker), true);
         } else {
-            // A strong bad mood: Commons' needs are public; work and community fall to the floor and recover by day.
-            s.person(c.maker).ifPresent(p -> {
-                p.needs.work = 0;
-                p.needs.community = 10;
-            });
+            // A strong bad mood, through Commons' shared mood modifiers (#172): see moodOffset.
+            CallingData.get(server).griefUntil.put(c.maker, s.day + CallingRules.GRIEF_DAYS);
+            CallingData.get(server).setDirty();
             ChronicleData.record(level, "calling_failed_grief", at, Map.of("who", c.makerName, "town", s.name),
                     List.of(c.maker), false);
         }

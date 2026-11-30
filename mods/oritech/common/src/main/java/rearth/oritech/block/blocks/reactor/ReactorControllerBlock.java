@@ -1,5 +1,6 @@
 package rearth.oritech.block.blocks.reactor;
 
+import rearth.oritech.util.Cues;
 import dev.architectury.registry.menu.ExtendedMenuProvider;
 import dev.architectury.registry.menu.MenuRegistry;
 import org.jetbrains.annotations.Nullable;
@@ -70,7 +71,8 @@ public class ReactorControllerBlock extends BaseReactorBlock implements EntityBl
             reactorController.init(player);
             
             if (world.getGameTime() < reactorController.disabledUntil) {
-                player.sendSystemMessage(Component.translatable("text.oritech.reactor.cooldown"));
+                Cues.no(player, pos);
+                Cues.glance(player, pos, "HEAT", Math.min(1, (reactorController.disabledUntil - world.getGameTime()) / 2400.0));
                 return InteractionResult.SUCCESS;
             }
             

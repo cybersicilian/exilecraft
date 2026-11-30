@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:work_blocks",
+    "#exile_core:crafting_stumps",
+    "exile_core:prep_table",
+    "minecraft:furnace",
+    "minecraft:smoker",
+    "minecraft:blast_furnace",
+    "minecraft:brewing_stand",
+    "minecraft:lectern",
+    "minecraft:enchanting_table",
+    "minecraft:jukebox",
+    "exile_core:alchemy_bench",
+    "exile_core:cooks_table",
+    "exile_core:cauldron",
+    "exile_core:clay_cauldron",
+    "exile_core:crucible",
+    {
+      "id": "#c:player_workstations/crafting_tables",
+      "required": false
+    },
+    {
+      "id": "#c:player_workstations/furnaces",
+      "required": false
+    }
+  ]
+}

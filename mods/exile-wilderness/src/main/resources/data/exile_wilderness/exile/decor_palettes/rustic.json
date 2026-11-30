@@ -1,0 +1,27 @@
+{
+  "_doc": "Homesteads and huts (hedge hut, trapper lodge, survey post, settler and husbandry waysides). See DecorPalette and #602.",
+  "vars": {"wood": "spruce"},
+  "roles": {
+    "chair": ["handcrafted:{wood}_chair", {"block": "candlelight:{wood}_chair", "state": {"half": "lower"}}, {"block": "minecraft:{wood}_stairs", "fallback": true}],
+    "bench": ["handcrafted:{wood}_bench", "furniture:{wood}_bench", {"block": "minecraft:{wood}_slab", "fallback": true}],
+    "table": ["handcrafted:{wood}_table", "candlelight:{wood}_table", {"block": "minecraft:{wood}_fence", "fallback": true}],
+    "desk": ["handcrafted:{wood}_desk", "furniture:{wood}_desk", {"block": "minecraft:crafting_table", "fallback": true}],
+    "shelf": ["handcrafted:{wood}_shelf", "candlelight:{wood}_shelf", {"block": "minecraft:bookshelf", "fallback": true}],
+    "cupboard": ["handcrafted:{wood}_cupboard", "furniture:{wood}_cabinet", "farmersdelight:{wood}_cabinet", {"block": "minecraft:barrel", "fallback": true}],
+    "bed": [{"block": "handcrafted:{wood}_fancy_bed", "state": {"part": "foot"}}, {"block": "minecraft:brown_bed", "fallback": true}],
+    "rug": [{"block": "farmersdelight:canvas_rug", "weight": 2}, "supplementaries:doormat", {"block": "minecraft:brown_carpet", "fallback": true}],
+    "lamp_hanging": [{"block": "mcwlights:chain_lantern", "state": {"hanging": "true"}}, {"block": "mcwlights:covered_lantern", "state": {"hanging": "true"}}, {"block": "minecraft:lantern", "state": {"hanging": "true"}, "fallback": true}],
+    "lamp_table": [{"block": "supplementaries:candle_holder", "state": {"candles": "2", "face": "floor"}}, "mcwlights:copper_low_candle_holder", {"block": "minecraft:candle", "fallback": true}],
+    "lamp_post": ["mcwlights:{wood}_tiki_torch", {"block": "minecraft:lantern", "fallback": true}],
+    "store": [{"block": "supplementaries:sack", "weight": 2}, "farmersdelight:potato_crate", "farmersdelight:carrot_crate", "farmersdelight:onion_crate", {"block": "minecraft:barrel", "fallback": true}],
+    "pot": ["lilis_pottery:amphore", "lilis_pottery:urn", "lilis_pottery:vase", "supplementaries:jar", {"block": "minecraft:decorated_pot", "fallback": true}],
+    "clock": ["furniture:{wood}_grandfather_clock", {"block": "minecraft:{wood}_log", "fallback": true}],
+    "beam": [{"block": "hearth_and_timber:{wood}_beam"}, {"block": "minecraft:stripped_{wood}_log", "fallback": true}],
+    "post": ["quark:{wood}_post", {"block": "minecraft:{wood}_fence", "fallback": true}],
+    "rail": ["mcwfences:{wood}_picket_fence", {"block": "minecraft:{wood}_fence", "fallback": true}],
+    "window": ["mcwwindows:{wood}_window", "hearth_and_timber:{wood}_window", {"block": "minecraft:glass_pane", "fallback": true}],
+    "door": [{"block": "mcwdoors:{wood}_barn_door", "state": {"half": "lower"}}, {"block": "mcwdoors:{wood}_classic_door", "state": {"half": "lower"}}, {"block": "minecraft:air", "fallback": true}],
+    "roof": ["mcwroofs:{wood}_roof", {"block": "minecraft:{wood}_stairs", "fallback": true}],
+    "roof_ridge": ["mcwroofs:{wood}_top_roof", {"block": "minecraft:dark_oak_planks", "fallback": true}]
+  }
+}

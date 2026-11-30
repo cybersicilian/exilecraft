@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:ingots/copper"
+    },
+    "^": {
+      "item": "minecraft:gunpowder"
+    }
+  },
+  "pattern": [
+    "#",
+    "^"
+  ],
+  "result": {
+    "count": 4,
+    "id": "irons_artifice:bullet"
+  }
+}

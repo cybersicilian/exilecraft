@@ -1,5 +1,7 @@
 package rearth.oritech.item.tools;
 
+import rearth.oritech.util.EnergyUnits;
+import rearth.oritech.util.Cues;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -114,13 +116,13 @@ public class PortableLaserItem extends Item implements OritechEnergyItem, GeoIte
             var lastMode = isMiningEnabled(stack);
             setMiningEnabled(stack, !lastMode);
             
-            player.sendSystemMessage(Component.translatable("tooltip.oritech.portable_laser.status.begin").append(Component.literal(String.valueOf(!lastMode))));
+            Cues.toggled(player, !lastMode);
             
             return InteractionResultHolder.consume(stack);
         }
         
         if (isMiningEnabled(stack)) {
-            player.sendSystemMessage(Component.translatable("tooltip.oritech.portable_laser.status.shot_mining_error"));
+            Cues.no(player, player.blockPosition());
             return InteractionResultHolder.pass(stack);
         }
         
@@ -389,8 +391,8 @@ public class PortableLaserItem extends Item implements OritechEnergyItem, GeoIte
     
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
-        var storedEnergy = TooltipHelper.getEnergyText(this.getStoredEnergy(stack));
-        var capacity = TooltipHelper.getEnergyText(this.getEnergyCapacity(stack));
+        var storedEnergy = EnergyUnits.joules(this.getStoredEnergy(stack));
+        var capacity = EnergyUnits.joules(this.getEnergyCapacity(stack));
         var text = Component.translatable("tooltip.oritech.energy_indicator", storedEnergy, capacity);
         tooltip.add(text.withStyle(ChatFormatting.GOLD));
         

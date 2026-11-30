@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:beetroot_barrel",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:beetroot_wicker_basket",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:beetroot_crate",
+      "required": false
+    }
+  ]
+}

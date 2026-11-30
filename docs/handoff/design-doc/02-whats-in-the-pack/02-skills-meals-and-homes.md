@@ -88,12 +88,13 @@ Tinkers already smelts and casts. Ian wants a third, hands-on step, shaping, and
 
 1. **Smelt.** The smeltery melts and alloys. The alloy and how pure the melt is set the material, and impurities show up later as flaws.
 2. **Cast.** Casting gives a rough blank, not a finished part. The cast you use sets the family (blade, axe head, plate), and a two-metal pour gives a pattern-welded blank.
-3. **Heat and shape.** Heat the blank at a hearth, then work it on the anvil. Hammer moves (draw, bend, upset, punch, fold) move a work bar toward a target, in the style of the TerraFirmaCraft anvil. Your hits pick the profile and set quality:
-   - **Profile:** for a blade, straight, curved, leaf or broad; fullers and serration; for armor, the plate shape. Each profile is its own part variant with its own texture and stat lean (a curved blade is faster, a broad one heavier).
-   - **Quality:** five grades, Rough to Masterwork, from how efficiently you reached the target. Quality is a stat multiplier, and through the Apotheosis bridge it raises the number of affix and socket slots.
+3. **Heat and shape.** Heat the metal at a hearth (better heat buys more working time), lay it on an anvil and choose the part. The part's own 16x16 sprite is chalked across the anvil's face, with the lump of metal at its root, and you draw the metal out over it with a hammer. Each blow lands on the sprite pixel you hit:
+   - **Drawing out:** a blow inside the chalk line where there is no metal yet pushes metal from the lump onto the edge nearest the blow, so the part grows toward where you strike. It is done when no pixel is left to reach or the lump is spent; every pixel never reached is a hole in the part.
+   - **Marks:** a blow on a full pixel thins it, and a second one tears it through; a blow just over the line throws a burr, which costs metal; below working heat a blow cracks the pixel, unless the metal can be cold-worked (copper, bronze), when it work-hardens instead. Thinning and holes stay on the part and on the finished tool, pixel for pixel.
+   - **Quality:** five grades, Rough to Masterwork, from the fewest blows the part needed over the blows you struck, capped by the marks (thinning or a burr at most Fine, one hole Plain, more Rough) and by the anvil (a stone block caps at Plain). Quality is a stat multiplier, and through the Apotheosis bridge it raises the number of affix and socket slots.
    - **Folding** two metals gives a visible Damascus pattern on the texture and a small trait.
 4. **Quench and temper.** Quench in water, oil or a Create-made quench fluid. How long you wait before quenching leaves temper colors on the steel (straw, bronze, blue) and trades hardness against toughness.
-5. **Assemble** at the Tinker Station as usual. The finished tool shows every choice: material color, profile, fold pattern, temper tint and a maker's mark.
+5. **Assemble** at the Tinker Station as usual. The finished tool shows every choice: material color, the marks of its forging, fold pattern, temper tint and a maker's mark.
 
 The tech link: Create can press blanks into shape at a fixed quality. Heat and Create-made forge oil raise that quality, but Masterwork stays hand-made unless a late-tier machine unlocks it. As in TFC Forge, you have to forge a pattern by hand once before you can automate it.
 
@@ -183,14 +184,14 @@ The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 
 | Ore and materials | Ore Excavation, Better Material | They undercut map-only exotics, so they're limited to base metals |
 | Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Contraption Terminals, Pattern Schematics, Schematic Checker, Smart Bounds, Extended Wrenches, Misc & Things | Fine as they are. Contraption Terminals ties into AE2 storage QoL |
 | Enchanting and XP | Enchantment Industry | Core of the magic-from-tech bridge |
-| Vehicles and flight | Aeronautics (+ Sable), Ballast, Ornithopter Glider, Jetpack | Gliders and the jetpack fly, which overlaps elytra-as-Tinkers-wings. They stay as vehicles, not gear |
+| Vehicles and flight | Aeronautics (+ Sable), Ballast, Paragliders (replaced the Ornithopter Glider, 2026-11-29), Jetpack | Gliders and the jetpack fly, which overlaps elytra-as-Tinkers-wings. They stay as vehicles, not gear |
 | Space | Cosmonautics, Creating Space | They overlap CelesTech. Pick one space spine, and the others become routes into it |
 | Trains | Steam 'n' Rails (unofficial 1.21.1 port), Train Parts, Bells and Whistles, Blocks & Bogies, Railways Untold, Track Map fork, Railways Navigator, Pantographs & Wires | Steam 'n' Rails is an unofficial port, so we test it first |
 | Weapons and defense | Big Cannons, Guardian Beam Defense | Contraption weapons, not gear, so they're allowed |
 | Gear (conflicts) | Stuff & Additions (tools), Protection Pixel (armor), Goggles (helmets) | The gear rule says no non-Tinkers gear: their tools and armor become Tinkers modifiers or parts, and the goggle function becomes a Tinkers helmet modifier |
 | Building and decor | Deco, Design n' Decor, Framed, Copycats+, Bits 'n' Bobs, Interiors, Wooden Sails, Harmonics, Let The Adventure Begin (structures) | Fine as they are. Let The Adventure Begin's structure loot goes into the Exile Core loot tables |
 | Food | Garnished, Confectionery, Cafe | Fine; they feed the flask recipes |
-| Economy | Numismatics | Cut. Copper, silver, gold and platinum coins replace it as trade money, and orbs stay crafting currency |
+| Economy | Numismatics | Its coins cut: copper, silver and gold coins and diamond chips are trade money, and orbs stay crafting currency. Its machines (vendors, depositors, bank cards) are back on the four coins (#507) |
 
 Not on 1.21.1, so they're out unless we port them: Destroy (1.20.1), Northstar (1.20.1), Interactive (1.20.1), Steam 'n' Rails official (1.20.1), Dynamic Village (1.20.1), Blazing Hot (1.20.1). Destroy's kinetic parts are on 1.21.1 as Petrol's Parts.
 

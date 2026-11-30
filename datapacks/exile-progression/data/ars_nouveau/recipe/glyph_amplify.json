@@ -1,0 +1,19 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "tag": "c:gems/source"
+    },
+    {
+      "tag": "c:gems/source"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_amplify"
+  },
+  "type": "ars_nouveau:glyph"
+}

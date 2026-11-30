@@ -1,0 +1,10 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "particle": "terramity:block/dungeon_bricks",
+    "bottom": "terramity:block/dungeon_bricks",
+    "top": "terramity:block/dungeon_bricks",
+    "side": "terramity:block/dungeon_bricks"
+  },
+  "render_type": "solid"
+}

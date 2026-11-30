@@ -1,0 +1,119 @@
+package com.cybersicilian.exile_core.power;
+
+import com.cybersicilian.exile.rules.units.ResonancePower;
+import com.cybersicilian.exile_core.compat.resonance.LiquidResonance;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.EnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+
+/**
+ * The Resonance Coil's tank and FE buffer. Each server tick it burns what {@link ResonancePower#burn} allows, then
+ * pushes FE to every neighbour that takes it. Its faces only take Resonance and only give FE: one way.
+ */
+public class ResonanceCoilBlockEntity extends BlockEntity {
+    private final FluidTank tank = new FluidTank(ResonancePower.TANK_MB, LiquidResonance::is) {
+        @Override
+        protected void onContentsChanged() { setChanged(); }
+    };
+    private final Buffer energy = new Buffer();
+    private final IFluidHandler fluidFace = new FillOnly(tank);
+
+    public ResonanceCoilBlockEntity(BlockPos pos, BlockState state) {
+        super(ResonanceCoil.BE.get(), pos, state);
+    }
+
+    IFluidHandler fluidFace() { return fluidFace; }
+
+    IEnergyStorage energyFace() { return energy; }
+
+    /** Resonance in the tank, in mB. */
+    public int resonance() { return tank.getFluidAmount(); }
+
+    /** FE in the buffer. */
+    public int energy() { return energy.getEnergyStored(); }
+
+    static void serverTick(Level level, BlockPos pos, BlockState state, ResonanceCoilBlockEntity be) {
+        be.tick(level, pos);
+    }
+
+    /** One tick: burn, then push. Public for the GameTest. */
+    public void tick(Level level, BlockPos pos) {
+        int mb = ResonancePower.burn(tank.getFluidAmount(), energy.getEnergyStored(), energy.getMaxEnergyStored());
+        if (mb > 0) {
+            tank.drain(mb, IFluidHandler.FluidAction.EXECUTE);
+            energy.make(ResonancePower.fe(mb));
+            setChanged();
+        }
+        for (Direction d : Direction.values()) {
+            if (energy.getEnergyStored() <= 0) return;
+            IEnergyStorage out = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos.relative(d), d.getOpposite());
+            if (out == null || !out.canReceive()) continue;
+            int sent = out.receiveEnergy(energy.getEnergyStored(), false);
+            if (sent > 0) energy.extractEnergy(sent, false);
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("tank", tank.writeToNBT(registries, new CompoundTag()));
+        tag.putInt("energy", energy.getEnergyStored());
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        tank.readFromNBT(registries, tag.getCompound("tank"));
+        energy.set(tag.getInt("energy"));
+    }
+
+    /** The FE buffer: neighbours may take from it, never put into it. */
+    private final class Buffer extends EnergyStorage {
+        Buffer() { super(ResonancePower.BUFFER_FE, 0, ResonancePower.BUFFER_FE); }
+
+        void make(int fe) { energy = Math.min(capacity, energy + fe); }
+
+        void set(int fe) { energy = Math.max(0, Math.min(capacity, fe)); }
+
+        @Override
+        public int extractEnergy(int amount, boolean simulate) {
+            int taken = super.extractEnergy(amount, simulate);
+            if (taken > 0 && !simulate) setChanged();
+            return taken;
+        }
+    }
+
+    /** The tank as a pipe sees it: Liquid Resonance in, nothing out. */
+    private record FillOnly(FluidTank tank) implements IFluidHandler {
+        @Override
+        public int getTanks() { return 1; }
+
+        @Override
+        public FluidStack getFluidInTank(int i) { return tank.getFluid(); }
+
+        @Override
+        public int getTankCapacity(int i) { return tank.getCapacity(); }
+
+        @Override
+        public boolean isFluidValid(int i, FluidStack stack) { return LiquidResonance.is(stack); }
+
+        @Override
+        public int fill(FluidStack stack, FluidAction action) { return tank.fill(stack, action); }
+
+        @Override
+        public FluidStack drain(FluidStack stack, FluidAction action) { return FluidStack.EMPTY; }
+
+        @Override
+        public FluidStack drain(int max, FluidAction action) { return FluidStack.EMPTY; }
+    }
+}

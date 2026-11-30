@@ -1,5 +1,6 @@
 package rearth.oritech.item.tools.armor;
 
+import rearth.oritech.util.EnergyUnits;
 import dev.architectury.fluid.FluidStack;
 import dev.architectury.hooks.fluid.FluidStackHooks;
 import net.minecraft.ChatFormatting;
@@ -196,7 +197,7 @@ public interface BaseJetpackItem extends OritechEnergyItem, FluidApi.ItemProvide
     
     default void addJetpackTooltip(ItemStack stack, List<Component> tooltip, boolean includeEnergy) {
         
-        var text = Component.translatable("tooltip.oritech.energy_indicator", TooltipHelper.getEnergyText(this.getStoredEnergy(stack)), TooltipHelper.getEnergyText(this.getEnergyCapacity(stack)));
+        var text = Component.translatable("tooltip.oritech.energy_indicator", EnergyUnits.joules(this.getStoredEnergy(stack)), EnergyUnits.joules(this.getEnergyCapacity(stack)));
         if (includeEnergy) tooltip.add(text.withStyle(ChatFormatting.GOLD));
         
         var container = getStoredFluid(stack);

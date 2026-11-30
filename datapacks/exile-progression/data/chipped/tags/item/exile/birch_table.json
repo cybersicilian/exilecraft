@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:birch_big_table",
+      "required": false
+    },
+    {
+      "id": "candlelight:birch_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:birch_table",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:table_birch",
+      "required": false
+    }
+  ]
+}

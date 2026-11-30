@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.interaction;
 
+import rearth.oritech.util.EnergyUnits;
+import rearth.oritech.util.Cues;
 import dev.architectury.registry.menu.ExtendedMenuProvider;
 import dev.architectury.registry.menu.MenuRegistry;
 import net.minecraft.ChatFormatting;
@@ -85,7 +87,7 @@ public class PowerPoleBlock extends Block implements EntityBlock {
             }
             
             if (!isAssembled) {
-                player.sendSystemMessage(Component.translatable("message.oritech.machine.missing_core"));
+                Cues.want(player, pos, new net.minecraft.world.item.ItemStack(rearth.oritech.init.BlockContent.MACHINE_CORE_1));
                 return InteractionResult.SUCCESS;
             }
             
@@ -148,7 +150,7 @@ public class PowerPoleBlock extends Block implements EntityBlock {
         if (showExtra) {
             tooltip.add(Component.translatable("tooltip.oritech.power_pole.1").withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.translatable("tooltip.oritech.power_pole.2").withStyle(ChatFormatting.GRAY));
-            tooltip.add(Component.translatable("tooltip.oritech.power_pole.3", OritechConfig.poleConfig.minRange.get(), OritechConfig.poleConfig.maxRange.get(), TooltipHelper.getEnergyText(OritechConfig.poleConfig.energyCapacity.get())).withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("tooltip.oritech.power_pole.3", OritechConfig.poleConfig.minRange.get(), OritechConfig.poleConfig.maxRange.get(), EnergyUnits.watts(OritechConfig.poleConfig.energyCapacity.get())).withStyle(ChatFormatting.GRAY));
         }
     }
 }

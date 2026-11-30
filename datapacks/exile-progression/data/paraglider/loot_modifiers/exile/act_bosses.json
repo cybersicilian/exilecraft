@@ -1,0 +1,70 @@
+{
+  "type": "paraglider:spirit_orb",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "exile_frontier:entities/tolling_ring"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "exile_frontier:entities/foundry_keeper"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "exile_frontier:entities/slag_regent"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "exile_frontier:entities/gale_orrery"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "mowziesmobs:entities/ferrous_wroughtnaut"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "mowziesmobs:entities/frostmaw"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "mowziesmobs:entities/umvuthi"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "mowziesmobs:entities/sculptor"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "irons_spellbooks:entities/dead_king"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "irons_spellbooks:entities/fire_boss"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "aquamirae:entities/captain_cornelia"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:entities/warden"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "botania:entities/gaia_guardian"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "neovitae:entities/foreman"
+        }
+      ]
+    },
+    {
+      "condition": "minecraft:killed_by_player"
+    }
+  ],
+  "count": 4
+}

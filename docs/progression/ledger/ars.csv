@@ -1,0 +1,362 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+ars_nouveau,mechanic:composed_spells,"Ars spell book: forms, effects and augments",mechanic,3,Novice book (Act 3); apprentice Act 5; archmage Act 8,,channeling,15,keep,none,,"Composed spells, utility and damage (magic-roots Cast; docs/progression/spellcraft.md, #528); casting should train Channeling (#99, Resonance Bridge adapter 3)"
+ars_nouveau,mechanic:ars_mana_bar,Ars' own mana bar,mechanic,3,the spell book,,channeling,15,hook,core-hook,"Resonance Bridge (Exile Core, #382) adapter 1: Ars' mana capability reads and writes Iron's pool","Stand-in until the bridge: Ars keeps its own bar (base 100, book tiers add)"
+ars_nouveau,mechanic:glyph_xp_cost,Glyph cost at the scribe's table,mechanic,3,Glyph recipes cost 27/55/160 XP points,ars_nouveau:scribes_table,arcana,15,hook,core-hook,Resonance via XpBridge (#81),No vanilla XP: every kept glyph recipe has exp 0 now so it can be made; the hook puts a Resonance price back
+ars_nouveau,mechanic:source_in_jars,Source in jars (Source = Resonance),mechanic,3,Source jar,,,,keep,core-hook,"Resonance Bridge (Exile Core, #382) adapter 2: jars expose Liquid Resonance to Create pipes","Sourcelinks, the imbuement chamber and relays are cut, so nothing fills a jar until the bridge. Kept apparatus recipes cost no Source; the rituals that drain Source while running wait for it (rows below); Landed 2026-11-29 (#384, Exile Core compat/ars/SourceJars)"
+ars_nouveau,mechanic:school_reagents,School glyphs take Iron's school reagent,mechanic,3,irons_spellbooks:<school>_focus in the glyph recipe,ars_nouveau:scribes_table,arcana,15,recipe,datapack,,"Fire: Ignite, Smelt, Firework. Ice: Freeze, Bubble, Conjure Water. Nature: Grow, Snare. Evocation: Gust, Wind Burst, Launch, Gravity, Wololo. Holy: Dispel. Ender: Blink, Ender Inventory, Intangible. Eldritch: Sense Magic, Rewind"
+ars_nouveau,mechanic:arcana_xp,Arcana XP for shaping,mechanic,3,"scribe's table, apparatus, ritual brazier, mana pool",,arcana,15,hook,core-hook,"Resonance Bridge (Exile Core, #382) adapter 3 (#99)",
+ars_nouveau,mechanic:ars_enchantments,"Ars enchantments: mana boost, mana regen, reactive",mechanic,-,Not offered: see replaced_by,,,,cut,datapack,"Apothic Enchanting; the pool grows from gear traits, implants and Resonant Soul",Apparatus enchanting recipes (96) and reactive_1 off. Vanilla family: drop them from #minecraft:non_treasure and #minecraft:tradeable
+ars_nouveau,mechanic:dungeon_loot,Ars dungeon loot modifier,mechanic,-,Not offered: see replaced_by,,,,cut,datapack,Act-appropriate structure loot,"Put source gems, critter shards, warp scrolls and caster tomes in Act 0 chests; never fires now (conditions can't match)"
+ars_nouveau,mechanic:warp_portals,Warp portals,mechanic,-,Not offered: see replaced_by,,,,cut,config,irons_spellbooks:portal_frame (Act 8),enableWarpPortals = false
+ars_nouveau,mechanic:shady_wizard,Shady wizard villager,mechanic,-,Not offered: see replaced_by,,,,cut,config,Exile Commons market,Emerald trades; shadyVillagerEnabled = false
+ars_nouveau,mechanic:budding_conversion,Amethyst golem turns amethyst blocks into budding amethyst,mechanic,-,Not offered: see replaced_by,,,,cut,datapack,amethyst geodes (finite),An endless amethyst source before Act 7
+ars_nouveau,mechanic:summons,"Ars summons (wolves, steed, skeletons, vexes, decoy, animated blocks)",mechanic,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),
+ars_nouveau,mechanic:spell_entities,"Spell projectiles, orbits, lingers and walls",mechanic,3,the spell that makes them,,,,keep,none,,"Technical entities: spell_proj, arcing/homing/follow_proj, orbit, linger, spike, bubble, spell_arrow, flying_item, an_lightning, enchanted_* blocks, scryer_camera, ritual, fangs"
+ars_nouveau,mechanic:chimera_griefing,Wilden Chimera dive bomb,mechanic,5,the Chimera,,,,config,config,,destructiveDiveBomb = false
+ars_nouveau,ars_nouveau:novice_spell_book,Novice Spell Book,item,3,"A book, two source gems and two bronze ingots",exile:arcana_bench,arcana,15,recipe,datapack,,Was a book and four iron tools (cut gear). Tier I glyphs. The worn-notebook alternate is off (one recipe)
+ars_nouveau,ars_nouveau:apprentice_spell_book,Apprentice Spell Book,item,5,"Novice book, obsidian, three cobalt, two source blocks, two blaze rods",exile:arcana_bench,arcana,30,recipe,datapack,,Was diamonds and quartz blocks (diamonds are Act 6). Tier II glyphs
+ars_nouveau,ars_nouveau:archmage_spell_book,Archmage Spell Book,item,8,"Apprentice book, the ender reagent, three platinum, a nether star, a wilden tribute, two source blocks",exile:arcana_bench,arcana,55,recipe,datapack,,Was emeralds and a totem. Tier III glyphs
+ars_nouveau,ars_nouveau:creative_spell_book,Creative Spell Book,item,0,Creative only,,,,hide,datapack,,
+ars_nouveau,ars_nouveau:caster_tome,Caster Tome,item,-,Not offered: see replaced_by,,,,cut,datapack,irons_spellbooks scrolls (the loot spells),"Loot-only premade spells; spawnTomes = false, 50 tome recipes off"
+ars_nouveau,ars_nouveau:worn_notebook,Worn Notebook,item,3,Lapis and a book,exile:arcana_bench,,,keep,none,,Ars' guide stays until the Ledger holds it (#45). spawnBook = false: crafted when Ars opens
+ars_nouveau,ars_nouveau:scribes_table,Scribe's Table,block,3,"Archwood, gold nuggets and a source gem",exile:carpentry_bench,arcana,15,recipe,datapack,,Glyphs are crafted here. The source gem (Resonium) keeps it at Act 3
+ars_nouveau,ars_nouveau:annotated_codex,Annotated Codex,item,3,Blank parchment and leather,ars_nouveau:scribes_table,arcana,15,keep,none,,Copies glyph unlocks between players
+ars_nouveau,ars_nouveau:blank_parchment,Blank Parchment,item,3,Paper and magebloom fiber,,arcana,15,keep,none,,
+ars_nouveau,ars_nouveau:spell_parchment,Spell Parchment,item,3,Inscribed at the scribe's table,ars_nouveau:scribes_table,arcana,15,keep,none,,
+ars_nouveau,ars_nouveau:glyph,Glyph (generic),item,0,Not obtainable: a model item,,,,hide,datapack,,
+ars_nouveau,ars_nouveau:debug,Debug,item,0,Creative only,,,,hide,datapack,,
+ars_nouveau,ars_nouveau:glyph_projectile,Glyph: Projectile,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook); starter glyph
+ars_nouveau,ars_nouveau:glyph_touch,Glyph: Touch,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook); starter glyph
+ars_nouveau,ars_nouveau:glyph_self,Glyph: Self,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); starter glyph; the iron chestplate (cut gear) becomes an armor stand
+ars_nouveau,ars_nouveau:glyph_underfoot,Glyph: Underfoot,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); iron boots (cut gear) become leather
+ars_nouveau,ars_nouveau:glyph_pantomime,Glyph: Pantomime,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_rune,Glyph: Rune,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_orbit,Glyph: Orbit,item,8,"Tier III glyph (book, Act 8)",ars_nouveau:scribes_table,arcana,55,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_linger,Glyph: Linger,item,8,"Tier III glyph (book, Act 8)",ars_nouveau:scribes_table,arcana,55,gate,datapack,,exp 0 (XP cost becomes a hook); dragon's breath (Act 8)
+ars_nouveau,ars_nouveau:glyph_wall,Glyph: Wall,item,8,"Tier III glyph (book, Act 8)",ars_nouveau:scribes_table,arcana,55,gate,datapack,,exp 0 (XP cost becomes a hook); dragon's breath (Act 8)
+ars_nouveau,ars_nouveau:glyph_burst,Glyph: Burst,item,8,"Tier III glyph (book, Act 8)",ars_nouveau:scribes_table,arcana,55,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_break,Glyph: Break,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); starter glyph; the iron pickaxe (cut gear) becomes bronze and flint
+ars_nouveau,ars_nouveau:glyph_harvest,Glyph: Harvest,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); the iron hoe (cut gear) becomes seeds
+ars_nouveau,ars_nouveau:glyph_place_block,Glyph: Place Block,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_pickup,Glyph: Pickup,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_interact,Glyph: Interact,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_toss,Glyph: Toss,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_rotate,Glyph: Rotate,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_name,Glyph: Name,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_redstone_signal,Glyph: Redstone Signal,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_delay,Glyph: Delay,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_cut,Glyph: Cut,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); shears and iron sword (cut gear) become iron
+ars_nouveau,ars_nouveau:glyph_evaporate,Glyph: Evaporate,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook); sponges (Act 3)
+ars_nouveau,ars_nouveau:glyph_exchange,Glyph: Exchange,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook); the emerald block (no emeralds) becomes two source gems
+ars_nouveau,ars_nouveau:glyph_phantom_block,Glyph: Phantom Block,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_prestidigitation,Glyph: Prestidigitation,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_light,Glyph: Light,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_leap,Glyph: Leap,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook); wilden wings (Act 3 dens)
+ars_nouveau,ars_nouveau:glyph_pull,Glyph: Pull,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); the fishing rod (cut gear) becomes a lead and string
+ars_nouveau,ars_nouveau:glyph_slowfall,Glyph: Slowfall,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_glide,Glyph: Glide,item,8,"Tier III glyph (book, Act 8)",ars_nouveau:scribes_table,arcana,55,gate,datapack,,exp 0 (XP cost becomes a hook); elytra (Act 8)
+ars_nouveau,ars_nouveau:glyph_bounce,Glyph: Bounce,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:reset,Glyph: Reset,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_ignite,Glyph: Ignite,item,4,"Tier I glyph (book, Act 3); fire reagent (school opens Act 4)",ars_nouveau:scribes_table,arcana,22,recipe,datapack,,exp 0 (XP cost becomes a hook); flint and steel (cut gear) becomes flint
+ars_nouveau,ars_nouveau:glyph_smelt,Glyph: Smelt,item,5,"Tier II glyph (book, Act 5); fire reagent (school opens Act 4)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_firework,Glyph: Firework,item,5,"Tier II glyph (book, Act 5); fire reagent (school opens Act 4)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_freeze,Glyph: Freeze,item,3,"Tier I glyph (book, Act 3); ice reagent (school opens Act 2)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_bubble,Glyph: Bubble,item,3,"Tier I glyph (book, Act 3); ice reagent (school opens Act 2)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_conjure_water,Glyph: Conjure Water,item,7,"Tier II glyph (book, Act 5); ice reagent (school opens Act 2); Act 7 material",ars_nouveau:scribes_table,arcana,46,recipe,datapack,,"exp 0 (XP cost becomes a hook); places water sources: an infinite source, so it waits for Act 7 (certus)"
+ars_nouveau,ars_nouveau:glyph_grow,Glyph: Grow,item,5,"Tier II glyph (book, Act 5); nature reagent (school opens Act 2)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook); one seed fewer to fit the reagent
+ars_nouveau,ars_nouveau:glyph_snare,Glyph: Snare,item,3,"Tier I glyph (book, Act 3); nature reagent (school opens Act 2)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_gust,Glyph: Gust,item,3,"Tier I glyph (book, Act 3); evocation reagent (school opens Act 1)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_wind_burst,Glyph: Wind Burst,item,3,"Tier I glyph (book, Act 3); evocation reagent (school opens Act 1)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); wind charges (Act 3)
+ars_nouveau,ars_nouveau:glyph_launch,Glyph: Launch,item,3,"Tier I glyph (book, Act 3); evocation reagent (school opens Act 1)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_gravity,Glyph: Gravity,item,5,"Tier II glyph (book, Act 5); evocation reagent (school opens Act 1)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:wololo,Glyph: Wololo,item,3,"Tier I glyph (book, Act 3); evocation reagent (school opens Act 1)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); Iron's has Wololo in evocation
+ars_nouveau,ars_nouveau:glyph_dispel,Glyph: Dispel,item,3,"Tier I glyph (book, Act 3); holy reagent (school opens Act 2)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_blink,Glyph: Blink,item,8,"Tier III glyph (book, Act 8); ender reagent (school opens Act 8)",ars_nouveau:scribes_table,arcana,55,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_ender_inventory,Glyph: Ender Inventory,item,8,"Tier II glyph (book, Act 5); ender reagent (school opens Act 8)",ars_nouveau:scribes_table,arcana,55,recipe,datapack,,exp 0 (XP cost becomes a hook); ender chest (Act 8)
+ars_nouveau,ars_nouveau:glyph_intangible,Glyph: Intangible,item,8,"Tier III glyph (book, Act 8); ender reagent (school opens Act 8)",ars_nouveau:scribes_table,arcana,55,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_sense_magic,Glyph: Sense Magic,item,6,"Tier II glyph (book, Act 5); eldritch reagent (school opens Act 6)",ars_nouveau:scribes_table,arcana,38,recipe,datapack,,exp 0 (XP cost becomes a hook); starbuncle shards (Starbuncle cut) become a spyglass
+ars_nouveau,ars_nouveau:rewind,Glyph: Rewind,item,8,"Tier III glyph (book, Act 8); eldritch reagent (school opens Act 6)",ars_nouveau:scribes_table,arcana,55,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_amplify,Glyph: Amplify,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); the diamond pickaxe (cut gear) becomes source gems
+ars_nouveau,ars_nouveau:glyph_randomize,Glyph: Randomize,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_sensitive,Glyph: Sensitive,item,3,"Tier I glyph (book, Act 3)",ars_nouveau:scribes_table,arcana,15,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_aoe,Glyph: Aoe,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_accelerate,Glyph: Accelerate,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_decelerate,Glyph: Decelerate,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_dampen,Glyph: Dampen,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_duration_down,Glyph: Duration Down,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_extend_time,Glyph: Extend Time,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_extract,Glyph: Extract,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook); the emerald (no emeralds) becomes wool
+ars_nouveau,ars_nouveau:glyph_fortune,Glyph: Fortune,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_pierce,Glyph: Pierce,item,5,"Tier II glyph (book, Act 5)",ars_nouveau:scribes_table,arcana,30,gate,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_split,Glyph: Split,item,8,"Tier III glyph (book, Act 8)",ars_nouveau:scribes_table,arcana,55,recipe,datapack,,exp 0 (XP cost becomes a hook); the relay splitter (relays cut) becomes quartz
+ars_nouveau,ars_nouveau:glyph_harm,Glyph: Harm,item,3,"Tier I glyph (book, Act 3); evocation reagent (school opens Act 1)",ars_nouveau:scribes_table,arcana,15,recipe,datapack,,exp 0 (XP cost becomes a hook); the cantrip (starter glyph); three iron swords (cut gear) become iron and flint
+ars_nouveau,ars_nouveau:glyph_flare,Glyph: Flare,item,5,"Tier II glyph (book, Act 5); fire reagent (school opens Act 4)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook); flint and steel (cut gear) becomes flint
+ars_nouveau,ars_nouveau:glyph_fangs,Glyph: Fangs,item,8,"Tier III glyph (book, Act 8); evocation reagent (school opens Act 1)",ars_nouveau:scribes_table,arcana,55,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_cold_snap,Glyph: Cold Snap,item,5,"Tier II glyph (book, Act 5); ice reagent (school opens Act 2)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_wither,Glyph: Wither,item,8,"Tier III glyph (book, Act 8); blood reagent (school opens Act 5)",ars_nouveau:scribes_table,arcana,55,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_hex,Glyph: Hex,item,8,"Tier III glyph (book, Act 8); eldritch reagent (school opens Act 6)",ars_nouveau:scribes_table,arcana,55,recipe,datapack,,"exp 0 (XP cost becomes a hook); a curse: eldritch, not blood (Spellcraft)"
+ars_nouveau,ars_nouveau:glyph_explosion,Glyph: Explosion,item,5,"Tier II glyph (book, Act 5); fire reagent (school opens Act 4)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_lightning,Glyph: Lightning,item,8,"Tier III glyph (book, Act 8); lightning reagent (school opens Act 1)",ars_nouveau:scribes_table,arcana,55,recipe,datapack,,exp 0 (XP cost becomes a hook)
+ars_nouveau,ars_nouveau:glyph_crush,Glyph: Crush,item,5,"Tier II glyph (book, Act 5); nature reagent (school opens Act 2)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook); its 26 crush recipes stay off: crushing ore is Create's job; Create's piston replaces the cut vanilla one
+ars_nouveau,ars_nouveau:glyph_wind_shear,Glyph: Wind Shear,item,5,"Tier II glyph (book, Act 5); evocation reagent (school opens Act 1)",ars_nouveau:scribes_table,arcana,30,recipe,datapack,,exp 0 (XP cost becomes a hook); three iron swords (cut gear) become iron and a feather
+ars_nouveau,ars_nouveau:glyph_summon_wolves,Glyph: Summon Wolves,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),"summon glyph: Summoning is Iron's summons and our constructs. Recipe off, glyph disabled in config/ars_nouveau/glyph_summon_wolves.toml"
+ars_nouveau,ars_nouveau:glyph_summon_steed,Glyph: Summon Steed,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),"summon glyph: Summoning is Iron's summons and our constructs. Recipe off, glyph disabled in config/ars_nouveau/glyph_summon_steed.toml"
+ars_nouveau,ars_nouveau:glyph_summon_undead,Glyph: Summon Undead,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),"summon glyph: Summoning is Iron's summons and our constructs. Recipe off, glyph disabled in config/ars_nouveau/glyph_summon_undead.toml"
+ars_nouveau,ars_nouveau:glyph_summon_vex,Glyph: Summon Vex,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),"summon glyph: Summoning is Iron's summons and our constructs. Recipe off, glyph disabled in config/ars_nouveau/glyph_summon_vex.toml"
+ars_nouveau,ars_nouveau:glyph_summon_decoy,Glyph: Summon Decoy,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),"summon glyph: Summoning is Iron's summons and our constructs. Recipe off, glyph disabled in config/ars_nouveau/glyph_summon_decoy.toml"
+ars_nouveau,ars_nouveau:glyph_animate_block,Glyph: Animate Block,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),"summon glyph: Summoning is Iron's summons and our constructs. Recipe off, glyph disabled in config/ars_nouveau/glyph_animate_block.toml; animates a block to fight for you: a summon"
+ars_nouveau,ars_nouveau:glyph_heal,Glyph: Heal,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's Heal and Greater Heal (holy),"repeats Iron's Heal (holy); healing is a fight spell. Recipe off, glyph disabled in config/ars_nouveau/glyph_heal.toml; design call 2"
+ars_nouveau,ars_nouveau:glyph_invisibility,Glyph: Invisibility,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's Invisibility (evocation),"repeats Iron's Invisibility (evocation). Recipe off, glyph disabled in config/ars_nouveau/glyph_invisibility.toml; design call 2"
+ars_nouveau,ars_nouveau:glyph_fell,Glyph: Fell,item,-,Not offered: see replaced_by,,,,cut,datapack,dynamictrees felling,"repeats Dynamic Trees' whole-tree felling, the one felling system. Recipe off, glyph disabled in config/ars_nouveau/glyph_fell.toml; design call 2"
+ars_nouveau,ars_nouveau:glyph_craft,Glyph: Craft,item,-,Not offered: see replaced_by,,,,cut,datapack,exile:workbench and the crafting stations (#20),"a crafting grid anywhere skips the crafting stations (#20). Recipe off, glyph disabled in config/ars_nouveau/glyph_craft.toml; design call 2"
+ars_nouveau,ars_nouveau:glyph_infuse,Glyph: Infuse,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core flasks (#63),"applies brewed potions, which the pack doesn't make (Exile Core flasks, #63). Recipe off, glyph disabled in config/ars_nouveau/glyph_infuse.toml; design call 2"
+ars_nouveau,ars_nouveau:source_gem,Source Gem,item,3,"Resonium infused in Botania's mana pool (5,000 mana)",botania:mana_pool,arcana,15,recipe,datapack,,The first piece that holds charge (rule 2). Amethyst and lapis imbuement off
+ars_nouveau,ars_nouveau:source_gem_block,Source Gem Block,block,3,Four source gems,,,,keep,none,,The amethyst-block imbuement is off
+ars_nouveau,ars_nouveau:source_jar,Source Jar,block,3,"Glass, archwood slabs and a source gem",exile:workbench,arcana,15,recipe,datapack,,The Ars vessel (magic-roots Hold); filled through the bridge's fluid face (mechanic:source_in_jars)
+ars_nouveau,ars_nouveau:creative_source_jar,Creative Source Jar,block,0,Creative only,,,,hide,datapack,,
+ars_nouveau,ars_nouveau:bucket_of_source,Bucket of Source,item,3,A Source jar,,,,keep,core-hook,"Liquid Resonance (Resonance Bridge adapter 2, #382)","Source as a fluid; becomes Liquid Resonance; Landed 2026-11-29 (#384, Exile Core compat/ars/SourceJars)"
+ars_nouveau,ars_nouveau:air_essence,Air Essence,item,3,"A source gem infused over minecraft:white_wool (20,000 mana)",botania:mana_pool,arcana,15,recipe,datapack,,Was the imbuement chamber with three pedestal items (design call 1)
+ars_nouveau,ars_nouveau:abjuration_essence,Abjuration Essence,item,3,"A source gem infused over minecraft:calcite (20,000 mana)",botania:mana_pool,arcana,15,recipe,datapack,,Was the imbuement chamber with three pedestal items (design call 1)
+ars_nouveau,ars_nouveau:conjuration_essence,Conjuration Essence,item,3,"A source gem infused over botania:conjuration_catalyst (20,000 mana)",botania:mana_pool,arcana,15,recipe,datapack,,Was the imbuement chamber with three pedestal items (design call 1)
+ars_nouveau,ars_nouveau:earth_essence,Earth Essence,item,3,"A source gem infused over minecraft:rooted_dirt (20,000 mana)",botania:mana_pool,arcana,15,recipe,datapack,,Was the imbuement chamber with three pedestal items (design call 1)
+ars_nouveau,ars_nouveau:fire_essence,Fire Essence,item,3,"A source gem infused over minecraft:magma_block (20,000 mana)",botania:mana_pool,arcana,15,recipe,datapack,,Was the imbuement chamber with three pedestal items (design call 1)
+ars_nouveau,ars_nouveau:manipulation_essence,Manipulation Essence,item,3,"A source gem infused over botania:alchemy_catalyst (20,000 mana)",botania:mana_pool,arcana,15,recipe,datapack,,Was the imbuement chamber with three pedestal items (design call 1)
+ars_nouveau,ars_nouveau:water_essence,Water Essence,item,3,"A source gem infused over minecraft:packed_ice (20,000 mana)",botania:mana_pool,arcana,15,recipe,datapack,,Was the imbuement chamber with three pedestal items (design call 1)
+ars_nouveau,ars_nouveau:imbuement_chamber,Imbuement Chamber,block,-,Not offered: see replaced_by,,,,cut,datapack,botania:mana_pool,Its recipes are mana pool infusions now (magic-roots Shape)
+ars_nouveau,ars_nouveau:agronomic_sourcelink,Agronomic Sourcelink,block,-,Not offered: see replaced_by,,,,cut,datapack,"Botania generating flowers (the garden, magic-roots Draw)",Each turned a world event into Source; the garden and the blood altar own Draw
+ars_nouveau,ars_nouveau:alchemical_sourcelink,Alchemical Sourcelink,block,-,Not offered: see replaced_by,,,,cut,datapack,"Botania generating flowers (the garden, magic-roots Draw)",Each turned a world event into Source; the garden and the blood altar own Draw
+ars_nouveau,ars_nouveau:mycelial_sourcelink,Mycelial Sourcelink,block,-,Not offered: see replaced_by,,,,cut,datapack,"Botania generating flowers (the garden, magic-roots Draw)",Each turned a world event into Source; the garden and the blood altar own Draw
+ars_nouveau,ars_nouveau:vitalic_sourcelink,Vitalic Sourcelink,block,-,Not offered: see replaced_by,,,,cut,datapack,neovitae blood altar,Each turned a world event into Source; the garden and the blood altar own Draw
+ars_nouveau,ars_nouveau:volcanic_sourcelink,Volcanic Sourcelink,block,-,Not offered: see replaced_by,,,,cut,datapack,"Botania generating flowers (the garden, magic-roots Draw)",Each turned a world event into Source; the garden and the blood altar own Draw
+ars_nouveau,ars_nouveau:relay,Relay,block,-,Not offered: see replaced_by,,,,cut,datapack,Create fluid pipes and Botania mana spreaders (magic-roots Hold),Source relays duplicate the carrier
+ars_nouveau,ars_nouveau:relay_collector,Relay Collector,block,-,Not offered: see replaced_by,,,,cut,datapack,Create fluid pipes and Botania mana spreaders (magic-roots Hold),Source relays duplicate the carrier
+ars_nouveau,ars_nouveau:relay_deposit,Relay Deposit,block,-,Not offered: see replaced_by,,,,cut,datapack,Create fluid pipes and Botania mana spreaders (magic-roots Hold),Source relays duplicate the carrier
+ars_nouveau,ars_nouveau:relay_splitter,Relay Splitter,block,-,Not offered: see replaced_by,,,,cut,datapack,Create fluid pipes and Botania mana spreaders (magic-roots Hold),Source relays duplicate the carrier
+ars_nouveau,ars_nouveau:relay_warp,Relay Warp,block,-,Not offered: see replaced_by,,,,cut,datapack,Create fluid pipes and Botania mana spreaders (magic-roots Hold),Source relays duplicate the carrier
+ars_nouveau,ars_nouveau:brazier_relay,Brazier Relay,block,-,Not offered: see replaced_by,,,,cut,datapack,Create fluid pipes and Botania mana spreaders (magic-roots Hold),Source relays duplicate the carrier
+ars_nouveau,ars_nouveau:crystallizer,Crystallizer,block,-,Not offered: see replaced_by,,,,cut,datapack,botania:mana_pool,"Block only, no item or recipe (old Source machine)"
+ars_nouveau,ars_nouveau:summoning_crystal,Summoning Crystal,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:mana_pool,No recipe (old Source machine)
+ars_nouveau,ars_nouveau:ritual,Ritual block (legacy),block,-,Not offered: see replaced_by,,,,cut,datapack,ars_nouveau:ritual_brazier,Block only; the brazier is the ritual block
+ars_nouveau,ars_nouveau:enchanting_apparatus,Enchanting Apparatus,block,4,"Sourcestone, gold and a steel ingot",exile:arcana_bench,arcana,22,recipe,datapack,,THE assembly station (magic-roots Shape): Botania's and Neo Vitae's multi-item recipes move onto it. Was a diamond (Act 6)
+ars_nouveau,ars_nouveau:arcane_core,Arcane Core,block,4,"Sourcestone, gold, a source gem",,arcana,22,keep,none,,The apparatus' base
+ars_nouveau,ars_nouveau:arcane_pedestal,Arcane Pedestal,block,3,"Sourcestone, gold nuggets, a source gem",,arcana,15,keep,none,,
+ars_nouveau,ars_nouveau:arcane_platform,Arcane Platform,block,3,A pedestal,,arcana,15,keep,none,,
+ars_nouveau,ars_nouveau:dominion_wand,Dominion Wand,item,4,"Apparatus: stick, two source gems, gold",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,"Links jars, turrets and golems"
+ars_nouveau,ars_nouveau:ring_of_potential,Ring of Potential,item,3,Iron nuggets and a source gem,,arcana,15,keep,none,,Base for the ring of jumping
+ars_nouveau,ars_nouveau:jump_ring,Ring of Jumping,item,-,"Apparatus: ring of potential, wilden wings, air essence",ars_nouveau:enchanting_apparatus,arcana,22,cut,datapack,botania:cirrus_amulet,"Rule 1 (#432): one double jump at Act 4, the Cirrus Amulet on the way to the Flugel Tiara"
+ars_nouveau,ars_nouveau:enchanters_mirror,Enchanter's Mirror,item,4,"Apparatus: source block, glass, manipulation essence, archwood, gold",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,Casts its spell on the user
+ars_nouveau,ars_nouveau:enchanters_eye,Enchanter's Eye,item,4,"Apparatus: scryer's crystal, blaze powder, ender pearls",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
+ars_nouveau,ars_nouveau:jar_of_light,Jar of Light,block,4,"Apparatus: glass bottle, glowstone, redstone lamps",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
+ars_nouveau,ars_nouveau:decor_blossom,Decor Blossom,block,4,"Apparatus: spore blossom, conjuration essence",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
+ars_nouveau,ars_nouveau:shapers_focus,Focus of Block Shaping,item,6,"Apparatus: manipulation essence, gold, piston, slime block, diamond (Act 6)",ars_nouveau:enchanting_apparatus,arcana,38,keep,none,,A verb focus: spells move blocks as falling blocks
+ars_nouveau,ars_nouveau:scryers_crystal,Scryer's Crystal,block,4,Eye of ender and a source gem,,arcana,22,keep,none,,
+ars_nouveau,ars_nouveau:scryers_oculus,Scryer's Oculus,block,6,"Apparatus: eye of ender, observer, spyglass, source block, diamond (Act 6)",ars_nouveau:enchanting_apparatus,arcana,38,keep,none,,
+ars_nouveau,ars_nouveau:scryer_scroll,Scryer's Scroll,item,6,Bound at the oculus,,arcana,38,keep,none,,
+ars_nouveau,ars_nouveau:spell_sensor,Spell Sensor,block,6,Apparatus: sculk sensor (Act 6),ars_nouveau:enchanting_apparatus,arcana,38,keep,none,,
+ars_nouveau,ars_nouveau:basic_spell_turret,Basic Spell Turret,block,3,"Source gem, gold, redstone block",,arcana,15,keep,none,,Casts a touch spell on a signal; draws Source from jars (bridge)
+ars_nouveau,ars_nouveau:rotating_spell_turret,Rotating Spell Turret,block,3,A basic turret,,arcana,15,keep,none,,
+ars_nouveau,ars_nouveau:timer_spell_turret,Timer Spell Turret,block,4,"Apparatus: basic turret, clock",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
+ars_nouveau,ars_nouveau:spell_turret,Spell Turret,block,4,"Apparatus: basic turret, source block, blaze rods",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
+ars_nouveau,ars_nouveau:spell_prism,Spell Prism,block,4,"Gold, quartz block (Act 4), archwood",,arcana,22,keep,none,,
+ars_nouveau,ars_nouveau:void_prism,Void Prism,block,4,Obsidian around a spell prism,,arcana,22,keep,none,,
+ars_nouveau,ars_nouveau:redstone_relay,Redstone Relay,block,3,"Source block, gold and redstone",,arcana,15,keep,none,,"Wireless redstone, not a Source relay; Terraria-style wiring (#22) may retire it"
+ars_nouveau,ars_nouveau:item_detector,Item Detector,block,1,"Glass, an observer, archwood planks",,arcana,5,keep,none,,Redstone from an inventory's count
+ars_nouveau,recipe:ars_nouveau:spell_write,Spell writing on the apparatus,recipe,4,Apparatus,ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,"sourceCost 3000 (Ars' own, 3000 R): pipes fill jars (#384), restored by #509"
+ars_nouveau,recipe:ars_nouveau:*_armor_upgrade,Armor upgrades,recipe,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Ars armour is cut
+ars_nouveau,ars_nouveau:ritual_*,Ritual tablets,item,5,Tablets crafted from archwood logs and reagents; cast at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,
+ars_nouveau,ars_nouveau:ritual_brazier,Ritual Brazier,block,5,"Arcane pedestal, source block, three cobalt",exile:arcana_bench,arcana,30,recipe,datapack,,The one ritual system (magic-roots Shape); Neo Vitae's ritual stones are cut
+ars_nouveau,ars_nouveau:ritual_awakening,Ritual: awakening,item,5,Tablet at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,"Archwood trees become weald walkers; budding amethyst becomes amethyst golems (a second golem route, design call 7)"
+ars_nouveau,ars_nouveau:ritual_cloudshaping,Ritual: cloudshaping,item,5,Tablet at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,Weather
+ars_nouveau,ars_nouveau:ritual_moonfall,Ritual: moonfall,item,5,Tablet at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,Night; the alternate recipe is off
+ars_nouveau,ars_nouveau:ritual_sunrise,Ritual: sunrise,item,5,Tablet at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,Day; the alternate recipe is off
+ars_nouveau,ars_nouveau:ritual_flowering,Ritual: flowering,item,5,Tablet at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,Flowers and grass
+ars_nouveau,ars_nouveau:ritual_scrying,Ritual: scrying,item,5,Tablet at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,Sees an ore through blocks (10 scry recipes kept)
+ars_nouveau,ars_nouveau:ritual_wilden_summon,Ritual: wilden summon,item,5,Tablet at the brazier,ars_nouveau:ritual_brazier,arcana,30,keep,none,,"Wildens, or the Wilden Chimera with a spike, horn and wing (Act 5 boss); the alternate recipe is off"
+ars_nouveau,ars_nouveau:ritual_restoration,Ritual: restoration,item,5,Tablet at the brazier; needs Source in jars,ars_nouveau:ritual_brazier,arcana,30,hook,core-hook,"Resonance Bridge (Exile Core, #382) adapter 2 (Source in jars)",Heals nearby; drains Source while running
+ars_nouveau,ars_nouveau:ritual_sanctuary,Ritual: sanctuary,item,5,Tablet at the brazier; needs Source in jars,ars_nouveau:ritual_brazier,arcana,30,hook,core-hook,"Resonance Bridge (Exile Core, #382) adapter 2 (Source in jars)",Denies hostile spawns; drains Source
+ars_nouveau,ars_nouveau:ritual_gravity,Ritual: gravity,item,5,Tablet at the brazier; needs Source in jars,ars_nouveau:ritual_brazier,arcana,30,hook,core-hook,"Resonance Bridge (Exile Core, #382) adapter 2 (Source in jars)",Grounds flyers; drains Source
+ars_nouveau,ars_nouveau:ritual_animal_summon,Ritual: animal_summon,item,7,Tablet with certus quartz (Act 7): an infinite ritual,ars_nouveau:ritual_brazier,arcana,46,recipe,datapack,,Animals from nothing. Nothing infinite before Act 7
+ars_nouveau,ars_nouveau:ritual_conjure_island_desert,Ritual: conjure_island_desert,item,7,Tablet with certus quartz (Act 7): an infinite ritual,ars_nouveau:ritual_brazier,arcana,46,recipe,datapack,,Terrain from nothing. Nothing infinite before Act 7
+ars_nouveau,ars_nouveau:ritual_conjure_island_plains,Ritual: conjure_island_plains,item,7,Tablet with certus quartz (Act 7): an infinite ritual,ars_nouveau:ritual_brazier,arcana,46,recipe,datapack,,Terrain from nothing. Nothing infinite before Act 7
+ars_nouveau,ars_nouveau:ritual_forestation,Ritual: forestation,item,7,Tablet with certus quartz (Act 7): an infinite ritual,ars_nouveau:ritual_brazier,arcana,46,recipe,datapack,,Grown trees from nothing. Nothing infinite before Act 7
+ars_nouveau,ars_nouveau:ritual_fertility,Ritual: fertility,item,7,Tablet with certus quartz (Act 7): an infinite ritual,ars_nouveau:ritual_brazier,arcana,46,recipe,datapack,,Breeds animals; drains Source (bridge). Nothing infinite before Act 7
+ars_nouveau,ars_nouveau:ritual_containment,Ritual: containment,item,7,Tablet with certus quartz (Act 7): an infinite ritual,ars_nouveau:ritual_brazier,arcana,46,recipe,datapack,,Puts a mob in a jar; drains Source (bridge). Nothing infinite before Act 7
+ars_nouveau,ars_nouveau:ritual_warping,Ritual: warping,item,8,A warp scroll (Act 8),ars_nouveau:ritual_brazier,arcana,55,keep,none,,
+ars_nouveau,ars_nouveau:ritual_binding,Ritual: binding,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (familiars are cut),Made familiars
+ars_nouveau,ars_nouveau:ritual_burrowing,Ritual: burrowing,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_drill,Digs shafts to bedrock: a machine's job
+ars_nouveau,ars_nouveau:ritual_challenge,Ritual: challenge,item,-,Not offered: see replaced_by,,,,cut,datapack,vanilla raids (bad omen),Raids on demand for totems; needed an emerald block
+ars_nouveau,ars_nouveau:ritual_disintegration,Ritual: disintegration,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core skill XP; Resonance,Turns mobs into XP gems (no vanilla XP; a mob grinder)
+ars_nouveau,ars_nouveau:ritual_flight,Ritual: flight,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:flight_tiara (Act 9),Flight waits for Act 9
+ars_nouveau,ars_nouveau:ritual_harvest,Ritual: harvest,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_harvester,Auto-harvest: a machine's job
+ars_nouveau,ars_nouveau:ritual_overgrowth,Ritual: overgrowth,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,Bonemeals the area: repeats Grow and the Agricarnation
+ars_nouveau,ars_nouveau:runic_chalk,Runic Chalk,item,3,"Manipulation essence, bone meal, magebloom fiber",,arcana,15,keep,none,,Places rechargeable runes
+ars_nouveau,ars_nouveau:rune,Rune,block,3,Runic chalk or the Rune glyph,,arcana,15,keep,none,,
+ars_nouveau,ars_nouveau:amethyst_golem_charm,Amethyst Golem Charm,item,3,"Amethyst blocks, bronze and a source gem (new recipe)",exile:arcana_bench,arcana,15,recipe,datapack,,Harvests amethyst clusters; its block-to-budding conversion is cut. Or the awakening ritual (Act 5)
+ars_nouveau,mob:ars_nouveau:amethyst_golem,Amethyst Golem,mob,3,Placed from its charm,,,,keep,none,,
+ars_nouveau,ars_nouveau:drygmy_charm,Drygmy Charm,item,7,"Apparatus: drygmy shard, mob foods, certus quartz, source gems",ars_nouveau:enchanting_apparatus,arcana,46,recipe,datapack,,"Mob drops without a kill: infinite, so Act 7. drygmyManaCost = 1000 (Ars' own; pipes fill jars, #509)"
+ars_nouveau,ars_nouveau:drygmy_shard,Drygmy Shard,item,7,Given by a wild drygmy,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:drygmy,Drygmy,mob,7,Wild in forests; works from its charm at Act 7,,,,keep,none,,Natural spawn kept (harmless critter); the charm is the gate
+ars_nouveau,ars_nouveau:drygmy_stone,Drygmy Stone,block,7,The drygmy's home block,,,,keep,none,,
+ars_nouveau,recipe:ars_nouveau:resting_drygmy_painting,Resting Drygmy painting (apparatus),recipe,7,Apparatus: painting and a drygmy shard,ars_nouveau:enchanting_apparatus,,,keep,none,,
+ars_nouveau,ars_nouveau:starbuncle_charm,Starbuncle Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,"create logistics (funnels, chutes, packagers)",Worker cut (magic-roots Workers)
+ars_nouveau,mob:ars_nouveau:starbuncle,Starbuncle,mob,-,Not offered: see replaced_by,,,,cut,datapack,"create logistics (funnels, chutes, packagers)",Natural spawns off (biome modifier none)
+ars_nouveau,ars_nouveau:whirlisprig_charm,Whirlisprig Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,Worker cut (magic-roots Workers)
+ars_nouveau,mob:ars_nouveau:whirlisprig,Whirlisprig,mob,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,Natural spawns off (biome modifier none)
+ars_nouveau,ars_nouveau:wixie_charm,Wixie Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_crafter and Exile Core alchemy,Worker cut (magic-roots Workers)
+ars_nouveau,mob:ars_nouveau:wixie,Wixie,mob,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_crafter and Exile Core alchemy,Worker cut
+ars_nouveau,ars_nouveau:bookwyrm_charm,Bookwyrm Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,ae2 and storage drawers,Worker cut (magic-roots Workers)
+ars_nouveau,mob:ars_nouveau:bookwyrm,Bookwyrm,mob,-,Not offered: see replaced_by,,,,cut,datapack,ae2 and storage drawers,Worker cut
+ars_nouveau,ars_nouveau:alakarkinos_charm,Alakarkinos Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,archaeology by hand,Worker cut (magic-roots Workers); archaeology loot from sand would mint coins
+ars_nouveau,mob:ars_nouveau:alakarkinos,Alakarkinos,mob,-,Not offered: see replaced_by,,,,cut,datapack,archaeology by hand,Natural spawns off (biome modifier none)
+ars_nouveau,ars_nouveau:starbuncle_shards,Starbuncle Shards,item,-,Not offered: see replaced_by,,,,cut,datapack,create logistics,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:starbuncle_shades,Starbuncle Shades,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (cosmetic for a cut mob),"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:carbuncle_shades,Carbuncle Shades,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (cosmetic for a cut mob),"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:starbuncle_plush,Starbuncle Plush,item,-,Not offered: see replaced_by,,,,cut,datapack,handcrafted furniture,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:starby_gift,Starby Gift,item,-,Not offered: see replaced_by,,,,cut,datapack,create logistics,"Belongs to a cut worker, familiar or network"
+ars_nouveau,mob:ars_nouveau:gift_starby,Gift Starbuncle,mob,-,Not offered: see replaced_by,,,,cut,datapack,create logistics,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:whirlisprig_shards,Whirlisprig Shards,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:whirlisprig_flower,Whirlisprig Flower,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:agricarnation,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:wixie_shards,Wixie Shards,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_crafter,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:wixie_hat,Wixie Hat,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (cosmetic),"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:wixie_cauldron,Wixie Cauldron,item,-,Not offered: see replaced_by,,,,cut,datapack,create:mechanical_crafter and Exile Core alchemy,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:bookwyrm_lectern,Bookwyrm Lectern,item,-,Not offered: see replaced_by,,,,cut,datapack,ae2,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:storage_lectern,Storage Lectern,item,-,Not offered: see replaced_by,,,,cut,datapack,"ae2 (item networks, Act 7) and storage drawers","Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:repository,Repository,item,-,Not offered: see replaced_by,,,,cut,datapack,storagedrawers and Create vaults,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:repository_controller,Repository Controller,item,-,Not offered: see replaced_by,,,,cut,datapack,storagedrawers,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:alakarkinos_token,Alakarkinos Token,item,-,Not offered: see replaced_by,,,,cut,datapack,archaeology by hand,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:alakarkinos_hat,Alakarkinos Hat,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (cosmetic),"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:allow_scroll,Allow Scroll,item,-,Not offered: see replaced_by,,,,cut,datapack,create filters,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:deny_scroll,Deny Scroll,item,-,Not offered: see replaced_by,,,,cut,datapack,create filters,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:mimic_scroll,Mimic Scroll,item,-,Not offered: see replaced_by,,,,cut,datapack,create filters,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:*_sbed,Summon beds,item,-,Not offered: see replaced_by,,,,cut,datapack,handcrafted furniture,"Belongs to a cut worker, familiar or network"
+ars_nouveau,ars_nouveau:familiar_*,Familiars,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summons and Exile constructs,"Belongs to a cut worker, familiar or network"
+ars_nouveau,mob:ars_nouveau:familiar_*,Familiar mobs,mob,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summons and Exile constructs,"Belongs to a cut worker, familiar or network"
+ars_nouveau,recipe:ars_nouveau:alakarkinos/*,Alakarkinos sifting,recipe,-,Not offered: see replaced_by,,,,cut,datapack,archaeology by hand,Coin route (coins can't be made)
+ars_nouveau,ars_nouveau:arcanist_*,Arcanist robes,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Gear is Tinkers (rule 5)
+ars_nouveau,ars_nouveau:battlemage_*,Battlemage robes,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Gear is Tinkers (rule 5)
+ars_nouveau,ars_nouveau:sorcerer_*,Sorcerer robes,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Gear is Tinkers (rule 5)
+ars_nouveau,ars_nouveau:enchanters_sword,Enchanter's Sword,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers weapons and modifiers (gear family),Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:enchanters_shield,Enchanter's Shield,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers weapons and modifiers (gear family),Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:enchanters_fishing_rod,Enchanter's Fishing Rod,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers weapons and modifiers (gear family),Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:enchanters_gauntlet,Enchanter's Gauntlet,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers weapons and modifiers (gear family),Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:spell_bow,Spell Bow,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers weapons and modifiers (gear family),Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:spell_crossbow,Spell Crossbow,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers weapons and modifiers (gear family),Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:wand,Wand,item,-,Not offered: see replaced_by,,,,cut,datapack,the Ars spell book; Iron's foci,Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:shield_blocking,Shield (model),item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers weapons and modifiers (gear family),Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:amplify_arrow,Amplify Arrow,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers weapons and modifiers (gear family),Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:pierce_arrow,Pierce Arrow,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers weapons and modifiers (gear family),Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:split_arrow,Split Arrow,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers weapons and modifiers (gear family),Gear is Tinkers; verbs to the gear family (ars.md)
+ars_nouveau,ars_nouveau:thread_*,Armour threads,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Perks for the cut robes
+ars_nouveau,ars_nouveau:blank_thread,Blank Thread,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Base for the cut threads
+ars_nouveau,ars_nouveau:alteration_table,Alteration Table,block,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Edits robe perks
+ars_nouveau,ars_nouveau:amulet_of_mana_boost,Amulet of Mana Boost,item,-,Not offered: see replaced_by,,,,cut,datapack,Channeling's flat bonus; Iron's ward rings,Number-only accessory (magic-roots Accessories)
+ars_nouveau,ars_nouveau:amulet_of_mana_regen,Amulet of Mana Regen,item,-,Not offered: see replaced_by,,,,cut,datapack,Channeling's flat bonus; Iron's ward rings,Number-only accessory (magic-roots Accessories)
+ars_nouveau,ars_nouveau:ring_of_lesser_discount,Ring of Lesser Discount,item,-,Not offered: see replaced_by,,,,cut,datapack,Channeling's flat bonus; Iron's ward rings,Number-only accessory (magic-roots Accessories)
+ars_nouveau,ars_nouveau:ring_of_greater_discount,Ring of Greater Discount,item,-,Not offered: see replaced_by,,,,cut,datapack,Channeling's flat bonus; Iron's ward rings,Number-only accessory (magic-roots Accessories)
+ars_nouveau,ars_nouveau:lesser_discount_ring,Lesser Discount Ring,item,-,Not offered: see replaced_by,,,,cut,datapack,Channeling's flat bonus; Iron's ward rings,Number-only accessory (magic-roots Accessories)
+ars_nouveau,ars_nouveau:greater_discount_ring,Greater Discount Ring,item,-,Not offered: see replaced_by,,,,cut,datapack,Channeling's flat bonus; Iron's ward rings,Number-only accessory (magic-roots Accessories)
+ars_nouveau,ars_nouveau:ring_of_amplify,Ring of Amplify,item,-,Not offered: see replaced_by,,,,cut,datapack,Channeling's flat bonus; Iron's ward rings,Number-only accessory (magic-roots Accessories)
+ars_nouveau,ars_nouveau:ring_of_extend_time,Ring of Extend Time,item,-,Not offered: see replaced_by,,,,cut,datapack,Channeling's flat bonus; Iron's ward rings,Number-only accessory (magic-roots Accessories)
+ars_nouveau,ars_nouveau:summon_focus,Summoner's Focus,item,-,Not offered: see replaced_by,,,,cut,datapack,Channeling's flat bonus; Iron's ward rings,Number-only accessory (magic-roots Accessories)
+ars_nouveau,ars_nouveau:amulet_of_environment,Amulet of Environment,item,-,Not offered: see replaced_by,,,,cut,datapack,Channeling's flat bonus; Iron's ward rings,Number-only accessory (magic-roots Accessories)
+ars_nouveau,ars_nouveau:dull_trinket,Dull Trinket,item,-,Not offered: see replaced_by,,,,cut,datapack,Iron's ward rings,Base for the cut amulets
+ars_nouveau,ars_nouveau:mundane_belt,Mundane Belt,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (its belts are cut),Base for the cut belts
+ars_nouveau,ars_nouveau:belt_of_levitation,Belt of Levitation,item,-,Not offered: see replaced_by,,,,cut,datapack,botania:flight_tiara (Act 9),Hovering is flight; flight waits for Act 9
+ars_nouveau,ars_nouveau:belt_of_unstable_gifts,Belt of Unstable Gifts,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core alchemy and flasks (#63),Random potion buffs; needed a brewing stand
+ars_nouveau,ars_nouveau:alchemists_crown,Alchemist's Crown,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core alchemy and flasks (#63),Shows potion details; potions aren't brewed
+ars_nouveau,ars_nouveau:void_jar,Void Jar,item,-,Not offered: see replaced_by,,,,cut,datapack,sophisticatedbackpacks:void_upgrade,Voids pickups: the backpack's void upgrade does it
+ars_nouveau,ars_nouveau:potion_flask,Enchanted Flask,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core alchemy and flasks (#63),Brewed potions aren't made (no brewing stand)
+ars_nouveau,ars_nouveau:potion_flask_amplify,Flask of Amplification,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core alchemy and flasks (#63),Brewed potions aren't made (no brewing stand)
+ars_nouveau,ars_nouveau:potion_flask_extend_time,Flask of Extension,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core alchemy and flasks (#63),Brewed potions aren't made (no brewing stand)
+ars_nouveau,ars_nouveau:potion_jar,Potion Jar,block,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core alchemy and flasks (#63),Brewed potions aren't made (no brewing stand)
+ars_nouveau,ars_nouveau:potion_melder,Potion Melder,block,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core alchemy and flasks (#63),Brewed potions aren't made (no brewing stand)
+ars_nouveau,ars_nouveau:potion_diffuser,Potion Diffuser,block,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core alchemy and flasks (#63),Brewed potions aren't made (no brewing stand)
+ars_nouveau,ars_nouveau:splash_flask_cannon,Splash Flask Cannon,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core alchemy and flasks (#63),Brewed potions aren't made (no brewing stand)
+ars_nouveau,ars_nouveau:lingering_flask_cannon,Lingering Flask Cannon,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core alchemy and flasks (#63),Brewed potions aren't made (no brewing stand)
+ars_nouveau,ars_nouveau:experience_gem,Experience Gem,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core skill XP; Resonance,No vanilla XP
+ars_nouveau,ars_nouveau:greater_experience_gem,Greater Experience Gem,item,-,Not offered: see replaced_by,,,,cut,datapack,Exile Core skill XP; Resonance,No vanilla XP
+ars_nouveau,ars_nouveau:warp_scroll,Warp Scroll,item,8,"Lapis, ender pearl, the ender reagent, parchment, source gems",exile:arcana_bench,arcana,55,recipe,datapack,,An ender verb (Act 8); one use. Copying it on the apparatus costs no Source
+ars_nouveau,ars_nouveau:stable_warp_scroll,Stable Warp Scroll,item,-,Not offered: see replaced_by,,,,cut,datapack,ars_nouveau:warp_scroll,A reusable copy (a number); made the cut warp portals
+ars_nouveau,ars_nouveau:portal,Warp Portal,block,-,Not offered: see replaced_by,,,,cut,config,irons_spellbooks:portal_frame (Act 8),enableWarpPortals = false
+ars_nouveau,ars_nouveau:planarium,Planarium,block,-,Not offered: see replaced_by,,,,cut,datapack,Iron's pocket dimension (Act 8),A second pocket dimension at Act 8 (design call 3)
+ars_nouveau,ars_nouveau:dim_boundary,Dimension Boundary,block,-,Not offered: see replaced_by,,,,cut,datapack,Iron's pocket dimension,The planarium dimension's wall
+ars_nouveau,dimension:ars_nouveau:jar,Planarium dimension,dimension,-,Not offered: see replaced_by,,,,cut,datapack,Iron's pocket dimension,Unreachable with the planarium cut
+ars_nouveau,ars_nouveau:*archwood*,Archwood wood set,block,0,"Archwood trees (archwood forests, rare mixes in forests); planks at the carpentry bench",exile:carpentry_bench,logging,1,keep,none,,A wood like any other; Every Compat completes the set
+ars_nouveau,ars_nouveau:archwood_sconce,Archwood Sconce,block,3,A source gem and archwood,,arcana,15,keep,none,,
+ars_nouveau,biome:ars_nouveau:archwood_forest,Archwood Forest,biome,0,"TerraBlender region, weight 2",,,,keep,none,,World generation family places it in the act rings (#106)
+ars_nouveau,ars_nouveau:*sourcestone*,Sourcestone family,block,3,Stone around a source gem; variants by stonecutting,exile:masonry_table,construction,15,keep,none,,65 stonecutting recipes kept
+ars_nouveau,ars_nouveau:sconce,Sconce,block,3,"Source gem, gold nuggets",,construction,15,keep,none,,
+ars_nouveau,ars_nouveau:polished_sconce,Polished Sconce,block,3,A sourcestone sconce,,construction,15,keep,none,,
+ars_nouveau,ars_nouveau:magelight_torch,Magelight Torch,block,3,"Gold nuggets, a source gem",,construction,15,keep,none,,
+ars_nouveau,ars_nouveau:source_lamp,Source Lamp,block,4,"Source gem, blaze rod, redstone",,construction,22,keep,none,,
+ars_nouveau,ars_nouveau:gold_grate,Gold Grate,block,2,Gold and iron bars,,construction,10,keep,none,,
+ars_nouveau,ars_nouveau:mage_block,Mage Block,block,3,A spell,,construction,15,keep,none,,
+ars_nouveau,ars_nouveau:light_block,Light (spell),block,3,The Light glyph,,construction,15,keep,none,,
+ars_nouveau,ars_nouveau:magic_fire,Mage Fire,block,4,Ignite with Sensitive,,construction,22,keep,none,,
+ars_nouveau,ars_nouveau:sky_block,Sky Weave,block,3,"Magebloom block, manipulation essence",,construction,15,keep,none,,
+ars_nouveau,ars_nouveau:falseweave,Falseweave,block,3,"Magebloom block, air essence",,construction,15,keep,none,,
+ars_nouveau,ars_nouveau:ghostweave,Ghostweave,block,3,"Magebloom block, abjuration essence",,construction,15,keep,none,,
+ars_nouveau,ars_nouveau:mirrorweave,Mirrorweave,block,3,"Magebloom block, conjuration essence",,construction,15,keep,none,,
+ars_nouveau,ars_nouveau:ars_stencil,Ars banner stencil,item,3,"Paper, abjuration essence",,construction,15,keep,none,,
+ars_nouveau,ars_nouveau:intangible_air,Intangible air,block,3,Made by a spell (technical),,,,keep,none,,
+ars_nouveau,ars_nouveau:redstone_air,Redstone air,block,3,Made by a spell (technical),,,,keep,none,,
+ars_nouveau,ars_nouveau:temporary_block,Temporary block,block,3,Made by a spell (technical),,,,keep,none,,
+ars_nouveau,ars_nouveau:temporary_light_block,Temporary light,block,3,Made by a spell (technical),,,,keep,none,,
+ars_nouveau,ars_nouveau:particle_block,Particle block,block,3,Made by a spell (technical),,,,keep,none,,
+ars_nouveau,ars_nouveau:sourceberry_bush,Sourceberry,item,0,Wild bushes (common_source_berry biome modifier),,farming,1,keep,none,,Food; also infused into magebloom seeds
+ars_nouveau,ars_nouveau:sourceberry_sack,Sourceberry Sack,block,0,Nine sourceberries,,,,keep,none,,
+ars_nouveau,ars_nouveau:source_berry_roll,Sourceberry Roll,item,0,Wheat and a sourceberry,exile:kitchen,cooking,1,keep,none,,
+ars_nouveau,ars_nouveau:source_berry_pie,Sourceberry Pie,item,3,"Egg, sugar, magebloom, sourceberries",exile:kitchen,cooking,15,keep,none,,
+ars_nouveau,ars_nouveau:*_pod,Archwood fruit pods,block,0,Grow on archwood trees,,farming,1,keep,none,,Dye and ritual reagents
+ars_nouveau,ars_nouveau:magebloom_crop,Magebloom Seeds,block,3,"A sourceberry infused in the mana pool (2,000 mana)",botania:mana_pool,farming,15,recipe,datapack,,Was the apparatus with four source gems
+ars_nouveau,ars_nouveau:potted_magebloom_crop,Potted magebloom,block,3,Magebloom in a pot,,,,keep,none,,
+ars_nouveau,ars_nouveau:magebloom,Magebloom,item,3,Magebloom crop,,farming,15,keep,none,,
+ars_nouveau,ars_nouveau:magebloom_fiber,Magebloom Fiber,item,3,Magebloom crop,,farming,15,keep,none,,
+ars_nouveau,ars_nouveau:magebloom_block,Magebloom Block,block,3,Magebloom crop,,farming,15,keep,none,,
+ars_nouveau,ars_nouveau:lava_lily,Lava Lily,item,4,Found on Nether lava,,,,keep,none,,
+ars_nouveau,ars_nouveau:music_disc_aria_biblio,Music disc: aria biblio,item,5,The Wilden Chimera (half the time),,,,loot,datapack,,Were dungeon loot
+ars_nouveau,ars_nouveau:music_disc_firel_the_wild_hunt,Music disc: firel the wild hunt,item,5,The Wilden Chimera (half the time),,,,loot,datapack,,Were dungeon loot
+ars_nouveau,ars_nouveau:music_disc_thistle_the_sound_of_glass,Music disc: thistle the sound of glass,item,5,The Wilden Chimera (half the time),,,,loot,datapack,,Were dungeon loot
+ars_nouveau,ars_nouveau:blaze_fiber,Blaze Fiber,item,0,No recipe or loot (unused),,,,hide,datapack,,
+ars_nouveau,ars_nouveau:end_fiber,End Fiber,item,0,No recipe or loot (unused),,,,hide,datapack,,
+ars_nouveau,ars_nouveau:*_se,Spawn eggs,item,0,Creative only,,,,hide,datapack,,
+ars_nouveau,mob:ars_nouveau:wilden_hunter,Wilden Hunter,mob,3,Wilden dens (Act 3),,,,keep,none,,Drops wilden_horn
+ars_nouveau,ars_nouveau:wilden_horn,Wilden Horn,item,3,Wilden Hunters in wilden dens,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:wilden_stalker,Wilden Stalker,mob,3,Wilden dens (Act 3),,,,keep,none,,Drops wilden_wing
+ars_nouveau,ars_nouveau:wilden_wing,Wilden Wing,item,3,Wilden Stalkers in wilden dens,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:wilden_guardian,Wilden Defender,mob,3,Wilden dens (Act 3),,,,keep,none,,Drops wilden_spike
+ars_nouveau,ars_nouveau:wilden_spike,Wilden Spike,item,3,Wilden Defenders in wilden dens,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:wilden_boss,Wilden Chimera,boss,5,"Ritual of wilden summon with a spike, horn and wing (Act 5 brazier)",,,,loot,datapack,,"Loot: 6-10 gold coins, half the time a music disc. Bosses family: a core, trophy or Tinkers material"
+ars_nouveau,ars_nouveau:wilden_tribute,Wilden Tribute,item,5,The Wilden Chimera,,,,keep,none,,In the archmage book
+ars_nouveau,structure:ars_nouveau:guardian_wilden_den,Wilden den (guardian),structure,3,Overworld (structure set wilden_den_set),,,,keep,none,,World generation places it in Act 3 land (#106)
+ars_nouveau,structure:ars_nouveau:hunter_wilden_den,Wilden den (hunter),structure,3,Overworld (structure set wilden_den_set),,,,keep,none,,World generation places it in Act 3 land (#106)
+ars_nouveau,structure:ars_nouveau:stalker_wilden_den,Wilden den (stalker),structure,3,Overworld (structure set wilden_den_set),,,,keep,none,,World generation places it in Act 3 land (#106)
+ars_nouveau,mob:ars_nouveau:blazing_weald_walker,Blazing Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:cascading_weald_walker,Cascading Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:flourishing_weald_walker,Flourishing Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:vexing_weald_walker,Vexing Weald Walker,mob,5,Ritual of awakening on an archwood tree,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:lily,Lily,mob,5,Ars' pet critter,,,,keep,none,,
+ars_nouveau,mob:ars_nouveau:nook,Nook,mob,5,Ars' pet critter,,,,keep,none,,
+ars_nouveau,loot:ars_nouveau:dispel_witch,Dispelled witch,loot,-,Not offered: see replaced_by,,,,cut,datapack,nothing (the Wixie is cut),Its dispel recipe is off
+ars_nouveau,recipe:ars_nouveau:dispel_entity/blaze_powder,Dispel a burning blaze,recipe,-,Not offered: see replaced_by,,,,cut,datapack,killing blazes,Mob drops without a kill before Act 7
+ars_nouveau,recipe:ars_nouveau:manipulation_essence_to_*,Essence stone and soil cycling,recipe,-,Not offered: see replaced_by,,,,cut,datapack,Botania's alchemy catalyst,Repeats the alchemy catalyst
+ars_nouveau,recipe:ars_nouveau:manipulation_essence_to_*_sapling,Archwood sapling cycling,recipe,3,Manipulation essence,,,,keep,none,,
+ars_nouveau,recipe:ars_nouveau:water_essence_to_bucket,Water from essence,recipe,-,Not offered: see replaced_by,,,,cut,datapack,water sources (finite),Infinite water before Act 7
+ars_nouveau,recipe:ars_nouveau:conjuration_essence_to_*,End stone and soul sand from essence,recipe,-,Not offered: see replaced_by,,,,cut,datapack,the Nether and the End,Their acts come first
+ars_nouveau,recipe:ars_nouveau:fire_essence_to_*,Magma and fire charges from essence,recipe,-,Not offered: see replaced_by,,,,cut,datapack,magma blocks; blaze powder,Fire before Act 4
+ars_nouveau,recipe:ars_nouveau:water_essence_to_obsidian,Obsidian from lava and water essence,recipe,3,A lava bucket,,,,keep,none,,Lava is finite
+ars_nouveau,recipe:ars_nouveau:air_essence_to_snow_bucket,Powder snow from air essence,recipe,3,A snow block,,,,keep,none,,
+ars_nouveau,recipe:ars_nouveau:dye_*,Dyeing spell books,recipe,3,A dye,,,,keep,none,,
+ars_nouveau,ars_nouveau:dowsing_rod*,Dowsing Rod,item,3,Archwood and gold,,arcana,15,keep,none,,Finds magic blocks nearby; the numbered ids are its wear models
+ars_nouveau,ars_nouveau:mob_jar,Containment Jar,block,7,"Glass, archwood slabs and certus quartz",exile:workbench,arcana,46,recipe,datapack,,A mob in a block is a mob farm in a box: Act 7
+ars_nouveau,ars_nouveau:blank_glyph,Blank Glyph,item,3,No recipe in 5.13.5 (legacy id),,,,hide,datapack,,
+ars_nouveau,ars_nouveau:inscription_table,"Inscription Table (Ars, legacy)",item,3,No recipe in 5.13.5 (legacy id); not Iron's inscription table,,,,hide,datapack,,
+ars_nouveau,ars_nouveau:alteration_apparatus,Alteration Apparatus,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor and modifiers (gear family),Legacy id of the robe-perk table
+ars_nouveau,ars_nouveau:whelp_charm,Whelp Charm,item,-,Not offered: see replaced_by,,,,cut,datapack,nothing (familiars are cut),Legacy familiar charm
+ars_nouveau,mob:ars_nouveau:summon_horse,Summon Horse,mob,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),Made by a cut summon glyph
+ars_nouveau,mob:ars_nouveau:summon_skeleton,Summon Skeleton,mob,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),Made by a cut summon glyph
+ars_nouveau,mob:ars_nouveau:summon_wolf,Summon Wolf,mob,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),Made by a cut summon glyph
+ars_nouveau,mob:ars_nouveau:ally_vex,Ally Vex,mob,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),Made by a cut summon glyph
+ars_nouveau,mob:ars_nouveau:animated_block,Animated Block,mob,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),Made by a cut summon glyph
+ars_nouveau,mob:ars_nouveau:animated_head,Animated Head,mob,-,Not offered: see replaced_by,,,,cut,datapack,Iron's summon spells and Exile constructs (magic-roots Cast),Made by a cut summon glyph
+ars_nouveau,mob:ars_nouveau:dummy,Decoy dummy,mob,8,Was the Summon Decoy glyph (cut); also the rewind and scryer helpers,,,,keep,none,,

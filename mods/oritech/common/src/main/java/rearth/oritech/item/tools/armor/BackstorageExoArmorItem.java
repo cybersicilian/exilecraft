@@ -1,5 +1,6 @@
 package rearth.oritech.item.tools.armor;
 
+import rearth.oritech.util.EnergyUnits;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -96,7 +97,7 @@ public class BackstorageExoArmorItem extends ExoArmorItem implements OritechEner
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
         super.appendHoverText(stack, context, tooltip, type);
-        var text = Component.translatable("tooltip.oritech.energy_indicator", TooltipHelper.getEnergyText(this.getStoredEnergy(stack)), TooltipHelper.getEnergyText(this.getEnergyCapacity(stack)));
+        var text = Component.translatable("tooltip.oritech.energy_indicator", EnergyUnits.joules(this.getStoredEnergy(stack)), EnergyUnits.joules(this.getEnergyCapacity(stack)));
         tooltip.add(text.withStyle(ChatFormatting.GOLD));
     }
 }

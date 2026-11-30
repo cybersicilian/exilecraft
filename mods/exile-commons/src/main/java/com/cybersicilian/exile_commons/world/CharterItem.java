@@ -1,15 +1,27 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 
-/** Placing a charter establishes a town; renaming the item first names it. */
+/**
+ * Placing a charter establishes a town; renaming the item first names it. A new town comes with its Wayside Statue
+ * (Paragliders' goddess statue, #653), set down beside the charter for the founder to raise in the square: four Spirit
+ * Orbs buy a heart there. Villages that become towns have theirs already.
+ */
 public final class CharterItem extends BlockItem {
+    static final ResourceLocation WAYSIDE_STATUE = ResourceLocation.fromNamespaceAndPath("paraglider", "goddess_statue");
+
     public CharterItem(Block block, Properties properties) {
         super(block, properties);
     }
@@ -19,9 +31,7 @@ public final class CharterItem extends BlockItem {
         if (context.getLevel() instanceof ServerLevel level) {
             SettlementData data = SettlementData.get(level.getServer());
             if (data.nearest(level, context.getClickedPos(), SettlementData.TOWN_RADIUS * 2.0).isPresent()) {
-                if (context.getPlayer() != null) {
-                    context.getPlayer().displayClientMessage(Component.translatable("command.exile_commons.already_town"), true);
-                }
+                if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, context.getClickedPos());   // a town is already near
                 return InteractionResult.FAIL;
             }
             Component customName = context.getItemInHand().get(DataComponents.CUSTOM_NAME);
@@ -30,9 +40,9 @@ public final class CharterItem extends BlockItem {
                 String name = customName != null ? customName.getString()
                         : context.getPlayer() != null ? context.getPlayer().getName().getString() + "'s Town" : "Town";
                 data.found(level, context.getClickedPos(), name);
-                if (context.getPlayer() != null) {
-                    context.getPlayer().displayClientMessage(Component.translatable("command.exile_commons.founded", name), false);
-                }
+                Cue.done(level, context.getClickedPos());   // founded: the hall's charter stands
+                Item statue = BuiltInRegistries.ITEM.get(WAYSIDE_STATUE);
+                if (statue != Items.AIR) Block.popResource(level, context.getClickedPos().above(), new ItemStack(statue));
             }
             return result;
         }

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "goety:ominous_metal_ingot"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "tag": "c:ender_pearls"
+    }
+  ],
+  "reagent": {
+    "tag": "c:gems/quartz"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:pale_crystal_ball"
+  },
+  "sourceCost": 10
+}

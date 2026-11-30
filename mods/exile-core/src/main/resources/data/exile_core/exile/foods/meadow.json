@@ -1,0 +1,11 @@
+{
+  "meadow:sausage_with_cheese": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "key": {
+    "c": {
+      "item": "minecraft:chain"
+    },
+    "p": {
+      "item": "goety:pale_steel_ingot"
+    },
+    "s": {
+      "tag": "c:slime_balls"
+    }
+  },
+  "pattern": [
+    " c ",
+    "c c",
+    "psp"
+  ],
+  "result": {
+    "id": "goety:ominous_shackles"
+  },
+  "type": "minecraft:crafting_shaped"
+}

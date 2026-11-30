@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " GS",
+    "SWS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "W": {
+      "item": "minecraft:bowl"
+    },
+    "G": {
+      "item": "mysticalagriculture:prosperity_shard"
+    }
+  },
+  "result": {
+    "id": "mysticalagriculture:watering_can"
+  }
+}

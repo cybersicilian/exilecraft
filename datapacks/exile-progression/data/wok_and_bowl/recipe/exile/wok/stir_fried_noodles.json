@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ],
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "farmersdelight:raw_pasta"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "farm_and_charm:lettuce"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "wok_and_bowl:stir_fried_noodles"
+  }
+}

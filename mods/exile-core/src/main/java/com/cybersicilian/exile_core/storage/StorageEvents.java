@@ -32,7 +32,10 @@ public final class StorageEvents {
 
     @SubscribeEvent
     public void onTick(PlayerTickEvent.Post e) {
-        if (e.getEntity() instanceof ServerPlayer sp && sp.tickCount % EVICT_EVERY_TICKS == 0) InventoryLock.evict(sp);
+        if (e.getEntity() instanceof ServerPlayer sp && sp.tickCount % EVICT_EVERY_TICKS == 0) {
+            InventoryLock.syncIfChanged(sp);
+            InventoryLock.evict(sp);
+        }
     }
 
     @SubscribeEvent

@@ -1,8 +1,11 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.CampRules;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.Cooking;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -21,18 +24,25 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.CandleCakeBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 /**
- * The bow drill (Design tab, By hand: lighting a fire is a verb). Campfires are placed cold. Hold use on one and
- * draw the bow for a couple of seconds: smoke curls from the hearth, and at the end the tinder catches or it doesn't.
- * The chance grows with Cooking (the campfire is the first kitchen); damp air halves it, and rain on an open fire
- * makes it hopeless. Each draw spends a few calories and wears the cord.
+ * The bow drill (Design tab, By hand: lighting a fire is a verb): a slower, hungrier flint and steel. It lights what
+ * flint and steel lights (Ian, 2026-11-29): aimed at a cold campfire, candle or candle cake it lights that block;
+ * aimed at any other face it sets fire against it, as flint and steel would (so it lights a nether portal too).
+ * Campfires are placed cold. Hold use and draw the bow for a couple of seconds: smoke curls from the spot, and at the
+ * end the tinder catches or it doesn't. The chance grows with Cooking (the campfire is the first kitchen); damp air
+ * halves it, and rain on an open spot makes it hopeless. Each draw spends calories and wears the cord, lit or not.
  */
 public final class BowDrillItem extends Item {
     /** One full draw, in ticks. */
@@ -42,14 +52,22 @@ public final class BowDrillItem extends Item {
 
     public BowDrillItem(Properties props) { super(props); }
 
+    /**
+     * Where a draw would catch: {@code pos} is lit in place when {@code inPlace} (a campfire, candle or candle cake),
+     * otherwise fire is placed there. {@code origin} is where the smoke and embers rise from.
+     */
+    record Spark(BlockPos pos, boolean inPlace, Vec3 origin) {}
+
+    /** Blocks the drill lights in place, flint-and-steel's list: unlit, dry campfires, candles and candle cakes. */
     static boolean lightable(BlockState state) {
-        return state.is(BlockTags.CAMPFIRES) && CampfireBlock.canLight(state);
+        return (state.is(BlockTags.CAMPFIRES) && CampfireBlock.canLight(state))
+                || CandleBlock.canLight(state) || CandleCakeBlock.canLight(state);
     }
 
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         Player player = ctx.getPlayer();
-        if (player == null || !lightable(ctx.getLevel().getBlockState(ctx.getClickedPos()))) return InteractionResult.PASS;
+        if (player == null || target(ctx.getLevel(), player) == null) return InteractionResult.PASS;
         player.startUsingItem(ctx.getHand());
         return InteractionResult.CONSUME;
     }
@@ -63,15 +81,15 @@ public final class BowDrillItem extends Item {
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remaining) {
         if (!(entity instanceof Player player)) return;
-        BlockPos pos = target(level, player);
-        if (pos == null) {
+        Spark spark = target(level, player);
+        if (spark == null) {
             player.releaseUsingItem();
             return;
         }
         if (level instanceof ServerLevel server) {
-            drawEffects(server, pos, 1.0 - remaining / (double) DRAW_TICKS, remaining);
+            drawEffects(server, spark.origin(), 1.0 - remaining / (double) DRAW_TICKS, remaining);
             if (remaining % 10 == 0) {
-                level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.PLAYERS, 0.4f, 1.6f + level.random.nextFloat() * 0.2f);
+                level.playSound(null, spark.pos(), SoundEvents.WOOD_HIT, SoundSource.PLAYERS, 0.4f, 1.6f + level.random.nextFloat() * 0.2f);
             }
         }
     }
@@ -79,40 +97,54 @@ public final class BowDrillItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (level.isClientSide() || !(entity instanceof ServerPlayer player)) return stack;
-        BlockPos pos = target(level, player);
-        if (pos == null) return stack;
+        Spark spark = target(level, player);
+        if (spark == null) return stack;
+        BlockPos pos = spark.pos();
         if (!player.isCreative()) {
             if (ExileXp.of(player).calories().empty()) {
-                player.displayClientMessage(Component.translatable("exile_core.bow_drill.too_tired"), true);
+                Cue.spent(player);
                 return stack;
             }
             ExileXp.of(player).calories().drain(DRAW_CALORIES);
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         }
-        boolean wet = level.isRaining() && level.getBiome(pos).value().hasPrecipitation();
-        boolean open = level.canSeeSky(pos.above());
+        boolean wet = Sky.precipitating(level, pos);
+        boolean open = CampWeather.openSky(level, pos);
         double chance = player.isCreative() ? 1.0 : CampRules.bowDrillChance(Cooking.baseLevel(player), wet, open);
         if (player.getRandom().nextDouble() < chance) {
-            BlockState state = level.getBlockState(pos);
-            level.setBlock(pos, state.setValue(CampfireBlock.LIT, true), Block.UPDATE_ALL_IMMEDIATE);
-            level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+            ignite(level, player, spark, stack);
             level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.6f, 1.2f);
-            player.displayClientMessage(Component.translatable("exile_core.bow_drill.lit"), true);
-        } else {
-            player.displayClientMessage(Component.translatable(wet && open
-                    ? "exile_core.bow_drill.too_wet" : "exile_core.bow_drill.failed"), true);
+        } else if (level instanceof ServerLevel server) {
+            // no catch: the ember winks out in a thin curl of smoke (in the rain it hisses out)
+            server.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 6, 0.08, 0.05, 0.08, 0.01);
+            level.playSound(null, pos, wet && open ? SoundEvents.FIRE_EXTINGUISH : SoundEvents.WOOD_HIT, SoundSource.BLOCKS,
+                    wet && open ? 0.5f : 0.4f, wet && open ? 1.6f : 0.7f);
         }
         return stack;
+    }
+
+    /** The tinder caught: light the block in place, or set fire as flint and steel does. */
+    private static void ignite(Level level, ServerPlayer player, Spark spark, ItemStack stack) {
+        BlockPos pos = spark.pos();
+        if (spark.inPlace()) {
+            BlockState state = level.getBlockState(pos);
+            level.setBlock(pos, state.setValue(BlockStateProperties.LIT, true), Block.UPDATE_ALL_IMMEDIATE);
+            level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+        } else {
+            level.setBlock(pos, BaseFireBlock.getState(level, pos), Block.UPDATE_ALL_IMMEDIATE);
+            level.gameEvent(player, GameEvent.BLOCK_PLACE, pos);
+            CriteriaTriggers.PLACED_BLOCK.trigger(player, pos, stack);
+        }
     }
 
     /**
      * The draw's smoke and embers, sent from the server so everyone nearby sees the hearth build: a thin wisp at the
      * start, thickening smoke past halfway, then glowing embers and a first flicker in the last few strokes.
      */
-    private static void drawEffects(ServerLevel level, BlockPos pos, double strength, int remaining) {
+    private static void drawEffects(ServerLevel level, Vec3 origin, double strength, int remaining) {
         if (remaining % 2 != 0) return;
         RandomSource r = level.random;
-        double x = pos.getX() + 0.5, y = pos.getY() + 0.3, z = pos.getZ() + 0.5;
+        double x = origin.x, y = origin.y, z = origin.z;
         int puffs = 1 + (int) (strength * 3);
         for (int i = 0; i < puffs; i++) {
             // count 0: the three "spread" values are the particle's velocity
@@ -130,10 +162,17 @@ public final class BowDrillItem extends Item {
         }
     }
 
-    /** The cold campfire the player is drilling, or null when they looked away. */
-    private static BlockPos target(Level level, Player player) {
+    /**
+     * Where the player is drilling, re-read every tick so looking away stops the draw: the block they look at when it
+     * lights in place, else the space against the face they look at when fire could go there; null otherwise.
+     */
+    static Spark target(Level level, Player player) {
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
         if (hit.getType() != HitResult.Type.BLOCK) return null;
-        return lightable(level.getBlockState(hit.getBlockPos())) ? hit.getBlockPos() : null;
+        BlockPos pos = hit.getBlockPos();
+        if (lightable(level.getBlockState(pos))) return new Spark(pos, true, Vec3.atBottomCenterOf(pos).add(0, 0.3, 0));
+        BlockPos beside = pos.relative(hit.getDirection());
+        if (!BaseFireBlock.canBePlacedAt(level, beside, player.getDirection())) return null;
+        return new Spark(beside, false, hit.getLocation());
     }
 }

@@ -1,0 +1,10 @@
+{
+  "entity": "alexscaves:deep_one_mage",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "alexscaves:abyssal_chasm"
+  ],
+  "lore": "exile_core.bestiary.alexscaves.deep_one_mage.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.deep_one_mage.behaviour"
+}

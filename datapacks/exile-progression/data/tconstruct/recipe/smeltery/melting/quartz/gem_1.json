@@ -1,0 +1,17 @@
+{
+  "ingredient": [
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "tconstruct:quartz_shuriken"
+    }
+  ],
+  "result": {
+    "amount": 100,
+    "fluid": "tconstruct:molten_quartz"
+  },
+  "temperature": 637,
+  "time": 58,
+  "type": "tconstruct:melting"
+}

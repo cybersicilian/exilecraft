@@ -1,0 +1,19 @@
+{
+  "entity": "naturalist:bass",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_river",
+    "#c:is_swamp",
+    "#minecraft:is_river",
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp"
+  ],
+  "drops": "naturalist:entities/bass",
+  "lore": "exile_core.bestiary.naturalist.bass.lore",
+  "behaviour": "exile_core.bestiary.naturalist.bass.behaviour",
+  "weaknesses": [
+    "lightning"
+  ]
+}

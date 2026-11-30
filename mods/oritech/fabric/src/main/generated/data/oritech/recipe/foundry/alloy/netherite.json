@@ -2,10 +2,28 @@
   "type": "oritech:foundry",
   "ingredients": [
     {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
       "tag": "c:ingots/gold"
     },
     {
       "item": "minecraft:netherite_scrap"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "tag": "c:ingots/gold"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "tag": "c:ingots/gold"
     }
   ],
   "results": [

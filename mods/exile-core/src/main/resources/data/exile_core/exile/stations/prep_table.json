@@ -1,0 +1,32 @@
+{
+  "_note": "The kitchen's prep table (food tab: Building a kitchen; Ian 2026-11-29: every grid dish moves here). The stump's grid on a butcher's block: it owns every crafting recipe whose result is a campfire, cooked or complex dish in the food table, plus the raw dishes named below (stuffed, assembled, pressed); crate and sack unpacking stays the stump's. What it makes goes through Cooking.dishCooked: Cooking XP, the batch day and the cook's grade. Ring 3 cells cost copper, as on the stump. Its tool work (rolling pin, mortar and pestle) is exile/handwork.",
+  "station": "exile_core:prep_table",
+  "skill": "cooking",
+  "xp_per_ingredient": 0.5,
+  "reach": 4,
+  "cell_costs": {
+    "3": {
+      "tag": "exile_core:coins/copper",
+      "count": 3
+    }
+  },
+  "output_food_tiers": [
+    "campfire",
+    "cooked",
+    "complex"
+  ],
+  "recipes": [
+    "create:crafting/appliances/dough",
+    "alexscaves:caramel_apple",
+    "alexscaves:darkened_apple",
+    "complicated_bees:ambrosia",
+    "crabbersdelight:coconut_milk",
+    "crabbersdelight:sea_pickle_juice",
+    "dustydecorations:raw_bratwurst_sausage",
+    "hybrid_birds:turducken",
+    "minersdelight:copper_carrot",
+    "oceansdelight:stuffed_cod",
+    "oceansdelight:stuffed_squid",
+    "oceansdelight:tentacle_on_a_stick"
+  ]
+}

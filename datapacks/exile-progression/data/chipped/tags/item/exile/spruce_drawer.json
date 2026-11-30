@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:spruce_drawer",
+      "required": false
+    },
+    {
+      "id": "furniture:spruce_dresser",
+      "required": false
+    },
+    {
+      "id": "handcrafted:spruce_drawer",
+      "required": false
+    }
+  ]
+}

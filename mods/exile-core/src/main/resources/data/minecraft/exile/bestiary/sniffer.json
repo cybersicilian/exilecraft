@@ -1,0 +1,10 @@
+{
+  "entity": "minecraft:sniffer",
+  "kind": "creature",
+  "act": 1,
+  "habitat": [
+    "minecraft:ocean_ruin_warm"
+  ],
+  "lore": "exile_core.bestiary.minecraft.sniffer.lore",
+  "behaviour": "exile_core.bestiary.minecraft.sniffer.behaviour"
+}

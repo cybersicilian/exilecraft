@@ -1,0 +1,23 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "c:ingots/iron"
+    },
+    "b": {
+      "item": "ae2:formation_core"
+    },
+    "c": {
+      "item": "create:mechanical_piston"
+    }
+  },
+  "pattern": [
+    "aba",
+    " c "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:export_bus"
+  },
+  "type": "minecraft:crafting_shaped"
+}

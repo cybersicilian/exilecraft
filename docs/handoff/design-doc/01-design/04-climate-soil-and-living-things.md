@@ -167,6 +167,10 @@ The pack should look warm and lamplit and run well on a friend's laptop. There i
 | Memory and startup | ModernFix, FerriteCore | Faster launch and much less memory with a large mod list |
 | Server ticks | Lithium (NeoForge build) | Cheaper ticking for mobs, hoppers and chunks, without changing game rules |
 | Profiling | spark | A profiler for finding the slow machine or mod. The pack tests use it too |
+| Block-face culling | More Culling | Skips hidden leaf faces, item frames and paintings, the cost of a forested pack full of museum walls (#324) |
+| Renderer settings | Sodium Extra, Reese's Sodium Options | More switches for weak machines, on one searchable settings screen (#324) |
+| Recipe lookups | FastSuite | Cached recipe matching for crafters and Create, on the server (#324) |
+| World generation | Noisium (on trial) | Faster terrain noise for Chunky pre-generation, kept only if a seed check shows the same terrain (#324) |
 
 C2ME is left out for now, because its threaded world generation is risky with the ore data pack and the Frontier biomes. It can be tried later behind a test.
 
@@ -197,9 +201,9 @@ What the fork changes:
 | Act | Multiblocks |
 | --- | --- |
 | 1 | Bloomery and the first forge (ours) |
-| 3 | Storehouse (ours), Oritech's pulverizer and foundry, scrubbers |
-| 4 | Power hammer and quench tank (ours), Oritech's centrifuge and assembler |
-| 7 | Oritech's large reactors and generators, laser drills, the endless well |
+| 3 | Storehouse (ours), scrubbers; ore processing stays Create's |
+| 4 | Power hammer and quench tank (ours); Immersive Engineering's multiblocks fill Acts 4 to 6 (#329) |
+| 7 | Oritech opens, gated on nickel: its pulverizer, foundry, centrifuge and assembler, large reactors and generators, laser drills, the endless well |
 | 8 | Oritech's particle accelerator, Hardmode processing |
 | 9 | The Stellar Cannon (ours) |
 

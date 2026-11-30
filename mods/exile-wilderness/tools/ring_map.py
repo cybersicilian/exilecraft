@@ -36,7 +36,8 @@ def ringOf(cell):
         if d<o: return k
     return len(rings)
 cols=[(238,214,160),(140,190,110),(70,140,90),(120,140,170),(170,100,140),(90,90,90)]
-R=6000; step=12; N=2*R//step
+# Draw a little past the last ring (or the world border), about 1,000 pixels across.
+B=cfg.get('world_border',0); R=int(max(rings[-1],B)*1.08); step=max(4,2*R//1000); N=2*R//step
 img=Image.new('RGB',(N,N)); px=img.load()
 prev={}
 for i in range(N):
@@ -48,5 +49,7 @@ for i in range(N):
 d=ImageDraw.Draw(img)
 for o in rings:
     r=o/step; d.ellipse([N/2-r,N/2-r,N/2+r,N/2+r],outline=(255,255,255))
+if B:
+    b=B/step; d.rectangle([N/2-b,N/2-b,N/2+b,N/2+b],outline=(220,60,60),width=2)
 d.rectangle([N/2-3,N/2-3,N/2+3,N/2+3],fill=(200,40,40))
 img.save(out); print('ok',N)

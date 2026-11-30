@@ -1,0 +1,15 @@
+{
+  "entity": "friendsandfoes:wildfire",
+  "kind": "boss",
+  "act": 5,
+  "level": 50,
+  "habitat": [
+    "minecraft:the_nether"
+  ],
+  "drops": "friendsandfoes:entities/wildfire",
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.friendsandfoes.wildfire.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.wildfire.behaviour"
+}

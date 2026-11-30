@@ -2,232 +2,216 @@
 """Campfire burn-stage textures, derived from vanilla's campfire art (Ian, 2026-11-29: "campfires should have visual
 cues of burn state").
 
-Reads vanilla 1.21.1 `campfire_log.png`, `campfire_log_lit.png` and `campfire_fire.png` from a folder (they are
-Mojang's and are not committed; copy them out of the client jar, `assets/minecraft/textures/block/`) and writes the
-stage textures into Exile Core's assets:
+The campfire's UV layout is vanilla's (template_campfire), so the pixel structure comes from vanilla's
+`campfire_log.png`, `campfire_log_lit.png` and `campfire_fire.png`; every colour comes from palette.json's shared
+ramps (wood, ink for char, ash, stone, ember, glass for wet sheen), at most 7 shades per material:
 
-    python3 tools/textures/campfire_stages.py <folder with the vanilla pngs>
+    python3 tools/textures/campfire_stages.py                  # read vanilla from the client jar
+    python3 tools/textures/campfire_stages.py <folder>         # or from a folder holding those three pngs
 
-Each lit-log and fire texture keeps vanilla's frame layout (lit log: 4 frames of 16x16, interpolated, frametime 20;
-fire: 8 frames, frametime 2), so the .mcmeta files written next to them match vanilla's.
+How: each vanilla pixel is classed (bark, cut end, bed stone, the gaps between logs, coal, ember) and, within its
+class, ranked by luminance over every frame (one vanilla colour always lands on one shade, so the frames still
+interpolate cleanly). Each stage gives a class its list of (ramp, shade) levels, darkest first, and the weight
+of each, so the rank picks the level. Frame layouts and .mcmeta match vanilla's (lit log: 4 frames, interpolated,
+frametime 20; fire: 8 frames, frametime 2).
 
 Layout of campfire_log(_lit).png, as the template_campfire model reads it: rows 0-3 bark (log sides), rows 4-7 the
 cut end (4x4 in the corner), rows 8-15 the bed under the logs (grey stones cold, glowing coals lit).
 """
-import json
-import os
-import random
-import sys
+from __future__ import annotations
 
+import colorsys
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
 from PIL import Image
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "..", "mods", "exile-core", "src", "main", "resources",
-                   "assets", "exile_core", "textures", "block")
+sys.path.insert(0, str(Path(__file__).parent))
+from vanilla_kit import VanillaJar  # noqa: E402
 
-ASH = [(0x8a, 0x86, 0x80), (0x9e, 0x9a, 0x93), (0x74, 0x70, 0x6b), (0xb3, 0xae, 0xa6), (0x5e, 0x5b, 0x57)]
-CHAR = [(0x1c, 0x18, 0x15), (0x26, 0x20, 0x1b), (0x33, 0x2a, 0x22), (0x14, 0x12, 0x11)]
-WET_ASH = [(0x3c, 0x3e, 0x42), (0x4a, 0x4c, 0x50), (0x30, 0x32, 0x36), (0x56, 0x5a, 0x5f)]
-EMBER_DIM = [(0x7a, 0x1e, 0x0c), (0x96, 0x2c, 0x0e), (0xb0, 0x3c, 0x10)]
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "mods/exile-core/src/main/resources/assets/exile_core/textures/block"
+RAMPS: dict[str, list[str]] = json.loads((Path(__file__).parent / "palette.json").read_text())["ramps"]
 
-
-def lum(p):
-    return (p[0] * 299 + p[1] * 587 + p[2] * 114) / 1000
-
-
-def is_ember(p):
-    """A glowing pixel in the lit log: warm and bright (orange, yellow, the hot near-white)."""
-    r, g, b = p[:3]
-    return r > 0x90 and r > b + 0x40
+Level = tuple[str, int]
+Spec = dict[str, tuple[list[Level], list[float]]]  # class -> (levels darkest first, weights)
+RGBA = np.ndarray
 
 
-def mix(a, b, t):
-    return tuple(int(round(a[i] * (1 - t) + b[i] * t)) for i in range(3))
+def lv(ramp: str, *shades: int) -> list[Level]:
+    return [(ramp, s) for s in shades]
 
 
-def darken(p, f):
-    return tuple(int(p[i] * f) for i in range(3))
+# ---------------------------------------------------------------- stages
+
+LOG_STAGES: dict[str, Spec] = {
+    # out: blackened bark whose ridges have gone to ash, a charred core in the cut end, a bed of pale ash
+    "campfire_log_charred": {
+        "bark": (lv("ink", 0, 1, 2) + [("wood", 1), ("ash", 3)], [2, 3, 3, 2, 1.2]),
+        "end": (lv("ink", 0, 1) + lv("wood", 1, 2), [1, 2, 2, 1]),
+        "bed": ([("ink", 1)] + lv("ash", 1, 2, 3, 4), [1, 2, 3, 3, 2]),
+        "gap": (lv("ink", 0), [1]),
+    },
+    # doused: soaked dark bark with a cold sheen, the bed stones dark and wet
+    "campfire_log_wet": {
+        "bark": ([("ink", 1)] + lv("wood", 0, 1, 2) + [("glass", 1)], [2, 3, 3, 2, 0.6]),
+        "end": (lv("wood", 0, 1, 2, 3), [1, 2, 2, 1]),
+        "bed": (lv("stone", 0, 1, 2), [3, 4, 2]),
+        "gap": (lv("ink", 0), [1]),
+    },
+    # bark that has burned a while (the low and dying fires' outer logs)
+    "campfire_log_scorched": {
+        "bark": ([("ink", 2)] + lv("wood", 0, 1, 2, 3, 4), [1, 2, 3, 3, 2, 1]),
+        "end": (lv("wood", 2, 3, 4, 5), [1, 2, 2, 1]),
+        "bed": (lv("stone", 1, 2, 3), [3, 4, 2]),
+        "gap": (lv("ink", 0), [1]),
+    },
+}
+
+LIT_STAGES: dict[str, Spec] = {
+    # fresh logs, white-hot embers
+    "campfire_log_lit_roaring": {
+        "bark": (lv("wood", 1, 2, 3, 4, 5), [1, 2, 3, 3, 1]),
+        "end": (lv("wood", 3, 4, 5, 6), [1, 2, 2, 1]),
+        "bed": (lv("stone", 0, 1, 2, 3), [1, 3, 3, 1]),
+        "gap": (lv("ink", 0, 1, 2), [1, 2, 1]),
+        "coal": (lv("ember", 0), [1]),
+        "ember": (lv("ember", 2, 3, 4, 5), [3, 3, 3, 1]),
+    },
+    # charring bark, red embers, ash creeping over the bed stones
+    "campfire_log_lit_low": {
+        "bark": ([("ink", 2)] + lv("wood", 0, 1, 2, 3), [1, 2, 3, 3, 1]),
+        "end": (lv("wood", 1, 2, 3, 4), [1, 2, 2, 1]),
+        "bed": ([("ink", 2), ("stone", 0), ("stone", 1), ("ash", 2), ("ash", 3)], [1, 2, 3, 2, 1]),
+        "gap": (lv("ink", 0, 1), [1, 1]),
+        "coal": (lv("ink", 2), [1]),
+        "ember": (lv("ember", 1, 2, 3, 4), [2, 3, 3, 1]),
+    },
+    # charred logs; only the hottest vanilla embers survive, as dull red in grey ash
+    "campfire_log_lit_dying": {
+        "bark": (lv("ink", 0, 1, 2) + [("wood", 0), ("ash", 3)], [2, 3, 3, 2, 1]),
+        "end": (lv("ink", 0, 1) + lv("wood", 0, 1), [1, 2, 2, 1]),
+        "bed": ([("ink", 1)] + lv("ash", 1, 2, 3, 4), [1, 2, 3, 3, 2]),
+        "gap": (lv("ink", 0), [1]),
+        "coal": (lv("ink", 1), [1]),
+        "ember": (lv("ink", 2) + lv("ash", 2) + lv("ember", 0, 1, 2), [3, 2, 2, 2, 1]),
+    },
+}
+
+# fire: (rows dropped, column range kept, levels, weights). Low flames keep their pale cores, so the stage reads
+# by height and redness while mean saturation stays near vanilla's.
+FIRE_STAGES: dict[str, tuple[int, tuple[int, int], list[Level], list[float]]] = {
+    "campfire_fire_roaring": (0, (0, 16), lv("ember", 2, 3, 4, 5), [3, 3, 2, 1]),
+    "campfire_fire_low": (7, (0, 16), lv("ember", 1, 2, 3, 4), [1, 3, 4, 2]),
+    "campfire_fire_dying": (11, (3, 13), lv("ember", 0, 1, 2, 3, 4), [1, 2, 1, 1, 2]),
+}
 
 
-def desat(p, t):
-    l = lum(p)
-    return mix(p[:3], (l, l, l), t)
+# ---------------------------------------------------------------- mapping
+
+def hex_rgb(h: str) -> tuple[int, int, int]:
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
 
 
-def put(im, x, y, rgb, a=255):
-    im.putpixel((x, y), (int(rgb[0]), int(rgb[1]), int(rgb[2]), a))
+def base_class(p: np.ndarray) -> str:
+    r, g, b = (int(v) for v in p[:3])
+    s = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)[1]
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    if (s >= 0.6 and r > 0x90) or lum > 0xd8:
+        return "ember"
+    if s >= 0.55 and r < 0x60 and r > b + 0x10:
+        return "coal"
+    if b >= r:
+        return "stone"
+    return "wood"
 
 
-def region(y):
-    return "bark" if y < 4 else ("end" if y < 8 else "bed")
-
-
-def charred_log(log, rng):
-    """Out: blackened bark with grey ash flecks, a charred core in the cut end, a bed of pale ash."""
-    im = log.copy()
-    for y in range(16):
-        for x in range(16):
-            p = log.getpixel((x, y))
-            if p[3] == 0:
+def classify(img: Image.Image) -> np.ndarray:
+    """Class per pixel ('' for transparent), by vanilla colour and by row within each 16-row frame."""
+    a = np.asarray(img.convert("RGBA"))
+    out = np.full(a.shape[:2], "", dtype=object)
+    for y in range(a.shape[0]):
+        row = y % 16
+        for x in range(a.shape[1]):
+            if a[y, x, 3] == 0:
                 continue
-            r = region(y)
-            if r == "bark":
-                c = mix(darken(p, 0.35), CHAR[(x * 7 + y * 3) % len(CHAR)], 0.55)
-                if rng.random() < 0.16:
-                    c = ASH[rng.randrange(len(ASH))]
-                put(im, x, y, c)
-            elif r == "end":
-                ring = x in (0, 3) or y in (4, 7)
-                put(im, x, y, mix(darken(p, 0.4), (0x4a, 0x46, 0x42), 0.5) if ring else CHAR[(x + y) % len(CHAR)])
-            else:
-                c = ASH[rng.randrange(len(ASH))]
-                if rng.random() < 0.12:
-                    c = CHAR[rng.randrange(len(CHAR))]
-                put(im, x, y, c)
-    return im
+            k = base_class(a[y, x])
+            if k == "wood":
+                k = "end" if 4 <= row < 8 else "bark"
+            elif k == "stone":
+                k = "bed" if row >= 8 else "gap"
+            out[y, x] = k
+    return out
 
 
-def wet_log(log, rng):
-    """Doused: dark, cold, soaked bark with a few wet highlights; the bed a sludge of wet ash."""
-    im = log.copy()
-    for y in range(16):
-        for x in range(16):
-            p = log.getpixel((x, y))
-            if p[3] == 0:
-                continue
-            r = region(y)
-            if r == "bark":
-                c = mix(desat(darken(p, 0.45), 0.45), (0x20, 0x26, 0x2e), 0.25)
-                if rng.random() < 0.06:
-                    c = (0x7e, 0x8a, 0x96)
-                put(im, x, y, c)
-            elif r == "end":
-                put(im, x, y, mix(desat(darken(p, 0.4), 0.5), (0x18, 0x18, 0x1a), 0.4))
-            else:
-                c = WET_ASH[rng.randrange(len(WET_ASH))]
-                if rng.random() < 0.08:
-                    c = (0x8c, 0x98, 0xa4)
-                put(im, x, y, c)
-    return im
+def by_rank(lum: np.ndarray, weights: list[float]) -> np.ndarray:
+    """Level index per value: values ranked (ties kept together, one value one level), cut by weight share."""
+    vals, inv, counts = np.unique(lum, return_inverse=True, return_counts=True)
+    mid = (np.cumsum(counts) - counts / 2) / counts.sum()
+    cuts = np.cumsum(weights) / sum(weights)
+    lvl = np.minimum(np.searchsorted(cuts, mid, side="right"), len(weights) - 1)
+    return lvl[inv]
 
 
-def scorched_log(log):
-    """Bark that has burned a while (the low and dying fires' outer logs)."""
-    im = log.copy()
-    for y in range(16):
-        for x in range(16):
-            p = log.getpixel((x, y))
-            if p[3] == 0:
-                continue
-            if region(y) == "bark":
-                put(im, x, y, mix(darken(p, 0.55), CHAR[(x * 5 + y) % len(CHAR)], 0.35))
-            elif region(y) == "end":
-                put(im, x, y, darken(p, 0.6))
-    return im
+def apply(img: Image.Image, spec: Spec, mask: np.ndarray | None = None) -> Image.Image:
+    a = np.asarray(img.convert("RGBA")).astype(float)
+    cls = classify(img)
+    lum = a[..., :3] @ np.array([0.299, 0.587, 0.114])
+    out = np.zeros(a.shape, np.uint8)
+    for k, (levels, weights) in spec.items():
+        m = (cls == k) if mask is None else (cls == k) & mask
+        if not m.any():
+            continue
+        idx = by_rank(np.round(lum[m], 3), weights)
+        cols = np.array([hex_rgb(RAMPS[r][s]) + (255,) for r, s in levels], np.uint8)
+        out[m] = cols[idx]
+    return Image.fromarray(out, "RGBA")
 
 
-def lit_log_variant(lit, kind, rng):
-    """kind: roaring (hotter embers), low (charring bark, red embers), dying (charred, a few deep-red embers in ash)."""
-    w, h = lit.size
-    im = lit.copy()
+def fire(src: Image.Image, drop: int, cols: tuple[int, int], levels: list[Level], weights: list[float]) -> Image.Image:
+    a = np.asarray(src.convert("RGBA"))
+    h = a.shape[0]
+    shifted = np.zeros_like(a)
     for f in range(h // 16):
-        pulse = 0.5 + 0.5 * ((f % 2) == 0)
-        for y in range(16):
-            for x in range(16):
-                yy = f * 16 + y
-                p = lit.getpixel((x, yy))
-                if p[3] == 0:
-                    continue
-                r = region(y)
-                ember = is_ember(p)
-                if kind == "roaring":
-                    if ember:
-                        put(im, x, yy, mix(p, (0xff, 0xf2, 0xb8), 0.35))
-                    continue
-                if kind == "low":
-                    if ember:
-                        c = mix(p, (0xc0, 0x3a, 0x08), 0.45)
-                        if lum(p) > 0xd0:
-                            c = (0xe8, 0x8a, 0x1c)
-                        put(im, x, yy, c)
-                    elif r == "bark":
-                        put(im, x, yy, mix(darken(p, 0.55), CHAR[(x * 5 + y) % len(CHAR)], 0.35))
-                    elif r == "bed":
-                        put(im, x, yy, mix(p, ASH[(x + y) % len(ASH)], 0.25))
-                    continue
-                # dying
-                keep = ember and ((x * 31 + y * 17) % 5 == 0 or (r == "bed" and (x * 13 + y * 7) % 4 == 0))
-                if keep:
-                    put(im, x, yy, mix(EMBER_DIM[(x + y + f) % len(EMBER_DIM)], (0xd0, 0x50, 0x12), 0.35 * pulse))
-                elif r == "bark":
-                    c = mix(darken(p, 0.3), CHAR[(x * 7 + y * 3) % len(CHAR)], 0.6)
-                    if (x * 11 + y * 5) % 9 == 0:
-                        c = ASH[(x + y) % len(ASH)]
-                    put(im, x, yy, c)
-                elif r == "end":
-                    put(im, x, yy, CHAR[(x + y) % len(CHAR)] if ember else darken(p, 0.45))
-                else:
-                    put(im, x, yy, ASH[(x * 3 + y * 5 + f) % len(ASH)] if (x + y) % 3 else darken(ASH[x % len(ASH)], 0.7))
-    return im
+        fr = a[f * 16:(f + 1) * 16]
+        shifted[f * 16 + drop:(f + 1) * 16] = fr[:16 - drop]
+    keep = shifted[..., 3] > 0
+    keep[:, :cols[0]] = False
+    keep[:, cols[1]:] = False
+    lum = shifted[..., :3].astype(float) @ np.array([0.299, 0.587, 0.114])
+    out = np.zeros_like(a)
+    pal = np.array([hex_rgb(RAMPS[r][s]) + (255,) for r, s in levels], np.uint8)
+    out[keep] = pal[by_rank(np.round(lum[keep], 3), weights)]
+    return Image.fromarray(out, "RGBA")
 
 
-def fire_variant(fire, kind):
-    """roaring: hotter colours; low: flames cut to the lower half, redder; dying: a few low licks of red."""
-    w, h = fire.size
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    for f in range(h // 16):
-        for y in range(16):
-            for x in range(16):
-                p = fire.getpixel((x, f * 16 + y))
-                if p[3] == 0:
-                    continue
-                if kind == "roaring":
-                    put(im, x, f * 16 + y, mix(p, (0xff, 0xf6, 0xd0), 0.3))
-                elif kind == "low":
-                    # drop the flame by 7 rows (the top falls away) and redden it
-                    ny = y + 7
-                    if ny < 16:
-                        put(im, x, f * 16 + ny, mix(p, (0xb8, 0x34, 0x02), 0.35))
-                else:
-                    ny = y + 11
-                    if ny < 16 and 3 <= x <= 12:
-                        put(im, x, f * 16 + ny, mix(p, (0x9a, 0x22, 0x04), 0.5))
-    return im
+def mcmeta(path: Path, data: dict) -> None:
+    path.with_name(path.name + ".mcmeta").write_text(json.dumps(data, indent=2) + "\n")
 
 
-def mcmeta(path, data):
-    with open(path + ".mcmeta", "w") as fh:
-        json.dump(data, fh, indent=2)
-        fh.write("\n")
+def load(src: str | None) -> tuple[Image.Image, Image.Image, Image.Image]:
+    names = ("campfire_log", "campfire_log_lit", "campfire_fire")
+    if src:
+        return tuple(Image.open(Path(src) / f"{n}.png").convert("RGBA") for n in names)  # type: ignore[return-value]
+    jar = VanillaJar.find()
+    return tuple(jar.texture(f"block/{n}") for n in names)  # type: ignore[return-value]
 
 
-def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    src = sys.argv[1]
-    log = Image.open(os.path.join(src, "campfire_log.png")).convert("RGBA")
-    lit = Image.open(os.path.join(src, "campfire_log_lit.png")).convert("RGBA")
-    fire = Image.open(os.path.join(src, "campfire_fire.png")).convert("RGBA")
-    os.makedirs(OUT, exist_ok=True)
-    rng = random.Random(27)
-    log_meta = {"animation": {"interpolate": True, "frametime": 20}}
-    fire_meta = {"animation": {"frametime": 2}}
-
-    outputs = {
-        "campfire_log_charred": charred_log(log, rng),
-        "campfire_log_wet": wet_log(log, rng),
-        "campfire_log_scorched": scorched_log(log),
-    }
-    for name, im in outputs.items():
-        im.save(os.path.join(OUT, name + ".png"))
-    for kind in ("roaring", "low", "dying"):
-        p = os.path.join(OUT, f"campfire_log_lit_{kind}.png")
-        lit_log_variant(lit, kind, rng).save(p)
-        mcmeta(p, log_meta)
-    for kind in ("roaring", "low", "dying"):
-        p = os.path.join(OUT, f"campfire_fire_{kind}.png")
-        fire_variant(fire, kind).save(p)
-        mcmeta(p, fire_meta)
-    print("wrote campfire stage textures to", os.path.normpath(OUT))
+def main() -> None:
+    log, lit, fire_src = load(sys.argv[1] if len(sys.argv) > 1 else None)
+    for name, spec in LOG_STAGES.items():
+        apply(log, spec).save(OUT / f"{name}.png")
+    for name, spec in LIT_STAGES.items():
+        p = OUT / f"{name}.png"
+        apply(lit, spec).save(p)
+        mcmeta(p, {"animation": {"interpolate": True, "frametime": 20}})
+    for name, (drop, cols, levels, weights) in FIRE_STAGES.items():
+        p = OUT / f"{name}.png"
+        fire(fire_src, drop, cols, levels, weights).save(p)
+        mcmeta(p, {"animation": {"frametime": 2}})
+    print("wrote campfire stage textures to", OUT.relative_to(ROOT))
 
 
 if __name__ == "__main__":

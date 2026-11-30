@@ -24,13 +24,18 @@ public final class ExileLegends {
     public static final Logger LOG = LogUtils.getLogger();
 
     public ExileLegends(IEventBus modBus, ModContainer container) {
+        com.cybersicilian.exile_commons.world.ServiceObjectives.register(
+                (player, objective) -> com.cybersicilian.exile_legends.reeve.ReeveData.get(player.server).objectiveDone(objective));
         com.cybersicilian.exile_legends.hooks.HooksInit.init(modBus);
         com.cybersicilian.exile_legends.book.ChronicleBookInit.init(modBus);
         com.cybersicilian.exile_legends.memorial.MemorialInit.init(modBus);
         com.cybersicilian.exile_legends.storied.StoriedInit.init(modBus);
         com.cybersicilian.exile_legends.folk.FolkInit.init(modBus);
+        com.cybersicilian.exile_legends.family.FamilyInit.init(modBus);
+        com.cybersicilian.exile_legends.talk.TalkInit.init(modBus);
         com.cybersicilian.exile_legends.dead.DeadInit.init(modBus);
         com.cybersicilian.exile_legends.reeve.ReeveInit.init(modBus);
+        com.cybersicilian.exile_legends.relief.ReliefHooks.init();
         com.cybersicilian.exile_legends.roads.RoadsInit.init(modBus);
         com.cybersicilian.exile_legends.raids.RaidsInit.init(modBus);
         com.cybersicilian.exile_legends.calling.CallingInit.init(modBus);

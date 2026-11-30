@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.world.weather.Sky;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.ArrayList;
@@ -10,12 +11,7 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -50,18 +46,14 @@ import net.minecraft.world.phys.Vec3;
  * players, each strike marked by sparks on the ground a moment before it lands. In a Hollow world it punishes the
  * brace: anyone who stays still on the ground for three seconds gets a gust aimed straight at them.
  */
-public class GaleOrreryEntity extends Monster {
+public class GaleOrreryEntity extends FrontierBoss {
     public static final String FLAG = "boss/gale_orrery";
-    private static final EntityDataAccessor<Integer> PHASE =
-            SynchedEntityData.defineId(GaleOrreryEntity.class, EntityDataSerializers.INT);
     private static final int TELEGRAPH_TICKS = 20;
     private static final int STRIKE_TELEGRAPH_TICKS = 30;
     /** Hollow: ticks a player may stand still on the ground before a gust is aimed at them. */
     private static final int STILL_TICKS = 60;
     private static final int AIMED_TELEGRAPH_TICKS = 15;
 
-    private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(getDisplayName(),
-            BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10).setDarkenScreen(true);
     private int gustTimer;
     private int fadeTicks;
     /** The horizontal direction the next sweeping gust blows, chosen when its telegraph starts. */
@@ -86,11 +78,9 @@ public class GaleOrreryEntity extends Monster {
     }
 
     public GaleOrreryEntity(EntityType<? extends GaleOrreryEntity> type, Level level) {
-        super(type, level);
+        super(type, level, BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10, 32.0);
         setNoGravity(true);
         noPhysics = true;
-        xpReward = 0; // No vanilla XP in this pack; Exile Core grants character XP on boss kills.
-        setPersistenceRequired();
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -104,18 +94,8 @@ public class GaleOrreryEntity extends Monster {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(PHASE, 1);
-    }
-
-    @Override
     protected void registerGoals() {
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false));
-    }
-
-    public int phase() {
-        return entityData.get(PHASE);
     }
 
     @Override
@@ -127,10 +107,9 @@ public class GaleOrreryEntity extends Monster {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        bossEvent.setProgress(getHealth() / getMaxHealth());
         ServerLevel level = (ServerLevel) level();
 
-        if (!level.isThundering()) {
+        if (!Sky.thunderingAt(level, blockPosition())) {
             // The storm has passed: it climbs away on the last of the wind, to be called again in another storm.
             setDeltaMovement(getDeltaMovement().scale(0.9).add(0, 0.08, 0));
             if (++fadeTicks > 100) {
@@ -159,12 +138,12 @@ public class GaleOrreryEntity extends Monster {
         getLookControl().setLookAt(target, 30.0F, 30.0F);
 
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
-            entityData.set(PHASE, 2);
+            setPhase(2);
             playSound(SoundEvents.BEACON_ACTIVATE, 4.0F, 0.6F);
             spawnPlanets(level, target, 2);
         }
         if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
-            entityData.set(PHASE, 3);
+            setPhase(3);
             playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 5.0F, 0.6F);
         }
 
@@ -359,37 +338,5 @@ public class GaleOrreryEntity extends Monster {
     @Override
     public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
         return false;
-    }
-
-    @Override
-    public boolean removeWhenFarAway(double distance) {
-        return false;
-    }
-
-    @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        bossEvent.addPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        super.stopSeenByPlayer(player);
-        bossEvent.removePlayer(player);
-    }
-
-    @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("Phase", phase());
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        entityData.set(PHASE, Math.max(1, tag.getInt("Phase")));
-        if (hasCustomName()) {
-            bossEvent.setName(getDisplayName());
-        }
     }
 }

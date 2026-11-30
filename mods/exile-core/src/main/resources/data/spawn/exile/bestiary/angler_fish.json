@@ -1,0 +1,16 @@
+{
+  "entity": "spawn:angler_fish",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:deep_cold_ocean",
+    "minecraft:deep_frozen_ocean"
+  ],
+  "drops": "spawn:entities/angler_fish",
+  "weaknesses": [
+    "lightning"
+  ],
+  "lore": "exile_core.bestiary.spawn.angler_fish.lore",
+  "behaviour": "exile_core.bestiary.spawn.angler_fish.behaviour"
+}

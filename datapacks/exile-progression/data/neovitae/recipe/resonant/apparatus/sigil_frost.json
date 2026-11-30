@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "tag": "irons_spellbooks:ice_focus"
+    },
+    {
+      "tag": "irons_spellbooks:blood_focus"
+    }
+  ],
+  "reagent": {
+    "item": "neovitae:tabula_robur"
+  },
+  "result": {
+    "count": 1,
+    "id": "neovitae:sigil_frost"
+  },
+  "sourceCost": 2000
+}

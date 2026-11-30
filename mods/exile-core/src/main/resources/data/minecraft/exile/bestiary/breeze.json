@@ -1,0 +1,14 @@
+{
+  "entity": "minecraft:breeze",
+  "kind": "monster",
+  "act": 3,
+  "habitat": [
+    "minecraft:trial_chambers"
+  ],
+  "drops": "minecraft:entities/breeze",
+  "resistances": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.minecraft.breeze.lore",
+  "behaviour": "exile_core.bestiary.minecraft.breeze.behaviour"
+}

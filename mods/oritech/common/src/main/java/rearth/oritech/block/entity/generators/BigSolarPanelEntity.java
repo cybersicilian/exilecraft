@@ -1,5 +1,6 @@
 package rearth.oritech.block.entity.generators;
 
+import rearth.oritech.util.Cues;
 import rearth.oritech.api.energy.EnergyApi;
 import rearth.oritech.api.item.ItemApi;
 import rearth.oritech.block.base.entity.MachineBlockEntity;
@@ -83,7 +84,7 @@ public class BigSolarPanelEntity extends PassiveGeneratorBlockEntity implements 
     }
     
     public void sendInfoMessageToPlayer(Player player) {
-        player.sendSystemMessage(Component.translatable("message.oritech.generator.production_rate", getProductionRate(), getCoreQuality()));
+        Cues.glance(player, worldPosition, "FUEL", isProducing() ? Math.min(1, getCoreQuality() / 7.0) : 0);
     }
     
     // output only to north, down and south

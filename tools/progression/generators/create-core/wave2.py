@@ -30,8 +30,7 @@ DISABLE = [
     *[f"create:milling/crushed_raw_{m}" for m in ("copper", "gold", "iron", "tungsten", "zinc")],
     "create:pressing/graphite",
     *[f"create:splashing/dirty_{m}_dust" for m in ("copper", "gold", "iron", "tungsten", "zinc")],
-    # vanilla cut emeralds and their ores (coins, rule 8)
-    "create:crushing/emerald_ore", "create:crushing/deepslate_emerald_ore",
+    # emerald ore crushing stays (2026-11-29: emerald is a gem, never money)
     # create-power: Crafts & Additions' straw (cut, merged into Farmer's Delight straw)
     "create:rolling/bamboo", "create:rolling/paper",
     # vanilla family: LTAB's Luck IV mixing (create namespace)

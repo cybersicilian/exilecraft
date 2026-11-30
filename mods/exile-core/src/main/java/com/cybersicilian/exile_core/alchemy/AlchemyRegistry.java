@@ -100,6 +100,8 @@ public final class AlchemyRegistry {
     public static final DeferredItem<Item> ROCK_SALT = ITEMS.registerSimpleItem("rock_salt");
     public static final DeferredItem<Item> SALTPETER = ITEMS.registerSimpleItem("saltpeter");
     public static final DeferredItem<Item> ALUM = ITEMS.registerSimpleItem("alum");
+    /** Brushed from a living gilded critter (critters/GiltBrushing, #488); the Gilded finish. */
+    public static final DeferredItem<Item> GILT = ITEMS.registerSimpleItem("gilt");
 
     // --- attachment ---
     /** The player's alchemy: Ledger, used elements, active brews. Kept through death; active brews end at death. */

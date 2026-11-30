@@ -1,0 +1,18 @@
+{
+  "minecraft:wooden_sword": { "level": 1 },
+  "minecraft:wooden_axe": { "level": 1 },
+  "minecraft:golden_sword": { "level": 1 },
+  "minecraft:golden_axe": { "level": 1 },
+  "minecraft:stone_sword": { "level": 5 },
+  "minecraft:stone_axe": { "level": 5 },
+  "minecraft:iron_sword": { "level": 15 },
+  "minecraft:iron_axe": { "level": 15 },
+  "minecraft:diamond_sword": { "level": 35 },
+  "minecraft:diamond_axe": { "level": 35 },
+  "minecraft:netherite_sword": { "level": 55 },
+  "minecraft:netherite_axe": { "level": 55 },
+  "minecraft:mace": { "level": 35 },
+  "minecraft:trident": { "level": 30 },
+  "minecraft:bow": { "level": 1 },
+  "minecraft:crossbow": { "level": 15 }
+}

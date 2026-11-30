@@ -1,0 +1,6 @@
+# The Aether in the pack (docs/progression/families/aether.md). Only keys the pack changes.
+[Gui]
+	# Aether accessories are cut (accessories are Curios), so its accessory tab has nothing to hold.
+	disable_accessory_button = true
+	# The Patreon skins and perks button.
+	disable_skins_button = true

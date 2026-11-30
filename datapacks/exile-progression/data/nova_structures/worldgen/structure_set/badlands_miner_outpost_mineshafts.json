@@ -1,0 +1,16 @@
+{
+  "_comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): off: extra vanilla mesa mineshafts repeat the mineshaft job (structure:bettermineshafts:*).",
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 60,
+    "separation": 12,
+    "salt": 783,
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "minecraft:mineshaft_mesa",
+      "weight": 1
+    }
+  ]
+}

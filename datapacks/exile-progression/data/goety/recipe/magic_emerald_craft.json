@@ -1,0 +1,23 @@
+{
+  "key": {
+    "l": {
+      "tag": "c:gems/lapis"
+    },
+    "s": {
+      "item": "goety:jade"
+    },
+    "t": {
+      "tag": "goety:totems"
+    }
+  },
+  "pattern": [
+    "lsl",
+    "sts",
+    "lsl"
+  ],
+  "result": {
+    "count": 4,
+    "id": "goety:magic_emerald"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,22 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "spawn:sunflower_seeds"
+    },
+    {
+      "item": "spawn:sunflower_seeds"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "seeddelight:sunflower_seed_toast"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

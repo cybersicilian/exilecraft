@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:cave_spider",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "#minecraft:mineshaft"
+  ],
+  "drops": "minecraft:entities/cave_spider",
+  "lore": "exile_core.bestiary.minecraft.cave_spider.lore",
+  "behaviour": "exile_core.bestiary.minecraft.cave_spider.behaviour"
+}

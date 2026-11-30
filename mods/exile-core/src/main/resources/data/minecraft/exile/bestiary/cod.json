@@ -1,0 +1,16 @@
+{
+  "entity": "minecraft:cod",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "minecraft:cold_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:deep_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:ocean"
+  ],
+  "drops": "minecraft:entities/cod",
+  "lore": "exile_core.bestiary.minecraft.cod.lore",
+  "behaviour": "exile_core.bestiary.minecraft.cod.behaviour"
+}

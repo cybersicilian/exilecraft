@@ -1,0 +1,14 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:plain_cushion",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:white_cushion",
+      "required": false
+    },
+    "minecraft:white_wool"
+  ]
+}

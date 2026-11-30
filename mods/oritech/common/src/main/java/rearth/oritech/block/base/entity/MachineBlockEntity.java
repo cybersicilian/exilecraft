@@ -238,6 +238,15 @@ public abstract class MachineBlockEntity extends NetworkedBlockEntity
     }
     
     protected abstract OritechRecipeType getOwnRecipeType();
+
+    /** Pack change (#449): could any of this machine's recipes use the stack? Item-in port cores take only these. */
+    public boolean acceptsInput(ItemStack stack) {
+        if (level == null || stack.isEmpty()) return false;
+        for (var holder : level.getRecipeManager().getAllRecipesFor(getOwnRecipeType())) {
+            for (var ingredient : holder.value().getIngredients()) if (ingredient.test(stack)) return true;
+        }
+        return false;
+    }
     
     public abstract InventorySlotAssignment getSlotAssignments();
     

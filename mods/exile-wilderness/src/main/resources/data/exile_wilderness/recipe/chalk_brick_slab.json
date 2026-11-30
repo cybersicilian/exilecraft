@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_wilderness:chalk_bricks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "exile_wilderness:chalk_brick_slab"
+  }
+}

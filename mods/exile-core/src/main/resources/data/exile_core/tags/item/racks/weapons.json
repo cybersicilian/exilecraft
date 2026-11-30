@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:swords",
+    "#minecraft:axes",
+    "#minecraft:pickaxes",
+    "#minecraft:shovels",
+    "#minecraft:hoes",
+    "#c:tools",
+    {
+      "id": "#tconstruct:modifiable/held",
+      "required": false
+    },
+    "#exile_core:weapons/blades",
+    "#exile_core:weapons/blunt",
+    "#exile_core:weapons/polearms"
+  ]
+}

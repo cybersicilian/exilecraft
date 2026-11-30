@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:spider",
+  "kind": "monster",
+  "act": 0,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "minecraft:entities/spider",
+  "lore": "exile_core.bestiary.minecraft.spider.lore",
+  "behaviour": "exile_core.bestiary.minecraft.spider.behaviour"
+}

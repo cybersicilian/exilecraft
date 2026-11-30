@@ -51,6 +51,7 @@ public final class StockpileRegistry {
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        Ropes.ATTACHMENTS.register(modBus);
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(StockpilePayloads.View.TYPE, StockpilePayloads.View.CODEC,
                         (msg, ctx) -> ctx.enqueueWork(() -> StockpileClient.openView(msg)))

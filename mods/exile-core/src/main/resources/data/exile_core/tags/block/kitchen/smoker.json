@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "minecraft:smoker"
+    "minecraft:smoker",
+    {
+      "id": "smoker:smoking_station",
+      "required": false
+    }
   ]
 }

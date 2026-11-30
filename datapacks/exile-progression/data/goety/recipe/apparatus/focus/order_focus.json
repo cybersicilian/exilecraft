@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "goety:waystone"
+    },
+    {
+      "item": "goety:waystone"
+    },
+    {
+      "item": "minecraft:note_block"
+    }
+  ],
+  "reagent": {
+    "item": "goety:command_focus"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:order_focus"
+  },
+  "sourceCost": 10
+}

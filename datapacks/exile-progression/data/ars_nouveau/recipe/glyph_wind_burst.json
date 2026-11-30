@@ -1,0 +1,28 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:wind_charge"
+    },
+    {
+      "item": "minecraft:wind_charge"
+    },
+    {
+      "item": "minecraft:wind_charge"
+    },
+    {
+      "item": "minecraft:wind_charge"
+    },
+    {
+      "item": "ars_nouveau:air_essence"
+    },
+    {
+      "tag": "irons_spellbooks:evocation_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_wind_burst"
+  },
+  "type": "ars_nouveau:glyph"
+}

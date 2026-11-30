@@ -97,6 +97,9 @@ public final class PotteryTables {
             this.loader = loader;
         }
 
+        /** Loads the files directly (a remote client's copy, from {@code viewer/ViewerTables}). */
+        public void load(Map<ResourceLocation, JsonElement> files) { loader.accept(files); }
+
         @Override
         protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
             loader.accept(files);
@@ -107,6 +110,11 @@ public final class PotteryTables {
 
     /** Every form, in id order (the order the forming block cycles through). */
     public static List<Form> forms() { return new ArrayList<>(FORMS.values()); }
+
+    /** Every row of each table, in load order (for the recipe viewer). */
+    public static List<Firing> firings() { return List.copyOf(FIRING); }
+    public static List<Melting> meltings() { return List.copyOf(MELTING); }
+    public static List<Casting> castings() { return List.copyOf(CASTING); }
 
     public static Form form(ResourceLocation id) { return id == null ? null : FORMS.get(id); }
 

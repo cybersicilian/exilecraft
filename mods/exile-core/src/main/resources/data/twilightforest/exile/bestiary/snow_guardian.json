@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:snow_guardian",
+  "kind": "monster",
+  "act": 6,
+  "habitat": [
+    "twilightforest:aurora_palace"
+  ],
+  "drops": "twilightforest:entities/snow_guardian",
+  "lore": "exile_core.bestiary.twilightforest.snow_guardian.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.snow_guardian.behaviour"
+}

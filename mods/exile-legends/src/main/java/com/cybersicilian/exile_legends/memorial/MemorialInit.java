@@ -70,6 +70,8 @@ public final class MemorialInit {
             }
         });
         if (FMLEnvironment.dist == Dist.CLIENT) {
+            modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) ->
+                    e.registerBlockEntityRenderer(MEMORIAL_ENTITY.get(), com.cybersicilian.exile_legends.memorial.client.CarvedTextRenderer::new));
             NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> {
                 Carving c = e.getItemStack().get(CARVING.get());
                 if (c != null) {

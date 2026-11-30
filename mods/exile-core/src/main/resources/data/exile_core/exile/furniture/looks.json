@@ -1,0 +1,1124 @@
+{
+  "candlelight:acacia_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:acacia_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:acacia_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:acacia_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:acacia_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "candlelight:acacia_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:bamboo_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:bamboo_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:bamboo_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:bamboo_counter": {
+    "category": "counter",
+    "value": 4,
+    "room": "kitchen",
+    "act": 0
+  },
+  "candlelight:bamboo_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:bamboo_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "candlelight:bamboo_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:birch_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:birch_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:birch_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:birch_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:birch_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "candlelight:birch_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:cherry_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:cherry_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:cherry_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:cherry_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:cherry_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "candlelight:cherry_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:crimson_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "candlelight:crimson_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 4
+  },
+  "candlelight:crimson_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "candlelight:crimson_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "candlelight:crimson_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "candlelight:crimson_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "candlelight:dark_oak_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:dark_oak_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:dark_oak_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:dark_oak_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:dark_oak_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "candlelight:dark_oak_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:jungle_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:jungle_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:jungle_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:jungle_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:jungle_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "candlelight:jungle_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:mangrove_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:mangrove_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:mangrove_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:mangrove_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:mangrove_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "candlelight:mangrove_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:oak_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:oak_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:oak_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:oak_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:oak_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "candlelight:oak_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:spruce_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:spruce_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "candlelight:spruce_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:spruce_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:spruce_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 0
+  },
+  "candlelight:spruce_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "candlelight:warped_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "candlelight:warped_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 4
+  },
+  "candlelight:warped_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "candlelight:warped_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "candlelight:warped_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "study",
+    "act": 4
+  },
+  "candlelight:warped_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "dustydecorations:black_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:blue_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:brown_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:cyan_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:gray_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:green_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:light_blue_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:light_gray_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:lime_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:magenta_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:orange_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:pink_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:purple_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:red_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:white_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "dustydecorations:yellow_wool_awning": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:acacia_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:acacia_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "furniture:acacia_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 1
+  },
+  "furniture:acacia_desk_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:acacia_dresser": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:acacia_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "furniture:birch_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:birch_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "furniture:birch_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 1
+  },
+  "furniture:birch_desk_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:birch_dresser": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:birch_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "furniture:cherry_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cherry_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "furniture:cherry_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 1
+  },
+  "furniture:cherry_desk_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cherry_dresser": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:cherry_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "furniture:dark_oak_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:dark_oak_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "furniture:dark_oak_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 1
+  },
+  "furniture:dark_oak_desk_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:dark_oak_dresser": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:dark_oak_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "furniture:jungle_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:jungle_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "furniture:jungle_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 1
+  },
+  "furniture:jungle_desk_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:jungle_dresser": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:jungle_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "furniture:lamp_black": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_blue": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_brown": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_chambray": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_cyan": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_gray": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_green": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_homespun": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_jacquard": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_light_blue": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_light_gray": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_lime": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_linen": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_magenta": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_orange": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_pink": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_plaid": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_purple": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_red": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_rustic": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_tweed": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_white": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:lamp_yellow": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:mangrove_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:mangrove_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "furniture:mangrove_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 1
+  },
+  "furniture:mangrove_desk_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:mangrove_dresser": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:mangrove_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "furniture:oak_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:oak_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "furniture:oak_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 1
+  },
+  "furniture:oak_desk_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:oak_dresser": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:oak_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "furniture:spruce_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:spruce_cabinet": {
+    "category": "storage",
+    "value": 5,
+    "room": "kitchen",
+    "act": 1
+  },
+  "furniture:spruce_desk": {
+    "category": "desk",
+    "value": 6,
+    "room": "study",
+    "act": 1
+  },
+  "furniture:spruce_desk_chair": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:spruce_dresser": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "furniture:spruce_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 1
+  },
+  "kaleidoscope_cookery:chair_acacia": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:chair_bamboo": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:chair_birch": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:chair_cherry": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:chair_crimson": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "kaleidoscope_cookery:chair_dark_oak": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:chair_jungle": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:chair_mangrove": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:chair_oak": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:chair_spruce": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:chair_warped": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "kaleidoscope_cookery:cook_stool_acacia": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:cook_stool_bamboo": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:cook_stool_birch": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:cook_stool_cherry": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:cook_stool_crimson": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "kaleidoscope_cookery:cook_stool_dark_oak": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:cook_stool_jungle": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:cook_stool_mangrove": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:cook_stool_oak": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:cook_stool_spruce": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:cook_stool_warped": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "kaleidoscope_cookery:table_acacia": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_bamboo": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_birch": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_cherry": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_crimson": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  },
+  "kaleidoscope_cookery:table_dark_oak": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_jungle": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_mangrove": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_oak": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_spruce": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "kaleidoscope_cookery:table_warped": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 4
+  }
+}

@@ -1,5 +1,6 @@
 package rearth.oritech.block.blocks.interaction;
 
+import rearth.oritech.util.Cues;
 import dev.architectury.registry.menu.ExtendedMenuProvider;
 import dev.architectury.registry.menu.MenuRegistry;
 import org.jetbrains.annotations.Nullable;
@@ -82,7 +83,7 @@ public class DronePortBlock extends Block implements EntityBlock {
             }
             
             if (!isAssembled) {
-                player.sendSystemMessage(Component.translatable("message.oritech.machine.missing_core"));
+                Cues.want(player, pos, new net.minecraft.world.item.ItemStack(rearth.oritech.init.BlockContent.MACHINE_CORE_1));
                 return InteractionResult.SUCCESS;
             }
             

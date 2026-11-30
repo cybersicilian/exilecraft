@@ -56,6 +56,10 @@ public final class ExileFood {
     public static final Supplier<AttachmentType<FoodState>> STATE =
             ATTACHMENTS.register("food", () -> AttachmentType.serializable(FoodState::new).copyOnDeath().build());
 
+    /** On a {@link Vessels} block entity: the player who last used it, credited when a batch finishes. */
+    public static final Supplier<AttachmentType<java.util.UUID>> VESSEL_COOK = ATTACHMENTS.register("vessel_cook",
+            () -> AttachmentType.builder(() -> net.minecraft.Util.NIL_UUID).serialize(net.minecraft.core.UUIDUtil.CODEC).build());
+
     /** What rotten food becomes; compost turns it back into soil (Design tab: food spoils). */
     public static final DeferredItem<Item> ROT = ITEMS.registerSimpleItem("rot", new Item.Properties());
 
@@ -76,6 +80,7 @@ public final class ExileFood {
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
         com.cybersicilian.exile_core.food.campfire.CampfireRegistry.init(modBus);
+        Beverages.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(COOKS_TABLE_ITEM.get());
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(ROT.get());
@@ -85,7 +90,15 @@ public final class ExileFood {
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new FoodEvents());
-        game.addListener((AddReloadListenerEvent e) -> e.addListener(KitchenRecipes.INSTANCE));
+        game.register(new KeenNose());
+        game.register(new TautLine());
+        game.register(new Vessels());
+        game.addListener((AddReloadListenerEvent e) -> {
+            e.addListener(KitchenRecipes.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.food.kitchen.Handwork.INSTANCE);
+            e.addListener(Beverages.INSTANCE);
+            e.addListener(FoodEffectStrip.INSTANCE);
+        });
         game.addListener((RegisterCommandsEvent e) -> FoodCommand.register(e.getDispatcher()));
     }
 }

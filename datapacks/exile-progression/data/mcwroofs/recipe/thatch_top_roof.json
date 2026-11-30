@@ -1,0 +1,19 @@
+{
+  "group": "top",
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "tag": "c:thatch"
+    }
+  },
+  "pattern": [
+    "WSW"
+  ],
+  "result": {
+    "count": 2,
+    "id": "mcwroofs:thatch_top_roof"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_core.pottery.client;
 
+import com.cybersicilian.exile.rules.pottery.Chamber;
 import com.cybersicilian.exile_core.pottery.CrucibleBlockEntity;
+import com.cybersicilian.exile_core.pottery.KilnHatchBlockEntity;
 import com.cybersicilian.exile_core.pottery.Molten;
 import com.cybersicilian.exile_core.pottery.MouldBlockEntity;
 import com.cybersicilian.exile_core.pottery.PitKilnBlock;
@@ -8,12 +10,15 @@ import com.cybersicilian.exile_core.pottery.PitKilnBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
 
 /** The small renderers: pieces laid in a pit kiln, metal in a crucible, metal or a casting in a mould. */
 final class PotteryRenderers {
@@ -79,6 +84,42 @@ final class PotteryRenderers {
             } else {
                 flatItem(be.cast(), pose, buffers, light, 0.5f, 4.2f / 16f, 0.5f, 0.6f, 0, be.getLevel());
             }
+        }
+    }
+
+    /**
+     * A built kiln's pieces, set out on its chamber floor (four to a block, in layers up the chamber when it is full),
+     * so you see what is in through the hatch. Lit, they glow.
+     */
+    static final class Hatch implements BlockEntityRenderer<KilnHatchBlockEntity> {
+        /** Most pieces drawn for one stack, so a full 5x5x5 kiln stays cheap. */
+        private static final int PER_STACK = 16;
+
+        @Override
+        public void render(KilnHatchBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+            Chamber.Box box = be.box();
+            if (box == null || be.pieces().isEmpty() || be.getLevel() == null) return;
+            BlockPos at = be.getBlockPos();
+            int cols = box.sizeX() * 2, rows = box.sizeZ() * 2, perLayer = cols * rows, layers = box.sizeY() * 4;
+            boolean glow = be.lit();
+            int unit = 0;
+            for (ItemStack s : be.pieces()) {
+                int shown = Math.min(PER_STACK, s.getCount());
+                for (int i = 0; i < shown && unit < perLayer * layers; i++, unit++) {
+                    int layer = unit / perLayer, cell = unit % perLayer;
+                    float x = box.minX() + (cell % cols) * 0.5f + 0.25f - at.getX();
+                    float z = box.minZ() + (cell / cols) * 0.5f + 0.25f - at.getZ();
+                    float y = box.minY() + 0.05f + layer * 0.25f - at.getY();
+                    int lit = glow ? 0xF000F0 : LevelRenderer.getLightColor(be.getLevel(),
+                            BlockPos.containing(at.getX() + x, at.getY() + y, at.getZ() + z));
+                    flatItem(s, pose, buffers, lit, x, y, z, 0.42f, unit, be.getLevel());
+                }
+            }
+        }
+
+        @Override
+        public AABB getRenderBoundingBox(KilnHatchBlockEntity be) {
+            return be.renderBox();
         }
     }
 }

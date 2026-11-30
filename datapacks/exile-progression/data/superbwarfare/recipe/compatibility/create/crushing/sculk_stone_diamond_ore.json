@@ -1,0 +1,29 @@
+{
+  "ingredients": [
+    {
+      "item": "deeperdarker:sculk_stone_diamond_ore"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "create",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "processingTime": 550,
+  "results": [
+    {
+      "count": 3,
+      "id": "minecraft:diamond"
+    },
+    {
+      "chance": 0.25,
+      "id": "minecraft:diamond"
+    },
+    {
+      "chance": 0.125,
+      "id": "deeperdarker:cobbled_sculk_stone"
+    }
+  ],
+  "type": "create:crushing"
+}

@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:giant_chain",
+      "required": false
+    },
+    "minecraft:chain"
+  ]
+}

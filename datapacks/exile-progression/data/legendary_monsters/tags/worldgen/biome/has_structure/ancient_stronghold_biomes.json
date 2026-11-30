@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:dark_forest",
+    "minecraft:taiga",
+    {
+      "id": "terralith:birch_taiga",
+      "required": false
+    }
+  ]
+}

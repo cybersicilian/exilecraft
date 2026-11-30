@@ -39,7 +39,7 @@ public final class LandmarkLore {
         }
         pages.add("It is not falling toward us. It is falling toward the Foundry, to the " + toward
                 + ". We are leaving the instruments as they are. Someone should know where it went.\n\n- " + p.keeper + ", last keeper");
-        return book("Night Log of " + p.name, p.keeper, pages);
+        return Charting.mark(book("Night Log of " + p.name, p.keeper, pages), p, 2);
     }
 
     /** The hedge hut: a swamp alchemist's notes. Alchemy's first steps, and why the Foundry's water tastes of copper. */
@@ -58,7 +58,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("If you have found this, the hut is yours. Keep the cauldron clean. Keep away from the " + toward + " after dark.\n\n- " + p.keeper);
-        return book("Notes from " + p.name, p.keeper, pages);
+        return Charting.mark(book("Notes from " + p.name, p.keeper, pages), p, 2);
     }
 
     /** The failed gate: the Artificers' report on why the way below cannot be forced, only entered at the Foundry. */
@@ -77,7 +77,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Recommendation: abandon the outer gates. Seal this one. Return to the " + toward + " and dig.\n\n- " + p.keeper + ", for the Order");
-        return book("Gate " + attempt + ": " + p.name, p.keeper, pages);
+        return Charting.mark(book("Gate " + attempt + ": " + p.name, p.keeper, pages), p, 2);
     }
 
     /** The Hollowed watch: a scrap of the raiders' creed. The first the player hears of the Hollow Star. */
@@ -94,7 +94,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Watch well. Light nothing.\n\n- " + p.keeper);
-        return book("Creed of the Unlit", p.keeper, pages);
+        return Charting.mark(book("Creed of the Unlit", p.keeper, pages), p, 2);
     }
 
     /** The reliquary: the funeral rite of an Artificer buried with a tuning fork in each hand. */
@@ -111,7 +111,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Sealed by " + p.keeper + ". May the note leave you.");
-        return book("Rite of " + p.founder.split(" ")[0], p.keeper, pages);
+        return Charting.mark(book("Rite of " + p.founder.split(" ")[0], p.keeper, pages), p, 2);
     }
 
     /** The trapper's lodge: a winter journal. The cold comes from the Outlands, and something walks in it. */
@@ -129,7 +129,7 @@ public final class LandmarkLore {
             pages.add(pool.remove(rnd.nextInt(pool.size())));
         }
         pages.add("Going south with the foxes. The furs are yours.\n\n- " + p.keeper);
-        return book("Journal of " + p.keeper.split(" ")[0], p.keeper, pages);
+        return Charting.mark(book("Journal of " + p.keeper.split(" ")[0], p.keeper, pages), p, 2);
     }
 
     static ItemStack book(String title, String author, List<String> pages) {

@@ -1,5 +1,6 @@
 package rearth.oritech.block.entity.interaction;
 
+import rearth.oritech.util.Cues;
 import dev.architectury.fluid.FluidStack;
 import dev.architectury.hooks.fluid.FluidStackHooks;
 import net.minecraft.world.level.material.Fluid;
@@ -140,28 +141,19 @@ public class PumpBlockEntity extends NetworkedBlockEntity implements FluidApi.Bl
         return level.getGameTime() - lastWorkTime < 40;
     }
     
+    /** Pack change (diegetic feedback): what the pump is doing, told by the world instead of the action bar. */
     public void onUsed(Player player) {
-        
-        var message = Component.translatable("message.oritech.pump.starting");
-        if (!initialized) {
-            if (!toolheadLowered) {
-                message = Component.translatable("message.oritech.pump.extending");
-            } else if (searchActive) {
-                message = Component.translatable("message.oritech.pump.initializing");
-            } else {
-                message = Component.translatable("message.oritech.pump.no_fluids");
-            }
-        } else if (isBusy()) {
-            message = Component.translatable("message.oritech.pump.busy");
-        } else if (!hasEnoughEnergy()) {
-            message = Component.translatable("message.oritech.pump.low_energy");
-        } else if (pendingLiquidPositions.isEmpty()) {
-            message = Component.translatable("message.oritech.pump.pump_finished");
-        } else if (tankIsFull()) {
-            message = Component.translatable("message.oritech.pump.full");
+        if (initialized && !isBusy() && !hasEnoughEnergy()) {
+            Cues.glance(player, worldPosition, "FUEL", 0);
+        } else if (initialized && !isBusy() && !pendingLiquidPositions.isEmpty() && tankIsFull()) {
+            Cues.glance(player, worldPosition, "FILL", 1);
+        } else if (!initialized && toolheadLowered && !searchActive) {
+            Cues.no(player, worldPosition);   // no fluids below
+        } else if (initialized && !isBusy() && pendingLiquidPositions.isEmpty()) {
+            Cues.done(level, worldPosition);  // pumped dry
+        } else {
+            Cues.toggled(player, true);       // extending, searching, starting or busy: it is working
         }
-        
-        player.displayClientMessage(message, true);
     }
     
     private boolean hasEnoughEnergy() {

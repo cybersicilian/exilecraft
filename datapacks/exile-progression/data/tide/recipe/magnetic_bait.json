@@ -1,0 +1,33 @@
+{
+  "_comment": "Fishing family (docs/progression/families/fishing.md, #353): bait comes from a Create mixer, Fishing 15 (ledger fishing.csv); Tide's crafting recipe is replaced.",
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "tide:bait"
+    },
+    {
+      "item": "tide:bait"
+    },
+    {
+      "tag": "c:gems/lapis"
+    },
+    {
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "tag": "c:gems/prismarine"
+    }
+  ],
+  "results": [
+    {
+      "id": "tide:magnetic_bait",
+      "count": 4
+    }
+  ]
+}

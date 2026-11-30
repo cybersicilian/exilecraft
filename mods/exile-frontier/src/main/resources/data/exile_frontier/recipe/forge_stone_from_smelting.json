@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "exile_frontier:cobbled_forge_stone"
+  },
+  "result": {
+    "id": "exile_frontier:forge_stone"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

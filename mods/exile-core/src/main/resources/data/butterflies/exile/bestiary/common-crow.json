@@ -1,0 +1,14 @@
+{
+  "entity": "butterflies:common-crow",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest",
+    "#minecraft:is_hill",
+    "#c:is_plains",
+    "#c:is_plateau",
+    "#minecraft:is_savanna"
+  ],
+  "lore": "exile_core.bestiary.butterflies.common-crow.lore",
+  "behaviour": "exile_core.bestiary.butterflies.common-crow.behaviour"
+}

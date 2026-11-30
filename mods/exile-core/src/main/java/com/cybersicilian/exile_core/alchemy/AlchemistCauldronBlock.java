@@ -1,10 +1,13 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
 import com.mojang.serialization.MapCodec;
+import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -137,7 +140,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             AlchemyTables.MapEntry base = AlchemyTables.mapFilledBy(stack);
             if (base == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             if (!vessel.holds(base.map().base())) {
-                player.displayClientMessage(Component.translatable("exile_core.alchemy.clay_water_only"), true);
+                Cue.want(sp, pos, new ItemStack(Items.WATER_BUCKET));   // a clay cauldron takes only water
                 return ItemInteractionResult.SUCCESS;
             }
             be.fill(base, sp);
@@ -146,8 +149,6 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                 else stack.shrink(1);
             }
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
-            player.displayClientMessage(Component.translatable("exile_core.alchemy.filled",
-                    Component.translatable("exile_core.alchemy.map." + base.map().id())), true);
             return ItemInteractionResult.SUCCESS;
         }
 
@@ -162,7 +163,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.3f, 1.5f);
         } else if (stack.is(AlchemyRegistry.RECIPE_CARD.get()) && stack.has(AlchemyRegistry.CARD.get())) {
             msg = be.repeatCard(sp, stack.get(AlchemyRegistry.CARD.get()));
-            if (msg == null) msg = Component.translatable("exile_core.alchemy.card_repeated");
+            if (msg == null) msg = Component.translatable("exile_core.alchemy.card_repeated");   // read as done below
         } else if (stack.is(Items.PAPER)) {
             ItemStack card = be.writeCard();
             if (card.isEmpty()) msg = Component.translatable("exile_core.alchemy.nothing_brewed");
@@ -182,6 +183,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                 if (!out.isEmpty()) {
                     if (!player.getAbilities().instabuild) stack.shrink(1);
                     msg = Component.translatable("exile_core.alchemy.bottled", out.getHoverName());
+                    com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "craft", out.copy());   // the first brew: how to keep it
                     give(player, out);
                     level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1f, 1f);
                 } else {
@@ -194,12 +196,12 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             if (salt == null && ing == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             msg = salt != null ? be.salt(sp, salt) : be.addIngredient(sp, ing, MortarItem.grind(stack));
             if (msg == null) {
-                msg = added(stack, ing);
+                // in it goes: the splash, and the chart moves
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
             }
         }
-        if (msg != null) player.displayClientMessage(msg, true);
+        if (msg != null) react(sp, pos, msg);
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -211,13 +213,14 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (player.isShiftKeyDown()) {
             be.reset();
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 0.8f);
-            player.displayClientMessage(Component.translatable("exile_core.alchemy.emptied"), true);
-        } else {
-            var c = be.cauldron();
-            int effects = c == null ? 0 : c.landings().size();
-            player.displayClientMessage(Component.translatable("exile_core.alchemy.status",
-                    Component.translatable("exile_core.alchemy.map." + be.mapId()), effects,
-                    heated(level, pos) ? Component.translatable("exile_core.alchemy.fire_lit") : Component.translatable("exile_core.alchemy.fire_out")), true);
+        } else if (player instanceof ServerPlayer sp) {
+            // a look in: the brew's place is the chart's job; here the pot only says whether a fire is under it
+            if (!heated(level, pos)) {
+                Cue.mark(sp, pos.below());
+                Cue.no(sp, pos);
+            } else {
+                level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.4f, 1.2f);
+            }
         }
         return InteractionResult.SUCCESS;
     }
@@ -230,18 +233,65 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         if (!(item.getOwner() instanceof ServerPlayer player)) return;
         if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be) || !be.hasLiquid()) return;
         ItemStack stack = item.getItem();
+        if (be.plainWater() && washDrop(item, be, level, pos)) return;
         AlchemyTables.Salt salt = AlchemyTables.saltFor(stack);
         AlchemyTables.Ingredient ing = salt == null ? AlchemyTables.ingredientFor(stack) : null;
         if (salt == null && ing == null) return;
         if (!be.takeDrop(level.getGameTime())) return;
         Component msg = salt != null ? be.salt(player, salt) : be.addIngredient(player, ing, MortarItem.grind(stack));
         if (msg == null) {
-            player.displayClientMessage(added(stack, ing), true);
             stack.shrink(1);
             item.setItem(stack);
             level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4f, 1.4f);
         } else {
-            player.displayClientMessage(msg, true);
+            react(player, pos, msg);
+        }
+    }
+
+    /** A dropped item a wash takes (a scroll) goes in one at a time and what it washes to floats back up. */
+    private static boolean washDrop(ItemEntity item, AlchemistCauldronBlockEntity be, Level level, BlockPos pos) {
+        ItemStack stack = item.getItem();
+        ItemStack out = washed(stack.copyWithCount(1), level.getRandom());
+        if (out == null) return false;
+        if (!be.takeDrop(level.getGameTime())) return true;
+        stack.shrink(1);
+        item.setItem(stack);
+        be.drawWater();
+        level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.5f, 1.2f);
+        if (!out.isEmpty()) Block.popResource(level, pos.above(), out);
+        return true;
+    }
+
+    /**
+     * Turns what the cauldron answered into a cue (no text): heating shows the heat dial, a finished brew chimes,
+     * a curdle belches dark smoke, the wrong vessel shows a ghost of the right one, no fire puffs ash under the pot,
+     * and every other refusal is the plain knock. Outcomes that already make their own sound (bottled, card written)
+     * show nothing more.
+     */
+    static void react(ServerPlayer sp, BlockPos pos, Component msg) {
+        String key = msg.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t ? t.getKey() : "";
+        Object[] args = msg.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t ? t.getArgs() : new Object[0];
+        net.minecraft.server.level.ServerLevel level = sp.serverLevel();
+        switch (key.replace("exile_core.alchemy.", "")) {
+            case "heating" -> {
+                double share = args.length > 2 && args[1] instanceof Number p && args[2] instanceof Number n && n.doubleValue() > 0
+                        ? p.doubleValue() / n.doubleValue() : 0.5;
+                Cue.glance(sp, pos, Cue.Gauge.HEAT, share);
+            }
+            case "brewed", "card_repeated" -> Cue.done(level, pos);
+            case "bottled", "card_written" -> {}
+            case "curdled", "sludged" -> {
+                Cue.burst(level, net.minecraft.world.phys.Vec3.atCenterOf(pos).add(0, 0.5, 0), SoundEvents.MUD_BREAK, 0.7f, 0.6f,
+                        net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, 6);
+                Cue.no(sp, pos);
+            }
+            case "needs_flask" -> Cue.want(sp, pos, new ItemStack(AlchemyRegistry.FLASK_BODY.get()));
+            case "needs_vial" -> Cue.want(sp, pos, new ItemStack(Items.GLASS_BOTTLE));
+            case "no_fire" -> {
+                Cue.mark(sp, pos.below());
+                Cue.no(sp, pos);
+            }
+            default -> Cue.no(sp, pos);
         }
     }
 
@@ -321,6 +371,8 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         } else if (stack.getItem() instanceof BlockItem bi && bi.getBlock() instanceof ShulkerBoxBlock box
                 && box.getColor() != null) {
             out = stack.transmuteCopy(Items.SHULKER_BOX, 1);
+        } else {
+            out = washed(stack, level.getRandom());
         }
         if (out == null) return false;
         boolean bottle = stack.is(Items.GLASS_BOTTLE);
@@ -331,7 +383,27 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
         return true;
     }
 
+    /** What plain water washes an item back into beyond the vanilla washes; compat adds its own (Iron's scrolls, #216). */
+    @FunctionalInterface
+    public interface Wash {
+        /** Null when this wash doesn't take the item; an empty stack when it takes the item and gives nothing back. */
+        ItemStack wash(ItemStack in, RandomSource random);
+    }
+
+    private static final List<Wash> WASHES = new CopyOnWriteArrayList<>();
+
+    public static void addWash(Wash wash) { WASHES.add(wash); }
+
+    private static ItemStack washed(ItemStack in, RandomSource random) {
+        for (Wash w : WASHES) {
+            ItemStack out = w.wash(in, random);
+            if (out != null) return out;
+        }
+        return null;
+    }
+
     private static void give(Player player, ItemStack stack) {
+        if (stack.isEmpty()) return;
         if (!player.getInventory().add(stack)) player.drop(stack, false);
     }
 }

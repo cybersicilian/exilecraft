@@ -1,0 +1,76 @@
+{
+  "aquamirae:spinefish": {
+    "calories": 180,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "aquamirae:cooked_spinefish": {
+    "calories": 400,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 3,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "aquamirae:jellyfish_jelly": {
+    "calories": 60,
+    "carbs": 4,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "aquamirae:esca_skewer": {
+    "calories": 300,
+    "carbs": 2,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "aquamirae:sea_stew": {
+    "calories": 900,
+    "carbs": 6,
+    "protein": 16,
+    "fat": 6,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "aquamirae:sea_casserole": {
+    "calories": 1100,
+    "carbs": 10,
+    "protein": 18,
+    "fat": 10,
+    "vitamins": 12,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "aquamirae:poseidon_breakfast": {
+    "calories": 1000,
+    "carbs": 8,
+    "protein": 18,
+    "fat": 8,
+    "vitamins": 12,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "aquamirae:void_squid": {
+    "calories": 250,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  }
+}

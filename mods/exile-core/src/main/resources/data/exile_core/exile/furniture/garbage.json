@@ -1,0 +1,8 @@
+{
+  "exile_core:garbage": {
+    "category": "garbage",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  }
+}

@@ -28,6 +28,74 @@
     {
       "id": "exile_wilderness:redwood_sapling",
       "required": false
+    },
+    {
+      "id": "vinery:red_grape_seeds",
+      "required": false
+    },
+    {
+      "id": "vinery:white_grape_seeds",
+      "required": false
+    },
+    {
+      "id": "vinery:jungle_grape_seeds_red",
+      "required": false
+    },
+    {
+      "id": "vinery:jungle_grape_seeds_white",
+      "required": false
+    },
+    {
+      "id": "vinery:savanna_grape_seeds_red",
+      "required": false
+    },
+    {
+      "id": "vinery:savanna_grape_seeds_white",
+      "required": false
+    },
+    {
+      "id": "vinery:taiga_grape_seeds_red",
+      "required": false
+    },
+    {
+      "id": "vinery:taiga_grape_seeds_white",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:barley_seeds",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:oat_seeds",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:lettuce_seeds",
+      "required": false
+    },
+    {
+      "id": "autumnity:maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:yellow_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berries",
+      "required": false
+    },
+    {
+      "id": "#culturaldelights:seasons/autumn_crops",
+      "required": false
     }
   ]
 }

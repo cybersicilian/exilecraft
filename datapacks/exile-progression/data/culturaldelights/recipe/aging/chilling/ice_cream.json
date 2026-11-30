@@ -1,0 +1,35 @@
+{
+  "type": "brewinandchewin:fermenting",
+  "base_fluid": {
+    "amount": 250,
+    "ingredient": {
+      "tag": "#c:milk"
+    },
+    "unit": "millibuckets"
+  },
+  "experience": 0.0,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    []
+  ],
+  "result": {
+    "count": 2,
+    "id": "culturaldelights:ice_cream"
+  },
+  "temperature": 2,
+  "unit": "millibuckets",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    }
+  ]
+}

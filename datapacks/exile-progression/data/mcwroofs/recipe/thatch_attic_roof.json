@@ -1,0 +1,20 @@
+{
+  "group": "attic",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "tag": "c:thatch"
+    }
+  },
+  "pattern": [
+    " W",
+    "WG"
+  ],
+  "result": {
+    "count": 2,
+    "id": "mcwroofs:thatch_attic_roof"
+  },
+  "type": "minecraft:crafting_shaped"
+}

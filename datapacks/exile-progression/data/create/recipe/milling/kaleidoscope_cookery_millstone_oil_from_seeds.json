@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "tag": "c:seeds"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "kaleidoscope_cookery:oil",
+      "count": 1
+    }
+  ]
+}

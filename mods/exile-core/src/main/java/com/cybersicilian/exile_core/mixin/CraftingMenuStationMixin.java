@@ -8,7 +8,6 @@ import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,13 +25,6 @@ abstract class CraftingMenuStationMixin {
     private static Optional<RecipeHolder<CraftingRecipe>> exile$ownGridOnly(Optional<RecipeHolder<CraftingRecipe>> found,
                                                                             @Local(argsOnly = true) Level level,
                                                                             @Local(argsOnly = true) CraftingContainer grid) {
-        if (found.isEmpty()) return found;
-        StationAssignments s = StationAssignments.INSTANCE;
-        RecipeHolder<CraftingRecipe> allowed = null;
-        for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, grid.asCraftInput(), level)) {
-            if (s.owns(StationAssignments.HAND, h, level.registryAccess())) return Optional.of(h); // named for your own grid
-            if (allowed == null && s.allows(StationAssignments.HAND, h, level.registryAccess())) allowed = h;
-        }
-        return Optional.ofNullable(allowed);
+        return StationAssignments.INSTANCE.forOwnGrid(found, level, grid.asCraftInput());
     }
 }

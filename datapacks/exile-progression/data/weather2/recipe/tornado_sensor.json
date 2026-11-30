@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X X",
+    "DID",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/iron"
+    },
+    "D": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "weather2:weather_item"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "weather2:tornado_sensor"
+  }
+}

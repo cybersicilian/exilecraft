@@ -1,0 +1,25 @@
+{
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "neovitae:stone_brick_path"
+    },
+    {
+      "item": "neovitae:stone_brick_path"
+    },
+    {
+      "item": "neovitae:stone_brick_path"
+    },
+    {
+      "item": "neovitae:stone_brick_path"
+    },
+    {
+      "item": "neovitae:bloodstone_brick"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "neovitae:worn_stone_brick_path"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

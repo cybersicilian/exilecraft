@@ -6,7 +6,7 @@
       "exile_commons:copper_coin",
       "exile_commons:silver_coin",
       "exile_commons:gold_coin",
-      "exile_commons:platinum_coin"
+      "exile_commons:diamond_chip"
     ],
     "kind": "holding"
   },
@@ -24,5 +24,12 @@
     "grain",
     "create_parts",
     "tinkers_parts"
+  ],
+  "likes": [
+    "exile_frontier:wayfinder",
+    "#minecraft:is_beach"
+  ],
+  "dislikes": [
+    "#c:is_snowy"
   ]
 }

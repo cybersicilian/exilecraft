@@ -1,0 +1,15 @@
+{
+  "entity": "creeperoverhaul:badlands_creeper",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_badlands"
+  ],
+  "drops": "creeperoverhaul:entities/badlands_creeper",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.creeperoverhaul.badlands_creeper.lore",
+  "behaviour": "exile_core.bestiary.creeperoverhaul.badlands_creeper.behaviour"
+}
