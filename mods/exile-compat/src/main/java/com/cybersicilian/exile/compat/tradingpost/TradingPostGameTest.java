@@ -190,9 +190,14 @@ public final class TradingPostGameTest {
             helper.succeed();
             return;
         }
+        // The daily check judges a hall only with its surroundings loaded: load them now (nothing here needs ticking).
         int r = MarketHalls.SCAN_REACH;
-        Arena.whenLoaded(helper, new BlockPos(2 + W / 2 - r, 0, 2 + D / 2 - r), new BlockPos(2 + W / 2 + r, 8, 2 + D / 2 + r),
-                () -> hallKnownThenForgotten(helper));
+        BlockPos a = helper.absolutePos(new BlockPos(2 + W / 2 - r, 0, 2 + D / 2 - r));
+        BlockPos b = helper.absolutePos(new BlockPos(2 + W / 2 + r, 0, 2 + D / 2 + r));
+        for (int cx = Math.min(a.getX(), b.getX()) >> 4; cx <= Math.max(a.getX(), b.getX()) >> 4; cx++)
+            for (int cz = Math.min(a.getZ(), b.getZ()) >> 4; cz <= Math.max(a.getZ(), b.getZ()) >> 4; cz++)
+                helper.getLevel().getChunk(cx, cz);
+        hallKnownThenForgotten(helper);
     }
 
     private static void hallKnownThenForgotten(GameTestHelper helper) {
@@ -240,10 +245,19 @@ public final class TradingPostGameTest {
         MarketHalls.record(level, at);
         TownspersonEntity herder = walker(helper, town, in.offset(W + 4, 0, 2));
         level.setDayTime(10_000); // the market hour, whatever the herder's own offset
+        Item meat = TownShop.goods("meat").orElseThrow();
         helper.succeedWhen(() -> {
             RoomsAt.Room hall = RoomsAt.roomAt(level, at).orElse(null);
             helper.assertTrue(hall != null && hall.holds(herder), "the herder is not inside the hall yet: " + herder.blockPosition()
                     + ", anchored at " + herder.getRestrictCenter() + " within " + herder.getRestrictRadius() + ", hall " + at);
+            ServerPlayer p = use(helper, at, in.offset(W / 2, 0, 1));
+            try {
+                long meats = p.containerMenu instanceof MerchantMenu m
+                        ? m.getOffers().stream().filter(o -> o.getResult().is(meat)).count() : -1;
+                helper.assertTrue(meats == 1, "the post should list the herder who walked in once, listed meat " + meats);
+            } finally {
+                done(helper, p);
+            }
         });
     }
 }
