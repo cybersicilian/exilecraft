@@ -16,9 +16,12 @@ import java.util.List;
  *       crashes at start-up.
  *   <li>Gears n' Kinetics' remapping mixins, a callback on every {@code getBlock} and {@code getItem} for a swap the
  *       pack's cuts make moot ({@link CompatPatch#GNKINETICS_REMAPPING}, #1047).
+ *   <li>Iris's resource-path injects, a callback per character of every path; ours does the same job without one
+ *       ({@link CompatPatch#IRIS_RESOURCE_PATHS}, #1047).
  * </ul>
  *
- * In the portal cases our replacement mixin does the same job at a priority above Immersive Portals'.
+ * In the portal cases our replacement mixin does the same job at a priority above Immersive Portals'; for Iris, ours
+ * does its job without allocating.
  */
 public final class CompatCanceller implements MixinCanceller {
     @Override

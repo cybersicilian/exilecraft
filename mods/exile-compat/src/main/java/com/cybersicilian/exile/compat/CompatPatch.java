@@ -73,7 +73,18 @@ public enum CompatPatch {
     GNKINETICS_REMAPPING(Set.of(), Set.of("BlockMixin", "BlockStateBaseMixin", "ItemMixin", "ItemStackMixin",
             "LevelChunkSectionMixin", "LevelMixin").stream()
             .map(m -> "dev.lopyluna.gnkinetics.mixins.remappings." + m).collect(Collectors.toUnmodifiableSet()),
-            Mods.GNKINETICS);
+            Mods.GNKINETICS),
+    /**
+     * Iris's resource-location rule (capitals allowed in paths, {@code DUMMY} refused) as return-value modifiers instead
+     * of Iris's cancellable injects, which allocated a callback per character of every path checked (#1047).
+     */
+    IRIS_RESOURCE_PATHS(Set.of("ResourceLocationPathMixin"), Set.of("net.irisshaders.iris.mixin.texture.MixinResourceLocation"),
+            Mods.IRIS),
+    /**
+     * Create: Advanced Electricity's camera texture sampler off: it baked every block's model on the render thread after
+     * each join and kept them all (#1047); its camera falls back to map colours.
+     */
+    ELECTRICITY_NO_TEXTURE_SAMPLER("BlockTextureSamplerMixin", null, Mods.ADVANCED_ELECTRICITY);
 
     private final Set<String> mixins;
     private final Set<String> replaces;
@@ -121,6 +132,8 @@ public enum CompatPatch {
         public static final String ACCESSORIES = "accessories";
         public static final String MANIFOLD = "manifold";
         public static final String GNKINETICS = "gnkinetics";
+        public static final String IRIS = "iris";
+        public static final String ADVANCED_ELECTRICITY = "light_bulb_addon_create_crafts_and__addions";
 
         private Mods() {
         }
