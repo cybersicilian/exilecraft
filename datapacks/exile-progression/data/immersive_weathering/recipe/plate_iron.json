@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:storage_blocks/iron"
+    }
+  },
+  "result": {
+    "id": "immersive_weathering:plate_iron",
+    "count": 8
+  }
+}

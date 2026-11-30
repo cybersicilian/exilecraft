@@ -1,0 +1,783 @@
+{
+  "culturaldelights:cucumber": {
+    "calories": 50,
+    "carbs": 2,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "culturaldelights:cut_cucumber": {
+    "calories": 25,
+    "carbs": 1,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "culturaldelights:eggplant": {
+    "calories": 80,
+    "carbs": 4,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "culturaldelights:white_eggplant": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "culturaldelights:cut_eggplant": {
+    "calories": 30,
+    "carbs": 1,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "culturaldelights:avocado": {
+    "calories": 250,
+    "carbs": 3,
+    "protein": 2,
+    "fat": 12,
+    "vitamins": 8,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "culturaldelights:cut_avocado": {
+    "calories": 120,
+    "carbs": 1,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 4,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "culturaldelights:lemon": {
+    "calories": 20,
+    "carbs": 2,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 10,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "culturaldelights:bean_pod": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 6,
+    "fat": 1,
+    "vitamins": 4,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "culturaldelights:beans": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 3,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "root",
+    "poison": 0.1
+  },
+  "culturaldelights:corn_dough": {
+    "calories": 100,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "bread",
+    "poison": 0.1
+  },
+  "culturaldelights:raw_sausage": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.2
+  },
+  "culturaldelights:smoked_eggplant": {
+    "calories": 450,
+    "carbs": 8,
+    "protein": 2,
+    "fat": 1,
+    "vitamins": 8,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "culturaldelights:smoked_white_eggplant": {
+    "calories": 200,
+    "carbs": 4,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "culturaldelights:smoked_cut_eggplant": {
+    "calories": 220,
+    "carbs": 4,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "culturaldelights:smoked_tomato": {
+    "calories": 150,
+    "carbs": 4,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "culturaldelights:cooked_sausage": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 9,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "culturaldelights:popcorn": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "preserved"
+  },
+  "culturaldelights:tortilla": {
+    "calories": 250,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "bread"
+  },
+  "culturaldelights:tortilla_chips": {
+    "calories": 120,
+    "carbs": 5,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "preserved"
+  },
+  "culturaldelights:tofu": {
+    "calories": 400,
+    "carbs": 2,
+    "protein": 12,
+    "fat": 5,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:refried_beans": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:fried_potato": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 1,
+    "fat": 3,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:creamed_corn": {
+    "calories": 450,
+    "carbs": 12,
+    "protein": 3,
+    "fat": 4,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:elote": {
+    "calories": 500,
+    "carbs": 12,
+    "protein": 3,
+    "fat": 5,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:poached_eggplants": {
+    "calories": 600,
+    "carbs": 8,
+    "protein": 6,
+    "fat": 4,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:lemonade": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "culturaldelights:buttered_toast": {
+    "calories": 300,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 4,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "culturaldelights:avocado_toast": {
+    "calories": 300,
+    "carbs": 6,
+    "protein": 2,
+    "fat": 5,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "culturaldelights:cheese_cracker": {
+    "calories": 80,
+    "carbs": 2,
+    "protein": 1,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "cracker"
+  },
+  "culturaldelights:cinnamon_cracker": {
+    "calories": 80,
+    "carbs": 3,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "cracker"
+  },
+  "culturaldelights:wafer": {
+    "calories": 80,
+    "carbs": 3,
+    "protein": 0,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "culturaldelights:chips_with_cheese": {
+    "calories": 450,
+    "carbs": 10,
+    "protein": 4,
+    "fat": 6,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:cheesy_chip_wrap": {
+    "calories": 600,
+    "carbs": 14,
+    "protein": 5,
+    "fat": 7,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "wrap"
+  },
+  "culturaldelights:pork_wrap": {
+    "calories": 750,
+    "carbs": 12,
+    "protein": 10,
+    "fat": 7,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "wrap"
+  },
+  "culturaldelights:chicken_taco": {
+    "calories": 750,
+    "carbs": 12,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "taco"
+  },
+  "culturaldelights:fish_taco": {
+    "calories": 750,
+    "carbs": 12,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "taco"
+  },
+  "culturaldelights:empanada": {
+    "calories": 450,
+    "carbs": 8,
+    "protein": 6,
+    "fat": 5,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:hot_dog": {
+    "calories": 750,
+    "carbs": 12,
+    "protein": 9,
+    "fat": 9,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:corn_dog": {
+    "calories": 550,
+    "carbs": 10,
+    "protein": 6,
+    "fat": 8,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:snag": {
+    "calories": 600,
+    "carbs": 10,
+    "protein": 8,
+    "fat": 8,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:mutton_sandwich": {
+    "calories": 750,
+    "carbs": 12,
+    "protein": 11,
+    "fat": 7,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:eggplant_burger": {
+    "calories": 900,
+    "carbs": 16,
+    "protein": 6,
+    "fat": 6,
+    "vitamins": 10,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:hearty_salad": {
+    "calories": 550,
+    "carbs": 8,
+    "protein": 4,
+    "fat": 6,
+    "vitamins": 14,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "culturaldelights:popcorn_bucket": {
+    "calories": 450,
+    "carbs": 18,
+    "protein": 1,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "culturaldelights:rice_ball": {
+    "calories": 220,
+    "carbs": 6,
+    "protein": 3,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "raw_fish",
+    "variety": "roll"
+  },
+  "culturaldelights:egg_roll": {
+    "calories": 400,
+    "carbs": 6,
+    "protein": 6,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "roll"
+  },
+  "culturaldelights:midori_roll": {
+    "calories": 1000,
+    "carbs": 24,
+    "protein": 4,
+    "fat": 10,
+    "vitamins": 12,
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "roll"
+  },
+  "culturaldelights:midori_roll_slice": {
+    "calories": 500,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 5,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "roll"
+  },
+  "culturaldelights:chicken_roll": {
+    "calories": 1200,
+    "carbs": 24,
+    "protein": 14,
+    "fat": 6,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "roll"
+  },
+  "culturaldelights:chicken_roll_slice": {
+    "calories": 600,
+    "carbs": 12,
+    "protein": 7,
+    "fat": 3,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "roll"
+  },
+  "culturaldelights:tropical_roll": {
+    "calories": 500,
+    "carbs": 8,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "raw_fish",
+    "variety": "roll"
+  },
+  "culturaldelights:pufferfish_roll": {
+    "calories": 500,
+    "carbs": 8,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "raw_fish",
+    "poison": 0.3,
+    "variety": "roll"
+  },
+  "culturaldelights:calamari_roll": {
+    "calories": 500,
+    "carbs": 8,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "raw_fish",
+    "poison": 0.1,
+    "variety": "roll"
+  },
+  "culturaldelights:pickle": {
+    "calories": 40,
+    "carbs": 2,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "culturaldelights:cut_pickle": {
+    "calories": 20,
+    "carbs": 1,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "culturaldelights:pickled_egg": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 5,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "culturaldelights:lemon_muffin": {
+    "calories": 400,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "bread",
+    "variety": "muffin"
+  },
+  "culturaldelights:chocolate_muffin": {
+    "calories": 400,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 6,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread",
+    "variety": "muffin"
+  },
+  "culturaldelights:rustic_loaf_slice": {
+    "calories": 160,
+    "carbs": 7,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "culturaldelights:rustic_loaf": {
+    "calories": 1300,
+    "carbs": 56,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "culturaldelights:ice_cream": {
+    "calories": 350,
+    "carbs": 9,
+    "protein": 3,
+    "fat": 6,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "ice_cream"
+  },
+  "culturaldelights:ginger_beer": {
+    "calories": 150,
+    "carbs": 8,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "culturaldelights:cola": {
+    "calories": 150,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "culturaldelights:vinegar": {
+    "calories": 20,
+    "carbs": 1,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "culturaldelights:tequila": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "culturaldelights:gin": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "culturaldelights:brandy": {
+    "calories": 170,
+    "carbs": 1,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "culturaldelights:whiskey": {
+    "calories": 170,
+    "carbs": 0,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "culturaldelights:lemon_liqueur": {
+    "calories": 200,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "culturaldelights:butterbeer": {
+    "calories": 300,
+    "carbs": 9,
+    "protein": 1,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "culturaldelights:mojito": {
+    "calories": 200,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:margarita": {
+    "calories": 200,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "culturaldelights:beef_burrito": {
+    "calories": 1100,
+    "carbs": 20,
+    "protein": 14,
+    "fat": 10,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
+  },
+  "culturaldelights:fish_and_chips": {
+    "calories": 1200,
+    "carbs": 18,
+    "protein": 14,
+    "fat": 14,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line"
+  },
+  "culturaldelights:spicy_curry": {
+    "calories": 1000,
+    "carbs": 18,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "culturaldelights:cinnamon_mint_curry": {
+    "calories": 1100,
+    "carbs": 18,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 10,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "culturaldelights:sausages_and_mash": {
+    "calories": 1000,
+    "carbs": 16,
+    "protein": 12,
+    "fat": 12,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "culturaldelights:eggplant_parmesan": {
+    "calories": 1000,
+    "carbs": 18,
+    "protein": 8,
+    "fat": 10,
+    "vitamins": 12,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "steady_hands"
+  },
+  "culturaldelights:eggplant_parmesan_block": {
+    "calories": 4000,
+    "carbs": 72,
+    "protein": 32,
+    "fat": 40,
+    "vitamins": 48,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "steady_hands"
+  },
+  "culturaldelights:exotic_roll_medley": {
+    "calories": 2400,
+    "carbs": 48,
+    "protein": 30,
+    "fat": 8,
+    "vitamins": 24,
+    "tier": "complex",
+    "group": "raw_fish",
+    "table_effect": "taut_line"
+  },
+  "culturaldelights:butterscotch_cinnamon_pie": {
+    "calories": 3200,
+    "carbs": 64,
+    "protein": 6,
+    "fat": 32,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "green_thumb"
+  },
+  "culturaldelights:butterscotch_cinnamon_pie_slice": {
+    "calories": 800,
+    "carbs": 16,
+    "protein": 1,
+    "fat": 8,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread",
+    "table_effect": "green_thumb",
+    "variety": "pie_slice"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_comment": "Worn armour that cuts Resonance exposure (exile/exposure). Empty: the pack's shielding is to be Tinkers lead lining (all gear is Tinkers; Alex's Caves hazmat is cut), a modifier no item tag can see. See #80.",
+  "_comment": "Worn armour that cuts Resonance exposure (exile/exposure). Empty: the pack's shielding is Tinkers lead lining (all gear is Tinkers; Alex's Caves hazmat is cut), a modifier no item tag can see, so Exile Tinkers registers it through SicknessSources.shielding (#828).",
   "replace": false,
   "values": []
 }

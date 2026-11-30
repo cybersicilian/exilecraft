@@ -214,7 +214,7 @@ def irons(z, rows):
         row("irons_artifice", "mechanic:modifier_menu", "The gun modifier menu (G)", "mechanic", "-", "none", "cut",
             "core-hook", "exile_tinkers:gunsmith_vise", "packet refused server-side (mixin); key unbound"),
         row("irons_artifice", "mob:irons_artifice:illificer", "Illificer", "mob", 2, "raids and patrols", "loot",
-            "datapack", notes="emeralds drop as copper coins; joins Legends' invasions as a gunner later"),
+            "datapack", notes="emeralds drop as copper coins; the Hollowed Muster's gunner from its second wave (#494)"),
         row("irons_artifice", "mob:irons_artifice:drowned_pirate", "Drowned Pirate", "mob", 1, "oceans", "loot",
             "datapack", notes="emeralds drop as copper coins"),
     ]

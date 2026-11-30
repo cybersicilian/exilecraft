@@ -112,6 +112,8 @@
   "exile_frontier.resonance.standard": "Standard",
   "exile_frontier.resonance.dissonant": "Dissonant",
   "exile_frontier.resonance.hollow": "Hollow",
+  "block.exile_frontier.resonance_panel": "Resonance Panel",
+  "exile_frontier.resonance.bar": "%s · %s",
   "exile_frontier.resonance.current": "The world's Resonance is %s.",
   "exile_frontier.resonance.unknown": "There's no Resonance called %s. Try standard, dissonant or hollow.",
   "exile_frontier.resonance.locked": "A boss has fallen since the Resonance last changed, so it can only be raised now.",
@@ -426,5 +428,7 @@
   "exile_frontier.hexer.greet.2": "The dead are good listeners. Better workers.",
   "exile_frontier.hexer.greet.3": "Don't touch the pedestal. Don't ask why.",
   "exile_commons.arrival.flag.boss.tolling_ring": "the Tolling Ring silenced",
-  "exile_commons.arrival.flag.killed.goety": "a Goety boss slain"
+  "exile_commons.arrival.flag.killed.goety": "a Goety boss slain",
+  "block.exile_frontier.foundry_shingles": "Foundry Shingles",
+  "block.exile_frontier.forge_shingles": "Forge Shingles"
 }

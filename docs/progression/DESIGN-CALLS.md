@@ -54,6 +54,20 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    own questions take its recommended option, listed at the top of its Open questions; where it had none: the Foundry
    Keeper's Great Casting copies the current target, the Gale Orrery adds no material, the Drill Abbot's Recurrence
    stamps a one-floor Delving House, the Key of Motion is one per player, and the Crucible Wyrm's body crumbles.
+7. **`mobGriefing` stays on (vanilla's default)** (#642). It governs Legendary Monsters' bosses breaking blocks, and
+   also creepers, endermen and the invasions' door breaking (`InvasionSpawner`, which obeys it). Options: (a) on, and
+   cut griefing per mod by its own config where it breaks a design (Iron's `spellGriefing`, Ars' Chimera dive, both
+   already off); (b) off for the world, which also stops invasions breaking in and endermen moving blocks. Recommend
+   (a): invasions need it, and a boss that tears its arena is a set piece the player can see. Default applied: on.
+8. **Party-size health for bosses without their own** (#642). Exile Core's `combat/PartyScaling` scales everything
+   in `#exile_core:party_scaled` (`#c:bosses` plus Legendary Monsters' bosses and minibosses) by
+   1 + 0.75 x (players - 1), the brief's curve, counted within 48 blocks on each player hit and never lowered.
+   A boss with its own scaling (AttackDirector, #560) leaves the tag.
+9. **Refights pay no second core** (#114, hook 6). A boss's core is paid once per player: each player present at a kill
+   who has not had that boss's core gets one, as call 6's first-kill rule. A refight (Iron's phylactery, our
+   Recurrence, a re-summon) pays only the repeat table (its material, coins, gems), so four players each get a core and
+   none farms a second. Options were: (a) once per player; (b) every kill, as today. Default applied: (a). The
+   per-player record of cores taken is the remaining hook (Exile Core, a loot condition over a saved set).
 
 ## by hand, Act 0 (#168)
 
@@ -607,22 +621,68 @@ have been loaded in a game yet.
 
 ## bosses: Legendary Monsters
 
-1. **The Obliterator at Act 8 or Act 9.** Its summon (the Annihilation Pursuer's Eye Crystal into the Space Station's
-   Teleport Machine) is reachable as soon as the End is. Options: (a) Act 8 with the Space Station; (b) Act 9, which needs
-   a hook to gate the machine. Applied: (a).
-2. **Projectile immunity.** Options: keep the mod's defaults (most bosses ignore projectiles, and Cumulonimbus takes no
-   projectile damage); or turn immunity off everywhere. Applied: off everywhere, so archers are not shut out.
-3. **Skeletosaurus Egg and the Skeloraptor.** Options: keep the mount as a husbandry trophy; or cut it. Applied: kept.
-4. **The Somber Key.** Options: keep it as the Collapsed Kingdom's key with no damage; or cut it with the gear. Applied:
-   kept as a key, with its damage multiplier set to 0. That this removes the damage is still to be checked in game.
-5. **Enderitium.** Options: keep it as an End Tinkers material; or cut it for platinum. Applied: cut (no verb; C9).
-6. **Warped Fungussus density.** The mod spaces the nests 7 chunks apart. Applied: spacing 24 and separation 12.
-7. **The Collapsed Kingdom's ring.** Options: the Hardlands; or the Outlands, filling the Harbinger's Act 7 slot. Applied:
-   the Outlands (Terralith canyon and volcanic biomes).
-8. **The Mossy Golem pet, Knight and Guard.** Options: keep them as tamed allies; or cut them, since summoning is Iron's
-   Spells'. Applied: cut.
-9. **The Ender Anchor.** Options: keep it as the End's respawn point; or cut it. Applied: cut. Beds and vanilla anchors
-   stay.
+## undergarden
+
+1. **The Forgotten Guardian is an Act 5 mini-boss, not a rung.** The Undergarden's core (the forgotten ingot) comes
+   from it, in the catacombs. Options: (a) a mini-boss beside the Act 5 Overworld bosses; (b) a rung of its own on the
+   Recurrence ladder, with a boss plan in `docs/bosses/`. Recommend and applied: (a). The ladder's rungs stay ours, and
+   the layer stays small.
+2. **Cloggrum is a building metal, not a Tinkers tier.** Its tools were plain iron-tier stats with no verb, and stat-only
+   tiers are collisions. Options: (a) keep it for Undergarden building blocks and the Crumbling Catalyst only; (b) merge
+   it into iron (its ore drops raw iron); (c) give it a Tinkers trait. Recommend and applied: (a). #616 can reopen it.
+3. **The portal is built from deepslate masonry.** `undergarden:portal_frame_blocks` is replaced by deepslate and
+   depthrock bricks and tiles, so the way down is built where the deep mine ends. Options: (a) as applied; (b) also
+   require the frame to be below a depth line (an Exile Core hook on the Catalyst); (c) the mod's default, stone
+   bricks anywhere. Recommend and applied: (a). (b) is worth doing once #321 sets the deep mine's depth line.
+4. **The infuser becomes mana infusions.** Its purifying and corrupting recipes duplicate Botania's pool, the one
+   single-item infuser. Options: (a) cut it and run its four recipes in a mana pool, with a rogdorium block (purifying)
+   or a utherium block (corrupting) as the catalyst; (b) keep it as an Undergarden-only machine with a menu. Applied:
+   (a). It is in-world, it reuses the pool, and it keeps rogdorium's job.
+5. **Regalium is the Stoneborn's currency.** They sell discs, seeds, shard torches and blisterbombs for it, and buy
+   iron, gold, diamonds, utherium blocks and two discs with it, in code (11 offers, checked in the jar, #617).
+   Applied (#617): kept as their barter crystal, its one verb, so the trades use an Act 4 material and no cut item;
+   it is not money, and no market buys it, so selling metals to a Stoneborn never makes coins. Buying diamonds (Act 6)
+   is a sink, not a source, so it stays. The other way: give `undergarden:regalium_crystal` a rate in
+   `exile/merchant_coins/` (Exile Core's MerchantCoins then prices every Stoneborn offer in coins), and regalium needs a
+   new job or becomes a market gem.
+6. **Spawn gear is Tinkers builds, through Tinkers' own mob equipment.** Ian asked (2026-11-29) for the Forgotten's and
+   Denizens' gear to become Tinkers equivalents. Tinkers already does this job: `tinkering/mob_equipment` runs on
+   `FinalizeSpawnEvent`, after the mob's own `finalizeSpawn`, and replaces each slot whose item matches with a built
+   tool. So it takes data only, no new code (rule 1). The swaps live in `SPAWN_GEAR` (the Undergarden generator).
+   - **Forgotten** (Act 5, "armour and bone"): steel heads on bone handles, and steel plate armour with steel maille.
+     The miner's forgotten pickaxe becomes a pickaxe, the champion's cloggrum battleaxe a broad axe, the cloggrum
+     sword a sword and the cloggrum axe a hand axe. Ancient and cloggrum armour become plate helmet, chestplate and
+     leggings. Steel is the Act 4 metal that cloggrum stood beside. Forgotten metal heads come once #616 makes it a
+     Tinkers material.
+   - **Denizens** (Act 4): their wooden sword and axe become wooden Tinkers ones, the same mapping the gear ledger
+     uses for vanilla tools. Their spear becomes a stone-tipped Tinkers javelin (rock head, wood handle, limb and grip).
+   - **The javelin is thrown.** `DenizenSpearAttackGoal` throws only while the Undergarden spear itself is held, so
+     Exile Compat carries two mixins (`CompatPatch.UNDERGARDEN_DENIZEN_SPEARS`, active only with the Undergarden
+     loaded). The goal also accepts `#exile_compat:denizen_spears` (the spear and `tconstruct:javelin`), and the
+     thrown spear carries a copy of the held javelin, so it flies as one. The projectile keeps the mod's damage and
+     can't be picked up, because a mob threw it. Ian chose the mixin over keeping the spear mob-only (2026-11-29).
+   - Dropped gear: the mobs keep their default drop chances. At Act 5, a damaged steel tool is in act.
+## food and camp: Rustic Delight, Healing Campfire, Crops Love Rain, Scholar (#605)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
+applied by config; the boot check is deferred to #632.
+
+1. **Rustic Delight keeps its bell peppers, pancakes and cheesecakes, and turns off its coffee, cotton and calamari**
+   (rule 1). Create Cafe owns coffee, and HerbalBrews brews it too. Cotton only made string, paper and canvas, and
+   each of those already has its own way. Squid already drop calamari through Alex's Mobs Continued Delight.
+   Villager and wandering trader trades are off (rule 8), and so are its potions (no brewing stand).
+   `pack/config/rusticdelight-common.toml`. Option: bring cotton back if a later system needs a farmed fibre with a
+   verb of its own. The food ledger rows (calories, station, act) are still owed (#605).
+2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
+   It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
+   what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
+3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
+   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
+   don't stack past the band.
+4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
+   and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
+   replaces those).
+
 
 ## invasions and base defence
 
@@ -786,6 +846,31 @@ yet built, so nothing in the ledger changes.
    sells the shop out. Default applied. Lot sizes (about 32 copper, or ten silver for goods over a silver each) and the
    16-lot visit cap are balance numbers, not calls. Seven commodities have no item tag yet, so their trades sell nothing (#593).
 
+1. **Rustic Delight keeps its bell peppers, pancakes and cheesecakes, and turns off its coffee, cotton and calamari**
+   (rule 1). Create Cafe owns coffee, and HerbalBrews brews it too. Cotton only made string, paper and canvas, and
+   each of those already has its own way. Squid already drop calamari through Alex's Mobs Continued Delight.
+   Villager and wandering trader trades are off (rule 8), and so are its potions (no brewing stand).
+   `pack/config/rusticdelight-common.toml`. Option: bring cotton back if a later system needs a farmed fibre with a
+   verb of its own. Its ledger and food rows come from
+   `tools/progression/generators/food/fit_rusticdelight.py` (#605).
+2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
+   It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
+   what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
+3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
+   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
+   don't stack past the band.
+4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
+   and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
+   replaces those).
+5. **Rustic Delight sits at Act 1, in the kitchen, with Cooking 5** (10 for its placed feasts and stacks). Its wild
+   peppers grow only in jungles (Settling and Frontier rings), so all three pepper crops get the climate band "hot and
+   wet" until #21 gives crops a band in data. Each dish has its own numbers (no template rows, #747). The placed feasts
+   carry a table effect: the medleys Warm Belly, the rice roll royale Taut Line, and each pancake stack and cheesecake
+   its own. Defaults (rule 10).
+6. **The cooking pot is the one way to make Rustic's pancake stacks and pepper soup** (rule 1). The crafting-grid
+   copies of the five pancake stacks and the soup are off, and so is its fried egg from cooking oil (Farmer's Delight
+   already fries eggs). Pepper dyes stay, like every other plant dye.
+
 ## mods added 2026-11-29 (WATUT, Macaw's, Cull Leaves, Crafting Tweaks, Double Doors, Immersive Melodies, Ocean's Delight, Explorify, MVS)
 
 Ian asked for each of these by name; the calls below settle how they fit the rules. Defaults are applied.
@@ -810,28 +895,6 @@ Ian asked for each of these by name; the calls below settle how they fit the rul
 6. **Kept with one verb each:** WATUT (see what other players are doing), Crafting Tweaks (rearrange a crafting grid;
    bought cells must stay locked, #571), Explorify and Moog's Voyager Structures (places to find; spacing and overlap
    with the other structure mods is #569). The ten Macaw's mods are settled in the decor ledger (#570).
-
-## food and camp: Rustic Delight, Healing Campfire, Crops Love Rain, Scholar (#605)
-
-Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
-applied by config; the boot check is deferred to #632.
-
-1. **Rustic Delight keeps its bell peppers, pancakes and cheesecakes, and turns off its coffee, cotton and calamari**
-   (rule 1). Create Cafe owns coffee, and HerbalBrews brews it too. Cotton only made string, paper and canvas, and
-   each of those already has its own way. Squid already drop calamari through Alex's Mobs Continued Delight.
-   Villager and wandering trader trades are off (rule 8), and so are its potions (no brewing stand).
-   `pack/config/rusticdelight-common.toml`. Option: bring cotton back if a later system needs a farmed fibre with a
-   verb of its own. The food ledger rows (calories, station, act) are still owed (#605).
-2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
-   It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
-   what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
-3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
-   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
-   don't stack past the band.
-4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
-   and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
-   replaces those).
-
 
 ## mods added 2026-11-29: Magnum Torch, Additional Structures, Flerovium and the EMI plugins (#588, #589)
 
@@ -1015,6 +1078,44 @@ Ruled by Ian, 2026-11-29 (question cards): calls 1, 3 and 9 below.
     place, so they move as they are. The lich potion stays too (it sacrifices a mob). Goety's research no longer
     gates the 28 moved rituals that asked for it: their act and ingredients do, and the scrolls still gate the
     altar's summon and convert rituals. Defaults applied; the table is in families/goety.md.
+
+## The 2026-11-29 wave: Paragliders, Immersive Weathering, Autumnity, Cultural Delights
+
+Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Create Ornithopter Glider left the pack.
+**Euphonium** is ported natively to replace AmbientSounds (#612), not run through Sinytra Connector. The family notes
+(`families/vehicles.md`, `weathering.md`, `nature.md`, `food.md`) hold the reasoning; defaults applied:
+
+1. **One stamina wheel** (vehicles). Exile Core's meter is the wheel; Paraglider and ParCool spend from it at a 0.1
+   scale (a full bar glides about 16 s). Once empty, gliding waits for a full bar. Stamina Vessels, elixirs and
+   the Horned Statue (emerald bargains, rule 8) are cut; Paraglider no longer charges running and swimming.
+2. **Heart Containers kept** at Paraglider's cap of 10 extra hearts, from Spirit Orbs at Wayside Statues (#653).
+   A second heart source beside Vitality and food variety; a cap of 5 is the alternative.
+3. **Updrafts**: every heat source in the pack and any upward encased fan (spinning-only still open); lava lifts 4 blocks so
+   lava seas can't be flown. Spirit Orbs: YUNG's 25%, Dungeons and Taverns and Mowzie's 50%, the Sunken Foundry vault
+   always, act and Twilight bosses 4 (one heart).
+4. **Weathering reaches only one-state blocks** until #648; rates follow IW's own. IW's lava-and-water stone generators
+   and lightning conversions are off (rule 5). The Exile Tinkers bark strip is the one bark (#652); mulch is Garnished's.
+5. **Leaf piles**: IW's are the one fallen-leaf layer (Quark's leaf carpets off); Autumnity keeps its four coloured maple
+   piles (Woodworks, briefly in the pack, left it on #608).
+6. **Autumnity in the Settling ring** (Act 1), maple as a full wood family, maples kept out of vanilla forests.
+   Its turkey, snail and pancake are cut for Hybrid Birds, Naturalist and Supplementaries; with the Let's Do mods and
+   Spawn now in, all three get one owner in #657 (Autumnity's slice-by-slice roast turkey is Ian's call there).
+   Settled (#657): the live turkey is Hybrid Birds' (WilderNature's and Naturalist's no longer spawn), Autumnity's
+   placed roast is the dish (Ian); the snail is Spawn's (Autumnity's and Critters' cut for it, Naturalist's spawn
+   off since the Spawn pass); the pancake is Supplementaries' (Let's Do Bakery's and Farm & Charm's oat pancake
+   merge into it). Rustic Delight's flavoured pot pancakes stay their own dish.
+7. **Cultural Delights**: a crop another mod grows goes to the copy with the most pack recipes (corn and butter to
+   Farm & Charm, cheese to Brewin' and Chewin'); the Brewin' and Chewin' keg is the one fermenter (CD's vat cut, its
+   14 aging recipes moved to the keg); CD's oven bakes only its own dishes (its copies of Farmer's Delight, Brewin' and
+   Create bakes are off, and the seven FD recipes and vanilla's stews, fermented spider eye and squid loot it overrode
+   are restored); its drinks stay bottles until #659.
+8. **Foul Taste is half cosmetic** (#658). Eating when full works under Core's calories (nutrients and variety still
+   land); the extra hunger it adds to the next meal is overwritten by Core's gauge. Default applied: no calorie bonus
+   (lean). The other way: a Core hook adding half the next meal's calories again while Foul Taste is on. The autumn
+   crocus is colchicine on the Alchemy map, a southward poison bending toward the oil map's bane.
+9. **Glider gusts** (#654). A perked glider gets a gust every half second: a quarter of the wind's speed for each tick
+   since the last, capped at 0.45 blocks a tick across the ground (a strong front carries you, a breeze nudges you).
+   Tune `GliderGusts.SHARE` and `TOP_SPEED` in Exile Core's `compat/movement`.
 
 ## new mods, 2026-11-29: Abridged, Barbeque's Delight, Crabber's Delight, Dusty Decorations (#595, #596, #597, #600)
 
@@ -1366,6 +1467,20 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    (a). Invasions are Frontier's and the Command Post's one system, raised by pollution and the town; a second
    trigger on a moon would make two systems decide when a town is attacked (rule 1). The blood moon stays a dangerous
    night to be indoors, which the sleep block already says.
+2. **No notification text.** Enhanced Celestials offers `CHAT`, `HOT_BAR` (the action bar) or `NONE` for each event's
+   rise and set lines. All seven of its moons and Core's three quiet nights are set to `NONE`, through data pack
+   overrides of its event files. The client already drops action-bar text (`ActionBarMixin`), so `HOT_BAR` would
+   show nothing either. The moon's colour, the sky light and each event's sound track are the cue (feedback is
+   diegetic).
+3. **The harvest moon doesn't double-count.** It doubles drops of `#enhancedcelestials:harvest_moon_crops`. Farming
+   XP is paid per crop block broken (`exile/skill_xp`), not per item, so the XP stays the same. Serene Seasons
+   decides growth, not drops. It stacks with Farming's yield bonus on purpose: a harvest moon is the good night.
+4. **Sleep.** The blood moons block sleep (`corgilib:any`), and the harvest and blue moons don't. That sits with the
+   pack's rules: a storm night still lets you sleep (`StormSleep`, #510), and nearby monsters still keep you awake.
+   A blood moon is the one night you can't skip, so it costs the "rested" home bonus (#772) unless you drink a
+   Vigil draught.
+5. **No meteors.** Version 6.0.2.6 registers no blocks (no blockstates, only block tags), so there are no meteor or
+   space moss rows to add.
 
 ## command post (#423)
 
@@ -1416,8 +1531,20 @@ Ian's verdicts of 2026-11-28, each tracked to where it landed or the issue that 
 - [ ] **Bench attachments** that unlock recipe families on a station: #20 (crafting overhaul).
 - [ ] **Hazards**: radiation from fission, heat and cold from the one climate system, toxins from Hg/As pollution, with
   Tinkers armour modifiers as protection: #80 (body and sickness).
-- [ ] **Sleep and fatigue**, folded into the home multiplier: no owner yet; issue to file.
-- [ ] **Hygiene** (soap, sickness, service refusal): no owner yet; issue to file.
+- [x] **Sleep and fatigue**, folded into the home multiplier (#772). Owner: Exile Core (`house/Houses` keeps the
+  bed, `data/PlayerData.homeMultiplier` the bonus). Lean design, no meter and no new penalty: the home multiplier counts
+  only while you are **rested**, which means you slept a night in your own bed within the last two nights. Past that it
+  falls back to x1.0 until you sleep at home again, and the Ledger's home line says "unrested". Sleeping elsewhere
+  (camp, a storm night, an inn) rests you but gives no home bonus. The Vigil draught (#718) holds off one missed night.
+  Why: fatigue overlapped the home score (bible, base-life needs), so being tired just means losing that bonus.
+  Building it is its own issue.
+- [x] **Hygiene** (soap, sickness, service refusal), kept lean (#773). Owner: Exile Core's body (`body/SicknessSources`),
+  with the townsfolk's mood hook (`Townsperson.feel`) for refusal. There is no meter, only one state, **grimy**. You
+  become grimy from dirty work: handling rot, dung, compost or a corpse, field-dressing, a sewer or swamp wade. Washing
+  clears it: use the one soap (Supplementaries) on yourself, or stand in soapy water or rain. While grimy, eating raw
+  or hand food adds to the food-poisoning chance Core already rolls, your clothes and skin look dirty (a tint on the
+  skin layer, so the cue stays in the world), and townsfolk serve you at a worse price. They refuse service only
+  when you are grimy and sick. No new item, since soap and lye exist (`quark.csv`). Building it is its own issue.
 - [~] **Research by study and teardown**, one Ledger tech tree: research is #22; teardown's salvage landed (#37 broken
   items, #413 grindstone salvage).
 - [ ] **Portal expeditions as themed maps** on the map device: no owner yet; issue to file (the atlas, #520, is the
@@ -1461,6 +1588,14 @@ Defaults applied, Ian to confirm; the row-by-row table is in `docs/inspiration/2
    into #262.
 3. **Mods:** Create Horse Power and AstikorCarts Redux are in (#338, #335). Ceramics is on trial for its clay bucket
    and fired blocks, its armour cut. Cooking for Blockheads is out (rules 1 and 4).
+4. **Ceramics, judged (#776).** Keep it for one verb: the **clay bucket carries water before iron**. Nothing else does
+   that job. Vanilla's bucket is Act 1 at the forge, and Core's crocks, jars and clay cauldron hold liquid but don't move
+   it. The unfired bucket is a Core clay-forming pattern, fired in the pit kiln, like the crock. It cracks on hot
+   fluids, as Ceramics already does, which keeps the iron bucket's place at Act 1 for lava and molten metal.
+   Cut under rule 1: its faucets, channels, cisterns and gauges (Tinkers' seared casting and Create's fluid pipes at
+   Engineering 5 do those jobs), its kiln (the pit kiln and Core's kiln fire clay), its clay plate and its clay armour
+   (rule 6). Its porcelain and coloured bricks are looks of the brick job, in one Chipped group, with their own recipes
+   off. Ceramics is not in the manifest yet, so adding it with these rows is its own issue.
 
 ## Dungeons and Taverns: acts, rings and loot (#569)
 
@@ -1602,3 +1737,216 @@ Defaults applied 2026-11-29 (rule 2, verbs not numbers):
 4. **Steady hands** was already wired (Exile Tinkers' assembly reads it: no wobble on a late strike).
 5. **Sure foot** (and the Sure-Footed feat, same verb) waits: ice friction runs on the client, which doesn't know the
    diner's table effects or feats yet.
+
+
+## gear lane, wave 2 (#765, #766, #779, #761)
+
+Defaults applied, Ian to confirm.
+
+1. **Thunderstrike (#765).** One ability slot on a melee weapon, for Legendary Monsters' air rune (the Cloud Golem's
+   drop) and two copper ingots; a 10-second cooldown per wielder; the bolt is a real one (fire, charged creepers) but
+   never strikes the wielder who called it. Option: a longer cooldown, or no fire.
+2. **Botania's metals (#766).** Manasteel Act 4 (iron mining tier, 500 durability), elementium and terrasteel Act 6
+   (diamond and netherite tiers, 720 and 1300). Verbs are Botania's own from its cut gear: Manaborne (60 mana a point
+   of wear, Botania's rate), Terra Beam (100 mana a beam, on a full-charge hit only; no air swing), Pixie Kin (+0.15
+   pixie chance held, about one elementium armour piece).
+3. **CGS attachments (#779).** The steam engine takes Exile Core's blast furnace (vanilla's `replaced_by`); the
+   launcher's auto-loader a Create fluid tank for the cut copper backtank.
+4. **Foundry and forge shingles (#761).** Logical completion over making shingles optional: both stones get drawn
+   shingles in their Chipped groups, no stairs or slabs of their own (andesite's Stoneworks shingles have none either).
+
+
+## alchemy props (#762)
+
+The five prop blocks drawn into `tools/wiki/art/pixellab-art.zip` (alembic, still, water jug, bellows, mortar and
+pestle) are **cut as blocks**. None is registered, and none gets a recipe or a ledger row:
+
+- **Bellows** and **mortar and pestle** stay as the tools they already are (`exile_core:bellows` pumps the cauldron and
+  the blast furnace; `exile_core:mortar_and_pestle` grinds, and is Handwork's mortar). A placed copy would be a second
+  object for the same job, so they keep their item sprites.
+- **Alembic** and **still**: alchemy has no distilling verb. Brews are worked in the cauldron, oil is refined only in
+  Oritech's refinery (R1), and spirits are fermented in the keg. A still would be either decor with no verb or a
+  second way to make the same output (rule 1).
+- **Water jug**: carrying water before iron is the clay bucket's job (#776), and holding it is the crock's and the
+  clay cauldron's.
+
+If alchemy later gains a distilling verb (for example, concentrating a brew past the cauldron's cap), the alembic is
+the block to bring back, and its model is in the zip.
+
+## greenhouses read room climate (#750)
+
+- **Frost, not a crop table.** A crop on farmland doesn't grow where the air reads Freezing (0 °C or below). In the
+  open that means the cold biomes, high ground and Serene Seasons' winters. Inside a scanned room the room's own
+  climate counts, so a heated or sunlit glass room is a greenhouse. There are no per-crop temperature ranges yet.
+- **No double "no" with Serene Seasons.** Seasons still own fertility. Their winter crops are in
+  `#exile_core:crops/frost_hardy`, so a crop the season allows is never stopped by frost too. Serene Seasons'
+  greenhouse glass keeps its own out-of-season job.
+- Humidity stays irrigation's (#475): dry bands cost water and don't stop growth.
+
+
+## late-game holes wave (#451)
+
+Ian handed these to agents on 2026-11-29: each row of `docs/inspiration/2026-11-29-late-game-holes.md` settled under
+the design rules, and each accepted row gets its own issue. The doc's "Proposed" column now carries these verdicts.
+
+1. **In:** Ars Creo (Act 6; its Starbuncle Wheel cut, rule 1), Create Ars Nouveau (Act 7; Source as Create heat), Not
+   Enough Glyphs (Acts 7-8, glyphs only; SpellBinder and Plow cut, contingencies behind the archmage book), Ars
+   Additions (Act 8: the Ender Source Jar, Retaliate and the Wixie apparatus; Mark/Recall, the chunk-load ritual, the
+   Warp Index and its structures cut), Schematic Energistics (Act 8), MES (Act 8, chests to Lootr's Act 8 loot).
+   Weather, Storms & Tornadoes, Macaw's Lights and Lamps and Eternal Nether are already in the pack.
+2. **Try:** Immersive Machinery (Act 6, the Copperfin submarine only: its Tunnel Digger does Create's drill's job),
+   Wither: Reincarnated (the Act 7 rung's fight; bosses are the exception to lean), DnT Ancient City Overhaul (Act 6,
+   beside Deeper and Darker, now that Dungeons and Taverns is in), Oh My Meteors with its AE2 addon (Act 9, the Second
+   Starfall on `ae2:meteorites`; borrow the idea if the addon is unstable), Simple Greenhouses (Acts 5-7, under Core's
+   crop climate), Better Fishtanks (Act 4, the terrarium's next size).
+3. **Borrow:** Animus (three or four held sigil toggles into Exile Core) and Nuclear Radiation (the dose and shielding
+   model and the Geiger counter into Core's hazards, protection as Tinkers lead lining).
+4. **Hold:** Immersive Aircraft, the fallback if Sable's tick cost comes back. Echoes of the End, if MES leaves the End
+   sparse.
+5. **Out.** Ars Technica (rule 2: it runs Create recipes by hand at Act 7, which Create machines do from Act 3; CF
+   only). Ars Controle (its warp portal breaks the no-teleport travel rule, #29, and the Scryer's Linkage is AE2 P2P;
+   the prism alone is too little). Discerning the Eldritch (three spells for two extra libraries and a mod mostly cut).
+   Ars 'n Spells and Starbunclemania with Ars-Botania (the Resonance Bridge already makes one bar and its fluid faces,
+   #383, #384). Building Gadgets 2 (late building is tech, the schematicannon fed by AE2; Ars' place glyph stays the
+   magic hand tool, so a gadget would be a second builder, rule 1). Create Configured (rule 2: a faster train is a
+   bigger number). Dragon Mounts Remastered (rule 1: Aeronautics owns Act 8 flight, and one egg per Dragon kill is too
+   tight for a group; husbandry is #316's). Repurposed Structures (MES fills the End; YUNG's and Eternal Nether fill the
+   Nether). Hellish Trials (Act 7 Fight is the Catacombs and the Wither's rework). Smart Feeding Troughs (the pack keeps
+   one trough).
+6. **Matrix.** Act 9 Move takes the Flügel Tiara and CelesTech's asteroid missions; Act 9 Build stays empty. Each
+   accepted row adds its subsystem to the matrix when its issue lands, not before (the matrix lists what is in).
+
+## games-and-mods wave, the rows left open (#274)
+
+Ian handed the rows still without his verdict to agents on 2026-11-29, under the design rules and his guidance for
+this wave: lean additions over elaborate new systems. Settled rows in `docs/inspiration/2026-11-29-games-and-mods.md`
+§ "Settled by agents". Rows Ian already called (Parts 3, 6 and 8, the six bundles of Part 5, the client performance
+suite) and the mods already pinned are left as they are.
+
+1. **Ideas (Part 1).** The deep mine (#321) and the museum (#365, #756) were already in, and the notes for friends are
+   Chalk. **In:** thermals and lightning (idea 9): two small Core climate hooks, a thermal over a campfire, forge or
+   lava lifts a glider, and a thunderstorm strikes a player carrying exposed metal unless a copper rod modifier draws
+   it. **Folded into the Reaches (#434):** one building rule per Reach (idea 5), as the Reaches' own design, not an
+   issue here. **Out (each a new system):** constellations from crater shrines (the skill draft replaced perk trees),
+   the rumor map (a second Ledger record beside the Chronicle), crater digs (a second dungeon), town laws and winter
+   heat (a law book beside mood), treasure trails (a step-chain system), and prosthetics before implants (a second
+   body layer before #22's implants).
+2. **In (small mods):** Chalk (Act 0, marks on any face from soft chalk), Fairy Lighting (festival decor), Snow Under
+   Trees (server only, with Serene Seasons), Banner Flags (the hunt banners fly), Fast Item Frames (museum labels and
+   shop counters), Mouse Tweaks, Create: Train Perspective and Better Clouds (client feel, each inside the fps budget,
+   #36), Simple Backups (the server's world backups).
+3. **Try:** Mannequins (a release candidate; armour on show and a training dummy that gives no XP) and Nyf's Spiders
+   (behaviour only; spiders climb).
+4. **Out.** Comforts (Let's Do Camping's sleeping bag and tent are the outpost bed, rule 1). Create: Sound of Steam
+   (Create: Harmonics is the organ, rule 1). Mutant Monsters (a year without a release; Dissonance elites are
+   Frontier's). Shoulder Surfing, Camera Overhaul and Snow! Real Magic! (not in the approved look pass; the last changes
+   blocks on the server). LambDynamicLights (Sodium Dynamic Lights is the one dynamic light, for the belt lantern).
+   Simple Clouds (Better Clouds took its place). Spawn Animations (a custom licence for a look only). Dark Paintings
+   (Macaw's Paintings is the painting set, rule 1). YUNG's Menu Tweaks (FancyMenu themes those screens).
+
+## weave pass requests to the shared files (#621)
+
+1. **Tags landed.** `c:silk` (moth and spider silk), `c:foods/grape` and `c:crops/grape` (both `#c:grapes`),
+   `c:storage_blocks/grape` (the eight grape bags), the Delight jerkies, fish and meat cuts and bowls in
+   `c:foods/jerky`, `raw_fish`, `cooked_fish`, `raw_meat`, `cooked_meat` and `soup`, and `#c:fruits/banana` in
+   `c:foods/banana`. Radgill, irradiated cuts and fugu stay out of the raw tags: a recipe asking for raw fish or meat
+   must not take a poison. Species' frozen meat is a raw hide (it smelted to leather), and the bewereager head joins
+   `#neoforge:heads` with Species' other heads.
+2. **Cherries come back.** Dynamic Trees' cherry leaves drop `vinery:cherry` (2% a leaf, 10% at Fortune III; vanilla
+   apples drop at a quarter of that, because cherries are the only source), so the cherry, its bag and the four cherry
+   wines are no longer hooks.
+3. **Seasons.** Vinery's eight grape bushes and seeds grow in summer and autumn (Serene Seasons tags).
+4. **Every Compat** makes nothing from `vinery:dark_cherry`, the cut wood.
+5. **Neodymium** has its row in `material-roles.md` (Act 3, polarity). The Alex's Caves uranium merges are recorded in
+   `families/materials.md`.
+6. **`c:rubbers` stays empty** until the latex chain gives rubber its source (#54; `tfmg:rubber_sheet` is a hook). Then
+   it takes `#c:ingots/rubber` and Mystical Agriculture's rubber crop opens at Act 7 (rule 9: no crop for a material
+   with no first source).
+7. **Waiting:** the radrock uranium ore joins the Act 8 mining tier tag when that tier exists
+   (`mechanic:tconstruct:mining_tier_8`); the Exposure camera, film and lightroom station rows wait on the big-grid
+   station files (#700, on main only); the steel wire item is its own issue. The lute strings keep `#c:nuggets/steel`.
+
+## Rule 1 overlaps from the matrix (#432)
+
+Each overlap the compatibility matrix found, ruled by its smallest fix. Applied rows are recipes off in the data pack and
+cut or moved rows in the ledger; check_holes adds no hole.
+
+1. **Fan sanding.** Dragons Plus' fan sanding is the one; D&D's sanding sail is cut (`fan_catalyst/sanding_sail` off).
+2. **Heated basin.** Petrol's friction heater is cut (no verb past the blaze burner); the blaze burner (Act 1) and
+   Diesel's liquid burner (Act 3) stay.
+3. **Endless base ore.** The four ore-stone extruding recipes (asurine, crimsite, ochrum, veridium) are off. At Act 8
+   Oritech's deep drill is the copper and iron source; Ore Excavation keeps its zinc, lead and water veins, and its
+   copper and iron veins and drilling recipes are off. One endless source per ore.
+4. **Double jump.** Botania's Cirrus Amulet stays; Ars' jump ring is cut.
+5. **Void a fluid.** Ars' Evaporate glyph (Act 3) is the one; Neo Vitae's void sigil is cut. The Sigil of Suppression
+   takes the Evaporate glyph on its pedestal where the void sigil was.
+6. **Traveller's gear.** Settled by twilight call 4 (fold its verbs into the magic accessories, draughts and perks);
+   the ledger rows stay hooks until #126 does it.
+7. **Item-vault skins.** Design n Decor's containers stay (many D&D recipes take them); Create Deco's 16 shipping
+   containers are cut: their crafting, vault-dyeing, dye-blowing and wash recipes are off.
+8. **Train-car pieces.** Windows: Train Parts' sliding window; Bells and Whistles' metro window is cut. Steps: Train
+   Parts' steps (its slides are made from them); Bells and Whistles' door steps are cut. Grab rails, pilots and the
+   rest of Bells and Whistles stay.
+9. **D&D's faster machines.** The golden mixer (with its whisk), the industrial fan and the gatling breaker are cut
+   under rule 2: each only ran Create's mixer, fan or drill recipes faster.
+10. **Bees.** Settled by nature hook 8: vanilla bees fold into Complicated Bees' one genome. Recorded only.
+11. **Nine-of-a-crop blocks.** Both stay: Farmer's Delight crates and Garnished nut sacks hold different crops, so no
+    crop has two storage blocks.
+12. **Chocolate.** `create:bar_of_chocolate` is the one plain bar (Confectionery has no second plain bar); Garnished's
+    coated nuts and Confectionery's glazed goods are different dishes. Recorded only.
+13. **Linked controls.** Create: Connected's 17 linked levers, buttons and the like move to Act 4 (engineering 22),
+    beside the redstone links.
+14. **Asphalt.** Diesel's crude-oil asphalt block is the one mix; D&D's mix is off and its colours take Diesel's block
+    through `#dndesires:asphalts`. Plain `dndesires:asphalt` is cut for Diesel's block (#861): washing a coloured D&D
+    asphalt gives Diesel's block, and the dye-blowing sets take it.
+15. **Drying racks.** Already done: Petrolpark's rack is off; Twilight's stays.
+
+
+## museum prestige (#756)
+
+1. **A donation is a trophy hung inside a room the rules type as a museum** (`RoomsAt.typeNear`, one scan when it is
+   hung). Hung anywhere else in town it still wards, but is no exhibit.
+2. **Each species counts once, for good.** A second exhibit of a species adds nothing, and taking one down does not
+   take the donation back (`Settlement.exhibited`, `prestige()`). Prestige has no reader yet; the inspiration doc's
+   use (an arrival condition for some residents) comes with the first resident that asks for it.
+
+## relief between towns (#511)
+
+1. **Aid moves at once, between market stocks.** When a disaster strikes, each town linked by road with stock above
+   its own target sends half its surplus toward each relief ask. No cart or merchant leg carries it yet; the road's
+   traffic is the story. An escorted aid leg (counting as `DEFENDED_TOWN`) is a later slice.
+2. **Neighbours fill at most half of an ask.** The rest is the players' to bring, so relief stays a player's verb,
+   and aid alone never closes an ask. Aid counts toward "not abandoned".
+3. **Standing is one number per pair of towns, the same both ways** (`relief/TownTies`), +10 per aid sent. Nothing
+   lowers it yet (aid that never came) and nothing reads it yet (refugees, circuits, road building).
+
+## trophies hung before a town (#367)
+
+**A trophy wards from the moment it is hung inside a town.** One already hanging when a charter founds the town
+around it wards nothing until a player takes it down and hangs it again (a cue shows it was mounted). Finding old
+trophies would need a scan of the town's blocks, and the ward neither scans nor ticks (#299). Trophies on stands
+(Supplementaries pedestals and statues, Mannequins) are still open in #367.
+
+## Ian's calls, 29 Nov 2026 evening (#71, #741, #803, branches)
+
+1. **Redwoods fell by size (#71).** Young and mature redwoods become Dynamic Trees species and pay Logging per tree
+   like every DT tree. Great and elder redwoods stay ours (the 7x7 trunks, hollow elders with rooms and loot) and
+   pay their own per-tree Logging when felled. Nature hook 9 (#812) covers the DT species half.
+2. **The Starfall Wiki has two builds (#741).** The player build, the default and the one CI publishes, has no skill,
+   perk or feat pages and no skill names in gate lines (discovery-first). A reference build keeps them, for us.
+3. **Ledger levels stay descriptive (#803).** Only crafts that need a gate get an `exile/recipe_skills` rule (grafting
+   at Farming 10 is the first). `build.py` does not write gates from the ledger, so no balance pass blocks on it.
+4. **Unmerged session branches merge now.** `claude/paragliders-weathering-wave` and `claude/undergarden` (PR #630)
+   land on main, so their blocked issues can move.
+
+## Core climate, rest and hygiene numbers (wave 3 core-a, 29 Nov 2026)
+
+Draft numbers under rule 10 (don't block on balance); tune in playtest (#672).
+
+- **Rested (#854):** a night in your own bed counts as two nights; a Vigil draught active on a day stands in for that day's night; a player seen for the first time starts rested.
+- **Grimy (#855):** rotten flesh, night soil, Farm & Charm fertilizer, the composter and wading in swamps make you grimy; soap or rain washes it (plain water doesn't). Grimy hand food (raw and campfire tier) gets +0.15 poisoning chance; townsfolk prices x1.2 (#909).
+- **Grappling hook (#824):** half the configured reach at Agility 1, full at 50, 1.5x at 99.
+- **Thermals (#876):** +0.06 lift per tick right over the heat, fading to nothing over 24 blocks; wings only (Paragliders keeps its own updrafts).
+- **Lightning (#876):** each metal piece adds 1.5% per 10-second check, capped at 12%; a rod makes the strike harmless (#911).
+- **Lead lining (#828):** three lead ingots, one upgrade slot; one lined piece is enough.
+- **Loom (#829):** 3 Tailoring per pattern woven. **Grape stomping (#853):** 3 Cooking per batch.

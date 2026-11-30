@@ -82,6 +82,11 @@ repositories {
         forRepository { maven { name = 'CurseMaven'; url = 'https://cursemaven.com' } }
         filter { includeGroup 'curse.maven' }
     }
+    // BlameJared's maven, for Botania (its 1.21.1 port is published only as snapshots there).
+    exclusiveContent {
+        forRepository { maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' } }
+        filter { includeGroup 'vazkii.botania' }
+    }
 }
 
 dependencies {
@@ -90,6 +95,9 @@ dependencies {
     compileOnly "curse.maven:neotinkers-1809650:${neotinkers_file}"
     localRuntime "curse.maven:neotinkers-1809650:${neotinkers_file}"
     compileOnly "curse.maven:neomantle-1809664:${neomantle_file}"
+    // Botania 1.21.1-457 (the jar pack/mods/botania.pw.toml pins). Soft: only compat/botania names its classes, behind
+    // ModList.isLoaded("botania"), for its three metals' traits (#766).
+    compileOnly('vazkii.botania:botania-neoforge-1.21.1:457-20261116.071116-33') { transitive = false }
     localRuntime "curse.maven:neomantle-1809664:${neomantle_file}"
 
     // Apotheosis 8.9.0 with Placebo 9.9.4 and Apothic Attributes 2.11.0 (Modrinth version ids from pack/mods).

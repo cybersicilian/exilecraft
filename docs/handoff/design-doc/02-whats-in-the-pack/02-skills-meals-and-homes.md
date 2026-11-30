@@ -184,7 +184,7 @@ The pack takes every Create addon that has a NeoForge 1.21.1 build (Ian, 28 Nov 
 | Ore and materials | Ore Excavation, Better Material | They undercut map-only exotics, so they're limited to base metals |
 | Kinetics and logistics | Connected, Gears n' Kinetics, Overdrive, Petrol's Parts, Encased, Mixed Casing, Power Loader, Mobile Packages, Frogport Reworked, Contraption Terminals, Pattern Schematics, Schematic Checker, Smart Bounds, Extended Wrenches, Misc & Things | Fine as they are. Contraption Terminals ties into AE2 storage QoL |
 | Enchanting and XP | Enchantment Industry | Core of the magic-from-tech bridge |
-| Vehicles and flight | Aeronautics (+ Sable), Ballast, Ornithopter Glider, Jetpack | Gliders and the jetpack fly, which overlaps elytra-as-Tinkers-wings. They stay as vehicles, not gear |
+| Vehicles and flight | Aeronautics (+ Sable), Ballast, Paragliders (replaced the Ornithopter Glider, 2026-11-29), Jetpack | Gliders and the jetpack fly, which overlaps elytra-as-Tinkers-wings. They stay as vehicles, not gear |
 | Space | Cosmonautics, Creating Space | They overlap CelesTech. Pick one space spine, and the others become routes into it |
 | Trains | Steam 'n' Rails (unofficial 1.21.1 port), Train Parts, Bells and Whistles, Blocks & Bogies, Railways Untold, Track Map fork, Railways Navigator, Pantographs & Wires | Steam 'n' Rails is an unofficial port, so we test it first |
 | Weapons and defense | Big Cannons, Guardian Beam Defense | Contraption weapons, not gear, so they're allowed |

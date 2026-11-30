@@ -9,7 +9,7 @@ botania,mechanic:mana_pool_infusion,Mana pool infusion: the one single-item infu
 botania,mechanic:runic_altar_crafting,Runic altar crafting,mechanic,-,removed,,,,cut,datapack,"Ars enchanting apparatus (recipes moved to data/botania/recipe/apparatus/, magic-roots.md Shape)",Rune grammar and altar maths cut; runes are apparatus recipes
 botania,mechanic:elven_trade,Alfheim portal and elven trade,mechanic,-,removed,,,,cut,datapack,"Ars enchanting apparatus (recipes moved to data/botania/recipe/apparatus/, magic-roots.md Shape)","Elementium, pixie dust, dragonstone, alfglass, dreamwood, elven quartz on the apparatus with a terrasteel nugget (Act 6)"
 botania,mechanic:terra_plate,Terrestrial agglomeration plate,mechanic,-,removed,,,,cut,datapack,"Ars enchanting apparatus (recipes moved to data/botania/recipe/apparatus/, magic-roots.md Shape)","Terrasteel on the apparatus, 5000 Source (= 500000 mana)"
-botania,mechanic:sparks,"Mana sparks, augments and pool-to-pool links",mechanic,-,removed,,,,cut,datapack,Mana spreaders (the one wireless carrier) and Create pipes (pools have a Liquid Resonance face, #384),
+botania,mechanic:sparks,"Mana sparks, augments and pool-to-pool links",mechanic,-,removed,,,,cut,datapack,"Mana spreaders (the one wireless carrier) and Create pipes (pools have a Liquid Resonance face, #384)",
 botania,mechanic:corporea,Corporea item network,mechanic,-,removed,,,,cut,datapack,AE2 (Act 7) and Create logistics (Act 4),AE2 owns item networks
 botania,mechanic:brewing,"Botanical brewing, vials, flasks, incense",mechanic,-,removed,,,,cut,datapack,"exile_core:cauldron (Exile Core owns alchemy, #63)",
 botania,mechanic:mana_enchanter,Mana enchanter,mechanic,-,removed,,,,cut,config,Apothic Enchanting (one enchanting system),botania-common.toml manaEnchanter = false
@@ -200,15 +200,15 @@ botania,botania:mana_string,Mana String,item,3,string in a pool,botania:mana_poo
 botania,botania:manaweave_cloth,Manaweave Cloth,item,3,mana string,exile:loom,tailoring,15,keep,datapack,,
 botania,botania:mana_pearl,Mana Pearl,item,3,an ender pearl in a pool,botania:mana_pool,,,keep,datapack,,
 botania,botania:mana_quartz,Mana Quartz,item,4,Nether quartz in a pool,botania:mana_pool,,,keep,datapack,,
-botania,botania:manasteel_ingot,Manasteel Ingot,item,4,steel (Act 4) in a mana pool,botania:mana_pool,arcana,22,recipe,datapack,,Was iron; steel puts it at Act 4. Metal kept as a material (rule 5)
+botania,botania:manasteel_ingot,Manasteel Ingot,item,4,steel (Act 4) in a mana pool,botania:mana_pool,arcana,22,recipe,datapack,,"Was iron; steel puts it at Act 4. Metal kept as a material (rule 5). Exile Tinkers material exile_tinkers:manasteel, trait Manaborne: wear paid from carried mana (#766)"
 botania,botania:manasteel_nugget,Manasteel Nugget,item,4,manasteel,,,,keep,datapack,,
 botania,botania:manasteel_block,Block of Manasteel,block,4,"a steel block in a pool, or nine ingots",botania:mana_pool,,,recipe,datapack,,
 botania,botania:mana_diamond,Mana Diamond,item,6,a diamond (Act 6) in a pool,botania:mana_pool,,,keep,datapack,,
 botania,botania:mana_diamond_block,Block of Mana Diamond,block,6,a diamond block in a pool,botania:mana_pool,,,keep,datapack,,
-botania,botania:terrasteel_ingot,Terrasteel Ingot,item,6,"manasteel, mana pearl, mana diamond on the apparatus (5000 Source)",ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
+botania,botania:terrasteel_ingot,Terrasteel Ingot,item,6,"manasteel, mana pearl, mana diamond on the apparatus (5000 Source)",ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,"Exile Tinkers material exile_tinkers:terrasteel, trait Terra Beam: a full swing sends the Terra Blade's beam (#766)"
 botania,botania:terrasteel_nugget,Terrasteel Nugget,item,6,terrasteel,,,,keep,datapack,,
 botania,botania:terrasteel_block,Block of Terrasteel,block,6,nine ingots,,,,keep,datapack,,
-botania,botania:elementium_ingot,Elementium Ingot,item,6,two manasteel and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
+botania,botania:elementium_ingot,Elementium Ingot,item,6,two manasteel and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,"Exile Tinkers material exile_tinkers:elementium, trait Pixie Kin: held, raises Botania's pixie chance (#766)"
 botania,botania:elementium_nugget,Elementium Nugget,item,6,elementium,,,,keep,datapack,,
 botania,botania:elementium_block,Block of Elementium,block,6,nine ingots,,,,keep,datapack,,
 botania,botania:pixie_dust,Pixie Dust,item,6,a mana pearl and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,

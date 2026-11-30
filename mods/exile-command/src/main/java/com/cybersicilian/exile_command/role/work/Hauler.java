@@ -12,7 +12,6 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -28,6 +27,8 @@ public final class Hauler extends Work {
     public static final int RANGE = 24;
     /** The drop-off's stores: this far round home (or the town's centre). */
     public static final int STORES = 24;
+    /** The stores right at the drop-off, filled before any further out (#784). */
+    public static final int NEAR_STORES = 4;
     public static final String UNSTORED = "exile_command.unstored";
     /** Items and crates another hauler is already on its way to. */
     private static final Set<UUID> CLAIMED = new HashSet<>();
@@ -117,7 +118,7 @@ public final class Hauler extends Work {
             }
         }
         if (carried.isEmpty()) return false;
-        mob.setItemSlot(EquipmentSlot.MAINHAND, carried.copyWithCount(1));
+        hold(carried.copyWithCount(1));
         return true;
     }
 
@@ -131,11 +132,12 @@ public final class Hauler extends Work {
         } else {
             BlockPos drop = dropOff();
             if (!walk(drop, 2.5)) return true;
-            ItemStack rest = CoreStores.put(level, drop, STORES, carried);
+            ItemStack rest = CoreStores.put(level, drop, NEAR_STORES, carried);
+            if (!rest.isEmpty()) rest = CoreStores.put(level, drop, STORES, rest);
             if (!rest.isEmpty()) setDown(rest);
         }
         carried = ItemStack.EMPTY;
-        mob.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        hold(ItemStack.EMPTY);
         release();
         return false;
     }
@@ -169,7 +171,6 @@ public final class Hauler extends Work {
         release();
         if (!carried.isEmpty()) setDown(carried);
         carried = ItemStack.EMPTY;
-        mob.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
     }
 
     @Override

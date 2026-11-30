@@ -134,6 +134,23 @@ def cracked_foundry_tiles(seed=23):
     return c, None
 
 
+SHINGLE_ROWS = [(4, [4, 4, 4, 4], 0), (4, [4, 4, 4, 4], 2)] * 2  # half-lapped slates, each course over the last
+
+
+def shingles(mat: str, seed: int) -> tuple[Canvas, np.ndarray]:
+    """Roof slates in half-lapped courses: each slate's lower corners clipped into the shadow of the course below,
+    its top row lit where it slides under the course above."""
+    c, label, joint = masonry(mat, SHINGLE_ROWS, seed)
+    t, l, b, r = edges(label)
+    c.set((label > 0) & b & (l | r), 1)
+    c.set((label > 0) & b & ~l & ~r, 2)
+    return c, joint
+
+
+def foundry_shingles(seed=27):
+    return shingles("foundry", seed)[0], None
+
+
 def polished_foundry_stone(seed=31):
     return polished("foundry", seed), None
 
@@ -308,6 +325,11 @@ def cracked_forge_tiles(seed=23):
         cr |= crack(c, pts, groove=1)
     c.set(cr, clumps(seed + 9, [2, 3, 4], [2, 3, 2]), "ember")
     return c, g | cr
+
+
+def forge_shingles(seed=27):
+    c, joint = shingles("forge", seed + 100)
+    return c, embers(c, joint, seed, share=0.2)
 
 
 def mossy_forge_bricks(seed=11):
@@ -704,7 +726,7 @@ DESIGNS = {f.__name__: f for f in (
     redwood_log, redwood_log_top, stripped_redwood_log, stripped_redwood_log_top, redwood_heartwood,
     foundry_stone, cobbled_foundry_stone, mossy_foundry_bricks, foundry_pillar, foundry_pillar_top, cut_foundry_stone,
     cobbled_forge_stone, polished_forge_stone, forge_tiles, cracked_forge_tiles, mossy_forge_bricks, forge_pillar,
-    forge_pillar_top, cut_forge_stone,
+    forge_pillar_top, cut_forge_stone, foundry_shingles, forge_shingles,
     redwood_heartwood_top, redwood_planks, redwood_door_top, redwood_door_bottom, redwood_trapdoor,
     redwood_leaves, redwood_sapling, kiln_hatch_front, kiln_hatch_front_lit, blast_furnace_front,
     blast_furnace_front_1, blast_furnace_front_2, blast_furnace_front_3)}

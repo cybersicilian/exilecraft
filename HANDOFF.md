@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 02:22 MST, by codex-mcp-client: Merged main into the Modular Golems branch, preserving newer pack changes and golem integration. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 02:28 MST, by codex-mcp-client: Resolved the in-progress origin/main merge into modular golems, retaining newer pack content and both hauler improvements. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -58,7 +58,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-11-30: Modular Golems 3.2.1 and L2 Library 3.0.10 join Summoning as fighting constructs; worker golems remain separate. Remaining integration is tracked in [#629](https://github.com/cybersicilian/friendsgiving-mc-27/issues/629); boot test deferred to #632. Main was merged into `claude/modular-golems` to reconcile subsequent pack changes.
+2026-11-30: Modular Golems 3.2.1 and L2 Library 3.0.10 join Summoning as fighting constructs; worker golems remain separate. Remaining integration is tracked in [#629](https://github.com/cybersicilian/friendsgiving-mc-27/issues/629); in-world checks remain under #632. The branch is being reconciled with current origin/main.
 
 2026-11-29 late evening. **Phase:** wire every piece in, then hold it to the content design rules in `docs/progression/README.md` (AGENTS.md, "Boot tests are back; keep applying the design rules"). Ian lifted the boot pause for the consolidated boot, [#632](https://github.com/cybersicilian/friendsgiving-mc-27/issues/632). Its server boot (runs 632-1 to 632-5 in `pack/BOOT-TEST.md`) reaches Done and holds, but only with More Mob Variants set aside ([#631](https://github.com/cybersicilian/friendsgiving-mc-27/issues/631)) and the tick watchdog off: a fresh world's first tick passes 60 s ([#833](https://github.com/cybersicilian/friendsgiving-mc-27/issues/833)). The boot found that Goety's overrides came from its dead 1.20 data tree (indexer fixed; the other affected families are [#834](https://github.com/cybersicilian/friendsgiving-mc-27/issues/834)), and that our Chipped groups broke `minecraft:mineable/axe`; both are fixed. Other mods' data errors are [#835](https://github.com/cybersicilian/friendsgiving-mc-27/issues/835). The client boot and the in-world checks the absorbed issues list are still to run, so most of what is below is still **not yet seen in a world**.
 
@@ -144,7 +144,7 @@ Blocked: #478 medium (gun turret) waits for `claude/gunsmithing` to merge.
 
 ## Set up/run/test/deploy
 
-**One modded Minecraft per machine (Ian, 29 Nov 2026).** Parallel agents each starting a dev client, GameTest server or pack server swamped the Mac (11 game JVMs, load average past 200). Before `runClient`, `runServer`, `runGameTestServer`, `runData` or `pack/tools/boot-test.sh`, the launch waits for the machine's single game slot (`tools/game-slot/game-slot.sh`; it lists who holds it). Stop your game as soon as you have what you need, and never leave a client or server running at the end of a turn. Run tasks get the wait through `tools/game-slot/game-slot.init.gradle`: install it once with `tools/game-slot/install.sh` (links it into `~/.gradle/init.d`), or pass `-I tools/game-slot/game-slot.init.gradle`. `EXILE_GAME_SLOTS` raises the limit only when Ian says so; `EXILE_GAME_SLOT_WAIT` (seconds, default 1800) sets the wait.
+**One modded Minecraft per machine (Ian, 29 Nov 2026).** Parallel agents each starting a dev client, GameTest server or pack server swamped the Mac (11 game JVMs, load average past 200). Before `runClient`, `runServer`, `runGameTestServer`, `runData` or `pack/tools/boot-test.sh`, the launch waits for the machine's game slot (`tools/game-slot/game-slot.sh`; it lists who holds it). GameTest servers have a second slot of their own (Ian, #902), so one game plus one GameTest run at most. Stop your game as soon as you have what you need, and never leave a client or server running at the end of a turn. Run tasks get the wait through `tools/game-slot/game-slot.init.gradle`: install it once with `tools/game-slot/install.sh` (links it into `~/.gradle/init.d`), or pass `-I tools/game-slot/game-slot.init.gradle`. `EXILE_GAME_SLOTS` and `EXILE_GAMETEST_SLOTS` raise the limits only when Ian says so; `EXILE_GAME_SLOT_WAIT` (seconds, default 1800) sets the wait.
 
 Java 21. `./gradlew buildMods` from the root, or `./gradlew :exile_core:build`. A dev client: `cd mods/exile-core && ../../gradlew runClient`.
 Rules tests: `cd libs/exile-rules && ../../gradlew test` (plain Java, runs anywhere). Core GameTests with Botania, Ars Nouveau, Neo Vitae, Create and CEI (the Resonance faces, #384): `./gradlew :exile-core:runGameTestServer -PwithMagic` (the congruency audit then fails on the magic mods' blocks by design; run it in a copy of the tree when other sessions are building, since a shared `build/` can vanish mid-run). Data packs: `python3 datapacks/tools/check_datapacks.py`. World look: `(cd mods/exile-wilderness && ../../gradlew build)`, then `cd mods/exile-lens && ../../gradlew runClient -PlensTour=survey` (or `redwoods`) (graphical session; shots in `run/screenshots/`). In game: `/exile stats`, `/exile scanroom`. Deploy: install jars into a launcher instance with Modlab (Install links `dist/<modid>.jar` into `mods/`);
@@ -240,7 +240,6 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 ## Known issues and gotchas
 
-- Exile Command's GameTest `aHaulerCarriesLooseItemsHome` fails on main ("the wheat should be in the stores at home"), with or without the station-worker changes: [#784](https://github.com/cybersicilian/friendsgiving-mc-27/issues/784). The other 23 Command tests pass.
 - A built kiln's hatch in the middle of a face has only its front free for a Work Crate; set it beside an edge of the face (edges and corners aren't wall) so the edge cell takes the second crate ([docs/station-work.md](docs/station-work.md) §3).
 - Armor trims are inlaid by hand on the assembly bench (`TrimPlans.java`), not at the Tinker Station ([detail](docs/handoff/pack-state/08-moved-from-handoffmd-current-state-2026-11-29-fourth-pass.md)).
 - Mod-specific gotchas (Stockpile sorting, mock GameTest players, Apotheosis loot categories, Distant Horizons generation, perk ids, campfire burn stages): [docs/handoff/gotchas.md](docs/handoff/gotchas.md); more general ones (builds, cloud reach, progression order, ARR forks) are there too.
@@ -272,9 +271,11 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-30 02:28 MST** · codex-mcp-client · `h-6245ed` — Resolved the in-progress origin/main merge into modular golems, retaining newer pack content and both hauler improvements. **Next:** Composite can merge the branch after verification; remaining construct integration is #629 and in-world checks are #632.
 - **2026-11-30 02:22 MST** · codex-mcp-client · `h-c33699` — Merged main into the Modular Golems branch, preserving newer pack changes and golem integration. **Next:** Composite can merge the resolved branch; remaining golem integration is #629 and boot checks are deferred to #632.
 - **2026-11-29 21:18 MST** · local-agent-mode-eng-journal · `h-96fcc2` — Mod wave 1129f on main (37404969): Create: Aeroworks, Streams Reflowing, CC:C Bridge (Animatronic + Target only), Mystical Agradditions (Insanium Act 9, boss seeds, paxels from grist blocks), Farmer's Spell (Gluttony school + arcane pot; gear, orbs, rings, st… **Next:** #895 in-world checks at the next boot; #896 measure Async, keep or drop; #897 name tag rename from the hand in Exile Core. **Issues:** opened #895, #896, #897.
 - **2026-11-29 20:53 MST** · local-agent-mode-eng-journal · `h-36d67a` — Reconciled the diverged main (#746) by merging, not force-pushing. **Next:** #697: install the 15 missing jars, re-run regen.sh without REGEN_ALLOW_MISSING, and fold Superb Warfare's removals. **Issues:** closed #746.
+- **2026-11-29 17:07 MST** · local-agent-mode-eng-journal · `h-a58fd5` — Modular Golems 3.2.1 (+ L2 Library 3.0.10) added as Summoning's constructs (fight, never work; worker golems unchanged), commit ac7657d4 on branch claude/modular-golems (worktree ../fg-modular-golems), rebased on main 609b15bd. **Next:** Land claude/modular-golems on main (main checkout has other sessions' uncommitted edits to HANDOFF.md, DESIGN-CALLS.md, cuts.md, ROSTER.md, pack/index.toml, pack/pack.toml, so it was not fast-forward… **Issues:** opened #629.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

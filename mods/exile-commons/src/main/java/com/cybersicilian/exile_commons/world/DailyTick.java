@@ -150,6 +150,7 @@ public final class DailyTick {
             }
             TownspersonEntity entity = CommonsRegistries.TOWNSPERSON.get().create(level);
             if (entity == null) continue;
+            entity.setVillage(town.village);
             if (person.specialist != null) {
                 ResourceLocation id = ResourceLocation.tryParse(person.specialist);
                 ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);

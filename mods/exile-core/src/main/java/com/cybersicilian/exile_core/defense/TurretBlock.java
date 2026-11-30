@@ -41,6 +41,7 @@ public final class TurretBlock extends BaseEntityBlock {
     /** What a turret fires. */
     public enum Kind {
         ARROW(ArrowLauncher::new),
+        COIN(CoinLauncher::new),
         CANNON(CannonFireControl::new);
 
         private final Supplier<Launcher> make;

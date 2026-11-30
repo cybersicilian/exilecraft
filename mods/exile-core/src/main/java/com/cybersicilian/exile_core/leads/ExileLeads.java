@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.leads;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.XpCurve;
 import com.cybersicilian.exile.rules.hints.HintBook;
+import com.cybersicilian.exile.rules.leads.Chapter;
 import com.cybersicilian.exile.rules.leads.Lead;
 import com.cybersicilian.exile.rules.leads.LeadBook;
 import com.cybersicilian.exile.rules.leads.LeadProgress;
@@ -63,6 +64,7 @@ public final class ExileLeads {
 
     public static void init(IEventBus modBus) {
         ATTACHMENTS.register(modBus);
+        ActCard.init(modBus);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(LeadTable.INSTANCE));
         NeoForge.EVENT_BUS.register(new LeadEvents());
     }
@@ -70,6 +72,9 @@ public final class ExileLeads {
     public static LeadBook book() { return LeadTable.INSTANCE.book(); }
 
     public static LeadProgress of(ServerPlayer player) { return player.getData(LEADS).progress(); }
+
+    /** The act the player is in: one past their latest closed chapter ({@link LeadBook#act}). */
+    public static int act(ServerPlayer player) { return book().act(of(player)); }
 
     /** Whether the player has learned a flag by closing a lead (e.g. {@code exile_core:fire}). */
     public static boolean knows(ServerPlayer player, String flag) { return of(player).knows(flag); }
@@ -179,6 +184,7 @@ public final class ExileLeads {
         LeadBook book = book();
         LeadProgress p = of(player);
         boolean wrote = false, notesWritten = false, closed = false, chapter = false;
+        int reached = -1;
         for (LeadBook.Event e : events) {
             switch (e.type()) {
                 case OPENED, STEP -> wrote = true;
@@ -190,7 +196,11 @@ public final class ExileLeads {
                     notesWritten |= writeNotes(player, l.notes());
                     for (String g : l.give()) give(player, g);
                 }
-                case CHAPTER_CLOSED -> chapter = true;
+                case CHAPTER_CLOSED -> {
+                    chapter = true;
+                    Chapter ch = book.chapter(e.chapter());
+                    if (ch != null) reached = Math.max(reached, ch.act() + 1);
+                }
             }
         }
         player.setData(LEADS, player.getData(LEADS));
@@ -200,6 +210,7 @@ public final class ExileLeads {
             player.playNotifySound(SoundEvents.VILLAGER_WORK_CARTOGRAPHER, SoundSource.PLAYERS, 0.5f, 1.1f);
         }
         if (wrote || closed || chapter) Ledger.led(player, !closed && !chapter);
+        if (reached > 0) ActCard.reached(player, reached);
         if (notesWritten) Ledger.noted(player);
     }
 

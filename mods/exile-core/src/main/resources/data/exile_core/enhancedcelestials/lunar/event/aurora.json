@@ -62,7 +62,7 @@
   },
   "text_components": {
     "end_notification": {
-      "type": "CHAT",
+      "type": "NONE",
       "component": {
         "key": "exile_core.lunar.aurora.set"
       }
@@ -74,7 +74,7 @@
       }
     },
     "start_notification": {
-      "type": "CHAT",
+      "type": "NONE",
       "component": {
         "key": "exile_core.lunar.aurora.rise",
         "style": {

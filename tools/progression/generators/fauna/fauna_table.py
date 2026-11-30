@@ -211,6 +211,7 @@ DEDUPE = {
     "naturalist:caterpillar": "Bok's butterflies' caterpillars",
     "naturalist:rat": "exile_legends:rat (the settlement pest)",
     "naturalist:crab": "friendsandfoes:crab (claws extend reach)",
+    "naturalist:turkey": "hybrid_birds:turkey (the live bird; Autumnity's roast is the dish, #657)",
 }
 
 # Item calls: (glob or id, change, act, gate, replaced_by, notes). Later rows win.

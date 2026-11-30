@@ -143,7 +143,7 @@ ars_nouveau,ars_nouveau:arcane_pedestal,Arcane Pedestal,block,3,"Sourcestone, go
 ars_nouveau,ars_nouveau:arcane_platform,Arcane Platform,block,3,A pedestal,,arcana,15,keep,none,,
 ars_nouveau,ars_nouveau:dominion_wand,Dominion Wand,item,4,"Apparatus: stick, two source gems, gold",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,"Links jars, turrets and golems"
 ars_nouveau,ars_nouveau:ring_of_potential,Ring of Potential,item,3,Iron nuggets and a source gem,,arcana,15,keep,none,,Base for the ring of jumping
-ars_nouveau,ars_nouveau:jump_ring,Ring of Jumping,item,4,"Apparatus: ring of potential, wilden wings, air essence",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,A verb accessory (double jump); costs mana
+ars_nouveau,ars_nouveau:jump_ring,Ring of Jumping,item,-,"Apparatus: ring of potential, wilden wings, air essence",ars_nouveau:enchanting_apparatus,arcana,22,cut,datapack,botania:cirrus_amulet,"Rule 1 (#432): one double jump at Act 4, the Cirrus Amulet on the way to the Flugel Tiara"
 ars_nouveau,ars_nouveau:enchanters_mirror,Enchanter's Mirror,item,4,"Apparatus: source block, glass, manipulation essence, archwood, gold",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,Casts its spell on the user
 ars_nouveau,ars_nouveau:enchanters_eye,Enchanter's Eye,item,4,"Apparatus: scryer's crystal, blaze powder, ender pearls",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
 ars_nouveau,ars_nouveau:jar_of_light,Jar of Light,block,4,"Apparatus: glass bottle, glowstone, redstone lamps",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,

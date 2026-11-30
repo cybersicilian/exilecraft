@@ -1,0 +1,10 @@
+{
+  "conditions": {
+    "block": [
+      "tconstruct:seared_heater"
+    ],
+    "properties": {
+      "active": "true"
+    }
+  }
+}

@@ -58606,11 +58606,8 @@
     },
     {
       "id": "createdeco:black_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:blue_andesite_lamp",
@@ -58694,11 +58691,8 @@
     },
     {
       "id": "createdeco:blue_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:blue_zinc_lamp",
@@ -58834,11 +58828,8 @@
     },
     {
       "id": "createdeco:brown_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:copper_bars",
@@ -59465,11 +59456,8 @@
     },
     {
       "id": "createdeco:cyan_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:dean_brick_slab",
@@ -59715,11 +59703,8 @@
     },
     {
       "id": "createdeco:gray_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:green_andesite_lamp",
@@ -59771,11 +59756,8 @@
     },
     {
       "id": "createdeco:green_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:green_zinc_lamp",
@@ -60043,11 +60025,8 @@
     },
     {
       "id": "createdeco:light_blue_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:light_gray_placard",
@@ -60059,11 +60038,8 @@
     },
     {
       "id": "createdeco:light_gray_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:lime_placard",
@@ -60075,11 +60051,8 @@
     },
     {
       "id": "createdeco:lime_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:locked_andesite_door",
@@ -60387,11 +60360,8 @@
     },
     {
       "id": "createdeco:magenta_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:mossy_blue_brick_slab",
@@ -60674,11 +60644,8 @@
     },
     {
       "id": "createdeco:orange_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:pane",
@@ -60730,11 +60697,8 @@
     },
     {
       "id": "createdeco:pink_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:purple_placard",
@@ -60746,11 +60710,8 @@
     },
     {
       "id": "createdeco:purple_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:red_andesite_lamp",
@@ -60802,11 +60763,8 @@
     },
     {
       "id": "createdeco:red_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:red_zinc_lamp",
@@ -61426,11 +61384,8 @@
     },
     {
       "id": "createdeco:white_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:yellow_andesite_lamp",
@@ -61482,11 +61437,8 @@
     },
     {
       "id": "createdeco:yellow_shipping_container",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createdeco:yellow_zinc_lamp",
@@ -99593,11 +99545,8 @@
     },
     {
       "id": "dndesires:asphalt",
-      "act": 1,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:black_asphalt",
@@ -99845,11 +99794,8 @@
     },
     {
       "id": "dndesires:gatling_breaker",
-      "act": 5,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 30,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:gatling_breaker/core",
@@ -100286,11 +100232,8 @@
     },
     {
       "id": "dndesires:sanding_sail",
-      "act": 1,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 5,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:seething_sail",
@@ -103218,6 +103161,81 @@
       "id": "everycomp:all_woods",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "exile_legends:betrothal_ring",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:carving_chisel",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:census_board",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:chronicle",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:coffin",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:display_case",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:headstone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:memorial_plaque",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:memorial_stone",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:notice_board",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:raider_trophy",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:rat_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "exile_legends:rat_trap",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:seep",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_legends:wet_stone",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "framedblocks:error",

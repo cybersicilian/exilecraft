@@ -241,7 +241,7 @@ own modifiers (`data/tconstruct/tinkering/modifiers/` in the jar) and the other 
 
 | Candidate | From | Ruling | Why |
 | --- | --- | --- | --- |
-| Thunderstrike | Axe of Lightning | **Build** (new issue): a fully charged melee hit calls a lightning bolt on the target, with a cooldown; input is the drop of the boss that carried the axe | No Tinkers modifier or other pack system calls lightning (Tinkers' Shock is damage in water, Conductive doubles fire damage); Cataclysm's Stormcall left with Cataclysm |
+| Thunderstrike | Axe of Lightning | **Built** (#765, `exile_tinkers:thunderstrike`, `ThunderstrikeModifier`): a fully charged melee hit calls a lightning bolt on the target, 10 s cooldown per wielder, the bolt spares its caller; one ability slot on a melee weapon at the Tinker Station, for the Cloud Golem's air rune and two copper ingots | No Tinkers modifier or other pack system calls lightning (Tinkers' Shock is damage in water, Conductive doubles fire damage); Cataclysm's Stormcall left with Cataclysm |
 | Rime | The Great Frost, Frostbitten Shield | Drop | Tinkers' Freezing already freezes on hit and on counter; the Undergarden's froststeel is the pack's cold metal (#616) |
 | Blink | Entity Warper, Chorus Blade | Drop | Tinkers' Warping (sling teleport) and the ender slime's teleporting are the blink verbs |
 | Overgrowth | Mossy Hammer | Drop | Plant growth is farming's (bone meal, Botania); Tinkers' own Overgrowth is a different modifier of that name |

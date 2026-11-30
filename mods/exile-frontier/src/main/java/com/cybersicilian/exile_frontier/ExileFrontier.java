@@ -46,6 +46,7 @@ public final class ExileFrontier {
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
             e.register(com.cybersicilian.exile_frontier.boss.TollingRingGameTest.class);
+            e.register(com.cybersicilian.exile_frontier.boss.ArenaSealGameTest.class);
             e.register(com.cybersicilian.exile_frontier.world.PortalLockoutGameTest.class);
             e.register(com.cybersicilian.exile_frontier.foundry.FoundryGameTest.class);
         });

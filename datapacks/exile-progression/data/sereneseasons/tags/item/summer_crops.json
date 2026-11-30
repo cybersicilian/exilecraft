@@ -84,6 +84,14 @@
     {
       "id": "farm_and_charm:strawberry_seeds",
       "required": false
+    },
+    {
+      "id": "autumnity:foul_berries",
+      "required": false
+    },
+    {
+      "id": "#culturaldelights:seasons/summer_crops",
+      "required": false
     }
   ]
 }
