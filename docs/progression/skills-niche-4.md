@@ -60,8 +60,8 @@ already runs, and Cybernetics' daily credit rides the dawn check. Node names are
 ### Logistics
 
 - **Line:** "New skill: Logistics. Things arrive. You get the credit."
-- **Trained by:** a Create package you addressed reaching its box, and a train schedule you wrote finishing a run
-  (Create's package and schedule events). Engineering still trains on building.
+- **Trained by:** a Create train you assembled reaching a stop on its schedule (the schedule's stop; Create keeps no
+  schedule author or package sender, so the train's owner stands in). Engineering still trains on building.
 - **Unlocks:** 20 Manifest: hold a package to read where it's going and what's inside. 45 Dispatch Board: see every
   train you scheduled and where it is now. 70 Rush Order: mark a package urgent and it jumps the queue at every depot.
   99 Supply Chain: the Ledger warns you which of your stations will run short before they do.
@@ -75,7 +75,7 @@ already runs, and Cybernetics' daily credit rides the dawn check. Node names are
 
 - **Line:** "New skill: Caravaneering. You walked beside a cart for nine miles. Heroic, in its way."
 - **Trained by:** a townsfolk caravan reaching its destination while you travelled with it (the caravan's arrival,
-  with you within 32 blocks for most of the road).
+  with you within 16 blocks for at least a minute of the road).
 - **Unlocks:** 20 Road Sense: see a caravan's route and its next stop on your map. 45 Circle the Wagons: when the
   caravan is attacked, its carts pull into a ring and the drivers take cover inside. 70 Outrider: ride ahead and mark
   trouble, and the caravan waits until you wave it on. 99 Caravan Master: once a season, a caravan you've escorted sets
@@ -135,7 +135,7 @@ already runs, and Cybernetics' daily credit rides the dawn check. Node names are
 ### Fermentation
 
 - **Line:** "New skill: Fermentation. You've taught yeast to work for you. It does not know."
-- **Trained by:** taking a finished batch from the Brewin' and Chewin' keg or Vinery's barrel (the keg's output).
+- **Trained by:** a batch you set finishing in the Brewin' and Chewin' keg or Vinery's barrel (the batch's end).
   Cooking also trains on fermenting. Carousing trains on drinking it.
 - **Unlocks:** 20 Sniff the Barrel: know how far along a batch is without opening it. 45 Mother Culture: keep a starter
   from a batch, and the next batch of that kind starts a day ahead. 70 Wild Yeast: a keg left open in a biome catches
@@ -150,8 +150,8 @@ already runs, and Cybernetics' daily credit rides the dawn check. Node names are
 ### Preserving
 
 - **Line:** "New skill: Preserving. Food goes bad. You've decided to fight time itself."
-- **Trained by:** salting, smoking, drying and pickling food so it keeps (Let's Do Smoker's station, Twilight Forest's
-  drying rack, the larder's salt cure). Cooking also trains on smoking and drying.
+- **Trained by:** smoking and drying food so it keeps (taking it from a smoker or Let's Do Smoker's station, or from
+  Twilight Forest's drying rack). Cooking also trains on smoking and drying.
 - **Unlocks:** 20 Shelf Life: see how long any food has before it turns. 45 Root Cellar: a cool, dark room you stock
   counts as a larder. 70 Travel Rations: food you pack in a cloth bundle doesn't turn until it's opened. 99 Sealed in
   Wax: food you seal in wax never turns.
@@ -164,7 +164,7 @@ already runs, and Cybernetics' daily credit rides the dawn check. Node names are
 ### Dyeing
 
 - **Line:** "New skill: Dyeing. Your hands are blue. They will be blue for some time."
-- **Trained by:** dyeing cloth, wool, leather, glass and banners (any dye recipe or dye vat). Tailoring still trains on
+- **Trained by:** dyeing cloth, wool, leather, glass and banners (any recipe made with a dye, or the loom). Tailoring still trains on
   making the cloth.
 - **Unlocks:** 20 Colour Match: see the exact dye mix behind any colour you look at. 45 Over-dye: dye something
   already dyed a new colour without bleaching it first. 70 Mordant: cloth set with a mordant takes a second colour as
@@ -178,8 +178,8 @@ already runs, and Cybernetics' daily credit rides the dawn check. Node names are
 ### Programming
 
 - **Line:** "New skill: Programming. It works on your machine."
-- **Trained by:** a CC: Tweaked computer or turtle running a program you wrote, once per program per day when it runs
-  clean (the run, with the author kept on the file), and CC:C Bridge's Animatronic running your poses.
+- **Trained by:** a CC: Tweaked turtle you placed at work (its commands, at most every 30 s; CC keeps no author on a
+  program, so the turtle's owner stands in).
 - **Unlocks:** 20 Plain Error: when your program fails, the computer tells you the line and what went wrong, in plain
   words. 45 Field Debug: stand by a turtle and see what it's about to do next. 70 Shared Library: friends' computers
   can load a program you wrote by its name. 99 Crew: turtles running one program of yours split a job between them.
@@ -240,8 +240,8 @@ already runs, and Cybernetics' daily credit rides the dawn check. Node names are
 ### Musicianship
 
 - **Line:** "New skill: Musicianship. You've learned three chords. The neighbours have learned to leave."
-- **Trained by:** playing a song through on an Immersive Melodies instrument outside a fight, more for a song you've
-  never played (the song's end). Performance trains in a fight.
+- **Trained by:** striking up a song on an Immersive Melodies instrument outside a fight, more for a song you've
+  never played (the song's start; the mod tracks its end only on the client). Performance trains in a fight.
 - **Unlocks:** 20 By Ear: hear a song once and you can play it. 45 Busking: play in a town square, and townsfolk drop
   coin in your open case. 70 Shanty: hired townsfolk in earshot keep their pace all day without tiring. 99 Composer: write
   a song of your own on Scholar paper, and anyone who plays it hears your name.

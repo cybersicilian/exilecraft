@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_core.food;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.registries.BuiltInRegistries;
+import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.ExileCore;
 import java.util.UUID;
 import net.minecraft.Util;
@@ -37,11 +40,16 @@ public final class Vessels {
     }
 
     /** A batch finished in {@code vessel}: {@code result} (a copy is stamped) trains its brewer's Cooking. */
-    public static void batchDone(BlockEntity vessel, ItemStack result) {
+    public static void batchDone(BlockEntity vessel, ItemStack result) { batchDone(vessel, result, null); }
+
+    /** As {@link #batchDone(BlockEntity, ItemStack)}, and also credits the brewer with niche {@code act} (Fermentation). */
+    public static void batchDone(BlockEntity vessel, ItemStack result, @Nullable ResourceLocation act) {
         if (!(vessel.getLevel() instanceof ServerLevel level) || result.isEmpty()) return;
         UUID id = vessel.getData(ExileFood.VESSEL_COOK);
         ServerPlayer cook = Util.NIL_UUID.equals(id) ? null : level.getServer().getPlayerList().getPlayer(id);
-        if (cook != null) Cooking.dishCooked(cook, result.copy(), level, null);
+        if (cook == null) return;
+        if (act != null) NicheActs.credit(cook, act, BuiltInRegistries.ITEM.getKey(result.getItem()), 0);
+        Cooking.dishCooked(cook, result.copy(), level, null);
     }
 
     Vessels() {}

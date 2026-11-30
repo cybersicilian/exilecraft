@@ -11,8 +11,8 @@ the stamina tick that already runs. Node names are placeholders.
 Hooks it leans on that exist: station hiring and the daily wage (#690), the inventory sort (`exile_core:sort_rows`),
 the exposure chill (`exile/exposure`), calories, Scholar's books, GraveStone, Lootr, Goety's tomes, vanilla
 fireworks, piglin bartering, ice, and an item's thrower (vanilla keeps one on every dropped item). Hosting uses
-wave 2's "made by" mark (#894). One check is open: Undertaking needs GraveStone to let a friend open a grave, which is a
-config setting to confirm.
+the home's bounds (#999). Undertaking relies on GraveStone letting a friend open a grave: its `only_owners_can_break`
+is false by default and the pack keeps it.
 
 ## Friends and town
 
@@ -134,8 +134,8 @@ config setting to confirm.
 ### Undertaking
 
 - **Line:** "New skill: Undertaking. Someone has to tidy up after the dead. Today, that's you."
-- **Trained by:** recovering a fallen friend's belongings from a GraveStone grave that isn't yours, and handing them
-  back (grave open, then a give).
+- **Trained by:** recovering a fallen friend's belongings from a GraveStone grave that isn't yours (breaking it open;
+  GraveStone's `only_owners_can_break` stays false).
 - **Unlocks:** 20 Corpse Run: feel the direction of a fallen friend's grave. 45 Pallbearer: carry a friend's whole
   grave as one item. 70 Last Rites: a friend who respawns while you stand at their grave comes back beside you. 99
   Grave Warden: a grave you tend can't be opened by anyone else, and nothing in it is lost.
