@@ -39,7 +39,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * The Recurrence, rung 12 (#182): the pack's boss rush. Every boss on the ladder, in ladder order, back to back, at
+ * The Recurrence, Act 10's post-finale tier (#182): the pack's boss rush. Every boss on the ladder, in ladder order, back to back, at
  * one arena. The run holds the night and a thunderstorm while it lasts, so the bosses that need them (the Tolling
  * Ring, the Gale Orrery) stay. Bosses called by the Recurrence drop nothing; the reward is at the end.
  *
