@@ -12,7 +12,8 @@
           "root": "The crafting stump and the hand are there at landfall.",
           "role": "Where each kind of thing is made (workbench, forge, kitchen, loom, arcana and alchemy benches); a station names the skill a recipe levels.",
           "takes": [
-            {"from": "exile_core:skills", "via": "gate", "what": "a station's tier opens at a skill level"}
+            {"from": "exile_core:skills", "via": "gate", "what": "a station's tier opens at a skill level"},
+            {"from": "exile_core:racks", "via": "carry", "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"}
           ]},
         "body": {"name": "Body: calories, stomach, continence, sickness, adrenaline", "pillar": "survive", "act": 0,
           "root": "The body runs from the first minute.",
@@ -115,7 +116,11 @@
             {"from": "handcrafted:furniture", "via": "host", "what": "scored as furniture (exile/furniture/handcrafted.json)"},
             {"from": "mcwfurnitures:furniture", "via": "host", "what": "scored as furniture (exile/furniture/mcwfurnitures.json)"},
             {"from": "mcwholidays:holidays", "via": "host", "what": "scored as furniture (exile/furniture/mcwholidays.json)"},
-            {"from": "mcwlights:lights", "via": "host", "what": "scored as furniture (exile/furniture/mcwlights.json)"}
+            {"from": "mcwlights:lights", "via": "host", "what": "scored as furniture (exile/furniture/mcwlights.json)"},
+            {"from": "decocraft:ornaments", "via": "host", "what": "scored as furniture (exile/furniture/decocraft.json)"},
+            {"from": "furniture:furniture", "via": "host", "what": "scored as furniture (exile/furniture/furniture.json)"},
+            {"from": "hearth_and_timber:timber", "via": "host", "what": "scored as furniture (exile/furniture/hearth_and_timber.json)"},
+            {"from": "lilis_pottery:pottery", "via": "host", "what": "scored as furniture (exile/furniture/lilis_pottery.json)"}
           ]},
         "kits": {"name": "Backgrounds and starter kits", "pillar": "survive", "act": 0,
           "root": "Chosen at the first wake.",
@@ -161,6 +166,7 @@
             {"from": "exile_frontier:bosses", "via": "drop", "what": "coins from bosses"},
             {"from": "neovitae:demon_realm", "via": "drop", "what": "gold coins and diamond chips from the Demon Realm's chests"},
             {"from": "mowziesmobs:bosses", "via": "drop", "what": "coins in boss loot"},
+            {"from": "legendary_monsters:side_bosses", "via": "drop", "what": "coins in its structures' chests"},
             {"from": "twilightforest:bosses", "via": "drop", "what": "coins in boss loot"},
             {"from": "incendium:nether", "via": "drop", "what": "coins in Incendium chests"},
             {"from": "apotheosis:dungeons", "via": "drop", "what": "coins in Apotheosis dungeon chests"},

@@ -10,7 +10,8 @@ is a declared root) and useful (some other subsystem takes from it, or it is a d
   unplaced    ledger namespaces that are in no family file's mods or excluded
   invalid     a bad pillar, act or carrier, or a reference to no subsystem (or to a mod with several subsystems)
   parts       'part' links checked against recipes: OK, MISSING (no recipe of the consumer's mod takes a part of the
-              supplier's mod; or, with items, check_weave's check), UNCHECKED (our mods' recipes are not indexed)
+              supplier's mod; or, with items, check_weave's check), UNCHECKED (our mods' recipes, or a mod whose jar
+              the index lacks)
   act         a part, material, fluid or power taken from a later act than the consumer's (unless the link is
               optional: a later source feeding something that already works without it)
   orphans     unrooted or dead-end subsystems with no 'gap' issue that owns the work
@@ -127,6 +128,8 @@ def main(argv):
                     status, note = check_weave.check_part(w, makers, {"from": t["items"][0], "to": t["items"][1]})
                 elif cm.startswith(OURS) or sm.startswith(OURS):
                     status, note = "UNCHECKED", "our mods' recipes are not indexed"
+                elif unindexed := [m for m in (cm, sm) if m not in w.mods]:
+                    status, note = "UNCHECKED", f"`{unindexed[0]}` is not in the content index"
                 else:
                     n = edges[cm][sm]
                     status, note = ("OK", f"{n} recipes, e.g. " + ", ".join(f"`{l}`" for l in sorted(examples[(cm, sm)])[:3])) if n else ("MISSING", "no recipe of the consumer takes a part of the supplier")

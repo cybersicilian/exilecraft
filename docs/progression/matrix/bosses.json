@@ -2,6 +2,17 @@
   "family": "bosses",
   "about": "The world stack and the bosses that live in it: Tectonic and Terralith shape the overworld, Incendium, Amplified Nether and Nullscape the other dimensions, YUNG's and LTAB place the structures, Mowzie's adds the Act 4-5 overworld bosses, and Lootr makes every chest per player. Structures feed the rest through their loot (act materials and coins) and their places.",
   "mods": {
+    "legendary_monsters": {
+      "name": "Legendary Monsters",
+      "subsystems": {
+        "side_bosses": {"name": "Sixteen side bosses in thirteen structures", "pillar": "fight", "act": 2,
+          "role": "Side bosses on Acts 2 to 8, each in its ring's structure and found with a locator eye of the previous act's metal; they drop that act's materials, coins and discs. Their gear, summoners, warpers and Enderitium are cut.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "thirteen structures placed in their rings"},
+            {"from": "tconstruct:modifiers", "via": "gate", "what": "the act's Tinkers gear to win"}
+          ]}
+      }
+    },
     "mr_dungeons_andtavernsancientcityoverhaul": {
       "name": "DnT Ancient City Overhaul",
       "subsystems": {
@@ -357,6 +368,7 @@
     }
   },
   "excluded": {
+    "yungsbridges": "No longer in the pack: replaced by Abridged (Ian, 2026-11-29).",
     "lithostitched": "World generation library; no content.",
     "betterdeserttemples": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the Reliquary (#157); the jar leaves the roster once the rebuild passes the tour.",
     "betterwitchhuts": "All content cut: its structure set is off (frequency 0 in Exile Wilderness), replaced by the hedge hut (#157); the jar leaves the roster once the rebuild passes the tour.",
