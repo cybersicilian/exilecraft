@@ -2533,3 +2533,8 @@ In-world checks: #1055.
    blocks far off the map, so ParCool saw hulls as air; this answers ParCool's checks against the ship. Every move
    should keep its Agility level and stamina cost (ParCool decides what you may do; this only fixes what it sees).
    Built for ParCool 4.0.0.2; we run 4.0.2.0, and the boot (#1055) checks its hooks still match.
+
+## Exile: SCP and fishing, wave 3 scp-fishing (30 Nov 2026)
+
+- **Tainted ground (#822):** the tainted carbuncle's trigger is ground fouled by mercury and arsenic, `#exile_scp:tainted_ground` (Core's mine tailings and garbage heaps), beside the Sunken Foundry's structure id. The Foundry is a ring landmark at (0, 0), not a structure, so its id alone never fired. Mutation files take a `ground` list (blocks or tags under a specimen or the ceiling it grips), so any specimen can be placed by what it stands on.
+- **The living ward is a fed carbuncle (#823):** feeding raw meat settles it (it stays, never grabs a player), and a settled one takes only monsters (`Enemy`: raiders, zombies), so a ward over a door spares villagers, pets and stock. Supplementaries' cage keeps the settled state when it is moved, and a settled carbuncle let go under a ceiling within 4 blocks climbs to it and grips. The cage itself does not tame it: a released mob can't tell it was caged, and feeding is the counter the specimen log teaches. A doorway ward needs a lintel 3 blocks up (a 2-high door leaves the raider's head above the tentacle's mouth).

@@ -29,6 +29,7 @@ import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -43,7 +44,9 @@ import net.neoforged.neoforge.common.Tags;
  * EX-001 Carbuncle: a land anemone that grips a ceiling in the dark and drops a sticky tentacle on whatever walks
  * beneath it, hauling it up to the mouth. It never moves. It grabs monsters as readily as people, ignores
  * {@code #exile_scp:carbuncle_ignores} (rats), can't sense a crouching player, and dies to a crouching player's
- * blow (the stomp). Fed raw meat it settles: it stays, and never grabs a player again (containment by feeding).
+ * blow (the stomp). Fed raw meat it settles: it stays, never grabs a player again and takes only monsters
+ * (containment by feeding). A settled one keeps that in a Supplementaries cage, and let go anywhere it climbs to the
+ * nearest ceiling within {@link CarbuncleRules#REGRIP}: the living ward over a door (#823).
  * Numbers and reach are in {@link CarbuncleRules}.
  */
 public class CarbuncleEntity extends Specimen {
@@ -91,7 +94,7 @@ public class CarbuncleEntity extends Specimen {
 
     public boolean isSettled() { return entityData.get(SETTLED); }
 
-    /** Fed and settled: it stays put for good and leaves players alone. */
+    /** Fed and settled: it stays put for good, leaves players and their animals alone and takes only monsters. */
     public void settle() {
         entityData.set(SETTLED, true);
         setPersistenceRequired();
@@ -116,7 +119,10 @@ public class CarbuncleEntity extends Specimen {
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide()) return;
-        if (tickCount % 10 == 0) setNoGravity(attached());
+        if (tickCount % 10 == 0) {
+            if (isSettled() && !attached()) regrip();
+            setNoGravity(attached());
+        }
         if (stun > 0) {
             stun--;
             if (held() != null) release();
@@ -151,6 +157,15 @@ public class CarbuncleEntity extends Specimen {
         }
     }
 
+    /** A settled carbuncle let go below a ceiling climbs to it and grips there. */
+    private void regrip() {
+        BlockPos ceiling = ceilingAbove(level(), blockPosition());
+        if (ceiling == null || ceiling.getY() - getY() > CarbuncleRules.REGRIP) return;
+        moveTo(getX(), ceiling.getY() - getBbHeight() - 0.001, getZ(), getYRot(), 0);
+        setDeltaMovement(Vec3.ZERO);
+        playSound(SoundEvents.SLIME_SQUISH, 0.6F, 0.5F);
+    }
+
     private void grab(LivingEntity target) {
         if (target == null) return;
         entityData.set(HELD, target.getId());
@@ -180,7 +195,8 @@ public class CarbuncleEntity extends Specimen {
         if (e == this || !e.isAlive() || e instanceof CarbuncleEntity || e instanceof ArmorStand) return false;
         if (e.getType().is(ScpTags.CARBUNCLE_IGNORES) || e.getType().is(Tags.EntityTypes.BOSSES)) return false;
         if (e.getBbWidth() > CarbuncleRules.MAX_PREY_WIDTH) return false;
-        if (e instanceof Player p) return !p.isCreative() && !p.isSpectator() && !isSettled();
+        if (isSettled()) return e instanceof Enemy;
+        if (e instanceof Player p) return !p.isCreative() && !p.isSpectator();
         return true;
     }
 

@@ -135,3 +135,7 @@ Ian, 2026-11-29, each a yes:
 3. **Which candidates join: all five.** Pest, power leech, stalker, glowbulb and gem crab join Exile: SCP inside the
    echo-world frame, alongside the carbuncle. Each has its own build issue (listed in `HANDOFF.md`'s open work).
 
+
+Built since (#823): the ward is a fed carbuncle. Raw meat settles it; Supplementaries' cage keeps that when it is moved;
+let go under a ceiling it climbs to it and grips, never grabs a player, and takes only monsters
+(`docs/progression/DESIGN-CALLS.md`, "Exile: SCP and fishing").
