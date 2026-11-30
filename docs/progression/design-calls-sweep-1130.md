@@ -46,3 +46,14 @@ drop and mine at speed only for a tool with an Enderite head (`compat/TierEight`
 list), plus titanium, deepslate uranium and the uranium crystal, which sit at the same act. Every entry is optional, so
 a missing mod is skipped. The `gear.csv` row `mechanic:tconstruct:mining_tier_8` should become keep/fork with this
 description; the file was held by another session at landing.
+
+## Alloying needs the Keeper's Crucible (#930)
+Ian (30 Nov): no unlock flag. "It shouldn't be a hard unlock, but just require the crucible. Skills and bosses are the
+only hard lock for content." The Keeper's Crucible (the Foundry Keeper's drop) is now a block. A smeltery alloys only
+while one sits in its shell (wall, floor, or a block touching the structure); the alloyer only with one on a side
+(`exile_tinkers/alloy/AlloyCrucible`, `AlloyingModuleMixin`, `AlloyCrucibleGameTest`). Melting and casting need no
+crucible. Default: the crucible comes back from a crafting grid like a bucket (`KeepersCrucibleItem`), so kindling it
+for the Slag Regent or fitting it to an iron backpack never costs the player alloying; the Regent's summon then costs
+magma cream only. Create's mixer keeps its own brass and bronze. This settles `DESIGN-CALLS.md` gear call 5 ("Smeltery
+alloying at Act 1"), and the `gear.csv` row `tconstruct:smeltery_controller` (with Core's `progression/gear.json`)
+should go from hook to keep/fork; both were held by another session at landing.
