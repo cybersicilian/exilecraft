@@ -2,6 +2,7 @@ package io.github.stainlessstasis.satiscraftory.building.lane;
 
 import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
 import io.github.stainlessstasis.satiscraftory.building.BuildingCost;
+import io.github.stainlessstasis.satiscraftory.building.CostInput;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,13 +12,13 @@ public final class LaneCosts {
 
     private LaneCosts() {}
 
-    public static List<RecipeIngredient> computeLaneCost(BuildingCost baseCost, int laneLength) {
+    public static List<CostInput> computeLaneCost(BuildingCost baseCost, int laneLength) {
         if (laneLength <= 0) return List.of();
 
-        List<RecipeIngredient> result = new ArrayList<>(baseCost.inputs().size());
-        for (RecipeIngredient ingredient : baseCost.inputs()) {
-            int amount = Math.ceilDivExact(ingredient.amount() * laneLength, LANE_COST_UNIT_LENGTH);
-            result.add(new RecipeIngredient(ingredient.itemId(), amount));
+        List<CostInput> result = new ArrayList<>(baseCost.inputs().size());
+        for (CostInput input : baseCost.inputs()) {
+            int amount = Math.ceilDivExact(input.amount() * laneLength, LANE_COST_UNIT_LENGTH);
+            result.add(input.withAmount(amount));
         }
         return result;
     }
@@ -25,7 +26,7 @@ public final class LaneCosts {
     /**
      * The cost of a single belt block when no refund share is available for it
      */
-    public static List<RecipeIngredient> perBlockFallbackCost(BuildingCost baseCost) {
+    public static List<CostInput> perBlockFallbackCost(BuildingCost baseCost) {
         return computeLaneCost(baseCost, 1);
     }
 

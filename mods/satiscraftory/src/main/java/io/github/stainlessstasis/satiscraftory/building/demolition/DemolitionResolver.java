@@ -11,6 +11,7 @@ import io.github.stainlessstasis.manifold.recipe.RecipeIngredient;
 import io.github.stainlessstasis.satiscraftory.building.BuildingCatalog;
 import io.github.stainlessstasis.satiscraftory.building.BuildingCost;
 import io.github.stainlessstasis.satiscraftory.building.BuildingCosts;
+import io.github.stainlessstasis.satiscraftory.building.CostInput;
 import io.github.stainlessstasis.satiscraftory.building.lane.LaneCosts;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -89,7 +90,7 @@ public final class DemolitionResolver {
         if (target.cost() == null) return List.of();
 
         if (target.targetType() == DemolitionTarget.TargetType.MULTIBLOCK) {
-            return target.cost().inputs();
+            return CostInput.refunds(target.cost().inputs());
         }
 
         if (target.targetType() == DemolitionTarget.TargetType.LANE) {
@@ -115,10 +116,10 @@ public final class DemolitionResolver {
     private static List<RecipeIngredient> refundForSingleBlock(Level level, BlockPos pos, BuildingCost cost) {
         if (level.getBlockEntity(pos) instanceof BeltBlockEntity beltEntity) {
             if (beltEntity.hasRefundShare()) return beltEntity.getRefundShare();
-            return LaneCosts.perBlockFallbackCost(cost);
+            return CostInput.refunds(LaneCosts.perBlockFallbackCost(cost));
         }
 
-        return cost.inputs();
+        return CostInput.refunds(cost.inputs());
     }
 
     private static @Nullable BlockPos controllerPosFor(Level level, BlockPos pos, BlockState state) {

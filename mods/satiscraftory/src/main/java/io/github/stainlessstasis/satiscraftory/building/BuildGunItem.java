@@ -112,7 +112,7 @@ public class BuildGunItem extends Item {
         BuildingCost baseCost = BuildingCosts.get(selectedId);
         boolean buildingCostsEnabled = SatiscraftoryConfig.BUILDING_COSTS.getAsBoolean();
 
-        List<RecipeIngredient> laneCost = List.of();
+        List<CostInput> laneCost = List.of();
         List<List<RecipeIngredient>> refundShares = List.of();
 
         if (buildingCostsEnabled && baseCost != null) {
@@ -127,7 +127,7 @@ public class BuildGunItem extends Item {
                 consumeRequiredItems(player, laneCost);
             }
 
-            refundShares = LaneCosts.apportionRefundShares(laneCost, route.length());
+            refundShares = LaneCosts.apportionRefundShares(CostInput.refunds(laneCost), route.length());
         }
 
         BeltBlock beltBlock = (BeltBlock) selected.getBlock();
@@ -174,7 +174,7 @@ public class BuildGunItem extends Item {
         boolean buildingCostsEnabled = SatiscraftoryConfig.BUILDING_COSTS.getAsBoolean();
         boolean isLaneable = selected.getBlock() instanceof Laneable;
 
-        List<RecipeIngredient> inputs = (buildingCostsEnabled && cost != null)
+        List<CostInput> inputs = (buildingCostsEnabled && cost != null)
                 ? (isLaneable ? LaneCosts.perBlockFallbackCost(cost) : cost.inputs())
                 : List.of();
 
@@ -202,7 +202,7 @@ public class BuildGunItem extends Item {
 
             if (isLaneable && !inputs.isEmpty() && context.getLevel() instanceof ServerLevel serverLevel
                     && serverLevel.getBlockEntity(placedPos) instanceof BeltBlockEntity beltEntity) {
-                beltEntity.setRefundShare(inputs);
+                beltEntity.setRefundShare(CostInput.refunds(inputs));
             }
 
             playPlacementSound(player, placedPos);
@@ -216,10 +216,10 @@ public class BuildGunItem extends Item {
         return hasRequiredItems(player, cost.inputs());
     }
 
-    public static boolean hasRequiredItems(Player player, List<RecipeIngredient> inputs) {
+    public static boolean hasRequiredItems(Player player, List<CostInput> inputs) {
         Inventory inventory = player.getInventory();
-        for (RecipeIngredient ingredient : inputs) {
-            if (countHeld(inventory, ingredient.itemId()) < ingredient.amount()) {
+        for (CostInput input : inputs) {
+            if (countHeld(inventory, input) < input.amount()) {
                 return false;
             }
         }
@@ -230,33 +230,28 @@ public class BuildGunItem extends Item {
         consumeRequiredItems(player, cost.inputs());
     }
 
-    public static void consumeRequiredItems(Player player, List<RecipeIngredient> inputs) {
+    public static void consumeRequiredItems(Player player, List<CostInput> inputs) {
         Inventory inventory = player.getInventory();
-        for (RecipeIngredient ingredient : inputs) {
-            removeHeld(inventory, ingredient.itemId(), ingredient.amount());
+        for (CostInput input : inputs) {
+            removeHeld(inventory, input);
         }
     }
 
-    public static int countHeld(Inventory inventory, ResourceLocation itemId) {
-        Item item = BuiltInRegistries.ITEM.getOptional(itemId).orElse(null);
-        if (item == null) return 0;
-
+    /** Items in the inventory that pay {@code input} (any item of its tag, for a tag input). */
+    public static int countHeld(Inventory inventory, CostInput input) {
         int count = 0;
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);
-            if (stack.is(item)) count += stack.getCount();
+            if (!stack.isEmpty() && input.matches(stack)) count += stack.getCount();
         }
         return count;
     }
 
-    private static void removeHeld(Inventory inventory, ResourceLocation itemId, int amount) {
-        Item item = BuiltInRegistries.ITEM.getOptional(itemId).orElse(null);
-        if (item == null) return;
-
-        int remaining = amount;
+    private static void removeHeld(Inventory inventory, CostInput input) {
+        int remaining = input.amount();
         for (int i = 0; i < inventory.getContainerSize() && remaining > 0; i++) {
             ItemStack stack = inventory.getItem(i);
-            if (!stack.is(item)) continue;
+            if (stack.isEmpty() || !input.matches(stack)) continue;
 
             int taken = Math.min(remaining, stack.getCount());
             stack.shrink(taken);

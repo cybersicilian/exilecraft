@@ -3,11 +3,11 @@
   "inputs": [
     {
       "amount": 2,
-      "itemId": "satiscraftory:iron_plate"
+      "tag": "c:plates/nickel"
     },
     {
-      "amount": 2,
-      "itemId": "satiscraftory:cable"
+      "amount": 1,
+      "tag": "c:silicon"
     }
   ]
 }

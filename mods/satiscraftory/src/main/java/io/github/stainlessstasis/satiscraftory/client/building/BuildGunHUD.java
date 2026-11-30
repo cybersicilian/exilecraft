@@ -9,6 +9,7 @@ import io.github.stainlessstasis.satiscraftory.SatiscraftoryConfig;
 import io.github.stainlessstasis.satiscraftory.client.HudColors;
 import io.github.stainlessstasis.satiscraftory.building.BuildGunItem;
 import io.github.stainlessstasis.satiscraftory.building.BuildingCost;
+import io.github.stainlessstasis.satiscraftory.building.CostInput;
 import io.github.stainlessstasis.satiscraftory.building.lane.LaneBuildMode;
 import io.github.stainlessstasis.satiscraftory.building.lane.LaneBuildModeManager;
 import io.github.stainlessstasis.satiscraftory.building.lane.LaneCosts;
@@ -26,6 +27,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
@@ -95,7 +97,7 @@ public final class BuildGunHUD implements LayeredDraw.Layer {
 
         BlockItem selected = BuildGunItem.getSelectedBlockItemClientSide();
         BuildingCost cost = BuildGunItem.getSelectedBuildingCostClientSide();
-        List<RecipeIngredient> inputs = currentPlacementCost(cost, selected);
+        List<CostInput> inputs = currentPlacementCost(cost, selected);
 
         Component buildingTitle = Component.translatable(Satiscraftory.MODID + ".build_gun.currently_building");
         Component buildingName = buildingNameWithMode(selected);
@@ -104,7 +106,7 @@ public final class BuildGunHUD implements LayeredDraw.Layer {
         renderSwapModePrompt(graphics, mc, selected, screenWidth, screenHeight);
     }
     
-    private List<RecipeIngredient> currentPlacementCost(@Nullable BuildingCost cost, BlockItem selected) {
+    private List<CostInput> currentPlacementCost(@Nullable BuildingCost cost, BlockItem selected) {
         if (cost == null) return List.of();
 
         BeltLaneRouter.LaneRoute previewedRoute = LaneRoutePreviewRenderer.currentPreview();
@@ -212,14 +214,13 @@ public final class BuildGunHUD implements LayeredDraw.Layer {
         GuiRenderUtils.centeredText(graphics, font, name, centerX, boxTop + TITLE_PADDING_Y + labelHeight, HudColors.PRIMARY_TEXT_COLOR);
     }
 
-    private List<ItemBox> buildItemBoxes(Font font, LocalPlayer player, List<RecipeIngredient> inputs) {
+    private List<ItemBox> buildItemBoxes(Font font, LocalPlayer player, List<CostInput> inputs) {
         List<ItemBox> boxes = new ArrayList<>(inputs.size());
-        for (RecipeIngredient ingredient : inputs) {
+        for (CostInput ingredient : inputs) {
+            Item shown = ingredient.displayItem();
+            ItemStack iconStack = new ItemStack(shown == Items.AIR ? Items.BARRIER : shown);
 
-            var itemOptional = BuiltInRegistries.ITEM.getOptional(ingredient.itemId());
-            ItemStack iconStack = new ItemStack(itemOptional.orElse(Items.BARRIER));
-
-            int held = BuildGunItem.countHeld(player.getInventory(), ingredient.itemId());
+            int held = BuildGunItem.countHeld(player.getInventory(), ingredient);
             boolean sufficient = held >= ingredient.amount();
             Component amountText = Component.literal(held + "/" + ingredient.amount());
             int color = sufficient ? HudColors.POSITIVE_COLOR : HudColors.NEGATIVE_COLOR;

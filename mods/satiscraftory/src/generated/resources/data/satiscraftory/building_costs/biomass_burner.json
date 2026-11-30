@@ -2,16 +2,16 @@
   "buildingItemId": "satiscraftory:biomass_burner",
   "inputs": [
     {
-      "amount": 15,
-      "itemId": "satiscraftory:iron_plate"
+      "amount": 8,
+      "tag": "c:plates/steel"
     },
     {
-      "amount": 15,
-      "itemId": "satiscraftory:iron_rod"
+      "amount": 8,
+      "tag": "c:rods/iron"
     },
     {
-      "amount": 25,
-      "itemId": "satiscraftory:wire"
+      "amount": 12,
+      "tag": "c:wires/copper"
     }
   ]
 }

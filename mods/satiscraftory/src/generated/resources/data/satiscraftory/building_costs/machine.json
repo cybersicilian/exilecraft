@@ -3,15 +3,19 @@
   "inputs": [
     {
       "amount": 8,
-      "itemId": "satiscraftory:iron_plate"
+      "tag": "c:plates/nickel"
     },
     {
       "amount": 4,
-      "itemId": "satiscraftory:iron_rod"
+      "tag": "c:silicon"
+    },
+    {
+      "amount": 2,
+      "tag": "c:gems/certus_quartz"
     },
     {
       "amount": 8,
-      "itemId": "satiscraftory:wire"
+      "tag": "c:wires/copper"
     }
   ]
 }

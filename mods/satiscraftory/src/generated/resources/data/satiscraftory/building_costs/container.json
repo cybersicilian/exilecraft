@@ -2,12 +2,12 @@
   "buildingItemId": "manifold:container",
   "inputs": [
     {
-      "amount": 10,
-      "itemId": "satiscraftory:iron_plate"
+      "amount": 6,
+      "tag": "c:plates/steel"
     },
     {
-      "amount": 10,
-      "itemId": "satiscraftory:iron_rod"
+      "amount": 6,
+      "tag": "c:rods/iron"
     }
   ]
 }
