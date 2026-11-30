@@ -243,6 +243,14 @@
       "act": "none",
       "frees": "",
       "notes": "Not placed; emerald trading is gone"
+    },
+    {
+      "id": "wet_stone",
+      "name": "Wet stone",
+      "mineral": "Wet ground",
+      "act": "0",
+      "frees": "",
+      "notes": "Exile Legends wet ground; exposed wet stone becomes a seep."
     }
   ],
   "materials": [
