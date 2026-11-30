@@ -3108,23 +3108,26 @@ we can save on those resources (and then everything that in turn generates from 
 
 Ian: "Let's exhaustively audit Terraria (and its biggest mods) content, and figure out how we can fit that into our
 progression and narrative." The audit is [terraria/README.md](terraria/README.md), with 399 rows in four slices. It
-finds that the pack has most of Terraria already; the gaps are verbs no system teaches yet. Calls, each with the
-recommended default (applied only in the docs and issues; nothing is built yet):
+finds that the pack has most of Terraria already; the gaps are verbs no system teaches yet. Nothing is built yet.
 
-1. **The Hollowed's boss** (#1163): the Cairn-Speaker at Act 7, won by turning its followers. Default: in.
-2. **Travel between towns** (#1180): restored relay pylons as wake points, and Recall may step to them. Default: (c);
-   #29's no-teleport rule otherwise stands.
-3. **Charged weapons** (#1173): charge cells as a third ammo kind for guns and turrets only; the 28 Nov cut of
-   powered tools and armour stands. Default: in.
-4. **The Dissonance** (#13): spreads by contact, held by terrain and several lenses (`problems.json`
-   `dissonance-front`). Default: in.
-5. **The Deep** (#1170): breath, pressure and light by depth at Act 5, on Core's AREA trigger (#1169). Default: in.
-6. **Challenge nights and events** (#1171, #1172): the Long Toll, the Wreckers, the Sour Moon in place of Enhanced
-   Celestials' blood moon. Default: in.
-7. **Capstones and keepsakes** (#1175, #1167, #1176): Lineage at the Starforge, the Hollow relic, Heart Containers
-   fitted at the pod. Default: in.
-8. **Town finds** (#1179, #1174, #1181): sealed vaults that answer a condition, carried instruments on the HUD; music
-   cylinders only if Ian wants the set. Default: vaults and instruments in, cylinders out.
+**Ruled by Ian, 2026-11-30** (question cards; the record is on #1183):
+
+1. **The Hollowed's boss** (#1163): **not kept.** The Wither stays their boss, and the defector arc from Act 7 stands
+   as written. The Surveyor (#1164, Act 9 Moon chase) and the boss catch (#1165, the three water bosses fished up)
+   **are kept**.
+2. **Travel between towns** (#1180): **not kept.** #29's no-teleport rule stands; Recall stays a Recurrence reward.
+3. **Charged weapons** (#1173): **kept** as charge cells, a third ammo kind for guns and turrets; the 28 Nov cut of
+   powered tools and armour stands.
+4. **The Dissonance** (#13): **kept**: spreads by contact, held by terrain and several lenses (`problems.json`
+   `dissonance-front`).
+5. **The Deep** (#1170): **kept**: breath, pressure and light by depth at Act 5, on Core's AREA trigger (#1169).
+6. **Challenge nights and events** (#1171, #1172): **kept**: the Long Toll, the Wreckers, the Sour Moon in place of
+   Enhanced Celestials' blood moon.
+7. **Capstones and keepsakes**: Lineage (#1175) and Heart Containers fitted at the pod (#1176) **kept**; the Hollow
+   relic (#1167) **not kept**.
+8. **Town finds**: carried instruments (#1174) and rare-creature bounties (#1177) **kept**; **music disks for biomes**
+   in place of cylinders (#1181, Ian's own option); sealed vaults (#1179) **not kept** (the Foundry's Cast Locks stay
+   as designed in `docs/inspiration/2026-11-29-acts-5-onward.md`).
 
 9. **Structures** (Ian's follow-up: a trap-filled pyramid, a dungeon that looks like one; `terraria/structures.md`).
    The pyramid (#1196): YUNG's Better Desert Temples back on, rethemed, with three pieces of ours and the Reliquary
