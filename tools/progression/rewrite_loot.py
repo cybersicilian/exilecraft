@@ -10,22 +10,27 @@ datapacks/exile-progression/data/NS/loot_table/PATH.json. Prints what changed in
 Use it for a mod added after the index was built; gen_loot.py itself stays the record for the mods it lists.
 
 Superseded for structure tables (2026-11-29): tools/progression/structure_loot.py rebuilds every chest, archaeology,
-pot and spawner table in the installed pack by the ring or dimension it stands in. Run that instead; a table written
-here at one act would lose its ring grading until the next structure_loot.py run.
+pot and spawner table in the installed pack by the ring or dimension it stands in. This tool refuses those tables
+(structure_tables.skip, #726) and names them; use it for mob, block and gameplay tables.
 """
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "generators", "bosses"))
 import gen_loot as G  # noqa: E402  (its rules only; main() needs the index and is not called)
+sys.path.insert(0, HERE)
+from structure_tables import skip  # noqa: E402
 
 DP = os.path.join(os.path.dirname(os.path.dirname(HERE)), "datapacks", "exile-progression", "data")
 
 
 def rewrite(act: int, tid: str, src: str) -> list[str]:
     ns, path = tid.split(":", 1)
+    tbl = json.load(open(src))
+    if skip(tid, tbl):
+        return ["skipped: a structure table, structure_loot.py's"]
     ctx = G.Ctx(act, tid)
-    out = G.rewrite_table(json.load(open(src)), ctx)
+    out = G.rewrite_table(tbl, ctx)
     dest = os.path.join(DP, ns, "loot_table", path + ".json")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w") as f:

@@ -50,6 +50,8 @@ public final class TownLinks {
                 }
                 SettlementData.Town from = link.a.equals(a.settlement.id) ? a : b;
                 Transport.day(link, ends, builders(from), from.settlement.market);
+                Transport.trade(link, a.settlement.market, a.settlement.people.size(),
+                        b.settlement.market, b.settlement.people.size(), DailyTick.goods);
             }
         }
     }

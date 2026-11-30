@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.food.campfire;
 
+import com.cybersicilian.exile_core.event.NicheMakes;
+import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.ExileFood;
@@ -41,6 +43,7 @@ public final class DryingRackTakes {
         TAKER.remove();
         if (t == null || !t.pos().equals(pos) || t.tick() != level.getGameTime() || stack.isEmpty()) return;
         if (stack.has(ExileFood.STAMP.get()) || FoodTable.INSTANCE.entry(stack.getItem()) == null || !dried(level, stack)) return;
+        NicheActs.credit(t.player(), NicheMakes.PRESERVE, BuiltInRegistries.ITEM.getKey(stack.getItem()), 0);
         Cooking.dishCooked(t.player(), stack, level, null);
     }
 

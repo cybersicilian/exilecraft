@@ -1,0 +1,23 @@
+{
+  "type": "cucumber:shaped_tag",
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "exile_core:adamant"
+    }
+  ],
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:adamant_essence"
+    }
+  },
+  "result": {
+    "tag": "c:ingots/adamant",
+    "count": 2
+  }
+}

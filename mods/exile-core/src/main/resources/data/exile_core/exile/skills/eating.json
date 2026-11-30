@@ -1,0 +1,79 @@
+{
+  "skill": "eating",
+  "area": "odd",
+  "discovered": "New skill: Eating. You've been in training for this your whole life.",
+  "trained_by": "finishing a dish, more for one you've never eaten and for big ones (use-item finish on food). Meals keep feeding the XP multiplier as they do now.",
+  "stations": "None",
+  "root": {
+    "name": "Eating",
+    "text": "Free: names Eating as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "eating.calories_food",
+      "at99": 0.3,
+      "text": "calories from food"
+    },
+    {
+      "stat": "eating.table_effect_duration",
+      "at99": 0.2,
+      "text": "table effect duration"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Eat on the Move: eat at full walking speed"
+    },
+    {
+      "level": 45,
+      "text": "Wolf It Down: once a fight, eat a dish in one bite"
+    },
+    {
+      "level": 70,
+      "text": "Second Helping: hold one more table effect at a time"
+    },
+    {
+      "level": 99,
+      "text": "Bottomless Pit: eat past full, and the extra calories wait as a reserve"
+    }
+  ],
+  "branches": [
+    {
+      "id": "gourmand",
+      "name": "Gourmand",
+      "nodes": [
+        {
+          "id": "sniff",
+          "name": "Sniff",
+          "text": "smell whether food has turned before you eat it",
+          "level": 15
+        },
+        {
+          "id": "leftovers",
+          "name": "Leftovers",
+          "text": "a dish you stop halfway goes back in its bowl as a half portion",
+          "level": 30
+        },
+        {
+          "id": "spread",
+          "name": "Spread",
+          "text": "set a dish on a table and everyone who eats from it gets its table effect",
+          "level": 50
+        },
+        {
+          "id": "eating_contest",
+          "name": "Eating Contest",
+          "text": "beat a townsfolk at an eating contest and they cook for you once a day",
+          "level": 70
+        },
+        {
+          "id": "pie_face",
+          "name": "Pie Face",
+          "text": "throw any pie to blind and slow",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "skill": "husbandry",
+  "area": "settle",
+  "trained_by": "Tending, herding and breeding livestock, milking and shearing, and keeping bees",
+  "stations": "None",
+  "root": {
+    "name": "Husbandry",
+    "text": "Free: names Husbandry as a skill you're working at and opens its three branches"
+  },
+  "bonuses": [
+    {
+      "stat": "husbandry.yield",
+      "at99": 0.25,
+      "text": "animal yield"
+    },
+    {
+      "stat": "husbandry.breeding",
+      "at99": 0.2,
+      "text": "breeding success"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "lead and feed livestock"
+    },
+    {
+      "level": 20,
+      "text": "breeding pens and skeps (from Farming)"
+    },
+    {
+      "level": 30,
+      "text": "the Breeder's Loupe reads an animal's carried alleles"
+    },
+    {
+      "level": 45,
+      "text": "move a hive without losing its colony"
+    },
+    {
+      "level": 60,
+      "text": "the Loupe shows true-breeding animal lines"
+    },
+    {
+      "level": 99,
+      "text": "a herd you raise never takes the murrain"
+    }
+  ],
+  "branches": [
+    {
+      "id": "herder",
+      "name": "Herder",
+      "nodes": [
+        {
+          "id": "gentle_touch",
+          "name": "Gentle Touch",
+          "text": "lead animals without a lead",
+          "level": 15
+        },
+        {
+          "id": "milking_parlour",
+          "name": "Milking Parlour",
+          "text": "dairy animals line up for a Create milking machine",
+          "level": 30
+        },
+        {
+          "id": "rotational_grazing",
+          "name": "Rotational Grazing",
+          "text": "animals graze a field and fertilise it as they go",
+          "level": 50
+        },
+        {
+          "id": "training",
+          "name": "Training",
+          "text": "teach a dog to herd or guard, and a horse to come when whistled",
+          "level": 70
+        },
+        {
+          "id": "drover",
+          "name": "Drover",
+          "text": "drive a herd cross-country to market or another town",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "apiarist",
+      "name": "Apiarist",
+      "nodes": [
+        {
+          "id": "smoker",
+          "name": "Smoker",
+          "text": "calm a hive to take honey without stings",
+          "level": 15
+        },
+        {
+          "id": "swarm_calling",
+          "name": "Swarm Calling",
+          "text": "split a hive into a new colony when you choose",
+          "level": 30
+        },
+        {
+          "id": "hive_reading",
+          "name": "Hive Reading",
+          "text": "hear what a hive lacks: an old queen, the wrong climate, missing flowers",
+          "level": 50
+        },
+        {
+          "id": "pollination_routes",
+          "name": "Pollination Routes",
+          "text": "bees you keep pollinate crops in range",
+          "level": 70
+        },
+        {
+          "id": "true_queen",
+          "name": "True Queen",
+          "text": "a true-breeding queen you keep passes her line on without a drone",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "stockbreeder",
+      "name": "Stockbreeder",
+      "nodes": [
+        {
+          "id": "pedigree",
+          "name": "Pedigree",
+          "text": "animals you breed carry a three-generation card",
+          "level": 15
+        },
+        {
+          "id": "crossbreed",
+          "name": "Crossbreed",
+          "text": "cross two breeds into a new line",
+          "level": 30
+        },
+        {
+          "id": "draft_line",
+          "name": "Draft Line",
+          "text": "breed horses and oxen strong enough to pull carts and contraptions",
+          "level": 50
+        },
+        {
+          "id": "hardy_line",
+          "name": "Hardy Line",
+          "text": "a line bred in one climate lives there through winter without a barn",
+          "level": 70
+        },
+        {
+          "id": "wild_blood",
+          "name": "Wild Blood",
+          "text": "cross a tame line with a wild animal for a breed with a wild trait",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -131,13 +131,13 @@ public final class StationGameTest {
         return helper.absolutePos(STATION);
     }
 
-    private static ItemStack part(String item, String material, GameTestHelper helper) {
+    static ItemStack part(String item, String material, GameTestHelper helper) {
         ItemStack part = TinkersParts.part(tconstruct(item), material);
         helper.assertTrue(!part.isEmpty(), "a " + material + " " + item);
         return part;
     }
 
-    private static ItemStack pickaxe(GameTestHelper helper) {
+    static ItemStack pickaxe(GameTestHelper helper) {
         helper.assertTrue(BuiltInRegistries.ITEM.get(tconstruct("pickaxe")) instanceof IModifiable, "Tinkers' pickaxe");
         IModifiable pickaxe = (IModifiable) BuiltInRegistries.ITEM.get(tconstruct("pickaxe"));
         return ToolBuildHandler.buildItemFromMaterials(pickaxe, new MaterialNBT(List.of(variant("tconstruct:copper"),
@@ -155,13 +155,13 @@ public final class StationGameTest {
         return items.stream().map(ItemEntity::getItem).toList();
     }
 
-    private static void assertPart(GameTestHelper helper, List<ItemStack> parts, String item, String material) {
+    static void assertPart(GameTestHelper helper, List<ItemStack> parts, String item, String material) {
         boolean found = parts.stream().anyMatch(stack -> stack.is(BuiltInRegistries.ITEM.get(tconstruct(item)))
                 && IMaterialItem.getMaterialFromStack(stack).toString().equals(material));
         helper.assertTrue(found, "a " + material + " " + item + " in " + parts);
     }
 
-    private static void assertMaterials(GameTestHelper helper, MaterialNBT materials, String... expected) {
+    static void assertMaterials(GameTestHelper helper, MaterialNBT materials, String... expected) {
         helper.assertTrue(materials.size() == expected.length, "materials " + materials);
         for (int i = 0; i < expected.length; i++) {
             helper.assertTrue(materials.get(i).getVariant().toString().equals(expected[i]),
@@ -169,7 +169,7 @@ public final class StationGameTest {
         }
     }
 
-    private static ResourceLocation tconstruct(String path) {
+    static ResourceLocation tconstruct(String path) {
         return ResourceLocation.fromNamespaceAndPath("tconstruct", path);
     }
 }

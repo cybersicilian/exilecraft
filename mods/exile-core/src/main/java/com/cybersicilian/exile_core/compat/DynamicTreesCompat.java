@@ -41,7 +41,7 @@ final class DynamicTreesCompat {
         if (!(event.getPlayer() instanceof ServerPlayer player) || player instanceof FakePlayer || player.isCreative()) return;
         if (!event.getState().is(BRANCHES)) return;
         SkillXpTable.Award a = SkillXpTable.INSTANCE.forBlock(event.getState());
-        if (a == null || a.skill() != Skill.LOGGING) return;
+        if (a == null || !a.trains(Skill.LOGGING)) return;
         int rest = branchesAbove(event.getLevel(), event.getPos());
         if (rest <= 0) return;
         ExileXp.of(player).calories().drain(a.calories() * rest);

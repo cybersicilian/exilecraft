@@ -11,8 +11,13 @@ import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.pottery.KilnRecipes;
+import com.cybersicilian.exile_core.alchemy.AlchemyRegistry;
+import com.cybersicilian.exile_core.work.Step;
+import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Worker;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -40,9 +45,13 @@ import net.neoforged.neoforge.items.IItemHandler;
  * land here and are taken in; a bellows pump banks a few seconds of blast; while the blast runs on burning coke the
  * heat climbs ({@link BlastRules}), and at white heat ore turns to metal, more at once in a taller shaft. An empty
  * hand taps the metal out of the front. Without its shaft it is only a hearth: no blast, and it cools.
+ *
+ * <p>A worker runs it through the same verbs ({@link Workable.Station}, docs/station-work.md, #692): fuel and ore in
+ * from its supply as a chute would charge it, the bellows pumped whenever the blast has room for another pump while
+ * there is ore in, and the metal tapped one stack at a time.
  */
 @KeepsState.Exempt("A worksite: breaking the hearth drops its charge, fuel is spent, metal is dropped.")
-public class BlastFurnaceBlockEntity extends BlockEntity {
+public class BlastFurnaceBlockEntity extends BlockEntity implements Workable.Station {
     /** Most fuel energy it banks (about sixteen coke). */
     private static final int MAX_FUEL = 16 * 3200;
     private static final double XP_PER_INGOT = 2.0;
@@ -120,11 +129,14 @@ public class BlastFurnaceBlockEntity extends BlockEntity {
 
     // --- the bellows and the tap ------------------------------------------------------------------------------
 
-    public void pump(ServerPlayer player) {
+    public void pump(ServerPlayer player) { pump(Worker.of(player)); }
+
+    /** One pump of the bellows; false when there is no shaft to blow through. */
+    public boolean pump(Worker who) {
         Chamber.Scan s = scan();
         if (!s.formed()) {
-            Cue.no(player, worldPosition);
-            return;
+            who.cue(p -> Cue.no(p, worldPosition));
+            return false;
         }
         blast = BlastRules.pump(blast);
         if (level instanceof ServerLevel sl) {
@@ -135,21 +147,15 @@ public class BlastFurnaceBlockEntity extends BlockEntity {
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, worldPosition.getX() + 0.5 + f.getStepX() * 0.6,
                     worldPosition.getY() + 0.3, worldPosition.getZ() + 0.5 + f.getStepZ() * 0.6, 3, 0.1, 0.1, 0.1, 0.01);
         }
-        status(player);
+        status(who);
+        return true;
     }
 
-    /** An empty hand: tap the metal out of the front, else read the hearth. */
+    /** An empty hand: tap all the metal out of the front, else read the hearth. */
     public void handUse(ServerPlayer player) {
+        Worker who = Worker.of(player);
         if (!metal.isEmpty()) {
-            int n = 0;
-            for (ItemStack s : metal) {
-                n += s.getCount();
-                if (!player.getInventory().add(s.copy())) player.drop(s.copy(), false);
-            }
-            metal.clear();
-            ExileXp.award(player, Skill.SMITHING, n * XP_PER_INGOT);
-            if (level != null) level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 1.2f);
-            changed();
+            while (!metal.isEmpty()) who.receive(tap(who));
             return;
         }
         Chamber.Scan s = scan();
@@ -157,12 +163,64 @@ public class BlastFurnaceBlockEntity extends BlockEntity {
             Cue.no(player, worldPosition);
             return;
         }
-        status(player);
+        status(who);
     }
 
-    private void status(ServerPlayer player) {
-        Cue.glance(player, worldPosition, Cue.Gauge.HEAT,
-                (celsius - BlastRules.AMBIENT) / (BlastRules.PEAK - BlastRules.AMBIENT), charge.toArray(ItemStack[]::new));
+    /** Taps one stack of metal; a player tapping it learns Smithing by it. */
+    private ItemStack tap(Worker who) {
+        if (metal.isEmpty()) return ItemStack.EMPTY;
+        ItemStack s = metal.remove(0);
+        who.asPlayer().ifPresent(p -> ExileXp.award(p, Skill.SMITHING, s.getCount() * XP_PER_INGOT));
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.6f, 1.2f);
+        changed();
+        return s;
+    }
+
+    private void status(Worker who) {
+        double heat = (celsius - BlastRules.AMBIENT) / (BlastRules.PEAK - BlastRules.AMBIENT);
+        ItemStack[] shown = charge.toArray(ItemStack[]::new);
+        who.cue(p -> Cue.glance(p, worldPosition, Cue.Gauge.HEAT, heat, shown));
+    }
+
+    // --- the hearth's verbs for workers (Workable.Station) -----------------------------------------------------
+
+    @Override
+    public Step next() {
+        if (!scan().formed()) return new Step.Blocked(List.of(worldPosition.above()));
+        if (!metal.isEmpty()) return new Step.Take(metal.get(0).copy());
+        Step.Load fuelStep = Step.Load.of("fuel", s -> s.is(SmeltingRegistry.BLAST_FUELS) && take(s, true) > 0,
+                Cue.of(SmeltingRegistry.BLAST_FUELS));
+        if (fuel == 0) return fuelStep;
+        Step.Load oreStep = Step.Load.of("ore", s -> take(s, true) > 0 && !s.is(SmeltingRegistry.BLAST_FUELS),
+                new ItemStack(net.minecraft.world.item.Items.RAW_IRON));
+        Step work = blast <= BlastRules.MAX_BLAST - BlastRules.PUMP_TICKS
+                ? new Step.Stroke(s -> s.is(AlchemyRegistry.BELLOWS.get()), List.of(new ItemStack(AlchemyRegistry.BELLOWS.get())))
+                : new Step.Wait(blast);
+        Step rest = charge.isEmpty() ? oreStep : oreStep.orElse(work);
+        return fuel < MAX_FUEL / 4 ? fuelStep.orElse(rest) : rest;
+    }
+
+    @Override
+    public boolean offer(Worker who, ItemStack held) {
+        if (height == 0) scan();
+        int took = take(held, false);
+        if (took > 0 && who.spends()) held.shrink(took);
+        return took > 0;
+    }
+
+    @Override
+    public boolean stroke(Worker who, ItemStack tool) {
+        return tool.is(AlchemyRegistry.BELLOWS.get()) && pump(who);
+    }
+
+    @Override
+    public ItemStack take(Worker who) {
+        return tap(who);
+    }
+
+    @Override
+    public Optional<Skill> skill() {
+        return Optional.of(Skill.SMITHING);
     }
 
     // --- the fire ---------------------------------------------------------------------------------------------

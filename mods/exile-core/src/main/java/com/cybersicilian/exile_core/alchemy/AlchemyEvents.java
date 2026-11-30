@@ -81,6 +81,7 @@ public final class AlchemyEvents {
             AlchemyComponents.Coating coating = weapon.get(AlchemyRegistry.COATING.get());
             if (coating != null) {
                 AlchemyEffects.coatingHit(victim, coating);
+                OilVerbs.hit(attacker, victim, coating);
                 if (coating.hits() <= 1) weapon.remove(AlchemyRegistry.COATING.get());
                 else weapon.set(AlchemyRegistry.COATING.get(), new AlchemyComponents.Coating(coating.effect(), coating.grade(),
                         coating.hits() - 1, coating.maxHits()));

@@ -455,6 +455,12 @@
     "Carnivora",
     "Canidae"
   ],
+  "Cantor": [
+    "Sidera",
+    "Astrozoa",
+    "Fictiliformes",
+    "Cantoridae"
+  ],
   "Capra": [
     "Animalia",
     "Mammalia",
@@ -478,6 +484,12 @@
     "Insecta",
     "Phasmatodea",
     "Lonchodidae"
+  ],
+  "Carbunculus": [
+    "Sidera",
+    "Astrozoa",
+    "Pendentiformes",
+    "Carbunculidae"
   ],
   "Carcharodon": [
     "Animalia",

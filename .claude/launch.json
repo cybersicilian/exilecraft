@@ -4,8 +4,20 @@
     {
       "name": "wiki",
       "runtimeExecutable": "sh",
-      "runtimeArgs": ["-c", "exec python3 -m http.server \"${PORT:-8771}\" --directory tools/wiki/dist"],
+      "runtimeArgs": [
+        "-c",
+        "exec python3 -m http.server \"${PORT:-8771}\" --directory tools/wiki/dist"
+      ],
       "port": 8771
+    },
+    {
+      "name": "progression-map",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "exec python3 -m http.server \"${PORT:-8772}\" --directory docs/progression/map"
+      ],
+      "port": 8772
     }
   ]
 }

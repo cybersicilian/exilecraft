@@ -1,0 +1,23 @@
+{
+  "type": "cucumber:shaped_tag",
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "exile_core:scorchsteel"
+    }
+  ],
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:scorchsteel_essence"
+    }
+  },
+  "result": {
+    "tag": "c:ingots/scorchsteel",
+    "count": 4
+  }
+}

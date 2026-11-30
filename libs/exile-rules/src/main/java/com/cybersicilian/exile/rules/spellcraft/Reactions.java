@@ -108,6 +108,18 @@ public final class Reactions {
         return new Outcome(dmg, Set.copyOf(now), Set.copyOf(fx));
     }
 
+    /** What a Bloody target's {@link Effect#CHEAP_BLOOD} does to a blood spell's Resonance cost. */
+    public static final float CHEAP_BLOOD_COST = 0.5f;
+
+    /**
+     * Whether a hit would carry {@code fx}, without applying it: the readers that act before the hit lands (a cast's
+     * cost, a heal) ask this of the target's stains.
+     */
+    public static boolean carries(List<Rule> table, Set<Stain> stains, Hit hit, Effect fx) {
+        for (Rule r : table) if (r.matches(stains, hit) && r.effects().contains(fx)) return true;
+        return false;
+    }
+
     /** The stain a hit puts on. */
     public static Optional<Stain> leaves(Hit hit) {
         return switch (hit) {

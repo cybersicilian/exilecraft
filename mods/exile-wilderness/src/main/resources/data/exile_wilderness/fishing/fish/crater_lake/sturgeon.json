@@ -1,0 +1,44 @@
+{
+  "fish": "tide:sturgeon",
+  "bucket": "tide:sturgeon_bucket",
+  "strength": 0.6,
+  "speed": 1.6,
+  "size": {
+    "record_high_cm": 365.0,
+    "typical_high_cm": 250.0,
+    "typical_low_cm": 140.0
+  },
+  "display_data": {
+    "entity": "tide:sturgeon",
+    "shape": "3x1",
+    "x": -0.05,
+    "y": -0.15
+  },
+  "parent": "tide:sturgeon",
+  "show_in_journal": false,
+  "conditions": [
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
+    {
+      "type": "tide:freshwater"
+    },
+    {
+      "type": "tide:dimension",
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "type": "tide:above",
+      "y": 63
+    },
+    {
+      "type": "tide:block_nearby",
+      "blocks": "exile_wilderness:fishing/crater_lake",
+      "radius": 12
+    }
+  ],
+  "selection_weight": 5
+}

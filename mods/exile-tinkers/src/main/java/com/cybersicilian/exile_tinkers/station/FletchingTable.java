@@ -3,6 +3,9 @@ package com.cybersicilian.exile_tinkers.station;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.work.Step;
+import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.ArrayList;
@@ -16,7 +19,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -24,7 +26,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import org.joml.Vector3f;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
-import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
 import slimeknights.tconstruct.library.tools.definition.module.material.ToolPartsHook;
 import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
@@ -41,6 +42,9 @@ import slimeknights.tconstruct.library.tools.part.IToolPart;
  *
  * <p>This is the one way arrows are made: the Tinker Station's arrow recipes are off
  * ({@code datapacks/exile-progression/data/tconstruct/recipe/tools/building/arrow*.json}).
+ *
+ * <p>A townsperson works it through {@link #WORK} (docs/station-work.md, #692): each missing part from its in crate,
+ * one fletch, the arrows into its out crate.
  */
 @EventBusSubscriber(modid = ExileTinkers.MODID)
 public final class FletchingTable {
@@ -74,14 +78,67 @@ public final class FletchingTable {
         if (!(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
-        Player player = event.getEntity();
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
         if (index >= 0) {
-            set(level, pos, player, held, parts, index);
+            set(level, pos, Worker.of(player), held, parts, index);
         } else if (player.isSecondaryUseActive()) {
             Worktop.clear(level, pos).forEach(stack -> Bench.handBack(player, stack));
+        } else if (Bench.gatherOutput(level, pos, player)) {
+            Cue.took(level, pos);
         } else {
             fletchOrTakeLast(level, pos, player, arrow.get(), parts);
         }
+    }
+
+    /** The table's verbs for a worker: each missing part, then one fletch, then the arrows off the table. */
+    static final Workable WORK = new Workable() {
+        @Override
+        public Step next(ServerLevel level, BlockPos pos) {
+            Optional<Worktop.Placed> out = Bench.output(level, pos);
+            if (out.isPresent()) return new Step.Take(out.get().stack());
+            Optional<IModifiable> arrow = arrow();
+            if (arrow.isEmpty()) return new Step.Blocked(List.of());
+            List<IToolPart> parts = ToolPartsHook.parts(arrow.get().getToolDefinition());
+            Step.Load wants = null;
+            for (IToolPart part : parts.reversed()) {
+                if (!Worktop.get(level, pos, slot(part)).isEmpty()) continue;
+                Step.Load load = Step.Load.of(slot(part), s -> fits(part, s), new ItemStack(part.asItem()));
+                wants = wants == null ? load : load.orElse(wants);
+            }
+            return wants != null ? wants : Step.Stroke.bareHanded();
+        }
+
+        @Override
+        public boolean offer(ServerLevel level, BlockPos pos, ItemStack held, Worker who) {
+            Optional<IModifiable> arrow = arrow();
+            if (arrow.isEmpty()) return false;
+            List<IToolPart> parts = ToolPartsHook.parts(arrow.get().getToolDefinition());
+            int index = indexOf(parts, held);
+            if (index < 0 || !Worktop.get(level, pos, slot(parts.get(index))).isEmpty()) return false;
+            return set(level, pos, who, held, parts, index);
+        }
+
+        @Override
+        public boolean stroke(ServerLevel level, BlockPos pos, ItemStack tool, Worker who) {
+            return arrow().map(a -> fletch(level, pos, who, a, ToolPartsHook.parts(a.getToolDefinition()))).orElse(false);
+        }
+
+        @Override
+        public ItemStack take(ServerLevel level, BlockPos pos, Worker who) {
+            return Bench.takeOutput(level, pos);
+        }
+
+        @Override
+        public Optional<Skill> skill() {
+            return Optional.of(Skill.ARCHERY);
+        }
+    };
+
+    /** Whether a stack is this part, of a material the part can be made of. */
+    private static boolean fits(IToolPart part, ItemStack stack) {
+        return stack.is(part.asItem()) && part.canUseMaterial(IMaterialItem.getMaterialFromStack(stack).getId());
     }
 
     static Optional<IModifiable> arrow() {
@@ -102,45 +159,49 @@ public final class FletchingTable {
         return -1;
     }
 
-    private static void set(ServerLevel level, BlockPos pos, Player player, ItemStack held, List<IToolPart> parts,
+    private static boolean set(ServerLevel level, BlockPos pos, Worker who, ItemStack held, List<IToolPart> parts,
             int index) {
-        MaterialVariantId material = IMaterialItem.getMaterialFromStack(held);
-        if (!parts.get(index).canUseMaterial(material.getId())) {
-            if (player instanceof ServerPlayer server) Cue.no(server, pos);
-            return;
+        if (!fits(parts.get(index), held)) {
+            who.cue(p -> Cue.no(p, pos));
+            return false;
         }
         ItemStack one = held.copyWithCount(1);
-        held.consume(1, player);
+        if (who.spends()) held.shrink(1);
         Vector3f offset = new Vector3f((index - (parts.size() - 1) / 2F) * SPACING, 0F, 0F);
-        Bench.handBack(player, Worktop.place(level, pos, slot(parts.get(index)), one, offset));
+        Bench.handBack(who, Worktop.place(level, pos, slot(parts.get(index)), one, offset));
         level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
+        return true;
     }
 
-    private static void fletchOrTakeLast(ServerLevel level, BlockPos pos, Player player, IModifiable arrow,
+    private static void fletchOrTakeLast(ServerLevel level, BlockPos pos, ServerPlayer player, IModifiable arrow,
             List<IToolPart> parts) {
         List<Worktop.Placed> on = Worktop.items(level, pos);
         if (on.isEmpty()) {
-            if (player instanceof ServerPlayer server) Cue.no(server, pos);
-            return;
+            Cue.no(player, pos);
+        } else if (!fletch(level, pos, Worker.of(player), arrow, parts)) {
+            ItemStack last = Worktop.take(level, pos, on.getLast().slot());
+            Cue.took(level, pos);
+            Bench.handBack(player, last);
         }
+    }
+
+    /** Fletches a set of arrows from the parts on the table; false when one is missing. */
+    private static boolean fletch(ServerLevel level, BlockPos pos, Worker who, IModifiable arrow, List<IToolPart> parts) {
         List<MaterialVariant> materials = new ArrayList<>();
         for (IToolPart part : parts) {
             ItemStack placed = Worktop.get(level, pos, slot(part));
             if (placed.isEmpty()) {
-                ItemStack last = Worktop.take(level, pos, on.getLast().slot());
-                Cue.took(level, pos);
-                Bench.handBack(player, last);
-                return;
+                return false;
             }
             materials.add(MaterialVariant.of(IMaterialItem.getMaterialFromStack(placed)));
         }
-        Worktop.clear(level, pos);
+        parts.forEach(part -> Worktop.take(level, pos, slot(part)));
         ItemStack arrows = ToolBuildHandler.buildItemFromMaterials(arrow, new MaterialNBT(materials));
         arrows.setCount(ARROWS_PER_SET);
-        Bench.pop(level, pos, arrows);
+        Bench.deliver(level, pos, who, List.of(arrows));
         level.playSound(null, pos, SoundEvents.VILLAGER_WORK_FLETCHER, SoundSource.BLOCKS, 1.0F, 1.0F);
-        if (player instanceof ServerPlayer server) {
-            ExileXp.awardFirst(server, Skill.ARCHERY, XP_PER_SET, "fletch:" + materials.getFirst().getVariant());
-        }
+        String first = "fletch:" + materials.getFirst().getVariant();
+        who.asPlayer().ifPresent(p -> ExileXp.awardFirst(p, Skill.ARCHERY, XP_PER_SET, first));
+        return true;
     }
 }

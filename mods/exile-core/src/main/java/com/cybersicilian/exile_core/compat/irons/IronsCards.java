@@ -96,7 +96,9 @@ public final class IronsCards implements CardSource {
     private static void inscribe(InscribeSpellEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         SpellData d = e.getSpellData();
-        if (d != null && d.getSpell() != SpellRegistry.none() && !CircleGate.mayWrite(p, circle(d.getSpell(), d.getLevel()))) {
+        if (d == null || d.getSpell() == SpellRegistry.none()) return;
+        if (!CircleGate.mayWrite(p, circle(d.getSpell(), d.getLevel()))
+                || !IronsSpellcraft.school(d.getSpell().getSchoolType()).map(s -> CircleGate.mayBind(p, s)).orElse(true)) {
             e.setCanceled(true);
         }
     }

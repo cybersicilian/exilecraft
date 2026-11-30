@@ -366,6 +366,30 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "aeroworks:gyroscope",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:mechanical_servo",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:stepper_servo",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "astikorcartsredux:acacia_animal_cart",
       "act": 1,
       "change": "recipe",
@@ -3512,6 +3536,484 @@
       "change": "cut"
     },
     {
+      "id": "createpropulsion:advanced_tilt_adapter",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:assembler_stick",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:assembly_gauge",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:auto_glue",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:barred_platinum_casing",
+      "act": 8,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:cable",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:cable_hub",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:cable_relay",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:cable_spool",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:contraption_remover",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:copycat_wing",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:copycat_wing_12",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:copycat_wing_8",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:coral",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:coral_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:coral_generator",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:creative_thruster",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:creative_vector_thruster",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:crushed_raw_platinum",
+      "act": 8,
+      "change": "merge"
+    },
+    {
+      "id": "createpropulsion:deepslate_platinum_ore",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:fluid_lens",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:focus_lens",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:glass_platinum_pipe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:glued_contraption_cloner",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:glued_contraption_mover",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:hush_kit",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:hydrazine",
+      "act": 9,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:hydrazine_bucket",
+      "act": 9,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:hydropump",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:invisibility_lens",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:ion_thruster",
+      "act": 7,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:lidar",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:liquid_burner",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:liquid_vector_thruster",
+      "act": 5,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:optical_lens",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:oxidizer",
+      "act": 5,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:oxidizer_bucket",
+      "act": 5,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:pine_resin",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:platinum_block",
+      "act": 8,
+      "change": "merge"
+    },
+    {
+      "id": "createpropulsion:platinum_casing",
+      "act": 8,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:platinum_fluid_tank",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:platinum_fluid_vessel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:platinum_ingot",
+      "act": 8,
+      "change": "merge"
+    },
+    {
+      "id": "createpropulsion:platinum_nugget",
+      "act": 8,
+      "change": "merge"
+    },
+    {
+      "id": "createpropulsion:platinum_ore",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:platinum_pipe",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:platinum_sheet",
+      "act": 8,
+      "change": "merge"
+    },
+    {
+      "id": "createpropulsion:propulsion_core/depleted_core",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:propulsion_core/depleted_ring1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:propulsion_core/depleted_ring2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:propulsion_core/ring1",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:propulsion_core/ring2",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:raw_platinum",
+      "act": 8,
+      "change": "merge"
+    },
+    {
+      "id": "createpropulsion:raw_platinum_block",
+      "act": 8,
+      "change": "merge"
+    },
+    {
+      "id": "createpropulsion:rcs_thruster",
+      "act": 9,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:reaction_wheel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:redstone_converter",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:redstone_transmission",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:reinforced_platinum_casing",
+      "act": 8,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:single_rcs_thruster",
+      "act": 9,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:solid_burner",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:solid_fuel_thruster",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:stirling_engine",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:striped_platinum_casing",
+      "act": 8,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:super_bucket",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:symmetric_copycat_wing",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:symmetric_copycat_wing_12",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:symmetric_copycat_wing_8",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:symmetric_wing",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:tempered_wing",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:thruster",
+      "act": 5,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 30,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:tilt_adapter",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:toolgun",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:turpentine",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:turpentine_bucket",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "createpropulsion:unfinished_lens",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "createpropulsion:unfinished_vector_core",
+      "act": 8,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:vector_core",
+      "act": 8,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:vector_thruster",
+      "act": 8,
+      "change": "gate",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "createpropulsion:wing",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "createrailwaysnavigator:advanced_display",
       "act": 5,
       "change": "keep",
@@ -4667,12 +5169,67 @@
       "change": "cut"
     },
     {
+      "id": "paraglider:deku_leaf",
+      "act": 0,
+      "change": "recipe"
+    },
+    {
+      "id": "paraglider:deku_leaf_on",
+      "act": 0,
+      "change": "recipe"
+    },
+    {
+      "id": "paraglider:enduring_elixir_1",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:enduring_elixir_2",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:enduring_elixir_3",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:enduring_mixture",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:energizing_elixir_1",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:energizing_elixir_2",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:energizing_elixir_3",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:energizing_mixture",
+      "act": -1,
+      "change": "cut"
+    },
+    {
       "id": "paraglider:essence",
       "act": -1,
       "change": "cut"
     },
     {
       "id": "paraglider:goddess_statue",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "paraglider:goron_goddess_statue",
       "act": 0,
       "change": "keep"
     },
@@ -4687,6 +5244,11 @@
       "change": "cut"
     },
     {
+      "id": "paraglider:kakariko_goddess_statue",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "paraglider:paraglider",
       "act": 0,
       "change": "recipe",
@@ -4698,6 +5260,11 @@
       "id": "paraglider:paraglider_on",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "paraglider:rito_goddess_statue",
+      "act": 0,
+      "change": "keep"
     },
     {
       "id": "paraglider:spirit_orb",

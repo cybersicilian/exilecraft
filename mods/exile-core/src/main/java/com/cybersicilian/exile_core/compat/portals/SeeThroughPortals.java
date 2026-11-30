@@ -88,11 +88,19 @@ public interface SeeThroughPortals {
      * @param interactable whether blocks on the far side can be used or broken through the portal
      * @param tag          names the portal for {@link PortalGates} and for finding it again (namespaced id)
      * @param onArrive     commands run as each entity that comes through (either way), e.g. {@code exile hop}
+     * @param backTeleports with {@code bothWays}, whether the way back carries entities; false makes it a window that
+     *                     only shows this side (the Descent's look up the shaft, #294)
      */
     record Link(ServerLevel from, Face face, ResourceKey<Level> to, Vec3 destination, Turn turn, boolean bothWays,
-                boolean interactable, String tag, List<String> onArrive) {
+                boolean interactable, String tag, List<String> onArrive, boolean backTeleports) {
         public Link {
             onArrive = List.copyOf(onArrive);
+        }
+
+        /** A link whose way back, if any, carries entities too. */
+        public Link(ServerLevel from, Face face, ResourceKey<Level> to, Vec3 destination, Turn turn, boolean bothWays,
+                    boolean interactable, String tag, List<String> onArrive) {
+            this(from, face, to, destination, turn, bothWays, interactable, tag, onArrive, true);
         }
     }
 

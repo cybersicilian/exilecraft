@@ -15,14 +15,12 @@
     {
       "item": "culturaldelights:agave"
     },
-    {
-      "item": "minecraft:glass_bottle"
-    },
+    [],
     []
   ],
   "result": {
-    "count": 1,
-    "id": "culturaldelights:tequila"
+    "amount": 250,
+    "id": "exile_core:tequila"
   },
   "temperature": 4,
   "unit": "millibuckets",

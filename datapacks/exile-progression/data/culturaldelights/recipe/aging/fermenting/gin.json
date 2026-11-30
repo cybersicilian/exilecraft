@@ -15,14 +15,12 @@
     {
       "item": "minecraft:sweet_berries"
     },
-    {
-      "item": "minecraft:glass_bottle"
-    },
+    [],
     []
   ],
   "result": {
-    "count": 1,
-    "id": "culturaldelights:gin"
+    "amount": 250,
+    "id": "exile_core:gin"
   },
   "temperature": 4,
   "unit": "millibuckets",

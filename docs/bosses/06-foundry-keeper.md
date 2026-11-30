@@ -222,8 +222,9 @@ None. The pressure is the floor (molten lines, ridges, the moat) and its own cas
   - **Paired Casts:** two copies, at the target and the nearest other player; 20 ticks.
   - **Great Cast strikes**, as in P2.
   - Heat climbs twice as fast and brittle lasts 140 ticks.
-  - **Dissonant-only modifier:** *Thermal Shock* (Exile Tinkers). Your hit on a burning enemy puts its fire out and
-    deals +1 damage per second of burn left, up to +8, once per fire. It is the verb in your hand.
+  - **Dissonant-only modifier:** *Brittle Cast* (Exile Tinkers). Your hit on a wet enemy (in water or rain, or doused
+    in the last 3 seconds) leaves it brittle for 60 ticks; your next hit on it deals +4 and ends the mark. It is the
+    quench in your hand. (It was Thermal Shock, the Regent's Smother verb: DESIGN-CALLS bosses 11.)
 - **Hollow: it learns where the water falls.** After its first quench it walks around any primed plate. The group
   now has to pull the chain while it is already standing on the plate: the 10-tick drop is shorter than the ~20
   ticks it takes to cross 3 blocks. The arena seals (#183). The built Hollow behaviours (the stillness pool and the

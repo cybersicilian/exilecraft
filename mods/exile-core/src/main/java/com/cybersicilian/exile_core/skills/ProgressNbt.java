@@ -14,6 +14,10 @@ import net.minecraft.nbt.Tag;
  * {@code offer} on the table and the {@code seen} cards. A save from before the draft (no {@code drafts_done}) has
  * its spent points turned into offers ({@link Progress#restoreDraftsFromPoints}). The old {@code boosts} tag is
  * ignored on load.
+ *
+ * <p>Skills are keyed by id. Retired ids migrate on load (#548): Blades, Blunt and Polearms XP adds into Warrior and
+ * Defense becomes Sentinel; their perks keep their place where Warrior or Sentinel has a node of the same id, and the
+ * rest are refunded as level-up offers (two perks to an offer). XP under an id no skill has now is kept, not dropped.
  */
 public final class ProgressNbt {
     private ProgressNbt() {}
@@ -22,6 +26,7 @@ public final class ProgressNbt {
         CompoundTag t = new CompoundTag();
         CompoundTag xp = new CompoundTag();
         CompoundTag leg = new CompoundTag();
+        p.shelvedXp().forEach(xp::putLong);
         for (Skill s : Skill.values()) {
             if (p.xp(s) > 0) xp.putLong(s.id(), p.xp(s));
             if (p.legendary(s) > 0) leg.putInt(s.id(), p.legendary(s));
@@ -54,22 +59,34 @@ public final class ProgressNbt {
         Progress p = new Progress();
         CompoundTag xp = t.getCompound("xp");
         CompoundTag leg = t.getCompound("legendary");
-        for (Skill s : Skill.values()) {
-            if (xp.contains(s.id())) p.restoreXp(s, xp.getLong(s.id()));
-            if (leg.contains(s.id())) p.restoreLegendary(s, leg.getInt(s.id()));
+        java.util.Map<Skill, Long> xps = new java.util.LinkedHashMap<>();
+        java.util.Map<Skill, Integer> legs = new java.util.LinkedHashMap<>();
+        for (String k : xp.getAllKeys()) {
+            Skill s = Skill.migrated(k).orElse(null);
+            if (s == null) p.shelveXp(k, xp.getLong(k));
+            else xps.merge(s, xp.getLong(k), Long::sum);   // three melee skills add into Warrior
         }
+        for (String k : leg.getAllKeys()) Skill.migrated(k).ifPresent(s -> legs.merge(s, leg.getInt(k), Math::max));
+        xps.forEach(p::restoreXp);
+        legs.forEach(p::restoreLegendary);
         p.restoreCharacterXp(t.getDouble("character_xp"));
         CompoundTag attrs = t.getCompound("attributes");
         for (Attribute a : Attribute.values()) if (attrs.contains(a.id())) p.restoreAttribute(a, attrs.getInt(a.id()));
         CompoundTag perks = t.getCompound("perks");
-        for (String k : perks.getAllKeys()) if (perks.getInt(k) > 0 && stillANode(k)) p.restorePerk(k);
+        int refunded = 0;
+        for (String k : perks.getAllKeys()) {
+            if (perks.getInt(k) <= 0) continue;
+            String id = migratedNode(k);
+            if (id != null) p.restorePerk(id);
+            else if (Skill.retired(prefix(k))) refunded++;   // a retired skill's node with no new home
+        }
         ListTag feats = t.getList("feats", Tag.TAG_STRING);
         for (int i = 0; i < feats.size(); i++) p.restoreFeat(feats.getString(i));
         ListTag firsts = t.getList("firsts", Tag.TAG_STRING);
         for (int i = 0; i < firsts.size(); i++) p.restoreFirst(firsts.getString(i));
         p.restoreBackground(t.contains("background") ? t.getString("background") : null, t.getBoolean("flaw_off"));
         if (t.contains("drafts_done")) {
-            p.restoreDrafts(t.getInt("drafts_done"), t.getInt("draft_credit"));
+            p.restoreDrafts(t.getInt("drafts_done"), t.getInt("draft_credit") + (refunded + 1) / 2);
             ListTag seen = t.getList("seen", Tag.TAG_STRING);
             for (int i = 0; i < seen.size(); i++) p.restoreSeen(seen.getString(i));
             ListTag offer = t.getList("offer", Tag.TAG_STRING);
@@ -93,17 +110,32 @@ public final class ProgressNbt {
      * skill's table entry is not loaded the id is kept, so a failed table load never wipes perks.
      */
     private static boolean stillANode(String id) {
-        int dot = id.indexOf('.');
-        Skill s = dot < 0 ? null : Skill.byId(id.substring(0, dot)).orElse(null);
+        Skill s = Skill.byId(prefix(id)).orElse(null);
         if (s == null) return false;
         if (SkillTable.def(s).isEmpty()) return true;
         return SkillTable.node(id).isPresent();
     }
 
+    /**
+     * The id a saved perk is kept under: itself while it is still a node, the same node under the skill a retired
+     * skill became ({@code blades.riposte} to {@code warrior.riposte}), or null when it has no home.
+     */
+    static String migratedNode(String id) {
+        String skill = prefix(id);
+        if (!Skill.retired(skill)) return stillANode(id) ? id : null;
+        String moved = Skill.migrated(skill).orElseThrow().id() + id.substring(skill.length());
+        return SkillTable.node(moved).isPresent() ? moved : null;
+    }
+
+    private static String prefix(String id) {
+        int dot = id.indexOf('.');
+        return dot < 0 ? "" : id.substring(0, dot);
+    }
+
     /** First-slice saves kept bare skill XP; character XP is rebuilt from the levels they reached. */
     public static Progress fromLegacyXp(CompoundTag xp) {
         Progress p = new Progress();
-        for (Skill s : Skill.values()) if (xp.contains(s.id())) p.addXp(s, xp.getLong(s.id()));
+        for (String k : xp.getAllKeys()) Skill.migrated(k).ifPresent(s -> p.addXp(s, xp.getLong(k)));
         return p;
     }
 }

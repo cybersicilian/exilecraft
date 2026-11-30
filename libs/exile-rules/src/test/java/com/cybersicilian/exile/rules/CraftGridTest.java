@@ -107,4 +107,12 @@ class CraftGridTest {
         assertEquals(3, CraftGrid.ringOf(2, 0));
         assertEquals(6, CraftGrid.ringOf(0, 5));
     }
+
+    @Test
+    void outerRingsAskForTheStationSkill() {
+        assertEquals(0, CraftGrid.ringSkill(3));
+        assertEquals(20, CraftGrid.ringSkill(4));
+        assertEquals(45, CraftGrid.ringSkill(5));
+        assertEquals(70, CraftGrid.ringSkill(6));
+    }
 }

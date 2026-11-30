@@ -11,9 +11,9 @@
     "minecraft:desert"
   ],
   "drops": "naturalist:entities/vulture",
-  "lore": "exile_core.bestiary.naturalist.vulture.lore",
-  "behaviour": "exile_core.bestiary.naturalist.vulture.behaviour",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.vulture.lore",
+  "behaviour": "exile_core.bestiary.naturalist.vulture.behaviour"
 }

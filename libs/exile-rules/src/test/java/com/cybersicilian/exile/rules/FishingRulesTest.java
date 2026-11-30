@@ -102,4 +102,23 @@ class FishingRulesTest {
             }
         }
     }
+
+    @Test
+    void onlyAnUndersizedFishGoesBackAndOnlyFromFishing45() {
+        assertTrue(FishingRules.undersized(20, 24));
+        assertFalse(FishingRules.undersized(24, 24), "a fish at the legal length is a keeper");
+        assertFalse(FishingRules.undersized(0, 24), "no length read: not undersized");
+        assertFalse(FishingRules.undersized(20, 0), "no legal length known: not undersized");
+        assertTrue(FishingRules.mayRelease(45, 20, 24));
+        assertFalse(FishingRules.mayRelease(44, 20, 24), "below Fishing 45 nothing is released");
+        assertFalse(FishingRules.mayRelease(99, 30, 24), "a legal fish is kept");
+    }
+
+    @Test
+    void aLineFromABoatUnderWaySnapsWithoutSeaLegs() {
+        assertTrue(FishingRules.lineSnaps(true, 0.3, false));
+        assertFalse(FishingRules.lineSnaps(true, 0.3, true), "Sea Legs fishes from a moving boat");
+        assertFalse(FishingRules.lineSnaps(true, 0.01, false), "a boat at rest is a fine place to fish");
+        assertFalse(FishingRules.lineSnaps(false, 0.3, false), "only a boat");
+    }
 }

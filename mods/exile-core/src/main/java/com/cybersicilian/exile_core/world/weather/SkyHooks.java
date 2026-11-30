@@ -86,12 +86,16 @@ public final class SkyHooks {
         return n;
     }
 
+    /** Whether the player carries something a mod registered through {@link #rods}. */
+    public static boolean carriesRod(ServerPlayer player) {
+        return RODS.stream().anyMatch(r -> r.test(player));
+    }
+
     private static void lightning(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
         BlockPos head = BlockPos.containing(player.getEyePosition());
-        boolean rod = RODS.stream().anyMatch(r -> r.test(player));
         Lightning.Outcome out = Lightning.check(metalPieces(player), Sky.thunderingAt(level, head), level.canSeeSky(head),
-                rod, player.getRandom().nextDouble());
+                carriesRod(player), player.getRandom().nextDouble());
         if (out == Lightning.Outcome.NONE) return;
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
         if (bolt == null) return;

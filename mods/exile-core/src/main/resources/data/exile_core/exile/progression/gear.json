@@ -1992,6 +1992,211 @@
       "change": "keep"
     },
     {
+      "id": "immersive_armors:bone_boots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:bone_chestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:bone_helmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:bone_leggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:divine_boots",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:divine_chestplate",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:divine_helmet",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:divine_leggings",
+      "act": 2,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:emerald_chestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:heavy_boots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:heavy_chestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:heavy_helmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:heavy_leggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:prismarine_boots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:prismarine_chestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:prismarine_helmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:prismarine_leggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:robe_boots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:robe_chestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:robe_helmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:robe_leggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:slime_boots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:slime_chestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:slime_helmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:slime_leggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:steampunk_boots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:steampunk_chestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:steampunk_helmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:steampunk_leggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:warrior_boots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:warrior_chestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:warrior_helmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:warrior_leggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:wither_boots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:wither_chestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:wither_helmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:wither_leggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:wooden_boots",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:wooden_chestplate",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:wooden_helmet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "immersive_armors:wooden_leggings",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "minecraft:arrow",
       "act": 0,
       "change": "hide"
@@ -5247,13 +5452,13 @@
     },
     {
       "id": "tconstruct:molten_emerald_bucket",
-      "act": 1,
-      "change": "hide"
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_emerald_fluid",
-      "act": 1,
-      "change": "hide"
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_ender_bucket",

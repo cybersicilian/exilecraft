@@ -1,23 +1,29 @@
 {
   "type": "brewinandchewin:fermenting",
+  "base_fluid": {
+    "amount": 250,
+    "ingredient": {
+      "id": "exile_core:tequila"
+    },
+    "unit": "millibuckets"
+  },
   "experience": 0.0,
   "ingredients": [
-    {
-      "item": "culturaldelights:tequila"
-    },
     {
       "tag": "c:fruits/lemon"
     },
     {
       "tag": "c:dusts/salt"
     },
+    [],
     []
   ],
   "result": {
-    "count": 1,
-    "id": "culturaldelights:margarita"
+    "amount": 250,
+    "id": "exile_core:margarita"
   },
   "temperature": 2,
+  "unit": "millibuckets",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",

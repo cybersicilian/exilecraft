@@ -26,12 +26,15 @@ import net.minecraft.world.level.block.Block;
  * Triggers: {@code near} adds {@code amount} each second while a matching block entity is within {@code radius}
  * (machines and furnaces are block entities; plain blocks are not scanned); {@code breaking} adds it per block broken,
  * only out of the sky when {@code underground} is true (mining dust); {@code using} adds it per right-click on a
- * matching block (working an Arcana machine). Worn armour in {@code protected_by} cuts it by {@code protection}.
+ * matching block (working an Arcana machine); {@code radiating} treats {@code amount} as a source's activity: each
+ * matching block entity within {@code radius} adds a dose each second that falls with the square of the distance and
+ * halves through every block between (three times through {@code #exile_core:radiation_shielding} blocks; rule
+ * {@code Radiation}, #875). Worn armour in {@code protected_by} cuts it by {@code protection}.
  */
 public final class ExposureTable extends SimpleJsonResourceReloadListener {
     public static final ExposureTable INSTANCE = new ExposureTable();
 
-    public enum Trigger { NEAR, BREAKING, USING }
+    public enum Trigger { NEAR, BREAKING, USING, RADIATING }
 
     public record Source(Sickness sickness, Trigger trigger, TagKey<Block> blocks, int radius, double amount,
                          boolean underground, TagKey<Item> protectedBy, double protection) {}
@@ -77,9 +80,12 @@ public final class ExposureTable extends SimpleJsonResourceReloadListener {
     }
 
     /** The largest {@code near} radius, so the scan looks no further than it must. */
-    public int maxRadius() {
+    public int maxRadius() { return maxRadius(Trigger.NEAR); }
+
+    /** The largest radius of a scanning trigger's sources. */
+    public int maxRadius(Trigger trigger) {
         int r = 0;
-        for (Source s : sources) if (s.trigger() == Trigger.NEAR) r = Math.max(r, s.radius());
+        for (Source s : sources) if (s.trigger() == trigger) r = Math.max(r, s.radius());
         return r;
     }
 }

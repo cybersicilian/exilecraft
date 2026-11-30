@@ -87,6 +87,8 @@ Commons gives townspeople an attack attribute (fists), lists them in the tag and
 
 ### Autopilot roles
 
+Station workers, hired from the post to work a hand-worked station for a daily coin wage with Work Crates beside it, are designed in [station-work.md](station-work.md) (#695).
+
 Ian, the same day: different villagers should have different autopilot roles, such as taking things from
 stockpiles to repair things, and the Command Post should be useful out of combat too.
 
@@ -133,6 +135,54 @@ In peacetime the post is where the town is run from:
   queue waypoints, attack-move, patrol, stances (aggressive, defensive, passive), select the next idle unit, select
   all in sight. Waypoints and paths are drawn, and a unit another commander ordered shows in another colour. When
   a unit is hurt, its commander gets an alert at the screen edge pointing to it.
+
+### From Villager Recruits (Ian, 2026-11-30)
+
+Ian: Villager Recruits (talhanation, https://www.curseforge.com/minecraft/mc-mods/recruits) "should provide the
+inspiration for the RTS mode". Recruits hires villagers with emeralds into an army that follows its owner across the
+world. Orders come from a command screen: move, follow, hold, protect, shields, a hail of arrows, upkeep. It also has
+saved, editable groups, faction claims and sieges. It has a NeoForge 1.21.1 build, but it is All Rights Reserved and
+would do Exile Command's job a second time (rule 1), so we take ideas, not the mod. As with Reign of Nether, none of
+its code is used; the mod's README credits it.
+
+Ian's calls:
+
+| Recruits idea | Call |
+| --- | --- |
+| An army that leaves town with you and takes orders in first person | **No: town only.** Orders still come only from the post, on the town's land. |
+| Volleys and shields | **Taken**: two new orders, below |
+| Saved, editable groups and upkeep | **Taken**: squads, below |
+| A unit's class set by what it is handed | Not taken |
+| Sieges won by holding ground | Not taken |
+| Emerald hiring, noble villagers, claims, factions, diplomacy | Not taken: emeralds are never money (rule 8), townspeople come from Commons, and the server is co-op |
+
+**Two new orders** ([#1048](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1048); `OrderKind` VOLLEY and SHIELD_WALL, added at the end of the enum):
+
+- **Volley (F, then left click a spot).** Each selected unit holding a bow or crossbow fires at the spot in a high
+  arc, once per shot cooldown, until it gets another order or is released. Arrows are paid for the same way
+  `order/Combat`'s shots are. Units with no ranged weapon hold where they stand. The spot must be in sight and on
+  the town's land, like any other target. This is the order for a crowd behind a wall, where no single mob can be
+  picked.
+- **Shield wall (B, then left click).** Each selected unit with a shield in its off hand moves into a line through
+  the spot, square to the camera's facing, then raises its shield toward the way the camera looks, holds and doesn't
+  chase. The others in the selection form up one block behind. A unit that drops its shield, or gets another order,
+  breaks the wall.
+
+**Squads** ([#1049](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1049)) take the place of today's control groups, which live in the client and are lost when the view closes:
+
+- A squad has a name and its members' UUIDs, and is saved with the town, so every commander of that town sees the
+  same squads. Ctrl+1-9 makes or refills a squad and 1-9 selects it, as before. Membership holds while units are
+  unloaded.
+- In the roster: a squad column, plus rename, split (every second member leaves), merge into another squad, and
+  disband.
+- **Upkeep: joining a squad is enlisting.** A soldier eats once a day from the squad's supply, and is paid the daily
+  coin wage that station workers get, through the same `Payroll` and `Wages` with a soldier's rate. The supply is
+  a Work Crate chalked "in" that the commander assigns to the squad: right-click it with the squad selected.
+  Haulers keep it stocked, as they stock any in crate. With no crate set, the soldier eats from the stores near
+  home, as the medic does. After three unfed or unpaid days in a row, a soldier says so and leaves the squad.
+  It goes back to its role, as a worker that quits does.
+- Townspeople outside a squad keep their roles at no cost. Iron golems and tamed mobs can join squads, and they need
+  no upkeep.
 
 ## Open calls for Ian
 

@@ -397,7 +397,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 46,
-      "station": "ae2:charger"
+      "station": "create:spout"
     },
     {
       "id": "ae2:charged_staff",
@@ -4055,6 +4055,35 @@
     },
     {
       "id": "megacells:source_storage_cell_64m",
+      "act": 8,
+      "change": "hide"
+    },
+    {
+      "id": "schematicenergistics:cannon_interface",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "schematicenergistics:cannon_interface_part",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "schematicenergistics:cannon_interface_terminal",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "schematicenergistics:display_base",
       "act": 8,
       "change": "hide"
     },

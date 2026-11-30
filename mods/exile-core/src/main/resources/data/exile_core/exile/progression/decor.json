@@ -1647,6 +1647,277 @@
       "station": "chipped:carpenters_table"
     },
     {
+      "id": "chalk:amber_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:aqua_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:beige_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:black_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:black_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:blue_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:blue_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:brown_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:brown_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:chalk",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "chalk:chalk_box",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "chalk:chalk_box_glowing",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "chalk:coral_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:cyan_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:cyan_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:dye_depot_chalks",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:forest_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:ginger_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:gray_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:gray_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:green_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:green_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:indigo_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:light_blue_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:light_blue_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:light_gray_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:light_gray_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:lime_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:lime_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:magenta_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:magenta_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:maroon_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:mint_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:navy_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:olive_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:orange_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:orange_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:pink_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:pink_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:purple_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:purple_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:red_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:red_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:rose_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:slate_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:tan_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:teal_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:verdant_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:white_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:white_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:yellow_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:yellow_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "chipped:acacia_barrel",
       "act": 0,
       "change": "keep",
@@ -1901,8 +2172,10 @@
     },
     {
       "id": "chipped:ancient_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:ancient_gold_block",
@@ -7955,8 +8228,10 @@
     },
     {
       "id": "chipped:chipped_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:chipped_gold_block",
@@ -17530,8 +17805,10 @@
     },
     {
       "id": "chipped:embossed_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:embossed_gold_block",
@@ -17583,8 +17860,10 @@
     },
     {
       "id": "chipped:emerald_block_panels",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:enclosed_acacia_planks",
@@ -17926,8 +18205,10 @@
     },
     {
       "id": "chipped:engraved_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:engraved_end_stone",
@@ -26509,8 +26790,10 @@
     },
     {
       "id": "chipped:layered_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:layered_gold_block",
@@ -33656,8 +33939,10 @@
     },
     {
       "id": "chipped:plated_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:plated_gold_block",
@@ -33992,8 +34277,10 @@
     },
     {
       "id": "chipped:polished_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:polished_end_stone",
@@ -36410,8 +36697,10 @@
     },
     {
       "id": "chipped:reinforced_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:reinforced_gilded_blackstone",
@@ -39894,8 +40183,10 @@
     },
     {
       "id": "chipped:sheet_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:sheet_gold_block",
@@ -40267,8 +40558,10 @@
     },
     {
       "id": "chipped:shuttered_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:shuttered_gold_block",
@@ -45703,8 +45996,10 @@
     },
     {
       "id": "chipped:stacked_emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "gate",
+      "skill": "construction",
+      "station": "chipped:alchemy_bench"
     },
     {
       "id": "chipped:stacked_end_stone_bricks",
@@ -103238,6 +103533,274 @@
       "change": "keep"
     },
     {
+      "id": "fairylights:black_string",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:candle_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:candle_lantern_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:fairy_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:fastener",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "fairylights:flower_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:garland",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:ghost_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:hanging_lights",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:heart_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:icicle_lights",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:incandescent_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:jack_o_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:ladder",
+      "act": 1,
+      "change": "hide"
+    },
+    {
+      "id": "fairylights:letter_bunting",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:meteor_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:moon_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:oil_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:oil_lantern_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:orb_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:paper_lantern",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:pennant_bunting",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:skull_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:snowflake_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:spearhead_pennant",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:spider_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:square_pennant",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:star_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:swallowtail_pennant",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:tinsel",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:triangle_pennant",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:white_string",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fairylights:witch_light",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 5,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "fastitemframes:glow_item_frame",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "fastitemframes:item_frame",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "framedblocks:error",
       "act": 0,
       "change": "hide"
@@ -108566,6 +109129,494 @@
       "change": "hide"
     },
     {
+      "id": "immersiveengineering:concrete",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_brick",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_brick_cracked",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_chiseled",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_pillar",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_reinforced",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_reinforced_tile",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_sprayed",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_tile",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:metal_ladder_none",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:metal_ladder_steel",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_black",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_blue",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_brown",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_cyan",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_gray",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_green",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_light_blue",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_light_gray",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_lime",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_magenta",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_orange",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_pink",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_purple",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_red",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_white",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_yellow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_steel",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_concrete",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:slab_concrete_brick",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:slab_concrete_reinforced",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:slab_concrete_reinforced_tile",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:slab_concrete_tile",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_black",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_blue",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_brown",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_cyan",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_gray",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_green",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_light_blue",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_light_gray",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_lime",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_magenta",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_orange",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_pink",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_purple",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_red",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_white",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_yellow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_steel",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:stairs_concrete",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:stairs_concrete_brick",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:stairs_concrete_tile",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:steel_catwalk",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:steel_catwalk_stairs",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:steel_door",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:steel_fence",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:steel_trapdoor",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:wall_concrete",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:wall_concrete_brick",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:wall_concrete_tile",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
       "id": "interiors:black_chair",
       "act": 1,
       "change": "keep",
@@ -109204,6 +110255,22 @@
       "skill": "construction",
       "level": 22,
       "station": "chipped:carpenters_table"
+    },
+    {
+      "id": "mannequins:mannequin",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "mannequins:statue",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "mcwbridges:acacia_bridge_pier",

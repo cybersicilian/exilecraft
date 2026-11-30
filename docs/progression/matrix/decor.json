@@ -2,6 +2,112 @@
   "family": "decor",
   "about": "Building blocks and furniture. Each mod brings one verb: Handcrafted furnishes, Macaw's fills the pieces Handcrafted lacks, Chipped varies a block's look, Chisels & Bits carves it, FramedBlocks shapes a frame that copies any look, Copycats+ puts a look on a working Create part, Every Compat completes every wood, and the Create addons dress Create's metals and parts. Most are sinks: they end in rooms (exile_core:home counts them through exile/furniture/<mod>.json).",
   "mods": {
+    "mannequins": {
+      "name": "Mannequins",
+      "subsystems": {
+        "mannequins": {
+          "name": "Posed mannequins and statues",
+          "pillar": "build",
+          "act": 0,
+          "role": "Tinkers armour and held items shown on a posed figure at home or in the museum; struck, it sways like a training dummy and gives nothing back.",
+          "takes": [
+            {
+              "from": "minecraft:workshop",
+              "via": "gate",
+              "what": "planks, sticks and smooth stone in the grid"
+            },
+            {
+              "from": "tconstruct:armor",
+              "via": "host",
+              "what": "the armour it wears",
+              "optional": true
+            }
+          ],
+          "leaf": "a look: a display stand"
+        }
+      }
+    },
+    "fastitemframes": {
+      "name": "Fast Item Frames",
+      "subsystems": {
+        "frames": {
+          "name": "Dyed and invisible item frames",
+          "pillar": "build",
+          "act": 0,
+          "role": "Vanilla's item frames dyed or made invisible, and drawn as blocks: labels and counters that cost little.",
+          "takes": [
+            {
+              "from": "minecraft:building",
+              "via": "host",
+              "what": "vanilla's item and glow item frames"
+            }
+          ],
+          "leaf": "a look: the frame stays a frame"
+        }
+      }
+    },
+    "bannerflags": {
+      "name": "Banner Flags",
+      "subsystems": {
+        "flags": {
+          "name": "Banners flown as flags",
+          "pillar": "build",
+          "act": 0,
+          "role": "Any banner, hunt banners included, placed on a pole flies as a waving flag.",
+          "takes": [
+            {
+              "from": "minecraft:building",
+              "via": "host",
+              "what": "a banner and a fence, wall or pole to fly it from"
+            }
+          ],
+          "leaf": "a look: the banner stays a banner"
+        }
+      }
+    },
+    "fairylights": {
+      "name": "Fairy Lighting",
+      "subsystems": {
+        "strings": {
+          "name": "Light strings, bunting and garlands",
+          "pillar": "build",
+          "act": 1,
+          "role": "Lights, pennants, letters and garlands strung between two points: festival halls, the Harvest Moon feast and a town's streets dressed by hand.",
+          "takes": [
+            {
+              "from": "minecraft:workshop",
+              "via": "gate",
+              "what": "iron, string, paper, dyes and glowstone in the grid"
+            }
+          ],
+          "leaf": "a look: decor hung in the world"
+        }
+      }
+    },
+    "chalk": {
+      "name": "Chalk",
+      "subsystems": {
+        "marks": {
+          "name": "Chalk marks on any face",
+          "pillar": "explore",
+          "act": 0,
+          "role": "Arrows, symbols and glowing marks drawn on any block face: the way friends mark mines, routes and warnings for each other, made from the soft stone of the first act.",
+          "takes": [
+            {
+              "from": "minecraft:terrain",
+              "via": "material",
+              "what": "calcite, or the Wake's chalk stone"
+            },
+            {
+              "from": "minecraft:workshop",
+              "via": "gate",
+              "what": "the stick and the box in the grid"
+            }
+          ],
+          "leaf": "marks in the world: a verb, not a resource"
+        }
+      }
+    },
     "bedspreads": {
       "name": "Bedspreads",
       "subsystems": {

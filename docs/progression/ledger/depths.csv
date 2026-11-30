@@ -486,12 +486,12 @@ alexscaves,alexscaves:primitive_club*,,item,-,removed: all gear is Tinkers,,,,cu
 alexscaves,alexscaves:limestone_spear*,,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
 alexscaves,alexscaves:extinction_spear*,,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"Tinkers modifier idea: Extinction (tectonic shard: an earth wave of spirit dinosaurs); recipe off, out of every loot table"
 alexscaves,config:alexscaves:nuke,Nuclear bomb and Tremorzilla's beam,config,5,Toxic Caves,,,,config,config,,"No block damage, no drops (alexscaves-general.toml)"
-alexscaves,alexscaves:hologram_projector,Hologram Projector,block,3,"glass, iron, a Notor gizmo",exile:engineering_bench,engineering,15,keep,none,,decor 2 (furniture row)
+alexscaves,alexscaves:hologram_projector,Hologram Projector,block,3,"glass, iron, a Notor gizmo",exile:workbench,engineering,15,keep,none,,decor 2 (furniture row); ring 4 recipe (#700)
 alexscaves,alexscaves:ferrouslime_ball,Ferrouslimeball,item,3,Ferrouslimes,,,,keep,none,,metal swarf; magnetizing potion
 alexscaves,alexscaves:metal_swarf,Metal Swarf,block,3,"ferrouslime, raw iron and gravel",,,,keep,none,,smelts to scrap metal
 alexscaves,alexscaves:copper_valve,Copper Valve,block,3,copper and scrap metal,exile:workbench,construction,15,keep,none,,ruin decor
 alexscaves,alexscaves:quarry,Magnetic Quarry,block,-,removed: an area quarry,,,,cut,datapack,create:mechanical_drill (Create's drills and contraptions),recipe off
-alexscaves,alexscaves:magnetic_activator,Magnetic Activator,block,3,scrap metal and redstone,exile:engineering_bench,engineering,15,keep,none,,
+alexscaves,alexscaves:magnetic_activator,Magnetic Activator,block,3,scrap metal and redstone,exile:workbench,engineering,15,keep,none,,ring 4 recipe (#700)
 alexscaves,alexscaves:magnetic_levitation_rail,Magnetic Levitation Rail,block,3,"azure neodymium, iron, sticks",exile:engineering_bench,engineering,15,keep,none,,lifts and speeds minecarts
 alexscaves,alexscaves:magnetic_light,Magnetic Light,block,3,a Notor gizmo and iron,exile:engineering_bench,engineering,15,keep,none,,lamp (furniture row)
 alexscaves,alexscaves:tesla_bulb,Tesla Bulb,block,3,a telecore and energized galena,exile:engineering_bench,engineering,15,keep,none,,zaps nearby monsters; lamp (furniture row)

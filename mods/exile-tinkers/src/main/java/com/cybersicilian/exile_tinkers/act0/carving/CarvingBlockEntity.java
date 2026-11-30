@@ -15,12 +15,13 @@ import com.cybersicilian.exile_tinkers.act0.knapping.Medium;
 import com.cybersicilian.exile_tinkers.forge.Carved;
 import com.cybersicilian.exile_tinkers.forge.Forge;
 import com.cybersicilian.exile_tinkers.forge.Forged;
+import com.cybersicilian.exile_tinkers.forge.PixelFace;
 import com.cybersicilian.exile_tinkers.forge.Smith;
+import com.cybersicilian.exile_tinkers.gunsmith.GunForms;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import com.cybersicilian.exile_tinkers.forge.PixelFace;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -179,6 +180,7 @@ public class CarvingBlockEntity extends BlockEntity {
             return;
         }
         stamp(player, part);
+        GunForms.stamp(part, "carving", chosen.id());
         if (!player.getInventory().add(part)) {
             player.drop(part, false);
         }

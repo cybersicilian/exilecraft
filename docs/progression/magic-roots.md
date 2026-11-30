@@ -8,7 +8,7 @@ This file is that system. It overrides the Magic tab's "Ars Nouveau is out" and 
 borrow". Everything else in the Magic tab stands: Iron's Spells is the combat engine, mana is Resonance your body holds,
 schools open with places, gear is Tinkers, and nothing is infinite before Act 7. Tracked in #382; the act-by-act pass of
 Iron's Spells is [magic-by-act.md](magic-by-act.md) (#368). How a mage makes their own spells (Skyrim, Terraria and D&D
-as sources, and Ars' damage glyphs coming back) is [spellcraft.md](spellcraft.md), a proposal waiting on Ian.
+as sources, and Ars' damage glyphs coming back) is [spellcraft.md](spellcraft.md), a proposal waiting on Ian. Where magic meets the late industry mods (Acts 4-10) is [magic-industry.md](magic-industry.md) (#558).
 
 ## The idea in one paragraph
 

@@ -47,7 +47,7 @@ Status key:
 | Sand and glass | 0 | Holds and shows: flask bodies, lenses | alchemy | ok |
 | Hides and leather | 0 | Light armor that never slows you | gear | ok (and C2) |
 | Cordage, bark, rawhide | 0 | Bindings: Retwined, Stripping, Hydraulic (decided 2026-11-29) | gear | ok |
-| Copper | 0 | Carries power: every wire, spool and cable | machine | ok |
+| Copper | 0 | Carries power: every wire, spool and cable, and the Tinkers lightning rod | machine | ok |
 | Andesite alloy | 0 | Create's first kinetic tier | machine | ok |
 | Charcoal | 0 | Fire heat from wood | world | ok |
 | Iron | 1 | Vanilla's infrastructure metal: buckets, rails, chains, hoppers, anvils. Its tools are the plain baseline | world | restated |
@@ -68,7 +68,7 @@ Status key:
 | Bronze | 3 | Never corrodes: rain, acid and toxins don't wear it | gear | ok (and C2) |
 | Verdigris alloy | 3 | Grows back durability in sunlight | gear | C3 |
 | Verdigris (copper carbonate) | 3 | Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
-| Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541); the emerald reinforcement cast | gear | ok (#541) |
+| Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541) | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
 | Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
 | Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |
@@ -79,8 +79,8 @@ Status key:
 | Ironwood (Twilight) | 4 | None given | gear | open (C9) |
 | Steeleaf (Twilight) | 4 | None given (Twilight's own steeleaf gives fortune and looting) | gear | C4 |
 | Chromatic compound | 4 | The step into refined radiance and shadow steel | machine | ok |
-| Froststeel (Undergarden) | 4 | Chills on hit: Chilly, a slow (its own tools' behaviour) | gear | open (#616) |
-| Utherium (Undergarden) | 4 | Bites the rot: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool | gear | open (#616) |
+| Froststeel (Undergarden) | 4 | Shatter: half again the damage on a frozen target (Tinkers' Freezing sets the frost; froststeel breaks it) | gear | ok (#616) |
+| Utherium (Undergarden) | 4 | Rotbane: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool | gear | ok (#616) |
 | Rogdorium (Undergarden) | 4 | The purifying catalyst: a rogdorium block under a mana pool (it was the infuser's fuel) | magic | ok |
 | Cloggrum (Undergarden) | 4 | The way home: the Crumbling Catalyst. Otherwise Undergarden decor (bars, tiles, lanterns); not a Tinkers tier | world | ok (undergarden call 2) |
 | Regalium (Undergarden) | 4 | The Stoneborn's barter crystal | world | open (#617) |
@@ -96,7 +96,7 @@ Status key:
 | Golden amber (Aether) | 5 | Seals: the sealed finish at the Alchemy bench, beside beeswax (#634); Ian kept it (C11) | magic | ok |
 | Icestone (Aether) | 5 | Freezes the fluids beside it, water to ice and lava to obsidian, which no ice does; also a room_cold source (#634) | world | ok |
 
-| Forgotten metal (Undergarden) | 5 | The Undergarden's core; a Tinkers trait that reads the bosses tag | gear | open (#616) |
+| Forgotten metal (Undergarden) | 5 | Homeground: more damage to the Undergarden's creatures (not its boss) and faster through its stone, as the forgotten tools did | gear | ok (#616) |
 | Zanite (Aether) | 5 | Plunge: a hit made while falling deals more by the distance fallen and ends the fall (#633) | gear | ok |
 | Ambrosium (Aether) | 5 | Alchemy's healing salt: mending and regeneration bases (#634) | alchemy | ok, to check against the Alchemy roster |
 | Golden amber (Aether) | 5 | Seals: an amber-sealed jar or crock stops spoilage (#634) | world | ok |
@@ -107,7 +107,7 @@ Status key:
 | Gravitite (Aether) | 6 | Uplift: a full hit throws the target about three blocks up, less by knockback resistance; Galebrass's Ballast inverted (exile_tinkers:gravitite, #633). Vehicle lift stays levitite's | gear | ok |
 | Echo shard | 6 | Hushed: kills and footsteps make no vibration (sculk, the Warden and listeners don't hear them) | gear | ok (#541) |
 | Diamond | 6 | Adamant's ingredient; Diamond & Factory makes it | machine | open (C9) |
-| Emerald | 0-6 | The emerald reinforcement only. Trades and loot are gone | gear | open (C9) |
+| Emerald | 2 | The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and a gem for Gemcutting and rockhounding. Never money (rule 8) | gear, world | ok (Ian, 2026-11-29) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |
 | Certus quartz | 7 | Stores Resonance charge | magic | ok |
 | Nickel | 7 | Magnetic coils, and through them every Oritech motor | machine | ok |
@@ -249,7 +249,9 @@ Engine bronze is an aluminium bronze.
 - Amethyst bronze: settled by the amethyst broadhead (#541, approved in #540): crystal shards stay in a foe and the
   next hit bursts them.
 - Diamond: proposed adamant's ingredient plus the gem-cutting abrasive, or narrowed to adamant alone.
-- Emerald: cut it, with the reinforcement cast from amethyst bronze alone, or give it one verb.
+- Emerald: settled by Ian, 2026-11-29. Its Tinkers verb is the emerald modifier and the emerald reinforcement (cast
+  from molten emerald again), and it is also a building block and a gem. It is never money. The reinforcement no
+  longer needs amethyst bronze, which keeps its broadhead verb (#541).
 - Mercury: give it one alchemy verb.
 - Ender slime: one ender verb, chosen with the bosses family (Enderite's is Displace, #541). A third ender metal,
   Legendary Monsters' Enderitium, was cut for platinum rather than given a verb (bosses family, 2026-11-29).

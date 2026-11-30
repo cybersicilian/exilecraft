@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "_comment": "#796: the blueprint's inputs, at the engineering bench (the engineer's workbench is cut)",
+  "ingredients": [
+    {
+      "tag": "immersiveengineering:treated_wood_slab"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "tag": "c:wires/electrum"
+    }
+  ],
+  "result": {
+    "id": "immersiveengineering:component_electronic",
+    "count": 1
+  }
+}

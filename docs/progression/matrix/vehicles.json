@@ -1,7 +1,96 @@
 {
   "family": "vehicles",
-  "about": "Travel and base defence. The paraglider (Act 0) and the jetpack (Act 4) are personal; Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3. Aeronautics, Simulated, Offroad and Sable are set aside (#203), so built physics vehicles wait.",
+  "about": "Travel and base defence. The paraglider (Act 0) and the jetpack (Act 4) are personal; Create: Transcontinental lays old railway lines across the world from the start, and Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Simulated, Offroad and Aeronautics build physics vehicles on Sable from Act 3, airships at Act 8; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3.",
   "mods": {
+    "createpropulsion": {
+      "name": "Create Propulsion: Simulated",
+      "subsystems": {
+        "thrusters": {
+          "name": "Thrusters",
+          "pillar": "move",
+          "act": 4,
+          "role": "Thrust without rotation on Sable ships: solid fuel (4), throttled liquid fuel and vectoring (5), electric (7), ion vectoring and the vector core (8), fuel-free RCS (9).",
+          "takes": [
+            {
+              "from": "aeronautics:airships",
+              "via": "host",
+              "what": "the assembled ship it pushes"
+            },
+            {
+              "from": "createdieselgenerators:fuels",
+              "via": "fluid",
+              "what": "biodiesel, ethanol and plant oil"
+            },
+            {
+              "from": "oritech:oil",
+              "via": "fluid",
+              "what": "diesel, a richer fuel",
+              "optional": true
+            },
+            {
+              "from": "oritech:power",
+              "via": "power",
+              "what": "J for the ion thrusters",
+              "optional": true
+            },
+            {
+              "from": "rocketnautics:space",
+              "via": "host",
+              "what": "RCS attitude jets in vacuum",
+              "optional": true
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Engineering 22 to 65"
+            }
+          ],
+          "leaf": "motion: nothing is made from it"
+        },
+        "wings": {
+          "name": "Copycat wings",
+          "pillar": "move",
+          "act": 4,
+          "role": "Lift from forward speed, in any block's look.",
+          "takes": [
+            {
+              "from": "aeronautics:airships",
+              "via": "host",
+              "what": "the ship they lift"
+            }
+          ],
+          "leaf": "motion: nothing is made from it"
+        },
+        "cockpit": {
+          "name": "Lidar, converter, hush kit",
+          "pillar": "move",
+          "act": 4,
+          "role": "A rangefinder signal, a throttle curve, a quieter thruster.",
+          "takes": [
+            {
+              "from": "create:signals",
+              "via": "hook",
+              "what": "redstone links and analog signals"
+            }
+          ],
+          "leaf": "control: nothing is made from it"
+        }
+      }
+    },
+    "aeroworks": {
+      "name": "Create: Aeroworks",
+      "subsystems": {
+        "cockpit": {"name": "Gyroscopes, servos and the cockpit", "pillar": "move", "act": 4,
+          "role": "Keeps an airship level and flies it from a desk of levers, joysticks, yokes and throttles on redstone links.",
+          "leaf": "control: nothing is made from it",
+          "takes": [
+            {"from": "aeronautics:airships", "via": "host", "what": "the assembled ship it steadies and steers"},
+            {"from": "create:kinetics", "via": "power", "what": "rotation for the gyroscope"},
+            {"from": "create:signals", "via": "hook", "what": "module outputs on redstone link frequencies"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
+          ]}
+      }
+    },
     "create_hypertube": {
       "name": "Create: Hypertubes",
       "subsystems": {
@@ -333,11 +422,35 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Construction, Farming"}
           ]}
       }
+    },
+    "createtranscontinental": {
+      "name": "Create: Transcontinental",
+      "subsystems": {
+        "network": {"name": "Old railway lines laid by world generation", "pillar": "explore", "act": 0,
+          "role": "The world comes with railway lines: Create track snaking between nodes about 512 blocks apart, over viaducts and through tunnels, walkable from the start and ridden once trains open (Act 5).",
+          "leaf": "Travel: lines to ride from Act 5; their track breaks into finite salvage.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "laid across the Overworld's terrain (Terralith and Tectonic)"},
+            {"from": "create:trains", "via": "host", "what": "its lines are Create track, so a Create train runs on them"}
+          ]}
+      }
+    },
+    "aero_player_tilt": {
+      "name": "Aeronautics Player Tilt",
+      "subsystems": {
+        "tilt": {"name": "Bodies tilt with a ship's deck", "pillar": "move", "act": 3,
+          "role": "Players, mobs and items standing on a banking or pitching Sable vehicle lean with its deck, hitboxes too, so a crew stands on a tilted deck instead of upright through it.",
+          "leaf": "A way of riding a vehicle; nothing is made from it.",
+          "takes": [
+            {"from": "sable", "via": "host", "what": "any moving Sable sub-level: boats, airships, rockets"}
+          ]}
+      }
     }
   },
   "excluded": {
     "railwaysuntold": "Not added on purpose (ROSTER): it froze the server 40-140 s per route and broke Dynamic Trees.",
     "createornithopterglider": "Cut (Ian, 2026-11-29: \"Paraglider early, cut glider\"): Paragliders is the one glider.",
-    "createtrackmap": "A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items."
+    "createtrackmap": "A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items.",
+    "aero_cam_sync": "Aeronautics Camera Sync: the client camera turns with the deck you stand on; no content. Required by Aeronautics Player Tilt, and one job with it (riding a tilting deck)."
   }
 }

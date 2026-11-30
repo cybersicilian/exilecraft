@@ -1,0 +1,79 @@
+{
+  "skill": "pottery",
+  "area": "odd",
+  "discovered": "New skill: Pottery. Mud, but with ambition.",
+  "trained_by": "forming clay by hand, firing it in a kiln, and glazing with Lili's Pottery.",
+  "stations": "None",
+  "root": {
+    "name": "Pottery",
+    "text": "Free: names Pottery as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "pottery.kiln_speed",
+      "at99": 0.3,
+      "text": "kiln speed"
+    },
+    {
+      "stat": "pottery.fired_pieces_sell",
+      "at99": 0.3,
+      "text": "fired pieces sell for more"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Kiln Eye: read a kiln's heat from the colour of its fire"
+    },
+    {
+      "level": 45,
+      "text": "Crock: a lidded crock you fired keeps the food inside from turning"
+    },
+    {
+      "level": 70,
+      "text": "Amphora: a jar you fired carries a bucket of any liquid and stacks"
+    },
+    {
+      "level": 99,
+      "text": "Signature Glaze: mix a glaze of your own; pieces in it are yours alone, and townsfolk buy them as art"
+    }
+  ],
+  "branches": [
+    {
+      "id": "wheel",
+      "name": "Wheel",
+      "nodes": [
+        {
+          "id": "one_pull",
+          "name": "One Pull",
+          "text": "form a pot on the wheel in a single pass",
+          "level": 15
+        },
+        {
+          "id": "kintsugi",
+          "name": "Kintsugi",
+          "text": "mend a broken decorated pot with gold, and it's worth more mended",
+          "level": 30
+        },
+        {
+          "id": "cool_pot",
+          "name": "Cool Pot",
+          "text": "a clay pot of water cools the room it stands in a little",
+          "level": 50
+        },
+        {
+          "id": "sherd_reader",
+          "name": "Sherd Reader",
+          "text": "read a pottery sherd to learn where the rest of its pot lies buried",
+          "level": 70
+        },
+        {
+          "id": "terracotta_guard",
+          "name": "Terracotta Guard",
+          "text": "a life-size figure you fire stands watch and draws a raid's first blow",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

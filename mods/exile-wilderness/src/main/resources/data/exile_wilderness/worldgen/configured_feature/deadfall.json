@@ -71,6 +71,10 @@
       ]
     },
     "dressing_chance": 0.45,
-    "inner_chance": 0.15
+    "inner_chance": 0.15,
+    "critters": [
+      "crittersandcompanions:stag_beetle"
+    ],
+    "critter_chance": 0.3
   }
 }

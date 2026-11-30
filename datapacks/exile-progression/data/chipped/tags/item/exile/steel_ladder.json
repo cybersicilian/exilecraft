@@ -1,0 +1,17 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "alloyed:steel_ladder",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:metal_ladder_none",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:metal_ladder_steel",
+      "required": false
+    }
+  ]
+}

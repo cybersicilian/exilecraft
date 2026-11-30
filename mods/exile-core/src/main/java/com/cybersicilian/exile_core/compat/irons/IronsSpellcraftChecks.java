@@ -11,6 +11,11 @@ import com.cybersicilian.exile_core.spellcraft.Concentrating;
 import com.cybersicilian.exile_core.spellcraft.FallenStars;
 import com.cybersicilian.exile_core.spellcraft.SpellBody;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
+import com.cybersicilian.exile_core.spellcraft.StainReaders;
+import com.cybersicilian.exile_core.spellcraft.Stains;
+import com.cybersicilian.exile.rules.spellcraft.Reactions;
+import com.cybersicilian.exile.rules.spellcraft.School;
+import com.cybersicilian.exile.rules.spellcraft.Stain;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
@@ -135,6 +140,49 @@ public final class IronsSpellcraftChecks {
         expectTrue(star.isAlive() && star.isCurrentlyGlowing(), "a star lands, glowing");
         star.discard();
         p.removeAllEffects();
+        h.succeed();
+    }
+
+    /**
+     * #551: Iron's Heal on a Cursed caster heals nothing, on a clean one it heals; a blood spell aimed at a Bloody
+     * target costs half (the stain table's CHEAP_BLOOD).
+     */
+    public static void healSkipsACursedTargetAndBloodIsCheap(GameTestHelper h) {
+        ServerPlayer p = caster(h, "spellcraft-holy");
+        AbstractSpell heal = SpellRegistry.HEAL_SPELL.get();
+        p.setHealth(4);
+        Stains.put(p, Stain.CURSED);
+        fill(p);
+        heal.castSpell(h.getLevel(), 1, p, CastSource.SPELLBOOK, false);
+        expect(4, p.getHealth(), "a Cursed caster's health after Heal");
+        Stains.remove(p, Stain.CURSED);
+        fill(p);
+        heal.castSpell(h.getLevel(), 1, p, CastSource.SPELLBOOK, false);
+        expectTrue(p.getHealth() > 4, "a clean caster heals: " + p.getHealth());
+
+        AbstractSpell blood = SpellRegistry.BLOOD_SLASH_SPELL.get();
+        var zombie = h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 2, 4);
+        int cost = blood.getManaCost(1);
+        expect(cost, StainReaders.bloodCost(() -> zombie, School.BLOOD) * cost, "a blood spell at a clean zombie");
+        Stains.put(zombie, Stain.BLOODY);
+        expect(cost * Reactions.CHEAP_BLOOD_COST, StainReaders.bloodCost(() -> zombie, School.BLOOD) * cost, "at a Bloody zombie");
+        expect(cost, StainReaders.bloodCost(() -> zombie, School.FIRE) * cost, "a fire spell at a Bloody zombie");
+        p.removeAllEffects();
+        p.setHealth(p.getMaxHealth());
+        h.succeed();
+    }
+
+    /** #121: a fresh player (Act 0) can't bind a fire scroll (fire opens at Act 4) into a book; creative can. */
+    public static void aFireScrollWontBindBeforeItsAct(GameTestHelper h) {
+        ServerPlayer p = caster(h, "spellcraft-bind");
+        var fire = new io.redspace.ironsspellbooks.api.spells.SpellData(SpellRegistry.FIREBOLT_SPELL.get(), 1);
+        expectTrue(com.cybersicilian.exile_core.leads.ExileLeads.act(p) < School.FIRE.openAct(), "a fresh caster is before Act 4");
+        expectTrue(NeoForge.EVENT_BUS.post(new io.redspace.ironsspellbooks.api.events.InscribeSpellEvent(p, fire)).isCanceled(),
+                "binding Firebolt before fire's act is refused");
+        p.gameMode.changeGameModeForPlayer(net.minecraft.world.level.GameType.CREATIVE);
+        expectTrue(!NeoForge.EVENT_BUS.post(new io.redspace.ironsspellbooks.api.events.InscribeSpellEvent(p, fire)).isCanceled(),
+                "creative binds anything");
+        p.gameMode.changeGameModeForPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         h.succeed();
     }
 

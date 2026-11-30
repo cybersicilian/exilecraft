@@ -1,0 +1,79 @@
+{
+  "skill": "getting_lost",
+  "area": "odd",
+  "discovered": "New skill: Getting Lost. You have no idea where you are. Neither do we.",
+  "trained_by": "travelling where none of your maps reach (the survey map's revealed set, on the stamina tick).",
+  "stations": "None",
+  "root": {
+    "name": "Getting Lost",
+    "text": "Free: names Getting Lost as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "getting_lost.walking_speed_off",
+      "at99": 0.2,
+      "text": "walking speed off roads"
+    },
+    {
+      "stat": "getting_lost.calories_spent_travelling",
+      "at99": 0.3,
+      "text": "less calories spent travelling wild"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Breadcrumbs: for an hour you leave footprints only you can see"
+    },
+    {
+      "level": 45,
+      "text": "Happy Accident: while lost, you're nudged toward a structure you've never seen"
+    },
+    {
+      "level": 70,
+      "text": "Local Knowledge: the first townsfolk you meet while lost draws you a map of the land around their town"
+    },
+    {
+      "level": 99,
+      "text": "Lost and Found: you can feel the direction of anything you dropped and lost"
+    }
+  ],
+  "branches": [
+    {
+      "id": "wanderer",
+      "name": "Wanderer",
+      "nodes": [
+        {
+          "id": "bushwhack",
+          "name": "Bushwhack",
+          "text": "while lost, brush, shallow water and snow don't slow you",
+          "level": 15
+        },
+        {
+          "id": "asking_for_directions",
+          "name": "Asking for Directions",
+          "text": "any townsfolk points you to your nearest town",
+          "level": 30
+        },
+        {
+          "id": "lucky_find",
+          "name": "Lucky Find",
+          "text": "a chest you find while lost is never empty",
+          "level": 50
+        },
+        {
+          "id": "feral",
+          "name": "Feral",
+          "text": "after a day lost, wild animals treat you as one of their own",
+          "level": 70
+        },
+        {
+          "id": "trail_gone_cold",
+          "name": "Trail Gone Cold",
+          "text": "whatever hunts you loses your trail at every river you cross",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

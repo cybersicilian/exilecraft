@@ -12,9 +12,9 @@
     "minecraft:sparse_jungle"
   ],
   "drops": "naturalist:entities/komodo_dragon",
-  "lore": "exile_core.bestiary.naturalist.komodo_dragon.lore",
-  "behaviour": "exile_core.bestiary.naturalist.komodo_dragon.behaviour",
   "weaknesses": [
     "cold"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.komodo_dragon.lore",
+  "behaviour": "exile_core.bestiary.naturalist.komodo_dragon.behaviour"
 }

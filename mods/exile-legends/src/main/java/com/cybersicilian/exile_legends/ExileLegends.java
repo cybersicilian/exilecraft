@@ -24,6 +24,8 @@ public final class ExileLegends {
     public static final Logger LOG = LogUtils.getLogger();
 
     public ExileLegends(IEventBus modBus, ModContainer container) {
+        com.cybersicilian.exile_commons.world.ServiceObjectives.register(
+                (player, objective) -> com.cybersicilian.exile_legends.reeve.ReeveData.get(player.server).objectiveDone(objective));
         com.cybersicilian.exile_legends.hooks.HooksInit.init(modBus);
         com.cybersicilian.exile_legends.book.ChronicleBookInit.init(modBus);
         com.cybersicilian.exile_legends.memorial.MemorialInit.init(modBus);

@@ -158,7 +158,13 @@ public final class RoleGameTest {
         wheat.setNoPickUpDelay();
         h.getLevel().addFreshEntity(wheat);
         h.succeedWhen(() -> {
-            if (count(stores, Items.WHEAT) != 5) h.fail("the wheat should be in the stores at home");
+            if (count(stores, Items.WHEAT) != 5) h.fail("the wheat should be in the stores at home (#784): farmer "
+                    + Roles.role(farmer) + "/" + Roles.task(farmer) + " at " + h.relativePos(farmer.blockPosition())
+                    + (farmer.isSleeping() ? " asleep" : "") + ", restricted to " + h.relativePos(farmer.getRestrictCenter())
+                    + " r" + (int) farmer.getRestrictRadius() + ", holding " + farmer.getMainHandItem() + ", stores "
+                    + count(stores, Items.WHEAT) + ", wheat " + (wheat.isAlive() ? "on the ground at "
+                    + h.relativePos(wheat.blockPosition()) + (wheat.onGround() ? "" : " (falling)") : "picked up")
+                    + ", day time " + h.getLevel().getDayTime());
         });
     }
 

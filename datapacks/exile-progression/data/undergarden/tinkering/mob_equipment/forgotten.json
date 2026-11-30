@@ -26,7 +26,7 @@
       "materials": [
         {
           "type": "tconstruct:fixed",
-          "material": "tconstruct:steel"
+          "material": "exile_tinkers:forgotten"
         },
         {
           "type": "tconstruct:fixed",
@@ -52,7 +52,7 @@
       "materials": [
         {
           "type": "tconstruct:fixed",
-          "material": "tconstruct:steel"
+          "material": "exile_tinkers:forgotten"
         },
         {
           "type": "tconstruct:fixed",

@@ -98,7 +98,7 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
             try {
                 JsonObject o = json.getAsJsonObject();
                 ResourceLocation id = ResourceLocation.parse(o.get("station").getAsString());
-                Skill skill = Skill.valueOf((o.has("skill") ? o.get("skill").getAsString() : "construction").toUpperCase(Locale.ROOT));
+                Skill skill = Skill.named(o.has("skill") ? o.get("skill").getAsString() : "construction");
                 Map<Integer, Cost> costs = new HashMap<>();
                 if (o.has("cell_costs")) {
                     for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("cell_costs").entrySet()) {

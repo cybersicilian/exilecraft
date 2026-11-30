@@ -78,7 +78,8 @@ helmet -> the turret. Creative physics staff.
    polluting bases from Act 3; turret damage scales with the raid's act band. Why: base defense is tied to pollution
    (Abiotic ideas). Where: Core pollution, Frontier spawns, `creategbd` config. Done when a polluting base draws a
    raid that a basic turret can hold.
-7. **Glider perk rides the wind.** What: the Outfitter perk Glider (Tailoring 70) lets the Paraglider ride Weather2
+7. **Glider perk rides the wind** (done, #654: `compat/movement/GliderGusts`; encased fans that lift only while
+   spinning are still open). What: the Outfitter perk Glider (Tailoring 70) lets the Paraglider ride Weather2
    wind gusts sideways. Why: the perk's old job (the Ornithopter recipe) is gone with the cut. Where: Core perk verbs,
    `skills/tailoring.json`, compat/weather2. Done when a glider with the perk drifts with a gust and one without does
    not.
@@ -249,23 +250,23 @@ GameTest never ran. This pass finishes the recipes and the ladder:
 - [x] Recipes at Act 1 (this pass; the hand cart is Act 0 by the design table; iron, not copper, is the gate).
 - [x] Supply cart's inventory as nearby storage (b1c28933, `PackAnimals.mobileStorage`).
 - [x] Plowing trains Farming (12c4c3dd, `UsePlowCriterionMixin`, hoe only).
-- [ ] Boot test and the supply-cart GameTest: not run (no game in this pass).
-- [ ] The design document's Vehicles table names the mod: not done (the design doc is outside this partition).
+- [ ] Boot test (deferred to #632) and the supply-cart GameTest (#624).
+- [x] The design document's Vehicles table names the mod (04c8b199).
 
-### Hooks and checks (each an issue to file)
+### Hooks and checks
 
-1. **Hand carts as nearby storage, carts hold blocks.** What: add `astikorcartsredux:hand_cart` to
+1. **Hand carts as nearby storage, carts hold blocks (#626).** What: add `astikorcartsredux:hand_cart` to
    `PackAnimals.mobileStorage`, and let cart inventories take placeable blocks like pack animals (decisions.md,
    2026-11-29). Why: the hand cart is the design's Act 0 block hauler. Where: Core `storage/PackAnimals.java` and the
    items-only container rule. Done when a hand cart beside a stockpile feeds a craft and holds stone.
-2. **Seed drill trains Farming and follows the soil.** What: each seed sown pays the driver Farming (as planting by
+2. **Seed drill trains Farming and follows the soil (#626).** What: each seed sown pays the driver Farming (as planting by
    hand) and reads soil fertility like hand sowing (#101). Where: a mixin on `SeedDrillEntity` (its
    `SeedDrillPlaceCriterion` trigger, as the plow's). Done when a sown row pays Farming once per seed.
 3. **Carts in the pack's woods** (redwood, rubber, date palm, mango and the rest): needs code (entity types per wood)
    or acceptance of vanilla woods only. Design call below.
-4. **Hand cart costs calories to pull** (design, Act 0 row). Where: Core body, on the player's pulled cart. Done when
+4. **Hand cart costs calories to pull (#626)** (design, Act 0 row). Where: Core body, on the player's pulled cart. Done when
    a loaded hand cart drains calories faster than walking.
-5. **Check:** boot test with the mod, `./gradlew :exile-core:runGameTestServer -PwithAstikor` for the supply-cart
+5. **Check (#624, boot #632):** boot test with the mod, `./gradlew :exile-core:runGameTestServer -PwithAstikor` for the supply-cart
    test, and that the overridden recipes load (no recipe errors in the log).
 
 ### Design calls
@@ -289,4 +290,7 @@ Ian: "Paraglider early, cut glider". Paragliders replaces the Ornithopter Glider
 - **Spirit Orbs**: one loot-modifier file per structure family in `data/paraglider/loot_modifiers/exile/` (YUNG's,
   Dungeons and Taverns, the Sunken Foundry vault, Mowzie's chests) and four per act boss and Twilight boss. Four buy a
   Heart Container at a Wayside Statue (renamed Goddess Statue). Stamina Vessels, elixirs and the Horned Statue are cut.
+- **Where the statues stand** (#653): villages and Tarrey Town (Paragliders' own), the niche of a tended wayside shrine
+  (a third of them; Exile Wilderness `SettlerWayside`), and every new town: placing an Exile Commons charter sets the
+  town's statue down beside it to raise in the square.
 

@@ -55,6 +55,13 @@ public class NeoforgeEventHandler {
         event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
     }
 
+    // Friendsgiving fork (FORK.md, change 7): tackle and bait go onto a foreign rod by hand, in an inventory.
+    @SubscribeEvent
+    public static void onStackedOnOther(final net.neoforged.neoforge.event.ItemStackedOnOtherEvent event) {
+        if (com.li64.tide.compat.ForeignRods.stackOn(event.getStackedOnItem(), event.getCarriedItem(), event.getSlot(),
+                event.getClickAction(), event.getPlayer(), event.getCarriedSlotAccess())) event.setCanceled(true);
+    }
+
     @SubscribeEvent
     public static void onServerStarted(final ServerStartedEvent event) {
         TideEventHandler.serverStarted();

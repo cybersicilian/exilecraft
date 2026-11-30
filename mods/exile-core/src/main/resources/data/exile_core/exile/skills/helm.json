@@ -1,0 +1,79 @@
+{
+  "skill": "helm",
+  "area": "odd",
+  "discovered": "New skill: Helm. A ship is a boat that got ideas.",
+  "trained_by": "distance steered in boats and rafts and at the helm of Create Aeronautics ships and airships.",
+  "stations": "None",
+  "root": {
+    "name": "Helm",
+    "text": "Free: names Helm as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "helm.boat_ship_speed",
+      "at99": 0.2,
+      "text": "boat and ship speed"
+    },
+    {
+      "stat": "helm.fuel_burned_helm",
+      "at99": 0.3,
+      "text": "less fuel burned at your helm"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Read the Wind: see the wind's direction and strength at the helm"
+    },
+    {
+      "level": 45,
+      "text": "Dock: bring a ship alongside a pier and it stops dead, no bump"
+    },
+    {
+      "level": 70,
+      "text": "Ram: steer into a mob or another ship and it takes your speed as damage"
+    },
+    {
+      "level": 99,
+      "text": "All Hands: allies aboard your ship can't fall overboard"
+    }
+  ],
+  "branches": [
+    {
+      "id": "seamanship",
+      "name": "Seamanship",
+      "nodes": [
+        {
+          "id": "steady_deck",
+          "name": "Steady Deck",
+          "text": "no sway or nausea aboard, in any weather",
+          "level": 15
+        },
+        {
+          "id": "ice_run",
+          "name": "Ice Run",
+          "text": "a boat on ice turns as sharp as on water",
+          "level": 30
+        },
+        {
+          "id": "man_overboard",
+          "name": "Man Overboard",
+          "text": "throw a lead to an ally in the water and haul them aboard",
+          "level": 50
+        },
+        {
+          "id": "hard_about",
+          "name": "Hard About",
+          "text": "turn a ship on the spot",
+          "level": 70
+        },
+        {
+          "id": "dark_running",
+          "name": "Dark Running",
+          "text": "at night with no lights lit, your ship can't be seen beyond 32 blocks",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

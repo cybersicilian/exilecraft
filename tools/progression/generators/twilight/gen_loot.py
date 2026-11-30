@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Rewrite Twilight Forest loot tables for the act ladder; writes only tables that change."""
-import copy, json, os, re
+import copy, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from structure_tables import report, skip  # noqa: E402  (structure chests are structure_loot.py's, #726)
 
 IDX = json.load(open("/home/user/content-index/twilightforest-1.21.1-4.8.3345-universal.json"))
 LT = IDX["loot_tables"]
@@ -112,7 +114,7 @@ def special(path, t, log):
 changed = {}
 for rid, t in sorted(LT.items()):
     path = rid.split(":", 1)[1]
-    if t is None:
+    if t is None or skip(rid, t):
         continue
     act = act_of(path)
     log = []
@@ -142,3 +144,4 @@ for rid, t in sorted(LT.items()):
         print(path, act, ", ".join(sorted(set(log))))
 json.dump(changed, open(SCR, "w"), indent=1)
 print(len(changed), "tables written")
+report("twilight gen_loot")

@@ -8,6 +8,7 @@ import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_tinkers.act0.TinkersParts;
+import com.cybersicilian.exile_tinkers.gunsmith.GunForms;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -219,6 +220,7 @@ public class WorkpieceBlockEntity extends BlockEntity {
         Optional<Temper> temper = metal.treatment() == ForgeTable.Treatment.QUENCH ? Optional.of(Temper.SOFT)
                 : Optional.empty();
         made.set(Forge.FORGED.get(), new Forged(grade, temper, player.getGameProfile().getName(), metal.id()));
+        GunForms.stamp(made, "forging", part.id());
         Carved marks = work.marks();
         if (marks.marked()) {
             made.set(Forge.CARVED.get(), marks);

@@ -83,6 +83,11 @@ public final class Talk {
     /** Opens (or refreshes) the box: {@code speaker} says {@code line}, with these buttons and then Close. */
     public static void open(ServerPlayer player, Entity speaker, Component line, List<Option> options) {
         List<Option> shown = options.subList(0, Math.min(options.size(), MAX_OPTIONS));
+        // Gossip: the first chat of the day with each person (not another player)
+        if (!(speaker instanceof net.minecraft.world.entity.player.Player)
+                && com.cybersicilian.exile_core.event.NicheActs.oncePerDay(speaker, "chat:" + player.getUUID())) {
+            com.cybersicilian.exile_core.event.NicheActs.credit(player, com.cybersicilian.exile_core.event.NicheActs.GOSSIP, null, 0);
+        }
         player.playNotifySound(SoundEvents.VILLAGER_AMBIENT, SoundSource.NEUTRAL, 0.3f,
                 1.25f + player.getRandom().nextFloat() * 0.2f);
         ToClient.send(player, new Open(speaker.getId(), speaker.getDisplayName(), line, List.copyOf(shown)));

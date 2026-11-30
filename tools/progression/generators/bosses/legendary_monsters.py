@@ -65,8 +65,8 @@ DROPS = {
     "spiky_bug": (2, [("minecraft:pointed_dripstone", 0, 1)], None),
     # Act 3, Ruined Pyramid (Frontier deserts) and Cloudy Temple (Frontier peaks)
     "dune_sentinel": (3, [("#c:ingots/bronze", 4, 8)], (6, 10)),
-    "cloud_golem": (3, [("#c:ingots/bronze", 6, 10), ("#c:gems/lapis", 4, 8),
-                        (NS + "music_disc_advance", 1, 1)], (10, 16)),
+    "cloud_golem": (3, [("#c:ingots/bronze", 6, 10), ("#c:gems/lapis", 4, 8), (NS + "air_rune", 1, 2),
+                        (NS + "music_disc_advance", 1, 1)], (10, 16)),  # the rune: Thunderstrike (#765, #849)
     "hovering_hurricane": (3, [("minecraft:feather", 1, 3)], None),
     # Act 4, Mossy Temple (Frontier jungles); Lava Eater's nest and Warped Fungussus nest (Nether)
     "overgrown_colossus": (4, [("#c:ingots/steel", 4, 8), ("minecraft:moss_block", 4, 8)], (6, 10)),
@@ -192,6 +192,11 @@ iron_ingot_knights_sword_half knights_sword molten_metal_ingot monstrous_anchor 
 resurrected_javelin sand_cannon shattered_greatsword shulker_helmet shulker_shield soul_summoner
 soul_summoner_activate spiky_shield stick_long_stick the_great_frost the_tesseract totem_of_moss void_entity_warper
 void_sword wand_of_clouds withered_ripcage withered_scythe""".split()
+# Decor merge check (#642): the diorite pillar and chiseled diorite are blocks the pack already has (Create's palette
+# pillar, Stoneworks' chiseled diorite), so their recipes go and the blocks are hidden; the ancient dripstone set and
+# the Soul Candle have no twin and stay.
+REMOVE += """chiseled_diorite diorite_polished_diorite_pillar_stonecutter polished_diorite_pillar
+polished_diorite_pillar_stonecutter stonecutter_chiseled_diorite stonecutter_polished_diorite_chiseled_diorite""".split()
 
 # Locator eyes keep their one verb (find the boss) and their themed item; each now also needs a material of the act
 # before its boss's act, so the boss is fought with that act's gear. Iron (the compass metal) and nickel (the magnet

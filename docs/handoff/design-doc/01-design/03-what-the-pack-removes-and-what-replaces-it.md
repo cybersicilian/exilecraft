@@ -11,7 +11,7 @@ Each removal has a replacement that fits the rest of the pack, so nothing leaves
 | Mending, Bottle o' Enchanting, the grindstone's XP | Tinkers repair and Smithing perks | Mending leaves the enchantment pool. |
 | Create: Enchantment Industry's liquid XP | Liquid Resonance | Same machines; the fluid comes from Resonance machines, not from mobs. |
 | Vanilla tools, weapons and armor | Tinkers gear with Apotheosis on top | As the plan's gear rule says. |
-| Emeralds and emerald trading | Copper, silver and gold coins and diamond chips | The villages thread owns prices. Create: Numismatics' own coins are hidden; its machines stay, on the four coins (#507). |
+| Emerald trading (the emerald stays as a gem) | Copper, silver and gold coins and diamond chips | The villages thread owns prices. Create: Numismatics' own coins are hidden; its machines stay, on the four coins (#507). |
 | Chests holding blocks | Stockpiles and storehouses for blocks; chests for everything else | See "Storage" below. |
 | Infinite water and lava sources | Finite fluids, wells and pumps | See "Finite world" below. |
 | Free automated farms | Farms that need soil, feed, space and upkeep | See "Finite world" below. |

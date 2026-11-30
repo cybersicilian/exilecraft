@@ -389,6 +389,12 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |
   | Border | 10,000 | | A square world border round the Foundry (`world_border`). |
 
+- **Blooming Nature's sub-biomes take their parent's ring** (#581). Biolith places each inside a vanilla parent's
+  climate (a share of it, or beside it), so each sits in the ring where its parent first appears: forest edge, flower
+  and golden glades, aspen forest and cypress fields in the Wake (plains, forest, birch); brushland, baobab savanna,
+  cold grassland, larch forest, highland woods, fen and marshland in the Settling (savanna, taiga, swamp); the desert
+  oasis in the Frontier. Its cold, desert and jungle rivers pass as rivers. Alpine Whispers 1.0.4 and Meadow 1.4.11
+  add no biomes (they decorate grove, snowy plains and meadow), so they need no ring.
 - **Voronoi cells, not circles.** The map is cut into cells of about 320 blocks with jittered centres and noise-bent
   edges. Each cell belongs to one ring, chosen from its centre's distance with a per-cell offset, so ring borders
   wander and the pattern never repeats. `tools/ring_map.py` draws it for any seed.

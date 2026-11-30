@@ -40,6 +40,10 @@ public final class CuriosAccessories implements AccessorySlots.Source {
         BackSlot.provideWear(CuriosAccessories::wear);
         AccessorySlots.provide(new CuriosAccessories());
         Concentrating.spellguard(p -> worn(p, Concentrating.SPELLGUARD));
+        com.cybersicilian.exile_core.event.NicheActs.provideWornAccessory(CuriosAccessories::worn);   // Disguise, Improvised Armour
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((top.theillusivec4.curios.api.event.CurioChangeEvent e) -> {
+            if (e.getEntity() instanceof net.minecraft.world.entity.player.Player p) com.cybersicilian.exile_core.event.NicheMods.hatOn(p, e.getTo());
+        });   // Hats
     }
 
     /** Whether {@code entity} wears an item of {@code tag} in any Curios slot. */

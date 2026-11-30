@@ -67,6 +67,11 @@ setact(6, *"diamond diamond_block diamond_ore deepslate_diamond_ore echo_shard s
 setact(7, *"nether_star enchanted_golden_apple wither_rose".split())
 setact(8, *"shulker_shell chorus_fruit end_stone end_crystal dragon_breath elytra purpur_block".split())
 CUT_ITEMS = set("experience_bottle".split())  # no vanilla XP (rule 8)
+# Guide books are hidden and kept out of loot (rule 4: the Ledger replaces them; ledger rows say "hide").
+GUIDE_BOOKS = set("""alexscaves:cave_book alexscaves:cave_codex aether:book_of_lore legendary_monsters:guide_book
+mobs_of_mythology:mythical_guide_book tconstruct:encyclopedia tconstruct:materials_and_you tconstruct:puny_smelting
+tconstruct:mighty_smelting tconstruct:fantastic_foundry tconstruct:tinkers_gadgetry apotheosis:book
+parcool:parcool_guide ae2:guide""".split())
 EMERALD = {"emerald": (1, 3), "emerald_block": (3, 6), "emerald_ore": (1, 2), "deepslate_emerald_ore": (1, 2)}
 
 VANILLA_GEAR_RE = re.compile(r"^(wooden|stone|iron|golden|diamond|netherite|leather|chainmail|turtle)_(sword|axe|pickaxe|shovel|hoe|helmet|chestplate|leggings|boots|horse_armor)$")
@@ -208,7 +213,7 @@ def rewrite_entry(e, ctx):
         lo, hi = EMERALD[p]
         if c: lo, hi = max(lo, c[0]), max(hi, c[1])
         return mk("item", coin(ctx.act), w, (lo, min(hi, 12)))
-    if ns == "minecraft" and p in CUT_ITEMS:
+    if (ns == "minecraft" and p in CUT_ITEMS) or i in GUIDE_BOOKS:
         ctx.changes.append("cut " + i)
         return {"type": "minecraft:empty", **({"weight": w} if w is not None else {})}
     if p.endswith("_spawn_egg") or i in ("minecraft:jigsaw", "minecraft:command_block", "minecraft:structure_block"):

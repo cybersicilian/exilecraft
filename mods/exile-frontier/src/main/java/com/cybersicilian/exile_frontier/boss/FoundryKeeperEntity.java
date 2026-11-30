@@ -61,7 +61,7 @@ public class FoundryKeeperEntity extends FrontierBoss {
     public final AnimationState throwAnimation = new AnimationState();
     public final AnimationState deathAnimation = new AnimationState();
 
-    private BlockPos arena = BlockPos.ZERO;
+    private final BossArena arena = new BossArena(LEASH);
     private int pourTimer;
     private final List<Vec3> pourLine = new ArrayList<>();
     private int castTimer;
@@ -93,7 +93,7 @@ public class FoundryKeeperEntity extends FrontierBoss {
     }
 
     public void setArena(BlockPos center) {
-        arena = center;
+        arena.setCentre(center);
     }
 
     @Override
@@ -130,13 +130,8 @@ public class FoundryKeeperEntity extends FrontierBoss {
         super.customServerAiStep();
         ServerLevel level = (ServerLevel) level();
 
-        if (!arena.equals(BlockPos.ZERO) && distanceToSqr(Vec3.atBottomCenterOf(arena)) > LEASH * LEASH) {
+        if (arena.pullHome(this)) {
             // Out of its hall: it goes home and cools.
-            setTarget(null);
-            getNavigation().moveTo(arena.getX() + 0.5, arena.getY(), arena.getZ() + 0.5, 1.2);
-            if (tickCount % 20 == 0) {
-                heal(getMaxHealth() * 0.01F);
-            }
             pourLine.clear();
             pourTimer = 0;
             return;
@@ -314,12 +309,12 @@ public class FoundryKeeperEntity extends FrontierBoss {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putLong("Arena", arena.asLong());
+        arena.save(tag);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        arena = BlockPos.of(tag.getLong("Arena"));
+        arena.load(tag);
     }
 }

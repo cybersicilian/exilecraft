@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_core.power;
 
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.body.SicknessSources;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -35,16 +36,19 @@ public final class ExilePower {
 
     public static void init(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, PowerConfig.SPEC, "exile_core-power.toml");
+        ResonanceCoil.init(modBus);
         NeoForge.EVENT_BUS.addListener(ExilePower::sickness);
         NeoForge.EVENT_BUS.addListener(ExilePower::tooltip);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> audit());
     }
 
-    /** Mildly radioactive: standing within the radius of a charged cell brings on Hunger and Weakness I. */
+    /** Mildly radioactive: standing within the radius of a charged cell brings on Hunger and Weakness I, unless worn
+     *  radiation shielding (Tinkers lead lining) blocks it (design call: cell sickness and lead lining; #875). */
     private static void sickness(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % SICKNESS_EVERY != 0 || p.isSpectator()) return;
         int r = PowerConfig.sicknessRadius();
-        if (r > 0 && nearCharged(p.level(), p.blockPosition(), r)) {
+        if (r > 0 && !SicknessSources.shielded(p, SicknessSources.RADIATION_SHIELDING)
+                && nearCharged(p.level(), p.blockPosition(), r)) {
             p.addEffect(new MobEffectInstance(MobEffects.HUNGER, SICKNESS_EVERY * 2, 0, true, true));
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, SICKNESS_EVERY * 2, 0, true, true));
         }

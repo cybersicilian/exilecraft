@@ -68,6 +68,9 @@ public final class TownShop {
      * What a townsperson has for sale and wants to buy right now, priced for {@code customer} (null: nobody in
      * particular); empty for the jobless, guards and strangers.
      */
+    /** The stall at list price, for no customer in particular (a market stall's display). */
+    public static Stall open(ServerLevel level, UUID person) { return open(level, person, null); }
+
     public static Stall open(ServerLevel level, UUID person, @Nullable Player customer) {
         Stall stall = Stall.empty(level.getGameTime());
         double markup = markup(customer);
@@ -79,8 +82,8 @@ public final class TownShop {
         if (p.isSpecialist()) specialistShop(level, town.get(), p, stall, markup);
         Profession job = p.profession == null ? null : DailyTick.professions.get(p.profession);
         if (job == null) return stall;
-        offer(stall, s, job.product(), ShopLots.Side.SELLS, markup);
-        job.inputs().keySet().stream().sorted().forEach(id -> offer(stall, s, id, ShopLots.Side.BUYS, 1.0));
+        // Vanilla merchant offers settle after goods have moved and cannot reserve stockpile capacity.
+        // Leave them unavailable until the transfer can be checked atomically. The market counter remains usable.
         return stall;
     }
 

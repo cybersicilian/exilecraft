@@ -4,7 +4,8 @@
  "recipes": [
   {
    "item": "dndesires:industrial_fan",
-   "id": "dndesires:crafting/industrial_fan",
+   "id": "exile_core:big_grid/dndesires/industrial_fan",
+   "new": true,
    "pattern": [
     " PP ",
     "LIIL",
@@ -39,7 +40,8 @@
   },
   {
    "item": "dndesires:gold_mixer",
-   "id": "dndesires:crafting/gold_mixer",
+   "id": "exile_core:big_grid/dndesires/gold_mixer",
+   "new": true,
    "pattern": [
     "  S ",
     "APBA",

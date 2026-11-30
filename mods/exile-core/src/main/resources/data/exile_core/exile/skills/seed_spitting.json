@@ -1,0 +1,79 @@
+{
+  "skill": "seed_spitting",
+  "area": "odd",
+  "discovered": "New skill: Seed Spitting. Disgusting. Accurate, but disgusting.",
+  "trained_by": "spitting seeds and pits after eating fruit: Fruits Delight fruit, melons, berries (use after eating; more for hits and plantings).",
+  "stations": "None",
+  "root": {
+    "name": "Seed Spitting",
+    "text": "Free: names Seed Spitting as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "seed_spitting.spit_range",
+      "at99": 0.5,
+      "text": "spit range"
+    },
+    {
+      "stat": "seed_spitting.chance_spat_seed",
+      "at99": 0.3,
+      "text": "chance a spat seed takes root"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Spit: after eating fruit, spit its seed as a little shot"
+    },
+    {
+      "level": 45,
+      "text": "Planted: a spat seed that lands on farmland plants itself"
+    },
+    {
+      "level": 70,
+      "text": "Cherry Sniper: a pit spat at full draw hits as hard as an arrow"
+    },
+    {
+      "level": 99,
+      "text": "Machine Gun Melon: after a melon slice, spit seeds as fast as you can press"
+    }
+  ],
+  "branches": [
+    {
+      "id": "pit_stop",
+      "name": "Pit Stop",
+      "nodes": [
+        {
+          "id": "trick_shot",
+          "name": "Trick Shot",
+          "text": "a seed ricochets off one block",
+          "level": 15
+        },
+        {
+          "id": "peashooter",
+          "name": "Peashooter",
+          "text": "a reed or bamboo in hand doubles your spit's range",
+          "level": 30
+        },
+        {
+          "id": "seed_bomb",
+          "name": "Seed Bomb",
+          "text": "spit a mouthful on bare dirt and it all sprouts as grass and flowers",
+          "level": 50
+        },
+        {
+          "id": "sticky_pit",
+          "name": "Sticky Pit",
+          "text": "a pit that hits a foe slows it",
+          "level": 70
+        },
+        {
+          "id": "seedstorm",
+          "name": "Seedstorm",
+          "text": "once a day, spit a storm of seeds that pelts every foe in front of you",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

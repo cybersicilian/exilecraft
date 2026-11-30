@@ -25,9 +25,12 @@ public final class PollutionGameTest {
         double before = svc.airAt(level, at);
         for (int i = 0; i < 3; i++) svc.step(level);
         double after = svc.airAt(level, at);
+        String why = " tracked " + svc.tracked(level) + " emission " + svc.emission(level) + " row " + PollutionTable.INSTANCE.rowFor(level.getBlockState(at))
+                + " be " + level.getBlockEntity(at) + " state " + level.getBlockState(at) + " key " + net.minecraft.world.level.ChunkPos.asLong(at.getX() >> 4, at.getZ() >> 4)
+                + " chunkTracked " + svc.isTracked(level, at);
         helper.setBlock(new BlockPos(1, 1, 1), Blocks.AIR.defaultBlockState());
         if (after <= before) {
-            helper.fail("A lit furnace did not raise the air: " + before + " -> " + after);
+            helper.fail("A lit furnace did not raise the air: " + before + " -> " + after + why);
             return;
         }
         helper.succeed();

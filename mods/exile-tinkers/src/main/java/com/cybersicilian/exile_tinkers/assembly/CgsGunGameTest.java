@@ -18,7 +18,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -40,7 +39,16 @@ public final class CgsGunGameTest {
             return;
         }
         ServerLevel level = helper.getLevel();
-        ServerPlayer smith = FakePlayerFactory.getMinecraft(level);
+        // a logged-in player, not a FakePlayer, so the build pays Gunsmithing XP (#548)
+        ServerPlayer smith = com.cybersicilian.exile_core.api.MockPlayers.join(helper, "cgs_smith");
+        try {
+            nailgun(helper, level, smith);
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(smith);
+        }
+    }
+
+    private static void nailgun(GameTestHelper helper, ServerLevel level, ServerPlayer smith) {
         BlockPos top = new BlockPos(1, 2, 1);
         helper.setBlock(top.below(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("tconstruct:tinker_station")));
         helper.setBlock(top, Assembly.ASSEMBLY.get().defaultBlockState().setValue(AssemblyBlock.FACING, Direction.EAST));
@@ -69,7 +77,34 @@ public final class CgsGunGameTest {
             helper.fail("expected a nailgun with a steel barrel and NTGL damage, got " + nailgun + " " + build);
             return;
         }
+        if (com.cybersicilian.exile_core.data.ExileXp.of(smith).xp(com.cybersicilian.exile.rules.Skill.GUNSMITHING) <= 0) {
+            helper.fail("building a gun paid no Gunsmithing XP");
+            return;
+        }
         helper.succeed();
+    }
+
+    /** A shot landed with a gun in hand trains Gunnery, not Archery (#548). */
+    @GameTest(template = "empty")
+    public static void gunShotsTrainGunnery(GameTestHelper helper) {
+        if (skipped(helper)) {
+            return;
+        }
+        ServerPlayer shooter = com.cybersicilian.exile_core.api.MockPlayers.join(helper, "cgs_shooter");
+        try {
+            var target = helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(1, 2, 1));
+            target.setNoAi(true);
+            shooter.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(item("cgs:nailgun")));
+            var round = new net.minecraft.world.entity.projectile.Arrow(helper.getLevel(), shooter,
+                    new ItemStack(net.minecraft.world.item.Items.ARROW), null);
+            target.hurt(shooter.damageSources().arrow(round, shooter), 4);
+            var xp = com.cybersicilian.exile_core.data.ExileXp.of(shooter);
+            if (xp.xp(com.cybersicilian.exile.rules.Skill.GUNNERY) <= 0) helper.fail("a gun's shot paid no Gunnery XP");
+            else if (xp.xp(com.cybersicilian.exile.rules.Skill.ARCHERY) > 0) helper.fail("a gun's shot trained Archery");
+            else helper.succeed();
+        } finally {
+            com.cybersicilian.exile_core.api.MockPlayers.leave(shooter);
+        }
     }
 
     @GameTest(template = "empty")
