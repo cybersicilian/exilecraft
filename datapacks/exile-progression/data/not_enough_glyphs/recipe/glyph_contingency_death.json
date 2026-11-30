@@ -1,0 +1,22 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:abjuration_essence"
+    },
+    {
+      "item": "minecraft:repeater"
+    },
+    {
+      "tag": "minecraft:skulls"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "not_enough_glyphs:glyph_contingency_death"
+  },
+  "type": "ars_nouveau:glyph"
+}

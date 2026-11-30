@@ -1,0 +1,98 @@
+{
+  "_comment": "The Undergarden's own creatures, not its boss: forgotten metal's Homeground hits them harder (#616), as the forgotten tools did",
+  "replace": false,
+  "values": [
+    {
+      "id": "undergarden:brute",
+      "required": false
+    },
+    {
+      "id": "undergarden:denizen",
+      "required": false
+    },
+    {
+      "id": "undergarden:dweller",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten",
+      "required": false
+    },
+    {
+      "id": "undergarden:gloomper",
+      "required": false
+    },
+    {
+      "id": "undergarden:greater_dweller",
+      "required": false
+    },
+    {
+      "id": "undergarden:gronglet",
+      "required": false
+    },
+    {
+      "id": "undergarden:gwib",
+      "required": false
+    },
+    {
+      "id": "undergarden:gwibling",
+      "required": false
+    },
+    {
+      "id": "undergarden:minion",
+      "required": false
+    },
+    {
+      "id": "undergarden:mog",
+      "required": false
+    },
+    {
+      "id": "undergarden:muncher",
+      "required": false
+    },
+    {
+      "id": "undergarden:nargoyle",
+      "required": false
+    },
+    {
+      "id": "undergarden:rogdoric_gronglet",
+      "required": false
+    },
+    {
+      "id": "undergarden:rotbeast",
+      "required": false
+    },
+    {
+      "id": "undergarden:rotbelcher",
+      "required": false
+    },
+    {
+      "id": "undergarden:rotling",
+      "required": false
+    },
+    {
+      "id": "undergarden:rotwalker",
+      "required": false
+    },
+    {
+      "id": "undergarden:scintling",
+      "required": false
+    },
+    {
+      "id": "undergarden:smog_mog",
+      "required": false
+    },
+    {
+      "id": "undergarden:sploogie",
+      "required": false
+    },
+    {
+      "id": "undergarden:stoneborn",
+      "required": false
+    },
+    {
+      "id": "undergarden:utheric_gronglet",
+      "required": false
+    }
+  ]
+}

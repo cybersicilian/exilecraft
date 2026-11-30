@@ -450,7 +450,7 @@ apotheosis,apotheosis:luminous_crystal_shard,Luminous Crystal Shard (rare),item,
 apotheosis,apotheosis:arcane_sands,Arcane Sands (epic),item,6,Epic rarity material: Summit band,,,,keep,,,
 apotheosis,apotheosis:godforged_pearl,Godforged Pearl (mythic),item,9,Mythic rarity material: Pinnacle band,,,,keep,,,
 apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,10,No rarity uses it in this build,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
-apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,11,No rarity uses it in this build,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
+apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,10,No rarity uses it in this build,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 apotheosis,apotheosis:gem_cutting_table,Gem Cutting Table,block,1,Upgrades gems,exile:arcana_bench,arcana,5,keep,,,
 apotheosis,apotheosis:salvaging_table,Salvaging Table,block,1,Breaks affixed gear into rarity materials,exile:forge,smithing,5,keep,,,
 apotheosis,apotheosis:simple_reforging_table,Simple Reforging Table,block,1,Rerolls affixes up to rare; level cost paid in Resonance (bridge),exile:forge,smithing,5,hook,core-hook,Resonance cost via XpBridge (#81),

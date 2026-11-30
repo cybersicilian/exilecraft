@@ -1,0 +1,32 @@
+{
+  "_comment": "#797: the cut machines' recipe types, hammer crushing (Create crushes ore) and hammered plates (Create's press makes plates). The coke oven, blast furnace and mineral mixes (the veins) stay.",
+  "remove": [
+    "immersiveengineering:crafting/plate_*_hammering"
+  ],
+  "remove_types": [
+    "immersiveengineering:alloy",
+    "immersiveengineering:arc_furnace",
+    "immersiveengineering:blueprint",
+    "immersiveengineering:bottling_machine",
+    "immersiveengineering:cloche",
+    "immersiveengineering:crafting_special_flare_bullet_color",
+    "immersiveengineering:crafting_special_jerrycan_refill",
+    "immersiveengineering:crafting_special_potion_bullet_fill",
+    "immersiveengineering:crusher",
+    "immersiveengineering:earmuffs",
+    "immersiveengineering:fermenter",
+    "immersiveengineering:fertilizer",
+    "immersiveengineering:generator_fuel",
+    "immersiveengineering:hammer_crushing",
+    "immersiveengineering:metal_press",
+    "immersiveengineering:mixer",
+    "immersiveengineering:powerpack",
+    "immersiveengineering:refinery",
+    "immersiveengineering:revolver_assembly",
+    "immersiveengineering:revolver_cycle",
+    "immersiveengineering:sawmill",
+    "immersiveengineering:shader_bag",
+    "immersiveengineering:squeezer",
+    "immersiveengineering:thermoelectric_source"
+  ]
+}

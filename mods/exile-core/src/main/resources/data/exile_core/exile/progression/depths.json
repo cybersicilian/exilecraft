@@ -1670,7 +1670,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:hood_of_darkness",
@@ -1824,7 +1824,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 15,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "alexscaves:magnetic_levitation_rail",
