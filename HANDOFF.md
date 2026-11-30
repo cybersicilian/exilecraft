@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 14:35 MST, by local-agent-mode-eng-journal: Worn tools don't place (#1229): Exile Core's gear/WornPlacement stops a block item that gained durability in use (a loose rock, flint or cobblestone worn as a hammerstone) from placing, via RightClickBlock setUseItem(FA… Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 15:33 MST, by local-agent-mode-eng-journal: Terramity's pink_fairy client crash (#668) was a stale dist jar built before the fairy commit; the source is fine, nothing removed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -225,6 +225,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-30 15:33 MST** · local-agent-mode-eng-journal · `h-a7d6bb` — Terramity's pink_fairy client crash (#668) was a stale dist jar built before the fairy commit; the source is fine, nothing removed.
 - **2026-11-30 14:35 MST** · local-agent-mode-eng-journal · `h-6feb50` — Worn tools don't place (#1229): Exile Core's gear/WornPlacement stops a block item that gained durability in use (a loose rock, flint or cobblestone worn as a hammerstone) from placing, via RightClickBlock setUseItem(FALSE) so the knapping strike still runs. **Next:** Nothing left for #1229. **Issues:** opened #1229; closed #1229.
 - **2026-11-30 14:34 MST** · local-agent-mode-eng-journal · `h-5a9212` — The crafting stump comes from a crafting mat, not a recipe. **Next:** At the #632 boot: peel a log, make the mat, lay it, and check that the stump faces you and the first-stump hint and lead step fire. **Issues:** opened #1243.
 - **2026-11-30 14:30 MST** · local-agent-mode-eng-journal · `h-a4e587` — No static trees in any overworld biome (#1235, 65a0c2c6). **Next:** Pack boot look at #632: dynamic trees in a Blooming Nature biome and the hazel coppice, no static ones; then close #1235. **Issues:** opened #1235.
@@ -234,8 +235,6 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - **2026-11-30 13:58 MST** · local-agent-mode-eng-journal · `h-5f29c3` — #347 done: the eight depth drops have Tinkers verbs. **Next:** Check the six worktable recipes and Soulbound's soul crystal in a pack boot (#632): the drops aren't on the dev runtime, so only a boot proves the recipes load. **Issues:** closed #347.
 - **2026-11-30 13:35 MST** · local-agent-mode-eng-journal · `h-e8164d` — Purpose audit (#1136) now covers blocks (idle stations, dead recipe types), mobs (no drop and no boss/bestiary/taming/ecology job) and structures (hollow loot, scenery, code-built). **Issues:** opened #1190, #1191, #1192, #1193; closed #1136.
 - **2026-11-30 13:29 MST** · local-agent-mode-eng-journal · `h-399df4` — Terraria audit (#1183): every boss, biome, event, item family, NPC and mechanic of Terraria 1.4.4 and its biggest mods (Calamity, Thorium, Spirit, Starlight River, Avalon, Redemption, SotS, Polarities, Stars Above, Infernum, Fargo's, QoL mods), 399 rows in do…
-- **2026-11-30 13:25 MST** · local-agent-mode-eng-journal · `h-2ea639` — Unloaded what sits outside progression (#1105): nine jars whose every id the ledger cut or merged left the pack (Create: Stats & Power, Power Grid, Better Motors + Better Library, Wooden Sails, Power Loader, Mixed Casing, Chromatic Return, Create: Metallurgy,… **Next:** #1106: decide the mostly-cut mods (Ender IO, Create Stuff Additions, New Age) and the big cut sets by verified config unregistration (StateCensus, #1047) or a jar drop. **Issues:** opened #1105, #1106; closed #1105.
-- **2026-11-30 13:18 MST** · local-agent-mode-eng-journal · `h-8a52a1` — Acts get Age names (Ian): declared in the README Acts table, read by `tools/progression/acts.py` for the map, wiki, Compendium plate, ladder and act card. **Next:** look at the act card's "Act N · the X Age" line during #632's client check.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).

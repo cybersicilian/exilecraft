@@ -2123,7 +2123,7 @@ metafile = true
 
 [[files]]
 file = "mods/minetorio.pw.toml"
-hash = "6d2957d5c34fd7a8fab226945b535757b49e2a94098742fc4f574e2efcaa1e7a"
+hash = "dcb30969cb2f0451625aaf4a1342d9d0c6f8ffea6fd943dbc7bb93ddf5def3c0"
 metafile = true
 
 [[files]]
