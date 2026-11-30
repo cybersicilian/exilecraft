@@ -71,6 +71,7 @@ public final class ExileCompat {
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
+        if (mods.isLoaded("immersive_weathering")) com.cybersicilian.exile_core.compat.weathering.WovenMends.init(game);   // #648
         if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // a lich has no bodily needs (#669)
         if (mods.isLoaded(PARCOOL)) com.cybersicilian.exile_core.compat.movement.ParCoolStamina.init(modBus);

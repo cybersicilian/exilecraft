@@ -16,7 +16,8 @@
     "goety.SoulEnergyMixin",
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",
-    "botania.ManaItemHandlerBodyBarMixin"
+    "botania.ManaItemHandlerBodyBarMixin",
+    "weathering.GrowthShapeMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
