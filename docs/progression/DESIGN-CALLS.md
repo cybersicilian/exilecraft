@@ -1806,3 +1806,10 @@ cut or moved rows in the ledger; check_holes adds no hole.
    and aid alone never closes an ask. Aid counts toward "not abandoned".
 3. **Standing is one number per pair of towns, the same both ways** (`relief/TownTies`), +10 per aid sent. Nothing
    lowers it yet (aid that never came) and nothing reads it yet (refugees, circuits, road building).
+
+## trophies hung before a town (#367)
+
+**A trophy wards from the moment it is hung inside a town.** One already hanging when a charter founds the town
+around it wards nothing until a player takes it down and hangs it again (a cue shows it was mounted). Finding old
+trophies would need a scan of the town's blocks, and the ward neither scans nor ticks (#299). Trophies on stands
+(Supplementaries pedestals and statues, Mannequins) are still open in #367.

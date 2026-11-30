@@ -42,6 +42,10 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * <p>Each {@link Settlement} keeps its {@link Ward}; this keeps an immutable index from species to the towns that
  * ward it, rebuilt only when a trophy goes up or comes down. The spawn check is one lookup in that index, safe from
  * world-generation threads, and nothing ticks.
+ *
+ * <p>The founding rule (#367): a trophy wards only from the moment it is hung inside a town. One already hanging when
+ * a charter founds the town around it wards nothing until it is taken down and hung again, because finding it would
+ * mean scanning the town's blocks, and nothing here scans or ticks.
  */
 public final class TrophyWard {
     /** A town that wards a species: enough to test a spawn position against its bounds. */
