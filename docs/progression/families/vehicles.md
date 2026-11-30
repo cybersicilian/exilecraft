@@ -100,7 +100,7 @@ helmet -> the turret. Creative physics staff.
   smeltery feeds cast-iron cannon casts; bronze and steel sheets and nickel ingots in every form.
 - **vanilla**: drop `simulated:airship_ready` and `simulated:end_sea` from `#minecraft:world_preset/normal` (test
   presets); keep `minecraft:blast_furnace` craftable or tell us (portable engine recipe).
-- **gear**: the jetpack is worn in the chest slot: confirm it gives no armor, or move it to a Curios back slot; the
+- **gear**: the jetpack is worn in the chest slot and gives no armor (`#exile_core:no_armor`, #958); the
   plunger launcher is treated as a tool, not a weapon; Tinkers wings at Act 8 are assumed by the paraglider and jetpack
   verbs; a respirator modifier for the gas mask.
 - **create-core**: Create's trains (track, station, bogeys, controls, railway casing) at Act 5, the design's train

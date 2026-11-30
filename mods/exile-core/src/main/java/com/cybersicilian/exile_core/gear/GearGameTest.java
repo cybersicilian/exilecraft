@@ -1,11 +1,14 @@
 package com.cybersicilian.exile_core.gear;
 
 import com.cybersicilian.exile_core.ExileCore;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -29,6 +32,25 @@ public final class GearGameTest {
                 || shield.getDamageValue() >= shield.getMaxDamage()) {
             helper.fail("Shield material repair failed");
             return;
+        }
+        helper.succeed();
+    }
+
+    /** #958: an item in #exile_core:no_armor keeps no armour stat; the jetpack is one when Create Jetpack is loaded. */
+    @GameTest(template = "empty")
+    public static void noArmorStripsArmourStats(GameTestHelper helper) {
+        ItemStack plate = new ItemStack(Items.IRON_CHESTPLATE);
+        helper.assertTrue(NoArmor.armor(plate) > 0, "an iron chestplate should count as armour");
+        ItemAttributeModifierEvent event = new ItemAttributeModifierEvent(plate, plate.getItem().getDefaultAttributeModifiers(plate));
+        NoArmor.strip(event);
+        double left = event.build().modifiers().stream().filter(e -> NoArmor.STATS.contains(e.attribute()))
+                .mapToDouble(e -> e.modifier().amount()).sum();
+        helper.assertTrue(left == 0, "stripping left armour " + left);
+        ResourceLocation jetpack = ResourceLocation.parse("create_jetpack:jetpack");
+        if (BuiltInRegistries.ITEM.containsKey(jetpack)) {
+            ItemStack pack = new ItemStack(BuiltInRegistries.ITEM.get(jetpack));
+            helper.assertTrue(pack.is(NoArmor.TAG), "the jetpack is not in #exile_core:no_armor");
+            helper.assertTrue(NoArmor.armor(pack) == 0, "the jetpack still gives armour " + NoArmor.armor(pack));
         }
         helper.succeed();
     }
