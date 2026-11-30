@@ -519,6 +519,189 @@ def fit_better_fishtanks(d, idx):
         leaf="a display: it shows the fish it keeps")}})
     return len(rows)
 
+# ---------------------------------------------------------------- Immersive Engineering (immersive-engineering, #796)
+
+IE = "immersiveengineering"
+IE_FAM = "immersive-engineering"
+# A material's act (README acts table); constantan has no role once the thermoelectric generator is cut
+IE_METAL = {"copper": 0, "iron": 1, "gold": 1, "lead": 2, "silver": 2, "electrum": 2, "steel": 4, "netherite": 5,
+            "nickel": 7, "uranium": 8, "aluminum": 9, "coke": 1, "saltpeter": 1, "sulfur": 1}
+IE_KIND = {"ingot": "ingots", "nugget": "nuggets", "dust": "dusts", "plate": "plates", "raw": "raw_materials",
+           "storage": "storage_blocks", "stick": "rods", "wire": "wires", "raw_block": "storage_blocks/raw"}
+MB, CB, EB, WB = "exile:masonry_table", "exile:carpentry_bench", "exile:engineering_bench", "exile:workbench"
+# (regex, act, station, skill, note); first match wins. Acts from DESIGN-CALLS § Immersive Engineering
+IE_KEEP = [
+    (r"(hammer|wirecutter|voltmeter|screwdriver)$", 3, WB, "engineering", "IE's tools: form the kept multiblocks, "
+     "cut and read wire (not gear, rule 6)"),
+    (r"(wirecoil_copper(_ins)?|connector_lv(_relay)?|breaker_switch)$", 3, EB, "engineering",
+     "LV overhead wire between buildings: IE's coils are the one overhead wire (call 4a)"),
+    (r"(wirecoil_electrum(_ins)?|connector_mv(_relay)?|transformer|post_transformer|current_transformer|"
+     r"feedthrough)$", 4, EB, "engineering", "MV wire, its transformer, meter and wall feedthrough (call 4a)"),
+    (r"(wirecoil_steel|connector_hv(_relay)?|transformer_hv|coil_hv|stick_aluminum)$", 9, EB, "engineering",
+     "HV wire: aluminum connectors and coils, so aluminum's act (Act 9)"),
+    (r"coil_lv$", 3, EB, "engineering", "A spool block of LV wire (a transformer part); steel wire"),
+    (r"(coil_mv|component_electronic|wire_steel)$", 4, EB, "engineering", "A spool block of MV wire and the electronic component, the transformers' parts (component: a plain recipe, the blueprint workbench is cut)"),
+    (r"(treated_wood_\w+|slab_treated_wood_\w+|stairs_treated_wood_\w+|stick_treated|treated_\w+)$", 3, CB,
+     "construction", "Treated wood, one verb: weatherproof wood, the posts and poles wires hang on. Creosote from "
+     "TFMG's coke oven (Act 1) or IE's (Act 4)"),
+    (r"(coke_oven|cokebrick|slab_cokebrick|creosote_bucket|creosote_fluid_block)$", 4, MB, "construction",
+     "IE's coke oven at Act 4: the larger oven over TFMG's coal-to-coke recipe (call 1c)"),
+    (r"(blast_furnace|blastbrick|slab_blastbrick|slag)$", 4, MB, "construction",
+     "The blast furnace: the one steel recipe at Act 4, iron and coke in a brick multiblock (call 2a)"),
+    (r"(advanced_blast_furnace|blastbrick_reinforced|slab_blastbrick_reinforced|blastfurnace_preheater)$", 5, MB,
+     "construction", "The improved blast furnace: the same steel, faster, with powered preheaters"),
+    (r"(slag_brick|slag_glass|slag_gravel|(slab|stairs|wall)_slag_brick)$", 4, MB, "construction",
+     "Slag's looks: the blast furnace's by-product as building blocks"),
+    (r"(excavator|bucket_wheel|sample_drill|coresample|survey_tools|light_engineering|heavy_engineering|"
+     r"rs_engineering|radiator|component_iron|component_steel|(slab_|stairs_)?steel_scaffolding_\w+)$", 6, EB,
+     "engineering", "Core samples and the excavator: the one vein system, finite veins (call 3); its parts"),
+    (r"(steel_\w+|(slab_|stairs_)?alu_\w+|metal_ladder_\w+|aluminum_\w*sign|reinforced_window)$", None, MB, "construction",
+     "A metal post, fence, scaffold, catwalk or window: a look of its job (Chipped group, #796 split)"),
+    (r"((slab_)?sheetmetal_\w+)$", None, MB, "construction", "Sheet metal: a look (Chipped group, #796 split)"),
+    (r"((slab_|stairs_|wall_)?concrete(?!_bucket|_fluid_block)\w*)$", 4, MB, "construction",
+     "IE concrete: a look in TFMG concrete's Chipped group (#796 split)"),
+    (r"((slab_|stairs_|wall_)?clinker_brick\w*|(slab_)?insulating_glass)$", 1, MB, "construction", "Brick and glass looks"),
+    (r"warning_sign_\w+$", 3, WB, "construction", "Warning signs (decor)"),
+]
+IE_HIDE = r"(fake_icon_\w+|ie_item_base|basic_engineering|resonanz_engineering|robot_wolf|fake_light|capacitor_creative|\w+_spawn_egg|manual|potted_hemp)$"
+IE_CUT = [  # (regex, replaced_by, why)
+    (r"(dynamo|thermoelectric_generator|generator|diesel_generator|windmill\w*|watermill|waterwheel_segment|"
+     r"lightning_rod)$", "CA alternator, Create's sails and wheels, Diesel's engines", "Rule 1: power has owners"),
+    (r"(crusher|arc_furnace|alloy_smelter|(slab_)?alloybrick|metal_press|assembler|auto_workbench|bottling_machine|"
+     r"mixer|sawmill|sawblade|sawdust|fiberboard|dust_wood|grit_sand|squeezer|fermenter|refinery|cloche|"
+     r"furnace_heater|graphite_electrode|\w+_hop_graphite|(plate_)?duroplast|mold_\w+)$",
+     "Create's crushing, press, crafter, spout, mixer and saw; Oritech from Act 7; Diesel's oils",
+     "Rule 1: processing has owners (design call 10: every tier starts from raw ore)"),
+    (r"(silo|tank|fluid_\w+|pipe_valve|conveyor_\w+|chute_\w+|sorter|item_batcher|turntable|crate|reinforced_crate|"
+     r"wooden_barrel|metal_barrel|minecart_\w+|shelf|toolbox(_block)?|jerrycan|craftingtable|workbench|blueprint\w*|"
+     r"circuit_\w+|logic_\w+|electron_tube|component_electronic_adv|strip_curtain)$",
+     "Create vaults, tanks, pipes, belts and funnels; Sophisticated Backpacks", "Rule 1: logistics and storage"),
+    (r"(revolver|railgun|chemthrower|drill|drillhead_\w+|buzzsaw|grindingdisk|rockcutter|skyhook|\w+_steel|"
+     r"armor_\w+|faraday_suit_\w+|shield|turret_\w+|bullet_\w+|gunpart_\w+|speedloader|empty_casing|empty_shell|"
+     r"toolupgrade_\w+|powerpack|maneuver_gear|glider|earmuffs|maintenance_kit|charging_station|razor_wire|"
+     r"tesla_coil|shader\w*|bannerpattern_\w+|gunpowder_barrel|wooden_grip)$",
+     "Tinkers, the guns family, Big Cannons", "Rule 6: no vanilla-style gear; its shaders and patterns go with it"),
+    (r"(hemp\w*|(slab_|stairs_|wall_)?hempcrete\w*|seed|ersatz_leather|cushion|fertilizer)$",
+     "Farmer's Delight rope and canvas", "Rule 1: hemp's jobs have owners"),
+    (r"(\w+_bucket|\w+_fluid_block)$", "Diesel Generators' oils and ethanol, Biomass", "Rule 1: its fluids go with "
+     "the cut refinery, fermenter and squeezer"),
+    (r"(capacitor_\w+|connector_(redstone|bundled|probe|structural)|wirecoil_(redstone|structure_\w+)|"
+     r"redstone_\w+|machine_interface|radio_tower|chunk_loader|siren|electromagnet|balloon|lantern|cagelamp|"
+     r"electric_lantern|floodlight|fluorescent_tube|light_bulb|(slab_)?coke|wire_lead|hatch)$",
+     "CA's accumulator, Create's redstone links, the pack's lights and ropes", "Rule 1: an owner exists"),
+]
+
+
+def ie_material(p):
+    """An elemental item: merged into the pack's one item of it, or cut (constantan; ores are not placed)."""
+    import re
+    m = re.fullmatch(r"(deepslate_ore|ore|raw_block|raw|ingot|nugget|dust|plate|storage|slab_storage|stick|wire)_"
+                     r"(\w+)", p) or re.fullmatch(r"(coal)_(coke)", p)
+    if not m or m.group(2) not in IE_METAL and m.group(2) != "constantan":
+        return None
+    kind, metal = m.groups()
+    if metal == "constantan" or kind in ("ore", "deepslate_ore", "slab_storage"):
+        why = "Constantan has no role once the thermoelectric generator is cut" if metal == "constantan" else \
+            "IE ore placement off: ores come from exile-ores (#7)" if "ore" in kind else "A slab of a metal block"
+        return "cut", why, "exile-ores' ores" if "ore" in kind else "the metal's block" if kind == "slab_storage" \
+            else "none: no job needs it (rule 1)"
+    if p in ("stick_aluminum", "wire_steel"):
+        return None  # the pack's only one: kept with the wire
+    tag = "#c:coal_coke" if kind == "coal" else "#c:dusts/coal_coke" if p == "dust_coke" else \
+        f"#c:storage_blocks/raw_{metal}" if kind == "raw_block" else f"#c:{IE_KIND[kind]}/{metal}"
+    return "merge", IE_METAL[metal], tag
+
+
+def ie_recipes():
+    """Kept pieces whose recipes took a cut item: same id, a pack input in its place (never leave a hole)."""
+    r = os.path.join(W.DP, IE, "recipe")
+    shaped = lambda pat, key, out, n=1: {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pat,
+                                         "key": key, "result": {"id": f"{IE}:{out}", "count": n}}
+    W.write(os.path.join(r, "crafting/radiator.json"), {**shaped(  # copper plates for constantan's
+        ["scs", "cwc", "scs"], {"s": {"tag": "c:sheetmetals/steel"}, "c": {"tag": "c:plates/copper"},
+                                "w": {"item": "minecraft:water_bucket"}}, "radiator", 2),
+        "_comment": "#796: copper plates stand in for constantan (cut)"})
+    W.write(os.path.join(r, "crafting/blastfurnace_preheater.json"), {**shaped(
+        ["sss", "scs", "sbs"], {"s": {"tag": "c:sheetmetals/iron"}, "c": {"item": f"{IE}:coil_lv"},
+                                "b": {"tag": "c:bricks"}}, "blastfurnace_preheater"),
+        "_comment": "#796: an LV coil heats it; the cut furnace heater and fluid pipe are gone"})
+    W.write(os.path.join(r, "crafting/survey_tools.json"), {
+        "type": "minecraft:crafting_shapeless", "category": "misc", "_comment": "#796: leather for the cut hemp fabric",
+        "ingredients": [{"item": "minecraft:leather"}, {"item": f"{IE}:hammer"}, {"item": "minecraft:glass_bottle"},
+                        {"item": "minecraft:writable_book"}], "result": {"id": f"{IE}:survey_tools", "count": 1}})
+    W.write(os.path.join(r, "crafting/component_electronic.json"), {
+        "type": "minecraft:crafting_shapeless", "category": "misc", "_comment": "#796: the blueprint's inputs, at "
+        "the engineering bench (the engineer's workbench is cut)",
+        "ingredients": [{"tag": "immersiveengineering:treated_wood_slab"}, {"tag": "c:gems/quartz"},
+                        {"tag": "c:dusts/redstone"}, {"tag": "c:wires/electrum"}],
+        "result": {"id": f"{IE}:component_electronic", "count": 1}})
+
+
+@fit(IE, "ImmersiveEngineering")
+def fit_immersive_engineering(d, idx):
+    import re
+    rows = []
+    for i in W.ids(d):
+        p, name, kind = i.split(":")[1], W.name_of(d, IE, i), W.kind_of(d, i)
+        mat = ie_material(p)
+        if mat and mat[0] == "merge":
+            rows.append(row(IE, i, name, kind, mat[1], "The pack's one item of it", change="merge", mech="datapack",
+                            rb=mat[2], notes="One item per element (Almost Unified; materials family)"))
+            continue
+        if mat:
+            rows.append(cut_row(IE, i, name, kind, mat[2], mat[1]))
+            continue
+        if re.fullmatch(IE_HIDE, p):
+            rows.append(row(IE, i, name, kind, 0, "Not obtainable: an icon, a model or creative only",
+                            change="hide", mech="datapack", rb="the Ledger" if p == "manual" else "",
+                            notes="Rule 4: the Ledger is the manual" if p == "manual" else ""))
+            continue
+        keep = next((k for k in IE_KEEP if re.fullmatch(k[0], p)), None)
+        if keep and "constantan" in p:
+            rows.append(cut_row(IE, i, name, kind, "the other metals' sheet", "Constantan has no role once the thermoelectric generator is cut"))
+            continue
+        if keep:
+            act = keep[1] if keep[1] is not None else next(
+                (a for m, a in IE_METAL.items() if m in p or (m == "aluminum" and ("alu_" in p or p.endswith("_alu")))), 4)
+            rows.append(row(IE, i, name, kind, act, f"At the {keep[2].split(':')[1].replace('_', ' ')}, "
+                            f"{keep[3].capitalize()} {LEVEL[act]}", keep[2], keep[3], LEVEL[act], change="gate",
+                            mech="datapack", notes=keep[4]))
+            continue
+        cut = next((c for c in IE_CUT if re.fullmatch(c[0], p)), None)
+        if not cut:
+            raise SystemExit(f"IE: no verdict for {i}")
+        rows.append(cut_row(IE, i, name, kind, cut[1], cut[2]))
+    rows += [row(IE, "mechanic:ie_mineral_veins", "Mineral veins", "mechanic", 6, "Found with core samples (Act 6)",
+                 change="config", mech="config", notes="Finite veins: depletion on in immersiveengineering-server.toml "
+                 "(#797)"),
+             cut_row(IE, "mob:immersiveengineering:*", "Fusilier, Commando, Bulwark", "mob", "the pack's raiders",
+                     "IE's gunner illagers go with its guns (rule 6); their spawn is #797's")]
+    path = os.path.join(W.ROOT, "docs/progression/ledger", IE_FAM + ".csv")
+    if not os.path.exists(path):
+        open(path, "w", encoding="utf-8").write(
+            "mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes\n")
+    W.write_ledger(IE_FAM, rows, {IE})
+    st, sk = take("exile_core:stations", "gate", "the masonry table and the engineering bench"), \
+        take("exile_core:skills", "gate", "Construction and Engineering")
+    entry = {"name": "Immersive Engineering", "subsystems": {
+        "wires": sub("Overhead wire", "power", 3, "Coils, connectors and transformers carry power between buildings "
+                     "(LV Act 3, MV 4, HV 5) on treated-wood or steel posts; wires inside buildings stay Create's.",
+                     [take("createaddition:power", "power", "the alternator's charge rides the wire"),
+                      take("createaddition:rolling", "material", "copper and electrum wire from the rolling mill"),
+                      st, sk], leaf="the grid between buildings"),
+        "steelworks": sub("Coke oven and blast furnace", "make", 4, "Brick multiblocks: the coke oven makes coke and "
+                          "creosote, the blast furnace makes the pack's one steel from iron and coke.",
+                          [take("minecraft:terrain", "material", "bricks, nether bricks, sand and clay"), st, sk],
+                          leaf="steel (#c:ingots/steel) and coke for every later act"),
+        "excavation": sub("Core samples and the excavator", "make", 6, "A sample drill finds a mineral vein; the "
+                          "excavator's bucket wheel mines it until it runs dry (finite veins).",
+                          [take("createaddition:power", "power", "the excavator runs on charge"), st, sk],
+                          leaf="raw ore for the processing chain")}}
+    mpath = os.path.join(W.MATRIX, IE_FAM + ".json")
+    W.write(mpath, {"family": IE_FAM, "mods": {IE: entry}})  # the family's only mod: the file is this generator's
+    ie_recipes()
+    return len(rows)
+
 # ---------------------------------------------------------------- main
 
 

@@ -2201,3 +2201,11 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
    `betterfishtanks-common.toml` to sea things (no diamonds, emeralds, books or hearts of the sea), the emerald cave
    decor is cut, and the aquarist villager is a Commons fisher, so its random fish bag (a trade) is hidden. That the
    config's `[eggLoot]` section is kept on load is a boot check (#632).
+10. **Immersive Engineering family (#796): the audit applied.** 715 ids: 241 gated, 64 merged into the pack's one
+    item of each element, 390 cut, 19 hidden. Defaults beyond the audit: HV wire waits for aluminum (Act 9), since
+    its connectors, coils and transformer are aluminum; capacitors are cut (CA's accumulator stores charge); the
+    blueprint workbench is cut, so the electronic component (the transformers' part) is a plain recipe at the
+    engineering bench. Four kept recipes took a cut input and are swapped at the same id: the radiator takes copper
+    plates (not constantan), the preheater an LV coil (not the furnace heater and pipe), the survey tools leather
+    (not hemp fabric). Treated wood (Act 3) takes TFMG's creosote. Sheet metal, metal posts and IE concrete are
+    kept as looks; folding them into Chipped groups is a follow-up.

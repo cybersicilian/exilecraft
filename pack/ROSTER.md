@@ -163,6 +163,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Create Crafts & Additions | `createaddition` | neoforge-1.21.1-1.7.2 | MIT |  |
+| Immersive Engineering | `immersiveengineering` | 12.4.2-194 | LicenseRef-Blus-License-of-Common-Sense | Acts 3 to 6 (Ian, 2026-11-29, #329): overhead wire (LV 3, MV 4, HV 9 with aluminum), treated wood, the coke oven and blast furnace (the one steel, Act 4), core samples and the excavator (finite veins, Act 6). Every other machine, its guns, tools, armour, logistics, hemp and fluids are cut; its metals merge into the pack's (ledger family `immersive-engineering`, #796). Recipe dedup is #797 |
 | Create: New Age | `create-new-age` | 1.2.0+mc1.21.1 | BSD-3-Clause |  |
 | Create: Power Grid | `power-grid` | 0.6.2 | Apache-2.0 |  |
 | Create: Diesel Generators | `create-diesel-generators` | 1.21.1-1.3.16 | MIT |  |

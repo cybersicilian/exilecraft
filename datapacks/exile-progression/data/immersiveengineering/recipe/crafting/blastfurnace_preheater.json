@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "scs",
+    "sbs"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:sheetmetals/iron"
+    },
+    "c": {
+      "item": "immersiveengineering:coil_lv"
+    },
+    "b": {
+      "tag": "c:bricks"
+    }
+  },
+  "result": {
+    "id": "immersiveengineering:blastfurnace_preheater",
+    "count": 1
+  },
+  "_comment": "#796: an LV coil heats it; the cut furnace heater and fluid pipe are gone"
+}
