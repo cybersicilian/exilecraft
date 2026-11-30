@@ -162,6 +162,16 @@ def ledger() -> tuple[list[list], dict]:
     return rows, stats
 
 
+def tiers() -> dict[str, dict]:
+    """The tier ladder (ladder/<pillar>.json): pillar -> act -> {verb, materials, gate, status, issue}."""
+    out = {}
+    for f in sorted(glob.glob(str(PROG / "ladder" / "*.json"))):
+        doc = json.loads(Path(f).read_text(encoding="utf-8"))
+        out[doc.get("pillar", Path(f).stem)] = {k: {x: c.get(x) for x in ("verb", "materials", "gate", "status", "issue")}
+                                                for k, c in doc.get("acts", {}).items()}
+    return out
+
+
 def build() -> dict[str, str]:
     subs, matrix_stats = subsystems()
     rows, ledger_stats = ledger()
@@ -176,6 +186,7 @@ def build() -> dict[str, str]:
                         ["School opens", "Foci (Magic tab)", "Tome and ink", "Summoning", "Accessory", "Built today"]),
         "materials": materials(),
         "subsystems": subs,
+        "tiers": tiers(),
         "weave": {"industry": weave.get("industry", {}), "handoffs": weave.get("handoffs", [])},
         "stats": {"matrix": matrix_stats, "ledger": ledger_stats},
     }
