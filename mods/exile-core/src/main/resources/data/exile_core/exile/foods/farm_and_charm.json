@@ -180,15 +180,6 @@
     "tier": "raw",
     "group": "fruit"
   },
-  "farm_and_charm:oat_pancake": {
-    "calories": 300,
-    "carbs": 10,
-    "protein": 2,
-    "fat": 2,
-    "vitamins": 1,
-    "tier": "cooked",
-    "group": "bread"
-  },
   "farm_and_charm:oatmeal_with_strawberries": {
     "calories": 60,
     "carbs": 3,

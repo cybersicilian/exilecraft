@@ -2,10 +2,10 @@ package com.cybersicilian.exile_core.automata;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.automata.Automaton;
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -59,8 +59,7 @@ public final class CellSlot {
         if (!old.isEmpty() && !p.addItem(old)) p.drop(old, false);
         int r = Automata.charge(in);
         golem.level().playSound(null, golem.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1f, r > 0 ? 1.4f : 0.6f);
-        p.displayClientMessage(Component.translatable(r > 0 ? "exile_core.automata.slotted" : "exile_core.automata.slotted_flat",
-                golem.getDisplayName(), r, Automaton.minutesLeft(r)), true);
+        Cue.glance(p, golem.getEyePosition().add(0, 0.5, 0), Cue.Gauge.FUEL, r / (double) Automaton.CAPACITY, in);   // its charge
         if (r > 0 && !(p instanceof FakePlayer)) {
             String key = "automaton:" + BuiltInRegistries.ENTITY_TYPE.getKey(golem.getType());
             if (!ExileXp.of(p).progress().seen(key)) ExileXp.awardFirst(p, Skill.ENGINEERING, FIRST_XP, key);

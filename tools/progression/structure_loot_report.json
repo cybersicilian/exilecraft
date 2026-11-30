@@ -9,7 +9,7 @@
    "the Otherside": 6,
    "the Twilight Forest": 44
   },
-  "hand_made_bases": 67,
+  "hand_made_bases": 68,
   "graded_by_ring": 687
  },
  "tables": {
@@ -488,7 +488,7 @@
     7
    ],
    "changes": [
-    "late alexscaves:burrowing_arrow",
+    "cut alexscaves:burrowing_arrow",
     "late alexscaves:cave_tablet",
     "late alexscaves:dark_tatters",
     "late alexscaves:guano",
@@ -502,11 +502,11 @@
    "base": "mod",
    "place": "overworld",
    "kind": "chest",
-   "tier": 2,
+   "tier": 5,
    "acts": [
     0,
     2,
-    3,
+    4,
     5,
     7
    ],
@@ -527,11 +527,11 @@
    "base": "mod",
    "place": "overworld",
    "kind": "chest",
-   "tier": 2,
+   "tier": 5,
    "acts": [
     0,
     2,
-    3,
+    4,
     5,
     7
    ],
@@ -559,11 +559,11 @@
    "base": "mod",
    "place": "overworld",
    "kind": "chest",
-   "tier": 2,
+   "tier": 5,
    "acts": [
     0,
     2,
-    3,
+    4,
     5,
     7
    ],
@@ -583,7 +583,7 @@
    "base": "mod",
    "place": "overworld",
    "kind": "chest",
-   "tier": 2,
+   "tier": 3,
    "acts": [
     0,
     2,
@@ -592,6 +592,8 @@
     7
    ],
    "changes": [
+    "cut alexscaves:polarity_armor_trim_smithing_template",
+    "cut alexscaves:seeking_arrow",
     "enchant stripped minecraft:book",
     "gear minecraft:arrow",
     "gear minecraft:iron_boots",
@@ -599,12 +601,10 @@
     "late alexscaves:cave_tablet",
     "late alexscaves:metal_swarf",
     "late alexscaves:notor_gizmo",
-    "late alexscaves:polarity_armor_trim_smithing_template",
     "late alexscaves:raw_azure_neodymium",
     "late alexscaves:raw_scarlet_neodymium",
     "late alexscaves:scarlet_neodymium_ingot",
     "late alexscaves:scrap_metal",
-    "late alexscaves:seeking_arrow",
     "late alexscaves:telecore",
     "late minecraft:iron_ingot",
     "late minecraft:raw_iron",
@@ -613,32 +613,31 @@
   },
   "alexscaves:chests/toxic_ruins": {
    "from": "alexscaves-1.1.3-neoforge+1.21.1.jar",
-   "base": "mod",
+   "base": "saved base",
    "place": "overworld",
    "kind": "chest",
-   "tier": 5,
+   "tier": 8,
    "acts": [
     0,
     2,
     4,
-    5,
-    7
+    6,
+    8
    ],
    "changes": [
     "late alexscaves:cave_tablet",
     "late alexscaves:cinder_block",
     "late alexscaves:cinder_brick",
     "late alexscaves:green_soylent",
-    "late alexscaves:hazmat_boots",
-    "late alexscaves:hazmat_chestplate",
-    "late alexscaves:hazmat_leggings",
-    "late alexscaves:hazmat_mask",
     "late alexscaves:radon_bottle",
     "late alexscaves:slam",
     "late alexscaves:spelunkie",
     "late alexscaves:uranium_rod",
     "late alexscaves:waste_drum",
-    "late minecraft:music_disc_11"
+    "late cataclysm:enderite_ingot",
+    "late minecraft:ender_pearl",
+    "late minecraft:music_disc_11",
+    "late minecraft:shulker_shell"
    ]
   },
   "alexscaves:chests/underground_cabin": {
@@ -646,10 +645,10 @@
    "base": "mod",
    "place": "overworld",
    "kind": "chest",
-   "tier": 1,
+   "tier": 2,
    "acts": [
     0,
-    1,
+    2,
     3,
     5,
     7
@@ -687,11 +686,11 @@
    "base": "mod",
    "place": "overworld",
    "kind": "chest",
-   "tier": 2,
+   "tier": 5,
    "acts": [
     0,
     2,
-    3,
+    4,
     5,
     7
    ],
@@ -723,7 +722,7 @@
    "base": "mod",
    "place": "overworld",
    "kind": "chest",
-   "tier": 2,
+   "tier": 3,
    "acts": [
     0,
     2,
@@ -759,13 +758,13 @@
    "base": "mod",
    "place": "overworld",
    "kind": "chest",
-   "tier": 5,
+   "tier": 8,
    "acts": [
     0,
     2,
     4,
-    5,
-    7
+    6,
+    8
    ],
    "changes": [
     "late alexscaves:cave_book",
@@ -777,10 +776,10 @@
    "base": "mod",
    "place": "overworld",
    "kind": "chest",
-   "tier": 1,
+   "tier": 2,
    "acts": [
     0,
-    1,
+    2,
     3,
     5,
     7
@@ -3597,6 +3596,7 @@
     7
    ],
    "changes": [
+    "late exposure:black_and_white_film",
     "late minecraft:blue_stained_glass_pane",
     "late minecraft:green_stained_glass_pane",
     "late minecraft:red_stained_glass_pane"
@@ -9032,9 +9032,9 @@
    ],
    "changes": [
     "cut neovitae:hellforged_parts",
+    "cut neovitae:ingot_hellforged",
     "cut neovitae:upgrade_tome",
     "late minecraft:nether_star",
-    "late neovitae:ingot_hellforged",
     "late neovitae:standard_key"
    ]
   },
@@ -9209,9 +9209,11 @@
     "cut neovitae:hellforged_dust",
     "cut neovitae:hellforged_parts",
     "cut neovitae:holy_water_anointment_2",
+    "cut neovitae:ingot_hellforged",
     "cut neovitae:looting_anointment_2",
     "cut neovitae:melee_anointment_2",
     "cut neovitae:quick_draw_anointment_2",
+    "cut neovitae:raw_demonite",
     "cut neovitae:smelting_anointment_l",
     "cut neovitae:strong_tau",
     "cut neovitae:upgrade_tome",
@@ -9229,8 +9231,6 @@
     "late minecraft:raw_gold",
     "late minecraft:raw_iron",
     "late minecraft:redstone",
-    "late neovitae:ingot_hellforged",
-    "late neovitae:raw_demonite",
     "late neovitae:standard_key"
    ]
   },
@@ -9251,6 +9251,7 @@
     "cut neovitae:advanced_cutting_fluid",
     "cut neovitae:bow_power_anointment_3",
     "cut neovitae:bow_velocity_anointment_3",
+    "cut neovitae:dungeon_ore",
     "cut neovitae:hellforged_dust",
     "cut neovitae:hellforged_parts",
     "cut neovitae:hellforged_resonator",
@@ -9283,7 +9284,6 @@
     "late minecraft:netherite_scrap",
     "late minecraft:raw_gold",
     "late minecraft:raw_iron",
-    "late neovitae:dungeon_ore",
     "late neovitae:standard_key"
    ]
   },
@@ -9549,6 +9549,7 @@
    ],
    "changes": [
     "cut neovitae:animus_mote",
+    "cut neovitae:raw_demonite",
     "cut neovitae:strong_tau",
     "cut neovitae:weak_tau",
     "emerald->coin",
@@ -9556,7 +9557,6 @@
     "late minecraft:raw_gold",
     "late minecraft:raw_iron",
     "late neovitae:mine_entrance_key",
-    "late neovitae:raw_demonite",
     "late neovitae:standard_key",
     "late neovitae:sulfur"
    ]
@@ -9642,6 +9642,8 @@
    ],
    "changes": [
     "cut neovitae:animus_mote",
+    "cut neovitae:ingot_hellforged",
+    "cut neovitae:raw_demonite",
     "cut neovitae:strong_tau",
     "emerald->coin",
     "gear minecraft:diamond_chestplate",
@@ -9649,9 +9651,7 @@
     "gear minecraft:diamond_sword",
     "late minecraft:diamond",
     "late minecraft:netherite_scrap",
-    "late neovitae:ingot_hellforged",
     "late neovitae:mine_entrance_key",
-    "late neovitae:raw_demonite",
     "late neovitae:standard_key"
    ]
   },
@@ -14562,7 +14562,6 @@
    ],
    "changes": [
     "late minecraft:hanging_roots",
-    "late species:bone_spike",
     "late species:fossilized_footprint",
     "late species:fossilized_plant",
     "late species:fossilized_shell",

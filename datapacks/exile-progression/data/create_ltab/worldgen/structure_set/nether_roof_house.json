@@ -1,0 +1,16 @@
+{
+  "_comment": "Bosses family, world generation #40: switched off, a cottage on the Nether roof, above the bedrock ceiling the Nether acts never reach. frequency 0 keeps the set valid.",
+  "structures": [
+    {
+      "structure": "create_ltab:nether_roof_house",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 646292523,
+    "spacing": 64,
+    "separation": 16,
+    "frequency": 0.0
+  }
+}

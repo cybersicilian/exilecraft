@@ -97,11 +97,7 @@
       "kind": "flask",
       "seconds": 20,
       "charges": 3,
-      "attribute": {
-        "id": "minecraft:generic.attack_damage",
-        "amount": 0.1,
-        "operation": "add_multiplied_total"
-      },
+      "custom": true,
       "act": 2,
       "ingredients": [
         "ember_pepper",

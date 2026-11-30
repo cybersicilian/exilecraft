@@ -4,13 +4,16 @@ import com.cybersicilian.exile.rules.Accessories;
 import com.cybersicilian.exile_core.accessory.AccessoryPool;
 import com.cybersicilian.exile_core.inventory.AccessorySlots;
 import com.cybersicilian.exile_core.inventory.BackSlot;
+import com.cybersicilian.exile_core.spellcraft.Concentrating;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
@@ -21,7 +24,8 @@ import top.theillusivec4.curios.common.inventory.CurioSlot;
 
 /**
  * Curios (9.6.1) as the pack's accessories: its {@code back} slot is the {@link BackSlot} (where a pack is worn, and
- * where right-clicking the elytra puts it), and its slots are the inventory's accessory column: the back slot, the
+ * where right-clicking the elytra puts it), a worn {@link Concentrating#SPELLGUARD} charm holds concentration (#550),
+ * and its slots are the inventory's accessory column: the back slot, the
  * {@code curio} pool shown at its full size ({@link Accessories#POOL_MAX}, the places not open yet blocked), then any
  * other visible slot types, in Curios' order.
  * The only common class that names Curios; loaded only with it.
@@ -35,6 +39,12 @@ public final class CuriosAccessories implements AccessorySlots.Source {
         BackSlot.provide(CuriosAccessories::back);
         BackSlot.provideWear(CuriosAccessories::wear);
         AccessorySlots.provide(new CuriosAccessories());
+        Concentrating.spellguard(p -> worn(p, Concentrating.SPELLGUARD));
+    }
+
+    /** Whether {@code entity} wears an item of {@code tag} in any Curios slot. */
+    static boolean worn(LivingEntity entity, TagKey<Item> tag) {
+        return CuriosApi.getCuriosInventory(entity).flatMap(h -> h.findFirstCurio(s -> s.is(tag))).isPresent();
     }
 
     private static ItemStack back(LivingEntity entity) {

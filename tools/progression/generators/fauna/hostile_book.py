@@ -313,6 +313,25 @@ BOOK = {
                                     "Shambles out of the undergrowth at you."),
     "variantsandventures:verdant": ("A skeleton that the jungle has taken root in.",
                                     "Lurks in the jungle and shoots from cover."),
+    # --- Naturalist's switched-off animals (one animal, one mod): pages kept for spawn eggs and kin ---------------
+    "naturalist:butterfly": ("A plain butterfly, of a kind these lands no longer keep.",
+                             "Never wild here: Bok's butterflies are the pack's butterflies. Only its spawn egg makes one."),
+    "naturalist:caterpillar": ("It would have been a butterfly, had there been any of its kind to lay it.",
+                               "Never wild here: it hatches only from Naturalist's butterfly, which is off. Bok's "
+                               "caterpillars take its place."),
+    "naturalist:crab": ("A beach crab, outnumbered by its cousins.",
+                        "Never wild here: the beaches keep Quark's and Friends&Foes' crabs. Only its spawn egg makes one."),
+    "naturalist:dragonfly": ("A dragonfly of the reeds, whose wings no spider ever wanted.",
+                             "Never wild here: Critters and Companions' dragonfly is the pack's dragonfly. Only its "
+                             "spawn egg makes one."),
+    "naturalist:duck": ("A river duck, of a breed the rivers lost to the mallard.",
+                        "Never wild here: Duckling's ducks are the pack's ducks, and its meat and eggs merge into "
+                        "theirs. Only its spawn egg makes one."),
+    "naturalist:rat": ("A wild rat, the kind that lives in the woods and keeps out of towns.",
+                       "Never wild here: Exile Legends' rat, the one that raids food stores, is the pack's rat. Only "
+                       "its spawn egg makes one."),
+    "naturalist:turkey": ("A wild turkey, in a land whose turkeys are farmed.",
+                          "Never wild here: Hybrid Birds' turkey is the pack's turkey. Only its spawn egg makes one."),
 }
 
 # Wave 3 (Spawn, Species) keeps its lines in fauna_wave3_book.py; merged here so every consumer reads one BOOK.

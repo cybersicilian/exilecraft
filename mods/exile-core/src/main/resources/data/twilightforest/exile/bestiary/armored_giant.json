@@ -1,0 +1,12 @@
+{
+  "entity": "twilightforest:armored_giant",
+  "kind": "monster",
+  "act": 7,
+  "habitat": [
+    "twilightforest:giant_house",
+    "twilightforest:troll_cave"
+  ],
+  "drops": "twilightforest:entities/armored_giant",
+  "lore": "exile_core.bestiary.twilightforest.armored_giant.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.armored_giant.behaviour"
+}

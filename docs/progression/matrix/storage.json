@@ -39,7 +39,8 @@
           "takes": [
             {"from": "oritech:atomic", "via": "part", "what": "prometheum in the quantum ring, spatial IO port and wireless receiver", "items": ["oritech:prometheum_ingot", "ae2:quantum_ring"]},
             {"from": "ae2:network", "via": "part", "what": "processors, energy cells and dense cable"},
-            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"}
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 65"},
+            {"from": "celestech:stellar", "via": "part", "what": "the quantum ring entangles through a CelesTech quantum circuit (weave, #759)", "items": ["celestech:quantum_circuit", "ae2:quantum_ring"]}
           ]}
       }
     },

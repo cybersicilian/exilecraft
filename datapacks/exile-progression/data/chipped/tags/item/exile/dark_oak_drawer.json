@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:dark_oak_drawer",
-    "furniture:dark_oak_dresser",
-    "handcrafted:dark_oak_drawer"
+    {
+      "id": "candlelight:dark_oak_drawer",
+      "required": false
+    },
+    {
+      "id": "furniture:dark_oak_dresser",
+      "required": false
+    },
+    {
+      "id": "handcrafted:dark_oak_drawer",
+      "required": false
+    }
   ]
 }

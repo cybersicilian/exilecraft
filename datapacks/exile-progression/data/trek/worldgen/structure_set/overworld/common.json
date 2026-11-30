@@ -1,0 +1,62 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): removed trek:overworld/common/well_pillager_small, trek:overworld/common/well (duplicates; see the ledger's replaced_by).",
+  "placement": {
+    "exclusion_zone": {
+      "chunk_count": 6,
+      "other_set": "minecraft:villages"
+    },
+    "frequency": 1,
+    "frequency_reduction_method": "default",
+    "salt": 98700001,
+    "separation": 12,
+    "spacing": 24,
+    "spread_type": "linear",
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "trek:overworld/common/cooking_pork",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/common/elven_pillars",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/common/frozen_remains",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/common/mushroom_house",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/common/ruins",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/common/small_desert_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/common/small_swamp_ruins",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/common/smoldering_altar",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/common/strange_stone",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/common/termite_hill",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/common/two_woods",
+      "weight": 1
+    }
+  ]
+}

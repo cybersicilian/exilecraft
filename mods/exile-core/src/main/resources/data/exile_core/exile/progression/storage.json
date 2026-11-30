@@ -4181,11 +4181,8 @@
     },
     {
       "id": "sophisticatedbackpacks:auto_smelting_upgrade",
-      "act": 6,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 38,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:auto_smoking_upgrade",
@@ -4397,11 +4394,8 @@
     },
     {
       "id": "sophisticatedbackpacks:smelting_upgrade",
-      "act": 1,
-      "change": "hook",
-      "skill": "tailoring",
-      "level": 5,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "sophisticatedbackpacks:smithing_upgrade",

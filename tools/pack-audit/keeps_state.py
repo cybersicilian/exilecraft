@@ -14,6 +14,12 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+# Mods that do not depend on Exile Core cannot use the annotation; their block entities are exempted here, with why.
+EXEMPT = {
+    "RampBlockEntity": "Exile Ramps has no Core dependency; its material already travels on the item through its own "
+                       "data components, and the unit is where the ramp was placed",
+    "FishDisplayBlockEntity": "the Tide fork (a third-party mod) has no Core dependency; the displayed fish drops",
+}
 CLASS = re.compile(r"^(?:@\S+\s+)*public\s+(abstract\s+)?(?:final\s+)?class\s+(\w+)\s+extends\s+(\w+)(?:<[^>]*>)?"
                    r"(?:\s+implements\s+([^{]+))?\s*\{", re.M)
 
@@ -31,7 +37,7 @@ def scan(root=ROOT):
                 "abstract": bool(abstract),
                 "parent": parent,
                 "keeps": bool(impl and re.search(r"\bKeepsState\b", impl)),
-                "exempt": "@KeepsState.Exempt(" in text[max(0, m.start() - 400):m.start()],
+                "exempt": name in EXEMPT or "@KeepsState.Exempt(" in text[max(0, m.start() - 400):m.start()],
             }
     return classes
 

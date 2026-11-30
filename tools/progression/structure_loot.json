@@ -302,7 +302,7 @@
       7
     ],
     [
-      "_comment: Alex's Caves by cave (generators/depths/gen_alexscaves.py)",
+      "_comment: Alex's Caves by cave depth (generators/depths/gen_alexscaves.py, #574): Primordial 2, Magnetic 3, Abyssal 4, Candy 5, Forlorn 6, Toxic 8",
       0
     ],
     [
@@ -319,19 +319,19 @@
     ],
     [
       "alexscaves:chests/gingerbread_town",
-      2
+      5
     ],
     [
       "alexscaves:chests/licowitch_tower*",
-      2
+      5
     ],
     [
       "alexscaves:chests/magnetic_ruins",
-      2
+      3
     ],
     [
       "alexscaves:chests/toxic_ruins",
-      5
+      8
     ],
     [
       "alexscaves:chests/underground_cabin_abyssal_chasm",
@@ -339,7 +339,7 @@
     ],
     [
       "alexscaves:chests/underground_cabin_candy_cavity",
-      2
+      5
     ],
     [
       "alexscaves:chests/underground_cabin_forlorn_hollows",
@@ -347,7 +347,7 @@
     ],
     [
       "alexscaves:chests/underground_cabin_magnetic_caves",
-      2
+      3
     ],
     [
       "alexscaves:chests/underground_cabin_primordial_caves",
@@ -355,11 +355,11 @@
     ],
     [
       "alexscaves:chests/underground_cabin_toxic_caves",
-      5
+      8
     ],
     [
       "alexscaves:chests/*",
-      1
+      2
     ],
     [
       "_comment: Trek by rarity (generators/bosses/gen_trek.py)",

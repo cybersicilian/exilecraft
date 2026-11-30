@@ -116,7 +116,7 @@ public final class SkillPassives {
     public void onBreed(BabyEntitySpawnEvent e) {
         if (!(e.getCausedByPlayer() instanceof ServerPlayer p) || p instanceof FakePlayer || e.getChild() == null
                 || !(e.getParentA() instanceof Animal a) || !(e.getParentB() instanceof AgeableMob b)
-                || !(a.level() instanceof ServerLevel level) || !chance(p, "farming.breeding")) return;
+                || !(a.level() instanceof ServerLevel level) || !chance(p, "husbandry.breeding")) return;
         AgeableMob twin = a.getBreedOffspring(level, b);
         if (twin == null) return;
         twin.setBaby(true);
@@ -135,7 +135,7 @@ public final class SkillPassives {
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onShieldBlock(LivingShieldBlockEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !e.getBlocked()) return;
-        double spared = Mth.clamp(ExileSkills.bonus(p, "defense.block"), 0.0, 1.0);
+        double spared = Mth.clamp(ExileSkills.bonus(p, "sentinel.block"), 0.0, 1.0);
         if (spared > 0) e.setShieldDamage((float) (e.shieldDamage() * (1.0 - spared)));
     }
 

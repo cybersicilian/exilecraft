@@ -370,6 +370,14 @@ player (up to 12).
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Regent's Ember: one per player present (ladder-wide).
+- Phases: three at rung 5 and up (#181).
+- The built slag wave is cut.
+
+The questions as the planning pass left them:
+
 1. **Phases.** #181 says both rung-5 bosses need three phases; the Bosses table gives Acts 5 to 9 two, with
    Dissonant adding a third. This plan follows the table. Options: (a) keep that; (b) make the Overpour a Standard
    third phase and give Dissonant a new one.

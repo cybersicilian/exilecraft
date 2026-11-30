@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "furniture:oak_shutter",
-    "mcwwindows:oak_louvered_shutter",
-    "mcwwindows:oak_shutter"
+    {
+      "id": "furniture:oak_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:oak_louvered_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:oak_shutter",
+      "required": false
+    }
   ]
 }

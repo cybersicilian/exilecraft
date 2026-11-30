@@ -1,3 +1,29 @@
+# Triage backlog
+
+## Moved from HANDOFF.md Triage (2026-11-29)
+
+Agents:
+- #77 then #78, #82, #83, #85, #87 (review and merge, Ian): the Exile Core slices; done when merged and a dev client plays each system once.
+The rest of the agents' backlog: [docs/handoff/triage-backlog.md](docs/handoff/triage-backlog.md).
+
+Human (Ian):
+- #3 small: make the Prism instance and register it in Modlab.
+- #9 medium: Frontier's client playtest (seven checks listed on the issue; needs the Mac's client).
+- #179 small (needs the client slot free): boot a separate client test instance to a singleplayer world with every mod and exile_compat; add BOOT_CLIENT=1 to boot-test.sh; done when BOOT-TEST.md records it.
+- #178 medium: restore the Immersive Portals and Sable hooks a later overwrite discards (ChunkMap.getPlayers first); done when each is patched or recorded harmless.
+- #150 small: play-test Immersive Portals with Sable ships and Create contraptions in the first-look client (exile_compat, Immersive Portals and the spark config in the instance); done when each check in the issue is noted in BOOT-TEST.md.
+- #89 small: review the Magic tab (one magic system on Iron's Spells, foci, constructs, accessories).
+- #58 small: review the flora, fauna and food draft.
+- #63 small: review the Alchemy tab (roster, cauldron map, Alchemy as its own skill; flask and draught properties now verbs).
+
+Agents: #478 medium (gun turret): `claude/gunsmithing` merged on 29 Nov, so it is unblocked.
+
+**Agents can pick up:**
+1. [#243](https://github.com/cybersicilian/friendsgiving-mc-27/issues/243) — small — land the arrival GameTest from its patch on `user/Ian`, guard Core's `ledger_hud` login payload for mock players, and fix the stale resident docs. Done when `:exile-frontier:runGameTestServer` passes with the mock player.
+2. [#1](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1) — medium — establish Java 25, locate or install Minecraft, register Modlab, build and run the client.
+
+**Needs a human:**
+
 # Triage backlog (agents)
 
 Moved out of HANDOFF.md's Triage on 2026-11-29 (size limit); HANDOFF.md keeps the next handful. Each line is also in Open work.

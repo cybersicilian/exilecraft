@@ -14,6 +14,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.tools.definition.module.material.ToolPartsHook;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
@@ -30,6 +31,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
  *
  * <p>Gear the Tinker Station still builds (armor, arrows) takes its parts' grade when any part was made by hand: the
  * station fires {@code ItemCraftedEvent} with its own inventory before it uses up the parts, so they are there to read.
+ * A part swapped onto a built tool there re-grades it by the new part ({@link PartGrades}).
  */
 public final class ForgedTools {
     public static final ModifierId FIT_LOOSE = new ModifierId(ExileTinkers.id("fit_loose"));
@@ -45,8 +47,13 @@ public final class ForgedTools {
             return;
         }
         Container inventory = event.getInventory();
+        if (PartGrades.onSwap(inventory, result)) {
+            return;   // a part swapped on a built tool: re-graded by the new part
+        }
+        // Building: the station's inputs (after its tool slot) hold the parts in the tool's part order.
+        int count = ToolPartsHook.parts(((IModifiable) result.getItem()).getToolDefinition()).size();
         List<ItemStack> parts = new ArrayList<>();
-        for (int i = 0; i < inventory.getContainerSize(); i++) {
+        for (int i = 1; i <= count && i < inventory.getContainerSize(); i++) {
             parts.add(inventory.getItem(i));
         }
         if (parts.stream().noneMatch(p -> !p.isEmpty() && p.has(Forge.FORGED.get()))) {
@@ -64,11 +71,16 @@ public final class ForgedTools {
         List<ForgeQuality> out = new ArrayList<>();
         for (ItemStack part : parts) {
             if (!part.isEmpty()) {
-                Forged forged = part.get(Forge.FORGED.get());
-                out.add(forged == null ? ForgeQuality.PLAIN : forged.quality());
+                out.add(gradeOf(part));
             }
         }
         return out;
+    }
+
+    /** One part's grade: its stamp's, or Plain for a part nobody worked by hand. */
+    public static ForgeQuality gradeOf(ItemStack part) {
+        Forged forged = part.get(Forge.FORGED.get());
+        return forged == null ? ForgeQuality.PLAIN : forged.quality();
     }
 
     /** The grade a tool takes from these parts and, when it was fitted by hand, this fit. */
@@ -77,8 +89,13 @@ public final class ForgedTools {
         return fit.map(f -> ToolGrade.of(grades, f)).orElseGet(() -> ToolGrade.ofParts(grades));
     }
 
-    /** Adds the modifiers the parts and fit call for to a freshly built tool; true when it changed. */
+    /**
+     * Adds the modifiers the parts (in the tool's part order) and fit call for to a freshly built tool, and records
+     * the parts' grades for a later part swap ({@link PartGrades}). Always true: the record is a change, so callers
+     * write the tool back.
+     */
     public static boolean apply(ToolStack tool, List<ItemStack> parts, Optional<ForgeQuality> fit) {
+        PartGrades.record(tool, parts, fit);
         ForgeQuality quality = grade(parts, fit);
         Optional<Temper> temper = Optional.empty();
         for (ItemStack part : parts) {
@@ -87,21 +104,15 @@ public final class ForgedTools {
                 temper = forged.temper();
             }
         }
-        boolean changed = false;
         if (quality != ForgeQuality.PLAIN) {
-            changed |= add(tool, qualityModifier(quality));
+            add(tool, qualityModifier(quality));
             if (quality == ForgeQuality.MASTERWORK) {
-                changed |= add(tool, TinkersModifiers.SOCKET);
+                add(tool, TinkersModifiers.SOCKET);
             }
         }
-        if (temper.isPresent()) {
-            changed |= add(tool, temperModifier(temper.get()));
-        }
-        Optional<ModifierId> look = fit.flatMap(ForgedTools::fitModifier);
-        if (look.isPresent()) {
-            changed |= add(tool, look.get());
-        }
-        return changed;
+        temper.ifPresent(t -> add(tool, temperModifier(t)));
+        fit.flatMap(ForgedTools::fitModifier).ifPresent(look -> add(tool, look));
+        return true;
     }
 
     /** The look a fit leaves: none for a Superior or better fit, loose down to Plain, askew for Rough. */
@@ -120,11 +131,9 @@ public final class ForgedTools {
         return new ModifierId(ExileTinkers.id("temper_" + temper.id()));
     }
 
-    private static boolean add(ToolStack tool, ModifierId id) {
-        if (tool.getUpgrades().getLevel(id) > 0) {
-            return false;
+    private static void add(ToolStack tool, ModifierId id) {
+        if (tool.getUpgrades().getLevel(id) == 0) {
+            tool.addModifier(id, 1);
         }
-        tool.addModifier(id, 1);
-        return true;
     }
 }

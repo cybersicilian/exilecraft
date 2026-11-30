@@ -4,7 +4,9 @@ import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
+import com.cybersicilian.exile_core.cue.Words;
 import com.cybersicilian.exile_core.world.weather.WeatherEvents;
 import com.cybersicilian.exile_legends.folk.Folk;
 import com.cybersicilian.exile_legends.folk.FolkData;
@@ -22,7 +24,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -82,7 +83,8 @@ public final class ReliefHooks implements TownEvents.Listener {
         }
         data.setDirty();
         Towns.chronicle(server, town, "disaster_" + d.word, Map.of("town", s.name), List.of(), true);
-        tell(server, town, Component.translatable("exile_legends.relief.struck." + d.word, s.name).withStyle(ChatFormatting.RED));
+        neighboursAid(server, town, data.relief(s.id));
+        tell(server, town, s.name, Component.translatable("exile_legends.relief.struck." + d.word, s.name));
         return true;
     }
 
@@ -139,6 +141,37 @@ public final class ReliefHooks implements TownEvents.Listener {
         SettlementData.get(server).setDirty();
     }
 
+    /**
+     * Neighbours send aid (#511): each town on the road with stock above its own target sends part of its surplus
+     * toward the struck town's relief asks, up to half of each ask, and the two towns' standing rises. Goods move
+     * between the towns' market stocks at once; the carts are the road's own traffic.
+     */
+    static void neighboursAid(MinecraftServer server, SettlementData.Town town, List<Ask> asks) {
+        Settlement s = town.settlement;
+        TownTies ties = TownTies.get(server);
+        for (SettlementData.Town n : neighbours(server, town)) {
+            Settlement from = n.settlement;
+            List<String> sent = new ArrayList<>();
+            for (Ask a : asks) {
+                Optional<com.cybersicilian.exile_commons.economy.Commodity> c = DailyTick.goods.get(a.commodity);
+                if (c.isEmpty()) continue;
+                int aided = a.delivered - a.givers.values().stream().mapToInt(Integer::intValue).sum();
+                int amount = ReliefRules.aid(from.market.stock(a.commodity), from.target(c.get()), a.amount, aided);
+                if (amount <= 0) continue;
+                from.market.addStock(a.commodity, -amount);
+                s.market.addStock(a.commodity, amount);
+                a.delivered += amount;
+                sent.add(amount + " " + a.commodity);
+            }
+            if (sent.isEmpty()) continue;
+            ties.raise(s.id, from.id, ReliefRules.AID_STANDING);
+            Towns.chronicle(server, town, "relief_sent", Map.of("from", from.name, "town", s.name,
+                    "what", String.join(" and ", sent)), List.of(), false);
+        }
+        ReeveData.get(server).setDirty();
+        SettlementData.get(server).setDirty();
+    }
+
     /** The towns joined to this one by road, rail or river (Legends' road links). */
     static List<SettlementData.Town> neighbours(MinecraftServer server, SettlementData.Town town) {
         SettlementData data = SettlementData.get(server);
@@ -165,11 +198,12 @@ public final class ReliefHooks implements TownEvents.Listener {
         return String.join(", ", out.subList(0, out.size() - 1)) + " and " + out.get(out.size() - 1);
     }
 
-    private static void tell(MinecraftServer server, SettlementData.Town town, Component line) {
+    /** News from a struck town: a sealed letter from its reeve to every player within reach (docs/feedback.md). */
+    private static void tell(MinecraftServer server, SettlementData.Town town, String townName, Component line) {
         ServerLevel level = Towns.level(server, town);
         double r2 = (double) HEARD_WITHIN * HEARD_WITHIN;
         for (ServerPlayer p : level.players()) {
-            if (p.blockPosition().distSqr(town.center) <= r2) p.sendSystemMessage(line);
+            if (p.blockPosition().distSqr(town.center) <= r2) Words.letter(p, townName, "The reeve of " + townName, line);
         }
     }
 }

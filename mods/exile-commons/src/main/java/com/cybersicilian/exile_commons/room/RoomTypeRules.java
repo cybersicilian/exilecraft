@@ -47,6 +47,9 @@ public final class RoomTypeRules {
         FURNITURE.put(RoomType.GRAVE, Map.of("coffin", 3.0, "headstone", 2.0, "candle", 0.5, "lamp", 0.5));
         // Exile Command's command post (data/exile_commons/exile/furniture/commons.json).
         FURNITURE.put(RoomType.COMMAND_POST, Map.of("command_post", 6.0));
+        // Exhibits: hunt trophies (Core's hunt.json also hints "museum"), display cases, skulls; fish mounts, fossils
+        // and photographs are the rows the angling, rockhounding and camera furniture fill (#365).
+        FURNITURE.put(RoomType.MUSEUM, Map.of("trophy", 2.0, "fish_mount", 2.0, "fossil", 2.0, "photo", 1.0));
         FURNITURE.put(RoomType.TOMB, Map.of("coffin", 2.5, "headstone", 1.0, "candle", 0.5, "lamp", 0.5));
         // Fuzs' Trading Post (data/exile_commons/exile/furniture/commons.json). A shop's fittings count as much here as
         // in a shop, so a room with the post always reads as the hall once it is big enough.

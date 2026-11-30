@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:crimson_shelf",
-    "dustydecorations:crimson_large_shelf",
-    "handcrafted:crimson_shelf"
+    {
+      "id": "candlelight:crimson_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:crimson_large_shelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:crimson_shelf",
+      "required": false
+    }
   ]
 }

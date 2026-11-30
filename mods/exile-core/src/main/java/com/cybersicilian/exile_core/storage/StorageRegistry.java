@@ -51,9 +51,13 @@ public final class StorageRegistry {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileCore.MODID);
 
-    /** Every vanilla wood with planks, in vanilla's order. A crate exists for each (logical completion). */
+    /**
+     * Every vanilla wood with planks, in vanilla's order, then the pack's own. A crate exists for each (logical
+     * completion); a crate block is registered even when its wood's mod is absent, its recipe carries a mod_loaded
+     * condition (as the stumps' do). Third-party woods: #166 follow-up.
+     */
     public static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak",
-            "mangrove", "cherry", "bamboo", "crimson", "warped");
+            "mangrove", "cherry", "bamboo", "crimson", "warped", "redwood");
     private static final List<String> NETHER_WOODS = List.of("crimson", "warped");
 
     // --- stockpiles ---

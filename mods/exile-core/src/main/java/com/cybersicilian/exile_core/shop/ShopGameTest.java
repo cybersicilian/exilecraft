@@ -6,6 +6,8 @@ import com.mojang.authlib.GameProfile;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,6 +18,7 @@ import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.GameType;
@@ -40,6 +43,13 @@ public final class ShopGameTest {
 
     private static final long DIAMOND = 50;
     private static volatile boolean buyerRegistered;
+
+    /** Marks the test's stand-in forgeries, which the purse refuses as Exile Commons refuses its forged coins. */
+    private static final String FORGED = "exile_core_test_forged";
+
+    static {
+        Purse.refuse(s -> s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(FORGED));
+    }
 
     private ShopGameTest() {}
 
@@ -207,5 +217,29 @@ public final class ShopGameTest {
         if (onCounter(p, Items.DIAMOND) != 2 || Purse.balance(p) != 0) helper.fail("A failed buy still sold the counter");
         assertPaymentEmpty(helper, p);
         helper.succeed();
+    }
+
+    /** A stack the purse refuses (a forged coin) pays no trader, though the price ignores components (#506). */
+    @GameTest(template = "empty")
+    public static void aRefusedCoinPaysNoTrader(GameTestHelper helper) {
+        MerchantOffer bread = offer(Items.GOLD_NUGGET, 4, Items.BREAD, 8);
+        ServerPlayer p = open(helper, bread);
+        MerchantMenu m = (MerchantMenu) p.containerMenu;
+        CompoundTag mark = new CompoundTag();
+        mark.putBoolean(FORGED, true);
+        ItemStack forged = new ItemStack(Items.GOLD_NUGGET, 4);
+        forged.set(DataComponents.CUSTOM_DATA, CustomData.of(mark));
+        m.getSlot(Shop.PAY_A).set(forged.copy());
+        boolean forgedPays = m.getSlot(Shop.RESULT).hasItem();
+        m.getSlot(Shop.PAY_A).set(new ItemStack(Items.GOLD_NUGGET, 4));
+        boolean realPays = m.getSlot(Shop.RESULT).hasItem();
+        m.getSlot(Shop.PAY_A).set(ItemStack.EMPTY);
+        p.getInventory().add(forged.copy());
+        int counted = ShopPrice.have(p.getInventory(), bread.getItemCostA());
+        if (forgedPays) helper.fail("Forged nuggets in the payment slot completed the trade");
+        else if (!realPays) helper.fail("Real nuggets in the payment slot did not complete the trade");
+        else if (counted != 0) helper.fail("The shop counts " + counted + " forged nuggets toward the price");
+        else if (Purse.value(forged) != 0) helper.fail("The purse values a refused stack");
+        else helper.succeed();
     }
 }

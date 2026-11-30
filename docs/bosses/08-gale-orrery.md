@@ -350,6 +350,14 @@ ticks instead of 30.
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Falls: the rim catch in every mode.
+- Material: none new; the Gimbal is the reward and Sailcloth the drop (rule 11: no material without its own verb, and lean).
+- Phases: three (#181).
+
+The questions as the planning pass left them:
+
 1. **Falls.** Rim draft catches everyone (planned: thrown off costs 20% and 2 s, never a fall death), or the catch
    only in Standard, with real, lethal falls in Dissonant and Hollow (scarier, but a death from a fall a mountain high
    is harder to read as "my mistake")?

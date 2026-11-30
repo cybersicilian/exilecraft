@@ -1,0 +1,34 @@
+{
+  "conditions": [
+    {
+      "block": [
+        "furniture:brick_chimney",
+        "furniture:copper_chimney",
+        "furniture:stone_bricks_chimney",
+        "furniture:steam_vent",
+        "railways:smokestack_caboosestyle",
+        "railways:smokestack_long",
+        "railways:smokestack_coalburner",
+        "railways:smokestack_oilburner",
+        "railways:smokestack_streamlined",
+        "railways:smokestack_woodburner"
+      ]
+    },
+    {
+      "block": [
+        "railways:smokestack_diesel"
+      ],
+      "properties": {
+        "enabled": "true"
+      }
+    },
+    {
+      "block": [
+        "create_new_age:reactor_heat_vent"
+      ],
+      "properties": {
+        "facing": "up"
+      }
+    }
+  ]
+}

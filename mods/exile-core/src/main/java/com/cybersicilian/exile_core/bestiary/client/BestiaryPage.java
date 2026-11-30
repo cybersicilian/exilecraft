@@ -92,10 +92,10 @@ public final class BestiaryPage {
         if (p.shows(Field.HABITAT)) y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.habitat", words(p.habitat())), x, y, w, INK);
         if (p.shows(Field.DROPS)) y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.drops", last(p.drops())), x, y, w, INK);
         if (p.shows(Field.WEAKNESSES) && !p.weaknesses().isEmpty()) {
-            y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.weak", words(p.weaknesses())), x, y, w, 0xFF3E6A2A);
+            y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.weak", kinds(p.weaknesses())), x, y, w, 0xFF3E6A2A);
         }
         if (p.shows(Field.RESISTANCES) && !p.resistances().isEmpty()) {
-            y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.resists", words(p.resistances())), x, y, w, RED_INK);
+            y = wrap(g, font, Component.translatable("exile_core.ledger.bestiary.resists", kinds(p.resistances())), x, y, w, RED_INK);
         }
         if (p.shows(Field.BEHAVIOUR)) y = wrap(g, font, Component.translatable(p.behaviour()), x, y + 3, w, INK);
         if (p.shows(Field.LORE)) y = wrap(g, font, Component.translatable(p.lore()).withStyle(net.minecraft.ChatFormatting.ITALIC), x, y + 3, w, FADED);
@@ -126,6 +126,17 @@ public final class BestiaryPage {
     /** "minecraft:overworld, the_nether" reads as "overworld, the nether". */
     private static String words(List<String> ids) {
         return String.join(", ", ids.stream().map(id -> id.substring(id.indexOf(':') + 1).replace('_', ' ').toLowerCase(Locale.ROOT)).toList());
+    }
+
+    /** Damage kinds in words: each its {@code exile_core.damage_kind.<id>} line, else the id itself (#242). */
+    private static Component kinds(List<String> ids) {
+        net.minecraft.network.chat.MutableComponent out = Component.empty();
+        for (int i = 0; i < ids.size(); i++) {
+            String id = ids.get(i);
+            if (i > 0) out.append(", ");
+            out.append(Component.translatableWithFallback("exile_core.damage_kind." + id, id.replace('_', ' ')));
+        }
+        return out;
     }
 
     private static String last(String id) { return id.substring(id.lastIndexOf('/') + 1).replace('_', ' '); }

@@ -38,7 +38,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/tags/audit_tags.py --index "$IDX" --check || status=1
   exit $status
 fi
-python3 tools/progression/build.py --index "$IDX" --check
+python3 tools/progression/build.py --index "$IDX" --check --write
 python3 tools/accessories/gen_artifact_loot.py --index "$IDX"
 python3 tools/progression/fixup_datapack.py
 python3 tools/progression/recipe_rules.py fold --index "$IDX"

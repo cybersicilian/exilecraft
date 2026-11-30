@@ -62,8 +62,9 @@ changes what data cannot:
    one of the machine's recipes can use (`MachineBlockEntity.acceptsInput`); item-out ports only extract (the
    machine's storage already gives out only its output slots); fluid ports likewise; power ports carry energy. The
    one-way wrappers are `block/entity/PortStorages`. The role ids match Exile Core's shell rule
-   (`libs/exile-rules` `Shell.Role`); the fork keeps its own enum so it still builds alone. Not yet: showing a
-   port's role (Jade, or a mark on the controller's model), and the in-game check.
+   (`libs/exile-rules` `Shell.Role`); the fork keeps its own enum so it still builds alone. Jade names a port core's
+   role ("Port: items out", `OritechMachineCoreControllerProvider`). Not yet: a mark on the core's model, and the
+   in-game check (#632).
 8. **Material blocks redrawn (aesthetic cohesion pass, 2026-11-29).** Upstream's storage, raw, dust and gem blocks,
    its ores and the eleven `resource_node_*` textures were smooth HD gradients (40-255 colours) that clashed with
    every other block in the pack. All 33 are redrawn as one family by `tools/textures/oritech_blocks.py` (run from
@@ -72,4 +73,16 @@ changes what data cannot:
    energite and fluxite faceted, ores as our clusters on vanilla's own stone, deepslate, end stone or (calmed)
    bedrock. Shades come from the shared ramps in `tools/textures/palette.json`. The originals were partly CC BY /
    CC BY-NC (README, Credits); the new textures are ours, and this fork stays private. Only the `common/` copies
-   exist and ship; machine atlases, items, fluids and animated textures are untouched.
+   exist and ship; machine atlases, fluids and animated textures are untouched.
+9. **Ore chain yield (#266).** A concentrate chain (iron, copper, gold, nickel, platinum) gives 2.5 ingots per raw
+   ore: the fragment forge grinds 1 grit and 6 small grit (upstream 3), the water wash gives 1 concentrate per grit
+   (upstream 2), and the foundry still reduces 2 concentrate to 3 ingots. The acid leach gives the same concentrate
+   plus the side metal the cut dry spin gave (upstream 3 concentrate). Chains whose centrifuge makes the metal itself
+   (Create zinc, Mekanism) keep upstream's numbers. `MetalProcessingChainBuilder`; the 15 generated files were edited
+   to match (no `runData` while boot tests are paused), and the progression pack carries the same numbers
+   (`tools/progression/generators/late-tech/gen.py`, `chain_yield`).
+10. **Material items redrawn (#585).** `tools/textures/oritech_items.py` redraws the 40 material items (dusts and small
+   dusts, clumps and small clumps, gems, ingots, nuggets, raw chunks, pellets) as our own shapes, one per kind, each
+   coloured through its material's `palette.json` ramp (plutonium and prometheum ramps added there). `--check` fails
+   if any is stale; `--sheet` writes before/after at 8x and hotbars. The style audit flags none of them. Still
+   upstream's art: tools, armour, components, paints, buckets and the fluids.

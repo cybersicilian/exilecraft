@@ -82,28 +82,35 @@ public final class Ledger {
     }
 
     /** Server to client: XP just given to a skill, with the multiplier it was given at, for the HUD ticker. */
-    public record Gain(int skill, long amount, int level, float fraction, float multiplier, boolean leveled)
+    /** A skill gain, by skill id and area, so a client learns a data skill (a niche one) from its first gain. */
+    public record Gain(String skill, String area, long amount, int level, float fraction, float multiplier, boolean leveled)
             implements CustomPacketPayload {
         public static final Type<Gain> TYPE = new Type<>(id("ledger_gain"));
         public static final StreamCodec<FriendlyByteBuf, Gain> CODEC = StreamCodec.of(
                 (buf, g) -> {
-                    buf.writeVarInt(g.skill);
+                    buf.writeUtf(g.skill);
+                    buf.writeUtf(g.area);
                     buf.writeVarLong(g.amount);
                     buf.writeVarInt(g.level);
                     buf.writeFloat(g.fraction);
                     buf.writeFloat(g.multiplier);
                     buf.writeBoolean(g.leveled);
                 },
-                buf -> new Gain(buf.readVarInt(), buf.readVarLong(), buf.readVarInt(), buf.readFloat(), buf.readFloat(), buf.readBoolean()));
+                buf -> new Gain(buf.readUtf(), buf.readUtf(), buf.readVarLong(), buf.readVarInt(), buf.readFloat(),
+                        buf.readFloat(), buf.readBoolean()));
 
-        public Skill skillEnum() { return Skill.values()[Math.floorMod(skill, Skill.values().length)]; }
+        /** The skill gained, registered on this side if it is new here. */
+        public Skill skillOf() { return Skill.of(skill, Skill.Area.byId(area)); }
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: what the HUD shows without the book (the multiplier, and how many level-up offers wait). */
-    public record Hud(float multiplier, float meals, float home, int drafts, boolean noCalories)
+    /**
+     * Server to client: what the HUD shows without the book (the multiplier, how many level-up offers wait, and the
+     * pinned lead's next step, which the inventory ribbon sketches, #263).
+     */
+    public record Hud(float multiplier, float meals, float home, int drafts, boolean noCalories, Pin pin)
             implements CustomPacketPayload {
         public static final Type<Hud> TYPE = new Type<>(id("ledger_hud"));
         public static final StreamCodec<FriendlyByteBuf, Hud> CODEC = StreamCodec.of(
@@ -113,21 +120,52 @@ public final class Ledger {
                     buf.writeFloat(h.home);
                     buf.writeVarInt(h.drafts);
                     buf.writeBoolean(h.noCalories);
+                    buf.writeUtf(h.pin.kind);
+                    buf.writeUtf(h.pin.sketch);
+                    buf.writeUtf(h.pin.match);
                 },
-                buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readBoolean()));
+                buf -> new Hud(buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readVarInt(), buf.readBoolean(),
+                        new Pin(buf.readUtf(), buf.readUtf(), buf.readUtf())));
 
-        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, false);
+        public static final Hud EMPTY = new Hud(1f, 1f, 1f, 0, false, Pin.NONE);
 
         public boolean waiting() { return drafts > 0; }
 
         /** Equal up to rounding the HUD can't show. */
         boolean sameAs(Hud o) {
             return o != null && Math.abs(multiplier - o.multiplier) < 0.005f && Math.abs(meals - o.meals) < 0.005f
-                    && Math.abs(home - o.home) < 0.005f && drafts == o.drafts && noCalories == o.noCalories;
+                    && Math.abs(home - o.home) < 0.005f && drafts == o.drafts && noCalories == o.noCalories
+                    && pin.equals(o.pin);
         }
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** The pinned lead's next unfinished step, as its page sketches it ("" for a part it lacks); NONE when nothing is pinned. */
+    public record Pin(String kind, String sketch, String match) {
+        public static final Pin NONE = new Pin("", "", "");
+
+        public boolean none() { return sketch.isEmpty() && match.isEmpty(); }
+
+        /** The step as the Leads page reads it, so the ribbon draws the same sketch. */
+        public LedgerView.StepLine line() {
+            return new LedgerView.StepLine(kind, sketch.isEmpty() ? null : sketch, match.isEmpty() ? null : match, null, 0, 1, null);
+        }
+
+        static Pin of(ServerPlayer player) {
+            var lp = com.cybersicilian.exile_core.leads.ExileLeads.of(player);
+            String id = lp.pinned();
+            var lead = id == null || !lp.isOpen(id) ? null : com.cybersicilian.exile_core.leads.ExileLeads.book().lead(id);
+            if (lead == null) return NONE;
+            for (int i = 0; i < lead.steps().size(); i++) {
+                var st = lead.steps().get(i);
+                if (lp.count(id, i) >= st.count()) continue;
+                return new Pin(st.kind().name().toLowerCase(Locale.ROOT), st.sketch() == null ? "" : st.sketch(),
+                        st.match() == null ? "" : st.match());
+            }
+            return NONE;
+        }
     }
 
     /**
@@ -214,7 +252,7 @@ public final class Ledger {
         PlayerData d = ExileXp.of(player);
         Progress p = d.progress();
         return new Hud((float) d.multiplier(), (float) d.mealsMultiplier(), (float) d.homeMultiplier(),
-                p.draftsPending(), d.starvedOfXp());
+                p.draftsPending(), d.starvedOfXp(), Pin.of(player));
     }
 
     public static void syncHud(ServerPlayer player, boolean force) {
@@ -232,7 +270,7 @@ public final class Ledger {
         long from = com.cybersicilian.exile.rules.XpCurve.xpForLevel(level);
         long to = level >= com.cybersicilian.exile.rules.XpCurve.MAX_LEVEL ? from : com.cybersicilian.exile.rules.XpCurve.xpForLevel(level + 1);
         float fraction = to == from ? 1f : (float) (xp - from) / (to - from);
-        ToClient.send(player, new Gain(skill.ordinal(), amount, level, fraction, (float) d.multiplier(), leveled));
+        ToClient.send(player, new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled));
         if (leveled) syncHud(player, false);
     }
 
@@ -259,7 +297,7 @@ public final class Ledger {
                 Skill s = Skill.byId(arg).orElse(null);
                 ok = s != null && SkillTable.constellation(s).map(con -> p.makeLegendary(s, con)).orElse(false);
                 said = Component.translatable(ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary",
-                        Component.translatable("exile_core.skill." + arg));
+                        SkillTable.name(arg));
             }
             case PIN -> {
                 var lp = com.cybersicilian.exile_core.leads.ExileLeads.of(player);

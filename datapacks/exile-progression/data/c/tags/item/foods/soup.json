@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "amcdelight:kangaroo_stew",
+      "required": false
+    },
+    {
+      "id": "amcdelight:serpent_soup",
+      "required": false
+    },
+    {
+      "id": "amcdelight:straddlite_stew",
+      "required": false
+    },
+    {
+      "id": "accdelight:magnetic_marrow_stew",
+      "required": false
+    },
+    {
+      "id": "accdelight:mussel_soup",
+      "required": false
+    },
+    {
+      "id": "accdelight:primordial_stew",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:bowl_of_guardian_soup",
+      "required": false
+    }
+  ]
+}

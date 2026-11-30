@@ -6,7 +6,6 @@ import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 /**
  * The plate's side strip: small icons for what you wear, in a narrow plate of the same face against the main
@@ -23,7 +22,7 @@ public final class HudStrip {
 
     /** Source order, nearest the plate first. */
     public static final int ORDER_ARMOUR = 0, ORDER_CURIOS = 10;
-    static final int ICON = 8, ROW = ICON + 2, COLUMN = ICON + 2;
+    static final int ICON = HudStripLayout.ICON, ROW = HudStripLayout.ROW, COLUMN = HudStripLayout.COLUMN;
     static final int BROKEN = 0xFFB8352B;
 
     record Entry(ResourceLocation id, int order, Source source) {}
@@ -51,18 +50,16 @@ public final class HudStrip {
 
     /** How many icons fit one column of a plate whose inside is {@code innerH} tall. */
     static int rows(int innerH) {
-        return Math.max(1, (innerH - HudPlate.PAD * 2 + 2) / ROW);
+        return HudStripLayout.rows(innerH, HudPlate.PAD);
     }
 
     static int columns(List<List<HudBadge>> groups, int rows) {
-        int n = 0;
-        for (List<HudBadge> g : groups) n += (g.size() + rows - 1) / rows;
-        return n;
+        return HudStripLayout.columns(groups.stream().map(List::size).toList(), rows);
     }
 
     /** The strip's whole width, bezel included; 0 with nothing to show. */
     static int width(int columns) {
-        return columns == 0 ? 0 : columns * COLUMN - 2 + HudPlate.PAD * 2 + Bezel.INSET * 2;
+        return HudStripLayout.width(columns, HudPlate.PAD, Bezel.INSET);
     }
 
     /** Draws the strip with its top right at {@code right}, {@code y}, {@code h} tall (the main plate's height). */
@@ -73,9 +70,10 @@ public final class HudStrip {
         for (List<HudBadge> group : groups) {
             for (int i = 0; i < group.size(); i++) {
                 int c = col + i / rows;
-                badge(g, f, group.get(i), ix + innerW - HudPlate.PAD - ICON - c * COLUMN, iy + HudPlate.PAD + (i % rows) * ROW);
+                badge(g, f, group.get(i), HudStripLayout.iconX(ix + innerW, HudPlate.PAD, c),
+                        HudStripLayout.iconY(iy, HudPlate.PAD, i % rows));
             }
-            col += (group.size() + rows - 1) / rows;
+            col += HudStripLayout.columnsOf(group.size(), rows);
         }
         f.overlay(g, ix, iy, innerW, innerH, now);
         Bezel.frame(g, x, y, w, h);
@@ -90,7 +88,7 @@ public final class HudStrip {
         g.pose().pushPose();
         g.pose().translate(0, 0, 200);   // over the item
         if (b.cooldown() > 0f) {
-            int cd = Mth.ceil(ICON * Math.min(1f, b.cooldown()));
+            int cd = HudStripLayout.cooldownHeight(b.cooldown());
             g.fill(x, y + ICON - cd, x + ICON, y + ICON, 0x99000000);
         }
         if (b.broken()) {
@@ -98,9 +96,9 @@ public final class HudStrip {
             HudFace.line(g, x, y, x + ICON - 1, y + ICON - 1, BROKEN);
             HudFace.line(g, x + ICON - 1, y, x, y + ICON - 1, BROKEN);
         }
-        if (b.left() >= 0f && b.left() < 1f) {
+        if (HudStripLayout.showsBar(b.left())) {
             g.fill(x, y + ICON, x + ICON, y + ICON + 1, 0xFF000000);
-            g.fill(x, y + ICON, x + Math.round(ICON * b.left()), y + ICON + 1, 0xFF000000 | b.barColour());
+            g.fill(x, y + ICON, x + HudStripLayout.barFill(b.left()), y + ICON + 1, 0xFF000000 | b.barColour());
         }
         g.pose().popPose();
     }

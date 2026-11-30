@@ -2,6 +2,18 @@
   "family": "gear",
   "about": "All gear is Tinkers' with Apotheosis rarity on top. Other mods' tools, weapons and armour are cut and carried on as Tinkers materials and modifiers; the rest of this family is the body and movement layer around combat (First Aid, ParCool, GraveStone, Better Combat, Ultimine).",
   "mods": {
+    "distractingtrims": {
+      "name": "Distracting Trims",
+      "subsystems": {
+        "piglin_trims": {"name": "Gold trims calm piglins", "pillar": "fight", "act": 2,
+          "role": "A gold trim on any Tinkers armour piece keeps piglins neutral: gold's piglin role on the pack's real armour.",
+          "leaf": "a world rule: nothing is made from it",
+          "takes": [
+            {"from": "tconstruct:armor", "via": "hook", "what": "trims inlaid by hand on Tinkers armour"},
+            {"from": "minecraft:nether", "via": "place", "what": "the piglins it calms"}
+          ]}
+      }
+    },
     "tconstruct": {
       "name": "Neo Tinkers' Construct",
       "subsystems": {

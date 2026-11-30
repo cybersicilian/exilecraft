@@ -4,7 +4,7 @@
     python3 tools/progression/generators/wiring/wiring_gen.py INDEX_DIR
 
 INDEX_DIR is a content index (tools/progression/index_jars.py) holding Ender IO's jar. Writes:
-  - docs/progression/ledger/wiring.csv (the family's rows; then run tools/progression/build.py)
+  - docs/progression/ledger/wiring.csv (the family's rows; then run tools/progression/build.py --write)
   - datapacks/exile-progression/data/enderio/: every Ender IO recipe removed except the binder and facades; its three
     global loot modifiers switched off; its Curios charm slots not given to players; Create's wrench added to
     #enderio:enderio/hide_facades (holding it shows the wires behind facades).

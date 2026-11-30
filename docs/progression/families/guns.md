@@ -18,3 +18,13 @@ files by `tools/progression/generators/guns/guns_gen.py IRONS_JAR CGS_JAR NTGL_J
 Open: `check_holes.py` and `check_merges.py` need the content index (`index_jars.py` on the Mac pack-run), which
 this branch was not checked against; the illificer's place in raids and Legends' invasions; hat verbs as Tinkers
 armor modifiers.
+
+## Iron's Artifice, 2026-11-29 (weave pass)
+
+The nine ids with no row are now hidden (`ledger/guns.csv`): four modifiers with no recipe or loot
+(`antigravity_modifer`, a misspelt duplicate; `fairy_dust`, `heavy_bolt`; `infinity`, which would also break rule 5),
+four render items (`gun`, `gun_display`, `pistol_display`, `example_gun_display`) and the illificer spawn egg. The
+bayonet attachment needed `minecraft:iron_sword` (cut by gear): it now takes two iron ingots under the simple
+mechanical components (`data/irons_artifice/recipe/bayonet_attachment_modifier.json`). **For the guns generator:**
+`guns_gen.py` clears `data/irons_artifice/` and rewrites `ledger/guns.csv` rows, so fold these nine rows and the
+bayonet recipe into it before it next runs.

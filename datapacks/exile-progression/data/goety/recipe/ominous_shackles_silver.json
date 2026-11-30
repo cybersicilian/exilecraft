@@ -10,15 +10,6 @@
       "tag": "c:slime_balls"
     }
   },
-  "pattern": [
-    " c ",
-    "c c",
-    "psp"
-  ],
-  "result": {
-    "id": "goety:ominous_shackles"
-  },
-  "type": "minecraft:crafting_shaped",
   "neoforge:conditions": [
     {
       "type": "neoforge:not",
@@ -27,5 +18,14 @@
         "type": "neoforge:tag_empty"
       }
     }
-  ]
+  ],
+  "pattern": [
+    " c ",
+    "c c",
+    "psp"
+  ],
+  "result": {
+    "id": "goety:ominous_shackles"
+  },
+  "type": "minecraft:crafting_shaped"
 }

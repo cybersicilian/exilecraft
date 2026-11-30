@@ -219,6 +219,8 @@ public final class ExileEmiPlugin implements EmiPlugin {
             AlchemyPages.Salt page = new AlchemyPages.Salt(ALCHEMY, salt);
             if (!page.getInputs().get(0).isEmpty()) r.addRecipe(page);
         }
+        AlchemyPages.Grind grind = new AlchemyPages.Grind(ALCHEMY);
+        if (!grind.getInputs().get(0).isEmpty()) r.addRecipe(grind);
         for (Map.Entry<AlchemyFinish, List<String>> f : AlchemyTables.finishes().entrySet()) {
             AlchemyPages.Finish page = new AlchemyPages.Finish(ALCHEMY_FINISH, f.getKey(), f.getValue());
             if (!page.getInputs().get(0).isEmpty()) r.addRecipe(page);

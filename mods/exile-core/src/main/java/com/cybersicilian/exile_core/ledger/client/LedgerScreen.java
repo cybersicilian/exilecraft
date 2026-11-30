@@ -11,6 +11,7 @@ import com.cybersicilian.exile_core.body.client.BodyClient;
 import com.cybersicilian.exile_core.ledger.Ledger;
 import com.cybersicilian.exile_core.ledger.LedgerPlaces;
 import com.cybersicilian.exile_core.ledger.LedgerView;
+import com.cybersicilian.exile_core.compat.resonance.ResonancePool;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.purse.client.PurseClient;
 import java.util.ArrayList;
@@ -27,6 +28,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -52,7 +54,7 @@ public final class LedgerScreen extends Screen {
     public static final int PAGE_W = 142;
 
     enum Spread {
-        SELF(0xFF8A2A22), DRAFT(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
+        SELF(0xFF8A2A22), DRAFT(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A), ODD(0xFF5A5A2A),
         MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), PLACES(0xFF4A5A3A), NOTES(0xFF5A4A3A),
         FISHING(0xFF2A5A7A), BESTIARY(0xFF2A6A5A);
 
@@ -65,6 +67,7 @@ public final class LedgerScreen extends Screen {
                 case SETTLE -> Skill.Area.SETTLE;
                 case MAKE -> Skill.Area.MAKE;
                 case FIGHT -> Skill.Area.FIGHT;
+                case ODD -> Skill.Area.ODD;
                 default -> null;
             };
         }
@@ -74,6 +77,7 @@ public final class LedgerScreen extends Screen {
                 case SETTLE -> SETTLE;
                 case MAKE -> MAKE;
                 case FIGHT -> FIGHT;
+                case ODD -> ODD;
             };
         }
     }
@@ -188,7 +192,7 @@ public final class LedgerScreen extends Screen {
         switch (spread) {
             case SELF -> self(g);
             case DRAFT -> skillPages.draft(ctx(g, mouseX, mouseY));
-            case SETTLE, MAKE, FIGHT -> {
+            case SETTLE, MAKE, FIGHT, ODD -> {
                 if (open != null && open.area() == spread.area()) skillPages.skill(ctx(g, mouseX, mouseY), open, () -> turnTo(spread, null));
                 else focus = skillPages.area(ctx(g, mouseX, mouseY), spread.area(), focus, s -> turnTo(spread, s));
             }
@@ -355,7 +359,39 @@ public final class LedgerScreen extends Screen {
         text(g, tr("altogether"), x, y, INK);
         y += 10;
         y = wrap(g, tr("altogether_line", c.limbBonus(), c.stamina(), c.carry(), c.mana()), x + 4, y, PAGE_W - 10, FADED);
-        purse(g, x, Math.max(y + 4, pageBottom() - 18));
+        int foot = Math.max(y + 4 + RES_H, pageBottom() - 18);
+        resonance(g, x, foot - RES_H);
+        purse(g, x, foot);
+    }
+
+    private static final int RES_H = 16;
+    private int resSeen = -1, resDelta;
+    private long resUntil;
+
+    /**
+     * The body's Resonance (#284), held over capacity in Resonant blue above the purse, read from {@link ResonancePool}
+     * (the client's synced bar). A change while the book is open is pencilled beside it for a few seconds and fades,
+     * the way the HUD's gain ticker does. Nothing is drawn when no mod holds a bar.
+     */
+    private void resonance(GuiGraphics g, int x, int y) {
+        int have = ResonancePool.amount(minecraft.player), cap = ResonancePool.capacity(minecraft.player);
+        if (cap <= 0) return;
+        long now = System.currentTimeMillis();
+        if (resSeen >= 0 && have != resSeen) {
+            resDelta = (now < resUntil ? resDelta : 0) + have - resSeen;
+            resUntil = now + 3000;
+        }
+        resSeen = have;
+        text(g, tr("resonance"), x, y, RESONANT);
+        right(g, have + " / " + cap, x + PAGE_W - 8, y, RESONANT);
+        bar(g, x, y + 10, PAGE_W - 6, 3, have / (float) cap, RESONANT);
+        if (now < resUntil && resDelta != 0) {
+            int alpha = (int) Mth.clamp((resUntil - now) / 3000f * 255, 40, 255);
+            String note = (resDelta > 0 ? "+" : "") + resDelta;
+            int w = font.width(tr("resonance"));
+            g.drawString(font, note, x + w + 4, y, (alpha << 24) | (resDelta > 0 ? RESONANT : RED_INK) & 0xFFFFFF, false);
+        }
+        hot(x, y - 1, PAGE_W - 6, RES_H - 2, null, List.of(tr("resonance_tip").copy().withStyle(ChatFormatting.GRAY)));
     }
 
     /** The coin purse along the foot of the Self page, in the purse strip's leather, platinum first (#217). */
@@ -377,7 +413,7 @@ public final class LedgerScreen extends Screen {
         hot(x, y, w, 18, null, List.of(Component.translatable("exile_core.purse.title", PurseClient.format(Purse.ClientState.copper()))));
     }
 
-    private static Component skillName(String id) { return Component.translatable("exile_core.skill." + id.trim()); }
+    private static Component skillName(String id) { return com.cybersicilian.exile_core.skills.SkillTable.name(id); }
 
     // ---- Meals and home --------------------------------------------------------------------------------------
 
@@ -586,7 +622,7 @@ public final class LedgerScreen extends Screen {
     }
 
     /** The item drawn beside a step: its sketch, a tag's members in turn, the first item a glob names, an egg. */
-    private static ItemStack sketch(LedgerView.StepLine s) {
+    static ItemStack sketch(LedgerView.StepLine s) {
         String id = s.sketch();
         if (id == null && s.match() != null) {
             String m = s.match().split("\\|")[0].trim();
@@ -615,7 +651,7 @@ public final class LedgerScreen extends Screen {
                         .map(t -> (Component) t.getDescription()).orElse(what);
                 yield tr("step.kill", name);
             }
-            case "skill" -> tr("step.skill", Component.translatable("exile_core.skill." + s.trigger()), s.need());
+            case "skill" -> tr("step.skill", com.cybersicilian.exile_core.skills.SkillTable.name(s.trigger()), s.need());
             case "biome" -> {
                 ResourceLocation rl = s.match() == null ? null : ResourceLocation.tryParse(s.match().split("\\|")[0].trim());
                 yield tr("step.biome", rl == null ? what : Component.translatable("biome." + rl.getNamespace() + "." + rl.getPath()));
@@ -914,14 +950,17 @@ public final class LedgerScreen extends Screen {
         g.fill(x, y, x + PAGE_W - 6, y + 1, INK);
         y += 4;
         text(g, tr("home", String.format(Locale.ROOT, "%.1f", h.score())), x, y, INK);
-        right(g, mult(h.multiplier()), x + PAGE_W - 8, y, RESONANT);
-        hot(x, y - 1, PAGE_W - 6, 10, null, List.of(tr("home_tip")));
+        right(g, h.rested() ? mult(h.multiplier()) : tr("unrested").getString(), x + PAGE_W - 8, y, h.rested() ? RESONANT : INK);
+        hot(x, y - 1, PAGE_W - 6, 10, null, h.rested() ? List.of(tr("home_tip")) : List.of(tr("home_tip"), tr("unrested_tip")));
     }
 
     private static List<Component> roomTip(LedgerView.HomeRoom r, int index) {
         List<Component> tip = new ArrayList<>();
         tip.add(roomName(r.type()));
         for (String p : r.problems()) tip.add(tr("lack." + p).copy().withStyle(ChatFormatting.RED));
+        String[] c = r.bands();
+        if (c.length == 3) tip.add(tr("room_climate", tr("warmth." + c[0]), tr("wetness." + c[1]), tr("keeps." + c[2]))
+                .copy().withStyle(ChatFormatting.DARK_AQUA));
         if (r.source().equals("judge")) tip.add(tr("room_judged").copy().withStyle(ChatFormatting.BLUE));
         if (r.source().equals("pending")) tip.add(tr("room_pending").copy().withStyle(ChatFormatting.GRAY));
         else tip.add(tr("room_dispute").copy().withStyle(ChatFormatting.DARK_GRAY));

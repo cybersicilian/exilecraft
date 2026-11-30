@@ -7,6 +7,7 @@ import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -16,35 +17,33 @@ import net.minecraft.world.item.ItemStack;
  * The Angler's verb ({@code exile_commons:fish_request}), after Terraria's Angler quests: each day the town's Angler
  * wants one fish from the {@code tag} (less {@code exclude}), the same all day and not yesterday's. Bring it and they
  * pay {@code copper} from the town treasury and give the day's {@code rewards}, once a day each; otherwise they say
- * which fish (once a visit) and hold up a sketch of it.
+ * which fish and hold up a sketch of it. Their Quest button.
  */
 final class FishRequest implements Verb {
     @Override
-    public Result act(Context c) {
+    public Component press(Context c) {
         List<Item> fish = pool(c);
         int i = VerbRules.fishOfDay(c.town().center.asLong(), c.town().settlement.day, fish.size());
-        if (i < 0) return Result.PASS;
+        if (i < 0) return Component.translatable("exile_commons.verb.fish_request.none");
         Item wanted = fish.get(i);
+        Component name = new ItemStack(wanted).getHoverName();
         String key = c.tally(true);
-        boolean done = c.used(key) > 0;
-        if (!done && c.held().is(wanted)) {
-            c.held().shrink(1);
-            c.use(key);
-            Verbs.payFromTreasury(c, Verbs.price(c, c.spec().copper()));
-            int r = c.spec().rewards().isEmpty() ? -1 : (int) Math.floorMod(c.town().settlement.day, c.spec().rewards().size());
-            if (r >= 0) {
-                ItemStack reward = Wares.stack(c.level(), c.spec().rewards().get(r));
-                if (!reward.isEmpty() && !c.player().addItem(reward)) c.player().drop(reward, false);
-            }
-            Cue.done(c.level(), c.entity().blockPosition());
-            Verbs.say(c, "exile_commons.verb.fish_request.thanks", new ItemStack(wanted).getHoverName());
-            return Result.DONE;
+        if (c.used(key) > 0) return Component.translatable("exile_commons.verb.fish_request.tomorrow", name);
+        ItemStack held = c.holding(s -> s.is(wanted));
+        if (held.isEmpty()) {
+            Cue.want(c.player(), c.entity().blockPosition().above(2), new ItemStack(wanted));
+            return Component.translatable("exile_commons.verb.fish_request.wants", name);
         }
-        if (!c.fresh()) return Result.PASS;
-        Verbs.say(c, done ? "exile_commons.verb.fish_request.tomorrow" : "exile_commons.verb.fish_request.wants",
-                new ItemStack(wanted).getHoverName());
-        if (!done) Cue.want(c.player(), c.entity().blockPosition().above(2), new ItemStack(wanted));
-        return Result.SPOKE;
+        held.shrink(1);
+        c.use(key);
+        Verbs.payFromTreasury(c, Verbs.price(c, c.spec().copper()));
+        int r = c.spec().rewards().isEmpty() ? -1 : (int) Math.floorMod(c.town().settlement.day, c.spec().rewards().size());
+        if (r >= 0) {
+            ItemStack reward = Wares.stack(c.level(), c.spec().rewards().get(r));
+            if (!reward.isEmpty() && !c.player().addItem(reward)) c.player().drop(reward, false);
+        }
+        Cue.done(c.level(), c.entity().blockPosition());
+        return Component.translatable("exile_commons.verb.fish_request.thanks", name);
     }
 
     /** The fish there are to ask for, in id order so a day's pick is the same on every server start. */

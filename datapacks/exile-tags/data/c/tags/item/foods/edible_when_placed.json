@@ -10,15 +10,7 @@
       "required": false
     },
     {
-      "id": "bakery:pancake",
-      "required": false
-    },
-    {
-      "id": "meadow:cheese_wheel",
-      "required": false
-    },
-    {
-      "id": "meadow:goat_cheese_wheel",
+      "id": "decocraft:apple_pie",
       "required": false
     },
     {

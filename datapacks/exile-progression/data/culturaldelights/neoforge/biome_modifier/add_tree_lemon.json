@@ -1,0 +1,7 @@
+{
+  "_comment": "Lemon trees in every savanna, not only vanilla's three (#661): Terralith's and the ring layout's savannas carry #c:is_savanna.",
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_savanna",
+  "features": "culturaldelights:lemon_placed",
+  "step": "vegetal_decoration"
+}

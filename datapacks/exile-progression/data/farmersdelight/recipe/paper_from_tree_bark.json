@@ -1,0 +1,19 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "exile_core:bark_strips"
+    },
+    {
+      "tag": "exile_core:bark_strips"
+    },
+    {
+      "tag": "exile_core:bark_strips"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:paper"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

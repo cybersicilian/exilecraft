@@ -7,26 +7,21 @@ import com.cybersicilian.exile_commons.town.Mood;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
-import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.purse.Purse;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
-import net.minecraft.network.chat.Component;
+import java.util.Optional;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 
 /**
  * The verbs specialists can have, by id. Other mods add theirs with {@link #register}; a specialist names one in its
- * JSON ({@code "verb": {"id": "exile_commons:mend", ...}}). An unknown id does nothing, so the shop opens as before.
+ * JSON ({@code "verb": {"id": "exile_commons:mend", ...}}) and it shows as a button in their talk box. An unknown id
+ * shows no button.
  */
 public final class Verbs {
+    /** The talk box option id of a specialist's verb button. */
+    public static final String BUTTON = "verb";
     private static final Map<String, Verb> VERBS = new HashMap<>();
-    /** Who last talked to whom and when: a click within {@link #VISIT} ticks of the last is the same visit. */
-    private static final Map<UUID, Talk> TALKS = new HashMap<>();
-    static final long VISIT = 1200;
-
-    private record Talk(UUID to, long at) {
-    }
 
     static {
         register("exile_commons:guide", new Guide());
@@ -44,21 +39,14 @@ public final class Verbs {
         VERBS.put(id, verb);
     }
 
-    /** Runs a specialist's verb for one click; PASS when they have none. */
-    public static Verb.Result run(ServerPlayer player, SettlementData.Town town, Townsperson person,
-                                  TownspersonEntity entity, ResidentDefinition definition, InteractionHand hand) {
-        ResidentDefinition.VerbSpec spec = definition.verb().orElse(null);
-        Verb verb = spec == null ? null : VERBS.get(spec.id());
-        if (verb == null) return Verb.Result.PASS;
-        long now = player.serverLevel().getGameTime();
-        Talk last = TALKS.put(player.getUUID(), new Talk(entity.getUUID(), now));
-        boolean fresh = last == null || !last.to().equals(entity.getUUID()) || now - last.at() > VISIT;
-        return verb.act(new Verb.Context(player, player.serverLevel(), town, person, entity, definition, spec, hand, fresh));
+    /** A specialist's verb and the talk it runs in, when they have one. */
+    public record Bound(Verb verb, Verb.Context context) {
     }
 
-    /** A specialist's line, in their speech bubble. */
-    static void say(Verb.Context c, String key, Object... args) {
-        Cue.say(c.entity(), Component.translatable(key, args));
+    public static Optional<Bound> of(ServerPlayer player, SettlementData.Town town, Townsperson person,
+                                     TownspersonEntity entity, ResidentDefinition definition) {
+        return definition.verb().flatMap(spec -> Optional.ofNullable(VERBS.get(spec.id())).map(verb -> new Bound(verb,
+                new Verb.Context(player, player.serverLevel(), town, person, entity, definition, spec))));
     }
 
     /** A price in copper after the market's price level and the speaker's mood, at least 1. */
@@ -71,7 +59,7 @@ public final class Verbs {
         Market market = c.town().settlement.market;
         if (copper <= 0 || market.treasury() < copper) return false;
         market.addTreasury(-copper);
-        com.cybersicilian.exile_core.purse.Purse.add(c.player(), copper);
+        Purse.add(c.player(), copper);
         SettlementData.get(c.level().getServer()).setDirty();
         return true;
     }

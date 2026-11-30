@@ -4,8 +4,8 @@
     python3 tools/progression/generators/fauna/gen_fauna.py --index DIR [--check]
 
 DIR is a content index of the mods' jars (tools/progression/index_jars.py). Writes:
-  - docs/progression/ledger/fauna.csv                        every mob, item call and enchantment
-  - datapacks/exile-progression/data/<ns>/recipe/...         recipes of cut items, and RECIPE_CUTS, switched off
+  - docs/progression/ledger/fauna.csv                        every mob, item call, enchantment and recipe cut
+  - datapacks/exile-progression/data/<ns>/recipe/...         recipes of cut items, RECIPES and RECIPE_CUTS, switched off
   - datapacks/exile-progression/data/<path>                  OVERRIDES: whole files the family replaces
   - datapacks/exile-progression/data/<ns>/loot_table/...     mob loot with the cut items taken out
   - datapacks/exile-progression/data/naturalist/neoforge/biome_modifier/exile_fauna_dedupe.json
@@ -23,7 +23,7 @@ import argparse, csv, fnmatch, glob, io, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fauna_table import (ALCHEMY, CRITTERS, CRITTERS_GONE, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS,  # noqa: E402
                          LOOT_SWAP, LOOT_SWAP_NAMESPACES, MIDBOSSES, MOBS, OVERHAUL_ACTS, OVERHAUL_EXTRA, OVERRIDES,
-                         PLACES, RECIPE_CUTS, TINKERS, VANITY)
+                         PLACES, RECIPE_CUTS, RECIPES, TINKERS, VANITY)
 from hostile_book import BOOK as LINES  # noqa: E402  (the lines' text goes into lang via book_lines.py)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
@@ -199,6 +199,9 @@ def mob_rows(idx, table, gen, sp):
         rows.append([ns, f"enchantment:{ns}:{ench}", "", "enchantment", "-",
                      "Not on any table, trade or loot: the vanilla family's enchantment tags leave it out", "", "", "",
                      "cut", "datapack", rep or "nothing: no Tinkers counterpart", ""])
+    for ns, path, label, rep, why in RECIPES:
+        rows.append([ns, f"recipe:{ns}:{path}", label, "recipe", "-", "Recipe removed", "", "", "", "cut", "datapack",
+                     rep, why])
     return rows
 
 
@@ -217,11 +220,19 @@ def extra_rows():
 
 
 def write_ledger(rows):
+    """The generated rows, then every row already in the ledger for a mod this generator doesn't write (Species and the
+    trough are hand-written there), so a rerun never drops another pass's rows."""
+    path = os.path.join(ROOT, "docs/progression/ledger/fauna.csv")
+    owned = {r[0] for r in rows}
+    kept = []
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            kept = [r for r in list(csv.reader(f))[1:] if r and r[0] not in owned]
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism",
                 "replaced_by", "notes"])
-    w.writerows(rows)
+    w.writerows(rows + kept)
     emit(os.path.join(ROOT, "docs/progression/ledger/fauna.csv"), buf.getvalue())
 
 
@@ -248,6 +259,10 @@ def write_recipes(idx, final):
         OWNED.append(os.path.join(DP, ns, "recipe", p + ".json"))
         emit(OWNED[-1], js(OFF))
         n += 1
+    for ns, path, *_ in RECIPES:
+        OWNED.append(os.path.join(DP, ns, "recipe", path + ".json"))
+        emit(OWNED[-1], js(OFF))
+        n += 1
     return n
 
 
@@ -260,7 +275,7 @@ def swap_loot(o):
                 changed = True
                 if LOOT_SWAP[e["name"]] is None:
                     continue
-                e = dict(e, name=LOOT_SWAP[e["name"]])
+                e = coins_for(e) if e["name"] == "minecraft:emerald" else dict(e, name=LOOT_SWAP[e["name"]])
             e, c = swap_loot(e)
             out.append(e)
             changed |= c
@@ -274,13 +289,25 @@ def swap_loot(o):
     return o, False
 
 
+def coins_for(e):
+    """An emerald entry as copper coins, ten to the emerald (rule 8: no emeralds; the vanilla family's rate)."""
+    def ten(c):
+        return c * 10 if isinstance(c, (int, float)) else {k: v * 10 if k in ("min", "max") else v for k, v in c.items()}
+    fs = [dict(f, count=ten(f["count"])) if f.get("function", "").endswith("set_count") and "count" in f else f
+          for f in e.get("functions", [])]
+    if not any(f.get("function", "").endswith("set_count") for f in fs):
+        fs.insert(0, {"function": "minecraft:set_count", "count": 10})
+    return dict(e, name="exile_commons:copper_coin", functions=fs)
+
+
 def strip_loot(o, gone):
-    """Remove entries naming a gone item; drop pools left empty. Returns (new, changed)."""
+    """Remove entries naming a gone item, pay emeralds in coins; drop pools left empty. Returns (new, changed)."""
     changed = False
     pools = []
     for pool in o.get("pools", []):
-        entries = [e for e in pool.get("entries", []) if e.get("name") not in gone]
-        if len(entries) != len(pool.get("entries", [])):
+        entries = [coins_for(e) if e.get("name") == "minecraft:emerald" else e
+                   for e in pool.get("entries", []) if e.get("name") not in gone]
+        if len(entries) != len(pool.get("entries", [])) or entries != [e for e in pool.get("entries", []) if e.get("name") not in gone]:
             changed = True
         if entries:
             pools.append(dict(pool, entries=entries))

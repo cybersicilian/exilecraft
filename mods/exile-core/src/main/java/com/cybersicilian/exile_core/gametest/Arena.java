@@ -1,10 +1,14 @@
 package com.cybersicilian.exile_core.gametest;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.AABB;
 
 /**
@@ -13,6 +17,12 @@ import net.minecraft.world.phys.AABB;
  * touches, so only those tick entities. Past them an arrow, a mob or an item freezes mid-air, and whether a few
  * blocks off the template is still in its chunk changes with each run's origin. Clearing covers only a few blocks
  * round each template, so earlier tests' mobs can stand within a turret's reach.
+ *
+ * <p>Worse, at the grid's edge the chunk next to a template's may not be loaded at all on the test's first tick: a
+ * mob spawned there is in the world but hidden from every entity query until the chunk loads. A test whose origin
+ * falls on a chunk's last column (x of 15) and that spawns a block east of it reads nothing back, so it fails only
+ * in the runs that lay it out there, which change with the run's origin and the set of tests (Weather2's or not).
+ * {@link #whenLoaded} waits that out.
  *
  * <p>Positions are relative to the test, as everywhere in {@link GameTestHelper}. The runner unforces every forced
  * chunk when the batch ends, so nothing here needs undoing.
@@ -23,10 +33,23 @@ public final class Arena {
     /** Force-loads every chunk the box from {@code a} to {@code b} (inclusive, relative) touches, so all of it ticks. */
     public static void forceLoad(GameTestHelper helper, BlockPos a, BlockPos b) {
         ServerLevel level = helper.getLevel();
-        BlockPos p = helper.absolutePos(a), q = helper.absolutePos(b);
-        int x0 = Math.min(p.getX(), q.getX()) >> 4, x1 = Math.max(p.getX(), q.getX()) >> 4;
-        int z0 = Math.min(p.getZ(), q.getZ()) >> 4, z1 = Math.max(p.getZ(), q.getZ()) >> 4;
-        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) level.setChunkForced(x, z, true);
+        for (ChunkPos c : chunks(helper, a, b)) level.setChunkForced(c.x, c.z, true);
+    }
+
+    /**
+     * Force-loads the box (as {@link #forceLoad}) and runs {@code then} on the first tick every chunk of it ticks
+     * entities, so what the test spawns anywhere in the box is seen by entity queries. Assertions in {@code then}
+     * fail the test as usual.
+     */
+    public static void whenLoaded(GameTestHelper helper, BlockPos a, BlockPos b, Runnable then) {
+        forceLoad(helper, a, b);
+        List<ChunkPos> chunks = chunks(helper, a, b);
+        ServerLevel level = helper.getLevel();
+        helper.startSequence().thenWaitUntil(() -> {
+            for (ChunkPos c : chunks) {
+                if (!level.isPositionEntityTicking(c.getWorldPosition())) throw new GameTestAssertException("chunk " + c + " is still loading");
+            }
+        }).thenExecute(then);
     }
 
     /**
@@ -38,5 +61,14 @@ public final class Arena {
         forceLoad(helper, center.subtract(r), center.offset(r));
         AABB box = new AABB(helper.absolutePos(center)).inflate(radius);
         helper.getLevel().getEntitiesOfClass(Entity.class, box, e -> !(e instanceof Player)).forEach(Entity::discard);
+    }
+
+    private static List<ChunkPos> chunks(GameTestHelper helper, BlockPos a, BlockPos b) {
+        BlockPos p = helper.absolutePos(a), q = helper.absolutePos(b);
+        int x0 = Math.min(p.getX(), q.getX()) >> 4, x1 = Math.max(p.getX(), q.getX()) >> 4;
+        int z0 = Math.min(p.getZ(), q.getZ()) >> 4, z1 = Math.max(p.getZ(), q.getZ()) >> 4;
+        List<ChunkPos> out = new ArrayList<>();
+        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) out.add(new ChunkPos(x, z));
+        return out;
     }
 }

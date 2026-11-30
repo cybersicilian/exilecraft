@@ -9,6 +9,11 @@ order, and every open question for Ian. Reviewed 2026-11-29, first planning pass
 
 ## The ladder
 
+Rungs are acts. The pack has eleven acts, 0 to 10 (Act 11 folded into Act 10, #568); rung N is Act N's boss, and Act 0
+has none. Act 10 holds everything after rung 9: the four Reach bosses in any order, the Hollow Star in the Dark Realm,
+then two post-finale tiers that change no act, *Afterlight* (the optional Echoes and the Archon) and the *Recurrence*
+(the boss rush).
+
 Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on `claude/frontier-art-14`, not merged);
 **drafted** = an issue carried a draft; **new** = first written in this pass. *Side* = no roster row yet (see questions).
 
@@ -29,14 +34,14 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | 9 | The Siege Loom | new | Edit its pattern: plug the punched card's holes before it is read | Bridge-crane loom, 25-block beam | [13](13-siege-loom.md) |
 | 9 | The Cannon Walker | new | Get under the guns: cover to cover into its dead zone | Heron-legged gun deck, 8 blocks tall | [14](14-cannon-walker.md) |
 | 9 | The Drill Abbot | new | Dig in: trench the spoil deck so its Undercut stalls in the floor | Hooded monk on treads with a cone drill | [15](15-drill-abbot.md) |
-| Reach | The Escapement | new | Walk the stopped moment: move to safety while time is locked | Walking longcase clock, 9.9 blocks | [16](16-escapement.md) |
-| Reach | The Crucible Wyrm | new | Ride it: board at a breach, break beads, get off before the dive | 44-block serpent of kiln-glass beads | [17](17-crucible-wyrm.md) |
-| Reach | The Arc Tyrant | new | Earth its landing: throw the target spire's breaker before the stroke | Crowned coil-chested conductor, 7.5 blocks | [18](18-arc-tyrant.md) |
-| Reach | The Prism Choir | new | Return the song: turn mirrors home so each beam cracks its bell | The Tolling Ring turned over, in crystal | [19](19-prism-choir.md) |
+| 10 Reach | The Escapement | new | Walk the stopped moment: move to safety while time is locked | Walking longcase clock, 9.9 blocks | [16](16-escapement.md) |
+| 10 Reach | The Crucible Wyrm | new | Ride it: board at a breach, break beads, get off before the dive | 44-block serpent of kiln-glass beads | [17](17-crucible-wyrm.md) |
+| 10 Reach | The Arc Tyrant | new | Earth its landing: throw the target spire's breaker before the stroke | Crowned coil-chested conductor, 7.5 blocks | [18](18-arc-tyrant.md) |
+| 10 Reach | The Prism Choir | new | Return the song: turn mirrors home so each beam cracks its bell | The Tolling Ring turned over, in crystal | [19](19-prism-choir.md) |
 | 10 | The Hollow Star | new | Carry the stars home against its pull while the group covers | 24-block Nullium cube, star of rays, 40 blocks | [20](20-hollow-star.md) |
-| 11 | The Echoes (three) | new (#182) | Fall: live 3 s ahead. Chord: stand together or apart on call. Voice: strike the first voice | Caged star / cracked cube with notes / robed light figure | [21](21-echoes.md) |
-| 11 | The Archon | new (#182) | Choose where you'll be put back on his Count | Thin artificer wearing the twelfth pod's shell | [22](22-archon.md) |
-| 12 | The Recurrence | built (rush) | Every boss in ladder order | None (boss rush) | none |
+| 10 Afterlight | The Echoes (three) | new (#182) | Fall: live 3 s ahead. Chord: stand together or apart on call. Voice: strike the first voice | Caged star / cracked cube with notes / robed light figure | [21](21-echoes.md) |
+| 10 Afterlight | The Archon | new (#182) | Choose where you'll be put back on his Count | Thin artificer wearing the twelfth pod's shell | [22](22-archon.md) |
+| 10 Recurrence | The Recurrence | built (rush) | Every boss in ladder order | None (boss rush) | none |
 
 ## Cross-boss review
 
@@ -54,7 +59,7 @@ Status: **built** = a fight exists in `mods/exile-frontier/.../boss/` (models on
 | [21 Echoes](21-echoes.md) | **Hollow.** The Remembered Fall's counter ("dodge the same way twice and it lands where you will go") is the Thrummother's, word for word. **Curve.** Two phases each makes the post-finale tier thinner than the 3-phase Reach bosses before it. | Give it a counter tied to its verb (e.g. "wait out the ghost in the same safe band twice and the real strike widens into it, shown by the ghost"). Use 3 phases per Echo, about 5 to 6 minutes, with Dissonant changing the third. |
 | [22 Archon](22-archon.md) | **Roster.** The summon requires the three Echo Cores, but the roster and the Echoes plan open the twelfth pod when the Hollow Star falls. **Curve.** Level 95 is below the Echoes and the Hollow Star (both 100). | Write the roster's gate into Summon and keep Echo-core gating as Q1 only. Set the level to 100 (band 95 to 100). |
 | [18 Arc Tyrant](18-arc-tyrant.md) | **Set piece.** The Grand Earthing ends with the throne spire toppling along a shadow lane into a wall that reroutes the arena. That is the Dragon's Sky Breaks (pillars fall along drawn lanes into ridges), and it comes just before the Hollow Star's falling face. | Keep the latch run, the six-spire earthing and the 48-block fall. Drop the topple: the throne stands, and its crown and the six spires go dark for the x2 window. |
-| [09 Warden](09-warden.md) | **Names.** "The Hush" is also the Ring's attack, with a different answer (Ring: stay grounded; Warden: stay still). "Echo Marks" and "Echo Step" collide with the Echoes at rung 11. | Rename them, e.g. the Listen, Sound Marks, Sound Step. Echo Heart stays, because the roster names it. |
+| [09 Warden](09-warden.md) | **Names.** "The Hush" is also the Ring's attack, with a different answer (Ring: stay grounded; Warden: stay still). "Echo Marks" and "Echo Step" collide with the Echoes in Afterlight. | Rename them, e.g. the Listen, Sound Marks, Sound Step. Echo Heart stays, because the roster names it. |
 | [12 Gleam Consort](12-gleam-consort.md) | **Names, stale question.** "Starfall dive" is the Echoes' Starfall Dive, and the Echo is literally a star. Q3 assumes the Ooze Regent does not engulf. Its plan does go inside, but voluntarily and with no hold, so the two stand together. | Rename the dive (e.g. Plunge). Rewrite Q3, or drop it. |
 | [14 Cannon Walker](14-cannon-walker.md) | **Moot question.** Q3 (Erg or Barrens) is already settled by `docs/inspiration/2026-11-29-acts-5-onward.md`: Loom under the Stonewood Barrens, Walker at the Erg's edge, Abbot under the Tusk Steppe. | Drop Q3. |
 
@@ -81,8 +86,8 @@ Build these once in Exile Frontier (`boss/` and subpackages). "Grows from" names
 
 | Primitive | What it does | Used by | Grows from |
 | --- | --- | --- | --- |
-| **FrontierBoss** base | Synced PHASE and STATE, boss bar, thresholds including the Dissonant extra phase, invulnerable scripted transitions, world flag, `Resonance.bossFell`, per-participant loot | All 22 | The PHASE accessor and `ServerBossEvent` copied into `TollingRingEntity`, `FoundryKeeperEntity`, `SlagRegentEntity`, `GaleOrreryEntity` |
-| **BossArena** | Centre and shape, leash with walk-home-and-heal (only to the phase top), reset on wipe or empty, Hollow seal, placed-block policy (crumble, slump, melt), anti-pillar and anti-dig answers, outside-damage refusal, fall catch | All 22 | `LEASH` in the Keeper and Regent, the Regent's anti-pillar `Eruption`, `Recurrence` arena stamping |
+| **FrontierBoss** base | Synced PHASE and STATE, boss bar, thresholds including the Dissonant extra phase, invulnerable scripted transitions, world flag, `Resonance.bossFell`, per-participant loot | All 22 | The PHASE accessor and `ServerBossEvent` copied into `TollingRingEntity`, `FoundryKeeperEntity`, `SlagRegentEntity`, `GaleOrreryEntity`. First slice landed (#560): `boss/FrontierBoss` holds the phase, bar, persistence and Hollow seal for all four |
+| **BossArena** | Centre and shape, leash with walk-home-and-heal (only to the phase top), reset on wipe or empty, Hollow seal, placed-block policy (crumble, slump, melt), anti-pillar and anti-dig answers, outside-damage refusal, fall catch | All 22 | `LEASH` in the Keeper and Regent, the Regent's anti-pillar `Eruption`, `Recurrence` arena stamping, `ArenaSeal` (Hollow's seal, #183) |
 | **Telegraph + GroundMarks** | Scheduled tell then impact: tell ticks, entity event, sound, and a synced floor shape (circle, ring, lane/strip, cone, line, cross, footprint, wedge, flood fill), with a fill-mark countdown | All 22 | The Regent's `Wave`, the Orrery's `Strike`, the Ring's toll tell |
 | **AttackDirector** (fairness) | Data rules: tells in flight (cap 2), minimum landing spacing per player, per-player grace after a big hit or knockdown (`BossHitGrace`), a way-out check (`SafeCell`), damage as a share of on-band health, group scaling ×(1 + 0.75(n − 1)) with count tables | All 22 (merges AttackScheduler, AttackClock, BossSequencer, TelegraphScheduler, AttackBudget, SafeCell/WayOut, BossScaling) | New; the per-boss timers in the built four |
 | **BossParts + PoseTrack** | Multipart PartEntity hitboxes placed from one common-side pose track that also drives the client's AnimationDefinition, with per-part multipliers, health and clang parts | Ring, Ooze, Matriarch, Thrummother, Mossback, Keeper (tongs), Orrery (bob), Wither, Dragon (resized vanilla parts), Loom, Walker, Abbot, Escapement, Wyrm, Choir, Hollow Star, Echoes | New over NeoForge `PartEntity`; poses from `Keys.java` and `*Animations` on `claude/frontier-art-14` |
@@ -125,6 +130,20 @@ merge when the second is built), SplitPool (Matriarch), Toll (Ring, plus the Cho
    Echoes and the Archon.
 
 ## Open questions for Ian
+
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Agents settle these with defaults (AGENTS.md, "Boot tests
+paused"). Across the ladder:
+
+1. **First-kill core and drops: one per player present** at the kill, so no one in the group goes without.
+2. **The side bosses are optional side rungs**, each with a core and a gate: the Ooze Regent at 1b, the Thrummother at
+   2, the Gleam Consort at 9 (the Prism is its core). Nothing past them waits on them.
+3. **Rung 5 and up have three phases** (#181), Dissonant on top.
+4. **The built slag wave is cut**, as both plans recommend.
+
+Per boss, each question takes the plan's recommended option; where a plan had none, the default and its reason are at
+the top of that plan's Open questions (06's Great Casting copies the current target; 08 adds no new material; 15
+stamps a one-floor Delving House; 16's Key of Motion is one per player; 17's monument crumbles). The questions as the
+planning pass left them follow.
 
 **Across the ladder (answer once)**
 - First-kill core and drops: one per player present (most plans) or one per kill, shared? Asked by 01, 02, 05, 06, 07, 10, 16.

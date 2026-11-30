@@ -4,7 +4,7 @@
       "tag": "c:stones"
     },
     "d": {
-      "item": "minecraft:dispenser"
+      "item": "create:deployer"
     },
     "e": {
       "item": "goety:empty_focus"

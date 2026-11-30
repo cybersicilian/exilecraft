@@ -1,7 +1,7 @@
 # Vehicles family
 
 Mods: Create Aeronautics 1.3.3 (bundles Simulated, Offroad; Sable 2.0.6 is the physics library, no items), Ballast,
-Ornithopter Glider, Create Jetpack, Steam 'n' Rails (`railways`), Train Parts, Bells & Whistles, Blocks & Bogies
+Paragliders, Create Jetpack, Steam 'n' Rails (`railways`), Train Parts, Bells & Whistles, Blocks & Bogies
 (`create_bb`), Railways Untold, Track Map, Railways Navigator, Pantographs & Wires, Create Big Cannons, Guardian Beam
 Defense. Ledger: `ledger/vehicles.csv` (205 rows, every id of the 15 namespaces covered: 1,714 ids).
 
@@ -17,7 +17,7 @@ alloy); no structure loot, no gear. Worldgen: Railways Untold's track network, S
 
 | Act | Vehicles | Weapons and defense |
 | --- | --- | --- |
-| 0-2 | Core carts (hook, #30); locometal and smokestack decor (iron); the glider from Act 1 once the Tailoring 70 Outfitter perk is taken | |
+| 0-2 | Core carts (hook, #30); locometal and smokestack decor (iron); the Paraglider (Act 0, loom, Tailoring 5) and its updrafts | |
 | 3 | Physics assembler (bronze) opens built vehicles: wheels, rubber tires, steering, portable engines, springs, winches, propellers and boats, navigation table (Exploration 30), ballast | Artillery: mounts and carriages need bronze; log, wrought iron, cast iron and bronze cannons, solid shot, grapeshot, mortar, smoke, powder charges, basic fuzes; basic guardian beam turret |
 | 4 | Borehead and rock cutting wheel (steel): the excavator; hot-air balloons (steel burner); jetpack hover pack; sensors and Create-link receivers (wiring Act 4) | Steel: built-up cannons, screw breeches, autocannons (steel spring wire), HE, AP, shrapnel and fluid shells, nitro, proximity fuzes |
 | 5 | Trains: Steam 'n' Rails, Train Parts, Bells & Whistles, bogeys, navigator, catenary masts; gyroscopic autopilot (smart propeller, gimbal); docking | Nethersteel cannons; advanced turret (elder guardian, 10 targets) |
@@ -31,11 +31,9 @@ network, only for trains.
 
 - **Data pack** (`datapacks/exile-progression/data/<ns>/`): 273 recipes removed (242 of them tracks for wood mods not in the pack, 3 wave 3 folds), 30 rewritten or restored, 3 tags. Rewrites put
   each rung on its act material: physics assembler +bronze sheet; tires dried kelp -> `#c:ingots/rubber`; borehead,
-  rock cutting wheel and hot-air burner -> steel sheet; jetpack elytra -> propeller, brass -> steel; wing mesh elytra
-  piece -> leather; cannon mounts and wheels iron -> bronze sheet; HE, AP, shrapnel, fluid shells and AP shot iron ->
+  rock cutting wheel and hot-air burner -> steel sheet; jetpack elytra -> propeller, brass -> steel; cannon mounts and wheels iron -> bronze sheet; HE, AP, shrapnel, fluid shells and AP shot iron ->
   steel; CBC steel and nethersteel melt only superheated (Blazing); pantograph and tensioning device -> nickel; the
-  engine assembly line no longer drops an iron helmet. Tags: `#createornithopterglider:ropes` += `#c:ropes`;
-  `#createbigcannons:nitro_acidifiers` = saltpeter (was redstone); `#aeronautics:burner_fire` += coke block.
+  engine assembly line no longer drops an iron helmet. Tags: `#createbigcannons:nitro_acidifiers` = saltpeter (was redstone); `#aeronautics:burner_fire` += coke block.
 - **Configs**: `pack/config/railways-server.toml` (`realisticTrains = true`: trains burn fuel);
   `pack/config/createbigcannons-server.toml` (shells and smoke don't load chunks);
   `pack/config/create_jetpack-common.toml` (`heightAboveGroundLimit = 8`: hover, not flight);
@@ -47,7 +45,9 @@ network, only for trains.
 ## Cuts (full list in the ledger and cuts.md)
 
 Steam vent -> hot-air burner. Mounted potato cannon -> CBC autocannons. Aviator's goggles -> Create goggles (gear).
-Elytra piece, its elytra and elytra-crushing recipes -> leather in the wing mesh. Glider rope -> `#c:ropes` (merge).
+Create: Ornithopter Glider, whole mod -> the Paraglider (Ian, 2026-11-29: "Paraglider early, cut glider"): its 37
+recipes are removed (glider, wing mesh, colouring, elytra, elytra piece, rope). Paraglider's stamina vessels, elixirs
+and Horned Statue -> the Ledger's STAMINA picks and Agility.
 Netherite jetpack -> jetpack. Benchcart -> the workbench station. Tracks for seven wood mods not in the pack -> pack
 woods. Railways Untold's starting train -> trains built at Act 5. CBC: bronze, cast iron, steel ingots, blocks,
 nuggets and molten fluids -> the one `#c:` item (merge); its steel, three bronze, cast-iron and cast-iron-nethersteel
@@ -57,10 +57,9 @@ helmet -> the turret. Creative physics staff.
 
 ## Hooks needed (each becomes an issue)
 
-1. **Core: machine XP for the vehicle mods.** What: one guarded compat class per mod calling `MachineBuilding.watch`
-   for simulated, aeronautics, offroad, railways, createbigcannons, creategbd, pantographsandwires. Why: the
-   machine_xp files are written but unread. Where: `exile_core.compat`. Done when placing a physics assembler pays
-   Engineering once per position.
+1. **Core: machine XP for the vehicle mods.** Done (#544): `MachineBuilding` now pays every block any machine_xp
+   table names, so simulated, aeronautics, offroad, railways, createbigcannons, creategbd and pantographsandwires pay
+   with no compat class; `MachineXpGameTest` checks one machine per loaded namespace.
 2. **Vehicles train Exploration and their work skill (#30).** What: Exploration XP per distance driven, flown or
    ridden; work heads train their job skill (borehead Mining, plow Farming) and deplete the ground like hands. Why:
    skills, not a vehicle skill (design). Where: Core, a Sable sub-level and train tick hook. Done when a 1 km drive
@@ -79,9 +78,11 @@ helmet -> the turret. Creative physics staff.
    polluting bases from Act 3; turret damage scales with the raid's act band. Why: base defense is tied to pollution
    (Abiotic ideas). Where: Core pollution, Frontier spawns, `creategbd` config. Done when a polluting base draws a
    raid that a basic turret can hold.
-7. **Glider perk unlocks the glider.** What: the Outfitter perk Glider (Tailoring 70) unlocks the ornithopter recipe.
-   Why: the glider is that perk's item (design call 1). Where: Core perk verbs, recipe gate. Done when the recipe
-   fails without the perk.
+7. **Glider perk rides the wind** (done, #654: `compat/movement/GliderGusts`; encased fans that lift only while
+   spinning are still open). What: the Outfitter perk Glider (Tailoring 70) lets the Paraglider ride Weather2
+   wind gusts sideways. Why: the perk's old job (the Ornithopter recipe) is gone with the cut. Where: Core perk verbs,
+   `skills/tailoring.json`, compat/weather2. Done when a glider with the perk drifts with a gust and one without does
+   not.
 8. **Vehicle parts in every pack wood and metal.** What: Steam 'n' Rails tracks for redwood, rubber, date palm and
    mango; Bells & Whistles pilots, steps and grab rails in tin, zinc, bronze, steel and the act metals. Why: logical
    completion. Where: our datagen (Every Compat doesn't cover them) and the art pipeline. Done when the family test
@@ -100,7 +101,7 @@ helmet -> the turret. Creative physics staff.
 - **vanilla**: drop `simulated:airship_ready` and `simulated:end_sea` from `#minecraft:world_preset/normal` (test
   presets); keep `minecraft:blast_furnace` craftable or tell us (portable engine recipe).
 - **gear**: the jetpack is worn in the chest slot: confirm it gives no armor, or move it to a Curios back slot; the
-  plunger launcher is treated as a tool, not a weapon; Tinkers wings at Act 8 are assumed by the glider and jetpack
+  plunger launcher is treated as a tool, not a weapon; Tinkers wings at Act 8 are assumed by the paraglider and jetpack
   verbs; a respirator modifier for the gas mask.
 - **create-core**: Create's trains (track, station, bogeys, controls, railway casing) at Act 5, the design's train
   rung, so Steam 'n' Rails lines up.
@@ -110,8 +111,9 @@ helmet -> the turret. Creative physics staff.
 ## Design calls
 
 1. **Jetpack and glider against Tinkers wings.** Options: keep both with their own verbs; cut both (wings only);
-   keep only the glider. Recommend and applied: keep both. The glider rides updrafts and can't climb (it is the
-   Tailoring 70 perk "Glider"); the jetpack is a builder's hover pack capped at 8 blocks above ground (Act 4, steel);
+   keep only the glider. Applied: keep both, and the glider is now Paragliders (Ian, 2026-11-29: "Paraglider early,
+   cut glider"). The paraglider glides from Act 0 and climbs only on updrafts (heat, fans, vents), spending the one
+   stamina wheel it shares with ParCool; the jetpack is a builder's hover pack capped at 8 blocks above ground (Act 4, steel);
    wings are true flight. The netherite jetpack is cut.
 2. **Balloons before airships.** Options: hot-air balloons at Act 4 and levitite airships at Act 8; or all lift at
    Act 8 as the design's vehicle table says (and cut envelopes and the burner, since two lift systems at one act is
@@ -200,22 +202,95 @@ Consolidation against `consolidate/vehicles.md` (re-run after the changes: 3 loo
 
 ## Wave 3b
 
-Colour framework (frameworks.md, "Requests to families", vehicles 1). `gen_dp.py` writes 304 `garnished:<colour>_dye_blowing` recipes and 18 `create:splashing` recipes, plus 19 item tags:
+Colour framework (frameworks.md, "Requests to families", vehicles 1). `gen_dp.py` writes 304 `garnished:<colour>_dye_blowing` recipes and 18 `create:splashing` recipes, plus 18 item tags:
 - `<ns>:dyed/<set>`, the coloured members of each set, used as the splashing input so that a base never washes into itself;
 - `simulated:dyeable_handles`.
 
 Every recipe sits under `data/<ns>/recipe/dye_blowing/<colour>/<set>.json` or `splashing/<set>.json`. One ledger row covers them: `mechanic:vehicles:fan_dyeing`.
 
-The 19 sets are:
+The 18 sets are:
 - Steam 'n' Rails' 14 locometal shapes and boilers. The input is the mod's own `railways:palettes/dye_groups/*` tag, and splashing returns the undyed locometal. Stonecut cycling within a colour needs nothing.
 - Conductor caps. They wash to white, because no undyed cap is craftable.
 - Aeronautics envelopes. These get dye blowing only, because Aeronautics already ships `envelope_washing`.
 - Simulated handles, which wash to the iron handle.
 - Nameplates, which wash to white.
-- Ornithopter wing meshes, which wash to the plain mesh.
 
 These sets are left out:
-- Ornithopter gliders: a fan makes a fresh stack, which would repair a worn glider. A glider takes its colour from the wing mesh it is crafted with.
 - Simulated portable engines keep their grid recipe, as frameworks asked.
 - Symmetric sails have one item, and their colour follows Create's sails, which are create-core's request.
 - Pantograph insulators come in two colours only, so they are not a colour set.
+
+## AstikorCarts Redux, 2026-11-29 (weave pass, #335)
+
+All 67 ids now have rows (11 in `ledger/vehicles.csv`). The earlier fork (12c4c3dd, b1c28933, dd8c77a0) installed the
+mod, rewrote 44 recipes, added the plow's Farming XP mixin and put the supply cart in nearby storage; its boot test and
+GameTest never ran. This pass finishes the recipes and the ladder:
+
+| Act | Cart | Gate |
+| --- | --- | --- |
+| 0 | Hand cart (the design's Act 0 hand cart), wooden wheel | planks, chest, cordage; no metal |
+| 1 | Supply cart (the ox cart), animal cart, plow, seed drill | an iron axle, share or feed (iron is hardware) |
+| 4 | Crimson and warped versions of each | Nether wood |
+
+- **Copper left every cart** (copper's role is carrying power); iron gates the Act 1 draft-animal tier, which the
+  earlier copper recipes didn't (copper is Act 0). Sticks are `#c:rods/wooden`; the seed drill's hopper became iron
+  (the hopper waits for Create's chute).
+- **One job, one way with Create**: the plow and seed drill are the driven rung (a draft animal, the driver trains
+  Farming, the plow wears down the Tinkers hoes in its slots); Create's mechanical plough and harvester (Act 1) are
+  the unattended rung and train nothing; Create has no sower. **The reaper is cut** (11 recipes off): its swath
+  harvest breaks crops and skips RightClickHarvest's replant, XP and soil rules (#101), and Create's harvester and
+  RightClickHarvest already harvest.
+- The animal cart hauls livestock, which nothing else does (husbandry).
+- Draft animals: `pull_animals` left at the default (every saddleable animal not steered by an item).
+- Every Compat has no Astikor module, so carts exist in the 11 vanilla woods only (hook 3 below).
+
+### #335 checklist
+
+- [x] `packwiz` add, ROSTER.md row (12c4c3dd).
+- [x] Recipes at Act 1 (this pass; the hand cart is Act 0 by the design table; iron, not copper, is the gate).
+- [x] Supply cart's inventory as nearby storage (b1c28933, `PackAnimals.mobileStorage`).
+- [x] Plowing trains Farming (12c4c3dd, `UsePlowCriterionMixin`, hoe only).
+- [ ] Boot test and the supply-cart GameTest: not run (no game in this pass).
+- [ ] The design document's Vehicles table names the mod: not done (the design doc is outside this partition).
+
+### Hooks and checks (each an issue to file)
+
+1. **Hand carts as nearby storage, carts hold blocks.** What: add `astikorcartsredux:hand_cart` to
+   `PackAnimals.mobileStorage`, and let cart inventories take placeable blocks like pack animals (decisions.md,
+   2026-11-29). Why: the hand cart is the design's Act 0 block hauler. Where: Core `storage/PackAnimals.java` and the
+   items-only container rule. Done when a hand cart beside a stockpile feeds a craft and holds stone.
+2. **Seed drill trains Farming and follows the soil.** What: each seed sown pays the driver Farming (as planting by
+   hand) and reads soil fertility like hand sowing (#101). Where: a mixin on `SeedDrillEntity` (its
+   `SeedDrillPlaceCriterion` trigger, as the plow's). Done when a sown row pays Farming once per seed.
+3. **Carts in the pack's woods** (redwood, rubber, date palm, mango and the rest): needs code (entity types per wood)
+   or acceptance of vanilla woods only. Design call below.
+4. **Hand cart costs calories to pull** (design, Act 0 row). Where: Core body, on the player's pulled cart. Done when
+   a loaded hand cart drains calories faster than walking.
+5. **Check:** boot test with the mod, `./gradlew :exile-core:runGameTestServer -PwithAstikor` for the supply-cart
+   test, and that the overridden recipes load (no recipe errors in the log).
+
+### Design calls
+
+1. **The reaper.** Options: cut (Create's harvester and RightClickHarvest do it); keep with a hook so its harvest
+   replants, pays Farming and depletes soil. Applied: cut.
+2. **Carts in pack woods.** Options: write the entity types for the pack's woods (Exile code); vanilla woods only.
+   Applied: vanilla woods only until asked.
+
+## Paragliders (2026-11-29)
+
+Ian: "Paraglider early, cut glider". Paragliders replaces the Ornithopter Glider as the one glider.
+- **Glider**: Act 0 at the loom (Tailoring 5) from wool, wooden rods, string and leather. Durability 0. The Leaf Glider
+  (was Deku Leaf) is its cosmetic twin, swapped with any leaves.
+- **One stamina wheel**: Exile Core's meter. Paraglider and ParCool (`stamina_type = "exile_core:stamina"`) spend from
+  it, scaled 0.1, so Agility's discount and the Ledger's STAMINA picks cover gliding and parkour. Gliding costs about
+  6 a second: a full 100-point bar glides about 16 s. Paraglider's wheel and ParCool's HUD are hidden.
+- **Updrafts**: one wind-source file per source family in `datapacks/exile-progression/data/paraglider/paraglider/wind_sources/`
+  (stoves, fire pits, other mods' fires, magma, lava, encased fans facing up, blaze heat, smeltery heaters, kilns and the
+  bloomery, machines, chimneys, vents and geysers). Lava lifts only 4 blocks, so lava seas are not flyable.
+- **Spirit Orbs**: one loot-modifier file per structure family in `data/paraglider/loot_modifiers/exile/` (YUNG's,
+  Dungeons and Taverns, the Sunken Foundry vault, Mowzie's chests) and four per act boss and Twilight boss. Four buy a
+  Heart Container at a Wayside Statue (renamed Goddess Statue). Stamina Vessels, elixirs and the Horned Statue are cut.
+- **Where the statues stand** (#653): villages and Tarrey Town (Paragliders' own), the niche of a tended wayside shrine
+  (a third of them; Exile Wilderness `SettlerWayside`), and every new town: placing an Exile Commons charter sets the
+  town's statue down beside it to raise in the square.
+

@@ -6,6 +6,7 @@
     "#exile_core:kitchen/oven",
     "#exile_core:kitchen/stove",
     "#exile_core:kitchen/pot",
+    "#exile_core:kitchen/vessels",
     "#exile_core:kitchen/pan",
     "#exile_core:kitchen/prep",
     "#exile_core:kitchen/sink",

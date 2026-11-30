@@ -81,6 +81,9 @@ public final class RoomClimate {
 
         public Wetness wetness() { return Wetness.of(humidity); }
 
+        /** Crops grow here unless it is freezing (#750): frost stops them outdoors, and a warm glass room is a greenhouse. */
+        public boolean cropsGrow() { return warmth() != Warmth.FREEZING; }
+
         /** How fast food ages here: a cool room is a cellar, a cold one an icebox, a freezing one a cold room. */
         public Spoilage.Storage storage() {
             return switch (warmth()) {
@@ -128,6 +131,14 @@ public final class RoomClimate {
      */
     public static double celsiusOfBiome(float biomeTemperature) {
         return clamp(25.0 * (biomeTemperature - 0.15), -30, 40);
+    }
+
+    /**
+     * The vanilla biome temperature that reads as {@code celsius} (the inverse of {@link #celsiusOfBiome}), for mods
+     * that judge climate on vanilla's scale, such as bees' temperature tolerance (#751).
+     */
+    public static float biomeTemperatureOf(double celsius) {
+        return (float) (clamp(celsius, -30, 40) / 25.0 + 0.15);
     }
 
     /**

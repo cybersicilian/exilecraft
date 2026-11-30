@@ -21,6 +21,10 @@ Villagers never summon iron golems (`NoVillagerGolems`, progression hook #127): 
 
 Engineering's Clockmaker perk (level 90) is still the later, brass tier: clockwork automatons that each do one taught
 task. Summoning's constructs fight and never work; these golems work and, apart from the iron guard, never fight.
+Summoning's constructs are Modular Golems (metal, humanoid and dog golems built from parts at the Golem
+Workbench, each part's metal its own trait; Ian, 2026-11-29). They take no cell and no duty; their wiring (Summoning XP,
+whip marks, act gates, the pack's own metals) is #629. Golem-only weapons and armour are cut (rule 6): humanoid golems use your Tinkers gear,
+metal and dog golems take armour as upgrades; the Golem Slicing Axe stays for its salvage verb (DESIGN-CALLS automata).
 
 ## The Resonance cell
 

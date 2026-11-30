@@ -70,10 +70,6 @@
       "xp": 4,
       "calories": 1
     },
-    "mysticalagriculture:rubber_crop": {
-      "xp": 4,
-      "calories": 1
-    },
     "mysticalagriculture:silicon_crop": {
       "xp": 4,
       "calories": 1
@@ -90,19 +86,7 @@
       "xp": 4,
       "calories": 1
     },
-    "mysticalagriculture:apatite_crop": {
-      "xp": 4,
-      "calories": 1
-    },
-    "mysticalagriculture:grains_of_infinity_crop": {
-      "xp": 4,
-      "calories": 1
-    },
     "mysticalagriculture:mystical_flower_crop": {
-      "xp": 4,
-      "calories": 1
-    },
-    "mysticalagriculture:marble_crop": {
       "xp": 4,
       "calories": 1
     },
@@ -111,10 +95,6 @@
       "calories": 1
     },
     "mysticalagriculture:basalt_crop": {
-      "xp": 4,
-      "calories": 1
-    },
-    "mysticalagriculture:menril_crop": {
       "xp": 4,
       "calories": 1
     },
@@ -186,22 +166,6 @@
       "xp": 5,
       "calories": 2
     },
-    "mysticalagriculture:pig_iron_crop": {
-      "xp": 5,
-      "calories": 2
-    },
-    "mysticalagriculture:copper_alloy_crop": {
-      "xp": 5,
-      "calories": 2
-    },
-    "mysticalagriculture:redstone_alloy_crop": {
-      "xp": 5,
-      "calories": 2
-    },
-    "mysticalagriculture:conductive_alloy_crop": {
-      "xp": 5,
-      "calories": 2
-    },
     "mysticalagriculture:manasteel_crop": {
       "xp": 5,
       "calories": 2
@@ -214,19 +178,11 @@
       "xp": 5,
       "calories": 2
     },
-    "mysticalagriculture:aquamarine_crop": {
-      "xp": 5,
-      "calories": 2
-    },
     "mysticalagriculture:sky_stone_crop": {
       "xp": 5,
       "calories": 2
     },
     "mysticalagriculture:certus_quartz_crop": {
-      "xp": 5,
-      "calories": 2
-    },
-    "mysticalagriculture:quartz_enriched_iron_crop": {
       "xp": 5,
       "calories": 2
     },
@@ -250,10 +206,6 @@
       "xp": 7,
       "calories": 2
     },
-    "mysticalagriculture:constantan_crop": {
-      "xp": 7,
-      "calories": 2
-    },
     "mysticalagriculture:electrum_crop": {
       "xp": 7,
       "calories": 2
@@ -266,34 +218,6 @@
       "xp": 7,
       "calories": 2
     },
-    "mysticalagriculture:ruby_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:sapphire_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:peridot_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:signalum_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:lumium_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:flux_infused_ingot_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:hop_graphite_crop": {
-      "xp": 7,
-      "calories": 2
-    },
     "mysticalagriculture:cobalt_crop": {
       "xp": 7,
       "calories": 2
@@ -302,39 +226,7 @@
       "xp": 7,
       "calories": 2
     },
-    "mysticalagriculture:soularium_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:dark_steel_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:pulsating_alloy_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:energetic_alloy_crop": {
-      "xp": 7,
-      "calories": 2
-    },
     "mysticalagriculture:elementium_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:osmium_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:fluorite_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:refined_glowstone_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:refined_obsidian_crop": {
       "xp": 7,
       "calories": 2
     },
@@ -346,31 +238,11 @@
       "xp": 7,
       "calories": 2
     },
-    "mysticalagriculture:starmetal_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:compressed_iron_crop": {
-      "xp": 7,
-      "calories": 2
-    },
     "mysticalagriculture:fluix_crop": {
       "xp": 7,
       "calories": 2
     },
-    "mysticalagriculture:energized_steel_crop": {
-      "xp": 7,
-      "calories": 2
-    },
-    "mysticalagriculture:blazing_crystal_crop": {
-      "xp": 7,
-      "calories": 2
-    },
     "mysticalagriculture:diamond_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:emerald_crop": {
       "xp": 9,
       "calories": 3
     },
@@ -379,18 +251,6 @@
       "calories": 3
     },
     "mysticalagriculture:platinum_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:iridium_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:enderium_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:flux_infused_gem_crop": {
       "xp": 9,
       "calories": 3
     },
@@ -406,43 +266,7 @@
       "xp": 9,
       "calories": 3
     },
-    "mysticalagriculture:vibrant_alloy_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:end_steel_crop": {
-      "xp": 9,
-      "calories": 3
-    },
     "mysticalagriculture:terrasteel_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:rock_crystal_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:draconium_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:yellorium_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:cyanite_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:niotic_crystal_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:spirited_crystal_crop": {
-      "xp": 9,
-      "calories": 3
-    },
-    "mysticalagriculture:uraninite_crop": {
       "xp": 9,
       "calories": 3
     }

@@ -1,456 +1,493 @@
 {
-  "amcdelight:kangaroo_cuts": {
-    "calories": 300,
-    "carbs": 0,
-    "protein": 9,
-    "fat": 6,
-    "vitamins": 0,
-    "tier": "raw",
-    "group": "raw_meat",
-    "poison": 0.1
-  },
-  "amcdelight:moose_cuts": {
-    "calories": 300,
-    "carbs": 0,
-    "protein": 9,
-    "fat": 6,
-    "vitamins": 0,
-    "tier": "raw",
-    "group": "raw_meat",
-    "poison": 0.1
-  },
   "amcdelight:game_cut": {
-    "calories": 300,
+    "calories": 110,
     "carbs": 0,
-    "protein": 9,
-    "fat": 6,
+    "protein": 5,
+    "fat": 1,
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
-    "poison": 0.1
+    "poison": 0.3
+  },
+  "amcdelight:cooked_game_cut": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
   },
   "amcdelight:predator_cut": {
-    "calories": 300,
+    "calories": 110,
     "carbs": 0,
-    "protein": 9,
-    "fat": 6,
+    "protein": 5,
+    "fat": 1,
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
-    "poison": 0.1
+    "poison": 0.3
+  },
+  "amcdelight:cooked_predator_cut": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
   },
   "amcdelight:fowl_cut": {
-    "calories": 300,
+    "calories": 110,
     "carbs": 0,
-    "protein": 9,
-    "fat": 6,
+    "protein": 5,
+    "fat": 1,
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
-    "poison": 0.1
+    "poison": 0.3
+  },
+  "amcdelight:cooked_fowl_cut": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
   },
   "amcdelight:reptile_cut": {
-    "calories": 300,
+    "calories": 110,
     "carbs": 0,
-    "protein": 9,
-    "fat": 6,
+    "protein": 5,
+    "fat": 1,
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
-    "poison": 0.1
+    "poison": 0.3
+  },
+  "amcdelight:cooked_reptile_cut": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
   },
   "amcdelight:small_game_cut": {
-    "calories": 300,
+    "calories": 110,
     "carbs": 0,
-    "protein": 9,
-    "fat": 6,
+    "protein": 5,
+    "fat": 1,
     "vitamins": 0,
     "tier": "raw",
     "group": "raw_meat",
+    "poison": 0.3
+  },
+  "amcdelight:cooked_small_game_cut": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "amcdelight:kangaroo_cuts": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.3
+  },
+  "amcdelight:cooked_kangaroo_cuts": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "amcdelight:moose_cuts": {
+    "calories": 110,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.3
+  },
+  "amcdelight:cooked_moose_cuts": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "amcdelight:fish_fillet": {
+    "calories": 100,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
     "poison": 0.1
   },
-  "amcdelight:shark_steak": {
-    "calories": 300,
+  "amcdelight:cooked_fish_fillet": {
+    "calories": 150,
     "carbs": 0,
-    "protein": 9,
-    "fat": 6,
-    "vitamins": 0,
-    "tier": "raw",
-    "group": "raw_meat",
-    "poison": 0.1
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
   },
   "amcdelight:catfish_slice": {
-    "calories": 200,
+    "calories": 100,
     "carbs": 0,
-    "protein": 8,
-    "fat": 3,
+    "protein": 4,
+    "fat": 1,
     "vitamins": 1,
     "tier": "raw",
     "group": "raw_fish",
     "poison": 0.1
+  },
+  "amcdelight:cooked_catfish_slice": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
   },
   "amcdelight:lobster_meat": {
-    "calories": 200,
+    "calories": 100,
     "carbs": 0,
-    "protein": 8,
-    "fat": 3,
+    "protein": 4,
+    "fat": 1,
     "vitamins": 1,
     "tier": "raw",
     "group": "raw_fish",
     "poison": 0.1
   },
-  "amcdelight:cosmic_cod_slice": {
-    "calories": 200,
+  "amcdelight:cooked_lobster_meat": {
+    "calories": 150,
     "carbs": 0,
-    "protein": 8,
-    "fat": 3,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "amcdelight:shark_steak": {
+    "calories": 100,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "amcdelight:cooked_shark_steak": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "amcdelight:cosmic_cod_slice": {
+    "calories": 100,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
     "vitamins": 1,
     "tier": "raw",
     "group": "raw_fish",
     "poison": 0.1
   },
   "amcdelight:calamari": {
-    "calories": 200,
+    "calories": 90,
     "carbs": 0,
-    "protein": 8,
-    "fat": 3,
+    "protein": 4,
+    "fat": 1,
     "vitamins": 1,
     "tier": "raw",
     "group": "raw_fish",
-    "poison": 0.1
-  },
-  "amcdelight:fish_fillet": {
-    "calories": 200,
-    "carbs": 0,
-    "protein": 8,
-    "fat": 3,
-    "vitamins": 1,
-    "tier": "raw",
-    "group": "raw_fish",
-    "poison": 0.1
-  },
-  "amcdelight:cooked_kangaroo_cuts": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "amcdelight:cooked_moose_cuts": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "amcdelight:cooked_catfish_slice": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "amcdelight:cooked_lobster_meat": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "amcdelight:cooked_game_cut": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "amcdelight:cooked_predator_cut": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "amcdelight:cooked_fowl_cut": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "amcdelight:cooked_shark_steak": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
+    "poison": 0.1,
+    "variety": "squid"
   },
   "amcdelight:fried_calamari": {
-    "calories": 400,
+    "calories": 250,
+    "carbs": 4,
+    "protein": 7,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked",
+    "variety": "squid"
+  },
+  "amcdelight:blubber": {
+    "calories": 200,
     "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
+    "protein": 1,
+    "fat": 12,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.2
+  },
+  "amcdelight:rendered_blubber": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 2,
+    "fat": 14,
+    "vitamins": 1,
     "tier": "campfire",
     "group": "cooked"
   },
-  "amcdelight:cooked_reptile_cut": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
+  "amcdelight:sliced_banana": {
+    "calories": 40,
+    "carbs": 5,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 2,
+    "tier": "raw",
+    "group": "fruit"
   },
-  "amcdelight:cooked_small_game_cut": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
-  },
-  "amcdelight:cooked_fish_fillet": {
-    "calories": 400,
-    "carbs": 0,
-    "protein": 12,
-    "fat": 8,
-    "vitamins": 0,
-    "tier": "campfire",
-    "group": "cooked"
+  "amcdelight:banana_bread": {
+    "calories": 500,
+    "carbs": 18,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "bread"
   },
   "amcdelight:bug_skewer": {
+    "calories": 150,
+    "carbs": 1,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.3
+  },
+  "amcdelight:flying_fish_roll": {
+    "calories": 300,
+    "carbs": 6,
+    "protein": 5,
+    "fat": 1,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "raw_fish"
+  },
+  "amcdelight:tendon_jerky": {
     "calories": 400,
     "carbs": 0,
-    "protein": 12,
-    "fat": 8,
+    "protein": 14,
+    "fat": 6,
     "vitamins": 0,
-    "tier": "campfire",
+    "tier": "cooked",
+    "group": "preserved",
+    "variety": "jerky"
+  },
+  "amcdelight:catfish_gumbo": {
+    "calories": 700,
+    "carbs": 10,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 8,
+    "tier": "cooked",
     "group": "cooked"
+  },
+  "amcdelight:emu_omelette": {
+    "calories": 650,
+    "carbs": 4,
+    "protein": 12,
+    "fat": 10,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked",
+    "variety": "omelette"
+  },
+  "amcdelight:gongylidia_risotto": {
+    "calories": 750,
+    "carbs": 16,
+    "protein": 6,
+    "fat": 5,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "amcdelight:serpent_soup": {
+    "calories": 600,
+    "carbs": 6,
+    "protein": 10,
+    "fat": 4,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "amcdelight:jungle_fruit_bowl": {
+    "calories": 300,
+    "carbs": 12,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 14,
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "fruit_salad"
   },
   "amcdelight:kangaroo_stew": {
     "calories": 1000,
     "carbs": 10,
-    "protein": 14,
+    "protein": 16,
     "fat": 8,
-    "vitamins": 10,
+    "vitamins": 12,
     "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "warm_belly"
   },
   "amcdelight:moose_roast": {
-    "calories": 1000,
+    "calories": 1100,
     "carbs": 10,
-    "protein": 14,
-    "fat": 8,
+    "protein": 18,
+    "fat": 10,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:lobster_bisque": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:catfish_gumbo": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:cosmic_chowder": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:gongylidia_risotto": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:emu_omelette": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:flying_fish_roll": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:void_worm_terrine": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:soul_broth": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:straddlite_stew": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:orca_platter": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "amcdelight:tiger_curry": {
     "calories": 1000,
     "carbs": 10,
-    "protein": 14,
+    "protein": 16,
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "amcdelight:lobster_bisque": {
+    "calories": 950,
+    "carbs": 8,
+    "protein": 14,
+    "fat": 10,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line"
+  },
+  "amcdelight:orca_platter": {
+    "calories": 1200,
+    "carbs": 2,
+    "protein": 20,
+    "fat": 16,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line"
+  },
+  "amcdelight:rainbow_jelly_parfait": {
+    "calories": 450,
+    "carbs": 14,
+    "protein": 3,
+    "fat": 3,
+    "vitamins": 4,
+    "tier": "cooked",
     "group": "cooked"
   },
   "amcdelight:sunbird_roast": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
+    "calories": 1100,
+    "carbs": 8,
+    "protein": 18,
     "fat": 8,
     "vitamins": 10,
     "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:serpent_soup": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:farseer_confit": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:banana_bread": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:jungle_fruit_bowl": {
-    "calories": 1000,
-    "carbs": 10,
-    "protein": 14,
-    "fat": 8,
-    "vitamins": 10,
-    "tier": "complex",
-    "group": "cooked"
-  },
-  "amcdelight:tendon_jerky": {
-    "calories": 250,
-    "carbs": 0,
-    "protein": 10,
-    "fat": 3,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
-  },
-  "amcdelight:rainbow_jelly_parfait": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
-  },
-  "amcdelight:mimicream_trifle": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "cooked",
-    "group": "preserved"
+    "group": "cooked",
+    "table_effect": "sure_foot"
   },
   "amcdelight:hemolymph_jelly": {
-    "calories": 150,
-    "carbs": 9,
-    "protein": 0,
+    "calories": 400,
+    "carbs": 14,
+    "protein": 4,
     "fat": 1,
-    "vitamins": 0,
+    "vitamins": 2,
     "tier": "cooked",
-    "group": "preserved"
+    "group": "cooked"
   },
-  "amcdelight:sliced_banana": {
-    "calories": 80,
-    "carbs": 4,
-    "protein": 0,
-    "fat": 0,
+  "amcdelight:soul_broth": {
+    "calories": 1000,
+    "carbs": 6,
+    "protein": 16,
+    "fat": 8,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "warm_belly"
+  },
+  "amcdelight:straddlite_stew": {
+    "calories": 1100,
+    "carbs": 6,
+    "protein": 18,
+    "fat": 10,
     "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "sure_foot"
+  },
+  "amcdelight:farseer_confit": {
+    "calories": 1200,
+    "carbs": 2,
+    "protein": 20,
+    "fat": 16,
+    "vitamins": 4,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "keen_nose"
+  },
+  "amcdelight:cosmic_chowder": {
+    "calories": 1100,
+    "carbs": 12,
+    "protein": 16,
+    "fat": 8,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "taut_line"
+  },
+  "amcdelight:mimicream_trifle": {
+    "calories": 900,
+    "carbs": 24,
+    "protein": 4,
+    "fat": 8,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "steady_hands"
+  },
+  "amcdelight:void_worm_terrine": {
+    "calories": 1300,
+    "carbs": 4,
+    "protein": 22,
+    "fat": 14,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "cooked",
+    "table_effect": "keen_nose"
   }
 }

@@ -1,24 +1,44 @@
 {
+  "type": "minecraft:entity",
   "pools": [
     {
-      "name": "gum_worm_tooth",
       "rolls": 1,
       "entries": [
         {
-          "type": "item",
-          "name": "alexscaves:sweet_tooth",
-          "weight": 1,
+          "type": "minecraft:item",
+          "name": "alexscaves:sweet_tooth"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 2,
-                "max": 4
+                "max": 5
               }
             }
           ]
         }
-      ]
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        }
+      ],
+      "name": "coins"
     }
   ]
 }

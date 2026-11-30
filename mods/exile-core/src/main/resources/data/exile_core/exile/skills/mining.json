@@ -87,9 +87,9 @@
           "level": 70
         },
         {
-          "id": "heartstone",
-          "name": "Heartstone",
-          "text": "find a vein's heart, one block that drops a crystal of that ore, cut as a gem",
+          "id": "lodestar",
+          "name": "Lodestar",
+          "text": "your Vein Map marks where the act's next ore is likely to lie in land you haven't surveyed",
           "level": 90
         }
       ]

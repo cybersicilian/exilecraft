@@ -1,0 +1,123 @@
+{
+  "skill": "farming",
+  "entries": {
+    "fruitsdelight:pear_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:peach_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:lychee_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:mango_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:mangosteen_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:bayberry_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:orange_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:fig_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:hawberry_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:persimmon_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:kiwi_leaves": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "type": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:durian_leaves": {
+      "xp": 6,
+      "calories": 2,
+      "use": {
+        "fruit": "fruits",
+        "persistent": "false"
+      }
+    },
+    "fruitsdelight:blueberry_bush": {
+      "xp": 2,
+      "calories": 1,
+      "use": {
+        "age": "4"
+      }
+    },
+    "fruitsdelight:lemon_tree": {
+      "xp": 3,
+      "calories": 1,
+      "use": {
+        "age": "4"
+      }
+    },
+    "fruitsdelight:pineapple": {
+      "xp": 3,
+      "calories": 1
+    },
+    "fruitsdelight:hamimelon": {
+      "xp": 2,
+      "calories": 1
+    }
+  }
+}

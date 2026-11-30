@@ -3223,6 +3223,14 @@
       "change": "cut"
     },
     {
+      "id": "createhorsepower:horse_crank",
+      "act": 1,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "light_bulb_addon_create_crafts_and__addions:afdd_16a",
       "act": 3,
       "change": "recipe",

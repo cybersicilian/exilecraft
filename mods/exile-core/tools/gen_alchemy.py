@@ -143,8 +143,8 @@ eff("mana_flask_2", "flask", 4, ["nightlace", "chime_lily"], "Mana flask II", "R
 eff("mana_flask_3", "flask", 6, ["nightlace", "chime_lily"], "Mana flask III", "Restores mana", mana=55, charges=3, scale=2.0)
 eff("mana_flask_4", "flask", 8, ["nightlace", "chime_lily"], "Mana flask IV", "Restores mana", mana=80, charges=3, far="fulgurium")
 eff("twin_flask", "flask", 4, ["sunwort", "nightlace"], "Twin flask", "Heals and restores mana, less of each", heal=5, mana=15, charges=3)
-eff("fury", "flask", 2, ["ember_pepper", "sunwort"], "Fury flask", "+10% damage while active", seconds=20, charges=3,
-    attribute=dict(id="minecraft:generic.attack_damage", amount=0.10, operation="add_multiplied_total"))
+eff("fury", "flask", 2, ["ember_pepper", "sunwort"], "Fury flask", "Your swings don't tire you", seconds=20, charges=3,
+    custom=True)
 eff("keen", "flask", 2, ["coffee_beans", "flickerroot"], "Keen flask", "+10% critical chance", seconds=20, charges=3, custom=True)
 eff("iron", "flask", 1, ["quicklime", "armadillo_scute"], "Iron flask", "+armour", seconds=20, charges=3,
     attribute=dict(id="minecraft:generic.armor", amount=2, operation="add_value"))

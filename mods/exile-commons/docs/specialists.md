@@ -69,21 +69,29 @@ The id is the file path: `exile_frontier:wayfinder`.
 | `likes`, `dislikes` | no | Neighbour kinds and `#biome` tags, as above. |
 | `dialogue` | no | Lang keys per situation: `greet`, `refuse`, `bound`. A random line is picked. |
 | `bound` | no | See below. |
+| `needs` | no | How much each need counts toward their mood, as a multiplier on everyone's weights: `{"safety": 2, "food": 0.5}`. Keys `food`, `home`, `work`, `safety`, `community`, each 0 to 10, default 1. The weights are normalised, so mood stays 0 to 100; a weighted need drags mood (and so staying or leaving) more. |
+
+## Talking (Terraria's talk box)
+
+Right-clicking a townsperson opens a box at the top of the screen with their line (a specialist's `greet` lines,
+else a townsperson's) and a row of buttons: **Shop** (when they have offers), their verb's button (a specialist with
+a `verb`), **Happiness** (their mood, the neighbour they like or dislike most, and the land) and **Close**. Number keys
+press buttons. They stand still and face you while you talk. The box is Exile Core's `Talk` (any entity implementing
+`Talker` can use it); Commons' side is `world/TownTalk`.
 
 ## Verbs
 
-A right-click runs the specialist's verb before the greeting. A verb either does its thing (and the shop stays shut
-that click), speaks instead of the greeting (the next click within a minute opens the shop), or leaves the click to
-the shop. Other mods add verbs with `Verbs.register(id, verb)`.
+A verb is one button in the talk box. Pressing it does the verb and their answer replaces the line. Other mods add
+verbs with `Verbs.register(id, verb)`.
 
-| Verb | Who | What it does | Settings |
-|---|---|---|---|
-| `exile_commons:guide` | Wayfinder | Names the pinned lead, else the earliest open one (act, then order), and its first step not done, holding up the step's sketch. | none |
-| `exile_commons:mend` | Mender | First click shows the fee in coins; a second within ten seconds pays it and heals every part in full, curing what a town healer cures (Exile Core `ExileBody.mend`). | `copper` a point of missing health (default 2); a sickness costs ten times that |
-| `exile_commons:study` | Archivist | Takes a creature's drop and adds a study of that creature to your bestiary (the page with fewest studies when several share it). Drops come from each page's `drops` loot table. | none |
-| `exile_commons:fish_request` | Angler | One fish a day per town from `tag` less `exclude`, never yesterday's. Bring it once a day for `copper` from the treasury and the day's `rewards` item. | `tag`, `exclude`, `copper`, `rewards` |
-| `exile_commons:read_air` | Herbalist | Says how polluted the air around the town is, in four bands. | none |
-| `exile_commons:buy_critters` | Zoologist | Buys a creature in one of `items` (its item component names a mob or entity), returns the empty container, pays `copper` from the treasury, `per_day` a day per town. | `items`, `copper`, `per_day` |
+| Verb | Who | Button | What it does | Settings |
+|---|---|---|---|---|
+| `exile_commons:guide` | Wayfinder | Help | Names the pinned lead, else the earliest open one (act, then order), and its first step not done, holding up the step's sketch. | none |
+| `exile_commons:mend` | Mender | Heal | The button shows the fee in coins; pressing it pays and heals every part in full, curing what a town healer cures (Exile Core `ExileBody.mend`). | `copper` a point of missing health (default 2); a sickness costs ten times that |
+| `exile_commons:study` | Archivist | Study | Takes a creature's drop you hold and adds a study of that creature to your bestiary (the page with fewest studies when several share it). Drops come from each page's `drops` loot table. | none |
+| `exile_commons:fish_request` | Angler | Quest | One fish a day per town from `tag` less `exclude`, never yesterday's. Bring it once a day for `copper` from the treasury and the day's `rewards` item. | `tag`, `exclude`, `copper`, `rewards` |
+| `exile_commons:read_air` | Herbalist | Status | Says how polluted the air around the town is, in four bands. | none |
+| `exile_commons:buy_critters` | Zoologist | Sell critter | Buys a creature in one of `items` (its item component names a mob or entity), returns the empty container, pays `copper` from the treasury, `per_day` a day per town. | `items`, `copper`, `per_day` |
 
 Fees and pay go through the price level and the speaker's mood, like wares. Pay comes out of the town's treasury and
 fees go into it, so the verbs make no coins.

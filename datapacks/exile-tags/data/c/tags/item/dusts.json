@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "#c:dusts/coal_coke",
+      "id": "#c:dusts/copper_carbonate",
       "required": false
     },
     {

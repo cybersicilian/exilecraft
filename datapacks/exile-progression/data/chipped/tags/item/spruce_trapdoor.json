@@ -23,21 +23,66 @@
     "chipped:warted_spruce_trapdoor",
     "chipped:windowed_spruce_trapdoor",
     "chipped:woven_spruce_trapdoor",
-    "mcwtrpdoors:spruce_bamboo_trapdoor",
-    "mcwtrpdoors:spruce_bark_trapdoor",
-    "mcwtrpdoors:spruce_barn_trapdoor",
-    "mcwtrpdoors:spruce_barrel_trapdoor",
-    "mcwtrpdoors:spruce_beach_trapdoor",
-    "mcwtrpdoors:spruce_blossom_trapdoor",
-    "mcwtrpdoors:spruce_cottage_trapdoor",
-    "mcwtrpdoors:spruce_four_panel_trapdoor",
-    "mcwtrpdoors:spruce_glass_trapdoor",
-    "mcwtrpdoors:spruce_mystic_trapdoor",
-    "mcwtrpdoors:spruce_paper_trapdoor",
-    "mcwtrpdoors:spruce_ranch_trapdoor",
-    "mcwtrpdoors:spruce_swamp_trapdoor",
-    "mcwtrpdoors:spruce_tropical_trapdoor",
-    "mcwtrpdoors:spruce_whispering_trapdoor",
+    {
+      "id": "mcwtrpdoors:spruce_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:spruce_whispering_trapdoor",
+      "required": false
+    },
     "minecraft:spruce_trapdoor"
   ]
 }

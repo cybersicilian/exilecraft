@@ -100,6 +100,26 @@ class TownsfolkArrivalTest {
     }
 
     @Test
+    void happinessNamesTheNeighboursAndLandBehindTheMood() {
+        Affinities.setTrades(Map.of("fisher", new Affinities.Affinity(
+                Set.of("cook", "#minecraft:is_ocean"), Set.of("butcher", "#c:is_desert"))));
+        Settlement s = emptyTown(0);
+        Townsperson fisher = new Townsperson(UUID.randomUUID(), null);
+        fisher.profession = "fisher";
+        s.people.add(fisher);
+        assertEquals(new Affinities.Feelings(java.util.List.of(), java.util.List.of(), false, false),
+                Affinities.feelings(s, fisher));
+        for (String trade : new String[]{"cook", "butcher"}) {
+            Townsperson t = new Townsperson(UUID.randomUUID(), null);
+            t.profession = trade;
+            s.people.add(t);
+        }
+        s.biomes.add("c:is_desert");
+        assertEquals(new Affinities.Feelings(java.util.List.of("cook"), java.util.List.of("butcher"), false, true),
+                Affinities.feelings(s, fisher));
+    }
+
+    @Test
     void aSpecialistsLikesAreFiledUnderItsId() {
         Affinities.setSpecialists(Map.of("exile_frontier:peddler",
                 new Affinities.Affinity(Set.of("exile_frontier:wayfinder"), Set.of())));

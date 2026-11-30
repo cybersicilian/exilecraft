@@ -10,7 +10,7 @@
       "required": false
     },
     {
-      "id": "#c:plates/copper",
+      "id": "#c:plates/cobalt",
       "required": false
     },
     {
@@ -31,10 +31,6 @@
     },
     {
       "id": "#c:plates/lead",
-      "required": false
-    },
-    {
-      "id": "#c:plates/plastic",
       "required": false
     },
     {

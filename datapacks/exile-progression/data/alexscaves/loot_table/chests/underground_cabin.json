@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier Act 3, hardlands Act 5, outlands Act 7).",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 2, frontier Act 3, hardlands Act 5, outlands Act 7).",
   "pools": [
     {
       "name": "underground_cabin",
@@ -366,7 +366,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/zinc",
+          "name": "c:ingots/lead",
           "expand": true,
           "weight": 2,
           "functions": [
@@ -382,7 +382,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/tin",
+          "name": "c:ingots/silver",
           "expand": true,
           "weight": 3,
           "functions": [
@@ -398,7 +398,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/brass",
+          "name": "c:ingots/rose_gold",
           "expand": true,
           "weight": 2,
           "functions": [
@@ -414,7 +414,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/iron",
+          "name": "c:ingots/gold",
           "expand": true,
           "weight": 2
         }
@@ -440,8 +440,8 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 4,
-                "max": 12
+                "min": 6,
+                "max": 20
               }
             }
           ]
@@ -449,6 +449,39 @@
       ],
       "name": "exile_coins",
       "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "settling"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.4
+        },
         {
           "condition": "exile_wilderness:ring",
           "rings": [

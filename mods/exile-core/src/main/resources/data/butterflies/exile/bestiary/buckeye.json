@@ -1,0 +1,11 @@
+{
+  "entity": "butterflies:buckeye",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#c:is_plains",
+    "#minecraft:is_savanna"
+  ],
+  "lore": "exile_core.bestiary.butterflies.buckeye.lore",
+  "behaviour": "exile_core.bestiary.butterflies.buckeye.behaviour"
+}

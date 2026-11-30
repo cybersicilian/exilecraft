@@ -1,7 +1,54 @@
 {
   "family": "vehicles",
-  "about": "Travel and base defence. The glider (Act 1) and the jetpack (Act 4) are personal; Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3. Aeronautics, Simulated, Offroad and Sable are set aside (#203), so built physics vehicles wait.",
+  "about": "Travel and base defence. The paraglider (Act 0) and the jetpack (Act 4) are personal; Steam 'n' Rails and its train addons extend Create's trains (Act 5), with catenary for electric trains on the Act 7 FE network; Create Big Cannons and Guardian Beam Defense are artillery and turrets from Act 3. Aeronautics, Simulated, Offroad and Sable are set aside (#203), so built physics vehicles wait.",
   "mods": {
+    "aeroworks": {
+      "name": "Create: Aeroworks",
+      "subsystems": {
+        "cockpit": {
+          "name": "Gyroscopes, servos and the cockpit",
+          "pillar": "move",
+          "act": 4,
+          "role": "Keeps an airship level and flies it from a desk of levers, joysticks, yokes and throttles on redstone links.",
+          "takes": [
+            {
+              "from": "aeronautics:airships",
+              "via": "host",
+              "what": "the assembled ship it steadies and steers"
+            },
+            {
+              "from": "create:kinetics",
+              "via": "power",
+              "what": "rotation for the gyroscope"
+            },
+            {
+              "from": "create:signals",
+              "via": "hook",
+              "what": "module outputs on redstone link frequencies"
+            },
+            {
+              "from": "exile_core:skills",
+              "via": "gate",
+              "what": "Engineering 22"
+            }
+          ],
+          "leaf": "control: nothing is made from it"
+        }
+      }
+    },
+    "create_hypertube": {
+      "name": "Create: Hypertubes",
+      "subsystems": {
+        "tubes": {"name": "Hypertubes: riding powered tubes", "pillar": "move", "act": 3,
+          "role": "Players and mobs ride a powered glass tube between entrances across a base: the short-range people mover; trains stay the long haul.",
+          "leaf": "travel: nothing is made from it",
+          "takes": [
+            {"from": "create:kinetics", "via": "power", "what": "rotation drives the entrance and accelerators"},
+            {"from": "create:processing", "via": "part", "what": "brass sheets and precision mechanisms"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"}
+          ]}
+      }
+    },
     "railways": {
       "name": "Create: Steam 'n' Rails",
       "subsystems": {
@@ -91,8 +138,7 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Construction 30"}
           ]},
         "graphite": {"name": "Graphite and the pencil", "pillar": "make", "act": 1,
-          "role": "Compacting coke dust makes graphite, the pack's only #c:ingots/graphite; today it makes only the pencil.",
-          "gap": "#429",
+          "role": "Compacting coke dust makes graphite, the pack's only #c:ingots/graphite: the electrical contact, as the brushes of every alternator and electric motor (and the pencil).",
           "takes": [
             {"from": "create:processing", "via": "gate", "what": "a Create press compacts coke dust"}
           ]}
@@ -132,16 +178,45 @@
           ]}
       }
     },
-    "createornithopterglider": {
-      "name": "Create: Ornithopter Glider",
+    "paraglider": {
+      "name": "Paragliders",
       "subsystems": {
-        "glider": {"name": "Ornithopter glider", "pillar": "move", "act": 1,
-          "role": "A cloth-winged glider that rides updrafts but can't climb, the item of the Tailoring 70 perk Glider; it wears out and is repaired.",
+        "glider": {"name": "Paraglider", "pillar": "move", "act": 0,
+          "role": "The pack's one glider from Act 0: glides down from a height and climbs on updrafts, spending the shared stamina wheel. Made at the loom.",
           "leaf": "Travel.",
           "takes": [
-            {"from": "create:kinetics", "via": "part", "what": "andesite casing, cogwheel, shaft and a Create sail"},
-            {"from": "supplementaries:flax_and_rope", "via": "material", "what": "rope (#c:ropes)"},
-            {"from": "exile_core:skills", "via": "gate", "what": "the Tailoring 70 Glider perk"}
+            {"from": "minecraft:farming", "via": "material", "what": "wool, string and leather (#minecraft:wool, #c:strings, #c:leathers)"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the loom"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Tailoring 5; the Tailoring 70 perk Glider"}
+          ]},
+        "updrafts": {"name": "Updrafts", "pillar": "move", "act": 0,
+          "role": "Heat and wind lift a glider: campfires, stoves, kilns, the bloomery, magma and lava, blaze burners, smeltery heaters, engines, chimneys, vents, and Create encased fans blowing up.",
+          "leaf": "A travel mechanic.",
+          "takes": [
+            {"from": "exile_core:fire", "via": "power", "what": "campfires, kilns and the bloomery (heat)"},
+            {"from": "farmersdelight:kitchen", "via": "power", "what": "lit stoves"},
+            {"from": "create:kinetics", "via": "power", "what": "encased fans facing up", "optional": true},
+            {"from": "create:burner", "via": "power", "what": "fuelled blaze burners", "optional": true},
+            {"from": "tconstruct:smeltery", "via": "power", "what": "a burning seared heater", "optional": true}
+          ]},
+        "shared_wheel": {"name": "One stamina wheel", "pillar": "move", "act": 0,
+          "role": "Gliding and ParCool's parkour spend from Exile Core's stamina meter, so Agility's discount and the Ledger's STAMINA picks cover them all.",
+          "leaf": "A rule.",
+          "takes": [
+            {"from": "exile_core:body", "via": "hook", "what": "Exile's stamina meter (compat/movement)"},
+            {"from": "parcool:moves", "via": "hook", "what": "the exile_core:stamina type"},
+            {"from": "exile_core:skills", "via": "hook", "what": "Agility's stamina discount"}
+          ]},
+        "spirit_orbs": {"name": "Spirit Orbs and Wayside Statues", "pillar": "fight", "act": 1,
+          "role": "Spirit Orbs from dungeon chests and act bosses; four buy a Heart Container at a Wayside Statue in a village.",
+          "leaf": "Health.",
+          "takes": [
+            {"from": "betterdungeons:dungeons", "via": "drop", "what": "a Spirit Orb in a quarter of YUNG's chests"},
+            {"from": "exile_frontier:bosses", "via": "drop", "what": "four orbs per act boss"},
+            {"from": "mowziesmobs:bosses", "via": "drop", "what": "four orbs per boss"},
+            {"from": "twilightforest:bosses", "via": "drop", "what": "four orbs per boss"},
+            {"from": "minecraft:structures", "via": "place", "what": "statues in villages"},
+            {"from": "exile_commons:towns", "via": "hook", "what": "statues in towns and tended wayside shrines (issue)"}
           ]}
       }
     },
@@ -267,10 +342,36 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 22"}
           ]}
       }
+    },
+    "horseman": {
+      "name": "Horseman",
+      "subsystems": {
+        "riding": {"name": "Riding, hitching and the Copper Horn", "pillar": "move", "act": 0,
+          "role": "Horses as the everyday mount: hitch to a fence with a lead, a saddled horse stays where you left it, it swims and fits in boats; the Copper Horn calls your horse from anywhere once a trained herder binds it.",
+          "leaf": "A way of riding: nothing is made from it.",
+          "takes": [
+            {"from": "exile_core:skills", "via": "gate", "what": "Herder: Training (Farming 70) to bind a horse to the horn"}
+          ]}
+      }
+    },
+    "astikorcartsredux": {
+      "name": "AstikorCarts Redux",
+      "subsystems": {
+        "carts": {"name": "Hand carts, supply and animal carts, plows and seed drills", "pillar": "move", "act": 0,
+          "role": "Haulage before rails: a hand cart at Act 0, horse-drawn supply carts, plows and seed drills at Act 1, carts as rolling storage.",
+          "leaf": "A vehicle: it carries goods and works fields; no recipe takes it.",
+          "takes": [
+            {"from": "minecraft:wood", "via": "material", "what": "planks and wheels"},
+            {"from": "minecraft:farming", "via": "host", "what": "draft animals pull it; plows and drills work the fields"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Construction, Farming"}
+          ]}
+      }
     }
   },
   "excluded": {
     "railwaysuntold": "Not added on purpose (ROSTER): it froze the server 40-140 s per route and broke Dynamic Trees.",
+    "createornithopterglider": "Cut (Ian, 2026-11-29: \"Paraglider early, cut glider\"): Paragliders is the one glider.",
     "createtrackmap": "A web map served outside the game, disabled by config (vehicles design call 4 recommends dropping it); no items."
   }
 }

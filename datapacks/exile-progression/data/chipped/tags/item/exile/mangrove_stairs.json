@@ -1,11 +1,26 @@
 {
   "replace": true,
   "values": [
-    "mcwstairs:mangrove_bulk_stairs",
-    "mcwstairs:mangrove_compact_stairs",
-    "mcwstairs:mangrove_loft_stairs",
-    "mcwstairs:mangrove_skyline_stairs",
-    "mcwstairs:mangrove_terrace_stairs",
+    {
+      "id": "mcwstairs:mangrove_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mangrove_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mangrove_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mangrove_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:mangrove_terrace_stairs",
+      "required": false
+    },
     "minecraft:mangrove_stairs"
   ]
 }

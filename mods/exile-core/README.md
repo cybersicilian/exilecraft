@@ -123,6 +123,10 @@ one per `Ammo.Kind`: **Ammo** (arrows and rockets, Curios slot `ammo`) and **Bul
 - **Refill:** opening an arrow rack or ammo crate (`refills` kind) tops up the worn slots of that kind first
   (`gear/AmmoRefills`, rules in exile-rules `AmmoRefill`): held slots take more of the same, then an empty slot takes
   what the store holds most of. Empty slots are filled through `AmmoSlots.Store.put`.
+- **Made goods** (`gear/Wares`): `Wares.make(item, count)` is a new stack as its maker hands it over. Anything that
+  hands out made goods in code (a relic forged on a tool, a shopkeeper's offer) asks here, not `new ItemStack`;
+  compat registers a `Maker` per kind (Exile Tinkers' `compat/TinkersWares` builds Tinkers tools from iron heads
+  and wood handles, so no tool is handed over as an empty shell).
 - **Turrets** (`defense/`): `TurretBlock` with a `Kind` and a `Launcher`; `TurretBlockEntity` re-aims every
   `Turrets.Profile.interval` ticks, picks the target (`Turrets.pick`: in range and sight, invaders and raiders first,
   then nearest), aims (`Turrets.aim`, low ballistic arc) and draws a round from the containers touching it.
@@ -193,6 +197,24 @@ What sits in a vanity place is drawn instead of the armour under it and gives no
 - Not checked in a client yet: the slot frames, the cloak's look (pattern side and mirroring), and how other players
   see it.
 
+## One stamina wheel (2026-11-29)
+
+Paragliders and ParCool spend from Exile Core's stamina meter (`stamina/Stamina`), so one bar covers sprinting,
+swimming, jumping, melee, gliding and parkour, and Agility's `agility.stamina_cost` discount applies to all of them.
+Both are soft dependencies (`compileOnly`; `-PwithMovement` adds them to the dev run).
+
+- `compat/movement/SharedWheel`: the bridge. Their units are scaled by 0.1 (a 1000-point Paraglider wheel is Exile's
+  100-point bar). A run-dry latch keeps a mod's "empty" state until the bar is full again, as Paraglider always did.
+  `Spend` is the client-to-server payload for ParCool's client-side costs; the server clamps it to the bar.
+- `compat/movement/ParagliderStamina`: a `@ParagliderPlugin` stamina factory; Paraglider finds it by annotation.
+  Its takes become spends on the server; its gives are refused (Exile regenerates); its wheel is hidden.
+- `compat/movement/ParCoolStamina`: ParCool's stamina type `exile_core:stamina` (selected in
+  `pack/config/parcool-server.toml`). It registers on ParCool's own mod bus, so Exile Core must load before ParCool
+  (`ordering="BEFORE"` in `neoforge.mods.toml`) and `ExileCompat` must call `ParCoolStamina.init`.
+- `assets/paraglider/lang/en_us.json`: the Deku Leaf is the Leaf Glider, Goddess Statues are Wayside Statues, and
+  their styles are Timber, Gilt and Flower.
+- Not checked in a game yet: the ParCool bus order, the glide drain and the hidden wheels.
+
 ## See-through portals ([#48](https://github.com/cybersicilian/friendsgiving-mc-27/issues/48))
 
 Every way into another dimension is a seamless, see-through Immersive Portals doorway: you see the far side and walk
@@ -251,6 +273,13 @@ Stations come from `data/<ns>/exile/stations/*.json` (`StationAssignments`): rec
 and mods per station, with a default station for the rest. A recipe crafts only at its station; your own grid
 (`exile_core:hand`, also any vanilla crafting menu, via `CraftingMenuStationMixin`) makes the recipes named for it
 plus any one-ingredient recipe nothing names. The vanilla crafting table no longer opens; it is a part, made on a stump.
+
+A few recipes belong to a skill, not their station: `data/<ns>/exile/recipe_skills/*.json` (`RecipeSkills`) names
+recipes (ids or globs) with a skill, a level and XP per craft. Below the level every station refuses them with a line
+saying what they need; at it they train that skill instead of the station's. Opt-in, recipe by recipe: the ledger's
+skill and level columns are not enforced here. Grafting (`fruitsdelight:graft/*`, Farming 10) is the first (#696).
+Picking pays too: a `"use"` entry in `exile/skill_xp` pays when a right-click changes a block in the named state
+(fruit on leaves, a ripe bush), and breaking it pays nothing.
 
 ### Big grids (issue #700)
 
@@ -318,4 +347,5 @@ recipe. The pattern for a new system:
 
 Pages so far: stations and the crafting stump (`StationPages`, including `Inlay`, buying the outer ring),
 pottery, the camp (fire lighting, salt pan, stockpiles), kitchen, guides, and alchemy (`AlchemyPages`: brews,
-finishes and `Salt`, a salt's turn of the map).
+finishes, `Salt`, a salt's turn of the map, and `Grind`, the mortar's grinding). Exile Tinkers adds knapping and a
+`Wear` page per hammerstone (its `hammer_uses`).

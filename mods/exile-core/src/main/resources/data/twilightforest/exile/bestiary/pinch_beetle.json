@@ -1,0 +1,12 @@
+{
+  "entity": "twilightforest:pinch_beetle",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "twilightforest:labyrinth",
+    "twilightforest:large_hollow_hill",
+    "twilightforest:dark_tower"
+  ],
+  "lore": "exile_core.bestiary.twilightforest.pinch_beetle.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.pinch_beetle.behaviour"
+}

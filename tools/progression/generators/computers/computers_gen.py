@@ -4,7 +4,7 @@
     python3 tools/progression/generators/computers/computers_gen.py [INDEX_DIR]
 
 Writes:
-  - docs/progression/ledger/computers.csv (the family's rows; then run tools/progression/build.py)
+  - docs/progression/ledger/computers.csv (the family's rows; then run tools/progression/build.py --write)
   - datapacks/exile-progression/data/computercraft/recipe/: CC's recipes rewritten to pack materials, and the ones
     the pack has no place for switched off.
 With INDEX_DIR (a content index holding CC: Tweaked's jar, tools/progression/index_jars.py) it also reports every

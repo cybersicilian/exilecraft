@@ -2,10 +2,10 @@ package com.cybersicilian.exile_core.implant;
 
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.implant.ImplantSpec;
-import com.cybersicilian.exile_core.body.ExileBody;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
+import com.cybersicilian.exile_core.cue.Cue;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -37,20 +37,19 @@ public final class ImplantEvents {
 
     private static boolean fitFrame(ServerPlayer player) {
         boolean fitted = Implants.fitFrame(player);
-        player.displayClientMessage(Component.translatable(fitted ? "exile_core.implant.frame_fitted" : "exile_core.implant.frame_already"), true);
+        if (fitted) player.playNotifySound(SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.PLAYERS, 0.8f, 1.2f);
+        else Cue.no(player);   // a frame is already fitted
         return fitted;
     }
 
     private static boolean install(ServerPlayer player, ImplantSpec spec) {
-        Component name = BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(spec.item())).getDescription();
         BodyPart part = Implants.placement(player, spec).orElse(null);
         if (part == null) {
-            boolean fitsSomewhere = java.util.Arrays.stream(BodyPart.values()).anyMatch(spec::accepts);
-            player.displayClientMessage(Component.translatable(fitsSomewhere ? "exile_core.implant.no_room" : "exile_core.implant.no_part", name), true);
+            Cue.no(player);   // no free place on the body (or none it fits); the body figure in the Ledger shows which
             return false;
         }
         Implants.install(player, part, spec);
-        player.displayClientMessage(Component.translatable("exile_core.implant.installed", name, ExileBody.name(part)), true);
+        Cue.done(player.serverLevel(), player.blockPosition());   // installed: the body figure shows where
         return true;
     }
 

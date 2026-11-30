@@ -1,174 +1,288 @@
 {
-  "vinery:oak_wine_rack_big": {
-    "category": "storage",
+  "vinery:oak_lattice": {
+    "category": "decor",
     "value": 1,
-    "room": "kitchen",
-    "act": 1
-  },
-  "vinery:oak_wine_rack_mid": {
-    "category": "storage",
-    "value": 1,
-    "room": "kitchen",
-    "act": 1
+    "room": "any",
+    "act": 0
   },
   "vinery:oak_wine_rack_small": {
     "category": "storage",
-    "value": 1,
+    "value": 2,
     "room": "kitchen",
+    "act": 0
+  },
+  "vinery:oak_wine_rack_mid": {
+    "category": "storage",
+    "value": 3,
+    "room": "kitchen",
+    "act": 0
+  },
+  "vinery:oak_wine_rack_big": {
+    "category": "storage",
+    "value": 4,
+    "room": "kitchen",
+    "act": 0
+  },
+  "vinery:spruce_lattice": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
     "act": 1
   },
-  "vinery:spruce_wine_rack_big": {
+  "vinery:spruce_wine_rack_small": {
     "category": "storage",
-    "value": 1,
+    "value": 2,
     "room": "kitchen",
     "act": 1
   },
   "vinery:spruce_wine_rack_mid": {
     "category": "storage",
-    "value": 1,
+    "value": 3,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:spruce_wine_rack_small": {
+  "vinery:spruce_wine_rack_big": {
     "category": "storage",
-    "value": 1,
+    "value": 4,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:birch_wine_rack_big": {
-    "category": "storage",
+  "vinery:birch_lattice": {
+    "category": "decor",
     "value": 1,
-    "room": "kitchen",
-    "act": 1
-  },
-  "vinery:birch_wine_rack_mid": {
-    "category": "storage",
-    "value": 1,
-    "room": "kitchen",
-    "act": 1
+    "room": "any",
+    "act": 0
   },
   "vinery:birch_wine_rack_small": {
     "category": "storage",
-    "value": 1,
+    "value": 2,
     "room": "kitchen",
+    "act": 0
+  },
+  "vinery:birch_wine_rack_mid": {
+    "category": "storage",
+    "value": 3,
+    "room": "kitchen",
+    "act": 0
+  },
+  "vinery:birch_wine_rack_big": {
+    "category": "storage",
+    "value": 4,
+    "room": "kitchen",
+    "act": 0
+  },
+  "vinery:jungle_lattice": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
     "act": 1
   },
-  "vinery:jungle_wine_rack_big": {
+  "vinery:jungle_wine_rack_small": {
     "category": "storage",
-    "value": 1,
+    "value": 2,
     "room": "kitchen",
     "act": 1
   },
   "vinery:jungle_wine_rack_mid": {
     "category": "storage",
-    "value": 1,
+    "value": 3,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:jungle_wine_rack_small": {
+  "vinery:jungle_wine_rack_big": {
     "category": "storage",
-    "value": 1,
+    "value": 4,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:acacia_wine_rack_big": {
-    "category": "storage",
+  "vinery:acacia_lattice": {
+    "category": "decor",
     "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:acacia_wine_rack_small": {
+    "category": "storage",
+    "value": 2,
     "room": "kitchen",
     "act": 1
   },
   "vinery:acacia_wine_rack_mid": {
     "category": "storage",
-    "value": 1,
+    "value": 3,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:acacia_wine_rack_small": {
+  "vinery:acacia_wine_rack_big": {
     "category": "storage",
-    "value": 1,
+    "value": 4,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:dark_oak_wine_rack_big": {
-    "category": "storage",
+  "vinery:dark_oak_lattice": {
+    "category": "decor",
     "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:dark_oak_wine_rack_small": {
+    "category": "storage",
+    "value": 2,
     "room": "kitchen",
     "act": 1
   },
   "vinery:dark_oak_wine_rack_mid": {
     "category": "storage",
-    "value": 1,
+    "value": 3,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:dark_oak_wine_rack_small": {
+  "vinery:dark_oak_wine_rack_big": {
     "category": "storage",
-    "value": 1,
+    "value": 4,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:mangrove_wine_rack_big": {
-    "category": "storage",
+  "vinery:mangrove_lattice": {
+    "category": "decor",
     "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:mangrove_wine_rack_small": {
+    "category": "storage",
+    "value": 2,
     "room": "kitchen",
     "act": 1
   },
   "vinery:mangrove_wine_rack_mid": {
     "category": "storage",
-    "value": 1,
+    "value": 3,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:mangrove_wine_rack_small": {
+  "vinery:mangrove_wine_rack_big": {
     "category": "storage",
-    "value": 1,
+    "value": 4,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:cherry_wine_rack_big": {
-    "category": "storage",
+  "vinery:cherry_lattice": {
+    "category": "decor",
     "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:cherry_wine_rack_small": {
+    "category": "storage",
+    "value": 2,
     "room": "kitchen",
     "act": 1
   },
   "vinery:cherry_wine_rack_mid": {
     "category": "storage",
-    "value": 1,
+    "value": 3,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:cherry_wine_rack_small": {
+  "vinery:cherry_wine_rack_big": {
     "category": "storage",
-    "value": 1,
+    "value": 4,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:bamboo_wine_rack_big": {
-    "category": "storage",
+  "vinery:bamboo_lattice": {
+    "category": "decor",
     "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:bamboo_wine_rack_small": {
+    "category": "storage",
+    "value": 2,
     "room": "kitchen",
     "act": 1
   },
   "vinery:bamboo_wine_rack_mid": {
     "category": "storage",
-    "value": 1,
+    "value": 3,
     "room": "kitchen",
     "act": 1
   },
-  "vinery:bamboo_wine_rack_small": {
+  "vinery:bamboo_wine_rack_big": {
     "category": "storage",
-    "value": 1,
+    "value": 4,
+    "room": "kitchen",
+    "act": 1
+  },
+  "vinery:dark_cherry_table": {
+    "category": "table",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:dark_cherry_big_table": {
+    "category": "table",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:dark_cherry_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:dark_cherry_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "kitchen",
+    "act": 1
+  },
+  "vinery:dark_cherry_drawer": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:dark_cherry_shelf": {
+    "category": "shelf",
+    "value": 4,
+    "room": "kitchen",
+    "act": 1
+  },
+  "vinery:dark_cherry_barrel": {
+    "category": "storage",
+    "value": 3,
     "room": "kitchen",
     "act": 1
   },
   "vinery:wine_box": {
     "category": "storage",
-    "value": 1,
+    "value": 3,
     "room": "kitchen",
     "act": 1
   },
   "vinery:storage_pot": {
     "category": "storage",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "vinery:vinery_standard": {
+    "category": "trophy",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:vinery_wall_standard": {
+    "category": "trophy",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "vinery:stackable_log": {
+    "category": "decor",
     "value": 1,
     "room": "any",
     "act": 0
@@ -186,12 +300,6 @@
     "act": 0
   },
   "vinery:flower_pot_big": {
-    "category": "decor",
-    "value": 1,
-    "room": "any",
-    "act": 0
-  },
-  "vinery:stackable_log": {
     "category": "decor",
     "value": 1,
     "room": "any",

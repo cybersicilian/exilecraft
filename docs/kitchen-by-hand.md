@@ -10,7 +10,7 @@ have culinary stations, etc.)". His answers on the question card the same day:
 - **Stations:** mods first (one installed mod's station per job), and Core builds only the missing ones.
 
 Design rules this follows: `docs/progression/README.md` § "Rules every family follows", above all rule 1 (one mod per
-job) and rule 4 (skeuomorphic first). Calls are in `docs/progression/DESIGN-CALLS.md` under "kitchen by hand".
+job) and rule 4 (skeuomorphic first). The design calls are at the end of this file (§ Design calls).
 
 ## The rule
 
@@ -84,3 +84,25 @@ brewer or cook is credited through `Vessels.batchDone`, as the keg and barrel al
   its own station file and no new block code.
 - Handwork is a general "tool on an item lying on a surface" rule. Curing at the larder and gem or ore work could use the
   same data shape with another surface tag.
+
+## Design calls
+
+Defaults applied under the wire-in pass; each names its option.
+
+1. **Which grid recipes the Prep Table takes.** Options: every recipe whose result is food; dishes only (campfire,
+   cooked, complex tiers) plus named raw prep; Ian's "all". Default applied: dishes by tier plus 11 named raw prep
+   recipes (stuffed cod, turducken, bratwurst, Create's dough...). Crate, sack and barrel unpacking, decanting milk and
+   pressing sugar cubes stay at the stump: they are storage, not cooking. Option: name more raw recipes in the station file.
+2. **Rolling dough is Ube's Delight's baking mat** (kept by #598, with its one wooden rolling pin), not a second rolling
+   rule on the Prep Table (rule 1). Handwork carries no rolling rows. Bakery's rolling pin stays #579's call.
+3. **Grinding uses Core's mortar and pestle**, the one alchemy already grinds herbs with (bowl, stone, stick). The
+   Prep Table's handwork grinds wheat into Create's wheat flour with it (the Act 0 flour, #169). Garnished's legacy
+   mortar stays hidden (rule 1: one mortar).
+4. **Ring 3 at the Prep Table costs copper, as on the stump**, not a Cooking-level gate like the Cook's Table's ring. One
+   grid rule for every grid station. Option: tie the ring to Cooking level.
+5. **Stations, mods first.** Stir and butter: Farm & Charm's crafting bowl. Cheese: Meadow's cheese form (new `dairy`
+   kitchen kind). Smoking: the Smoker mod's smoking station. Drying: Twilight Forest's drying rack. Cutting: Farmer's
+   Delight's board. Core builds only the larder for salt curing (#706) and the ice box and cold room (#84). A separate
+   churn is not built: the crafting bowl's butter is the churn's job (rule 1). Option: a Core churn if Ian wants butter
+   as its own block.
+6. **Strokes in progress are not saved** across a restart (a half-ground handful is lost). Sensible for a few clicks' work.

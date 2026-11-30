@@ -1,12 +1,7 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 2, frontier Act 4, hardlands Act 5, outlands Act 7).",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 2, frontier Act 4, hardlands Act 6, outlands Act 8).",
   "pools": [
     {
-      "name": "toxic_ruins",
-      "rolls": {
-        "min": 8,
-        "max": 10
-      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -14,18 +9,18 @@
           "weight": 10
         },
         {
-          "type": "item",
-          "name": "minecraft:bone",
-          "weight": 30,
           "functions": [
             {
-              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
-              }
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
             }
-          ]
+          ],
+          "name": "minecraft:bone",
+          "type": "item",
+          "weight": 30
         },
         {
           "type": "minecraft:tag",
@@ -91,32 +86,32 @@
           ]
         },
         {
-          "type": "item",
-          "name": "minecraft:poisonous_potato",
-          "weight": 20,
           "functions": [
             {
-              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
-              }
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
             }
-          ]
+          ],
+          "name": "minecraft:poisonous_potato",
+          "type": "item",
+          "weight": 20
         },
         {
-          "type": "item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 15,
           "functions": [
             {
-              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 2
-              }
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
             }
-          ]
+          ],
+          "name": "minecraft:rotten_flesh",
+          "type": "item",
+          "weight": 15
         },
         {
           "type": "minecraft:tag",
@@ -170,26 +165,71 @@
           "type": "minecraft:tag",
           "name": "c:nuggets/copper",
           "expand": true,
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:tag",
           "name": "c:ingots/copper",
           "expand": true,
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "create:andesite_alloy",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:tag",
-          "name": "c:nuggets/copper",
+          "name": "c:ingots/platinum",
           "expand": true,
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ],
+      "name": "toxic_ruins",
+      "rolls": {
+        "max": 10,
+        "min": 8
+      },
       "conditions": [
         {
           "condition": "exile_wilderness:ring",
@@ -230,45 +270,42 @@
       ]
     },
     {
-      "name": "toxic_ruins",
-      "rolls": {
-        "min": 8,
-        "max": 10
-      },
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "alexscaves:cave_tablet",
-          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_custom_data",
               "tag": "{CaveBiome:\"alexscaves:toxic_caves\"}"
             }
-          ]
+          ],
+          "name": "alexscaves:cave_tablet",
+          "type": "minecraft:item",
+          "weight": 10
         },
         {
-          "type": "item",
-          "name": "minecraft:bone",
-          "weight": 30,
           "functions": [
             {
-              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
-              }
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
             }
-          ]
+          ],
+          "name": "minecraft:bone",
+          "type": "item",
+          "weight": 30
         },
         {
-          "type": "item",
-          "name": "alexscaves:spelunkie",
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true,
           "weight": 25,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -276,13 +313,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:slam",
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
           "weight": 30,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -290,13 +329,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:green_soylent",
+          "type": "minecraft:tag",
+          "name": "c:ingots/rose_gold",
+          "expand": true,
           "weight": 8,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -304,13 +345,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:cinder_brick",
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
+          "expand": true,
           "weight": 50,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 12
               }
@@ -318,51 +361,53 @@
           ]
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "minecraft:poisonous_potato",
-          "weight": 20,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 20
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "minecraft:rotten_flesh",
-          "weight": 15,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
           "type": "item",
-          "name": "alexscaves:waste_drum",
-          "weight": 7
-        },
-        {
-          "type": "item",
-          "name": "minecraft:music_disc_11",
-          "weight": 1
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:uranium_rod",
-          "weight": 3
+          "weight": 15
         },
         {
           "type": "minecraft:tag",
           "name": "c:ingots/lead",
+          "expand": true,
+          "weight": 7
+        },
+        {
+          "name": "minecraft:music_disc_11",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
+          "weight": 3
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/rose_gold",
           "expand": true,
           "weight": 10,
           "functions": [
@@ -377,13 +422,46 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:cinder_block",
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
+          "expand": true,
           "weight": 20,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true,
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -394,27 +472,40 @@
           "type": "minecraft:tag",
           "name": "c:ingots/silver",
           "expand": true,
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/rose_gold",
+          "name": "c:ingots/platinum",
           "expand": true,
-          "weight": 2
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/gold",
-          "expand": true,
-          "weight": 2
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/lead",
-          "expand": true,
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ],
+      "name": "toxic_ruins",
+      "rolls": {
+        "max": 10,
+        "min": 8
+      },
       "conditions": [
         {
           "condition": "exile_wilderness:ring",
@@ -488,45 +579,41 @@
       ]
     },
     {
-      "name": "toxic_ruins",
-      "rolls": {
-        "min": 8,
-        "max": 10
-      },
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "alexscaves:cave_tablet",
-          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_custom_data",
               "tag": "{CaveBiome:\"alexscaves:toxic_caves\"}"
             }
-          ]
+          ],
+          "name": "alexscaves:cave_tablet",
+          "type": "minecraft:item",
+          "weight": 10
         },
         {
-          "type": "item",
-          "name": "minecraft:bone",
-          "weight": 30,
           "functions": [
             {
-              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
-              }
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
             }
-          ]
+          ],
+          "name": "minecraft:bone",
+          "type": "item",
+          "weight": 30
         },
         {
-          "type": "item",
-          "name": "alexscaves:spelunkie",
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 25,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -534,13 +621,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:slam",
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
           "weight": 30,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -548,13 +637,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:green_soylent",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 8,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -562,13 +653,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:cinder_brick",
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
           "weight": 50,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 12
               }
@@ -576,51 +669,53 @@
           ]
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "minecraft:poisonous_potato",
-          "weight": 20,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 20
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "minecraft:rotten_flesh",
-          "weight": 15,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        },
-        {
           "type": "item",
-          "name": "alexscaves:waste_drum",
-          "weight": 7
-        },
-        {
-          "type": "item",
-          "name": "minecraft:music_disc_11",
-          "weight": 1
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:uranium_rod",
-          "weight": 3
+          "weight": 15
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:obsidian",
+          "weight": 7
+        },
+        {
+          "name": "minecraft:music_disc_11",
+          "type": "item",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
+          "weight": 3
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
@@ -634,13 +729,45 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:cinder_block",
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
           "weight": 20,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -651,26 +778,40 @@
           "type": "minecraft:tag",
           "name": "c:rods/blaze",
           "expand": true,
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:tag",
-          "name": "c:nuggets/steel",
+          "name": "c:ingots/platinum",
           "expand": true,
-          "weight": 2
-        },
-        {
-          "type": "minecraft:tag",
-          "name": "c:ingots/steel",
-          "expand": true,
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:obsidian",
-          "weight": 2
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ],
+      "name": "toxic_ruins",
+      "rolls": {
+        "max": 10,
+        "min": 8
+      },
       "conditions": [
         {
           "condition": "exile_wilderness:ring",
@@ -744,45 +885,41 @@
       ]
     },
     {
-      "name": "toxic_ruins",
-      "rolls": {
-        "min": 8,
-        "max": 10
-      },
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "alexscaves:cave_tablet",
-          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_custom_data",
               "tag": "{CaveBiome:\"alexscaves:toxic_caves\"}"
             }
-          ]
+          ],
+          "name": "alexscaves:cave_tablet",
+          "type": "minecraft:item",
+          "weight": 10
         },
         {
-          "type": "item",
-          "name": "minecraft:bone",
-          "weight": 30,
           "functions": [
             {
-              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
-              }
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
             }
-          ]
+          ],
+          "name": "minecraft:bone",
+          "type": "item",
+          "weight": 30
         },
         {
-          "type": "item",
-          "name": "alexscaves:spelunkie",
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard",
           "weight": 25,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -790,13 +927,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:slam",
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
           "weight": 30,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -804,13 +943,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:green_soylent",
+          "type": "minecraft:tag",
+          "name": "c:ingots/manyullyn",
+          "expand": true,
           "weight": 8,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -818,13 +959,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:cinder_brick",
+          "type": "minecraft:tag",
+          "name": "c:gems/diamond",
+          "expand": true,
           "weight": 50,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 12
               }
@@ -832,56 +975,59 @@
           ]
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "minecraft:poisonous_potato",
-          "weight": 20,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 20
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "minecraft:rotten_flesh",
-          "weight": 15,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 15
         },
         {
-          "type": "item",
-          "name": "alexscaves:waste_drum",
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard",
           "weight": 7
         },
         {
-          "type": "item",
           "name": "minecraft:music_disc_11",
+          "type": "item",
           "weight": 1
         },
         {
-          "type": "item",
-          "name": "alexscaves:uranium_rod",
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
           "weight": 3
         },
         {
-          "type": "item",
-          "name": "alexscaves:radon_bottle",
+          "type": "minecraft:tag",
+          "name": "c:ingots/manyullyn",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -889,13 +1035,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:cinder_block",
+          "type": "minecraft:tag",
+          "name": "c:gems/diamond",
+          "expand": true,
           "weight": 20,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -903,26 +1051,73 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:hazmat_mask",
-          "weight": 2
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:hazmat_chestplate",
-          "weight": 2
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:hazmat_leggings",
-          "weight": 2
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:hazmat_boots",
-          "weight": 2
+          "type": "minecraft:tag",
+          "name": "c:ingots/platinum",
+          "expand": true,
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ],
+      "name": "toxic_ruins",
+      "rolls": {
+        "max": 10,
+        "min": 8
+      },
       "conditions": [
         {
           "condition": "exile_wilderness:ring",
@@ -944,8 +1139,8 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 20,
-                "max": 60
+                "min": 25,
+                "max": 70
               }
             }
           ]
@@ -974,7 +1169,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 3
+                "max": 4
               }
             }
           ]
@@ -984,7 +1179,7 @@
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.7
+          "chance": 0.8
         },
         {
           "condition": "exile_wilderness:ring",
@@ -1013,7 +1208,7 @@
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.1
+          "chance": 0.15
         },
         {
           "condition": "exile_wilderness:ring",
@@ -1025,158 +1220,168 @@
       ]
     },
     {
-      "name": "toxic_ruins",
-      "rolls": {
-        "min": 8,
-        "max": 10
-      },
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "alexscaves:cave_tablet",
-          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_custom_data",
               "tag": "{CaveBiome:\"alexscaves:toxic_caves\"}"
             }
-          ]
+          ],
+          "name": "alexscaves:cave_tablet",
+          "type": "minecraft:item",
+          "weight": 10
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "minecraft:bone",
-          "weight": 30,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 30
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "alexscaves:spelunkie",
-          "weight": 25,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 25
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "alexscaves:slam",
-          "weight": 30,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 30
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "alexscaves:green_soylent",
-          "weight": 8,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 8
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 12,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "alexscaves:cinder_brick",
-          "weight": 50,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 12
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 50
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "minecraft:poisonous_potato",
-          "weight": 20,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 20
         },
         {
-          "type": "item",
+          "functions": [
+            {
+              "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
           "name": "minecraft:rotten_flesh",
-          "weight": 15,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
+          "type": "item",
+          "weight": 15
         },
         {
-          "type": "item",
           "name": "alexscaves:waste_drum",
+          "type": "item",
           "weight": 7
         },
         {
-          "type": "item",
           "name": "minecraft:music_disc_11",
+          "type": "item",
           "weight": 1
         },
         {
-          "type": "item",
           "name": "alexscaves:uranium_rod",
+          "type": "item",
           "weight": 3
         },
         {
-          "type": "item",
-          "name": "alexscaves:radon_bottle",
-          "weight": 10,
           "functions": [
             {
-              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 3
-              }
+                "max": 3,
+                "min": 1
+              },
+              "function": "set_count"
             }
-          ]
+          ],
+          "name": "alexscaves:radon_bottle",
+          "type": "item",
+          "weight": 10
         },
         {
-          "type": "item",
-          "name": "alexscaves:cinder_block",
-          "weight": 20,
           "functions": [
             {
-              "function": "set_count",
               "count": {
+                "max": 2,
+                "min": 1
+              },
+              "function": "set_count"
+            }
+          ],
+          "name": "alexscaves:cinder_block",
+          "type": "item",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shulker_shell",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -1184,26 +1389,42 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:hazmat_mask",
-          "weight": 2
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:hazmat_chestplate",
-          "weight": 2
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:hazmat_leggings",
-          "weight": 2
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:hazmat_boots",
-          "weight": 2
+          "type": "minecraft:tag",
+          "name": "c:ingots/platinum",
+          "expand": true,
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
         }
       ],
+      "name": "toxic_ruins",
+      "rolls": {
+        "max": 10,
+        "min": 8
+      },
       "conditions": [
         {
           "condition": "exile_wilderness:ring",
@@ -1225,8 +1446,8 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 30,
-                "max": 80
+                "min": 40,
+                "max": 90
               }
             }
           ]
@@ -1255,7 +1476,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 4
+                "max": 5
               }
             }
           ]
@@ -1298,7 +1519,36 @@
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.2
+          "chance": 0.25
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "outlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:diamond_chip",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
         },
         {
           "condition": "exile_wilderness:ring",

@@ -1564,51 +1564,17 @@
           "weight": 3
         },
         {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 3.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "neovitae:raw_demonite",
-          "quality": 3,
-          "weight": 8
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "neovitae:ingot_hellforged",
-          "quality": 4,
-          "weight": 5
-        },
-        {
           "type": "minecraft:tag",
           "name": "c:gems/certus_quartz",
           "expand": true,
-          "weight": 4,
+          "weight": 8,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
+                "min": 3,
+                "max": 8
               }
             }
           ]
@@ -1617,6 +1583,22 @@
           "type": "minecraft:tag",
           "name": "c:gems/diamond",
           "expand": true,
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/hepatizon",
+          "expand": true,
           "weight": 4,
           "functions": [
             {
@@ -1631,7 +1613,23 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/hepatizon",
+          "name": "c:ingots/nickel",
+          "expand": true,
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
           "expand": true,
           "weight": 3,
           "functions": [
@@ -1664,7 +1662,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/nickel",
+          "name": "c:gems/diamond",
           "expand": true,
           "weight": 12,
           "functions": [
@@ -1680,7 +1678,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
+          "name": "c:ingots/hepatizon",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -1728,7 +1726,7 @@
       "entries": [
         {
           "type": "minecraft:tag",
-          "name": "c:gems/diamond",
+          "name": "c:ingots/nickel",
           "expand": true
         }
       ],

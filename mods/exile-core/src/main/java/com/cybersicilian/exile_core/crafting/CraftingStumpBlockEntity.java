@@ -285,6 +285,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 h = match(layout);
             }
             if (h == null) break;
+            RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());   // a skill's recipe (grafting): its level, its XP
+            if (rule != null && !rule.allows(player)) {
+                if (made == 0) RecipeSkills.refuse(player, worldPosition, rule);
+                break;
+            }
             last = h.id();
             ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
             if (out.isEmpty()) break;
@@ -314,13 +319,14 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             if (saving != null && !SkillPassives.craftsBack(level, out, consumed)) SkillPassives.spareOne(player, consumed, saving);
             // the stump is a crafting grid too: hints and Leads hear what was made here
             com.cybersicilian.exile_core.hints.ExileHints.fire(player, "craft", out.copy());
-            double xp = used * station.xpPerIngredient();
+            double xp = rule != null ? rule.xp() : used * station.xpPerIngredient();
+            com.cybersicilian.exile.rules.Skill trains = rule != null ? rule.skill() : station.skill();
             String key = "make:" + BuiltInRegistries.ITEM.getKey(out.getItem());
             if (shown.isEmpty()) shown = out.copy();
             give(player, out);
             if (dish) { /* Cooking.dishCooked trained it */ }
-            else if (n == 0) ExileXp.awardFirst(player, station.skill(), xp, key);
-            else ExileXp.award(player, station.skill(), xp);
+            else if (n == 0) ExileXp.awardFirst(player, trains, xp, key);
+            else ExileXp.award(player, trains, xp);
             made++;
         }
         if (made == 0) {

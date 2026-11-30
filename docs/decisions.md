@@ -5,5 +5,6 @@
 ## Contents
 
 1. [Decisions](decisions/01-decisions.md)
-2. [Decisions (continued): 2026-11-29 (ammo stores and turrets, Ian: "dedicated storage…](decisions/02-decisions-continued-2026-11-29-ammo-stores-and-turrets-ian.md)
-3. [Decisions (continued): 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary,…](decisions/03-decisions-continued-2026-11-28-redundancy-audit-49-one-room.md)
+2. [Decisions (continued): 2026-11-29 (gemcutting and jewelry, Ian: "Gemcutting and Jewelery should be tink…](decisions/01a-decisions-continued-2026-11-29-gemcutting-and-jewelry-ian-gemcutting.md)
+3. [Decisions (continued): 2026-11-29 (ammo stores and turrets, Ian: "dedicated storage…](decisions/02-decisions-continued-2026-11-29-ammo-stores-and-turrets-ian.md)
+4. [Decisions (continued): 2026-11-28: redundancy audit (#49): one room scanner, RoomSummary,…](decisions/03-decisions-continued-2026-11-28-redundancy-audit-49-one-room.md)

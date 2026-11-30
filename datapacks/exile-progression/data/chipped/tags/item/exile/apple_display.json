@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:apple_barrel",
-    "dustydecorations:apple_wicker_basket",
-    "quark:apple_crate"
+    {
+      "id": "dustydecorations:apple_barrel",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:apple_wicker_basket",
+      "required": false
+    },
+    {
+      "id": "quark:apple_crate",
+      "required": false
+    }
   ]
 }

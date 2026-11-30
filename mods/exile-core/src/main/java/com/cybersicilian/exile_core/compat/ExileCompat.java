@@ -39,8 +39,8 @@ public final class ExileCompat {
     public static final String ARS = "ars_nouveau";
     /** Neo Vitae: the altar speaks Liquid Resonance (compat/vitae, #384). */
     public static final String VITAE = "neovitae";
-    /** CC: Tweaked: building computers and turtles pays Engineering (machine_xp/computercraft.json, #534). */
-    public static final String COMPUTERCRAFT = "computercraft";
+    /** ParCool: its stamina type is Exile's meter (compat/movement). */
+    public static final String PARCOOL = "parcool";
 
     private ExileCompat() {}
 
@@ -55,7 +55,6 @@ public final class ExileCompat {
         if (mods.isLoaded(CREATE)) CreateCompat.init(game);
         if (mods.isLoaded(AE2)) Ae2Compat.init(game);
         if (mods.isLoaded(ORITECH)) OritechCompat.init(game);
-        if (mods.isLoaded(COMPUTERCRAFT)) MachineBuilding.watch(COMPUTERCRAFT);
         if (mods.isLoaded(DYNAMIC_TREES)) DynamicTreesCompat.init(game);
         if (mods.isLoaded(APOTHEOSIS)) ApotheosisCompat.init(game);
         if (mods.isLoaded(TINKERS)) TinkersCompat.init(game);
@@ -72,8 +71,11 @@ public final class ExileCompat {
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.MODID)) com.cybersicilian.exile_core.compat.weathering.WeatheringCompat.init(game);
         if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // a lich has no bodily needs (#669)
+        if (mods.isLoaded(PARCOOL)) com.cybersicilian.exile_core.compat.movement.ParCoolStamina.init(modBus);
+        if (mods.isLoaded("paraglider")) com.cybersicilian.exile_core.compat.movement.GliderGusts.init(game);   // #654
         // The Resonance pool is Iron's mana bar (#284); its scroll recycling moves to the one cauldron (#216).
         if (mods.isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.irons.IronsResonance.init(game);
@@ -92,6 +94,5 @@ public final class ExileCompat {
         }
         if (resonance && mods.isLoaded(ARS)) com.cybersicilian.exile_core.compat.ars.SourceJars.init(modBus);
         if (resonance && mods.isLoaded(VITAE)) com.cybersicilian.exile_core.compat.vitae.AltarFaces.init(modBus);
-        ExileCore.LOGGER.info("Exile Core compat: machine namespaces {}", MachineBuilding.watched());
     }
 }

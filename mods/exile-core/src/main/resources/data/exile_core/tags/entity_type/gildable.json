@@ -443,6 +443,10 @@
       "required": false
     },
     {
+      "id": "alexscaves:gloomoth",
+      "required": false
+    },
+    {
       "id": "spawn:ant",
       "required": false
     },

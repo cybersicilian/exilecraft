@@ -48,8 +48,9 @@ def hide(item, name, kind, act, gate, notes, mech="datapack"):
 r("mechanic:mana_is_resonance", "Botania mana is Resonance (100 mana = 1 R)", "mechanic", 3, "the first mana pool (Resonium)",
   "hook", skill="arcana", mech="core-hook", rep="Resonance Bridge fluid faces: pools expose Liquid Resonance to Create pipes (#382)",
   notes="Lang override renames pool and spreader to Resonance pool and spreader (#32)")
-r("mechanic:mana_items_on_body_bar", "Mana-holding items charge from the body bar", "mechanic", 3, "Resonance Bridge", "hook",
-  mech="core-hook", rep=BRIDGE, notes="Mana tablet, band of mana, greater band of mana, mana mirror stay as stand-ins until then")
+r("mechanic:mana_items_on_body_bar", "Mana requests draw on the body bar", "mechanic", 3, "Resonance Bridge", "keep",
+  mech="core-hook", notes="Exile Core ManaItemsBodyBar (#383): a player's mana requests (rods, rings, tools) come off Iron's bar at "
+  "100 mana = 1 R before Botania's mana items; the tablet, bands and mirror are cut")
 r("mechanic:garden_flower_xp", "Planting, harvesting and first run of garden flowers", "mechanic", 3, "-", "hook",
   skill="farming", mech="core-hook", rep="Resonance Bridge XP adapter: Farming for planting and harvesting, Arcana once on a generating flower's first run (#99)")
 r("mechanic:endoflame_pollution", "Endoflame burning adds pollution", "mechanic", 3, "-", "hook", mech="core-hook",
@@ -64,7 +65,7 @@ r("mechanic:runic_altar_crafting", "Runic altar crafting", "mechanic", "-", "", 
 r("mechanic:elven_trade", "Alfheim portal and elven trade", "mechanic", "-", "", "cut", rep=APPMOVE,
   notes="Elementium, pixie dust, dragonstone, alfglass, dreamwood, elven quartz on the apparatus with a terrasteel nugget (Act 6)")
 r("mechanic:terra_plate", "Terrestrial agglomeration plate", "mechanic", "-", "", "cut", rep=APPMOVE, notes="Terrasteel on the apparatus, 5000 Source (= 500000 mana)")
-r("mechanic:sparks", "Mana sparks, augments and pool-to-pool links", "mechanic", "-", "", "cut", rep="Mana spreaders (the one wireless carrier); Create pipes once pools get fluid faces (#382)")
+r("mechanic:sparks", "Mana sparks, augments and pool-to-pool links", "mechanic", "-", "", "cut", rep="Mana spreaders (the one wireless carrier) and Create pipes (pools have a Liquid Resonance face, #384)")
 r("mechanic:corporea", "Corporea item network", "mechanic", "-", "", "cut", rep="AE2 (Act 7) and Create logistics (Act 4)", notes="AE2 owns item networks")
 r("mechanic:brewing", "Botanical brewing, vials, flasks, incense", "mechanic", "-", "", "cut", rep="exile_core:cauldron (Exile Core owns alchemy, #63)")
 r("mechanic:mana_enchanter", "Mana enchanter", "mechanic", "-", "", "cut", mech="config", rep="Apothic Enchanting (one enchanting system)",
@@ -285,15 +286,17 @@ r("manaweave_cloth", "Manaweave Cloth", "item", 3, "mana string", "keep", statio
 r("mana_pearl", "Mana Pearl", "item", 3, "an ender pearl in a pool", "keep", station=POOL)
 r("mana_quartz", "Mana Quartz", "item", 4, "Nether quartz in a pool", "keep", station=POOL)
 r("manasteel_ingot", "Manasteel Ingot", "item", 4, "steel (Act 4) in a mana pool", "recipe", station=POOL, skill="arcana",
-  notes="Was iron; steel puts it at Act 4. Metal kept as a material (rule 5)")
+  notes="Was iron; steel puts it at Act 4. Metal kept as a material (rule 5). Exile Tinkers material exile_tinkers:manasteel, trait Manaborne: wear paid from carried mana (#766)")
 r("manasteel_nugget", "Manasteel Nugget", "item", 4, "manasteel", "keep")
 r("manasteel_block", "Block of Manasteel", "block", 4, "a steel block in a pool, or nine ingots", "recipe", station=POOL)
 r("mana_diamond", "Mana Diamond", "item", 6, "a diamond (Act 6) in a pool", "keep", station=POOL)
 r("mana_diamond_block", "Block of Mana Diamond", "block", 6, "a diamond block in a pool", "keep", station=POOL)
-r("terrasteel_ingot", "Terrasteel Ingot", "item", 6, "manasteel, mana pearl, mana diamond on the apparatus (5000 Source)", "recipe", station=APP, skill="arcana")
+r("terrasteel_ingot", "Terrasteel Ingot", "item", 6, "manasteel, mana pearl, mana diamond on the apparatus (5000 Source)", "recipe", station=APP, skill="arcana",
+  notes="Exile Tinkers material exile_tinkers:terrasteel, trait Terra Beam: a full swing sends the Terra Blade's beam (#766)")
 r("terrasteel_nugget", "Terrasteel Nugget", "item", 6, "terrasteel", "keep")
 r("terrasteel_block", "Block of Terrasteel", "block", 6, "nine ingots", "keep")
-r("elementium_ingot", "Elementium Ingot", "item", 6, "two manasteel and a terrasteel nugget on the apparatus", "recipe", station=APP, skill="arcana")
+r("elementium_ingot", "Elementium Ingot", "item", 6, "two manasteel and a terrasteel nugget on the apparatus", "recipe", station=APP, skill="arcana",
+  notes="Exile Tinkers material exile_tinkers:elementium, trait Pixie Kin: held, raises Botania's pixie chance (#766)")
 r("elementium_nugget", "Elementium Nugget", "item", 6, "elementium", "keep")
 r("elementium_block", "Block of Elementium", "block", 6, "nine ingots", "keep")
 r("pixie_dust", "Pixie Dust", "item", 6, "a mana pearl and a terrasteel nugget on the apparatus", "recipe", station=APP, skill="arcana")
@@ -369,11 +372,11 @@ r("materials_banner_pattern", "Materials banner pattern", "item", 3, "paper, fis
 r("tools_banner_pattern", "Tools banner pattern", "item", 4, "paper and manasteel (was a manasteel tool)", "recipe")
 cut("spark_augments_banner_pattern", "Spark augments banner pattern", "item", "Other Botania banner patterns", notes="Needs a cut spark augment")
 
-# ============================================================ hooks: mana-holding stand-ins
+# ============================================================ cuts: mana-holding stand-ins (the body bar pays, #383)
 for k, nm, a, g in [("mana_tablet", "Mana Tablet", 3, "livingrock and a mana gem"), ("band_of_mana", "Band of Mana", 4, "manasteel and a mana tablet"),
                     ("greater_band_of_mana", "Greater Band of Mana", 6, "terrasteel and a band of mana"),
                     ("mana_mirror", "Mana Mirror", 6, "terrasteel, a mana tablet, livingrock")]:
-    r(k, nm, "item", a, g, "hook", mech="core-hook", rep=BRIDGE)
+    cut(k, nm, "item", "the body's one bar (Exile Core ManaItemsBodyBar, #383)", notes="A second Resonance store in the pack (#383)")
 
 # ============================================================ cuts: gear (rule 5)
 for metal in ["manasteel", "elementium"]:

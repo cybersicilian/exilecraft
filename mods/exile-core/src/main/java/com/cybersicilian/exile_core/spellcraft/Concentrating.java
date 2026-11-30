@@ -21,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
@@ -39,10 +40,14 @@ public final class Concentrating {
     public static final TagKey<MobEffect> SELF_BUFFS =
             TagKey.create(Registries.MOB_EFFECT, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "concentration"));
 
+    /** Charms that hold concentration through any hit (the Spellguard charm, Act 5); the Curios adapter reads them. */
+    public static final TagKey<Item> SPELLGUARD =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "spellguard"));
+
     private static final Map<UUID, Sustained> HELD = new ConcurrentHashMap<>();
     private static final Map<Kind, BiConsumer<ServerPlayer, Sustained>> ENDERS = new EnumMap<>(Kind.class);
 
-    /** Whether a player's concentration always holds through a heavy hit (the Spellguard charm, once it exists). */
+    /** Whether a player's concentration always holds through a heavy hit (wears a {@link #SPELLGUARD} charm). */
     private static Predicate<ServerPlayer> spellguard = p -> false;
 
     /** How to end a sustained spell of this kind: switch the sigil off, take the zone away. */
@@ -96,9 +101,14 @@ public final class Concentrating {
     }
 
     private static void hurt(LivingDamageEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !HELD.containsKey(p.getUUID())) return;
+        if (e.getEntity() instanceof ServerPlayer p) struck(p, e.getNewDamage());
+    }
+
+    /** {@code p} took a hit of {@code damage}: a heavy one breaks what they hold, unless Channeling or a charm holds. */
+    public static void struck(ServerPlayer p, float damage) {
+        if (!HELD.containsKey(p.getUUID())) return;
         int channeling = ExileSkills.level(p, Skill.CHANNELING);
-        if (Concentration.breaks(e.getNewDamage(), p.getMaxHealth(), channeling, spellguard.test(p), p.getRandom().nextDouble())) {
+        if (Concentration.breaks(damage, p.getMaxHealth(), channeling, spellguard.test(p), p.getRandom().nextDouble())) {
             breakOff(p);
         }
     }

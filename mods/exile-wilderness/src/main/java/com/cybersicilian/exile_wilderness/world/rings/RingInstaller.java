@@ -5,7 +5,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import java.io.Reader;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -63,13 +64,15 @@ public final class RingInstaller {
             rings = new RingBiomeSource(generator.getBiomeSource(), seed);
             generator.biomeSource = rings;
         }
+        RingStructures.load(server.getResourceManager());
         Optional<Resource> res = server.getResourceManager().getResource(CONFIG);
         if (res.isEmpty()) {
             ExileWilderness.LOGGER.warn("No {}: the overworld has no rings.", CONFIG);
             return;
         }
-        try (Reader reader = res.get().openAsReader()) {
-            JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+        try (InputStream in = res.get().open()) {
+            String text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            JsonObject json = JsonParser.parseString(text).getAsJsonObject();
             Registry<Biome> biomes = server.registryAccess().registryOrThrow(Registries.BIOME);
             List<RingLayout.Ring> list = new ArrayList<>();
             for (JsonElement e : json.getAsJsonArray("rings")) {
@@ -85,6 +88,16 @@ public final class RingInstaller {
                     intOr(json, "cell_size", 320), intOr(json, "warp", 96), intOr(json, "unlisted_from", 2),
                     intOr(json, "anchors_per_biome", 2), list);
             long t0 = System.nanoTime();
+            RingCache cache = level.getDataStorage().computeIfAbsent(RingCache.FACTORY, RingCache.NAME);
+            long key = cacheKey(rings.seed, text, rings);
+            if (cache.holds(key)) {
+                rings.setNiches(cache.niches(biomes));
+                int forced = cache.anchorsInto(layout, biomes);
+                rings.setLayout(layout);
+                ExileWilderness.LOGGER.info("Overworld rings: {} niches and {} anchor cells ({} forced) loaded from the level in {} ms.",
+                        rings.niches().size(), layout.anchors.size(), forced, (System.nanoTime() - t0) / 1_000_000);
+                return;
+            }
             int sampleRadius = Math.max(borderRadius, list.isEmpty() ? 0 : list.get(list.size() - 1).outer());
             rings.setNiches(RingNiches.sample(rings.delegate(), level.getChunkSource().randomState().sampler(),
                     sampleRadius, 384, b -> rings.kindOf(b) != RingBiomeSource.Kind.PASS));
@@ -119,12 +132,24 @@ public final class RingInstaller {
                         String.format("%.2f", bestD), ClimateMatch.FITS, rings.niches().containsKey(a.biome()) ? "seen on the map" : "never seen on the map");
             }
             rings.setLayout(layout);
+            cache.store(key, rings.niches(), layout);
             ExileWilderness.LOGGER.info("Overworld rings: {} rings to {} blocks, {} anchor cells ({} forced) sited from {} cells in {} ms, cell size {}.",
                     list.size(), list.isEmpty() ? 0 : list.get(list.size() - 1).outer(), layout.anchors.size(),
                     layout.forced.size(), anchorCells.size(), (System.nanoTime() - t0) / 1_000_000, layout.cellSize);
         } catch (Exception ex) {
             ExileWilderness.LOGGER.error("Can't read {}: the overworld has no rings.", CONFIG, ex);
         }
+    }
+
+    /**
+     * What the sampled niches and anchors depend on: the seed, the ring data's text and the biomes the climate map can
+     * produce (a mod added or removed changes it). A change of any of them makes the next start sample again.
+     */
+    private static long cacheKey(long seed, String config, RingBiomeSource rings) {
+        List<String> ids = new ArrayList<>();
+        rings.delegate().possibleBiomes().forEach(h -> h.unwrapKey().ifPresent(k -> ids.add(k.location().toString())));
+        ids.sort(null);
+        return (seed * 31 + config.hashCode()) * 31 + ids.hashCode();
     }
 
     /** Ids and #tags; a biome the climate map can't produce (a mod not installed, say) is skipped with a warning. */

@@ -407,6 +407,14 @@ dumps.
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Pre-grounding is allowed; Backfeed punishes grounding everything.
+- Failed Crown Charge: 40% to anyone off a latched stand, and an earlier retry.
+- Spires: 24-block perches, so melee waits for earthings.
+
+The questions as the planning pass left them:
+
 1. **Pre-grounding.** The plan lets a group throw breakers before a leader starts to funnel the jump, with Backfeed
    to punish grounding everything. That gives skilled groups a routing game. The other option: breakers lock until a
    leader starts, so the verb is pure reaction and the fight is simpler to read.

@@ -6,18 +6,28 @@ the Ledger (key J) and in tooltips. Remove text, don't restyle it.
 
 ## Never
 
-- `player.displayClientMessage(..., true)` (the action bar) in any Exile mod.
-- `sendSystemMessage` (chat) for game information. Commands (and Exile Lens, a dev capture tool) are the exception.
+- `player.displayClientMessage(..., true)` (the action bar) in any Exile mod. `python3 tools/pack-audit/action_bar.py`
+  fails on it (and on title packets) outside its allow-list, in CI too (#518, #535).
+- `sendSystemMessage` (chat) for game information. Commands answer through their `CommandSourceStack` (`sendSuccess`/`sendFailure`), and Exile Lens, a dev capture tool, is the exception; `action_bar.py` fails on `.sendSystemMessage(` in our mods too (#665). An invasion's herald is a horn and a smoke signal from the quarter it will come from, its end a cheer or a knell; a struck town's plea is a letter from its reeve.
 - Words or numbers on the HUD. One exception, at Ian's request (2026-11-29: "a location tag at the top next to a compass bar"): Exile Wilderness's compass bar and the location tag under it (`client/CompassBar`, `docs/worldgen.md` "On screen"), shown only while you carry a compass.
 - Vanilla's tutorial toasts: Exile Core sets the tutorial step to none on every start (`client/ExileClient.noTutorial`).
 - Title cards (`ClientboundSetTitleTextPacket`): the cryopod wake is its fade, hiss and frost, and a landmark rings a low bell; names go to the Ledger (#247, #348).
 - Action-bar text from any mod: Exile Core's client drops every overlay message (`mixin/ActionBarMixin`) and logs each distinct key once as `Dropped action-bar text: <key>` in `logs/latest.log`. Read that after a playthrough to find third-party messages that deserve a cue (#245).
 - The Oritech fork reports through `rearth.oritech.util.Cues`, which calls this kit by reflection when Exile Core is loaded.
 
-The `git grep -n 'displayClientMessage\|setOverlayMessage' mods/exile-*` audit has two deliberate matches:
-`ActionBarMixin` intercepts and drops overlay messages, and the dev-only Exile Lens reports a missing tour in chat
-with `displayClientMessage(..., false)`. Neither sends game feedback to the action bar. Oritech and other third-party
-mods are tracked separately in #245.
+The audit's allow-list (in the script, each entry with its reason) has two deliberate matches: `ActionBarMixin`
+intercepts and drops overlay messages, and the dev-only Exile Lens reports a missing tour in chat with
+`displayClientMessage(..., false)`. Neither sends game feedback to the action bar.
+
+### Third-party senders (#245)
+
+`python3 tools/pack-audit/action_bar.py --third-party` lists the pack mods whose jars name an action-bar or title
+call (a static scan: the call may be chat, or never reached in play). It reads only jars in the Gradle cache, i.e. the
+mods our builds run with. On 2026-11-29 it found 17 of 32 cached pack mods: Apotheosis, Ars Nouveau, Create (46
+classes: trains, logistics, schematics, glue, zapper), Create Enchantment Industry, EMI, Ender IO, First Aid, Immersive
+Portals, Iron's Spells, Moonlight, Mantle, Tinkers, Neovitae, Patchouli, Sophisticated Backpacks and Core, and
+Supplementaries. All of it is dropped on the client. Which of these carry information a player needs is for a
+playthrough to say (grep `Dropped action-bar text` in `logs/latest.log`); those get a cue, the rest stay dropped.
 
 ## Use the cue kit (`exile_core/cue/Cue.java`)
 

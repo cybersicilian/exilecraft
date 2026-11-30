@@ -1,23 +1,77 @@
 {
   "replace": true,
   "values": [
-    "mcwwindows:crimson_four_window",
-    "mcwwindows:crimson_plank_four_window",
-    "mcwwindows:crimson_plank_window",
-    "mcwwindows:crimson_plank_window2",
-    "mcwwindows:crimson_planks_four_window",
-    "mcwwindows:crimson_planks_window",
-    "mcwwindows:crimson_planks_window2",
-    "mcwwindows:crimson_stem_four_window",
-    "mcwwindows:crimson_stem_window",
-    "mcwwindows:crimson_stem_window2",
-    "mcwwindows:crimson_window",
-    "mcwwindows:crimson_window2",
-    "mcwwindows:stripped_crimson_log_four_window",
-    "mcwwindows:stripped_crimson_log_window",
-    "mcwwindows:stripped_crimson_log_window2",
-    "mcwwindows:stripped_crimson_stem_four_window",
-    "mcwwindows:stripped_crimson_stem_window",
-    "mcwwindows:stripped_crimson_stem_window2"
+    {
+      "id": "mcwwindows:crimson_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_plank_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_plank_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_plank_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_planks_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_planks_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_planks_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_stem_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_stem_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_stem_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_crimson_log_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_crimson_log_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_crimson_log_window2",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_crimson_stem_four_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_crimson_stem_window",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:stripped_crimson_stem_window2",
+      "required": false
+    }
   ]
 }

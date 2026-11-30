@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": "#minecraft:is_taiga",
-  "features": "exile_tinkers:fallen_sticks",
-  "step": "vegetal_decoration"
-}

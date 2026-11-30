@@ -1,5 +1,5 @@
 {
-  "_doc": "The pack's shared material ramps (hex, darkest first), so every texture of a material uses the same shades. Draw with these before inventing a ramp; add a material here, once, when a new one is needed. Sources: fired_clay and copper from the shipped crock and copper coin, stone from the loose stones, brass and ink from Exile Core's Bezel (hud/client/Bezel.java), parchment from the UI kit (tools/gui/kit_textures.py), resonance from tools/textures/mystical_agriculture.json (the style guide's one blue-white), iron from families.json. Act signature colours follow the design document's Look table: Acts 0-1 warm browns, 1-3 brass/copper/riveted iron/Starglass gold, 4-5 blackened iron/cobalt/molten orange, 6 sculk teal/bone, 7 white-gold/obsidian/steel, 8-9 enamel/chrome/violet, 10 per Reach, 11 void black. Outline rule: an item's rim is the darkest shade of the material it bounds, never pure black (ink is the one near-black, for leather, soot and shadow only). Oritech materials (nickel, platinum, uranium, electrum, duratium, biosteel, silicon, plastic, biomass, adamant, energite, fluxite) are from tools/textures/oritech_blocks.py, keeping each material's Oritech hue on a vanilla-plus ramp.",
+  "_doc": "The pack's shared material ramps (hex, darkest first), so every texture of a material uses the same shades. Draw with these before inventing a ramp; add a material here, once, when a new one is needed. Sources: fired_clay and copper from the shipped crock and copper coin, stone from the loose stones, brass and ink from Exile Core's Bezel (hud/client/Bezel.java), parchment from the UI kit (tools/gui/kit_textures.py), resonance from tools/textures/mystical_agriculture.json (the style guide's one blue-white), iron from families.json; silver is iron's greys with one brighter glint and diamond a gem ramp calmer than vanilla's (saturation about 0.55), both from the coins (tools/textures/coins.py); cinderite is the Slag Regent's breaker metal, cinder-red like cooled slag (tools/textures/frontier_relics.py); halite is salt with a faint pink, so rock salt never reads as sea salt or sugar. Act signature colours follow the design document's Look table: Acts 0-1 warm browns, 1-3 brass/copper/riveted iron/Starglass gold, 4-5 blackened iron/cobalt/molten orange, 6 sculk teal/bone, 7 white-gold/obsidian/steel, 8-9 enamel/chrome/violet, 10 per Reach, 11 void black. Outline rule: an item's rim is the darkest shade of the material it bounds, never pure black (ink is the one near-black, for leather, soot and shadow only). Oritech materials (nickel, platinum, uranium, electrum, duratium, biosteel, silicon, plastic, biomass, adamant, energite, fluxite) are from tools/textures/oritech_blocks.py, keeping each material's Oritech hue on a vanilla-plus ramp.",
   "ramps": {
     "fired_clay": ["2e2118", "4a2416", "7a3c22", "a8562f", "d0784a", "eea57a"],
     "raw_clay": ["3a3226", "5e523e", "8a7b5c", "b0a585", "ddd0a8"],
@@ -16,17 +16,23 @@
     "linen": ["5c5446", "7d7461", "a09780", "c2b99f", "ddd5bc", "efe9d6"],
     "glass": ["2d4a52", "4b7480", "75a3ad", "a7cdd3", "d3ecee", "f2fbfb"],
     "salt": ["6b6660", "8f8a82", "b3aea5", "d2cec6", "e8e5df", "f7f5f1"],
+    "halite": ["6e5f5f", "937f7e", "b8a2a0", "d7c3c0", "ecdcd9", "f9efed"],
     "ash": ["3a3938", "565452", "767370", "98948f", "b9b5ae", "d6d3cc"],
     "resonance": ["1d3550", "3d6f9c", "6aa3d1", "9fcdef", "c6e2f6", "e6f4fc", "f6fbff"],
     "ember": ["7a220c", "b3380e", "e3631b", "f89d33", "ffd77e", "fff1c4"],
     "foliage": ["1d3319", "2a4722", "3a5d2c", "4d7437", "638b45", "7ba257"],
     "bellbronze": ["42240f", "6b4020", "935c2a", "b47c36", "cd9b46", "e3bb5c", "f3dc98"],
     "verdigris": ["203c35", "2f5a4e", "3a6b5e", "57937f", "82bba3"],
+    "cinderite": ["241418", "3b1c20", "5a2a29", "7a3b31", "98523c", "b47150", "cf966e"],
     "gold": ["4a2a08", "7a4a10", "a8701c", "c9942c", "e2b845", "f2d77a", "fbefb8"],
+    "silver": ["2f2f34", "46464c", "616168", "85858d", "a9a9b0", "c9c9ce", "ecedf0"],
+    "diamond": ["16332f", "21504b", "2f7069", "43908a", "63b3ab", "97d6cf", "d6f3ef"],
     "ink": ["140c07", "1e120a", "2b1c12"],
     "nickel": ["3d3727", "5d5540", "82785a", "a59a78", "c3b893", "dbd2b0", "efe9d0"],
     "platinum": ["13393a", "1e5957", "2c7a73", "3f9a8f", "5cb7a9", "88d1c3", "bce9df"],
     "uranium": ["1c2e1f", "2b482c", "3d653a", "51834a", "6b9f5e", "8dba79", "b5d4a0"],
+    "plutonium": ["1e2426", "2f3a3c", "43524f", "5a6d63", "728a78", "8fa88f", "b4c9ad"],
+    "prometheum": ["3a1012", "5c1a1c", "82262a", "a63a38", "c4584a", "dc7f68", "f0aa8f"],
     "electrum": ["4a3112", "73501f", "9a702e", "bb8e40", "d4ab5b", "e6c67e", "f4e1aa"],
     "duratium": ["17191f", "23262f", "323642", "454b5b", "5c6376", "777f93", "9ba3b5"],
     "biosteel": ["1d2520", "2d3831", "404e44", "57665b", "718174", "8f9e91", "b3c0b3"],
@@ -35,6 +41,11 @@
     "biomass": ["252a11", "363d18", "4a5220", "5e6829", "757f35", "8c9542"],
     "adamant": ["1f3a5b", "2d5783", "3f79a8", "5a9bc9", "7fbce0", "a9d7ef", "d6eefa"],
     "energite": ["3c1340", "5f1d62", "842b84", "a73fa4", "c55fc0", "dd8ad7", "f0bdec"],
-    "fluxite": ["26164e", "3a2172", "512f93", "6a43b2", "8763cd", "a78be1", "ccb8f2"]
+    "fluxite": ["26164e", "3a2172", "512f93", "6a43b2", "8763cd", "a78be1", "ccb8f2"],
+    "cassiterite": ["1c1411", "2e201a", "453024", "5f4230", "7e5a3c", "b08452"],
+    "tallow": ["4a4232", "6b604a", "8d8263", "aea37f", "cbc19c", "e2d9b8"],
+    "manasteel": ["0f1d3d", "1a3366", "24508f", "2f6db8", "4a90d9", "7ab8ee", "c8e8ff"],
+    "terrasteel": ["0e2a12", "17421c", "21602a", "2e8239", "45a84f", "7bd06f", "d0f5b0"],
+    "elementium": ["3a1430", "5a1f4a", "7e2d68", "a34289", "c463a8", "e294cb", "ffd6f0"]
   }
 }

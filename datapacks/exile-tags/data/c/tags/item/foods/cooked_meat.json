@@ -10,10 +10,6 @@
       "required": false
     },
     {
-      "id": "farm_and_charm:cooked_bacon",
-      "required": false
-    },
-    {
       "id": "wildernature:cooked_venison",
       "required": false
     }

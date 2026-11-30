@@ -42,10 +42,14 @@ public final class FieldWaterGameTest {
         return wheat;
     }
 
-    /** Runs {@code body} with the plot painted {@code biome}, then paints the old biome back. */
+    /**
+     * Runs {@code body} with the plot painted {@code biome}, then paints the old biome back. A block's biome is read
+     * from a jittered pick among the 4-block cells round it ({@code BiomeManager}), so the paint reaches well past the
+     * crop on every side, height too; painting only the plot left the crop reading the old biome at some test spots.
+     */
     private static void inBiome(GameTestHelper h, ResourceKey<Biome> biome, Runnable body) {
         ServerLevel level = h.getLevel();
-        BlockPos from = h.absolutePos(new BlockPos(-5, 0, -5)), to = h.absolutePos(new BlockPos(5, 3, 5));
+        BlockPos from = h.absolutePos(new BlockPos(-8, -6, -8)), to = h.absolutePos(new BlockPos(8, 10, 8));
         Holder<Biome> before = level.getBiome(h.absolutePos(CROP));
         Holder<Biome> paint = level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(biome);
         FillBiomeCommand.fill(level, from, to, paint);
@@ -115,6 +119,36 @@ public final class FieldWaterGameTest {
             for (int i = 0; i < 50; i++) CommonHooks.fireCropGrowPost(h.getLevel(), h.absolutePos(CROP), wheat);
             int after = FieldWaterData.get(h.getLevel()).owed(chunk);
             if (after != before) h.fail("A plains field ran up a water debt: " + before + " -> " + after);
+        });
+        h.succeed();
+    }
+
+    /** Frost (#750): in the snowy plains, wheat in the open doesn't grow at all. */
+    @GameTest(template = "empty", batch = "field_water")
+    public static void frostStopsWheatInTheOpen(GameTestHelper h) {
+        BlockState wheat = plot(h, 7);
+        inBiome(h, Biomes.SNOWY_PLAINS, () -> {
+            int grew = grows(h, wheat);
+            if (grew > 0) h.fail("Wheat grew " + grew + " of " + TRIES + " times in the open snow");
+        });
+        h.succeed();
+    }
+
+    /** The same wheat in a glass room warmed by two furnaces grows: the room is a greenhouse (#750). */
+    @GameTest(template = "empty", batch = "field_water")
+    public static void aWarmGlassRoomIsAGreenhouse(GameTestHelper h) {
+        BlockState wheat = plot(h, 7);
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = 1; y <= 4; y++) {
+            boolean shell = Math.abs(x) == 3 || Math.abs(z) == 3 || y == 4;
+            if (shell) h.setBlock(new BlockPos(x, y, z), Blocks.GLASS);
+        }
+        BlockState lit = Blocks.FURNACE.defaultBlockState().setValue(net.minecraft.world.level.block.FurnaceBlock.LIT, true);
+        h.setBlock(new BlockPos(2, 1, 2), lit);
+        h.setBlock(new BlockPos(-2, 1, -2), lit);
+        inBiome(h, Biomes.SNOWY_PLAINS, () -> {
+            int grew = grows(h, wheat);
+            if (grew == 0) h.fail("Wheat in a heated glass room in the snow never grew ("
+                    + RoomClimates.nearby(h.getLevel(), h.absolutePos(CROP), false).tempC() + " °C)");
         });
         h.succeed();
     }

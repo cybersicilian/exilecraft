@@ -6,13 +6,26 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "astikor.UsePlowCriterionMixin",
+    "astikor.SeedDrillPlaceCriterionMixin",
     "computercraft.TurtleToolDamageMixin",
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",
+    "pack.CraftingUpgradeStationMixin",
     "ae2.InscriberCleanRoomMixin",
     "goety.SoulEnergyMixin",
-    "goety.DarkAltarSoulsMixin"
+    "goety.DarkAltarSoulsMixin",
+    "vitae.AnimaBodyBarMixin",
+    "botania.ManaItemHandlerBodyBarMixin",
+    "weathering.GrowthShapeMixin",
+    "weathering.SkyTickRainMixin",
+    "weathering.RustRainMixin",
+    "weathering.FrostRainMixin",
+    "weathering.IcicleRainMixin",
+    "weathering.IceRainMixin",
+    "weathering.ThinIceRainMixin",
+    "weathering.SandstormRainMixin",
+    "weathering.LeafPileTwinMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",

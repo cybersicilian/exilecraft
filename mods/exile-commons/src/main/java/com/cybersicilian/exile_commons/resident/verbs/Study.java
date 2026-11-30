@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -21,7 +23,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
- * The Archivist's verb ({@code exile_commons:study}): hand them a creature's drop and they write it up, a study of
+ * The Archivist's verb ({@code exile_commons:study}), a Study button: hold up a creature's drop and they write it up, a study of
  * that creature in your bestiary ({@link Bestiary#study}). A drop several creatures share fills the page with the
  * fewest studies. The drop is kept for the archive. Which creature drops what comes from each bestiary page's
  * {@code drops} loot table, read once per data load.
@@ -31,17 +33,16 @@ final class Study implements Verb {
     private Map<Item, List<ResourceLocation>> byDrop = Map.of();
 
     @Override
-    public Result act(Context c) {
-        if (c.held().isEmpty()) return Result.PASS;
-        List<ResourceLocation> creatures = index(c.level().getServer()).getOrDefault(c.held().getItem(), List.of());
-        if (creatures.isEmpty()) return Result.PASS;
+    public Component press(Context c) {
+        Map<Item, List<ResourceLocation>> drops = index(c.level().getServer());
+        ItemStack held = c.holding(s -> drops.containsKey(s.getItem()));
+        if (held.isEmpty()) return Component.translatable("exile_commons.verb.study.bring");
         var studies = Bestiary.studies(c.player());
-        ResourceLocation creature = creatures.stream().min(Comparator.comparingInt(studies::count)
+        ResourceLocation creature = drops.get(held.getItem()).stream().min(Comparator.comparingInt(studies::count)
                 .thenComparing(ResourceLocation::toString)).orElseThrow();
-        if (!Bestiary.study(c.player(), creature, 1)) return Result.PASS;
-        c.held().shrink(1);
-        Verbs.say(c, "exile_commons.verb.study.done", Bestiary.name(creature));
-        return Result.DONE;
+        if (!Bestiary.study(c.player(), creature, 1)) return Component.translatable("exile_commons.verb.study.bring");
+        held.shrink(1);
+        return Component.translatable("exile_commons.verb.study.done", Bestiary.name(creature));
     }
 
     /** Item to the creatures whose drops table names it, rebuilt when the server's loot tables reload. */

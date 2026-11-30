@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "furniture:jungle_wardrobe",
-    "mcwfurnitures:jungle_wardrobe"
+    {
+      "id": "furniture:jungle_wardrobe",
+      "required": false
+    },
+    {
+      "id": "mcwfurnitures:jungle_wardrobe",
+      "required": false
+    }
   ]
 }

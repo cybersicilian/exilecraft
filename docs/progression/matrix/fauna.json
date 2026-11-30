@@ -123,7 +123,7 @@
       }
     },
     "species": {
-      "name": "Species",
+      "name": "Let's Do Species (The Species)",
       "subsystems": {
         "creatures": {"name": "Odd wildlife", "pillar": "explore", "act": 0,
           "role": "Birts, flamincos, treepers, troopers, stackaticks, limpets, deepfish and the Nether's wraptor: eggs and cake for the kitchen, critters for jars and cages.",
@@ -141,6 +141,12 @@
           "takes": [
             {"from": "minecraft:mobs", "via": "place", "what": "the overworld's night spawns"},
             {"from": "minecraft:terrain", "via": "place", "what": "the Spectralibur chamber"}
+          ]},
+        "animals": {"name": "Species wildlife", "pillar": "explore", "act": 0,
+          "role": "Prehistoric and odd wildlife (wraptors, cruncher, goobers, limpets): eggs and hides for husbandry, limpets that carry coal and amethyst only.",
+          "leaf": "Its drops join the shared #c: tags (meat, feathers, eggs), so takers link to the tags, not the mod.",
+          "takes": [
+            {"from": "terralith:biomes", "via": "place", "what": "spawns in its biomes"}
           ]}
       }
     },
@@ -156,17 +162,6 @@
           ]}
       }
     },
-    "amcdelight": {
-      "name": "Alex's Mobs Continued Delight",
-      "subsystems": {
-        "dishes": {"name": "Alex's Mobs dishes", "pillar": "survive", "act": 1,
-          "role": "Farmer's Delight cuts and dishes from Alex's Mobs drops.",
-          "takes": [
-            {"from": "alexsmobs:creatures", "via": "drop", "what": "meats, fish and shells"},
-            {"from": "farmersdelight:kitchen", "via": "host", "what": "the cutting board and cooking pot"}
-          ]}
-      }
-    },
     "ribbits": {
       "name": "Ribbits",
       "subsystems": {
@@ -176,6 +171,29 @@
           "takes": [
             {"from": "minecraft:terrain", "via": "place", "what": "swamps"},
             {"from": "exile_commons:market", "via": "hook", "what": "coin trades instead of amethyst (#591)"}
+          ]}
+      }
+    },
+    "duckling": {
+      "name": "Duckling",
+      "subsystems": {
+        "ducks": {"name": "Ducks and the quackling", "pillar": "survive", "act": 0,
+          "role": "The pack's one duck (Hybrid Birds' and Naturalist's merge here, #614): river ducks give duck meat and eggs; the rare swamp quackling fishes and trades its catch (coins once #640 lands).",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "rivers (#c:is_river) and swamps"}
+          ]}
+      }
+    },
+    "animal_feeding_trough": {
+      "name": "Animal Feeding Trough",
+      "subsystems": {
+        "trough": {"name": "The feeding trough", "pillar": "settle", "act": 1,
+          "role": "Self-feeding pens: animals eat from the trough, the one husbandry automation before Create.",
+          "leaf": "A pen fixture: it feeds animals and is taken by nothing.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "host", "what": "feeds the farm's animals"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming"}
           ]}
       }
     }

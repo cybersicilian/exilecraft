@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -41,6 +42,17 @@ public final class Workables {
         BlockState state = level.getBlockState(pos);
         for (Entry e : REGISTERED) if (e.matches().test(state)) return Optional.of(e.workable());
         return Optional.empty();
+    }
+
+    /**
+     * Whether a station stands at {@code pos}, on either side: the post's view asks it to tell a station click from a
+     * move order. The same lookup as {@link #at}, without needing a server level.
+     */
+    public static boolean is(BlockGetter level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof Workable.Station) return true;
+        BlockState state = level.getBlockState(pos);
+        for (Entry e : REGISTERED) if (e.matches().test(state)) return true;
+        return false;
     }
 
     /** A block entity station as a {@link Workable}; it re-reads the block entity at the spot on every call. */

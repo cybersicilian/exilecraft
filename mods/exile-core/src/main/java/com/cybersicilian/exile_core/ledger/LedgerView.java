@@ -94,15 +94,18 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
 
     /** One room of the home, as the Home spread draws it. plan: floor columns packed x << 16 | z from the house corner. */
     public record HomeRoom(String type, String source, double score, int tier, List<String> problems, boolean bed,
-                           int[] plan) {}
+                           int[] plan, String climate) {
+        /** The room's climate bands (#436), {@code warmth,wetness,storage} ids, or none when it was not read. */
+        public String[] bands() { return climate.isEmpty() ? new String[0] : climate.split(","); }
+    }
 
     /**
      * The player's home. present is false before a bed is claimed; found is false when the claimed bed's room
      * isn't enclosed. bed and frontDoors are packed like plan.
      */
     public record Home(boolean present, boolean found, int width, int depth, int bed, int[] frontDoors,
-                       List<HomeRoom> rooms, double score, double multiplier) {
-        static final Home NONE = new Home(false, false, 0, 0, -1, new int[0], List.of(), 0, 1);
+                       List<HomeRoom> rooms, double score, double multiplier, boolean rested) {
+        static final Home NONE = new Home(false, false, 0, 0, -1, new int[0], List.of(), 0, 1, true);
     }
 
     // ---- Server: build --------------------------------------------------------------------------------------
@@ -162,6 +165,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             CompoundTag k = new CompoundTag();
             int lvl = p.level(s);
             k.putString("id", s.id());
+            k.putString("area", s.area().id());   // a data skill registers on the client from this
             k.putInt("level", lvl);
             k.putLong("xp", p.xp(s));
             k.putLong("from", XpCurve.xpForLevel(lvl));
@@ -377,6 +381,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         h.putBoolean("present", house != null);
         h.putDouble("score", data.homeScore());
         h.putDouble("mult", data.homeMultiplier());
+        h.putBoolean("unrested", !data.rested());
         if (house == null) return h;
         h.putBoolean("found", house.found());
         int[] b = house.bounds;
@@ -396,6 +401,14 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             rt.putString("problems", String.join(",", r.problems()));
             rt.putBoolean("bed", r.bed());
             rt.putIntArray("plan", r.plan());
+            if (player.level().dimension().location().toString().equals(house.dimension)) {
+                // the room's bands now, and how food keeps there over a day (crocks read the day's average)
+                var now = com.cybersicilian.exile_core.world.RoomClimates.nearby(player.level(), r.start(), false);
+                var day = com.cybersicilian.exile_core.world.RoomClimates.nearby(player.level(), r.start(), false,
+                        com.cybersicilian.exile.rules.RoomClimate.AVERAGE_SUN);
+                rt.putString("climate", now.warmth().id() + "," + now.wetness().id() + ","
+                        + day.storage().name().toLowerCase(Locale.ROOT));
+            }
             rooms.add(rt);
         }
         h.put("rooms", rooms);
@@ -417,8 +430,12 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         ListTag sl = t.getList("skills", Tag.TAG_COMPOUND);
         for (int i = 0; i < sl.size(); i++) {
             CompoundTag k = sl.getCompound(i);
-            Skill s = Skill.byId(k.getString("id")).orElse(null);
-            if (s == null) continue;
+            Skill s;
+            try {
+                s = Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")));
+            } catch (IllegalArgumentException bad) {
+                continue;
+            }
             List<Bonus> bonuses = new ArrayList<>();
             ListTag bl = k.getList("bonuses", Tag.TAG_COMPOUND);
             for (int j = 0; j < bl.size(); j++) bonuses.add(new Bonus(bl.getCompound(j).getString("text"), bl.getCompound(j).getString("value")));
@@ -485,7 +502,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     static Home readHome(CompoundTag h) {
         if (!h.getBoolean("present")) {
             return new Home(false, false, 0, 0, -1, new int[0], List.of(), h.getDouble("score"),
-                    h.contains("mult") ? h.getDouble("mult") : 1);
+                    h.contains("mult") ? h.getDouble("mult") : 1, !h.getBoolean("unrested"));
         }
         List<HomeRoom> rooms = new ArrayList<>();
         ListTag rl = h.getList("rooms", Tag.TAG_COMPOUND);
@@ -493,10 +510,12 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             CompoundTag r = rl.getCompound(i);
             String p = r.getString("problems");
             rooms.add(new HomeRoom(r.getString("type"), r.getString("source"), r.getDouble("score"), r.getInt("tier"),
-                    p.isEmpty() ? List.of() : List.of(p.split(",")), r.getBoolean("bed"), r.getIntArray("plan")));
+                    p.isEmpty() ? List.of() : List.of(p.split(",")), r.getBoolean("bed"), r.getIntArray("plan"),
+                    r.getString("climate")));
         }
         return new Home(true, h.getBoolean("found"), h.getInt("w"), h.getInt("d"), h.contains("bed") ? h.getInt("bed") : -1,
-                h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"));
+                h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"),
+                !h.getBoolean("unrested"));
     }
 
     public SkillPage skill(Skill s) {

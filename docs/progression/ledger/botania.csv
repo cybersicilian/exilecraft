@@ -1,6 +1,6 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 botania,mechanic:mana_is_resonance,Botania mana is Resonance (100 mana = 1 R),mechanic,3,the first mana pool (Resonium),,arcana,15,hook,core-hook,Resonance Bridge fluid faces: pools expose Liquid Resonance to Create pipes (#382),Lang override renames pool and spreader to Resonance pool and spreader (#32)
-botania,mechanic:mana_items_on_body_bar,Mana-holding items charge from the body bar,mechanic,3,Resonance Bridge,,,,hook,core-hook,Resonance Bridge: Botania mana items draw on Iron's body bar (#382); cut this item then,"Mana tablet, band of mana, greater band of mana, mana mirror stay as stand-ins until then"
+botania,mechanic:mana_items_on_body_bar,Mana requests draw on the body bar,mechanic,3,Resonance Bridge,,,,keep,core-hook,,"Exile Core ManaItemsBodyBar (#383): a player's mana requests (rods, rings, tools) come off Iron's bar at 100 mana = 1 R before Botania's mana items; the tablet, bands and mirror are cut"
 botania,mechanic:garden_flower_xp,"Planting, harvesting and first run of garden flowers",mechanic,3,-,,farming,15,hook,core-hook,"Resonance Bridge XP adapter: Farming for planting and harvesting, Arcana once on a generating flower's first run (#99)",
 botania,mechanic:endoflame_pollution,Endoflame burning adds pollution,mechanic,3,-,,,,hook,core-hook,Exile Core pollution counts Endoflame burns like a furnace (#382),Endoflame is a finite-world fuel sink
 botania,mechanic:generating_flowers,Generating flowers (five kept),mechanic,3,petal apothecary,,farming,15,keep,none,,"Endoflame (fuel), Hydroangeas (water), Munchdew (leaves), Gourmaryllis (food) Act 3; Thermalily (lava) Act 4. Every other one cut"
@@ -9,7 +9,7 @@ botania,mechanic:mana_pool_infusion,Mana pool infusion: the one single-item infu
 botania,mechanic:runic_altar_crafting,Runic altar crafting,mechanic,-,removed,,,,cut,datapack,"Ars enchanting apparatus (recipes moved to data/botania/recipe/apparatus/, magic-roots.md Shape)",Rune grammar and altar maths cut; runes are apparatus recipes
 botania,mechanic:elven_trade,Alfheim portal and elven trade,mechanic,-,removed,,,,cut,datapack,"Ars enchanting apparatus (recipes moved to data/botania/recipe/apparatus/, magic-roots.md Shape)","Elementium, pixie dust, dragonstone, alfglass, dreamwood, elven quartz on the apparatus with a terrasteel nugget (Act 6)"
 botania,mechanic:terra_plate,Terrestrial agglomeration plate,mechanic,-,removed,,,,cut,datapack,"Ars enchanting apparatus (recipes moved to data/botania/recipe/apparatus/, magic-roots.md Shape)","Terrasteel on the apparatus, 5000 Source (= 500000 mana)"
-botania,mechanic:sparks,"Mana sparks, augments and pool-to-pool links",mechanic,-,removed,,,,cut,datapack,Mana spreaders (the one wireless carrier) and Create pipes (pools have a Liquid Resonance face, #384),
+botania,mechanic:sparks,"Mana sparks, augments and pool-to-pool links",mechanic,-,removed,,,,cut,datapack,"Mana spreaders (the one wireless carrier) and Create pipes (pools have a Liquid Resonance face, #384)",
 botania,mechanic:corporea,Corporea item network,mechanic,-,removed,,,,cut,datapack,AE2 (Act 7) and Create logistics (Act 4),AE2 owns item networks
 botania,mechanic:brewing,"Botanical brewing, vials, flasks, incense",mechanic,-,removed,,,,cut,datapack,"exile_core:cauldron (Exile Core owns alchemy, #63)",
 botania,mechanic:mana_enchanter,Mana enchanter,mechanic,-,removed,,,,cut,config,Apothic Enchanting (one enchanting system),botania-common.toml manaEnchanter = false
@@ -200,15 +200,15 @@ botania,botania:mana_string,Mana String,item,3,string in a pool,botania:mana_poo
 botania,botania:manaweave_cloth,Manaweave Cloth,item,3,mana string,exile:loom,tailoring,15,keep,datapack,,
 botania,botania:mana_pearl,Mana Pearl,item,3,an ender pearl in a pool,botania:mana_pool,,,keep,datapack,,
 botania,botania:mana_quartz,Mana Quartz,item,4,Nether quartz in a pool,botania:mana_pool,,,keep,datapack,,
-botania,botania:manasteel_ingot,Manasteel Ingot,item,4,steel (Act 4) in a mana pool,botania:mana_pool,arcana,22,recipe,datapack,,Was iron; steel puts it at Act 4. Metal kept as a material (rule 5)
+botania,botania:manasteel_ingot,Manasteel Ingot,item,4,steel (Act 4) in a mana pool,botania:mana_pool,arcana,22,recipe,datapack,,"Was iron; steel puts it at Act 4. Metal kept as a material (rule 5). Exile Tinkers material exile_tinkers:manasteel, trait Manaborne: wear paid from carried mana (#766)"
 botania,botania:manasteel_nugget,Manasteel Nugget,item,4,manasteel,,,,keep,datapack,,
 botania,botania:manasteel_block,Block of Manasteel,block,4,"a steel block in a pool, or nine ingots",botania:mana_pool,,,recipe,datapack,,
 botania,botania:mana_diamond,Mana Diamond,item,6,a diamond (Act 6) in a pool,botania:mana_pool,,,keep,datapack,,
 botania,botania:mana_diamond_block,Block of Mana Diamond,block,6,a diamond block in a pool,botania:mana_pool,,,keep,datapack,,
-botania,botania:terrasteel_ingot,Terrasteel Ingot,item,6,"manasteel, mana pearl, mana diamond on the apparatus (5000 Source)",ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
+botania,botania:terrasteel_ingot,Terrasteel Ingot,item,6,"manasteel, mana pearl, mana diamond on the apparatus (5000 Source)",ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,"Exile Tinkers material exile_tinkers:terrasteel, trait Terra Beam: a full swing sends the Terra Blade's beam (#766)"
 botania,botania:terrasteel_nugget,Terrasteel Nugget,item,6,terrasteel,,,,keep,datapack,,
 botania,botania:terrasteel_block,Block of Terrasteel,block,6,nine ingots,,,,keep,datapack,,
-botania,botania:elementium_ingot,Elementium Ingot,item,6,two manasteel and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
+botania,botania:elementium_ingot,Elementium Ingot,item,6,two manasteel and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,"Exile Tinkers material exile_tinkers:elementium, trait Pixie Kin: held, raises Botania's pixie chance (#766)"
 botania,botania:elementium_nugget,Elementium Nugget,item,6,elementium,,,,keep,datapack,,
 botania,botania:elementium_block,Block of Elementium,block,6,nine ingots,,,,keep,datapack,,
 botania,botania:pixie_dust,Pixie Dust,item,6,a mana pearl and a terrasteel nugget on the apparatus,ars_nouveau:enchanting_apparatus,arcana,38,recipe,datapack,,
@@ -293,10 +293,10 @@ botania,botania:botania_banner_pattern,Botania banner pattern,item,6,"paper, lex
 botania,botania:materials_banner_pattern,Materials banner pattern,item,3,"paper, fish, mystical flower, sapling",,,,keep,datapack,,
 botania,botania:tools_banner_pattern,Tools banner pattern,item,4,paper and manasteel (was a manasteel tool),,,,recipe,datapack,,
 botania,botania:spark_augments_banner_pattern,Spark augments banner pattern,item,-,removed,,,,cut,datapack,Other Botania banner patterns,Needs a cut spark augment
-botania,botania:mana_tablet,Mana Tablet,item,3,livingrock and a mana gem,,,,hook,core-hook,Resonance Bridge: Botania mana items draw on Iron's body bar (#382); cut this item then,
-botania,botania:band_of_mana,Band of Mana,item,4,manasteel and a mana tablet,,,,hook,core-hook,Resonance Bridge: Botania mana items draw on Iron's body bar (#382); cut this item then,
-botania,botania:greater_band_of_mana,Greater Band of Mana,item,6,terrasteel and a band of mana,,,,hook,core-hook,Resonance Bridge: Botania mana items draw on Iron's body bar (#382); cut this item then,
-botania,botania:mana_mirror,Mana Mirror,item,6,"terrasteel, a mana tablet, livingrock",,,,hook,core-hook,Resonance Bridge: Botania mana items draw on Iron's body bar (#382); cut this item then,
+botania,botania:mana_tablet,Mana Tablet,item,-,removed,,,,cut,datapack,"the body's one bar (Exile Core ManaItemsBodyBar, #383)",A second Resonance store in the pack (#383)
+botania,botania:band_of_mana,Band of Mana,item,-,removed,,,,cut,datapack,"the body's one bar (Exile Core ManaItemsBodyBar, #383)",A second Resonance store in the pack (#383)
+botania,botania:greater_band_of_mana,Greater Band of Mana,item,-,removed,,,,cut,datapack,"the body's one bar (Exile Core ManaItemsBodyBar, #383)",A second Resonance store in the pack (#383)
+botania,botania:mana_mirror,Mana Mirror,item,-,removed,,,,cut,datapack,"the body's one bar (Exile Core ManaItemsBodyBar, #383)",A second Resonance store in the pack (#383)
 botania,botania:manasteel_axe,Manasteel axe,item,-,removed,,,,cut,datapack,"Tinkers tools, weapons and armour (gear family); the metal stays as a material",Gear is Tinkers (rule 5)
 botania,botania:manasteel_hoe,Manasteel hoe,item,-,removed,,,,cut,datapack,"Tinkers tools, weapons and armour (gear family); the metal stays as a material",Gear is Tinkers (rule 5)
 botania,botania:manasteel_pickaxe,Manasteel pickaxe,item,-,removed,,,,cut,datapack,"Tinkers tools, weapons and armour (gear family); the metal stays as a material",Gear is Tinkers (rule 5)

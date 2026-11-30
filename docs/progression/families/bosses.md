@@ -23,7 +23,7 @@ id covered, `build.py --check --coverage bosses` clean).
 - Installed configs: `cataclysm-common`, `mowziesmobs-common`, `lootr-common`, `immersive_portals.json`, `terralith.json`,
   `tectonic.json` and every YUNG's toml and JSON selector. Keys set were checked against the installed defaults.
 
-## The boss ladder (Cataclysm, Mowzie's, Incendium)
+## The boss ladder (Mowzie's, Iron's Spells, Incendium, vanilla)
 
 Frontier keeps Acts 1 to 4 (Tolling Ring, Splinter Matriarch, Mossback Engine, Foundry Keeper); nothing here drops an
 act-opening core before Act 5, so no Frontier role is doubled. A boss on act N is fought with act N-1 gear: its locator eye
@@ -34,25 +34,26 @@ needs act N-1's material, and its core is what act N's tech (or the next boss's 
 | 3 (20-28) | Naga (mini) | coastal cliffs (any ring) | none | Naga Fang: Venom modifier (gear) |
 | 4 (28-36) | Ferrous Wroughtnaut (mini) | Wrought Chamber under the Frontier and Hardlands rings | enter the chamber | steel, iron blocks, silver coins; core is a hook |
 | 4 | Maze Mother (Aquamirae, mini) | the Ice Maze's deep water, deep frozen and deep cold oceans (any ring) | none | abyssal amethyst: Tinkers material candidate (#347); depths family |
-| 5 (36-45) | Netherite Monstrosity | Soul Black Smith, Nether | Eye of Monstrous (needs Scorchsteel, the Keeper's metal) | Monstrous Horn, Lava Power Cell, netherite scrap: the Act 5 Nether alloys |
-| 5 | Ancient Remnant | Cursed Pyramid, Hardlands deserts | Eye of Desert (steel) | Sandstorm in a Bottle (accessory), cobalt |
-| 5 | Maledictus | Frosted Prison, Hardlands snow | Eye of Curse (steel), Cursed Tombstone | Cursium: gear's Cursed modifier |
 | 5 | The Dead King (Iron's Spells) | Catacombs | the phylactery | necrotic bone (Tinkers material); core and trophy part are hooks |
 | 5 | Echo of Tyros (Iron's Spells) | the Citadel, Nether | the Cinderous Soulcaller | blazing bone (Tinkers material), pyrium trophy metal; core by hook 1 (cinder essence is now blaze powder) |
 | 5 | Elder Guardian (vanilla) | ocean monuments | none | the vanilla family's drops; monuments are an Act 5 structure here |
 | 5 | Frostmaw | Hardlands open snow | wake it | cobalt, blue ice, disc; core is a hook |
 | 5 | Umvuthi, the Sunbird | Umvuthana Grove, Hardlands savannas | enter the grove; Sun's Blessing for 7 gold coins | gold, cobalt; core is a hook |
 | 5 | Tongbi, the Sculptor | Monastery, Hardlands peaks | a Bluff Rod, then the climb | cobalt, amethyst; core is a hook |
-| 5 | Kobolediator, Wadjet, Aptrgangr (minis) | around the Pyramid and the Prison | none | bronze (was ancient metal), steel (was black steel), Strange Key |
 | 5 | Ghost of Captain Cornelia (Aquamirae) | the Ice Maze | the Shell Horn (maze captains on frozen pirate ships), blown near maze water | Frozen Key (opens the frozen chest), cobalt, treasure pouches, gold coins; her Tidepiercer is cut (Frontier's CutDrops) |
+
+| 5 | Forgotten Guardian (The Undergarden, mini) | the Undergarden's catacombs, below the deep mine | the Undergarden portal (a steel Catalyst on deepslate masonry, Act 4) | the forgotten ingot, the Undergarden's core: Tinkers material (#616); gold coins, the Relict disc; undergarden family |
 | 6 (45-55) | Ignis | Burning Arena, Nether | Eye of Flame; Burning Ashes on the Altar of Fire | Ignitium: the Wither altar's summon (request), Tinkers material |
 | 6 | Scylla | Acropolis, warm ocean | Eye of Storm (cobalt) | Essence of the Storm: Stormcall modifier or lightning focus |
 | 6 | The Hovering Inferno (Incendium, mini) | Forbidden Castle, Nether | none | Act 5 materials (its named vanilla weapons are gone) |
 | 6 | The Warden (rung 6) | Ancient City | the Sculk Tuning Bell (Frontier hook) | the Heart of the Deep, which is the Echo Heart: it lights the Otherside portal (Deeper and Darker, #328) |
 | 6 | Stalker (Deeper and Darker, mini) | the Otherside's ancient temples | none | soul crystal: Tinkers material candidate (#347) |
-| 7 (55-65) | The Harbinger | Ancient Factory under the Outlands ring | Eye of Mech (echo shards, the Warden's act) | Witherite: gear's Withering modifier; the Leviathan's eye and summon (R3: no AE2 change) |
-| 8 (65-75) | The Leviathan | Sunken City, deep ocean | Eye of Abyss (Witherite); Abyssal Sacrifice (Lacrima, platinum, Witherite) | Abyssal Egg, Lacrima |
-| 8 | Ender Guardian, Ender Golem (mini) | Ruined Citadel, outer End | Eye of Void | Enderite: Tinkers material; Void Shards |
+
+The Cataclysm bosses that held Acts 5 to 8 (Netherite Monstrosity, Ancient Remnant, Maledictus, Ignis, Scylla, the
+Harbinger, the Leviathan, the Ender Guardian) left with the mod. Their gear verbs have new sources (#541,
+`combat-classes.md` finding 1): Act 6's verb is **Hushed**, an echo shard trait (the Warden's act); **Withering** comes
+from a wither skeleton skull at the worktable (Act 7); **Enderite** is an outer-End ore through the ore table, with
+**Displace** as its trait (Act 8); **Cursed** and Ignitium are cut.
 
 Every boss drops coins of its act (silver 4, gold 5 to 7, platinum 8) and its music disc. Cataclysm's own respawner stays
 on, so a group of four can each refight a boss; Lootr keeps chests per player.
@@ -114,7 +115,8 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
    What: `data/exile_wilderness/rings/structures.json`, a minimum ring per structure, checked in the structure-start hook
    Frontier uses for the Foundry exclusion. Why: oceans and caves pass the ring filter, so the Sunken City (Act 8),
    Acropolis (6), monuments (5) and the Amethyst Nest (2) can sit by spawn. Where: Exile Wilderness. Done when the Lens
-   survey shows each in its ring. The file's contents are drafted in "Ring edits" below.
+   survey shows each in its ring. The file's contents are drafted in "Ring edits" below. Landed for D&T and Trek (#618):
+   the file holds the three entries from "Requests"; the Cataclysm and monument rings below wait on their rows.
 3. **Ring-scaled loot.**
    What: biome tags per ring (`#exile_wilderness:ring/<name>`, generated from `overworld.json`) and a Core loot modifier
    that adds a pool by ring. Why: dungeons and mineshafts sit under every ring, so their tables are capped at Act 1.
@@ -128,29 +130,29 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
 6. **Boss refights and second cores.**
    What: decide whether a refight (Cataclysm's respawner, the phylactery) pays a second core; today it does. Where:
    Frontier or Core boss data. Done when the rule is set.
+   **Rule set (2026-11-29, DESIGN-CALLS bosses 9):** once per player; a refight pays only the repeat table. What is
+   left is the per-player record of cores taken (a Core loot condition), filed as its own hook.
 7. **Ancient Factory and Harbinger tour check.**
    What: the factory's start is underground; with its tag on Outlands surface biomes it must still find a start; check
    the Harbinger's wake item. Where: world generation's Exile Lens tour. Done when the tour finds a factory and wakes it.
 
 ## Requests to other families
 
-- **materials**: add `cataclysm:black_steel_ingot/nugget/block` to `c:ingots|nuggets|storage_blocks/steel`, and
+- **materials** (the Cataclysm half is void since it left): add `cataclysm:black_steel_ingot/nugget/block` to `c:ingots|nuggets|storage_blocks/steel`, and
   `cataclysm:ancient_metal_*` to the bronze tags, so Almost Unified folds them; add `c:ingots/scorchsteel` for
   `exile_frontier:scorchsteel_ingot` (the Eye of Monstrous needs it, or that recipe has no input); check that
   `oritech:biosteel_ingot` should be in `c:ingots/steel` (it is today); turn on Almost Unified's loot unification so the
   `c:` tag entries in loot drop the one item.
-- **gear**: Tinkers materials Cursium (Act 5), Ignitium (6), Witherite (7), Enderite (8), maybe Amethyst Crab Shell
-  (armor, 2); modifiers Horned (Monstrous Horn), Stormcall (Essence of the Storm), Void Rune (Void Shard), Tidal Hook
-  (Lacrima), Venom (Naga Fang), Frostbreath (Frostmaw), Thousand Metals (Wroughtnaut), Solar Flare (Umvuthi), Earthrend
+- **gear**: Enderite (8, outer-End ore, trait Displace) and the Hushed echo shard trait (6) replace the Cataclysm
+  materials (#541); modifiers Venom (Naga Fang), Frostbreath (Frostmaw), Thousand Metals (Wroughtnaut), Solar Flare (Umvuthi), Earthrend
   (Sculptor), Rallying (Umvuthana masks); the gear roll for loot chests (hook 4).
 - **vanilla**: Incendium overrides `minecraft:entities/wither` (it drops a named netherite sword), `entities/ghast`,
   `entities/silverfish` and every `blocks/*_log`; LTAB overrides `minecraft:chests/abandoned_mineshaft`,
   `bastion_treasure`, `buried_treasure`, `village/village_cartographer` and both fishing tables (adding Create items);
   Nullscape overrides `blocks/amethyst_block`; Incendium also replaces vanilla's comparator, dispenser, dropper, lever,
   observer, piston and repeater recipes. All are `minecraft:` files, so they are yours. Vanilla potions in these tables
-  were left as they are (your call with alchemy). Please make the Wither's fortress altar summon need Ignitium (Ignis,
-  Act 6), so Act 6 hands on to Act 7.
-- **late-tech / storage**: withdrawn (R3: the AE2 controller keeps the Nether Star; Witherite is gear's Withering modifier).
+  were left as they are (your call with alchemy). (The Ignitium altar request left with Ignis.)
+- **late-tech / storage**: withdrawn (R3: the AE2 controller keeps the Nether Star; Withering is gear's modifier, from a wither skeleton skull).
 - **create-core**: remove `create:potion_of_luck1` (LTAB's Luck IV mixing recipe; it sits in `create:`'s namespace).
 - **world generation**: hooks 2, 3 and 7; the ring review below; strongholds at Act 4 (Frontier ring minimum, matching vanilla); the batch edit list at the end of these notes.
 - **food**: food-table rows for the crab meat, lionfish and Luminous Jelly are in Core's `foods/`; adjust as you like.
@@ -212,8 +214,8 @@ Settling rings, with the Second Starfall (Act 9) allowed to drop them anywhere, 
   recipes, gen_recipes.py); `terralith:dispenser_alt` removed (one of Terralith's 6 removals); Mowzie's `thatch_block`
   merged into `quark:thatch` (recipe removed, block drops `quark:thatch`, ledger `rb`); monuments moved to Act 5 so the
   Elder Guardian is an Act 5 boss; YUNG's strongholds and fortresses moved to Act 4 to match vanilla's tables.
-- **R3 applied.** No AE2 change from bosses. The Harbinger keeps the Nether Star route to the AE2 controller; Witherite
-  becomes gear's Withering modifier (ledger notes updated), Cursium the Cursed modifier (Maledictus).
+- **R3 applied.** No AE2 change from bosses. The AE2 controller keeps the Nether Star; Withering is gear's modifier,
+  now from a wither skeleton skull, and Cursed is cut (Cataclysm left, #541).
 - **Dead King and Echo of Tyros (magic's request).** Their loot tables are in `irons_spellbooks`, magic's namespace, so I
   did not write them. Ledger hook rows `mob:irons_spellbooks:dead_king` and `mob:irons_spellbooks:fire_boss` (Act 5) record
   the cores. Pools for magic to paste into `irons_spellbooks/loot_table/entities/`:
@@ -394,3 +396,116 @@ this in game).
 - *food:* a row for Infected Chorus Fruit.
 - *materials:* note in `material-roles.md` that Enderitium is cut for platinum (C9).
 - *taxonomy:* Systema rows for the 36 mobs (proposed in the hand-off report; not written here).
+
+## 2026-11-29: structure mods (Dungeons and Taverns, Explorify, Trek, Moog's Voyager Structures)
+
+The bosses family owns structure mods. These four have no items or blocks of their own, so coverage is clean by
+construction; every structure, loot table and notable mechanic still has a row (398 rows, `mod` = namespace). The
+generator is `tools/progression/generators/bosses/structures/gen_structs.py` (its README says how to run it); it reads every structure, set, template pool and `.nbt` template
+from the jars and reuses the vanilla family's loot rules (`generators/vanilla/vanilla_loot.py`).
+
+**What was checked.** 389 structures (D&T 96 with its three `minecraft:` ones, Trek 133 plus 7 `minecraft:` overrides,
+Explorify 23, Moog's 130), their sets and spacing, their biomes resolved through every jar's tags to rings
+(`rings/overworld.json`; water biomes count only when a structure has no land biome, since they follow the land's climate),
+the loot tables, spawners, entities and traders inside their templates, and every `minecraft:` path they ship.
+
+**Acts.** A structure's act is its earliest ring's act (Wake 0, Settling 1, Frontier 3, Hardlands 5, Outlands 7); Nether
+structures Act 4 (D&T's Nether Keep and Piglin Donjon 5), End 8. Ring floors, written as a biome tag
+`<ns>:exile_ring/<path>` (the structure's own biomes from that ring outward, optional entries) and the structure pointed
+at it:
+
+| Structure | Act | Floor |
+| --- | --- | --- |
+| Combat shrine tiers 1 and 2, shrine tower | 1, 2, 2 | Settling |
+| Combat shrine tiers 3 and 4, Creeping Crypt, Toxic Lair, Badlands miner outpost | 3, 4, 3, 3, 3 | Frontier |
+| Combat shrine tier 5, Lone Citadel, Stray Fort | 5 | Hardlands |
+| Illager camp, hideout and manor, witch villa | 1, 2, 2, 2 | Settling |
+
+Oceans and caves pass any biome filter, so these wait on hook 2 (rows say `hook`): Trident Trial Monument Act 5
+(Hardlands), Conduit Ruin Act 2 (Settling), Trek's Sunken City Act 3 (Frontier); D&T's undead crypt, underground house
+and deepslate camp sit under every ring and are held to Act 1 like YUNG's dungeons (hook 3).
+
+**Duplicates cut (one structure per job; set entries removed or the set at frequency 0).**
+- Villages, Ian's "villages off": Trek's eight and D&T's birch, jungle and swamp villages. Vanilla villages stay until
+  Commons settlements generate (#131).
+- Wells (D&T 6, Trek 3, Moog's 15) to our Old Well; witch huts (D&T mangrove, Explorify mangrove, Trek witch tower) to the
+  Hedge House; igloos (Moog's 3, Trek igloo village) to the Trapper's Lodge; outposts (Trek desert and jungle outposts and
+  its four `minecraft:pillager_outpost_*`, Moog's small pillager tower) to the Hollowed Watch; pyramids (Trek's two,
+  Explorify badlands) to the Reliquary; campsites (Explorify, Moog's 3, Trek 5) to the Cold Camp; apiaries (Trek beehive
+  house, Moog's bee dome, D&T bee-keeper remnant) to our Apiary.
+- Kept the better of two: D&T firewatch towers over seven lookout towers; D&T taverns over Explorify's; D&T End ship over
+  Explorify's wreck; D&T crypts over Explorify's mausoleum; D&T graveyards over Trek's; Moog's stalls over Trek's; vanilla
+  shipwrecks over Moog's small ship; YUNG's jungle temples over Trek's Maya temple; D&T's manor and the vanilla mansion
+  over Trek's pillager mansion; YUNG's strongholds over Trek's `stronghold_big`; YUNG's dungeons over Trek's eight
+  monster rooms.
+- Moog's 17 static and dead trees (Dynamic Trees owns trees), three floating islands (worldgen rule 2), Moog's crimson
+  enchanting-table shrine (the table is held back).
+- Kept for the Lens tour: Trek's medium and rare sets (75 now adopted as landmarks, #158), D&T's shrines, crypts, Nether
+  and End sets, Explorify's settlements, ruins and supply caches, Moog's houses, lanterns, log piles and novelties.
+
+**`minecraft:` collisions and who wins.** World data packs load above every mod jar, alphabetically (exile-ores,
+exile-progression, exile-world); between jars, mod order decides, which is not fixed.
+
+| Path | Theirs | Ours | Winner |
+| --- | --- | --- | --- |
+| `structure_set/villages` | Trek adds 7 villages | exile-world lists only vanilla's 5 | exile-world (data pack); Trek's villages also get `biomes: []` in `trek:` so it holds as mod data too |
+| `structure_set/pillager_outposts` | Trek, frequency 0.2 plus 6 variants | Exile Wilderness (mod), frequency 0 | mod order: request a copy in exile-world; Trek's desert and jungle outposts get `biomes: []` |
+| `structure_set/end_cities` | Trek, vanilla 20/11 | none; Nullscape's 26/18 | mod order: request |
+| `structure_set/strongholds` | Trek adds `stronghold_big` | none | Trek: request a reset |
+| `structure/pillager_outpost`, 4 new outpost structures and 9 template pools | Trek | outposts off (frequency 0) | inert while the set is off |
+| `placed_feature/monster_room(_deep)` | Trek, count 0 | none | Trek; harmless (YUNG's dungeons) |
+| `structure/village_taiga`, `structure_set/woodland_mansions` | D&T widens biomes, adds its manor | none | D&T; fine |
+| `tags/enchantment/{treasure,on_mob_spawn_equipment}` | D&T adds its enchantments | exile-progression `replace: true` | ours: D&T's drop out (wanted) |
+| `tags/function/load` | D&T | exile-world | merge: both run |
+| 19 `loot_table/chests/...`, `archaelogy/...` | D&T new paths | none | D&T: act fixes requested (below) |
+
+**Loot.** 325 of the 390 tables change (D&T 204, Trek 89, Moog's 29, Explorify 3); the rest were clean. Rules: vanilla
+gear to Tinkers casts (387), emeralds to coins at the act's coin (145), XP bottles to copper coins (33), enchanted books to
+books (127), brewed potions dropped (200), out-of-act materials swapped down the vanilla chain (353) or dropped when the
+ledger puts them above the act (205), hidden or cut items dropped (87, arrows among them). Casts follow the ledger: sand
+casts from Act 1, gold casts from Act 2 (82 gold casts became sand; Act 0 tables lose the slot). Mob equipment tables are
+emptied, as the vanilla family does for trial chambers. Trial keys and D&T's keyed vault keys stay at any act (they open
+the structure's own vaults); exploration maps stay. No new coin pools.
+
+**Hooks (each can become an issue).**
+8. **Commons trades for structure traders.** What: D&T's tavern quest trader and remnant villagers, Trek's trader camps and
+   trading posts sell for emeralds. Where: Exile Commons townsperson and caravan merchant (#25, #26, #29). Done when their
+   trades use coins or are replaced by Commons merchants.
+9. **Placed cut blocks and fixed gear.** What: templates place crafting tables, furnaces, brewing stands, enchanting
+   tables, emerald and diamond blocks, and armour stands or item frames holding vanilla gear. Where: a Core
+   structure-template pass or processor lists per mod. Done when a Lens tour of each finds none.
+10. **Hook 2 entries:** `nova_structures:trident_trial_monument` hardlands, `nova_structures:conduit_ruin` settling,
+    `trek:overworld/rare/sunken_city` frontier.
+
+- **world generation:** `datapacks/exile-world/data/minecraft/worldgen/structure_set/pillager_outposts.json` at frequency 0
+  (today only Exile Wilderness's mod copy holds it against Trek's); `strongholds.json` back to vanilla's single entry;
+  `end_cities.json` pinned to Nullscape's 26/18; hook 2 entries above; `minecraft:stronghold_big` and the four
+  `minecraft:pillager_outpost_*` structures from Trek given `biomes: []`; decide whether Trek's Terralith-only biome tags
+  should include Exile Frontier's biomes (#573).
+- **vanilla:** take the 17 D&T `minecraft:` tables (mansion, fortress, jungle and swamp village houses, archaeology); the
+  rewritten files are in `tools/progression/generators/bosses/structures/request_minecraft_loot/`. Also: `vanilla_loot.py` gives gold casts from
+  Act 1 and sand casts at Act 0, while the ledger puts them at Acts 2 and 1.
+- **gear:** Tinkers modifiers to carry D&T's player enchantments (ghasted, gravity, outreach, photosynthesis, wax wings,
+  antidote, traveler), if any are worth keeping.
+- **docs and roster:** verdicts for the four mods in `pack/ROSTER.md` and `docs/worldgen.md` (#573 item 7); adopt D&T's,
+  Explorify's and Moog's larger structures in `landmarks/adopted.json` (#158).
+
+**Lens tours (checks to run in game).**
+1. Every kept structure against the palette and "no floating junk": D&T, Trek medium/rare, Explorify, Moog's (#569, #573).
+2. `/locate structure trek:village/plains` and `nova_structures:village_birch` find nothing; vanilla villages still do.
+3. `/locate structure minecraft:pillager_outpost` and `trek:overworld/medium/desert_outpost` find nothing.
+4. A shrine survey: no combat shrine in Wake; tier 5 only past 5400 blocks.
+5. Spacing: no Trek or D&T structure inside the Foundry's 512 blocks (none is in `exile_frontier:allowed_near_foundry`),
+   and Trek's sets (24/30/48/16/96 chunks) do not crowd YUNG's or D&T's.
+6. Open one chest of each D&T, Trek and Moog's table kind through Lootr: no vanilla gear, emeralds, XP bottles, enchanted
+   books or brewed potions; coins only where emeralds were.
+
+**Design calls (default applied).**
+- D&T's birch, jungle and swamp villages: cut with Trek's under "villages off" (default), or keep as vanilla-village
+  variants until Commons settlements.
+- Coins: only emeralds and XP bottles become coins in these tables (default); the vanilla family also adds a coin pool to
+  every chest, which here would mean about 300 more coin sources.
+- Mob equipment in D&T's shrines, citadel and keep: emptied like trial chambers (default), or Tinkers gear once hook 4
+  lands.
+- Trek's many snowy and icy pieces resolve to Wake through broad biome tags (Terralith shrublands); kept at Act 0
+  (default) rather than floored to Hardlands. The Lens survey decides.

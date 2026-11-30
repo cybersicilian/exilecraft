@@ -191,6 +191,11 @@ public final class Purse {
         return 0;
     }
 
+    /** The purse refuses this stack ({@link #refuse}), so no trader takes it as payment either (#506). */
+    public static boolean refuses(ItemStack stack) {
+        return !stack.isEmpty() && refused(stack);
+    }
+
     /** The coin item for a kind: the first item in its tag, or empty when no mod fills it. */
     public static ItemStack coin(Kind kind, int count) {
         for (Holder<Item> h : BuiltInRegistries.ITEM.getTagOrEmpty(kind.tag)) return new ItemStack(h, count);

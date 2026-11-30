@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "#c:ores/aluminum",
+      "required": false
+    },
+    {
       "id": "#c:ores/platinum",
       "required": false
     },

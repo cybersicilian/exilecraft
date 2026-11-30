@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.town;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -62,16 +63,43 @@ public final class Affinities {
 
     static double offset(Affinity a, Settlement town, Townsperson person) {
         if (a.isEmpty()) return 0;
-        Set<String> here = new HashSet<>();
-        for (Townsperson other : town.people) {
-            if (other != person && other.likesKey() != null) here.add(other.likesKey());
-        }
-        for (String tag : town.biomes) here.add("#" + tag);
+        Set<String> here = here(town, person);
         double mood = PER_NEIGHBOUR * (Math.min(NEIGHBOURS_COUNTED, count(a.likes(), here, false))
                 - Math.min(NEIGHBOURS_COUNTED, count(a.dislikes(), here, false)));
         if (count(a.likes(), here, true) > 0) mood += BIOME;
         if (count(a.dislikes(), here, true) > 0) mood -= BIOME;
         return mood;
+    }
+
+    /**
+     * What a person feels about where they live, for their Happiness button: the liked and disliked kinds of
+     * neighbour living in town (in id order) and whether they like or dislike the land.
+     */
+    public record Feelings(List<String> likedNear, List<String> dislikedNear, boolean likesLand, boolean dislikesLand) {
+    }
+
+    public static Feelings feelings(Settlement town, Townsperson person) {
+        return feelings(of(person.likesKey()), town, person);
+    }
+
+    static Feelings feelings(Affinity a, Settlement town, Townsperson person) {
+        Set<String> here = here(town, person);
+        return new Feelings(near(a.likes(), here), near(a.dislikes(), here),
+                count(a.likes(), here, true) > 0, count(a.dislikes(), here, true) > 0);
+    }
+
+    private static List<String> near(Set<String> wanted, Set<String> here) {
+        return wanted.stream().filter(k -> !k.startsWith("#") && here.contains(k)).sorted().toList();
+    }
+
+    /** The neighbour kinds living in town besides {@code person}, and the town's biome tags with a leading {@code #}. */
+    private static Set<String> here(Settlement town, Townsperson person) {
+        Set<String> here = new HashSet<>();
+        for (Townsperson other : town.people) {
+            if (other != person && other.likesKey() != null) here.add(other.likesKey());
+        }
+        for (String tag : town.biomes) here.add("#" + tag);
+        return here;
     }
 
     private static int count(Set<String> wanted, Set<String> here, boolean biomes) {

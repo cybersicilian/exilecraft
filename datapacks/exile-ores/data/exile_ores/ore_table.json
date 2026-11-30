@@ -67,6 +67,18 @@
       "requires_mod": null
     },
     {
+      "name": "tin",
+      "act": 1,
+      "blocks": [
+        "exile_wilderness:cassiterite_ore"
+      ],
+      "min_y": -16,
+      "max_y": 80,
+      "size": 9,
+      "count": 7,
+      "requires_mod": "exile_wilderness"
+    },
+    {
       "name": "gold",
       "act": 2,
       "blocks": [
@@ -105,6 +117,18 @@
       "requires_mod": null
     },
     {
+      "name": "echo",
+      "act": 6,
+      "blocks": [
+        "exile_wilderness:echo_ore"
+      ],
+      "min_y": -64,
+      "max_y": -32,
+      "size": 5,
+      "count": 2,
+      "requires_mod": "exile_wilderness"
+    },
+    {
       "name": "wet_stone",
       "act": 0,
       "blocks": [
@@ -115,6 +139,58 @@
       "size": 24,
       "count": 4,
       "requires_mod": "exile_legends"
+    },
+    {
+      "name": "nether_quartz",
+      "act": 4,
+      "blocks": [
+        "minecraft:nether_quartz_ore"
+      ],
+      "dimension": "the_nether",
+      "min_y": 10,
+      "max_y": 117,
+      "size": 14,
+      "count": 16,
+      "requires_mod": null
+    },
+    {
+      "name": "nether_gold",
+      "act": 4,
+      "blocks": [
+        "minecraft:nether_gold_ore"
+      ],
+      "dimension": "the_nether",
+      "min_y": 10,
+      "max_y": 117,
+      "size": 10,
+      "count": 10,
+      "requires_mod": null
+    },
+    {
+      "name": "cobalt",
+      "act": 5,
+      "blocks": [
+        "tconstruct:cobalt_ore"
+      ],
+      "dimension": "the_nether",
+      "min_y": 8,
+      "max_y": 118,
+      "size": 5,
+      "count": 6,
+      "requires_mod": "tconstruct"
+    },
+    {
+      "name": "ancient_debris",
+      "act": 5,
+      "blocks": [
+        "minecraft:ancient_debris"
+      ],
+      "dimension": "the_nether",
+      "min_y": 8,
+      "max_y": 24,
+      "size": 3,
+      "count": 2,
+      "requires_mod": null
     }
   ],
   "stones": [
@@ -182,6 +258,12 @@
     "minecraft:ore_lapis_buried",
     "minecraft:ore_copper",
     "minecraft:ore_copper_large",
-    "minecraft:ore_emerald"
+    "minecraft:ore_emerald",
+    "minecraft:ore_gold_nether",
+    "minecraft:ore_quartz_nether",
+    "minecraft:ore_gold_deltas",
+    "minecraft:ore_quartz_deltas",
+    "minecraft:ore_ancient_debris_large",
+    "minecraft:ore_debris_small"
   ]
 }

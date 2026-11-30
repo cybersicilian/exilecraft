@@ -10,6 +10,7 @@ datapacks/exile-progression/data/alexsmobs/recipe/enderiophage_rocket.json
 datapacks/exile-progression/data/alexsmobs/recipe/flying_fish_boots.json
 datapacks/exile-progression/data/alexsmobs/recipe/froststalker_helmet.json
 datapacks/exile-progression/data/alexsmobs/recipe/hemolymph_blaster.json
+datapacks/exile-progression/data/alexsmobs/recipe/kangaroo_hide_to_leather.json
 datapacks/exile-progression/data/alexsmobs/recipe/pocket_sand.json
 datapacks/exile-progression/data/alexsmobs/recipe/roadrunner_boots.json
 datapacks/exile-progression/data/alexsmobs/recipe/rocky_chestplate.json

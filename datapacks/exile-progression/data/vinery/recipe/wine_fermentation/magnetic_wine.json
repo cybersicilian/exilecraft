@@ -1,19 +1,19 @@
 {
-  "type": "vinery:wine_fermentation",
-  "juice": {
-    "type": "red_jungle",
-    "amount": 10
-  },
   "ingredients": [
     {
       "tag": "c:ingots/iron"
     }
   ],
-  "wine_bottle": {
-    "required": false
+  "juice": {
+    "amount": 10,
+    "type": "red_jungle"
   },
   "result": {
     "count": 1,
     "id": "vinery:magnetic_wine"
+  },
+  "type": "vinery:wine_fermentation",
+  "wine_bottle": {
+    "required": false
   }
 }

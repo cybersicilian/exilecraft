@@ -4,7 +4,7 @@
     python3 tools/progression/generators/brewing/brewing_gen.py JAR_OR_DIR
 
 JAR_OR_DIR is Brewin' and Chewin's jar (or the folder it was unzipped into). Writes:
-  - docs/progression/ledger/brewing.csv (the family's rows; then run tools/progression/build.py)
+  - docs/progression/ledger/brewing.csv (the family's rows; then run tools/progression/build.py --write)
   - datapacks/exile-progression/data/brewinandchewin/:
       every BnC recipe that names a vanilla item a `#c:` tag covers, rewritten onto the tag (rule 7);
       the keg's jerky removed (Twilight Forest's drying rack makes the pack's jerky; strongroot ale takes #c:foods/jerky);

@@ -243,11 +243,13 @@ class Site:
         led = p.get("led") or {}
         if led.get("gate"):
             row("Gate", esc(led["gate"]))
+        if p.get("min"):
+            row("Mineral", esc(p["min"]))
         if p.get("mk") and self.w.get("elements"):
             from chart import makeup_chips  # chart.py imports this module
             row("Elements", makeup_chips(p["mk"], self.w["elements"], self.chart_slug, self.href))
         for k, v in p.get("ib") or []:
-            if not (k == "Act" and p.get("a") is not None):
+            if not (k == "Act" and p.get("a") is not None) and not (k == "Mineral" and p.get("min")):
                 row(k, self.fix_links(v))
         if p.get("food"):
             f = p["food"]

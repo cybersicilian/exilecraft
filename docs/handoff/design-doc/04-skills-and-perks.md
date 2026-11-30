@@ -1,4 +1,4 @@
-> **Superseded in part (Ian, 2026-11-29):** the pack now has 30 skills, ten per area. Blades, Blunt and Polearms became Warrior, Defense became Sentinel, and eleven skills were added. See [docs/progression/skills-30.md](../../progression/skills-30.md). The perk trees below are rewritten in #547. Until then, read this tab through that file.
+> **Superseded in part (Ian, 2026-11-29):** the pack now has 30 skills, ten per area. Blades, Blunt and Polearms became Warrior, Defense became Sentinel, and eleven skills were added. See [docs/progression/skills-30.md](../../progression/skills-30.md). The perk trees below are rewritten in #547. Until then, read this tab through that file. Since skills are hidden until found, the areas need not be equal and constellations need not be three branches of five; more skills are welcome, niche ones included ([DESIGN-CALLS.md § skills: asymmetry is fine](../../progression/DESIGN-CALLS.md#skills-asymmetry-is-fine-more-is-better-ian-2026-11-29)).
 
 This tab maps every skill: what trains it, what its levels unlock, and its perk tree (Ian, 28 Nov 2026). It is the source for skill names, XP sources, level bonuses and unlocks, character level, feats, perk constellations and backgrounds. The XP curve and the meals × home multiplier stay in the Design tab's content spec, and this tab follows them. Exile Core owns all of it, in `libs/exile-rules` (rules and tests) and one skills JSON table.
 
@@ -34,7 +34,7 @@ This changes two lines elsewhere in the document:
   - Settle: Mining, Logging, Farming, Fishing, Exploration, Trade, Agility.
   - Make: Smithing, Engineering, Arcana, Alchemy, Cooking, Construction, Tailoring.
   - Fight: Blades, Blunt, Polearms, Archery, Channeling, Summoning, Defense.
-- **Every action trains exactly one skill.** Cooking a dish trains Cooking, even at a Create mixer. Brewing a flask or draught trains Alchemy. Felling a tree trains Logging, and turning its planks into furniture trains Construction. Casting a spell trains Channeling; inscribing the page it came from trains Arcana.
+- **Every action trains one core skill, and may train distinct others too** (Ian, 2026-11-29: "actions can train multiple skills simultaneously, as long as those two skills are distinct themselves"; [niche skills](../../progression/skills-niche.md)). A fall trains Falling as well as Agility's roll; the core skills below keep one owner each. Cooking a dish trains Cooking, even at a Create mixer. Brewing a flask or draught trains Alchemy. Felling a tree trains Logging, and turning its planks into furniture trains Construction. Casting a spell trains Channeling; inscribing the page it came from trains Arcana.
 - **Machines that run on their own train nothing.** The first time a machine you built runs a recipe, you get Engineering XP for it once. A factory pays you in output, not in XP. Constructs fighting for you train Summoning only while you command them.
 - **Firsts pay five times, once.** That covers the first time you make an item, cook a dish, fill a bestiary stage or catch a species. Variety pays, as it does in meals.
 - **Combat XP follows the level gap.** Monsters below your weapon skill's level give less and less, and monsters above it give more, so grinding easy mobs stops paying.
@@ -203,7 +203,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 | --- | --- | --- | --- | --- | --- |
 | Grower | Companion Planting: neighbouring crop pairs keep pests off each other | Cover Crops: sow clover or beans that put nitrogen back as they grow | Cold Frames: glass frames let one row grow out of season | Hot Compost: a compost heap that heats a greenhouse | Terracing: cut hillside terraces that hold water and grow paddy crops anywhere |
 | Breeder | Backcross: return a hybrid to a parent line in one generation | Hand Pollination: choose which flowers pollinate each other | Mutation Sense: the Ledger shows one more mutation condition | Swarm Calling: split a hive into a new colony when you choose | Geneweaver: lock one gene so crosses can never lose it |
-| Herder | Gentle Touch: lead animals without a lead | Milking Parlour: dairy animals line up for a Create milking machine | Rotational Grazing: animals graze a field and fertilise it as they go | Training: teach a dog to herd or guard, and a horse to come when whistled | Drover: drive a herd cross-country to market or another town |
+| Herder | Gentle Touch: lead animals without a lead | Milking Parlour: dairy animals line up for a Create milking machine | Rotational Grazing: animals graze a field and fertilise it as they go | Training: teach a dog to herd or guard, and a horse to come when whistled (Horseman's whistle, held behind this perk) | Drover: drive a herd cross-country to market or another town |
 
 ### Fishing
 
@@ -282,7 +282,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Weaver | Patterns: patterned cloth that counts as a new decor style | Upholstery: restyle furniture without rebuilding it | Tapestry: decor counts as one more variety category | Dye Vats: dye blocks and cloth in place, in the world | Resonant Weave: cloth woven with Resonium thread holds a rune or a coating |
-| Leatherworker | Tanning Pits: tan hides with bark tannin into leather grades | Tooling: stamp leather with patterns that count as decor | Quivers: a quiver that sorts arrows by type, so you switch without a menu | Saddler: saddles, packs and harness for mounts and pack animals | Hidebound: leather tooled from a studied beast's hide carries one of that beast's traits |
+| Leatherworker | Tanning Pits: tan hides with bark tannin into leather grades | Tooling: stamp leather with patterns that count as decor | Quivers: a quiver that sorts arrows by type, so you switch without a menu | Saddler: the better saddles, pack harness and draught harness for mounts and pack animals (anyone crafts a plain saddle) | Hidebound: leather tooled from a studied beast's hide carries one of that beast's traits |
 | Outfitter | Bedroll: sleep in the field and wake where you lay | Tents: a pitched tent counts as a small room for the home multiplier | Pouches: belt pouches that hold flasks or ammo outside the bag | Glider: a cloth glider that rides updrafts | Expedition Kit: one bundle that unfolds into tent, bedroll and campfire |
 
 ### Agility
@@ -339,7 +339,7 @@ Both traits are recorded on your character, like Skyrim's standing stones. You c
 | Sellsword | Blades, Defense | A better first sword head | Notorious: townsfolk start one step cooler |
 | Fisher | Fishing, Polearms | Reads the weather a day ahead | Landsick: 10% less stamina underground |
 | Woodsman | Logging, Archery | Chooses where trees fall from level 1 | Heavy-footed: mobs and sculk hear you from farther |
-| Hedge mage | Channeling, Arcana | Starts with a spark wand | Thin-blooded: Resonance sickness sets in sooner |
+| Hedge mage | Channeling, Arcana | Starts with three lightning scrolls (the Spark wand once it exists) | Thin-blooded: Resonance sickness sets in sooner |
 | Drifter | Tailoring, Agility | Starts with a bedroll and a patched pack | Rootless: a home's multiplier builds up slower |
 
 ## Redundancy check

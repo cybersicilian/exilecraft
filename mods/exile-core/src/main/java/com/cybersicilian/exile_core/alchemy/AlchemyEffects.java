@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.cue.Cue;
 
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
@@ -16,10 +17,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -63,7 +65,7 @@ public final class AlchemyEffects {
         for (Player p : drinker.level().getEntitiesOfClass(Player.class, drinker.getBoundingBox().inflate(r),
                 p -> p != drinker && p.isAlive() && !p.isSpectator() && p.distanceToSqr(drinker) <= r * r)) {
             apply(p, brew, true);
-            p.displayClientMessage(Component.translatable("exile_core.alchemy.shared", drinker.getDisplayName()), true);
+            p.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.6f);   // shared: the gilt dust shows whose
         }
         if (drinker.level() instanceof ServerLevel level) {
             level.sendParticles(new DustParticleOptions(GILT_DUST, 1.0f), drinker.getX(), drinker.getY() + 1, drinker.getZ(),
@@ -107,7 +109,8 @@ public final class AlchemyEffects {
 
         if (spec.heal() > 0) {
             double amount = AlchemyPotency.magnitude(spec.heal(), grade, str, CFG);
-            if (stats.instant() || player == null) target.heal((float) amount);
+            if (player == null) target.heal((float) amount);
+            else if (stats.instant()) heal(player, amount);
             else data(player).healOver(amount, FLASK_FLOW_TICKS);
         }
         if (spec.mana() > 0 && player != null) data(player).addMana(AlchemyPotency.magnitude(spec.mana(), grade, str, CFG));
@@ -154,13 +157,18 @@ public final class AlchemyEffects {
         }
     }
 
+    /** A flask's heal on a player: through the body's flask treatment when First Aid is loaded. */
+    private static void heal(ServerPlayer player, double amount) {
+        if (!ExileBody.flask(player, amount)) player.heal((float) amount);
+    }
+
     // --- ticking ---------------------------------------------------------------------------------------------
 
     /** Every player tick: flowing heals, expiry, and the effects that act over time (Smolder). */
     public static void tick(ServerPlayer player) {
         AlchemyData d = data(player);
         double heal = d.takeHeal();
-        if (heal > 0) player.heal((float) heal);
+        if (heal > 0) heal(player, heal);
         long now = player.level().getGameTime();
         if (now % 20 != 0) return;
         for (AlchemyData.Active a : d.expire(now)) if (a.attribute()) removeModifier(player, a.id());

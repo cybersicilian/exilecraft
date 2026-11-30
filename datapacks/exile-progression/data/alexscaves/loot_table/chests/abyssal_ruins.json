@@ -317,13 +317,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:tripodfish",
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
           "weight": 8,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -331,13 +333,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:lanternfish",
+          "type": "minecraft:tag",
+          "name": "c:ingots/rose_gold",
+          "expand": true,
           "weight": 12,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -345,13 +349,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:muck",
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 2,
                 "max": 8
               }
@@ -359,13 +365,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:marine_snow",
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true,
           "weight": 12,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 2,
                 "max": 8
               }
@@ -373,13 +381,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:hero_pottery_sherd",
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
           "weight": 6,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -387,18 +397,32 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:guardian_pottery_sherd",
+          "type": "minecraft:tag",
+          "name": "c:ingots/rose_gold",
+          "expand": true,
           "weight": 6,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
+          "expand": true,
+          "weight": 5
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true,
+          "weight": 5
         },
         {
           "type": "minecraft:tag",
@@ -416,27 +440,18 @@
           "type": "minecraft:tag",
           "name": "c:ingots/gold",
           "expand": true,
-          "weight": 5
+          "weight": 1
         },
         {
           "type": "minecraft:tag",
           "name": "c:ingots/lead",
           "expand": true,
-          "weight": 5
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:game_controller",
-          "weight": 1
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:scrap_metal",
           "weight": 20,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 2,
                 "max": 6
               }

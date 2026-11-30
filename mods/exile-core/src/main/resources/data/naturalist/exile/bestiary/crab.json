@@ -9,5 +9,7 @@
   "drops": "naturalist:entities/crab",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.crab.lore",
+  "behaviour": "exile_core.bestiary.naturalist.crab.behaviour"
 }

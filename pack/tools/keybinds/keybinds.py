@@ -8,7 +8,7 @@
 Inputs, all beside this file unless named:
 - defaults.txt: every binding's mod default (from an instance's options.txt).
 - contexts.tsv: each binding's own conflict context (scan_jars.py reads it from bytecode; --report from the game).
-- RULES: Exile Core's assets/exile_core/exile_keys/pack.json, the same file the game reads. A rule makes its bindings
+- RULES: Exile Core's assets/exile_core/exile_keys/*.json (pack.json, guns.json, ...), the files the game reads. A rule makes its bindings
   apply only in a situation (holding a tool, riding, falling) and gives them a priority; the strongest live claim on a
   key gets it, and a binding no rule names claims at 0.
 - REMAP below: new default keys, for pairs no situation separates.
@@ -77,7 +77,14 @@ REMAP = {
     # Both shift keys of a vehicle on C would tie with the vehicle console's C.
     "tfmg.keyinfo.transmission_shift_up": ("key.keyboard.page.up", "C and V are the console's; Page Up/Down shift gears"),
     "tfmg.keyinfo.transmission_shift_down": ("key.keyboard.page.down", "C is the console's third key"),
+    # Guns are modified at the gunsmith's vise, not in a screen (docs/guns-and-brewing.md, #489).
+    "key.irons_artifice.open_modifier_menu": (U, "the vise replaces Iron's modifier menu; the server refuses its packet"),
+    "key.ntgl.attachments": (U, "the vise replaces NTGL's attachment screen"),
+    "key.ntgl.leave": (U, "G is accessories; NTGL's power armor is cut (guns.csv: NTGL is CGS's runtime only)"),
 }
+REMAP.update({f"key.ntgl.debug_{k}": (U, "NTGL's model-tuning debug keys") for k in (
+    "x_add", "x_sub", "y_add", "y_sub", "z_add", "z_sub", "rx_add", "rx_sub", "ry_add", "ry_sub", "rz_add", "rz_sub",
+    "zero", "show", "tuning_mode")})
 
 # Keys shared by design: hold-modifiers, jump reused in the air, mouse buttons reused near ledges or in machines.
 SHARED = {
@@ -195,8 +202,12 @@ def disjoint(a, b):
 
 
 def load_rules():
-    with open(RULES) as f:
-        rules = json.load(f)["rules"]
+    """Every exile_keys/*.json beside pack.json, concatenated as Exile Core's KeyRuleLoader reads them."""
+    rules = []
+    for name in sorted(os.listdir(os.path.dirname(RULES))):
+        if name.endswith(".json"):
+            with open(os.path.join(os.path.dirname(RULES), name)) as f:
+                rules += json.load(f)["rules"]
     return [(r["bindings"], condition(r["when"]) if "when" in r else ("always",), r.get("priority", 1)) for r in rules]
 
 

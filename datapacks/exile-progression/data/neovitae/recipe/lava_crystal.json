@@ -1,0 +1,30 @@
+{
+  "category": "misc",
+  "key": {
+    "a": {
+      "tag": "c:glass_blocks"
+    },
+    "b": {
+      "item": "minecraft:lava_bucket"
+    },
+    "c": {
+      "item": "neovitae:sands_of_vitae"
+    },
+    "d": {
+      "tag": "c:obsidians"
+    },
+    "e": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "pattern": [
+    "aba",
+    "bcb",
+    "ded"
+  ],
+  "result": {
+    "count": 1,
+    "id": "neovitae:lava_crystal"
+  },
+  "type": "minecraft:crafting_shaped"
+}

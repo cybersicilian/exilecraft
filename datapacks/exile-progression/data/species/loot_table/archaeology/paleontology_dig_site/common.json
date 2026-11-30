@@ -71,8 +71,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "create:andesite_alloy",
-          "weight": 2
+          "weight": 2,
+          "name": "species:bone_spike"
         },
         {
           "type": "minecraft:item",

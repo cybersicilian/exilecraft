@@ -426,6 +426,14 @@ and the two card kinds. The ledger (`docs/progression/ledger/bosses.csv`) gets i
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Material: engine bronze wire binding with Interlaced (settles C8).
+- Loom Core opens suit pressure weave and the airlock.
+- Walls: real woven-wire blocks.
+
+The questions as the planning pass left them:
+
 1. **Its Tinkers material.** Material-roles call C8 is open on engine bronze. (a) Engine bronze wire is the Loom's
    binding with Interlaced, which settles C8 for engine bronze by giving it a verb (recommended). (b) Take C8's own
    option (a): engine bronze becomes aluminium's alloy, and the Loom drops a new "loomwire" with the same trait. (c)

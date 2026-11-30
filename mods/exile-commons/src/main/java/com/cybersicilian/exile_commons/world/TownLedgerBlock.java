@@ -56,8 +56,6 @@ public final class TownLedgerBlock extends Block {
             town.accounts.remove(player.getUUID());
             data.setDirty();
             com.cybersicilian.exile_core.purse.Purse.add(player, have);
-            player.displayClientMessage(Component.translatable("message.exile_commons.account.withdrawn",
-                    Coins.format(have), town.settlement.name), true);
             level.playSound(null, pos, net.minecraft.sounds.SoundEvents.CHAIN_STEP, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.4f);
         }, () -> Cue.no(player, pos));
     }

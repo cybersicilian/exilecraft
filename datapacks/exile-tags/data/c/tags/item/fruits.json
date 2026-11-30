@@ -8,6 +8,42 @@
     {
       "id": "#c:fruits/berry",
       "required": false
+    },
+    {
+      "id": "#c:fruits/durian",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/fig",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/kiwi",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/lemon",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/lychee",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/orange",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/peach",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/persimmon",
+      "required": false
+    },
+    {
+      "id": "#c:fruits/pineapple",
+      "required": false
     }
   ]
 }

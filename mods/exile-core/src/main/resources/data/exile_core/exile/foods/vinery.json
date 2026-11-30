@@ -4,72 +4,96 @@
     "carbs": 4,
     "protein": 0,
     "fat": 0,
-    "vitamins": 5,
+    "vitamins": 6,
     "tier": "raw",
-    "group": "fruit"
+    "group": "fruit",
+    "fresh_days": 2,
+    "rot_days": 5,
+    "variety": "grapes"
   },
   "vinery:white_grape": {
     "calories": 70,
     "carbs": 4,
     "protein": 0,
     "fat": 0,
-    "vitamins": 5,
+    "vitamins": 6,
     "tier": "raw",
-    "group": "fruit"
-  },
-  "vinery:jungle_grapes_red": {
-    "calories": 70,
-    "carbs": 4,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 5,
-    "tier": "raw",
-    "group": "fruit"
-  },
-  "vinery:jungle_grapes_white": {
-    "calories": 70,
-    "carbs": 4,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 5,
-    "tier": "raw",
-    "group": "fruit"
+    "group": "fruit",
+    "fresh_days": 2,
+    "rot_days": 5,
+    "variety": "grapes"
   },
   "vinery:savanna_grapes_red": {
     "calories": 70,
     "carbs": 4,
     "protein": 0,
     "fat": 0,
-    "vitamins": 5,
+    "vitamins": 6,
     "tier": "raw",
-    "group": "fruit"
+    "group": "fruit",
+    "fresh_days": 2,
+    "rot_days": 5,
+    "variety": "grapes"
   },
   "vinery:savanna_grapes_white": {
     "calories": 70,
     "carbs": 4,
     "protein": 0,
     "fat": 0,
-    "vitamins": 5,
+    "vitamins": 6,
     "tier": "raw",
-    "group": "fruit"
+    "group": "fruit",
+    "fresh_days": 2,
+    "rot_days": 5,
+    "variety": "grapes"
   },
   "vinery:taiga_grapes_red": {
     "calories": 70,
     "carbs": 4,
     "protein": 0,
     "fat": 0,
-    "vitamins": 5,
+    "vitamins": 6,
     "tier": "raw",
-    "group": "fruit"
+    "group": "fruit",
+    "fresh_days": 2,
+    "rot_days": 5,
+    "variety": "grapes"
   },
   "vinery:taiga_grapes_white": {
     "calories": 70,
     "carbs": 4,
     "protein": 0,
     "fat": 0,
-    "vitamins": 5,
+    "vitamins": 6,
     "tier": "raw",
-    "group": "fruit"
+    "group": "fruit",
+    "fresh_days": 2,
+    "rot_days": 5,
+    "variety": "grapes"
+  },
+  "vinery:jungle_grapes_red": {
+    "calories": 70,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit",
+    "fresh_days": 2,
+    "rot_days": 5,
+    "variety": "grapes"
+  },
+  "vinery:jungle_grapes_white": {
+    "calories": 70,
+    "carbs": 4,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit",
+    "fresh_days": 2,
+    "rot_days": 5,
+    "variety": "grapes"
   },
   "vinery:red_grapejuice": {
     "calories": 120,
@@ -77,8 +101,9 @@
     "protein": 0,
     "fat": 0,
     "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "grape_juice"
   },
   "vinery:white_grapejuice": {
     "calories": 120,
@@ -86,26 +111,9 @@
     "protein": 0,
     "fat": 0,
     "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
-  },
-  "vinery:red_jungle_grapejuice": {
-    "calories": 120,
-    "carbs": 7,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
-  },
-  "vinery:white_jungle_grapejuice": {
-    "calories": 120,
-    "carbs": 7,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "grape_juice"
   },
   "vinery:red_savanna_grapejuice": {
     "calories": 120,
@@ -113,8 +121,9 @@
     "protein": 0,
     "fat": 0,
     "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "grape_juice"
   },
   "vinery:white_savanna_grapejuice": {
     "calories": 120,
@@ -122,8 +131,9 @@
     "protein": 0,
     "fat": 0,
     "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "grape_juice"
   },
   "vinery:red_taiga_grapejuice": {
     "calories": 120,
@@ -131,8 +141,9 @@
     "protein": 0,
     "fat": 0,
     "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "grape_juice"
   },
   "vinery:white_taiga_grapejuice": {
     "calories": 120,
@@ -140,169 +151,290 @@
     "protein": 0,
     "fat": 0,
     "vitamins": 6,
-    "tier": "raw",
-    "group": "fruit"
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "grape_juice"
   },
-  "vinery:red_wine": {
-    "calories": 200,
-    "carbs": 5,
+  "vinery:red_jungle_grapejuice": {
+    "calories": 120,
+    "carbs": 7,
     "protein": 0,
     "fat": 0,
-    "vitamins": 2,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "grape_juice"
+  },
+  "vinery:white_jungle_grapejuice": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "fruit",
+    "variety": "grape_juice"
+  },
+  "vinery:red_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
     "tier": "cooked",
     "group": "never"
   },
   "vinery:noir_wine": {
-    "calories": 200,
-    "carbs": 5,
+    "calories": 180,
+    "carbs": 6,
     "protein": 0,
     "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:strad_wine": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:solaris_wine": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:mellohi_wine": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
+    "vitamins": 1,
     "tier": "cooked",
     "group": "never"
   },
   "vinery:clark_wine": {
-    "calories": 200,
-    "carbs": 5,
+    "calories": 180,
+    "carbs": 6,
     "protein": 0,
     "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:glowing_wine": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:eiswein": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:kelp_cider": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:stal_wine": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:chenet_wine": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:jo_special_mixture": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
+    "vitamins": 1,
     "tier": "cooked",
     "group": "never"
   },
   "vinery:creepers_crush": {
-    "calories": 200,
-    "carbs": 5,
+    "calories": 180,
+    "carbs": 6,
     "protein": 0,
     "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:villagers_fright": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:magnetic_wine": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
-    "tier": "cooked",
-    "group": "never"
-  },
-  "vinery:aegis_wine": {
-    "calories": 200,
-    "carbs": 5,
-    "protein": 0,
-    "fat": 0,
-    "vitamins": 2,
+    "vitamins": 1,
     "tier": "cooked",
     "group": "never"
   },
   "vinery:cristel_wine": {
-    "calories": 200,
-    "carbs": 5,
+    "calories": 180,
+    "carbs": 6,
     "protein": 0,
     "fat": 0,
-    "vitamins": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:eiswein": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:glowing_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:jo_special_mixture": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:kelp_cider": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:magnetic_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:mellohi_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:solaris_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:stal_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:strad_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:villagers_fright": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:aegis_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:chenet_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
     "tier": "cooked",
     "group": "never"
   },
   "vinery:chorus_wine": {
-    "calories": 200,
-    "carbs": 5,
+    "calories": 180,
+    "carbs": 6,
     "protein": 0,
     "fat": 0,
-    "vitamins": 2,
+    "vitamins": 1,
     "tier": "cooked",
     "group": "never"
+  },
+  "vinery:cherry_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:bolvar_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:lilitu_wine": {
+    "calories": 180,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "never"
+  },
+  "vinery:bottle_mojang_noir": {
+    "calories": 220,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "never"
+  },
+  "vinery:jellie_wine": {
+    "calories": 220,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "never"
+  },
+  "vinery:apple_cider": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "vinery:apple_wine": {
+    "calories": 200,
+    "carbs": 9,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "vinery:mead": {
+    "calories": 250,
+    "carbs": 14,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "vinery:apple_juice": {
+    "calories": 120,
+    "carbs": 7,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "fruit"
+  },
+  "vinery:cherry": {
+    "calories": 50,
+    "carbs": 3,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 5,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "vinery:rotten_cherry": {
+    "calories": 20,
+    "carbs": 1,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "fruit",
+    "poison": 0.6
   }
 }

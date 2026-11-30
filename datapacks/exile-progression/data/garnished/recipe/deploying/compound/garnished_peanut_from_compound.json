@@ -1,0 +1,23 @@
+{
+  "ingredients": [
+    [
+      {
+        "item": "garnished:ungarnished_peanut"
+      },
+      {
+        "item": "expandeddelight:peanut"
+      }
+    ],
+    {
+      "item": "garnished:garnish_compound"
+    }
+  ],
+  "results": [
+    {
+      "item": {
+        "id": "garnished:peanut"
+      }
+    }
+  ],
+  "type": "create:deploying"
+}

@@ -21,7 +21,12 @@ public enum RoleKind implements StringRepresentable {
     /** Walks the town (its patrol route, else between home and the town's centre) and fights what it finds. */
     GUARD,
     /** Goes to hurt townspeople and players and tends them. */
-    MEDIC;
+    MEDIC,
+    /**
+     * Works the station it was given by a WORK order (docs/station-work.md): from its in crates, into its out crates,
+     * in the work phase of the day. Only that order makes one; the roster's role cycle skips it.
+     */
+    WORKER;
 
     public static final Codec<RoleKind> CODEC = StringRepresentable.fromEnum(RoleKind::values);
     public static final StreamCodec<ByteBuf, RoleKind> STREAM_CODEC =
@@ -30,6 +35,11 @@ public enum RoleKind implements StringRepresentable {
     /** Whether this role leaves its work and goes home while hostiles are near. */
     public boolean shelters() {
         return this != GUARD;
+    }
+
+    /** Whether the roster may set this role by itself (a worker needs a station, so only a WORK order sets it). */
+    public boolean pickable() {
+        return this != WORKER;
     }
 
     public String langKey() {

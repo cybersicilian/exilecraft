@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
@@ -44,6 +45,10 @@ public final class WorktopEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onPiston(PistonEvent.Pre event) {
         if (event.isCanceled() || !(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        // The resolver would report a plain piston's retraction as pulling the block in front: only a sticky one does.
+        if (!event.getPistonMoveType().isExtend && !event.getState().is(Blocks.STICKY_PISTON)) {
             return;
         }
         PistonStructureResolver moving = event.getStructureHelper();

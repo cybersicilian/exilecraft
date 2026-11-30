@@ -67,6 +67,8 @@ public final class WeatherHazards {
         game.addListener(WeatherHazards::onLevelTick);
         game.addListener(WeatherHazards::onPlayerTick);
         game.addListener(WeatherHazards::onJoin);
+        StormSleep.init(game);
+        SkyHooks.init(game);
         game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> forget(e.getEntity().getUUID()));
         game.addListener((LevelEvent.Unload e) -> {
             if (e.getLevel() instanceof ServerLevel l) Wildfires.clear(l);

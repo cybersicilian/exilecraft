@@ -1,0 +1,26 @@
+{
+  "type": "paraglider:spirit_orb",
+  "conditions": [
+    {
+      "condition": "paraglider:config_spirit_orb_loots"
+    },
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "mowziesmobs:chests/monastery_chest"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "mowziesmobs:chests/umvuthana_grove_chest"
+        }
+      ]
+    },
+    {
+      "chance": 0.5,
+      "condition": "minecraft:random_chance"
+    }
+  ],
+  "count": 1
+}

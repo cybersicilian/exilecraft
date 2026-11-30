@@ -35,8 +35,10 @@ public final class KillCamGameTest {
 
     private KillCamGameTest() {}
 
+    /** The one cached archer, with no streak: a batch's tests run side by side, so earlier kills would count. */
     private static ServerPlayer archer(GameTestHelper helper, Vec3 at) {
         ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), ARCHER);
+        KillCams.forgetStreak(p.getUUID());
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         p.moveTo(at.x, at.y, at.z);
         p.setOnGround(true);

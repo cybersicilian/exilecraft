@@ -38,11 +38,11 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/hellforged",
+      "id": "#c:storage_blocks/industrial_iron",
       "required": false
     },
     {
-      "id": "#c:storage_blocks/industrial_iron",
+      "id": "#c:storage_blocks/jade",
       "required": false
     },
     {
@@ -67,6 +67,10 @@
     },
     {
       "id": "#c:storage_blocks/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_lead",
       "required": false
     },
     {

@@ -386,13 +386,15 @@
           "weight": 2
         },
         {
-          "type": "item",
-          "name": "alexscaves:azure_neodymium_ingot",
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
           "weight": 6,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -400,13 +402,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:scarlet_neodymium_ingot",
+          "type": "minecraft:tag",
+          "name": "c:ingots/rose_gold",
+          "expand": true,
           "weight": 6,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -414,13 +418,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:raw_azure_neodymium",
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
+          "expand": true,
           "weight": 20,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -428,13 +434,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:raw_scarlet_neodymium",
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true,
           "weight": 20,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -442,13 +450,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:scrap_metal",
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
           "weight": 12,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 2,
                 "max": 6
               }
@@ -456,13 +466,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:notor_gizmo",
+          "type": "minecraft:tag",
+          "name": "c:ingots/rose_gold",
+          "expand": true,
           "weight": 7,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -470,13 +482,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:metal_swarf",
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -499,7 +513,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/silver",
+          "name": "c:ingots/lead",
           "expand": true,
           "weight": 4,
           "functions": [
@@ -514,13 +528,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:seeking_arrow",
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 3,
                 "max": 9
               }
@@ -547,13 +563,15 @@
           "weight": 3
         },
         {
-          "type": "item",
-          "name": "alexscaves:telecore",
+          "type": "minecraft:tag",
+          "name": "c:ingots/rose_gold",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -561,13 +579,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:notor_gizmo",
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
+          "expand": true,
           "weight": 30,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -575,8 +595,9 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:polarity_armor_trim_smithing_template",
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true,
           "weight": 5
         }
       ],
@@ -848,13 +869,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:seeking_arrow",
+          "type": "minecraft:tag",
+          "name": "c:ingots/amethyst_bronze",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 3,
                 "max": 9
               }
@@ -909,8 +932,9 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:polarity_armor_trim_smithing_template",
+          "type": "minecraft:tag",
+          "name": "c:ingots/bronze",
+          "expand": true,
           "weight": 5
         }
       ],
@@ -1181,13 +1205,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:seeking_arrow",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/cobalt",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 3,
                 "max": 9
               }
@@ -1242,8 +1268,9 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:polarity_armor_trim_smithing_template",
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
           "weight": 5
         }
       ],
@@ -1544,13 +1571,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:seeking_arrow",
+          "type": "minecraft:tag",
+          "name": "c:ingots/hepatizon",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 3,
                 "max": 9
               }
@@ -1605,8 +1634,9 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:polarity_armor_trim_smithing_template",
+          "type": "minecraft:tag",
+          "name": "c:ingots/nickel",
+          "expand": true,
           "weight": 5
         }
       ],

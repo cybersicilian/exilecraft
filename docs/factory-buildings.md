@@ -35,7 +35,7 @@ building.
   a later building with its own verb may pick another.
 - **Nesting works**, as in Factorissimo; a factory standing inside its own room, however deep, stays shut.
 - **Act 9, Prometheum** by its role (non-locality). Iron for the housing and door, brass for the port's mechanism.
-  Whether to open factories earlier is Ian's call (DESIGN-CALLS, "factory buildings"; #715). Art: #713. GameTests: #714.
+  Ian kept Act 9 (29 Nov 2026, #715). Art: #713. GameTests: #714.
 
 ## Where the code is
 
@@ -59,3 +59,24 @@ face different ways. `FactoryLayout` has no Minecraft types.
 
 Boot tests are paused (#632); #712 is the check-list for that boot: the
 doorway's turn, ports with Create, Oritech and AE2, the storage bus on the controller, venting, nesting, rebuild.
+
+## Design calls
+
+Defaults already applied; change one by editing the storage ledger rows and the recipe.
+
+1. **When factories open.** A room bigger than its building is spatial folding, and the role table gives that verb to
+   Prometheum (non-locality, with AE2's spatial IO and quantum ring). **Applied: Act 9**, the controller made of iron,
+   brass, an iron door and Prometheum at the engineering bench (Engineering 65), ports of iron, brass and a hopper.
+   **Decided (Ian, 29 Nov 2026): keep Act 9** (#715). Act 7 (with AE2 and the FE network) and Act 4 (steel, to
+   organise a Create base) were offered and not taken. In-game checks: #712.
+2. **One size.** Rule 2 (verbs, not numbers): the pack ships one building, the 7 by 7 hall over a 32 by 12 by 32 room.
+   A bigger room alone would be a stat tier, so there are no small, medium and large factories. A room's size is data
+   in its definition (`properties.factory.interior`), so a later building with its own verb can choose another.
+   Nesting a factory inside a factory works, as in Factorissimo; a factory inside its own room stays shut.
+3. **The room hides nothing.** Its air pollution vents out of the building's own chunk every 10 seconds; it is loaded
+   only while the building is (not a chunk loader); its storage counts as stored at the controller, so towns and
+   crafting from nearby see it. Applied.
+4. **Ports keep the shell rule's roles.** A port passes one thing one way (items in or out, fluids in or out) or power
+   either way, turned with a wrench, so routing stays the player's design (#449). Power crosses as FE on the one
+   network; Create rotation does not pass (a room that wants shafts makes its own rotation inside, from FE or steam).
+   Applied.

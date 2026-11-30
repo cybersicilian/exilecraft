@@ -1,7 +1,37 @@
 {
   "family": "food",
-  "about": "The kitchen mods. One job each: Farmer's Delight is the hand kitchen of Acts 0-2, Garnished is nuts and the only cuisine past the Overworld, Confectionery is chocolate and caramel as Create fluids, Create Cafe is drinks. Every dish has calories and a spoil time in Exile Core's one food table, so they all end in the body.",
+  "about": "The kitchen mods. One job each: Farmer's Delight is the hand kitchen of Acts 0-2, Garnished is nuts and the only cuisine past the Overworld, Confectionery is chocolate and caramel as Create fluids, Create Cafe is drinks, Cultural Delights is world cuisines from its own five crops. Every dish has calories and a spoil time in Exile Core's one food table, so they all end in the body.",
   "mods": {
+    "seeddelight": {
+      "name": "Seed Delight",
+      "subsystems": {
+        "forage": {"name": "Rosehips, cherries, pinecones and seed dishes", "pillar": "survive", "act": 0,
+          "role": "Forage cut on the board from rose bushes, cherry leaves and spruce saplings, cooked with acorns, sunflower seeds and pine nuts into jams, teas, pies and nut dishes.",
+          "leaf": "dishes end in the body through the food table",
+          "takes": [
+            {"from": "minecraft:farming", "via": "material", "what": "rose bushes, cherry leaves, saplings, pumpkin and melon seeds"},
+            {"from": "crittersandcompanions:animals", "via": "material", "what": "acorns from oak leaves"},
+            {"from": "spawn:creatures", "via": "material", "what": "sunflower seeds and roasted seeds (Spawn's sunflower)"},
+            {"from": "alexscaves:caves", "via": "material", "what": "pine nuts: a spruce pinecone cracks into them from Act 0", "optional": true},
+            {"from": "farmersdelight:kitchen", "via": "part", "what": "the cutting board and cooking pot"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"}
+          ]}
+      }
+    },
+    "delightfulcreators": {
+      "name": "Delightful Creators",
+      "subsystems": {
+        "kitchen": {"name": "Farmer's Delight by Create: soup fluids, assembled dishes, the mechanical cutter", "pillar": "survive", "act": 3,
+          "role": "The Act 3 machine rung of the hand kitchen: the mixer makes soups as fluids, the spout bowls them, sequenced assembly builds Farmer's Delight's dishes and the mechanical cutter runs the board's cuts on a belt.",
+          "leaf": "its dishes are Farmer's Delight's, already in the food table",
+          "takes": [
+            {"from": "farmersdelight:kitchen", "via": "part", "what": "the dishes and intermediates it automates"},
+            {"from": "create:kinetics", "via": "power", "what": "rotation for the mixer, deployers and cutter"},
+            {"from": "create:processing", "via": "part", "what": "the mixer, spout and deployer recipes"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15"}
+          ]}
+      }
+    },
     "farmersdelight": {
       "name": "Farmer's Delight",
       "subsystems": {
@@ -185,6 +215,112 @@
             {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen"},
             {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5"},
             {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "vinery": {
+      "name": "Let's Do Vinery",
+      "subsystems": {
+        "vineyard": {"name": "Grapevines, wild grape bushes, the stomping pot", "pillar": "settle", "act": 0,
+          "role": "Grapes as a crop of their own: wild bushes foraged at Act 0 and trained up stakes and lattices, stomped to juice in the grapevine pot.",
+          "takes": [
+            {"from": "minecraft:farming", "via": "place", "what": "wild bushes in their biomes, planted on farmland"},
+            {"from": "sereneseasons:seasons", "via": "hook", "what": "grape growing seasons"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming XP on ripe bushes"}
+          ]},
+        "winery": {"name": "The fermentation barrel, wine and its ageing, cellar furniture", "pillar": "survive", "act": 1,
+          "role": "Ageing is its verb: wine is made in the barrel and grows stronger with age on the bottle; it never spoils. The keg stays the one fermenter for everything else.",
+          "leaf": "Ends in the body: wine is drunk, and its effects are the payout.",
+          "takes": [
+            {"from": "vinery:vineyard", "via": "material", "what": "grape juice"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:carpentry_bench builds the barrel (planks, iron hoops)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking"},
+            {"from": "exile_core:food", "via": "hook", "what": "a food row for every wine"}
+          ]}
+      }
+    },
+    "oceansdelight": {
+      "name": "Ocean's Delight",
+      "subsystems": {
+        "dishes": {"name": "Squid, fugu, stuffed fish, guardian dishes", "pillar": "survive", "act": 0,
+          "role": "The sea's kitchen: squid tentacles cut with the dagger and fugu at Acts 0-1, guardian and Elder Guardian dishes once the monuments open at Act 5.",
+          "leaf": "Ends in the body.",
+          "takes": [
+            {"from": "minecraft:fishing", "via": "material", "what": "cod, salmon, pufferfish"},
+            {"from": "minecraft:mobs", "via": "drop", "what": "squid and guardian drops (knife kills)"},
+            {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board and cooking pot"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "amcdelight": {
+      "name": "Alex's Mobs Delight",
+      "subsystems": {
+        "dishes": {"name": "Dishes from Alex's Mobs drops", "pillar": "survive", "act": 0,
+          "role": "Gives Alex's Mobs meats a kitchen: every dish sits at its source mob's act, and the fats merge into Naturalist's one fat.",
+          "leaf": "Ends in the body.",
+          "takes": [
+            {"from": "alexsmobs:creatures", "via": "drop", "what": "meats, eggs and parts"},
+            {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board, pot and skillet"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "accdelight": {
+      "name": "Alex's Caves Delight",
+      "subsystems": {
+        "dishes": {"name": "Cave cuisine from Alex's Caves", "pillar": "survive", "act": 2,
+          "role": "The underground kitchen: each dish opens with its cave (Primordial 2 to Toxic 8), so a meal tells you how deep you have been.",
+          "leaf": "Ends in the body.",
+          "takes": [
+            {"from": "alexscaves:creatures", "via": "drop", "what": "dinosaur meat, gossamer worm grubs, cave fish"},
+            {"from": "alexscaves:caves", "via": "place", "what": "cave plants and sweets"},
+            {"from": "farmersdelight:kitchen", "via": "gate", "what": "cutting board, pot and skillet"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories and spoilage"}
+          ]}
+      }
+    },
+    "culturaldelights": {
+      "name": "Cultural Delights",
+      "subsystems": {
+        "crops": {"name": "Cucumbers, eggplants, beans, avocado and lemon trees, agave, mint, salt", "pillar": "settle", "act": 1,
+          "role": "Five new crops, two herbs and two fruit trees found wild in the Settling ring (swamps, dark forests, savannas, highlands) and the Frontier jungles (eggplant, avocado); cave salt that regrows as spikes. Corn, butter, cheese, cinnamon, ginger and squid are other mods' items.",
+          "takes": [
+            {"from": "minecraft:terrain", "via": "place", "what": "wild patches and trees by biome tag; salt deposits in dripstone caves"},
+            {"from": "minecraft:farming", "via": "place", "what": "farmland, and ropes or sticks for bean vines"},
+            {"from": "sereneseasons:seasons", "via": "hook", "what": "each crop's growing seasons (culturaldelights:seasons tags)"},
+            {"from": "rightclickharvest:harvest", "via": "hook", "what": "cucumbers and eggplants are picked by right-click"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Farming 5; Farming 15 for the jungle crops"}
+          ]},
+        "kitchen": {"name": "World dishes: tacos, burritos, curries, rolls, toasts, muffins and the oven", "pillar": "survive", "act": 1,
+          "role": "Mexican, Japanese, Indian, British and American dishes from the new crops on Farmer's Delight's stations, plus a brick oven for its own bakes; complex plates carry table effects.",
+          "leaf": "Eaten: the dishes end in the body through the food table.",
+          "takes": [
+            {"from": "culturaldelights:crops", "via": "material", "what": "cucumber, eggplant, beans, avocado, lemon, mint"},
+            {"from": "farmersdelight:crops", "via": "material", "what": "tomato, onion, cabbage, rice"},
+            {"from": "minecraft:farming", "via": "material", "what": "meat, eggs, milk, wheat, potatoes, corn (Farm & Charm's, #c:crops/corn)"},
+            {"from": "minecraft:fishing", "via": "material", "what": "fish for tacos, fish and chips and rolls"},
+            {"from": "farmersdelight:kitchen", "via": "gate", "what": "the cutting board and cooking pot"},
+            {"from": "exile_core:stations", "via": "gate", "what": "exile:kitchen (the oven is a kitchen oven)"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 5, 15"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories, spoilage and table effects for every dish"}
+          ]},
+        "drinks": {"name": "Keg drinks: cola, ginger beer, spirits, cocktails, vinegar and pickles", "pillar": "survive", "act": 1,
+          "role": "CD's own drinks, moved from its vat to the one fermenter (Brewin' and Chewin's keg): a cold keg chills, a warm keg distils. Beer, vodka, mead, rum, wine and cider are other mods' drinks.",
+          "leaf": "Drunk: the drinks end in the body through the food table.",
+          "takes": [
+            {"from": "culturaldelights:crops", "via": "material", "what": "agave, lemon, mint, cucumbers"},
+            {"from": "minecraft:farming", "via": "material", "what": "sugar, apples, sweet berries, wheat, potatoes, eggs, milk"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the keg (exile_core:kitchen/vessels)"},
+            {"from": "exile_core:food", "via": "hook", "what": "calories for every drink; drink fluids still to come"}
+          ]},
+        "woods": {"name": "Beanstalk, lemon and avocado wood", "pillar": "build", "act": 1,
+          "role": "Three wood sets: the beanstalk grown from magic beans, and the two fruit trees; planks, doors, signs, rafts, a cabinet and brick counters.",
+          "leaf": "Built with: wood and kitchen furniture for homes.",
+          "takes": [
+            {"from": "culturaldelights:crops", "via": "material", "what": "beans for magic beans; the fruit trees"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the carpentry bench and masonry table"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Logging 5"}
           ]}
       }
     }

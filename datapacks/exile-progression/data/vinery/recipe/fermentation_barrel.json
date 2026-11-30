@@ -1,21 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "pattern": [
-    "iBi",
-    "S S"
-  ],
   "key": {
     "i": {
       "tag": "c:ingots/iron"
     },
-    "B": {
-      "item": "minecraft:barrel"
-    },
-    "S": {
-      "tag": "c:rods/wooden"
+    "p": {
+      "tag": "minecraft:planks"
     }
   },
+  "pattern": [
+    "pip",
+    "p p",
+    "pip"
+  ],
   "result": {
     "count": 1,
     "id": "vinery:fermentation_barrel"

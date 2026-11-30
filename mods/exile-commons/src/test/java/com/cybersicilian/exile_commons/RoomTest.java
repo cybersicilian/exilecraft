@@ -33,6 +33,15 @@ class RoomTest {
     }
 
     @Test
+    void aRoomOfTrophiesIsAMuseum() {
+        RoomTypeRules.Verdict hall = RoomTypeRules.classify(room(Map.of("trophy", 3, "lamp", 1), Set.of()));
+        assertEquals(RoomType.MUSEUM, hall.best());
+        assertTrue(hall.confident());
+        assertEquals(RoomType.MUSEUM, RoomTypeRules.classify(room(Map.of("fossil", 1, "fish_mount", 1), Set.of())).best());
+        assertNotEquals(RoomType.MUSEUM, RoomTypeRules.classify(room(Map.of("bed", 1, "trophy", 1), Set.of())).best());
+    }
+
+    @Test
     void commandPostRoomIsTypedByItsPost() {
         RoomTypeRules.Verdict post = RoomTypeRules.classify(room(Map.of("command_post", 1, "seat", 1), Set.of()));
         assertEquals(RoomType.COMMAND_POST, post.best());

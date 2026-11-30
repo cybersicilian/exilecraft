@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
 import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.ArrayList;
@@ -32,7 +33,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class SettlementData extends SavedData {
     private static final String NAME = ExileCommons.MOD_ID + "_settlements";
     /** Blocks from the town hall that count as "in town". */
-    public static final int TOWN_RADIUS = 96;
+    public static final int TOWN_RADIUS = TownGround.RADIUS;
 
     /** A settlement and where it stands. */
     public static final class Town {
@@ -45,6 +46,8 @@ public final class SettlementData extends SavedData {
         /** Specialist wares sold today ("exile_frontier:peddler#0" to count), and the settlement day they count for. */
         public final Map<String, Integer> waresSold = new HashMap<>();
         public long waresDay;
+        /** The vanilla village type it was founded from ("desert", "snow"), whose accent its folk wear; "" for none. */
+        public String village = "";
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
@@ -61,7 +64,7 @@ public final class SettlementData extends SavedData {
 
         public boolean contains(ServerLevel level, BlockPos pos) {
             return level.dimension().location().toString().equals(dimension)
-                    && center.distSqr(pos) <= (double) TOWN_RADIUS * TOWN_RADIUS;
+                    && TownGround.inColumn(center.getX(), center.getZ(), pos.getX(), pos.getZ());
         }
     }
 
@@ -350,6 +353,7 @@ public final class SettlementData extends SavedData {
         tag.putString("name", s.name);
         tag.putString("dim", t.dimension);
         tag.putLong("center", t.center.asLong());
+        if (!t.village.isEmpty()) tag.putString("village", t.village);
         tag.putLong("treasury", s.market.treasury());
         tag.putInt("freeBedrooms", s.freeBedrooms);
         tag.putDouble("safety", s.safety);
@@ -391,6 +395,8 @@ public final class SettlementData extends SavedData {
             pt.putBoolean("housed", p.housed);
             if (p.founder) pt.putBoolean("founder", true);
             pt.putDouble("homeValue", p.homeValue);
+            if (p.grownOn > 0) pt.putLong("grownOn", p.grownOn);
+            if (!p.ownsBedroom) pt.putBoolean("sharesRoom", true);
             pt.putDouble("food", p.needs.food);
             pt.putDouble("home", p.needs.home);
             pt.putDouble("work", p.needs.work);
@@ -403,6 +409,7 @@ public final class SettlementData extends SavedData {
             CompoundTag rel = new CompoundTag();
             p.relationships.forEach((k, v) -> rel.putInt(k.toString(), v));
             pt.put("rel", rel);
+            if (p.employment != null) pt.put("employment", saveEmployment(p.employment));
             people.add(pt);
         }
         tag.put("people", people);
@@ -414,6 +421,9 @@ public final class SettlementData extends SavedData {
             trophies.add(tt);
         });
         tag.put("trophies", trophies);
+        ListTag exhibited = new ListTag();
+        s.exhibited.forEach(sp -> exhibited.add(StringTag.valueOf(sp)));
+        tag.put("exhibited", exhibited);
         return tag;
     }
 
@@ -437,6 +447,7 @@ public final class SettlementData extends SavedData {
         }
         for (Tag f : tag.getList("features", Tag.TAG_STRING)) s.features.add(f.getAsString());
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
+        t.village = tag.getString("village");
         CompoundTag accounts = tag.getCompound("accounts");
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
         CompoundTag returns = tag.getCompound("specialistReturns");
@@ -454,6 +465,8 @@ public final class SettlementData extends SavedData {
             p.housed = pt.getBoolean("housed");
             p.founder = pt.getBoolean("founder");
             p.homeValue = pt.getDouble("homeValue");
+            p.grownOn = pt.getLong("grownOn");
+            p.ownsBedroom = !pt.getBoolean("sharesRoom");
             p.needs.food = pt.getDouble("food");
             p.needs.home = pt.getDouble("home");
             p.needs.work = pt.getDouble("work");
@@ -464,6 +477,7 @@ public final class SettlementData extends SavedData {
             for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
             CompoundTag rel = pt.getCompound("rel");
             for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));
+            if (pt.contains("employment", Tag.TAG_COMPOUND)) p.employment = loadEmployment(pt.getCompound("employment"));
             s.people.add(p);
         }
         for (Tag raw : tag.getList("trophies", Tag.TAG_COMPOUND)) {
@@ -471,6 +485,24 @@ public final class SettlementData extends SavedData {
             BlockPos at = BlockPos.of(tt.getLong("pos"));
             s.ward.mount(tt.getString("species"), new Pos(at.getX(), at.getY(), at.getZ()));
         }
+        for (Tag sp : tag.getList("exhibited", Tag.TAG_STRING)) s.exhibited.add(sp.getAsString());
         return t;
+    }
+
+    private static CompoundTag saveEmployment(com.cybersicilian.exile_commons.town.Employment e) {
+        CompoundTag t = new CompoundTag();
+        t.putLong("station", e.station);
+        t.putString("dimension", e.dimension);
+        t.putUUID("employer", e.employer);
+        t.putLong("paidDay", e.account.paidDay());
+        t.putLong("missedDay", e.account.missedDay());
+        t.putInt("unpaid", e.account.unpaidStreak());
+        return t;
+    }
+
+    private static com.cybersicilian.exile_commons.town.Employment loadEmployment(CompoundTag t) {
+        return new com.cybersicilian.exile_commons.town.Employment(t.getLong("station"), t.getString("dimension"),
+                t.getUUID("employer"), new com.cybersicilian.exile.rules.work.Wages.Account(
+                        t.getLong("paidDay"), t.getLong("missedDay"), t.getInt("unpaid")));
     }
 }

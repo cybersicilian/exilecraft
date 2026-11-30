@@ -142,6 +142,7 @@ public final class CraftingRegistry {
         NeoForge.EVENT_BUS.register(new CraftingEvents());
         NeoForge.EVENT_BUS.register(new CraftingTableIngredients());
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(StationAssignments.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(RecipeSkills.INSTANCE));
         if (FMLEnvironment.dist == Dist.CLIENT) CraftingClient.init(modBus);
     }
 }

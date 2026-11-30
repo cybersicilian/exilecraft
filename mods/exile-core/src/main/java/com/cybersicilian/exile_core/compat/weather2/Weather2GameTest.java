@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import weather2.weathersystem.WeatherManagerServer;
@@ -54,6 +55,32 @@ public final class Weather2GameTest {
         wm.removeWeatherObjectAndSync(so);
         if (held < 1 || stage != Weather2Sky.FUNNEL_STAGE + 3) h.fail("The F4 funnel was not held back a stage (stage " + stage + ")");
         else if (max != Weather2Sky.FUNNEL_STAGE) h.fail("The funnel may still grow to stage " + max + " in the Wake");
+        else h.succeed();
+    }
+
+    /**
+     * Vanilla's precipitation tick fills a cauldron under a summoned WS&amp;T storm, and not under a clear sky (#510).
+     * Its own batch: the storm it summons would otherwise rain on the tests beside it.
+     */
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID, batch = "exile_weather2_rain")
+    public static void aCauldronFillsUnderAStormNotUnderAClearSky(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos rel = new BlockPos(0, 1, 0), at = h.absolutePos(rel);
+        for (int y = 2; y < 10; y++) h.setBlock(new BlockPos(0, y, 0), Blocks.AIR);
+        h.setBlock(rel, Blocks.CAULDRON);
+        Sky.clearStorms(level, at);
+        boolean clear = !Sky.precipitating(level, at);
+        for (int i = 0; i < 200; i++) level.tickPrecipitation(at);
+        boolean filledClear = !level.getBlockState(at).is(Blocks.CAULDRON);
+        Sky.summonThunder(level, at);
+        boolean wet = Sky.precipitating(level, at);
+        for (int i = 0; i < 200; i++) level.tickPrecipitation(at);
+        boolean filledStorm = level.getBlockState(at).is(Blocks.WATER_CAULDRON);
+        Sky.clearStorms(level, at);
+        if (!clear) h.fail("Clearing the storms left rain over the cauldron");
+        else if (filledClear) h.fail("A cauldron under a clear sky filled: " + level.getBlockState(at));
+        else if (!wet) h.fail("The summoned storm isn't raining over the cauldron");
+        else if (!filledStorm) h.fail("A cauldron under the storm stayed " + level.getBlockState(at));
         else h.succeed();
     }
 }

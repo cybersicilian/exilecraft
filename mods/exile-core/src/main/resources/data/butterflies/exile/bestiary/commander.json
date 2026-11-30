@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:commander",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "lore": "exile_core.bestiary.butterflies.commander.lore",
+  "behaviour": "exile_core.bestiary.butterflies.commander.behaviour"
+}

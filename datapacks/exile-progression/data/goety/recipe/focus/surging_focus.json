@@ -4,10 +4,10 @@
       "item": "minecraft:comparator"
     },
     "c": {
-      "item": "minecraft:crossbow"
+      "tag": "c:strings"
     },
     "d": {
-      "item": "minecraft:dispenser"
+      "item": "create:deployer"
     },
     "e": {
       "item": "goety:electrocute_focus"

@@ -44,6 +44,7 @@
     "quark:building/stonecutting/stonevariants/dripstone_pillar_stonecutter",
     "quark:building/stonecutting/stonevariants/granite_pillar_stonecutter",
     "quark:oddities/crafting/tiny_potato_no_heart",
+    "quark:tweaks/crafting/utility/better_stone_tools/*",
     "quark:tweaks/crafting/utility/misc/dispenser_bow",
     "quark:tweaks/crafting/utility/misc/furnace_minecart"
   ]

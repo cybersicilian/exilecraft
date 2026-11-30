@@ -19,6 +19,10 @@ The calls (docs/progression/DESIGN-CALLS.md, "Fruit trees and grafting"):
     Farming 10, Act 2. Chest finds and the sniffer's durian stay as rare finds.
   - Its apple tree is cut: Dynamic Trees' apple oak is the apple tree (rule 1). Its worldgen is off.
   - The durian helmet is cut (no non-Tinkers armour); cutting a durian gives flesh and shell, not a sapling.
+  - Its cranberry merges into Expanded Delight's (rule 1, #696): its bush's worldgen is off, its crate recipes are off,
+    and c:foods/fruits/cranberry (which its cranberry recipes read) holds Expanded Delight's cranberries.
+  - Picking pays Farming XP (exile/skill_xp/fruitsdelight.json, "use" entries) and a graft needs Farming 10 and trains
+    Farming (exile/recipe_skills/fruitsdelight.json); both are hand-written Core data beside this generator's output.
 """
 import csv, io, json, os, re, sys
 
@@ -42,7 +46,13 @@ TREES = {
     "orange": ("oak", "autumn"), "fig": ("oak", "autumn"),
     "hawberry": ("spruce", "winter"), "persimmon": ("spruce", "winter"), "kiwi": ("jungle", "winter"),
 }
-BUSHES = {"blueberry": "spring", "lemon": "summer", "cranberry": "autumn"}
+BUSHES = {"blueberry": "spring", "lemon": "summer"}
+CROPS = {"hamimelon": "summer", "pineapple": "summer"}  # melon and pineapple: Serene Seasons summer_crops
+ED = "expandeddelight"
+# rule 1: one cranberry. Its recipes read c:foods/fruits/cranberry, so they take Expanded Delight's berries unchanged
+MERGE = {f"{FD}:cranberry": f"{ED}:cranberries", f"{FD}:cranberry_bush": f"{ED}:cranberry_plant",
+         f"{FD}:cranberry_crate": f"{ED}:cranberry_bag"}
+MERGE_TAGS = {"foods/fruits/cranberry": f"{ED}:cranberries"}
 CUT = {
     f"{FD}:apple_sapling": (f"{DT}:apple_oak_seed", "rule 1: Dynamic Trees' apple oak is the apple tree; worldgen off"),
     f"{FD}:potted_apple_sapling": (f"{DT}:apple_oak_seed", "the cut apple sapling's pot"),
@@ -58,7 +68,7 @@ KIND = {**af.KIND,
         "juice": {"calories": 120, "carbs": 7, "protein": 0, "fat": 0, "vitamins": 8, "tier": "cooked", "group": "fruit"},
         "bread": {"calories": 300, "carbs": 14, "protein": 3, "fat": 2, "vitamins": 0, "tier": "cooked", "group": "bread"}}
 FOOD = {
-    "fruit": "bayberry blueberry cranberry fig hawberry kiwi lemon lychee mango mangosteen orange peach pear persimmon "
+    "fruit": "bayberry blueberry fig hawberry kiwi lemon lychee mango mangosteen orange peach pear persimmon "
              "durian_flesh hamimelon_slice lemon_slice orange_slice pineapple_slice",
     "sweet": " ".join(f"{f}_{k}" for f in "apple bayberry blueberry chorus cranberry durian fig glowberry hamimelon hawberry "
                       "kiwi lemon lychee mango mangosteen melon orange peach pear persimmon pineapple sweetberry".split()
@@ -99,7 +109,8 @@ def fit_data(d, acts, idx):
             r = {**r, "result": [x for x in r["result"] if not re.search(r"_(helmet|sapling)\"", json.dumps(x))]}
             fk.write(fk.rpath(rid), r)
         ins = json.dumps({k: v for k, v in r.items() if k not in ("result", "results", "output")})
-        if any(o in CUT for o in fk.outputs(r)) or any(f'"{c}"' in ins for c in CUT):
+        gone = {**CUT, **MERGE}
+        if any(o in gone for o in fk.outputs(r)) or any(f'"{c}"' in ins for c in gone):
             fk.write(fk.rpath(rid), fk.OFF)
             continue
         for o in fk.outputs(r):
@@ -114,7 +125,13 @@ def fit_data(d, acts, idx):
         if loot is None:
             sys.exit(f"no loot table for {FD}:{f}_leaves in the index")
         fk.write(os.path.join(DP, FD, "loot_table/blocks", f"{f}_leaves.json"), drop_saplings(loot))
-    fk.write(os.path.join(DP, FD, "neoforge/biome_modifier/apple.json"), {"type": "neoforge:none"})
+    for b in ("apple", "cranberry"):  # the cut apple tree; the merged cranberry grows as Expanded Delight's
+        fk.write(os.path.join(DP, FD, f"neoforge/biome_modifier/{b}.json"), {"type": "neoforge:none"})
+    for path, item in MERGE_TAGS.items():
+        p = os.path.join(DP, "c/tags/item", path + ".json")
+        old = json.load(open(p)) if os.path.exists(p) else {"replace": False, "values": []}
+        vals = [v for v in old["values"] if (v["id"] if isinstance(v, dict) else v) != item]
+        fk.write(p, {"replace": False, "values": vals + [{"id": item, "required": False}]})
     for t, item in {**CAFE, **SHARED_TAGS}.items():
         for path in ([f"foods/{t}"] if t in SHARED_TAGS else [f"fruits/{t}", f"foods/{t}"]):
             p = os.path.join(DP, "c/tags/item", path + ".json")
@@ -127,6 +144,24 @@ def fit_data(d, acts, idx):
 def row(item, name, kind, act, gate, station="", skill="", level="", change="keep", mech="none", rb="", notes="", mod=FD):
     return dict(mod=mod, item=item, name=name, kind=kind, act=str(act), gate=gate, station=station, skill=skill,
                 level=str(level), change=change, mechanism=mech, replaced_by=rb, notes=notes)
+
+
+def plant_of(p):
+    """The fruit plant an id belongs to (peach_leaves, lemon_tree, wild_pineapple -> peach, lemon, pineapple), or None."""
+    for f in (*TREES, *BUSHES, *CROPS):
+        if p.removeprefix("attached_") in (f, f"wild_{f}") or p.removeprefix("attached_").startswith(f + "_"):
+            return f
+    return None
+
+
+def band(d, f):
+    """A fruit plant's climate band (#21): Fruits Delight's own biome group for it, and the season it fruits in."""
+    vals = d["tags"].get(f"{FD}:worldgen/biome/plants/{f}_biomes", [])
+    groups = [v.split("/")[-1].replace("_", "-") for v in vals if v.startswith(f"#{FD}:compat/")]
+    if not groups:
+        sys.exit(f"no Fruits Delight biome group for {f}")
+    season = {**{t: s for t, (_, s) in TREES.items()}, **BUSHES, **CROPS}[f]
+    return f"Climate band (#21): {groups[0]}, fruits in {season}"
 
 
 def rows_for(d, made):
@@ -148,6 +183,12 @@ def rows_for(d, made):
         f = p.rsplit("_", 1)[0]
         if i in CUT:
             out.append(row(i, nm(i), kind, "-", "Cut", change="cut", mech="datapack", rb=CUT[i][0], notes=CUT[i][1]))
+        elif i in MERGE:
+            out.append(row(i, nm(i), kind, 0, "Merged into Expanded Delight's cranberry", change="merge",
+                           mech="datapack", rb=MERGE[i],
+                           notes="One cranberry (rule 1, #696). Worldgen and crate recipes off; Fruits Delight's "
+                                 "cranberry jam, jello, cookie and muffin read c:foods/fruits/cranberry, which holds "
+                                 f"{ED}:cranberries"))
         elif p.endswith("_sapling") and f in TREES:
             wood, season = TREES[f]
             out.append(row(i, nm(i), kind, GRAFT_ACT,
@@ -157,13 +198,16 @@ def rows_for(d, made):
                                  + (" or the sniffer" if f == "durian" else "") + " is the other way"))
         elif p.endswith("_leaves") and f in TREES:
             out.append(row(i, nm(i), kind, 0, f"Wild {f} trees by biome; shears or Silk Touch take a leaf as a scion",
-                           change="loot", mech="datapack", notes="Sapling drop removed: grafting is the way to a tree"))
+                           change="loot", mech="datapack",
+                           notes=f"Sapling drop removed: grafting is the way to a tree. Picked: Farming XP. {band(d, f)}"))
         elif p in TREES or p in BUSHES or p in ("hamimelon", "pineapple", "durian"):
             out.append(row(i, nm(i), kind, 0, "Picked from a fruiting wild plant in its biome and season",
-                           skill="farming", level=1, notes="Serene Seasons sets when it fruits"))
+                           skill="farming", level=1, notes="Serene Seasons sets when it fruits"
+                           + (f". {band(d, plant_of(p))}" if plant_of(p) else "")))
         elif p.endswith(("_bush", "_seeds", "_stem")) or p in ("lemon_tree", "wild_pineapple", "pineapple_sapling"):
             out.append(row(i, nm(i), kind, 0, "Wild patches; planted and grown in season", skill="farming", level=1,
-                           notes="Bushes and melons are crops, not grafted"))
+                           notes="Bushes and melons are crops, not grafted"
+                           + (f". {band(d, plant_of(p))}" if plant_of(p) else "")))
         elif p.endswith("_crate"):
             out.append(row(i, nm(i), kind, 0, "Nine of its fruit at the workbench", "exile:workbench",
                            notes="storage block of its fruit"))
@@ -178,9 +222,10 @@ def write_ledger(rows):
     raw = open(LEDGER, newline="", encoding="utf-8").read()
     rd = csv.DictReader(io.StringIO(raw))
     back = {f"{CF}:{t}_tea*" for t in CAFE} | {f"{CF}:{t}_milk_tea" for t in CAFE}
-    keep, n = [], 0
+    keep, n, at = [], 0, None
     for r in rd:
-        if r["mod"] == FD:
+        if r["mod"] == FD:  # replaced where they stood, so later mods' rows keep their place
+            at = len(keep) if at is None else at
             continue
         if r["item"] in back:  # rewritten in place
             t = r["item"].split(":")[1].replace("_milk_tea", "").rstrip("*").removesuffix("_tea")
@@ -194,7 +239,8 @@ def write_ledger(rows):
     buf = io.StringIO()
     w = csv.DictWriter(buf, rd.fieldnames, lineterminator="\r\n" if "\r\n" in raw else "\n")
     w.writeheader()
-    w.writerows(keep + rows)
+    at = len(keep) if at is None else at
+    w.writerows(keep[:at] + rows + keep[at:])
     open(LEDGER, "w", newline="", encoding="utf-8").write(buf.getvalue())
     fk.WRITTEN.append(os.path.relpath(LEDGER, ROOT))
 

@@ -51,7 +51,7 @@ Data pack `datapacks/exile-progression/data/{create,create_connected,create_drag
 Configs (only changed keys, each with its reason):
 
 - `pack/config/create-server.toml`: `[logistics] seatHostileMobs = false` (world generation's `[fluids]` key kept).
-- `pack/config/create_power_loader-server.toml`: andesite `enableStatic = false`; brass `enableStatic` and `enableStation = false`.
+- `pack/config/create_power_loader-server.toml`: every mode of both loaders off (`enableStatic`, `enableContraption`, `enableTrain`, `enableStation`), #72.
 - `pack/config/create_mobile_packages-server.toml`: `beeMaxDistance = 256`.
 - `pack/config/petrolsparts-server.toml`: `superHeatedMinSpeedDifference = 1024` (friction heater never superheats).
 - `pack/config/petrolsparts-common.toml`: `pneumaticTube = false`.
@@ -93,9 +93,10 @@ legacy chromatic items and Encased's creative, radiance, shadow steel, chorium a
    Core #22. Done when wiring has gates and timers and these rows are `cut`.
 5. **Patterns for automation.** What: mechanical crafters (and Encased variants) need a learned pattern and work at
    base cost. Why: automation runs only what the player has learned. Where: Core #22. Done when an unlearned recipe won't run in a crafter.
-6. **Chunk budget.** What: the brass chunk loader draws from a town or Outpost Deed budget. Why: chunk keeping is the
-   economy's. Where: Commons, #72.
-   Done when the chunk-loading pack test (#31) passes with a train loader running.
+6. **Chunk budget.** Settled 2026-11-29 (#72): no hook. Both Power Loader loaders are cut (recipes removed, every mode
+   off by config), because nothing needs them: Create trains run through unloaded chunks on the rail graph, and their
+   stations sit in towns or under Outpost Deeds. The chunk-loading pack test (#31) checks that only towns and deeds
+   keep chunks.
 7. **Engineering first runs.** What: mixins into Create's processing block entities (press, mixer, fan, crafter,
    deployer, crushing wheel, millstone, spout, burner, steam engine, schematicannon) calling
    `MachineBuilding.firstRun`. Why: wiring.md pays x5 Engineering on a machine's first run. Encased variants share

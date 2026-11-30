@@ -14,6 +14,8 @@ public enum RoomType {
      * (Ian, 2026-11-29). The post works only here, and only with the merchants standing in the hall.
      */
     MARKET_HALL,
+    /** Exhibits on show: hunt trophies, mounted fish, fossils, photographs (#365). */
+    MUSEUM,
     /** Valid room the rules and judge couldn't place. */
     UNKNOWN;
 

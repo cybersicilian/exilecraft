@@ -16,13 +16,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * The Wayfinder's verb ({@code exile_commons:guide}): names your next step. They pick the lead you pinned, else the
- * earliest open one, and say its title and the first step not yet done, holding up that step's sketch. Once a visit.
+ * The Wayfinder's verb ({@code exile_commons:guide}), their Help button: names your next step. They pick the lead
+ * you pinned, else the earliest open one, and say its title and the first step not yet done, holding up that step's
+ * sketch.
  */
 final class Guide implements Verb {
     @Override
-    public Result act(Context c) {
-        if (!c.fresh()) return Result.PASS;
+    public Component press(Context c) {
         LeadProgress progress = ExileLeads.of(c.player());
         LeadBook book = ExileLeads.book();
         List<VerbRules.Candidate> open = new ArrayList<>();
@@ -33,15 +33,12 @@ final class Guide implements Verb {
             open.add(new VerbRules.Candidate(id, chapter == null ? Integer.MAX_VALUE : chapter.act(), lead.order()));
         }
         Lead lead = VerbRules.nextLead(open, progress.pinned()).map(book::lead).orElse(null);
-        if (lead == null) {
-            Verbs.say(c, "exile_commons.verb.guide.none");
-            return Result.SPOKE;
-        }
+        if (lead == null) return Component.translatable("exile_commons.verb.guide.none");
         Step step = lead.steps().get(LeadBook.next(progress, lead));
-        Verbs.say(c, "exile_commons.verb.guide.step", Component.translatable(lead.title()), Component.translatable(step.text()));
         ItemStack sketch = sketch(step);
         if (!sketch.isEmpty()) Cue.show(c.player(), c.entity().blockPosition().above(2), sketch);
-        return Result.SPOKE;
+        return Component.translatable("exile_commons.verb.guide.step", Component.translatable(lead.title()),
+                Component.translatable(step.text()));
     }
 
     /** The step's sketch: its icon, else its match when that names an item. */

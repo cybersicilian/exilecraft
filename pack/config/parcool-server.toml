@@ -1,0 +1,7 @@
+# Friendsgiving 2027 (vehicles family): ParCool shares one stamina wheel with Paraglider (Ian, 2026-11-29). Only the
+# keys the pack changes.
+
+[stamina]
+	# Exile Core's meter is the one wheel: parkour, gliding, sprinting and melee all spend from it, with Agility's
+	# discount (Exile Core compat/movement/ParCoolStamina).
+	stamina_type = "exile_core:stamina"

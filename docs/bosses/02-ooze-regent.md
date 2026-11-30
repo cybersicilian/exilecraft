@@ -353,6 +353,14 @@ through `FoundryData`, and the Slag Regent's timed fire map, extended into puddl
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Gel Regulator opens slimesteel alloying in Act 1-2.
+- Row: optional side rung 1b, with its core and gate.
+- Name: The Sounding Pool (no clash with the Slag Regent); the file keeps its name until the rename lands.
+
+The questions as the planning pass left them:
+
 1. **What the Gel Regulator opens.** (a) **Slimesteel alloying at Act 1-2.** Set on a smeltery controller, it lets
    the smeltery alloy that one recipe before alloying opens at Act 4 (hook 4). Slimesteel's sky-island ingredients
    are already Act 1, so the material table and the core finally agree. (b) Tinkers' slime movement gear (slime

@@ -96,6 +96,27 @@ holds blocks. The mark is texture, not the carved-text renderer.
 
 ### 3. The Worker role (Exile Command)
 
+Built in #689 (`exile_command` `role/work/StationHand`, `compat/CoreWork`, `compat/CommonsRoles`; the WORK order
+in `order/Orders`, the right-click in `client/TacticalInput`, the station column in `client/RosterPanel`; test
+`role/StationHandGameTest`). What landed, and the defaults it took:
+
+- Right-clicking a block that `Workables.is` calls a station (the client asks Core directly) sends `WORK` instead of
+  `MOVE`. The server takes only townspeople from the selection and needs the station in sight from the post (a ray to
+  just outside one of its faces). `Roles.assign` saves the station (`CommandRegistries.STATION`) and sets `WORKER`;
+  `RELEASE` calls `Roles.unassign`, which drops both so the job's default role comes back. The roster's role cycle
+  skips `WORKER`, and setting it there is refused.
+- `StationHand` stands within 2.5 blocks of the station and steps it through `CoreWork.step`: 10 ticks after a load or
+  a take, a paced stroke after a stroke, 40 ticks before looking again when the station is burning, short, full or
+  blocked. A stroke trains the station's skill by 1 profession XP. A station that is gone ends the job.
+- Cues: when the task turns to waiting for materials, `Cue.want` shows the missing input over the in crate; when it
+  turns to output full, `Cue.no` knocks on the out crate. The "ghost of what it makes" on assigning is not built: a
+  station doesn't say what it makes until it is loaded.
+- With Commons, `Roles.assign` hires and `Roles.unassign` releases (#690, section 4), and `StationHand` asks for
+  payday before each stretch of work.
+- Layout: the faces of a built kiln's shell are wall, but its edges and corners aren't. A hatch in the middle of a face
+  has only its front free, room for one crate. Set it beside an edge of the face, and the edge cell beside it takes the
+  second crate.
+
 - **Assigning, from the post only (Ian):** select units in the view and right-click a station. A new `OrderKind.WORK`
   is appended at the end, since the network form is the ordinal. The unit's role becomes `RoleKind.WORKER`, and the
   station's position is saved on it as an attachment. Release clears both and the unit goes back to its default role.
@@ -112,6 +133,20 @@ holds blocks. The mark is texture, not the carved-text renderer.
 ### 4. Employment and wages (Exile Commons)
 
 Commons can't depend on Command (Command links Commons), so Commons owns the bookkeeping and Command calls it:
+
+Built in #690 (`libs/exile-rules` `rules/work/Wages`; `exile_commons` `town/Employment`, `world/Payroll`,
+`Settlement.hire`/`release`/`wage`; Command's `compat/CommonsRoles.payday`). What landed, and the defaults it took:
+
+- Payday is asked for, not scheduled: before each stretch of work the worker asks `Payroll.payday`. The first ask of
+  a day takes the wage. A day counts from sunrise (`dayTime / 24000`). Coins that arrive later the same day still pay
+  for it, so stocking a crate late doesn't lose the day. A failed payday counts toward quitting once a day, however
+  often it is tried (`Wages.Account.settle`, unit-tested).
+- Coins are taken smallest first, and only good ones (forged coins are left in the crate). The change goes back into
+  the in crates as the fewest coins. A townsperson no town has on its books works unpaid, since nobody could pay them.
+- While hired they are left out of the job market, the watch and their trade's daily output, and `FolkDay`'s
+  work-phase leash points at the station.
+- Quitting: the worker says so aloud (`Cue.say`, `exile_commons.work.quit`). The line in the employer's Ledger Notes
+  waits for #694, since Notes hold only hint text today.
 
 - `Settlement.hire(person, station, employer)` / `release(person)`. A hired person is left out of the daily job
   choice, the way `Duties` leaves out guards, and `FolkDay`'s work-phase leash points at the station instead of a POI.
@@ -136,6 +171,20 @@ After loose items, a hauler has two more jobs:
    ingredients for a stack of the result. Haulers bring those without a sample on the *in* crate.
 
 The tuff golem's carry duty (`automata/Porter`) stays as it is in this pass.
+
+Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`takeOut`/`fill`; Core's
+`WorkCrates.near`; test `role/CrateHaulGameTest`). What landed, and the defaults it took:
+
+- A hauler takes the first job it finds, in this order: a loose item, an *out* crate that holds anything, then an *in*
+  crate short of a stack of its sample that the stores can top up. Crates count only within 24 blocks of the hauler
+  and inside a town. Each crate is claimed while a hauler is on its way, so two don't go for the same one.
+- An *out* crate is emptied a stack per trip, into the stores round home (else the town's centre). An *in* crate gets
+  up to the stack it is short of, as much as the stores have, matched by item. A coin works as a sample like
+  anything else, so a crate sampled with copper keeps a worker's wages stocked.
+- Work Crates are not stores: only blocks tagged `exile_core:items_only` are, so a hauler never fills an *in* crate
+  from another crate or stores into one.
+- Not built: beside a crafting station, the *out* crate's sample naming the *in* crate's needs. That comes with the
+  crafting stations (#693).
 
 ## Feedback
 

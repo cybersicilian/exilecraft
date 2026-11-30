@@ -614,6 +614,13 @@
       "where": "the Ice Maze, on frozen oceans"
     },
     {
+      "id": "alexscaves:gloomoth",
+      "name": "Gloomoth",
+      "holder": "jar",
+      "where": "the Forlorn Hollows, drawn to light",
+      "gild": true
+    },
+    {
       "id": "crittersandcompanions:dragonfly",
       "name": "Dragonfly",
       "holder": "jar",

@@ -17,15 +17,6 @@
   "tier": "raw",
   "group": "fruit"
  },
- "fruitsdelight:cranberry": {
-  "calories": 80,
-  "carbs": 4,
-  "protein": 0,
-  "fat": 0,
-  "vitamins": 6,
-  "tier": "raw",
-  "group": "fruit"
- },
  "fruitsdelight:fig": {
   "calories": 80,
   "carbs": 4,

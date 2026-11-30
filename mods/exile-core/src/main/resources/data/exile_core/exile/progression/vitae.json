@@ -361,51 +361,33 @@
     },
     {
       "id": "neovitae:blood_orb_apprentice",
-      "act": 5,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 30,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_orb_archmage",
-      "act": 8,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 55,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_orb_magician",
-      "act": 6,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 38,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_orb_master",
-      "act": 7,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 46,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_orb_transcendent",
-      "act": 9,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 65,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_orb_weak",
-      "act": 5,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 30,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_pearl",
@@ -998,10 +980,8 @@
     },
     {
       "id": "neovitae:dungeon_ore",
-      "act": 8,
-      "change": "keep",
-      "skill": "mining",
-      "level": 55
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:dungeon_pillar_cap",
@@ -1694,9 +1674,8 @@
     },
     {
       "id": "neovitae:hellforged_block",
-      "act": 7,
-      "change": "keep",
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:hellforged_dust",
@@ -1785,11 +1764,8 @@
     },
     {
       "id": "neovitae:ingot_hellforged",
-      "act": 7,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 46,
-      "station": "exile:forge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:input_routing_node",
@@ -2570,14 +2546,13 @@
     },
     {
       "id": "neovitae:raw_demonite",
-      "act": 7,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:raw_demonite_block",
-      "act": 7,
-      "change": "keep",
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:raw_spiritus",
@@ -3030,8 +3005,8 @@
     },
     {
       "id": "neovitae:sigil_void",
-      "act": 5,
-      "change": "recipe",
+      "act": -1,
+      "change": "cut",
       "skill": "arcana",
       "level": 30,
       "station": "ars_nouveau:enchanting_apparatus"

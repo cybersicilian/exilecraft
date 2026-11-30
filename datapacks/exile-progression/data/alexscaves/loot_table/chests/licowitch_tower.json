@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 2, frontier Act 3, hardlands Act 5, outlands Act 7).",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 2, frontier Act 4, hardlands Act 5, outlands Act 7).",
   "pools": [
     {
       "name": "licowitch_tower",
@@ -267,13 +267,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:disc_fragment_tasty",
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -281,13 +283,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:candy_cane",
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
           "weight": 30,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -295,13 +299,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:peppermint_powder",
+          "type": "minecraft:tag",
+          "name": "c:ingots/rose_gold",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -309,37 +315,42 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:gumball_pile",
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
             }
           ]
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:purple_soda_bottle",
-          "weight": 6
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:caramel_apple",
-          "weight": 6
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:sundrop",
-          "weight": 6
         },
         {
           "type": "minecraft:tag",
           "name": "c:ingots/lead",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/rose_gold",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -354,8 +365,9 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:radiant_essence",
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true,
           "weight": 3
         },
         {
@@ -369,13 +381,15 @@
           "weight": 14
         },
         {
-          "type": "item",
-          "name": "alexscaves:vanilla_ice_cream_scoop",
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
           "weight": 8,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -383,13 +397,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:chocolate_ice_cream_scoop",
+          "type": "minecraft:tag",
+          "name": "c:ingots/rose_gold",
+          "expand": true,
           "weight": 8,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -397,13 +413,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:sweetberry_ice_cream_scoop",
+          "type": "minecraft:tag",
+          "name": "c:ingots/gold",
+          "expand": true,
           "weight": 8,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -411,13 +429,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:hot_chocolate_bottle",
+          "type": "minecraft:tag",
+          "name": "c:ingots/lead",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -425,13 +445,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:purple_soda_bottle_rocket",
+          "type": "minecraft:tag",
+          "name": "c:ingots/silver",
+          "expand": true,
           "weight": 5,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -535,13 +557,14 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:disc_fragment_tasty",
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -549,13 +572,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:candy_cane",
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
           "weight": 30,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -563,13 +588,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:peppermint_powder",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -577,13 +604,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:gumball_pile",
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -591,23 +620,25 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:purple_soda_bottle",
-          "weight": 6
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:caramel_apple",
-          "weight": 6
-        },
-        {
-          "type": "item",
-          "name": "alexscaves:sundrop",
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 6
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/electrum",
+          "name": "c:rods/blaze",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
           "expand": true,
           "weight": 5,
           "functions": [
@@ -622,8 +653,8 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:radiant_essence",
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 3
         },
         {
@@ -637,13 +668,15 @@
           "weight": 14
         },
         {
-          "type": "item",
-          "name": "alexscaves:vanilla_ice_cream_scoop",
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
           "weight": 8,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -651,13 +684,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:chocolate_ice_cream_scoop",
+          "type": "minecraft:tag",
+          "name": "c:nuggets/steel",
+          "expand": true,
           "weight": 8,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -665,13 +700,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:sweetberry_ice_cream_scoop",
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
           "weight": 8,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -679,13 +716,14 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:hot_chocolate_bottle",
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
           "weight": 10,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
               }
@@ -693,13 +731,15 @@
           ]
         },
         {
-          "type": "item",
-          "name": "alexscaves:purple_soda_bottle_rocket",
+          "type": "minecraft:tag",
+          "name": "c:rods/blaze",
+          "expand": true,
           "weight": 5,
           "functions": [
             {
-              "function": "set_count",
+              "function": "minecraft:set_count",
               "count": {
+                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
               }
@@ -733,8 +773,8 @@
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 10,
-                "max": 30
+                "min": 15,
+                "max": 40
               }
             }
           ]
@@ -763,7 +803,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 2
+                "max": 3
               }
             }
           ]
@@ -773,7 +813,7 @@
       "conditions": [
         {
           "condition": "minecraft:random_chance",
-          "chance": 0.5
+          "chance": 0.6
         },
         {
           "condition": "exile_wilderness:ring",

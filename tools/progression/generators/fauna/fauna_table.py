@@ -211,6 +211,7 @@ DEDUPE = {
     "naturalist:caterpillar": "Bok's butterflies' caterpillars",
     "naturalist:rat": "exile_legends:rat (the settlement pest)",
     "naturalist:crab": "friendsandfoes:crab (claws extend reach)",
+    "naturalist:turkey": "hybrid_birds:turkey (the live bird; Autumnity's roast is the dish, #657)",
 }
 
 # Item calls: (glob or id, change, act, gate, replaced_by, notes). Later rows win.
@@ -330,6 +331,12 @@ ENCHANTMENTS = [
     ("enderzoology", "decay", "tconstruct:necrotic"), ("enderzoology", "withering", ""),
     ("alexsmobs", "board_return", ""), ("alexsmobs", "lavawax", ""), ("alexsmobs", "serpentfriend", ""),
     ("alexsmobs", "straddle_jump", ""),
+]
+
+# Recipes switched off whose output stays: (namespace, recipe path, name, replaced_by, why).
+RECIPES = [
+    ("alexsmobs", "kangaroo_hide_to_leather", "Leather from kangaroo hide", "minecraft:leather",
+     "Hides are raw hides (#exile_core:raw_hides): barked with two bark strips, dried to leather"),
 ]
 
 # Food: id -> (calories, carbs, protein, fat, vitamins, tier, group, poison). Scaled to vanilla's rows.

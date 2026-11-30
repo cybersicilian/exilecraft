@@ -41,7 +41,7 @@ ae2,ae2:condenser,Matter Condenser,,8,"Platinum (Act 8, Hardmode)",exile:grand_a
 ae2,ae2:matter_ball,Matter Ball,,8,Matter condenser (Act 8),exile:engineering_bench,engineering,55,keep,none,,
 ae2,ae2:singularity,Singularity,,8,Matter condenser (Act 8),exile:engineering_bench,engineering,55,keep,none,,
 ae2,ae2:quantum_entangled_singularity,Quantum Entangled Singularity,,9,Singularity and ender dust in an explosion,exile:engineering_bench,engineering,65,keep,none,,
-ae2,ae2:quantum_ring,ME Quantum Ring,,9,"Prometheum (Act 9, Second Starfall)",exile:engineering_bench,engineering,65,gate,datapack,,
+ae2,ae2:quantum_ring,ME Quantum Ring,,9,"Prometheum (Act 9, Second Starfall); CelesTech quantum circuit",exile:engineering_bench,engineering,65,gate,datapack,,Engineering weave (#759): a CelesTech quantum circuit (Act 9) in place of the energy cell; the bridge reaches other worlds with the space tier's part.
 ae2,ae2:quantum_link,ME Quantum Link Chamber,,9,Fluix pearls and quartz glass; useless without the Act 9 rings,exile:grand_assembly_table,engineering,65,keep,none,,ring 6 recipe (#700)
 ae2,ae2:wireless_receiver,Wireless Receiver,,9,Prometheum (Act 9),exile:engineering_bench,engineering,65,gate,datapack,,"Gates every wireless terminal, access point and ExtendedAE connector"
 ae2,ae2:wireless_access_point,ME Wireless Access Point,,9,Wireless receiver (Act 9),exile:grand_assembly_table,engineering,65,keep,none,,ring 6 recipe (#700)
@@ -261,14 +261,14 @@ sophisticatedbackpacks,sophisticatedbackpacks:advanced_compacting_upgrade,Advanc
 sophisticatedbackpacks,sophisticatedbackpacks:advanced_tool_swapper_upgrade,Advanced Tool Swapper Upgrade,,6,Diamond (Act 6),exile:loom,tailoring,38,keep,none,,Advanced: more filter slots and automatic use
 sophisticatedbackpacks,sophisticatedbackpacks:advanced_pump_upgrade,Advanced Pump Upgrade,,6,Diamond (Act 6),exile:loom,tailoring,38,keep,none,,Advanced: more filter slots and automatic use
 sophisticatedbackpacks,sophisticatedbackpacks:advanced_feeding_upgrade,Advanced Feeding upgrade,,6,Diamond (Act 6),exile:loom,tailoring,38,keep,none,,Advanced: more filter slots and automatic use
-sophisticatedbackpacks,sophisticatedbackpacks:auto_smelting_upgrade,Auto-smelting Upgrade,,6,Diamond (Act 6),exile:loom,tailoring,38,keep,none,,Advanced: more filter slots and automatic use
+sophisticatedbackpacks,sophisticatedbackpacks:auto_smelting_upgrade,Auto-smelting Upgrade,,-,Cut,,,,cut,datapack,exile_core:blast_furnace,"A portable furnace smelts ore past the hearth and the kiln (#440): one smelter, the Blast Furnace hearth; pottery fires in the kiln"
 sophisticatedbackpacks,sophisticatedbackpacks:auto_smoking_upgrade,Auto-smoking Upgrade,,6,Diamond (Act 6),exile:loom,tailoring,38,keep,none,,Advanced: more filter slots and automatic use
 sophisticatedbackpacks,sophisticatedbackpacks:compacting_upgrade,Compacting Upgrade,,3,"Resonium salts (Act 3), as drawers",exile:loom,tailoring,15,recipe,datapack,,Packing items is paid for with Resonium (#76)
 sophisticatedbackpacks,sophisticatedbackpacks:crafting_upgrade,Crafting Upgrade,,1,"Crafting table, iron",exile:loom,tailoring,5,hook,core-hook,,"2x2 grid, upgradable to 4x4, sized by exile-rules CraftGrid (#96)"
 sophisticatedbackpacks,sophisticatedbackpacks:feeding_upgrade,Feeding Upgrade,,2,Golden food (Act 2),exile:loom,tailoring,10,hook,core-hook,,"Must pick varied meals and respect calories (#21, #95)"
-sophisticatedbackpacks,sophisticatedbackpacks:smelting_upgrade,Smelting Upgrade,,1,A furnace or smoker,exile:loom,tailoring,5,hook,core-hook,,"Burns fuel by the one fuel table in MJ and the heat ladder (#35, #52)"
+sophisticatedbackpacks,sophisticatedbackpacks:smelting_upgrade,Smelting Upgrade,,-,Cut,,,,cut,datapack,exile_core:blast_furnace,"A portable furnace smelts ore past the hearth and the kiln (#440): one smelter, the Blast Furnace hearth; pottery fires in the kiln"
 sophisticatedbackpacks,sophisticatedbackpacks:smoking_upgrade,Smoking Upgrade,,1,A furnace or smoker,exile:loom,tailoring,5,hook,core-hook,,"Burns fuel by the one fuel table in MJ and the heat ladder (#35, #52)"
-sophisticatedbackpacks,sophisticatedbackpacks:*blasting_upgrade,,,-,Cut,,,,cut,datapack,sophisticatedbackpacks:smelting_upgrade,A second portable furnace for the same job
+sophisticatedbackpacks,sophisticatedbackpacks:*blasting_upgrade,,,-,Cut,,,,cut,datapack,exile_core:blast_furnace,A second portable furnace; the hearth is the one smelter (#440)
 sophisticatedbackpacks,sophisticatedbackpacks:*alchemy_upgrade,,,-,Cut,,,,cut,datapack,Exile Core flasks,Potion automation; flasks are Core's
 sophisticatedbackpacks,sophisticatedbackpacks:anvil_upgrade,Anvil Upgrade,,-,Cut,,,,cut,datapack,exile:forge,One anvil; combining is the Tinkers worktable
 sophisticatedbackpacks,sophisticatedbackpacks:smithing_upgrade,Smithing Upgrade,,-,Cut,,,,cut,datapack,exile:forge,Smithing happens at the forge

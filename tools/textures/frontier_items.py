@@ -11,6 +11,8 @@ darkest shade of each sprite's own material, never black.
 - Tuned Core: a Resonance sphere, a tone ring pulsing out from its heart over 5 frames.
 - Ledger: Housing: a leather ledger with a parchment label (a house in ink) and a brass strap.
 - Cast Key: an iron key with a brass bow, the brass of the Cast Lock's cross.
+- The boss summons and drops (tuning fork, storm lens, orrery gimbal, Regent's ember, cinderite ingot, kindled
+  crucible) are in frontier_relics.py (#250).
 Animation strips keep their shipped frame counts (the .png.mcmeta files are not touched).
 
     python3 tools/textures/frontier_items.py                      # write the textures
@@ -33,6 +35,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from core_items_art import DIGITS, Legend, pal  # noqa: E402
 from pixel_style import N, Canvas  # noqa: E402
 from sprite_kit import ascii_canvas, hotbar, review_sheet, rims, stack  # noqa: E402
+
+import frontier_relics as relics  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -280,11 +284,14 @@ def sprites() -> dict[str, Image.Image]:
     scorch, glow = scorchsteel()
     singles: dict[str, Callable[[], Canvas]] = {
         "bellbronze_ingot": bellbronze_ingot, "bell_shard": bell_shard, "housing_ledger": housing_ledger,
-        "cast_key": cast_key,
+        "cast_key": cast_key, "cracked_tuning_fork": relics.cracked_tuning_fork, "storm_lens": relics.storm_lens,
+        "orrery_gimbal": relics.orrery_gimbal, "regents_ember": relics.regents_ember,
+        "cinderite_ingot": lambda: relics.cinderite_ingot(ingot("cinderite", BELL_SHADES)),
     }
     out = {name: fn().render(RAMPS) for name, fn in singles.items()}
     out.update(scorchsteel_ingot=strip(scorch), scorchsteel_ingot_glow=strip(glow),
-               keepers_crucible=strip(keepers_crucible()), tuned_core=strip(tuned_core()))
+               keepers_crucible=strip(keepers_crucible()), tuned_core=strip(tuned_core()),
+               kindled_crucible=strip(relics.kindle(keepers_crucible())))
     return out
 
 
@@ -292,6 +299,8 @@ COMPARE = {
     "bellbronze_ingot": ["gold_ingot", "copper_ingot"], "scorchsteel_ingot": ["netherite_ingot", "iron_ingot"],
     "bell_shard": ["prismarine_shard"], "keepers_crucible": ["lava_bucket"], "tuned_core": ["heart_of_the_sea"],
     "housing_ledger": ["book"], "cast_key": ["trial_key"], "cracked_tuning_fork": ["brush"],
+    "storm_lens": ["spyglass"], "orrery_gimbal": ["clock_00"], "regents_ember": ["blaze_powder"],
+    "cinderite_ingot": ["brick", "copper_ingot"], "kindled_crucible": ["lava_bucket"],
 }
 
 
@@ -333,6 +342,7 @@ def main() -> None:
     imgs = sprites()
     for name, im in imgs.items():
         im.save(OUT / f"{name}.png")
+    relics.block_maps(OUT.parent / "block")
     if args.sheet:
         build_sheet(imgs, args.sheet)
     print(f"{len(imgs)} sprites -> {OUT}")

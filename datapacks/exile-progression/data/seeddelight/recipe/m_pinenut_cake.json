@@ -1,0 +1,16 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "alexscaves:pine_nuts"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "seeddelight:pinenut_cake"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

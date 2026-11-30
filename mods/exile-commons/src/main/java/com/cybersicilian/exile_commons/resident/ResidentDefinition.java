@@ -1,6 +1,8 @@
 package com.cybersicilian.exile_commons.resident;
 
+import com.cybersicilian.exile_commons.town.Needs;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import java.util.Optional;
@@ -17,7 +19,39 @@ import net.minecraft.util.ExtraCodecs;
 public record ResidentDefinition(String name, int order, Optional<ResourceLocation> skin, boolean slim, Optional<String> profession,
                                  String room, Optional<ResourceLocation> workBlock, Arrival arrival,
                                  List<Service> service, List<String> goods, List<Ware> wares, Dialogue dialogue,
-                                 Optional<Bound> bound, List<String> likes, List<String> dislikes, Optional<VerbSpec> verb) {
+                                 Optional<Bound> bound, Traits traits) {
+    private static final Codec<Double> WEIGHT = Codec.doubleRange(0, 10);
+    /** {@code "needs": {"safety": 2}}: each need's weight on mood, default 1 (Needs.Weights). */
+    public static final Codec<Needs.Weights> NEEDS = RecordCodecBuilder.create(i -> i.group(
+            WEIGHT.optionalFieldOf("food", 1.0).forGetter(Needs.Weights::food),
+            WEIGHT.optionalFieldOf("home", 1.0).forGetter(Needs.Weights::home),
+            WEIGHT.optionalFieldOf("work", 1.0).forGetter(Needs.Weights::work),
+            WEIGHT.optionalFieldOf("safety", 1.0).forGetter(Needs.Weights::safety),
+            WEIGHT.optionalFieldOf("community", 1.0).forGetter(Needs.Weights::community)
+    ).apply(i, Needs.Weights::new));
+
+    /**
+     * Who they are, read from the same JSON object as the rest (a map codec, so no nesting): their likes and
+     * dislikes, their verb, and how much each need weighs on their mood. A record of its own because one
+     * RecordCodecBuilder takes at most 16 fields.
+     */
+    public record Traits(List<String> likes, List<String> dislikes, Optional<VerbSpec> verb, Needs.Weights needs) {
+        public static final MapCodec<Traits> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                Codec.STRING.listOf().optionalFieldOf("likes", List.of()).forGetter(Traits::likes),
+                Codec.STRING.listOf().optionalFieldOf("dislikes", List.of()).forGetter(Traits::dislikes),
+                VerbSpec.CODEC.optionalFieldOf("verb").forGetter(Traits::verb),
+                NEEDS.optionalFieldOf("needs", Needs.Weights.EVEN).forGetter(Traits::needs)
+        ).apply(i, Traits::new));
+    }
+
+    public List<String> likes() { return traits.likes(); }
+
+    public List<String> dislikes() { return traits.dislikes(); }
+
+    public Optional<VerbSpec> verb() { return traits.verb(); }
+
+    public Needs.Weights needs() { return traits.needs(); }
+
     public static final Codec<ResidentDefinition> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("name").forGetter(ResidentDefinition::name),
             Codec.INT.optionalFieldOf("order", 100).forGetter(ResidentDefinition::order),
@@ -32,9 +66,7 @@ public record ResidentDefinition(String name, int order, Optional<ResourceLocati
             Ware.CODEC.listOf().optionalFieldOf("wares", List.of()).forGetter(ResidentDefinition::wares),
             Dialogue.CODEC.optionalFieldOf("dialogue", new Dialogue(List.of(), List.of(), List.of())).forGetter(ResidentDefinition::dialogue),
             Bound.CODEC.optionalFieldOf("bound").forGetter(ResidentDefinition::bound),
-            Codec.STRING.listOf().optionalFieldOf("likes", List.of()).forGetter(ResidentDefinition::likes),
-            Codec.STRING.listOf().optionalFieldOf("dislikes", List.of()).forGetter(ResidentDefinition::dislikes),
-            VerbSpec.CODEC.optionalFieldOf("verb").forGetter(ResidentDefinition::verb)
+            Traits.MAP_CODEC.forGetter(ResidentDefinition::traits)
     ).apply(i, ResidentDefinition::new));
 
     /**

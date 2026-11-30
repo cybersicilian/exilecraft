@@ -1,7 +1,10 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:orange_cushion",
+    {
+      "id": "dustydecorations:orange_cushion",
+      "required": false
+    },
     "minecraft:orange_wool"
   ]
 }

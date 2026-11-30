@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_tinkers.vise;
 
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import java.util.ArrayList;
@@ -53,7 +54,7 @@ public class ViseBlockEntity extends BlockEntity {
         if (clamped.isEmpty()) {
             return !Vise.fitters(stack).isEmpty();
         }
-        return laid.isEmpty() && Vise.fitter(clamped, stack).isPresent();
+        return laid.isEmpty() && (GunWear.mends(clamped, stack) || Vise.fitter(clamped, stack).isPresent());
     }
 
     /** Clamps the stack (one of it) in the empty jaws. */
@@ -84,6 +85,14 @@ public class ViseBlockEntity extends BlockEntity {
 
     /** A hammer blow: seats the laid fitting. True when it struck something (and so wears the hammer). */
     public boolean strike(ServerPlayer player) {
+        if (GunWear.mends(clamped, laid)) {   // a worn gun and its barrel's metal: the bore is dressed (#491)
+            GunWear.mend(clamped);
+            laid = ItemStack.EMPTY;
+            level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.0F);
+            Cue.done(player.serverLevel(), worldPosition);
+            sync();
+            return true;
+        }
         Optional<ItemFitter> fitter = Vise.fitter(clamped, laid);
         if (laid.isEmpty() || fitter.isEmpty() || !fitter.get().seat(clamped, laid, player)) {
             Cue.no(player, worldPosition);

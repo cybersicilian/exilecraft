@@ -4,7 +4,7 @@
       "tag": "c:rods/blaze"
     },
     "d": {
-      "item": "minecraft:dispenser"
+      "item": "create:deployer"
     },
     "e": {
       "item": "goety:fireball_focus"

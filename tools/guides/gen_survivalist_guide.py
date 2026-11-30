@@ -47,11 +47,11 @@ PAGES = [
      "Cooked goes further than raw, and the body pays you back for variety: eat a different dish each time. "
      "Keep a fire or a torch close after dark."),
     ("Clay",
-     "Dig a clay block for four balls. Sneak-use a ball on flat ground to start a piece. Then: use with an empty "
-     "hand for the next form (the bar names it). Use with clay to add. Attack to pinch some off."),
+     "Dig a clay block for four balls. Sneak-use a ball on flat ground to start a piece. Use with both hands empty "
+     "for the next form, sneak-use for the one before. Use with clay in either hand to add. Attack to pinch."),
     ("Reading the Clay",
-     "The pale ghost is the layer you are on; red is clay out of place. Finish a layer and the next one shows. "
-     "Match them all and the piece pops free. Keep clay in hand: an empty use changes the form."),
+     "The pale ghost is the layer you are on, the fainter one above it the rest of the piece; red is clay out of "
+     "place. Match every layer and the piece pops free, with any whole ball it didn't need."),
     ("The Forms",
      "In turn: axe mould, blade mould, bowl, bricks, clay cauldron, cooking pot, crock, crucible (4 balls), "
      "flower pot, ingot mould, pick mould (8 balls), shingles, storage jar. Then round again."),
@@ -70,6 +70,10 @@ PAGES = [
     ("Keeping Things",
      "Baskets, pots and chests hold loose things only. Plant four stick posts at the corners of a square and rope "
      "them with cordage: blocks set down inside are stored and counted."),
+    # new pages go last: a book already handed out keeps its page count, so its pages stay in place (#370)
+    ("Going",
+     "When you need to go, use a composter with an empty hand while sneaking, or a clay toilet. Wait too long and "
+     "you soil yourself: wash in water or rain. Night soil feeds a crop like weak bone meal."),
 ]
 
 BOOK = Book(

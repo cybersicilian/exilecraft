@@ -1,8 +1,9 @@
 package com.cybersicilian.exile_core.pollution;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -35,8 +36,10 @@ public final class ScrubberBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         double air = PollutionService.INSTANCE.airAt(level, pos);
-        player.displayClientMessage(Component.translatable("exile_core.pollution.air_here", String.format("%.1f", air),
-                String.format("%.0f", 100 * PollutionTable.INSTANCE.effects().pressure(air))), true);
+        // The air here at a glance: a life dial, full when clean, emptying as the pollution's pressure rises.
+        if (player instanceof ServerPlayer sp) {
+            Cue.glance(sp, pos, Cue.Gauge.LIFE, 1 - PollutionTable.INSTANCE.effects().pressure(air));
+        }
         return InteractionResult.CONSUME;
     }
 }

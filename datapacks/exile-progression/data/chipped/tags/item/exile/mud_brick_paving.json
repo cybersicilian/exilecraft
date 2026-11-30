@@ -1,15 +1,45 @@
 {
   "replace": true,
   "values": [
-    "mcwpaths:mud_brick_basket_weave_paving",
-    "mcwpaths:mud_brick_clover_paving",
-    "mcwpaths:mud_brick_crystal_floor",
-    "mcwpaths:mud_brick_diamond_paving",
-    "mcwpaths:mud_brick_dumble_paving",
-    "mcwpaths:mud_brick_flagstone",
-    "mcwpaths:mud_brick_honeycomb_paving",
-    "mcwpaths:mud_brick_running_bond",
-    "mcwpaths:mud_brick_square_paving",
-    "mcwpaths:mud_brick_windmill_weave"
+    {
+      "id": "mcwpaths:mud_brick_basket_weave_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_clover_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_diamond_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_dumble_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_honeycomb_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_square_paving",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_windmill_weave",
+      "required": false
+    }
   ]
 }

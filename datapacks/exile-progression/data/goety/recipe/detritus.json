@@ -15,7 +15,7 @@
   ],
   "result": {
     "count": 4,
-    "item": "goety:detritus"
+    "id": "goety:detritus"
   },
   "type": "minecraft:crafting_shapeless"
 }

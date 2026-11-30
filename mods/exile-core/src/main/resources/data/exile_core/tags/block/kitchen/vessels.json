@@ -8,6 +8,10 @@
     {
       "id": "vinery:fermentation_barrel",
       "required": false
+    },
+    {
+      "id": "farmersdelight:cooking_pot",
+      "required": false
     }
   ]
 }

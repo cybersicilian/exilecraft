@@ -41,7 +41,7 @@ public final class RaidDirector {
     private RaidDirector() {
     }
 
-    /** Adds a pressure source (Exile Core's pollution, later). Sources add up. */
+    /** Adds a pressure source (RaidsInit adds pollution). Sources add up. */
     public static void addSource(ThreatPressure source) {
         SOURCES.add(source);
     }

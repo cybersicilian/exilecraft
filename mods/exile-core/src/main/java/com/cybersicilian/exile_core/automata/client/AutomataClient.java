@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
@@ -23,11 +24,16 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
  * isn't drawn.
  */
 public final class AutomataClient {
-    /** Where the cell sits on each golem, in that model's pixels (y is down, +z is the back). */
+    /**
+     * Where the cell sits on each golem, in that model's pixels, +z the back. Vanilla-style models: y is down from the
+     * part. GeckoLib models ({@link GeoCellOnBackLayer}): the last part is the bone, y is up in model space.
+     */
     static final Map<String, Placement> BACKS = Map.of(
             "minecraft:iron_golem", new Placement(List.of("body"), 0f, 2f, 6f, 0.6f),
             "friendsandfoes:copper_golem", new Placement(List.of("body"), 0f, -2.5f, 2.6f, 0.35f),
-            "friendsandfoes:tuff_golem", new Placement(List.of("body"), 0f, -8f, 4.6f, 0.45f));
+            "friendsandfoes:tuff_golem", new Placement(List.of("body"), 0f, -8f, 4.6f, 0.45f),
+            // Body cube spans y 6-15, back face z 2.5; the oar rides the back at x 3-5, so the cell sits on the centre line
+            "dustydecorations:nautilus_golem", new Placement(List.of("Body"), 0f, 11f, 3.4f, 0.45f));
 
     private AutomataClient() {}
 
@@ -48,7 +54,7 @@ public final class AutomataClient {
         if (e.getRenderer(type) instanceof LivingEntityRenderer r && r.getModel() instanceof HierarchicalModel<?>) {
             LivingEntityRenderer<LivingEntity, HierarchicalModel<LivingEntity>> lr = r;
             lr.addLayer(new CellOnBackLayer<>(lr, at));
-        } else {
+        } else if (!(ModList.get().isLoaded("geckolib") && GeoCellOnBackLayer.addTo(e.getRenderer(type), at))) {
             ExileCore.LOGGER.warn("Automata: no model to hang a cell on for {}", BuiltInRegistries.ENTITY_TYPE.getKey(type));
         }
     }

@@ -50,6 +50,7 @@
     "create:mechanical_crafting/extendo_grip",
     "create:mechanical_crafting/potato_cannon",
     "create:milling/compat/ae2/ender_pearl",
+    "create:milling/compat/ae2/fluix_crystal",
     "create:milling/crushed_raw_copper",
     "create:milling/crushed_raw_gold",
     "create:milling/crushed_raw_iron",
@@ -63,6 +64,7 @@
     "create:splashing/dirty_gold_dust",
     "create:splashing/dirty_iron_dust",
     "create:splashing/dirty_tungsten_dust",
-    "create:splashing/dirty_zinc_dust"
+    "create:splashing/dirty_zinc_dust",
+    "create:sweet_roll"
   ]
 }

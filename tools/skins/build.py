@@ -56,6 +56,12 @@ def outfit_image(name: str, slim: bool = False) -> Image.Image:
     return L.render(RAMPS)
 
 
+def accent_image(name: str) -> Image.Image:
+    L = Layer()
+    D.ACCENT_DESIGNS[name](L, SEED + 700 + sorted(D.ACCENT_DESIGNS).index(name) * 13)
+    return L.render(RAMPS)
+
+
 def png(img: Image.Image) -> bytes:
     buf = io.BytesIO()
     img.save(buf, "PNG", optimize=True)
@@ -94,8 +100,14 @@ def outputs() -> dict[Path, bytes]:
                                    **weights(pair)})
         return looks
 
+    accents = {}
+    for village, entries in D.ACCENTS.items():
+        accents[village] = []
+        for n, pair in entries:
+            out[COMMONS / f"textures/entity/folk/accent/{n}.png"] = png(accent_image(n))
+            accents[village].append({"texture": tex("exile_commons", f"accent/{n}"), **weights(pair)})
     commons = {"bodies": bodies, "hair": hairs, "hair_colours": colours,
-               "outfits": outfits("exile_commons", D.TOWNSFOLK, COMMONS)}
+               "outfits": outfits("exile_commons", D.TOWNSFOLK, COMMONS), "accents": accents}
     legends = {"outfits": outfits("exile_legends", D.TRAVELLERS, LEGENDS)}
     out[COMMONS / "exile_looks/townsfolk.json"] = (json.dumps(commons, indent=2) + "\n").encode()
     out[LEGENDS / "exile_looks/travellers.json"] = (json.dumps(legends, indent=2) + "\n").encode()

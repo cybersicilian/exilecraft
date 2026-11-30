@@ -3,7 +3,7 @@
 
     python3 tools/progression/generators/nature/mystical_agriculture.py [PATH/TO/MysticalAgriculture-1.21.1-*.jar]
 
-Rewrites only its own output (run tools/progression/build.py afterwards):
+Rewrites only its own output (run tools/progression/build.py --write afterwards):
   - docs/progression/ledger/nature.csv: the mysticalagriculture and cucumber rows (other rows untouched)
   - datapacks/exile-progression/data/mysticalagriculture/recipe/: cut recipes and the Act 7/8 rewrites
   - mods/exile-core/.../data/exile_core/exile/skill_xp/mysticalagriculture.json: Farming XP per crop tier
@@ -62,25 +62,61 @@ MOB_CROPS = {"armadillo", "basalz", "blaze", "blitz", "blizz", "breeze", "chicke
              "ghast", "phantom", "pig", "rabbit", "sheep", "skeleton", "slime", "spider", "squid", "turtle",
              "wither_skeleton", "zombie"}
 CUT_CROPS = MOB_CROPS | {"experience", "soulium"}
+# Crops whose material the pack lacks (its mod is not installed, or its c: tag is empty) or has cut, merged or hidden.
+# MA disables an infusion whose material tag is empty, but a cut material's item still exists, so the data pack turns
+# off each of these crops' infusion and grist recipes and the ledger hides them (weave pass, 2026-11-29).
+_ABSENT = ("apatite aquamarine blazing_crystal compressed_iron cyanite draconium energized_steel enderium "
+           "flux_infused_gem flux_infused_ingot fluorite hop_graphite lumium marble menril niotic_crystal osmium "
+           "peridot quartz_enriched_iron refined_glowstone refined_obsidian rock_crystal rubber ruby sapphire signalum "
+           "spirited_crystal starmetal uraninite yellorium copper_alloy").split()
+_CUT_MATERIAL = {  # crop -> the pack's ruling on its material
+    **{c: "Ender IO keeps only its conduits; its alloys are cut (wiring)" for c in (
+        "conductive_alloy", "dark_steel", "end_steel", "energetic_alloy", "grains_of_infinity", "pulsating_alloy",
+        "redstone_alloy", "soularium", "vibrant_alloy")},
+    "constantan": "TFMG's constantan is cut (materials)", "iridium": "Iridium has no source in the pack (hidden, Act 9)",
+    "emerald": "No emeralds (rule 8): money is the four coins", "pig_iron": "Pig iron is merged into cast iron; the iron crop covers it",
+}
+HIDDEN_CROPS = {**{c: "No such material in the pack (its mod is absent or its tag is empty)" for c in _ABSENT}, **_CUT_MATERIAL}
+# A crop is never reachable before its material (rule 3): crop -> (act, Farming level) where the material is later
+# than the crop's grade.
+ACT_OVERRIDE = {"aluminum": (9, 65)}
 
 CUT_ID = re.compile(
     r"_(axe|pickaxe|shovel|hoe|sword|helmet|chestplate|leggings|boots|bow|crossbow|fishing_rod|staff|scythe|sickle|shears)$"
     r"|_(ingot|nugget|gemstone|ingot_block|gemstone_block|upgrade|ore)$|.+_watering_can$|soul|witherproof|^awaken"
     r"|^(augment|unattuned_augment|upgrade_base|tinkering_table|essence_vessel|cognizant_dust|enchanter|furnace"
     r"|seed_reprocessor|infusion_crystal|master_infusion_crystal|experience_capsule|experience_droplet|blank_skull"
-    r"|blank_record|guide_book)$|^(prudentium|tertium|imperium|supremium)_growth_accelerator$")
+    r"|blank_record|guide_book)$|^(prudentium|tertium|imperium|supremium)_growth_accelerator$|_augment$")
 CUT_PATH = re.compile(r"^(augment|gear|enchanter|soulium_spawner|souls)/|soul|guide_book|c:ores/(inferium|prosperity|soulium)")
 CUT_TYPES = {f"{NS}:{t}" for t in ("soul_extraction", "reprocessor", "enchanter", "soulium_spawner", "awakening")}
 CUT_GROUPS = [  # ledger rows for the cut ids, by glob
     ("*_sword", "Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",
      "Tinkers tools (rule 6)", ["_axe", "_pickaxe", "_shovel", "_hoe", "_sword", "_helmet", "_chestplate", "_leggings",
-                                "_boots", "_bow", "_crossbow", "_fishing_rod", "_staff", "_scythe", "_sickle", "_shears"]),
+                                "_boots", "_bow", "_crossbow", "_fishing_rod", "_staff", "_scythe", "_sickle", "_shears",
+                                "_pulling_*", "_cast", "_arrow", "_firework"]),
+    ("*_augment", "Augments for essence gear", "Tinkers modifiers (rule 6)", ["_augment"]),
     ("*_ingot", "Essence ingots, nuggets, gemstones and their blocks", "Tinkers materials (rule 6); grist blocks",
      ["_ingot", "_nugget", "_gemstone", "_ingot_block", "_gemstone_block"]),
     ("*_upgrade", "Machine and farmland upgrades", "Grades of grist each bring a verb (rule 2)", ["_upgrade", "upgrade_base"]),
     ("*_ore", "Inferium, prosperity and soulium ores", "Star grit from a Nether Star; no ore before Act 7 (rule 5)", ["_ore"]),
     ("soul*", "Souls: soulium, soulstone, soul glass, soul jars, soul daggers, extractor, spawner",
      "Mob drops from hunting; no mob farms in a box", ["soul"]),
+]
+# Ids the jar names only as models or name templates (no lang key of their own), each with its row after the groups.
+EXTRA_ROWS = [  # (id or glob, name, act, change, replaced_by, notes)
+    ("awakened_supremium_*", "Awakened supremium line", "-", "cut", "Tinkers tools (rule 6)", "It only fed gear"),
+    ("experience_capsule*", "Experience capsules", "-", "cut", "Resonance (no vanilla XP)", "Fill levels are model ids"),
+    ("*_growth_accelerator_static", "Growth accelerator (static model)", "-", "cut", f"{NS}:inferium_growth_accelerator", ""),
+    ("inferium_growth_accelerator_static", "Growth accelerator (static model)", 7, "keep", "", "Model of the kept accelerator"),
+    ("essence_*", "Grist model templates (diamond, dust, flame, gem...)", 7, "hide", "", "Item models MA tints per crop; not items"),
+    ("mystical_essence", "Grist name template", 7, "keep", "", "'%s grist': names every crop's grist"),
+    ("mystical_seeds", "Seed name template", 7, "keep", "", "'%s seeds': names every crop's seeds"),
+    ("guide_book", "Mystical Agriculture guide", "-", "cut", "The Ledger (rule 4)", "Guide books are hidden"),
+    ("upgrade_base", "Upgrade base", "-", "cut", "Grades of grist each bring a verb (rule 2)", ""),
+    ("inferium_crop", "Coarse grist crop", 7, "keep", "", "Grows coarse grist"),
+    ("mystical_crop", "Crop name template", 7, "keep", "", "'%s crop': names every resource crop"),
+    ("mystical_resource_crop", "Resource crop name template", 7, "keep", "", ""),
+    ("mystical_mob_crop", "Mob crop name template", "-", "cut", "Mob drops from hunting", "Mob crops are cut"),
 ]
 
 REWRITES: dict[str, dict] = {
@@ -164,7 +200,7 @@ def write_json(path: str, obj) -> None:
         f.write(json.dumps(obj, indent=2) + "\n")
 
 
-def datapack(z: zipfile.ZipFile, cut: set[str]) -> tuple[int, list[str]]:
+def datapack(z: zipfile.ZipFile, cut: set[str], hidden: set[str]) -> tuple[int, list[str]]:
     """Cut every recipe that makes, uses or runs on something cut; write the rewrites. Returns (cut count, warnings)."""
     shutil.rmtree(DP, ignore_errors=True)
     n, warn = 0, []
@@ -179,7 +215,7 @@ def datapack(z: zipfile.ZipFile, cut: set[str]) -> tuple[int, list[str]]:
         refs = set(re.findall(rf'"{NS}:([a-z0-9_]+)"', text))
         crops = set(re.findall(rf'"crop":\s*"{NS}:([a-z0-9_]+)"', text))
         rtype = json.loads(text).get("type", "")
-        if refs & cut or crops & CUT_CROPS or rtype in CUT_TYPES or CUT_PATH.search(rel) or CUT_PATH.search(text):
+        if refs & (cut | hidden) or crops & (CUT_CROPS | set(HIDDEN_CROPS)) or rtype in CUT_TYPES or CUT_PATH.search(rel) or CUT_PATH.search(text):
             write_json(os.path.join(DP, rel + ".json"), OFF)
             n += 1
         elif not refs and rtype.startswith("minecraft:crafting") and NS in json.dumps(json.loads(text).get("result", {})):
@@ -238,26 +274,42 @@ def ledger_rows(tiers: dict[str, int], crop_names: dict[str, str], cut: set[str]
         t = TIERS[ti]
         rows.append(row(i, n, "block" if "accelerator" in i or i in ("machine_frame", "harvester") else "item", t.act,
                         f"{t.name}; Farming {t.level}", "recipe", "datapack", "farming", t.level, notes=f"The {t.name.lower()} verb"))
-    for glob_id, name, rb, _ in CUT_GROUPS:
-        rows.append(row(glob_id, name, "item", "-", "Cut", "cut", "datapack", rb=rb))
+    for _, name, rb, suffixes in CUT_GROUPS:
+        for s in suffixes:
+            glob_id = f"*{s}" if s.startswith("_") else "*soul*" if s == "soul" else s
+            rows.append(row(glob_id, name, "item", "-", "Cut", "cut", "datapack", rb=rb))
     grouped = {i for i in cut if any(i.endswith(s) or (s == "soul" and "soul" in i) or i == s for *_, ss in CUT_GROUPS for s in ss)}
     for i in sorted(cut - grouped):
         rows.append(row(i, i.replace("_", " ").capitalize(), "item", "-", "Cut", "cut", "datapack",
                         rb="Infusion altar seeds" if "accelerator" not in i else f"{NS}:inferium_growth_accelerator"))
+    for i, name, act, change, rb, notes in EXTRA_ROWS:
+        rows.append(row(i, name, "item", act, "Cut" if act == "-" else "Model or name of a kept item", change,
+                        "datapack" if change != "keep" else "none", "farming" if act != "-" else "",
+                        TIERS[0].level if act != "-" else "", rb=rb, notes=notes))
     for crop, ti in tiers.items():
         if crop == "inferium":
             continue
         disp = crop_names.get(crop, crop.replace("_", " ").capitalize())
         if crop in CUT_CROPS:
             rb = "Resonance (no vanilla XP)" if crop == "experience" else "Mob drops from hunting"
-            for part in ("seeds", "essence"):
-                rows.append(row(f"{crop}_{part}", f"{disp} {part}", "item", "-", "Cut", "cut", "datapack", rb=rb))
+            for part in ("seeds", "essence", "crop"):
+                rows.append(row(f"{crop}_{part}", f"{disp} {part}", "block" if part == "crop" else "item", "-", "Cut",
+                                "cut", "datapack", rb=rb))
             continue
         t = TIERS[ti]
-        rows.append(row(f"{crop}_seeds", f"{disp} seeds", "item", t.act, f"Infusion: four {crop.replace('_', ' ')} and four "
-                        f"{t.name.lower()} around a seed blank", "keep", skill="farming", level=t.level))
-        rows.append(row(f"{crop}_essence", f"{disp} grist", "item", t.act, f"Grows from {disp.lower()} seeds", "keep",
-                        skill="farming", level=t.level))
+        act, level = ACT_OVERRIDE.get(crop, (t.act, t.level))
+        if crop in HIDDEN_CROPS:
+            for part, kind in (("seeds", "item"), ("essence", "item"), ("crop", "block")):
+                rows.append(row(f"{crop}_{part}", f"{disp} {'grist' if part == 'essence' else part}", kind, act,
+                                "Not offered", "hide", "datapack", notes=HIDDEN_CROPS[crop] + "; infusion and grist recipes off"))
+            continue
+        note = f"Never before its material (Act {act})" if crop in ACT_OVERRIDE else ""
+        rows.append(row(f"{crop}_seeds", f"{disp} seeds", "item", act, f"Infusion: four {crop.replace('_', ' ')} and four "
+                        f"{t.name.lower()} around a seed blank", "keep", skill="farming", level=level, notes=note))
+        rows.append(row(f"{crop}_essence", f"{disp} grist", "item", act, f"Grows from {disp.lower()} seeds", "keep",
+                        skill="farming", level=level, notes=note))
+        rows.append(row(f"{crop}_crop", f"{disp} crop", "block", act, f"Plant {disp.lower()} seeds on farmland", "keep",
+                        skill="farming", level=level, notes=note))
     return rows
 
 
@@ -306,7 +358,7 @@ def lang(src: dict, tiers: dict[str, int]) -> tuple[dict, dict[str, str]]:
 
 def farming_xp(tiers: dict[str, int]) -> dict:
     entries = {f"{NS}:{c}_crop": {"xp": TIERS[t].xp, "calories": 1 + t // 2}
-               for c, t in tiers.items() if c not in CUT_CROPS}
+               for c, t in tiers.items() if c not in CUT_CROPS and c not in HIDDEN_CROPS}
     return {"_note": "Generated by tools/progression/generators/nature/mystical_agriculture.py (#332). Ripe crops only.",
             "skill": "farming", "entries": entries}
 
@@ -324,7 +376,8 @@ def main() -> None:
     tiers = crop_tiers(z)
     cut = {i for i in lang_ids(src) if CUT_ID.search(i)}
     cut |= {f"{c}_{p}" for c in CUT_CROPS for p in ("seeds", "essence")}
-    n, warn = datapack(z, cut)
+    hidden = {f"{c}_{p}" for c in HIDDEN_CROPS for p in ("seeds", "essence")}
+    n, warn = datapack(z, cut, hidden)
     names, crops = lang(src, tiers)
     write_json(LANG, names)
     write_json(XP, farming_xp(tiers))

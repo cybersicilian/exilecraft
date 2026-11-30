@@ -10,7 +10,9 @@ content index (tools/progression/index_pack.sh), the act of each artifact from t
 vanilla ledger's structure rows), and writes overrides into datapacks/exile-progression/data/artifacts/loot_table/:
 each table keeps only the artifacts of its act or earlier, and a roll of the shared table becomes a roll of
 artifacts:exile/act_<n>, the shared table cut down to act n. artifacts:artifact itself is cut to Act 1 (the campsite's).
---check writes nothing and exits 1 when a written file is stale or breaks the rule.
+--check writes nothing and exits 1 when a written file is stale or breaks the rule. A table that
+tools/progression/structure_loot.py has rewritten (its _comment starts with STRUCTURE_MARK) is that tool's: it holds
+the place's loot to its act already, so this leaves it alone.
 """
 import csv, fnmatch, glob, json, os, sys
 
@@ -18,6 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/accessories.csv")
 OUT = os.path.join(ROOT, "datapacks/exile-progression/data/artifacts/loot_table")
 SHARED = "artifacts:artifact"
+STRUCTURE_MARK = "Structure loot (tools/progression/structure_loot.py)"
 
 # Each table's act: the structure's act in docs/progression/ledger/vanilla.csv. Villages are Act 1 (#418: the first
 # artifacts are Act 1, and a plains village's Act 0 is only where the player starts).
@@ -118,10 +121,13 @@ def main(argv):
     files, act = outputs(argv[argv.index("--index") + 1])
     problems = 0
     for path, text in sorted(files.items()):
-        for a in broken(path, text, act):
+        owned = os.path.exists(path) and json.load(open(path, encoding="utf-8")).get("_comment", "").startswith(STRUCTURE_MARK)
+        for a in ([] if owned else broken(path, text, act)):
             print("LATE", os.path.relpath(path, ROOT), a)
             problems += 1
         old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+        if old is not None and json.loads(old).get("_comment", "").startswith(STRUCTURE_MARK):
+            continue  # structure_loot.py owns this table
         if "--check" in argv:
             if old != text:
                 print("STALE", os.path.relpath(path, ROOT))

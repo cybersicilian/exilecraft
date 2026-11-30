@@ -1,0 +1,29 @@
+{
+  "ingredients": [
+    {
+      "item": "deeperdarker:gloomslate_lapis_ore"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "create",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "processingTime": 450,
+  "results": [
+    {
+      "count": 15,
+      "id": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.5,
+      "id": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.125,
+      "id": "deeperdarker:cobbled_gloomslate"
+    }
+  ],
+  "type": "create:crushing"
+}

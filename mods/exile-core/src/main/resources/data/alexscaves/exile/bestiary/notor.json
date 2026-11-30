@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:notor",
+  "kind": "creature",
+  "act": 3,
+  "habitat": [
+    "alexscaves:magnetic_caves"
+  ],
+  "drops": "alexscaves:entities/notor",
+  "lore": "exile_core.bestiary.alexscaves.notor.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.notor.behaviour"
+}

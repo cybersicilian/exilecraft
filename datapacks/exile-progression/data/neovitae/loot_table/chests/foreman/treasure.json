@@ -929,25 +929,24 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true,
+          "weight": 6,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
+                "min": 2,
+                "max": 4
+              }
             }
-          ],
-          "name": "neovitae:ingot_hellforged",
-          "quality": 5,
-          "weight": 6
+          ]
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
+          "name": "c:gems/diamond",
           "expand": true,
           "weight": 4
         }
@@ -985,7 +984,7 @@
       "entries": [
         {
           "type": "minecraft:tag",
-          "name": "c:gems/diamond",
+          "name": "c:ingots/hepatizon",
           "expand": true,
           "functions": [
             {

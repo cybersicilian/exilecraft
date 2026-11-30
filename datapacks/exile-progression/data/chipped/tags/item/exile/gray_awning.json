@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:gray_wool_awning",
-    "supplementaries:awning_gray"
+    {
+      "id": "dustydecorations:gray_wool_awning",
+      "required": false
+    },
+    {
+      "id": "supplementaries:awning_gray",
+      "required": false
+    }
   ]
 }

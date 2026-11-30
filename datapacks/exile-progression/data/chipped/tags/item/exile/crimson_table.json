@@ -1,9 +1,21 @@
 {
   "replace": true,
   "values": [
-    "candlelight:crimson_big_table",
-    "candlelight:crimson_table",
-    "handcrafted:crimson_table",
-    "kaleidoscope_cookery:table_crimson"
+    {
+      "id": "candlelight:crimson_big_table",
+      "required": false
+    },
+    {
+      "id": "candlelight:crimson_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:crimson_table",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:table_crimson",
+      "required": false
+    }
   ]
 }

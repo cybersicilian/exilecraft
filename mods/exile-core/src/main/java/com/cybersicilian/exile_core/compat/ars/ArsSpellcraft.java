@@ -14,6 +14,7 @@ import com.cybersicilian.exile_core.spellcraft.deck.DeckRuntime;
 import com.hollingsworth.arsnouveau.api.event.ManaRegenCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.MaxManaCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellCastEvent;
+import com.cybersicilian.exile_core.data.ActXpTable;
 import com.hollingsworth.arsnouveau.api.event.SpellCostCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellDamageEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellModifierEvent;
@@ -135,8 +136,13 @@ public final class ArsSpellcraft {
     }
 
     private static void onCast(SpellCastEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p) Spellcraft.mark(p, schools(e.spell));
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        Spellcraft.mark(p, schools(e.spell));
+        ActXpTable.award(p, CAST, null, e.spell.size()); // Channeling, a little more per glyph (#99)
     }
+
+    private static final net.minecraft.resources.ResourceLocation CAST =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ars_nouveau", "cast");
 
     // ------------------------------------------------------------------ dual-cast
 

@@ -1510,21 +1510,20 @@
           "weight": 14
         },
         {
-          "type": "minecraft:item",
+          "type": "minecraft:tag",
+          "name": "c:gems/certus_quartz",
+          "expand": true,
+          "weight": 10,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 6.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
+                "min": 2,
+                "max": 6
+              }
             }
-          ],
-          "name": "neovitae:raw_demonite",
-          "quality": 3,
-          "weight": 10
+          ]
         },
         {
           "type": "minecraft:item",
@@ -1594,7 +1593,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/certus_quartz",
+          "name": "c:gems/diamond",
           "expand": true,
           "weight": 12,
           "functions": [
@@ -1610,7 +1609,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:gems/diamond",
+          "name": "c:ingots/hepatizon",
           "expand": true,
           "weight": 6,
           "functions": [
@@ -1626,7 +1625,7 @@
         },
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/hepatizon",
+          "name": "c:ingots/nickel",
           "expand": true,
           "weight": 3,
           "functions": [
@@ -1670,7 +1669,7 @@
       "entries": [
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/nickel",
+          "name": "c:gems/certus_quartz",
           "expand": true
         }
       ],

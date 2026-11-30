@@ -20,7 +20,7 @@ craters planned) and the redwood grove are not repeated here.
 | Ring | Added |
 |---|---|
 | Wake (0) | Shield clearing, rocky shrubland; sunflower plains moved in from the Settling |
-| Settling (1 to 2) | Lavender valley, moonlight valley, cold shrubland, brushland, alpine highlands |
+| Settling (1 to 2) | Lavender valley, moonlight valley, cold shrubland, brushland, alpine highlands; Autumnity's maple forest and pumpkin fields (2026-11-29) |
 | Frontier (3 to 4) | Sakura valley, hot shrubland, arid highlands, rocky jungle, lush desert, red oasis, amethyst rainforest, jungle mountains, white cliffs, stony spires |
 | Hardlands (5 to 6) | Snowy cherry grove, snowy badlands, warped mesa, basalt cliffs, Siberian grove, snowy maple forest |
 | Outlands (7 to 9) | Alpha islands (both) |
@@ -58,11 +58,13 @@ guaranteed home for them was the Outlands' amethyst canyon.
 **Built** (2026-11-29, Exile Wilderness, not Frontier: they are plain nature biomes, beside the redwood grove).
 `tools/gen_wake.py` writes their data; `WakeBlocks`, `RushBlock` and `CoppiceStoolBlock` are the code; textures are
 `tools/textures/designs_wild.py`. TerraBlender gives them the swamp, sunflower plains and dark forest slots in
-Wilderness's region, and the Wake ring lists and guarantees all three. Lens tour: `-PlensTour=wake`. As built: rush
+Wilderness's region; the Wake ring lists all three and guarantees the Hazel Coppice (#638). Lens tour: `-PlensTour=wake`. As built: rush
 drops 1 to 2 rush (two twist into cordage, four lay as Quark thatch); chalk, polished chalk and chalk bricks each
 have stairs, a slab and a wall, cut at the masonry table; flinty chalk drops 1 to 2 flint; a coppice stool cuts 2 to 3
-withies at full growth (four weave a basket; with sticks, wattle fences and gates). The rushlight waits on a tallow
-source, and the chalk family's Chipped group on #297.
+withies at full growth (four weave a basket; with sticks, wattle fences and gates). Two rush and a fat (`naturalist:fat`,
+from pigs, boars and polar bears: the pack's one tallow) make four rushlights (#471): a dim light (10) that burns out a
+quarter of a day after it is set, with a hiss and a curl of smoke, and drops nothing. The chalk family's Chipped group
+waits on #297.
 
 **Sedgemere.** Low, flat ground along the rivers: shallow pools, waist-high sedge and rush beds, clay banks, old oaks
 leaning over the water. Palette: wet sage, straw gold, grey clay. Rush (new) is cut for cordage and thatch; dipped in
@@ -160,10 +162,15 @@ counts as a place the Lens can tour.
 | **Deadfall** | Old forests, the redwood grove | A great fallen trunk, rotten, ferns and fungus on it | Forage and slugs or beetles for terrariums | Foraging, critters (#314) |
 | **Fumarole field** | Volcanic and badland biomes, Hardlands outward | Steam vents through cracked ground, yellow-crusted | A hazard and a sulphur source; new block: a vent that puffs steam | Chemistry, Create |
 
-**How they would be built:** Exile Wilderness, as the Wake biomes are: a generator script writes each one's
-configured and placed features, and a biome modifier adds it to the biome tags that suit it, so new biomes (ours or a
-mod's) pick them up by tag. Rarity is set per microbiome (about one in 40 to 200 chunks). The shapes that need more
-than vanilla features can do (the cone, the crater, the sinkhole) are small Java features, as the giant redwoods are.
+**Built (#503, Ian: "all twelve, each lean"):** Exile Wilderness's one `exile_wilderness:landform` feature
+(`world/landform/`), six shapes (cone, bowl, shaft, boulders, log, vents) configured in data. The table in
+`mods/exile-wilderness/tools/gen_microbiomes.py` writes each one's configured and placed features, a biome tag
+`exile_wilderness:has_microbiome/<name>` (biome kinds by `c:` tag, plus our own biomes by id), a biome modifier, and
+the Lens tour `mods/exile-lens/tours/microbiomes.json` (one stop each). The ring hold is the placement filter
+`exile_wilderness:ring` (`world/rings/RingFilter`), which any placed feature may use. Rarity runs from one in 30
+chunks (the redwood grove's deadfall) to one in 200 (crater lake). The fumarole is the one new block. Shapes stay
+within 19 blocks of their chunk's centre, the most a feature may write. Design calls: `docs/progression/DESIGN-CALLS.md`,
+"microbiomes". Boot check (`place feature` and counts in force-loaded chunks) deferred to #632.
 
 ## How they would be built
 
@@ -177,8 +184,8 @@ than vanilla features can do (the cone, the crater, the sinkhole) are small Java
 
 ## Not taken
 
-Kinds of place in both catalogues that we already have, or that break the look: maple and autumn forests
-(Terralith, Serene Seasons' autumn), lavender and flower fields (Terralith), cherry and blossom groves (vanilla,
+Maple forests and pumpkin fields came in with Autumnity (Ian, 2026-11-29) and sit in the Settling.
+Kinds of place in both catalogues that we already have, or that break the look: lavender and flower fields (Terralith), cherry and blossom groves (vanilla,
 Terralith), redwoods (ours), volcanic biomes and calderas (Terralith's are whole biomes; small cones and craters are microbiomes, above), floating and crystal biomes, and glowing or
 candy-coloured forests (vanilla-plus rule). Cave biomes: Terralith already has eleven, and caves follow the terrain
 in every ring, so a cave biome of ours couldn't be tied to an act.

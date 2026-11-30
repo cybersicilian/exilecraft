@@ -1,7 +1,14 @@
 {
-  "_comment": "Fauna family: limpet ore shells are a renewable ore source (finite early, rule 5; no emeralds, rule 8). An item from a mod that isn't loaded makes Species skip the entry.",
-  "id": "species:off",
-  "item": "exile_off:none",
-  "block": "exile_off:none",
-  "spawnWeight": 1
+  "_comment": "Fauna family: limpets carry only Act 0-1 ores (coal, amethyst). Off twice over: the NeoForge condition, and weight 0 in case this reload listener ignores conditions.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
+  "id": "species:lapis",
+  "item": "minecraft:lapis_lazuli",
+  "block": "minecraft:lapis_ore",
+  "maxCount": 16,
+  "spawnWeight": 0,
+  "minSpawnHeight": 30
 }

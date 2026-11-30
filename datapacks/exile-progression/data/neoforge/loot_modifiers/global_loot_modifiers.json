@@ -29,6 +29,12 @@
     "exile_core:spellcraft/boss_words/twilightforest__ur_ghast",
     "exile_core:spellcraft/found_words/irons_spellbooks__chests__additional_library_loot",
     "exile_core:spellcraft/found_words/irons_spellbooks__chests__bookshelf_loot",
-    "exile_core:spellcraft/found_words/irons_spellbooks__chests__citadel__citadel_bookshelf"
+    "exile_core:spellcraft/found_words/irons_spellbooks__chests__citadel__citadel_bookshelf",
+    "paraglider:exile/yungs_structures",
+    "paraglider:exile/dungeons_and_taverns",
+    "paraglider:exile/frontier_structures",
+    "paraglider:exile/mowzies_structures",
+    "paraglider:exile/act_bosses",
+    "paraglider:exile/twilight_bosses"
   ]
 }
