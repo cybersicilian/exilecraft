@@ -45,6 +45,6 @@ public final class HungDecorGameTest {
         RoomScan.Room room = RoomScan.scan(new LevelBlockGrid(helper.getLevel()),
                 new Pos(inside.getX(), inside.getY(), inside.getZ()), RoomScan.DEFAULT_MAX_VOLUME);
         helper.assertTrue(room.enclosed(), "the room is enclosed");
-        return HomeScore.roomScore(room, 0);
+        return HomeScore.houseRoomScore(room, 0);
     }
 }
