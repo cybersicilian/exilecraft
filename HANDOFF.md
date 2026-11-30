@@ -274,11 +274,11 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-30 05:29 MST** · codex-mcp-client · `h-737d04` — Resolved the existing origin/main merge by preserving both taxonomy datasets, regenerating the guide and taxonomy, and retaining the Biomancy design. **Next:** Complete and verify Exile SCP specimens and a survival entrance to the Quiet under #521 and #522.
 - **2026-11-30 05:27 MST** · codex-mcp-client · `h-36f7a6` — Preserved the #289 client-check handoff while merging current main; confirmed the issue is closed and both follow-up commits are already present. **Next:** No remaining work from this branch.
 - **2026-11-30 02:38 MST** · codex-mcp-client · `h-b567db` — Resolved the current main merge; kept the food ledger's new ordering, hauler cleanup and current manifest. **Next:** Composite can merge the branch; Modular Golems integration remains #629 and in-world checks #632.
 - **2026-11-30 02:28 MST** · codex-mcp-client · `h-6245ed` — Resolved the in-progress origin/main merge into modular golems, retaining newer pack content and both hauler improvements. **Next:** Composite can merge the branch after verification; remaining construct integration is #629 and in-world checks are #632.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
 - **2026-11-30 02:22 MST** · codex-mcp-client · `h-c33699` — Merged main into the Modular Golems branch, preserving newer pack changes and golem integration. **Next:** Composite can merge the resolved branch; remaining golem integration is #629 and boot checks are deferred to #632.
 - **2026-11-29 21:18 MST** · local-agent-mode-eng-journal · `h-96fcc2` — Mod wave 1129f on main (37404969): Create: Aeroworks, Streams Reflowing, CC:C Bridge (Animatronic + Target only), Mystical Agradditions (Insanium Act 9, boss seeds, paxels from grist blocks), Farmer's Spell (Gluttony school + arcane pot; gear, orbs, rings, st… **Next:** #895 in-world checks at the next boot; #896 measure Async, keep or drop; #897 name tag rename from the hand in Exile Core. **Issues:** opened #895, #896, #897.
 <!-- /composite:deltas -->
