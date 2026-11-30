@@ -110,9 +110,14 @@ public final class InvasionGameTest {
                 helper.fail("not won yet");
             }
             if (data.active != null) helper.fail("still under way");
+            // A group whose mob isn't on the runtime sends nobody (the dev run lacks Iron's Artifice's illificers, #1004).
             int expected = 0;
-            for (InvasionDefinition.Wave w : def.get().waves()) for (InvasionDefinition.Group g : w.groups()) expected += g.count();
-            if (killed[0] != expected) helper.fail("killed " + killed[0] + " invaders, the four waves hold " + expected);
+            for (InvasionDefinition.Wave w : def.get().waves()) {
+                for (InvasionDefinition.Group g : w.groups()) {
+                    if (EntityType.byString(g.entity()).isPresent()) expected += g.count();
+                }
+            }
+            if (killed[0] != expected) helper.fail("killed " + killed[0] + " invaders, the waves send " + expected);
             if (town.settlement.safety <= safety) helper.fail("victory should raise the town's safety");
             if (!data.lastEnded.containsKey(MUSTER)) helper.fail("the end day should be kept for the cooldown");
         });
