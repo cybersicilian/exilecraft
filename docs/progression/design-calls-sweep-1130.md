@@ -115,10 +115,16 @@ the magic metal, not Luck; uranium holds Oritech's flux gate at Act 8 in place o
    plus a quarter chance of a second, beside the redstone. The Chemist's retort roasts one into one quicksilver
    (`lab/quicksilver`, which took four redstone dust before). Redstone ore needs silk touch to reach the wheels, which
    Tinkers' Silky (silky cloth, Act 2) gives, so mercury stays at Act 2.
-2. **"Books map to silver" reads as silver's Tinkers trait.** Fortune, Looting, Luck of the Sea, Scavenger, Boon of the
-   Earth and anything tagged luck-like now become Smite (silver's trait on tools and weapons) when a book goes on a
-   Tinkers tool (`datapacks/exile-progression/data/tconstruct/tinkering/enchantments_to_modifiers.json`, which loads
-   above the jars). Luck on drops is rose gold's alone. If Ian meant something else by silver, only that file changes.
+2. **Books become the Luck modifier, made with silver** (Ian, second card: "silver as a material", not Smite).
+   Fortune, Looting, Luck of the Sea, Scavenger, Boon of the Earth and anything tagged luck-like become Tinkers' Luck
+   (`tconstruct:luck`, the one modifier that does fortune and looting in Tinkers 3.12) when a book goes on a tool
+   (`datapacks/exile-progression/data/tconstruct/tinkering/enchantments_to_modifiers.json`). The three Luck modifier
+   recipes come back (no longer removed by `material_roles.json`) as overrides in
+   `datapacks/exile-progression/data/tconstruct/recipe/tools/modifiers/ability/luck_level_{1,2,3}.json`. Default
+   taken: every metal and gem slot becomes silver, the luck charm keeps its slot. Level 1: two silver ingots, two
+   silver blocks and a cornflower or blue orchid. Level 2: two silver ingots, a golden carrot and two ender pearls.
+   Level 3: two silver ingots, a silver block, a rabbit's foot and a name tag. Rose gold keeps Luck as its material
+   trait, so a rose-gold head is the early road and silver the upgrade road.
 3. **The flux gate takes a uranium ingot** (`#c:ingots/uranium`, ChemLib's canonical ingot) where it took platinum.
 
 ## Crates for the pack's woods (#1025)

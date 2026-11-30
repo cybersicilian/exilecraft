@@ -1,9 +1,6 @@
 {
-  "_comment": "Material roles (#404, docs/progression/material-roles.md). C4: rose gold owns luck on drops (its Tinkers trait), so the lapis Luck modifier recipes go; lapis keeps ultramarine. C6: fluix is ME and data only, so Oritech's fluix battery goes; the basic battery is lead-acid.",
+  "_comment": "Material roles (#404, docs/progression/material-roles.md). C4: rose gold's Tinkers trait is Luck; the three Luck modifier recipes stay, re-cut in silver (Ian, #1083: luck books become the Luck modifier, made with silver), so lapis keeps ultramarine only. C6: fluix is ME and data only, so Oritech's fluix battery goes; the basic battery is lead-acid.",
   "remove": [
-    "oritech:assembler/batterybetter",
-    "tconstruct:tools/modifiers/ability/luck_level_1",
-    "tconstruct:tools/modifiers/ability/luck_level_2",
-    "tconstruct:tools/modifiers/ability/luck_level_3"
+    "oritech:assembler/batterybetter"
   ]
 }

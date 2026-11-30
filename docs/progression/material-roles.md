@@ -67,9 +67,9 @@ Status key:
 | Bellbronze | 1 | Its hits ring and strike nearby enemies (Tolling) | gear | ok |
 | Earth and sky slime, slimesteel | 0-1 | Overslime, each slime its own way: earth Overgrowth (grows it), sky Skyfall, slimesteel Overcast (holds more) | gear | ok (C3 applied) |
 | Lead | 2 | Mass (Tinkers' Heavy). Seals: the lead sheath on energy wire, the lead-acid battery, lead lining against radiation | gear, world | ok (C1 applied) |
-| Silver | 2 | Bane of the undead; enchanting shelves | gear | ok (its coin role is gone: coins can't be made) |
+| Silver | 2 | Bane of the undead; enchanting shelves; the Luck modifier (luck books become it, #1083) | gear | ok (its coin role is gone: coins can't be made) |
 | Gold | 2 | Piglin barter; the noble half of rose gold and electrum | world | ok |
-| Rose gold | 2 | Luck on drops: Tinkers' Luck is its trait, and the lapis Luck modifier is gone | gear | ok (C4 applied) |
+| Rose gold | 2 | Luck on drops: Tinkers' Luck is its trait; the Luck modifier is made with silver (#1083) | gear | ok (C4 applied) |
 | Electrum | 2 | Carries Resonance: contacts in Resonance parts. The fuses left it for copper (C6) | magic | ok (C6 applied) |
 | Shardglass | 2 | Soured Resonium: purified in the Harmonizer into Act 2 focus shards; the Dissonance's crystal | magic | ok |
 | Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks) | machine, gear | ok |
@@ -79,7 +79,7 @@ Status key:
 | Verdigris (copper carbonate) | 3 | Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541) | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
-| Lapis | 3 | Ultramarine: the blue pigment of rare ink and glazes | magic | ok (its Luck modifier is removed, C4) |
+| Lapis | 3 | Ultramarine: the blue pigment of rare ink and glazes | magic | ok (its Luck modifier is re-cut in silver, C4 and #1083) |
 | Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
 | Acids and lye | 1 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
@@ -246,8 +246,9 @@ and #934 (the materials Tinkers still lacks).
   - (b) The Luck modifier stays and rose gold gets a new verb.
 - Recommend (a).
 - **Applied (default, 2026-11-30):** (a). Rose gold trades Enhanced for Tinkers' Luck as its trait. The three lapis
-  Luck modifier recipes are removed (`exile_core/exile/recipe_rules/material_roles.json`); enchantment books that map
-  to Luck are #1083. Steeleaf trades Experienced (XP, rule 8) and its looting arrows for Tinkers' Harvest: it reaps
+  Luck modifier recipes were removed (`exile_core/exile/recipe_rules/material_roles.json`). **Then Ian (30 Nov,
+  #1083):** luck books (Fortune, Looting, Luck of the Sea, Scavenger, Boon of the Earth) become the Luck modifier, and
+  its three recipes come back made with silver in place of lapis, copper, gold, rose gold and diamond. Steeleaf trades Experienced (XP, rule 8) and its looting arrows for Tinkers' Harvest: it reaps
   ripe crops and replants them. Clearing leaves in an area was left out: it would need code for a small gain.
 
 **C5. Fire metals: fiery and scorchsteel** (Ignitium left with Cataclysm, #541).
