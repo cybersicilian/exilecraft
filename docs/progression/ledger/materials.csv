@@ -724,7 +724,7 @@ alloyed,alloyed:bronze_casing,Bronze Casing,block,3,bronze on stripped wood,crea
 alloyed,alloyed:bronze_encased_*,Bronze encased shafts and cogwheels,block,3,bronze casing,,engineering,15,keep,none,,"casing look, same Create parts"
 alloyed,alloyed:bronze_bell,Bronze Bell,block,3,bronze,,construction,15,keep,none,,
 alloyed,alloyed:*steel*,"Steel decor (bars, catwalks, sheet metal, doors, fence, scaffolding, ladder)",block,4,steel (Act 4),,construction,22,keep,none,,the one steel decor set
-alloyed,alloyed:steel_ingot,Steel Ingot,item,4,"iron with coke in a superheated mixer (Fe + C), or the Tinkers foundry",create:mechanical_mixer,smithing,22,recipe,datapack,,canonical steel; Blazing heat
+alloyed,alloyed:steel_ingot,Steel Ingot,item,4,"iron and coke in Immersive Engineering's blast furnace (#797), or the Tinkers foundry",,smithing,22,recipe,datapack,,canonical steel; Blazing heat
 alloyed,alloyed:steel_nugget,,item,4,steel,,,,keep,none,,canonical
 alloyed,alloyed:steel_block,,item,4,steel,,,,keep,none,,canonical
 alloyed,alloyed:steel_sheet,,item,4,steel,,,,keep,none,,canonical
