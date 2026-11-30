@@ -102,6 +102,11 @@ dependencies {
     localRuntime "maven.modrinth:DGaH8Rh0:${apothic_attributes_version}"
     localRuntime "maven.modrinth:pL8MtgqY:${apothic_enchanting_version}"
 
+    // Curios API 9.6.1+1.21.1 (Modrinth vvuO3ImH, version 8lywiRts: the file pack/mods/curios.pw.toml pins), dev runtime
+    // only: with it the accessory loot category takes its Curios slot group (bridge/AccessoryCategory), which
+    // AccessoryCategoryGameTest checks. No class here names Curios'.
+    localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
+
     // EMI 1.1.24+1.21.1 (Modrinth fRiHVvU7, version 5sIPA1To: the file pack/mods/emi.pw.toml pins), the pack's recipe
     // viewer. Optional: only compat/emi names its classes, and EMI finds the plugin by its @EmiEntrypoint.
     compileOnly 'maven.modrinth:fRiHVvU7:5sIPA1To'
