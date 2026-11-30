@@ -6,6 +6,9 @@ fit_dungeons_and_taverns.py five hand-written ones). upsert() instead replaces t
 writes, in place, keeps every other line byte for byte (line endings included), and appends what is new.
 
     upsert(path, rows, owned=None) -> (replaced, added, removed)
+    merge(raw, rows, owned=None) -> (text, (replaced, added, removed))   # the same on a string, writes nothing
+
+merge() is for a generator with a --check mode: it compares the text itself.
 
 rows: dicts keyed by the CSV's columns (missing columns are blank). owned: an optional predicate on an existing row;
 rows it accepts that the generator no longer writes are removed (for a generator that owns a whole set of ids,
@@ -24,6 +27,14 @@ def _line(head, row):
 def upsert(path, rows, owned=None):
     with open(path, "rb") as f:
         raw = f.read().decode("utf-8")
+    text, counts = merge(raw, rows, owned)
+    if text != raw:
+        with open(path, "wb") as f:
+            f.write(text.encode("utf-8"))
+    return counts
+
+
+def merge(raw, rows, owned=None):
     lines = raw.splitlines(keepends=True)
     head = next(csv.reader([lines[0].rstrip("\r\n")]))
     eol = lines[0][len(lines[0].rstrip("\r\n")):] or "\n"
@@ -50,11 +61,7 @@ def upsert(path, rows, owned=None):
         out[-1] += eol
     added = [r for i, r in want.items() if i not in seen]
     out += [_line(head, r) + eol for r in added]
-    text = "".join(out)
-    if text != raw:
-        with open(path, "wb") as f:
-            f.write(text.encode("utf-8"))
-    return replaced, len(added), removed
+    return "".join(out), (replaced, len(added), removed)
 
 
 if __name__ == "__main__":  # self-check
@@ -67,4 +74,6 @@ if __name__ == "__main__":  # self-check
         assert r == (1, 1, 1), r
         assert open(p, "rb").read() == b"mod,item,notes\r\nt,a,new\r\nt,keep,hand\r\nu,b,other\r\nt,c,added\r\n"
         assert upsert(p, [{"mod": "t", "item": "a", "notes": "new"}]) == (0, 0, 0)
+        text, _ = merge("mod,item,notes\n", [{"mod": "t", "item": "z"}])
+        assert text == "mod,item,notes\nt,z,\n", text
     print("ok")

@@ -1,13 +1,8 @@
 {
-  "type": "minecraft:empty",
   "pools": [
     {
-      "rolls": 1,
       "entries": [
         {
-          "weight": 4,
-          "type": "minecraft:item",
-          "name": "tconstruct:pickaxe",
           "functions": [
             {
               "function": "tconstruct:add_tool_data",
@@ -26,42 +21,11 @@
                 }
               ]
             }
-          ]
-        },
-        {
-          "weight": 2,
+          ],
+          "name": "tconstruct:pickaxe",
           "type": "minecraft:item",
-          "name": "minecraft:iron_ore",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 8.0,
-                "max": 16.0
-              }
-            }
-          ]
+          "weight": 4
         },
-        {
-          "weight": 1,
-          "type": "minecraft:item",
-          "name": "minecraft:gold_ore",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 5.0,
-                "max": 10.0
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "entries": [
         {
           "functions": [
             {
@@ -95,5 +59,6 @@
       ],
       "rolls": 1
     }
-  ]
+  ],
+  "type": "minecraft:empty"
 }

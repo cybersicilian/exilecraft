@@ -23,6 +23,8 @@ import argparse, csv, fnmatch, glob, io, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 import recipe_rules  # noqa: E402  (tools/progression: the rules Core applies)
+from ledger_rows import merge  # noqa: E402  (#625: the ledger is merged in place, not rewritten)
+import scrub_gear_loot  # noqa: E402  (vanilla gear in loot is rebuilt as Tinkers, not stripped, #843)
 from fauna_table import (ALCHEMY, CRITTERS, CRITTERS_GONE, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS,  # noqa: E402
                          LOOT_SWAP, LOOT_SWAP_NAMESPACES, MIDBOSSES, MOBS, OVERHAUL_ACTS, OVERHAUL_EXTRA, OVERRIDES,
                          PLACES, RECIPE_CUTS, RECIPES, TINKERS, VANITY)
@@ -233,24 +235,20 @@ EXTRA_ROWS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fauna_row
 
 
 def write_ledger(rows):
-    """The generated rows, then fauna_rows.csv (rows no table makes yet: wave 1's gen.py item rows and the Species weave
-    pass's hand rows, #515; an id the tables make wins), then every row already in the ledger for a mod this generator
-    doesn't write (the trough), so a rerun never drops another pass's rows."""
+    """The generated rows, overridden by fauna_rows.csv (the hand rows: wave 1's gen.py rows, the Species weave pass,
+    #644's settlements; a hand row wins over the table's, #625), merged into the ledger in place (ledger_rows.merge):
+    other mods' rows (the trough) and the file's order stay as they are, and a row of a mod this generator writes is
+    dropped only when nothing makes it any more."""
     path = os.path.join(ROOT, "docs/progression/ledger/fauna.csv")
-    made = {r[1] for r in rows}
+    cols = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism",
+            "replaced_by", "notes"]
+    out = {r[1]: dict(zip(cols, r)) for r in rows}
     with open(EXTRA_ROWS, newline="", encoding="utf-8") as f:
-        rows = rows + [r for r in list(csv.reader(f))[1:] if r and r[1] not in made]
-    owned = {r[0] for r in rows}
-    kept = []
-    if os.path.exists(path):
-        with open(path, newline="", encoding="utf-8") as f:
-            kept = [r for r in list(csv.reader(f))[1:] if r and r[0] not in owned]
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism",
-                "replaced_by", "notes"])
-    w.writerows(rows + kept)
-    emit(os.path.join(ROOT, "docs/progression/ledger/fauna.csv"), buf.getvalue())
+        out.update({r["item"]: r for r in csv.DictReader(f) if r.get("item")})
+    owned = {r["mod"] for r in out.values()}
+    raw = open(path, encoding="utf-8", newline="").read() if os.path.exists(path) else ",".join(cols) + "\n"
+    text, _ = merge(raw, list(out.values()), owned=lambda r: r["mod"] in owned)
+    emit(path, text)
 
 
 def result_id(r):
@@ -344,6 +342,7 @@ def structure_owned(path):
 def write_loot(idx, final):
     gone = {i for i, c in final.items() if c == "cut"}
     replaced = {f for *_row, files in OVERRIDES for f in files}
+    swap = scrub_gear_loot.replacements()
     n = 0
     for tid, t in sorted(idx["loot"].items()):
         if not isinstance(t, dict) or tid.split(":")[0] not in NAMESPACES:
@@ -351,7 +350,9 @@ def write_loot(idx, final):
         ns, p = tid.split(":", 1)
         if f"{ns}/loot_table/{p}.json" in replaced or structure_owned(os.path.join(DP, ns, "loot_table", p + ".json")):
             continue
+        t, rebuilt = scrub_gear_loot.scrub(t, swap, scrub_gear_loot.kept(t))
         new, changed = strip_loot(t, gone)
+        changed |= bool(rebuilt)
         if ns in LOOT_SWAP_NAMESPACES:
             new, swapped = swap_loot(new)
             changed |= swapped
@@ -431,6 +432,8 @@ def write_data(idx, table, gen, sp):
         # the table's habitat, then the spawn biomes spawns.py read from each wave 1 mod (spawns.json)
         page = {"entity": e, "kind": {"m": "monster", "c": "creature", "b": "boss"}[kind], "act": act,
                 "level": max(1, act * 10), "habitat": hab if e in NO_SPAWN else list(dict.fromkeys(hab + SPAWN_HABITAT.get(e, [])))}
+        if e in DEDUPE and SPAWN_HABITAT.get(e):  # as the loop below does for pages the table doesn't write
+            page["habitat"] = SPAWN_HABITAT[e]
         if f"{ns}:entities/{p}" in idx["loot"]:
             page["drops"] = f"{ns}:entities/{p}"
         if w:

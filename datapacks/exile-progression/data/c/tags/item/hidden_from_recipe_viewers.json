@@ -44914,6 +44914,10 @@
       "required": false
     },
     {
+      "id": "naturalist:anglerfish",
+      "required": false
+    },
+    {
       "id": "naturalist:anglerfish_bucket",
       "required": false
     },
@@ -44990,7 +44994,19 @@
       "required": false
     },
     {
+      "id": "naturalist:clam_meat",
+      "required": false
+    },
+    {
       "id": "naturalist:clam_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_anglerfish",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_clam_meat",
       "required": false
     },
     {

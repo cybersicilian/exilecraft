@@ -2780,7 +2780,7 @@
     {
       "id": "naturalist:anglerfish",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:anglerfish_bucket",
@@ -2950,7 +2950,7 @@
     {
       "id": "naturalist:clam_meat",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:clam_spawn_egg",
@@ -2960,7 +2960,7 @@
     {
       "id": "naturalist:cooked_anglerfish",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:cooked_bass",
@@ -2985,7 +2985,7 @@
     {
       "id": "naturalist:cooked_clam_meat",
       "act": 0,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "naturalist:cooked_crab_meat",

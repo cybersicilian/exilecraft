@@ -352,12 +352,12 @@ naturalist,naturalist:catfish,Catfish,item,0,"Hunting, fishing or livestock; coo
 naturalist,naturalist:cooked_catfish,Cooked Catfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (320 kcal)
 naturalist,naturalist:piranha,Piranha,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (150 kcal)
 naturalist,naturalist:cooked_piranha,Cooked Piranha,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (240 kcal)
-naturalist,naturalist:anglerfish,Anglerfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (180 kcal)
-naturalist,naturalist:cooked_anglerfish,Cooked Anglerfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (280 kcal)
+naturalist,naturalist:anglerfish,Anglerfish,item,0,Only Naturalist's anglerfish dropped it; Spawn's angler fish replaces it,,,,hide,datapack,spawn:angler_fish,
+naturalist,naturalist:cooked_anglerfish,Cooked Anglerfish,item,0,Only Naturalist's anglerfish dropped it; Spawn's angler fish replaces it,,,,hide,datapack,spawn:angler_fish,
 naturalist,naturalist:blobfish,Blobfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
 naturalist,naturalist:cooked_blobfish,Cooked Blobfish,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
-naturalist,naturalist:clam_meat,Clam Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (80 kcal)
-naturalist,naturalist:cooked_clam_meat,Cooked Clam Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (140 kcal)
+naturalist,naturalist:clam_meat,Clam Meat,item,0,Only Naturalist's clam dropped it; Spawn's clam replaces it,,,,hide,datapack,spawn:clam,
+naturalist,naturalist:cooked_clam_meat,Cooked Clam Meat,item,0,Only Naturalist's clam dropped it; Spawn's clam replaces it,,,,hide,datapack,spawn:cooked_clam,
 naturalist,naturalist:crab_meat,Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
 naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
 crittersandcompanions,mob:crittersandcompanions:otter,Otter,mob,0,Spawns: rivers,,,,keep,none,,"Opens fished clams for pearls (the design's oyster pearls: trade, Apotheosis gem bases)"
