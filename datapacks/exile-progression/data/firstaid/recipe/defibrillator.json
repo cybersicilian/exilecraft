@@ -1,13 +1,13 @@
 {
   "key": {
     "C": {
-      "tag": "c:ingots/electrum"
+      "item": "createaddition:capacitor"
     },
     "D": {
       "tag": "c:storage_blocks/redstone"
     },
     "I": {
-      "tag": "c:ingots/bronze"
+      "tag": "c:ingots/iron"
     },
     "R": {
       "tag": "c:dusts/redstone"

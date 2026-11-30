@@ -48,14 +48,14 @@
    ],
    "key": {
     "F": "minecraft:flint",
-    "I": "#c:ingots/bronze",
+    "I": "tfmg:fireproof_brick",
     "P": "create:fluid_pipe",
     "S": "create:shaft",
     "K": "#c:plates/cast_iron",
     "A": "create:andesite_alloy",
     "B": "create:empty_blaze_burner"
    },
-   "why": "A cast-iron stove (cast iron's role: stoves) with a fuel pipe (4x3)."
+   "why": "A cast-iron stove (cast iron's role: stoves) lined with fireproof brick (fireclay's role: holds heat), with a fuel pipe (4x3)."
   },
   {
    "item": "createdieselgenerators:bulk_fermenter",

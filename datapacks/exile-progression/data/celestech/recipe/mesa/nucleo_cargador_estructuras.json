@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "B": {
-      "tag": "c:ingots/platinum"
+      "item": "oritech:superconductor"
     },
     "C": {
       "item": "minecraft:redstone"

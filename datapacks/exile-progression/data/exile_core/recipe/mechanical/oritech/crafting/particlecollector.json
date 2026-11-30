@@ -10,7 +10,7 @@
       "tag": "oritech:plating"
     },
     "P": {
-      "tag": "c:ingots/platinum"
+      "tag": "c:plates/steel"
     },
     "c": {
       "item": "oritech:big_solar_panel_block"

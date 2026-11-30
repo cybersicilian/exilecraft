@@ -13,7 +13,7 @@
   ],
   "key": {
     "#": {
-      "tag": "c:ingots/bronze"
+      "tag": "c:ingots/iron"
     },
     "A": {
       "item": "complicated_bees:mellarium_base"

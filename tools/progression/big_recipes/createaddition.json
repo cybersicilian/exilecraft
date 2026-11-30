@@ -16,7 +16,7 @@
     "B": "create:brass_casing",
     "S": "createaddition:copper_spool",
     "L": "#c:plates/lead",
-    "W": "#c:wires/electrum"
+    "W": "#c:wires/copper"
    },
    "why": "Lead plates make it a battery (lead's role: lead-acid cells), wound with a copper spool (4x3)."
   }

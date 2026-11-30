@@ -591,7 +591,7 @@ firstaid,firstaid:painkillers,Painkillers,item,1,"Poppy, sugar, paper; until Cor
 firstaid,firstaid:morphine,Morphine,item,2,Fermented spider eyes,exile:alchemy_bench,alchemy,10,hook,core-hook,exile_core:draught (#80),
 firstaid,firstaid:morphine_injector,Morphine Injector,item,2,Iron and morphine,exile:alchemy_bench,alchemy,10,hook,core-hook,exile_core:draught (#80),
 firstaid,firstaid:adrenaline_injector,Adrenaline Injector,item,2,Golden apple and iron,exile:alchemy_bench,alchemy,10,hook,core-hook,exile_core:flask (stimulant) (#80),
-firstaid,firstaid:defibrillator,Defibrillator,item,3,"Bronze, electrum, redstone block: electricity opens at Act 3",exile:engineering_bench,engineering,15,recipe,datapack,,
+firstaid,firstaid:defibrillator,Defibrillator,item,3,"A capacitor (Act 3: electricity opens), iron and a redstone block (#1083)",exile:engineering_bench,engineering,15,recipe,datapack,,
 parcool,mechanic:parcool:moves,Parkour moves,mechanic,0,"The base of Agility. Agility 1 rolls (breakfall, dodge) and ledge climbs (hang on, climb up); 20 wall run; 30 slide; 40 wall jump; 45 dash (fast run, long jump); 60 swing (grapple, zipline); the rest at Agility 10",,agility,1,gate,core-hook,"Exile Core opens ParCool actions by Agility level (compat/movement/ParCoolGate, #933); ParCool's own skill tree is off (enable_skill_tree = false)",
 parcool,parcool:traceur_gloves,Traceur's Gloves,item,1,Leather and iron nuggets; a Curios accessory that saves wall-slide damage,exile:loom,tailoring,5,keep,,,
 parcool,parcool:traceur_boots,Traceur's Boots,item,-,"Boots: all armor is Tinkers (Ian, wave 3)",,,,cut,datapack,tconstruct:travelers_boots (feather falling),"wave 3: recipe off; the gloves stay (hand Curios, no Tinkers piece does it)"

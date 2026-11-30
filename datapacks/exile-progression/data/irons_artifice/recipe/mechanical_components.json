@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "B": {
-      "tag": "c:ingots/bronze"
+      "tag": "c:ingots/brass"
     },
     "C": {
       "item": "minecraft:chain"
@@ -12,7 +12,7 @@
       "item": "irons_artifice:simple_mechanical_components"
     },
     "N": {
-      "tag": "c:nuggets/iron"
+      "item": "alexscaves:scarlet_neodymium_ingot"
     },
     "R": {
       "item": "minecraft:redstone"

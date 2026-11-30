@@ -49,7 +49,7 @@ irons_artifice,irons_artifice:blackpowder,Blackpowder,item,0,none,,,,merge,datap
 irons_artifice,irons_artifice:bullet,Bullet,item,1,"copper ball (Act 1), lead (Act 2, 12 a craft)",exile:workbench,,,recipe,datapack,,
 irons_artifice,irons_artifice:bullet_box,Bullet Box,item,1,gold and bullets,,,,keep,none,,
 irons_artifice,irons_artifice:simple_mechanical_components,Simple Mechanical Components,item,1,brass (Act 1),exile:engineering_bench,,,recipe,datapack,,
-irons_artifice,irons_artifice:mechanical_components,Mechanical Components,item,3,bronze (Act 3),exile:engineering_bench,,,recipe,datapack,,
+irons_artifice,irons_artifice:mechanical_components,Mechanical Components,item,3,"brass and a scarlet neodymium latch (Act 3, #1083)",exile:engineering_bench,,,recipe,datapack,,
 irons_artifice,irons_artifice:clockwork_components,Clockwork Components,item,4,steel (Act 4),exile:engineering_bench,,,recipe,datapack,,
 irons_artifice,irons_artifice:cowboy_hat,Cowboy Hat,item,-,none,,,,cut,datapack,Tinkers armor (gear rule),its reload-on-kill verb becomes a Tinkers armor modifier later
 irons_artifice,irons_artifice:tricorne,Tricorne,item,-,none,,,,cut,datapack,Tinkers armor (gear rule),its first-shot verb becomes a Tinkers armor modifier later

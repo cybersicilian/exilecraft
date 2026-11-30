@@ -4,7 +4,7 @@
   "category": "misc",
   "key": {
     "A": {
-      "tag": "c:ingots/platinum"
+      "tag": "c:ingots/steel"
     },
     "N": {
       "tag": "c:plates/nickel"
@@ -12,11 +12,11 @@
     "P": {
       "item": "create:mechanical_piston"
     },
-    "R": {
-      "tag": "c:dusts/redstone"
-    },
     "S": {
       "tag": "c:plates/steel"
+    },
+    "U": {
+      "item": "oritech:superconductor"
     },
     "Y": {
       "item": "minecraft:iron_block"
@@ -24,7 +24,7 @@
   },
   "pattern": [
     "APNNPA",
-    "ASYRSA",
+    "ASYUSA",
     "SSSSSS"
   ],
   "result": {
@@ -40,6 +40,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
     }
   ]
 }

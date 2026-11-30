@@ -6,13 +6,13 @@
       "item": "minecraft:grindstone"
     },
     "H": {
-      "tag": "c:ingots/platinum"
+      "tag": "c:ingots/steel"
     },
     "P": {
       "item": "create:mechanical_piston"
     },
-    "R": {
-      "tag": "c:dusts/redstone"
+    "U": {
+      "item": "oritech:superconductor"
     },
     "W": {
       "tag": "c:plates/steel"
@@ -20,7 +20,7 @@
   },
   "pattern": [
     "HP  PH",
-    "GWRRWG",
+    "GWUUWG",
     "HHHHHH"
   ],
   "result": {
@@ -35,6 +35,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
     }
   ]
 }

@@ -74,10 +74,10 @@
     "f": "#c:ingots/copper",
     "P": "oritech:magnetic_coil",
     "c": "oritech:motor",
-    "s": "#c:ingots/electrum",
+    "s": "#c:ingots/graphite",
     "b": "minecraft:cauldron"
    },
-   "why": "Fireproof brick lining (fireclay's role: holds heat) round an induction-coil crucible (5x3)."
+   "why": "Fireproof brick lining (fireclay's role: holds heat) round an induction-coil crucible with graphite electrodes (graphite's role) (5x3)."
   },
   {
    "item": "oritech:fragment_forge_block",
@@ -109,11 +109,11 @@
     "s": "oritech:enderic_lens",
     "m": "oritech:motor",
     "L": "#c:plates/silver",
-    "c": "#c:ingots/electrum",
+    "c": "#c:ingots/copper",
     "b": "#oritech:plating",
     "P": "oritech:processing_unit"
    },
-   "why": "Silver mirrors (silver's role: optics) steer the beam; a processing unit aims it (5x3, open top)."
+   "why": "Silver mirrors (silver's role: optics) steer the beam; copper feeds it and a processing unit aims it (5x3, open top)."
   },
   {
    "item": "oritech:powered_furnace_block",
@@ -127,7 +127,7 @@
     "f": "#c:ingots/copper",
     "m": "#c:silicon",
     "F": "tfmg:fireproof_bricks",
-    "c": "#c:ingots/electrum",
+    "c": "#c:ingots/copper",
     "s": "oritech:magnetic_coil",
     "b": "#c:player_workstations/furnaces"
    },
@@ -266,10 +266,10 @@
     "s": "oritech:heisenberg_compensator",
     "E": "oritech:magnetic_coil",
     "c": "oritech:big_solar_panel_block",
-    "P": "#c:ingots/platinum",
+    "P": "#c:plates/steel",
     "L": "#oritech:plating"
    },
-   "why": "A long superconducting beamline with steering coils (6x3, Act 8)."
+   "why": "A long superconducting beamline with steering coils on a steel mount (6x3, Act 8; #1083)."
   },
   {
    "item": "oritech:shrinker_block",

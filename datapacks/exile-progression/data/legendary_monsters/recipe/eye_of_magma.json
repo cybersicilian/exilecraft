@@ -11,7 +11,7 @@
       "item": "minecraft:magma_block"
     },
     "M": {
-      "tag": "c:ingots/bronze"
+      "item": "alexscaves:scarlet_neodymium_ingot"
     },
     "E": {
       "item": "minecraft:ender_pearl"

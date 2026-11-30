@@ -14,7 +14,7 @@
       "tag": "c:ingots/iron"
     },
     "r": {
-      "tag": "c:ingots/electrum"
+      "tag": "c:ingots/copper"
     },
     "t": {
       "type": "neoforge:compound",

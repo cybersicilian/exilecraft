@@ -6,13 +6,13 @@
       "item": "createaddition:modular_accumulator"
     },
     "E": {
-      "tag": "c:ingots/electrum"
+      "tag": "c:plates/lead"
     },
     "S": {
       "tag": "c:plates/steel"
     },
     "W": {
-      "tag": "c:wires/electrum"
+      "tag": "c:wires/copper"
     }
   },
   "pattern": [

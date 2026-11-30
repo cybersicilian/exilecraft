@@ -4,7 +4,7 @@
   "pattern": [
     "#C#",
     "RAR",
-    "#R#"
+    "#K#"
   ],
   "key": {
     "#": {
@@ -17,7 +17,10 @@
       "tag": "c:wires/copper"
     },
     "R": {
-      "tag": "c:ingots/bronze"
+      "tag": "c:ingots/iron"
+    },
+    "K": {
+      "item": "createaddition:capacitor"
     }
   },
   "result": {

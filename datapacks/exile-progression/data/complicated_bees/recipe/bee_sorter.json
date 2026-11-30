@@ -11,7 +11,7 @@
       "item": "complicated_bees:honeyed_planks"
     },
     "I": {
-      "tag": "c:ingots/bronze"
+      "tag": "c:ingots/brass"
     },
     "P": {
       "item": "complicated_bees:propolis"
@@ -20,7 +20,7 @@
       "tag": "c:plates/brass"
     },
     "D": {
-      "tag": "c:plates/bronze"
+      "item": "complicated_bees:mellarium_panel"
     }
   },
   "result": {

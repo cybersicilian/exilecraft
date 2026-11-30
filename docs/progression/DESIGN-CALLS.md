@@ -2915,3 +2915,22 @@ the measure of success is the curve.
    and the cook is told what steadies it. The brewer is the vessel's last user; a pot with no one online never botches.
 2. **Not yet gated:** Farm & Charm's stove (two Candlelight dishes; its recipe class is the mod's own, so the hook needs
    its type) and Kaleidoscope's stockpot (whose own failed dish, the suspicious stew, is the natural botch).
+
+## Ingredient moves after #404 (#1083, 30 Nov 2026)
+
+Defaults (rule 10), each swap keeping the recipe's act by another part:
+1. **Bronze left every gate.** Mellarium housings, skybox, temp unit and mutator take iron (the panels, base and
+   Resonium hold Act 3); the mellarium energy cell and the defibrillator take a Crafts & Additions capacitor (the Act 3
+   electrical gate); the bee sorter takes brass and a mellarium panel (the autolyzer is cut, #804); fire control takes brass (an
+   instrument; it only works on an Act 3 cannon mount); Diesel's burner takes fireproof brick (its fuels are Act 3).
+   The eyes of magma and moss and Iron's Artifice's mechanical components take a scarlet neodymium ingot (Act 3:
+   the magnet seeks, or latches). The bio generator keeps bronze: its digester vats are a wet part.
+2. **Electrum left ordinary electrical parts.** Copper in the accumulator, electronic component, reactor energy port,
+   laser arm and powered furnace; graphite electrodes in the foundry; lead cells and copper wire in the high-voltage
+   battery; iron housing on the treefeller; bronze on the fluid addon (a wet part).
+3. **Platinum left the CelesTech big grids and the harvester.** The structure assembler, loader, rolling mill and
+   pulverizer take steel and a superconductor (Act 8); the tachyon absorber a steel mount; the harvester steel (the
+   bolted grist holds Act 8). The atomic forge and shrinker keep platinum as catalysts.
+4. **Not moved yet (#1083 stays open):** the flux gate (Oritech's Act 8 root: the superconductor and duratium both
+   descend from it), bolted grist, the chip bank, the holotablet, the Vitae obsidian path, the eyes of air and
+   sandstorm (electrum), mercury's source, and enchanting books mapping to Luck.

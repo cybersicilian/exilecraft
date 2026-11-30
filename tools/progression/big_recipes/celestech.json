@@ -11,14 +11,14 @@
     "BB  BB"
    ],
    "key": {
-    "B": "#c:ingots/platinum",
+    "B": "#c:ingots/steel",
     "P": "#c:plates/steel",
     "I": "oritech:motor",
     "c": "ae2:engineering_processor",
     "V": "celestech:containment_crystal",
     "S": "oritech:superconductor"
    },
-   "why": "Two motors and two processors raise the multiblocks; a superconductor feeds them (6x3, Act 8)."
+   "why": "Steel frame (steel's role: parts under load); two motors and two processors raise the multiblocks, a superconductor feeds them (6x3, Act 8 by the superconductor; #1083)."
   },
   {
    "item": "celestech:tracking_antenna",
@@ -62,18 +62,18 @@
    "id": "celestech:mesa/compresor",
    "pattern": [
     "APNNPA",
-    "ASYRSA",
+    "ASYUSA",
     "SSSSSS"
    ],
    "key": {
-    "A": "#c:ingots/platinum",
+    "A": "#c:ingots/steel",
     "P": "create:mechanical_piston",
     "N": "#c:plates/nickel",
     "S": "#c:plates/steel",
     "Y": "minecraft:iron_block",
-    "R": "#c:dusts/redstone"
+    "U": "oritech:superconductor"
    },
-   "why": "Nickel magnets (nickel's role) press a steel bed (steel's role: parts under load) (6x3, Act 8)."
+   "why": "Nickel magnets (nickel's role) press a steel bed (steel's role: parts under load), fed by a superconductor (6x3, Act 8 by the superconductor; #1083)."
   },
   {
    "item": "celestech:pem_electrolyzer",
@@ -98,17 +98,17 @@
    "id": "celestech:mesa/triturador",
    "pattern": [
     "HP  PH",
-    "GWRRWG",
+    "GWUUWG",
     "HHHHHH"
    ],
    "key": {
-    "H": "#c:ingots/platinum",
+    "H": "#c:ingots/steel",
     "P": "create:mechanical_piston",
     "G": "minecraft:grindstone",
     "W": "#c:plates/steel",
-    "R": "#c:dusts/redstone"
+    "U": "oritech:superconductor"
    },
-   "why": "Twin pistons drive steel crushing plates (6x3, Act 8)."
+   "why": "Twin pistons drive steel crushing plates on a steel frame, fed by superconductors (6x3, Act 8 by the superconductor; #1083)."
   },
   {
    "item": "celestech:structure_loader",
@@ -120,13 +120,13 @@
    ],
    "key": {
     "P": "#c:plates/steel",
-    "B": "#c:ingots/platinum",
+    "B": "oritech:superconductor",
     "C": "minecraft:redstone",
     "M": "oritech:motor",
     "H": "minecraft:hopper",
     "V": "celestech:containment_crystal"
    },
-   "why": "Motors feed the hopper core (6x3, Act 8)."
+   "why": "Motors feed the hopper core; superconductors power it (6x3, Act 8 by the superconductor; #1083)."
   },
   {
    "item": "celestech:plasma_arc_furnace",

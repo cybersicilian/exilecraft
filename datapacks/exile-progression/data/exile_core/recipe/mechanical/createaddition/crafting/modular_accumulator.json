@@ -19,7 +19,7 @@
       "item": "createaddition:copper_spool"
     },
     "W": {
-      "tag": "c:wires/electrum"
+      "tag": "c:wires/copper"
     }
   },
   "pattern": [

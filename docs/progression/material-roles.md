@@ -164,17 +164,17 @@ item, from `tools/progression/material_uses.py`. What is still out of role is #1
 | Copper | Whatever carries power or heat: wire, coils, switches, lamps, heat pipes, fuses | Structure | 135; every fuse now, and the transformer's windings (C10a) |
 | Graphite | Contacts and electrodes: pantograph strips, brushes, electrolysis, fuse contacts | | 7: the pencil, the alternator's and motor's brushes (#429), the 63-250 A fuse contacts |
 | Brass | Precision mechanisms: gears, gauges, instruments, keys, sensors, Create logistics, storage tiers | Electrical ratings | 117; left the fuses, took the mine entrance key, physics assembler, diamond backpack and storage upgrade II |
-| Bronze | Parts that face water and weather: valves, pumps, fermenters, bells, rain shields, ship fittings | Electrical parts, tier gates | 28; the vault, cannon mounts, books, drawers and electrical parts moved (C10b); the gates left are #1083 |
+| Bronze | Parts that face water and weather: valves, pumps, fermenters, bells, rain shields, ship fittings | Electrical parts, tier gates | 8, all wet parts: hydroregulator, rain shield, fishing net, bulk fermenter, hydraulic press, refinery, the bio generator's digester and Oritech's fluid addon. The gates moved (C10b, #1083) |
 | Tin | Solder and plating: circuit boards, the processing unit, tin cans | | 5: bronze, computers' plates, the processing unit's solder (C10g) |
 | Zinc | Brass's other half; Create's own decor | | 24, right |
 | Lead | Seals, weights, shielding, lead-acid batteries, cable sheaths | | 23: the lead-acid basic battery, energy wire sheaths, lead lining, bullets, the reactor controller (C10g) |
 | Silver | Mirrors and wards: optics (microscope, scopes), warding rings, undead bane | Tier gates | 33, right; the iron spell book left it (C10c) |
 | Gold | Gilding and inscription: enchanting, scribing, spell books, sigils | Electrical parts, catalysts | 62; every spell book, the enchanting table, golem charm and Gaia pylon (C10b-d); left fuse_32a and the transformer |
-| Electrum | Anything that moves Resonance | Ordinary electrical parts | 20; left the fuses and processing unit; the electrical parts left are #1083 |
+| Electrum | Anything that moves Resonance | Ordinary electrical parts | 5: the resonance cell, Iron's chronicle and portal frame, and the eyes of air and sandstorm (locators, #1083 open). Its electrical parts took copper, lead or graphite (#1083) |
 | Rose gold | Luck charms | | 0 |
 | Nickel | Magnets, coils and motors; hot-working dies (extruders) | Backpack tiers | 27; left storage (C10e) |
 | Cobalt | Cobalt blue (inks, glazes) and light heat-proof parts (burners, braziers) | Rails, tier gates | 9; left rails, the wrought iron bar and spell books (C10c, C10f) |
-| Platinum | Catalysts and body-safe electrodes: electrolyzers, condensers, plasma arc, implants, neural visor | Tier gates | 31; left the portal frame, key, antenna, spell books, Gaia pylon and machine frame (C10d); the gates left are #1083 |
+| Platinum | Catalysts and body-safe electrodes: electrolyzers, condensers, plasma arc, implants, neural visor | Tier gates | 12: catalysts and implants, the atomic forge and shrinker's catalysts; the CelesTech big grids took steel and superconductors (#1083). Still gates (#1083 open): flux gate, bolted grist, chip bank, holotablet, obsidian path |
 | Resonium | Resonance itself: where magic and machines meet; compacting | Plain storage | 29; drawers take iron, only compacting drawers and upgrades keep it (C10i) |
 | Certus quartz | Stored Resonance: rituals, charging | | 15, right |
 | Prometheum | Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade | | 17 (C7, C10d, C10e) |
