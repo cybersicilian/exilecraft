@@ -2366,3 +2366,7 @@ update). One call per mod; each names the mod's one verb.
    sub-season and melts by its melt chance. Defaults fit, so no config file ships. The live half barely runs under
    Weather, Storms & Tornadoes (vanilla's world-wide rain is off most of the time, #510); routing it through Core's
    `Sky` is a follow-up, not a blocker. Pinned on both sides, since it registers a biome modifier type.
+6. **Nyf's Spiders (#887): try, behaviour only.** Verb: spiders climb walls and ceilings as spiders do. No content
+   and no rows. Its mixin targets vanilla's `Spider` class, so cave spiders and any modded spider that extends it climb
+   too; mobs with their own classes keep their own movement. Defaults kept. What would end the trial: its 3D path
+   finder costing server ticks where spiders crowd (spawners, the Splinter Matriarch's brood), checked at #672.

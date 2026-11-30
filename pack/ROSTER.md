@@ -99,6 +99,7 @@ Added 2026-11-29 from the hostile-mobs wave (`docs/inspiration/2026-11-29-hostil
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
+| Nyf's Spiders | `nyfs-spiders` | 3.0.2 | LGPL-2.1 (Modrinth; the jar's toml says ARR) | **On trial** (#887). Behaviour only: spiders and cave spiders (and any mob class extending vanilla's spider) climb walls and ceilings with a 3D path finder and leap at prey, and track from a little farther. No items, blocks or entities; bundles Advanced Wall Climber API (jar-in-jar). Defaults kept (`prevent_climbing_in_rain` off, debug preview off). Watch server tick cost near spider spawners and the Splinter Matriarch's brood (#672) |
 | Variants&Ventures | `variants-and-ventures` | neoforge-1.0.30+mc1.21.1 | CC-BY-NC-ND-4.0 | Gelid, Thicket, Verdant, Murk: zombie and skeleton subspecies by biome |
 | Creeper Overhaul | `creeper-overhaul` | 4.0.6 | ARR | 16 biome creepers; last release 2025-01 |
 | Enderman Overhaul | `enderman-overhaul` | 2.0.3 | ARR | 18 biome endermen, the scarab and the spirit; 8 pearl variants to check against the Descent gate |
