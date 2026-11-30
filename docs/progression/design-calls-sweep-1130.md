@@ -63,3 +63,16 @@ Ian (30 Nov): brine comes earlier as a slower lithium source; spodumene stays th
 superheated mixing at Act 5 (the Slag Regent's blaze tier). A bucket of water and 4 salt give back 2 salt and a 1 in 4
 chance of a lithium dust (`chemlib/recipe/mixing/lithium_from_brine`). Spodumene stays Act 8 and gives lithium by the
 ore. The numbers are the ones to tune.
+
+## Mixed food fluids average grade and cook level; cold tanks spoil slower (#1051)
+Ian (30 Nov): when two batches of a food fluid mix, grade and cook level average by volume, as the day does (they
+used to take the lower). Defaults: the batch keeps them as fractions so trickles count; a bowl or bottle filled from
+it takes the nearest whole level (`Spoilage.pouredLevel`; the day still rounds down). A fluid with no batch (a
+machine's soup) counts as grade 0 by cook 0, as before.
+
+Ian (30 Nov): a tank of food fluid in a cold room ages slower. Defaults: a Create fluid tank settles its batch once a
+day for its room, read from Core's room climate at a day's average sun exactly as crocks read it, and ages at that
+room's storage rate (`Spoilage.kept`): cellar 0.5, icebox 0.25, cold room 0.1, warm 1.0, hot room 1.5. No new
+numbers: a tank is an open container (factor 1.0), so it never beats a crock in the same room. Only Create's fluid
+tanks keep (basins, drains, spouts and pipes hold fluid briefly and age it as a warm room); a batch moving between
+tanks keeps the later settle day, so at most a day of cold credit is lost on a transfer.

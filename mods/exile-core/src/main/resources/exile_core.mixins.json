@@ -29,6 +29,7 @@
     "FluidTankBatchMixin",
     "CreateEmptyingBatchMixin",
     "CreateFillingBatchMixin",
+    "CreateTankKeepMixin",
     "CookingPotHandUseMixin",
     "CuttingBoardWorkMixin",
     "FarmersItemDropMixin",
