@@ -49,7 +49,9 @@ args+=("$MC_JAR" "$NEO")
 for r in "$ROOT"/mods/tide/src/main/resources "$ROOT"/mods/tide/src/main/resources-1.21.1 \
          "$ROOT"/mods/tide/src/generated-1.21.1/resources "$ROOT"/mods/tide/src/generated-1.21.1/neoforge-resources \
          "$ROOT"/mods/exile-*/src/main/resources \
-         "$ROOT"/mods/resource-nodes/src/main/resources "$ROOT"/mods/resource-nodes/src/generated/resources; do
+         "$ROOT"/mods/resource-nodes/src/main/resources "$ROOT"/mods/resource-nodes/src/generated/resources \
+         "$ROOT"/mods/manifold/src/main/resources "$ROOT"/mods/manifold/src/generated/resources \
+         "$ROOT"/mods/satiscraftory/src/main/resources "$ROOT"/mods/satiscraftory/src/generated/resources; do
   case "$r" in *exile-lens*) continue ;; esac   # dev-only, not in the pack
   [ -d "$r" ] && args+=("$r")
 done

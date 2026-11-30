@@ -1,0 +1,26 @@
+{
+ "mod": "manifold",
+ "about": "Big-grid recipes (#700) for the factory engine's crafted blocks (factory-sim, #1260). The engine's buildings are placed by Satiscraftory's build gun against building costs, not crafted; only the grid interface, where the Act 7 FE network meets the engine grid, is made at a bench. Generated into the data pack by tools/progression/big_recipes.py; ledger rows from tools/progression/generators/minetorio/gen_minetorio.py.",
+ "recipes": [
+  {
+   "item": "manifold:grid_interface",
+   "id": "manifold:grid_interface",
+   "new": true,
+   "pattern": [
+    "SCWCS",
+    "PNXNP",
+    "SSSSS"
+   ],
+   "key": {
+    "S": "#c:plates/steel",
+    "C": "createaddition:capacitor",
+    "W": "#c:wires/copper",
+    "P": "#c:plates/plastic",
+    "N": "#c:plates/nickel",
+    "X": "#c:silicon"
+   },
+   "category": "redstone",
+   "why": "Nickel coils make the transformer between the FE grid and the engine grid (nickel's role: magnetic coils), a silicon switch between them, capacitors on the FE side, plastic insulation, in a steel case (5x3, Act 7)."
+  }
+ ]
+}

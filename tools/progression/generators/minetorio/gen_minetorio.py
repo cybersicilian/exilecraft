@@ -21,7 +21,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/factory-sim.csv")
 RULES = os.path.join(DP, "exile_core/exile/recipe_rules/progression/minetorio.json")
-BIGS = [os.path.join(ROOT, "tools/progression/big_recipes", f) for f in ("minetorio.json", "jd_resource_nodes.json")]
+BIGS = [os.path.join(ROOT, "tools/progression/big_recipes", f) for f in ("minetorio.json", "jd_resource_nodes.json", "manifold.json")]
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
 NS = "minetorio"
 LEVEL = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55, 9: 65, 10: 75}
@@ -243,8 +243,8 @@ MECHANICS = [
 ]
 PLACEHOLDERS = [
     row("mechanic:manifold:engine", "Manifold: the factory simulation engine", "mechanic", 0,
-        "Always on: unloaded factories run at measured rates", "hook", mechanism="fork",
-        notes="placeholder until the port lands (#1140, two clocks #1143, adapters #1144); docs/simulation-engine.md"),
+        "Always on: loaded components tick live, unloaded ones step every 20 ticks inside a 2 ms budget", "hook",
+        mechanism="fork", notes="docs/simulation-engine.md; two clocks #1143, units W (#35), adapters #1144"),
     row("mechanic:satiscraftory:content", "Satiscraftory: scanner, build gun, miners, lanes, constructor", "mechanic", 1,
         "By piece: scanner 1, build gun 2, miner, container, burner and poles 6, lanes and constructor 7", "hook", mechanism="fork",
         notes="placeholder: one row per id once the port lands (#1141); families/factory-sim.md table"),
@@ -275,6 +275,38 @@ NODE_ROWS = [
         "config", mechanism="config", replaced_by="satiscraftory resource scanner (Act 1, #1141)",
         notes="scanner_enabled=false and the key unbound"),
 ]
+# Manifold, the engine (mods/manifold). Its buildings are placed by Satiscraftory's build gun against building
+# costs (satiscraftory building_costs data), so their station is the build gun; the generic test blocks are hidden.
+BUILD_GUN = "satiscraftory:build_gun"
+ENGINE_ROWS = [
+    row("manifold:container", "Container", "block", 6, "Built with the build gun from Act 6 materials (building cost)",
+        "recipe", station=BUILD_GUN, mechanism="datapack",
+        notes="the engine's edge to chests, hoppers, Create funnels and AE2 (IItemHandler, rate-limited)"),
+    row("manifold:machine", "Constructor", "block", 7, "Built with the build gun from Act 7 materials (building cost)",
+        "recipe", station=BUILD_GUN, mechanism="datapack", notes="the engine's machine; recipes in machine_recipes data, power and pollution from machine_kind data"),
+    row("manifold:splitter", "Splitter", "block", 7, "Built with the build gun from Act 7 materials (building cost)",
+        "recipe", station=BUILD_GUN, mechanism="datapack", notes="lane belts are Act 7 (Ian: Create's belts before)"),
+    row("manifold:merger", "Merger", "block", 7, "Built with the build gun from Act 7 materials (building cost)",
+        "recipe", station=BUILD_GUN, mechanism="datapack"),
+    row("manifold:grid_interface", "Grid interface", "block", 7,
+        "Engineering 46 at the engineering bench: nickel coils, a silicon switch, capacitors", "recipe", skill=ENG,
+        mechanism="datapack", notes="FE in and out of the engine grid at 2 kW per FE/t (#35)"),
+    row("manifold:cable_cutter", "Cable cutter", "item", 6, "With the power poles (Act 6)", "keep", mechanism="none",
+        notes="removes engine cables"),
+    row("manifold:consumer", "Consumer (void sink)", "block", "-", "Not offered: see replaced_by", "cut",
+        mechanism="datapack", replaced_by="teardown (#37) and townsfolk orders: no void sink (design call 17)"),
+    row("manifold:producer", "Producer (creative source)", "block", 0, "Creative only", "hide", mechanism="datapack",
+        notes="a test source of items"),
+    row("manifold:power_producer", "Power producer (creative source)", "block", 0, "Creative only", "hide",
+        mechanism="datapack", notes="a test source of power"),
+    row("manifold:power_link", "Power link", "item", 0, "Creative only", "hide", mechanism="datapack",
+        notes="the generic linker; Satiscraftory's cable is the player's"),
+    row("manifold:multiblock_filler", "Multiblock filler", "block", 0, "Placed by multiblocks", "hide",
+        mechanism="none", notes="technical block"),
+]
+for r in ENGINE_ROWS:
+    r["mod"] = "manifold"
+
 for r in NODE_ROWS:
     r["mod"] = "jd_resource_nodes"
 
@@ -356,7 +388,7 @@ def main(argv):
     idx = load_index(argv[0])
     ids = lang_ids(idx)
     rows = [classify(i, n, k) for i, (n, k) in sorted(ids.items())]
-    rows = with_big_grid(rows + MECHANICS + PLACEHOLDERS + NODE_ROWS)
+    rows = with_big_grid(rows + MECHANICS + PLACEHOLDERS + NODE_ROWS + ENGINE_ROWS)
     with open(LEDGER, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS, lineterminator="\n")
         w.writeheader()

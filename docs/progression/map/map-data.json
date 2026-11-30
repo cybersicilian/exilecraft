@@ -800,7 +800,7 @@
    "material": "Silver",
    "act": 2,
    "acts": "2",
-   "role": "Bane of the undead; enchanting shelves",
+   "role": "Bane of the undead; enchanting shelves; the Luck modifier (luck books become it, #1083)",
    "where": "gear",
    "status": "ok (its coin role is gone: coins can't be made)"
   },
@@ -816,7 +816,7 @@
    "material": "Rose gold",
    "act": 2,
    "acts": "2",
-   "role": "Luck on drops: Tinkers' Luck is its trait, and the lapis Luck modifier is gone",
+   "role": "Luck on drops: Tinkers' Luck is its trait; the Luck modifier is made with silver (#1083)",
    "where": "gear",
    "status": "ok (C4 applied)"
   },
@@ -848,7 +848,7 @@
    "material": "Mercury",
    "act": 2,
    "acts": "2",
-   "role": "Quickens: quicksilver is the Alchemy bench's quick finish (needs a source, #1083)",
+   "role": "Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed redstone ore, roasted in the retort, #1083)",
    "where": "alchemy",
    "status": "ok (C9 applied)"
   },
@@ -898,7 +898,7 @@
    "acts": "3",
    "role": "Ultramarine: the blue pigment of rare ink and glazes",
    "where": "magic",
-   "status": "ok (its Luck modifier is removed, C4)"
+   "status": "ok (its Luck modifier is re-cut in silver, C4 and #1083)"
   },
   {
    "material": "Neodymium",
@@ -1366,8 +1366,8 @@
   },
   {
    "material": "Lithium",
-   "act": 8,
-   "acts": "8-9",
+   "act": 5,
+   "acts": "5-9",
    "role": "The light cell: the advanced battery (portable power)",
    "where": "machine",
    "status": "ok (C6 applied)"
@@ -1564,7 +1564,7 @@
     {
      "to": "exile_core:alchemy",
      "via": "drop",
-     "what": "the scorpion's poison gland"
+     "what": "elastic tendon, kangaroo meat, moose ribs and the purpose-audit drops (cockroach, dropbear claw, gazelle horn and more) in the roster"
     },
     {
      "to": "exile_frontier:bestiary",
@@ -4981,6 +4981,11 @@
      "what": "Alchemy"
     },
     {
+     "to": "exile_core:wiring",
+     "via": "gate",
+     "what": "Engineering 15"
+    },
+    {
      "to": "magnumtorch:ward_torch",
      "via": "gate",
      "what": "Arcana 65"
@@ -5544,11 +5549,6 @@
      "to": "immersive_weathering:soils",
      "via": "hook",
      "what": "pulling weeds pays Farming XP"
-    },
-    {
-     "to": "enderio:conduits",
-     "via": "gate",
-     "what": "Engineering 15"
     }
    ]
   },
@@ -5748,6 +5748,16 @@
      "to": "exile_core:food",
      "via": "gate",
      "what": "the kitchen station"
+    },
+    {
+     "to": "exile_core:wiring",
+     "via": "gate",
+     "what": "the engineering bench"
+    },
+    {
+     "to": "exile_core:facades",
+     "via": "gate",
+     "what": "facade painting at the engineering bench"
     },
     {
      "to": "exile_core:station_work",
@@ -6143,16 +6153,6 @@
      "to": "immersive_weathering:iron_decor",
      "via": "gate",
      "what": "Smithing 5 at the forge"
-    },
-    {
-     "to": "enderio:conduits",
-     "via": "gate",
-     "what": "the engineering bench"
-    },
-    {
-     "to": "enderio:facades",
-     "via": "gate",
-     "what": "facade painting at the engineering bench"
     }
    ]
   },
@@ -9796,7 +9796,7 @@
     {
      "to": "exile_core:alchemy",
      "via": "drop",
-     "what": "fat and elastic tendon in the roster"
+     "what": "fat, the scorpion's poison gland and game meat in the roster"
     },
     {
      "to": "exile_frontier:bestiary",
@@ -10170,7 +10170,7 @@
     {
      "to": "exile_core:alchemy",
      "via": "drop",
-     "what": "the crab's shell (as armadillo scute) and the wraith's soul bead (as gravebell) in the roster"
+     "what": "crab shell (the Sidestep draught: faster strafing) and the wraith's soul bead (the Soulsight draught: hostile creatures glow through walls)"
     }
    ]
   },
@@ -13145,14 +13145,14 @@
      "what": "gold and electrum wire in fuses and breakers"
     },
     {
+     "to": "exile_core:wiring",
+     "via": "material",
+     "what": "copper wire (#c:wires/copper)"
+    },
+    {
      "to": "immersiveengineering:wires",
      "via": "material",
      "what": "copper and electrum wire from the rolling mill"
-    },
-    {
-     "to": "enderio:conduits",
-     "via": "material",
-     "what": "copper wire (#c:wires/copper)"
     }
    ]
   },
@@ -13879,21 +13879,21 @@
     {
      "from": "naturalist:animals",
      "via": "drop",
-     "what": "fat and elastic tendon in the roster",
+     "what": "fat, the scorpion's poison gland and game meat in the roster",
      "known": true,
      "optional": false
     },
     {
      "from": "alexsmobs:creatures",
      "via": "drop",
-     "what": "the scorpion's poison gland",
+     "what": "elastic tendon, kangaroo meat, moose ribs and the purpose-audit drops (cockroach, dropbear claw, gazelle horn and more) in the roster",
      "known": true,
      "optional": false
     },
     {
      "from": "quark:critters",
      "via": "drop",
-     "what": "the crab's shell (as armadillo scute) and the wraith's soul bead (as gravebell) in the roster",
+     "what": "crab shell (the Sidestep draught: faster strafing) and the wraith's soul bead (the Soulsight draught: hostile creatures glow through walls)",
      "known": true,
      "optional": false
     },
@@ -14630,7 +14630,7 @@
     {
      "to": "exile_core:wiring",
      "via": "hook",
-     "what": "dust, repeaters and comparators carry signal on the powered wire"
+     "what": "a redstone signal into a wire tile stops it taking energy in"
     },
     {
      "to": "autumnity:pumpkins",
@@ -16737,11 +16737,6 @@
      "to": "simulated:vehicles",
      "via": "material",
      "what": "bronze sheet in the physics assembler (#c:plates/bronze)"
-    },
-    {
-     "to": "enderio:conduits",
-     "via": "material",
-     "what": "a bronze plate per craft"
     }
    ]
   },
@@ -18069,7 +18064,7 @@
      "optional": false
     },
     {
-     "from": "enderio:conduits",
+     "from": "exile_core:wiring",
      "via": "carry",
      "what": "energy wires carry FE inside a base",
      "known": true,
@@ -18150,11 +18145,6 @@
      "to": "superbwarfare:vehicles",
      "via": "part",
      "what": "electric motors"
-    },
-    {
-     "to": "enderio:conduits",
-     "via": "power",
-     "what": "FE from the first electricity"
     }
    ]
   },
@@ -18472,85 +18462,18 @@
    "feeds": []
   },
   {
-   "id": "enderio:conduits",
-   "family": "wiring",
-   "mod": "enderio",
-   "modName": "Ender IO",
-   "name": "Energy wires: red, blue, green, yellow",
-   "pillar": "power",
-   "act": 3,
-   "role": "The one FE cable inside a base: four colours share a tile and never join, so separate circuits run through one wall.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "createaddition:power",
-     "via": "power",
-     "what": "FE from the first electricity",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "createaddition:rolling",
-     "via": "material",
-     "what": "copper wire (#c:wires/copper)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "alloyed:alloys",
-     "via": "material",
-     "what": "a bronze plate per craft",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:wiring",
-     "via": "hook",
-     "what": "Exile Core registers the four wire types",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "the engineering bench",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Engineering 15",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "createaddition:power",
-     "via": "carry",
-     "what": "energy wires carry FE inside a base"
-    },
-    {
-     "to": "enderio:facades",
-     "via": "host",
-     "what": "the wires a facade covers"
-    }
-   ]
-  },
-  {
-   "id": "enderio:facades",
-   "family": "wiring",
-   "mod": "enderio",
-   "modName": "Ender IO",
+   "id": "exile_core:facades",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
    "name": "Conduit facades (plain, transparent, hardened)",
    "pillar": "build",
    "act": 3,
-   "role": "Hides wires inside a wall: a facade takes any block's look at the bench, and hardened facades (Act 4) are blast-proof.",
+   "role": "Hides wires inside a wall: a facade takes any block's look at the bench, a held wrench or worn goggles show the wires, and hardened facades (Act 4) are blast-proof.",
    "gap": "",
    "takes": [
     {
-     "from": "enderio:conduits",
+     "from": "exile_core:wiring",
      "via": "host",
      "what": "the wires a facade covers",
      "known": true,
@@ -18571,10 +18494,10 @@
    "family": "exile",
    "mod": "exile_core",
    "modName": "Exile Core",
-   "name": "Wiring: four colours, redstone on electricity",
+   "name": "Energy wires: red, blue, green, yellow",
    "pillar": "power",
    "act": 3,
-   "role": "One energy wire with four colours that share a tile; switches and sensors need power, so redstone is part of the grid.",
+   "role": "The one FE cable inside a base (exile_core:wire_bundle, #1230): four colours share a tile and never join, so separate circuits run through one wall; a wrench sets each side; redstone into the tile breaks its circuit.",
    "gap": "",
    "takes": [
     {
@@ -18585,9 +18508,30 @@
      "optional": false
     },
     {
+     "from": "createaddition:rolling",
+     "via": "material",
+     "what": "copper wire (#c:wires/copper)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 15",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "minecraft:redstone",
      "via": "hook",
-     "what": "dust, repeaters and comparators carry signal on the powered wire",
+     "what": "a redstone signal into a wire tile stops it taking energy in",
      "known": true,
      "optional": false
     }
@@ -18599,6 +18543,16 @@
      "what": "redstone output needs a powered neighbour (exile_core:needs_power)"
     },
     {
+     "to": "createaddition:power",
+     "via": "carry",
+     "what": "energy wires carry FE inside a base"
+    },
+    {
+     "to": "exile_core:facades",
+     "via": "host",
+     "what": "the wires a facade covers"
+    },
+    {
      "to": "minecraft:redstone",
      "via": "hook",
      "what": "switches need FE or a charged cell"
@@ -18607,11 +18561,6 @@
      "to": "simulated:sensors",
      "via": "hook",
      "what": "sensors are wiring triggers"
-    },
-    {
-     "to": "enderio:conduits",
-     "via": "hook",
-     "what": "Exile Core registers the four wire types"
     }
    ]
   },
@@ -24983,7 +24932,20 @@
     "gate": "the Mossback Engine; the Tinker's anvil; Smithing 15",
     "status": "designed",
     "issue": "#1073",
-    "also": null
+    "also": [
+     {
+      "verb": "Make the wall the weapon: a heavyweight chain on a melee tool shoves harder on a full hit, and a foe slammed into a wall takes the impact (Wrecking).",
+      "materials": [
+       "heavyweight"
+      ],
+      "gate": "Boundroids in the Magnetic Caves; the Tinker's worktable",
+      "by": [
+       "exile_tinkers:modifiers",
+       "alexscaves:creatures"
+      ],
+      "status": "built"
+     }
+    ]
    },
    "4": {
     "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: Scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes rotspawn, manasteel pays its wear from carried mana, ironwood roots you, steeleaf tends the garden.",
@@ -25000,7 +24962,20 @@
     "gate": "the Foundry Keeper (quench it under a sluice); the foundry; Smithing 22",
     "status": "built",
     "issue": null,
-    "also": null
+    "also": [
+     {
+      "verb": "See in the deep: abyssal amethyst on a Tinkers helmet gives Abyssal Sight, clear vision under water as by day.",
+      "materials": [
+       "abyssal amethyst"
+      ],
+      "gate": "the Maze Mother and the Ice Maze's treasure pouches; the Tinker's worktable",
+      "by": [
+       "exile_tinkers:modifiers",
+       "aquamirae:ice_maze"
+      ],
+      "status": "built"
+     }
+    ]
    },
    "5": {
     "verb": "Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, and forgotten metal is at home in the Undergarden. Netherite is an upgrade, never a tier.",
@@ -25033,7 +25008,26 @@
     "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
     "status": "designed",
     "issue": "#1073",
-    "also": null
+    "also": [
+     {
+      "verb": "Fit out for the dark below: shadow silk armour shrouds you from mobs in the dark (Shrouded), a sculk bone helmet lights moving creatures before you strike (Echolocation), resonarium plating takes the Warden's sonic boom down a fifth per piece (Sonic Ward), corrodent teeth make arrows bore through stone (Burrowing), and a soul crystal keeps a Soulbound tool with you through death.",
+      "materials": [
+       "shadow silk",
+       "sculk bone",
+       "resonarium",
+       "corrodent teeth",
+       "soul crystal"
+      ],
+      "gate": "the Forlorn Hollows and the Otherside; the Tinker's worktable; Tailoring 38 for shadow silk",
+      "by": [
+       "exile_tinkers:modifiers",
+       "tconstruct:modifiers",
+       "alexscaves:creatures",
+       "deeperdarker:otherside"
+      ],
+      "status": "built"
+     }
+    ]
    },
    "7": {
     "verb": "Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering.",
@@ -25137,16 +25131,15 @@
     "issue": "#736",
     "also": [
      {
-      "verb": "Distil and render: still ethanol opens the tincture map (most draughts and the flask properties) and rendered oil the coatings map; a drop of quicksilver makes a flask act at once.",
+      "verb": "Render and quicken: Diesel Generators' plant oil opens the coatings map, and a drop of quicksilver (cinnabar from crushed redstone ore, roasted in the retort) makes a flask act at once.",
       "materials": [
        "mercury"
       ],
-      "gate": "Act 2; the still",
+      "gate": "Act 2; the retort",
       "by": [
        "exile_core:alchemy"
       ],
-      "status": "wired",
-      "issue": "#1082"
+      "status": "built"
      }
     ]
    },
@@ -25160,6 +25153,16 @@
     "status": "built",
     "issue": null,
     "also": [
+     {
+      "verb": "Distil a tincture: ethanol fermented in a Create basin opens the tincture map (most draughts and the flask properties); the still stays cut (#762).",
+      "materials": [],
+      "gate": "Act 3; Create basin and lid",
+      "by": [
+       "exile_core:alchemy",
+       "create:processing"
+      ],
+      "status": "built"
+     },
      {
       "verb": "Repeat a brew by machine: a recipe card runs in a Create basin over a heater, faster than by hand but never better; steering a new brew stays by hand.",
       "materials": [
@@ -25630,7 +25633,7 @@
     "also": null
    },
    "7": {
-    "verb": "Generate FE without rotation: Oritech's generators burn fuel straight into one FE grid with batteries and the flux gate, beside diesel engines and solar heat for the Create floor.",
+    "verb": "Generate FE without rotation: Oritech's generators burn fuel straight into one FE grid with batteries and the flux gate, beside diesel engines for the Create floor.",
     "materials": [
      "energite",
      "copper"
@@ -26270,45 +26273,45 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 460,
-   "links": 1377,
-   "mods": 234
+   "subsystems": 459,
+   "links": 1374,
+   "mods": 233
   },
   "ledger": {
-   "rows": 23248,
+   "rows": 23398,
    "byChange": {
-    "keep": 10112,
+    "keep": 10227,
     "loot": 520,
-    "cut": 5942,
-    "hide": 2247,
-    "hook": 735,
-    "retag": 49,
-    "recipe": 1470,
-    "config": 88,
-    "gate": 1027,
-    "merge": 879,
+    "cut": 5953,
+    "hide": 2269,
+    "hook": 731,
+    "retag": 50,
+    "recipe": 1478,
+    "config": 87,
+    "gate": 1024,
+    "merge": 880,
     "worldgen": 179
    },
    "byActChange": {
     "1": {
-     "keep": 1883,
-     "hook": 87,
-     "hide": 443,
+     "keep": 1903,
+     "hook": 86,
+     "hide": 436,
      "recipe": 403,
      "loot": 50,
      "worldgen": 27,
-     "retag": 13,
-     "merge": 209,
+     "retag": 14,
+     "merge": 210,
      "gate": 78,
      "config": 4,
      "cut": 1
     },
     "2": {
      "loot": 47,
-     "keep": 831,
+     "keep": 837,
      "recipe": 58,
-     "hook": 33,
-     "hide": 35,
+     "hook": 32,
+     "hide": 36,
      "worldgen": 14,
      "config": 13,
      "merge": 53,
@@ -26317,21 +26320,21 @@
     "4": {
      "loot": 141,
      "recipe": 191,
-     "keep": 975,
+     "keep": 976,
      "worldgen": 13,
      "hook": 31,
      "gate": 120,
-     "hide": 71,
+     "hide": 75,
      "config": 13,
      "merge": 86,
      "retag": 1
     },
     "5": {
      "loot": 84,
-     "keep": 514,
-     "hide": 153,
+     "keep": 556,
+     "hide": 156,
      "retag": 3,
-     "recipe": 52,
+     "recipe": 54,
      "config": 13,
      "gate": 85,
      "hook": 36,
@@ -26341,26 +26344,26 @@
     "8": {
      "loot": 24,
      "recipe": 48,
-     "gate": 230,
-     "keep": 450,
+     "gate": 227,
+     "keep": 459,
      "hide": 149,
      "worldgen": 37,
      "config": 7,
      "merge": 105,
-     "hook": 129,
+     "hook": 126,
      "retag": 2,
-     "cut": 3
+     "cut": 7
     },
     "cut": {
-     "cut": 5932
+     "cut": 5937
     },
     "0": {
-     "hide": 947,
-     "hook": 59,
-     "keep": 3636,
+     "hide": 963,
+     "hook": 60,
+     "keep": 3659,
      "merge": 191,
      "loot": 74,
-     "config": 26,
+     "config": 25,
      "recipe": 410,
      "cut": 4,
      "gate": 9,
@@ -26368,10 +26371,10 @@
      "worldgen": 39
     },
     "6": {
-     "keep": 279,
+     "keep": 287,
      "retag": 1,
      "loot": 28,
-     "recipe": 24,
+     "recipe": 25,
      "worldgen": 6,
      "hide": 7,
      "gate": 22,
@@ -26380,24 +26383,24 @@
      "config": 1
     },
     "7": {
-     "keep": 401,
+     "keep": 402,
      "loot": 34,
-     "recipe": 92,
-     "hide": 164,
+     "hide": 165,
+     "recipe": 94,
      "worldgen": 6,
      "gate": 41,
      "config": 1,
-     "cut": 1,
+     "cut": 3,
      "merge": 122,
      "hook": 48,
      "retag": 4
     },
     "3": {
-     "keep": 984,
+     "keep": 989,
      "hook": 31,
-     "recipe": 145,
+     "recipe": 148,
      "gate": 112,
-     "hide": 219,
+     "hide": 223,
      "loot": 38,
      "worldgen": 17,
      "config": 10,
@@ -26433,7 +26436,7 @@
     "aether": {
      "5": 88,
      "6": 15,
-     "7": 12
+     "7": 13
     },
     "ars": {
      "3": 136,
@@ -26454,7 +26457,7 @@
     },
     "bosses": {
      "5": 62,
-     "0": 194,
+     "0": 195,
      "3": 76,
      "1": 63,
      "4": 45,
@@ -26474,7 +26477,7 @@
      "9": 1
     },
     "brewing": {
-     "1": 27,
+     "1": 30,
      "4": 9,
      "2": 1,
      "7": 1,
@@ -26503,15 +26506,14 @@
      "0": 3,
      "6": 1,
      "4": 19,
-     "7": 14,
-     "8": 1
+     "7": 12
     },
     "decor": {
      "0": 1190,
-     "2": 25,
+     "2": 26,
      "4": 303,
      "5": 28,
-     "1": 777,
+     "1": 781,
      "3": 31,
      "6": 1,
      "8": 16
@@ -26526,18 +26528,18 @@
      "8": 42
     },
     "factory-sim": {
-     "7": 47,
+     "7": 51,
      "4": 16,
      "1": 18,
-     "6": 11,
+     "6": 13,
      "3": 16,
-     "0": 7,
+     "0": 11,
      "5": 12,
      "8": 3,
      "9": 2
     },
     "fauna": {
-     "0": 265,
+     "0": 267,
      "1": 136,
      "5": 29,
      "3": 131,
@@ -26549,11 +26551,11 @@
      "9": 1
     },
     "fishing": {
-     "0": 63,
+     "0": 62,
      "6": 1,
      "10": 38,
      "8": 15,
-     "5": 34,
+     "5": 35,
      "1": 10,
      "4": 5,
      "3": 4,
@@ -26561,9 +26563,9 @@
      "2": 135
     },
     "food": {
-     "1": 500,
+     "1": 504,
      "3": 510,
-     "0": 376,
+     "0": 375,
      "4": 86,
      "8": 64,
      "2": 195,
@@ -26572,7 +26574,7 @@
      "9": 1
     },
     "frameworks": {
-     "0": 10,
+     "0": 13,
      "3": 7,
      "1": 10,
      "7": 6,
@@ -26581,30 +26583,31 @@
     },
     "gear": {
      "1": 144,
-     "0": 224,
-     "4": 79,
-     "8": 33,
-     "3": 48,
-     "2": 39,
-     "5": 34,
-     "6": 11,
+     "0": 262,
+     "4": 83,
+     "8": 39,
+     "3": 52,
+     "2": 43,
+     "5": 45,
+     "6": 17,
      "7": 3,
      "9": 19,
      "10": 2
     },
     "goety": {
-     "5": 194,
-     "8": 17,
+     "5": 223,
+     "8": 18,
      "3": 5,
      "6": 57,
      "7": 8,
-     "9": 1
+     "9": 1,
+     "2": 1
     },
     "guns": {
      "1": 31,
      "4": 14,
      "2": 9,
-     "3": 6,
+     "3": 9,
      "5": 4,
      "0": 10
     },
@@ -26621,15 +26624,15 @@
      "8": 9
     },
     "late-tech": {
-     "7": 231,
-     "8": 441,
+     "7": 234,
+     "8": 442,
      "9": 402,
      "0": 4,
      "10": 112
     },
     "letsdo": {
-     "0": 1661,
-     "1": 287,
+     "0": 1656,
+     "1": 286,
      "4": 15,
      "3": 64,
      "2": 137,
@@ -26641,7 +26644,7 @@
      "2": 40,
      "8": 10,
      "5": 51,
-     "0": 7,
+     "0": 9,
      "6": 7,
      "3": 9,
      "7": 3,
@@ -26653,17 +26656,17 @@
      "3": 71,
      "9": 76,
      "7": 83,
-     "8": 39,
+     "8": 35,
+     "5": 24,
      "2": 72,
      "1": 229,
-     "5": 18,
      "4": 52
     },
     "nature": {
-     "0": 150,
+     "0": 147,
      "4": 25,
      "1": 56,
-     "8": 253,
+     "8": 256,
      "2": 53,
      "3": 19,
      "7": 224,
@@ -26703,7 +26706,7 @@
      "2": 2
     },
     "twilight": {
-     "4": 281,
+     "4": 282,
      "0": 32,
      "5": 82,
      "6": 58,
@@ -26716,14 +26719,14 @@
      "0": 1
     },
     "vanilla": {
-     "0": 357,
-     "1": 238,
+     "0": 355,
+     "1": 242,
      "4": 76,
-     "3": 39,
+     "3": 40,
      "2": 39,
-     "8": 28,
+     "8": 29,
      "7": 8,
-     "6": 22,
+     "6": 23,
      "5": 21
     },
     "vehicles": {
@@ -26766,8 +26769,9 @@
      "2": 1
     },
     "wiring": {
-     "3": 6,
-     "4": 2
+     "3": 10,
+     "4": 2,
+     "0": 1
     }
    }
   }

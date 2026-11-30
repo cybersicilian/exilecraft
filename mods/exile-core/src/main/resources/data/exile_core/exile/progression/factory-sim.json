@@ -315,6 +315,68 @@
       "change": "worldgen"
     },
     {
+      "id": "manifold:cable_cutter",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "manifold:consumer",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "manifold:container",
+      "act": 6,
+      "change": "recipe",
+      "station": "satiscraftory:build_gun"
+    },
+    {
+      "id": "manifold:grid_interface",
+      "act": 7,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "manifold:machine",
+      "act": 7,
+      "change": "recipe",
+      "station": "satiscraftory:build_gun"
+    },
+    {
+      "id": "manifold:merger",
+      "act": 7,
+      "change": "recipe",
+      "station": "satiscraftory:build_gun"
+    },
+    {
+      "id": "manifold:multiblock_filler",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "manifold:power_link",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "manifold:power_producer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "manifold:producer",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "manifold:splitter",
+      "act": 7,
+      "change": "recipe",
+      "station": "satiscraftory:build_gun"
+    },
+    {
       "id": "minetorio:accumulator",
       "act": -1,
       "change": "cut"

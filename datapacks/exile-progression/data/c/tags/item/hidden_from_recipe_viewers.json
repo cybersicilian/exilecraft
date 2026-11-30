@@ -31370,6 +31370,26 @@
       "required": false
     },
     {
+      "id": "manifold:consumer",
+      "required": false
+    },
+    {
+      "id": "manifold:multiblock_filler",
+      "required": false
+    },
+    {
+      "id": "manifold:power_link",
+      "required": false
+    },
+    {
+      "id": "manifold:power_producer",
+      "required": false
+    },
+    {
+      "id": "manifold:producer",
+      "required": false
+    },
+    {
       "id": "mcwbridges:pale_oak_bridge_pier",
       "required": false
     },
