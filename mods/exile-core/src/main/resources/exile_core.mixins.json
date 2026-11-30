@@ -23,6 +23,7 @@
     "storage.ShulkerBoxItemsOnlyMixin",
     "CraftingMenuStationMixin",
     "LoomResultMixin",
+    "SureFootMixin",
     "MerchantPurseMixin",
     "MerchantCounterMixin",
     "ItemCostRefusedMixin",
