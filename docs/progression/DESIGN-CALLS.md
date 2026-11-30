@@ -2049,7 +2049,7 @@ suite) and the mods already pinned are left as they are.
    heat (a law book beside mood), treasure trails (a step-chain system), and prosthetics before implants (a second
    body layer before #22's implants).
 2. **In (small mods):** Chalk (Act 0, marks on any face from soft chalk), Fairy Lighting (festival decor), Snow Under
-   Trees (server only, with Serene Seasons), Banner Flags (the hunt banners fly), Fast Item Frames (museum labels and
+   Trees (server only, with Serene Seasons), Banner Flags (the hunt banners fly), Fast Item Frames (cut 2026-11-30: see call 10 below; museum labels and
    shop counters), Mouse Tweaks, Create: Train Perspective and Better Clouds (client feel, each inside the fps budget,
    #36), Simple Backups (the server's world backups).
 3. **Try:** Mannequins (a release candidate; armour on show and a training dummy that gives no XP) and Nyf's Spiders
@@ -2468,10 +2468,11 @@ update). One call per mod; each names the mod's one verb.
    its functions and stay; the visible "Gurkis Datapacks" tab of tips is hidden (rule 4: the Ledger explains), by
    overriding its nine `gurkis` advancements with no display and an impossible criterion. Cost: a tick function that
    runs every tick and walks the flag item displays every seventh; fine for a town's flags, checked at #672.
-10. **Fast Item Frames (#881): keep.** Verb: an item frame dyed or made invisible, drawn cheaply, for museum labels
-   and shop counters (#365). Frames stay vanilla's items (Act 0 at the carpentry bench, glow frames Act 1); the
-   mod's two block ids are the placed form and are hidden. More Culling already culls frames; this goes further by
-   baking them, so it sits in the fps table as a gain.
+10. **Fast Item Frames (#881): cut (2026-11-30).** It was kept for dyed and invisible frames drawn as blocks, but
+   Botania declares it incompatible: frames turned into blocks break Botania's item-frame filters (hopperhock,
+   corporea funnels), and the loading screen warns about it at every launch. Botania's verbs outrank a cheaper
+   frame; More Culling still culls frames and vanilla's item and glow frames stay. Mod, ledger rows, matrix
+   entry, hidden tags and fit removed.
 11. **Mannequins (#886): try, Act 0.** Verb: armour and held items shown in a pose you set, and a training dummy you
    strike to try a swing. The XP check passes from the jar: the mannequin is a block entity; its one entity type
    (`mannequins:dummy`) is built only on the client to draw it and is never added to a server level, so no

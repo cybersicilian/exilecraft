@@ -38,25 +38,6 @@
         }
       }
     },
-    "fastitemframes": {
-      "name": "Fast Item Frames",
-      "subsystems": {
-        "frames": {
-          "name": "Dyed and invisible item frames",
-          "pillar": "build",
-          "act": 0,
-          "role": "Vanilla's item frames dyed or made invisible, and drawn as blocks: labels and counters that cost little.",
-          "takes": [
-            {
-              "from": "minecraft:building",
-              "via": "host",
-              "what": "vanilla's item and glow item frames"
-            }
-          ],
-          "leaf": "a look: the frame stays a frame"
-        }
-      }
-    },
     "bannerflags": {
       "name": "Banner Flags",
       "subsystems": {

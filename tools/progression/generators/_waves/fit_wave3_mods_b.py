@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fit the small mods of #274 (wave 3 lane mods-b): Chalk, Fairy Lighting, Banner Flags, Fast Item Frames and
+"""Fit the small mods of #274 (wave 3 lane mods-b): Chalk, Fairy Lighting, Banner Flags and
 Mannequins. Safe to re-run.
 
     python3 -I tools/progression/generators/_waves/fit_wave3_mods_b.py --index DIR [--only NS ...]
@@ -132,27 +132,6 @@ def fit_banner_flags(d):
         "Any banner, hunt banners included, placed on a pole flies as a waving flag.",
         [take("minecraft:building", "host", "a banner and a fence, wall or pole to fly it from")],
         leaf="a look: the banner stays a banner")}})
-    return len(rows)
-
-# ---------------------------------------------------------------- Fast Item Frames (decor, #881)
-
-FF = "fastitemframes"
-
-
-@fit(FF, "FastItemFrames")
-def fit_fast_item_frames(d):
-    rows = [row(FF, "mechanic:fastitemframes_frames", "Item frames as blocks", "mechanic", 0,
-                "Any item frame", notes="Keep. Verb: an item frame dyed or made invisible, drawn as a cheap block "
-                "model: museum labels and shop counters. Frames stay vanilla's items")]
-    rows += [row(FF, i, W.name_of(d, FF, i) or "Placed " + i.split(":")[1].replace("_", " "), "block", 0, "Placed from vanilla's frame",
-                 change="hide", notes="the placed frame's block form; it drops vanilla's frame")
-             for i in W.ids(d) if i.startswith(FF + ":")]
-    W.write_ledger("decor", rows, {FF})
-    W.write_matrix("decor", FF, {"name": "Fast Item Frames", "subsystems": {"frames": sub(
-        "Dyed and invisible item frames", "build", 0,
-        "Vanilla's item frames dyed or made invisible, and drawn as blocks: labels and counters that cost little.",
-        [take("minecraft:building", "host", "vanilla's item and glow item frames")],
-        leaf="a look: the frame stays a frame")}})
     return len(rows)
 
 # ---------------------------------------------------------------- Mannequins (decor, #886)

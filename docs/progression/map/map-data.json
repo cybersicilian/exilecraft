@@ -6198,27 +6198,6 @@
    ]
   },
   {
-   "id": "fastitemframes:frames",
-   "family": "decor",
-   "mod": "fastitemframes",
-   "modName": "Fast Item Frames",
-   "name": "Dyed and invisible item frames",
-   "pillar": "build",
-   "act": 0,
-   "role": "Vanilla's item frames dyed or made invisible, and drawn as blocks: labels and counters that cost little.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "minecraft:building",
-     "via": "host",
-     "what": "vanilla's item and glow item frames",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
-  },
-  {
    "id": "firstaid:limbs",
    "family": "gear",
    "mod": "firstaid",
@@ -7464,11 +7443,6 @@
     }
    ],
    "feeds": [
-    {
-     "to": "fastitemframes:frames",
-     "via": "host",
-     "what": "vanilla's item and glow item frames"
-    },
     {
      "to": "bannerflags:flags",
      "via": "host",

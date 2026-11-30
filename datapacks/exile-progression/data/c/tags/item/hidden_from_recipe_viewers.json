@@ -30010,14 +30010,6 @@
       "required": false
     },
     {
-      "id": "fastitemframes:glow_item_frame",
-      "required": false
-    },
-    {
-      "id": "fastitemframes:item_frame",
-      "required": false
-    },
-    {
       "id": "firstaid:bandage",
       "required": false
     },
