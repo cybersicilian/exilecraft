@@ -10,6 +10,7 @@ import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.event.NicheActs;
 import com.cybersicilian.exile_core.event.NicheTicks;
+import com.cybersicilian.exile_core.gametest.Arena;
 import java.util.List;
 import com.cybersicilian.exile_core.cue.Talk;
 import com.cybersicilian.exile_core.house.HomeCollections;
@@ -388,15 +389,18 @@ public final class NicheSkillsGameTest {
 
     @GameTest(template = "empty")
     public static void aSkullAmongCalmHostilesIsADisguise(GameTestHelper helper) {
-        Zombie z = foe(helper);
-        ServerPlayer p = MockPlayers.join(helper, "nk_disguise");
-        p.moveTo(z.getX() + 2, z.getY(), z.getZ());
-        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.ZOMBIE_HEAD));
-        boolean calm = NicheTicks.disguised(p);
-        z.setTarget(p);
-        boolean spotted = NicheTicks.disguised(p);
-        MockPlayers.leave(p);
-        if (!calm || spotted) helper.fail("disguised: calm " + calm + ", spotted " + spotted);
-        else helper.succeed();
+        // The foe stands a block past the template, maybe in a chunk not yet loaded, where queries miss it (#1089).
+        Arena.whenLoaded(helper, BlockPos.ZERO, new BlockPos(3, 3, 2), () -> {
+            Zombie z = foe(helper);
+            ServerPlayer p = MockPlayers.join(helper, "nk_disguise");
+            p.moveTo(z.getX() + 2, z.getY(), z.getZ());
+            p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.ZOMBIE_HEAD));
+            boolean calm = NicheTicks.disguised(p);
+            z.setTarget(p);
+            boolean spotted = NicheTicks.disguised(p);
+            MockPlayers.leave(p);
+            if (!calm || spotted) helper.fail("disguised: calm " + calm + ", spotted " + spotted);
+            else helper.succeed();
+        });
     }
 }
