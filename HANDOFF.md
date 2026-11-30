@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-29 12:49 MST, by codex-mcp-client: Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-29 14:36 MST, by local-agent-mode-eng-journal: #289 knapping clarity seen in a dev client and closed. Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -373,8 +373,8 @@ More GameTest gotchas, from #9:
 ## Deltas
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
-- **2026-11-29 12:49 MST** · codex-mcp-client · `h-9b2092` — Verified pinned Neo Tinkers tags include molten copper and added an opt-in crucible-to-pick-head GameTest. **Next:** #288 client check.
-- **2026-11-29 12:42 MST** · codex-mcp-client · `h-3167e9` — Fixed #289 with synchronized hard/soft stone tags, accurate first-stone hint and direct-acquisition head hints; removed unavailable Verdigris chert placeholder. **Next:** #289 build and client checks.
+- _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-29 14:36 MST** · local-agent-mode-eng-journal (after codex-mcp-client) · `h-e2c5dc` — #289 knapping clarity seen in a dev client and closed. **Next:** Integration should take bd2b0318 (#519 re-fix) and 58684d0a (the tour) from claude/client-checks-240fab. **Issues:** closed #289.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
