@@ -1,0 +1,488 @@
+{
+ "expandeddelight:apple_juice": {
+  "calories": 130,
+  "carbs": 7,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 7,
+  "tier": "cooked",
+  "group": "fruit"
+ },
+ "expandeddelight:asparagus": {
+  "calories": 40,
+  "carbs": 2,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 5,
+  "tier": "raw",
+  "group": "root"
+ },
+ "expandeddelight:asparagus_and_bacon_cheesy": {
+  "calories": 730,
+  "carbs": 7,
+  "protein": 18,
+  "fat": 18,
+  "vitamins": 13,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "keen_nose"
+ },
+ "expandeddelight:asparagus_frittata": {
+  "calories": 780,
+  "carbs": 4,
+  "protein": 25,
+  "fat": 20,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "keen_nose"
+ },
+ "expandeddelight:asparagus_mushroom_pasta": {
+  "calories": 320,
+  "carbs": 12,
+  "protein": 4,
+  "fat": 0,
+  "vitamins": 14,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "keen_nose"
+ },
+ "expandeddelight:asparagus_soup": {
+  "calories": 130,
+  "carbs": 4,
+  "protein": 2,
+  "fat": 0,
+  "vitamins": 13,
+  "tier": "cooked",
+  "group": "cooked"
+ },
+ "expandeddelight:asparagus_soup_creamy": {
+  "calories": 250,
+  "carbs": 8,
+  "protein": 5,
+  "fat": 3,
+  "vitamins": 15,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "warm_belly"
+ },
+ "expandeddelight:baked_sweet_potato": {
+  "calories": 110,
+  "carbs": 6,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 4,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "expandeddelight:berry_sweet_roll": {
+  "calories": 450,
+  "carbs": 19,
+  "protein": 4,
+  "fat": 3,
+  "vitamins": 8,
+  "tier": "complex",
+  "group": "bread",
+  "table_effect": "steady_hands"
+ },
+ "expandeddelight:cheese_sandwich": {
+  "calories": 900,
+  "carbs": 18,
+  "protein": 16,
+  "fat": 11,
+  "vitamins": 2,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "expandeddelight:cheese_slice": {
+  "calories": 400,
+  "carbs": 2,
+  "protein": 12,
+  "fat": 10,
+  "vitamins": 2,
+  "tier": "cooked",
+  "group": "cooked"
+ },
+ "expandeddelight:cheese_wheel": {
+  "calories": 1600,
+  "carbs": 8,
+  "protein": 48,
+  "fat": 40,
+  "vitamins": 8,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "expandeddelight:chili_pepper": {
+  "calories": 30,
+  "carbs": 1,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 6,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "expandeddelight:chili_pepper_salmon": {
+  "calories": 510,
+  "carbs": 12,
+  "protein": 10,
+  "fat": 4,
+  "vitamins": 14,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "taut_line"
+ },
+ "expandeddelight:chocolate_cookie": {
+  "calories": 100,
+  "carbs": 1,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "expandeddelight:cinnamon_apples": {
+  "calories": 220,
+  "carbs": 10,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 7,
+  "tier": "cooked",
+  "group": "cooked"
+ },
+ "expandeddelight:cinnamon_rice": {
+  "calories": 190,
+  "carbs": 8,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 1,
+  "tier": "cooked",
+  "group": "cooked"
+ },
+ "expandeddelight:cranberries": {
+  "calories": 60,
+  "carbs": 4,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 6,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "expandeddelight:cranberry_chicken": {
+  "calories": 390,
+  "carbs": 7,
+  "protein": 9,
+  "fat": 2,
+  "vitamins": 12,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "sure_foot"
+ },
+ "expandeddelight:cranberry_cobbler": {
+  "calories": 1030,
+  "carbs": 42,
+  "protein": 16,
+  "fat": 13,
+  "vitamins": 24,
+  "tier": "complex",
+  "group": "bread",
+  "table_effect": "steady_hands"
+ },
+ "expandeddelight:cranberry_cobbler_slice": {
+  "calories": 260,
+  "carbs": 10,
+  "protein": 4,
+  "fat": 3,
+  "vitamins": 6,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "expandeddelight:cranberry_goat_cheese_toast": {
+  "calories": 470,
+  "carbs": 11,
+  "protein": 8,
+  "fat": 6,
+  "vitamins": 4,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "expandeddelight:cranberry_jelly": {
+  "calories": 260,
+  "carbs": 14,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 13,
+  "tier": "complex",
+  "group": "preserved",
+  "table_effect": "green_thumb"
+ },
+ "expandeddelight:cranberry_jelly_sandwich": {
+  "calories": 1170,
+  "carbs": 30,
+  "protein": 13,
+  "fat": 14,
+  "vitamins": 20,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "expandeddelight:cranberry_juice": {
+  "calories": 110,
+  "carbs": 7,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 7,
+  "tier": "cooked",
+  "group": "fruit"
+ },
+ "expandeddelight:glow_berry_jelly": {
+  "calories": 300,
+  "carbs": 14,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 15,
+  "tier": "complex",
+  "group": "preserved",
+  "table_effect": "green_thumb"
+ },
+ "expandeddelight:glow_berry_jelly_sandwich": {
+  "calories": 1210,
+  "carbs": 30,
+  "protein": 13,
+  "fat": 14,
+  "vitamins": 22,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "expandeddelight:glow_berry_juice": {
+  "calories": 130,
+  "carbs": 7,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 8,
+  "tier": "cooked",
+  "group": "fruit"
+ },
+ "expandeddelight:glow_berry_sweet_roll": {
+  "calories": 450,
+  "carbs": 19,
+  "protein": 4,
+  "fat": 3,
+  "vitamins": 9,
+  "tier": "complex",
+  "group": "bread",
+  "table_effect": "steady_hands"
+ },
+ "expandeddelight:goat_cheese_beetroot_salad": {
+  "calories": 510,
+  "carbs": 8,
+  "protein": 12,
+  "fat": 10,
+  "vitamins": 14,
+  "tier": "cooked",
+  "group": "cooked"
+ },
+ "expandeddelight:goat_cheese_slice": {
+  "calories": 380,
+  "carbs": 2,
+  "protein": 11,
+  "fat": 10,
+  "vitamins": 2,
+  "tier": "cooked",
+  "group": "cooked"
+ },
+ "expandeddelight:goat_cheese_wheel": {
+  "calories": 1500,
+  "carbs": 8,
+  "protein": 44,
+  "fat": 40,
+  "vitamins": 10,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "expandeddelight:goat_milk_bottle": {
+  "calories": 130,
+  "carbs": 3,
+  "protein": 3,
+  "fat": 4,
+  "vitamins": 2,
+  "tier": "raw",
+  "group": "raw_meat"
+ },
+ "expandeddelight:grilled_cheese": {
+  "calories": 900,
+  "carbs": 18,
+  "protein": 16,
+  "fat": 11,
+  "vitamins": 2,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "expandeddelight:honeyed_goat_cheese_tart": {
+  "calories": 2230,
+  "carbs": 35,
+  "protein": 59,
+  "fat": 54,
+  "vitamins": 18,
+  "tier": "complex",
+  "group": "bread",
+  "table_effect": "keen_nose"
+ },
+ "expandeddelight:honeyed_goat_cheese_tart_slice": {
+  "calories": 560,
+  "carbs": 9,
+  "protein": 15,
+  "fat": 14,
+  "vitamins": 4,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "expandeddelight:mac_and_cheese": {
+  "calories": 710,
+  "carbs": 11,
+  "protein": 16,
+  "fat": 13,
+  "vitamins": 5,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "keen_nose"
+ },
+ "expandeddelight:peanut": {
+  "calories": 130,
+  "carbs": 2,
+  "protein": 3,
+  "fat": 5,
+  "vitamins": 2,
+  "tier": "raw",
+  "group": "preserved"
+ },
+ "expandeddelight:peanut_butter": {
+  "calories": 410,
+  "carbs": 7,
+  "protein": 9,
+  "fat": 13,
+  "vitamins": 7,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "green_thumb"
+ },
+ "expandeddelight:peanut_butter_honey_sandwich": {
+  "calories": 1160,
+  "carbs": 30,
+  "protein": 13,
+  "fat": 14,
+  "vitamins": 8,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "expandeddelight:peanut_butter_sandwich": {
+  "calories": 910,
+  "carbs": 23,
+  "protein": 13,
+  "fat": 14,
+  "vitamins": 7,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "expandeddelight:peanut_honey_soup": {
+  "calories": 530,
+  "carbs": 20,
+  "protein": 6,
+  "fat": 8,
+  "vitamins": 6,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "warm_belly"
+ },
+ "expandeddelight:peanut_salad": {
+  "calories": 250,
+  "carbs": 8,
+  "protein": 4,
+  "fat": 5,
+  "vitamins": 17,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "expandeddelight:peperonata": {
+  "calories": 420,
+  "carbs": 17,
+  "protein": 2,
+  "fat": 0,
+  "vitamins": 25,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "warm_belly"
+ },
+ "expandeddelight:snickerdoodle": {
+  "calories": 100,
+  "carbs": 1,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "expandeddelight:sugar_cookie": {
+  "calories": 100,
+  "carbs": 2,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "bread"
+ },
+ "expandeddelight:sweet_berry_jelly": {
+  "calories": 300,
+  "carbs": 14,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 13,
+  "tier": "complex",
+  "group": "preserved",
+  "table_effect": "green_thumb"
+ },
+ "expandeddelight:sweet_berry_jelly_sandwich": {
+  "calories": 1210,
+  "carbs": 30,
+  "protein": 13,
+  "fat": 14,
+  "vitamins": 20,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "expandeddelight:sweet_berry_juice": {
+  "calories": 130,
+  "carbs": 7,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 7,
+  "tier": "cooked",
+  "group": "fruit"
+ },
+ "expandeddelight:sweet_potato": {
+  "calories": 110,
+  "carbs": 6,
+  "protein": 1,
+  "fat": 0,
+  "vitamins": 4,
+  "tier": "raw",
+  "group": "root"
+ },
+ "expandeddelight:sweet_potato_casserole": {
+  "calories": 520,
+  "carbs": 15,
+  "protein": 10,
+  "fat": 8,
+  "vitamins": 8,
+  "tier": "complex",
+  "group": "cooked",
+  "table_effect": "warm_belly"
+ },
+ "expandeddelight:sweet_potato_salad": {
+  "calories": 220,
+  "carbs": 12,
+  "protein": 2,
+  "fat": 0,
+  "vitamins": 16,
+  "tier": "raw",
+  "group": "fruit"
+ }
+}

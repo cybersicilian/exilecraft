@@ -355,7 +355,13 @@ rows in `ledger/food.csv` and lists every data pack file it writes in `fit_kitch
   Garnished's own recipes still name its peanut), its cinnamon beside Create Stats' (create-power family: merge into
   `expandeddelight:cinnamon`), its apple juice beside Vinery's (#580), and its cheese beside Meadow's and Brewin' and
   Chewin's (DESIGN-CALLS item 4). Kaleidoscope's crops still appear where its village crop processor places them.
-  Food table rows (calories, spoilage) fall back to vanilla nutrition until they are written (#590).
+- **Food table (#662).** `exile/foods/expandeddelight.json` (52 rows) and `kaleidoscope_cookery.json` (108) are
+  written by `tools/progression/generators/food/fit_kitchen_foods.py`, one row per edible item the ledger keeps. Each
+  dish is read from its recipe by `dish_stats.py` (its ingredients' rows summed per serving, then its technique:
+  simmer, fry, steam, bake, roast, press, brew, split or assemble), so dishes differ as their ingredients do;
+  complex dishes get the table effect their name or main ingredient says. Produce, cask cheese, teas and the wok's
+  failures have hand rows (`OVERRIDE`), and the rice bowls are their stir-fry plus cooked rice. `dish_stats.py` is
+  general: any generator can read its dishes the same way (#747).
 
 ## Kitchen by hand (29 Nov 2026, #703)
 
