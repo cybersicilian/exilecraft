@@ -142,6 +142,14 @@ of the set, `"type": "garnished:<colour>_dye_blowing"`, file under its own names
 `data/create/recipe/dye_blowing/<colour>/valve_handle.json`) and a `create:splashing` recipe back to the base. Chipped
 variants and stonecut or chiselled forms take their colour from the dyed base block and need no recipe.
 
+**Exempt routes (#955).** Three colour routes sit outside the three scales, each settled in the ledger:
+- `mechanic:dye_in_place`: Create's sails and nixie tubes and Bits 'n' Bobs' nixies are dyed on the placed block. Their
+  colours have no item, so there is nothing to craft; the mod's own right-click stays, for those blocks only.
+- `mechanic:loom_dye_route`: the loom puts a pattern on a banner. It is a pattern, not a recolour; the banner's colour
+  is its wool's.
+- `mechanic:cooking_dye_route`: food that takes a dye (Garnished's coloured mastic resins, Farm & Charm's biscuit)
+  consumes it as an ingredient at its station.
+
 ## Requests to families
 
 **create-core** (create, create_connected, create_dragons_plus, create_things_and_misc)
