@@ -167,6 +167,22 @@
       6
     ],
     [
+      "minecraft:chests/ancient_city_center",
+      6
+    ],
+    [
+      "minecraft:archaelogy/ancient_city",
+      6
+    ],
+    [
+      "nova_structures:chests/ancient_city*",
+      6
+    ],
+    [
+      "nova_structures:pots/pot_ancient_city",
+      6
+    ],
+    [
       "minecraft:chests/bastion_*",
       5
     ],

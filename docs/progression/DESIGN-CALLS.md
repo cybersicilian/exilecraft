@@ -1941,3 +1941,8 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
    beacon, the AE2 controller); the vanilla entity table stays empty. Its config stays at defaults; its toggles
    (`disable_wither_laser_attack`, `vanilla_wither_phases`, `wither_changes_time` and others in
    `witherreincarnated-common.toml`) are the fallback if the playtest finds the first phase too rough on the arena.
+8. **DnT Ancient City Overhaul (#870): try.** Verb: the Warden's city becomes a place to explore. It is a data pack
+   in a jar that replaces `minecraft:ancient_city` and its pools; its city centres keep reinforced deepslate (the
+   Otherside frame) in their palettes, and the frame's shape is the playtest's check. Its five new tables are tiered
+   Act 6 in `structure_loot.json`, as vanilla's ancient city chests are, and rebuilt with `--only`. Its illager
+   mansion tables duplicate Dungeons and Taverns' own, which the pack already rebuilds, so nothing changes there.

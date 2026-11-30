@@ -2,6 +2,35 @@
   "family": "bosses",
   "about": "The world stack and the bosses that live in it: Tectonic and Terralith shape the overworld, Incendium, Amplified Nether and Nullscape the other dimensions, YUNG's and LTAB place the structures, Mowzie's adds the Act 4-5 overworld bosses, and Lootr makes every chest per player. Structures feed the rest through their loot (act materials and coins) and their places.",
   "mods": {
+    "mr_dungeons_andtavernsancientcityoverhaul": {
+      "name": "DnT Ancient City Overhaul",
+      "subsystems": {
+        "ancient_city": {
+          "name": "The ancient city, overhauled",
+          "pillar": "explore",
+          "act": 6,
+          "role": "Vanilla's ancient city rebuilt bigger, with houses, alarm towers and archaeology rubble: Act 6's place to explore around the Warden and the Otherside's portal.",
+          "takes": [
+            {
+              "from": "minecraft:structures",
+              "via": "host",
+              "what": "it replaces the vanilla ancient city's pieces"
+            },
+            {
+              "from": "deeperdarker:otherside",
+              "via": "place",
+              "what": "the portal frame in its centre opens the Otherside"
+            },
+            {
+              "from": "lootr:per_player_loot",
+              "via": "host",
+              "what": "every chest is per player"
+            }
+          ],
+          "leaf": "a place to find: its loot is the act's own"
+        }
+      }
+    },
     "witherreincarnated": {
       "name": "Wither: Reincarnated",
       "subsystems": {
