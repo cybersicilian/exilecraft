@@ -57,3 +57,9 @@ for the Slag Regent or fitting it to an iron backpack never costs the player all
 magma cream only. Create's mixer keeps its own brass and bronze. This settles `DESIGN-CALLS.md` gear call 5 ("Smeltery
 alloying at Act 1"), and the `gear.csv` row `tconstruct:smeltery_controller` (with Core's `progression/gear.json`)
 should go from hook to keep/fork; both were held by another session at landing.
+
+## Lithium from brine (#946)
+Ian (30 Nov): brine comes earlier as a slower lithium source; spodumene stays the later bulk source. Default: Create
+superheated mixing at Act 5 (the Slag Regent's blaze tier). A bucket of water and 4 salt give back 2 salt and a 1 in 4
+chance of a lithium dust (`chemlib/recipe/mixing/lithium_from_brine`). Spodumene stays Act 8 and gives lithium by the
+ore. The numbers are the ones to tune.
