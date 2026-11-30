@@ -4,7 +4,8 @@
 #   tools/progression/regen.sh [--check] [PACK_RUN]
 #
 # Indexes the whole pack (index_pack.sh: pack-run's jars, Minecraft, NeoForge, Tide and our mods) into
-# PACK_RUN/content-index (or REGEN_INDEX), then runs build.py on it. Without --check it rewrites the generated files (the
+# PACK_RUN/content-index (or REGEN_INDEX), applies the pacing overlay (pacing.py, docs/progression/pacing.json), then
+# runs build.py on it. Without --check it rewrites the generated files (the
 # hidden-from-EMI tag, exile_core/exile/progression/<family>.json, cuts.md, coverage.md, and Artifacts' loot held to
 # the acts by tools/accessories/gen_artifact_loot.py), rebuilds cut vanilla gear in loot as Tinkers gear
 # (scrub_gear_loot.py), runs fixup_datapack.py, folds removal files into recipe rules
@@ -33,6 +34,7 @@ rm -f "$log"
 cd "$ROOT"
 if [ "$CHECK" = 1 ]; then
   status=0
+  python3 tools/progression/pacing.py check --index "$IDX" || status=1
   python3 tools/progression/build.py --index "$IDX" --check --verify || status=1
   python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
   python3 tools/progression/recipe_rules.py check || status=1
@@ -41,6 +43,7 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/tags/audit_tags.py --index "$IDX" --check || status=1
   exit $status
 fi
+python3 tools/progression/pacing.py apply --index "$IDX"   # the pacing overlay: generators may have written rows back
 python3 tools/progression/build.py --index "$IDX" --check --write
 python3 tools/accessories/gen_artifact_loot.py --index "$IDX"
 python3 tools/progression/scrub_gear_loot.py --run "$RUN"

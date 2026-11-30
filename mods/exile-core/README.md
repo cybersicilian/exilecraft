@@ -275,9 +275,13 @@ and mods per station, with a default station for the rest. A recipe crafts only 
 plus any one-ingredient recipe nothing names. The vanilla crafting table no longer opens; it is a part, made on a stump.
 
 A few recipes belong to a skill, not their station: `data/<ns>/exile/recipe_skills/*.json` (`RecipeSkills`) names
-recipes (ids or globs) with a skill, a level and XP per craft. Below the level every station refuses them with a line
-saying what they need; at it they train that skill instead of the station's. Opt-in, recipe by recipe: the ledger's
-skill and level columns are not enforced here. Grafting (`fruitsdelight:graft/*`, Farming 10) is the first (#696).
+recipes (ids or globs) with a skill, a level and optionally XP per craft. The level is soft (`ReachRules` in
+`libs/exile-rules`; only bosses hard-gate, progression README rule 12): below it each craft may botch, spending the set
+for nothing but the XP, 6% a level short up to 60%, for players and station workers alike; `"hard": true` refuses it
+below the level instead, with a line saying what it needs. Recipes a rule names train its skill instead of the
+station's (its `xp`, or the station's per-ingredient XP). Opt-in, recipe by recipe: the ledger's skill and level
+columns are not enforced here. Grafting (`fruitsdelight:graft/*`, Farming 10, #696) was the first; the pacing keys
+(`recipe_skills/pacing/`, written by `tools/progression/pacing.py`) are the rest.
 Picking pays too: a `"use"` entry in `exile/skill_xp` pays when a right-click changes a block in the named state
 (fruit on leaves, a ripe bush), and breaking it pays nothing.
 

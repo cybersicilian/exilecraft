@@ -87,10 +87,10 @@
     },
     {
       "id": "apotheosis:gem_cutting_table",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "arcana",
-      "level": 5,
+      "level": 10,
       "station": "exile:arcana_bench"
     },
     {

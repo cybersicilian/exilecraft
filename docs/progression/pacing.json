@@ -1,0 +1,117 @@
+{
+  "_note": "The pacing overlay (Ian, 2026-11-30: 'spread out existing content to make progression smoother', and 'I don't want hard progression gates to be so blatant ... bosses should progress things, but I'd like there to be tangible flexibility'). Each move takes ledger rows that crowd an early act and places them later; the family generators may write those rows back at their old act, and tools/progression/pacing.py apply (run by regen.sh) moves them again. Keys are soft: below the level a craft may botch (Exile Core ReachRules), never refuse. Selectors: family and from are required; mod, kind, item and gate are regexes (search), not_item excludes. 'recipes' are explicit grid recipes to soft-gate; 'from_rows' also soft-gates every grid recipe the index shows making a moved row. 'subsystems' are matrix subsystems (mod:subsystem) whose first act moves too. Level defaults to the act's skill level in README.md § Acts. Report: python3 tools/progression/pacing.py report.",
+  "moves": [
+    {
+      "id": "wok",
+      "to": 2,
+      "why": "Stir-frying in Kaleidoscope's iron wok is a second kitchen, not the first: the Act 0-1 kitchen is Farmer's Delight's board, stove and pot. The wok and Wok & Bowl's dishes open as the Act 2 cuisine.",
+      "rows": [
+        {"family": "food", "mod": "^kaleidoscope_cookery$", "from": [1], "gate": "\\((pot|flex_pot|rice_bowl|campfire_cooking)\\)"},
+        {"family": "food", "item": "^kaleidoscope_cookery:(pot|kitchen_shovel)$", "from": [1]},
+        {"family": "letsdo", "mod": "^wok_and_bowl$", "from": [0]}
+      ],
+      "keys": {"skill": "cooking", "recipes": ["kaleidoscope_cookery:pot", "kaleidoscope_cookery:kitchen_shovel"]},
+      "subsystems": ["kaleidoscope_cookery:wok", "wok_and_bowl:dishes"]
+    },
+    {
+      "id": "stockpot",
+      "to": 3,
+      "why": "Slow cooking (stockpot broths, steamed buns, the teapot) is the patient kitchen of a settled home, beside Act 3's storehouses.",
+      "rows": [
+        {"family": "food", "mod": "^kaleidoscope_cookery$", "from": [1], "gate": "\\((stockpot|flex_stockpot|steamer|teapot|bamboo_tray)\\)"},
+        {"family": "food", "item": "^kaleidoscope_cookery:(stockpot|steamer|teapot|bamboo_tray)$", "from": [1]}
+      ],
+      "keys": {"skill": "cooking", "from_rows": true}
+    },
+    {
+      "id": "juicer-and-casks",
+      "to": 2,
+      "why": "Pressing juice and ageing cheese in casks are preserving verbs: they come after the first kitchen, when there is surplus to keep.",
+      "rows": [
+        {"family": "food", "mod": "^expandeddelight$", "from": [1], "gate": "\\((juicing)\\)"},
+        {"family": "food", "item": "^expandeddelight:(juicer|cask|.*cheese.*)$", "from": [1]}
+      ],
+      "keys": {"skill": "cooking", "recipes": ["expandeddelight:juicer", "expandeddelight:cask"]},
+      "subsystems": ["expandeddelight:pantry"]
+    },
+    {
+      "id": "winery",
+      "to": 2,
+      "why": "Grapes stay an Act 0 forage and the stomping pot stays; the fermentation barrel, the wine press and the cellar are Act 2, after the keg (Act 1) has taught fermenting.",
+      "rows": [
+        {"family": "food", "mod": "^vinery$", "from": [1]}
+      ],
+      "keys": {"skill": "cooking", "recipes": ["vinery:fermentation_barrel", "vinery:wine_press"]},
+      "subsystems": ["vinery:winery"]
+    },
+    {
+      "id": "fine-dining",
+      "to": 3,
+      "why": "Candlelight's plated, multi-course dishes are the dinner a home is set for: a reward of the settled home, not the first night's meal. Its plates, clothes and letters stay early.",
+      "rows": [
+        {"family": "letsdo", "mod": "^candlelight$", "kind": "^item$", "from": [0, 1], "not_item": ":(chefs_.*|dress|shirt|formal_shirt|necktie|trousers_and_vest|flower_crown|letter_.*|love_letter.*|note_paper_.*|plate|bowl|napkin|cloche)$"}
+      ],
+      "keys": {"skill": "cooking", "from_rows": true},
+      "subsystems": ["candlelight:dining"]
+    },
+    {
+      "id": "bakery",
+      "to": 1,
+      "why": "Baking needs milled flour and a brick baking station: the Act 1 kitchen. Act 0 bread stays vanilla's.",
+      "rows": [
+        {"family": "letsdo", "mod": "^bakery$", "from": [0], "gate": "^Act 0 kitchen"}
+      ],
+      "keys": {"skill": "cooking", "recipes": ["bakery:baking_station"], "from_rows": true},
+      "subsystems": ["bakery:baking"]
+    },
+    {
+      "id": "shops",
+      "to": 2,
+      "why": "A player's own shop opens with silver coinage (Act 2), next to the bank terminal and salepoint already there.",
+      "rows": [
+        {"family": "create-core", "item": "^numismatics:(vendor|andesite_depositor|\\*id_card)$", "from": [1]}
+      ],
+      "keys": {"skill": "trade", "recipes": ["numismatics:crafting/vendor", "numismatics:crafting/andesite_depositor"]},
+      "subsystems": ["numismatics:shops", "numismatics:depositors"]
+    },
+    {
+      "id": "cobblestone-generator",
+      "to": 2,
+      "why": "The one early infinite comes once a base has outgrown hand quarrying, not with the first brass.",
+      "rows": [
+        {"family": "create-core", "item": "^createcobblestone:mechanical_generator$", "from": [1]}
+      ],
+      "keys": {"skill": "engineering", "recipes": ["createcobblestone:mechanical_generator"]},
+      "subsystems": ["createcobblestone:generator"]
+    },
+    {
+      "id": "gem-cutting",
+      "to": 2,
+      "why": "Gems drop and socket from Act 1; cutting them up comes with Act 2's mountain emeralds, Gemcutting's first tier.",
+      "rows": [
+        {"family": "gear", "item": "^apotheosis:gem_cutting_table$", "from": [1]}
+      ],
+      "keys": {"skill": "gemcutting", "from_rows": true}
+    },
+    {
+      "id": "factory-readouts",
+      "to": 2,
+      "why": "Display boards, nixie tubes, content observers and pulse timing read and steer a factory that already exists; Act 1 builds the first line, Act 2 instruments it.",
+      "rows": [
+        {"family": "create-core", "item": "^create:(display_board|display_link|\\*nixie_tube|content_observer|sequenced_gearshift|pulse_repeater|pulse_extender)$", "from": [1]},
+        {"family": "create-core", "item": "^create_connected:(dashboard|redstone_link_wildcard|inventory_access_port|inventory_bridge|item_silo|kinetic_battery.*|charged_kinetic_battery|kinetic_bridge.*|centrifugal_clutch|freewheel_clutch|overstress_clutch)$", "from": [1]}
+      ],
+      "keys": {"skill": "engineering", "from_rows": true}
+    },
+    {
+      "id": "exotic-gearing",
+      "to": 2,
+      "why": "Shafts, cogs and corner shafts carry the first rotation; planetary sets, differentials, worm, ring and magnet gears are refinements for a line that needs them.",
+      "rows": [
+        {"family": "create-core", "item": "^petrolsparts:(planetary_gearset|differential|coaxial_.*|large_coaxial_.*|colossal_cogwheel|redstone_transmission|overload_clutch)$", "from": [0, 1]},
+        {"family": "create-core", "item": "^gnkinetics:(planetary_gear.*|ring_gear.*|worm_gear|magnet_gear|large_magnet_gear|industrial_gear|large_industrial_gear|shaftless_(large_)?industrial_gear)$", "from": [1]}
+      ],
+      "keys": {"skill": "engineering", "from_rows": true}
+    }
+  ]
+}

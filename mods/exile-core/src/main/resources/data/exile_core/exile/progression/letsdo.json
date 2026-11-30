@@ -602,74 +602,74 @@
     },
     {
       "id": "bakery:apple_cupcake",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:apple_cupcake_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:apple_jam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:apple_pie",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:apple_pie_slice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:baguette",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:baguette_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:baked_sweet_dough",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:baker_station",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -684,50 +684,50 @@
     },
     {
       "id": "bakery:blank_cake",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:braided_bread",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:braided_bread_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:bread",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:bread_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:bread_crate",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -740,234 +740,234 @@
     },
     {
       "id": "bakery:bread_with_jam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:breadbox",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:brick_counter",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:bun",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:bun_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:bundt_cake",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:bundt_cake_slice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:cabinet",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:cake_display",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:cake_dough",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:cake_stand",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:cake_tower",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_box",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_bread",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_cake",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_cake_slice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_cookie_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_gateau",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_gateau_slice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_glazed_cookie",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_jam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_tart",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_tart_slice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:chocolate_truffle",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:cornet",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:cornet_shell",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:croissant",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:crusty_bread",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:crusty_bread_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -980,74 +980,74 @@
     },
     {
       "id": "bakery:donut",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:dough",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:drawer",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:faucet",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:glowberry_jam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:glowberry_pie_slice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:glowberry_tart",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:grilled_bacon_sandwich",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:grilled_salmon_sandwich",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -1076,26 +1076,26 @@
     },
     {
       "id": "bakery:jam_roll",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:jam_sandwich",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:jar",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -1108,34 +1108,34 @@
     },
     {
       "id": "bakery:linzer_tart",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:linzer_tart_slice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:milk_bread",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:misslilitu_biscuit",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -1145,42 +1145,42 @@
     },
     {
       "id": "bakery:pudding",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:pudding_slice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:rolling_pin",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:sandwich",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:shelf",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -1193,202 +1193,202 @@
     },
     {
       "id": "bakery:sponge_sheet",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:strawberry_cake",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:strawberry_cake_slice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:strawberry_cookie_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:strawberry_cupcake",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:strawberry_cupcake_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:strawberry_glazed_cookie",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:strawberry_jam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:street_sign",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:sweet_dough",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:sweetberry_cake",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:sweetberry_cake_slice",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:sweetberry_cookie_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:sweetberry_cupcake",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:sweetberry_cupcake_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:sweetberry_glazed_cookie",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:sweetberry_jam",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:toast",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:toast_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:tray",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:vegetable_sandwich",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:waffle",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:waffle_block",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:wall_cabinet",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
       "id": "bakery:wall_display",
-      "act": 0,
+      "act": 1,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 5,
       "station": "exile:kitchen"
     },
     {
@@ -6987,34 +6987,34 @@
     },
     {
       "id": "candlelight:beef_tartare",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:beef_wellington",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:beef_wellington_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:beef_wellington_2",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7027,58 +7027,58 @@
     },
     {
       "id": "candlelight:beef_with_mushroom_in_wine_and_potatoes",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:beef_with_mushroom_in_wine_and_potatoes_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:beef_with_mushroom_in_wine_and_potatoes_2",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:beetroot_salad",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:beetroot_salad_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:bolognese",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:bolognese_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7141,42 +7141,42 @@
     },
     {
       "id": "candlelight:chicken_alfredo",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:chicken_teriyaki",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:chicken_with_vegetables",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:chicken_with_vegetables_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:chicken_with_vegetables_2",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7189,10 +7189,10 @@
     },
     {
       "id": "candlelight:chocolate_mousse",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7322,26 +7322,26 @@
     },
     {
       "id": "candlelight:fillet_steak",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:fillet_steak_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:fillet_steak_2",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7370,10 +7370,10 @@
     },
     {
       "id": "candlelight:fresh_garden_salad",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7426,10 +7426,10 @@
     },
     {
       "id": "candlelight:harvest_plate",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7458,34 +7458,34 @@
     },
     {
       "id": "candlelight:lasagne",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:lasagne_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:lasagne_2",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:lasagne_3",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7530,10 +7530,10 @@
     },
     {
       "id": "candlelight:mozzarella",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7562,18 +7562,18 @@
     },
     {
       "id": "candlelight:mushroom_soup",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:mushroom_soup_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7618,10 +7618,10 @@
     },
     {
       "id": "candlelight:omelet",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7634,34 +7634,34 @@
     },
     {
       "id": "candlelight:pasta_with_bolognese",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:pasta_with_lettuce",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:pasta_with_mozzarella",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:pasta_with_mozzarella_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7674,26 +7674,26 @@
     },
     {
       "id": "candlelight:pork_ribs",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:pork_ribs_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:pork_ribs_2",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7706,10 +7706,10 @@
     },
     {
       "id": "candlelight:potroast",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7770,50 +7770,50 @@
     },
     {
       "id": "candlelight:roastbeef_with_glazed_carrots",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:roastbeef_with_glazed_carrots_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:roastbeef_with_glazed_carrots_2",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:roasted_lamb_with_lettuce",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:roasted_lamb_with_lettuce_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:roasted_lamb_with_lettuce_2",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7826,34 +7826,34 @@
     },
     {
       "id": "candlelight:salad",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:salmon_on_white_wine",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:salmon_on_white_wine_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:salmon_on_white_wine_2",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -7970,34 +7970,34 @@
     },
     {
       "id": "candlelight:tomato_mozzarella_salad",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:tomato_soup",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:tomato_soup_1",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
       "id": "candlelight:tropical_fish_supreme",
-      "act": 0,
+      "act": 3,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 15,
       "station": "exile:kitchen"
     },
     {
@@ -16988,226 +16988,226 @@
     },
     {
       "id": "wok_and_bowl:beef_stir_fry",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:broth",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:burnt_rice",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:chopped_pork",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:cured_meat",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:cut_cod",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:cut_salmon",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:egg_fried_rice",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:fermented_sauce",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:fish_bones",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:fish_stir_fry",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:floor_cushion",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:ingredient_cubby",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:mixed_stir_fry",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:noodle_bowl",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:paper_lantern",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:pork_dumplings",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:rattan_basket",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:rattan_block",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:rattan_branch",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:rattan_cane",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:rattan_chair",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:rattan_mat",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:rattan_table",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:raw_pork_dumplings",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:raw_savory_bun",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:raw_sweet_bun",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:raw_vegetable_dumplings",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -17222,10 +17222,10 @@
     },
     {
       "id": "wok_and_bowl:rice_ball",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
@@ -17240,130 +17240,130 @@
     },
     {
       "id": "wok_and_bowl:rice_paddy",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:savory_bun",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:seaweed_salmon_rolls",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:simple_fried_rice",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:steamed_rice",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:steamed_sticky_rice",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:sticky_rice",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:sticky_rice_bag",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:sticky_rice_crop",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:stir_fried_noodles",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:sweet_bun",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:sweet_rice_cake",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:tatami_block",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:tatami_mat",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:vegetable_dumplings",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {
       "id": "wok_and_bowl:vegetable_fried_rice",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "cooking",
-      "level": 1,
+      "level": 10,
       "station": "exile:kitchen"
     },
     {

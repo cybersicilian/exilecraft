@@ -4,6 +4,7 @@
   "exile_core.skill.logging": "Logging",
   "exile_core.skill.farming": "Farming",
   "exile_core.recipe_skill.needs": "Needs %1$s %2$s",
+  "exile_core.recipe_skill.botched": "Botched it: %1$s %2$s would steady your hands",
   "exile_core.skill.fishing": "Fishing",
   "exile_core.skill.exploration": "Exploration",
   "exile_core.skill.trade": "Trade",

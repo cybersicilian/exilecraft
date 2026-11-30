@@ -247,10 +247,10 @@
     },
     {
       "id": "create:black_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -327,10 +327,10 @@
     },
     {
       "id": "create:blue_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -532,10 +532,10 @@
     },
     {
       "id": "create:brown_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -1012,10 +1012,10 @@
     },
     {
       "id": "create:content_observer",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -2308,10 +2308,10 @@
     },
     {
       "id": "create:cyan_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -2427,18 +2427,18 @@
     },
     {
       "id": "create:display_board",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:display_link",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -2772,10 +2772,10 @@
     },
     {
       "id": "create:gray_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -2828,10 +2828,10 @@
     },
     {
       "id": "create:green_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -3202,10 +3202,10 @@
     },
     {
       "id": "create:light_blue_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -3258,10 +3258,10 @@
     },
     {
       "id": "create:light_gray_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -3314,10 +3314,10 @@
     },
     {
       "id": "create:lime_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -3425,10 +3425,10 @@
     },
     {
       "id": "create:magenta_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -3682,10 +3682,10 @@
     },
     {
       "id": "create:nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -3929,10 +3929,10 @@
     },
     {
       "id": "create:pink_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -4552,18 +4552,18 @@
     },
     {
       "id": "create:pulse_extender",
-      "act": 1,
+      "act": 2,
       "change": "hook",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create:pulse_repeater",
-      "act": 1,
+      "act": 2,
       "change": "hook",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -4576,10 +4576,10 @@
     },
     {
       "id": "create:purple_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -4735,10 +4735,10 @@
     },
     {
       "id": "create:red_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -4993,10 +4993,10 @@
     },
     {
       "id": "create:sequenced_gearshift",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6124,10 +6124,10 @@
     },
     {
       "id": "create:white_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6220,10 +6220,10 @@
     },
     {
       "id": "create:yellow_nixie_tube",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6356,10 +6356,10 @@
     },
     {
       "id": "create_connected:centrifugal_clutch",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6461,10 +6461,10 @@
     },
     {
       "id": "create_connected:dashboard",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6733,10 +6733,10 @@
     },
     {
       "id": "create_connected:freewheel_clutch",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6759,18 +6759,18 @@
     },
     {
       "id": "create_connected:inventory_access_port",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create_connected:inventory_bridge",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -6855,18 +6855,18 @@
     },
     {
       "id": "create_connected:kinetic_bridge",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "create_connected:kinetic_bridge_destination",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -7050,10 +7050,10 @@
     },
     {
       "id": "create_connected:overstress_clutch",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15043,10 +15043,10 @@
     },
     {
       "id": "createcobblestone:mechanical_generator",
-      "act": 1,
+      "act": 2,
       "change": "config",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15170,10 +15170,10 @@
     },
     {
       "id": "gnkinetics:industrial_gear",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15194,34 +15194,34 @@
     },
     {
       "id": "gnkinetics:large_industrial_gear",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "gnkinetics:large_magnet_gear",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "gnkinetics:magnet_gear",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "gnkinetics:planetary_gear",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15231,10 +15231,10 @@
     },
     {
       "id": "gnkinetics:ring_gear",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15273,10 +15273,10 @@
     },
     {
       "id": "gnkinetics:shaftless_industrial_gear",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15297,10 +15297,10 @@
     },
     {
       "id": "gnkinetics:shaftless_large_industrial_gear",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15337,10 +15337,10 @@
     },
     {
       "id": "gnkinetics:worm_gear",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15360,10 +15360,10 @@
     },
     {
       "id": "numismatics:andesite_depositor",
-      "act": 1,
+      "act": 2,
       "change": "hook",
       "skill": "engineering",
-      "level": 1,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15405,10 +15405,10 @@
     },
     {
       "id": "numismatics:black_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15436,10 +15436,10 @@
     },
     {
       "id": "numismatics:blue_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15468,10 +15468,10 @@
     },
     {
       "id": "numismatics:brown_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15507,10 +15507,10 @@
     },
     {
       "id": "numismatics:cyan_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15531,10 +15531,10 @@
     },
     {
       "id": "numismatics:gray_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15555,10 +15555,10 @@
     },
     {
       "id": "numismatics:green_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15579,10 +15579,10 @@
     },
     {
       "id": "numismatics:light_blue_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15603,10 +15603,10 @@
     },
     {
       "id": "numismatics:light_gray_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15627,10 +15627,10 @@
     },
     {
       "id": "numismatics:lime_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15651,10 +15651,10 @@
     },
     {
       "id": "numismatics:magenta_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15675,10 +15675,10 @@
     },
     {
       "id": "numismatics:orange_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15699,10 +15699,10 @@
     },
     {
       "id": "numismatics:pink_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15723,10 +15723,10 @@
     },
     {
       "id": "numismatics:purple_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15747,10 +15747,10 @@
     },
     {
       "id": "numismatics:red_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15778,10 +15778,10 @@
     },
     {
       "id": "numismatics:vendor",
-      "act": 1,
+      "act": 2,
       "change": "hook",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15802,10 +15802,10 @@
     },
     {
       "id": "numismatics:white_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -15826,10 +15826,10 @@
     },
     {
       "id": "numismatics:yellow_id_card",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -16264,26 +16264,26 @@
     },
     {
       "id": "petrolsparts:coaxial_cogwheel",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "petrolsparts:coaxial_gear",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "petrolsparts:colossal_cogwheel",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -16296,10 +16296,10 @@
     },
     {
       "id": "petrolsparts:differential",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -16328,18 +16328,18 @@
     },
     {
       "id": "petrolsparts:large_coaxial_cogwheel",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "petrolsparts:large_coaxial_gear",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -16357,18 +16357,18 @@
     },
     {
       "id": "petrolsparts:overload_clutch",
-      "act": 1,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
       "id": "petrolsparts:planetary_gearset",
-      "act": 0,
+      "act": 2,
       "change": "keep",
       "skill": "engineering",
-      "level": 1,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {
@@ -16378,10 +16378,10 @@
     },
     {
       "id": "petrolsparts:redstone_transmission",
-      "act": 1,
+      "act": 2,
       "change": "hook",
       "skill": "engineering",
-      "level": 5,
+      "level": 10,
       "station": "exile:engineering_bench"
     },
     {

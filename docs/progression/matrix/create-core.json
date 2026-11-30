@@ -28,7 +28,7 @@
             {"from": "minecraft:terrain", "via": "material", "what": "ores, gravel and sand to crush and wash"},
             {"from": "exile_core:fire", "via": "power", "what": "fire or lava behind a fan for smoking and blasting"},
             {"from": "tfmg:industry", "via": "part", "what": "TFMG lead and nickel ores crushed into Create's crushed ores", "items": ["tfmg:lead_ore", "create:crushed_raw_lead"]},
-            {"from": "createcobblestone", "via": "material", "what": "generated cobblestone for crushing into gravel and sand"},
+            {"from": "createcobblestone", "via": "material", "what": "generated cobblestone for crushing into gravel and sand (Act 2; hand-quarried cobble before it)", "optional": true},
             {"from": "createbiomass", "via": "host", "what": "Biomass's crushing and pressing recipes for plant waste"},
             {"from": "create_ultimate_factory", "via": "host", "what": "its eight extra press, mixer, crushing and washing recipes"},
             {"from": "create_dragons_plus", "via": "host", "what": "the freezing, sanding and ending fan types"},
@@ -263,7 +263,7 @@
     "createcobblestone": {
       "name": "Create Cobblestone",
       "subsystems": {
-        "generator": {"name": "Mechanical cobblestone generator", "pillar": "make", "act": 1,
+        "generator": {"name": "Mechanical cobblestone generator", "pillar": "make", "act": 2,
           "role": "A brass-cased drill that makes cobblestone and stone (basalt, limestone and scoria are off): the base's bulk stone source, kept by Ian's ruling.",
           "takes": [
             {"from": "create:contraptions", "via": "part", "what": "a mechanical drill in the generator", "items": ["create:mechanical_drill", "createcobblestone:mechanical_generator"]},
@@ -284,7 +284,7 @@
     "numismatics": {
       "name": "Create: Numismatics",
       "subsystems": {
-        "shops": {"name": "Vendors and Salepoints", "pillar": "settle", "act": 1,
+        "shops": {"name": "Vendors and Salepoints", "pillar": "settle", "act": 2,
           "role": "A player's own shop: a Vendor sells or buys one item at the price its owner sets in copper, paid from and into the purse, with the takings banked on the Town Ledger; prices stay as set, so inflation shows as vendors to reprice (#507).",
           "leaf": "A player's shop: coins change hands; nothing is made from it.",
           "takes": [
@@ -293,7 +293,7 @@
             {"from": "exile_commons:towns", "via": "hook", "what": "takings go to the owner's Town Ledger account (exile_compat bridge)"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"}
           ]},
-        "depositors": {"name": "Andesite and Brass Depositors", "pillar": "move", "act": 1,
+        "depositors": {"name": "Andesite and Brass Depositors", "pillar": "move", "act": 2,
           "role": "Paid redstone: a coin's worth (andesite) or a set price (brass, Act 4) from the purse powers the block, the pack's train tolls and paid gates (#507).",
           "leaf": "Paid redstone: a toll or a paid gate spends coins; nothing is made from it.",
           "takes": [

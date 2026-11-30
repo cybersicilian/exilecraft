@@ -113,12 +113,19 @@ final class StumpWork {
         RecipeHolder<CraftingRecipe> h = stump.match(layout);
         if (target.isEmpty() || h == null || !h.id().equals(target.get().id())) return false;
         RecipeSkills.Rule rule = RecipeSkills.INSTANCE.rule(h.id());
-        if (rule != null && who.level(rule.skill()) < rule.level()) {
+        if (rule != null && !rule.allows(who.level(rule.skill()))) {
             who.cue(p -> Cue.no(p, pos()));
             return false;
         }
         ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
         if (out.isEmpty()) return false;
+        if (rule != null && rule.reach(who.level(rule.skill())).botches(level.random.nextDouble())) {
+            // a worker reaching above their skill botches like a player does (ReachRules): the set is spent
+            stump.spend(layout, h, who::receive, false);
+            who.cue(p -> Cue.no(p, pos()));
+            stump.changed();
+            return true;
+        }
         stump.spend(layout, h, who::receive, false);
         // a Cooking station's dish is stamped with its batch day (and, by a player, a grade)
         Skill trains = StationAssignments.INSTANCE.station(stump.station()).skill();

@@ -1135,6 +1135,34 @@
    ]
   },
   {
+   "id": "alpinewhispers:biomes",
+   "family": "letsdo",
+   "mod": "alpinewhispers",
+   "modName": "Let's Do Alpine Whispers",
+   "name": "Alpine biomes, trees, flowers and stone",
+   "pillar": "explore",
+   "act": 0,
+   "role": "The high country as a place: alpine biomes in the ring layout with their own woods, flowers, gneiss and wildlife.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "alpine biomes in the ring layout",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:carpentry_bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "amcdelight:dishes",
    "family": "food",
    "mod": "amcdelight",
@@ -1383,6 +1411,34 @@
    "feeds": []
   },
   {
+   "id": "beachparty:beach",
+   "family": "letsdo",
+   "mod": "beachparty",
+   "modName": "Let's Do Beachparty",
+   "name": "Palm wood, coconuts, cocktails and beach furniture",
+   "pillar": "build",
+   "act": 0,
+   "role": "The beach: palm wood, coconuts and cocktails, chairs, parasols and sandcastles.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "palms and shells on beaches",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:carpentry_bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "bedspreads:bedspreads",
    "family": "decor",
    "mod": "bedspreads",
@@ -1487,6 +1543,34 @@
    "feeds": []
   },
   {
+   "id": "bloomingnature:biomes",
+   "family": "letsdo",
+   "mod": "bloomingnature",
+   "modName": "Let's Do BloomingNature",
+   "name": "Overworld sub-biomes, trees and flowers",
+   "pillar": "explore",
+   "act": 0,
+   "role": "Sub-biomes placed through Biolith in the ring layout: aspen, baobab and other woods as full wood sets, and flowers.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "sub-biomes placed through Biolith",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:carpentry_bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "botania:petals",
    "family": "botania",
    "mod": "botania",
@@ -1558,6 +1642,34 @@
      "what": "Bok's butterflies, moths and caterpillars are jar-catchable"
     }
    ]
+  },
+  {
+   "id": "camping:camp",
+   "family": "letsdo",
+   "mod": "camping",
+   "modName": "Let's Do Camping",
+   "name": "Tents, sleeping bags, marshmallows, repellent",
+   "pillar": "settle",
+   "act": 0,
+   "role": "Sleeping out: a tent and a sleeping bag for a night away from home, marshmallows roasted over the campfire, repellent against mosquito swarms.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:loom (tailoring)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:fire",
+     "via": "host",
+     "what": "marshmallows roast over a campfire",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "chalk:marks",
@@ -2770,6 +2882,34 @@
    ]
   },
   {
+   "id": "createtranscontinental:network",
+   "family": "vehicles",
+   "mod": "createtranscontinental",
+   "modName": "Create: Transcontinental",
+   "name": "Old railway lines laid by world generation",
+   "pillar": "explore",
+   "act": 0,
+   "role": "The world comes with railway lines: Create track snaking between nodes about 512 blocks apart, over viaducts and through tunnels, walkable from the start and ridden once trains open (Act 5).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "laid across the Overworld's terrain (Terralith and Tectonic)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:trains",
+     "via": "host",
+     "what": "its lines are Create track, so a Create train runs on them",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "creeperoverhaul:creepers",
    "family": "fauna",
    "mod": "creeperoverhaul",
@@ -3218,6 +3358,13 @@
      "optional": false
     },
     {
+     "from": "legendary_monsters:side_bosses",
+     "via": "drop",
+     "what": "coins in its structures' chests",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "twilightforest:bosses",
      "via": "drop",
      "what": "coins in boss loot",
@@ -3557,6 +3704,11 @@
      "what": "the heater burns from the pack's fuel table"
     },
     {
+     "to": "camping:camp",
+     "via": "host",
+     "what": "marshmallows roast over a campfire"
+    },
+    {
      "to": "tfmg:industry",
      "via": "power",
      "what": "furnace heat for hand-tier coke and fired fireclay"
@@ -3794,6 +3946,46 @@
      "what": "calories for every drink; drink fluids still to come"
     },
     {
+     "to": "farm_and_charm:kitchen",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "bakery:baking",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "brewery:pub",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "herbalbrews:teas",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "candlelight:dining",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "wok_and_bowl:dishes",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "smoker:smoking",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
+     "to": "lilis_lucky_lures:fish_meals",
+     "via": "hook",
+     "what": "calories and spoilage"
+    },
+    {
      "to": "complicated_bees:products",
      "via": "hook",
      "what": "honey bread, honey porkchop, ambrosia"
@@ -3978,6 +4170,34 @@
      "what": "scored as furniture (exile/furniture/mcwlights.json)",
      "known": true,
      "optional": false
+    },
+    {
+     "from": "decocraft:ornaments",
+     "via": "host",
+     "what": "scored as furniture (exile/furniture/decocraft.json)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "furniture:furniture",
+     "via": "host",
+     "what": "scored as furniture (exile/furniture/furniture.json)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "hearth_and_timber:timber",
+     "via": "host",
+     "what": "scored as furniture (exile/furniture/hearth_and_timber.json)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "lilis_pottery:pottery",
+     "via": "host",
+     "what": "scored as furniture (exile/furniture/lilis_pottery.json)",
+     "known": true,
+     "optional": false
     }
    ],
    "feeds": [
@@ -4098,7 +4318,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "exile_core:stations",
+     "via": "carry",
+     "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)"
+    }
+   ]
   },
   {
    "id": "exile_core:skills",
@@ -4568,6 +4794,21 @@
      "what": "Engineering 65"
     },
     {
+     "to": "farm_and_charm:crops",
+     "via": "gate",
+     "what": "Farming"
+    },
+    {
+     "to": "wildernature:wildlife",
+     "via": "gate",
+     "what": "Exploration"
+    },
+    {
+     "to": "clay:warband",
+     "via": "gate",
+     "what": "Summoning sets the warband's size; kills train it"
+    },
+    {
      "to": "farmers_spell:gluttony",
      "via": "gate",
      "what": "Cooking 15, Channeling"
@@ -4713,6 +4954,11 @@
      "what": "Fishing"
     },
     {
+     "to": "createpropulsion:thrusters",
+     "via": "gate",
+     "what": "Engineering 22 to 65"
+    },
+    {
      "to": "aeroworks:cockpit",
      "via": "gate",
      "what": "Engineering 22"
@@ -4843,6 +5089,16 @@
      "what": "Arcana 30"
     },
     {
+     "to": "superbwarfare:fortifications",
+     "via": "gate",
+     "what": "Engineering"
+    },
+    {
+     "to": "superbwarfare:emplacements",
+     "via": "gate",
+     "what": "Engineering at the assembling table"
+    },
+    {
      "to": "immersive_weathering:soils",
      "via": "hook",
      "what": "pulling weeds pays Farming XP"
@@ -4869,6 +5125,13 @@
      "from": "exile_core:skills",
      "via": "gate",
      "what": "a station's tier opens at a skill level",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:racks",
+     "via": "carry",
+     "what": "craft from nearby and the recipe rack draw on what racks and the brew shelf hold (GearRackGameTest)",
      "known": true,
      "optional": false
     }
@@ -5218,6 +5481,71 @@
      "to": "rocketnautics:rockets",
      "via": "gate",
      "what": "the mechanical crafter"
+    },
+    {
+     "to": "farm_and_charm:kitchen",
+     "via": "gate",
+     "what": "exile:kitchen"
+    },
+    {
+     "to": "bakery:baking",
+     "via": "gate",
+     "what": "exile:kitchen"
+    },
+    {
+     "to": "candlelight:dining",
+     "via": "gate",
+     "what": "exile:kitchen"
+    },
+    {
+     "to": "wok_and_bowl:dishes",
+     "via": "gate",
+     "what": "exile:kitchen"
+    },
+    {
+     "to": "lilis_lucky_lures:fish_meals",
+     "via": "gate",
+     "what": "exile:kitchen"
+    },
+    {
+     "to": "camping:camp",
+     "via": "gate",
+     "what": "exile:loom (tailoring)"
+    },
+    {
+     "to": "beachparty:beach",
+     "via": "gate",
+     "what": "exile:carpentry_bench"
+    },
+    {
+     "to": "furniture:furniture",
+     "via": "gate",
+     "what": "exile:carpentry_bench"
+    },
+    {
+     "to": "hearth_and_timber:timber",
+     "via": "gate",
+     "what": "exile:carpentry_bench"
+    },
+    {
+     "to": "lilis_pottery:pottery",
+     "via": "gate",
+     "what": "exile:masonry_table"
+    },
+    {
+     "to": "meadow:alpine",
+     "via": "gate",
+     "what": "exile:carpentry_bench"
+    },
+    {
+     "to": "alpinewhispers:biomes",
+     "via": "gate",
+     "what": "exile:carpentry_bench"
+    },
+    {
+     "to": "bloomingnature:biomes",
+     "via": "gate",
+     "what": "exile:carpentry_bench"
     },
     {
      "to": "irons_spellbooks:spells",
@@ -5957,6 +6285,92 @@
    "feeds": []
   },
   {
+   "id": "farm_and_charm:crops",
+   "family": "letsdo",
+   "mod": "farm_and_charm",
+   "modName": "Let's Do Farm & Charm",
+   "name": "Barley, oats, corn, lettuce, strawberries; sacks, bales and animal feed",
+   "pillar": "settle",
+   "act": 0,
+   "role": "The farm's grains and greens, bagged and baled, and milled into chicken feed, horse fodder and pet food set out at the coop and nest.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:farming",
+     "via": "place",
+     "what": "planted on farmland; chickens, horses, cats and dogs eat the feed",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Farming",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "farm_and_charm:kitchen",
+     "via": "material",
+     "what": "barley, oats, corn, lettuce, strawberries"
+    },
+    {
+     "to": "bakery:baking",
+     "via": "material",
+     "what": "flour, strawberries"
+    },
+    {
+     "to": "brewery:pub",
+     "via": "material",
+     "what": "barley, oats and corn, dried for the mash"
+    }
+   ]
+  },
+  {
+   "id": "farm_and_charm:kitchen",
+   "family": "letsdo",
+   "mod": "farm_and_charm",
+   "modName": "Let's Do Farm & Charm",
+   "name": "Farmhouse dishes, the mincer and the crafting bowl",
+   "pillar": "survive",
+   "act": 0,
+   "role": "Hearty farmhouse cooking (goulash, lamb ham, farmer's breakfast) from its own grains and the mincer's meat.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "farm_and_charm:crops",
+     "via": "material",
+     "what": "barley, oats, corn, lettuce, strawberries",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "farmersdelight:kitchen",
+     "via": "gate",
+     "what": "its pot dishes cook in Farmer's Delight's cooking pot (one pot)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:kitchen",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "farmersdelight:crops",
    "family": "food",
    "mod": "farmersdelight",
@@ -6152,6 +6566,21 @@
      "what": "the cutting board and cooking pot"
     },
     {
+     "to": "farm_and_charm:kitchen",
+     "via": "gate",
+     "what": "its pot dishes cook in Farmer's Delight's cooking pot (one pot)"
+    },
+    {
+     "to": "herbalbrews:teas",
+     "via": "gate",
+     "what": "#farmersdelight:heat_sources under the kettle"
+    },
+    {
+     "to": "candlelight:dining",
+     "via": "gate",
+     "what": "its pot dishes cook in Farmer's Delight's cooking pot (one pot)"
+    },
+    {
      "to": "farmers_spell:gluttony",
      "via": "part",
      "what": "the cooking pot, dough and sauces"
@@ -6308,6 +6737,40 @@
      "to": "exile_frontier:bestiary",
      "via": "host",
      "what": "a bestiary page per mob, weaknesses from the Systema"
+    }
+   ]
+  },
+  {
+   "id": "furniture:furniture",
+   "family": "letsdo",
+   "mod": "furniture",
+   "modName": "Let's Do Furniture",
+   "name": "Furniture in the Let's Do style",
+   "pillar": "build",
+   "act": 0,
+   "role": "Cottage furniture in every wood at the carpentry bench, scored in rooms beside Handcrafted's.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:wood",
+     "via": "material",
+     "what": "planks and logs in every wood",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:carpentry_bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "exile_core:home",
+     "via": "host",
+     "what": "scored as furniture (exile/furniture/furniture.json)"
     }
    ]
   },
@@ -6506,6 +6969,75 @@
      "what": "scored as furniture (exile/furniture/handcrafted.json)"
     }
    ]
+  },
+  {
+   "id": "hearth_and_timber:timber",
+   "family": "letsdo",
+   "mod": "hearth_and_timber",
+   "modName": "Let's Do Hearth & Timber",
+   "name": "Timber framing: beams, frames, wooden details",
+   "pillar": "build",
+   "act": 0,
+   "role": "Timber framing: beams and frames that dress a house's walls, scored in rooms.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:wood",
+     "via": "material",
+     "what": "planks and logs in every wood",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:carpentry_bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "exile_core:home",
+     "via": "host",
+     "what": "scored as furniture (exile/furniture/hearth_and_timber.json)"
+    }
+   ]
+  },
+  {
+   "id": "herbalbrews:teas",
+   "family": "letsdo",
+   "mod": "herbalbrews",
+   "modName": "Let's Do HerbalBrews",
+   "name": "Tea leaves, herbal infusions and the kettle",
+   "pillar": "survive",
+   "act": 0,
+   "role": "Tea: leaves picked, dried and steeped in its kettle over Farmer's Delight's heat sources (one stove). Coffee is Create Cafe's.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:farming",
+     "via": "place",
+     "what": "tea bushes and herbs",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "farmersdelight:kitchen",
+     "via": "gate",
+     "what": "#farmersdelight:heat_sources under the kettle",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "horseman:riding",
@@ -6813,6 +7345,75 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "lilis_lucky_lures:fish_meals",
+   "family": "letsdo",
+   "mod": "lilis_lucky_lures",
+   "modName": "Let's Do Lili's Lucky Lures",
+   "name": "Fish meals, fish pools, nets and trophy frames",
+   "pillar": "survive",
+   "act": 0,
+   "role": "Fish platters and rolls at the kitchen, and the fishing spot's dressing: river and ocean pools, floating debris, nets and frames that show the catch. Tide is the one fishing engine.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:fishing",
+     "via": "material",
+     "what": "cod, salmon, pufferfish and tropical fish",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:kitchen",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "lilis_pottery:pottery",
+   "family": "letsdo",
+   "mod": "lilis_pottery",
+   "modName": "Let's Do Lili's Pottery",
+   "name": "Glazed vases, pots and tiles",
+   "pillar": "build",
+   "act": 0,
+   "role": "Glazed ceramics as ornament, scored in rooms; Exile Core's pottery makes the working vessels.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "material",
+     "what": "clay",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:masonry_table",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "exile_core:home",
+     "via": "host",
+     "what": "scored as furniture (exile/furniture/lilis_pottery.json)"
+    }
+   ]
   },
   {
    "id": "lootr:per_player_loot",
@@ -7417,6 +8018,34 @@
    "feeds": []
   },
   {
+   "id": "meadow:alpine",
+   "family": "letsdo",
+   "mod": "meadow",
+   "modName": "Let's Do Meadow",
+   "name": "Alpine meadows: woods, limestone, wildflowers, stock and felted wool",
+   "pillar": "explore",
+   "act": 0,
+   "role": "The alpine meadow as a place: alpine birch and oak, limestone, wildflowers, water buffalo and other stock, and wool felted into chambray cloth and furniture. Cheese is Expanded Delight's casks.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "meadow sub-biomes in the ring layout",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:carpentry_bench",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "minecraft:building",
    "family": "vanilla",
    "mod": "minecraft",
@@ -7664,6 +8293,31 @@
      "what": "leather and string"
     },
     {
+     "to": "farm_and_charm:crops",
+     "via": "place",
+     "what": "planted on farmland; chickens, horses, cats and dogs eat the feed"
+    },
+    {
+     "to": "bakery:baking",
+     "via": "material",
+     "what": "wheat, eggs, milk, berries"
+    },
+    {
+     "to": "herbalbrews:teas",
+     "via": "place",
+     "what": "tea bushes and herbs"
+    },
+    {
+     "to": "candlelight:dining",
+     "via": "material",
+     "what": "meat, crops and dairy"
+    },
+    {
+     "to": "wok_and_bowl:dishes",
+     "via": "material",
+     "what": "rice, pork, fish and greens"
+    },
+    {
      "to": "mysticalagriculture:resource_crops",
      "via": "place",
      "what": "farmland and crops"
@@ -7754,6 +8408,11 @@
      "to": "culturaldelights:kitchen",
      "via": "material",
      "what": "fish for tacos, fish and chips and rolls"
+    },
+    {
+     "to": "lilis_lucky_lures:fish_meals",
+     "via": "material",
+     "what": "cod, salmon, pufferfish and tropical fish"
     }
    ]
   },
@@ -7971,6 +8630,11 @@
      "what": "gravel and sand"
     },
     {
+     "to": "decocraft:ornaments",
+     "via": "material",
+     "what": "dirt and stone broken into Raw Material"
+    },
+    {
      "to": "chalk:marks",
      "via": "material",
      "what": "calcite, or the Wake's chalk stone"
@@ -8156,6 +8820,36 @@
      "what": "titanium ore in the Overworld (Cosmonautics' feature until exile-ores places it, #7)"
     },
     {
+     "to": "beachparty:beach",
+     "via": "place",
+     "what": "palms and shells on beaches"
+    },
+    {
+     "to": "lilis_pottery:pottery",
+     "via": "material",
+     "what": "clay"
+    },
+    {
+     "to": "meadow:alpine",
+     "via": "place",
+     "what": "meadow sub-biomes in the ring layout"
+    },
+    {
+     "to": "alpinewhispers:biomes",
+     "via": "place",
+     "what": "alpine biomes in the ring layout"
+    },
+    {
+     "to": "bloomingnature:biomes",
+     "via": "place",
+     "what": "sub-biomes placed through Biolith"
+    },
+    {
+     "to": "wildernature:wildlife",
+     "via": "place",
+     "what": "biomes and burrows"
+    },
+    {
      "to": "create_enchantment_industry:resonance",
      "via": "material",
      "what": "amethyst and lapis in the interim recipe"
@@ -8281,6 +8975,16 @@
      "what": "cobblestone"
     },
     {
+     "to": "createtranscontinental:network",
+     "via": "place",
+     "what": "laid across the Overworld's terrain (Terralith and Tectonic)"
+    },
+    {
+     "to": "superbwarfare:fortifications",
+     "via": "material",
+     "what": "sand, stone and iron"
+    },
+    {
      "to": "immersive_weathering:aging",
      "via": "place",
      "what": "moss, water and lava next to stone drive the spread"
@@ -8358,6 +9062,11 @@
      "to": "createbiomass:biofuel",
      "via": "material",
      "what": "leaves"
+    },
+    {
+     "to": "decocraft:ornaments",
+     "via": "material",
+     "what": "wood broken into Raw Material"
     },
     {
      "to": "handcrafted:furniture",
@@ -8458,6 +9167,21 @@
      "to": "tconstruct:tools",
      "via": "material",
      "what": "wood handles and patterns"
+    },
+    {
+     "to": "smoker:smoking",
+     "via": "material",
+     "what": "the wood kind is the flavour"
+    },
+    {
+     "to": "furniture:furniture",
+     "via": "material",
+     "what": "planks and logs in every wood"
+    },
+    {
+     "to": "hearth_and_timber:timber",
+     "via": "material",
+     "what": "planks and logs in every wood"
     },
     {
      "to": "immersive_melodies:instruments",
@@ -8837,6 +9561,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "parcoolxsable:ship_parkour",
+     "via": "hook",
+     "what": "each move keeps its Agility level"
+    },
     {
      "to": "paraglider:shared_wheel",
      "via": "hook",
@@ -9899,6 +10628,11 @@
      "what": "the archwood forest (TerraBlender region) and archwood in mixed forests"
     },
     {
+     "to": "legendary_monsters:side_bosses",
+     "via": "place",
+     "what": "thirteen structures placed in their rings"
+    },
+    {
      "to": "mowziesmobs:bosses",
      "via": "place",
      "what": "Wrought Chamber, Frostmaw's snow, the Umvuthana Grove, the Monastery"
@@ -10280,6 +11014,34 @@
      "what": "lightning strikes on sand"
     }
    ]
+  },
+  {
+   "id": "wildernature:wildlife",
+   "family": "letsdo",
+   "mod": "wildernature",
+   "modName": "Let's Do WilderNature",
+   "name": "Wild animals no other mod has",
+   "pillar": "explore",
+   "act": 0,
+   "role": "Bison, cassowary, beaver, termites and the rest no other mod adds, hunted for meat, horn and truffles; animals another mod already has stop spawning (one animal, one mod), and its bounties and trophies are cut.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "place",
+     "what": "biomes and burrows",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Exploration",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "additionalstructures:structures",
@@ -10665,6 +11427,48 @@
    ]
   },
   {
+   "id": "bakery:baking",
+   "family": "letsdo",
+   "mod": "bakery",
+   "modName": "Let's Do Bakery",
+   "name": "Breads, cakes, tarts, jams and the baker's counter",
+   "pillar": "survive",
+   "act": 1,
+   "role": "Baking: doughs rolled with the pin and baked into breads, cakes and tarts set out whole on stands and displays, and jams to spread.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "farm_and_charm:crops",
+     "via": "material",
+     "what": "flour, strawberries",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "minecraft:farming",
+     "via": "material",
+     "what": "wheat, eggs, milk, berries",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:kitchen",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "betterdungeons:dungeons",
    "family": "bosses",
    "mod": "betterdungeons",
@@ -10757,6 +11561,41 @@
    "feeds": []
   },
   {
+   "id": "brewery:pub",
+   "family": "letsdo",
+   "mod": "brewery",
+   "modName": "Let's Do Brewery",
+   "name": "Beers, whiskies, pub food and the bar",
+   "pillar": "survive",
+   "act": 1,
+   "role": "The pub: beers and whiskies poured from the keg as Exile Core fluids, pretzels and sausages, and the bar counter, tables and barrels that make a room a tavern.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "brewinandchewin:keg",
+     "via": "gate",
+     "what": "its beers are keg recipes (one fermenter)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "farm_and_charm:crops",
+     "via": "material",
+     "what": "barley, oats and corn, dried for the mash",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "brewinandchewin:keg",
    "family": "brewing",
    "mod": "brewinandchewin",
@@ -10824,7 +11663,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "brewery:pub",
+     "via": "gate",
+     "what": "its beers are keg recipes (one fermenter)"
+    }
+   ]
   },
   {
    "id": "chiselsandbits:bits",
@@ -10866,6 +11711,34 @@
      "what": "scored as furniture (exile/furniture/chiselsandbits.json)"
     }
    ]
+  },
+  {
+   "id": "clay:warband",
+   "family": "magic",
+   "mod": "clay",
+   "modName": "Clay Soldiers (Friendsgiving port)",
+   "name": "The warband",
+   "pillar": "fight",
+   "act": 1,
+   "role": "Summoning's swarm: clay soldiers you set down, arm from the ground and send against your foes.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "irons_spellbooks:scribing",
+     "via": "part",
+     "what": "common ink writes the word on the clay",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Summoning sets the warband's size; kills train it",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "copycats:working_copycats",
@@ -11111,9 +11984,9 @@
     {
      "from": "createcobblestone:generator",
      "via": "material",
-     "what": "generated cobblestone for crushing into gravel and sand",
+     "what": "generated cobblestone for crushing into gravel and sand (Act 2; hand-quarried cobble before it)",
      "known": true,
-     "optional": false
+     "optional": true
     },
     {
      "from": "createbiomass:biofuel",
@@ -11489,6 +12362,11 @@
      "to": "offroad:wheels",
      "via": "part",
      "what": "casing, gearbox and belts"
+    },
+    {
+     "to": "superbwarfare:emplacements",
+     "via": "part",
+     "what": "precision mechanisms"
     }
    ]
   },
@@ -11533,6 +12411,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "createpropulsion:cockpit",
+     "via": "hook",
+     "what": "redstone links and analog signals"
+    },
     {
      "to": "aeroworks:cockpit",
      "via": "hook",
@@ -11888,40 +12771,6 @@
    ]
   },
   {
-   "id": "createcobblestone:generator",
-   "family": "create-core",
-   "mod": "createcobblestone",
-   "modName": "Create Cobblestone",
-   "name": "Mechanical cobblestone generator",
-   "pillar": "make",
-   "act": 1,
-   "role": "A brass-cased drill that makes cobblestone and stone (basalt, limestone and scoria are off): the base's bulk stone source, kept by Ian's ruling.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "create:contraptions",
-     "via": "part",
-     "what": "a mechanical drill in the generator",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:kinetics",
-     "via": "power",
-     "what": "rotation",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": [
-    {
-     "to": "create:processing",
-     "via": "material",
-     "what": "generated cobblestone for crushing into gravel and sand"
-    }
-   ]
-  },
-  {
    "id": "createdieselgenerators:fuels",
    "family": "create-power",
    "mod": "createdieselgenerators",
@@ -11969,6 +12818,11 @@
      "to": "oritech:oil",
      "via": "fluid",
      "what": "biodiesel and catalyst beads refine to diesel and naphtha, a renewable feed beside the finite crude"
+    },
+    {
+     "to": "createpropulsion:thrusters",
+     "via": "fluid",
+     "what": "biodiesel, ethanol and plant oil"
     }
    ]
   },
@@ -12314,6 +13168,40 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "decocraft:ornaments",
+   "family": "decor",
+   "mod": "decocraft",
+   "modName": "Decocraft",
+   "name": "The ornament catalogue: the Decobench and the Decomposer",
+   "pillar": "build",
+   "act": 1,
+   "role": "Ornament: 3,527 small pieces from the Decobench, priced in Raw Material and dye; the Decomposer burns coal to break dirt, stone and wood into Raw Material. Act 1 (the bench's iron).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:terrain",
+     "via": "material",
+     "what": "dirt and stone broken into Raw Material",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "minecraft:wood",
+     "via": "material",
+     "what": "wood broken into Raw Material",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "exile_core:home",
+     "via": "host",
+     "what": "scored as furniture (exile/furniture/decocraft.json)"
+    }
+   ]
   },
   {
    "id": "dndesires:fan_processing",
@@ -12920,62 +13808,6 @@
    ]
   },
   {
-   "id": "expandeddelight:pantry",
-   "family": "food",
-   "mod": "expandeddelight",
-   "modName": "Expanded Delight",
-   "name": "Juicer, casks, jams, cheese and dishes",
-   "pillar": "survive",
-   "act": 1,
-   "role": "Two verbs no other kitchen has: the juicer presses fruit into juice, and casks age milk into cheese wheels; jams and dishes build on them.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "expandeddelight:crops",
-     "via": "material",
-     "what": "the new crops",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "expandeddelight:salt",
-     "via": "material",
-     "what": "salt",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "farmersdelight:kitchen",
-     "via": "part",
-     "what": "the pot and board",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "exile:kitchen",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 5",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:food",
-     "via": "hook",
-     "what": "calories and spoilage",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
-  },
-  {
    "id": "fairylights:strings",
    "family": "decor",
    "mod": "fairylights",
@@ -13205,6 +14037,11 @@
    ],
    "feeds": [
     {
+     "to": "clay:warband",
+     "via": "part",
+     "what": "common ink writes the word on the clay"
+    },
+    {
      "to": "irons_spellbooks:spells",
      "via": "part",
      "what": "scrolls (pages) written at the scroll forge and bound into the tomes"
@@ -13292,69 +14129,6 @@
      "what": "#irons_spellbooks:blood_focus (and ice_focus for the frost sigil) in every sigil recipe"
     }
    ]
-  },
-  {
-   "id": "kaleidoscope_cookery:wok",
-   "family": "food",
-   "mod": "kaleidoscope_cookery",
-   "modName": "Kaleidoscope Cookery",
-   "name": "The wok, stockpot, steamer, teapot and rice bowls",
-   "pillar": "survive",
-   "act": 1,
-   "role": "The in-world cuisine: stir-fry in a wok with oil and the kitchen shovel, simmer under a stockpot lid, steam buns, brew tea; on any Farmer's Delight heat source, for its own dishes only.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "farmersdelight:kitchen",
-     "via": "gate",
-     "what": "the stove (heat) and the cutting board (its cuts)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "farmersdelight:crops",
-     "via": "material",
-     "what": "rice, tomato",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "expandeddelight:crops",
-     "via": "material",
-     "what": "chili",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:processing",
-     "via": "material",
-     "what": "flour (#c:flours/wheat) and oil from the millstone",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "exile:kitchen",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking 5",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:food",
-     "via": "hook",
-     "what": "calories and spoilage",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
   },
   {
    "id": "light_bulb_addon_create_crafts_and__addions:street",
@@ -13539,83 +14313,6 @@
    "feeds": []
   },
   {
-   "id": "numismatics:depositors",
-   "family": "create-core",
-   "mod": "numismatics",
-   "modName": "Create: Numismatics",
-   "name": "Andesite and Brass Depositors",
-   "pillar": "move",
-   "act": 1,
-   "role": "Paid redstone: a coin's worth (andesite) or a set price (brass, Act 4) from the purse powers the block, the pack's train tolls and paid gates (#507).",
-   "gap": "",
-   "takes": [
-    {
-     "from": "create:processing",
-     "via": "part",
-     "what": "a sturdy sheet in the brass one",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_commons:market",
-     "via": "trade",
-     "what": "the four coins, spent from the Core purse",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "create:trains",
-     "via": "host",
-     "what": "a toll on a line, wired to a signal or a station",
-     "known": true,
-     "optional": true
-    }
-   ],
-   "feeds": []
-  },
-  {
-   "id": "numismatics:shops",
-   "family": "create-core",
-   "mod": "numismatics",
-   "modName": "Create: Numismatics",
-   "name": "Vendors and Salepoints",
-   "pillar": "settle",
-   "act": 1,
-   "role": "A player's own shop: a Vendor sells or buys one item at the price its owner sets in copper, paid from and into the purse, with the takings banked on the Town Ledger; prices stay as set, so inflation shows as vendors to reprice (#507).",
-   "gap": "",
-   "takes": [
-    {
-     "from": "create:processing",
-     "via": "part",
-     "what": "brass casing and an electron tube",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_commons:market",
-     "via": "trade",
-     "what": "the four coins, spent from the Core purse",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_commons:towns",
-     "via": "hook",
-     "what": "takings go to the owner's Town Ledger account (exile_compat bridge)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "the engineering bench",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
-  },
-  {
    "id": "pantographsandwires:graphite",
    "family": "vehicles",
    "mod": "pantographsandwires",
@@ -13783,6 +14480,34 @@
    "feeds": []
   },
   {
+   "id": "smoker:smoking",
+   "family": "letsdo",
+   "mod": "smoker",
+   "modName": "Let's Do Smoker",
+   "name": "The smoking station",
+   "pillar": "survive",
+   "act": 1,
+   "role": "Smoking: the wood burned under the food adds its saturation or an effect, so the wood kind is the flavour.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:wood",
+     "via": "material",
+     "what": "the wood kind is the flavour",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "sophisticatedbackpacks:backpacks",
    "family": "storage",
    "mod": "sophisticatedbackpacks",
@@ -13887,6 +14612,40 @@
      "to": "exile_frontier:bestiary",
      "via": "host",
      "what": "a bestiary page per mob, weaknesses from the Systema"
+    }
+   ]
+  },
+  {
+   "id": "superbwarfare:fortifications",
+   "family": "warfare",
+   "mod": "superbwarfare",
+   "modName": "Superb Warfare",
+   "name": "Barbed wire, sandbags, dragon teeth, claymores, C4",
+   "pillar": "fight",
+   "act": 1,
+   "role": "Field fortification: barbed wire at Act 1, then sandbags that soak blasts, dragon teeth that stop big bodies, the claymore and C4 at Act 3.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "minecraft:terrain",
+     "via": "material",
+     "what": "sand, stone and iron",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "superbwarfare:emplacements",
+     "via": "gate",
+     "what": "the Act 3 defences come first"
     }
    ]
   },
@@ -14008,6 +14767,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "legendary_monsters:side_bosses",
+     "via": "gate",
+     "what": "the act's Tinkers gear to win"
+    },
     {
      "to": "mowziesmobs:bosses",
      "via": "gate",
@@ -14314,48 +15078,6 @@
      "what": "a bestiary page per mob, weaknesses from the Systema"
     }
    ]
-  },
-  {
-   "id": "vinery:winery",
-   "family": "food",
-   "mod": "vinery",
-   "modName": "Let's Do Vinery",
-   "name": "The fermentation barrel, wine and its ageing, cellar furniture",
-   "pillar": "survive",
-   "act": 1,
-   "role": "Ageing is its verb: wine is made in the barrel and grows stronger with age on the bottle; it never spoils. The keg stays the one fermenter for everything else.",
-   "gap": "",
-   "takes": [
-    {
-     "from": "vinery:vineyard",
-     "via": "material",
-     "what": "grape juice",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:stations",
-     "via": "gate",
-     "what": "exile:carpentry_bench builds the barrel (planks, iron hoops)",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:skills",
-     "via": "gate",
-     "what": "Cooking",
-     "known": true,
-     "optional": false
-    },
-    {
-     "from": "exile_core:food",
-     "via": "hook",
-     "what": "a food row for every wine",
-     "known": true,
-     "optional": false
-    }
-   ],
-   "feeds": []
   },
   {
    "id": "accdelight:dishes",
@@ -14668,6 +15390,40 @@
    ]
   },
   {
+   "id": "createcobblestone:generator",
+   "family": "create-core",
+   "mod": "createcobblestone",
+   "modName": "Create Cobblestone",
+   "name": "Mechanical cobblestone generator",
+   "pillar": "make",
+   "act": 2,
+   "role": "A brass-cased drill that makes cobblestone and stone (basalt, limestone and scoria are off): the base's bulk stone source, kept by Ian's ruling.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create:contraptions",
+     "via": "part",
+     "what": "a mechanical drill in the generator",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:kinetics",
+     "via": "power",
+     "what": "rotation",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "create:processing",
+     "via": "material",
+     "what": "generated cobblestone for crushing into gravel and sand (Act 2; hand-quarried cobble before it)"
+    }
+   ]
+  },
+  {
    "id": "distractingtrims:piglin_trims",
    "family": "gear",
    "mod": "distractingtrims",
@@ -14775,6 +15531,62 @@
      "what": "peddlers carry goods between towns"
     }
    ]
+  },
+  {
+   "id": "expandeddelight:pantry",
+   "family": "food",
+   "mod": "expandeddelight",
+   "modName": "Expanded Delight",
+   "name": "Juicer, casks, jams, cheese and dishes",
+   "pillar": "survive",
+   "act": 2,
+   "role": "Two verbs no other kitchen has: the juicer presses fruit into juice, and casks age milk into cheese wheels; jams and dishes build on them.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "expandeddelight:crops",
+     "via": "material",
+     "what": "the new crops",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "expandeddelight:salt",
+     "via": "material",
+     "what": "salt",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "farmersdelight:kitchen",
+     "via": "part",
+     "what": "the pot and board",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:kitchen",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Cooking 5",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "farmersdelight:feasts",
@@ -14940,6 +15752,109 @@
    "feeds": []
   },
   {
+   "id": "kaleidoscope_cookery:wok",
+   "family": "food",
+   "mod": "kaleidoscope_cookery",
+   "modName": "Kaleidoscope Cookery",
+   "name": "The wok, stockpot, steamer, teapot and rice bowls",
+   "pillar": "survive",
+   "act": 2,
+   "role": "The in-world cuisine: stir-fry in a wok with oil and the kitchen shovel, simmer under a stockpot lid, steam buns, brew tea; on any Farmer's Delight heat source, for its own dishes only.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "farmersdelight:kitchen",
+     "via": "gate",
+     "what": "the stove (heat) and the cutting board (its cuts)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "farmersdelight:crops",
+     "via": "material",
+     "what": "rice, tomato",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "expandeddelight:crops",
+     "via": "material",
+     "what": "chili",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:processing",
+     "via": "material",
+     "what": "flour (#c:flours/wheat) and oil from the millstone",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:kitchen",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Cooking 5",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "wok_and_bowl:dishes",
+     "via": "gate",
+     "what": "its stir-fries are wok recipes"
+    }
+   ]
+  },
+  {
+   "id": "legendary_monsters:side_bosses",
+   "family": "bosses",
+   "mod": "legendary_monsters",
+   "modName": "Legendary Monsters",
+   "name": "Sixteen side bosses in thirteen structures",
+   "pillar": "fight",
+   "act": 2,
+   "role": "Side bosses on Acts 2 to 8, each in its ring's structure and found with a locator eye of the previous act's metal; they drop that act's materials, coins and discs. Their gear, summoners, warpers and Enderitium are cut.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "terralith:biomes",
+     "via": "place",
+     "what": "thirteen structures placed in their rings",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "tconstruct:modifiers",
+     "via": "gate",
+     "what": "the act's Tinkers gear to win",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "exile_commons:market",
+     "via": "drop",
+     "what": "coins in its structures' chests"
+    }
+   ]
+  },
+  {
    "id": "numismatics:banking",
    "family": "create-core",
    "mod": "numismatics",
@@ -14961,6 +15876,83 @@
      "from": "exile_commons:towns",
      "via": "hook",
      "what": "every account is a Town Ledger account (exile_compat bridge)",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "numismatics:depositors",
+   "family": "create-core",
+   "mod": "numismatics",
+   "modName": "Create: Numismatics",
+   "name": "Andesite and Brass Depositors",
+   "pillar": "move",
+   "act": 2,
+   "role": "Paid redstone: a coin's worth (andesite) or a set price (brass, Act 4) from the purse powers the block, the pack's train tolls and paid gates (#507).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create:processing",
+     "via": "part",
+     "what": "a sturdy sheet in the brass one",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_commons:market",
+     "via": "trade",
+     "what": "the four coins, spent from the Core purse",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:trains",
+     "via": "host",
+     "what": "a toll on a line, wired to a signal or a station",
+     "known": true,
+     "optional": true
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "numismatics:shops",
+   "family": "create-core",
+   "mod": "numismatics",
+   "modName": "Create: Numismatics",
+   "name": "Vendors and Salepoints",
+   "pillar": "settle",
+   "act": 2,
+   "role": "A player's own shop: a Vendor sells or buys one item at the price its owner sets in copper, paid from and into the purse, with the takings banked on the Town Ledger; prices stay as set, so inflation shows as vendors to reprice (#507).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create:processing",
+     "via": "part",
+     "what": "brass casing and an electron tube",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_commons:market",
+     "via": "trade",
+     "what": "the four coins, spent from the Core purse",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_commons:towns",
+     "via": "hook",
+     "what": "takings go to the owner's Town Ledger account (exile_compat bridge)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "the engineering bench",
      "known": true,
      "optional": false
     }
@@ -14993,6 +15985,111 @@
      "what": "island, tide-pool and seagrass-meadow natives"
     }
    ]
+  },
+  {
+   "id": "vinery:winery",
+   "family": "food",
+   "mod": "vinery",
+   "modName": "Let's Do Vinery",
+   "name": "The fermentation barrel, wine and its ageing, cellar furniture",
+   "pillar": "survive",
+   "act": 2,
+   "role": "Ageing is its verb: wine is made in the barrel and grows stronger with age on the bottle; it never spoils. The keg stays the one fermenter for everything else.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "vinery:vineyard",
+     "via": "material",
+     "what": "grape juice",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:carpentry_bench builds the barrel (planks, iron hoops)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Cooking",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "a food row for every wine",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "wok_and_bowl:dishes",
+   "family": "letsdo",
+   "mod": "wok_and_bowl",
+   "modName": "Let's Do Wok & Bowl",
+   "name": "Stir-fries, rice, broths and cured meats",
+   "pillar": "survive",
+   "act": 2,
+   "role": "East Asian dishes: stir-fries cooked in Kaleidoscope's in-world wok (one wok), dumplings and buns in its steamer, sauces fermented and meats cured.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "kaleidoscope_cookery:wok",
+     "via": "gate",
+     "what": "its stir-fries are wok recipes",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "minecraft:farming",
+     "via": "material",
+     "what": "rice, pork, fish and greens",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:kitchen",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "aero_player_tilt:tilt",
+   "family": "vehicles",
+   "mod": "aero_player_tilt",
+   "modName": "Aeronautics Player Tilt",
+   "name": "Bodies tilt with a ship's deck",
+   "pillar": "move",
+   "act": 3,
+   "role": "Players, mobs and items standing on a banking or pitching Sable vehicle lean with its deck, hitboxes too, so a crew stands on a tilted deck instead of upright through it.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "sable:physics",
+     "via": "host",
+     "what": "any moving Sable sub-level: boats, airships, rockets",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "aeronautics:propellers",
@@ -15897,6 +16994,48 @@
    ]
   },
   {
+   "id": "candlelight:dining",
+   "family": "letsdo",
+   "mod": "candlelight",
+   "modName": "Let's Do Candlelight",
+   "name": "Fine dining and table settings",
+   "pillar": "survive",
+   "act": 3,
+   "role": "Plated, multi-course dishes served on its table settings: the pack's restaurant food, the dinner a home is set for.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "minecraft:farming",
+     "via": "material",
+     "what": "meat, crops and dairy",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "farmersdelight:kitchen",
+     "via": "gate",
+     "what": "its pot dishes cook in Farmer's Delight's cooking pot (one pot)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stations",
+     "via": "gate",
+     "what": "exile:kitchen",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:food",
+     "via": "hook",
+     "what": "calories and spoilage",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "cccbridge:bridge",
    "family": "computers",
    "mod": "cccbridge",
@@ -16548,6 +17687,11 @@
      "to": "ae2:network",
      "via": "part",
      "what": "the energy acceptor buffers in a Crafts & Additions capacitor (weave)"
+    },
+    {
+     "to": "superbwarfare:vehicles",
+     "via": "part",
+     "what": "electric motors"
     },
     {
      "to": "enderio:conduits",
@@ -17361,6 +18505,34 @@
    ]
   },
   {
+   "id": "parcoolxsable:ship_parkour",
+   "family": "gear",
+   "mod": "parcoolxsable",
+   "modName": "ParcoolXSable",
+   "name": "Parkour on ships",
+   "pillar": "move",
+   "act": 3,
+   "role": "ParCool's moves work on a Sable vehicle's blocks: wall runs and wall jumps on hulls, ledge grabs on deck edges, vaults over railings, climbing masts and chains, on a ship that banks or pitches.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "parcool:moves",
+     "via": "hook",
+     "what": "each move keeps its Agility level",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "sable:physics",
+     "via": "host",
+     "what": "answers ParCool's block checks against the ship's real blocks",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "sable:physics",
    "family": "vehicles",
    "mod": "sable",
@@ -17373,9 +18545,19 @@
    "takes": [],
    "feeds": [
     {
+     "to": "parcoolxsable:ship_parkour",
+     "via": "host",
+     "what": "answers ParCool's block checks against the ship's real blocks"
+    },
+    {
      "to": "simulated:vehicles",
      "via": "hook",
      "what": "the assembled build is a Sable sub-level"
+    },
+    {
+     "to": "aero_player_tilt:tilt",
+     "via": "host",
+     "what": "any moving Sable sub-level: boats, airships, rockets"
     }
    ]
   },
@@ -18238,6 +19420,104 @@
    ]
   },
   {
+   "id": "createpropulsion:cockpit",
+   "family": "vehicles",
+   "mod": "createpropulsion",
+   "modName": "Create Propulsion: Simulated",
+   "name": "Lidar, converter, hush kit",
+   "pillar": "move",
+   "act": 4,
+   "role": "A rangefinder signal, a throttle curve, a quieter thruster.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create:signals",
+     "via": "hook",
+     "what": "redstone links and analog signals",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "createpropulsion:thrusters",
+   "family": "vehicles",
+   "mod": "createpropulsion",
+   "modName": "Create Propulsion: Simulated",
+   "name": "Thrusters",
+   "pillar": "move",
+   "act": 4,
+   "role": "Thrust without rotation on Sable ships: solid fuel (4), throttled liquid fuel and vectoring (5), electric (7), ion vectoring and the vector core (8), fuel-free RCS (9).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "aeronautics:airships",
+     "via": "host",
+     "what": "the assembled ship it pushes",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createdieselgenerators:fuels",
+     "via": "fluid",
+     "what": "biodiesel, ethanol and plant oil",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "oritech:oil",
+     "via": "fluid",
+     "what": "diesel, a richer fuel",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "oritech:power",
+     "via": "power",
+     "what": "J for the ion thrusters",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "rocketnautics:space",
+     "via": "host",
+     "what": "RCS attitude jets in vacuum",
+     "known": true,
+     "optional": true
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering 22 to 65",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "createpropulsion:wings",
+   "family": "vehicles",
+   "mod": "createpropulsion",
+   "modName": "Create Propulsion: Simulated",
+   "name": "Copycat wings",
+   "pillar": "move",
+   "act": 4,
+   "role": "Lift from forward speed, in any block's look.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "aeronautics:airships",
+     "via": "host",
+     "what": "the ship they lift",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
    "id": "eternalnether:places",
    "family": "nether",
    "mod": "eternalnether",
@@ -18726,6 +20006,47 @@
     }
    ],
    "feeds": []
+  },
+  {
+   "id": "superbwarfare:emplacements",
+   "family": "warfare",
+   "mod": "superbwarfare",
+   "modName": "Superb Warfare",
+   "name": "Mortar, rocket battery, TOW, CIWS, Wave-Force tower",
+   "pillar": "fight",
+   "act": 4,
+   "role": "Indirect fire and towers on the vehicle assembling table (Act 4, steel): the mortar and rocket battery at Act 4, the TOW at 5, the CIWS shooting down incoming fire at 7, the Wave-Force tower on FE at 9.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "create:processing",
+     "via": "part",
+     "what": "precision mechanisms",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "superbwarfare:fortifications",
+     "via": "gate",
+     "what": "the Act 3 defences come first",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Engineering at the assembling table",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "superbwarfare:vehicles",
+     "via": "part",
+     "what": "the assembling table and its modules"
+    }
+   ]
   },
   {
    "id": "tconstruct:foundry",
@@ -19561,6 +20882,11 @@
      "to": "createrailwaysnavigator:navigator",
      "via": "part",
      "what": "railway casing, display board, precision mechanism"
+    },
+    {
+     "to": "createtranscontinental:network",
+     "via": "host",
+     "what": "its lines are Create track, so a Create train runs on them"
     }
    ]
   },
@@ -21243,6 +22569,11 @@
      "to": "oritech:machines",
      "via": "fluid",
      "what": "naphtha for polymer resin and plastic; sulfuric acid for the acid leach"
+    },
+    {
+     "to": "createpropulsion:thrusters",
+     "via": "fluid",
+     "what": "diesel, a richer fuel"
     }
    ]
   },
@@ -21326,6 +22657,11 @@
      "to": "ae2:network",
      "via": "power",
      "what": "FE from the Oritech cable network into the energy acceptor"
+    },
+    {
+     "to": "createpropulsion:thrusters",
+     "via": "power",
+     "what": "J for the ion thrusters"
     },
     {
      "to": "pantographsandwires:catenary",
@@ -21466,6 +22802,16 @@
     }
    ],
    "feeds": [
+    {
+     "to": "createpropulsion:thrusters",
+     "via": "host",
+     "what": "the assembled ship it pushes"
+    },
+    {
+     "to": "createpropulsion:wings",
+     "via": "host",
+     "what": "the ship they lift"
+    },
     {
      "to": "aeroworks:cockpit",
      "via": "host",
@@ -22676,7 +24022,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "createpropulsion:thrusters",
+     "via": "host",
+     "what": "RCS attitude jets in vacuum"
+    }
+   ]
   },
   {
    "id": "rocketnautics:vacuum_gear",
@@ -22700,6 +24052,34 @@
      "from": "celestech:implants",
      "via": "hook",
      "what": "the hermetic-seal implant is the one way to breathe in vacuum (fork)",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "superbwarfare:vehicles",
+   "family": "warfare",
+   "mod": "superbwarfare",
+   "modName": "Superb Warfare",
+   "name": "Every vehicle",
+   "pillar": "move",
+   "act": 9,
+   "role": "Armed sorties: land vehicles, boats and light aircraft at Act 9; tanks, attack aircraft and self-propelled guns at Act 10.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "superbwarfare:emplacements",
+     "via": "part",
+     "what": "the assembling table and its modules",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "createaddition:power",
+     "via": "part",
+     "what": "electric motors",
      "known": true,
      "optional": false
     }
@@ -23103,54 +24483,54 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 430,
-   "links": 1296,
-   "mods": 212
+   "subsystems": 459,
+   "links": 1374,
+   "mods": 236
   },
   "ledger": {
-   "rows": 22769,
+   "rows": 22883,
    "byChange": {
-    "keep": 9978,
+    "keep": 10007,
     "loot": 519,
-    "cut": 5729,
-    "hide": 2195,
-    "hook": 749,
+    "cut": 5756,
+    "hide": 2219,
+    "hook": 748,
     "retag": 49,
-    "recipe": 1439,
+    "recipe": 1452,
     "config": 81,
-    "gate": 993,
-    "merge": 863,
+    "gate": 1008,
+    "merge": 870,
     "worldgen": 174
    },
    "byActChange": {
     "1": {
-     "keep": 1967,
-     "hook": 100,
+     "keep": 1911,
+     "hook": 94,
      "hide": 444,
-     "loot": 51,
-     "recipe": 401,
+     "recipe": 400,
+     "loot": 50,
      "worldgen": 28,
      "retag": 13,
-     "config": 8,
      "merge": 203,
-     "gate": 96,
+     "gate": 79,
+     "config": 4,
      "cut": 1
     },
     "2": {
-     "loot": 46,
-     "keep": 382,
-     "recipe": 44,
-     "hook": 37,
+     "loot": 47,
+     "keep": 551,
+     "recipe": 58,
+     "hook": 43,
      "hide": 37,
      "worldgen": 13,
-     "config": 2,
+     "config": 6,
      "merge": 53,
-     "gate": 20
+     "gate": 36
     },
     "4": {
      "loot": 141,
      "recipe": 171,
-     "keep": 1056,
+     "keep": 1067,
      "worldgen": 13,
      "hook": 29,
      "gate": 121,
@@ -23166,7 +24546,7 @@
      "retag": 3,
      "recipe": 49,
      "config": 13,
-     "gate": 80,
+     "gate": 84,
      "hook": 50,
      "worldgen": 20,
      "merge": 20
@@ -23174,23 +24554,23 @@
     "8": {
      "loot": 24,
      "recipe": 51,
-     "gate": 215,
+     "gate": 222,
      "keep": 455,
      "hide": 148,
      "worldgen": 37,
      "config": 6,
-     "merge": 98,
+     "merge": 105,
      "hook": 39,
      "retag": 2,
      "cut": 2
     },
     "cut": {
-     "cut": 5720
+     "cut": 5747
     },
     "0": {
-     "hide": 920,
-     "hook": 67,
-     "keep": 4004,
+     "hide": 944,
+     "hook": 66,
+     "keep": 3809,
      "merge": 191,
      "loot": 73,
      "config": 24,
@@ -23201,7 +24581,7 @@
      "worldgen": 36
     },
     "6": {
-     "keep": 237,
+     "keep": 238,
      "retag": 1,
      "loot": 28,
      "recipe": 21,
@@ -23218,7 +24598,7 @@
      "recipe": 89,
      "hide": 147,
      "worldgen": 6,
-     "gate": 38,
+     "gate": 40,
      "config": 1,
      "cut": 1,
      "merge": 122,
@@ -23226,10 +24606,10 @@
      "retag": 4
     },
     "3": {
-     "keep": 814,
+     "keep": 913,
      "hook": 27,
      "recipe": 155,
-     "gate": 114,
+     "gate": 113,
      "hide": 220,
      "loot": 38,
      "worldgen": 15,
@@ -23243,7 +24623,7 @@
      "retag": 1,
      "hide": 57,
      "keep": 160,
-     "gate": 241,
+     "gate": 245,
      "merge": 29,
      "hook": 355
     },
@@ -23281,7 +24661,7 @@
     "automata": {
      "2": 1,
      "0": 2,
-     "1": 55,
+     "1": 85,
      "6": 1
     },
     "bosses": {
@@ -23317,9 +24697,9 @@
      "4": 13
     },
     "create-core": {
-     "0": 247,
-     "1": 381,
-     "2": 51,
+     "0": 241,
+     "1": 337,
+     "2": 101,
      "4": 91,
      "5": 27,
      "3": 11,
@@ -23338,12 +24718,12 @@
      "8": 1
     },
     "decor": {
-     "0": 1208,
-     "2": 25,
+     "0": 1205,
+     "2": 24,
      "4": 297,
      "5": 28,
      "1": 773,
-     "3": 32,
+     "3": 31,
      "6": 1,
      "8": 16
     },
@@ -23368,22 +24748,24 @@
      "9": 1
     },
     "fishing": {
-     "0": 66,
+     "0": 63,
+     "6": 1,
      "10": 38,
      "8": 15,
      "5": 34,
      "1": 10,
      "4": 140,
-     "3": 4
+     "3": 4,
+     "7": 1
     },
     "food": {
-     "1": 672,
-     "3": 465,
+     "1": 512,
+     "3": 510,
      "0": 383,
      "4": 83,
      "8": 61,
      "6": 14,
-     "2": 73,
+     "2": 188,
      "5": 53
     },
     "frameworks": {
@@ -23395,12 +24777,12 @@
      "8": 3
     },
     "gear": {
-     "1": 133,
+     "1": 132,
      "0": 231,
      "4": 79,
      "8": 32,
-     "3": 47,
-     "2": 37,
+     "3": 48,
+     "2": 38,
      "5": 34,
      "6": 11,
      "7": 3,
@@ -23442,11 +24824,12 @@
      "0": 4
     },
     "letsdo": {
-     "0": 2016,
-     "1": 146,
+     "0": 1829,
+     "1": 236,
+     "3": 53,
      "5": 1,
      "4": 3,
-     "3": 1
+     "2": 45
     },
     "magic": {
      "1": 60,
@@ -23538,13 +24921,14 @@
      "5": 21
     },
     "vehicles": {
-     "0": 14,
-     "3": 86,
-     "4": 61,
-     "5": 29,
-     "8": 3,
+     "0": 41,
+     "3": 87,
+     "4": 72,
+     "5": 33,
+     "8": 17,
      "1": 23,
-     "7": 4
+     "7": 5,
+     "9": 4
     },
     "vitae": {
      "5": 17,

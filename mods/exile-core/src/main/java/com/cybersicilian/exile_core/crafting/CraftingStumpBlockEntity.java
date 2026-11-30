@@ -289,7 +289,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (level == null) return;
         StationAssignments.Station station = StationAssignments.INSTANCE.station(station());
         if (all && gridEmpty() && last != null) RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS);
-        int made = 0;
+        int made = 0, botched = 0;
         ItemStack shown = ItemStack.EMPTY;
         for (int n = 0; n < (all ? BATCH_CAP : 1); n++) {
             Layout layout = layout();
@@ -310,6 +310,13 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             last = h.id();
             ItemStack out = h.value().assemble(layout.input(), level.registryAccess());
             if (out.isEmpty()) break;
+            if (rule != null && rule.reach(player).botches(level.random.nextDouble())) {
+                // reaching above your skill (ReachRules): the set is spent, the lesson is kept
+                int spentSet = spend(layout, h, back -> give(player, back), true).used();
+                ExileXp.award(player, rule.skill(), rule.xp() > 0 ? rule.xp() : spentSet * station.xpPerIngredient());
+                if (botched++ == 0) RecipeSkills.botched(player, worldPosition, rule);
+                continue;
+            }
             Spent spent = spend(layout, h, back -> give(player, back), true);
             int used = spent.used();
             List<ItemStack> consumed = spent.consumed();
@@ -322,7 +329,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             if (saving != null && !SkillPassives.craftsBack(level, out, consumed)) SkillPassives.spareOne(player, consumed, saving);
             // the stump is a crafting grid too: hints and Leads hear what was made here
             com.cybersicilian.exile_core.hints.ExileHints.fire(player, "craft", out.copy());
-            double xp = rule != null ? rule.xp() : used * station.xpPerIngredient();
+            double xp = rule != null && rule.xp() > 0 ? rule.xp() : used * station.xpPerIngredient();
             com.cybersicilian.exile.rules.Skill trains = rule != null ? rule.skill() : station.skill();
             String key = "make:" + BuiltInRegistries.ITEM.getKey(out.getItem());
             if (shown.isEmpty()) shown = out.copy();
@@ -333,7 +340,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             made++;
         }
         if (made == 0) {
-            if (all && last != null) Cue.no(player, worldPosition);
+            if (botched > 0) changed();
+            else if (all && last != null) Cue.no(player, worldPosition);
             return;
         }
         sound(SoundEvents.WOOD_HIT, 0.9f, 0.8f);

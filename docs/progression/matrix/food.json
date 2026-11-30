@@ -188,7 +188,7 @@
             {"from": "farmersdelight:kitchen", "via": "gate", "what": "the cutting board"},
             {"from": "tconstruct:tools", "via": "gate", "what": "a pick crushes the rock"}
           ]},
-        "pantry": {"name": "Juicer, casks, jams, cheese and dishes", "pillar": "survive", "act": 1,
+        "pantry": {"name": "Juicer, casks, jams, cheese and dishes", "pillar": "survive", "act": 2,
           "role": "Two verbs no other kitchen has: the juicer presses fruit into juice, and casks age milk into cheese wheels; jams and dishes build on them.",
           "leaf": "Eaten: the dishes end in the body through the food table.",
           "takes": [
@@ -204,7 +204,7 @@
     "kaleidoscope_cookery": {
       "name": "Kaleidoscope Cookery",
       "subsystems": {
-        "wok": {"name": "The wok, stockpot, steamer, teapot and rice bowls", "pillar": "survive", "act": 1,
+        "wok": {"name": "The wok, stockpot, steamer, teapot and rice bowls", "pillar": "survive", "act": 2,
           "role": "The in-world cuisine: stir-fry in a wok with oil and the kitchen shovel, simmer under a stockpot lid, steam buns, brew tea; on any Farmer's Delight heat source, for its own dishes only.",
           "leaf": "Eaten: the dishes end in the body through the food table.",
           "takes": [
@@ -228,7 +228,7 @@
             {"from": "sereneseasons:seasons", "via": "hook", "what": "grape growing seasons"},
             {"from": "exile_core:skills", "via": "gate", "what": "Farming XP on ripe bushes"}
           ]},
-        "winery": {"name": "The fermentation barrel, wine and its ageing, cellar furniture", "pillar": "survive", "act": 1,
+        "winery": {"name": "The fermentation barrel, wine and its ageing, cellar furniture", "pillar": "survive", "act": 2,
           "role": "Ageing is its verb: wine is made in the barrel and grows stronger with age on the bottle; it never spoils. The keg stays the one fermenter for everything else.",
           "leaf": "Ends in the body: wine is drunk, and its effects are the payout.",
           "takes": [

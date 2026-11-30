@@ -75,106 +75,106 @@ alpinewhispers,alpinewhispers:tree_baubles,Tree Baubles,block,0,"Act 0 carpentry
 alpinewhispers,alpinewhispers:wall_wreath,Wall Wreath,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 alpinewhispers,alpinewhispers:winter_hat,Winter Hat,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
 alpinewhispers,alpinewhispers:winter_magic_music_disc,Music Disc,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-bakery,bakery:apple_cupcake,Apple Cupcake,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:apple_cupcake_block,Apple Cupcakes,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:apple_jam,Apple Jam,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:apple_pie,Apple Pie,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:apple_pie_slice,Slice of Apple Pie,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:baguette,Baguette,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:baguette_block,Baguette,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:baked_sweet_dough,Baked Sweet Dough,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:baker_station,Caking Station,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+bakery,bakery:apple_cupcake,Apple Cupcake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:apple_cupcake_block,Apple Cupcakes,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:apple_jam,Apple Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:apple_pie,Apple Pie,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:apple_pie_slice,Slice of Apple Pie,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:baguette,Baguette,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:baguette_block,Baguette,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:baked_sweet_dough,Baked Sweet Dough,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:baker_station,Caking Station,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:bakery_banner,Completionist Banner: §cBakery,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 bakery,bakery:bakery_wall_banner,Bakery Wall Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
-bakery,bakery:blank_cake,Blank Cake,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:braided_bread,Braided Bread,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:braided_bread_block,Braided Bread,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:bread,Bread,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:bread_block,Bakers Bread,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:bread_crate,Basket of Bread,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+bakery,bakery:blank_cake,Blank Cake,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:braided_bread,Braided Bread,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:braided_bread_block,Braided Bread,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:bread,Bread,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:bread_block,Bakers Bread,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:bread_crate,Basket of Bread,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:bread_knife,Bread Knife,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-bakery,bakery:bread_with_jam,Bread with Jam,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:breadbox,Bread Box,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:brick_counter,Brick Counter,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:bun,Bun,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:bun_block,Bun,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:bundt_cake,Bundt Cake,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:bundt_cake_slice,Slice of Bundt Cake,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:cabinet,Cabinet,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:cake_display,Cake Display,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:cake_dough,Cake Dough,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:cake_stand,Cake Stand,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:cake_tower,Cake Tower,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_box,Chocolate Box,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_bread,Chocolate Bread,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_cake,Chocolate Cake,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_cake_slice,Slice of Chocolate Cake,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_cookie_block,Chocolate Glazed Cookies,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_gateau,Chocolate Gateau,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_gateau_slice,Slice of Chocolate Gateau,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_glazed_cookie,Chocolate Glazed Cookie,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_jam,Chocolate Spread,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_tart,Chocolate Tart,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_tart_slice,Slice of Chocolate Tart,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:chocolate_truffle,Chocolate Truffle,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:cornet,Stuffed Cornet,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:cornet_shell,Cornet Shell,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:croissant,Croissant,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:crusty_bread,Crusty Bread,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:crusty_bread_block,Crusty Bread,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+bakery,bakery:bread_with_jam,Bread with Jam,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:breadbox,Bread Box,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:brick_counter,Brick Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:bun,Bun,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:bun_block,Bun,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:bundt_cake,Bundt Cake,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:bundt_cake_slice,Slice of Bundt Cake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:cabinet,Cabinet,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:cake_display,Cake Display,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:cake_dough,Cake Dough,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:cake_stand,Cake Stand,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:cake_tower,Cake Tower,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_box,Chocolate Box,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_bread,Chocolate Bread,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_cake,Chocolate Cake,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_cake_slice,Slice of Chocolate Cake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_cookie_block,Chocolate Glazed Cookies,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_gateau,Chocolate Gateau,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_gateau_slice,Slice of Chocolate Gateau,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_glazed_cookie,Chocolate Glazed Cookie,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_jam,Chocolate Spread,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_tart,Chocolate Tart,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_tart_slice,Slice of Chocolate Tart,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:chocolate_truffle,Chocolate Truffle,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:cornet,Stuffed Cornet,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:cornet_shell,Cornet Shell,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:croissant,Croissant,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:crusty_bread,Crusty Bread,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:crusty_bread_block,Crusty Bread,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:cupcake_display,Cupcake Display,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-bakery,bakery:donut,Donut,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:dough,Dough,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:drawer,Drawer,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:faucet,Faucet,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:glowberry_jam,Glowberry Jam,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:glowberry_pie_slice,Slice of Glowberry Tart,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:glowberry_tart,Glowberry Tart,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:grilled_bacon_sandwich,Grilled Bacon Sandwich,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:grilled_salmon_sandwich,Grilled Salmon Sandwich,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+bakery,bakery:donut,Donut,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:dough,Dough,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:drawer,Drawer,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:faucet,Faucet,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:glowberry_jam,Glowberry Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:glowberry_pie_slice,Slice of Glowberry Tart,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:glowberry_tart,Glowberry Tart,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:grilled_bacon_sandwich,Grilled Bacon Sandwich,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:grilled_salmon_sandwich,Grilled Salmon Sandwich,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:iron_bench,Iron Bench,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 bakery,bakery:iron_chair,Iron Chair,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 bakery,bakery:iron_table,Iron Table,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-bakery,bakery:jam_roll,Jam Roll,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:jam_sandwich,Jam Sandwich,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:jar,Jar,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+bakery,bakery:jam_roll,Jam Roll,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:jam_sandwich,Jam Sandwich,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:jar,Jar,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:kitchen_sink,Brick Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-bakery,bakery:linzer_tart,Linzer Tart,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:linzer_tart_slice,Slice of Linzer Tart,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:milk_bread,Milk Bread,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:misslilitu_biscuit,MissLilitu Biscuit,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+bakery,bakery:linzer_tart,Linzer Tart,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:linzer_tart_slice,Slice of Linzer Tart,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:milk_bread,Milk Bread,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:misslilitu_biscuit,MissLilitu Biscuit,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:pancake,Pancake,item,0,Merged into supplementaries:pancake,,,,merge,datapack,supplementaries:pancake,Recipes off; recipes that took it take the pack's item
-bakery,bakery:pudding,Pudding,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:pudding_slice,Slice of Pudding,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:rolling_pin,Rolling Pin,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:sandwich,Sandwich,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:shelf,Shelf,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+bakery,bakery:pudding,Pudding,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:pudding_slice,Slice of Pudding,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:rolling_pin,Rolling Pin,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sandwich,Sandwich,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:shelf,Shelf,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:small_cooking_pot,Jam Pot,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-bakery,bakery:sponge_sheet,Sponge Sheet,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:strawberry_cake,Strawberry Cake,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:strawberry_cake_slice,Slice of Strawberry Cake,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:strawberry_cookie_block,Strawberry Glazed Cookies,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:strawberry_cupcake,Strawberry Cupcake,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:strawberry_cupcake_block,Strawberry Cupcakes,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:strawberry_glazed_cookie,Strawberry Glazed Cookie,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:strawberry_jam,Strawberry Jam,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:street_sign,Street Sign,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:sweet_dough,Sweet Dough,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:sweetberry_cake,Sweetberry Cake,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:sweetberry_cake_slice,Slice of Sweetberry Cake,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:sweetberry_cookie_block,Sweetberry Glazed Cookies,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:sweetberry_cupcake,Sweetberry Cupcake,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:sweetberry_cupcake_block,Sweetberry Cupcakes,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:sweetberry_glazed_cookie,Sweetberry Glazed Cookie,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:sweetberry_jam,Sweetberry Jam,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:toast,Toast,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:toast_block,Toast,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:tray,Tray,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:vegetable_sandwich,Vegetable Sandwich,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:waffle,Waffle,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:waffle_block,Waffle,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:wall_cabinet,Wall Cabinet,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-bakery,bakery:wall_display,Wall Display,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+bakery,bakery:sponge_sheet,Sponge Sheet,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:strawberry_cake,Strawberry Cake,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:strawberry_cake_slice,Slice of Strawberry Cake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:strawberry_cookie_block,Strawberry Glazed Cookies,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:strawberry_cupcake,Strawberry Cupcake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:strawberry_cupcake_block,Strawberry Cupcakes,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:strawberry_glazed_cookie,Strawberry Glazed Cookie,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:strawberry_jam,Strawberry Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:street_sign,Street Sign,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sweet_dough,Sweet Dough,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sweetberry_cake,Sweetberry Cake,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sweetberry_cake_slice,Slice of Sweetberry Cake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sweetberry_cookie_block,Sweetberry Glazed Cookies,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sweetberry_cupcake,Sweetberry Cupcake,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sweetberry_cupcake_block,Sweetberry Cupcakes,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sweetberry_glazed_cookie,Sweetberry Glazed Cookie,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:sweetberry_jam,Sweetberry Jam,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:toast,Toast,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:toast_block,Toast,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:tray,Tray,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:vegetable_sandwich,Vegetable Sandwich,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:waffle,Waffle,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:waffle_block,Waffle,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:wall_cabinet,Wall Cabinet,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
+bakery,bakery:wall_display,Wall Display,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,paced: bakery
 bakery,bakery:wandering_baker_spawn_egg,Wandering Baker Spawn Egg,item,0,Creative only,,,,hide,datapack,,Spawn eggs are not offered
 beachparty,beachparty:beach_ball,Beach Ball,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 beachparty,beachparty:beach_chair,Beach Chair,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
@@ -896,18 +896,18 @@ candlelight,candlelight:bamboo_stove,Bamboo Stove,block,0,"Act 0 kitchen, Cookin
 candlelight,candlelight:basalt_counter,Basalt Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:basalt_kitchen_sink,Basalt Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:basalt_stove,Basalt Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:beef_tartare,Beef Tartare,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:beef_wellington,Beef Wellington,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:beef_wellington_1,Beef Wellington 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:beef_wellington_2,Beef Wellington 2,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:beef_tartare,Beef Tartare,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:beef_wellington,Beef Wellington,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:beef_wellington_1,Beef Wellington 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:beef_wellington_2,Beef Wellington 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:beef_wellington_block,Beef Wellington,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:beef_with_mushroom_in_wine_and_potatoes,"Beef with Mushrooms, White Wine and Potatoes",item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:beef_with_mushroom_in_wine_and_potatoes_1,Beef With Mushroom In Wine And Potatoes 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:beef_with_mushroom_in_wine_and_potatoes_2,Beef With Mushroom In Wine And Potatoes 2,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:beetroot_salad,Beetroot Salad,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:beetroot_salad_1,Beetroot Salad 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:bolognese,Bolognese,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:bolognese_1,Bolognese 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:beef_with_mushroom_in_wine_and_potatoes,"Beef with Mushrooms, White Wine and Potatoes",item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:beef_with_mushroom_in_wine_and_potatoes_1,Beef With Mushroom In Wine And Potatoes 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:beef_with_mushroom_in_wine_and_potatoes_2,Beef With Mushroom In Wine And Potatoes 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:beetroot_salad,Beetroot Salad,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:beetroot_salad_1,Beetroot Salad 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:bolognese,Bolognese,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:bolognese_1,Bolognese 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:bowl,Bowl,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:cabinet,Cabinet,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:candlelight_banner,Completionist Banner: §6Candlelight,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
@@ -916,13 +916,13 @@ candlelight,candlelight:chair,Chair,block,0,"Act 0 kitchen, Cooking 1",exile:kit
 candlelight,candlelight:chefs_boots,Chef's Boots,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:chefs_jacket,Chef's Jacket,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:chefs_pants,Chef's Pants,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:chicken_alfredo,Chicken Alfredo,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:chicken_teriyaki,Chicken Teriyaki,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:chicken_with_vegetables,Chicken with Vegetables,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:chicken_with_vegetables_1,Chicken With Vegetables 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:chicken_with_vegetables_2,Chicken With Vegetables 2,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:chicken_alfredo,Chicken Alfredo,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:chicken_teriyaki,Chicken Teriyaki,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:chicken_with_vegetables,Chicken with Vegetables,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:chicken_with_vegetables_1,Chicken With Vegetables 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:chicken_with_vegetables_2,Chicken With Vegetables 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:chocolate_box,Chocolate Box,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:chocolate_mousse,Mousse au Chocolat,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:chocolate_mousse,Mousse au Chocolat,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:cloche,Cloche,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:cobblestone_counter,Cobblestone Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:cobblestone_kitchen_sink,Cobblestone Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
@@ -939,55 +939,55 @@ candlelight,candlelight:dress,Dress,item,0,"Act 0 kitchen, Cooking 1",exile:kitc
 candlelight,candlelight:end_counter,End Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:end_kitchen_sink,End Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:end_stove,End Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:fillet_steak,Fillet Steak,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:fillet_steak_1,Fillet Steak 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:fillet_steak_2,Fillet Steak 2,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:fillet_steak,Fillet Steak,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:fillet_steak_1,Fillet Steak 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:fillet_steak_2,Fillet Steak 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:floorboard,Floorboard,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:flower_crown,Flower Crown,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:formal_shirt,Formal Shirt,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:fresh_garden_salad,Fresh Garden Salad,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:fresh_garden_salad,Fresh Garden Salad,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:fresh_garden_salad_block,Fresh Garden Salad,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:glass,Drinking Glass,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:gold_ring,Gold Ring,item,5,"Act 5 kitchen, Cooking 30",exile:kitchen,cooking,30,keep,none,,
 candlelight,candlelight:granite_counter,Granite Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:granite_kitchen_sink,Granite Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:granite_stove,Granite Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:harvest_plate,Harvest Plate,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:harvest_plate,Harvest Plate,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:heart,Wooden Heart,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:jewelry_box,Jewelry Box,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:lamp,Table Lamp,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:lasagne,Lasagne,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:lasagne_1,Lasagne 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:lasagne_2,Lasagne 2,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:lasagne_3,Lasagne 3,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:lasagne,Lasagne,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:lasagne_1,Lasagne 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:lasagne_2,Lasagne 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:lasagne_3,Lasagne 3,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:lasagne_block,Lasagne,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:letter_closed,Sealed Letter,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:letter_open,Open Envelope,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:love_letter,Love Envelope,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:love_letter_open,Open Love Envelope,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:mozzarella,Mozzarella,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:mozzarella,Mozzarella,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:mud_counter,Mud Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:mud_kitchen_sink,Mud Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:mud_stove,Mud Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:mushroom_soup,Mushroom Soup,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:mushroom_soup_1,Mushroom Soup 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:mushroom_soup,Mushroom Soup,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:mushroom_soup_1,Mushroom Soup 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:napkin,Napkin,item,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:necktie,Necktie,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:note_paper,Note Paper,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:note_paper_writeable,Writable Note Paper,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:note_paper_written,Written Note Paper,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:omelet,Omelette,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:omelet,Omelette,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:painting,Small Painting,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:pasta_with_bolognese,Pasta with Bolognese,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:pasta_with_lettuce,Pasta Primavera,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:pasta_with_mozzarella,Pasta with Mozzarella,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:pasta_with_mozzarella_1,Pasta With Mozzarella 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:pasta_with_bolognese,Pasta with Bolognese,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:pasta_with_lettuce,Pasta Primavera,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:pasta_with_mozzarella,Pasta with Mozzarella,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:pasta_with_mozzarella_1,Pasta With Mozzarella 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:plate,Plate,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:pork_ribs,Pork Ribs,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:pork_ribs_1,Pork Ribs 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:pork_ribs_2,Pork Ribs 2,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:pork_ribs,Pork Ribs,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:pork_ribs_1,Pork Ribs 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:pork_ribs_2,Pork Ribs 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:pork_ribs_block,Pork Ribs,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:potroast,Pot Roast,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:potroast,Pot Roast,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:potted_rose,Potted Rose,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:quartz_counter,Quartz Counter,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,
 candlelight,candlelight:quartz_kitchen_sink,Quartz Sink,block,4,"Act 4 kitchen, Cooking 22",exile:kitchen,cooking,22,keep,none,,
@@ -995,17 +995,17 @@ candlelight,candlelight:quartz_stove,Quartz Stove,block,4,"Act 4 kitchen, Cookin
 candlelight,candlelight:red_nether_bricks_counter,Red Nether Bricks Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:red_nether_bricks_kitchen_sink,Red Nether Bricks Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:red_nether_bricks_stove,Red Nether Bricks Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
-candlelight,candlelight:roastbeef_with_glazed_carrots,Roast Beef with Carrots,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:roastbeef_with_glazed_carrots_1,Roastbeef With Glazed Carrots 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:roastbeef_with_glazed_carrots_2,Roastbeef With Glazed Carrots 2,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:roasted_lamb_with_lettuce,Roasted Lamb with Lettuce,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:roasted_lamb_with_lettuce_1,Roasted Lamb With Lettuce 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:roasted_lamb_with_lettuce_2,Roasted Lamb With Lettuce 2,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:roastbeef_with_glazed_carrots,Roast Beef with Carrots,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:roastbeef_with_glazed_carrots_1,Roastbeef With Glazed Carrots 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:roastbeef_with_glazed_carrots_2,Roastbeef With Glazed Carrots 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:roasted_lamb_with_lettuce,Roasted Lamb with Lettuce,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:roasted_lamb_with_lettuce_1,Roasted Lamb With Lettuce 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:roasted_lamb_with_lettuce_2,Roasted Lamb With Lettuce 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:rose,Rose,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:salad,Salad,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:salmon_on_white_wine,Salmon with White Wine Sauce,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:salmon_on_white_wine_1,Salmon On White Wine 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:salmon_on_white_wine_2,Salmon On White Wine 2,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:salad,Salad,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:salmon_on_white_wine,Salmon with White Wine Sauce,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:salmon_on_white_wine_1,Salmon On White Wine 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:salmon_on_white_wine_2,Salmon On White Wine 2,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:sandstone_counter,Sandstone Counter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:sandstone_kitchen_sink,Sandstone Sink,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:sandstone_stove,Sandstone Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
@@ -1020,10 +1020,10 @@ candlelight,candlelight:table,Table,block,0,"Act 0 kitchen, Cooking 1",exile:kit
 candlelight,candlelight:table_set,Table Set,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:table_sign,Table Sign,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:tomato_mozzarella_block,Tomato Mozzarella Salad,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:tomato_mozzarella_salad,Tomato Mozzarella Salad,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:tomato_soup,Tomato Soup,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:tomato_soup_1,Tomato Soup 1,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-candlelight,candlelight:tropical_fish_supreme,Tropical Fish Supreme,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+candlelight,candlelight:tomato_mozzarella_salad,Tomato Mozzarella Salad,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:tomato_soup,Tomato Soup,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:tomato_soup_1,Tomato Soup 1,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
+candlelight,candlelight:tropical_fish_supreme,Tropical Fish Supreme,item,3,"Act 3 kitchen, Cooking 15",exile:kitchen,cooking,15,keep,none,,paced: fine-dining
 candlelight,candlelight:trousers_and_vest,Suit Trousers and Vest,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 candlelight,candlelight:typewriter_gold,Gold-Accented Typewriter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
 candlelight,candlelight:typewriter_iron,Iron-Accented Typewriter,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,
@@ -2216,55 +2216,55 @@ wildernature,wildernature:truffle_bag,Truffle Bag,block,0,"Act 0 fields, Explora
 wildernature,wildernature:venison,Venison,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wildernature,wildernature:woodmeal,Woodmeal,item,0,"Act 0 fields, Exploration 1",,exploration,1,keep,none,,
 wok_and_bowl,wok_and_bowl:bamboo_steamer,Bamboo Steamer,item,-,Cut,,,,cut,datapack,kaleidoscope_cookery:steamer,"One steamer: its dumplings, buns and rice steam in Kaleidoscope's"
-wok_and_bowl,wok_and_bowl:beef_stir_fry,Beef Stir-Fry,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:broth,Broth,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:burnt_rice,Burnt Wok Dish,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:chopped_pork,Chopped Pork,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:cured_meat,Cured Meat,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:cut_cod,Cut Cod,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:cut_salmon,Cut Salmon,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:egg_fried_rice,Egg Fried Rice,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:fermented_sauce,Fermented Sauce,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:fish_bones,Fish Bones,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:fish_stir_fry,Fish Stir-Fry,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:floor_cushion,Floor Cushion,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:ingredient_cubby,Ingredient Cubby,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:mixed_stir_fry,Mixed Stir-Fry,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:noodle_bowl,Noodle Bowl,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:paper_lantern,Paper Lantern,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:pork_dumplings,Pork Dumplings,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:rattan_basket,Rattan Basket,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:rattan_block,Rattan Block,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:rattan_branch,Rattan Branch,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:rattan_cane,Rattan Cane,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:rattan_chair,Rattan Chair,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:rattan_mat,Rattan Mat,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:rattan_table,Rattan Table,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:raw_pork_dumplings,Raw Pork Dumplings,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:raw_savory_bun,Raw Savory Bun,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:raw_sweet_bun,Raw Sweet Bun,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:raw_vegetable_dumplings,Raw Vegetable Dumplings,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+wok_and_bowl,wok_and_bowl:beef_stir_fry,Beef Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:broth,Broth,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:burnt_rice,Burnt Wok Dish,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:chopped_pork,Chopped Pork,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:cured_meat,Cured Meat,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:cut_cod,Cut Cod,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:cut_salmon,Cut Salmon,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:egg_fried_rice,Egg Fried Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:fermented_sauce,Fermented Sauce,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:fish_bones,Fish Bones,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:fish_stir_fry,Fish Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:floor_cushion,Floor Cushion,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:ingredient_cubby,Ingredient Cubby,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:mixed_stir_fry,Mixed Stir-Fry,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:noodle_bowl,Noodle Bowl,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:paper_lantern,Paper Lantern,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:pork_dumplings,Pork Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:rattan_basket,Rattan Basket,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:rattan_block,Rattan Block,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:rattan_branch,Rattan Branch,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:rattan_cane,Rattan Cane,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:rattan_chair,Rattan Chair,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:rattan_mat,Rattan Mat,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:rattan_table,Rattan Table,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:raw_pork_dumplings,Raw Pork Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:raw_savory_bun,Raw Savory Bun,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:raw_sweet_bun,Raw Sweet Bun,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:raw_vegetable_dumplings,Raw Vegetable Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rice,Rice,item,0,Merged into farmersdelight:rice,,,,merge,datapack,farmersdelight:rice,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:rice_bag,Rice Bag,block,0,Merged into farmersdelight:rice_bag,,,,merge,datapack,farmersdelight:rice_bag,Recipes off; recipes that took it take the pack's item
-wok_and_bowl,wok_and_bowl:rice_ball,Rice Ball,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+wok_and_bowl,wok_and_bowl:rice_ball,Rice Ball,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:rice_bundle,Rice Bundle,block,0,Merged into farmersdelight:rice_bale,,,,merge,datapack,farmersdelight:rice_bale,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:rice_crop,Rice,block,0,Merged crop,,,,hide,datapack,Farmer's Delight's crop,"Its seed merged into Farmer's Delight's, so the block is never planted"
-wok_and_bowl,wok_and_bowl:rice_paddy,Rice Paddy,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:savory_bun,Savory Bun,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:seaweed_salmon_rolls,Seaweed Salmon Rolls,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:simple_fried_rice,Simple Fried Rice,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:steamed_rice,Steamed Rice,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:steamed_sticky_rice,Steamed Sticky Rice,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:sticky_rice,Sticky Rice,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:sticky_rice_bag,Sticky Rice Bag,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:sticky_rice_crop,Sticky Rice,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:stir_fried_noodles,Stir-Fried Noodles,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:sweet_bun,Sweet Bun,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:sweet_rice_cake,Sweet Rice Cake,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:tatami_block,Tatami Block,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:tatami_mat,Tatami Mat,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:vegetable_dumplings,Vegetable Dumplings,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-wok_and_bowl,wok_and_bowl:vegetable_fried_rice,Vegetable Fried Rice,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+wok_and_bowl,wok_and_bowl:rice_paddy,Rice Paddy,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:savory_bun,Savory Bun,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:seaweed_salmon_rolls,Seaweed Salmon Rolls,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:simple_fried_rice,Simple Fried Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:steamed_rice,Steamed Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:steamed_sticky_rice,Steamed Sticky Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:sticky_rice,Sticky Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:sticky_rice_bag,Sticky Rice Bag,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:sticky_rice_crop,Sticky Rice,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:stir_fried_noodles,Stir-Fried Noodles,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:sweet_bun,Sweet Bun,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:sweet_rice_cake,Sweet Rice Cake,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:tatami_block,Tatami Block,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:tatami_mat,Tatami Mat,block,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:vegetable_dumplings,Vegetable Dumplings,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
+wok_and_bowl,wok_and_bowl:vegetable_fried_rice,Vegetable Fried Rice,item,2,"Act 2 kitchen, Cooking 10",exile:kitchen,cooking,10,keep,none,,paced: wok
 wok_and_bowl,wok_and_bowl:wild_rice,Wild Rice,block,0,Merged into farmersdelight:wild_rice,,,,merge,datapack,farmersdelight:wild_rice,Recipes off; recipes that took it take the pack's item
 wok_and_bowl,wok_and_bowl:wok,Wok,block,-,Cut,,,,cut,datapack,kaleidoscope_cookery:pot,Ian: Kaleidoscope's in-world wok is the one wok; Wok & Bowl's stir-fries are Kaleidoscope wok recipes now
 wok_and_bowl,wok_and_bowl:wok_and_bowl_banner,Completionist Banner: §6Wok & Bowl,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties

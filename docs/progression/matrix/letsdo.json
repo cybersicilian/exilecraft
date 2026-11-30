@@ -25,7 +25,7 @@
     "bakery": {
       "name": "Let's Do Bakery",
       "subsystems": {
-        "baking": {"name": "Breads, cakes, tarts, jams and the baker's counter", "pillar": "survive", "act": 0,
+        "baking": {"name": "Breads, cakes, tarts, jams and the baker's counter", "pillar": "survive", "act": 1,
           "role": "Baking: doughs rolled with the pin and baked into breads, cakes and tarts set out whole on stands and displays, and jams to spread.",
           "leaf": "Ends in the body.",
           "takes": [
@@ -65,7 +65,7 @@
     "candlelight": {
       "name": "Let's Do Candlelight",
       "subsystems": {
-        "dining": {"name": "Fine dining and table settings", "pillar": "survive", "act": 0,
+        "dining": {"name": "Fine dining and table settings", "pillar": "survive", "act": 3,
           "role": "Plated, multi-course dishes served on its table settings: the pack's restaurant food, the dinner a home is set for.",
           "leaf": "Ends in the body.",
           "takes": [
@@ -79,7 +79,7 @@
     "wok_and_bowl": {
       "name": "Let's Do Wok & Bowl",
       "subsystems": {
-        "dishes": {"name": "Stir-fries, rice, broths and cured meats", "pillar": "survive", "act": 0,
+        "dishes": {"name": "Stir-fries, rice, broths and cured meats", "pillar": "survive", "act": 2,
           "role": "East Asian dishes: stir-fries cooked in Kaleidoscope's in-world wok (one wok), dumplings and buns in its steamer, sauces fermented and meats cured.",
           "leaf": "Ends in the body.",
           "takes": [

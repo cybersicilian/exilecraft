@@ -2569,3 +2569,29 @@ In-world checks: #1055.
   in the tag, Almost Unified picks it (`c:plates/iridium` priority override) and ChemLib's merges into it. If an
   iridium element source is ever added (asteroid ore, Act 8-9), the plate can be split again. Tin oxide dust was never
   sourceless: tin stone's loot table drops it.
+
+## Pacing: spreading early content, soft gates (30 Nov 2026)
+
+Ian: "spread out existing content to make progression smoother", then "I don't want *hard* progression gates to be so
+blatant - like, yes, bosses should progress things, but I'd like there to be tangible flexibility". README rule 12
+records the principle; `pacing.json` holds the moves; `tools/progression/pacing.py report` measures it.
+
+1. **Only bosses hard-gate.** Skill levels asked by recipes are soft: below the level a grid craft may botch (the set
+   is spent, the XP is still paid), 6% per level short, capped at 60%, so a novice lands two crafts in five and an
+   early wok costs about 2.5 woks of iron. Station workers botch the same way. `"hard": true` stays for a boss rung's
+   own key. Alternatives weighed: a refusal (what was there: the blatant wall), extra ingredients per level short
+   (the grid can't show a hidden surcharge), a slower craft (grid crafts are instant). Default applied: botch.
+2. **Grafting is soft too.** `fruitsdelight:graft/*` (Farming 10, #696) had the only hard level lock outside bosses;
+   it now botches below 10 like the rest. Set `"hard": true` in `recipe_skills/fruitsdelight.json` to undo.
+3. **The first moves** (Acts 0-1 held 40% of all live content; Act 2 was a valley at 417 rows): the wok and Wok &
+   Bowl's dishes to Act 2; the stockpot, steamer and teapot to Act 3; Expanded Delight's juicer and casks to Act 2;
+   Vinery's barrel, press and cellar to Act 2 (grapes and the stomping pot stay Act 0); Candlelight's plated dishes to
+   Act 3 (its plates, clothes and letters stay); the bakery to Act 1; player shops (Numismatics vendor, andesite
+   depositor) to Act 2 with silver coin; the cobblestone generator to Act 2; the gem cutting table to Act 2
+   (Gemcutting's first tier, with Act 2 emeralds); factory readouts (display boards and links, nixie tubes, content
+   observers, pulse timing, Create Connected's dashboard, inventory bridge, silo, kinetic battery and clutches) to
+   Act 2; exotic gearing (planetary, differential, coaxial, worm, ring, magnet, industrial gears) to Act 2. About 400
+   rows; Act 2 went from 417 to 573, Act 3 from 876 to 973. Each move's reason is in `pacing.json`.
+4. **Open:** Acts 6 and 7 are valleys and Act 9 a crowd (#1084); machine-cooked dishes have no soft gate yet, so fine
+   dining's move is mostly its placement (#1085); wild hostiles crowd Acts 0-1 and need ring placement, not level
+   bands (#1087); the in-world check is #1086.
