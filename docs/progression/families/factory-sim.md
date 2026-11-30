@@ -7,7 +7,7 @@ to accommodate all of this". The engine is `docs/simulation-engine.md`; this pag
 
 | Mod | Namespace | Version | License | Where |
 | --- | --- | --- | --- | --- |
-| Manifold (engine) | `manifold` | port of 0.6.2-alpha (26.1.2) | GPLv3 | `mods/manifold` |
+| Manifold (engine) | `manifold` | port of 0.6.2-alpha (26.1.2) | MIT | `mods/manifold` |
 | Satiscraftory | `satiscraftory` | port of 0.6.2-alpha (26.1.2) | GPLv3 | `mods/satiscraftory` |
 | Resource Nodes | `jd_resource_nodes` | fork of 1.1.1 (NeoForge 1.21.1) | Apache-2.0 | `mods/resource-nodes` |
 | MineTorio | `minetorio` | 1.21.1-0.1.0-beta.112 (CurseForge 1771001, file 9862268) | All Rights Reserved, closed | `pack/mods/minetorio.pw.toml` |
