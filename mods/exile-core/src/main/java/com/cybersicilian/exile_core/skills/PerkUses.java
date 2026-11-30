@@ -4,8 +4,11 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -19,21 +22,26 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Item uses that need a perk, from {@code data/<ns>/exile/perk_uses/*.json}:
  * <pre>{ "horseman:copper_horn": { "perk": "farming.training", "on": "entity", "sneaking": true } }</pre>
- * {@code on} is {@code entity} (using the item on a mob), {@code use} (using it in the air) or {@code any} (the
- * default); {@code sneaking} limits the gate to the sneaking use. Without the perk the use does nothing, and the mob or
- * the player puffs smoke, as a mob does that refuses to be tamed.
+ * {@code on} is {@code entity} (using the item on a mob), {@code use} (using it in the air), {@code block} (using it
+ * on a block, which is how a block item is placed) or {@code any} (the default: all three); {@code sneaking} limits
+ * the gate to the sneaking use. Without the perk the use does nothing, and the mob, block or player puffs smoke, as a
+ * mob does that refuses to be tamed.
  */
 public final class PerkUses extends SimpleJsonResourceReloadListener {
     public static final PerkUses INSTANCE = new PerkUses();
 
+    /** What an item is used on. */
+    enum Target { ENTITY, USE, BLOCK }
+
     /** One gate: the perk node id, which uses it covers, and whether only the sneaking use. */
-    record Gate(String perk, boolean entity, boolean use, boolean sneaking) {}
+    record Gate(String perk, Set<Target> on, boolean sneaking) {}
 
     private final Map<ResourceLocation, Gate> byItem = new HashMap<>();
 
@@ -43,6 +51,7 @@ public final class PerkUses extends SimpleJsonResourceReloadListener {
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(INSTANCE));
         NeoForge.EVENT_BUS.addListener(PerkUses::onEntity);
         NeoForge.EVENT_BUS.addListener(PerkUses::onUse);
+        NeoForge.EVENT_BUS.addListener(PerkUses::onBlock);
     }
 
     @Override
@@ -53,8 +62,10 @@ public final class PerkUses extends SimpleJsonResourceReloadListener {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
                     JsonObject o = e.getValue().getAsJsonObject();
                     String on = GsonHelper.getAsString(o, "on", "any");
-                    byItem.put(ResourceLocation.parse(e.getKey()), new Gate(GsonHelper.getAsString(o, "perk"),
-                            !on.equals("use"), !on.equals("entity"), GsonHelper.getAsBoolean(o, "sneaking", false)));
+                    Set<Target> targets = on.equals("any") ? EnumSet.allOf(Target.class)
+                            : EnumSet.of(Target.valueOf(on.toUpperCase(Locale.ROOT)));
+                    byItem.put(ResourceLocation.parse(e.getKey()), new Gate(GsonHelper.getAsString(o, "perk"), targets,
+                            GsonHelper.getAsBoolean(o, "sneaking", false)));
                 }
             } catch (RuntimeException ex) {
                 ExileCore.LOGGER.error("Bad perk_uses file {}: {}", file, ex.getMessage());
@@ -64,24 +75,31 @@ public final class PerkUses extends SimpleJsonResourceReloadListener {
     }
 
     /** The gate this use of the stack falls under, or null when the player may use it. */
-    Gate blocked(ServerPlayer player, ItemStack stack, boolean onEntity) {
+    Gate blocked(ServerPlayer player, ItemStack stack, Target target) {
         Gate g = byItem.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
-        if (g == null || !(onEntity ? g.entity() : g.use()) || g.sneaking() && !player.isSecondaryUseActive()) return null;
+        if (g == null || !g.on().contains(target) || g.sneaking() && !player.isSecondaryUseActive()) return null;
         return ExileSkills.has(player, g.perk()) ? null : g;
     }
 
     private static void onEntity(PlayerInteractEvent.EntityInteract e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || INSTANCE.blocked(p, e.getItemStack(), true) == null) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || INSTANCE.blocked(p, e.getItemStack(), Target.ENTITY) == null) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.FAIL);
         refuse(e.getTarget());
     }
 
     private static void onUse(PlayerInteractEvent.RightClickItem e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || INSTANCE.blocked(p, e.getItemStack(), false) == null) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || INSTANCE.blocked(p, e.getItemStack(), Target.USE) == null) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.FAIL);
         refuse(p);
+    }
+
+    private static void onBlock(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || INSTANCE.blocked(p, e.getItemStack(), Target.BLOCK) == null) return;
+        e.setUseItem(TriState.FALSE);
+        p.serverLevel().sendParticles(ParticleTypes.SMOKE, e.getPos().getX() + 0.5, e.getPos().getY() + 1.1,
+                e.getPos().getZ() + 0.5, 7, 0.3, 0.1, 0.3, 0.02);
     }
 
     /** The puff of smoke a mob gives when it won't be tamed. */

@@ -145,7 +145,7 @@ tide,tide:grilled_tuna,Grilled Tuna,item,0,Any fish of its size over a fire,exil
 tide,tide:cooked_fish_slice,Cooked Fish Slice,item,0,Any fish of its size over a fire,exile:kitchen,cooking,1,keep,none,,"Food and kitchen rows (foods/tide.json, kitchen_recipes/tide.json)"
 tide,tide:fish_slice,Fish Slice,item,0,Cut from a fish,,,,keep,none,,Food row
 tide,tide:fish_bone,Fish Bone,item,0,Fishing junk,,,,keep,none,,Bone meal
-tide,tide:fish_display,Fish Display,block,0,Tide's recipe,,,,keep,none,,Mounts a catch; the Trophy Mounts node (Fishing 50) makes it count for room value (#353)
+tide,tide:fish_display,Fish Display,block,7,"Tide's recipe; placed only with the Trophy Mounts node (Fishing 50, Angler)",,fishing,50,gate,core-hook,,"Mounts a catch: trophy furniture for room value (exile/furniture/tide.json); placing it needs fishing.trophy_mounts (exile/perk_uses/tide.json, PerkUses on a block, #818)"
 tide,tide:jelly_torch,Jelly Torch,block,0,From a luminescent jellyfish or a sun emblem,,,,keep,none,,Light
 tide,tide:obsidian_fragment,Obsidian Fragment,item,4,Lava fishing junk,,,,keep,none,,Its obsidian recipe is cut (finite early)
 tide,tide:fish_satchel,Fish Satchel,item,-,Not offered,,,,cut,datapack,sophisticatedbackpacks,One portable storage system (backpacks)

@@ -47,7 +47,11 @@ The Fishing table on Tide (#353):
 | 45 size on the line, release small fish | An undersized fish (under its species' legal length, Tide's typical low) says so on its tooltip; at 45, crouch and use it toward water to let it go (+3 Fishing XP); legal fish are kept (`skills/FishRelease`, data map `exile_core:legal_length`, #817) |
 | Bonuses: power, bite speed | Luck and lure speed at cast |
 | Tide Reader (Deepwater 30) | Best hours, weather and moon on the Ledger's Fishing page (#350) |
-| Angler, Netter and the other Deepwater nodes | Not yet: need their own issues |
+| Trophy Mounts (Angler 50) | Placing `tide:fish_display` needs the node (`exile/perk_uses/tide.json`, PerkUses `on: block`); placed, it is trophy furniture worth 6 (`exile/furniture/tide.json`) (#818) |
+| Clean Gut (Netter 70) | Every fish also gives one of each item in `#exile_core:fishing/gut_yield`: bone meal (fish meal) and fish oil (`skills/FishingPerks`, #819) |
+| Sea Legs (Deepwater 15) | Without it a line out from a boat under way snaps (`skills/FishingPerks`, #820) |
+| Wreck Diver (Deepwater 70) | A crate on the line also brings up a roll of the shipwreck tables (`exile_core:gameplay/fishing/wreck_diver`, #820) |
+| Fly Casting, Lure Making, Night Lines, Legend Seeker; Cast Net, Salvage Hook, Fish Traps, Fleetmaster; Cold Water | Not yet: each has its own issue (most need a Tide fork change or a new block; Cold Water waits on the permafrost hook becoming a Tinkers rod part, #349) |
 
 ## What the data pack and configs change
 
@@ -75,7 +79,7 @@ The Fishing table on Tide (#353):
 - The Tinkers rod casts Tide's hook (`#tide:casts_tide_hook`, FORK.md change 5; Exile Tinkers' `TideRodGameTest`).
   Interim: hooks, lines and bobbers still reach a rod only at Tide's angling table and on Tide's rods, so those stay
   until they become Tinkers rod parts or modifiers (#349); then they are cut and `overrideVanillaRod` goes off.
-- The perk nodes other than Abyssal and Tide Reader (#818, #819, #820).
+- The perk nodes in the last row of the table above, each under its own issue.
 
 ## Create: Integrated Farming, 2026-11-29 (weave pass, #352)
 

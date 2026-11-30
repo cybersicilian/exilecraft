@@ -1865,8 +1865,10 @@
     },
     {
       "id": "tide:fish_display",
-      "act": 0,
-      "change": "keep"
+      "act": 7,
+      "change": "gate",
+      "skill": "fishing",
+      "level": 50
     },
     {
       "id": "tide:fish_finder",
