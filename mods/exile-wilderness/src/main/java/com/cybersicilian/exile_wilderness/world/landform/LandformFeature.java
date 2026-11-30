@@ -281,7 +281,7 @@ public class LandformFeature extends Feature<LandformConfig> {
         }
     }
 
-    /** A fallen trunk of one wood lying along x or z, partly rotted to inner, dressed along its top. */
+    /** A fallen trunk of one wood lying along x or z, partly rotted to inner, dressed along its top, critters beside it. */
     private static void log(Site s) {
         boolean alongX = s.random.nextBoolean();
         int thick = Math.min(2, s.c.height().sample(s.random));
@@ -305,6 +305,16 @@ public class LandformFeature extends Feature<LandformConfig> {
             }
             for (int u = 0; u < thick; u++) {
                 s.dress(alongX ? s.x + t : s.x + u, alongX ? s.z + u : s.z + t, y + thick);
+            }
+        }
+        // A critter or two in the litter beside the trunk (#791): on the ground, one block off its side.
+        for (int tries = 0, placed = 0; tries < 4 && placed < 2; tries++) {
+            int t = s.random.nextInt(2 * s.r + 1) - s.r;
+            int u = s.random.nextBoolean() ? -1 : thick;
+            int px = alongX ? s.x + t : s.x + u;
+            int pz = alongX ? s.z + u : s.z + t;
+            if (s.c.finds().critter(s.level, s.random, new BlockPos(px, s.ground(px, pz), pz))) {
+                placed++;
             }
         }
     }

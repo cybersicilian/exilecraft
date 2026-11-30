@@ -174,7 +174,9 @@ within 19 blocks of their chunk's centre, the most a feature may write. Design c
 
 **Finds** (`LandformFinds`, plain ids resolved at placement, so a row may name another mod's block or mob): a tor's or
 erratic's boulders set a rockhounding specimen of their own stone (#315) in a notch on top now and then, granite a
-quartz point or beryl, andesite and deepslate pyrite, diorite quartz, tuff a geode nodule (#788).
+quartz point or beryl, andesite and deepslate pyrite, diorite quartz, tuff a geode nodule (#788). A deadfall has a
+critter or two in the litter beside its trunk for a terrarium (#314, #791): stag beetles (cage) in every deadfall, banana
+slugs (jar) as well by the redwood's. They are placed with the trunk and kept (persistent), so the log is where to look.
 
 ## How they would be built
 

@@ -83,10 +83,10 @@ MICRO = {
                  one("minecraft:moss_block"), None, mix(moss_carpet=4, brown_mushroom=1, red_mushroom=1), 0.45, 0.15,
                  False, 40, None, "vegetal_decoration",
                  ["#c:is_old_growth", "#c:is_dark_forest", "#c:is_taiga", "#c:is_forest"],
-                 "forage on a fallen trunk"),
+                 "forage on a fallen trunk, and stag beetles for a terrarium"),
     "redwood_deadfall": ("log", (7, 10), 2, 0, one(f"{NS}:redwood_log"), one("minecraft:moss_block"), None,
                          mix(moss_carpet=4, brown_mushroom=1, red_mushroom=1), 0.45, 0.15, False, 30, None,
-                         "vegetal_decoration", [f"{NS}:redwood_grove"], "the deadfall of the redwood grove"),
+                         "vegetal_decoration", [f"{NS}:redwood_grove"], "the deadfall of the redwood grove, with banana slugs and stag beetles"),
     "fumarole_field": ("vents", (6, 10), 1, 0, mix(tuff=4, smooth_basalt=2, calcite=1), one(f"{NS}:fumarole"), None,
                        None, 0, 0.06, False, 60, "hardlands", "local_modifications",
                        ["#c:is_badlands", "terralith:volcanic_peaks", "terralith:volcanic_crater", "terralith:caldera"],
@@ -104,6 +104,11 @@ EXTRA = {
                               "minecraft:andesite": [f"{CORE}:pyrite_cube"],
                               "minecraft:tuff": [f"{CORE}:geode_nodule"],
                               "minecraft:deepslate": [f"{CORE}:pyrite_cube"]}, "specimen_chance": 0.03},
+    # Critters for a terrarium (#791, #314) in the litter beside a fallen trunk: each of four tries rolls the chance.
+    # Stag beetles (Act 0) in every deadfall; banana slugs (Act 1), redwood-forest natives, by the redwood's.
+    "deadfall": {"critters": ["crittersandcompanions:stag_beetle"], "critter_chance": 0.3},
+    "redwood_deadfall": {"critters": ["alexsmobs:banana_slug", "crittersandcompanions:stag_beetle"],
+                         "critter_chance": 0.35},
 }
 
 

@@ -58,7 +58,10 @@ public record LandformConfig(Shape shape, IntProvider radius, IntProvider height
          * and a specimen of the stone ({@code finds}) set in a crack on a boulder's top now and then.
          */
         BOULDERS,
-        /** A fallen trunk of one {@code body} wood {@code radius * 2} long, partly {@code inner}, dressed on its top. */
+        /**
+         * A fallen trunk of one {@code body} wood {@code radius * 2} long, partly {@code inner}, dressed on its top, with
+         * a critter or two ({@code finds}) beside it.
+         */
         LOG,
         /** A patch of {@code body} crust over the ground with {@code inner} vents scattered through it. */
         VENTS;
