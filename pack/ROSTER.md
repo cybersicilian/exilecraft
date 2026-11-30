@@ -117,7 +117,6 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 |---|---|---|---|---|
 | Enhanced Celestials | `enhanced-celestials` | 6.0.2.6 | LGPL-3.0-only | Lunar events. Exile Core adds three quiet nights (Moth Night, Glow Tide, Aurora: fewer monsters, more critters; #458). Its own blood and harvest moons stay until the boot test. The blue moon's chest luck (diamonds, enchanted gear at any act) is emptied; fit against invasions, crops and the action bar: #613 |
 | Exposure | `exposure` | 1.9.21 | MIT | Cameras and photographs. A photo of a room carries its survey, which the Builder judges for commissions (#459) |
-| Better Clouds | `better-clouds` | 1.13.11+1.21.1-neoforge | MPL-2.0 | Client only (#884), in place of Simple Clouds (never added: PolyForm Perimeter licence, unproven with Iris). Volumetric clouds in vanilla style, coloured by Serene Seasons. It draws under Iris shaders (its `irisSupport` option) and ships a Complementary Reimagined preset: pick that preset at the playtest (#672) when the pack shader is on. Needs YACL, already in |
 | [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Client only. Draws gilded critters gold by name (#457), and is the route for retexturing outlier mobs |
 | Ding | `ding` | 1.5.0 | LGPL-3.0-only | Ian, 2026-11-29. A sound when the game reaches the main menu, joins a server or finishes reloading resources: a long modded load tells you it's done. Client only; needs iChunUtil |
 | Effect Timer Plus | `effecttimerplus` | 2.2.7+1.21 | LGPL-3.0-only | Client only (Ian, 2026-11-29). Countdown and potency on status effect icons. Kept as shipped (#608, DESIGN-CALLS); its overlay against the UI kit is #592 |
@@ -478,6 +477,7 @@ The look pass (#323). None of these adds a system; each is held to the fps budge
 | Particle Rain | `particle-rain` | 4.0.4 | MIT | Rain, snow, sand and fog particles. Capped at 1000 particles (default 1500) for the budget (`config/particlerain/config.json`) |
 | ItemPhysic Lite | `itemphysic-lite` | 1.6.13 | LGPL-2.1-only | Dropped items lie flat |
 | 3D Skin Layers | `3dskinlayers` | 1.11.4 | tr7zw Protective License | Friends' skins in 3D. Same author and terms as Entity Culling: fine as a download reference |
+| Better Clouds | `better-clouds` | 1.13.11+1.21.1-neoforge | MPL-2.0 | Client only (#884), in place of Simple Clouds (never added: PolyForm Perimeter licence, unproven with Iris). Volumetric clouds in vanilla style, coloured by Serene Seasons. It draws under Iris shaders (its `irisSupport` option) and ships a Complementary Reimagined preset: pick that preset at the playtest (#672) when the pack shader is on. Needs YACL, already in |
 | [ETF] Entity Texture Features | `entitytexturefeatures` | 7.2.8 | LGPL-3.0-only | Draws gilded critters gold by their name (#457; `assets/<ns>/etf/random/entity/`, drawn by `tools/textures/gild_critters.py`), and is the route for retexturing outlier mobs |
 
 ## Fauna (passive and wild animals, 2026-11-29)
