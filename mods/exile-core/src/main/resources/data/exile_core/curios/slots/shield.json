@@ -1,0 +1,8 @@
+{
+  "size": 1,
+  "operation": "SET",
+  "icon": "minecraft:item/empty_armor_slot_shield",
+  "validators": ["exile_core:shield"],
+  "add_cosmetic": false,
+  "render_toggle": false
+}

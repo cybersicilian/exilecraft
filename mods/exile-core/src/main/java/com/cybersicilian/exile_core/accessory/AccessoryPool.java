@@ -25,11 +25,12 @@ public final class AccessoryPool {
     public static final String FUSED = "fused";
     /**
      * Slot types that keep their own slot and never send their items to the pool: the back, Iron's spellbook, the
-     * hidden parts slot, the ammo and bullet slots (arrows and rounds are carried, not worn), and Neo Vitae's
+     * hidden parts slot, the ammo and bullet slots (arrows and rounds are carried, not worn), the worn shield
+     * ({@code gear/WornShield}), and Neo Vitae's
      * sentient armour sockets (opened by its armour, not worn).
      */
     public static final Set<String> OWN_SLOTS =
-            Set.of(BACK, "spellbook", FUSED, "ammo", "bullets", "sentient_armour_socket", "linked_typewriter");
+            Set.of(BACK, "spellbook", FUSED, "ammo", "bullets", "shield", "sentient_armour_socket", "linked_typewriter");
     /** Items that go in the pool though no accessory mod tags them. */
     public static final TagKey<Item> EXTRA = TagKey.create(Registries.ITEM, AccessoryRegistry.id("accessories"));
     /** Items that never go in the pool, whatever their tags. */

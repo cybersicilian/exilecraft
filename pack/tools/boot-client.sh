@@ -14,6 +14,8 @@
 #                   none; 200 lets FancyMenu's layout and its fade settle)
 #   CLIENT_XMX      heap ceiling (default 8G, the pack's floor, #1047)
 #   CLIENT_JVM      extra JVM options, space-separated (e.g. "-Xlog:gc:file=gc.log" to measure the heap)
+#   CLIENT_TOUR     an Exile Lens tour file to run instead of the plain boot tour (its first shot must be named "boot",
+#                   which is how a reached world is detected)
 #   CLIENT_OURS=0   leave out our own built mods (default: in, as boot-test.sh's BOOT_OURS; Exile Compat carries the
 #                   Sable and Immersive Portals mixin fixes, so a full-pack client without it crashes at load, #637)
 #
@@ -75,6 +77,7 @@ cat > "$GAME/lens-tours/boot.json" <<'JSON'
   "stops": [{"name": "boot", "commands": ["tp @s ~ ~10 ~ 0 20"], "wait_ticks": 200}]
 }
 JSON
+[ -n "${CLIENT_TOUR:-}" ] && cp "$CLIENT_TOUR" "$GAME/lens-tours/boot.json"
 
 CMD=()
 while IFS= read -r arg; do CMD+=("$arg"); done < <(python3 "$ROOT/pack/tools/client-launch.py" "$GAME" --xmx "${CLIENT_XMX:-8G}")

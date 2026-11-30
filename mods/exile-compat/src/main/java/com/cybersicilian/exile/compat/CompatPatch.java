@@ -60,7 +60,12 @@ public enum CompatPatch {
      * where it held the server thread for up to a minute and more on every start and world load
      * ({@code cctweaked.TabsOnDemand}, #968).
      */
-    CC_TABS_ON_DEMAND(Set.of("StartupTabsMixin", "ItemGroupsMixin"), null, Mods.CC_TWEAKED);
+    CC_TABS_ON_DEMAND(Set.of("StartupTabsMixin", "ItemGroupsMixin"), null, Mods.CC_TWEAKED),
+    /**
+     * The player has only the pack's accessory slot kinds (the pool, back, spellbook, typewriter, arrows, bullets and
+     * shield; Ian, 2026-11-30), whichever mod adds others ({@code accessories.PlayerSlots}).
+     */
+    ACCESSORIES_PLAYER_SLOTS("PlayerSlotsMixin", null, Mods.ACCESSORIES, Mods.EXILE_CORE);
 
     private final Set<String> mixins;
     private final Optional<String> replaces;
@@ -106,6 +111,7 @@ public enum CompatPatch {
         public static final String WEATHER2 = "weather2";
         public static final String COROUTIL = "coroutil";
         public static final String CC_TWEAKED = "computercraft";
+        public static final String ACCESSORIES = "accessories";
 
         private Mods() {
         }

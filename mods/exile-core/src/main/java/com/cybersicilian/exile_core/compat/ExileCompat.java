@@ -66,6 +66,7 @@ public final class ExileCompat {
         if (mods.isLoaded(CURIOS)) {
             CuriosAccessories.init();
             CuriosPool.init();
+            com.cybersicilian.exile_core.compat.curios.CuriosShield.init(modBus);
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(CuriosAccessoryGameTest.class));
         }
         if (mods.isLoaded("mysticalagriculture")) {   // the crops register through MA's plugin scan (compat/mysticalagriculture)

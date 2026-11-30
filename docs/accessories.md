@@ -13,6 +13,23 @@ to add to it.
 | Spellbook (`spellbook`) | Iron's spell book (its casting reads only this slot) | 1 |
 | Linked Typewriter (`linked_typewriter`) | Simulated's Linked Typewriter, worn to drive a ship's links with Y (Create Aeronautics: Curios Compat reads only this slot) | 1 |
 | Armour (head, chest, legs, feet) | armour only: any `ArmorItem` (Tinkers' armour too) and `#exile_core:worn_as_armor` | 4 |
+| Arrows (`ammo`) | arrows and rockets, drawn by bows and crossbows after a hand and before the bag | 1, growing to 3 |
+| Bullets (`bullets`) | rounds, drawn by guns | 1, growing to 3 |
+| Shield (`shield`) | any item that blocks as a shield; raised as if held (below) | 1 |
+
+Coins are not a slot: they live in the purse beside the slots.
+
+**Only these (Ian, 2026-11-30).** A player has the slot kinds above and no others (`Accessories.PLAYER_SLOTS` in
+exile-rules), whichever mod adds more: the Accessories mod's own twelve kinds (hat, face, necklace, ring, wrist, belt,
+anklet, shoes, charm and the rest), the Aether's, Neo Vitae's sentient armour sockets, and any Curios kind its
+compatibility layer carries over. Exile Compat filters the player's slot map as Accessories hands it out
+(`accessories.PlayerSlots`, patch `ACCESSORIES_PLAYER_SLOTS`), so a new mod's kinds never reach the player. Mobs keep
+theirs.
+
+**The worn shield.** With nothing in the off hand, holding use raises the worn shield as if it were held, once the main
+hand has passed on the use (eating, placing, drawing a bow and opening things come first). It is drawn into the off
+hand for the block and goes back to its slot when the block ends; it is the same stack, so durability and axe
+cooldowns are the held shield's (`gear/WornShield`, `compat/curios/CuriosShield`).
 
 - An item fits the pool when any mod tags it for any Curios slot kind, except the kinds that keep their own slot
   (`AccessoryPool.OWN_SLOTS`: back, spellbook, the linked typewriter, the hidden parts slot, Neo Vitae's armour sockets). No retagging is

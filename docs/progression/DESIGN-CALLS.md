@@ -2997,3 +2997,15 @@ solving that problem for players, and ideally facilitate emergent and creative g
 
 Defaults taken without asking: dev and test items shipped in jars are hidden (#1135); broken chains get their step back or
 are cut, item by item (#1134).
+
+## Accessory slots: only the pack's kinds (30 Nov 2026)
+
+1. **Ian's call:** a player has 3 to 6 generic accessory slots, the coin purse, 1 to 3 arrow slots, 1 to 3 bullet slots
+   and a shield slot. The Accessories mod's own twelve per-kind slots, the Aether's and Neo Vitae's sentient armour
+   sockets go; any kind a mod adds later is filtered off the player too (`Accessories.PLAYER_SLOTS`, Exile Compat's
+   `accessories.PlayerSlots`). Mobs keep theirs.
+2. **Ian's call:** the back slot (pack or wings), Iron's spellbook slot and the Linked Typewriter slot stay as their
+   own slots, since their mods read only those.
+3. **Ian's call:** a shield in the shield slot blocks as if held when the off hand is empty (drawn into the off hand
+   for the block, back afterwards). Default applied: any item that can shield-block fits; the main hand's own use
+   always comes first. See docs/accessories.md.

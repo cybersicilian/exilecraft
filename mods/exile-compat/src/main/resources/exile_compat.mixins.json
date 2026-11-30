@@ -25,7 +25,8 @@
     "moremobvariants.ServerPayloadsMixin",
     "ntgl.ConfigListingMixin",
     "cctweaked.StartupTabsMixin",
-    "cctweaked.ItemGroupsMixin"
+    "cctweaked.ItemGroupsMixin",
+    "accessories.PlayerSlotsMixin"
   ],
   "client": [
     "SableStandupPortalMixin",
