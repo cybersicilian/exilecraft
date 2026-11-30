@@ -417,7 +417,7 @@ row(m, "mechanic:chipped_modded_woods", 0, "Every Compat generates Chipped wood 
 m = "chiselsandbits"
 row(m, "chiselsandbits:*", 1, "Chisel a placed block into bits with the iron chisel (Act 1), Construction 5", "keep",
     "exile:workbench", "construction", name="Chisels & Bits", kind="block",
-    notes="Micro-blocks only (#91). Chiseled blocks score a small capped decoration value (furniture category 'carving')")
+    notes="Micro-blocks only (#91). Chiseled blocks score a small capped decoration value (furniture category 'decoration', room cap 4, #921)")
 for t in ("stone", "gold", "diamond", "netherite"):
     remove_recipe(f"chiselsandbits:chisel_{t}")
     row(m, f"chiselsandbits:chisel_{t}", "-", "Cut: a chisel tier that differs only in durability", "cut",

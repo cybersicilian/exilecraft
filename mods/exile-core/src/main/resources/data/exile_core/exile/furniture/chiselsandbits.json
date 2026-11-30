@@ -1,7 +1,7 @@
 {
   "chiselsandbits:chiseled_block": {
-    "category": "carving",
-    "value": 1,
+    "category": "decoration",
+    "value": 0.5,
     "room": "any",
     "act": 1
   }

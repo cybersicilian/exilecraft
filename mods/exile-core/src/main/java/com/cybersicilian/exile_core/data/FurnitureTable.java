@@ -22,13 +22,15 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * The furniture value table (design bible: Cosmetics and furniture), from {@code data/<ns>/exile/furniture/*.json}:
  * <pre>{ "#minecraft:beds": { "category": "bed", "value": 10, "room": "bedroom", "act": 0 } }</pre>
- * Handcrafted, Macaw's and Chisels &amp; Bits entries live in the pack's data, not here.
+ * Handcrafted, Macaw's and Chisels &amp; Bits entries live in the pack's data, not here. A key {@code "<ns>:*"} is
+ * every block of that namespace no row or tag names (Chipped's thousands of variants as decoration, #921).
  */
 public final class FurnitureTable extends SimpleJsonResourceReloadListener {
     public static final FurnitureTable INSTANCE = new FurnitureTable();
 
     private final Map<ResourceLocation, FurnitureSpec> byBlock = new HashMap<>();
     private final List<Map.Entry<TagKey<Block>, FurnitureSpec>> byTag = new ArrayList<>();
+    private final Map<String, FurnitureSpec> byNamespace = new HashMap<>();
 
     private FurnitureTable() { super(new Gson(), "exile/furniture"); }
 
@@ -36,6 +38,7 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager rm, ProfilerFiller profiler) {
         byBlock.clear();
         byTag.clear();
+        byNamespace.clear();
         files.forEach((file, json) -> {
             try {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
@@ -44,7 +47,9 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
                     FurnitureSpec spec = new FurnitureSpec(e.getKey(), o.get("category").getAsString(),
                             JsonTables.num(o, "value", 1), o.has("room") ? o.get("room").getAsString() : "any",
                             (int) JsonTables.num(o, "act", 0));
-                    if (JsonTables.isTag(e.getKey())) {
+                    if (e.getKey().endsWith(":*")) {
+                        byNamespace.put(e.getKey().substring(0, e.getKey().length() - 2), spec);
+                    } else if (JsonTables.isTag(e.getKey())) {
                         byTag.add(Map.entry(TagKey.create(Registries.BLOCK, ResourceLocation.parse(e.getKey().substring(1))), spec));
                     } else {
                         byBlock.put(ResourceLocation.parse(e.getKey()), spec);
@@ -66,9 +71,10 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
     }
 
     public FurnitureSpec forBlock(BlockState state) {
-        FurnitureSpec s = byBlock.get(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        FurnitureSpec s = byBlock.get(id);
         if (s != null) return s;
         for (Map.Entry<TagKey<Block>, FurnitureSpec> t : byTag) if (state.is(t.getKey())) return t.getValue();
-        return null;
+        return byNamespace.isEmpty() ? null : byNamespace.get(id.getNamespace());
     }
 }

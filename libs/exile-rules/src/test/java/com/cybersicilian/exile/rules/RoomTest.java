@@ -65,6 +65,45 @@ class RoomTest {
     }
 
     @Test
+    void decorationCountsUpToItsCap() {
+        FurnitureSpec chipped = new FurnitureSpec("chipped:*", HomeScore.DECORATION, 0.25, "any", 0);
+        double bare = HomeScore.houseRoomScore(RoomScan.scan(room(List.of(BED)), new Pos(1, 1, 3), 4096), 0);
+        double some = HomeScore.houseRoomScore(RoomScan.scan(walled(4, chipped), new Pos(1, 1, 3), 4096), 0);
+        double more = HomeScore.houseRoomScore(RoomScan.scan(walled(8, chipped), new Pos(1, 1, 3), 4096), 0);
+        Box full = walled(60, chipped);
+        RoomScan.Room fullRoom = RoomScan.scan(full, new Pos(1, 1, 3), 4096);
+        assertEquals(60, fullRoom.furniture().stream().filter(p -> p.spec() == chipped).count(), "the scan counts wall decoration");
+        double capped = HomeScore.houseRoomScore(fullRoom, 0);
+        assertTrue(some > bare && more > some, "each decorated block adds in full below the cap");
+        double perPoint = (more - some) / 1.0; // four more pieces, 0.25 each
+        assertEquals(bare + HomeScore.DECORATION_CAP * perPoint, capped, 1e-9, "a room full of decoration stops at the cap");
+        assertEquals(HomeScore.DECORATION_CAP, HomeScore.decoration(java.util.Collections.nCopies(60, 0.25)));
+        assertEquals(1.0, HomeScore.decoration(List.of(0.25, 0.25, 0.25, 0.25)));
+    }
+
+    /** {@link #room} with a bed and {@code n} decorated blocks in its walls (n up to the shell's own size). */
+    private static Box walled(int n, FurnitureSpec deco) {
+        Box box = room(List.of(BED));
+        int placed = 0;
+        for (int y = 1; y <= 3 && placed < n; y++)
+            for (int x = 1; x <= 6 && placed < n; x++)
+                for (int z : new int[] {0, 7}) {
+                    if (placed < n) {
+                        box.furniture.put(new Pos(x, y, z), deco);
+                        placed++;
+                    }
+                }
+        for (int x : new int[] {0, 7})
+            for (int y = 1; y <= 3 && placed < n; y++)
+                for (int z = 1; z <= 6 && placed < n; z++) {
+                    if (x == 0 && y == 1 && z == 3) continue; // the door
+                    box.furniture.put(new Pos(x, y, z), deco);
+                    placed++;
+                }
+        return box;
+    }
+
+    @Test
     void roomOpenToTheSkyIsNotEnclosed() {
         Box box = new Box(4, 3, 4);
         box.openRoof = true;

@@ -8,6 +8,8 @@ import java.util.Map;
 /**
  * Room and home scores and the home half of the XP multiplier (design bible: Content design spec, Skill XP).
  * Furniture value has diminishing returns per category: the k-th piece of a category counts value * 0.5^k.
+ * Decoration ({@link #DECORATION}: chiseled blocks, Chipped variants) is detail work instead: every piece counts in
+ * full, but the room's decoration together never adds more than {@link #DECORATION_CAP} (#921).
  */
 public final class HomeScore {
     private HomeScore() {}
@@ -65,6 +67,11 @@ public final class HomeScore {
         return best;
     }
 
+    /** The furniture category of detail work in a room's walls and floor: chiseled blocks and Chipped variants. */
+    public static final String DECORATION = "decoration";
+    /** The most a room's decoration adds, all pieces together: a bookshelf's worth, so it never stands in for furniture. */
+    public static final double DECORATION_CAP = 4.0;
+
     /** The furniture category of garbage placed in a room: it never adds value, it costs {@link #GARBAGE_PENALTY} each. */
     public static final String GARBAGE_CATEGORY = "garbage";
     public static final double GARBAGE_PENALTY = 2.0;
@@ -99,13 +106,25 @@ public final class HomeScore {
             byCat.computeIfAbsent(p.spec().category(), k -> new java.util.ArrayList<>()).add(p.spec().value());
         }
         double furniture = 0;
-        for (List<Double> values : byCat.values()) {
+        for (Map.Entry<String, List<Double>> cat : byCat.entrySet()) {
+            List<Double> values = cat.getValue();
+            if (DECORATION.equals(cat.getKey())) {
+                furniture += decoration(values);
+                continue;
+            }
             values.sort(Comparator.reverseOrder());
             for (int k = 0; k < values.size(); k++) furniture += values.get(k) * Math.pow(0.5, k);
         }
         double size = Math.min(1.25, 0.5 + room.floorArea() / 48.0);
         double light = Math.min(1.0, 0.6 + 0.1 * (room.lights() + room.windows()));
         return Math.max(0, furniture * size * light - GARBAGE_PENALTY * garbage);
+    }
+
+    /** What a room's decoration pieces add together: their sum, up to {@link #DECORATION_CAP}. */
+    public static double decoration(List<Double> values) {
+        double sum = 0;
+        for (double v : values) sum += v;
+        return Math.min(DECORATION_CAP, sum);
     }
 
     /** A home's score: its best three rooms, the best counted fully, the next two at half. */

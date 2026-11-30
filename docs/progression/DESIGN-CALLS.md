@@ -213,6 +213,9 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    pack's powered lamp.
 7. **Macaw's Holidays: seasonal or gated (#570).** Applied: gated like the rest, at the station of its material, by its
    inputs' act (most of it Act 0); nothing is limited to a season.
+8. **Chiseled and Chipped decoration counts, with a cap (#921).** Furniture category `decoration` adds linearly up to
+   4 points per room: a Chipped variant 0.25, a chiseled block 0.5 (they read as wall, so chiseled walls still close
+   the room). Detail work helps a room but can't stand in for furniture. Default; the cap and values are tunable.
 
 ## fauna
 

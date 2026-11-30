@@ -826,5 +826,11 @@
     "value": 3,
     "room": "any",
     "act": 5
+  },
+  "chipped:*": {
+    "category": "decoration",
+    "value": 0.25,
+    "room": "any",
+    "act": 0
   }
 }

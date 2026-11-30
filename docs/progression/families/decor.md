@@ -56,7 +56,7 @@ configs, and Exile Core's furniture table against every kept furniture piece.
   originals (ids still win). New: `chipped.json` (bookshelf, barrel, lantern and lamp variants score like their base),
   `framedblocks.json`, `createdeco.json` (lamps, shipping containers, placards), `dndecor.json` (lamps, frontlights,
   containers), `bits_n_bobs.json`, `chiselsandbits.json` (chiseled block, category
-  `carving`, value 1: diminishing returns cap it).
+  `decoration`, value 0.5, capped per room with Chipped's `chipped:*` at 0.25; #921).
 
 ## Cuts (full list in the ledger and `cuts.md`)
 
@@ -103,8 +103,9 @@ configs, and Exile Core's furniture table against every kept furniture piece.
    #90). Done when every pack wood has a sail.
 6. **Chiseled decoration cap**
    What: the room scanner caps chiseled and bit blocks per room (plan: "Cosmetics and furniture", rule 4). Why: detail
-   work counts but can't stand in for furniture. Where: Core's room scanner; today a `carving` furniture row with
-   diminishing returns. Done when a room full of chiseled blocks scores no more than the cap.
+   work counts but can't stand in for furniture. Where: Core's room scanner. **Done (#921):** furniture category
+   `decoration` sums linearly up to a cap of 4 per room (`HomeScore.DECORATION_CAP`); Chipped variants count 0.25 each
+   (`chipped:*`), chiseled blocks 0.5, and both read as wall, so a room's walls can be chiseled.
 
 7. **Refuse hidden results**
    What: the 42 Macaw's oak and stripped-oak recipes for hidden pieces (chairs, tables, desks, drawers, counters,

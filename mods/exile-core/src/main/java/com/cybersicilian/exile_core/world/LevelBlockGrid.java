@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.world;
 
 import com.cybersicilian.exile.rules.BlockGrid;
 import com.cybersicilian.exile.rules.FurnitureSpec;
+import com.cybersicilian.exile.rules.HomeScore;
 import com.cybersicilian.exile_core.data.FurnitureTable;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
 import java.util.HashMap;
@@ -33,12 +34,14 @@ public final class LevelBlockGrid implements BlockGrid {
         if (s.getBlock() instanceof DoorBlock) return Kind.DOOR;
         if (s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES)) return Kind.WINDOW;
         boolean solid = s.isCollisionShapeFullBlock(level, cursor);
-        // Chiseled blocks in a shell must remain boundaries even when their shape is partial.
-        if (BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals("chiselsandbits")
-                && FurnitureTable.INSTANCE.forBlock(s) != null) return Kind.WALL;
+        // Chiseled blocks in a shell must remain boundaries even when their shape is partial; a full block of
+        // decoration (a Chipped variant) is wall too, scored as the shell's detail work (#921).
+        FurnitureSpec spec = FurnitureTable.INSTANCE.forBlock(s);
+        if (spec != null && (solid && HomeScore.DECORATION.equals(spec.category())
+                || BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals("chiselsandbits"))) return Kind.WALL;
         // A lamp or torch is a light the fill walks through; a glowing full block is part of the wall.
         if (s.getLightEmission(level, cursor) > 0 && !solid) return Kind.LIGHT;
-        if (FurnitureTable.INSTANCE.forBlock(s) != null) return Kind.OPEN;
+        if (spec != null) return Kind.OPEN;
         if (s.isAir() || s.getCollisionShape(level, cursor).isEmpty()) return Kind.OPEN;
         return Kind.WALL;
     }
