@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "#c:nuggets/aluminum",
-      "required": false
-    },
-    {
       "id": "#c:nuggets/bronze",
       "required": false
     },
@@ -14,23 +10,7 @@
       "required": false
     },
     {
-      "id": "#c:nuggets/lead",
-      "required": false
-    },
-    {
       "id": "#c:nuggets/nethersteel",
-      "required": false
-    },
-    {
-      "id": "#c:nuggets/nickel",
-      "required": false
-    },
-    {
-      "id": "#c:nuggets/platinum",
-      "required": false
-    },
-    {
-      "id": "#c:nuggets/silver",
       "required": false
     },
     {
@@ -43,10 +23,6 @@
     },
     {
       "id": "#c:nuggets/tungsten",
-      "required": false
-    },
-    {
-      "id": "#c:nuggets/uranium",
       "required": false
     },
     {

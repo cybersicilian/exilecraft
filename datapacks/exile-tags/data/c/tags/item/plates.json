@@ -2,15 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "#c:plates/aluminum",
-      "required": false
-    },
-    {
       "id": "#c:plates/bronze",
-      "required": false
-    },
-    {
-      "id": "#c:plates/cobalt",
       "required": false
     },
     {
@@ -18,23 +10,7 @@
       "required": false
     },
     {
-      "id": "#c:plates/gold",
-      "required": false
-    },
-    {
       "id": "#c:plates/iridium",
-      "required": false
-    },
-    {
-      "id": "#c:plates/iron",
-      "required": false
-    },
-    {
-      "id": "#c:plates/lead",
-      "required": false
-    },
-    {
-      "id": "#c:plates/silver",
       "required": false
     },
     {
@@ -43,10 +19,6 @@
     },
     {
       "id": "#c:plates/tin",
-      "required": false
-    },
-    {
-      "id": "#c:plates/uranium",
       "required": false
     }
   ]

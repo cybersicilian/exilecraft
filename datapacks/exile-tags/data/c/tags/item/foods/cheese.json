@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "trailandtales_delight:cheese_slice",
+      "required": false
+    }
+  ]
+}

@@ -6,10 +6,6 @@
       "required": false
     },
     {
-      "id": "#c:ingots/aluminum",
-      "required": false
-    },
-    {
       "id": "#c:ingots/bellbronze",
       "required": false
     },
@@ -46,10 +42,6 @@
       "required": false
     },
     {
-      "id": "#c:ingots/platinum",
-      "required": false
-    },
-    {
       "id": "#c:ingots/rubber",
       "required": false
     },
@@ -67,10 +59,6 @@
     },
     {
       "id": "#c:ingots/tin",
-      "required": false
-    },
-    {
-      "id": "#c:ingots/uranium",
       "required": false
     },
     {

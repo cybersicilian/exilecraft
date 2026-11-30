@@ -14,11 +14,27 @@
       "required": false
     },
     {
+      "id": "decocraft:turkey",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:cooked_turkey",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:turkey",
+      "required": false
+    },
+    {
       "id": "oceansdelight:stuffed_squid",
       "required": false
     },
     {
       "id": "rusticdelight:pancake",
+      "required": false
+    },
+    {
+      "id": "trailandtales_delight:cheese_wheel",
       "required": false
     }
   ]

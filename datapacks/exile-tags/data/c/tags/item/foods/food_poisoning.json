@@ -2,7 +2,19 @@
   "replace": false,
   "values": [
     {
+      "id": "decocraft:turkey",
+      "required": false
+    },
+    {
+      "id": "displaydelight:nether_salad",
+      "required": false
+    },
+    {
       "id": "farmersdelight:rotten_tomato",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:turkey",
       "required": false
     }
   ]

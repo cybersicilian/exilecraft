@@ -10,6 +10,10 @@
       "required": false
     },
     {
+      "id": "hybrid_birds:cooked_turkey",
+      "required": false
+    },
+    {
       "id": "wildernature:cooked_venison",
       "required": false
     }

@@ -4,6 +4,14 @@
     {
       "id": "alexsmobs:banana",
       "required": false
+    },
+    {
+      "id": "beachparty:coconut",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:coconut",
+      "required": false
     }
   ]
 }

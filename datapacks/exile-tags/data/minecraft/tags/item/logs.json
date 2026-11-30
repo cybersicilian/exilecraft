@@ -4,6 +4,18 @@
     {
       "id": "decocraft:yule_log",
       "required": false
+    },
+    {
+      "id": "fishofthieves:budding_prismarized_log",
+      "required": false
+    },
+    {
+      "id": "fishofthieves:prismarized_log",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:charred_log",
+      "required": false
     }
   ]
 }

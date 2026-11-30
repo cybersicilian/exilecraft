@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "#c:dusts/copper_carbonate",
-      "required": false
-    },
-    {
       "id": "#c:dusts/niter",
       "required": false
     },
@@ -35,10 +31,6 @@
     },
     {
       "id": "#c:dusts/tin_oxide",
-      "required": false
-    },
-    {
-      "id": "#c:dusts/uranium",
       "required": false
     },
     {

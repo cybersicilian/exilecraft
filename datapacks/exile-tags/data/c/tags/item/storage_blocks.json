@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "#c:storage_blocks/aluminum",
-      "required": false
-    },
-    {
       "id": "#c:storage_blocks/bronze",
       "required": false
     },
@@ -14,7 +10,19 @@
       "required": false
     },
     {
+      "id": "#c:storage_blocks/clay",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/coal_coke",
+      "required": false
+    },
+    {
       "id": "#c:storage_blocks/fluix",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/glowstone",
       "required": false
     },
     {
@@ -34,15 +42,7 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/nickel",
-      "required": false
-    },
-    {
       "id": "#c:storage_blocks/pearl",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/platinum",
       "required": false
     },
     {
@@ -51,10 +51,6 @@
     },
     {
       "id": "#c:storage_blocks/titanium",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/uranium",
       "required": false
     },
     {

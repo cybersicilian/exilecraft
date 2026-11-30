@@ -5897,14 +5897,166 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "farmers_spell:amethyst_beetroot",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:amethyst_beetroot_crate",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:amethyst_beetroot_seeds",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:amethyst_burger",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:amethyst_mooncake",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:amethyst_sugar",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:amethyst_tequila",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:arcane_cocoa",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:bad_apple",
       "act": 3,
       "change": "hide"
     },
     {
+      "id": "farmers_spell:blood_tofu",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:boreal_knife",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "farmers_spell:bowl_of_dragon_skin_aspic",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:bowl_of_glutton_hotchpotch",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:bowl_of_pumpkin_soup",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:bowl_of_saingezi_chicken",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:butter_beer",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:butter_chicken",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:butter_potato",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:butterbeer",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:catacombs_wine",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:ceric_cross_bun",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
     },
     {
       "id": "farmers_spell:cherry_spoon",
@@ -5920,9 +6072,33 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "farmers_spell:cinderoous_ham",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:cinderous_hotpot",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:cinderous_stove",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "farmers_spell:cleric_heart",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
     },
     {
       "id": "farmers_spell:decrepit_scrap",
@@ -5930,9 +6106,57 @@
       "change": "cut"
     },
     {
+      "id": "farmers_spell:dragon_pizza",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:dragonskin_aspic",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:dragonskin_aspic_slice",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:echoing_knife",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "farmers_spell:eden_apple_tart",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:eden_apple_tart_slice",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:eden_baked_apple",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
     },
     {
       "id": "farmers_spell:ember_bars",
@@ -5967,14 +6191,118 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "farmers_spell:energized_candy",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:energized_caramel",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:evasion_milk",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:fired_ice_egg",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:foodgeist_cheese",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:foodgeist_ring",
       "act": -1,
       "change": "cut"
     },
     {
+      "id": "farmers_spell:foodgeist_seasoning",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:foodgeist_spawn_egg",
       "act": 3,
       "change": "hide"
+    },
+    {
+      "id": "farmers_spell:frosted_ice_cream_bucket",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:frosted_shaved_ice",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:frosted_tamago_sushi",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:fufu",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:gilded_divine_sauce",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:glided_divine_ice_cream",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:glutton_hotchpotch",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
     },
     {
       "id": "farmers_spell:glutton_rune",
@@ -6018,6 +6346,54 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "farmers_spell:goodberry",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:goodberry_crate",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:goodberry_juice",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:goodberry_muffin",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:goodberry_pie",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:goodberry_pie_slice",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:gospel",
       "act": -1,
       "change": "cut"
@@ -6033,9 +6409,89 @@
       "change": "cut"
     },
     {
+      "id": "farmers_spell:hogskin_sausage",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:hogskin_slice",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:holy_milkshake",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:ice_egg_bush",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:ice_venom_wine",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:icebergcream",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:icebergcream_sandwich",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:icebreaker_bread",
       "act": 3,
       "change": "hide"
+    },
+    {
+      "id": "farmers_spell:icy_egg",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:icy_egg_crate",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:ink_beer",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
     },
     {
       "id": "farmers_spell:iris_fork",
@@ -6043,9 +6499,57 @@
       "change": "cut"
     },
     {
+      "id": "farmers_spell:lasagnowledge",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:mithril_cheese",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:mithril_knife",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "farmers_spell:mozhao",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:original_nectar",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:paofu",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:permafrost_popsicle",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
     },
     {
       "id": "farmers_spell:polished_ember_block",
@@ -6056,9 +6560,81 @@
       "station": "exile:masonry_table"
     },
     {
+      "id": "farmers_spell:pumpkin_juice",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:pumpkin_soup",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:red_velvet_cake",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:red_velvet_cake_slice",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:saingezi_chicken",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:salmon_burger",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:scroll_gluttony",
       "act": 3,
       "change": "hide"
+    },
+    {
+      "id": "farmers_spell:snowy_tart",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:thunder_cotton_candy",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:tiramisu",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
     },
     {
       "id": "farmers_spell:twilight_blade",
@@ -6071,7 +6647,47 @@
       "change": "cut"
     },
     {
+      "id": "farmers_spell:vex_ginger",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
       "id": "farmers_spell:wheat_book",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:wine_beef_stew",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:wine_rice",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:wisewood_cabinet",
+      "act": 3,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 15,
+      "station": "farmers_spell:alchemist_pot"
+    },
+    {
+      "id": "farmers_spell:wsip_butter",
       "act": 3,
       "change": "keep",
       "skill": "cooking",

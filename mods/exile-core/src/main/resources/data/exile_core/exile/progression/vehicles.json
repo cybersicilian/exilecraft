@@ -366,7 +366,239 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "aeroworks:black_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:blue_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:brown_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:button_keypad_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:button_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:button_panel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:control_desk",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:control_stand",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copper_button_keypad_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copper_button_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copper_button_panel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copper_joystick_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copper_lever_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copper_pedal_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copper_throttle_quadrant_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copper_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copper_yoke_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copycat_control_desk",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:copycat_control_stand",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:cyan_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:gray_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:green_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "aeroworks:gyroscope",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:joystick",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:joystick_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:lever_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:light_blue_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:light_gray_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:lime_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:magenta_wheel_module",
       "act": 4,
       "change": "keep",
       "skill": "engineering",
@@ -382,7 +614,87 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "aeroworks:orange_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:pedal_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:pink_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:purple_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:red_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "aeroworks:stepper_servo",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:throttle_quadrant_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:white_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:yellow_wheel_module",
+      "act": 4,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "aeroworks:yoke_module",
       "act": 4,
       "change": "keep",
       "skill": "engineering",
@@ -3366,172 +3678,12 @@
       "change": "cut"
     },
     {
-      "id": "createornithopterglider:ornithopterglider",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_black",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_blue",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_brown",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_cyan",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createornithopterglider:ornithopterglider_damaged",
       "act": -1,
       "change": "cut"
     },
     {
-      "id": "createornithopterglider:ornithopterglider_gray",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_green",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_light_blue",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_light_gray",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_lime",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_magenta",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_orange",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_pink",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_purple",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_red",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_yellow",
-      "act": -1,
-      "change": "cut"
-    },
-    {
       "id": "createornithopterglider:rope",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_black",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_blue",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_brown",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_cyan",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_gray",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_green",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_light_blue",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_light_gray",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_lime",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_magenta",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_orange",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_pink",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_purple",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_red",
-      "act": -1,
-      "change": "cut"
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_yellow",
       "act": -1,
       "change": "cut"
     },

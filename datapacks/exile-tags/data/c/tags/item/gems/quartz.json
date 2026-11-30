@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "#c:ingots/rubber",
+      "id": "modulargolems:quartz",
       "required": false
     }
   ]

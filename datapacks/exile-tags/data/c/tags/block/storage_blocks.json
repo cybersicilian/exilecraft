@@ -6,10 +6,6 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/aluminum",
-      "required": false
-    },
-    {
       "id": "#c:storage_blocks/biomass",
       "required": false
     },
@@ -18,11 +14,15 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/duratium",
+      "id": "#c:storage_blocks/clay",
       "required": false
     },
     {
-      "id": "#c:storage_blocks/electrum",
+      "id": "#c:storage_blocks/coal_coke",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/duratium",
       "required": false
     },
     {
@@ -31,6 +31,10 @@
     },
     {
       "id": "#c:storage_blocks/fluix",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/glowstone",
       "required": false
     },
     {
@@ -46,15 +50,7 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/lead",
-      "required": false
-    },
-    {
       "id": "#c:storage_blocks/neodymium",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/nickel",
       "required": false
     },
     {
@@ -66,31 +62,7 @@
       "required": false
     },
     {
-      "id": "#c:storage_blocks/platinum",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/raw_lead",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/raw_nickel",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/raw_platinum",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/raw_uranium",
-      "required": false
-    },
-    {
       "id": "#c:storage_blocks/silicon",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/silver",
       "required": false
     },
     {
@@ -103,10 +75,6 @@
     },
     {
       "id": "#c:storage_blocks/tungsten",
-      "required": false
-    },
-    {
-      "id": "#c:storage_blocks/uranium",
       "required": false
     },
     {

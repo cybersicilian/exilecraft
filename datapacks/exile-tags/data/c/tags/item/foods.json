@@ -30,6 +30,10 @@
       "required": false
     },
     {
+      "id": "#c:foods/ice_cream",
+      "required": false
+    },
+    {
       "id": "#c:foods/milk",
       "required": false
     },
@@ -39,6 +43,10 @@
     },
     {
       "id": "#c:foods/pineapple",
+      "required": false
+    },
+    {
+      "id": "#c:foods/popcorn",
       "required": false
     },
     {

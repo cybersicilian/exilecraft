@@ -21458,139 +21458,11 @@
       "required": false
     },
     {
-      "id": "createornithopterglider:ornithopterglider",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_black",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_blue",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_brown",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_cyan",
-      "required": false
-    },
-    {
       "id": "createornithopterglider:ornithopterglider_damaged",
       "required": false
     },
     {
-      "id": "createornithopterglider:ornithopterglider_gray",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_green",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_light_blue",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_light_gray",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_lime",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_magenta",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_orange",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_pink",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_purple",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_red",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:ornithopterglider_yellow",
-      "required": false
-    },
-    {
       "id": "createornithopterglider:rope",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_black",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_blue",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_brown",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_cyan",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_gray",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_green",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_light_blue",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_light_gray",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_lime",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_magenta",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_orange",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_pink",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_purple",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_red",
-      "required": false
-    },
-    {
-      "id": "createornithopterglider:wing_mesh_yellow",
       "required": false
     },
     {
@@ -21810,27 +21682,7 @@
       "required": false
     },
     {
-      "id": "creatingspace:3d_items",
-      "required": false
-    },
-    {
-      "id": "creatingspace:advanced_spacesuit_boots",
-      "required": false
-    },
-    {
-      "id": "creatingspace:advanced_spacesuit_fabric",
-      "required": false
-    },
-    {
       "id": "creatingspace:advanced_spacesuit_helmet",
-      "required": false
-    },
-    {
-      "id": "creatingspace:advanced_spacesuit_leggings",
-      "required": false
-    },
-    {
-      "id": "creatingspace:aerospike_plug",
       "required": false
     },
     {
@@ -21838,55 +21690,7 @@
       "required": false
     },
     {
-      "id": "creatingspace:aluminum_block",
-      "required": false
-    },
-    {
       "id": "creatingspace:aluminum_ingot",
-      "required": false
-    },
-    {
-      "id": "creatingspace:aluminum_nugget",
-      "required": false
-    },
-    {
-      "id": "creatingspace:aluminum_sheet",
-      "required": false
-    },
-    {
-      "id": "creatingspace:andesite_blisk",
-      "required": false
-    },
-    {
-      "id": "creatingspace:andesite_engine_wall",
-      "required": false
-    },
-    {
-      "id": "creatingspace:andesite_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:andesite_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:andesite_rib",
-      "required": false
-    },
-    {
-      "id": "creatingspace:andesite_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:andesite_turbine_shaft",
-      "required": false
-    },
-    {
-      "id": "creatingspace:basic_spacesuit_boots",
-      "required": false
-    },
-    {
-      "id": "creatingspace:basic_spacesuit_fabric",
       "required": false
     },
     {
@@ -21894,63 +21698,7 @@
       "required": false
     },
     {
-      "id": "creatingspace:basic_spacesuit_leggings",
-      "required": false
-    },
-    {
-      "id": "creatingspace:bell_nozzle",
-      "required": false
-    },
-    {
-      "id": "creatingspace:big_engine_structure",
-      "required": false
-    },
-    {
       "id": "creatingspace:big_rocket_engine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:brass_blisk",
-      "required": false
-    },
-    {
-      "id": "creatingspace:brass_engine_wall",
-      "required": false
-    },
-    {
-      "id": "creatingspace:brass_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:brass_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:brass_rib",
-      "required": false
-    },
-    {
-      "id": "creatingspace:brass_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:brass_turbine_shaft",
-      "required": false
-    },
-    {
-      "id": "creatingspace:budding_nickel_sulfate",
-      "required": false
-    },
-    {
-      "id": "creatingspace:catalyst_carrier",
-      "required": false
-    },
-    {
-      "id": "creatingspace:clamps",
-      "required": false
-    },
-    {
-      "id": "creatingspace:cobalt_block",
       "required": false
     },
     {
@@ -21958,107 +21706,7 @@
       "required": false
     },
     {
-      "id": "creatingspace:cobalt_nugget",
-      "required": false
-    },
-    {
-      "id": "creatingspace:cobalt_sheet",
-      "required": false
-    },
-    {
-      "id": "creatingspace:combustion_chamber",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copper_blisk",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copper_coil",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copper_engine_wall",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copper_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copper_injector_grid",
-      "required": false
-    },
-    {
       "id": "creatingspace:copper_oxygen_backtank",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copper_oxygen_backtank_placeable",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copper_rib",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copper_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copper_turbine_shaft",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_blisk",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_block",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_engine_wall",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_ingot",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_nugget",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_rib",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_sheet",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:copronickel_turbine_shaft",
-      "required": false
-    },
-    {
-      "id": "creatingspace:crushed_cobalt_ore",
-      "required": false
-    },
-    {
-      "id": "creatingspace:cryogenic_tank",
       "required": false
     },
     {
@@ -22066,403 +21714,7 @@
       "required": false
     },
     {
-      "id": "creatingspace:design_blueprint",
-      "required": false
-    },
-    {
-      "id": "creatingspace:engine_blueprint",
-      "required": false
-    },
-    {
-      "id": "creatingspace:engine_structure",
-      "required": false
-    },
-    {
-      "id": "creatingspace:exhaust_pack",
-      "required": false
-    },
-    {
-      "id": "creatingspace:flight_recorder",
-      "required": false
-    },
-    {
-      "id": "creatingspace:flow_meter",
-      "required": false
-    },
-    {
-      "id": "creatingspace:ghost_block",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_blisk",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_block",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_engine_wall",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_ingot",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_nugget",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_rib",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_sheet",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:hastelloy_turbine_shaft",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_advanced_spacesuit_fabric",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_aerospike_plug",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_andesite_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_andesite_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_andesite_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_basic_spacesuit_fabric",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_bell_nozzle",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_brass_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_brass_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_brass_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_combustion_chamber",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_copper_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_copper_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_copper_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_copronickel_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_copronickel_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_copronickel_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_exhaust_pack",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_hastelloy_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_hastelloy_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_hastelloy_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_inconel_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_inconel_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_inconel_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_iron_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_iron_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_iron_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_monel_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_monel_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_monel_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_power_pack",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_reinforced_copper_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_reinforced_copper_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_reinforced_copper_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:incomplete_rocket_engine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_blisk",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_block",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_engine_wall",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_ingot",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_nugget",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_rib",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_sheet",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:inconel_turbine_shaft",
-      "required": false
-    },
-    {
-      "id": "creatingspace:injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:iron_blisk",
-      "required": false
-    },
-    {
-      "id": "creatingspace:iron_engine_wall",
-      "required": false
-    },
-    {
-      "id": "creatingspace:iron_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:iron_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:iron_rib",
-      "required": false
-    },
-    {
-      "id": "creatingspace:iron_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:iron_turbine_shaft",
-      "required": false
-    },
-    {
-      "id": "creatingspace:large_nickel_sulfate_bud",
-      "required": false
-    },
-    {
-      "id": "creatingspace:liquid_co2_bucket",
-      "required": false
-    },
-    {
-      "id": "creatingspace:liquid_hydrogen_bucket",
-      "required": false
-    },
-    {
-      "id": "creatingspace:liquid_methane_bucket",
-      "required": false
-    },
-    {
-      "id": "creatingspace:liquid_oxygen_bucket",
-      "required": false
-    },
-    {
-      "id": "creatingspace:mars_regolith",
-      "required": false
-    },
-    {
-      "id": "creatingspace:mars_stone",
-      "required": false
-    },
-    {
-      "id": "creatingspace:mars_surface_regolith",
-      "required": false
-    },
-    {
       "id": "creatingspace:mechanical_electrolyzer",
-      "required": false
-    },
-    {
-      "id": "creatingspace:medium_nickel_sulfate_bud",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_blisk",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_block",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_engine_wall",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_ingot",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_nugget",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_rib",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_sheet",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:monel_turbine_shaft",
-      "required": false
-    },
-    {
-      "id": "creatingspace:moon_aluminum_ore",
-      "required": false
-    },
-    {
-      "id": "creatingspace:moon_cobalt_ore",
-      "required": false
-    },
-    {
-      "id": "creatingspace:moon_nickel_ore",
-      "required": false
-    },
-    {
-      "id": "creatingspace:moon_regolith",
-      "required": false
-    },
-    {
-      "id": "creatingspace:moon_stone",
-      "required": false
-    },
-    {
-      "id": "creatingspace:moon_stone_brick",
-      "required": false
-    },
-    {
-      "id": "creatingspace:moon_surface_regolith",
       "required": false
     },
     {
@@ -22470,19 +21722,7 @@
       "required": false
     },
     {
-      "id": "creatingspace:netherite_oxygen_backtank_placeable",
-      "required": false
-    },
-    {
-      "id": "creatingspace:nickel_block",
-      "required": false
-    },
-    {
       "id": "creatingspace:nickel_ingot",
-      "required": false
-    },
-    {
-      "id": "creatingspace:nickel_nugget",
       "required": false
     },
     {
@@ -22490,35 +21730,7 @@
       "required": false
     },
     {
-      "id": "creatingspace:nickel_sheet",
-      "required": false
-    },
-    {
-      "id": "creatingspace:nickel_sulfate_block",
-      "required": false
-    },
-    {
-      "id": "creatingspace:nickel_sulfate_catalyst",
-      "required": false
-    },
-    {
-      "id": "creatingspace:nickel_sulfate_cluster",
-      "required": false
-    },
-    {
-      "id": "creatingspace:nickel_sulfate_shard",
-      "required": false
-    },
-    {
       "id": "creatingspace:oxygen_sealer",
-      "required": false
-    },
-    {
-      "id": "creatingspace:polished_moon_stone",
-      "required": false
-    },
-    {
-      "id": "creatingspace:power_pack",
       "required": false
     },
     {
@@ -22526,71 +21738,11 @@
       "required": false
     },
     {
-      "id": "creatingspace:raw_aluminum_block",
-      "required": false
-    },
-    {
       "id": "creatingspace:raw_cobalt",
       "required": false
     },
     {
-      "id": "creatingspace:raw_cobalt_block",
-      "required": false
-    },
-    {
       "id": "creatingspace:raw_nickel",
-      "required": false
-    },
-    {
-      "id": "creatingspace:raw_nickel_block",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_blisk",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_block",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_engine_wall",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_ingot",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_injector",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_injector_grid",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_nugget",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_rib",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_sheet",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_turbine",
-      "required": false
-    },
-    {
-      "id": "creatingspace:reinforced_copper_turbine_shaft",
-      "required": false
-    },
-    {
-      "id": "creatingspace:rocket_casing",
       "required": false
     },
     {
@@ -22602,19 +21754,7 @@
       "required": false
     },
     {
-      "id": "creatingspace:rocket_engineer_table",
-      "required": false
-    },
-    {
       "id": "creatingspace:room_pressuriser",
-      "required": false
-    },
-    {
-      "id": "creatingspace:small_engine_structure",
-      "required": false
-    },
-    {
-      "id": "creatingspace:small_nickel_sulfate_bud",
       "required": false
     },
     {
@@ -22623,10 +21763,6 @@
     },
     {
       "id": "creatingspace:space_food",
-      "required": false
-    },
-    {
-      "id": "creatingspace:sturdy_propeller",
       "required": false
     },
     {
@@ -42542,6 +41678,22 @@
       "required": false
     },
     {
+      "id": "modulargolems:ancient_metal_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ancient_metal_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ancient_metal_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ancient_metal_upgrade_template",
+      "required": false
+    },
+    {
       "id": "modulargolems:ancient_remnant_sandstorm",
       "required": false
     },
@@ -42562,6 +41714,26 @@
       "required": false
     },
     {
+      "id": "modulargolems:barbaric_vanguard_boots",
+      "required": false
+    },
+    {
+      "id": "modulargolems:barbaric_vanguard_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:barbaric_vanguard_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:barbaric_vanguard_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:beacon_boots",
+      "required": false
+    },
+    {
       "id": "modulargolems:beacon_cannon",
       "required": false
     },
@@ -42570,11 +41742,39 @@
       "required": false
     },
     {
+      "id": "modulargolems:cloud_chestplate",
+      "required": false
+    },
+    {
       "id": "modulargolems:cloud_cube",
       "required": false
     },
     {
+      "id": "modulargolems:cloud_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:cloud_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:cloud_upgrade_template",
+      "required": false
+    },
+    {
       "id": "modulargolems:curse",
+      "required": false
+    },
+    {
+      "id": "modulargolems:diamond_golem_axe",
+      "required": false
+    },
+    {
+      "id": "modulargolems:diamond_golem_spear",
+      "required": false
+    },
+    {
+      "id": "modulargolems:diamond_golem_sword",
       "required": false
     },
     {
@@ -42586,7 +41786,51 @@
       "required": false
     },
     {
+      "id": "modulargolems:ender_guardian_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ender_guardian_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ender_guardian_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ender_guardian_upgrade_template",
+      "required": false
+    },
+    {
       "id": "modulargolems:ender_guardian_void_rune",
+      "required": false
+    },
+    {
+      "id": "modulargolems:fiery_boots",
+      "required": false
+    },
+    {
+      "id": "modulargolems:fiery_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:fiery_golem_axe",
+      "required": false
+    },
+    {
+      "id": "modulargolems:fiery_golem_spear",
+      "required": false
+    },
+    {
+      "id": "modulargolems:fiery_golem_sword",
+      "required": false
+    },
+    {
+      "id": "modulargolems:fiery_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:fiery_shinguard",
       "required": false
     },
     {
@@ -42599,6 +41843,22 @@
     },
     {
       "id": "modulargolems:freezing",
+      "required": false
+    },
+    {
+      "id": "modulargolems:harbinger_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:harbinger_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:harbinger_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:harbinger_upgrade_template",
       "required": false
     },
     {
@@ -42638,7 +41898,91 @@
       "required": false
     },
     {
+      "id": "modulargolems:ignis_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ignis_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ignis_shinguard",
+      "required": false
+    },
+    {
       "id": "modulargolems:incarcerate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:iron_golem_axe",
+      "required": false
+    },
+    {
+      "id": "modulargolems:iron_golem_spear",
+      "required": false
+    },
+    {
+      "id": "modulargolems:iron_golem_sword",
+      "required": false
+    },
+    {
+      "id": "modulargolems:iron_mecha_bow",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ironwood_boots",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ironwood_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ironwood_golem_axe",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ironwood_golem_spear",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ironwood_golem_sword",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ironwood_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:ironwood_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:knightmetal_boots",
+      "required": false
+    },
+    {
+      "id": "modulargolems:knightmetal_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:knightmetal_golem_axe",
+      "required": false
+    },
+    {
+      "id": "modulargolems:knightmetal_golem_spear",
+      "required": false
+    },
+    {
+      "id": "modulargolems:knightmetal_golem_sword",
+      "required": false
+    },
+    {
+      "id": "modulargolems:knightmetal_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:knightmetal_shinguard",
       "required": false
     },
     {
@@ -42646,7 +41990,79 @@
       "required": false
     },
     {
+      "id": "modulargolems:maledictus_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:maledictus_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:maledictus_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:monstrosity_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:monstrosity_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:monstrosity_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:monstrosity_upgrade_template",
+      "required": false
+    },
+    {
+      "id": "modulargolems:naga_boots",
+      "required": false
+    },
+    {
+      "id": "modulargolems:naga_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:naga_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:naga_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:netherite_golem_axe",
+      "required": false
+    },
+    {
+      "id": "modulargolems:netherite_golem_spear",
+      "required": false
+    },
+    {
+      "id": "modulargolems:netherite_golem_sword",
+      "required": false
+    },
+    {
+      "id": "modulargolems:netherite_mecha_bow",
+      "required": false
+    },
+    {
       "id": "modulargolems:netherite_monstrosity_earthquake",
+      "required": false
+    },
+    {
+      "id": "modulargolems:obliterator_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:obliterator_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:obliterator_shinguard",
       "required": false
     },
     {
@@ -42670,11 +42086,43 @@
       "required": false
     },
     {
+      "id": "modulargolems:paladin_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:paladin_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:paladin_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:paladin_upgrade_template",
+      "required": false
+    },
+    {
       "id": "modulargolems:pickup_mending",
       "required": false
     },
     {
       "id": "modulargolems:posessed_soul_cube",
+      "required": false
+    },
+    {
+      "id": "modulargolems:roman_guard_boots",
+      "required": false
+    },
+    {
+      "id": "modulargolems:roman_guard_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:roman_guard_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:roman_guard_shinguard",
       "required": false
     },
     {
@@ -42694,7 +42142,35 @@
       "required": false
     },
     {
+      "id": "modulargolems:steeleaf_golem_axe",
+      "required": false
+    },
+    {
+      "id": "modulargolems:steeleaf_golem_spear",
+      "required": false
+    },
+    {
+      "id": "modulargolems:steeleaf_golem_sword",
+      "required": false
+    },
+    {
+      "id": "modulargolems:storm_chestplate",
+      "required": false
+    },
+    {
       "id": "modulargolems:storm_construct",
+      "required": false
+    },
+    {
+      "id": "modulargolems:storm_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:storm_shinguard",
+      "required": false
+    },
+    {
+      "id": "modulargolems:storm_upgrade_template",
       "required": false
     },
     {
@@ -42719,6 +42195,22 @@
     },
     {
       "id": "modulargolems:void_cube",
+      "required": false
+    },
+    {
+      "id": "modulargolems:wind_spirit_boots",
+      "required": false
+    },
+    {
+      "id": "modulargolems:wind_spirit_chestplate",
+      "required": false
+    },
+    {
+      "id": "modulargolems:wind_spirit_helmet",
+      "required": false
+    },
+    {
+      "id": "modulargolems:wind_spirit_shinguard",
       "required": false
     },
     {
