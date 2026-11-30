@@ -17,7 +17,14 @@
     "goety.DarkAltarSoulsMixin",
     "vitae.AnimaBodyBarMixin",
     "botania.ManaItemHandlerBodyBarMixin",
-    "weathering.GrowthShapeMixin"
+    "weathering.GrowthShapeMixin",
+    "weathering.SkyTickRainMixin",
+    "weathering.RustRainMixin",
+    "weathering.FrostRainMixin",
+    "weathering.IcicleRainMixin",
+    "weathering.IceRainMixin",
+    "weathering.ThinIceRainMixin",
+    "weathering.SandstormRainMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
