@@ -50,6 +50,20 @@ REWARD = {"chests/dungeon/bronze/bronze_dungeon_reward": (5, (3, 5), "aether:zan
           "chests/dungeon/silver/silver_dungeon_reward": (6, (4, 7), "aether:enchanted_gravitite", (2, 4)),
           "chests/dungeon/gold/gold_dungeon_reward": (7, (6, 10), "aether:ambrosium_block", (2, 4))}
 
+# One Apotheosis gem per player from each of the seven fights (#739, docs/bosses/aether-side-bosses.md "Drops"):
+# epic below level 55, mythic from 55. Apotheosis 8 names gem grades by purity: epic is "normal", mythic "flawless".
+GEM_TABLE = "exile_core:boss_shares/aether_gem_{}"
+# The three dungeon bosses roll the gem per player through Exile Core's boss shares (#889).
+GEM_SHARES = {"slider": "normal", "valkyrie_queen": "normal", "sun_spirit": "flawless"}
+# The four Keepers' trial-spawner ejects are already one per player present (vanilla's trial rule): the gem and
+# 3-5 gold coins go into the eject table. Winds, Tides and Suns share one table, so it pays the Act 6 grade; the
+# Keepers of Suns' mythic gem waits on its own table (#734).
+EJECT = {"spawners/meridian/keeper": "normal", "spawners/meridian/meridian_keeper": "flawless"}
+
+
+def gem_pool(purity):
+    return {"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "apotheosis:random_gem", "purities": [purity]}]}
+
 
 def load(index_dir):
     jars = {}
@@ -335,10 +349,25 @@ def loot(jar, ns):
             new["pools"].append({"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": extra, "functions": [
                 {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": emin, "max": emax}}]}]})
             log.append(f"+coins +{extra}")
+        if path in EJECT:
+            new["pools"].append(gem_pool(EJECT[path]))
+            new["pools"].append({"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": GOLD, "functions": [
+                {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 3, "max": 5}}]}]})
+            log.append(f"+{EJECT[path]} gem +coins")
         if log:
             write(os.path.join(DP, ns, "loot_table", path + ".json"), new)
             changed[path] = sorted(set(log))
     return changed
+
+
+def gem_shares():
+    """Per-player gem tables in Exile Core's namespace and the boss share files that roll them."""
+    for purity in sorted(set(GEM_SHARES.values()) | set(EJECT.values())):
+        ns, path = GEM_TABLE.format(purity).split(":")
+        write(os.path.join(DP, ns, "loot_table", path + ".json"), {"type": "minecraft:entity", "pools": [gem_pool(purity)]})
+    for boss, purity in sorted(GEM_SHARES.items()):
+        write(os.path.join(DP, "aether/exile/boss_shares", boss + ".json"),
+              {"boss": "aether:" + boss, "per_player": GEM_TABLE.format(purity)})
 
 
 def tags():
@@ -363,6 +392,7 @@ def main(argv):
     la = loot(jars["aether"], "aether")
     li = loot(jars["integrated_aether"], "integrated_aether")
     tags()
+    gem_shares()
     print(f"{len(rows)} ledger rows; {len(removed)} recipes removed; mana infusion: {', '.join(infused)}; "
           f"loot rewritten: aether {len(la)}, integrated_aether {len(li)}")
     for p, log in {**la, **{"integrated_aether:" + k: v for k, v in li.items()}}.items():

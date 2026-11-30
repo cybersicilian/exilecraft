@@ -69,6 +69,12 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    none farms a second. Options were: (a) once per player; (b) every kill, as today. Default applied: (a). Built as
    Exile Core's boss shares (#889): a kill with no player present pays no core at all, and machine fake players
    are never present.
+10. **Aether gems by purity, the Keepers' shared eject** (#739). Apotheosis 8 grades gems by purity, so the plans'
+   "epic" is `normal` and "mythic" is `flawless`. The Slider and the Queen pay a normal gem per player, the Sun
+   Spirit a flawless one, through boss shares. Integrated Aether's Keepers of Winds, Tides and Suns share one eject
+   table, so all three pay a normal gem (and 3-5 gold coins) per player; the Meridian Keeper's own table pays a
+   flawless one. Options were: (a) the shared table at the Act 6 grade, Suns' mythic gem with its own entity (#734);
+   (b) flawless for all three. Default applied: (a), no gem above its act.
 
 ## by hand, Act 0 (#168)
 
