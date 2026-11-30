@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwstairs:cherry_bulk_stairs",
+    "mcwstairs:cherry_compact_stairs",
+    "mcwstairs:cherry_loft_stairs",
+    "mcwstairs:cherry_skyline_stairs",
+    "mcwstairs:cherry_terrace_stairs",
+    "minecraft:cherry_stairs"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwstairs:crimson_bulk_stairs",
+    "mcwstairs:crimson_compact_stairs",
+    "mcwstairs:crimson_loft_stairs",
+    "mcwstairs:crimson_skyline_stairs",
+    "mcwstairs:crimson_terrace_stairs",
+    "minecraft:crimson_stairs"
+  ]
+}

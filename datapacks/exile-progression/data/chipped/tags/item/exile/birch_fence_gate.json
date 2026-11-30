@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfences:birch_curved_gate",
+    "mcwfences:birch_highley_gate",
+    "mcwfences:birch_pyramid_gate",
+    "minecraft:birch_fence_gate"
+  ]
+}

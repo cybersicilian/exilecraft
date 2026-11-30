@@ -1,0 +1,16 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:andesite_basket_weave_paving",
+    "mcwpaths:andesite_clover_paving",
+    "mcwpaths:andesite_crystal_floor",
+    "mcwpaths:andesite_diamond_paving",
+    "mcwpaths:andesite_dumble_paving",
+    "mcwpaths:andesite_flagstone",
+    "mcwpaths:andesite_honeycomb_paving",
+    "mcwpaths:andesite_running_bond",
+    "mcwpaths:andesite_square_paving",
+    "mcwpaths:andesite_windmill_weave",
+    "stoneworks:andesite_pavers"
+  ]
+}

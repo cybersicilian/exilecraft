@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfences:crimson_horse_fence",
+    "mcwfences:crimson_picket_fence",
+    "mcwfences:crimson_stockade_fence",
+    "mcwfences:crimson_wired_fence",
+    "minecraft:crimson_fence"
+  ]
+}

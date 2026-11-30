@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfences:bamboo_horse_fence",
+    "mcwfences:bamboo_picket_fence",
+    "mcwfences:bamboo_stockade_fence",
+    "mcwfences:bamboo_wired_fence",
+    "minecraft:bamboo_fence"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:cobbled_deepslate_crystal_floor_path",
+    "mcwpaths:cobbled_deepslate_flagstone_path",
+    "mcwpaths:cobbled_deepslate_running_bond_path",
+    "mcwpaths:cobbled_deepslate_strewn_rocky_path",
+    "mcwpaths:cobbled_deepslate_windmill_weave_path"
+  ]
+}

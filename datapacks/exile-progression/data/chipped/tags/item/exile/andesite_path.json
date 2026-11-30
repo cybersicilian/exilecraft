@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:andesite_crystal_floor_path",
+    "mcwpaths:andesite_flagstone_path",
+    "mcwpaths:andesite_running_bond_path",
+    "mcwpaths:andesite_strewn_rocky_path",
+    "mcwpaths:andesite_windmill_weave_path"
+  ]
+}

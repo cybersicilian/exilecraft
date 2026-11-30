@@ -42,6 +42,8 @@ VOICE=config/voicechat/voicechat-server.properties
 [ -f "$VOICE" ] && sed -i.bak "s/^port=.*/port=${BOOT_VOICE_PORT:-24599}/" "$VOICE" && rm -f "$VOICE.bak"
 # Boot inside the pack's memory budget (docs/memory-budget.md): BOOT_XMX, default 8G. Without a cap the JVM takes a
 # quarter of the machine (32 GB on a 128 GB Mac), which hides a pack that no longer fits. GC log in logs/gc.log.
+# The JVM opens that file before NeoForge makes logs/, so a fresh install would fail with "Could not create the JVM".
+mkdir -p logs
 printf -- '-Xmx%s\n-Xlog:gc*:file=logs/gc.log:time,uptime\n' "${BOOT_XMX:-8G}" > user_jvm_args.txt
 # Our data packs (datapacks/*/pack.mcmeta) go into the world the server loads, mirrored from the repo on every boot.
 # A copy left from an earlier run goes stale (#308: an old exile-progression without its mod_loaded conditions kept

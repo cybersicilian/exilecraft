@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfences:mangrove_curved_gate",
+    "mcwfences:mangrove_highley_gate",
+    "mcwfences:mangrove_pyramid_gate",
+    "minecraft:mangrove_fence_gate"
+  ]
+}

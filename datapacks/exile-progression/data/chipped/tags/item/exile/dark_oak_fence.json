@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfences:dark_oak_horse_fence",
+    "mcwfences:dark_oak_picket_fence",
+    "mcwfences:dark_oak_stockade_fence",
+    "mcwfences:dark_oak_wired_fence",
+    "minecraft:dark_oak_fence"
+  ]
+}

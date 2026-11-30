@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "furniture:oak_wardrobe",
+    "mcwfurnitures:oak_wardrobe"
+  ]
+}

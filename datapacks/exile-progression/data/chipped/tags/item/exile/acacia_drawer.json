@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "candlelight:acacia_drawer",
+    "furniture:acacia_dresser",
+    "handcrafted:acacia_drawer"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "furniture:dark_oak_shutter",
+    "mcwwindows:dark_oak_louvered_shutter",
+    "mcwwindows:dark_oak_shutter"
+  ]
+}

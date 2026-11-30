@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "candlelight:acacia_chair",
+    "furniture:acacia_desk_chair",
+    "handcrafted:acacia_chair",
+    "kaleidoscope_cookery:chair_acacia",
+    "kaleidoscope_cookery:cook_stool_acacia"
+  ]
+}

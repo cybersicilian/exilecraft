@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfences:acacia_horse_fence",
+    "mcwfences:acacia_picket_fence",
+    "mcwfences:acacia_stockade_fence",
+    "mcwfences:acacia_wired_fence",
+    "minecraft:acacia_fence"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:red_sandstone_crystal_floor_path",
+    "mcwpaths:red_sandstone_flagstone_path",
+    "mcwpaths:red_sandstone_running_bond_path",
+    "mcwpaths:red_sandstone_strewn_rocky_path",
+    "mcwpaths:red_sandstone_windmill_weave_path"
+  ]
+}

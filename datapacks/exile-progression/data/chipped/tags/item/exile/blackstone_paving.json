@@ -1,0 +1,16 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:blackstone_basket_weave_paving",
+    "mcwpaths:blackstone_clover_paving",
+    "mcwpaths:blackstone_crystal_floor",
+    "mcwpaths:blackstone_diamond_paving",
+    "mcwpaths:blackstone_dumble_paving",
+    "mcwpaths:blackstone_flagstone",
+    "mcwpaths:blackstone_honeycomb_paving",
+    "mcwpaths:blackstone_running_bond",
+    "mcwpaths:blackstone_square_paving",
+    "mcwpaths:blackstone_windmill_weave",
+    "stoneworks:blackstone_pavers"
+  ]
+}

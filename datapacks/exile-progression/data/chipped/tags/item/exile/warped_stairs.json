@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwstairs:warped_bulk_stairs",
+    "mcwstairs:warped_compact_stairs",
+    "mcwstairs:warped_loft_stairs",
+    "mcwstairs:warped_skyline_stairs",
+    "mcwstairs:warped_terrace_stairs",
+    "minecraft:warped_stairs"
+  ]
+}

@@ -358,6 +358,10 @@ naturalist,naturalist:clam_meat,Clam Meat,item,0,"Hunting, fishing or livestock;
 naturalist,naturalist:cooked_clam_meat,Cooked Clam Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (140 kcal)
 naturalist,naturalist:crab_meat,Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (120 kcal)
 naturalist,naturalist:cooked_crab_meat,Cooked Crab Meat,item,0,"Hunting, fishing or livestock; cooked at a campfire",,,,keep,none,,Food row in foods/naturalist.json (200 kcal)
+duckling,mob:duckling:duck,Duck (Duckling),mob,0,Spawns: rivers (#c:is_river),,,,keep,none,,"Ian asked for it (2026-11-29). One animal, one mod: Hybrid Birds owns the duck today; which one keeps it is open (#614)"
+duckling,mob:duckling:quackling,Quackling,mob,0,"Spawns: swamps, rare",,,,keep,none,,A swamp duck; no Hybrid Birds twin
+duckling,duckling:*,"Duckling items (duck meat, duck egg, holiday fruit cake)",item,0,Livestock: Duckling ducks; cooked at a campfire,,,,keep,none,,Overlaps Hybrid Birds' duck meat and eggs until #614 settles who owns the duck
+duckling,duckling:*_spawn_egg,Duckling spawn eggs,item,0,Creative only,,,,hide,datapack,,
 crittersandcompanions,mob:crittersandcompanions:otter,Otter,mob,0,Spawns: rivers,,,,keep,none,,"Opens fished clams for pearls (the design's oyster pearls: trade, Apotheosis gem bases)"
 crittersandcompanions,mob:crittersandcompanions:ferret,Ferret,mob,0,"Spawns: plains, forests; tamed with rabbit",,,,keep,none,,Hunts chickens and rabbits; digs up loot when fed
 crittersandcompanions,mob:crittersandcompanions:koi_fish,Koi,mob,0,Spawns: rivers,,,,keep,none,,Fish; a school gives luck (Fishing)

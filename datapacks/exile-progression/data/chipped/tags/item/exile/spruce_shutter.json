@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "furniture:spruce_shutter",
+    "mcwwindows:spruce_louvered_shutter",
+    "mcwwindows:spruce_shutter"
+  ]
+}

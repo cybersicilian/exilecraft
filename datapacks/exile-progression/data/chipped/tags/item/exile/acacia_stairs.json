@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwstairs:acacia_bulk_stairs",
+    "mcwstairs:acacia_compact_stairs",
+    "mcwstairs:acacia_loft_stairs",
+    "mcwstairs:acacia_skyline_stairs",
+    "mcwstairs:acacia_terrace_stairs",
+    "minecraft:acacia_stairs"
+  ]
+}

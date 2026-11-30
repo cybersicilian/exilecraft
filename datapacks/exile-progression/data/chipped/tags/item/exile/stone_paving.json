@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:stone_crystal_floor",
+    "mcwpaths:stone_flagstone",
+    "mcwpaths:stone_running_bond",
+    "mcwpaths:stone_windmill_weave",
+    "stoneworks:stone_pavers"
+  ]
+}

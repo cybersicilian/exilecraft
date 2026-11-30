@@ -81,7 +81,15 @@
 		"mcwfurnitures:table",
 		"mcwfurnitures:stripped_table",
 		"mcwfurnitures:triple_drawer",
-		"mcwfurnitures:stripped_triple_drawer"
+		"mcwfurnitures:stripped_triple_drawer",
+		"mcwdoors:beach_door",
+		"mcwdoors:glass_door",
+		"mcwdoors:paper_door",
+		"mcwfences:fence",
+		"mcwfences:hedge",
+		"mcwtrpdoors:barred_trapdoor",
+		"mcwtrpdoors:classic_trapdoor",
+		"mcwwindows:pane_window"
 	]
 
 [module]

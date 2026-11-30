@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfences:warped_horse_fence",
+    "mcwfences:warped_picket_fence",
+    "mcwfences:warped_stockade_fence",
+    "mcwfences:warped_wired_fence",
+    "minecraft:warped_fence"
+  ]
+}

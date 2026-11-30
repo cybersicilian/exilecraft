@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "furniture:birch_shutter",
+    "mcwwindows:birch_louvered_shutter",
+    "mcwwindows:birch_shutter"
+  ]
+}

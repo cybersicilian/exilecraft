@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwstairs:oak_bulk_stairs",
+    "mcwstairs:oak_compact_stairs",
+    "mcwstairs:oak_loft_stairs",
+    "mcwstairs:oak_skyline_stairs",
+    "mcwstairs:oak_terrace_stairs",
+    "minecraft:oak_stairs"
+  ]
+}

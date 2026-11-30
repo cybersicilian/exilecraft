@@ -84,8 +84,15 @@ Status key:
 | Queen's slime, cinderslime | 5 | Overslime variants | gear | C3 |
 | Knightmetal (Twilight) | 5 | Extra damage to armored targets (Twilight's own behaviour; to confirm in Tinkers) | gear | ok |
 | Fiery (Twilight) | 5 | Sets its targets alight | gear | C5 |
+| Zanite (Aether) | 5 | Plunge: a hit made while falling deals more by the distance fallen and ends the fall (#633) | gear | ok |
+| Ambrosium (Aether) | 5 | Alchemy's healing salt: mending and regeneration bases (#634) | alchemy | ok, to check against the Alchemy roster |
+| Golden amber (Aether) | 5 | Seals: an amber-sealed jar or crock stops spoilage (#634) | world | ok |
+| Icestone (Aether) | 5 | The placed cold source: cools its room's climate band (#634) | world | ok |
+| Skyroot, holystone (Aether) | 5 | A wood species (the lightest handles) and a building stone | gear, world | ok |
+| Swet ball (Aether) | 5 | Slime (`#c:slime_balls`), plus spreading grass on dirt | world | ok |
 | Arsenic | 5 | Poison reagent | alchemy | ok |
 | Ignitium (bosses) | 6 | Fire | gear | C5 |
+| Gravitite (Aether) | 6 | Uplift: struck foes are thrown upward, Galebrass's Ballast inverted; floats when powered. Vehicle lift stays levitite's (#633) | gear | ok |
 | Diamond | 6 | Adamant's ingredient; Diamond & Factory makes it | machine | open (C9) |
 | Emerald | 0-6 | The emerald reinforcement only. Trades and loot are gone | gear | open (C9) |
 | Starsteel | 7 | Spends Resonance: the gear end of the Resonance chain | gear, magic | restated |

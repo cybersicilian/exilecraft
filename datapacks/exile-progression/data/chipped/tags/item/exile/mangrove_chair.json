@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "candlelight:mangrove_chair",
+    "furniture:mangrove_desk_chair",
+    "handcrafted:mangrove_chair",
+    "kaleidoscope_cookery:chair_mangrove",
+    "kaleidoscope_cookery:cook_stool_mangrove"
+  ]
+}

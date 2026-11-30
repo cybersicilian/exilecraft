@@ -1,0 +1,16 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:red_sandstone_basket_weave_paving",
+    "mcwpaths:red_sandstone_clover_paving",
+    "mcwpaths:red_sandstone_crystal_floor",
+    "mcwpaths:red_sandstone_diamond_paving",
+    "mcwpaths:red_sandstone_dumble_paving",
+    "mcwpaths:red_sandstone_flagstone",
+    "mcwpaths:red_sandstone_honeycomb_paving",
+    "mcwpaths:red_sandstone_running_bond",
+    "mcwpaths:red_sandstone_square_paving",
+    "mcwpaths:red_sandstone_windmill_weave",
+    "stoneworks:red_sandstone_pavers"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    "furniture:curtain_chambray",
+    "furniture:curtain_homespun",
+    "furniture:curtain_jacquard",
+    "furniture:curtain_linen",
+    "furniture:curtain_plaid",
+    "furniture:curtain_rustic",
+    "furniture:curtain_tweed",
+    "mcwwindows:white_curtain"
+  ]
+}

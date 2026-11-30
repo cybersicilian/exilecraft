@@ -1,0 +1,1646 @@
+{
+  "mcwholidays:bat_awake": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bat_doormat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bat_sleeping": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bat_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bat_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bat_wall_deco_3": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bell_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bell_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bell_wall_deco_3": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bell_wall_deco_4": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bells_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bells_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:big_blue_present": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:big_cyan_present": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:big_dark_blue_present": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:big_green_present": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:big_magenta_present": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:big_purple_present": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:big_red_present": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:big_yellow_present": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:black_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:blue_cube_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:blue_decorated_christmas_tree_base": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:blue_decorated_christmas_tree_bottom": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:blue_decorated_christmas_tree_middle": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:blue_decorated_christmas_tree_top": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:blue_garland_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:blue_garland_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:blue_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:blue_ornament_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:blue_ornament_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:blue_stocking": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:blue_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:blue_tiny_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:bottom_garland_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:bottom_garland_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:brown_stocking": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:candy_cane_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:cat_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:chaotic_cobweb": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:christmas_tree_base": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:christmas_tree_bottom": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:christmas_tree_middle": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:christmas_tree_top": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:colorful_cube_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:colorful_decorated_christmas_tree_base": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:colorful_decorated_christmas_tree_bottom": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:colorful_decorated_christmas_tree_middle": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:colorful_decorated_christmas_tree_top": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:colorful_garland_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:colorful_garland_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:colorful_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:colorful_tiny_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:cornered_cobweb": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_bells": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "mcwholidays:couple_blue_presents": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_blue_stockings": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_brown_stockings": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_cyan_presents": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_dark_blue_presents": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_green_presents": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_green_stockings": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_magenta_presents": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_purple_presents": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_red_presents": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_red_stockings": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_white_stockings": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:couple_yellow_presents": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:cyan_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:dark_blue_present": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:fairy_garland_wall_deco": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:flat_dirt_gravestone": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:flat_gravestone": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:garland_blue_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:garland_colorful_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:garland_green_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:garland_orange_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:garland_purple_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:garland_red_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:garland_wall_deco": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:garland_yellow_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:ghost": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:ghost_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:ghost_doormat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:ghost_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:ghost_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:golden_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:gravestone": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:gray_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:green_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:green_cube_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:green_decorated_christmas_tree_base": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:green_decorated_christmas_tree_bottom": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:green_decorated_christmas_tree_middle": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:green_decorated_christmas_tree_top": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:green_garland_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:green_garland_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:green_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:green_ornament_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:green_ornament_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:green_stocking": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:green_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:green_tiny_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:ground_skeleton": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:half_cobweb": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:happy_ghost": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:haunting_ghost": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:hay_wheelbarrow": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:horizontal_garland_wall_deco": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:icicle": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:icicle_big": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:icicle_sharp": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:icicle_straight": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:icicle_thick": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:large_pumpkin": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:laying_hay_bale": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:light_blue_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:magenta_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:medium_pumpkin": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:mistletoe": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:orange_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:orange_cube_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:orange_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:orange_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:orange_tiny_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:orn_blue_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:orn_blue_wavy_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:orn_golden_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:orn_golden_wavy_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:orn_red_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:orn_red_wavy_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:orn_silver_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:orn_silver_wavy_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:outlined_cobweb": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:pair_of_potions": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:pair_of_pumpkins": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:pile_of_birch_wood": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:pile_of_oak_wood": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:pile_of_spruce_wood": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:pink_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:present_doormat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:present_wall_deco": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:pumpkin_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:pumpkin_doormat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:pumpkin_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:pumpkin_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:pumpkin_wheelbarrow": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:purple_cube_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:purple_decorated_christmas_tree_base": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:purple_decorated_christmas_tree_bottom": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:purple_decorated_christmas_tree_middle": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:purple_decorated_christmas_tree_top": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:purple_garland_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:purple_garland_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:purple_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:purple_ornament_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:purple_ornament_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:purple_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:purple_tiny_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:pyramid_cobweb": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:red_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:red_cube_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:red_decorated_christmas_tree_base": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:red_decorated_christmas_tree_bottom": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:red_decorated_christmas_tree_middle": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:red_decorated_christmas_tree_top": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:red_garland_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:red_garland_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:red_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:red_ornament_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:red_ornament_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:red_stocking": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:red_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:red_tiny_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:reindeer_doormat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:santa_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:santa_hat_wall_deco": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:scarecrow": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:silver_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:single_bell": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "mcwholidays:single_potion": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:sitting_skeleton": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:skeleton_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:slanted_gravestone": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:small_gravestone": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:small_pumpkin": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:snow_covered_pine_bottom": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:snow_covered_pine_middle": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:snow_covered_pine_top": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:snowman": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:snowman_bottom": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:snowman_ear_muffs": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:snowman_grinch": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:snowman_with_pan": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:snowman_with_santa_hat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:snowman_with_top_hat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:snowman_with_ushanka": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:sock_doormat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:spider_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:spider_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:spider_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:spooky_cobweb": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:square_gravestone": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:standing_broomstick": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:standing_hay_bale": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:standing_rake": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:standing_shovel": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:star_wall_deco": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:stars_wall_deco": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:stocking_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:stocking_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:stone_cross": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:tall_gravestone": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:three_potions": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:three_pumpkins": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:tree_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:tree_doormat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:triangle_cobweb": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:vertical_garland_wall_deco": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:wavy_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:wavy_garland_blue_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:wavy_garland_colorful_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:wavy_garland_green_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:wavy_garland_orange_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:wavy_garland_purple_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:wavy_garland_red_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:wavy_garland_yellow_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_balloon": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:white_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:white_garland_blue_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_garland_colorful_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_garland_green_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_garland_orange_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_garland_purple_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_garland_red_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_garland_yellow_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_orn_blue_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:white_orn_blue_wavy_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:white_orn_golden_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:white_orn_golden_wavy_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:white_orn_red_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:white_orn_red_wavy_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:white_orn_silver_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:white_orn_silver_wavy_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:white_stocking": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:white_wavy_garland": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:white_wavy_garland_blue_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_wavy_garland_colorful_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_wavy_garland_green_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_wavy_garland_orange_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_wavy_garland_purple_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_wavy_garland_red_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:white_wavy_garland_yellow_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:witch_cauldron": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:witch_hat": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 2
+  },
+  "mcwholidays:witch_hat_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:witch_hat_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:wooden_cross": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:wooden_sled": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:wreath_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:wreath_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:yellow_cube_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:yellow_decorated_christmas_tree_base": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:yellow_decorated_christmas_tree_bottom": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:yellow_decorated_christmas_tree_middle": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:yellow_decorated_christmas_tree_top": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "mcwholidays:yellow_garland_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:yellow_garland_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:yellow_ornament": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:yellow_ornament_wall_deco_1": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:yellow_ornament_wall_deco_2": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "mcwholidays:yellow_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  },
+  "mcwholidays:yellow_tiny_string_lights": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 4
+  }
+}

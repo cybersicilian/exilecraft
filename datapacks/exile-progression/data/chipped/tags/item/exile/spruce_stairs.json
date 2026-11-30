@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwstairs:spruce_bulk_stairs",
+    "mcwstairs:spruce_compact_stairs",
+    "mcwstairs:spruce_loft_stairs",
+    "mcwstairs:spruce_skyline_stairs",
+    "mcwstairs:spruce_terrace_stairs",
+    "minecraft:spruce_stairs"
+  ]
+}

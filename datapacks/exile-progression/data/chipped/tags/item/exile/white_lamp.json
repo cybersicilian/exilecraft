@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "furniture:lamp_white",
+    "mcwlights:white_lamp",
+    "mcwlights:white_paper_lamp"
+  ]
+}

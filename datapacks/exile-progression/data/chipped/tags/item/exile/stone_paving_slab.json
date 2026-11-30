@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:stone_crystal_floor_slab",
+    "mcwpaths:stone_flagstone_slab",
+    "mcwpaths:stone_running_bond_slab",
+    "mcwpaths:stone_windmill_weave_slab",
+    "stoneworks:stone_paver_slab"
+  ]
+}

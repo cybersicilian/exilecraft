@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "candlelight:bamboo_chair",
+    "handcrafted:bamboo_chair",
+    "kaleidoscope_cookery:chair_bamboo",
+    "kaleidoscope_cookery:cook_stool_bamboo"
+  ]
+}

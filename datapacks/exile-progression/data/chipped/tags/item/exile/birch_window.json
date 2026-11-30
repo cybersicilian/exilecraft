@@ -1,0 +1,16 @@
+{
+  "replace": true,
+  "values": [
+    "hearth_and_timber:birch_window",
+    "hearth_and_timber:birch_window_casing",
+    "mcwwindows:birch_four_window",
+    "mcwwindows:birch_plank_four_window",
+    "mcwwindows:birch_plank_window",
+    "mcwwindows:birch_plank_window2",
+    "mcwwindows:birch_window",
+    "mcwwindows:birch_window2",
+    "mcwwindows:stripped_birch_log_four_window",
+    "mcwwindows:stripped_birch_log_window",
+    "mcwwindows:stripped_birch_log_window2"
+  ]
+}

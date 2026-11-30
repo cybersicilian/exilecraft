@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwstairs:mangrove_bulk_stairs",
+    "mcwstairs:mangrove_compact_stairs",
+    "mcwstairs:mangrove_loft_stairs",
+    "mcwstairs:mangrove_skyline_stairs",
+    "mcwstairs:mangrove_terrace_stairs",
+    "minecraft:mangrove_stairs"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfences:acacia_curved_gate",
+    "mcwfences:acacia_highley_gate",
+    "mcwfences:acacia_pyramid_gate",
+    "minecraft:acacia_fence_gate"
+  ]
+}

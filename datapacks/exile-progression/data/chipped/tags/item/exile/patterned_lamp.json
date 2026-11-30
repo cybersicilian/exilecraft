@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    "furniture:lamp_chambray",
+    "furniture:lamp_homespun",
+    "furniture:lamp_jacquard",
+    "furniture:lamp_linen",
+    "furniture:lamp_plaid",
+    "furniture:lamp_rustic",
+    "furniture:lamp_tweed",
+    "mcwlights:white_paper_lamp"
+  ]
+}

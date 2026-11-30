@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:deepslate_crystal_floor_stairs",
+    "mcwpaths:deepslate_flagstone_stairs",
+    "mcwpaths:deepslate_running_bond_stairs",
+    "mcwpaths:deepslate_windmill_weave_stairs",
+    "stoneworks:deepslate_paver_stairs"
+  ]
+}

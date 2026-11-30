@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "candlelight:birch_big_table",
+    "candlelight:birch_table",
+    "handcrafted:birch_table",
+    "kaleidoscope_cookery:table_birch"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:mud_brick_crystal_floor_slab",
+    "mcwpaths:mud_brick_flagstone_slab",
+    "mcwpaths:mud_brick_running_bond_slab",
+    "mcwpaths:mud_brick_windmill_weave_slab"
+  ]
+}

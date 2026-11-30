@@ -98,6 +98,16 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Blazing tier of that one chain with the same yields as washing. Recommend cut.
 3. **Interiors chairs beside Handcrafted chairs.** Kept because they are Create seats that ride contraptions and
    trains. Option: hide them and leave Create's plain seats for contraptions. Applied: keep.
+4. **Macaw's Paths and Pavings beside Stoneworks' pavers and Chipped's stone variants (#594).** Eleven paving
+   patterns per stone with path, slab and stairs forms, against one paver per stone. Options: keep both (different
+   patterns), or hide Macaw's pavings for Stoneworks'. Applied: keep.
+5. **Macaw's metal candle holders and chandeliers beside Supplementaries' candle holders and rope chandeliers (#594).**
+   Applied: keep both, at the forge. Option: hide Macaw's.
+6. **Macaw's one-way glass beside FramedBlocks' one-way window, and Macaw's street lamps and ceiling lights beside the
+   Light Bulb addon's (#594).** Applied: keep. Options: hide Macaw's one-way glass and pane; hide Macaw's street lamps
+   (the addon's run on Create power).
+7. **Macaw's Holidays: seasonal or gated (#570).** Applied: gated like the rest, at the station of its material, by its
+   inputs' act (most of it Act 0); nothing is limited to a season.
 
 ## food
 
@@ -382,3 +392,25 @@ have been loaded in a game yet.
 3. **Aquamirae's names (licence).** The Obscuria Modding License forbids presenting the mod under another name. The
    pack's rename rule therefore applies to in-game item and mob names in our resource pack only, and the mod list and
    credits keep "Aquamirae". Applied: no rename yet; the style pass does it this way.
+
+## food and camp: Rustic Delight, Healing Campfire, Crops Love Rain, Scholar (#605)
+
+Added at Ian's request on 2026-11-29 and fitted under the wire-in pass (AGENTS.md, "Boot tests paused"). Defaults
+applied by config; the boot check is deferred to #632.
+
+1. **Rustic Delight keeps its bell peppers, pancakes and cheesecakes, and turns off its coffee, cotton and calamari**
+   (rule 1). Create Cafe owns coffee, and HerbalBrews brews it too. Cotton only made string, paper and canvas, and
+   each of those already has its own way. Squid already drop calamari through Alex's Mobs Continued Delight.
+   Villager and wandering trader trades are off (rule 8), and so are its potions (no brewing stand).
+   `pack/config/rusticdelight-common.toml`. Option: bring cotton back if a later system needs a farmed fibre with a
+   verb of its own. The food ledger rows (calories, station, act) are still owed (#605).
+2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
+   It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
+   what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
+3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
+   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
+   don't stack past the band.
+4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
+   and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
+   replaces those).
+

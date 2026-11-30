@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:blackstone_crystal_floor_path",
+    "mcwpaths:blackstone_flagstone_path",
+    "mcwpaths:blackstone_running_bond_path",
+    "mcwpaths:blackstone_strewn_rocky_path",
+    "mcwpaths:blackstone_windmill_weave_path"
+  ]
+}

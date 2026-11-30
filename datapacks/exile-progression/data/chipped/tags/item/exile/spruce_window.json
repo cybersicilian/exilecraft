@@ -1,0 +1,16 @@
+{
+  "replace": true,
+  "values": [
+    "hearth_and_timber:spruce_window",
+    "hearth_and_timber:spruce_window_casing",
+    "mcwwindows:spruce_four_window",
+    "mcwwindows:spruce_plank_four_window",
+    "mcwwindows:spruce_plank_window",
+    "mcwwindows:spruce_plank_window2",
+    "mcwwindows:spruce_window",
+    "mcwwindows:spruce_window2",
+    "mcwwindows:stripped_spruce_log_four_window",
+    "mcwwindows:stripped_spruce_log_window",
+    "mcwwindows:stripped_spruce_log_window2"
+  ]
+}

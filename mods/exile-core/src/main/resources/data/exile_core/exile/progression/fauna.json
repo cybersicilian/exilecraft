@@ -1852,6 +1852,36 @@
       "change": "hide"
     },
     {
+      "id": "duckling:cooked_duck",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "duckling:duck_egg",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "duckling:duck_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "duckling:holiday_fruit_cake",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "duckling:quackling_spawn_egg",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "duckling:raw_duck",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "endermanoverhaul:ancient_pearl",
       "act": -1,
       "change": "cut"

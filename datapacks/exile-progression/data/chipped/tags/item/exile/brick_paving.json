@@ -1,0 +1,15 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:brick_basket_weave_paving",
+    "mcwpaths:brick_clover_paving",
+    "mcwpaths:brick_crystal_floor",
+    "mcwpaths:brick_diamond_paving",
+    "mcwpaths:brick_dumble_paving",
+    "mcwpaths:brick_flagstone",
+    "mcwpaths:brick_honeycomb_paving",
+    "mcwpaths:brick_running_bond",
+    "mcwpaths:brick_square_paving",
+    "mcwpaths:brick_windmill_weave"
+  ]
+}

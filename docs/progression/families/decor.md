@@ -1,6 +1,6 @@
 # Decor family
 
-Mods: Handcrafted, Macaw's Furniture, Macaw's Roofs, Stoneworks, Chipped, Chisels & Bits, FramedBlocks, Create: Copycats+, Every Compat, Create Deco,
+Mods: Handcrafted, Macaw's Furniture, Macaw's Roofs, the ten newer Macaw's mods (#570, below), Stoneworks, Chipped, Chisels & Bits, FramedBlocks, Create: Copycats+, Every Compat, Create Deco,
 Design n' Decor, Dreams & Desires, Create: Framed, Create: Interiors, Create: Wooden Sails, Create: Harmonics, Bits 'n' Bobs.
 Ledger: `docs/progression/ledger/decor.csv` (548 rows, every id of the 15 mods covered: 10,536 ids). Generator:
 `tools/progression/generators/decor/gen_decor.py` (with its helpers `ix.py`, `ingr.py`) wrote the rows, data pack
@@ -113,6 +113,90 @@ configs, and Exile Core's furniture table against every kept furniture piece.
    can still be crafted if a player knows the shape, though EMI hides them. Why: rule 1. Where: Core's crafting
    hook. It should refuse any result in `#c:hidden_from_recipe_viewers` unless a row allows it. Done when crafting
    `mcwfurnitures:oak_chair` gives nothing and Every Compat still boots without template errors.
+
+## Macaw's pass (#570)
+
+Ian asked for every Macaw's mod on 2026-11-29; Windows, Fences and Walls, Bridges, Doors, Stairs, Paths and Pavings,
+Paintings, Trapdoors, Holidays and Lights and Lamps joined Furniture and Roofs (2,172 ids; Trapdoors' namespace is
+`mcwtrpdoors`). Generator: `tools/progression/generators/decor/gen_macaws.py --index DIR`, re-runnable: it rewrites
+the rows of these ten mods (notes start `#570`), `data/<ns>/recipe/` in the data pack, the `exile/furniture/mcwlights`
+and `mcwholidays` tables, a marked block in Every Compat's configs, and merges their entries into `decor.json` and the
+hidden tag (the local index is not the full content index, so it touches nothing else).
+
+- **Acts come from inputs.** Each block unlocks at the latest act among its cheapest recipe's inputs, read from
+  `exile/progression/*.json` and solved as a fixed point over the mods' own parts (window bases, door prints, small
+  presents). So oak pieces are Act 0, acacia and bamboo 1 (their woods are), prismarine 3, crimson, warped, blackstone,
+  quartz, glowstone and soul pieces 4, end stone 8. Blocks with no recipe (stripped windows, in-world toggles) take
+  their material's act.
+- **Stations by material.** Wood at the carpentry bench, stone at the masonry table (Construction), iron, copper,
+  gold and metal at the forge (Smithing), curtains and cloth holiday pieces at the loom (Tailoring), glass, lamps and
+  most seasonal decor at the workbench. Holidays is gated like the rest (most of it Act 0); nothing is seasonal-only.
+- **Hidden (122 ids), one block per job by English name.** Chipped's beach, glass and paper doors and barred and
+  classic trapdoors; Create's wood window panes (Macaw's "Pane Window"); Quark's leaf hedges; Supplementaries' seven
+  presents; Chipped's hanging cobweb, red and orange oak leaves and carved faces (Macaw's carved and lit pumpkins);
+  Create Confectionery's candy cane; the vanilla lantern for Macaw's Wall Lantern (Amendments hangs any lantern);
+  the redstone-lamp slab (the lamp is cut); every pale oak piece (no pale oak in 1.21.1). Kept although the names
+  match: Framed Torch (FramedBlocks' is a camo torch) and Andesite Pane Window (Create Deco's is andesite alloy).
+- **Recipes.** 88 hidden results switched off; oak and stripped-oak templates stay live where Every Compat copies them
+  (as for Macaw's Furniture, hook H7). 45 rewritten: Macaw's lamps and ceiling lights take glowstone for the cut
+  redstone lamp, the witch cauldron takes `exile_core:cauldron`, and recipes that used a hidden piece take what
+  replaces it (couple presents take Supplementaries' presents, candy cane blocks Create Confectionery's candy cane,
+  so they open at Act 3).
+- **Every Compat.** `everycomp-entries.toml` and `everycomp-hazardous.toml` switch off the hidden entries
+  (`beach_door`, `glass_door`, `paper_door`, `barred_trapdoor`, `classic_trapdoor`, `pane_window`, leaves-type
+  `hedge`) so modded woods do not get them either.
+- **Furniture.** Lights score as lamps (value 2, chandeliers 3; not chains or light slabs), Holidays pieces as decor
+  (value 1; not leaves, candy cane building blocks or snowy plants). The rest are building blocks, as Roofs are.
+- **Paintings** registers painting variants only (no blocks or items): one mechanic row; they come with vanilla's
+  painting (carpentry bench, Act 0).
+- **Left as they are, for Ian to weigh (#594):** Paths and Pavings are now looks of Stoneworks' pavers (looks pass); Macaw's metal candle holders and chandeliers beside Supplementaries' candle holders
+  and rope chandeliers; Macaw's one-way glass beside FramedBlocks' one-way window; street lamps and ceiling lights
+  beside the Light Bulb addon's.
+
+## Looks pass (#615)
+
+Ian, 2026-11-29: "make sure they have the logical consistency I want as a design principle, and remove things that
+they are making redundant or put behind Chipped". The rule is one job, one recipe. When several mods make the same job
+in the same material (an oak door, an oak chair, a white curtain, andesite paving), one piece is crafted. That piece is
+the base: vanilla's first, then the mod with the fullest family. The rest are its looks, converted 1:1 from it at any
+Chipped bench, and their own crafting recipes are off. A piece with the same job and the same look as one the pack
+already offers is a duplicate and is hidden. Redundancy is judged by job, not by look, so no look is lost.
+
+- **Table, not code.** The groups are data in `tools/progression/generators/decor/looks.json`: `{w}` runs over the 11
+  vanilla woods, `{c}` over the 16 colours and `{s}` over the stones. Each group names a bench, its base candidates (the
+  first one offered wins) and member patterns. `looks.py` resolves the table against the ids, so every generator reads
+  the same answer.
+- **Generators.** `gen_looks.py --index DIR` is re-runnable: it removes what it wrote last time (`looks.out.json`)
+  and writes again. It writes:
+  - the Chipped tags. Chipped's own door and trapdoor groups are rewritten as Chipped's offered members plus ours; new
+    groups go to `chipped:exile/<key>`, all of them in one bench recipe, `data/chipped/recipe/exile/looks.json`;
+  - for the mods no other generator owns, the recipe switch-offs and ledger rows (notes start `#looks`). These mods are
+    Let's Do Furniture, Candlelight, Hearth & Timber, Kaleidoscope Cookery, Dusty Decorations, Beachparty and Alpine
+    Whispers;
+  - furniture rows: a look scores as its base, in `exile/furniture/looks.json`;
+  - the Block Runner speed tags.
+
+  `gen_macaws.py` reads `looks.py` itself and turns its own members into looks.
+- **Result.** 260 groups (238 new, 22 Chipped's own) hold 1,100 looks; 21 duplicates are hidden. Macaw's coloured
+  lamps lose their glowstone rewrite (#570): their recipe is off, as for every look.
+  - Wood groups: doors and trapdoors (Macaw's onto vanilla); fences, gates and stairs (Macaw's onto vanilla); railings
+    (H&T onto Macaw's); windows and shutters (Macaw's variants, H&T and Let's Do onto Macaw's); and chair, table, bench,
+    desk, drawer, counter, shelf, cupboard and wardrobe. Candlelight, Kaleidoscope Cookery and Let's Do Furniture go
+    onto Handcrafted, and the wardrobe onto Macaw's. Stools are chairs.
+  - Colour groups: curtains (Let's Do onto Macaw's), lamps (Macaw's coloured lamp and Let's Do's onto Macaw's
+    torch-lit paper lamp, so lamps stay Act 0; Macaw's needed glowstone only because the redstone lamp is cut), Let's
+    Do's fabric patterns onto the white curtain and lamp, and awnings (Dusty Decorations onto Supplementaries). A
+    group's base is its cheapest piece, so no look opens later than its job does.
+  - Stone groups: paving, its slab and stairs (Macaw's patterns onto Stoneworks' pavers), and paths (onto Macaw's
+    flagstone path). This settles the pavings half of #594.
+- **Duplicates.** Thatch is Quark's: every Hearth & Timber stage (drying, aged, waxed) and Beachparty's thatch are
+  hidden. Rope is Supplementaries', the jar boat is Supplementaries', and fairy lights are Dusty Decorations'.
+- **Block Runner.** Speed goes by job, never by look, and every look of a group has its base's speed. Paths are quick
+  (x1.35), and pavings, pavers and their slabs and stairs are slightly quick (x1.15), on top of the mod's own dirt path
+  and stone bricks (`data/blockrunner/tags/block/`).
+- **Left open (#615).** Every Compat's modded-wood copies and the Let's Do woods' furniture keep their recipes and sit in
+  no group. Oak looks stay craftable blind, because Every Compat copies their recipes (hook H7). The in-game bench check
+  is also still to do.
 
 ## Roofing and stone pass (#320)
 

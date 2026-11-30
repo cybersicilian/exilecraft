@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    "candlelight:warped_chair",
+    "handcrafted:warped_chair",
+    "kaleidoscope_cookery:chair_warped",
+    "kaleidoscope_cookery:cook_stool_warped"
+  ]
+}

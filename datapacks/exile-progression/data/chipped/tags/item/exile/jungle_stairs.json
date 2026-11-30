@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwstairs:jungle_bulk_stairs",
+    "mcwstairs:jungle_compact_stairs",
+    "mcwstairs:jungle_loft_stairs",
+    "mcwstairs:jungle_skyline_stairs",
+    "mcwstairs:jungle_terrace_stairs",
+    "minecraft:jungle_stairs"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "furniture:jungle_shutter",
+    "mcwwindows:jungle_louvered_shutter",
+    "mcwwindows:jungle_shutter"
+  ]
+}

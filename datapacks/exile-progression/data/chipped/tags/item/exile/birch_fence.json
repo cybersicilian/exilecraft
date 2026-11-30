@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfences:birch_horse_fence",
+    "mcwfences:birch_picket_fence",
+    "mcwfences:birch_stockade_fence",
+    "mcwfences:birch_wired_fence",
+    "minecraft:birch_fence"
+  ]
+}

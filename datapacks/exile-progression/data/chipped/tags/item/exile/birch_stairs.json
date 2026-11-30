@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwstairs:birch_bulk_stairs",
+    "mcwstairs:birch_compact_stairs",
+    "mcwstairs:birch_loft_stairs",
+    "mcwstairs:birch_skyline_stairs",
+    "mcwstairs:birch_terrace_stairs",
+    "minecraft:birch_stairs"
+  ]
+}

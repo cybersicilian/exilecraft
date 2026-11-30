@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:sandstone_crystal_floor_stairs",
+    "mcwpaths:sandstone_flagstone_stairs",
+    "mcwpaths:sandstone_running_bond_stairs",
+    "mcwpaths:sandstone_windmill_weave_stairs",
+    "stoneworks:sandstone_paver_stairs"
+  ]
+}

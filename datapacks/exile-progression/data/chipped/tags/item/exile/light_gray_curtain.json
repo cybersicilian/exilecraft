@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "furniture:curtain_light_gray",
+    "mcwwindows:light_gray_curtain"
+  ]
+}

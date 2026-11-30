@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "candlelight:cherry_cabinet",
+    "furniture:cherry_cabinet",
+    "handcrafted:cherry_cupboard"
+  ]
+}

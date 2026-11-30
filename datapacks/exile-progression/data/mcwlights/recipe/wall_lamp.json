@@ -1,0 +1,23 @@
+{
+  "group": "wall_lamp",
+  "key": {
+    "F": {
+      "tag": "minecraft:wooden_fences"
+    },
+    "L": {
+      "item": "minecraft:glowstone"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "WLW",
+    "  F"
+  ],
+  "result": {
+    "count": 3,
+    "id": "mcwlights:wall_lamp"
+  },
+  "type": "minecraft:crafting_shaped"
+}

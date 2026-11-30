@@ -1,0 +1,725 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "chipped"
+    }
+  ],
+  "type": "chipped:workbench",
+  "ingredients": [
+    {
+      "tag": "chipped:exile/oak_fence"
+    },
+    {
+      "tag": "chipped:exile/spruce_fence"
+    },
+    {
+      "tag": "chipped:exile/birch_fence"
+    },
+    {
+      "tag": "chipped:exile/jungle_fence"
+    },
+    {
+      "tag": "chipped:exile/acacia_fence"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_fence"
+    },
+    {
+      "tag": "chipped:exile/mangrove_fence"
+    },
+    {
+      "tag": "chipped:exile/cherry_fence"
+    },
+    {
+      "tag": "chipped:exile/bamboo_fence"
+    },
+    {
+      "tag": "chipped:exile/crimson_fence"
+    },
+    {
+      "tag": "chipped:exile/warped_fence"
+    },
+    {
+      "tag": "chipped:exile/oak_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/spruce_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/birch_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/jungle_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/acacia_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/mangrove_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/cherry_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/bamboo_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/crimson_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/warped_fence_gate"
+    },
+    {
+      "tag": "chipped:exile/oak_stairs"
+    },
+    {
+      "tag": "chipped:exile/spruce_stairs"
+    },
+    {
+      "tag": "chipped:exile/birch_stairs"
+    },
+    {
+      "tag": "chipped:exile/jungle_stairs"
+    },
+    {
+      "tag": "chipped:exile/acacia_stairs"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_stairs"
+    },
+    {
+      "tag": "chipped:exile/mangrove_stairs"
+    },
+    {
+      "tag": "chipped:exile/cherry_stairs"
+    },
+    {
+      "tag": "chipped:exile/crimson_stairs"
+    },
+    {
+      "tag": "chipped:exile/warped_stairs"
+    },
+    {
+      "tag": "chipped:exile/oak_railing"
+    },
+    {
+      "tag": "chipped:exile/spruce_railing"
+    },
+    {
+      "tag": "chipped:exile/birch_railing"
+    },
+    {
+      "tag": "chipped:exile/jungle_railing"
+    },
+    {
+      "tag": "chipped:exile/acacia_railing"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_railing"
+    },
+    {
+      "tag": "chipped:exile/mangrove_railing"
+    },
+    {
+      "tag": "chipped:exile/cherry_railing"
+    },
+    {
+      "tag": "chipped:exile/oak_window"
+    },
+    {
+      "tag": "chipped:exile/spruce_window"
+    },
+    {
+      "tag": "chipped:exile/birch_window"
+    },
+    {
+      "tag": "chipped:exile/jungle_window"
+    },
+    {
+      "tag": "chipped:exile/acacia_window"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_window"
+    },
+    {
+      "tag": "chipped:exile/mangrove_window"
+    },
+    {
+      "tag": "chipped:exile/cherry_window"
+    },
+    {
+      "tag": "chipped:exile/crimson_window"
+    },
+    {
+      "tag": "chipped:exile/warped_window"
+    },
+    {
+      "tag": "chipped:exile/oak_shutter"
+    },
+    {
+      "tag": "chipped:exile/spruce_shutter"
+    },
+    {
+      "tag": "chipped:exile/birch_shutter"
+    },
+    {
+      "tag": "chipped:exile/jungle_shutter"
+    },
+    {
+      "tag": "chipped:exile/acacia_shutter"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_shutter"
+    },
+    {
+      "tag": "chipped:exile/mangrove_shutter"
+    },
+    {
+      "tag": "chipped:exile/cherry_shutter"
+    },
+    {
+      "tag": "chipped:exile/crimson_shutter"
+    },
+    {
+      "tag": "chipped:exile/warped_shutter"
+    },
+    {
+      "tag": "chipped:exile/oak_chair"
+    },
+    {
+      "tag": "chipped:exile/spruce_chair"
+    },
+    {
+      "tag": "chipped:exile/birch_chair"
+    },
+    {
+      "tag": "chipped:exile/jungle_chair"
+    },
+    {
+      "tag": "chipped:exile/acacia_chair"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_chair"
+    },
+    {
+      "tag": "chipped:exile/mangrove_chair"
+    },
+    {
+      "tag": "chipped:exile/cherry_chair"
+    },
+    {
+      "tag": "chipped:exile/bamboo_chair"
+    },
+    {
+      "tag": "chipped:exile/crimson_chair"
+    },
+    {
+      "tag": "chipped:exile/warped_chair"
+    },
+    {
+      "tag": "chipped:exile/oak_table"
+    },
+    {
+      "tag": "chipped:exile/spruce_table"
+    },
+    {
+      "tag": "chipped:exile/birch_table"
+    },
+    {
+      "tag": "chipped:exile/jungle_table"
+    },
+    {
+      "tag": "chipped:exile/acacia_table"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_table"
+    },
+    {
+      "tag": "chipped:exile/mangrove_table"
+    },
+    {
+      "tag": "chipped:exile/cherry_table"
+    },
+    {
+      "tag": "chipped:exile/bamboo_table"
+    },
+    {
+      "tag": "chipped:exile/crimson_table"
+    },
+    {
+      "tag": "chipped:exile/warped_table"
+    },
+    {
+      "tag": "chipped:exile/oak_bench"
+    },
+    {
+      "tag": "chipped:exile/spruce_bench"
+    },
+    {
+      "tag": "chipped:exile/birch_bench"
+    },
+    {
+      "tag": "chipped:exile/jungle_bench"
+    },
+    {
+      "tag": "chipped:exile/acacia_bench"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_bench"
+    },
+    {
+      "tag": "chipped:exile/mangrove_bench"
+    },
+    {
+      "tag": "chipped:exile/cherry_bench"
+    },
+    {
+      "tag": "chipped:exile/oak_desk"
+    },
+    {
+      "tag": "chipped:exile/spruce_desk"
+    },
+    {
+      "tag": "chipped:exile/birch_desk"
+    },
+    {
+      "tag": "chipped:exile/jungle_desk"
+    },
+    {
+      "tag": "chipped:exile/acacia_desk"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_desk"
+    },
+    {
+      "tag": "chipped:exile/mangrove_desk"
+    },
+    {
+      "tag": "chipped:exile/cherry_desk"
+    },
+    {
+      "tag": "chipped:exile/oak_drawer"
+    },
+    {
+      "tag": "chipped:exile/spruce_drawer"
+    },
+    {
+      "tag": "chipped:exile/birch_drawer"
+    },
+    {
+      "tag": "chipped:exile/jungle_drawer"
+    },
+    {
+      "tag": "chipped:exile/acacia_drawer"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_drawer"
+    },
+    {
+      "tag": "chipped:exile/mangrove_drawer"
+    },
+    {
+      "tag": "chipped:exile/cherry_drawer"
+    },
+    {
+      "tag": "chipped:exile/bamboo_drawer"
+    },
+    {
+      "tag": "chipped:exile/crimson_drawer"
+    },
+    {
+      "tag": "chipped:exile/warped_drawer"
+    },
+    {
+      "tag": "chipped:exile/bamboo_counter"
+    },
+    {
+      "tag": "chipped:exile/oak_shelf"
+    },
+    {
+      "tag": "chipped:exile/spruce_shelf"
+    },
+    {
+      "tag": "chipped:exile/birch_shelf"
+    },
+    {
+      "tag": "chipped:exile/jungle_shelf"
+    },
+    {
+      "tag": "chipped:exile/acacia_shelf"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_shelf"
+    },
+    {
+      "tag": "chipped:exile/mangrove_shelf"
+    },
+    {
+      "tag": "chipped:exile/cherry_shelf"
+    },
+    {
+      "tag": "chipped:exile/bamboo_shelf"
+    },
+    {
+      "tag": "chipped:exile/crimson_shelf"
+    },
+    {
+      "tag": "chipped:exile/warped_shelf"
+    },
+    {
+      "tag": "chipped:exile/oak_cupboard"
+    },
+    {
+      "tag": "chipped:exile/spruce_cupboard"
+    },
+    {
+      "tag": "chipped:exile/birch_cupboard"
+    },
+    {
+      "tag": "chipped:exile/jungle_cupboard"
+    },
+    {
+      "tag": "chipped:exile/acacia_cupboard"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_cupboard"
+    },
+    {
+      "tag": "chipped:exile/mangrove_cupboard"
+    },
+    {
+      "tag": "chipped:exile/cherry_cupboard"
+    },
+    {
+      "tag": "chipped:exile/bamboo_cupboard"
+    },
+    {
+      "tag": "chipped:exile/crimson_cupboard"
+    },
+    {
+      "tag": "chipped:exile/warped_cupboard"
+    },
+    {
+      "tag": "chipped:exile/oak_wardrobe"
+    },
+    {
+      "tag": "chipped:exile/spruce_wardrobe"
+    },
+    {
+      "tag": "chipped:exile/birch_wardrobe"
+    },
+    {
+      "tag": "chipped:exile/jungle_wardrobe"
+    },
+    {
+      "tag": "chipped:exile/acacia_wardrobe"
+    },
+    {
+      "tag": "chipped:exile/dark_oak_wardrobe"
+    },
+    {
+      "tag": "chipped:exile/mangrove_wardrobe"
+    },
+    {
+      "tag": "chipped:exile/cherry_wardrobe"
+    },
+    {
+      "tag": "chipped:exile/white_curtain"
+    },
+    {
+      "tag": "chipped:exile/orange_curtain"
+    },
+    {
+      "tag": "chipped:exile/magenta_curtain"
+    },
+    {
+      "tag": "chipped:exile/light_blue_curtain"
+    },
+    {
+      "tag": "chipped:exile/yellow_curtain"
+    },
+    {
+      "tag": "chipped:exile/lime_curtain"
+    },
+    {
+      "tag": "chipped:exile/pink_curtain"
+    },
+    {
+      "tag": "chipped:exile/gray_curtain"
+    },
+    {
+      "tag": "chipped:exile/light_gray_curtain"
+    },
+    {
+      "tag": "chipped:exile/cyan_curtain"
+    },
+    {
+      "tag": "chipped:exile/purple_curtain"
+    },
+    {
+      "tag": "chipped:exile/blue_curtain"
+    },
+    {
+      "tag": "chipped:exile/brown_curtain"
+    },
+    {
+      "tag": "chipped:exile/green_curtain"
+    },
+    {
+      "tag": "chipped:exile/red_curtain"
+    },
+    {
+      "tag": "chipped:exile/black_curtain"
+    },
+    {
+      "tag": "chipped:exile/patterned_curtain"
+    },
+    {
+      "tag": "chipped:exile/white_lamp"
+    },
+    {
+      "tag": "chipped:exile/orange_lamp"
+    },
+    {
+      "tag": "chipped:exile/magenta_lamp"
+    },
+    {
+      "tag": "chipped:exile/light_blue_lamp"
+    },
+    {
+      "tag": "chipped:exile/yellow_lamp"
+    },
+    {
+      "tag": "chipped:exile/lime_lamp"
+    },
+    {
+      "tag": "chipped:exile/pink_lamp"
+    },
+    {
+      "tag": "chipped:exile/gray_lamp"
+    },
+    {
+      "tag": "chipped:exile/light_gray_lamp"
+    },
+    {
+      "tag": "chipped:exile/cyan_lamp"
+    },
+    {
+      "tag": "chipped:exile/purple_lamp"
+    },
+    {
+      "tag": "chipped:exile/blue_lamp"
+    },
+    {
+      "tag": "chipped:exile/brown_lamp"
+    },
+    {
+      "tag": "chipped:exile/green_lamp"
+    },
+    {
+      "tag": "chipped:exile/red_lamp"
+    },
+    {
+      "tag": "chipped:exile/black_lamp"
+    },
+    {
+      "tag": "chipped:exile/patterned_lamp"
+    },
+    {
+      "tag": "chipped:exile/white_awning"
+    },
+    {
+      "tag": "chipped:exile/orange_awning"
+    },
+    {
+      "tag": "chipped:exile/magenta_awning"
+    },
+    {
+      "tag": "chipped:exile/light_blue_awning"
+    },
+    {
+      "tag": "chipped:exile/yellow_awning"
+    },
+    {
+      "tag": "chipped:exile/lime_awning"
+    },
+    {
+      "tag": "chipped:exile/pink_awning"
+    },
+    {
+      "tag": "chipped:exile/gray_awning"
+    },
+    {
+      "tag": "chipped:exile/light_gray_awning"
+    },
+    {
+      "tag": "chipped:exile/cyan_awning"
+    },
+    {
+      "tag": "chipped:exile/purple_awning"
+    },
+    {
+      "tag": "chipped:exile/blue_awning"
+    },
+    {
+      "tag": "chipped:exile/brown_awning"
+    },
+    {
+      "tag": "chipped:exile/green_awning"
+    },
+    {
+      "tag": "chipped:exile/red_awning"
+    },
+    {
+      "tag": "chipped:exile/black_awning"
+    },
+    {
+      "tag": "chipped:exile/andesite_paving"
+    },
+    {
+      "tag": "chipped:exile/blackstone_paving"
+    },
+    {
+      "tag": "chipped:exile/brick_paving"
+    },
+    {
+      "tag": "chipped:exile/cobbled_deepslate_paving"
+    },
+    {
+      "tag": "chipped:exile/deepslate_paving"
+    },
+    {
+      "tag": "chipped:exile/diorite_paving"
+    },
+    {
+      "tag": "chipped:exile/granite_paving"
+    },
+    {
+      "tag": "chipped:exile/mud_brick_paving"
+    },
+    {
+      "tag": "chipped:exile/red_sandstone_paving"
+    },
+    {
+      "tag": "chipped:exile/sandstone_paving"
+    },
+    {
+      "tag": "chipped:exile/stone_paving"
+    },
+    {
+      "tag": "chipped:exile/mossy_stone_paving"
+    },
+    {
+      "tag": "chipped:exile/andesite_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/blackstone_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/brick_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/cobbled_deepslate_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/deepslate_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/diorite_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/granite_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/mud_brick_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/red_sandstone_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/sandstone_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/stone_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/mossy_stone_paving_slab"
+    },
+    {
+      "tag": "chipped:exile/andesite_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/blackstone_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/brick_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/cobbled_deepslate_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/deepslate_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/diorite_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/granite_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/mud_brick_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/red_sandstone_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/sandstone_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/stone_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/mossy_stone_paving_stairs"
+    },
+    {
+      "tag": "chipped:exile/andesite_path"
+    },
+    {
+      "tag": "chipped:exile/blackstone_path"
+    },
+    {
+      "tag": "chipped:exile/brick_path"
+    },
+    {
+      "tag": "chipped:exile/cobbled_deepslate_path"
+    },
+    {
+      "tag": "chipped:exile/deepslate_path"
+    },
+    {
+      "tag": "chipped:exile/diorite_path"
+    },
+    {
+      "tag": "chipped:exile/granite_path"
+    },
+    {
+      "tag": "chipped:exile/mud_brick_path"
+    },
+    {
+      "tag": "chipped:exile/red_sandstone_path"
+    },
+    {
+      "tag": "chipped:exile/sandstone_path"
+    },
+    {
+      "tag": "chipped:exile/stone_path"
+    },
+    {
+      "tag": "chipped:exile/mossy_stone_path"
+    }
+  ]
+}

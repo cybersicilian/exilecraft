@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "mcwpaths:diorite_crystal_floor_path",
+    "mcwpaths:diorite_flagstone_path",
+    "mcwpaths:diorite_running_bond_path",
+    "mcwpaths:diorite_strewn_rocky_path",
+    "mcwpaths:diorite_windmill_weave_path"
+  ]
+}

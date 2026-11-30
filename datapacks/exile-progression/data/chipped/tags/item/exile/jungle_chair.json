@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "candlelight:jungle_chair",
+    "furniture:jungle_desk_chair",
+    "handcrafted:jungle_chair",
+    "kaleidoscope_cookery:chair_jungle",
+    "kaleidoscope_cookery:cook_stool_jungle"
+  ]
+}
