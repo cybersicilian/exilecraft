@@ -137,6 +137,10 @@ dependencies {
         localRuntime 'maven.modrinth:5m2kV8xK:zd7xJnqO'
         localRuntime 'maven.modrinth:LNytGWDc:UjX6dr61'
         localRuntime 'maven.modrinth:7KCNsGPM:AmBZCjMo'
+        // Exile Compat, as in the pack: its NTGL_CONFIG_LISTING patch is how NTGL finds each gun's config (#1072), so
+        // the gun GameTests check that path. Not transitive: its MixinSquared (only for the Sable patches) comes from
+        // a repository this build doesn't declare.
+        localRuntime('com.cybersicilian.exile.compat:exile_compat:0.1.0') { transitive = false }
     }
 
     // Immersive Armors 1.7.7+1.21.1 (Modrinth eE2Db4YU, version LSCebAiM: the file pack/mods pins). Optional: only
