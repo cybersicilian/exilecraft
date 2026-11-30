@@ -84,9 +84,12 @@ public final class StationGameTest {
         for (int i = 0; i < Grindstone.CRANKS - 1; i++) {
             use(helper, worker);
         }
-        helper.assertTrue(dropped(helper).isEmpty(), "still on the wheel one crank short");
+        // the wheel's own state, not loose items nearby: a neighbouring test's drops can land in range (#1103)
+        helper.assertTrue(!Worktop.get(helper.getLevel(), at(helper), Grindstone.WHEEL).isEmpty(),
+                "still on the wheel one crank short");
         use(helper, worker);
-        List<ItemStack> parts = dropped(helper);
+        helper.assertTrue(Worktop.get(helper.getLevel(), at(helper), Grindstone.WHEEL).isEmpty(), "off the wheel");
+        List<ItemStack> parts = dropped(helper).stream().filter(s -> s.getItem() instanceof IMaterialItem).toList();
         helper.assertTrue(parts.size() == 3, "head, handle and binding, got " + parts);
         assertPart(helper, parts, "pick_head", "tconstruct:copper");
         assertPart(helper, parts, "tool_handle", "tconstruct:wood");

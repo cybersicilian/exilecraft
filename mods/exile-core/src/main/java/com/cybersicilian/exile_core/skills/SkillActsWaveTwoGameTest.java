@@ -4,9 +4,7 @@ import static com.cybersicilian.exile_core.skills.SkillsGameTest.gains;
 
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.ExileCore;
-import com.cybersicilian.exile_core.api.MockPlayers;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
-import io.redspace.ironsspellbooks.api.events.SpellHealEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,7 +26,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The second wave of 30-skill XP sources (#915): milking, mounting a trophy, an Iron's heal on another player; and a
+ * The second wave of 30-skill XP sources (#915): milking, mounting a trophy (an Iron's heal on another player is in
+ * {@code compat.irons.WardingHealGameTest}); and a
  * machine driven 60 m (a minecart here, as a train or Offroad car would be) training Exploration and Engineering (#956).
  */
 @GameTestHolder(ExileCore.MODID)
@@ -56,15 +55,6 @@ public final class SkillActsWaveTwoGameTest {
             var level = helper.getLevel();
             NeoForge.EVENT_BUS.post(new BlockEvent.EntityPlaceEvent(
                     BlockSnapshot.create(level.dimension(), level, helper.absolutePos(at)), Blocks.AIR.defaultBlockState(), p));
-        });
-    }
-
-    @GameTest(template = "empty")
-    public static void healingAnotherPlayerTrainsWarding(GameTestHelper helper) {
-        var ally = MockPlayers.join(helper, "sk_patient");
-        gains(helper, "sk_healer", Skill.WARDING, 1, p -> {
-            NeoForge.EVENT_BUS.post(new SpellHealEvent(p, ally, 8f, null));
-            MockPlayers.leave(ally);
         });
     }
 
