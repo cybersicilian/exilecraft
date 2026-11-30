@@ -1779,6 +1779,10 @@ Defaults applied, Ian to confirm; the row-by-row table is in `docs/inspiration/2
    Engineering 5 do those jobs), its kiln (the pit kiln and Core's kiln fire clay), its clay plate and its clay armour
    (rule 6). Its porcelain and coloured bricks are looks of the brick job, in one Chipped group, with their own recipes
    off. Ceramics is not in the manifest yet, so adding it with these rows is its own issue.
+   **Superseded (#856, 30 Nov):** Ceramics stays out. Meadow's wooden bucket already carries water and milk at Act 0
+   and breaks on lava (letsdo ledger), so the clay bucket would be a second way (rule 1); and Ceramics 1.9.0 needs
+   Slime Knights' Mantle, which shares the mod id `mantle` with Neo Tinkers' Neo Mantle (27 Mantle classes it calls
+   are missing there), so the two cannot load together. See "Mod verdicts, wave 3 mods-b" 12.
 
 ## Dungeons and Taverns: acts, rings and loot (#569)
 
@@ -2379,3 +2383,83 @@ Ian: "Can we extend genetics to crops so I can be monsanto?", then "Let's start 
   seed, so a hybrid can't be kept by replanting) and Create's harvesters all agree.
 - **Resource crops carry no genes.** Mystical Agriculture and Agradditions are excluded in the crop kind's data, so
   genes never multiply ore essence (finite world).
+
+
+## Mod verdicts, wave 3 mods-b
+
+The small mods of #274 Parts 2, 4 and 5 (DESIGN-CALLS "Games and mods, 29 Nov") wired in, with Ceramics (#776). Content
+rows are written by `tools/progression/generators/_waves/fit_wave3_mods_b.py` (re-run it with `--index` after a mod
+update). One call per mod; each names the mod's one verb.
+
+1. **Mouse Tweaks (#882): keep.** Verb: moving items by drag and scroll in the screens we keep. Client only, no
+   content, defaults kept. Its one risk is the 1x1 inventory and pack frames; that look goes to the playtest (#672).
+2. **Create: Train Perspective (#883): keep.** Verb: the camera leans with the train you ride. Client only, no
+   content. Budget: one camera transform per frame while seated on a train, so no row of the #36 budget moves
+   (`BOOT-TEST.md` fps table); measured with the rest in #344.
+3. **Better Clouds (#884): keep, in place of Simple Clouds.** Verb: clouds with volume, the weather you can see
+   coming. Simple Clouds was never pinned, so nothing leaves. Client only. Budget: it replaces vanilla's cloud pass
+   rather than adding one, and its distance follows view distance, so the 12-chunk budget holds (`BOOT-TEST.md` fps
+   table). Under the pack shader it keeps drawing (Iris support on by default); its Complementary Reimagined preset is
+   chosen at the playtest (#672), since its config file format is the mod's own and a wrong one resets.
+4. **Simple Backups (#885): keep, server only.** Verb: the world backs itself up. Full backups every two hours, 12
+   kept (one day back), 40 GB cap, one after the last player leaves, no chat line (feedback stays diegetic). Partial
+   backup types are off: they need their full backup kept, and the keep count deletes oldest first. Retune the timer
+   and cap once the host and the world's size are known.
+5. **Snow Under Trees (#879): keep, defaults kept.** Verb: snow lies under the canopy as well as in the open, by the
+   season. Checked against the jar: the generated half is a biome modifier (snowy biomes only); the live half runs on
+   random ticks only while `level.isRaining()`, then asks Serene Seasons whether this spot is cold enough this
+   sub-season and melts by its melt chance. Defaults fit, so no config file ships. The live half barely runs under
+   Weather, Storms & Tornadoes (vanilla's world-wide rain is off most of the time, #510); routing it through Core's
+   `Sky` is a follow-up, not a blocker. Pinned on both sides, since it registers a biome modifier type.
+6. **Nyf's Spiders (#887): try, behaviour only.** Verb: spiders climb walls and ceilings as spiders do. No content
+   and no rows. Its mixin targets vanilla's `Spider` class, so cave spiders and any modded spider that extends it climb
+   too; mobs with their own classes keep their own movement. Defaults kept. What would end the trial: its 3D path
+   finder costing server ticks where spiders crowd (spawners, the Splinter Matriarch's brood), checked at #672.
+7. **Chalk (#877): keep, Act 0.** Verb: marks on any block face, notes friends leave each other (idea 11). The stick
+   comes from calcite or the Wake's chalk stone (`exile_wilderness:chalk`), one for one in the grid: our recipe takes
+   both, so the Chalk Downs feed it as the inspiration wave asked. The chalk box stays (it carries eight sticks and
+   draws from them); its Create-cardboard recipe is a second recipe for one output (rule 1) and is off. Chalk 2 dyes
+   the one stick by component, so the sixteen coloured 1.x sticks and mark blocks are hidden (kept only so old worlds
+   load). Its chest loot (a few sticks in villages and dungeons) stays: an Act 0 item. Supplementaries' blackboard
+   is a different job (a drawn picture on one block), so both stay.
+8. **Fairy Lighting (#878): keep, Act 1.** Verb: decor strung between two points (lights, bunting, letters,
+   garlands). No other mod hangs a line between two blocks, so nothing merges. Each light and pennant is a look on
+   the one string and is dyed in the grid. Its oil, candle and incandescent lanterns also place as lamps: those are
+   looks of the lamp job Macaw's owns (decor 4-6), kept because they are the string's own lights. The ladder has no
+   recipe (a creative reach helper) and is hidden. Act 1 from its iron and gold nuggets; glowstone is only the
+   optional twinkle (Act 4), checked in its recipe code (`FLCraftingRecipes`: glowstone is an auxiliary ingredient).
+9. **Banner Flags (#880): keep.** Verb: a banner flies from a pole as a waving flag; hunt banners fly over a town,
+   as #299 planned. A data pack in a NeoForge jar: no items, one mechanic row. Its own hidden trigger advancements run
+   its functions and stay; the visible "Gurkis Datapacks" tab of tips is hidden (rule 4: the Ledger explains), by
+   overriding its nine `gurkis` advancements with no display and an impossible criterion. Cost: a tick function that
+   runs every tick and walks the flag item displays every seventh; fine for a town's flags, checked at #672.
+10. **Fast Item Frames (#881): keep.** Verb: an item frame dyed or made invisible, drawn cheaply, for museum labels
+   and shop counters (#365). Frames stay vanilla's items (Act 0 at the carpentry bench, glow frames Act 1); the
+   mod's two block ids are the placed form and are hidden. More Culling already culls frames; this goes further by
+   baking them, so it sits in the fps table as a gain.
+11. **Mannequins (#886): try, Act 0.** Verb: armour and held items shown in a pose you set, and a training dummy you
+   strike to try a swing. The XP check passes from the jar: the mannequin is a block entity; its one entity type
+   (`mannequins:dummy`) is built only on the client to draw it and is never added to a server level, so no
+   `LivingIncomingDamageEvent` reaches Core's skills and no orb drops (Core cancels orbs anyway, `VanillaXpRemoval`).
+   The statue is the mannequin's stone look, not a second job; Supplementaries' statue (a player figure holding an
+   item) stays beside it. Rule 1 says one armour display: the vanilla armour stand keeps its row while Mannequins is a
+   release candidate (never leave a hole); when the trial passes, the stand's recipe goes, replaced by the mannequin.
+   Its pose editor is a screen, allowed as a tool's settings (rule 4), like the Chipped benches.
+12. **Ceramics (#856): cut, not added.** The clay bucket's verb, water carried before iron, is already Meadow's
+   wooden bucket (Act 0, planks, breaks on lava), which #776's call missed; one mod per job (rule 1). It also cannot
+   load: Ceramics 1.9.0 (the only NeoForge 1.21.1 build) requires Slime Knights' Mantle, and the pack's Neo Mantle
+   (Neo Tinkers' library) registers the same mod id `mantle` but lacks 27 of the Mantle classes Ceramics calls
+   (`BlockEntityPacket`, the deferred-register holders and more), so pinning both is a duplicate-mod crash and
+   pinning either alone breaks one. Its other pieces were already cut by #776. Reopen only if Neo Tinkers moves to
+   upstream Mantle.
+13. **Nuclear Radiation, borrowed (#875): the dose rule lands in Core's sickness, the Geiger counter is next.** The
+   mod stays out (its HUD is a second meter); its model comes in. A fifth sickness, radiation sickness, from a new
+   exposure trigger `radiating`: each source block entity in range gives `activity / distance²` a second, halved by
+   every block on the line between (lead blocks, concrete and water three times), rule `body/Radiation` in
+   exile-rules. Source: Oritech's reactor fuel ports (`#exile_core:exposure/radioactive`; Oritech is the one fission
+   reactor, Act 8), activity 0.03: about 30 s on top of an unshielded port, 5 min at three blocks. Protection: worn
+   `#exile_core:radiation_shielding`, which Tinkers lead lining counts as (one lined piece, a tenth of the dose), the
+   same hook as Resonance shielding. Cure: a town healer, like Resonance sickness (another system than its source);
+   effects: slower healing, less stamina, nausea. Draft numbers (rule 10). The Block of Redstone's cell sickness
+   (Hunger and Weakness near a charged cell) now stops for a player wearing radiation shielding, as the earlier call
+   "Cell sickness and lead lining" planned; it stays its own effect, since cells are plain blocks the scan never sees.

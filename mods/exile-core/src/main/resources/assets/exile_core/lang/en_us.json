@@ -55,6 +55,7 @@
   "exile_core.body.sickness.lung_sickness": "Lung sickness",
   "exile_core.body.sickness.infection": "Infection",
   "exile_core.body.sickness.resonance_sickness": "Resonance sickness",
+  "exile_core.body.sickness.radiation_sickness": "Radiation sickness",
   "block.exile_core.cooks_table": "Cook's Table",
   "item.exile_core.rot": "Rot",
   "block.exile_core.salt_pan": "Salt Pan",
