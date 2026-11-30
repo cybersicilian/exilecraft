@@ -2147,3 +2147,7 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
 1. **Schematic Energistics (#866): keep.** Verb: the schematicannon prints from the ME network and autocrafts what is
    missing. Its recipe needs only AE2 parts (Act 7), so Act 8 is held by Engineering 55 at the engineering bench:
    copying a build stays Create's schematics, and mass printing from storage comes a step after the network opens.
+2. **Ars Creo (#862): keep, Starbuncle Wheel cut.** Verb: a moving contraption casts (turrets, jars and braziers that
+   ride). The wheel is a second rotation source (rule 1), cut by a recipe rule on its id, which also catches Create Ars
+   Nouveau's copy of that recipe. The wave proposed Act 6, but the mod adds no item to gate: a turret on a contraption
+   works from the first turret, so the ledger says Act 3. It fills no Act 6 cell.

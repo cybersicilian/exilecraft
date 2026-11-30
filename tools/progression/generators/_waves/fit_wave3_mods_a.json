@@ -1,6 +1,9 @@
 {
  "written": [
+  "datapacks/exile-progression/data/exile_core/exile/recipe_rules/ars_creo.json",
+  "docs/progression/ledger/ars.csv",
   "docs/progression/ledger/storage.csv",
+  "docs/progression/matrix/ars.json",
   "docs/progression/matrix/storage.json"
  ]
 }

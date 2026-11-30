@@ -62,6 +62,33 @@ def fit_schematic_energistics(d):
         leaf="a sink: it spends the network's stock on builds")}})
     return len(rows)
 
+# ---------------------------------------------------------------- Ars Creo (ars, #862)
+
+AC = "ars_creo"
+
+
+@fit(AC, "ars_creo")
+def fit_ars_creo(d):
+    rows = [row(AC, "mechanic:ars_creo_contraptions", "Spell turrets, Source jars and braziers on contraptions",
+                "mechanic", 3, "A spell turret (Act 3) mounted on a Create contraption", "", "arcana", LEVEL[3],
+                notes="Keep. Verb: a moving contraption casts: a drill train's turret breaks or harvests as it goes, "
+                "jars on board feed it, a brazier rides along. Its display sources show jar and turret state on "
+                "Create display boards. Reachable with the first turret (Act 3); it adds no item to gate"),
+            cut_row(AC, f"{AC}:starbuncle_wheel", "Starbuncle Wheel", "block", "create:kinetics (water wheels, "
+                    "windmills, engines)", "rule 1: a second rotation source (a starbuncle running a wheel); "
+                    "Create's own generators make rotation")]
+    W.write_rules(AC, remove=[f"{AC}:starbuncle_wheel"], outputs_=[f"{AC}:starbuncle_wheel"])
+    W.write_ledger("ars", rows, {AC})
+    W.write_matrix("ars", AC, {"name": "Ars Creo", "subsystems": {"contraptions": sub(
+        "Spells on contraptions: turrets, jars and braziers that ride", "magic", 3,
+        "Ars' turrets, Source jars and ritual braziers keep working on a moving Create contraption, so a drill rig "
+        "or a train casts its spells as it goes: magic rooted in Create's machines.",
+        [take("ars_nouveau:glyphs", "host", "the turrets and the spells inscribed in them"),
+         take("ars_nouveau:source", "power", "Source jars carried on the contraption"),
+         take("create:contraptions", "host", "pistons, bearings, carts and trains that carry them")],
+        leaf="spells cast in the world: a verb, not a resource")}})
+    return len(rows)
+
 # ---------------------------------------------------------------- main
 
 
