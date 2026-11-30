@@ -251,12 +251,9 @@ placeholders, as everywhere else.
   home).
 - **Bonus:** +20% mount speed; mounts tire 30% slower.
 
-## Bench (one line each, for a later wave)
+## Bench
 
-- **Helm:** steering Create Aeronautics ships and airships. Read the wind, dock without a bump, ram.
-- **Pest Control:** stomping silverfish, endermites and Spawn's ants. Stomp-kills, bait, nest finding.
-- **Stargazing:** looking at the night sky through a spyglass. Tell the time, read the moon's effect on mobs, spot
-  falling stars.
+Helm, Pest Control and Stargazing are drafted in full in [wave 2](skills-niche-2.md), with twelve more.
 
 ## Collision check
 
