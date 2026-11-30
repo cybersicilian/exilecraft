@@ -2,6 +2,30 @@
   "family": "bosses",
   "about": "The world stack and the bosses that live in it: Tectonic and Terralith shape the overworld, Incendium, Amplified Nether and Nullscape the other dimensions, YUNG's and LTAB place the structures, Mowzie's adds the Act 4-5 overworld bosses, and Lootr makes every chest per player. Structures feed the rest through their loot (act materials and coins) and their places.",
   "mods": {
+    "witherreincarnated": {
+      "name": "Wither: Reincarnated",
+      "subsystems": {
+        "wither_fight": {
+          "name": "The Wither's fight, reworked",
+          "pillar": "fight",
+          "act": 7,
+          "role": "Turns the Act 7 boss into a fight of phases: terrain-wrecking, a laser, a shield-stunned charge, deflectable skulls and possessed undead, in Frontier's altar arena.",
+          "takes": [
+            {
+              "from": "minecraft:bosses",
+              "via": "host",
+              "what": "the vanilla Wither it reworks, and its Nether Star"
+            },
+            {
+              "from": "exile_frontier:bosses",
+              "via": "place",
+              "what": "the fortress altar arena and its summon"
+            }
+          ],
+          "leaf": "a fight: the Nether Star it drops reaches Act 7 through minecraft:bosses"
+        }
+      }
+    },
     "mes": {
       "name": "MES - Moog's End Structures",
       "subsystems": {
