@@ -38,5 +38,7 @@ jobs:
           fi
       - name: Every pillar has a verb at every act, every material a job (tier ladder)
         run: python3 tools/progression/check_ladder.py --check
+      - name: Every later-tier problem has several orthogonal roads (problem register)
+        run: python3 tools/progression/check_problems.py --check
       - name: Pack-audit regression tests
         run: python3 -m unittest discover -s tools/pack-audit -p 'test_*.py' -v

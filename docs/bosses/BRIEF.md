@@ -33,6 +33,9 @@ planning pass (one agent per boss); `README.md` is the index and the cross-boss 
 2. **One signature verb per boss.** Each boss teaches the group one thing no other boss on the ladder asks of them
    (jump the ring, keep moving, break line of sight, fight in the dark, read a rhythm...). Name it in one line. Two
    bosses with the same verb are a collision, like two materials with the same role.
+   The verb is the lesson, not the tool: state its lever as a condition the boss checks (a flue with no open air,
+   cold water on white-hot metal), so at least two lenses can meet it (hand, contraption, spell, servant).
+   `docs/progression/README.md` rule 13; #1130.
 3. **Memorable, substantial, epic and challenging (Ian, 29 Nov 2026).** Each fight is an event the group talks
    about afterwards, not a health bar with a few attacks.
    - **A set piece.** At least one moment players will remember: the arena transforms, the boss does something only

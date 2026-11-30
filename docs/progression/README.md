@@ -97,6 +97,8 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 1. **One mod.** Nothing is done two ways at the same act. A second machine may run the same recipe faster; nothing may
    make the same output from a different recipe, or do the same job by a different system. Record every cut in the
    ledger with `replaced_by`. Check `tools/encyclopedia/src/design.md` "Redundancy audit" and "Audit, 2026-11-28".
+   Rule 1 governs recipes and processing jobs (how inputs become an output). It does not limit sources (mine, farm,
+   breed, trade, loot, salvage) or the roads through a problem, which rule 13 asks to be many.
 2. **Verbs, not numbers.** A later tier must bring a new verb, trait or place. Pure stat-tier items (a +1 tier of the
    same machine with bigger numbers only) are cut or merged, or the ledger records the verb that justifies them.
 3. **Logical completion and congruency.** A variant exists across every family it belongs to; siblings share tags,
@@ -144,6 +146,26 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
     and later content sits further out in the rings, rarer early, or needs a material that is easier later. A
     `recipe_skills` rule is `"hard": true` where a lock is the point. Content is spread over the acts by the pacing
     overlay (`pacing.json`, below), which also moves rows the ledger placed before their own materials.
+13. **Many roads to every problem** (Ian, 2026-11-30: "For each 'problem' - especially at later tiers - you should
+    consider having multiple orthogonal ways to approach solving that problem for players, and ideally facilitate
+    emergent and creative gameplay"). A problem is an obstacle or goal the player faces (a hazard to survive, a place
+    to reach, a boss to beat, a gate to open), not a production job. From Act 4 each problem has roads from at least
+    two lenses, from Act 7 three: fight, magic, summon, alchemy, tech, build, move, gear, stealth, husbandry, people,
+    knowledge. Each road uses its own system's verb, never the same item by another recipe (that is rule 1's). For
+    emergence:
+    - **Test the condition, not the key.** A hazard, gate or boss lever checks a property (heat, dose, air,
+      vibration, a flue open to the air, a quantity of rotation or current delivered) through Exile Core's shared
+      quantities, so any system that changes the property answers it, including ones nobody planned.
+    - **A boss's verb is its lesson; how the group does it is open** (`docs/bosses/BRIEF.md` rules 2 and 5). Its
+      arena rule tells cheese (skipping the fight: pillaring out of reach, digging out) from creativity (a pack
+      system used inside the arena at its honest cost) and allows the second.
+    - **Roads differ in cost, not worth.** One may be slower, riskier or dearer; none is a trap, and none makes the
+      others pointless.
+
+    The register is [problems.json](problems.json), one entry per problem with its test and roads;
+    `tools/progression/check_problems.py` (CI runs it with `--check`) fails a problem short of lenses unless its
+    `gap` names the issue that fixes it, and writes [problems.md](problems.md). A family that adds a later-tier
+    hazard, boss, place or gate adds its row.
 
 ## How changes are made (mechanisms)
 
