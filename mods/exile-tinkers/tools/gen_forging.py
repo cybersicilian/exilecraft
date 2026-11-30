@@ -88,12 +88,12 @@ DROPPED = ["exile_tinkers.forging.too_cold"] + [f"exile_tinkers.forging.move.{m}
                                            "needs_ingots", "no_parts", "already_worked", "done", "cooled",
                                            "wrong_bath", "quenched", "quenched_unread", "cracked")]
 
+# Exile Core's Heat.at answers first (a lit Kiln Hatch, the Blast Furnace hearth, #exile_core:heat/* tags); these rows
+# are the fallback for blocks that don't know their own heat. The vanilla furnace and blast furnace are retired (#416).
 HEAT_SOURCES = [
     {"block": "minecraft:campfire", "state": {"lit": "true"}, "heat": "fire"},
     {"block": "minecraft:soul_campfire", "state": {"lit": "true"}, "heat": "fire"},
-    {"block": "minecraft:furnace", "state": {"lit": "true"}, "heat": "fire"},
     {"block": "minecraft:smoker", "state": {"lit": "true"}, "heat": "fire"},
-    {"block": "minecraft:blast_furnace", "state": {"lit": "true"}, "heat": "hot"},
     {"block": "minecraft:lava", "heat": "hot"},
     {"block": "minecraft:lava_cauldron", "heat": "hot"},
     {"block": "create:blaze_burner", "state": {"blaze": "smouldering"}, "heat": "fire"},
