@@ -10,11 +10,17 @@ Tables:
   (`["foraging", "alchemy"]`): each skill named gets the whole award. The same holds in `exile/act_xp`.
 - `exile/act_xp/<mod>.json`: XP for acts that aren't a block (a cast, a hunt, a breeding). Core's own acts
   (`exile_core:hunt`, `breed`, `shear`, `mend`, `horn`, `charge`, `enchant`) are fired by `event/SkillActs` (#548).
-  Niche skills' acts (`exile_core:fall`, `eat`, `pet`, `dig`, `swim`, ... 37 in all) are fired by `event/NicheActs`
-  (events) and `event/NicheTicks` (once a second: distances, darkness, storms, hunger) and paid from
-  `act_xp/niche.json`. Core systems credit theirs through `NicheActs.credit` at their own success point (landfill,
+  Niche skills' acts (`exile_core:fall`, `eat`, `pet`, `dig`, `swim`, ... 69 in all, training 67 of the 76) are fired
+  by `event/NicheActs` (events) and `event/NicheTicks` (once a second: distances, darkness, storms, hunger) and paid
+  from `act_xp/niche.json`. Core systems credit theirs through `NicheActs.credit` at their own success point (landfill,
   clay forming, kilns, the home rescan's `house/HomeCollections`, Talk, quick stack); Curios supplies worn
-  accessories (`NicheActs.provideWornAccessory`). Niche skills still without a hook: #1000 (other mods), #1008 (systems not built yet).
+  accessories (`NicheActs.provideWornAccessory`). `event/NicheMakes` covers making, reading and trading (stonecutter,
+  loom, smoker and other menus through `mixin/CraftedByActMixin`; dye crafts; books, with `NicheMakes.firstTime` for
+  "never before" lists; piglin barters, `mixin/PiglinBarterMixin`; keg and barrel batches via `Vessels.batchDone`'s
+  act). `event/NicheMods` covers other mods with no compile dependency (#1000): Lootr's looted stat, `#exile_core:hats`
+  on the head or Curios head slot, GraveStone graves (`#exile_core:niche/graves`), Lili's Pottery glaze, and entry
+  points that `@Pseudo` mixins (`MelodyPlayMixin`, `CreateTrainStopMixin`, `compat.computercraft.TurtleCommandMixin`),
+  Exile Commons' `ExposureSurveys` and Exile Legends' `RoadsManager.arrive` call. Still without a hook: #1008.
 - `tags/item/weapons/{blades,blunt,polearms}.json` (all train Warrior; the kind picks Warrior's moves),
   `tags/item/weapons/guns.json` (shots with one in hand train Gunnery), `tags/entity_type/projectiles/thrown.json`
   (Throwing) and `projectiles/guns.json` (rounds, Gunnery): combat class. Modded entries are `required: false`, so a

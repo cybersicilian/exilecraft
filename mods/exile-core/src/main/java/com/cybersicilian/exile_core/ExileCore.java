@@ -126,6 +126,8 @@ public final class ExileCore {
         game.register(new com.cybersicilian.exile_core.event.SkillActs());
         game.register(new com.cybersicilian.exile_core.event.NicheActs());
         game.register(new com.cybersicilian.exile_core.event.NicheTicks());
+        game.register(new com.cybersicilian.exile_core.event.NicheMakes());
+        game.register(new com.cybersicilian.exile_core.event.NicheMods());
         game.register(new SkillEffects());
         game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
         com.cybersicilian.exile_core.world.DimensionLocks.init(game);

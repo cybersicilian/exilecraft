@@ -2,7 +2,7 @@
   "skill": "programming",
   "area": "odd",
   "discovered": "New skill: Programming. It works on your machine.",
-  "trained_by": "a CC: Tweaked computer or turtle running a program you wrote, once per program per day when it runs clean (the run, with the author kept on the file), and CC:C Bridge's Animatronic running your poses.",
+  "trained_by": "a CC: Tweaked turtle you placed at work (its commands, at most every 30 s; CC keeps no author on a program, so the turtle's owner stands in).",
   "stations": "None",
   "root": {
     "name": "Programming",

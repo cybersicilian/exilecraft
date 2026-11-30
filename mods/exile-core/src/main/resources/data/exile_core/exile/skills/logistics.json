@@ -2,7 +2,7 @@
   "skill": "logistics",
   "area": "odd",
   "discovered": "New skill: Logistics. Things arrive. You get the credit.",
-  "trained_by": "a Create package you addressed reaching its box, and a train schedule you wrote finishing a run (Create's package and schedule events). Engineering still trains on building.",
+  "trained_by": "a Create train you assembled reaching a stop on its schedule (the schedule's stop; Create keeps no schedule author or package sender, so the train's owner stands in). Engineering still trains on building.",
   "stations": "None",
   "root": {
     "name": "Logistics",

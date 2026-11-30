@@ -2,7 +2,7 @@
   "skill": "fermentation",
   "area": "odd",
   "discovered": "New skill: Fermentation. You've taught yeast to work for you. It does not know.",
-  "trained_by": "taking a finished batch from the Brewin' and Chewin' keg or Vinery's barrel (the keg's output). Cooking also trains on fermenting. Carousing trains on drinking it.",
+  "trained_by": "a batch you set finishing in the Brewin' and Chewin' keg or Vinery's barrel (the batch's end). Cooking also trains on fermenting. Carousing trains on drinking it.",
   "stations": "None",
   "root": {
     "name": "Fermentation",

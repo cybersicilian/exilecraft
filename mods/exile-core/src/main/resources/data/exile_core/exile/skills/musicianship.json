@@ -2,7 +2,7 @@
   "skill": "musicianship",
   "area": "odd",
   "discovered": "New skill: Musicianship. You've learned three chords. The neighbours have learned to leave.",
-  "trained_by": "playing a song through on an Immersive Melodies instrument outside a fight, more for a song you've never played (the song's end). Performance trains in a fight.",
+  "trained_by": "striking up a song on an Immersive Melodies instrument outside a fight, more for a song you've never played (the song's start; the mod tracks its end only on the client). Performance trains in a fight.",
   "stations": "None",
   "root": {
     "name": "Musicianship",
