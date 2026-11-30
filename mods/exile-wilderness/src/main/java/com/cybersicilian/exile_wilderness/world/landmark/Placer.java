@@ -19,6 +19,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.loot.LootTable;
+import com.cybersicilian.exile_wilderness.world.decor.DecorPalettes;
+import java.util.Map;
 
 /**
  * Writes a landmark's blocks in local coordinates (x right, z forward, y up from the origin), rotated to the piece's
@@ -184,6 +186,31 @@ public final class Placer {
         if (chunkBox.isInside(p)) {
             level.setBlock(p, container, 2);
             RandomizableContainer.setBlockEntityLootTable(level, rnd, p, table);
+        }
+    }
+
+    /** Template vars for this landmark's decor picks ({@code wood}, {@code stone}), over the palette's own. */
+    Map<String, String> decorVars = Map.of();
+
+    public Placer vars(Map<String, String> vars) {
+        this.decorVars = Map.copyOf(vars);
+        return this;
+    }
+
+    /**
+     * A decor block for a style's role ({@link DecorPalettes}, #602), facing a local direction (null: as the palette
+     * has it), or {@code fallback} when the palette has nothing installed for the role.
+     */
+    public BlockState decor(ResourceLocation style, String role, Direction localFacing, RandomSource rnd, BlockState fallback) {
+        BlockState s = DecorPalettes.state(style, role, decorVars, localFacing == null ? null : turn(localFacing), rnd);
+        return s == null ? fallback : s;
+    }
+
+    /** Places a decor block for a style's role at a local position; see {@link #decor(ResourceLocation, String, Direction, RandomSource, BlockState)}. */
+    public void decor(ResourceLocation style, String role, int x, int y, int z, Direction localFacing, RandomSource rnd, BlockState fallback) {
+        BlockPos p = world(x, y, z);
+        if (chunkBox.isInside(p)) {
+            level.setBlock(p, decor(style, role, localFacing, rnd, fallback), 2);
         }
     }
 
