@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 15:33 MST, by local-agent-mode-eng-journal: Terramity's pink_fairy client crash (#668) was a stale dist jar built before the fairy commit; the source is fine, nothing removed. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 15:35 MST, by local-agent-mode-eng-journal: Energy wires and facades rebuilt as Exile Core's own blocks (one exile_core:wire_bundle: four colours that never join, 10,000 FE/t per connection, wrench-set sides, redstone breaker, four facade kinds); Ender IO and End… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -226,6 +226,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-30 15:35 MST** · local-agent-mode-eng-journal · `h-ee1f47` — Energy wires and facades rebuilt as Exile Core's own blocks (one exile_core:wire_bundle: four colours that never join, 10,000 FE/t per connection, wrench-set sides, redstone breaker, four facade kinds); Ender IO and Ender Core left the pack; ledger, matrix (e… **Next:** Client look at the wires and facades (#1252). **Issues:** opened #1252; closed #1230.
 - **2026-11-30 15:33 MST** · local-agent-mode-eng-journal · `h-a7d6bb` — Terramity's pink_fairy client crash (#668) was a stale dist jar built before the fairy commit; the source is fine, nothing removed.
 - **2026-11-30 14:35 MST** · local-agent-mode-eng-journal · `h-6feb50` — Worn tools don't place (#1229): Exile Core's gear/WornPlacement stops a block item that gained durability in use (a loose rock, flint or cobblestone worn as a hammerstone) from placing, via RightClickBlock setUseItem(FALSE) so the knapping strike still runs. **Next:** Nothing left for #1229. **Issues:** opened #1229; closed #1229.
 - **2026-11-30 14:34 MST** · local-agent-mode-eng-journal · `h-5a9212` — The crafting stump comes from a crafting mat, not a recipe. **Next:** At the #632 boot: peel a log, make the mat, lay it, and check that the stump faces you and the first-stump hint and lead step fire. **Issues:** opened #1243.
