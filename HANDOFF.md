@@ -58,7 +58,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-Head mugs (#307): branch claude/head-mugs adds craftable cosmetic mugs. Crafting rejects heads with custom components other than player profiles to avoid losing their data. Integrated Core build and Gradle tests passed before the latest main merge; GameTests could not start because the shared game-slot lock is outside this sandbox. The visual review and guard GameTest remain open.
+Head mugs (#307): branch claude/head-mugs adds craftable cosmetic mugs. Crafting rejects heads with custom components other than player profiles to avoid losing their data. Integrated Core build and Gradle tests passed after the latest main merge; GameTests could not start because the shared game-slot lock is outside this sandbox. The visual review and guard GameTest remain open.
 
 2026-11-30: **Mystical Agriculture covers the pack's own materials.** Exile Core's MA plugin (`compat/mysticalagriculture`) registers 35 resource crops from one generated table (`mystical_crops.py`, run by the MA generator): Undergarden, Aether, Exile Frontier, Alex's Caves, Goety, Oritech, Create, Tinkers, ChemLib, Big Cannons and Iron's Spells materials, graded like MA's peers (Act 9 metals on Agradditions' insanium). MA's rubber crop is open (`c:rubbers`), resource crops are year-round, insanium crops pay Farming XP. Design in `docs/progression/families/nature.md`, "The pack's own crops"; open: [#1010](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1010) (materials with no item yet), [#1011](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1011) (in-game check at a full boot).
 
