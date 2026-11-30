@@ -551,6 +551,12 @@
     "Asterales",
     "Asteraceae"
   ],
+  "Cepaea": [
+    "Animalia",
+    "Gastropoda",
+    "Stylommatophora",
+    "Helicidae"
+  ],
   "Ceratotherium": [
     "Animalia",
     "Mammalia",
@@ -634,6 +640,12 @@
     "Magnoliopsida",
     "Gentianales",
     "Rubiaceae"
+  ],
+  "Colchicum": [
+    "Plantae",
+    "Liliopsida",
+    "Liliales",
+    "Colchicaceae"
   ],
   "Convallaria": [
     "Plantae",
@@ -2818,6 +2830,12 @@
     "Umbrae",
     "Famulares",
     "Vexatoridae"
+  ],
+  "Viburnum": [
+    "Plantae",
+    "Magnoliopsida",
+    "Dipsacales",
+    "Viburnaceae"
   ],
   "Vicanus": [
     "Animalia",

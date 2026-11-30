@@ -39,6 +39,8 @@ public final class ExileCompat {
     public static final String ARS = "ars_nouveau";
     /** Neo Vitae: the altar speaks Liquid Resonance (compat/vitae, #384). */
     public static final String VITAE = "neovitae";
+    /** ParCool: its stamina type is Exile's meter (compat/movement). */
+    public static final String PARCOOL = "parcool";
 
     private ExileCompat() {}
 
@@ -71,6 +73,7 @@ public final class ExileCompat {
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);
         if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // a lich has no bodily needs (#669)
+        if (mods.isLoaded(PARCOOL)) com.cybersicilian.exile_core.compat.movement.ParCoolStamina.init(modBus);
         // The Resonance pool is Iron's mana bar (#284); its scroll recycling moves to the one cauldron (#216).
         if (mods.isLoaded("irons_spellbooks")) {
             com.cybersicilian.exile_core.compat.irons.IronsResonance.init(game);

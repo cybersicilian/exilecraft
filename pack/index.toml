@@ -286,7 +286,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "04b03457233c6c9a9946fba5f31f9c9b615f17e5542372456c0e1df7c8104c66"
+hash = "eb589eba9cab8ab7b310dcd4efbe0748cfd3a0ad490c9560b6018e3c16a30583"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -393,6 +393,10 @@ file = "config/immersive_portals.json"
 hash = "9048dd6c24161cdbeb032cd4614c13b8cc9dd02bc0829a8cee54c5bcf36d7b2a"
 
 [[files]]
+file = "config/immersive_weathering-common.toml"
+hash = "5636d0b9c29534507900435859693e22c78556459a20a7defb7b8d3df1884435"
+
+[[files]]
 file = "config/irons_spellbooks-server.toml"
 hash = "5bd633c8fa8168b94a8d22c5bb0d53eb88088fba5e14aeac50288cde57ced51c"
 
@@ -425,6 +429,18 @@ file = "config/oritech-common.toml"
 hash = "9987168d6d7ffc8964d41d1d7ae92e5724c331f799680dfe3b67de13c2220a72"
 
 [[files]]
+file = "config/paraglider-common.toml"
+hash = "335e6833a6a1f077581b7f326a634176497bd36537021dc35f2bfce1998ac5c5"
+
+[[files]]
+file = "config/paraglider-server.toml"
+hash = "3a53550855b22d89e3e59d7b0b4a26b6195c86be2c368c756826af6c90f82f03"
+
+[[files]]
+file = "config/parcool-server.toml"
+hash = "918219a2924ddf627a5f1759be465ee83d5632d7aaf978fe9947af065f4d1649"
+
+[[files]]
 file = "config/particlerain/config.json"
 hash = "97793f6d17ca887f4f4a42f99aaa85a3f60fd5f8b7183ba1085aebb1a9d56ebb"
 
@@ -438,7 +454,7 @@ hash = "b65cce3378485415100947dd114e38c28c202b3cc3a29d4dfa1d108e3e681b79"
 
 [[files]]
 file = "config/quark-common.toml"
-hash = "7736f6f2dafda1f94fb6b79247f9b189c09e2cee2546d9067acaa6323e695c71"
+hash = "cd511899db348f484809cea00b1c812e2335c0f28c99994f706102b3d55b08d1"
 
 [[files]]
 file = "config/railways-server.toml"
@@ -459,6 +475,10 @@ hash = "665d686c1db45d75f9929547ca3578bbdf72244c6d0abfdc0fa7b8f2c9681b95"
 [[files]]
 file = "config/sable-server.toml"
 hash = "b56b169d0f244b32f0c9a9b58e70669c78f6a8b529b9f1e56fe2ffc028b8fa3f"
+
+[[files]]
+file = "config/seamless_loading_screen.json"
+hash = "971d0ea6caeca441f26ce393546f88988f954345ed9dfd5356ccb7ac5457e61d"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"
@@ -688,6 +708,11 @@ hash = "f3ab8f1de5571de21ab2247fcfedef8a2bf40dcf0b2ac9e90d39689a20b9e7b4"
 metafile = true
 
 [[files]]
+file = "mods/autumnity.pw.toml"
+hash = "4b272e27bc83062b9e5af6c597b002bad58088f1aba0f14736f30ca37c40d959"
+metafile = true
+
+[[files]]
 file = "mods/azimuth-api.pw.toml"
 hash = "a14aa30b199bcc4fb3b382327be7cabb22ce03d8e780f68c3b8307136f0589d7"
 metafile = true
@@ -855,6 +880,11 @@ metafile = true
 [[files]]
 file = "mods/complicated-bees.pw.toml"
 hash = "1ca9fef9210fb4eec4e4203ccb531a4e9821e067e52767beee139e519a72e551"
+metafile = true
+
+[[files]]
+file = "mods/configurable.pw.toml"
+hash = "dcd40eb17aefa2335e200f44114967260f5b5bc3dbae4e426c19dabcc89a6019"
 metafile = true
 
 [[files]]
@@ -1098,11 +1128,6 @@ hash = "10d3389f72e8e8f78518f5b6786ccec4e62dbad117491d2970e8e1f75e390251"
 metafile = true
 
 [[files]]
-file = "mods/create-ornithopter-glider.pw.toml"
-hash = "60c1fc541d1f0b66489fa9e01ca1134a4173eb7fd33063951762d466c4d920d3"
-metafile = true
-
-[[files]]
 file = "mods/create-pantographs-and-wires.pw.toml"
 hash = "601229dee391c9a16ad43a64318d2b6ff5b4c403582ef394bbd0568991218d43"
 metafile = true
@@ -1200,6 +1225,11 @@ metafile = true
 [[files]]
 file = "mods/cull-leaves.pw.toml"
 hash = "a9b9623c952949837c1c6827b94b5969241c44825483a901cad12fcda12d40e9"
+metafile = true
+
+[[files]]
+file = "mods/cultural-delights.pw.toml"
+hash = "07405961487e4b3d3c094205097b204e4ac18b7205374813201d07a22f6f531c"
 metafile = true
 
 [[files]]
@@ -1615,6 +1645,11 @@ metafile = true
 [[files]]
 file = "mods/immersive-ui.pw.toml"
 hash = "4a5e7ba2003a7c5df99905c4952c43e011f7b29a7fad9e20457a76a72e92fde2"
+metafile = true
+
+[[files]]
+file = "mods/immersive-weather-renewed.pw.toml"
+hash = "a58a37f8dbd119032390fd1f6794d7b2f9a71c69c4e10e3b5a8b99e71bd9c852"
 metafile = true
 
 [[files]]
@@ -2068,6 +2103,11 @@ hash = "6514f98b34602b789fc2dbcafe7a67468d1c94d74965a0142a79b7ab23628a9a"
 metafile = true
 
 [[files]]
+file = "mods/paragliders.pw.toml"
+hash = "c323e7a690fc87db51353a7106e275d89e3947826070c0b02c3a4717361dde63"
+metafile = true
+
+[[files]]
 file = "mods/parcool.pw.toml"
 hash = "8877dd7cdcf5937785bad93aa6c35c575be2372ff82bb9322288328ed696fb90"
 metafile = true
@@ -2190,6 +2230,11 @@ metafile = true
 [[files]]
 file = "mods/scholar.pw.toml"
 hash = "dba3f7968ab168ac443542ad28e3d4df82cc941a045eadf43b18a82207d82998"
+metafile = true
+
+[[files]]
+file = "mods/seamless-loading-screen.pw.toml"
+hash = "1d8cade30558d813a56021bbad054063b9d9f184896e596bd6517186b687b1e2"
 metafile = true
 
 [[files]]

@@ -198,6 +198,16 @@ dependencies {
         localRuntime 'maven.modrinth:BOCJKD49:SHNibBGE'
         localRuntime 'maven.modrinth:G1hIVOrD:x99nCLTm'
     }
+    // The one stamina wheel (compat/movement; Ian, 2026-11-29: "Paraglider early, cut glider"). Paragliders 21.1.5
+    // (project esqWA0aQ, version tkTruHIA; GPL-3.0) finds its plugin by annotation; ParCool 4.0.2.0 (project Fsvx2bdR,
+    // version kMBO0X7s; GPL-3.0) gets the exile_core:stamina type. Soft: only compat/movement names their classes. In
+    // the dev run only with -PwithMovement.
+    compileOnly 'maven.modrinth:esqWA0aQ:tkTruHIA'
+    compileOnly 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
+    if (project.hasProperty('withMovement')) {
+        localRuntime 'maven.modrinth:esqWA0aQ:tkTruHIA'
+        localRuntime 'maven.modrinth:Fsvx2bdR:kMBO0X7s'
+    }
     // Iron's Spells (compileOnly above) also winds a Resonance cell from its mana bar (compat/irons).
     // Plain JUnit for logic with no Minecraft types, such as the HUD strip's layout (#678).
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'

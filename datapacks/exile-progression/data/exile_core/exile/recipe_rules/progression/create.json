@@ -64,6 +64,7 @@
     "create:splashing/dirty_gold_dust",
     "create:splashing/dirty_iron_dust",
     "create:splashing/dirty_tungsten_dust",
-    "create:splashing/dirty_zinc_dust"
+    "create:splashing/dirty_zinc_dust",
+    "create:sweet_roll"
   ]
 }

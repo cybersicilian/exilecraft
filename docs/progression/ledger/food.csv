@@ -1808,3 +1808,169 @@ rusticdelight,rusticdelight:spring_rolls,Spring Rolls,item,1,"Cooking pot: dough
 rusticdelight,rusticdelight:potato_slices,Potato Slices,item,1,Cutting board with a dagger: a potato,farmersdelight:cutting_board,cooking,5,keep,none,,"Food row: 40 kcal, tier raw"
 rusticdelight,rusticdelight:baked_potato_slices,Baked Potato Slices,item,1,"Campfire, smoker or furnace: potato slices (or a baked potato on the board)",minecraft:campfire,cooking,5,keep,none,,"Food row: 70 kcal, tier campfire"
 rusticdelight,rusticdelight:potato_salad,Potato Salad,item,1,"By hand: potato, onion, milk and an egg in a bowl",exile:kitchen,cooking,5,keep,none,,"Food row: 350 kcal, tier cooked"
+culturaldelights,culturaldelights:*,,block,1,"Fallback: Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Fallback for every Cultural Delights id; specific rows below. Its job: world cuisines from five new crops (cucumber, eggplant, beans, avocado, lemon) plus agave and mint"
+culturaldelights,culturaldelights:*avocado_l*,,block,3,Avocado tree wood and leaves (jungles),,logging,15,keep,none,,Wood set; request: Every Compat completes it (#88)
+culturaldelights,culturaldelights:*avocado_wood,,block,3,Avocado tree wood,,logging,15,keep,none,,
+culturaldelights,culturaldelights:*lemon_l*,,block,1,Lemon tree wood and leaves (savannas),,logging,5,keep,none,,Wood set; request: Every Compat completes it (#88)
+culturaldelights,culturaldelights:*lemon_wood,,block,1,Lemon tree wood,,logging,5,keep,none,,
+culturaldelights,culturaldelights:fruiting_*_leaves,,block,1,Fruiting leaves: right-click to pick the fruit,,farming,5,keep,none,,
+culturaldelights,culturaldelights:*_crate,,block,1,Nine of a crop in a crate (storage block),exile:workbench,,,keep,none,,Corn crate merged (row above)
+culturaldelights,culturaldelights:*beanstalk*,,block,1,Beanstalk wood: grown from magic beans,,logging,5,keep,none,,Full wood set with raft; request: Every Compat completes it (#88)
+culturaldelights,culturaldelights:*brick_counter,,block,1,"Bricks, ash or silt bricks",exile:masonry_table,construction,5,keep,none,,"Furniture: kitchen counter, value 4; request: exile_core:kitchen/appliances tag"
+culturaldelights,culturaldelights:corn_cob,Corn Cob,item,0,Merged,,,,merge,datapack,farm_and_charm:corn,"Farm & Charm owns corn (Let's Do family, 30+ recipes); CD recipes take #c:crops/corn"
+culturaldelights,culturaldelights:corn_kernels,Corn Kernels,item,0,Merged,,,,merge,datapack,farm_and_charm:kernels,CD recipes take #culturaldelights:corn_kernels (= F&C kernels); kernel recipes removed
+culturaldelights,culturaldelights:corn_cob_crate,Corn Cob Crate,block,0,Merged,,,,merge,datapack,farm_and_charm:corn_bag,Recipes removed
+culturaldelights,culturaldelights:wild_corn,Wild Corn,block,0,Merged,,,,merge,datapack,farm_and_charm:wild_corn,CD wild corn biome modifier off (neoforge:none); F&C's wild corn grows in plains
+culturaldelights,culturaldelights:corn,Corn,block,0,Merged,,,,merge,datapack,farm_and_charm:corn_crop,Crop block; no seed reaches it once the cob is merged
+culturaldelights,culturaldelights:butter,Butter,item,1,Merged,,,,merge,datapack,farm_and_charm:butter,"Butter is #c:butter (F&C, 19 uses); CD butter recipe removed, its recipes take #c:butter"
+culturaldelights,culturaldelights:cheese_wheel,Cheese Wheel,item,1,Merged,,,,merge,datapack,brewinandchewin:flaxen_cheese_wheel,B&C flaxen cheese is the pack's cheese; CD keg/vat cheese removed
+culturaldelights,culturaldelights:cheese_block,Block of Cheese,block,1,Merged,,,,merge,datapack,brewinandchewin:flaxen_cheese_wheel,Recipes removed
+culturaldelights,culturaldelights:cheese_wedge,Cheese Wedge,item,1,Merged,,,,merge,datapack,brewinandchewin:flaxen_cheese_wedge,Cutting recipes removed
+culturaldelights,culturaldelights:beer,Beer,item,1,Merged,,,,merge,datapack,brewinandchewin:beer,Vat recipe removed
+culturaldelights,culturaldelights:vodka,Vodka,item,1,Merged,,,,merge,datapack,brewinandchewin:vodka,Vat recipe removed
+culturaldelights,culturaldelights:mead,Mead,item,1,Merged,,,,merge,datapack,brewinandchewin:mead,Vat recipe removed
+culturaldelights,culturaldelights:rum,Rum,item,1,Merged,,,,merge,datapack,brewinandchewin:saccharine_rum,Vat recipe removed
+culturaldelights,culturaldelights:bloody_mary,Bloody Mary,item,1,Merged,,,,merge,datapack,brewinandchewin:bloody_mary,Vat recipe removed
+culturaldelights,culturaldelights:apple_cider,Apple Cider,item,1,Merged,,,,merge,datapack,farmersdelight:apple_cider,Vat recipe removed (FD cider precedent)
+culturaldelights,culturaldelights:wine,Wine,item,1,Merged,,,,merge,datapack,vinery:red_wine,Vinery owns wine (aged bottles); vat recipe removed
+culturaldelights,culturaldelights:glow_wine,Glow Wine,item,1,Merged,,,,merge,datapack,vinery:glowing_wine,Vat recipe removed
+culturaldelights,culturaldelights:marshmallow,Marshmallow,item,1,Merged,,,,merge,datapack,create_confectionery:marshmallow,Recipes removed
+culturaldelights,culturaldelights:marshmallow_on_a_stick,Marshmallow on a Stick,item,1,Merged,,,,merge,datapack,create_confectionery:marshmallow_on_a_stick,Recipe removed
+culturaldelights,culturaldelights:caramelized_marshmallow_on_a_stick,Caramelized Marshmallow on a Stick,item,1,Merged,,,,merge,datapack,create_confectionery:caramelized_marshmellow_on_a_stick,Made in code from the stick by a campfire; no stick reaches it
+culturaldelights,culturaldelights:squid,Squid,item,1,Merged,,,,merge,datapack,oceansdelight:tentacles,CD replaces vanilla squid loot; vanilla loot (ink) is restored; Ocean's Delight owns squid (Miner's squid is cut)
+culturaldelights,culturaldelights:glow_squid,Glow Squid,item,1,Merged,,,,merge,datapack,oceansdelight:tentacles,As squid
+culturaldelights,culturaldelights:cooked_squid,Cooked Squid,item,1,Merged,,,,merge,datapack,minersdelight:baked_tentacles,Smelting recipes removed
+culturaldelights,culturaldelights:raw_calamari,Raw Calamari,item,1,Merged,,,,merge,datapack,oceansdelight:tentacles,Cutting recipes removed; calamari roll takes #c:foods/tentacles
+culturaldelights,culturaldelights:cooked_calamari,Cooked Calamari,item,1,Merged,,,,merge,datapack,minersdelight:baked_tentacles,Smelting recipes removed
+culturaldelights,culturaldelights:cinnamon,Cinnamon,item,1,Merged,,,,merge,datapack,expandeddelight:cinnamon,Expanded Delight's cinnamon tree is the source; jungle-log cuttings removed; recipes take #c:dusts/cinnamon
+culturaldelights,culturaldelights:ginger,Ginger,item,1,Merged,,,,merge,datapack,ubesdelight:ginger,CD has no ginger source; ginger beer takes #c:crops/ginger
+culturaldelights,culturaldelights:sunflower_seeds,Sunflower Seeds,item,1,Merged,,,,merge,datapack,spawn:sunflower_seeds,CD has no source for its seeds
+culturaldelights,culturaldelights:salt,Salt,item,0,Merged into ChemLib salt,,,,merge,config,chemlib:sodium_chloride_dust,Almost Unified's salt group already covers #c:dusts/salt (loot and worldgen unification on): every CD salt output becomes ChemLib salt
+culturaldelights,culturaldelights:cooking_oil,Cooking Oil,item,1,Four sunflowers in a bottle; a bottle of Diesel plant oil,exile:kitchen,cooking,5,retag,datapack,,"Kept as the kitchen bottle of the one plant oil: beverages/culturaldelights.json maps it to 250 mB of createdieselgenerators:plant_oil (spout fills, drain empties). #c:cooking_oil is the recipe tag"
+culturaldelights,culturaldelights:acid,Acid,item,1,No source,,,,hide,none,,"Vat-only, no job; hidden from EMI"
+culturaldelights,culturaldelights:charred_marshmallow_on_a_stick,Charred Marshmallow on a Stick,item,1,No source,,,,hide,none,,Made in code from a merged item; hidden from EMI
+culturaldelights,culturaldelights:bamboo_mat,,item,1,No source,,,,hide,none,,No recipe or loot in the jar; hidden from EMI
+culturaldelights,culturaldelights:smoked_corn,Smoked Corn,item,1,No source,,,,hide,none,,No recipe or loot in the jar; hidden from EMI
+culturaldelights,culturaldelights:fried_eggplant_pasta,,item,1,No source,,,,hide,none,,No recipe or loot in the jar; hidden from EMI
+culturaldelights,culturaldelights:avocado_bundle,Avocado Bundle,item,1,No source,,,,hide,none,,No recipe or loot in the jar; hidden from EMI
+culturaldelights,culturaldelights:avocado_leaf_carpet,,item,1,No source,,,,hide,none,,No recipe or loot in the jar; hidden from EMI
+culturaldelights,culturaldelights:vat,Vat,block,-,Cut: the keg is the one fermenter,,,,cut,datapack,brewinandchewin:keg,"Vat recipe and every aging/* vat recipe removed; CD's unique drinks are keg recipes (cold keg for chilling, warm for distilling)"
+culturaldelights,recipe:culturaldelights:tofu/*,,recipe,-,Tofu stand-ins for meat,,,,cut,datapack,the meat recipe of each dish,Nine second routes to dishes that already have one (rule 1)
+culturaldelights,"recipe:culturaldelights:{cooking/milk_from_beans,cooking/raw_pasta,baking/eggplant_parmesan}",,recipe,-,Second routes,,,,cut,datapack,"the first route (milk bucket, FD raw pasta, the parmesan feast)",Removed by same-path files
+culturaldelights,"recipe:culturaldelights:aging/fermenting/{poisonous_potato,rotten_tomato}",,recipe,-,Vat spoilage routes,,,,cut,datapack,Exile Core spoilage,Second source of spoiled food
+culturaldelights,recipe:culturaldelights:pie_crust_alt,,recipe,1,Wheat around a milk (FD's own pie crust),exile:kitchen,cooking,5,recipe,datapack,,CD's override of farmersdelight:pie_crust needs CD butter (merged); this path carries FD's recipe until that override is lifted
+culturaldelights,culturaldelights:cucumber,Cucumber,item,1,Wild cucumbers in swamps (Settling); summer crop,,farming,5,keep,none,,Cucumbers extend CropBlock: Right Click Harvest picks them
+culturaldelights,culturaldelights:cucumber_seeds,Cucumber Seeds,item,1,Wild cucumbers in swamps (Settling); summer crop,,farming,5,keep,none,,Cucumbers extend CropBlock: Right Click Harvest picks them
+culturaldelights,culturaldelights:cut_cucumber,Cut Cucumber,item,1,Wild cucumbers in swamps (Settling); summer crop,,farming,5,keep,none,,Cucumbers extend CropBlock: Right Click Harvest picks them
+culturaldelights,culturaldelights:eggplant,Eggplant,item,3,Wild eggplants in jungles (Frontier); summer and autumn crop,,farming,15,keep,none,,Eggplants extend CropBlock: Right Click Harvest picks them
+culturaldelights,culturaldelights:white_eggplant,White Eggplant,item,3,Wild eggplants in jungles (Frontier); summer and autumn crop,,farming,15,keep,none,,Eggplants extend CropBlock: Right Click Harvest picks them
+culturaldelights,culturaldelights:eggplant_seeds,Eggplant Seeds,item,3,Wild eggplants in jungles (Frontier); summer and autumn crop,,farming,15,keep,none,,Eggplants extend CropBlock: Right Click Harvest picks them
+culturaldelights,culturaldelights:cut_eggplant,Cut Eggplant,item,3,Wild eggplants in jungles (Frontier); summer and autumn crop,,farming,15,keep,none,,Eggplants extend CropBlock: Right Click Harvest picks them
+culturaldelights,culturaldelights:beans,Beans,item,1,Wild beans in dark forests and swamps (Settling); spring and summer crop,,farming,5,keep,none,,Bean vines climb a rope or stick; picked by right-click like FD tomatoes (RCH blacklisted for them)
+culturaldelights,culturaldelights:bean_pod,Bean Pod,item,1,Wild beans in dark forests and swamps (Settling); spring and summer crop,,farming,5,keep,none,,Bean vines climb a rope or stick; picked by right-click like FD tomatoes (RCH blacklisted for them)
+culturaldelights,culturaldelights:avocado,Avocado,item,3,Avocado trees in jungles (Frontier); fruit on fruiting leaves,,farming,15,keep,none,,Request: nature family adds a Dynamic Trees species (Garnished nut tree precedent)
+culturaldelights,culturaldelights:avocado_pit,Avocado Pit,item,3,Avocado trees in jungles (Frontier); fruit on fruiting leaves,,farming,15,keep,none,,Request: nature family adds a Dynamic Trees species (Garnished nut tree precedent)
+culturaldelights,culturaldelights:avocado_sapling,Avocado Sapling,item,3,Avocado trees in jungles (Frontier); fruit on fruiting leaves,,farming,15,keep,none,,Request: nature family adds a Dynamic Trees species (Garnished nut tree precedent)
+culturaldelights,culturaldelights:cut_avocado,Cut Avocado,item,3,Avocado trees in jungles (Frontier); fruit on fruiting leaves,,farming,15,keep,none,,Request: nature family adds a Dynamic Trees species (Garnished nut tree precedent)
+culturaldelights,culturaldelights:lemon,Lemon,item,1,Lemon trees in savannas (Settling); fruit on fruiting leaves,,farming,5,keep,none,,Request: nature family adds a Dynamic Trees species
+culturaldelights,culturaldelights:lemon_sapling,Lemon Sapling,item,1,Lemon trees in savannas (Settling); fruit on fruiting leaves,,farming,5,keep,none,,Request: nature family adds a Dynamic Trees species
+culturaldelights,culturaldelights:agave,Agave,item,1,Wild agave in savannas (Settling),,farming,5,keep,none,,Tequila's base; alchemy ingredient
+culturaldelights,culturaldelights:mint,Mint,item,1,Wild mint on mountains (Settling highlands),,farming,5,keep,none,,Mojito and curry herb; alchemy ingredient
+culturaldelights,culturaldelights:cucumbers,Cucumbers,block,1,"Crop, wild plant or pot",,farming,5,keep,none,,Seasons: culturaldelights:seasons/* tags; skill_xp/culturaldelights.json pays farming XP
+culturaldelights,culturaldelights:wild_cucumbers,Wild Cucumbers,block,1,"Crop, wild plant or pot",,farming,5,keep,none,,Seasons: culturaldelights:seasons/* tags; skill_xp/culturaldelights.json pays farming XP
+culturaldelights,culturaldelights:eggplants,Eggplants,block,3,"Crop, wild plant or pot",,farming,15,keep,none,,Seasons: culturaldelights:seasons/* tags; skill_xp/culturaldelights.json pays farming XP
+culturaldelights,culturaldelights:white_eggplants,,block,3,"Crop, wild plant or pot",,farming,15,keep,none,,Seasons: culturaldelights:seasons/* tags; skill_xp/culturaldelights.json pays farming XP
+culturaldelights,culturaldelights:wild_eggplants,Wild Eggplants,block,3,"Crop, wild plant or pot",,farming,15,keep,none,,Seasons: culturaldelights:seasons/* tags; skill_xp/culturaldelights.json pays farming XP
+culturaldelights,culturaldelights:budding_beans,Budding Beans,block,1,"Crop, wild plant or pot",,farming,5,keep,none,,Seasons: culturaldelights:seasons/* tags; skill_xp/culturaldelights.json pays farming XP
+culturaldelights,culturaldelights:rope_beans,,block,1,"Crop, wild plant or pot",,farming,5,keep,none,,Seasons: culturaldelights:seasons/* tags; skill_xp/culturaldelights.json pays farming XP
+culturaldelights,culturaldelights:stick_beans,,block,1,"Crop, wild plant or pot",,farming,5,keep,none,,Seasons: culturaldelights:seasons/* tags; skill_xp/culturaldelights.json pays farming XP
+culturaldelights,culturaldelights:wild_beans,Wild Beans,block,1,"Crop, wild plant or pot",,farming,5,keep,none,,Seasons: culturaldelights:seasons/* tags; skill_xp/culturaldelights.json pays farming XP
+culturaldelights,culturaldelights:potted_agave,Potted Agave,block,1,"Crop, wild plant or pot",,farming,5,keep,none,,
+culturaldelights,culturaldelights:potted_mint,Potted Mint,block,1,"Crop, wild plant or pot",,farming,5,keep,none,,
+culturaldelights,culturaldelights:potted_avocado_sapling,,block,3,"Crop, wild plant or pot",,farming,15,keep,none,,
+culturaldelights,culturaldelights:fruiting_avocado_leaves,Fruiting Avocado Leaves,block,3,Fruiting leaves (jungles): right-click to pick the fruit,,farming,15,keep,none,,
+culturaldelights,culturaldelights:bean_bag,Bag of Beans,block,1,Nine beans in a bag (storage block),exile:workbench,,,keep,none,,
+culturaldelights,culturaldelights:magic_beans,Magic Beans,item,1,"Beans, a fermented spider eye, an amethyst shard and glow berries",exile:workbench,farming,5,recipe,datapack,,Rule 8: the emerald became glow berries. Grows a beanstalk (a climbable wood source). Twilight Forest's magic beans do a different job; both kept
+culturaldelights,culturaldelights:beanstalk_cabinet,Beanstalk Cabinet,block,1,Beanstalk planks,exile:carpentry_bench,construction,5,keep,none,,"Furniture: kitchen storage, value 4 (furniture/culturaldelights.json); request: exile_core:kitchen/storage tag"
+culturaldelights,culturaldelights:oven,Oven,block,1,"Bricks, stone bricks and iron",exile:masonry_table,construction,5,keep,none,,"A kitchen oven (culturaldelights:baking). Furniture: stove, value 7. Kept for its unique bakes; its duplicate oven routes to FD, B&C and Create dishes are removed (request). Design call: one oven"
+culturaldelights,culturaldelights:salt_block,Salt Block,block,0,Salt deposits in dripstone caves,,mining,1,keep,none,,Salt spikes grow on salt blocks under dripstone over water: a slow renewable salt
+culturaldelights,culturaldelights:salt_spike,Salt Spike,block,0,Grows on salt blocks,,mining,1,keep,none,,Create crushing and milling give salt (AU makes it ChemLib)
+culturaldelights,culturaldelights:corn_dough,Corn Dough,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 100 kcal, tier raw"
+culturaldelights,culturaldelights:raw_sausage,Raw Sausage,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier raw"
+culturaldelights,culturaldelights:smoked_eggplant,Smoked Eggplant,item,3,Smoker,minecraft:smoker,cooking,1,keep,none,,"Food row: 450 kcal, tier campfire"
+culturaldelights,culturaldelights:smoked_white_eggplant,Smoked White Eggplant,item,3,Smoker,minecraft:smoker,cooking,1,keep,none,,"Food row: 200 kcal, tier campfire"
+culturaldelights,culturaldelights:smoked_cut_eggplant,Smoked Cut Eggplant,item,3,Smoker,minecraft:smoker,cooking,1,keep,none,,"Food row: 220 kcal, tier campfire"
+culturaldelights,culturaldelights:smoked_tomato,Smoked Tomato,item,0,Smoker,minecraft:smoker,cooking,1,keep,none,,"Food row: 150 kcal, tier campfire"
+culturaldelights,culturaldelights:cooked_sausage,Cooked Sausage,item,0,Campfire or Furnace or Smoker,minecraft:campfire,cooking,1,keep,none,,"Food row: 300 kcal, tier campfire"
+culturaldelights,culturaldelights:popcorn,Popcorn,item,0,Campfire or Furnace or Smoker,minecraft:campfire,cooking,1,keep,none,,"Food row: 60 kcal, tier campfire"
+culturaldelights,culturaldelights:tortilla,Tortilla,item,0,Campfire or Furnace or Smoker,minecraft:campfire,cooking,1,keep,none,,"Food row: 250 kcal, tier campfire"
+culturaldelights,culturaldelights:tortilla_chips,Tortilla Chips,item,0,Assembled from parts or Cutting board,exile:kitchen,cooking,1,keep,none,,"Food row: 120 kcal, tier campfire"
+culturaldelights,culturaldelights:tofu,Tofu,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 400 kcal, tier cooked"
+culturaldelights,culturaldelights:refried_beans,Refried Beans,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
+culturaldelights,culturaldelights:fried_potato,Fried Potato,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier cooked"
+culturaldelights,culturaldelights:creamed_corn,Creamed Corn,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 450 kcal, tier cooked"
+culturaldelights,culturaldelights:elote,Elote,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 500 kcal, tier cooked"
+culturaldelights,culturaldelights:poached_eggplants,Poached Eggplants,item,3,Cooking pot,exile:kitchen,cooking,15,keep,none,,"Food row: 600 kcal, tier cooked"
+culturaldelights,culturaldelights:lemonade,Lemonade,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 150 kcal, tier cooked"
+culturaldelights,culturaldelights:buttered_toast,Buttered Toast,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 300 kcal, tier cooked"
+culturaldelights,culturaldelights:avocado_toast,Avocado Toast,item,3,Assembled from parts,exile:kitchen,cooking,15,keep,none,,"Food row: 300 kcal, tier cooked"
+culturaldelights,culturaldelights:cheese_cracker,Cheese Cracker,item,1,The oven,exile:kitchen,cooking,5,keep,none,,"Food row: 80 kcal, tier cooked"
+culturaldelights,culturaldelights:cinnamon_cracker,Cinnamon Cracker,item,1,The oven,exile:kitchen,cooking,5,keep,none,,"Food row: 80 kcal, tier cooked"
+culturaldelights,culturaldelights:wafer,Wafer,item,1,The oven,exile:kitchen,cooking,5,keep,none,,"Food row: 80 kcal, tier cooked"
+culturaldelights,culturaldelights:chips_with_cheese,Chips with Cheese,item,1,The oven,exile:kitchen,cooking,5,keep,none,,"Food row: 450 kcal, tier cooked"
+culturaldelights,culturaldelights:cheesy_chip_wrap,Cheesy Chip Wrap,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 600 kcal, tier cooked"
+culturaldelights,culturaldelights:pork_wrap,Pork Wrap,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 750 kcal, tier cooked"
+culturaldelights,culturaldelights:chicken_taco,Chicken Taco,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 750 kcal, tier cooked"
+culturaldelights,culturaldelights:fish_taco,Fish Taco,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 750 kcal, tier cooked"
+culturaldelights,culturaldelights:empanada,Empanada,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 450 kcal, tier cooked"
+culturaldelights,culturaldelights:hot_dog,Hot Dog,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 750 kcal, tier cooked"
+culturaldelights,culturaldelights:corn_dog,Corn Dog,item,1,Cooking pot,exile:kitchen,cooking,5,keep,none,,"Food row: 550 kcal, tier cooked"
+culturaldelights,culturaldelights:snag,Snag,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 600 kcal, tier cooked"
+culturaldelights,culturaldelights:mutton_sandwich,Mutton Sandwich,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 750 kcal, tier cooked"
+culturaldelights,culturaldelights:eggplant_burger,Eggplant Burger,item,3,Assembled from parts,exile:kitchen,cooking,15,keep,none,,"Food row: 900 kcal, tier cooked"
+culturaldelights,culturaldelights:hearty_salad,Hearty Salad,item,3,Assembled from parts,exile:kitchen,cooking,15,keep,none,,"Food row: 550 kcal, tier cooked"
+culturaldelights,culturaldelights:popcorn_bucket,Popcorn Bucket,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 450 kcal, tier cooked"
+culturaldelights,culturaldelights:rice_ball,Rice Ball,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 220 kcal, tier cooked"
+culturaldelights,culturaldelights:egg_roll,Egg Roll,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 400 kcal, tier cooked"
+culturaldelights,culturaldelights:midori_roll,Midori Roll,item,3,Assembled from parts,exile:kitchen,cooking,15,keep,none,,"Food row: 1000 kcal, tier cooked"
+culturaldelights,culturaldelights:midori_roll_slice,Midori Roll Slice,item,3,Cutting board,exile:kitchen,cooking,15,keep,none,,"Food row: 500 kcal, tier cooked"
+culturaldelights,culturaldelights:chicken_roll,Chicken Roll,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 1200 kcal, tier cooked"
+culturaldelights,culturaldelights:chicken_roll_slice,Chicken Roll Slice,item,1,Cutting board,exile:kitchen,cooking,5,keep,none,,"Food row: 600 kcal, tier cooked"
+culturaldelights,culturaldelights:tropical_roll,Tropical Roll,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 500 kcal, tier cooked"
+culturaldelights,culturaldelights:pufferfish_roll,Pufferfish Roll,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 500 kcal, tier cooked"
+culturaldelights,culturaldelights:calamari_roll,Calamari Roll,item,1,Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 500 kcal, tier cooked"
+culturaldelights,culturaldelights:pickle,Pickle,item,1,Assembled from parts or Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 40 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:cut_pickle,Cut Pickle,item,1,Cutting board,exile:kitchen,cooking,5,keep,none,,"Food row: 20 kcal, tier cooked"
+culturaldelights,culturaldelights:pickled_egg,Pickled Egg,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 200 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:lemon_muffin,Lemon Muffin,item,1,The oven,exile:kitchen,cooking,5,keep,none,,"Food row: 400 kcal, tier cooked"
+culturaldelights,culturaldelights:chocolate_muffin,Chocolate Muffin,item,1,The oven,exile:kitchen,cooking,5,keep,none,,"Food row: 400 kcal, tier cooked"
+culturaldelights,culturaldelights:rustic_loaf_slice,Slice of Rustic Loaf,item,1,Cutting board,exile:kitchen,cooking,5,keep,none,,"Food row: 160 kcal, tier cooked"
+culturaldelights,culturaldelights:rustic_loaf,Rustic Loaf,item,1,The oven or Assembled from parts,exile:kitchen,cooking,5,keep,none,,"Food row: 1300 kcal, tier cooked"
+culturaldelights,culturaldelights:ice_cream,Ice Cream,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 350 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:ginger_beer,Ginger Beer,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 150 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:cola,Cola,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 150 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:vinegar,Vinegar,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 20 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:tequila,Tequila,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 150 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:gin,Gin,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 150 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:brandy,Brandy,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 170 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:whiskey,Whiskey,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 170 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:lemon_liqueur,Lemon Liqueur,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 200 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:butterbeer,Butterbeer,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 300 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:mojito,Mojito,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 200 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:margarita,Margarita,item,1,Keg,brewinandchewin:keg,cooking,5,recipe,datapack,,"Food row: 200 kcal, tier cooked. Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+culturaldelights,culturaldelights:beef_burrito,Beef Burrito,item,3,Assembled from parts,exile:kitchen,cooking,15,keep,none,,"Food row: 1100 kcal, tier complex, table effect sure_foot"
+culturaldelights,culturaldelights:fish_and_chips,Fish and Chips,item,2,Assembled from parts,exile:kitchen,cooking,15,keep,none,,"Food row: 1200 kcal, tier complex, table effect taut_line"
+culturaldelights,culturaldelights:spicy_curry,Spicy Curry,item,2,Cooking pot,exile:kitchen,cooking,15,keep,none,,"Food row: 1000 kcal, tier complex, table effect warm_belly"
+culturaldelights,culturaldelights:cinnamon_mint_curry,Cinnamon Mint Curry,item,2,Cooking pot,exile:kitchen,cooking,15,keep,none,,"Food row: 1100 kcal, tier complex, table effect warm_belly"
+culturaldelights,culturaldelights:sausages_and_mash,Sausages and Mash,item,2,The oven,exile:kitchen,cooking,15,keep,none,,"Food row: 1000 kcal, tier complex, table effect warm_belly"
+culturaldelights,culturaldelights:eggplant_parmesan,Plate of Eggplant Parmesan,item,3,Served from the feast block,exile:kitchen,cooking,15,keep,none,,"Food row: 1000 kcal, tier complex, table effect steady_hands"
+culturaldelights,culturaldelights:eggplant_parmesan_block,Eggplant Parmesan,item,3,Assembled from parts,exile:kitchen,cooking,15,keep,none,,"Food row: 4000 kcal, tier complex, table effect steady_hands"
+culturaldelights,culturaldelights:exotic_roll_medley,Exotic Roll Medley,item,2,Assembled from parts,exile:kitchen,cooking,15,keep,none,,"Food row: 2400 kcal, tier complex, table effect taut_line"
+culturaldelights,culturaldelights:butterscotch_cinnamon_pie,Butterscotch Cinnamon Pie,item,2,The oven or Assembled from parts,exile:kitchen,cooking,15,keep,none,,"Food row: 3200 kcal, tier complex, table effect green_thumb"
+culturaldelights,culturaldelights:butterscotch_cinnamon_pie_slice,Butterscotch Cinnamon Pie Slice,item,2,Cutting board,exile:kitchen,cooking,15,keep,none,,"Food row: 800 kcal, tier complex, table effect green_thumb"
+culturaldelights,mechanic:culturaldelights:effects,,mechanic,1,"Cheesy and intoxication effects, FD comfort/nourishment",,,,hook,core-hook,Exile Core strips food-sourced mob effects (#84),Table effects come from the food table instead
+culturaldelights,mechanic:culturaldelights:villager_trades,,mechanic,1,Farmer villagers trade CD crops for emeralds,,,,hook,core-hook,coin trades (rule 8),"Added in code (VillagerTradesEvent), no config; issue draft"
+culturaldelights,mechanic:culturaldelights:drinks,,mechanic,1,Bottled drinks,,,,hook,core-hook,Exile Core drink fluids,"CD's unique drinks (cola, ginger beer, spirits, cocktails, lemonade) stay bottled items until Core registers fluids for them"
+culturaldelights,mechanic:culturaldelights:worldgen,,mechanic,0,"Wild crops, trees, salt by biome tag",,,,worldgen,datapack,,"Kept: they attach by biome tags, so they follow the ring plan. Wild corn off (F&C's). Lemon trees use a literal vanilla savanna list: custom savannas lack them (nature family)"
+culturaldelights,mechanic:culturaldelights:harvest,,mechanic,1,Right Click Harvest,,,,retag,datapack,,Cucumbers and eggplants by RCH; bean vines picked by their own right-click (request: rightclickharvest:blacklist); fruiting leaves by their own right-click
+culturaldelights,"loot:minecraft:entities/{squid,glow_squid}",,loot,0,CD replaces vanilla squid loot (no ink),,,,loot,datapack,,Request: restore vanilla tables so squid drop ink; Miner's Delight cuts squid for food

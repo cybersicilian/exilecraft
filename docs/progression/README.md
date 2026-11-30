@@ -204,10 +204,12 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `create-core` | create, create_connected, gnkinetics, petrolsparts, petrolpark, createcasing, create_mixed_casing, create_power_loader, create_mobile_packages, frogport_overhaul, create_pattern_schematics, createschematicchecker, smart_bounds, extendedwrenches, create_things_and_misc, create_dragons_plus, createcobblestone, create_ultimate_factory, mechanicals, struts, numismatics |
 | `create-power` | createaddition, create_new_age, powergrid, createdieselgenerators, create_better_motors, create_stats, light_bulb_addon_create_crafts_and__addions, createbiomass, createhorsepower |
 | `materials` | chemlib, tfmg, createmetallurgy, alloyed, create_mechanical_extruder, create_diamond_factory, createbb, createmadlab, createchromaticreturn, better_material, createoreexcavation, almostunified; createbb is Broken Bad; owns every `#c:` material tag |
-| `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, createornithopterglider, create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, horseman, astikorcartsredux |
-| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, expandeddelight, kaleidoscope_cookery, vinery, oceansdelight, amcdelight, accdelight |
-| `brewing` | brewinandchewin; the keg ferments every drink and cheese (Act 1); Vinery's barrel, which only makes and ages wine, is the food family's (#572) |
-| `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, enhancedcelestials, mysticalagriculture, cucumber, weather2, coroutil, butterflies |
+| `vehicles` | aeronautics, sable, simulated, offroad, ballastmod, paraglider, createornithopterglider (cut), create_jetpack, railways, create_train_parts, bellsandwhistles, create_bb, railwaysuntold, createtrackmap, createrailwaysnavigator, pantographsandwires, createbigcannons, creategbd, astikorcartsredux, horseman|
+| `food` | farmersdelight, garnished, create_confectionery, createcafe, rightclickharvest, expandeddelight, kaleidoscope_cookery, culturaldelights, accdelight, amcdelight, oceansdelight |
+| `brewing` | brewinandchewin, vinery; the keg ferments every drink and cheese (Act 1), Vinery's barrel makes and ages wine only, vineyards by biome (`docs/guns-and-brewing.md`, #572) |
+| `nature` | dynamictrees, dynamictreesplus, dtquark, dtterralith, complicated_bees, sereneseasons, enhancedcelestials, mysticalagriculture, cucumber, weather2, coroutil, autumnity, blueprint, butterflies|
+
+| `weathering` | immersive_weathering; moss, cracks and rust carried to every fitting block family in the pack (`families/weathering.md`) |
 | `storage` | ae2, ae2wtlib, megacells, extendedae, storagedrawers, sophisticatedbackpacks, sophisticatedcore, toms_storage, createcontraptionterminals, curios, polymorph, trashslot |
 | `gear` | tconstruct, mantle, apotheosis, apothic_enchanting, apothic_attributes, apothic_spawners, create_sa, creategoggles, bettercombat, firstaid, parcool, gravestone, ftbultimine; and every tool, weapon and armor item in every other mod |
 | `late-tech` | oritech, celestech, rocketnautics; Oritech is our fork in mods/oritech, Cosmonautics is rocketnautics |

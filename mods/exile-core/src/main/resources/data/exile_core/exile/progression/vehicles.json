@@ -1329,9 +1329,65 @@
       "change": "hide"
     },
     {
+      "id": "create_hypertube:hypertube",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_accelerator",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_entrance",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_funnel",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:hypertube_junction",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
+      "id": "create_hypertube:redstone_detector_tube_attachment",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
+    },
+    {
       "id": "create_hypertube:tube_path",
       "act": 3,
       "change": "hide"
+    },
+    {
+      "id": "create_hypertube:tube_scanner_attachment",
+      "act": 3,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 15,
+      "station": "exile:workbench"
     },
     {
       "id": "create_hypertube:tube_scanner_unfinished",
@@ -3287,269 +3343,173 @@
     },
     {
       "id": "createornithopterglider:ornithopterglider",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_black",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_blue",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_brown",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_cyan",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_damaged",
-      "act": 1,
-      "change": "keep"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_gray",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_green",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_light_blue",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_light_gray",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_lime",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_magenta",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_orange",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_pink",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_purple",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_red",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:ornithopterglider_yellow",
-      "act": 1,
-      "change": "keep",
-      "skill": "tailoring",
-      "level": 70,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:rope",
-      "act": 0,
-      "change": "merge"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_black",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_blue",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_brown",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_cyan",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_gray",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_green",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_light_blue",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_light_gray",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_lime",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_magenta",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_orange",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_pink",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_purple",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_red",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createornithopterglider:wing_mesh_yellow",
-      "act": 1,
-      "change": "recipe",
-      "skill": "tailoring",
-      "level": 22,
-      "station": "exile:loom"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createrailwaysnavigator:advanced_display",
@@ -3645,12 +3605,12 @@
       "change": "keep"
     },
     {
-      "id": "exile_core:fire_control",
+      "id": "exile_core:coin_turret",
       "act": 3,
       "change": "keep"
     },
     {
-      "id": "exile_core:coin_turret",
+      "id": "exile_core:fire_control",
       "act": 3,
       "change": "keep"
     },
@@ -4700,6 +4660,54 @@
       "skill": "engineering",
       "level": 46,
       "station": "exile:engineering_bench"
+    },
+    {
+      "id": "paraglider:anti_vessel",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:essence",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:goddess_statue",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "paraglider:heart_container",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "paraglider:horned_statue",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "paraglider:paraglider",
+      "act": 0,
+      "change": "recipe",
+      "skill": "tailoring",
+      "level": 5,
+      "station": "exile:loom"
+    },
+    {
+      "id": "paraglider:paraglider_on",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "paraglider:spirit_orb",
+      "act": 1,
+      "change": "loot"
+    },
+    {
+      "id": "paraglider:stamina_vessel",
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "railways:benchcart",

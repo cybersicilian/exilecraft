@@ -1,0 +1,44 @@
+{
+  "_comment": "Cultural Delights dishes that leave scraps (bowl and plate food, the popcorn bucket's paper).",
+  "sources": {
+    "culturaldelights:refried_beans": {
+      "garbage": 1
+    },
+    "culturaldelights:creamed_corn": {
+      "garbage": 1
+    },
+    "culturaldelights:poached_eggplants": {
+      "garbage": 1
+    },
+    "culturaldelights:spicy_curry": {
+      "garbage": 1
+    },
+    "culturaldelights:cinnamon_mint_curry": {
+      "garbage": 1
+    },
+    "culturaldelights:sausages_and_mash": {
+      "garbage": 1
+    },
+    "culturaldelights:eggplant_parmesan": {
+      "garbage": 1
+    },
+    "culturaldelights:hearty_salad": {
+      "garbage": 1
+    },
+    "culturaldelights:fish_and_chips": {
+      "garbage": 1
+    },
+    "culturaldelights:chips_with_cheese": {
+      "garbage": 1
+    },
+    "culturaldelights:popcorn_bucket": {
+      "garbage": 1
+    },
+    "culturaldelights:elote": {
+      "garbage": 1
+    },
+    "culturaldelights:corn_dog": {
+      "garbage": 1
+    }
+  }
+}

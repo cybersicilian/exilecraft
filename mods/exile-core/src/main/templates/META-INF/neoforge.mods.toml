@@ -43,6 +43,22 @@ ${mod_name}, made in Modlab.
     ordering="AFTER"
     side="BOTH"
 
+# Exile Core renames Paragliders' Zelda names (assets/paraglider/lang). Loading after it puts our lang above its own.
+[[dependencies.${mod_id}]]
+    modId="paraglider"
+    type="optional"
+    versionRange="[21.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# ParCool posts its stamina-type event from its constructor, so Exile Core must be constructed first (compat/movement).
+[[dependencies.${mod_id}]]
+    modId="parcool"
+    type="optional"
+    versionRange="[4.0,)"
+    ordering="BEFORE"
+    side="BOTH"
+
 [[mixins]]
     config="exile_core.mixins.json"
 

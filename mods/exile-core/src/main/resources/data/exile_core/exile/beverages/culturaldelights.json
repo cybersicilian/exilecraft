@@ -1,0 +1,7 @@
+{
+  "culturaldelights:cooking_oil": {
+    "fluid": "createdieselgenerators:plant_oil",
+    "mb": 250,
+    "container": "minecraft:glass_bottle"
+  }
+}

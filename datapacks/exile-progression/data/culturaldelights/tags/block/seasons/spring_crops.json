@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "culturaldelights:beans",
+    "culturaldelights:budding_beans",
+    "culturaldelights:rope_beans",
+    "culturaldelights:stick_beans",
+    "culturaldelights:wild_beans",
+    "culturaldelights:mint"
+  ]
+}

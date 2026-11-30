@@ -251,6 +251,47 @@ Default applied: pot.
 - Checks: `build.py --check --coverage food` 0 errors, 0 uncovered; `check_datapacks.py` OK; `check_holes.py` unchanged
   (the same 7 explained lines: fluid-tag `#c:milk` and the never-loading lavender tea).
 
+## Cultural Delights (29 Nov 2026)
+
+Job: world cuisines (tacos, burritos, curries, rolls, pickles, cocktails) from its own crops. Cook's Collection is
+not in the pack.
+
+- **Crops kept (CD owns them):** cucumber (swamps), beans (dark forests, swamps; vines on a rope or stick), lemon trees
+  and agave (savannas), mint (mountains): Act 1. Eggplant and avocado (jungles): Act 3, with their dishes. Salt
+  deposits in dripstone caves (Act 0); spikes regrow on salt blocks. Season tags under `culturaldelights:seasons/*`.
+- **Merged (one item each, recipes on the kept item's tag):** corn, kernels, crate and wild corn to Farm & Charm (CD's
+  wild corn biome modifier off); butter to `farm_and_charm:butter` (`#c:butter`); cheese to B&C flaxen cheese; beer,
+  vodka, mead, rum, bloody mary to B&C; cider to FD; wine and glow wine to Vinery; marshmallow and the sticks to
+  Confectionery; squid and calamari to Miner's Delight; cinnamon to Expanded Delight's tree; ginger to Ube's Delight;
+  sunflower seeds to Spawn; salt to ChemLib (Almost Unified already covers it). Cooking oil stays as the bottle of
+  Diesel's plant oil (a beverage row).
+- **The vat is cut** (the B&C keg is the one fermenter). CD's own drinks are keg recipes: a cold keg chills (cola, ice
+  cream, margarita, mojito), a warm keg distils (brandy, gin, tequila, whiskey, lemon liqueur on vodka, butterbeer on
+  beer); ginger beer, vinegar, pickles and pickled eggs ferment plain. Tofu moves to the cooking pot. Acid hidden.
+- **Removed second routes:** nine tofu stand-ins, milk from beans, raw pasta, the baked eggplant parmesan plate (the
+  feast serves it), the vat's poisonous potato and rotten tomato. CD overrides FD's pie crust to need its butter, so
+  `culturaldelights:pie_crust_alt` now carries FD's own recipe (wheat around a milk) until that override is lifted.
+- **No emeralds:** magic beans take glow berries in place of the emerald. CD's farmer villager emerald trades are code
+  (hook).
+- **The oven** stays as a kitchen oven for its own bakes (muffins, crackers, wafer, rustic loaf, sausages and mash,
+  chips with cheese, the butterscotch pie). Its copies of FD, B&C and Create dishes are other namespaces' files
+  (request to remove them).
+- **Core data:** `foods` (83 rows; complex plates carry table effects; spirits never spoil), `beverages` (cooking oil),
+  `skill_xp` (farming), `furniture` (oven, cabinet, counters), `alchemy_ingredients` (mint, agave), `garbage` (bowl
+  and plate dishes). No `kitchen_recipes`: the dishes are made on FD stations, which the Cook's Table drives.
+- **Market:** `culturaldelights:commodities/produce` and `/meals` tags, for exile_commons to include.
+
+Requests: remove CD's 40 oven copies in `farmersdelight`, `brewinandchewin` and `create`; restore FD's pie crust and
+mutton wrap, the vanilla squid loot (ink), the fermented spider eye (CD makes it vat-only: a hole now the vat is cut)
+and the three vanilla stews CD removes; `c:seeds/corn` gets F&C
+kernels; kitchen tags get the oven, cabinet and counters; RCH blacklist gets the bean vines; Serene Seasons tags
+include CD's season tags; nature adds Dynamic Trees species for lemon and avocado; Every Compat completes the three
+woods.
+
+Design calls: **one oven** (CD's or the Let's Do stove; recommend the Let's Do stove if it stays, default: CD's kept
+as the kitchen oven). **Drinks as fluids** (CD drinks stay bottles until Core registers drink fluids; default:
+bottles).
+
 ## Food family gaps (logical completion)
 
 - Fruit: apples have no dried apple, jam or tart; sweet/glow berries no juice, jam or dried; melon no dried or jam;
