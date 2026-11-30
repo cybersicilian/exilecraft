@@ -2319,3 +2319,6 @@ Defaults under rules 2 and 10 (verbs, sensible numbers); tune in playtest (#672)
    five to the quiver as it leaves (that arrow can't be picked up); arcane +15% school power a grade; flow 2 Resonance
    a second a grade; magnet pulls loose items from 6 blocks plus 2 a grade; hush turns away half the natural spawns
    within 32 blocks; musk turns hostile creatures within 16 that can see you onto you; angler's +15 fishing power.
+7. **Chum** baits the drinker's own line: for three minutes your bites come two lure levels faster (Tide's lure bonus),
+   whether you drank it or were caught in its splash. Baiting a patch of water would need a place-bound bite rule
+   Tide doesn't expose. Turnabout waits for animal sexes and coax for the keystone herbs' bloom (#58).

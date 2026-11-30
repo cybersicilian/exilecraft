@@ -40,7 +40,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * The instant draughts that need no other system (alchemy_more.py, #718). Drunk, each acts around the drinker; thrown,
  * a player caught in the splash runs {@link #run} and every other creature runs {@link #creature} on itself, so the
  * animal tonics (broody, molt, bellwether) work splashed on a pen. Instants that belong to a system not built yet
- * (turnabout needs animal sexes, chum the fishing bite, coax the keystone herbs) still cue a refusal from
+ * (turnabout needs animal sexes, coax the keystone herbs) still cue a refusal from
  * {@link AlchemyEffects#instant}.
  */
 final class AlchemyInstants {
@@ -50,7 +50,7 @@ final class AlchemyInstants {
     /** A bellwether leads its herd for a day; the herd closes in when farther than this. */
     private static final int BELLWETHER_TICKS = 24000;
     private static final double HERD_RANGE = 24, HERD_SLACK = 4;
-    private static final int MIRAGE_TICKS = 200;
+    private static final int MIRAGE_TICKS = 200, CHUM_TICKS = 20 * 180;
     private static final double MIRAGE_RANGE = 16;
     /** Ruddle: three random draughts and three banes, each for this long. */
     private static final int RUDDLE_PICKS = 3, BANE_TICKS = 20 * 30;
@@ -97,6 +97,8 @@ final class AlchemyInstants {
                     if (m.getTarget() == player) m.setTarget(null);
                 }
             }
+            case "chum" -> AlchemyEffects.data(player).activate(new AlchemyData.Active(DraughtVerbs.CHUM, "draught", grade, 1,
+                    level.getGameTime() + CHUM_TICKS, false, false));   // the line bites fast (skills/Fishing reads it)
             case "stain_wash" -> { for (Stain s : Stain.values()) Stains.remove(player, s); }
             case "coral_bloom" -> bloomCoral(level, player.blockPosition(), (int) Math.ceil(r));
             case "mirage" -> mirage(player);
