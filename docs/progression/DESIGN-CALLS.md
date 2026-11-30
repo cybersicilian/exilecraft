@@ -3241,6 +3241,26 @@ we can save on those resources (and then everything that in turn generates from 
    Create Stuff Additions its brass cube, New Age its solar plate); per-mod config switches that might unregister
    hidden blocks rather than hide them (each needs a boot to confirm). Macaw's classic trapdoor is blacklisted for
    modded woods by hand though the ledger now keeps it (`recipe`): a logical-completion gap for the decor family.
+5. **Tier 2 (#1106).** Create Stuff Additions leaves the pack. Its nine kept recipes (coral revival, sponge filling and
+   pressing, crying obsidian and name tags by haunting) use only Create's and vanilla's recipe types, so
+   `datapacks/exile-progression/data/create_sa/recipe` serves them. Its brass cube merges into Create's brass block.
+   Create: New Age leaves too. Ian asked, "given our working adding satisfactory and factorio; do we need anything
+   from New Age?", and the answer is no: the engine grid's biomass burner (Act 6) and geothermal vents (Act 7), plus
+   Oritech's big solar panel (Act 8), cover what its solar heating plate did. Neo Vitae reads
+   `config/neovitae/materials.json` at mod construction, so its diamond, emerald, lapis, quartz and amethyst
+   fragments, gravels and dusts (15 cut ids) are no longer registered. Its other materials stay, because its code
+   holds them by name. Ender IO goes once Exile Core has its own wires: Ian chose "rebuild wires, drop it"
+   ([#1230](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1230)).
+6. **What stays loaded, and why.** A code survey (javap) checked every other mod with a large cut set for a config
+   switch that skips registration. None has one. Quark (Zeta registers disabled modules), Supplementaries and
+   Amendments, Botania, Ars Nouveau, Copycats and Diesel Generators only hide content. Aether, Twilight Forest, TFMG,
+   Immersive Engineering, Iron's Spells, Superb Warfare, Goety, Deeper Darker, Legendary Monsters, Oritech and Create
+   Alloyed have no switch at all. Each also carries live progression content, so the jar stays, and their cut ids stay
+   registered but hidden, with no recipe. The one code-only lever is a Mystical Agriculture plugin that stops
+   registering cut crops ([#1231](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1231)). Railways'
+   compat tracks for absent mods are already unregistered (`registerMissingTracks = false`), so the census
+   over-counts them. Macaw's classic trapdoor gap is now
+   [#1232](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1232).
 
 ## Terraria and its mods (audit, 30 Nov 2026, #1183)
 
