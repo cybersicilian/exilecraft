@@ -1,15 +1,23 @@
 package com.cybersicilian.exile_core.workshop;
 
+import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.SkillRules;
 import com.cybersicilian.exile.rules.Workshop;
+import com.cybersicilian.exile_core.crafting.RackHost;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.pollution.PollutionData;
 import com.cybersicilian.exile_core.skills.ExileSkills;
+import com.cybersicilian.exile_core.work.Step;
+import com.cybersicilian.exile_core.work.WorkCrates;
+import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Worker;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,18 +38,21 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * A workshop table's state: the recipe shown, and the recipe being made (docs/workshops.md). A recipe needs its
- * appliance kinds in the workshop and a grid ring the worker's skill reaches. Making it takes the ingredients from the
- * worker's inventory and the workshop's storage, spends calories, and when done pops the result and byproducts out on
- * top and trains the recipe's skills (or the workshop's). A smoky recipe puts its smoke into the chunk's air; a recipe's
- * perks halve its time or smoke or add one more result for a worker who holds them. The Cook's Table is the kitchen's version of this, with
- * cooking's grade and stamps on top.
+ * A workshop's table (docs/workshops.md, docs/workshops-in-the-world.md). It plans every batch: a recipe needs its
+ * appliance kinds in the room and a grid ring the worker's skill reaches; making it takes the ingredients from the
+ * worker, the <i>in</i> crates touching the table and the room's storage, spends calories, and hands the batch to an
+ * idle Core appliance it needs (#1156), which works it, takes strokes and shows when it is done. A batch whose
+ * appliances are all other mods' stays on the table and pops out on top, as before. Right-click opens the recipe rack
+ * (#1157); sneak-right-click with an empty hand makes the last recipe again. The world speeds a batch through the
+ * workshop's boosts (#1159), never slows it. A townsperson works it as a station (#1160): the lid sample of an
+ * <i>out</i> crate touching the table names what to make.
  */
-public final class WorkshopTableBlockEntity extends BlockEntity {
+public final class WorkshopTableBlockEntity extends BlockEntity implements RackHost, Workable.Station {
+    /** A worker's ring cap when no worker is known yet (a townsperson's next step); {@link #start} checks the real one. */
+    private static final int ANY_RING = 6;
+
     @Nullable private ResourceLocation shown;
-    @Nullable private ResourceLocation working;
-    private int ticksLeft, ticksTotal;
-    @Nullable private UUID worker;
+    @Nullable private Batch held;
 
     public WorkshopTableBlockEntity(BlockPos pos, BlockState state) { super(Workshops.TABLE_BE.get(), pos, state); }
 
@@ -56,11 +67,11 @@ public final class WorkshopTableBlockEntity extends BlockEntity {
                 s -> s.getBlock() instanceof WorkshopTableBlock t && t.domain().equals(d.id()), d.maxBlocks(), d.heat());
     }
 
-    static int ringCap(ServerPlayer p, WorkshopDomains.Domain d) {
-        return SkillRules.ringCap(ExileSkills.level(p, Skill.named(d.skill())));
+    static int ringCap(Worker who, WorkshopDomains.Domain d) {
+        return SkillRules.ringCap(who.level(Skill.named(d.skill())));
     }
 
-    /** What this workshop can make for this worker, in id order. */
+    /** What this workshop can make for a worker with this ring cap, in id order. */
     List<WorkshopRecipes.Recipe> makeable(Workshop.Layout workshop, int ringCap) {
         List<WorkshopRecipes.Recipe> out = new ArrayList<>();
         for (WorkshopRecipes.Recipe r : WorkshopRecipes.WORKSHOPS.all(domain().id())) {
@@ -69,115 +80,177 @@ public final class WorkshopTableBlockEntity extends BlockEntity {
         return out;
     }
 
-    // ---- Interaction ---------------------------------------------------------------------------------------
+    // ---- The rack and the player's hand ---------------------------------------------------------------------
 
-    /** Steps to the next recipe this workshop can make, and shows a ghost of it over the table (then what it lacks). */
-    void browse(ServerPlayer player) {
-        if (busy(player)) return;
-        Workshop.Layout workshop = scan();
-        List<WorkshopRecipes.Recipe> options = makeable(workshop, ringCap(player, domain()));
-        if (options.isEmpty()) {
-            Cue.no(player, worldPosition);
-            return;
-        }
-        int at = -1;
-        for (int i = 0; i < options.size(); i++) if (options.get(i).id().equals(shown)) at = i;
-        WorkshopRecipes.Recipe next = options.get((at + 1) % options.size());
-        shown = next.id();
-        setChanged();
-        List<ItemStack> ghost = new ArrayList<>(next.results());
-        if (!WorkshopCraft.has(next, WorkshopScanner.sources(level, workshop, player))) ghost.addAll(WorkshopCraft.icons(next));
-        Cue.show(player, worldPosition, ghost.toArray(ItemStack[]::new));
+    void openRack(ServerPlayer player) {
+        Workshop.Layout w = scan();
+        WorkshopRack.open(player, worldPosition, makeable(w, ringCap(Worker.of(player), domain())),
+                WorkshopScanner.sources(level, w, player, worldPosition));
     }
 
-    /** Shows this recipe without stepping through the others (GameTests). */
+    @Override
+    public void pickCard(ServerPlayer player, ResourceLocation recipe, boolean max) {
+        choose(recipe);
+        WorkshopRecipes.Recipe r = WorkshopRecipes.WORKSHOPS.get(recipe);
+        if (r == null || !r.domain().equals(domain().id())) return;
+        int started = 0;
+        while (started < (max ? 16 : 1) && start(Worker.of(player), r, started == 0)) started++;
+    }
+
+    /** Remembers a recipe as the one to make again (and for GameTests). */
     void choose(ResourceLocation id) {
         shown = id;
         setChanged();
     }
 
-    /** Makes the recipe shown. */
+    /** Makes the last recipe again; with none yet, opens the rack. */
     void make(ServerPlayer player) {
-        if (busy(player)) return;
         WorkshopRecipes.Recipe r = shown == null ? null : WorkshopRecipes.WORKSHOPS.get(shown);
-        if (r == null) {
-            browse(player);
-            return;
-        }
-        WorkshopDomains.Domain d = domain();
-        Workshop.Layout workshop = scan();
-        if (Workshop.check(workshop, r.needs(), r.ring(), ringCap(player, d)) != Workshop.Verdict.OK) {
-            Cue.no(player, worldPosition);   // an appliance is missing, or the grid is too big for the worker's skill
-            return;
-        }
-        List<IItemHandler> sources = WorkshopScanner.sources(level, workshop, player);
-        if (!WorkshopCraft.has(r, sources)) {
-            Cue.want(player, worldPosition, WorkshopCraft.icons(r).toArray(ItemStack[]::new));
-            return;
-        }
-        if (!ExileXp.of(player).calories().trySpend(r.calories())) {
-            Cue.spent(player);
-            return;
-        }
-        WorkshopCraft.take(r, sources, false, rem -> player.getInventory().placeItemBackInInventory(rem), got -> {});
-        working = r.id();
-        double seconds = Workshop.workSeconds(r.seconds(), workshop, d.speedPerKind(), d.minTimeFactor());
-        if (r.perk(WorkshopRecipes.Perk.HALF_TIME, id -> ExileSkills.has(player, id))) seconds /= 2;
-        ticksLeft = (int) Math.ceil(seconds * 20);
-        double smoke = r.smoke() * (r.perk(WorkshopRecipes.Perk.HALF_SMOKE, id -> ExileSkills.has(player, id)) ? 0.5 : 1);
-        if (smoke > 0 && level instanceof ServerLevel sl) PollutionData.get(sl).add(ChunkPos.asLong(worldPosition), smoke);
-        ticksTotal = Math.max(1, ticksLeft);
-        worker = player.getUUID();
-        setChanged();
-        level.playSound(null, worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.5f, 1.0f);
+        if (r == null) openRack(player);
+        else start(Worker.of(player), r, true);
     }
 
-    private boolean busy(ServerPlayer player) {
-        if (working == null) return false;
-        WorkshopRecipes.Recipe r = WorkshopRecipes.WORKSHOPS.get(working);
-        Cue.glance(player, worldPosition, Cue.Gauge.PROGRESS, 1.0 - ticksLeft / (double) Math.max(1, ticksTotal),
-                r == null ? ItemStack.EMPTY : r.result());
+    // ---- Starting a batch: the one path for a player and a townsperson ---------------------------------------
+
+    /** Starts a batch of {@code r}; true when it started. {@code loud} shows why it can't (a shift-pick's later tries don't). */
+    boolean start(Worker who, WorkshopRecipes.Recipe r, boolean loud) {
+        if (!(level instanceof ServerLevel sl)) return false;
+        WorkshopDomains.Domain d = domain();
+        Workshop.Layout w = scan();
+        if (Workshop.check(w, r.needs(), r.ring(), ringCap(who, d)) != Workshop.Verdict.OK) {
+            if (loud) who.cue(p -> Cue.no(p, worldPosition));   // an appliance is missing, or the grid is too big
+            return false;
+        }
+        Optional<ServerPlayer> player = who.asPlayer();
+        List<IItemHandler> sources = WorkshopScanner.sources(level, w, player.orElse(null), worldPosition);
+        if (!WorkshopCraft.has(r, sources)) {
+            if (loud) who.cue(p -> Cue.want(p, worldPosition, WorkshopCraft.icons(r).toArray(ItemStack[]::new)));
+            return false;
+        }
+        ApplianceBlockEntity target = idleAppliance(w, r.needs());
+        if (target == null && (hasCoreAppliance(w, r.needs()) || held != null)) {
+            if (loud) who.cue(p -> Cue.no(p, worldPosition));   // every appliance it needs is busy
+            return false;
+        }
+        if (player.isPresent() && !ExileXp.of(player.get()).calories().trySpend(r.calories())) {
+            if (loud) Cue.spent(player.get());
+            return false;
+        }
+        List<ItemStack> taken = new ArrayList<>();
+        WorkshopCraft.take(r, sources, false, who::receive, taken::add);
+        double seconds = Workshop.workSeconds(r.seconds(), w, d.speedPerKind(), d.minTimeFactor())
+                * Workshop.timeFactor(w, r.needs(), d.boosts());
+        if (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_TIME, id -> ExileSkills.has(player.get(), id))) seconds /= 2;
+        double smoke = r.smoke() * Workshop.smokeFactor(w, r.needs(), d.boosts())
+                * (player.isPresent() && r.perk(WorkshopRecipes.Perk.HALF_SMOKE, id -> ExileSkills.has(player.get(), id)) ? 0.5 : 1);
+        if (smoke > 0) PollutionData.get(sl).add(ChunkPos.asLong(worldPosition), smoke);
+        Batch b = new Batch(r.id(), d.id(), worldPosition, who.body().getUUID(), (int) Math.ceil(seconds * 20));
+        if (target != null) target.begin(b, taken.isEmpty() ? r.result() : taken.get(0));
+        else held = b;
+        setChanged();
+        sl.playSound(null, target != null ? target.getBlockPos() : worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.5f, 1.0f);
         return true;
     }
 
-    // ---- Ticking -------------------------------------------------------------------------------------------
+    /** The Core appliances in the room, by position. */
+    private List<ApplianceBlockEntity> appliances(Workshop.Layout w, @Nullable List<String> ofKinds) {
+        List<ApplianceBlockEntity> out = new ArrayList<>();
+        for (Map.Entry<Pos, Set<String>> e : w.blocks().entrySet()) {
+            if (ofKinds != null && ofKinds.stream().noneMatch(e.getValue()::contains)) continue;
+            Pos p = e.getKey();
+            if (level.getBlockEntity(new BlockPos(p.x(), p.y(), p.z())) instanceof ApplianceBlockEntity a) out.add(a);
+        }
+        return out;
+    }
+
+    /** An idle Core appliance of a kind the recipe needs, the first need first; null when there is none. */
+    @Nullable
+    private ApplianceBlockEntity idleAppliance(Workshop.Layout w, List<String> needs) {
+        for (String need : needs) {
+            for (ApplianceBlockEntity a : appliances(w, List.of(need))) if (!a.busy()) return a;
+        }
+        return null;
+    }
+
+    private boolean hasCoreAppliance(Workshop.Layout w, List<String> needs) { return !appliances(w, needs).isEmpty(); }
+
+    // ---- A batch the table holds itself (no Core appliance to hold it) ---------------------------------------
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, WorkshopTableBlockEntity be) {
-        if (be.working == null) return;
-        if (be.ticksLeft % 20 == 0 && level instanceof ServerLevel sl) {
+        if (be.held == null || !(level instanceof ServerLevel sl)) return;
+        if (be.held.ticksLeft() % 20 == 0) {
             sl.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 2, 0.2, 0.05, 0.2, 0.01);
         }
-        if (--be.ticksLeft > 0) return;
-        WorkshopRecipes.Recipe r = WorkshopRecipes.WORKSHOPS.get(be.working);
-        if (r != null) {
-            ServerPlayer p = be.worker == null || level.getServer() == null ? null : level.getServer().getPlayerList().getPlayer(be.worker);
-            List<ItemStack> out = r.results();
-            if (p != null) {
-                be.finish(p, r, out);
-                if (level instanceof ServerLevel sl) Cue.done(sl, pos);
-            }
-            for (ItemStack s : out) Block.popResourceFromFace(level, pos, Direction.UP, s);
-            level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.4f, 1.4f);
-        }
-        be.working = null;
-        be.worker = null;
-        be.ticksLeft = 0;
+        if (!be.held.tick()) return;
+        Batch b = be.held;
+        be.held = null;
+        for (ItemStack s : b.finish(sl)) Block.popResourceFromFace(level, pos, Direction.UP, s);
+        level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.4f, 1.4f);
+        Cue.done(sl, pos);
         be.setChanged();
     }
 
-    /** The worker's share: one more result on the workshop's yield bonus, and the XP. A worker who left gets neither. */
-    private void finish(ServerPlayer p, WorkshopRecipes.Recipe r, List<ItemStack> out) {
-        WorkshopDomains.Domain d = domain();
-        if (d.yieldStat() != null && level.random.nextDouble() < ExileSkills.bonus(p, d.yieldStat())) out.get(0).grow(1);
-        if (r.perk(WorkshopRecipes.Perk.ONE_MORE, id -> ExileSkills.has(p, id))) out.get(0).grow(1);
-        List<String> skills = r.skills().isEmpty() ? d.skills() : r.skills();
-        double xp = r.xp() != null ? r.xp() : 4 + 2 * r.ingredients().size();
-        for (String s : skills) {
-            Skill skill = Skill.named(s);
-            ExileXp.award(p, skill, xp);
-            if (r.firstXp() > 0) ExileXp.awardFirst(p, skill, r.firstXp(), "workshop/" + r.id());
-        }
+    // ---- A townsperson at the table (#1160) ------------------------------------------------------------------
+
+    /** What an <i>out</i> crate touching the table asks for: the first recipe here that makes its lid sample. */
+    @Nullable
+    private WorkshopRecipes.Recipe order(Workshop.Layout w) {
+        if (!(level instanceof ServerLevel sl)) return null;
+        ItemStack want = WorkCrates.order(sl, worldPosition);
+        if (want.isEmpty()) return null;
+        for (WorkshopRecipes.Recipe r : makeable(w, ANY_RING)) if (r.output() == want.getItem()) return r;
+        return null;
     }
+
+    private boolean startable(WorkshopRecipes.Recipe r, Workshop.Layout w) {
+        return WorkshopCraft.has(r, WorkshopScanner.sources(level, w, null, worldPosition))
+                && (idleAppliance(w, r.needs()) != null || (!hasCoreAppliance(w, r.needs()) && held == null));
+    }
+
+    @Override
+    public Step next() {
+        Workshop.Layout w = scan();
+        for (ApplianceBlockEntity a : appliances(w, null)) {
+            if (!a.shownDone().isEmpty()) return new Step.Take(a.shownDone().get(0).copy());
+        }
+        WorkshopRecipes.Recipe order = order(w);
+        if (order != null && startable(order, w)) return Step.Stroke.bareHanded();   // the stroke starts it
+        if (held != null || appliances(w, null).stream().anyMatch(ApplianceBlockEntity::working)) return Step.Stroke.bareHanded();
+        if (order == null) return new Step.Blocked(List.of(worldPosition));
+        WorkshopRecipes.Recipe r = order;
+        return Step.Load.of("ingredients", s -> r.ingredients().stream().anyMatch(i -> i.test().test(s)),
+                WorkshopCraft.icons(r).toArray(ItemStack[]::new));
+    }
+
+    /** Ingredients come from the <i>in</i> crates touching the table, not from the worker's hands. */
+    @Override
+    public boolean offer(Worker who, ItemStack held) { return false; }
+
+    @Override
+    public boolean stroke(Worker who, ItemStack tool) {
+        Workshop.Layout w = scan();
+        WorkshopRecipes.Recipe order = order(w);
+        if (order != null && startable(order, w)) return start(who, order, true);
+        for (ApplianceBlockEntity a : appliances(w, null)) if (a.working()) return a.stroke(who, tool);
+        if (held != null) {
+            held.stroke(domain().stroke());
+            setChanged();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public ItemStack take(Worker who) {
+        for (ApplianceBlockEntity a : appliances(scan(), null)) {
+            ItemStack s = a.takeOne();
+            if (!s.isEmpty()) return s;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    @Override
+    public Optional<Skill> skill() { return Optional.of(Skill.named(domain().skill())); }
 
     // ---- Saving --------------------------------------------------------------------------------------------
 
@@ -185,21 +258,13 @@ public final class WorkshopTableBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         super.saveAdditional(tag, provider);
         if (shown != null) tag.putString("shown", shown.toString());
-        if (working != null) {
-            tag.putString("working", working.toString());
-            tag.putInt("ticks", ticksLeft);
-            tag.putInt("total", ticksTotal);
-            if (worker != null) tag.putUUID("worker", worker);
-        }
+        if (held != null) tag.put("held", held.save());
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         super.loadAdditional(tag, provider);
         shown = tag.contains("shown") ? ResourceLocation.tryParse(tag.getString("shown")) : null;
-        working = tag.contains("working") ? ResourceLocation.tryParse(tag.getString("working")) : null;
-        ticksLeft = tag.getInt("ticks");
-        ticksTotal = Math.max(ticksLeft, tag.getInt("total"));
-        worker = tag.hasUUID("worker") ? tag.getUUID("worker") : null;
+        held = tag.contains("held") ? Batch.load(tag.getCompound("held")) : null;
     }
 }

@@ -1,5 +1,12 @@
 package com.cybersicilian.exile_core.workshop;
 
+import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.Direction;
+import com.cybersicilian.exile_core.work.WorkCrates;
+import com.cybersicilian.exile.rules.HeatLevel;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.Workshop;
 import com.cybersicilian.exile_core.ExileCore;
@@ -32,11 +39,16 @@ import net.neoforged.neoforge.items.wrapper.PlayerInvWrapper;
  * kinds are the {@code exile_core:<prefix><kind>} tags it is in, so any mod's block joins by tag alone. An appliance in
  * no kind tag is a counter. With {@code heat} on, an appliance that is burning (a lit campfire or furnace, or anything
  * {@link Heat} reads as hot) also counts as kind {@value #HEAT}, so a recipe can ask for a fire in the room.
+ *
+ * <p>The world around an appliance adds conditions (docs/workshops-in-the-world.md, #1159), kinds starting with
+ * {@code @} that only boosts read: {@value #WATER} when it touches water or a filled water cauldron, and
+ * {@code @heat/<rung>} for a burning one, at its {@link HeatLevel} ({@code @heat/fire} for a plain lit fire).
  */
 public final class WorkshopScanner {
     public static final String STORAGE = "storage";
     public static final String COUNTER = "counter";
     public static final String HEAT = "heat";
+    public static final String WATER = Workshop.CONDITION + "water";
 
     private static final Map<String, TagKey<Block>> APPLIANCES = new ConcurrentHashMap<>();
 
@@ -60,11 +72,12 @@ public final class WorkshopScanner {
             BlockState s = level.getBlockState(cursor.set(p.x(), p.y(), p.z()));
             if (isTable.test(s)) return Set.of(COUNTER);
             if (!s.is(appliances)) return null;
-            Set<String> k = kinds(s, prefix);
+            Set<String> k = new HashSet<>(kinds(s, prefix));
             if (heat && burning(level, cursor, s)) {
-                k = new HashSet<>(k);
                 k.add(HEAT);
+                k.add(Workshop.CONDITION + "heat/" + Heat.at(level, cursor).orElse(HeatLevel.FIRE).id());
             }
+            if (wet(level, cursor)) k.add(WATER);
             return k;
         }, maxBlocks);
     }
@@ -80,16 +93,31 @@ public final class WorkshopScanner {
         return k.isEmpty() ? Set.of(COUNTER) : k;
     }
 
+    /** Touching water: a water source or flowing water on a face, or a filled water cauldron. */
+    static boolean wet(Level level, BlockPos pos) {
+        for (Direction d : Direction.values()) {
+            BlockPos n = pos.relative(d);
+            if (level.getFluidState(n).is(FluidTags.WATER)) return true;
+            BlockState s = level.getBlockState(n);
+            if (s.is(Blocks.WATER_CAULDRON) && s.getValue(LayeredCauldronBlock.LEVEL) > 0) return true;
+        }
+        return false;
+    }
+
     /** Lit when it has a lit state, else hot when the heat ladder says so. */
     static boolean burning(Level level, BlockPos pos, BlockState s) {
         if (s.hasProperty(BlockStateProperties.LIT)) return s.getValue(BlockStateProperties.LIT);
         return Heat.at(level, pos).isPresent();
     }
 
-    /** Where ingredients come from: the worker's inventory first, then the workshop's storage. */
-    public static List<IItemHandler> sources(Level level, Workshop.Layout workshop, @Nullable Player worker) {
+    /**
+     * Where ingredients come from: the worker's inventory first, then the <i>in</i> Work Crates touching the table
+     * ({@code table}, #1160), then the workshop's storage.
+     */
+    public static List<IItemHandler> sources(Level level, Workshop.Layout workshop, @Nullable Player worker, @Nullable BlockPos table) {
         List<IItemHandler> out = new ArrayList<>();
         if (worker != null) out.add(new PlayerInvWrapper(worker.getInventory()));
+        if (table != null && level instanceof ServerLevel sl) out.add(WorkCrates.supply(sl, table));
         for (Map.Entry<Pos, Set<String>> e : workshop.blocks().entrySet()) {
             if (!e.getValue().contains(STORAGE)) continue;
             Pos p = e.getKey();

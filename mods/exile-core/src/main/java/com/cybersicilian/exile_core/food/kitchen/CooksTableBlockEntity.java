@@ -34,6 +34,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
+import com.cybersicilian.exile_core.crafting.RackHost;
+import com.cybersicilian.exile_core.workshop.WorkshopRack;
 
 /**
  * The Cook's Table's state: the dish shown, and the dish cooking (food tab: What a complex dish asks of the kitchen).
@@ -42,7 +44,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * inventory and the kitchen's cupboards, spends calories, and when done pops the dish out on top, stamped with the
  * cook's grade, and trains Cooking.
  */
-public final class CooksTableBlockEntity extends BlockEntity implements KeepsState {
+public final class CooksTableBlockEntity extends BlockEntity implements KeepsState, RackHost {
     @Nullable private ResourceLocation shown;
     @Nullable private ResourceLocation cooking;
     private int ticksLeft, ticksTotal;
@@ -54,27 +56,23 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
 
     // ---- Interaction ---------------------------------------------------------------------------------------
 
-    /** Steps to the next dish this kitchen can make, and shows a ghost of it over the table (then what it lacks). */
-    void browse(ServerPlayer player) {
+    /**
+     * Opens the recipe rack (docs/workshops-in-the-world.md, #1157): the dishes this kitchen can make for this cook,
+     * lit when everything is in reach, dimmed when one ingredient is short. A pick cooks it ({@link #pickCard}).
+     */
+    void openRack(ServerPlayer player) {
         if (busy(player)) return;
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);
-        List<WorkshopRecipes.Recipe> options = makeable(kitchen, Cooking.baseLevel(player));
-        if (options.isEmpty()) {
-            Cue.no(player, worldPosition);
-            return;
-        }
-        int at = -1;
-        for (int i = 0; i < options.size(); i++) if (options.get(i).id().equals(shown)) at = i;
-        WorkshopRecipes.Recipe next = options.get((at + 1) % options.size());
-        shown = next.id();
+        WorkshopRack.open(player, worldPosition, makeable(kitchen, Cooking.baseLevel(player)),
+                KitchenScanner.sources(level, kitchen, player));
+    }
+
+    @Override
+    public void pickCard(ServerPlayer player, ResourceLocation recipe, boolean max) {
+        if (KitchenRecipes.INSTANCE.get(recipe) == null) return;
+        shown = recipe;
         setChanged();
-        List<IItemHandler> sources = KitchenScanner.sources(level, kitchen, player);
-        boolean ready = take(next, sources, true, rem -> {});
-        // the dish, and when the larder is short, its ingredients after it in turn
-        List<ItemStack> ghost = new java.util.ArrayList<>();
-        ghost.add(next.result());
-        if (!ready) ghost.addAll(icons(next));
-        Cue.show(player, worldPosition, ghost.toArray(ItemStack[]::new));
+        cook(player);
     }
 
     /** Cooks the dish shown. */
@@ -82,7 +80,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
         if (busy(player)) return;
         WorkshopRecipes.Recipe r = shown == null ? null : KitchenRecipes.INSTANCE.get(shown);
         if (r == null) {
-            browse(player);
+            openRack(player);
             return;
         }
         Workshop.Layout kitchen = KitchenScanner.scan(level, worldPosition);

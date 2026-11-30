@@ -44,6 +44,14 @@ unchanged. Rewrite the baseline only with Ian's say-so.
 | [5](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1160) | **Townsfolk and Create can run it.** Each Core appliance is a `work/Workable` station: offer the inputs, stroke, take the products. Work crates touching the room feed it and take the products, so a hired worker or a Create line runs the code a player runs. | `work/Workable`, work crates, haulers (docs/station-work.md) | A townsperson works a lab batch from a crate to a crate |
 | [6](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1161) | **Done shows in the world.** The cupel's silver flashes when it is ready, crystals crust the tub's rim, quicksilver beads in the receiving flask, steam stops. These replace the progress glance as the main signal; the glance stays for a look at the time left. | `cue/Cue`, the appliance renderers from 1 | Each Core appliance shows a finished batch without a gauge |
 
+## As built (2026-11-30)
+
+All six are in the mechanism (docs/workshops.md § The rule), the lab uses each, and the kitchen has the rack.
+`WorkshopWorldGameTest` covers the batch in the appliance and taken by hand, a left batch keeping its time and strokes
+taking time off, water halving the tub's time, the rack's lit and dimmed cards, and a townsperson working an order from
+an *in* crate to an *out* crate. Not yet: the kitchen's batches stay on the Cook's Table (its appliances are other
+mods'), and the kitchen is not a townsfolk station yet ([#1233](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1233)); Core's appliances still wear placeholder models (#1189).
+
 ## Per workshop
 
 What each room adds on top of the six, for when it is built. Each keeps the guard: other mods' blocks join as

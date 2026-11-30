@@ -46,6 +46,23 @@ public final class WorkshopCraft {
         return true;
     }
 
+    /** How many of the recipe's ingredients the sources can't fill, each checked after the ones before it. */
+    public static int missing(WorkshopRecipes.Recipe r, List<IItemHandler> sources) {
+        int short_ = 0;
+        List<WorkshopRecipes.Ingredient> done = new ArrayList<>();
+        for (WorkshopRecipes.Ingredient ing : r.ingredients()) {
+            done.add(ing);
+            WorkshopRecipes.Recipe upTo = new WorkshopRecipes.Recipe(r.domain(), r.id(), r.output(), r.count(), List.of(),
+                    List.copyOf(done), r.needs(), r.ring(), r.seconds(), r.calories(), r.xp(), r.skills(), r.firstXp(),
+                    r.smoke(), r.perks());
+            if (!has(upTo, sources)) {
+                short_++;
+                done.remove(done.size() - 1);
+            }
+        }
+        return short_;
+    }
+
     /** Whether every ingredient is there. */
     public static boolean has(WorkshopRecipes.Recipe r, List<IItemHandler> sources) {
         return take(r, sources, true, rem -> {}, got -> {});

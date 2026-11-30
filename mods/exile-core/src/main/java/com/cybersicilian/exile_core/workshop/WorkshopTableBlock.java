@@ -22,8 +22,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A workshop's table (docs/workshops.md), the hub every appliance joins: the Chemist's bench is the lab's. One block
- * class for every workshop; the domain names which. Right-click to step through what this workshop can make, shown as
- * a ghost over the table (then what it lacks); sneak-right-click with an empty hand to make the one shown. No screen.
+ * class for every workshop; the domain names which. Right-click to open its recipe rack (#1157: lit cards can be made
+ * now, dimmed ones are one ingredient short; a pick starts the batch); sneak-right-click with an empty hand to make the
+ * last recipe again.
  */
 public final class WorkshopTableBlock extends BaseEntityBlock {
     public static final MapCodec<WorkshopTableBlock> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -63,7 +64,7 @@ public final class WorkshopTableBlock extends BaseEntityBlock {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof WorkshopTableBlockEntity table) {
             if (sp.isShiftKeyDown() && sp.getMainHandItem().isEmpty()) table.make(sp);
-            else table.browse(sp);
+            else table.openRack(sp);
         }
         return InteractionResult.CONSUME;
     }

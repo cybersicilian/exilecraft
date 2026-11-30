@@ -1,5 +1,5 @@
 {
-  "_note": "The Chemist's lab (docs/progression/chemistry-early.md, docs/workshops.md, #1120): hand chemistry at Acts 0-2 trains Chemistry; a lit fire in the room is the heat kind; Chemistry's recovery bonus is the chance of one more result.",
+  "_note": "The Chemist's lab (docs/progression/chemistry-early.md, docs/workshops.md, #1120): hand chemistry at Acts 0-2 trains Chemistry; a lit fire in the room is the heat kind; Chemistry's recovery bonus is the chance of one more result. In the world (docs/workshops-in-the-world.md, #1158, #1159): a stroke takes 5% off a batch (10% with the paddle or bellows, tags workshop/lab/tools); a tub touching water soaks in half the time; a hot fire (coke, lava) works heat recipes in three quarters of it, a blazing one in 0.6; a chimney or hood in the room halves the smoke. All only ever help: nothing needs them.",
   "skill": "chemistry",
   "skills": [
     "chemistry"
@@ -8,5 +8,32 @@
   "max_blocks": 48,
   "speed_per_kind": 0.08,
   "min_time_factor": 0.5,
-  "yield_stat": "chemistry.recovery"
+  "yield_stat": "chemistry.recovery",
+  "stroke": 0.05,
+  "boosts": [
+    {
+      "condition": "@water",
+      "on": "tub",
+      "time": 0.5
+    },
+    {
+      "condition": "@heat/hot",
+      "on": "heat",
+      "time": 0.75
+    },
+    {
+      "condition": "@heat/blazing",
+      "on": "heat",
+      "time": 0.6
+    },
+    {
+      "condition": "@heat/starfire",
+      "on": "heat",
+      "time": 0.5
+    },
+    {
+      "condition": "vent",
+      "smoke": 0.5
+    }
+  ]
 }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile.rules;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
@@ -46,5 +47,38 @@ class WorkshopTest {
         assertEquals(7, Workshop.workSeconds(10, lab, 0.1, 0.5), 1e-9);   // three kinds past the first
         assertEquals(5, Workshop.workSeconds(10, lab, 0.5, 0.5), 1e-9);
         assertTrue(Workshop.workSeconds(10, lab, 0.1, 0.5) < Workshop.workSeconds(10, bare, 0.1, 0.5));
+    }
+
+    @Test
+    void worldConditionsOnlyEverSpeedAndNeverCountAsAppliances() {
+        Map<Pos, Set<String>> world = new HashMap<>();
+        world.put(new Pos(1, 64, 0), Set.of("tub", "@water"));    // a tub touching water
+        world.put(new Pos(2, 64, 0), Set.of("hearth"));
+        world.put(new Pos(3, 64, 0), Set.of("heat", "@heat/fire"));
+        world.put(new Pos(0, 65, 0), Set.of("@vent"));
+        Workshop.Layout lab = Workshop.scan(table, world::get, 48);
+        List<Workshop.Boost> boosts = List.of(
+                new Workshop.Boost("@water", "tub", 0.5, 1),
+                new Workshop.Boost("@heat/hot", "heat", 0.75, 1),
+                new Workshop.Boost("@vent", null, 1, 0.5));
+        assertEquals(0.5, Workshop.timeFactor(lab, List.of("tub"), boosts), 1e-9);
+        assertEquals(1, Workshop.timeFactor(lab, List.of("hearth", "heat"), boosts), 1e-9);   // a plain fire: no boost
+        assertEquals(0.5, Workshop.smokeFactor(lab, List.of("hearth", "heat"), boosts), 1e-9);
+        // the water touches the tub, not the hearth: a hearth recipe gets nothing from it
+        assertEquals(1, Workshop.timeFactor(lab, List.of("hearth"), boosts), 1e-9);
+        // three appliance kinds (tub, hearth, heat): conditions don't add speed per kind
+        assertEquals(10 * (1 - 0.1 * 2), Workshop.workSeconds(10, lab, 0.1, 0.5), 1e-9);
+    }
+
+    @Test
+    void aBoostThatWouldSlowIsRefused() {
+        assertThrows(IllegalArgumentException.class, () -> new Workshop.Boost("@water", "tub", 1.5, 1));
+    }
+
+    @Test
+    void aStrokeTakesAShareOffAndALeftBatchStillFinishes() {
+        assertEquals(180, Workshop.afterStroke(200, 200, 0.1));
+        assertEquals(0, Workshop.afterStroke(10, 200, 0.1));
+        assertEquals(200, Workshop.afterStroke(200, 200, 0));
     }
 }

@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.Deque;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
@@ -76,9 +77,62 @@ public final class Workshop {
         return out;
     }
 
-    /** How long the table takes: each appliance kind past the first cuts the time by {@code speedPerKind}, down to {@code minFactor}. */
+    /**
+     * How long the table takes: each appliance kind past the first cuts the time by {@code speedPerKind}, down to
+     * {@code minFactor}. World conditions ({@link #CONDITION} kinds) are not appliances and don't count.
+     */
     public static double workSeconds(double baseSeconds, Layout workshop, double speedPerKind, double minFactor) {
-        int extra = Math.max(0, workshop.kinds().size() - 1);
+        long kinds = workshop.kinds().stream().filter(k -> !k.startsWith(CONDITION)).count();
+        int extra = (int) Math.max(0, kinds - 1);
         return baseSeconds * Math.max(minFactor, 1.0 - speedPerKind * extra);
+    }
+
+    // ---- The world as conditions (docs/workshops-in-the-world.md, #1159) -------------------------------------
+
+    /** A kind that names something about an appliance's place, not an appliance: {@code @water}, {@code @heat/hot}. */
+    public static final String CONDITION = "@";
+
+    /**
+     * What a world condition does for a recipe: when an appliance of kind {@code on} that the recipe needs also has
+     * {@code condition} (a tub touching water, a fire at the hot rung), the time is multiplied by {@code time}; when
+     * {@code on} is null the condition anywhere in the workshop does it. {@code smoke} multiplies a recipe's smoke the
+     * same way (a chimney). Boosts only ever help (factors at most 1), so no recipe needs one: the progression guard.
+     */
+    public record Boost(String condition, String on, double time, double smoke) {
+        public Boost {
+            if (time <= 0 || time > 1 || smoke < 0 || smoke > 1) throw new IllegalArgumentException("a boost only helps: " + condition);
+        }
+    }
+
+    static boolean met(Layout workshop, Collection<String> needs, Boost b) {
+        if (b.on() == null) return workshop.has(b.condition());
+        if (!needs.contains(b.on())) return false;
+        for (Set<String> k : workshop.blocks().values()) if (k.contains(b.on()) && k.contains(b.condition())) return true;
+        return false;
+    }
+
+    /** The time factor the world gives a recipe needing {@code needs}: the product of every boost that is met. */
+    public static double timeFactor(Layout workshop, Collection<String> needs, List<Boost> boosts) {
+        double f = 1;
+        for (Boost b : boosts) if (met(workshop, needs, b)) f *= b.time();
+        return f;
+    }
+
+    /** The smoke factor, the same way. */
+    public static double smokeFactor(Layout workshop, Collection<String> needs, List<Boost> boosts) {
+        double f = 1;
+        for (Boost b : boosts) if (met(workshop, needs, b)) f *= b.smoke();
+        return f;
+    }
+
+    // ---- Strokes (docs/workshops-in-the-world.md, #1158) ------------------------------------------------------
+
+    /**
+     * Ticks left after one stroke of hand work on a batch with {@code ticksLeft} to go: a stroke takes off
+     * {@code share} of the batch's whole time (a tool strikes harder), never below zero. A batch left alone still
+     * finishes on its own, so a stroke only ever speeds it.
+     */
+    public static int afterStroke(int ticksLeft, int ticksTotal, double share) {
+        return Math.max(0, ticksLeft - (int) Math.ceil(ticksTotal * share));
     }
 }

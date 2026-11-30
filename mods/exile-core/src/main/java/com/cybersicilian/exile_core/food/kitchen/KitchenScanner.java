@@ -32,6 +32,6 @@ public final class KitchenScanner {
 
     /** Where ingredients come from: the cook's inventory first, then the kitchen's cupboards and larders. */
     public static List<IItemHandler> sources(Level level, Workshop.Layout kitchen, Player cook) {
-        return WorkshopScanner.sources(level, kitchen, cook);
+        return WorkshopScanner.sources(level, kitchen, cook, null);
     }
 }

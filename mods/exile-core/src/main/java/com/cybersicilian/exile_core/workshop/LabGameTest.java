@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The Chemist's lab (#1120, docs/progression/chemistry-early.md): a bench, one appliance and a lit campfire make one
- * batch of a recipe that needs that appliance, popped out on top. Products are ChemLib's, so without ChemLib (a plain
+ * batch of a recipe that needs that appliance, which the appliance holds when done (#1156). Products are ChemLib's, so without ChemLib (a plain
  * {@code runGameTestServer}) only rows whose items exist load; run with {@code -PwithChemLib} to work every appliance.
  * The fire test needs no ChemLib: a hearth recipe is refused until the campfire touching the lab is lit.
  */
@@ -76,7 +76,8 @@ public final class LabGameTest {
         lab.make(chemist);
         ItemStack out = r.result();
         helper.succeedWhen(() -> {
-            helper.assertItemEntityPresent(out.getItem(), TABLE.above(), 2.0);
+            if (!(helper.getBlockEntity(APPLIANCE) instanceof ApplianceBlockEntity a)) throw new IllegalStateException("no appliance entity");
+            helper.assertTrue(a.shownDone().stream().anyMatch(s -> s.is(out.getItem())), "the " + kind + " holds " + out);
             MockPlayers.leave(chemist);
         });
     }
