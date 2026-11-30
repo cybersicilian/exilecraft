@@ -8652,6 +8652,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_wilderness:enderite_ore",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:raw_enderite",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:enderite_ingot",
+      "act": 8,
+      "change": "keep"
+    },
+    {
       "id": "exile_wilderness:flinty_chalk",
       "act": 0,
       "change": "keep"

@@ -24134,6 +24134,8 @@
 "exile_wilderness:chalk_wall": "Ca C O",
 "exile_wilderness:coppice_stool": "C H O",
 "exile_wilderness:echo_ore": "Rs",
+"exile_wilderness:enderite_ingot": "Nl",
+"exile_wilderness:enderite_ore": "Nl Si O",
 "exile_wilderness:flinty_chalk": "Si O Ca C",
 "exile_wilderness:fumarole": "S Si O",
 "exile_wilderness:latex": "C H",
@@ -24141,6 +24143,7 @@
 "exile_wilderness:polished_chalk_slab": "Ca C O",
 "exile_wilderness:polished_chalk_stairs": "Ca C O",
 "exile_wilderness:polished_chalk_wall": "Ca C O",
+"exile_wilderness:raw_enderite": "Nl",
 "exile_wilderness:redwood_boat": "C H O",
 "exile_wilderness:redwood_button": "C H O",
 "exile_wilderness:redwood_chest_boat": "C H O",
@@ -45366,6 +45369,9 @@
 "wok_and_bowl:wok_and_bowl_banner": "C H O N S"
 },
 "minerals": {
+"exile_wilderness:cassiterite_ore": "Cassiterite SnO₂",
+"exile_wilderness:echo_ore": "Echo crystal in sculk-veined deepslate",
+"exile_wilderness:enderite_ore": "Enderite in end stone",
 "celestech:deepslate_pentlandite_ore": "Pentlandite (Fe,Ni)₉S₈",
 "celestech:pentlandite_ore": "Pentlandite (Fe,Ni)₉S₈",
 "create:deepslate_zinc_ore": "Sphalerite ZnS",

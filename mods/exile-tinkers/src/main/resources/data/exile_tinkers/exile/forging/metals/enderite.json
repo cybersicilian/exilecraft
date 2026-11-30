@@ -1,0 +1,7 @@
+{
+  "tag": "c:ingots/enderite",
+  "material": "exile_tinkers:enderite",
+  "work_temp": 1500,
+  "anvil": 2,
+  "treatment": "hot_work"
+}

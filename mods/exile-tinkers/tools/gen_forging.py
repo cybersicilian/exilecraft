@@ -55,6 +55,9 @@ METALS = {
     # Oritech's adamant (#934), Act 7: hot-worked at a seething blaze on the steel anvil, like cobalt.
     "adamant": dict(tag="c:ingots/adamant", material="exile_tinkers:adamant", work_temp=1500, anvil=2,
                     treatment="hot_work"),
+    # Enderite (#1073), Act 8: Exile Wilderness's outer-End metal, hot-worked at a seething blaze on the steel anvil.
+    "enderite": dict(tag="c:ingots/enderite", material="exile_tinkers:enderite", work_temp=1500, anvil=2,
+                     treatment="hot_work"),
 }
 # Materials-tab metals with no row, and why (#305).
 NO_ROW = {

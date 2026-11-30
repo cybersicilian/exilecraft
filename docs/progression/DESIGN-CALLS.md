@@ -2838,8 +2838,13 @@ the measure of success is the curve.
 3. **Displace's lunge is a sprinting, fully charged hit**, so ordinary swings never teleport you. It needs open ground
    behind the target. An arrow turns the hit's knockback toward the shooter (0.4 to 1.6, more for far targets),
    still reduced by knockback resistance.
-4. **Enderite waits for its ore.** The Displace modifier is built and tested; the Enderite ore, ingot and Tinkers
-   material that carry it are not (no Enderite item exists since Cataclysm left), so the Act 8 cells stay `designed`.
+4. **Enderite is Exile Wilderness's outer-End ore** (Ian, 30 Nov, #1073). `exile_wilderness:enderite_ore` (end stone,
+   diamond tool) breaks into raw enderite, smelted or blasted to `exile_wilderness:enderite_ingot` (`#c:ingots/enderite`).
+   The ore pack places it in the outer End only: size 4, 16 tries a chunk, half the air-exposed blocks discarded
+   (platinum is size 5, 40 tries), so it is dug for. `exile_tinkers:enderite` is a tool-only material (head, handle,
+   binding, grip, limb; no armour, since Displace is a blow), netherite mining tier, 1300 durability, 3.5 attack,
+   8.0 speed, trait Displace; forged hot at 1500 °C on the steel anvil like cobalt. It is also the Act 8 head
+   material that mines the tier-8 ores (#929). Starting numbers.
 
 ## Remaining mod metals (#934, 30 Nov 2026)
 
