@@ -2,6 +2,7 @@ package io.github.stainlessstasis.manifold.factory;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.stainlessstasis.manifold.adapter.AdapterData;
 import io.github.stainlessstasis.manifold.factory_power.network.PowerGrid;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
@@ -183,11 +184,14 @@ final class Persisted {
     }
 
     /**
+     * {@code adapters} (#1144): foreign edges' records and grid interface FE stores; absent in older saves.
+     *
      * The full snapshot of everything FactoryNetwork tracks (producers, belts, machines, ...you get it)
      */
     record Snapshot(List<Producer> producers, List<BeltLane> belts, List<Consumer> consumers, List<Machine> machines,
                     List<Container> containers, List<Splitter> splitters, List<Merger> mergers,
-                    List<Generator> generators, List<PowerProducer> powerProducers, PowerGridData powerGrid) {
+                    List<Generator> generators, List<PowerProducer> powerProducers, PowerGridData powerGrid,
+                    AdapterData adapters) {
         static final Codec<Snapshot> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Producer.CODEC.listOf().fieldOf("producers").forGetter(Snapshot::producers),
                 BeltLane.CODEC.listOf().fieldOf("belts").forGetter(Snapshot::belts),
@@ -198,7 +202,8 @@ final class Persisted {
                 Merger.CODEC.listOf().optionalFieldOf("mergers", List.of()).forGetter(Snapshot::mergers),
                 Generator.CODEC.listOf().optionalFieldOf("generators", List.of()).forGetter(Snapshot::generators),
                 PowerProducer.CODEC.listOf().optionalFieldOf("powerProducers", List.of()).forGetter(Snapshot::powerProducers),
-                PowerGridData.CODEC.optionalFieldOf("powerGrid", PowerGridData.EMPTY).forGetter(Snapshot::powerGrid)
+                PowerGridData.CODEC.optionalFieldOf("powerGrid", PowerGridData.EMPTY).forGetter(Snapshot::powerGrid),
+                AdapterData.CODEC.optionalFieldOf("adapters", AdapterData.EMPTY).forGetter(Snapshot::adapters)
         ).apply(i, Snapshot::new));
     }
 }

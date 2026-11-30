@@ -3,7 +3,9 @@ package io.github.stainlessstasis.manifold.factory_power.grid_interface;
 import com.mojang.serialization.MapCodec;
 import io.github.stainlessstasis.manifold.factory_component.AbstractFactoryBlock;
 import io.github.stainlessstasis.manifold.registry.ManifoldBlockEntities;
+import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -34,6 +36,13 @@ public class GridInterfaceBlock extends AbstractFactoryBlock {
 
     @Override
     protected void notifyNeighborChanged(BlockEntity blockEntity, ServerLevel level) {}
+
+    /** The power node goes with the block (super); so do the network's FE store and any foreign record (#1144). */
+    @Override
+    protected void affectNeighborsAfterRemoval(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+        FactoryNetwork.get(level).getAdapters().removeEdge(GlobalPos.of(level.dimension(), pos));
+    }
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState state,

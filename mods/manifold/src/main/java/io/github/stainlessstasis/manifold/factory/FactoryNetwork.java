@@ -1,6 +1,8 @@
 package io.github.stainlessstasis.manifold.factory;
 
 import io.github.stainlessstasis.manifold.*;
+import io.github.stainlessstasis.manifold.adapter.AdaptedLine;
+import io.github.stainlessstasis.manifold.adapter.ForeignLines;
 import io.github.stainlessstasis.manifold.factory_component.*;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltLane;
 import io.github.stainlessstasis.manifold.factory_component.belt.LanePort;
@@ -94,6 +96,7 @@ public class FactoryNetwork extends SavedData {
     private final Map<GlobalPos, Merger> mergers = new HashMap<>();
     private final Map<GlobalPos, Generator> generators = new HashMap<>();
     private final Map<GlobalPos, PowerProducer> powerProducers = new HashMap<>();
+    private final ForeignLines adapters = new ForeignLines(containers::get, this::setDirty, this::markForSave);
 
     private final Map<GlobalPos, GlobalPos> producerOutputPos = new HashMap<>();
     // keyed by lane UUID rather than GlobalPos since a lane isn't a single position
@@ -135,6 +138,16 @@ public class FactoryNetwork extends SavedData {
 
     public LaneManager getLaneManager() {
         return laneManager;
+    }
+
+    /** Adapters for other mods' machines (#1144): edge records, adapted lines, grid interface FE stores. */
+    public ForeignLines getAdapters() {
+        return adapters;
+    }
+
+    /** Marks the network for saving without re-sorting the clock (state changed, not structure). */
+    public void markForSave() {
+        super.setDirty(true);
     }
 
     private <T> T getOrCreate(Map<GlobalPos, T> registry, GlobalPos pos, Supplier<T> factory) {
@@ -363,6 +376,7 @@ public class FactoryNetwork extends SavedData {
 
     public void removeContainer(GlobalPos pos) {
         removeComponent(containers, containerOutputPos, pos, null);
+        adapters.removeEdge(pos);
     }
 
     public void removeSplitter(GlobalPos pos) {
@@ -441,9 +455,11 @@ public class FactoryNetwork extends SavedData {
         if (chunksChanged) {
             chunksChanged = false;
             clock.invalidateLoaded();
+            adapters.invalidate();
         }
         loadedChunks.reset(level.getServer());
-        tickEngine(currentTick, loadedChunks::isLoaded);
+        MinecraftServer server = level.getServer();
+        tickEngine(currentTick, loadedChunks::isLoaded, pos -> runsBlockEntities(server, pos));
 
         for (var chunkMap : pendingBeltSyncsByDimension.values())
             for (var list : chunkMap.values()) list.clear();
@@ -524,9 +540,18 @@ public class FactoryNetwork extends SavedData {
      * "Performance"). A component is live while any position it occupies is {@code loaded}, measured otherwise.
      */
     public void tickEngine(long currentTick, Predicate<GlobalPos> loaded) {
+        tickEngine(currentTick, loaded, loaded);
+    }
+
+    /**
+     * As {@link #tickEngine(long, Predicate)}; {@code foreignRunning} says where other mods' block entities run
+     * (their chunk ticks them), which decides whether an adapted line is the mod's or the engine's to run (#1144).
+     */
+    public void tickEngine(long currentTick, Predicate<GlobalPos> loaded, Predicate<GlobalPos> foreignRunning) {
         long start = System.nanoTime();
         powerGrid.tick();
         scheduler.tick(currentTick);
+        adapters.update(currentTick, clock.settings().stepTicks(), foreignRunning);
 
         if (tickOrderDirty) {
             clock.setOrder(computeTickOrder());
@@ -593,7 +618,18 @@ public class FactoryNetwork extends SavedData {
                 }
             }
         }
-        return new ArrayList<>(entries.values());
+        List<FactoryClock.Entry<List<GlobalPos>>> result = new ArrayList<>(entries.values());
+        // Adapted lines (#1144) step after the engine's own components, in the phase of their first edge's line.
+        for (AdaptedLine line : adapters.lines(ManifoldConfig.adapterLineRadius())) {
+            result.add(new FactoryClock.Entry<>(line, line.anchors(), phases.getOrDefault(line.anchors().getFirst(), 0)));
+        }
+        return result;
+    }
+
+    /** Whether block entities run at {@code pos}: its chunk is in block-ticking range, so other mods' machines work. */
+    private static boolean runsBlockEntities(MinecraftServer server, GlobalPos pos) {
+        ServerLevel level = server.getLevel(pos.dimension());
+        return level != null && level.shouldTickBlocksAt(pos.pos());
     }
 
     private @Nullable Steppable steppableAt(GlobalPos pos) {
@@ -893,7 +929,7 @@ public class FactoryNetwork extends SavedData {
         return new Persisted.Snapshot(
                 persistedProducers, persistedLanes, persistedConsumers, persistedMachines,
                 persistedContainers, persistedSplitters, persistedMergers,
-                persistedGenerators, persistedPowerProducers, persistedPowerGrid
+                persistedGenerators, persistedPowerProducers, persistedPowerGrid, adapters.save()
         );
     }
 
@@ -1081,6 +1117,10 @@ public class FactoryNetwork extends SavedData {
         for (Persisted.PowerEdge powerEdgeData : snapshot.powerGrid().edges()) {
             network.powerGrid.addEdge(powerEdgeData.edge().nodeA(), powerEdgeData.edge().nodeB());
         }
+
+        // adapters (#1144): records, and the grid interfaces' FE stores back on the grid
+        network.adapters.restore(snapshot.adapters());
+        network.adapters.energyBuffers().forEach(network.powerGrid::registerStorage);
 
         network.powerGrid.setDirtyListener(network::setDirty);
 

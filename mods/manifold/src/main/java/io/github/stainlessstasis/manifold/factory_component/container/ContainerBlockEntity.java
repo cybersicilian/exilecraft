@@ -44,7 +44,9 @@ public class ContainerBlockEntity extends FactoryBlockEntity<Container> implemen
         container = network.getOrCreateContainer(
                 GlobalPos.of(serverLevel.dimension(), getBlockPos()), () -> new Container(SLOT_COUNT));
 
-        itemHandler = new ContainerItemHandler(container, serverLevel::getGameTime, this::setChanged);
+        GlobalPos selfPos = GlobalPos.of(serverLevel.dimension(), getBlockPos());
+        itemHandler = new ContainerItemHandler(container, serverLevel::getGameTime, this::setChanged,
+                network.getAdapters().flowsAt(selfPos, serverLevel::getGameTime));
 
         relink(network);
         FactoryLinking.relinkNeighbors(serverLevel, getBlockPos());

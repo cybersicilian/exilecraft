@@ -15,12 +15,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Where a Manifold power network meets the pack's FE network (#35, #1141). FE pushed in through
  * {@code Capabilities.EnergyStorage.BLOCK} is what the network draws when its own supply falls short; a surplus
- * fills the store for FE neighbours to pull out; both at 2,000 W per FE/t. Live only: the store joins the grid on
- * load and leaves on unload, as the FE side only runs while loaded.
+ * fills the store for FE neighbours to pull out; both at 2,000 W per FE/t. The store belongs to the factory network
+ * (#1144, {@code adapter.ForeignLines}), so it stays on the grid while the chunk is unloaded, saved with the network,
+ * and an adapted FE line keeps drawing from it or filling it at its measured rate.
  */
 public class GridInterfaceBlockEntity extends BlockEntity implements PowerLinkable, CableAnchorProvider {
     /** One second at the full rate, so a 20-tick step can still draw a whole second's worth. */
@@ -28,14 +30,17 @@ public class GridInterfaceBlockEntity extends BlockEntity implements PowerLinkab
     /** 2 MW each way. */
     public static final double MAX_FE_PER_TICK = 1_000;
 
-    private final GridEnergyBuffer buffer = new GridEnergyBuffer(CAPACITY_FE, MAX_FE_PER_TICK);
+    private @Nullable GridEnergyBuffer buffer;
+    /** A pre-adapter save kept the store here; it seeds the network's store once. */
+    private double legacyStoredFe;
     private double lastSavedFe;
 
     public GridInterfaceBlockEntity(BlockPos pos, BlockState state) {
         super(ManifoldBlockEntities.GRID_INTERFACE.get(), pos, state);
     }
 
-    public GridEnergyBuffer getEnergy() {
+    /** The FE store; null on the client and before load. */
+    public @Nullable GridEnergyBuffer getEnergy() {
         return buffer;
     }
 
@@ -44,34 +49,19 @@ public class GridInterfaceBlockEntity extends BlockEntity implements PowerLinkab
         super.onLoad();
         if (!(level instanceof ServerLevel serverLevel)) return;
         GlobalPos pos = globalPos(serverLevel);
-        PowerGrid grid = FactoryNetwork.get(serverLevel).getPowerGrid();
+        FactoryNetwork network = FactoryNetwork.get(serverLevel);
+        buffer = network.getAdapters().energyBuffer(pos, legacyStoredFe, serverLevel::getGameTime);
+        lastSavedFe = buffer.storedFe();
+        PowerGrid grid = network.getPowerGrid();
         grid.registerStorage(pos, buffer);
         grid.setMaxConnections(pos, getMaxPowerConnections());
     }
 
-    @Override
-    public void onChunkUnloaded() {
-        super.onChunkUnloaded();
-        leaveGrid();
-    }
-
-    @Override
-    public void setRemoved() {
-        super.setRemoved();
-        leaveGrid();
-    }
-
-    private void leaveGrid() {
-        if (level instanceof ServerLevel serverLevel) {
-            FactoryNetwork.get(serverLevel).getPowerGrid().unregisterStorage(globalPos(serverLevel));
-        }
-    }
-
-    /** The grid moves energy without telling the block entity, so the store is marked for saving when it changed. */
+    /** The grid moves energy without telling anyone, so the network is marked for saving when the store changed. */
     void serverTick() {
-        if (buffer.storedFe() != lastSavedFe) {
+        if (buffer != null && buffer.storedFe() != lastSavedFe && level instanceof ServerLevel serverLevel) {
             lastSavedFe = buffer.storedFe();
-            setChanged();
+            FactoryNetwork.get(serverLevel).markForSave();
         }
     }
 
@@ -85,15 +75,8 @@ public class GridInterfaceBlockEntity extends BlockEntity implements PowerLinkab
     }
 
     @Override
-    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putDouble("StoredFe", buffer.storedFe());
-    }
-
-    @Override
     protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
-        buffer.setStoredFe(tag.getDouble("StoredFe"));
-        lastSavedFe = buffer.storedFe();
+        legacyStoredFe = tag.getDouble("StoredFe");
     }
 }

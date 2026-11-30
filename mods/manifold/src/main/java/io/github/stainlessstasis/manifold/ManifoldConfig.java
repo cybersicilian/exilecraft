@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.manifold;
 
+import io.github.stainlessstasis.manifold.adapter.ForeignLines;
 import io.github.stainlessstasis.manifold.rules.ClockSettings;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -27,7 +28,16 @@ public class ManifoldConfig {
             .comment("The most steps one late measured step may cover; time owed beyond it is dropped (time dilation)")
             .defineInRange("maxCatchUpSteps", ClockSettings.DEFAULT.maxCatchUpSteps(), 1, 100);
 
+    // Adapters for other mods' machines (#1144).
+    public static final ModConfigSpec.IntValue ADAPTER_LINE_RADIUS = BUILDER
+            .comment("Blocks (on every axis) within which the engine's edges that other mods' machines use count as one line")
+            .defineInRange("adapterLineRadius", ForeignLines.DEFAULT_LINE_RADIUS, 1, 32);
+
     static final ModConfigSpec SPEC = BUILDER.build();
+
+    public static int adapterLineRadius() {
+        return SPEC.isLoaded() ? ADAPTER_LINE_RADIUS.get() : ForeignLines.DEFAULT_LINE_RADIUS;
+    }
 
     /** The measured clock's settings, or the defaults before the config has loaded (JUnit, early ticks). */
     public static ClockSettings clockSettings() {

@@ -88,6 +88,61 @@ public class Container implements Port, FactoryComponent, Steppable {
         return firstEmpty;
     }
 
+    // --- whole-item access by id, for adapted lines (#1144); plain stacks only, as the item edge keeps ---
+
+    /** Items of {@code itemId} held in plain stacks. */
+    public int countOf(ResourceLocation itemId) {
+        int count = 0;
+        for (Payload slot : slots) if (isPlain(slot, itemId)) count += slot.count();
+        return count;
+    }
+
+    /** How many more items of {@code itemId} fit: room in its plain stacks and in empty slots. */
+    public int roomFor(ResourceLocation itemId) {
+        int maxStack = ItemUtils.maxStackSizeFor(itemId), room = 0;
+        for (Payload slot : slots) {
+            if (slot == null) room += maxStack;
+            else if (isPlain(slot, itemId)) room += Math.max(0, maxStack - slot.count());
+        }
+        return room;
+    }
+
+    /** Takes up to {@code count} items of {@code itemId}; returns how many it took. */
+    public int take(ResourceLocation itemId, int count) {
+        int taken = 0;
+        for (int i = 0; i < slots.length && taken < count; i++) {
+            Payload slot = slots[i];
+            if (!isPlain(slot, itemId)) continue;
+            int moved = Math.min(count - taken, slot.count());
+            slots[i] = moved < slot.count() ? slot.withCount(slot.count() - moved) : null;
+            taken += moved;
+        }
+        return taken;
+    }
+
+    /** Puts up to {@code count} items of {@code itemId}, topping up its stacks first; returns how many fit. */
+    public int put(ResourceLocation itemId, int count) {
+        int maxStack = ItemUtils.maxStackSizeFor(itemId), put = 0;
+        for (int i = 0; i < slots.length && put < count; i++) {
+            Payload slot = slots[i];
+            if (!isPlain(slot, itemId)) continue;
+            int moved = Math.max(0, Math.min(count - put, maxStack - slot.count()));
+            if (moved > 0) slots[i] = slot.withCount(slot.count() + moved);
+            put += moved;
+        }
+        for (int i = 0; i < slots.length && put < count; i++) {
+            if (slots[i] != null) continue;
+            int moved = Math.min(count - put, maxStack);
+            slots[i] = new Payload(itemId, moved);
+            put += moved;
+        }
+        return put;
+    }
+
+    private static boolean isPlain(@Nullable Payload slot, ResourceLocation itemId) {
+        return slot != null && !slot.hasExtraData() && slot.itemId().equals(itemId);
+    }
+
     public void tick(long currentTick) {
         step(currentTick, 1);
     }

@@ -261,11 +261,13 @@ public final class FactoryCommands {
                 Engine per tick: mean %.3f ms, max %.3f ms (last %d ticks)
                 Measured clock per tick: mean %.3f ms, max %.3f ms
                 Measured steps: %d done, %d deferred (last %d ticks)
-                Dilation: %.1f%% of measured time dropped (last %d ticks), %d ticks in all; largest backlog %d ticks""")
+                Dilation: %.1f%% of measured time dropped (last %d ticks), %d ticks in all; largest backlog %d ticks
+                Adapted lines: %d on %d foreign edges, %d replaying measured records""")
                 .formatted(r.live(), r.measured(), settings.stepTicks(), settings.budgetNanos() / 1e6,
                         settings.maxCatchUpSteps(), r.meanEngineMs(), r.maxEngineMs(), r.ticks(), r.meanMeasuredMs(),
                         r.maxMeasuredMs(), r.steps(), r.deferred(), r.ticks(), r.dilation() * 100, r.ticks(),
-                        r.totalDroppedTicks(), r.largestBacklog())), false);
+                        r.totalDroppedTicks(), r.largestBacklog(), network.getAdapters().lineCount(),
+                        network.getAdapters().edgeCount(), network.getAdapters().replayingCount())), false);
         return r.live() + r.measured();
     }
 

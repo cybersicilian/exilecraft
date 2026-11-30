@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.manifold.factory_component.container;
 
+import io.github.stainlessstasis.manifold.adapter.EdgeFlows;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.PayloadItems;
 import io.github.stainlessstasis.manifold.rules.TransferBudget;
@@ -14,7 +15,8 @@ import java.util.function.LongSupplier;
  * The item edge: a container's slots as {@code Capabilities.ItemHandler.BLOCK}, so hoppers, Create funnels and AE2
  * put items into the engine and take them out. Each way is rate-limited like the container's own output (one item a
  * tick), refilled by game time so the rate holds however often a caller comes. Stacks with components are refused:
- * a payload keeps only the item and count.
+ * a payload keeps only the item and count. What really crosses is reported to {@link EdgeFlows} (#1144: the adapters
+ * count a foreign line's rates here, without polling it).
  */
 public final class ContainerItemHandler implements IItemHandler {
     public static final double ITEMS_PER_TICK = 1;
@@ -23,13 +25,15 @@ public final class ContainerItemHandler implements IItemHandler {
     private final Container container;
     private final LongSupplier gameTime;
     private final Runnable changed;
+    private final EdgeFlows flows;
     private final TransferBudget in = new TransferBudget(ITEMS_PER_TICK, BURST_TICKS);
     private final TransferBudget out = new TransferBudget(ITEMS_PER_TICK, BURST_TICKS);
 
-    public ContainerItemHandler(Container container, LongSupplier gameTime, Runnable changed) {
+    public ContainerItemHandler(Container container, LongSupplier gameTime, Runnable changed, EdgeFlows flows) {
         this.container = container;
         this.gameTime = gameTime;
         this.changed = changed;
+        this.flows = flows;
     }
 
     @Override
@@ -61,6 +65,7 @@ public final class ContainerItemHandler implements IItemHandler {
             container.setSlot(slot, existing == null ? incoming.withCount(moved) : existing.withCount(existing.count() + moved));
             in.spend(now, moved);
             changed.run();
+            flows.crossed(incoming.itemId(), moved, true);
         }
         return stack.copyWithCount(stack.getCount() - moved);
     }
@@ -79,6 +84,7 @@ public final class ContainerItemHandler implements IItemHandler {
             container.setSlot(slot, moved < existing.count() ? existing.withCount(existing.count() - moved) : null);
             out.spend(now, moved);
             changed.run();
+            flows.crossed(existing.itemId(), moved, false);
         }
         return result;
     }
