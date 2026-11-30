@@ -382,9 +382,10 @@ Garbage: foul soup is already `#c:foods/soup`. Compost: Autumnity's own data map
     sappy logs), placed in Autumnity's biomes. Why: logical completion; one felling system. Where: the small Dynamic
     Trees addon of hook 9 (check first whether a DT-Autumnity addon exists for 1.21.1: a port candidate). Done when
     maple forests grow dynamic maples and the static maple features are off.
-11. **Foul Taste under Exile Core's calories.** What: Autumnity's Foul Taste lets you eat when full and adds hunger to
-    the next meal through vanilla food data. Check what Core's food model does with it; give it a calorie bonus or let
-    it go. Where: Exile Core food. Done when the effect does something in the pack's food model.
+11. ~~**Foul Taste under Exile Core's calories.**~~ Ruled (#658): its "eat when full" half works (a full reserve
+    still takes a meal's nutrients and variety); the extra hunger is cosmetic, since Core rewrites vanilla's food level
+    from calories every second. No calorie bonus. The autumn crocus is on the Alchemy map as colchicine, a poison
+    (`exile/alchemy_ingredients/autumnity.json`).
 
 **Requests to other families.**
 - **fauna:** Hybrid Birds' turkey should spawn in `#autumnity:is_autumnal` (the Friendsgiving bird in the autumn

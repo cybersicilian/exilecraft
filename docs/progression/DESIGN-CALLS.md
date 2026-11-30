@@ -1055,6 +1055,10 @@ Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Crea
    14 aging recipes moved to the keg); CD's oven bakes only its own dishes (its copies of Farmer's Delight, Brewin' and
    Create bakes are off, and the seven FD recipes and vanilla's stews, fermented spider eye and squid loot it overrode
    are restored); its drinks stay bottles until #659.
+8. **Foul Taste is half cosmetic** (#658). Eating when full works under Core's calories (nutrients and variety still
+   land); the extra hunger it adds to the next meal is overwritten by Core's gauge. Default applied: no calorie bonus
+   (lean). The other way: a Core hook adding half the next meal's calories again while Foul Taste is on. The autumn
+   crocus is colchicine on the Alchemy map, a southward poison bending toward the oil map's bane.
 
 ## new mods, 2026-11-29: Abridged, Barbeque's Delight, Crabber's Delight, Dusty Decorations (#595, #596, #597, #600)
 
