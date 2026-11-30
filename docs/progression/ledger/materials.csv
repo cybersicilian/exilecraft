@@ -420,7 +420,7 @@ tfmg,tfmg:asphalt_stairs,Asphalt,block,-,bitumen from oil,,,,cut,datapack,create
 tfmg,tfmg:asphalt_wall,Asphalt,block,-,bitumen from oil,,,,cut,datapack,createdieselgenerators:asphalt_block,one asphalt: Diesel Generators'; TFMG's needs the cut distillation tower
 tfmg,tfmg:synthetic_leather,,item,-,plastic chemistry,,,,cut,datapack,"minecraft:leather and minecraft:string (fauna, plants)","no synthetic substitutes: leather is tanned, string is spun"
 tfmg,tfmg:synthetic_string,,item,-,plastic chemistry,,,,cut,datapack,"minecraft:leather and minecraft:string (fauna, plants)","no synthetic substitutes: leather is tanned, string is spun"
-tfmg,tfmg:rubber_sheet,Rubber Sheet,item,1,"raw rubber from latex with sulfur, heated",,,,hook,core-hook,vulcanized rubber from latex (#54),kept as the vulcanized-rubber item; its oil recipe is removed; the latex recipe waits on raw rubber (#54)
+tfmg,tfmg:rubber_sheet,Rubber Sheet,item,1,"raw rubber from latex with sulfur, heated",,,,hook,core-hook,vulcanized rubber from latex (#54),kept as the vulcanized-rubber item; its oil recipe is removed. Vulcanized from latex: 2 bowls of latex and sulphur dust in a heated Create mixer give 2 sheets and the bowls back (#1258)
 tfmg,tfmg:lead_ore,Lead Ore,block,2,Act 2 pick; galena PbS,,mining,10,keep,config,,canonical c:ores/lead; TFMG places it until the ore pack adds a lead row (request)
 tfmg,tfmg:deepslate_lead_ore,Deepslate Lead Ore,block,2,Act 2 pick,,mining,10,keep,config,,
 tfmg,tfmg:raw_lead,Raw Lead,item,2,mined lead ore,,,,keep,none,,canonical c:raw_materials/lead
@@ -1407,7 +1407,7 @@ tfmg,tfmg:asphalt_stairs,Asphalt,block,-,bitumen from oil,,,,cut,datapack,create
 tfmg,tfmg:asphalt_wall,Asphalt,block,-,bitumen from oil,,,,cut,datapack,createdieselgenerators:asphalt_block,one asphalt: Diesel Generators'; TFMG's needs the cut distillation tower
 tfmg,tfmg:synthetic_leather,,item,-,plastic chemistry,,,,cut,datapack,"minecraft:leather and minecraft:string (fauna, plants)","no synthetic substitutes: leather is tanned, string is spun"
 tfmg,tfmg:synthetic_string,,item,-,plastic chemistry,,,,cut,datapack,"minecraft:leather and minecraft:string (fauna, plants)","no synthetic substitutes: leather is tanned, string is spun"
-tfmg,tfmg:rubber_sheet,Rubber Sheet,item,1,"raw rubber from latex with sulfur, heated",,,,hook,core-hook,vulcanized rubber from latex (#54),kept as the vulcanized-rubber item; its oil recipe is removed; the latex recipe waits on raw rubber (#54)
+tfmg,tfmg:rubber_sheet,Rubber Sheet,item,1,"raw rubber from latex with sulfur, heated",,,,hook,core-hook,vulcanized rubber from latex (#54),kept as the vulcanized-rubber item; its oil recipe is removed. Vulcanized from latex: 2 bowls of latex and sulphur dust in a heated Create mixer give 2 sheets and the bowls back (#1258)
 tfmg,tfmg:lead_ore,Lead Ore,block,2,Act 2 pick; galena PbS,,mining,10,keep,config,,canonical c:ores/lead; TFMG places it until the ore pack adds a lead row (request)
 tfmg,tfmg:deepslate_lead_ore,Deepslate Lead Ore,block,2,Act 2 pick,,mining,10,keep,config,,
 tfmg,tfmg:raw_lead,Raw Lead,item,2,mined lead ore,,,,keep,none,,canonical c:raw_materials/lead
