@@ -246,7 +246,8 @@ class Doc:
         self.order.append(key)
 
     def get(self, fname, heading) -> str | None:
-        return self.sections.get((fname, heading))
+        # the player pass drops a skill named in brackets after a heading ("Wands, staves and tomes (Channeling)")
+        return self.sections.get((fname, heading)) or self.sections.get((fname, re.sub(r"\s*\([^)]*\)$", "", heading)))
 
     def table(self, fname, heading):
         body = self.get(fname, heading)
