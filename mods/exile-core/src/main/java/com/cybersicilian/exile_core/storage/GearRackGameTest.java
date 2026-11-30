@@ -128,9 +128,16 @@ public final class GearRackGameTest {
             throw new GameTestAssertException("a second sneak-use should join the first: " + contents(h, stood));
         }
         p.setShiftKeyDown(false);
-        for (int i = 0; i < 2; i++) setDown(h, p, stood, ItemStack.EMPTY, Direction.NORTH);
-        if (!h.getBlockState(stood).isAir() || p.getInventory().countItem(AlchemyRegistry.DRAUGHT.get()) != 2) {
-            throw new GameTestAssertException("an empty hand should take both bottles back and leave nothing standing");
+        // Each take lands in the hand slot, which the next setDown empties, so count and clear as we go.
+        int back = 0;
+        for (int i = 0; i < 2; i++) {
+            setDown(h, p, stood, ItemStack.EMPTY, Direction.NORTH);
+            back += p.getInventory().countItem(AlchemyRegistry.DRAUGHT.get());
+            p.getInventory().clearContent();
+        }
+        if (!h.getBlockState(stood).isAir() || back != 2) {
+            throw new GameTestAssertException("an empty hand should take both bottles back and leave nothing standing: took "
+                    + back + ", left " + h.getBlockState(stood));
         }
         h.succeed();
     }

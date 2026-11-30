@@ -44,6 +44,26 @@
     {
       "id": "farm_and_charm:strawberry_seeds",
       "required": false
+    },
+    {
+      "id": "autumnity:maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:yellow_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "#culturaldelights:seasons/spring_crops",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "exile_core:block/coin_turret"
+    },
+    "powered=true": {
+      "model": "exile_core:block/coin_turret"
+    }
+  }
+}

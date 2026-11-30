@@ -39,6 +39,7 @@ public final class FurnitureTable extends SimpleJsonResourceReloadListener {
         files.forEach((file, json) -> {
             try {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
+                    if (e.getKey().startsWith("_")) continue;
                     JsonObject o = e.getValue().getAsJsonObject();
                     FurnitureSpec spec = new FurnitureSpec(e.getKey(), o.get("category").getAsString(),
                             JsonTables.num(o, "value", 1), o.has("room") ? o.get("room").getAsString() : "any",

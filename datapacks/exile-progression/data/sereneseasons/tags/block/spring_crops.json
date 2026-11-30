@@ -140,6 +140,26 @@
     {
       "id": "herbalbrews:yerba_mate_plant",
       "required": false
+    },
+    {
+      "id": "autumnity:maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "autumnity:yellow_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "#culturaldelights:seasons/spring_crops",
+      "required": false
     }
   ]
 }

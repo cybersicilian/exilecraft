@@ -108,6 +108,14 @@
     {
       "id": "exile_wilderness:sedgemere",
       "required": false
+    },
+    {
+      "id": "autumnity:maple_forest",
+      "required": false
+    },
+    {
+      "id": "autumnity:pumpkin_fields",
+      "required": false
     }
   ]
 }

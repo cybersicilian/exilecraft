@@ -383,7 +383,7 @@ source at server start (`world/rings/`), and the layout is data: `data/exile_wil
   | Ring | Radius | Acts | Brings |
   |---|---|---|---|
   | Wake | 0 to 1,200 | 0 | Plains, forests, birch, flower forest, gentle Terralith valleys; meadow on high ground. Holds the Foundry's 512-block exclusion. |
-  | Settling | 1,200 to 3,000 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; windswept hills. |
+  | Settling | 1,200 to 3,000 | 1 to 2 | Taiga, dark forest, swamp, savanna, lavender and moonlight groves; Autumnity's maple forest and pumpkin fields (Blueprint biome slice); windswept hills. |
   | Frontier | 3,000 to 5,400 | 3 to 4 | Redwood groves, old growth taiga, jungles, Verdigris Wilds, mangroves, desert, badlands; the first true peaks. |
   | Hardlands | 5,400 to 7,800 | 5 to 6 | Snow and ice, eroded and wooded badlands, bamboo; frozen and painted peaks. Unlisted Terralith biomes start here. |
   | Outlands | 7,800 to 10,000 | 7 to 9 | Volcanic craters and peaks, Yellowstone, skylands, amethyst canyon, cloud forest, caldera, mushroom fields. |

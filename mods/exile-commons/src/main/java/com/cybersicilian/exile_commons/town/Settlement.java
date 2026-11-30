@@ -57,11 +57,26 @@ public final class Settlement {
     public long day;
     /** Hunt trophies mounted in town and the species they keep from spawning here (#299). */
     public final Ward ward = new Ward();
+    /**
+     * Species this town has put on show in a museum (#756). A donation counts once: a second exhibit of a species adds
+     * nothing, and taking an exhibit down does not take the donation back.
+     */
+    public final Set<String> exhibited = new HashSet<>();
 
     public Settlement(UUID id, String name, long treasury) {
         this.id = id;
         this.name = name;
         this.market = new Market(treasury);
+    }
+
+    /** Records a museum exhibit of {@code species}; true when it is the town's first, which raises its prestige. */
+    public boolean exhibit(String species) {
+        return exhibited.add(species);
+    }
+
+    /** The town's prestige: one point per species it has exhibited. */
+    public int prestige() {
+        return exhibited.size();
     }
 
     public int population() {

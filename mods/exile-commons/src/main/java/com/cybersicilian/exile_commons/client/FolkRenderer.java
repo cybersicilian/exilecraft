@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Draws a {@link Wearer} on the player model: body texture as the base, then the outfit, then hair tinted by its
- * colour, then anything carried on the back. Female looks use the slim (Alex) arms. A finished skin replaces the
+ * colour, then the village accent, then anything carried on the back. Female looks use the slim (Alex) arms. A finished skin replaces the
  * layers. Register it for any entity type whose class is a Mob implementing Wearer.
  */
 public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T, PlayerModel<T>> {
@@ -33,13 +33,14 @@ public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T,
         super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
         wide = model;
         slim = new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER_SLIM), true);
-        addLayer(new LookLayer<>(this, false));
-        addLayer(new LookLayer<>(this, true));
+        addLayer(new LookLayer<>(this, Part.OUTFIT));
+        addLayer(new LookLayer<>(this, Part.HAIR));
+        addLayer(new LookLayer<>(this, Part.ACCENT));
         addLayer(new BackLayer<>(this, context.getItemRenderer()));
     }
 
     static Looks.Look look(Wearer e) {
-        return LooksLoader.current().pick(e.lookSeed(), e.outfit());
+        return LooksLoader.current().pick(e.lookSeed(), e.outfit(), e.village());
     }
 
     static boolean slim(Wearer e) {
@@ -57,13 +58,16 @@ public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T,
         return entity.skin().orElseGet(() -> look(entity).body().map(LooksLoader::id).orElse(FALLBACK));
     }
 
-    /** The outfit, or the hair (tinted), over the body. */
-    static final class LookLayer<T extends Mob & Wearer> extends RenderLayer<T, PlayerModel<T>> {
-        private final boolean hair;
+    /** The layers over the body, in drawing order: a village accent (a headscarf, a straw hat) goes over the hair. */
+    enum Part { OUTFIT, HAIR, ACCENT }
 
-        LookLayer(RenderLayerParent<T, PlayerModel<T>> parent, boolean hair) {
+    /** One {@link Part} of the look over the body; hair is tinted. */
+    static final class LookLayer<T extends Mob & Wearer> extends RenderLayer<T, PlayerModel<T>> {
+        private final Part part;
+
+        LookLayer(RenderLayerParent<T, PlayerModel<T>> parent, Part part) {
             super(parent);
-            this.hair = hair;
+            this.part = part;
         }
 
         @Override
@@ -71,9 +75,13 @@ public class FolkRenderer<T extends Mob & Wearer> extends HumanoidMobRenderer<T,
                            float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if (entity.isInvisible() || entity.skin().isPresent()) return;
             Looks.Look look = look(entity);
-            Optional<String> texture = hair ? look.hair() : look.outfit();
+            Optional<String> texture = switch (part) {
+                case OUTFIT -> look.outfit();
+                case HAIR -> look.hair();
+                case ACCENT -> look.accent();
+            };
             if (texture.isEmpty()) return;
-            int colour = hair ? 0xFF000000 | look.hairColour() : -1;
+            int colour = part == Part.HAIR ? 0xFF000000 | look.hairColour() : -1;
             renderColoredCutoutModel(getParentModel(), LooksLoader.id(texture.get()), pose, buffers, light, entity, colour);
         }
     }

@@ -3,7 +3,8 @@
   python3 datapacks/tools/check_datapacks.py
 
 Fails (exit 1) when: a JSON file doesn't parse; a placed feature or biome modifier names a feature that doesn't
-exist; an ore block is placed by more than one feature; a vanilla Overworld or Nether ore feature isn't removed; or
+exist (unless it is switched off with a count of 0, or it is the mod's own feature named by an override of that mod's
+own biome modifier, which the checker can't see in the jar); an ore block is placed by more than one feature; a vanilla Overworld or Nether ore feature isn't removed; or
 ore_table.json disagrees with the features (regenerate with gen_ores.py).
 """
 import json, pathlib, sys
@@ -43,8 +44,13 @@ for p in ROOT.glob("*/pack.mcmeta"):
 configured = {rid(p, "worldgen/configured_feature"): d for p, d in docs.items() if "worldgen/configured_feature" in p.as_posix()}
 placed = {rid(p, "worldgen/placed_feature"): d for p, d in docs.items() if "worldgen/placed_feature" in p.as_posix()}
 
+def switched_off(d):
+    """A placed feature that places nothing (a count of 0) only turns a mod's own feature off, so it may name it."""
+    return any(p.get("type") == "minecraft:count" and p.get("count") == 0 for p in d.get("placement", []))
+
 for name, d in placed.items():
-    if d and d.get("feature") not in configured and not str(d.get("feature", "")).startswith("minecraft:"):
+    if d and d.get("feature") not in configured and not str(d.get("feature", "")).startswith("minecraft:") \
+            and not switched_off(d):
         errors.append(f"placed feature {name} names missing configured feature {d.get('feature')}")
 
 ore_blocks = {}
@@ -57,6 +63,7 @@ for name, d in configured.items():
             ore_blocks[b] = name
 
 removed = set()
+ours = {name.split(":", 1)[0] for name in placed}  # namespaces whose features our data packs define
 for p, d in docs.items():
     if not d or "neoforge/biome_modifier" not in p.as_posix():
         continue
@@ -66,8 +73,9 @@ for p, d in docs.items():
     if t == "neoforge:remove_features":
         removed |= {f.split(":", 1)[1] for f in feats if f.startswith("minecraft:")}
     if t == "neoforge:add_features":
+        ns = p.relative_to(ROOT).parts[p.relative_to(ROOT).parts.index("data") + 1]
         for f in feats:
-            if not f.startswith("#") and f not in placed:
+            if not f.startswith("#") and f not in placed and not (f.startswith(ns + ":") and ns not in ours):
                 errors.append(f"{p.relative_to(ROOT)} adds missing placed feature {f}")
 
 missing = (VANILLA_OVERWORLD_ORES | VANILLA_NETHER_ORES) - removed

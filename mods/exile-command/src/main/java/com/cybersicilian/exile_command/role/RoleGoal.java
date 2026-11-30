@@ -103,7 +103,12 @@ public final class RoleGoal extends Goal {
     public void tick() {
         // A guard's beat and a worker's shift run until they end themselves; other jobs give up after a minute.
         boolean endless = active == shelter || role == RoleKind.GUARD || role == RoleKind.WORKER;
-        busy = active.tick() && (endless || ++ticks < GIVE_UP);
+        boolean going = active.tick();
+        if (going && !endless && ++ticks >= GIVE_UP) {
+            active.gaveUp();
+            going = false;
+        }
+        busy = going;
         Roles.task(mob, active.task());
     }
 

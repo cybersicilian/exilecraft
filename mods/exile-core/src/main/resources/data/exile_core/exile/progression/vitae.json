@@ -3005,8 +3005,8 @@
     },
     {
       "id": "neovitae:sigil_void",
-      "act": 5,
-      "change": "recipe",
+      "act": -1,
+      "change": "cut",
       "skill": "arcana",
       "level": 30,
       "station": "ars_nouveau:enchanting_apparatus"

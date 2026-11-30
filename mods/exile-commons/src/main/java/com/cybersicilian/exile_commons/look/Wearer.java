@@ -16,6 +16,11 @@ public interface Wearer {
     /** Outfit role: a profession id, a traveller role, or "" for common folk. */
     String outfit();
 
+    /** The vanilla village type ("desert", "snow") whose accent this person wears, or "" for none (#453). */
+    default String village() {
+        return "";
+    }
+
     /** A finished skin that replaces the layered look (specialists). */
     default Optional<ResourceLocation> skin() {
         return Optional.empty();

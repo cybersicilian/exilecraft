@@ -1,0 +1,42 @@
+{
+  "_comment": "Pack weave (docs/progression/families/weathering.md): bloomingnature:cobbled_slate_stairs weathers into bloomingnature:mossy_cobbled_slate_stairs.",
+  "growth_chance": 0.02,
+  "target_self": true,
+  "owners": [
+    "bloomingnature:cobbled_slate_stairs"
+  ],
+  "replacing_target": {
+    "predicate_type": "minecraft:always_true"
+  },
+  "position_predicates": [
+    {
+      "type": "pos_random",
+      "rarity": 2
+    }
+  ],
+  "growth_for_face": [
+    {
+      "growth": [
+        {
+          "data": {
+            "block": {
+              "Name": "bloomingnature:mossy_cobbled_slate_stairs"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "area_condition": {
+    "type": "neighbor_based_generation",
+    "must_have": {
+      "predicate_type": "minecraft:tag_match",
+      "tag": "immersive_weathering:weave/moss_sources"
+    },
+    "must_not_have": {
+      "predicate_type": "minecraft:block_match",
+      "block": "minecraft:lava"
+    }
+  }
+}

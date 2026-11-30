@@ -113,7 +113,13 @@ def main():
         written.append(write(f"exile_core/loot_modifiers/{name}.json",
                              modifier("exile_core:spellcraft/found_words", chest)))
         mods.append(f"exile_core:{name}")
-    written.append(write("neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": mods}))
+    # The list is shared with other families (Paragliders' Spirit Orbs): keep every entry this generator doesn't own.
+    glm = os.path.join(REPO, "datapacks/exile-progression/data/neoforge/loot_modifiers/global_loot_modifiers.json")
+    others = []
+    if os.path.exists(glm):
+        others = [e for e in json.load(open(glm)).get("entries", []) if not e.startswith("exile_core:spellcraft/")]
+    written.append(write("neoforge/loot_modifiers/global_loot_modifiers.json",
+                         {"replace": False, "entries": mods + [e for e in others if e not in mods]}))
     print(f"wrote {len(written)} files: {len(mods)} modifiers, {len(bosses())} bosses, {len(tier_one)} tier I glyphs")
 
 

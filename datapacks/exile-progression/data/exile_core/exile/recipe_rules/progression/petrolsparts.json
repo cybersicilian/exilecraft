@@ -7,6 +7,7 @@
     "petrolsparts:cutting/large_shaftless_cogwheel",
     "petrolsparts:cutting/large_shaftless_cogwheel_from_large_cogwheel",
     "petrolsparts:cutting/shaftless_cogwheel",
-    "petrolsparts:cutting/shaftless_cogwheel_from_cogwheel"
+    "petrolsparts:cutting/shaftless_cogwheel_from_cogwheel",
+    "petrolsparts:mechanical_crafting/friction_heater"
   ]
 }

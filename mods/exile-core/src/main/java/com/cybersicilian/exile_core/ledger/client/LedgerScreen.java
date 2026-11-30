@@ -950,8 +950,8 @@ public final class LedgerScreen extends Screen {
         g.fill(x, y, x + PAGE_W - 6, y + 1, INK);
         y += 4;
         text(g, tr("home", String.format(Locale.ROOT, "%.1f", h.score())), x, y, INK);
-        right(g, mult(h.multiplier()), x + PAGE_W - 8, y, RESONANT);
-        hot(x, y - 1, PAGE_W - 6, 10, null, List.of(tr("home_tip")));
+        right(g, h.rested() ? mult(h.multiplier()) : tr("unrested").getString(), x + PAGE_W - 8, y, h.rested() ? RESONANT : INK);
+        hot(x, y - 1, PAGE_W - 6, 10, null, h.rested() ? List.of(tr("home_tip")) : List.of(tr("home_tip"), tr("unrested_tip")));
     }
 
     private static List<Component> roomTip(LedgerView.HomeRoom r, int index) {

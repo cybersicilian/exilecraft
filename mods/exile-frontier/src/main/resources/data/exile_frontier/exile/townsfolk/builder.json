@@ -1,6 +1,7 @@
 {
   "name": "Builder",
   "order": 50,
+  "skin": "exile_frontier:textures/entity/resident/builder.png",
   "arrival": {
     "items": [
       "exposure:camera"

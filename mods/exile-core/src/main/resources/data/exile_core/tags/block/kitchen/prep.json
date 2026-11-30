@@ -18,6 +18,18 @@
     {
       "id": "farm_and_charm:crafting_bowl",
       "required": false
+    },
+    {
+      "id": "culturaldelights:brick_counter",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:ash_brick_counter",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:silt_brick_counter",
+      "required": false
     }
   ]
 }

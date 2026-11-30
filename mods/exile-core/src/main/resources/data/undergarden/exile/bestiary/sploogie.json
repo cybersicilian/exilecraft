@@ -1,0 +1,14 @@
+{
+  "entity": "undergarden:sploogie",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "undergarden:undergarden"
+  ],
+  "drops": "undergarden:entities/sploogie",
+  "weaknesses": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.undergarden.sploogie.lore",
+  "behaviour": "exile_core.bestiary.undergarden.sploogie.behaviour"
+}
