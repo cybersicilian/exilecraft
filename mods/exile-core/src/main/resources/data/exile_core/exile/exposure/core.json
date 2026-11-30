@@ -20,6 +20,11 @@
       "_comment": "A fission reactor's fuel ports (#875): activity 0.03, so about 30 s on top of one unshielded, 5 min at three blocks; each wall halves it, lead or concrete thrice. Lead lining cuts it to a tenth.",
       "sickness": "radiation_sickness", "trigger": "radiating", "blocks": "#exile_core:exposure/radioactive", "radius": 12,
       "amount": 0.03, "protected_by": "#exile_core:radiation_shielding", "protection": 0.9
+    },
+    {
+      "_comment": "Ash air (#1169, Act 5): breathing in basalt deltas and soul sand valleys, about 8 minutes bare-faced sets lung sickness in. A solid block within 6 above the head is a roof and keeps it off; a respirator stops it.",
+      "sickness": "lung_sickness", "trigger": "area", "biomes": "#exile_core:exposure/ash_air", "shelter": 6,
+      "amount": 0.002, "protected_by": "#exile_core:respirators", "protection": 1.0
     }
   ]
 }

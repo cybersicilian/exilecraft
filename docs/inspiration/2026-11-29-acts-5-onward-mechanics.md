@@ -65,9 +65,9 @@ Each hazard uses Core's existing dose, sickness and climate rules, and each has 
 
 | Hazard | Act | Rule | Answer |
 | --- | --- | --- | --- |
-| Ash air | 5 | Toxin dose while breathing in basalt deltas and soul valleys; at a dose, stamina regenerates slower | Respirator modifier on the helmet |
+| Ash air | 5 | Toxin dose while breathing in basalt deltas and soul valleys; at a dose, stamina regenerates slower (Core's `area` exposure, `exile/exposure/core.json`, #1169) | Respirator modifier on the helmet; a roof overhead |
 | Muffling | 6 | Dose while within 16 blocks of sculk; at each step, game sound fades by category (hostile mobs first); it fades after 5 minutes away | Ear-cups (an accessory, echo shard and wool) |
-| Smog | 7 | Chunks above the pollution line give a toxin dose to anyone in them | Respirator; scrubbers on the stacks lower the chunk's pollution |
+| Smog | 7 | Chunks above the pollution line give a toxin dose to anyone in them (an `area` exposure rule with `min_pollution`, #1169) | Respirator; scrubbers on the stacks lower the chunk's pollution |
 | Radiation | 8 | Dose from the reactor and hot ores, by distance and shielding | Lead lining; a Geiger counter shows the dose |
 | Vacuum | 9 | No air outside a sealed room or suit | Space helmet; sealed rooms |
 | Reach hazards | 10 | Gusts, radiant heat, arcing, glare and shadow (the Reach cards) | Heavy armour, kiln-glaze lining, Grounding band, tinted lenses |

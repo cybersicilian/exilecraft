@@ -29,15 +29,18 @@ import net.minecraft.world.level.block.Block;
  * matching block (working an Arcana machine); {@code radiating} treats {@code amount} as a source's activity: each
  * matching block entity within {@code radius} adds a dose each second that falls with the square of the distance and
  * halves through every block between (three times through {@code #exile_core:radiation_shielding} blocks; rule
- * {@code Radiation}, #875). Worn armour in {@code protected_by} cuts it by {@code protection}.
+ * {@code Radiation}, #875); {@code area} adds it each second while the player stands in a place, matched by biome tag,
+ * dimension, depth band, light, pollution, the open sky under a storm and a roof overhead ({@link AreaExposure}, #1169;
+ * it names no {@code blocks}). Worn armour in {@code protected_by} cuts it by {@code protection}.
  */
 public final class ExposureTable extends SimpleJsonResourceReloadListener {
     public static final ExposureTable INSTANCE = new ExposureTable();
 
-    public enum Trigger { NEAR, BREAKING, USING, RADIATING }
+    public enum Trigger { NEAR, BREAKING, USING, RADIATING, AREA }
 
+    /** One exposure source; {@code blocks} is null for an {@code area} source and {@code where} for every other. */
     public record Source(Sickness sickness, Trigger trigger, TagKey<Block> blocks, int radius, double amount,
-                         boolean underground, TagKey<Item> protectedBy, double protection) {}
+                         boolean underground, TagKey<Item> protectedBy, double protection, AreaExposure.Where where) {}
 
     private final List<Source> sources = new ArrayList<>();
 
@@ -63,12 +66,14 @@ public final class ExposureTable extends SimpleJsonResourceReloadListener {
         Sickness s = Sickness.byId(id).orElseThrow(() -> new IllegalArgumentException("unknown sickness " + id));
         Trigger t = Trigger.valueOf(GsonHelper.getAsString(o, "trigger").toUpperCase(Locale.ROOT));
         TagKey<Item> shield = o.has("protected_by") ? TagKey.create(Registries.ITEM, tagId(GsonHelper.getAsString(o, "protected_by"))) : null;
-        return new Source(s, t, TagKey.create(Registries.BLOCK, tagId(GsonHelper.getAsString(o, "blocks"))),
-                GsonHelper.getAsInt(o, "radius", 0), GsonHelper.getAsDouble(o, "amount"),
-                GsonHelper.getAsBoolean(o, "underground", false), shield, GsonHelper.getAsDouble(o, "protection", 0));
+        boolean area = t == Trigger.AREA;
+        TagKey<Block> blocks = area ? null : TagKey.create(Registries.BLOCK, tagId(GsonHelper.getAsString(o, "blocks")));
+        return new Source(s, t, blocks, GsonHelper.getAsInt(o, "radius", 0), GsonHelper.getAsDouble(o, "amount"),
+                GsonHelper.getAsBoolean(o, "underground", false), shield, GsonHelper.getAsDouble(o, "protection", 0),
+                area ? AreaExposure.parse(o) : null);
     }
 
-    private static ResourceLocation tagId(String s) {
+    static ResourceLocation tagId(String s) {
         if (!s.startsWith("#")) throw new IllegalArgumentException("expected a #tag, got " + s);
         return ResourceLocation.parse(s.substring(1));
     }

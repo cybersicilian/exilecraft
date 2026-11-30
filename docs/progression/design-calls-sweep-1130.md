@@ -254,3 +254,17 @@ stump did nothing: a hole in every biome whose trees are a mod's. So each pack w
    block) the stump and Every Compat's drying rack. So a pack wood without a boat is not a gap, and one that lists a
    member the game lacks still is. Spawn's date fills the manifest's empty `date_palm` placeholder. The member tags
    (logs_that_burn and so on) are left off the pack woods: their mods' tags are not ours to promise.
+
+## The place-based exposure trigger and ash air (#1169)
+
+1. **`area` is one trigger with a flat predicate**: biome tag, dimension, `min_y`/`max_y`, `min_light`/`max_light`
+   (the head's light, sky darkening counted), `min_pollution` (the chunk's pressure, 0 to 1), `storm` (open sky with a
+   thunderstorm overhead) and `shelter`. Each is optional; the pure test is `exile-rules` `body.Area`, the reads are
+   Core's `body.AreaExposure`, and only what a rule asks is read.
+2. **A roof is a solid block within `shelter` blocks above the head**, not a scanned room and not `canSeeSky`: the
+   Nether has no sky to see, so a sky test would roof every delta. A natural overhang counts too; that is "anything
+   that changes the place answers the dose".
+3. **Ash air**: lung sickness (the respirator's sickness; it costs stamina, as the hazard table asks), 0.002 a second
+   (about 8 minutes bare-faced), shelter 6, respirators stop it whole (`protection` 1.0, not the 0.9 of smoke and
+   dust, since the issue asks that the mask stops it). The biome tag `exile_core:exposure/ash_air` holds basalt deltas
+   and soul sand valleys, as the hazard table names both.

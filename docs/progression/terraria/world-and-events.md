@@ -220,7 +220,8 @@ our names and the Starfall story.
     what's left of earlier Iterations stays. **S**.
 12. **The `AREA` exposure trigger (the enabler).** Not a thin spot by itself, but 1, 7 and the Redemption row, plus
     the already designed ash air, smog and muffling, all wait on it. One enum value and a place predicate (biome tag,
-    dimension, depth band, pollution, open sky under a storm) in `ExposureTable`. **S**.
+    dimension, depth band, pollution, open sky under a storm) in `ExposureTable`. **S**. *Landed (#1169):* the
+    `area` trigger (`body/AreaExposure.java`, predicate `exile-rules` `body.Area`), with ash air as its first rule.
 
 ## 3. Calls for Ian
 

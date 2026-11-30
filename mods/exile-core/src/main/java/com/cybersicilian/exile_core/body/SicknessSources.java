@@ -33,7 +33,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Wires the systems that make people sick to the body (Design tab: Sickness; #80 callers): a poisoned meal sets in
  * food poisoning, starving hurts the torso, and the {@link ExposureTable} sources build lung sickness (smoke, mining
- * dust), Resonance sickness (working Arcana machines) and radiation sickness (a dose from fission, {@link RadiationDose}).
+ * dust, ash air), Resonance sickness (working Arcana machines) and radiation sickness (a dose from fission,
+ * {@link RadiationDose}); {@code area} sources dose by place ({@link AreaExposure}).
  * Exposure fades in clean air. Infection is the body's own
  * ({@link BodyEvents}).
  */
@@ -97,6 +98,11 @@ public final class SicknessSources {
             double dose = RadiationDose.at(player, s);
             if (dose <= 0) continue;
             expose(player, s, dose);
+            topped.add(s.sickness());
+        }
+        for (Source s : ExposureTable.INSTANCE.sources(Trigger.AREA)) {
+            if (!AreaExposure.in(player, s)) continue;
+            expose(player, s);
             topped.add(s.sickness());
         }
         ExileBody.data(player).sicknesses.airOut(1, ExileBody.cfg(), topped);
