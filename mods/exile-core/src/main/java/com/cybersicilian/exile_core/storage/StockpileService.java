@@ -8,6 +8,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
@@ -186,20 +187,22 @@ public final class StockpileService implements StockpileAccess {
         // Item containers all have block entities, so look only at the block entities of the loaded chunks the box
         // touches: a town-sized box is hundreds of thousands of blocks but a few dozen block entities.
         for (BlockPos p : blockEntitiesIn(level, min, max)) {
-            // A remote store (a factory building's controller) counts its far storage as stored here.
-            if (level.getBlockEntity(p) instanceof RemoteStore remote) {
-                IItemHandler far = remote.remoteStore();
-                if (far != null) out.add(far);
-                continue;
-            }
-            BlockState s = level.getBlockState(p);
-            if (!s.is(StorageRules.ITEMS_ONLY)) continue;
-            if (s.hasProperty(BlockStateProperties.CHEST_TYPE) && s.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT) continue;
-            IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, p.immutable(), null);
+            IItemHandler h = container(level, p);
             if (h != null) out.add(h);
         }
         out.addAll(PackAnimals.handlers(level, min, max));
         return out;
+    }
+
+    /** The store a block entity at {@code p} is, or null: an items-only container, or a remote store's far storage. */
+    @Nullable
+    private static IItemHandler container(Level level, BlockPos p) {
+        // A remote store (a factory building's controller) counts its far storage as stored here.
+        if (level.getBlockEntity(p) instanceof RemoteStore remote) return remote.remoteStore();
+        BlockState s = level.getBlockState(p);
+        if (!s.is(StorageRules.ITEMS_ONLY)) return null;
+        if (s.hasProperty(BlockStateProperties.CHEST_TYPE) && s.getValue(BlockStateProperties.CHEST_TYPE) == ChestType.LEFT) return null;
+        return level.getCapability(Capabilities.ItemHandler.BLOCK, p.immutable(), null);
     }
 
     // --- StockpileAccess ---------------------------------------------------------------------------------------
@@ -268,6 +271,31 @@ public final class StockpileService implements StockpileAccess {
             }
         }
         return kind == null || count == 0 ? ItemStack.EMPTY : kind.copyWithCount(count);
+    }
+
+    /** Where {@link #take} would take a matching item first: a stockpile cell, top layer first, then a container. */
+    @Override
+    public Optional<BlockPos> locate(Level level, BlockPos min, BlockPos max, Predicate<ItemStack> filter) {
+        if (level.isClientSide()) return Optional.empty();
+        BlockPos a = lo(min, max), b = hi(min, max);
+        for (Stockpiles.Area area : areas(level, a, b)) {
+            List<Pos> cells = area.cellsIn(StockpileData.pos(a), StockpileData.pos(b));
+            for (int i = cells.size() - 1; i >= 0; i--) {
+                BlockPos bp = StockpileData.block(cells.get(i));
+                if (!level.isLoaded(bp)) continue;
+                Held h = held(level, bp, level.getBlockState(bp));
+                if (h != null && filter.test(new ItemStack(h.item()))) return Optional.of(bp);
+            }
+        }
+        for (BlockPos p : blockEntitiesIn(level, a, b)) {
+            IItemHandler h = container(level, p);
+            if (h == null) continue;
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack st = h.getStackInSlot(i);
+                if (!st.isEmpty() && filter.test(st)) return Optional.of(p.immutable());
+            }
+        }
+        return Optional.empty();
     }
 
     @Override

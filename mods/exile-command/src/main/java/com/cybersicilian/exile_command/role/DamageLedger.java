@@ -30,7 +30,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.fml.ModList;
 
 /**
- * The blocks mobs and explosions took out of a town, so menders can put them back: position, the state that stood
+ * The blocks mobs, explosions and fire took out of a town, so menders can put them back: position, the state that stood
  * there and when it went. Players' own breaking is never recorded, and a player placing a block on a recorded spot
  * clears it. Not recorded: blocks with block entities (their contents are gone), air and fluids, and
  * {@code #exile_command:not_mended} (leaves, crops, plants, snow, fire). One per dimension, capped, oldest dropped.
@@ -38,6 +38,8 @@ import net.neoforged.fml.ModList;
 public final class DamageLedger extends SavedData {
     private static final String NAME = "exile_command_damage";
     public static final int CAP = 4096;
+    /** How far round a gap's cell menders look for the block to fill it. */
+    public static final int STORES = 32;
     public static final TagKey<Block> NOT_MENDED = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath("exile_command", "not_mended"));
     /** Ground that only silk touch picks up whole (grass, podzol, mycelium): a mender fills it with dirt, which greens. */
@@ -107,17 +109,33 @@ public final class DamageLedger extends SavedData {
         return out;
     }
 
-    /** What the stores around waiting repairs lack, by item id. */
+    /**
+     * Where a mender looks for a gap's block: the stores within {@link #STORES} of the centre of the gap's 8-block
+     * cell. The panel scans one box per cell ({@link #missing}) and menders search the same box, so what the panel
+     * says is lacking is what menders can't reach (#899).
+     */
+    public static BlockPos storesCentre(BlockPos gap) {
+        return new BlockPos((gap.getX() & ~7) + 4, (gap.getY() & ~7) + 4, (gap.getZ() & ~7) + 4);
+    }
+
+    /**
+     * What the stores menders can reach from the waiting repairs lack, by item id: each cell's needs against its own
+     * box ({@link #storesCentre}). A store two cells share counts for both, so it can show less lacking than menders
+     * will find once one cell has emptied it.
+     */
     public Map<ResourceLocation, Integer> missing(ServerLevel level, BlockPos near, int radius) {
-        Map<Item, Integer> need = new HashMap<>();
-        for (Damage d : within(near, radius)) if (d.cost() != Items.AIR) need.merge(d.cost(), 1, Integer::sum);
+        Map<BlockPos, Map<Item, Integer>> needs = new LinkedHashMap<>();
+        for (Damage d : within(near, radius)) {
+            if (d.cost() != Items.AIR) needs.computeIfAbsent(storesCentre(d.pos()), k -> new HashMap<>()).merge(d.cost(), 1, Integer::sum);
+        }
         Map<ResourceLocation, Integer> out = new LinkedHashMap<>();
-        if (need.isEmpty()) return out;
-        Map<ResourceLocation, Long> stores = CoreStores.contents(level, near, radius);
-        need.forEach((item, n) -> {
-            ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-            long have = stores.getOrDefault(id, 0L);
-            if (have < n) out.put(id, (int) (n - have));
+        needs.forEach((centre, need) -> {
+            Map<ResourceLocation, Long> stores = CoreStores.contents(level, centre, STORES);
+            need.forEach((item, n) -> {
+                ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+                long have = stores.getOrDefault(id, 0L);
+                if (have < n) out.merge(id, (int) (n - have), Integer::sum);
+            });
         });
         return out;
     }
