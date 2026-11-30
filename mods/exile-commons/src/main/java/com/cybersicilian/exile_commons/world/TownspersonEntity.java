@@ -211,7 +211,7 @@ public class TownspersonEntity extends PathfinderMob implements Wearer, Merchant
         bed = pos == null ? null : pos.immutable();
     }
 
-    private Optional<SettlementData.Town> town(ServerLevel level) {
+    Optional<SettlementData.Town> town(ServerLevel level) {
         for (SettlementData.Town town : SettlementData.get(level.getServer()).towns()) {
             if (town.settlement.person(getUUID()).isPresent()) return Optional.of(town);
         }

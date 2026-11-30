@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * Runs a townsperson's {@link DayPlan} in the world. It never paths on its own: it moves the person's restriction
  * (anchor and radius) and the existing goals walk them there, so anything holding MOVE at a higher priority (an
  * order from a command post, fleeing) wins. Work sites and beds come from vanilla's point-of-interest index; a
- * person claims one bed and keeps it. Guards keep the watch instead: armed all day, walking the town all night.
+ * person claims one bed and keeps it. At the market hour a shopkeeper stands in the town's Market Hall, if it has one. Guards keep the watch instead: armed all day, walking the town all night.
  * Checked every two seconds.
  */
 final class FolkDay {
@@ -52,11 +52,24 @@ final class FolkDay {
             case SLEEP -> watch ? person.home() : bed(level).orElse(person.home());
             case MARKET, WAKE, EVENING -> person.home();
         };
-        int roam = now == DayPlan.Phase.WORK && work == null ? DayPlan.roam(DayPlan.Phase.WAKE) : DayPlan.roam(now);
+        Optional<BlockPos> hall = watch ? Optional.empty() : hall(level, now);
+        if (hall.isPresent()) anchor = hall.get();
+        int roam = hall.isPresent() ? MarketHalls.ROAM
+                : now == DayPlan.Phase.WORK && work == null ? DayPlan.roam(DayPlan.Phase.WAKE) : DayPlan.roam(now);
         if (watch) roam = now == DayPlan.Phase.SLEEP ? WATCH_ROAM : Math.max(roam, 8); // the night watch walks the town
         person.restrictTo(anchor, roam);
+        // A hall's few cells are a small target for the random walk toward the anchor: walk there outright.
+        if (hall.isPresent() && !person.isWithinRestriction() && person.getNavigation().isDone()) {
+            person.getNavigation().moveTo(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5, 0.6);
+        }
         holdTools(watch ? DayPlan.Phase.WORK : now);
         if (now == DayPlan.Phase.SLEEP && !watch) trySleep(level);
+    }
+
+    /** The town's Market Hall at the market hour, for a person who keeps shop (#1006). */
+    private Optional<BlockPos> hall(ServerLevel level, DayPlan.Phase now) {
+        if (now != DayPlan.Phase.MARKET) return Optional.empty();
+        return person.town(level).flatMap(t -> t.settlement.person(person.getUUID()).flatMap(p -> MarketHalls.anchor(now, t, p)));
     }
 
     /** Something with MOVE at a higher priority than the day (an order, fleeing) is running. */
