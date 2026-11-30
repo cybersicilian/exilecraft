@@ -27,3 +27,39 @@ unattended on a stationary contraption. Defaults taken for the rest:
 5. **A trap trains no one**, as the moving net and other machines.
 6. **Fleetmaster (Netter 90) is split out** (#1154): a deeded outpost already keeps its chunks loaded for
    everyone, so traps there already work; the node needs a rule that traps elsewhere stop when no one is near first.
+
+## Enderite, the outer-End ore (#1073)
+Enderite is Exile Wilderness's outer-End ore (Ian, 30 Nov). `exile_wilderness:enderite_ore` (end stone, diamond tool)
+breaks into raw enderite, smelted or blasted to `exile_wilderness:enderite_ingot` (`#c:ingots/enderite`). The ore pack
+places it in the outer End only: size 4, 16 tries a chunk, half the air-exposed blocks discarded (platinum is size 5,
+40 tries), so it is dug for. `exile_tinkers:enderite` is a tool-only material (head, handle, binding, grip, limb; no
+armour, since Displace is a blow): netherite mining tier, 1300 durability, 3.5 attack, 8.0 speed, trait Displace,
+forged hot at 1500 °C on the steel anvil like cobalt. It is also the Act 8 head that mines the tier-8 ores (#929). The
+numbers are starting values. This replaces `DESIGN-CALLS.md` "Fight verbs built" item 4 ("Enderite waits for its
+ore"), and the `gear.csv` row `mechanic:exile_tinkers:displace` should become keep/fork, station
+`exile_tinkers:steel_anvil`, built in #1073; both files were held by another session at landing.
+
+## The Act 8 mining tier (#929, #860)
+Enderite is the tier-8 head (`exile_tinkers:tier_8_heads`, Ian, 30 Nov). Blocks in `exile_tinkers:needs_tier_8_tool`
+drop and mine at speed only for a tool with an Enderite head (`compat/TierEight`, a harvest check;
+`TierEightGameTest`). Defaults for the tag: platinum, ilmenite, spodumene and Alex's Caves radrock uranium (Ian's
+list), plus titanium, deepslate uranium and the uranium crystal, which sit at the same act. Every entry is optional, so
+a missing mod is skipped. The `gear.csv` row `mechanic:tconstruct:mining_tier_8` should become keep/fork with this
+description; the file was held by another session at landing.
+
+## Alloying needs the Keeper's Crucible (#930)
+Ian (30 Nov): no unlock flag. "It shouldn't be a hard unlock, but just require the crucible. Skills and bosses are the
+only hard lock for content." The Keeper's Crucible (the Foundry Keeper's drop) is now a block. A smeltery alloys only
+while one sits in its shell (wall, floor, or a block touching the structure); the alloyer only with one on a side
+(`exile_tinkers/alloy/AlloyCrucible`, `AlloyingModuleMixin`, `AlloyCrucibleGameTest`). Melting and casting need no
+crucible. Default: the crucible comes back from a crafting grid like a bucket (`KeepersCrucibleItem`), so kindling it
+for the Slag Regent or fitting it to an iron backpack never costs the player alloying; the Regent's summon then costs
+magma cream only. Create's mixer keeps its own brass and bronze. This settles `DESIGN-CALLS.md` gear call 5 ("Smeltery
+alloying at Act 1"), and the `gear.csv` row `tconstruct:smeltery_controller` (with Core's `progression/gear.json`)
+should go from hook to keep/fork; both were held by another session at landing.
+
+## Lithium from brine (#946)
+Ian (30 Nov): brine comes earlier as a slower lithium source; spodumene stays the later bulk source. Default: Create
+superheated mixing at Act 5 (the Slag Regent's blaze tier). A bucket of water and 4 salt give back 2 salt and a 1 in 4
+chance of a lithium dust (`chemlib/recipe/mixing/lithium_from_brine`). Spodumene stays Act 8 and gives lithium by the
+ore. The numbers are the ones to tune.
