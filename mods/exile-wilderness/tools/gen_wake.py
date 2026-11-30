@@ -322,11 +322,17 @@ NEAR_WATER = {"type": "minecraft:any_of", "predicates": [
 RUSH_OK = {"type": "minecraft:would_survive", "state": {"Name": i("rush")}}
 
 # Sedgemere: shallow pools with clay and mud banks; rush thick by the water, scattered elsewhere.
+# A lake fills the 16x16 east and south of its origin and reads the biome of every column (to freeze it), and the
+# biome lookup's fuzz reaches four more blocks. From an in_square origin that touches the chunk two over, outside the
+# 3x3 region a feature may read, and chunk generation crashes ("Requested chunk unavailable", #527). Shifting the
+# origin 8 back on both axes keeps the footprint within a chunk of the centre chunk.
 feature("sedgemere_pool", {"type": "minecraft:lake", "config": {
     "fluid": block_state("minecraft:water", {"level": "0"}),
     "barrier": {"type": "minecraft:weighted_state_provider", "entries": [
         {"weight": 2, "data": {"Name": "minecraft:mud"}}, {"weight": 1, "data": {"Name": "minecraft:clay"}}]}}},
-    surface({"type": "minecraft:rarity_filter", "chance": 2}))
+    [{"type": "minecraft:rarity_filter", "chance": 2}, {"type": "minecraft:in_square"},
+     {"type": "minecraft:random_offset", "xz_spread": -8, "y_spread": 0},
+     {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"}, {"type": "minecraft:biome"}])
 feature("rush_waterside", {"type": "minecraft:random_patch", "config": {"tries": 96, "xz_spread": 6, "y_spread": 2,
         "feature": simple(block_state(i("rush")), {"type": "minecraft:all_of", "predicates": [AIR, RUSH_OK, NEAR_WATER]})}},
     surface({"type": "minecraft:count", "count": 8}))
