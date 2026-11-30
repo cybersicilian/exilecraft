@@ -14,12 +14,7 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
@@ -56,10 +51,8 @@ import net.minecraft.world.phys.Vec3;
  * from the Regent and one from behind you. In a Hollow world it learns to answer pillaring: anyone who keeps more
  * than 3 blocks above it for three seconds has a column of magma erupt under them.
  */
-public class SlagRegentEntity extends Monster {
+public class SlagRegentEntity extends FrontierBoss {
     public static final String FLAG = "boss/slag_regent";
-    private static final EntityDataAccessor<Integer> PHASE =
-            SynchedEntityData.defineId(SlagRegentEntity.class, EntityDataSerializers.INT);
     private static final double LEASH = 32.0;
 
     private static final double CRUST_ARMOR = 18.0;
@@ -82,10 +75,6 @@ public class SlagRegentEntity extends Monster {
     private static final int HOLLOW_ABOVE_TICKS = 60;
     private static final int ERUPT_WARNING = 10;
 
-    /** Hollow seals the fight in (#183). */
-    private final ArenaSeal seal = new ArenaSeal(34.0);
-    private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(getDisplayName(),
-            BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_12).setDarkenScreen(true);
     private BlockPos arena = BlockPos.ZERO;
     private int waveTimer;
     private final List<Wave> waves = new ArrayList<>();
@@ -132,9 +121,7 @@ public class SlagRegentEntity extends Monster {
     }
 
     public SlagRegentEntity(EntityType<? extends SlagRegentEntity> type, Level level) {
-        super(type, level);
-        xpReward = 0; // No vanilla XP in this pack.
-        setPersistenceRequired();
+        super(type, level, BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_12, 34.0);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -151,12 +138,6 @@ public class SlagRegentEntity extends Monster {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(PHASE, 1);
-    }
-
-    @Override
     protected void registerGoals() {
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
@@ -167,15 +148,9 @@ public class SlagRegentEntity extends Monster {
         arena = center;
     }
 
-    public int phase() {
-        return entityData.get(PHASE);
-    }
-
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        bossEvent.setProgress(getHealth() / getMaxHealth());
-        seal.tick(this, Resonance.hollow(level().getServer()));
         ServerLevel level = (ServerLevel) level();
         if (tickCount % 10 == 0) {
             putOutFires(level, false);
@@ -203,7 +178,7 @@ public class SlagRegentEntity extends Monster {
         }
 
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
-            entityData.set(PHASE, 2);
+            setPhase(2);
             shedCrust();
             playSound(SoundEvents.LAVA_EXTINGUISH, 3.0F, 0.4F);
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MAGMA_BLOCK.defaultBlockState()),
@@ -212,7 +187,7 @@ public class SlagRegentEntity extends Monster {
         }
         if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
             // The third phase: its core splits and every wave has a twin.
-            entityData.set(PHASE, 3);
+            setPhase(3);
             playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.5F);
             level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
         }
@@ -455,27 +430,8 @@ public class SlagRegentEntity extends Monster {
     }
 
     @Override
-    public boolean removeWhenFarAway(double distance) {
-        return false;
-    }
-
-    @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        bossEvent.setName(Resonance.barName(this));
-        bossEvent.addPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        super.stopSeenByPlayer(player);
-        bossEvent.removePlayer(player);
-    }
-
-    @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("Phase", phase());
         tag.putLong("Arena", arena.asLong());
         // The globs' fire is saved so it still goes out after a reload; the game time is absolute.
         long[] firePos = new long[fires.size()];
@@ -493,7 +449,6 @@ public class SlagRegentEntity extends Monster {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        entityData.set(PHASE, Math.max(1, tag.getInt("Phase")));
         arena = BlockPos.of(tag.getLong("Arena"));
         if (phase() >= 2) {
             shedCrust();
@@ -503,9 +458,6 @@ public class SlagRegentEntity extends Monster {
         fires.clear();
         for (int i = 0; i < Math.min(firePos.length, fireUntil.length); i++) {
             fires.put(BlockPos.of(firePos[i]), fireUntil[i]);
-        }
-        if (hasCustomName()) {
-            bossEvent.setName(Resonance.barName(this));
         }
     }
 }

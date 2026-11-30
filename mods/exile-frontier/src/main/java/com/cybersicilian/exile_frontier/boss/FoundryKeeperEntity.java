@@ -9,12 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -48,10 +43,8 @@ import net.minecraft.world.phys.Vec3;
  * the line toward you and a second line across it where you stand. In a Hollow world it also learns: stand
  * still and it pours a pool under you, keep away and it leaps at you.
  */
-public class FoundryKeeperEntity extends Monster {
+public class FoundryKeeperEntity extends FrontierBoss {
     public static final String FLAG = "boss/foundry_keeper";
-    private static final EntityDataAccessor<Integer> PHASE =
-            SynchedEntityData.defineId(FoundryKeeperEntity.class, EntityDataSerializers.INT);
     private static final double LEASH = 30.0;
     private static final int POUR_PERIOD = 110;
     private static final int POUR_TELEGRAPH = 24;
@@ -68,10 +61,6 @@ public class FoundryKeeperEntity extends Monster {
     public final AnimationState throwAnimation = new AnimationState();
     public final AnimationState deathAnimation = new AnimationState();
 
-    /** Hollow seals the fight in (#183). */
-    private final ArenaSeal seal = new ArenaSeal(32.0);
-    private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(getDisplayName(),
-            BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10).setDarkenScreen(true);
     private BlockPos arena = BlockPos.ZERO;
     private int pourTimer;
     private final List<Vec3> pourLine = new ArrayList<>();
@@ -81,9 +70,7 @@ public class FoundryKeeperEntity extends Monster {
     private int farTicks;
 
     public FoundryKeeperEntity(EntityType<? extends FoundryKeeperEntity> type, Level level) {
-        super(type, level);
-        xpReward = 0; // No vanilla XP in this pack.
-        setPersistenceRequired();
+        super(type, level, BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10, 32.0);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -99,12 +86,6 @@ public class FoundryKeeperEntity extends Monster {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(PHASE, 1);
-    }
-
-    @Override
     protected void registerGoals() {
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
@@ -113,10 +94,6 @@ public class FoundryKeeperEntity extends Monster {
 
     public void setArena(BlockPos center) {
         arena = center;
-    }
-
-    public int phase() {
-        return entityData.get(PHASE);
     }
 
     @Override
@@ -151,8 +128,6 @@ public class FoundryKeeperEntity extends Monster {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        bossEvent.setProgress(getHealth() / getMaxHealth());
-        seal.tick(this, Resonance.hollow(level().getServer()));
         ServerLevel level = (ServerLevel) level();
 
         if (!arena.equals(BlockPos.ZERO) && distanceToSqr(Vec3.atBottomCenterOf(arena)) > LEASH * LEASH) {
@@ -174,13 +149,13 @@ public class FoundryKeeperEntity extends Monster {
         }
 
         if (phase() == 1 && getHealth() <= getMaxHealth() / 2.0F) {
-            entityData.set(PHASE, 2);
+            setPhase(2);
             playSound(SoundEvents.ANVIL_USE, 3.0F, 0.4F);
             level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 30, 1, 1, 1, 0.1);
         }
         if (phase() == 2 && getHealth() <= getMaxHealth() / 4.0F && Resonance.dissonant(level.getServer())) {
             // The third phase: the crucible cracks and it pours in crosses.
-            entityData.set(PHASE, 3);
+            setPhase(3);
             playSound(SoundEvents.ANVIL_DESTROY, 3.0F, 0.5F);
             level.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2, getZ(), 50, 1.5, 1, 1.5, 0.15);
         }
@@ -337,37 +312,14 @@ public class FoundryKeeperEntity extends Monster {
     }
 
     @Override
-    public boolean removeWhenFarAway(double distance) {
-        return false;
-    }
-
-    @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        bossEvent.setName(Resonance.barName(this));
-        bossEvent.addPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        super.stopSeenByPlayer(player);
-        bossEvent.removePlayer(player);
-    }
-
-    @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("Phase", phase());
         tag.putLong("Arena", arena.asLong());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        entityData.set(PHASE, Math.max(1, tag.getInt("Phase")));
         arena = BlockPos.of(tag.getLong("Arena"));
-        if (hasCustomName()) {
-            bossEvent.setName(Resonance.barName(this));
-        }
     }
 }
