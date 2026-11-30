@@ -19,8 +19,12 @@ public final class TierUnlocks {
         return TierUnlockData.TYPE.get(server.overworld().getDataStorage());
     }
 
+    /**
+     * Friendsgiving 2027 (#1141): Satiscraftory's tier unlocks are cut. Every tier is open from the start; the pack's
+     * research (#1145), recipes and building costs set progression.
+     */
     public static boolean isTierReachedOnServer(MinecraftServer server, int tier) {
-        return tier == server(server).tier();
+        return true;
     }
 
     public static boolean isUnlockedOnServer(MinecraftServer server, TierUnlock unlock) {

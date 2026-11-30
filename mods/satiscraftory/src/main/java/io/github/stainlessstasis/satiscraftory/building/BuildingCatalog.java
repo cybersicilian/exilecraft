@@ -4,10 +4,8 @@ import io.github.stainlessstasis.manifold.registry.ManifoldItems;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import io.github.stainlessstasis.satiscraftory.progression.TierUnlock;
 import io.github.stainlessstasis.satiscraftory.progression.TierUnlockData;
-import io.github.stainlessstasis.satiscraftory.progression.TierUnlocks;
 import io.github.stainlessstasis.satiscraftory.registry.SCItems;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -38,8 +36,8 @@ public final class BuildingCatalog {
                 new BuildingEntry(ManifoldItems.SPLITTER, BuildingCategory.LOGISTICS, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
                 new BuildingEntry(ManifoldItems.MERGER, BuildingCategory.LOGISTICS, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
                 new BuildingEntry(ManifoldItems.MACHINE, BuildingCategory.PRODUCTION, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
-                new BuildingEntry(ManifoldItems.CONTAINER, BuildingCategory.ORGANIZATION, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
-                new BuildingEntry(ManifoldItems.CONSUMER, BuildingCategory.LOGISTICS, 1, TierUnlock.UNLOCKED_BY_DEFAULT)
+                new BuildingEntry(ManifoldItems.CONTAINER, BuildingCategory.ORGANIZATION, 1, TierUnlock.UNLOCKED_BY_DEFAULT)
+                // Friendsgiving 2027 (#1141): Manifold's consumer (a void sink) is cut, as the AWESOME Sink was.
 
                 // random shit for testing
 //                new BuildingEntry(() -> Items.OAK_DOOR, BuildingCategory.ORGANIZATION, 1, TierUnlock.UNLOCKED_BY_DEFAULT),
@@ -141,14 +139,10 @@ public final class BuildingCatalog {
     }
 
     /**
-     * @return Uses {@link TierUnlockData} if level is a ServerLevel; otherwise uses {@link TierUnlocks#clientTier()} as a fallback
+     * @return Every building (upstream filtered by {@link TierUnlockData}'s tier)
      */
     public static List<BuildingEntry> allForCurrentTier(Level level) {
-        int tier = TierUnlocks.clientTier();
-        if (level instanceof ServerLevel serverLevel) {
-            tier = TierUnlockData.get(serverLevel).tier();
-        }
-        return allForTier(tier);
+        return ENTRIES; // Friendsgiving 2027 (#1141): tier unlocks are cut, every building is in reach.
     }
 
     public static List<BuildingEntry> allForTierUnlock(TierUnlock unlock) {
