@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,19 +54,43 @@ final class StumpWork {
         return stump.getBlockPos();
     }
 
-    /** The recipe the out crate's sample asks for that this station may make on its cells: its own first. */
-    Optional<RecipeHolder<CraftingRecipe>> target(ServerLevel level) {
+    /**
+     * The recipe the out crate's sample asks for that this station may make on its cells: one the in crate and grid
+     * can supply first (sticks from planks, not bamboo, when planks are stocked; #1091), then the station's own.
+     */
+    Optional<RecipeHolder<CraftingRecipe>> target(ServerLevel level) { return target(level, ItemStack.EMPTY); }
+
+    /** As {@link #target(ServerLevel)}, counting {@code held} (what the worker took out of the crate) as supply. */
+    private Optional<RecipeHolder<CraftingRecipe>> target(ServerLevel level, ItemStack held) {
         ItemStack want = WorkCrates.order(level, pos());
         if (want.isEmpty()) return Optional.empty();
-        RecipeHolder<CraftingRecipe> fallback = null;
+        RecipeHolder<CraftingRecipe> best = null;
+        int bestRank = -1;
         for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
             if (!ItemStack.isSameItem(h.value().getResultItem(level.registryAccess()), want)) continue;
             if (!StationAssignments.INSTANCE.allows(stump.station(), h, level.registryAccess())) continue;
             if (RecipeRack.layout(h.value(), stump.grid()) == null) continue;
-            if (StationAssignments.INSTANCE.owns(stump.station(), h, level.registryAccess())) return Optional.of(h);
-            if (fallback == null) fallback = h;
+            int rank = (supplied(level, h.value(), held) ? 2 : 0)
+                    + (StationAssignments.INSTANCE.owns(stump.station(), h, level.registryAccess()) ? 1 : 0);
+            if (rank > bestRank) {
+                best = h;
+                bestRank = rank;
+                if (rank == 3) break;
+            }
         }
-        return Optional.ofNullable(fallback);
+        return Optional.ofNullable(best);
+    }
+
+    /** Whether each of the recipe's ingredients is held, on the grid or in the in crate. */
+    private boolean supplied(ServerLevel level, CraftingRecipe recipe, ItemStack held) {
+        IItemHandler in = WorkCrates.supply(level, pos());
+        for (Ingredient ing : RecipeRack.ingredients(recipe)) {
+            boolean found = ing.test(held);
+            for (int i = 0; i < in.getSlots() && !found; i++) found = ing.test(in.getStackInSlot(i));
+            for (int r = 0; r < stump.size() && !found; r++) for (int c = 0; c < stump.size() && !found; c++) found = ing.test(stump.item(r, c));
+            if (!found) return false;
+        }
+        return true;
     }
 
     Step next() {
@@ -91,7 +116,7 @@ final class StumpWork {
     boolean offer(Worker who, ItemStack held) {
         ServerLevel level = level();
         if (level == null) return false;
-        Optional<RecipeHolder<CraftingRecipe>> target = target(level);
+        Optional<RecipeHolder<CraftingRecipe>> target = target(level, held);
         if (target.isEmpty()) return false;
         Lay set = new Lay(target.get().value());
         int k = set.fits() ? set.cellFor(held) : -1;
