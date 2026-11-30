@@ -577,8 +577,8 @@ create_sa,recipe:create_sa:obsidian_haunting,Crying obsidian by haunting,recipe,
 create_sa,recipe:create_sa:book_and_quill_haunting,Name tag by haunting,recipe,4,Kept: the one way to make name tags,create:encased_fan,,,keep,datapack,,served by datapacks/exile-progression/data/create_sa/recipe; works without the jar (#1106)
 create_sa,config:create-stuff-additions,Create SA config,config,-,Jar dropped (#1106): its kept recipes are ours,,,,cut,none,datapacks/exile-progression/data/create_sa/recipe,
 creategoggles,creategoggles:*_backtank*,Goggle backtanks,item,-,Vanilla chestplates with a backtank,,,,cut,datapack,create:copper_backtank (Create's own),narrowed in wave 2 (was creategoggles:*) so the trim template is not cut
-creategoggles,creategoggles:goggle_*_helmet,Goggle helmets,item,-,Vanilla helmets with goggles,,,,cut,datapack,"goggles trimmed onto a Tinkers helmet (smithing), then the Exile Tinkers goggles modifier (#6)",narrowed in wave 2
-creategoggles,creategoggles:module_goggle_unit,Goggle module,item,-,Module for the cut goggle helmets,,,,cut,datapack,Exile Tinkers goggles modifier (#6),narrowed in wave 2
+creategoggles,creategoggles:goggle_*_helmet,Goggle helmets,item,-,Vanilla helmets with goggles,,,,cut,datapack,"create:goggles worn as an accessory, beside a Tinkers helmet (#918)",narrowed in wave 2
+creategoggles,creategoggles:module_goggle_unit,Goggle module,item,-,Module for the cut goggle helmets,,,,cut,datapack,create:goggles worn as an accessory (#918),narrowed in wave 2
 creategoggles,creategoggles:goggle_armor_trim_smithing_template,Goggle trim template,item,1,"Goggles, brass sheets, cobblestone (was diamonds); smiths goggles onto any helmet, Tinkers helmets included",exile:engineering_bench,engineering,5,recipe,datapack,,duplication recipe cut; interim until the Tinkers goggles modifier
 creategoggles,creategoggles:modifier_remover,Modifier Remover,item,1,Takes the goggles back off a helmet,exile:engineering_bench,engineering,5,keep,,,
 creategoggles,creategoggles:goggle,Goggle (model),item,1,Model,,,,hide,,,

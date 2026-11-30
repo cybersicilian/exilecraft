@@ -3426,3 +3426,9 @@ placed and picked back up comes back fresh. No such item wears today; give it it
 3. **One declaration:** the `Age` column of the Acts table in `docs/progression/README.md`. Tools read it through
    `tools/progression/acts.py` (the progression map, the wiki's Act pages, the Compendium plate, the ladder report);
    in game it is `exile_core.act.<n>.age`, and `python3 tools/progression/acts.py --check` fails when the two drift.
+
+## The 30 Nov issue sweep's calls (#918, #930, #946, #1051, #1062, #1073, #929, #860)
+Recorded in [design-calls-sweep-1130.md](design-calls-sweep-1130.md) while this file was being edited elsewhere:
+goggles worn as an accessory; the Netter's net perks; Enderite and its Foundry breaking; the Act 8 mining tier; the
+smeltery alloying only with the Keeper's Crucible (Create's mixer stays a road); brine lithium at Act 5; food-fluid
+batches averaged by volume and kept slower in cold tanks; Legend Seeker's marks, lures and night lines.
