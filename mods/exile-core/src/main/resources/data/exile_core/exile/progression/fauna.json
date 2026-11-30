@@ -1712,7 +1712,7 @@
     {
       "id": "crittersandcompanions:grappling_hook",
       "act": 1,
-      "change": "hook"
+      "change": "keep"
     },
     {
       "id": "crittersandcompanions:iron_dragonfly_armor",
