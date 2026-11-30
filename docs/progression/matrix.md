@@ -725,6 +725,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | ae2 | mysticalagriculture | 18 | `mysticalagriculture:certus_quartz_essence`, `mysticalagriculture:fluix_essence`, `mysticalagriculture:sky_stone_essence` |
 | aether | ascended_quark | 16 | `ascended_quark:aerogel_vertical_slab`, `ascended_quark:angelic_vertical_slab`, `ascended_quark:hellfire_vertical_slab`, `ascended_quark:holystone_brick_vertical_slab` |
 | alexscaves | createframed | 16 | `createframed:framed_radon_lamp_black`, `createframed:framed_radon_lamp_blue`, `createframed:framed_radon_lamp_brown`, `createframed:framed_radon_lamp_cyan` |
+| dndesires | createdieselgenerators | 16 | `createdieselgenerators:asphalt_block` |
 | create | createframed | 14 | `#createframed:dyed_bound_cardboard_blocks`, `#createframed:dyed_cardboard_blocks`, `#createframed:horizontal_stained_framed_glass`, `#createframed:stained_framed_glass` |
 | tconstruct | create | 14 | `#c:dusts/obsidian`, `create:honey_bucket`, `create:mechanical_piston`, `create:sticky_mechanical_piston` |
 | tconstruct | mysticalagriculture | 14 | `mysticalagriculture:amethyst_bronze_essence`, `mysticalagriculture:cobalt_essence`, `mysticalagriculture:hepatizon_essence`, `mysticalagriculture:manyullyn_essence` |
@@ -769,6 +770,7 @@ Recipe links (3 or more recipes) between two placed mods that the matrix doesn't
 | accdelight | naturalist | 4 | `naturalist:fat` |
 | mysticalagriculture | ae2 | 4 | `#c:gems/certus_quartz` |
 | mcwholidays | chipped | 4 | `chipped:orange_oak_leaves`, `chipped:red_oak_leaves` |
+| garnished | expandeddelight | 4 | `expandeddelight:peanut` |
 | dndesires | alloyed | 4 | `#c:plates/bronze` |
 | celestech | tfmg | 4 | `tfmg:fireproof_bricks` |
 | create | createdeco | 3 | `createdeco:black_placard`, `createdeco:blue_placard`, `createdeco:brown_placard`, `createdeco:cyan_placard` |
