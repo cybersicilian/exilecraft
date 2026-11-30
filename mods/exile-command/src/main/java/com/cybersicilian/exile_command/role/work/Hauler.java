@@ -138,6 +138,7 @@ public final class Hauler extends Work {
             if (!rest.isEmpty()) setDown(rest);
         }
         carried = ItemStack.EMPTY;
+        hold(ItemStack.EMPTY);
         release();
         return false;
     }

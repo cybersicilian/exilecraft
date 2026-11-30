@@ -47,5 +47,5 @@ Tables:
 | Create Enchantment Industry, Create experience nuggets | Resonance | orbs never spawn and XP changes are cancelled | Recipes to Liquid Resonance TODO |
 | ParCool (`parcool`) | Agility | none yet | TODO with the Agility fork |
 | Looms, tanning, sewing (vanilla loom, any cloth or leather mod) | Tailoring (the loom moved from Construction) | none yet | TODO: no Tailoring XP source exists yet |
-| Constructs and sentries (Summoning) | Summoning, only while commanded | none yet | TODO: no construct mod is wired |
+| Constructs and sentries (Summoning) | Summoning, only while commanded | none yet | TODO: constructs are Modular Golems (`modulargolems`, 2026-11-29); kills by your golems to train Summoning: #629 |
 | Carry On (`carryon`) | Construction gates what you can lift and pays a move of 8+ blocks | data: tags `exile:carry/light`, `/medium`, `/heavy` (Construction 1, 20, 40; untagged blocks by hardness, raised by the stacks they hold; rule in `CarryWeight`); event: `CarryOnCompat` cancels Carry On's lift `BreakEvent` when too heavy ("Too heavy: Construction 20") and keeps the pickup point in Carry On's carry data; `Carrying.moving` stops a lift or set-down counting as a break, a creative drop or a machine build; blacklist in `pack/config/carryon-common.toml` | Done (#298); in-game check is the client playtest |
