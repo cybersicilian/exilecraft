@@ -3292,6 +3292,26 @@ Ian's call: fluids keep their age, it averages out naturally, and age matters on
    keys now name the `kaleidoscope_cookery:stockpot` and `flex_stockpot` machines (6 keys became 130).
 3. Both blocks joined `exile_core:kitchen/vessels`, so their last user is the cook the gate reads.
 
+## The crafting stump comes from a mat, not a recipe (Ian, 30 Nov 2026)
+
+The stump was one log in your own grid, and planks were one log on the stump: the same input for two results. Ian:
+make the stump a tangible interaction instead.
+
+1. **Peel a log bare-handed.** Use any log with an empty main hand (not sneaking, which is Carry On's lift): it strips
+   as an axe strips it, through the same tool-modification event, and sheds one bark strip (`exile_tinkers`
+   `act0/BarkStrips.onBareHand`). The axe keeps the verb too.
+2. **A bark strip makes a crafting mat** in your own 1x1 grid (`exile_core:crafting_mat`, recipe
+   `exile_core:crafting_mat` from `#exile_core:bark_strips`).
+3. **Lay the mat on top of any log** (stripped ones included, so the peeled log serves): it becomes that wood's
+   crafting stump where it stands, grid facing you, the mat used up (`crafting/CraftingMatItem`). It fires the `place`
+   hint and lead step, as setting a stump down did.
+4. **The twelve `exile_core:crafting_stump/<wood>` recipes are gone**, and the hand station names no recipes now, so
+   a log in your own grid makes planks.
+
+Consequence, accepted for now: bark strips (and so the bark binding) are bare-handed from minute one rather than after
+the first axe. Bindings carry no stats; bark's traits are stripping and kindling. If that makes the bark binding beat
+cordage too early, gate the bare-hand peel to one strip per log type or slow it, rather than bring the recipe back.
+
 ## No static trees in any overworld biome (#1235, 30 Nov 2026)
 
 Ian: "Something is generating non-dynamic trees in the world. This is a failure of the continuity" (rule 1, Dynamic Trees owns trees).
