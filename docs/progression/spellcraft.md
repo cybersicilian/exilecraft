@@ -52,7 +52,7 @@ The Resonant Art's rule holds: each verb has one owner, and anything that repeat
 | Standing effects | Neo Vitae's sigils, under concentration | Unchanged; concentration is the one limit on stacking |
 | Pay for a cast | The one bar (#383, or Ars 'n Spells' mana mode) | Wands have no mana of their own |
 | Refill the bar | Rest, Resonant Soul, fallen stars, the mana flask | The mana flask is a Core alchemy flask with the Resonance property; three fallen stars or Resonium salts brew it. Its charges and finishes are alchemy's |
-| Refill a found card's charges | The scribe or a Sanctum's font, for Liquid Resonance from a jar or pipe | Ties charges to the tech side's Resonance |
+| Refill a found card's charges | Dip the card in any vessel of Liquid Resonance (a Create tank, a Source jar, a mana pool, the altar: every Resonance face); it drinks `Casting.refillCost` (`spellcraft/deck/CardRefill`, #737) | Ties charges to the tech side's Resonance |
 | Know a word | Ars' known-glyph list per player; Iron's learned-spell list per player | Unravelling and copying add to these two lists, nothing new |
 | Train | Channeling (casting), Arcana (writing, unravelling, copying), Summoning (summon cards); school marks are a count beside Channeling, not a skill | magic-by-act fix 6 stands |
 | Map a glyph to a school | One table, generated from `ars_data.py` into `exile_core/spellcraft/glyph_schools.json` | Used by marks, stains, scaling, crystals and dual-cast alike |

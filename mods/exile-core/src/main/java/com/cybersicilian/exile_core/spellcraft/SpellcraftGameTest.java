@@ -66,6 +66,13 @@ public final class SpellcraftGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void ironsSpentScrollRefillsFromLiquidResonance(GameTestHelper helper) {
+        if (!skipped(helper, IRONS, "create_enchantment_industry")) {
+            com.cybersicilian.exile_core.compat.irons.IronsDeckChecks.aSpentScrollRefillsFromLiquidResonance(helper);
+        }
+    }
+
+    @GameTest(template = "empty")
     public static void ironsDualCastSpendsTwiceForOneLevelMore(GameTestHelper helper) {
         if (!skipped(helper, IRONS)) IronsSpellcraftChecks.dualCastSpendsTwiceForOneLevelMore(helper);
     }
