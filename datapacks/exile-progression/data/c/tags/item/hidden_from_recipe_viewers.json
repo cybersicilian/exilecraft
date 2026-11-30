@@ -4482,7 +4482,15 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:thread_air_focus",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:thread_amethyst_golem",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_cheap_damage",
       "required": false
     },
     {
@@ -4498,7 +4506,15 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:thread_earth_focus",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:thread_feather",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_fire_focus",
       "required": false
     },
     {
@@ -4522,6 +4538,10 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:thread_knockback",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:thread_life_drain",
       "required": false
     },
@@ -4534,11 +4554,35 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:thread_scritchance",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_scritdamage",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_shaper_focus",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_sharp_paper",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_slow_power",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:thread_spellpower",
       "required": false
     },
     {
       "id": "ars_nouveau:thread_starbuncle",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_summon_focus",
       "required": false
     },
     {
@@ -4550,7 +4594,15 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:thread_water_focus",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:thread_whirlisprig",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:thread_wild_magic",
       "required": false
     },
     {
@@ -43599,6 +43651,118 @@
     },
     {
       "id": "neovitae:weapon_repair_anointment_xl",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:glyph_plow",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:spell_binder",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_air_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_air_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_cheap_damage",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_cheap_damage_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_earth_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_earth_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_fire_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_fire_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_knockback",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_knockback_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_scritchance",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_scritchance_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_scritdamage",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_scritdamage_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_shaper_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_shaper_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_sharp_paper",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_sharp_paper_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_slow_power",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_slow_power_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_summon_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_summon_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_water_focus",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_water_focus_icon",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_wild_magic",
+      "required": false
+    },
+    {
+      "id": "not_enough_glyphs:thread_wild_magic_icon",
       "required": false
     },
     {

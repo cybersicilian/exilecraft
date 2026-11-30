@@ -1,0 +1,24 @@
+{
+  "remove": [
+    "ars_nouveau:thread_air_focus",
+    "ars_nouveau:thread_cheap_damage",
+    "ars_nouveau:thread_earth_focus",
+    "ars_nouveau:thread_fire_focus",
+    "ars_nouveau:thread_knockback",
+    "ars_nouveau:thread_scritchance",
+    "ars_nouveau:thread_scritdamage",
+    "ars_nouveau:thread_shaper_focus",
+    "ars_nouveau:thread_sharp_paper",
+    "ars_nouveau:thread_slow_power",
+    "ars_nouveau:thread_summon_focus",
+    "ars_nouveau:thread_water_focus",
+    "ars_nouveau:thread_wild_magic",
+    "not_enough_glyphs:dye_binder",
+    "not_enough_glyphs:glyph_plow",
+    "not_enough_glyphs:spell_binder"
+  ],
+  "remove_outputs": [
+    "not_enough_glyphs:glyph_plow",
+    "not_enough_glyphs:spell_binder"
+  ]
+}

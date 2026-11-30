@@ -172,6 +172,73 @@ def seam(path, after, link):
         open(path, "w", encoding="utf-8").write(text)
     W.WRITTEN.append(os.path.relpath(path, W.ROOT))
 
+# ---------------------------------------------------------------- Not Enough Glyphs (ars, #864)
+
+NEG = "not_enough_glyphs"
+TIER = {27: (1, 3), 55: (2, 5), 160: (3, 8)}  # a glyph recipe's exp -> (tier, the act of that tier's book)
+BOOK = {1: "novice", 2: "apprentice", 3: "archmage"}
+NEG_CUT = {"glyph_plow": ("ars_nouveau:glyph_harvest and a Tinkers hoe", "rule 1: tilling is the hoe's (and "
+                          "Harvest's) job"),
+           "spell_binder": ("ars_nouveau spell books", "rule 1: a second spell book")}
+# cut gear and emeralds in its glyph recipes (rules 6 and 8), as the ars family swapped Ars' own
+NEG_SWAP = {"minecraft:emerald": {"item": "minecraft:item_frame"}, "minecraft:iron_helmet": {"item": "minecraft:armor_stand"},
+            "minecraft:leather_chestplate": {"item": "minecraft:armor_stand"},
+            "minecraft:iron_shovel": {"tag": "c:ingots/iron"}}
+
+
+@fit(NEG, "not_enough_glyphs")
+def fit_not_enough_glyphs(d, idx):
+    """Every item it registers, in whatever namespace (it carries glyphs of retired addons under their own ids)."""
+    rows, rewrites, off = [], 0, []
+    by_output = {r["output"]["id"]: (rid, r) for rid, r in d["recipes"].items() if r.get("type") == "ars_nouveau:glyph"}
+    for i in W.ids(d):
+        ns, p = i.split(":")
+        name = W.name_of(d, ns, i) or p.replace("glyph_", "").replace("_", " ").title()
+        if ns == "ars_nouveau":
+            continue  # its armour threads in Ars' namespace: the ars family's ars_nouveau:thread_* cut row covers them
+        if p in NEG_CUT:
+            rows.append(cut_row(NEG, i, name, "item", *NEG_CUT[p]))
+        elif p.startswith("thread_"):
+            rows.append(row(NEG, i, name, "item", "-", "Cut", change="hide" if p.endswith("_icon") else "cut",
+                            mech="datapack", rb="" if p.endswith("_icon") else "Tinkers armor and modifiers (gear family)",
+                            notes="a thread icon" if p.endswith("_icon") else "armour perks for Ars' robes, cut as "
+                            "Ars' own threads are"))
+        elif i in by_output:
+            rid, r = by_output[i]
+            contingency = p.startswith("glyph_contingency_")
+            tier, act = (3, 8) if contingency else TIER[r["exp"]]
+            new = {**r, "exp": 0, "inputs": [NEG_SWAP.get(x.get("item"), x) for x in r["inputs"]]}
+            if contingency:
+                new["inputs"] = new["inputs"] + [{"item": "minecraft:dragon_breath"}]
+            W.write(W.rpath(rid), new)
+            rewrites += 1
+            gate = f"Tier {'I' * tier} glyph ({BOOK[tier]} book, Act {act})"
+            rows.append(row(NEG, i, f"Glyph: {name}", "item", act, gate + (": dragon's breath in its recipe, as "
+                            "Linger and Wall" if contingency else ""), "ars_nouveau:scribes_table", "arcana",
+                            LEVEL[act], change="gate", mech="datapack", notes="exp 0 (XP cost becomes a hook)" + (
+                                "; " + ", ".join(f"{k.split(':')[1]} (cut) becomes {list(v.values())[0]}" for k, v in
+                                                 NEG_SWAP.items() if {"item": k} in r["inputs"]) if any(
+                                    {"item": k} in r["inputs"] for k in NEG_SWAP) else "") + (
+                                "; a stored spell that fires when its condition happens, gated to the archmage book"
+                                if contingency else "")))
+    for rid, r in d["recipes"].items():
+        out = (r.get("result") or r.get("output") or {}).get("id", "")
+        if out.split(":")[-1].startswith("thread_") or out in (f"{NEG}:{p}" for p in NEG_CUT):
+            off.append(rid)
+    W.write_rules(NEG, remove=off, outputs_=[f"{NEG}:{p}" for p in NEG_CUT])
+    W.write_ledger("ars", rows, {NEG})
+    W.write_matrix("ars", NEG, {"name": "Not Enough Glyphs", "subsystems": {"glyphs": sub(
+        "More glyphs for the same books: filters, propagators, Trail, Feed, Ride, contingencies", "magic", 3,
+        "Glyphs scribed into Ars' own books by tier: target filters and propagators from Act 3, the Plane and "
+        "Trail forms later, and at Act 8 contingencies, a stored spell that fires on its own when its condition "
+        "happens (a fall, low health, fire, death).",
+        [take("ars_nouveau:glyphs", "host", "scribed at the scribe's table into the novice, apprentice and archmage "
+              "books"),
+         take("ars_nouveau:source", "part", "essences in every glyph recipe"),
+         take("minecraft:end", "drop", "dragon's breath gates the contingencies to Act 8")],
+        leaf="spells the player casts: a verb, not a resource")}})
+    return len(rows), rewrites
+
 # ---------------------------------------------------------------- main
 
 
