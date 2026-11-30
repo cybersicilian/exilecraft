@@ -15,8 +15,8 @@ import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
  * (and at chunk generation) only in that ring and outward, so danger rises with distance and a brave player meets a
  * later mob early by going out. Spawners, structures, eggs, commands and conversions are untouched, and a level
  * without the ring layout (the Nether, a test world) has no floors. The tags are written by
- * {@code tools/progression/pacing.py} from the pacing moves marked {@code "spawn_floor": true}, whatever mod spawns
- * the creature (biome modifiers, code or config).
+ * {@code tools/progression/gen_fauna.py} from {@code fauna_table.RING_FLOORS} and each creature's habitat, whatever
+ * mod spawns it (biome modifiers, code or config).
  */
 public final class RingFloors {
     private static final Map<String, TagKey<EntityType<?>>> TAGS = new ConcurrentHashMap<>();
