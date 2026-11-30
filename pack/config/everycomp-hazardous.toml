@@ -14,7 +14,9 @@
 [leavestype]
 	#Exclude LeavesType from all of Modules
 	#	The example is same as WoodType's
-	blacklist = []
+	# Friendsgiving 2027 (#1047, 8 GB budget): Dynamic Trees' leaves are tree parts no player holds, and Chipped's
+	# leaves are already Chipped's variants, so Every Compat makes no carvings, hedges or carpets from either.
+	blacklist = ["dtterralith:.*", "dtquark:.*", "dynamictrees:.*", "dtbop:.*", "chipped:.*"]
 
 [block]
 	#Exclude a specific WoodType/LeavesType block

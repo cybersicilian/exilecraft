@@ -310,11 +310,11 @@ hash = "ceb617ce488650fa38414a104d069c8d3e7c14538e8d4a56efc69184400b3eb1"
 
 [[files]]
 file = "config/everycomp-entries.toml"
-hash = "d9e0a32532be66f126c7a9ba9d0004bf763072aa9d094d892486462c55610c01"
+hash = "fd43cf23fafdb7ea39351651f31e91ae989fb0f7418a88ba32383716fb163f3d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "f4fb1c7383451603f4565004d31219998961ad7f65137323ff83496b810f6406"
+hash = "1518950e7732f94d2f5390719411d74916071cbec99a0690fd3a416778e16f89"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -346,7 +346,7 @@ hash = "60c5c292c16bfa61d87ac540a023083dc192bdc4ac65082a953730280bb1ac67"
 
 [[files]]
 file = "config/fancymenu/customization/exile_loading_overlay.txt"
-hash = "c126dafcb2d2aefdfffc99f9faf2b4da7a636335771f3bb6b124e90acfe15f4c"
+hash = "14ee83214f52a73bf81ecd1c28b4255cf4cda75b061ab69cfe8d4530fd7dfb81"
 
 [[files]]
 file = "config/fancymenu/customization/exile_title_screen.txt"
@@ -423,6 +423,10 @@ hash = "5e3b7305477c63e6c4a51190efc90a179e35b942059b73e60395e8186ca7794b"
 [[files]]
 file = "config/magnumtorch-server.toml"
 hash = "d93e79f51fbef51b353161fde840bd08617099661c4ef8ce7c70e0d3d70f692e"
+
+[[files]]
+file = "config/modernfix-mixins.properties"
+hash = "cba8ce3da513bff078f3499f1e335c4cd77dd47fd8ddef3e8e1ccbbe121c19ad"
 
 [[files]]
 file = "config/mowziesmobs-common.toml"
@@ -1351,16 +1355,6 @@ metafile = true
 [[files]]
 file = "mods/diagonal-fences.pw.toml"
 hash = "632743d54d410c8b78fb92c94d8f3bb6a7a3faed45171f91e554877f94f82163"
-metafile = true
-
-[[files]]
-file = "mods/diagonal-walls.pw.toml"
-hash = "bbc15c019fd260bbb9058b14a8e03232a55df77608d9aca466d051007d62abd2"
-metafile = true
-
-[[files]]
-file = "mods/diagonal-windows.pw.toml"
-hash = "218dcd780f0251a15f78b097206ea22a519d57b974b39e2fdd43dce91ac07133"
 metafile = true
 
 [[files]]

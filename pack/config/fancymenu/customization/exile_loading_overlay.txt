@@ -18,3 +18,29 @@ menu_background {
   background_type = image
   instance_identifier = exile-loading-background
 }
+
+element {
+  source = Loading {"placeholder":"game_loading_progress"}%  ·  {"placeholder":"uptime_duration"} s since launch  ·  memory {"placeholder":"usedram"} / {"placeholder":"maxram"} MB
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #FFE8D9B5
+  text_border = 2
+  line_spacing = 1
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  interactable = false
+  element_type = text_v2
+  instance_identifier = exile-loading-status
+  appearance_delay = no_delay
+  appearance_delay_seconds = 1.0
+  fade_in = false
+  fade_in_speed = 1.0
+  anchor_point = bottom-left
+  x = 14
+  y = -22
+  width = 520
+  height = 12
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = exile-loading-status-requirements
+}

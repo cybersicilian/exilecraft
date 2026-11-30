@@ -2495,3 +2495,19 @@ Draft numbers under rule 10; tune in playtest (#672).
 7. **Guide books** (Alex's Caves cave book, Book of Lore) are kept out of structure chests, like cut items.
 8. **Surface ore samples (#792, #793, #777):** the sample block lives in Exile Core; Wilderness's feature places it (Wilderness can't depend on exile-tinkers).
 9. **Blooming Nature trees (#581):** aspen, baobab, cypress and larch are switched off as static trees and come in as Dynamic Trees species through our addon (#812), per Ian's DT call.
+
+## The 8 GB client budget (#1047, 30 Nov 2026)
+
+The client must load into a world at `-Xmx8G`. At 30 Nov it held 4.6 M block states (vanilla has about 25 K) and ran
+out of heap while the singleplayer server loaded the world. Exile Core's state census (`logs/exile-blockstates.tsv`,
+written at every server start) names the cost per mod. Defaults applied; each is one line to undo.
+
+1. **Diagonal Walls and Diagonal Windows cut** (Ian added them, #274; his veto stands). They registered 2,191 hidden
+   blocks with 1.54 M states, a third of the game's states, for diagonal joins of walls, panes and bars. Diagonal
+   Fences stays (446 blocks, 232 K states): pens and paddocks are where diagonals earn their place. Undo: restore the
+   two `.pw.toml` files.
+2. **No Every Compat blocks from Dynamic Trees' leaves or Chipped's own leaves.** Dynamic Trees' leaves are tree parts
+   no player holds, and Chipped's leaves are already Chipped's variants (`everycomp-hazardous.toml`).
+3. **No Every Compat Quark posts for modded woods.** A post has 4,374 states; Every Compat made two per modded wood,
+   about 440 K states. Quark's posts for the vanilla woods stay (`everycomp-entries.toml`).
+
