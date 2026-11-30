@@ -63,12 +63,16 @@ import java.util.UUID;
  *
  * In game: /lens tour <name>. Unattended: -Dexile.lens.autotour=<name> makes a fresh world from the title screen,
  * runs the tour, writes screenshots/lens-<name>.txt (one line per shot: file, position, biome) and quits.
+ * -Dexile.lens.titleshot=<ticks> first holds the title screen that many ticks and saves screenshots/lens-title.png,
+ * for checking the FancyMenu title layout (pack/config/fancymenu).
  */
 final class LensClient {
     private final String autoTour = System.getProperty("exile.lens.autotour", "");
     private final Path toursDir = Path.of(System.getProperty("exile.lens.tours", "tours"));
     private boolean autoWorldRequested;
     private boolean autoTourStarted;
+    private final int titleShotTicks = Integer.getInteger("exile.lens.titleshot", 0);
+    private int titleTicks;
 
     private String tourName;
     private final Deque<Stop> stops = new ArrayDeque<>();
@@ -116,6 +120,21 @@ final class LensClient {
     @SubscribeEvent
     public void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
+        if (!autoWorldRequested && titleTicks < titleShotTicks) {
+            if (mc.screen instanceof AccessibilityOnboardingScreen) {
+                mc.options.onboardAccessibility = false;
+                mc.options.save();
+                mc.setScreen(new TitleScreen());
+                return;
+            }
+            if (mc.screen instanceof TitleScreen) {
+                if (++titleTicks == titleShotTicks) {
+                    Screenshot.grab(mc.gameDirectory, "lens-title.png", mc.getMainRenderTarget(),
+                            msg -> ExileLens.LOGGER.info("Exile Lens: {}", msg.getString()));
+                }
+                return;
+            }
+        }
         if (!autoTour.isEmpty()) {
             // A fresh run dir opens the accessibility onboarding screen before the title screen.
             if (!autoWorldRequested && (mc.screen instanceof TitleScreen || mc.screen instanceof AccessibilityOnboardingScreen)) {

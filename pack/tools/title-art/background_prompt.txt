@@ -1,0 +1,8 @@
+Use your image generation tool to create ONE image, then save the generated PNG into the current working directory as bg_raw.png (copy it from wherever the tool stores it). Do nothing else; do not write code.
+
+Image: a wide landscape (16:9, as wide as the tool allows) title-screen background for a cozy autumn Minecraft modpack called Friendsgiving. Blocky voxel world exactly in Minecraft's cubic block style, rendered like a warm cinematic screenshot with soft depth of field in the distance.
+- Golden-hour sunset, warm amber and peach sky with a few blocky clouds; the low sun sits near the horizon on the far left.
+- Foreground right third: an outdoor harvest feast on a long oak-plank table with a cream tablecloth: a roast turkey, pumpkin pies, bread loaves, apples, carrots, candles, lanterns hanging from a wooden post, pumpkins and hay bales around it. No people, no characters, no animals.
+- Foreground left third: a cozy oak-and-cobblestone cabin with warm glowing windows and a chimney with a little smoke, string of lanterns running from the cabin toward the table.
+- Middle: a dirt path leading back into a valley of blocky autumn forest (orange, red and golden oak and birch leaves), a calm river, distant blocky hills and a faint ruined stone tower on a far hill.
+- Composition: keep the upper-middle of the frame mostly open sky (a logo will sit there), and keep the center of the frame calm and slightly darker (menu buttons will sit there). No text, no logo, no UI, no watermark.

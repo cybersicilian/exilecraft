@@ -1,0 +1,9 @@
+Use your image generation tool to create ONE image, then save the generated PNG into the current working directory as logo_raw.png (copy it from wherever the tool stores it). Do nothing else; do not write code.
+
+Image: a game title logo in the classic chunky Minecraft title-logo style (big blocky, pixel-perfect, beveled 3D extruded capital letters seen slightly from below, crisp pixel-art shading, dark outline). Original artwork, not a copy of any existing logo.
+- Top line, large: "MINECRAFT" — the letter faces textured like warm oak planks with brass/gold pixel edging, warm autumn palette (oak brown, amber, burnt orange, brass gold).
+- Under it, a slightly tilted pixel-art banner ribbon in deep cranberry red with cream pixel lettering reading exactly: "FRIENDSGIVING 2027".
+- Small pixel-art autumn accents tucked around the letters: a few orange and red falling leaves, a small pumpkin at one end, a wheat sheaf at the other.
+- Spelling must be exact: MINECRAFT and FRIENDSGIVING 2027.
+- Wide landscape composition, logo centered, filling most of the width.
+- Background: solid flat pure magenta (#FF00FF) everywhere outside the logo, no gradient, no shadow on the background, so it can be keyed out. Do not use magenta or pink anywhere in the logo itself.

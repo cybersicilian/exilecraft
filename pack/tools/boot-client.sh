@@ -10,6 +10,8 @@
 #   CLIENT_EXTRA    extra jars to add, space-separated (e.g. a fresh exile_frontier.jar)
 #   CLIENT_SKIP     jar name prefixes to leave out, space-separated
 #   CLIENT_TIMEOUT  seconds before giving up (default 900)
+#   CLIENT_TITLE_SHOT  ticks to hold the title screen before the world, saving screenshots/lens-title.png (default 0:
+#                   none; 200 lets FancyMenu's layout and its fade settle)
 #   CLIENT_XMX      heap ceiling (default 8G, the pack's floor, #1047)
 #   CLIENT_JVM      extra JVM options, space-separated (e.g. "-Xlog:gc:file=gc.log" to measure the heap)
 #   CLIENT_OURS=0   leave out our own built mods (default: in, as boot-test.sh's BOOT_OURS; Exile Compat carries the
@@ -26,6 +28,8 @@ CONFIG_FROM="${CLIENT_CONFIG:-$ROOT/pack/config}"
 LENS_JAR="$(ls "$ROOT"/mods/exile-lens/build/libs/exile_lens-*.jar 2>/dev/null | grep -v sources | head -1 || true)"
 TIMEOUT="${CLIENT_TIMEOUT:-900}"
 
+# One modded Minecraft per machine (tools/game-slot): wait for the slot before booting.
+"$ROOT/tools/game-slot/game-slot.sh" boot-client || exit 1
 if pgrep -f "XstartOnFirstThread" >/dev/null; then
   echo "A Minecraft client is already running; boot-client.sh needs the client slot." >&2
   exit 2
@@ -37,7 +41,6 @@ mkdir -p "$GAME"
 rm -rf "$GAME/mods" "$GAME/config" "$GAME/saves" "$GAME/screenshots"
 mkdir -p "$GAME/mods"
 cp "$MODS_FROM"/*.jar "$GAME/mods/"
-for skip in ${CLIENT_SKIP:-}; do rm -f "$GAME/mods/$skip"*.jar && echo "Leaving out $skip"; done
 if [ "${CLIENT_OURS:-1}" = 1 ]; then
   ours=""
   for jar in "$ROOT"/mods/*/dist/*.jar "$ROOT"/mods/tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-*.jar; do
@@ -50,6 +53,8 @@ if [ "${CLIENT_OURS:-1}" = 1 ]; then
   else echo "warning: no built jars in mods/*/dist (run ./gradlew buildMods): no Exile Compat, so Sable and Immersive Portals clash (#637)" >&2; fi
 fi
 for jar in ${CLIENT_EXTRA:-}; do cp "$jar" "$GAME/mods/"; done
+# Last, so it also leaves out our own built jars (a half-ported mod in mods/*/dist).
+for skip in ${CLIENT_SKIP:-}; do rm -f "$GAME/mods/$skip"*.jar && echo "Leaving out $skip"; done
 cp "$LENS_JAR" "$GAME/mods/"
 [ -d "$CONFIG_FROM" ] && cp -R "$CONFIG_FROM" "$GAME/config"
 # A fresh game directory opens the accessibility screen first; Exile Lens steps past it.
@@ -71,7 +76,7 @@ MAIN=0
 for i in "${!CMD[@]}"; do [ "${CMD[$i]}" = "cpw.mods.bootstraplauncher.BootstrapLauncher" ] && MAIN=$i; done
 JVM_EXTRA=(); [ -n "${CLIENT_JVM:-}" ] && read -r -a JVM_EXTRA <<< "$CLIENT_JVM"
 CMD=("${CMD[@]:0:$MAIN}" ${JVM_EXTRA[@]+"${JVM_EXTRA[@]}"} "-Dexile.lens.tours=$GAME/lens-tours" "-Dexile.lens.autotour=boot" "-Dexile.lens.seed=2027"
-     "${CMD[@]:$MAIN}")
+     "-Dexile.lens.titleshot=${CLIENT_TITLE_SHOT:-0}" "${CMD[@]:$MAIN}")
 
 cd "$GAME"
 rm -f boot-client.log

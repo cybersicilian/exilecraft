@@ -290,7 +290,7 @@ hash = "5b54a5837085b848429c7ec947bdc21628c89301ec58240e8f78d980cf633dfb"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
-hash = "20f188b7b18bb714dbabfb7a6c273bf56ecd1801c878212cc823cadcfe5c5f72"
+hash = "dcb9881a4f40f55345246f24f6cc62ba288b069e9c863d0b376583900734bd67"
 
 [[files]]
 file = "config/dynamictrees-common.toml"
@@ -341,12 +341,36 @@ file = "config/fancymenu/assets/exile_title.png"
 hash = "60c5c292c16bfa61d87ac540a023083dc192bdc4ac65082a953730280bb1ac67"
 
 [[files]]
-file = "config/fancymenu/customization/exile_loading_overlay.txt"
-hash = "c126dafcb2d2aefdfffc99f9faf2b4da7a636335771f3bb6b124e90acfe15f4c"
+file = "config/fancymenu/assets/friendsgiving_loading.png"
+hash = "965a15fbc779a197879dfc20ededdaddf645e7a3dd1492fe1f1587701b01519a"
 
 [[files]]
-file = "config/fancymenu/customization/exile_title_screen.txt"
-hash = "bfdd0756e83d3696b9afd556d6177dc2ff458b513b78ddfd159d91a79412e6ad"
+file = "config/fancymenu/assets/friendsgiving_logo.png"
+hash = "2f57c9e4084fac9719917418906948afd5afdd56d1c8c70e59bf7707ab0ca9b3"
+
+[[files]]
+file = "config/fancymenu/assets/friendsgiving_splashes.txt"
+hash = "ddfb9942a2a5acf2cec158613c7a3d66ed4f54e14332faa8ebc651217c010571"
+
+[[files]]
+file = "config/fancymenu/assets/friendsgiving_title.jpg"
+hash = "631ac88ffcbc4a904b16251a978cb105920f9da9a65b7e0db9f190abec2f3a0c"
+
+[[files]]
+file = "config/fancymenu/customizablemenus.txt"
+hash = "ae1922ff3e34481bfeb856e8b0be55c51168ba9a7bb404f38aca4ee8d6f5bbce"
+
+[[files]]
+file = "config/fancymenu/customization/friendsgiving_loading_overlay.txt"
+hash = "00717e067cc25dd421c858e75b73dbcf157823a915474d8cdb6e425b91149ecd"
+
+[[files]]
+file = "config/fancymenu/customization/friendsgiving_title_screen.txt"
+hash = "0b3272789cf1c431480cce5cb9cd9791a53ec9bec0f0db4340793f0bff02de78"
+
+[[files]]
+file = "config/fancymenu/options.txt"
+hash = "2c753539850422e9e2f47b73e8c3e6d959b151abea83ba7e8e214b61e5ce49ab"
 
 [[files]]
 file = "config/farm_and_charm-common.toml"
@@ -366,7 +390,7 @@ hash = "870d53131bfde49ec32b1b4956d59824688169ee20b1e4cb923c3971e4efbc77"
 
 [[files]]
 file = "config/ftbultimine-server.snbt"
-hash = "f6f2b2cce7a8cfc3d9d22d0ebf7768bfcd87dbee876d8b56696d3a43d439fb86"
+hash = "85026b29761a902ab1cb7c4f817806d2ace6f8053c1a10a61267f3d42efc84a1"
 
 [[files]]
 file = "config/garnished-server.toml"
