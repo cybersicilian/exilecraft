@@ -74,6 +74,11 @@ Every pack change is marked `Friendsgiving fork (FORK.md, change N)` in the sour
    its moon phase or look); Red 40, a food dye, becomes Void Skitter; Angler Fish, beside Aquamirae's Anglerfish mob,
    becomes Cave Anglerfish. Ids are unchanged. Other languages keep upstream's names.
 
+7. **Tackle by hand on other mods' rods.** On NeoForge's item-stacked-on-other event, `compat/ForeignRods.stackOn`
+   lets a hook, line or bobber right-clicked onto a `#tide:casts_tide_hook` rod in an inventory clip on (the one it
+   had comes back to the cursor), and bait go in and out as on Tide's own rods (#349). So the Tinkers rod takes Tide's
+   tackle without the angling table; once that is checked in game, Tide's rods and the angling table can be cut.
+
 Configuration instead of code: `pack/config/tide/tide_server.json` turns off the fishing journal (`giveJournal=false`;
 a screen, against the no-menus rule; the Ledger gets a Fishing page instead, #350). Recipe cuts (journal, fishy notes,
 satchel, Starlight Bow, Dragonfin Boots, the fish-to-ore conversions) are in the progression data pack
@@ -82,9 +87,9 @@ treasure loot is overridden there too (`data/tide/loot_table/`, from `tools/fish
 
 ## Still to do (issues)
 
-- #349: the Tinkers rod casts Tide's hook (change 5). Still to do: hooks, lines and bobbers onto the Tinkers rod (rod
-  parts or modifiers) and bait by hand; only then cut Tide's rods and the angling table and turn `overrideVanillaRod`
-  off, since a lava or void hook can reach a rod only through them today.
+- #349: the Tinkers rod casts Tide's hook (change 5) and takes Tide's tackle and bait by hand (change 7). Still to do:
+  a GameTest or playtest of tackle on the Tinkers rod, then cut Tide's rods and the angling table (recipe rule and
+  ledger rows) and turn `overrideVanillaRod` off.
 - #351: done (per-biome data in `tools/fishing/gen_frontier_fish.py`, renames in change 6).
 - #352: Create: Integrated Farming's net as the trawler (river fish only).
 - #353: bait from mixers and the bonuses are in; size and release and the perk nodes are still to do.
