@@ -122,7 +122,7 @@ CROPS = [
     (["eggplant", "white_eggplant", "eggplant_seeds", "cut_eggplant"], 3, "Wild eggplants in jungles (Frontier); summer and autumn crop", "Eggplants extend CropBlock: Right Click Harvest picks them"),
     (["beans", "bean_pod"], 1, "Wild beans in dark forests and swamps (Settling); spring and summer crop", "Bean vines climb a rope or stick; picked by right-click like FD tomatoes (RCH blacklisted for them)"),
     (["avocado", "avocado_pit", "avocado_sapling", "cut_avocado"], 3, "Avocado trees in jungles (Frontier); fruit on fruiting leaves", "Request: nature family adds a Dynamic Trees species (Garnished nut tree precedent)"),
-    (["lemon", "lemon_sapling"], 1, "Lemon trees in savannas (Settling); fruit on fruiting leaves", "Request: nature family adds a Dynamic Trees species"),
+    (["lemon", "lemon_sapling"], 1, "Lemon trees in every savanna (#c:is_savanna; #661); fruit on fruiting leaves", "Request: nature family adds a Dynamic Trees species"),
     (["agave"], 1, "Wild agave in savannas (Settling)", "Tequila's base; alchemy ingredient"),
     (["mint"], 1, "Wild mint on mountains (Settling highlands)", "Mojito and curry herb; alchemy ingredient"),
 ]
@@ -137,7 +137,7 @@ for p, act in [("cucumbers", 1), ("wild_cucumbers", 1), ("eggplants", 3), ("whit
 add(CD + "*avocado_l*", "block", 3, "Avocado tree wood and leaves (jungles)", "", "logging", 15,
     notes="Wood set; request: Every Compat completes it (#88)")
 add(CD + "*avocado_wood", "block", 3, "Avocado tree wood", "", "logging", 15)
-add(CD + "*lemon_l*", "block", 1, "Lemon tree wood and leaves (savannas)", "", "logging", 5,
+add(CD + "*lemon_l*", "block", 1, "Lemon tree wood and leaves (every #c:is_savanna biome; #661)", "", "logging", 5,
     notes="Wood set; request: Every Compat completes it (#88)")
 add(CD + "*lemon_wood", "block", 1, "Lemon tree wood", "", "logging", 5)
 add(CD + "fruiting_*_leaves", "block", 1, "Fruiting leaves: right-click to pick the fruit", "", "farming", 5)
@@ -199,15 +199,16 @@ for i, f in foods.items():
     add(i, "item", a, gate, station, "cooking", lvl, ch, mech, notes=n)
 
 # ---- mechanics
-add("mechanic:culturaldelights:effects", "mechanic", 1, "Cheesy and intoxication effects, FD comfort/nourishment", change="hook",
-    mech="core-hook", rep="Exile Core strips food-sourced mob effects (#84)", notes="Table effects come from the food table instead")
-add("mechanic:culturaldelights:villager_trades", "mechanic", 1, "Farmer villagers trade CD crops for emeralds", change="hook",
-    mech="core-hook", rep="coin trades (rule 8)", notes="Added in code (VillagerTradesEvent), no config; issue draft")
+add("mechanic:culturaldelights:food_effects", "mechanic", "-", "Cheesy, intoxication, speed, FD comfort and nourishment from eating",
+    change="cut", mech="core-hook", rep="Exile Core table effects and calories (#660)",
+    notes="exile/food_effect_strip/culturaldelights.json: EatEffectMixin skips the eat effects of every CD food (none kept)")
+add("mechanic:culturaldelights:farmer_trades", "mechanic", 1, "An emerald for its crops (code)", change="keep", mech="core-hook",
+    notes="Exile Core shop/MerchantCoins (#640) turns the emerald into coins when a player opens the trade; offers of cut items are dropped (#660)")
 add("mechanic:culturaldelights:drinks", "mechanic", 1, "Bottled drinks", change="hook", mech="core-hook",
     rep="Exile Core drink fluids", notes="CD's unique drinks (cola, ginger beer, spirits, cocktails, lemonade) stay bottled items until Core registers fluids for them")
 add("mechanic:culturaldelights:worldgen", "mechanic", 0, "Wild crops, trees, salt by biome tag", change="worldgen", mech="datapack",
-    notes="Kept: they attach by biome tags, so they follow the ring plan. Wild corn off (F&C's). Lemon trees use a literal "
-          "vanilla savanna list: custom savannas lack them (nature family)")
+    notes="Kept: they attach by biome tags, so they follow the ring plan. Wild corn off (F&C's). Lemon trees on #c:is_savanna "
+          "(data pack biome modifier, #661), so custom savannas have them too")
 add("mechanic:culturaldelights:harvest", "mechanic", 1, "Right Click Harvest", change="retag", mech="datapack",
     notes="Cucumbers and eggplants by RCH; bean vines picked by their own right-click (request: rightclickharvest:blacklist); fruiting leaves by their own right-click")
 add("loot:minecraft:entities/{squid,glow_squid}", "loot", 0, "CD replaces vanilla squid loot (no ink)", change="loot",
