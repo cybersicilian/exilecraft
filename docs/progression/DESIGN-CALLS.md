@@ -1040,7 +1040,7 @@ Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Crea
    the Horned Statue (emerald bargains, rule 8) are cut; Paraglider no longer charges running and swimming.
 2. **Heart Containers kept** at Paraglider's cap of 10 extra hearts, from Spirit Orbs at Wayside Statues (#653).
    A second heart source beside Vitality and food variety; a cap of 5 is the alternative.
-3. **Updrafts**: every heat source in the pack and any upward encased fan (#654 for spinning-only); lava lifts 4 blocks so
+3. **Updrafts**: every heat source in the pack and any upward encased fan (spinning-only still open); lava lifts 4 blocks so
    lava seas can't be flown. Spirit Orbs: YUNG's 25%, Dungeons and Taverns and Mowzie's 50%, the Sunken Foundry vault
    always, act and Twilight bosses 4 (one heart).
 4. **Weathering reaches only one-state blocks** until #648; rates follow IW's own. IW's lava-and-water stone generators
@@ -1063,6 +1063,9 @@ Ruled by Ian, 2026-11-29: **Paragliders is the one glider** from Act 0; the Crea
    land); the extra hunger it adds to the next meal is overwritten by Core's gauge. Default applied: no calorie bonus
    (lean). The other way: a Core hook adding half the next meal's calories again while Foul Taste is on. The autumn
    crocus is colchicine on the Alchemy map, a southward poison bending toward the oil map's bane.
+9. **Glider gusts** (#654). A perked glider gets a gust every half second: a quarter of the wind's speed for each tick
+   since the last, capped at 0.45 blocks a tick across the ground (a strong front carries you, a breeze nudges you).
+   Tune `GliderGusts.SHARE` and `TOP_SPEED` in Exile Core's `compat/movement`.
 
 ## new mods, 2026-11-29: Abridged, Barbeque's Delight, Crabber's Delight, Dusty Decorations (#595, #596, #597, #600)
 
