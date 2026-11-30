@@ -32,6 +32,8 @@ public final class KeepsStateTable extends SimpleJsonResourceReloadListener {
     record Rule(Set<String> spilled, boolean dropsItself) implements KeepsState {
         @Override public Set<String> spilledKeys() { return spilled; }
         @Override public boolean dropsItselfInCode() { return dropsItself; }
+        /** Other mods' code drops (drawers, gem cases) follow vanilla and drop nothing in creative; that's added. */
+        @Override public boolean dropsInCreative() { return false; }
     }
 
     private volatile Map<ResourceLocation, Rule> types = Map.of();

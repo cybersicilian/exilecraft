@@ -20,7 +20,25 @@
     "storagedrawers:fractional_drawers_3": {
       "spilled": [],
       "drops_itself": true
+    },
+    "apotheosis:gem_case": {
+      "spilled": [],
+      "drops_itself": true
+    },
+    "apotheosis:ender_gem_case": {
+      "spilled": [],
+      "drops_itself": true
+    },
+    "apothic_enchanting:library": {
+      "spilled": [],
+      "drops_itself": true
+    },
+    "apothic_enchanting:ender_library": {
+      "spilled": [],
+      "drops_itself": true
     }
   },
-  "_storagedrawers": "Storage Drawers 13.11.4 (checked 2026-11-29, BlockDrawers bytecode): with dropMode KEEP (its default; pack-run's generated config says KEEP) getDrops writes the whole block entity (contents, upgrades, settings) onto the drawer as block_entity_data, and onRemove spills only under DROP. So drawers drop themselves with their state in survival; listed here for creative only (drops_itself), nothing spilled. Controller, controller I/O and trim hold no state worth keeping; the framing table is a worksite."
+  "_storagedrawers": "Storage Drawers 13.11.4 (checked 2026-11-29, BlockDrawers bytecode): with dropMode KEEP (its default; pack-run's generated config says KEEP) getDrops writes the whole block entity (contents, upgrades, settings) onto the drawer as block_entity_data, and onRemove spills only under DROP. So drawers drop themselves with their state in survival; listed here for creative only (drops_itself), nothing spilled. Controller, controller I/O and trim hold no state worth keeping; the framing table is a worksite.",
+  "_apotheosis": "Apotheosis 8.9.0 and Apothic Enchanting 1.6.4 (checked 2026-11-30, block bytecode): GemCaseBlock and EnchLibraryBlock write their block entity onto the dropped item in getDrops and spill nothing in onRemove, so the gem cases and libraries keep their gems and stored enchantments in survival; listed for creative only. Exempt: the reforging, salvaging and augmenting tables hold loose materials that spill on breaking (popResource), like a furnace; the filtering shelf is a chiseled bookshelf and spills its books; the gem cutting table has no block entity.",
+  "_irons_spellbooks": "Iron's Spells 3.16.4 (checked 2026-11-30): none listed. The inscription table has no block entity; the scroll forge spills its slots (ScrollForgeTile.drops); the pedestal, alchemist cauldron and wisewood chiseled bookshelf are merged, hidden or cut; a portal frame's link (uuid, owner, colour) only means something in place and Iron's breaks it on purpose; Tyros' statue is decor."
 }

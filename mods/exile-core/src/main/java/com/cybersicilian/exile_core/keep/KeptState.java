@@ -96,7 +96,7 @@ public final class KeptState {
         BlockPos pos = event.getPos();
         BlockEntity be = level.getBlockEntity(pos);
         KeepsState keeps = be == null ? null : KeepsStateTable.of(be);
-        if (keeps == null || keeps.dropsItselfInCode()) return;
+        if (keeps == null || keeps.dropsInCreative()) return;
         ItemStack stack = stackFor(be, level.registryAccess());
         if (stack.isEmpty()) return;
         ItemEntity drop = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);

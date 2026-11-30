@@ -78,6 +78,8 @@ final class AlchemyInstants {
             case "purge" -> {
                 player.removeEffect(MobEffects.POISON);
                 player.removeEffect(MobEffects.WITHER);
+                // the purging draught is the restorative cure for food poisoning (#80)
+                ExileBody.cure(player, Sickness.Cure.RESTORATIVE_FLASK);
             }
             case "purge_radiation" -> ExileBody.cure(player, Sickness.Cure.IODINE_DRAUGHT);
             case "quench" -> {

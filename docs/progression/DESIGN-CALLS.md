@@ -2795,3 +2795,35 @@ the measure of success is the curve.
 4. **Every complex dish carries a table effect**, chosen from what the dish is (its name first, then its parts).
    Teas of different leaves are one food (the variant rule); `refine_foods.py --check` fails on any other cluster of
    six or more dishes in one mod with identical numbers, or a complex dish with no effect. Defaults (rule 10).
+
+## Core umbrellas, wave 3 core-a2 (30 Nov 2026)
+
+1. **Food poisoning's cure is the purging draught (#80).** The cures proposal (food poisoning by a restorative
+   flask, lung sickness by a bed in a good home, infection by a medicinal dish, Resonance sickness by a town
+   healer) was half live already: the good-home bed and the Mender cure in code. Options for the restorative
+   cure: (a) any healing flask; (b) the purging draught, whose one verb is already "purge what poisons you".
+   Applied: (b), so the life flask keeps its one verb (heal the head or torso) and the draught gains a reason to
+   brew at Act 1. Infection's medicinal dish waits on a dish property for it (Remedy Cook perk, #98).
+2. **No flint-and-pyrite striker (#168).** Vanilla flint and steel is cut to Tinkers' flint and brick, so a pyrite
+   striker would be a second fire starter (rule 1). Applied: the bow drill lights fires at Act 0 and Tinkers' flint
+   and brick after; the brick now also lights pit kilns and charcoal pits (`#exile_core:pottery/igniters`), which it
+   couldn't. Pyrite stays a rockhounding specimen (`exile_core:pyrite_cube`).
+3. **No dry grass or firewood items (#168).** `#exile_core:pottery/kiln_kindling` already takes straw, wheat,
+   plant fibre, dried kelp, short grass, ferns, dead bushes and leaf piles, so a kindling item would be a third name
+   for plant matter. Applied: none; the optional `exile_core:dry_grass` entry stays for a later act if one appears.
+4. **Thrown Tinkers tools train Polearms; the mattock trains Blades (#81 item 9).** `tconstruct:thrown_tool` is the
+   javelin's entity and any tool thrown with the Throwing modifier; the mattock sits in `#minecraft:axes`. Options:
+   split thrown tools by the tool thrown, or move the mattock to Blunt. Applied: keep both. A throw is a polearm's
+   verb, and every axe already trains Blades, so the mattock follows its head rather than becoming the one odd axe.
+5. **Player-placed blocks pay no work XP (#81 item 5).** Breaking a block a player (or a deployer) placed costs its
+   calories but trains nothing, as long as it is still the state it was placed in; a crop that grew pays as usual.
+   Only blocks the skill XP table pays for are remembered, per chunk (`event/PlacedBlocks`).
+6. **Overreach's price (#341).** The feat sprints past an empty stamina bar "at the cost of limb strain". Applied
+   (rule 10 draft): while overreaching the bar does not regenerate and each second hurts a random leg by half a
+   heart (`Stamina.OVERREACH_STRAIN_PER_SECOND`), so a broken leg ends the sprint on its own. Tune in play (#672).
+7. **Hunger still stops a sprint (#84 item 9).** The vanilla food level is Core's calorie gauge
+   (`1 + fraction * 19`, `FoodEvents`), so vanilla's own rule (no sprinting at food level 6 or less) stops a sprint
+   below about a third of full calories. Options: keep it, or let stamina alone decide. Applied: keep it. It is the
+   one place hunger bites before starving, it costs no code, and stamina already decides everything above it.
+8. **#84's draft numbers stand (rule 10).** Stomach size, density cap 100, spoilage days and the cuisine curve are
+   drafts in `RulesConfig.DEFAULTS`; nothing waits on tuning them. Tune in play (#672, #673).
