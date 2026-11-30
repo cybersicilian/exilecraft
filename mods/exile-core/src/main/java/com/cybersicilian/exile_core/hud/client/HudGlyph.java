@@ -16,6 +16,7 @@ public record HudGlyph(int[] rows) {
     public static final HudGlyph BUBBLE = of(".###.", "#..##", "#...#", "#...#", ".###.");
     public static final HudGlyph STAR = of("..#..", "..#..", "#####", ".#.#.", "#...#");
     public static final HudGlyph LUNGS = of(".#.#.", "##.##", "##.##", "##.##", ".#.#.");
+    public static final HudGlyph POT = of("#####", ".###.", "#####", "#####", ".###.");      // a chamber pot, rim and belly
     public static final HudGlyph WAND = of("...##", "...##", "..#..", ".#...", "#....");      // a wand, its tip lit
     // Controls on the inventory (ui/client/KitButton).
     public static final HudGlyph SORT = of("#####", ".....", "###..", ".....", "#....");     // rows, longest first
