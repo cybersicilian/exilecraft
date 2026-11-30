@@ -68,6 +68,9 @@ public final class TownShop {
      * What a townsperson has for sale and wants to buy right now, priced for {@code customer} (null: nobody in
      * particular); empty for the jobless, guards and strangers.
      */
+    /** The stall at list price, for no customer in particular (a market stall's display). */
+    public static Stall open(ServerLevel level, UUID person) { return open(level, person, null); }
+
     public static Stall open(ServerLevel level, UUID person, @Nullable Player customer) {
         Stall stall = Stall.empty(level.getGameTime());
         double markup = markup(customer);
