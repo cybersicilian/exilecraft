@@ -286,6 +286,25 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
    and give Tinkers tools trims the way Tinkers armor takes them: a vanilla trim template and a trim material at the
    Tinker Station (#628). Armor trims already work on traveler's, plate and slime armor (`TrimGameTest`); the smithing
    table does not take Tinkers armor.
+10. **Prefabs and legendaries: non-Tinkers gear may stay (Ian, 30 Nov 2026).** In his words: "I am fine with some
+    gear not coming from tinkers - armor, tools, weapons, etc., but we'll call them prefabs or legendaries and have
+    unique properties", and "I'm good with gun mods as long as it fits into the rest of the systems". Rule 6 now reads
+    "Tinkers, or a prefab or legendary". Each one must still be congruent with Tinkers gear:
+    - **One verb of its own.** It stays only for what no Tinkers build can do (rules 2 and 11); otherwise it is cut or
+      becomes a material or modifier, as before.
+    - **A quality grade.** It carries a `ForgeQuality` grade. When built, the grade comes from `ToolGrade` (the mean of
+      the part grades and the fit). When found, the grade is rolled with the loot.
+    - **Material congruency.** It names its materials. Its main material's trait comes along, it is repaired at the
+      vise with that metal, and the cross-system hooks see it (conduction, trims, wear).
+    - **The same upgrade systems.** It takes Apotheosis affixes and gem sockets like Tinkers gear.
+    - **Built at the bench where it can be.** A prefab is a plan on the assembly bench or Tinker Station, like
+      `gun_plans`: fixed parts, a material choice per part, and none of Tinkers' free layout or modifier slots. A
+      legendary may come only from its boss or structure, but it carries the same build component.
+    Names: a *prefab* is a fixed design anyone can build (guns, a mod's signature tool); a *legendary* is a one-off
+    found item (boss gear). Guns already meet the contract (`gunsmith/GunBuild`, `GunWear`), so their plans are the
+    model. Earlier cuts made only because they weren't Tinkers (Mowzie's boss gear, Alex's Caves weapons, the hats,
+    golem weapons, the durian helmet) can be reopened as prefabs or legendaries. The work, the shared component and
+    the list of candidates to revisit are in #1007.
 
 ## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
 
