@@ -51,7 +51,8 @@
         "lootr:chests/elytra",
         "*:*end_city*",
         "nova_structures:*end_castle*",
-        "nova_structures:*end_lighthouse*"
+        "nova_structures:*end_lighthouse*",
+        "mes:*"
       ],
       "acts": [
         8,

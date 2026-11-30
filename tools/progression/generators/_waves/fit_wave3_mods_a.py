@@ -339,6 +339,37 @@ def fit_ars_additions(d, idx):
                                leaf="automation of an existing station: it makes nothing new")}})
     return len(rows)
 
+# ---------------------------------------------------------------- MES, Moog's End Structures (bosses, #867)
+
+MES = "mes"
+END_OUTER = ["minecraft:end_highlands", "minecraft:end_midlands", "minecraft:end_barrens", "minecraft:small_end_islands",
+             {"id": "#c:is_outer_end_island", "required": False}]
+
+
+@fit(MES, "MoogsEndStructures")
+def fit_mes(d, idx):
+    sets = sorted(w.split(":", 1)[1].split("/", 1)[1] for w in d.get("worldgen", []) if "structure_set/" in w)
+    rows = [row(MES, f"structure:{MES}:*", f"Moog's End Structures ({len(sets)} sets)", "structure", 8,
+                "The outer End (Act 8), on Nullscape's islands", change="worldgen", mech="datapack",
+                notes="Keep. Verb: something to find on the outer islands: the Phantom Citadel, Ender Spire, crashed "
+                "mega ships, Manuscript Shrine, Astral Meteorite and the rest, vanilla blocks and mobs only. Its "
+                "biome tag mes:has_structure/end_biomes is narrowed to the outer End's biomes, so nothing lands on "
+                "the dragon's island. Placement on Nullscape's terrain is checked in the playtest (#672)"),
+            row(MES, f"loot:{MES}:*", "Its chests, barrels and suspicious sand", "loot", 8, "In its structures",
+                change="loot", mech="datapack", notes="Rebuilt for the End's act by structure_loot.py (mes:* in the "
+                "End place): no gear, emeralds to coins, Act 8 coin pools. Lootr makes each chest per player")]
+    W.write(os.path.join(W.DP, MES, "tags/worldgen/biome/has_structure/end_biomes.json"),
+            {"replace": True, "values": END_OUTER})
+    W.write_ledger("bosses", rows, {MES})
+    W.write_matrix("bosses", MES, {"name": "MES - Moog's End Structures", "subsystems": {"end_structures": sub(
+        "End structures: citadels, spires, crashed ships, shrines", "explore", 8,
+        "Twenty-odd vanilla-block structures on the outer End islands, each with Act 8 loot: the reason to travel "
+        "the End after the dragon.",
+        [take("nullscape:outer_end", "place", "the outer islands they stand on"),
+         take("lootr:per_player_loot", "host", "every chest is per player")],
+        leaf="places to find: their loot is the act's own")}})
+    return len(rows)
+
 # ---------------------------------------------------------------- main
 
 

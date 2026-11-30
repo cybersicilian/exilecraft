@@ -2180,3 +2180,7 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
    lanterns, chains, carpet and cracked stone (Immersive Weathering cracks stone). Its three structure sets are at
    frequency 0. Its Minecraft range is `[1.21,1.21.1)` in every release; others run it on 1.21.1, so the #632 boot
    confirms it loads.
+6. **MES (#867): keep.** Verb: things to find on the outer End islands after the dragon. Its biome tag included
+   `#minecraft:is_end`, the dragon's island too, so it is narrowed to the outer End's four biomes (and
+   `#c:is_outer_end_island`). Its nine loot tables join the End place in `structure_loot.json` and are rebuilt to
+   Act 8; `structure_loot.py` gained `--only GLOB` so one new mod's tables can be rebuilt without a full pack-run.
