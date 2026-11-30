@@ -45,6 +45,16 @@ public final class TurretGameTest {
         Arena.claim(helper, TURRET, REACH);
     }
 
+    /**
+     * Claims the turret's ground and runs the test once every chunk of it ticks entities. A forced chunk can take a
+     * few ticks to start ticking, and an arrow shot into one before then hangs in the air (#785).
+     */
+    private static void armed(GameTestHelper helper, Runnable test) {
+        claim(helper);
+        BlockPos r = new BlockPos(REACH, REACH, REACH);
+        Arena.whenLoaded(helper, TURRET.subtract(r), TURRET.offset(r), test);
+    }
+
     private static Spider target(GameTestHelper helper) {
         return target(helper, TARGET);
     }
@@ -64,11 +74,11 @@ public final class TurretGameTest {
 
     @GameTest(template = "empty", batch = "defense_shoot", timeoutTicks = 200)
     public static void arrowTurretShootsAHostileWithArrowsFromItsRack(GameTestHelper helper) {
-        claim(helper);
-        helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
-        StorageBoxBlockEntity rack = rack(helper, 16);
-        Spider spider = target(helper);
-        succeedOnHit(helper, rack, spider);
+        armed(helper, () -> {
+            helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
+            StorageBoxBlockEntity rack = rack(helper, 16);
+            succeedOnHit(helper, rack, target(helper));
+        });
     }
 
     /**
@@ -77,10 +87,11 @@ public final class TurretGameTest {
      */
     @GameTest(template = "empty", batch = "defense_border", timeoutTicks = 200)
     public static void arrowTurretHitsAcrossAChunkBorder(GameTestHelper helper) {
-        claim(helper);
-        helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
-        StorageBoxBlockEntity rack = rack(helper, 16);
-        succeedOnHit(helper, rack, target(helper, acrossBorder(helper)));
+        armed(helper, () -> {
+            helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
+            StorageBoxBlockEntity rack = rack(helper, 16);
+            succeedOnHit(helper, rack, target(helper, acrossBorder(helper)));
+        });
     }
 
     /** {@link #TURRET}'s column moved along z to two blocks past the nearer chunk border. */
