@@ -350,6 +350,17 @@ OUTFITS = {f.__name__: f for f in (commoner_linen, commoner_tunic, commoner_jerk
 HAIR_WEIGHTS = {"cropped": (0, 3), "parted": (1, 2), "bob": (3, 0), "long": (3, 1), "tied": (2, 1), "curly": (2, 2),
                 "balding": (0, 1), "braid": (3, 0), "bun": (2, 0), "cropped_beard": (0, 3)}
 
+def master_builder(L: Layer, s: int):
+    """Frontier's Builder (#486): a surveyor-builder, patched work trousers, a tool apron and a camera on a strap."""
+    trousers(L, "slate", s, knees=True)
+    shirt(L, "cream", s + 1, sleeves="rolled", collar="open")
+    apron(L, "leather", s + 2, top=5, to=7, bib=False, pocket=True)
+    belt(L, "dark_leather", row=8, pouches="leather")
+    strap(L, "leather", bag="brass")
+    boots(L, "dark_leather", s + 3, height=3)
+    hat(L, "cap", "ochre", s + 4)
+
+
 # ---- village accents (#453): one piece over the outfit, by the vanilla village type a town was founded from
 
 def headscarf(L: Layer, s: int):
@@ -380,4 +391,5 @@ SPECIALISTS = {
     "peddler": ("tan", "brown", "balding", "grey", shopkeeper, False),
     "wayfinder": ("brown", "brown", "curly", "dark_brown", wayfinder, True),
     "archivist": ("fair", "blue", "bun", "white", archivist, True),
+    "builder": ("tan", "blue", "cropped_beard", "auburn", master_builder, False),
 }
