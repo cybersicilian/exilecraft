@@ -22,6 +22,7 @@ public final class Progress {
 
     /** Whether the player has earned this advancement (false when the server doesn't know it). */
     public static boolean has(ServerPlayer player, ResourceLocation id) {
+        if (player instanceof net.neoforged.neoforge.common.util.FakePlayer) return false;   // its progress is a blank that reads as done
         AdvancementHolder adv = player.server.getAdvancements().get(id);
         return adv != null && player.getAdvancements().getOrStartProgress(adv).isDone();
     }

@@ -4,7 +4,7 @@
   "act": 2,
   "title": "Shards and Steam",
   "description": "Steam turns the shafts now, and the grey metals have their uses. The deep water lets me breathe.",
-  "icon": "create:fluid_tank",
+  "icon": "minecraft:amethyst_cluster",
   "background": "minecraft:textures/block/copper_block.png",
   "nodes": {
     "steam": {

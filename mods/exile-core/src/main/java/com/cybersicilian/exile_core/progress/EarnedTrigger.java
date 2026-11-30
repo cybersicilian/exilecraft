@@ -12,10 +12,11 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * {@code exile_core:earned}: met when the player has every advancement named ({@code "any": true}: one of them). It
- * carries a node's {@code after}, an act root's opening (the previous act's required nodes) and {@code advancement}
+ * carries a node's {@code after}, an act root's opening (the previous act's root and required nodes) and {@code advancement}
  * steps. Checked when any advancement is earned, on login and every two seconds. A name the server doesn't know (its
  * mod isn't loaded, so its node was dropped) never blocks: it counts as met, as a missing lead never blocked a Lead.
- * Under {@code any} only names the server knows can meet it.
+ * Under {@code any} only names the server knows can meet it. An act root also names the previous act's root, so acts
+ * open in order even where a missing mod dropped every required node of an act.
  */
 public final class EarnedTrigger extends SimpleCriterionTrigger<EarnedTrigger.Instance> {
     public record Instance(Optional<ContextAwarePredicate> player, List<ResourceLocation> advancements, boolean any)

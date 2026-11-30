@@ -4,7 +4,7 @@
   "act": 9,
   "title": "Above the Sky",
   "description": "I have stood above the sky and on the Moon, and I know where the stars come from.",
-  "icon": "rocketnautics:rocket_thruster",
+  "icon": "minecraft:firework_rocket",
   "background": "minecraft:textures/block/obsidian.png",
   "nodes": {
     "rocket": {

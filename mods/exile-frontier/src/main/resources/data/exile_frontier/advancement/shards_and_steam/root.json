@@ -1,13 +1,7 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "display": {
     "icon": {
-      "id": "create:fluid_tank"
+      "id": "minecraft:amethyst_cluster"
     },
     "title": {
       "translate": "exile_frontier.adv.shards_and_steam.root"
@@ -26,6 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:tolling_ring/root",
           "exile_frontier:tolling_ring/night_bells",
           "exile_frontier:tolling_ring/ring_falls",
           "exile_frontier:tolling_ring/bellbronze"

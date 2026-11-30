@@ -73,8 +73,8 @@ the tab's sidecar and the lang, and `--check` fails when anything is stale. Neve
 | Field | Meaning |
 |---|---|
 | `tab`, `mod` | Ids are `<mod>:<tab>/<node>`; the root is `<mod>:<tab>/root`. Output goes to that mod's resources. |
-| `act` | Act tabs only (0-10). The tab's root is the act's opening. |
-| `opens` | The root's criteria. An act tab without `opens` opens when every `required` node of the previous act's tab is earned. A trade tab needs `opens`. |
+| `act` | Act tabs only (0-10). The tab's root is the act's opening; it loads whatever mods are missing (no mod conditions), so its icon must be vanilla's or the tab mod's. |
+| `opens` | The root's criteria. An act tab without `opens` opens when the previous act's root and every `required` node of its tab are earned (a node whose mod is missing is skipped; the root keeps acts in order). A trade tab needs `opens`. |
 | `any`, `frame` (tab) | On the tab: `any` makes one of `opens` enough; `frame` is the root's frame (default `task`). |
 | `parent` | The node it hangs from (default the root); a bare id is this tab's. One parent (vanilla's tree). |
 | `after` | More nodes that must be earned first, as one extra criterion. Bare ids are this tab's. |

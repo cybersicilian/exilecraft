@@ -20,6 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_core:landfall/root",
           "exile_core:landfall/awake",
           "exile_core:landfall/hands",
           "exile_core:landfall/stump",

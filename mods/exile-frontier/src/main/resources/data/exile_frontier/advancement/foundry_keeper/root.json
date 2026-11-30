@@ -20,6 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:first_spark/root",
           "exile_frontier:first_spark/spark",
           "exile_frontier:first_spark/drawers",
           "exile_frontier:first_spark/monument"

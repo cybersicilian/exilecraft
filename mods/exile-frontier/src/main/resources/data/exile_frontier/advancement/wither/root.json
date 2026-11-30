@@ -20,6 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:warden/root",
           "exile_frontier:warden/deep_dark",
           "exile_frontier:warden/warden_falls"
         ],

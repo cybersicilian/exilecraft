@@ -20,6 +20,7 @@
       "trigger": "exile_core:earned",
       "conditions": {
         "advancements": [
+          "exile_frontier:foundry_keeper/root",
           "exile_frontier:foundry_keeper/sealed_door",
           "exile_frontier:foundry_keeper/keeper",
           "exile_frontier:foundry_keeper/scorchsteel"

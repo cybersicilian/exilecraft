@@ -249,7 +249,8 @@ def generate(tabs, problems):
                 problems.append(f"{t['_file']}: act {act} has no `opens` and no act {act - 1} tab to open from")
                 prev_req = []
             else:
-                prev_req = required(prev) or [f"{prev['mod']}:{prev['tab']}/root"]
+                # the previous act's root first: acts open in order, even where a missing mod dropped every required node
+                prev_req = [f"{prev['mod']}:{prev['tab']}/root"] + required(prev)
             crit = {"c0": {"trigger": "exile_core:earned", "conditions": {"advancements": prev_req, "any": False}}}
             reqs = [["c0"]]
         frame = t.get("frame", "task")
@@ -257,7 +258,12 @@ def generate(tabs, problems):
         disp = display(t["icon"], root_key, frame, background=t.get("background"),
                        # act roots: the act card is the feedback (act 0 opens on a new player's first tick, silently)
                        toast=not is_act, announce=(is_act and act >= 1) or frame == "challenge")
-        files[f"{adv_dir}/root.json"] = dump(advancement(namespaces(t, t["icon"], opens or [], []), None, disp,
+        if is_act:
+            # an act root always loads (no mod conditions), so the chain of acts never loses a link
+            ns = t["icon"].split(":", 1)[0]
+            if ns not in ("minecraft", "exile_core", t["mod"]):
+                problems.append(f"{t['_file']}: act root icon {t['icon']} must be vanilla's or {t['mod']}'s (act roots load whatever mods are missing)")
+        files[f"{adv_dir}/root.json"] = dump(advancement([] if is_act else namespaces(t, t["icon"], opens or [], []), None, disp,
                                                          crit, reqs))
         lang[mod][root_key] = t.get("title", "")
         lang[mod][root_key + ".desc"] = t.get("description", "")
