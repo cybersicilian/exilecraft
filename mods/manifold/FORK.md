@@ -187,6 +187,8 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
 - Flywheel: compiled against (Flywheel 1.0.6 from Create 6.0.10's jar-in-jar, `extractCreateLibraries` in
   `build.gradle`, as `mods/exile-compat`); no visuals yet (#1147).
 
+- **Drops (#1260).** Every placed Manifold block has a self-drop loot table (`data/manifold/loot_table/blocks/`); the multiblock filler drops nothing. `MultiblockDemolition.demolishFromFiller` now calls `destroyBlock(controller, true)`, so breaking a multiblock through a filler drops the controller; build-gun demolition takes its own path (refund, no drop).
+
 ## Known gaps (to check in a dev client)
 
 - The multiblock GUI preview's framing and lighting were set by reasoning, not by eye (TODO in
