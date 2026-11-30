@@ -2478,6 +2478,8 @@ update). One call per mod; each names the mod's one verb.
    strike to try a swing. The XP check passes from the jar: the mannequin is a block entity; its one entity type
    (`mannequins:dummy`) is built only on the client to draw it and is never added to a server level, so no
    `LivingIncomingDamageEvent` reaches Core's skills and no orb drops (Core cancels orbs anyway, `VanillaXpRemoval`).
+   The bestiary and Systema checks ignore it (#1036, checked against the source): it is registered as
+   `MobCategory.MISC`, which `BestiaryBook` skips, and has no spawn egg, which `gen_systema.py --coverage` needs.
    The statue is the mannequin's stone look, not a second job; Supplementaries' statue (a player figure holding an
    item) stays beside it. Rule 1 says one armour display: the vanilla armour stand keeps its row while Mannequins is a
    release candidate (never leave a hole); when the trial passes, the stand's recipe goes, replaced by the mannequin.
