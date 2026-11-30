@@ -344,9 +344,10 @@ FOODS = {
         "roasted_sunflower_seeds": (140, 2, 4, 8, 2, "campfire", "cooked", 0),
     },
     "species": {
-        "ghoul_tongue": (80, 0, 4, 1, 0, "raw", "never", 0.8),
-        "cracked_wraptor_egg": _COOKED(300, 12, 8, 2),
-        "birtday_cake_slice": (200, 4, 1, 2, 0, "cooked", "cooked", 0),
+        "ghoul_tongue": (90, 0, 4, 1, 0, "raw", "never", 0.8),
+        "cracked_wraptor_egg": (320, 2, 14, 10, 2, "raw", "raw_meat", 0.2),
+        "birtday_cake_slice": (220, 5, 2, 2, 0, "complex", "bread", 0, {"variety": "cake_slice"}),
+        "monster_meal": (120, 0, 5, 3, 0, "raw", "never", 0.5),
     },
     "mobs_of_mythology": {
         "chupacabra_meat": _RAW_MEAT(240, 10, 5), "cooked_chupacabra_meat": _COOKED(360, 14, 7),

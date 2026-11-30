@@ -21,10 +21,13 @@ DIR is a content index of the mods' jars (tools/progression/index_jars.py). Writ
 import argparse, csv, fnmatch, glob, io, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
+import recipe_rules  # noqa: E402  (tools/progression: the rules Core applies)
 from fauna_table import (ALCHEMY, CRITTERS, CRITTERS_GONE, DEDUPE, ENCHANTMENTS, FOODS, HIDES, ITEMS,  # noqa: E402
                          LOOT_SWAP, LOOT_SWAP_NAMESPACES, MIDBOSSES, MOBS, OVERHAUL_ACTS, OVERHAUL_EXTRA, OVERRIDES,
                          PLACES, RECIPE_CUTS, RECIPES, TINKERS, VANITY)
 from hostile_book import BOOK as LINES  # noqa: E402  (the lines' text goes into lang via book_lines.py)
+from book import BOOK as WAVE_ONE_LINES  # noqa: E402  (wave 1's species: Naturalist, Critters and Companions, ...)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -32,8 +35,14 @@ CORE = os.path.join(ROOT, "mods/exile-core/src/main/resources/data")
 NAMESPACES = ["alexsmobs", "naturalist", "friendsandfoes", "enderzoology", "endermanoverhaul", "creeperoverhaul",
               "variantsandventures", "spawn", "species", "mobs_of_mythology"]
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
+RULES = recipe_rules.load()
 MECH = {"keep": "none", "hide": "datapack", "cut": "datapack", "hook": "core-hook", "worldgen": "datapack", "loot": "datapack"}
 CHECK = False
+# Naturalist species switched off by biome blacklist keep only the table's habitat (their page stays for eggs and kin)
+from species import NATURALIST_OFF  # noqa: E402
+NO_SPAWN = {"naturalist:" + p for p in NATURALIST_OFF}
+SPAWN_HABITAT = {e: s["habitat"] for e, s in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                                          "spawns.json"))).items() if s.get("habitat")}
 STALE = []
 OWNED = []  # recipe and loot files written this run (see prune and written.txt)
 
@@ -220,10 +229,17 @@ def extra_rows():
     return rows
 
 
+EXTRA_ROWS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fauna_rows.csv")
+
+
 def write_ledger(rows):
-    """The generated rows, then every row already in the ledger for a mod this generator doesn't write (Species and the
-    trough are hand-written there), so a rerun never drops another pass's rows."""
+    """The generated rows, then fauna_rows.csv (rows no table makes yet: wave 1's gen.py item rows and the Species weave
+    pass's hand rows, #515; an id the tables make wins), then every row already in the ledger for a mod this generator
+    doesn't write (the trough), so a rerun never drops another pass's rows."""
     path = os.path.join(ROOT, "docs/progression/ledger/fauna.csv")
+    made = {r[1] for r in rows}
+    with open(EXTRA_ROWS, newline="", encoding="utf-8") as f:
+        rows = rows + [r for r in list(csv.reader(f))[1:] if r and r[1] not in made]
     owned = {r[0] for r in rows}
     kept = []
     if os.path.exists(path):
@@ -246,25 +262,23 @@ def result_id(r):
     return None
 
 
+def switch_off(rid):
+    """A removal file for recipe rid, unless recipe_rules.py fold already moved it into a rule (then nothing to write)."""
+    ns, p = rid.split(":", 1)
+    path = os.path.join(DP, ns, "recipe", p + ".json")
+    if RULES.removes_by_id(rid) and not os.path.exists(path):
+        return
+    OWNED.append(path)
+    emit(path, js(OFF))
+
+
 def write_recipes(idx, final):
     gone = {i for i, c in final.items() if c in ("cut", "hide")}
-    n = 0
-    for rid, r in sorted(idx["recipes"].items()):
-        if isinstance(r, dict) and result_id(r) in gone:
-            ns, p = rid.split(":", 1)
-            OWNED.append(os.path.join(DP, ns, "recipe", p + ".json"))
-            emit(OWNED[-1], js(OFF))
-            n += 1
-    for rid, _rep, _why in RECIPE_CUTS:
-        ns, p = rid.split(":", 1)
-        OWNED.append(os.path.join(DP, ns, "recipe", p + ".json"))
-        emit(OWNED[-1], js(OFF))
-        n += 1
-    for ns, path, *_ in RECIPES:
-        OWNED.append(os.path.join(DP, ns, "recipe", path + ".json"))
-        emit(OWNED[-1], js(OFF))
-        n += 1
-    return n
+    rids = [rid for rid, r in sorted(idx["recipes"].items()) if isinstance(r, dict) and result_id(r) in gone]
+    rids += [rid for rid, _rep, _why in RECIPE_CUTS] + [f"{ns}:{path}" for ns, path, *_ in RECIPES]
+    for rid in rids:
+        switch_off(rid)
+    return len(rids)
 
 
 def swap_loot(o):
@@ -396,9 +410,11 @@ def write_data(idx, table, gen, sp):
         keys = ("calories", "carbs", "protein", "fat", "vitamins", "tier", "group", "poison")
         out = {}
         for item, vals in sorted(foods.items()):
-            row = dict(zip(keys, vals))
+            row = dict(zip(keys, vals[:8]))
             if not row["poison"]:
                 del row["poison"]
+            if len(vals) > 8:  # extra keys, e.g. {"variety": "cake_slice"}
+                row.update(vals[8])
             out[f"{ns}:{item}"] = row
         emit(os.path.join(CORE, "exile_core/exile/foods", ns + ".json"), js(out))
     roster_path = os.path.join(CORE, "exile_core/exile/alchemy_ingredients/roster.json")
@@ -412,15 +428,16 @@ def write_data(idx, table, gen, sp):
         taxon = sp[e]
         w, r = weaknesses(e, taxon, gen[taxon.split()[0]], hab)
         ns, p = e.split(":", 1)
+        # the table's habitat, then the spawn biomes spawns.py read from each wave 1 mod (spawns.json)
         page = {"entity": e, "kind": {"m": "monster", "c": "creature", "b": "boss"}[kind], "act": act,
-                "level": max(1, act * 10), "habitat": hab}
+                "level": max(1, act * 10), "habitat": hab if e in NO_SPAWN else list(dict.fromkeys(hab + SPAWN_HABITAT.get(e, [])))}
         if f"{ns}:entities/{p}" in idx["loot"]:
             page["drops"] = f"{ns}:entities/{p}"
         if w:
             page["weaknesses"] = w
         if r:
             page["resistances"] = r
-        if e in LINES:
+        if e in LINES or e in WAVE_ONE_LINES:
             page["lore"], page["behaviour"] = f"exile_core.bestiary.{ns}.{p}.lore", f"exile_core.bestiary.{ns}.{p}.behaviour"
         emit(os.path.join(CORE, ns, "exile/bestiary", p + ".json"), js(page))
     crit_path = os.path.join(ROOT, "tools/guides/critters.json")

@@ -721,3 +721,6 @@ mobs_of_mythology,mob:mobs_of_mythology:kobold,Kobold,mob,1,"Found in wet/overwo
 mobs_of_mythology,mob:mobs_of_mythology:kobold_warrior,Kobold Warrior,mob,2,"Found in wet/overworld, swamp; level band 20",,,,keep,none,,Scientific name Koboldus palustris bellator
 mobs_of_mythology,mob:mobs_of_mythology:pegasus,Pegasus,mob,2,Found in mountain; level band 20,,,,keep,none,,Scientific name Equus alatus
 mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,0,Found in swamp; level band 1,,,,keep,none,,Scientific name Amanita ambulans
+species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
+moremobvariants,mechanic:moremobvariants,More Mob Variants,mechanic,0,Vanilla mobs' coats by biome,,,,keep,none,,"Coats and small traits on vanilla mobs (horned sheep in the cold, mossy and sandy skeletons, muddy pigs); no items or entities. Its extra wolf spawns (sparse jungle, savanna plateau, wooded badlands) stand (#592)"

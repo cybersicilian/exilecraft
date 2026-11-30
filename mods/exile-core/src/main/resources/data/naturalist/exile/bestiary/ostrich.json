@@ -8,9 +8,9 @@
     "#minecraft:is_savanna"
   ],
   "drops": "naturalist:entities/ostrich",
-  "lore": "exile_core.bestiary.naturalist.ostrich.lore",
-  "behaviour": "exile_core.bestiary.naturalist.ostrich.behaviour",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.ostrich.lore",
+  "behaviour": "exile_core.bestiary.naturalist.ostrich.behaviour"
 }
