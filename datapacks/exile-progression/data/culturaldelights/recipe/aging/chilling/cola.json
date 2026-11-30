@@ -15,14 +15,12 @@
     {
       "tag": "c:dusts/cinnamon"
     },
-    {
-      "item": "minecraft:glass_bottle"
-    },
+    [],
     []
   ],
   "result": {
-    "count": 1,
-    "id": "culturaldelights:cola"
+    "amount": 250,
+    "id": "exile_core:cola"
   },
   "temperature": 2,
   "unit": "millibuckets",
