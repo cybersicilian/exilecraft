@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild every structure's loot for the act of the place it stands in.
 
-    python3 tools/progression/structure_loot.py [--run PACK_RUN] [--check]
+    python3 tools/progression/structure_loot.py [--run PACK_RUN] [--index INDEX_DIR] [--check]
 
 Reads every chest, archaeology and pot loot table the installed pack ships (PACK_RUN/client/mods and server/mods,
 default pack-run, plus Minecraft's own jar; MC_JAR overrides it) and writes each one to
@@ -14,6 +14,10 @@ Where a table stands, and its own tier, come from structure_loot.json beside thi
 a range of acts, and a table's tier is held inside the range of the place it stands in. In the overworld a chest rolls
 by the ring it stands in: the table holds one copy of its pools per act, each behind an `exile_wilderness:ring`
 condition, and rings whose copies come out the same share one. In another dimension it rolls one act.
+
+With --index (a content index, tools/progression/index_jars.py), an item entry naming an item no indexed jar
+registers is dropped: a mod's table can name an item it never registers (Spawn's anthill and spawn:roly_poly, #835),
+and one such entry fails the whole table at load. Pass the same --index to --check.
 
 Writes structure_loot_report.json (each table's place, acts and changes). --check writes nothing: it exits 1 if a
 written table is missing or out of date, or if any written pool holds gear, an emerald, a cut item or an item of a
@@ -36,6 +40,7 @@ RING = "exile_wilderness:ring"
 MARK = "Structure loot (tools/progression/structure_loot.py)"
 TABLE_RE = re.compile(r"^data/([^/]+)/loot_tables?/(.+)\.json$")
 INJECT_RE = re.compile(r"(^|/)(inject|injected)(/|$)")
+REGISTERED = set()  # every item the --index jars register; empty means no pruning
 COINS = {"exile_commons:copper_coin", "exile_commons:silver_coin", "exile_commons:gold_coin", "exile_commons:diamond_chip"}
 
 
@@ -186,9 +191,30 @@ def items_in(obj):
             yield from items_in(v)
 
 
+def registered(index_dir):
+    """Every item id the content index's jars register (index_jars.py's `items`)."""
+    out = set()
+    for f in glob.glob(os.path.join(index_dir, "*.json")):
+        items = json.load(open(f)).get("items", [])
+        out.update(items if isinstance(items, list) else items.keys())
+    return out
+
+
+def prune(entries):
+    """Entries without the items nothing registers, children and all."""
+    out = []
+    for e in entries:
+        if e.get("type", "").endswith("item") and isinstance(e.get("name"), str) and G.norm(e["name"]) not in REGISTERED:
+            continue
+        out.append({**e, "children": prune(e["children"])} if isinstance(e.get("children"), list) else e)
+    return out
+
+
 def act_pools(base, kind, act, tid):
     ctx = G.Ctx(act, tid)
     pools = G.rewrite_table(base, ctx).get("pools", [])
+    if REGISTERED:
+        pools = [{**p, "entries": prune(p.get("entries", []))} for p in pools]
     if kind == "chest":
         pools += coin_pools(act)
     return pools, sorted(set(ctx.changes))
@@ -275,6 +301,8 @@ def dump(obj):
 def main(argv):
     run = argv[argv.index("--run") + 1] if "--run" in argv else os.path.join(ROOT, "pack-run")
     check = "--check" in argv
+    if "--index" in argv:
+        REGISTERED.update(registered(argv[argv.index("--index") + 1]))
     cfg = json.load(open(CONFIG))
     G.load_ledger(LEDGER)
     check_install(run)
