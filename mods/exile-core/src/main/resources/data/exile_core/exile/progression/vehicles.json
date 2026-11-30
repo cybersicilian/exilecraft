@@ -3650,6 +3650,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:coin_turret",
+      "act": 3,
+      "change": "keep"
+    },
+    {
       "id": "horseman:copper_horn",
       "act": 0,
       "change": "gate",

@@ -15,7 +15,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
 /**
- * A coin fired from a Coin Cannon. It hits by its metal ({@link CoinCannonItem#damage}) and is spent either way:
+ * A coin fired from a Coin Cannon or a coin turret. It hits by its metal ({@link CoinCannonItem#damage}) and is spent either way:
  * a fired coin is gone, so the cannon is a money sink.
  */
 public class CoinShot extends ThrowableItemProjectile {
@@ -25,6 +25,12 @@ public class CoinShot extends ThrowableItemProjectile {
 
     public CoinShot(Level level, LivingEntity shooter, ItemStack coin) {
         super(CommonsRegistries.COIN_SHOT.get(), shooter, level);
+        setItem(coin.copyWithCount(1));
+    }
+
+    /** A coin a turret fires (#505): no shooter, so its kills belong to no one. */
+    public CoinShot(Level level, double x, double y, double z, ItemStack coin) {
+        super(CommonsRegistries.COIN_SHOT.get(), x, y, z, level);
         setItem(coin.copyWithCount(1));
     }
 

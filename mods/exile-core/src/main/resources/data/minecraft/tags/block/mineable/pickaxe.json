@@ -19,6 +19,7 @@
     "exile_core:engineering_bench",
     "exile_core:grand_assembly_table",
     "exile_core:factory_controller",
-    "exile_core:factory_port"
+    "exile_core:factory_port",
+    "exile_core:coin_turret"
   ]
 }

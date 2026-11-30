@@ -2101,6 +2101,7 @@
   "block.exile_core.munitions_rack": "Munitions Rack",
   "block.exile_core.arrow_turret": "Arrow Turret",
   "block.exile_core.fire_control": "Fire Control",
+  "block.exile_core.coin_turret": "Coin Turret",
   "exile_core.storage.holds.ammo.arrows": "Holds arrows and rockets",
   "exile_core.storage.holds.ammo.bullets": "Holds bullets, rounds and nails",
   "exile_core.storage.holds.ammo.munitions": "Holds cannon shells, charges and cartridges, which other storage refuses",
