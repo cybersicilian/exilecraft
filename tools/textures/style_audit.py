@@ -81,7 +81,8 @@ def measure(path: Path) -> Report:
 
 
 def judge(r: Report, kind: str) -> Report:
-    if kind in ("block", "item") and r.size != (16, 16) and r.size[0] != 16:
+    flow = r.path.stem.endswith("_flow") and r.size[0] == 32  # vanilla's flowing fluids are 32 px (water_flow)
+    if kind in ("block", "item") and r.size != (16, 16) and r.size[0] != 16 and not flow:
         r.flags.append(f"size {r.size[0]}x{r.size[1]}")
     if kind in ("block", "item") and r.colours > MAX_COLOURS:
         r.flags.append(f"{r.colours} colours")
