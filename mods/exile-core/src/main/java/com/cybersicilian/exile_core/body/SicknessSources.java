@@ -133,8 +133,8 @@ public final class SicknessSources {
     /** Adds one source's exposure, cut by worn protection; none while a ward against its sickness holds. */
     static void expose(ServerPlayer player, Source s) { expose(player, s, s.amount()); }
 
-    /** Adds {@code amount} of a source's sickness, cut by worn protection. */
-    static void expose(ServerPlayer player, Source s, double amount) {
+    /** Adds {@code amount} of a source's sickness, cut by worn protection (public for the lead lining GameTest, #938). */
+    public static void expose(ServerPlayer player, Source s, double amount) {
         for (Ward w : WARDS) if (w.sickness() == s.sickness() && w.holds().test(player)) return;
         if (s.protectedBy() != null && shielded(player, s.protectedBy())) amount *= 1 - s.protection();
         if (amount > 0) ExileBody.expose(player, s.sickness(), amount);
