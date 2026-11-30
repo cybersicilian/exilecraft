@@ -1,9 +1,12 @@
 package com.cybersicilian.exile_tinkers.look;
 
 import com.cybersicilian.exile_tinkers.ExileTinkers;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -44,9 +47,18 @@ public final class Looks {
         ITEMS.register(modBus);
     }
 
-    /** The look {@code stack} wears, or null. */
+    /** Looks items wear without a component (a prefab set's, {@code prefab/Prefabs}), by item id. */
+    private static final Map<ResourceLocation, ResourceLocation> WORN_AS = new ConcurrentHashMap<>();
+
+    /** Makes every {@code item} wear {@code look} unless a look is put on it. */
+    public static void wornAs(ResourceLocation item, ResourceLocation look) {
+        WORN_AS.put(item, look);
+    }
+
+    /** The look {@code stack} wears (its own, else its item's), or null. */
     public static @Nullable ResourceLocation of(ItemStack stack) {
-        return stack.get(LOOK.get());
+        ResourceLocation own = stack.get(LOOK.get());
+        return own != null || stack.isEmpty() ? own : WORN_AS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 
     /**
@@ -57,7 +69,7 @@ public final class Looks {
         if (!armor.is(WEARS_LOOKS)) {
             return false;
         }
-        if (look.equals(of(armor))) {
+        if (look.equals(armor.get(LOOK.get()))) {
             armor.remove(LOOK.get());
         } else {
             armor.set(LOOK.get(), look);

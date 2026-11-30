@@ -1,0 +1,6 @@
+{
+  "_comment": "#1007 (rule 6, DESIGN-CALLS gear call 10): Immersive Armors' sets are Exile Tinkers prefabs built on the assembly bench; its own pieces are hidden and never crafted. Its items stay registered: the prefabs and look templates draw its models through them.",
+  "remove": [
+    "immersive_armors:*"
+  ]
+}
