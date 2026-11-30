@@ -77,7 +77,7 @@ r("mechanic:ender_pickpocket", "Hand of Ender opens other players' ender chests"
 r("mechanic:gaia_ritual", "Gaia ritual: beacon, eight gaia pylons, terrasteel", "mechanic", 8, "gaia pylons need platinum (Act 8); the beacon a Nether Star (Act 7)",
   "gate", skill="arcana", notes="Summons the Gaia Guardian")
 r("mechanic:orechid_ore", "Orechid and Orechid Ignem turn stone into ore", "mechanic", 8, "platinum in the flower recipe", "gate",
-  notes="Endless ore waits for Act 8 (rule 7). Emerald ores removed (no emeralds)")
+  notes="Endless ore waits for Act 8 (rule 7). Emerald ore is back in the flower's list")
 r("mechanic:loonium_loot", "Loonium spawns structure mobs carrying that structure's loot", "mechanic", 8, "platinum in the flower recipe",
   "gate", notes="A loot engine: Act 8. Loonium tables and configs kept")
 r("mechanic:conjuration", "Conjuration catalyst doubles items in a pool", "mechanic", 7, "a Nether Star in the catalyst", "gate",
@@ -495,7 +495,7 @@ r("recipe:botania:mana_infusion/conjuration/*", "Conjuration doubling", "recipe"
   notes="Coal, redstone, quartz, glowstone off")
 r("recipe:botania:pure_daisy/*", "Pure Daisy conversions", "recipe", 3, "the Pure Daisy", "keep", mech="none")
 r("recipe:botania:marimorphosis/*", "Marimorphosis stones", "recipe", 4, "the Marimorphosis", "keep", mech="none")
-r("recipe:botania:orechid/*", "Orechid ores", "recipe", 8, "the Orechid", "gate", notes="Emerald ores off")
+r("recipe:botania:orechid/*", "Orechid ores", "recipe", 8, "the Orechid", "gate", notes="")
 r("recipe:botania:orechid_ignem/*", "Orechid Ignem ores", "recipe", 8, "the Orechid Ignem", "keep", mech="none")
 r("recipe:botania:apparatus/*", "Botania recipes on the enchanting apparatus", "recipe", 4, "Ars enchanting apparatus", "recipe", station=APP,
   skill="arcana", notes="Runes (Act 4, sins Act 6), terrasteel and the elven materials (Act 6); need botania and ars_nouveau loaded")

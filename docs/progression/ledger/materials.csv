@@ -1963,7 +1963,7 @@ create_mechanical_extruder,recipe:create_mechanical_extruder:extruding/cobblesto
 create_mechanical_extruder,recipe:create_mechanical_extruder:extruding/*,"Extruded stones, obsidian, end stone",recipe,7,the extruder (Act 7); end stone needs the End (Act 8),create_mechanical_extruder:mechanical_extruder,,,gate,datapack,,
 createoreexcavation,createoreexcavation:*,Ore Excavation drills and multiblock,block,8,"platinum (Act 8, Hardmode): endless veins wait for the End",create:mechanical_crafter,engineering,55,gate,datapack,,veins are infinite (defaultInfinite) and limited to base metals
 createoreexcavation,createoreexcavation:raw_diamond,,item,-,cut,,,,cut,datapack,minecraft:diamond (Act 6 ore),rule 2 for the drill tiers; veins are base metals only
-createoreexcavation,createoreexcavation:raw_emerald,,item,-,cut,,,,cut,datapack,none: emeralds are out,rule 2 for the drill tiers; veins are base metals only
+createoreexcavation,createoreexcavation:raw_emerald,,item,-,cut,,,,cut,datapack,minecraft:emerald_ore (mountains),rule 2 for the drill tiers; veins are base metals only
 createoreexcavation,createoreexcavation:raw_redstone,,item,-,cut,,,,cut,datapack,minecraft:redstone (Act 1 ore),rule 2 for the drill tiers; veins are base metals only
 createoreexcavation,createoreexcavation:diamond_drill,,item,-,cut,,,,cut,datapack,createoreexcavation:drill,rule 2 for the drill tiers; veins are base metals only
 createoreexcavation,createoreexcavation:netherite_drill,,item,-,cut,,,,cut,datapack,createoreexcavation:drill,rule 2 for the drill tiers; veins are base metals only

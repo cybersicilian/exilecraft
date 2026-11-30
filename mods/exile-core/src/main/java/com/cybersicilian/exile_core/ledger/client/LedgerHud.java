@@ -57,7 +57,7 @@ public final class LedgerHud {
         ICONS.put(Skill.FARMING, Items.WHEAT);
         ICONS.put(Skill.FISHING, Items.FISHING_ROD);
         ICONS.put(Skill.EXPLORATION, Items.COMPASS);
-        ICONS.put(Skill.TRADE, Items.EMERALD);
+        ICONS.put(Skill.TRADE, Items.GOLD_NUGGET); // a coin, not the emerald: emeralds are a gem, never money
         ICONS.put(Skill.AGILITY, Items.FEATHER);
         ICONS.put(Skill.SMITHING, Items.ANVIL);
         ICONS.put(Skill.ENGINEERING, Items.PISTON);

@@ -5247,13 +5247,13 @@
     },
     {
       "id": "tconstruct:molten_emerald_bucket",
-      "act": 1,
-      "change": "hide"
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_emerald_fluid",
-      "act": 1,
-      "change": "hide"
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_ender_bucket",

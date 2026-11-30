@@ -4,6 +4,7 @@
 
 Settled decisions moved out of HANDOFF.md on 2026-11-29 (size limit). Newest decisions stay in HANDOFF.md's Decisions until they settle.
 
+- 2026-11-29 (emerald, Ian: "Emeralds should be refactored from a currency to solely a tinker's modifier, building component, and of course, a gemstone"): the emerald is back as an Act 2 mountain gem with those three jobs, and is never money (README rule 8). Coins stay the only currency, so every emerald trade, price and loot coin stays converted, and #640's merchant hook is what keeps mod merchants from making emeralds money again. Details and what stays off: DESIGN-CALLS.md, vanilla 8.
 - 2026-11-29 (family life, Ian: MCA Reborn as the baseline; "Marriage, pregnancy, family trees - that's ok"): townsfolk social life extends Exile Legends `folk/`, which already had gifts, likes, traits, memories and couples. MCA Reborn itself is out: it replaces villagers, which would fight `VillagerConversion`, and its GPL-3.0 code can't go into our ARR mods. New pieces:
   - Legends `family/`: a family tree that outlives death, a Betrothal Ring, household pregnancy, births through Commons `Settlement.bear`, coming of age.
   - Legends `talk/`: sneak and use with an empty hand opens a talk parchment. Its options are data in `legends/talk.json`.

@@ -109,8 +109,11 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 7. **Pack materials and units.** Recipes use `#c:` tags (Almost Unified picks the one item), never a specific item from
    another mod. One item per element (ChemLib) and per alloy. Energy in J and W, fluids in mB (`#35`); fuels come from
    the one fuel table.
-8. **No vanilla XP, no emeralds.** XP costs become Resonance; emerald trades become the four coins
-   (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`).
+8. **No vanilla XP; emeralds are a gem, never money** (Ian, 2026-11-29). XP costs become Resonance; emerald trades
+   become the four coins (`exile_commons:copper_coin`, `silver_coin`, `gold_coin`, `diamond_chip`). The emerald itself
+   stays, mined in mountains at Act 2, with three jobs only: the Tinkers emerald modifier and reinforcement, the
+   emerald block and its looks, and a gem for the gem systems. No trade, shop, merchant, price or loot coin pool takes
+   or gives emeralds; a merchant's emerald offer becomes coins (#640).
 9. **Never leave a hole.** Cut only what has a working replacement in the pack today. If the replacement is ours and
    not built yet (stations, wiring, stockpiles, the Ledger), the row is `hook` with `replaced_by` and the issue: the
    thing stays playable until the hook lands, and the ledger says what happens then.
