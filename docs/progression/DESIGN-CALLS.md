@@ -2504,3 +2504,10 @@ Draft numbers under rule 10; tune in playtest (#672).
    cure: (a) any healing flask; (b) the purging draught, whose one verb is already "purge what poisons you".
    Applied: (b), so the life flask keeps its one verb (heal the head or torso) and the draught gains a reason to
    brew at Act 1. Infection's medicinal dish waits on a dish property for it (Remedy Cook perk, #98).
+2. **No flint-and-pyrite striker (#168).** Vanilla flint and steel is cut to Tinkers' flint and brick, so a pyrite
+   striker would be a second fire starter (rule 1). Applied: the bow drill lights fires at Act 0 and Tinkers' flint
+   and brick after; the brick now also lights pit kilns and charcoal pits (`#exile_core:pottery/igniters`), which it
+   couldn't. Pyrite stays a rockhounding specimen (`exile_core:pyrite_cube`).
+3. **No dry grass or firewood items (#168).** `#exile_core:pottery/kiln_kindling` already takes straw, wheat,
+   plant fibre, dried kelp, short grass, ferns, dead bushes and leaf piles, so a kindling item would be a third name
+   for plant matter. Applied: none; the optional `exile_core:dry_grass` entry stays for a later act if one appears.

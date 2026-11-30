@@ -6,6 +6,10 @@
     {
       "id": "exile_core:bow_drill",
       "required": false
+    },
+    {
+      "id": "tconstruct:flint_and_brick",
+      "required": false
     }
   ]
 }
