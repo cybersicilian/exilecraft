@@ -19,6 +19,13 @@ case "$label" in *GameTest*|*gameTest*) kind="${kind:-gametest}" ;; esac
 kind="${kind:-game}"
 if [ "$kind" = gametest ]; then slots="${EXILE_GAMETEST_SLOTS:-1}"; else slots="${EXILE_GAME_SLOTS:-1}"; fi
 wait_s="${EXILE_GAME_SLOT_WAIT:-1800}"
+# Hold switch (Ian, 30 Nov 2026: "ditch everything queued from a testing perspective"; he runs tests himself).
+# While this file exists no agent launch gets a slot; delete it to let launches through again.
+hold="${XDG_CACHE_HOME:-$HOME/.cache}/exile-game-slot.hold"
+if [ -e "$hold" ]; then
+  echo "game-slot: launches are on hold ($hold): Ian runs the tests himself. $label not started." >&2
+  exit 1
+fi
 # Dev runs carry -Dfml.modFolders; pack servers and clients start from NeoForge's unix_args.txt or the bootstrap launcher.
 pattern='fml\.modFolders=|neoforge/[^ ]+/unix_args\.txt|cpw\.mods\.bootstraplauncher'
 # A short launch lock closes the gap between "slot is free" and the new JVM showing up, so queued waiters that wake

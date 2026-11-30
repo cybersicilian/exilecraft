@@ -3,6 +3,7 @@ package com.cybersicilian.exile.compat;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 import net.neoforged.fml.loading.LoadingModList;
 
 /**
@@ -19,7 +20,7 @@ public enum CompatPatch {
      */
     NUMISMATICS(Set.of("CoinAccessor", "CoinMixin", "SliderStylePriceBehaviourMixin", "AndesiteDepositorBlockMixin",
             "VendorBlockEntityMixin", "AbstractDepositorBlockEntityMixin", "BankAccountMixin", "GlobalBankManagerMixin",
-            "CoinBagSlotMixin", "CoinDisplaySlotMixin"), null, Mods.NUMISMATICS, Mods.EXILE_CORE, Mods.EXILE_COMMONS),
+            "CoinBagSlotMixin", "CoinDisplaySlotMixin"), Set.of(), Mods.NUMISMATICS, Mods.EXILE_CORE, Mods.EXILE_COMMONS),
     /**
      * Fuzs' Trading Post works only in an Exile Commons Market Hall and trades only with the merchants standing in it
      * (Ian, 2026-11-29; {@code tradingpost.MarketHallPost}).
@@ -29,7 +30,7 @@ public enum CompatPatch {
      * The Undergarden's Denizens throw the Tinkers javelin they spawn holding, not only the cut Undergarden spear
      * ({@code undergarden.DenizenSpears}, #331).
      */
-    UNDERGARDEN_DENIZEN_SPEARS(Set.of("DenizenSpearGoalMixin", "DenizenThrowMixin"), null, Mods.UNDERGARDEN),
+    UNDERGARDEN_DENIZEN_SPEARS(Set.of("DenizenSpearGoalMixin", "DenizenThrowMixin"), Set.of(), Mods.UNDERGARDEN),
     /**
      * More Mob Variants: Renewed registers its payloads with handlers in its client class, which can't load on a
      * dedicated server; there they're registered with server-side handlers instead (#631).
@@ -50,7 +51,7 @@ public enum CompatPatch {
      * where it held the server thread for up to a minute and more on every start and world load
      * ({@code cctweaked.TabsOnDemand}, #968).
      */
-    CC_TABS_ON_DEMAND(Set.of("StartupTabsMixin", "ItemGroupsMixin"), null, Mods.CC_TWEAKED),
+    CC_TABS_ON_DEMAND(Set.of("StartupTabsMixin", "ItemGroupsMixin"), Set.of(), Mods.CC_TWEAKED),
     /**
      * The player has only the pack's accessory slot kinds (the pool, back, spellbook, typewriter, arrows, bullets and
      * shield; Ian, 2026-11-30), whichever mod adds others ({@code accessories.PlayerSlots}); and what the cut kinds
@@ -61,24 +62,46 @@ public enum CompatPatch {
      * Manifold's factories pollute Exile Core's air, loaded or not ({@code manifold.ManifoldAir}, #1145). No mixin: the
      * bridge installs Manifold's pollution sink.
      */
-    MANIFOLD_POLLUTION(Set.of(), null, Mods.MANIFOLD, Mods.EXILE_CORE);
+    MANIFOLD_POLLUTION(Set.of(), Set.of(), Mods.MANIFOLD, Mods.EXILE_CORE),
+    /**
+     * Gears n' Kinetics swaps Dreams &amp; Desires' cog cranks and gear motor for its own from inside {@code getBlock},
+     * {@code getItem}, {@code defaultBlockState}, {@code getDefaultInstance} and both {@code setBlock}s: a callback object
+     * and a map lookup on every block and item lookup in the game, a fifth of all allocation in a singleplayer world
+     * and the block lag of #1047. The pack cuts those parts (docs/progression/cuts.md, create-core wave 3) and hides
+     * the gear motor, so the swap has nothing to do; its creative-tab de-duplication stays.
+     */
+    GNKINETICS_REMAPPING(Set.of(), Set.of("BlockMixin", "BlockStateBaseMixin", "ItemMixin", "ItemStackMixin",
+            "LevelChunkSectionMixin", "LevelMixin").stream()
+            .map(m -> "dev.lopyluna.gnkinetics.mixins.remappings." + m).collect(Collectors.toUnmodifiableSet()),
+            Mods.GNKINETICS),
+    /**
+     * Iris's resource-location rule (capitals allowed in paths, {@code DUMMY} refused) as return-value modifiers instead
+     * of Iris's cancellable injects, which allocated a callback per character of every path checked (#1047).
+     */
+    IRIS_RESOURCE_PATHS(Set.of("ResourceLocationPathMixin"), Set.of("net.irisshaders.iris.mixin.texture.MixinResourceLocation"),
+            Mods.IRIS),
+    /**
+     * Create: Advanced Electricity's camera texture sampler off: it baked every block's model on the render thread after
+     * each join and kept them all (#1047); its camera falls back to map colours.
+     */
+    ELECTRICITY_NO_TEXTURE_SAMPLER("BlockTextureSamplerMixin", null, Mods.ADVANCED_ELECTRICITY);
 
     private final Set<String> mixins;
-    private final Optional<String> replaces;
+    private final Set<String> replaces;
     private final Set<String> requiredMods;
 
     CompatPatch(String mixin, String replaces, String... requiredMods) {
-        this(Set.of(mixin), replaces, requiredMods);
+        this(Set.of(mixin), replaces == null ? Set.of() : Set.of(replaces), requiredMods);
     }
 
-    CompatPatch(Set<String> mixins, String replaces, String... requiredMods) {
+    CompatPatch(Set<String> mixins, Set<String> replaces, String... requiredMods) {
         this.mixins = mixins;
-        this.replaces = Optional.ofNullable(replaces);
+        this.replaces = replaces;
         this.requiredMods = Set.of(requiredMods);
     }
 
-    /** The third-party mixin (fully qualified) this patch cancels and does the job of instead. */
-    public Optional<String> replaces() {
+    /** The third-party mixins (fully qualified) this patch cancels, doing their job instead or making it moot. */
+    public Set<String> replaces() {
         return replaces;
     }
 
@@ -108,6 +131,9 @@ public enum CompatPatch {
         public static final String CC_TWEAKED = "computercraft";
         public static final String ACCESSORIES = "accessories";
         public static final String MANIFOLD = "manifold";
+        public static final String GNKINETICS = "gnkinetics";
+        public static final String IRIS = "iris";
+        public static final String ADVANCED_ELECTRICITY = "light_bulb_addon_create_crafts_and__addions";
 
         private Mods() {
         }

@@ -2671,6 +2671,19 @@ written at every server start) names the cost per mod. Defaults applied; each is
 7. **CoroUtil 1.3.9 (CurseForge only).** Weather2 2.8.7 calls `CoroUtilColor.getColors(BlockState)`, which the 1.3.8
    build on Modrinth lacks, so its client thread threw on every leaf particle (2,868 error lines in seven minutes of
    play). 1.3.9 only adds API.
+8. **Gears n' Kinetics' runtime remapping is off** (Exile Compat `GNKINETICS_REMAPPING`). It swapped Dreams &
+   Desires' cog cranks and creative gear motor for its own from inside `BlockState.getBlock`, `ItemStack.getItem`,
+   `Block.defaultBlockState`, `Item.getDefaultInstance` and both `setBlock`s: a callback object and a map lookup on
+   every block and item lookup in the game. In a 20-minute singleplayer run that was about 50 GB of garbage, the
+   largest allocation site in the game. The pack already cuts D&D's two cog cranks for Gears n' Kinetics' and hides
+   the gear motor (`cuts.md`, create-core wave 3), so the swap had nothing left to do. Gears n' Kinetics stays the
+   gears mod; its creative-tab de-duplication stays. Undo: drop the enum entry.
+9. **Create: Advanced Electricity's camera samples no block textures** (Exile Compat `ELECTRICITY_NO_TEXTURE_SAMPLER`).
+   After every join it baked the model of all 45 K blocks on the render thread in one tick, read their textures and
+   uploaded the colours to the server for its camera: a freeze after joining and every block model pinned for the
+   session. Its camera now draws blocks in their map colours, its own fallback. Undo: drop the enum entry.
+10. **Iris's resource-path rule without its injects** (Exile Compat `IRIS_RESOURCE_PATHS`): same rule (capitals allowed,
+    `DUMMY` refused), no callback object per character of every path checked (22 GB of garbage in 20 minutes).
 
 ## Ship and rail mods (30 Nov 2026)
 

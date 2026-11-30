@@ -23,10 +23,12 @@
     "ntgl.ConfigListingMixin",
     "cctweaked.StartupTabsMixin",
     "cctweaked.ItemGroupsMixin",
-    "accessories.PlayerSlotsMixin"
+    "accessories.PlayerSlotsMixin",
+    "iris.ResourceLocationPathMixin"
   ],
   "client": [
-    "weather2.LeafColorMixin"
+    "weather2.LeafColorMixin",
+    "electricity.BlockTextureSamplerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
