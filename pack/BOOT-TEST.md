@@ -182,6 +182,8 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
   by `neoforge:false` overrides at their own ids in `datapacks/exile-progression` (createdeco placard, Misc and
   Things' two, Create Cafe's three, Every Compat's five Dynamic Trees hedges, Create's AE2 fluix milling), so the
   broken files are never parsed; none of them ever loaded. Our own overrides that failed then (Create's campfire bread, the two backpacks) named Exile items the
+  before parsing by `datapacks/exile-progression/data/exile_core/exile/recipe_rules/boot_errors.json`; none of them
+  ever loaded. Our own overrides that failed then (Create's campfire bread, the two backpacks) named Exile items the
   install lacked at the time. The coin errors in that log (`exile_commons:*_coin` in our loot tables, about 140) were
   the same: Commons wasn't installed. The loot tables for blocks Design n' Decor (256), Steam 'n' Rails (243),
   Connected (16), Encased (9), ExtendedAE and Better Motors (1 each) don't register stay as log noise: no such block
