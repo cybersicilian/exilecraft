@@ -58,7 +58,7 @@ public final class Ledger {
 
     /** The choices the book can make. */
     /** DRAFT's arg is the kept cards' keys joined by commas. */
-    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, PIN, CONTEST_ROOM }
+    public enum Action { DRAFT, BACKGROUND, LEGENDARY, FLAW, PIN, CONTEST_ROOM, READ_BOOK }
 
     /** Client to server: a choice made in the book. */
     public record Act(Action action, String arg) implements CustomPacketPayload {
@@ -273,6 +273,10 @@ public final class Ledger {
     // ---- Choices ----------------------------------------------------------------------------------------------
 
     static void act(ServerPlayer player, Act act) {
+        if (act.action() == Action.READ_BOOK) {
+            com.cybersicilian.exile_core.lore.LoreBooks.open(player, act.arg());
+            return;
+        }
         Progress p = ExileXp.of(player).progress();
         String arg = act.arg();
         boolean ok = false;

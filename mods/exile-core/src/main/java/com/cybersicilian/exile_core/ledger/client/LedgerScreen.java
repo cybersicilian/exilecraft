@@ -56,7 +56,7 @@ public final class LedgerScreen extends Screen {
     enum Spread {
         SELF(0xFF8A2A22), DRAFT(0xFF5A3A7A), SETTLE(0xFF3E6A2A), MAKE(0xFF9A6A2A), FIGHT(0xFF6A2A3A),
         MEALS(0xFFB07A2A), HOME(0xFF7A4A2A), BODY(0xFF2A4A6A), LEADS(0xFF3A5A52), PLACES(0xFF4A5A3A), NOTES(0xFF5A4A3A),
-        FISHING(0xFF2A5A7A), BESTIARY(0xFF2A6A5A);
+        FISHING(0xFF2A5A7A), BESTIARY(0xFF2A6A5A), LIBRARY(0xFF704F42);
 
         final int cloth;
 
@@ -94,6 +94,7 @@ public final class LedgerScreen extends Screen {
     private Skill focus;
     private final BestiaryPage bestiaryPage = new BestiaryPage();
     private final SkillPages skillPages = new SkillPages();
+    private final LibraryPage libraryPage = new LibraryPage();
     private int left, top;
     private final List<Hotspot> hotspots = new ArrayList<>();
 
@@ -201,6 +202,7 @@ public final class LedgerScreen extends Screen {
             case PLACES -> places(g);
             case NOTES -> notes(g);
             case FISHING -> fishing(g);
+            case LIBRARY -> libraryPage.draw(g, font, view.library(), lp(), rp(), pageTop(), pageBottom(), this::hot, id -> send(Ledger.Action.READ_BOOK, id));
             case BESTIARY -> bestiaryPage.draw(g, font, view.bestiary(), mouseX, mouseY, lp(), rp(), pageTop(), pageBottom(), this::hot);
         }
         footer(g);
