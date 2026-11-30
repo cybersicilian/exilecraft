@@ -27,7 +27,7 @@ MOBS = {
         (["minecraft:iron_shovel"], MATTOCK, ["iron", "wood", "iron"]),
     ]),
     "vanilla_piglins": ("#exile_tinkers:spawns_with/gold_sword", [
-        (["minecraft:golden_sword"], SWORD, ["gold", "wood", "wood"]),
+        (["minecraft:golden_sword"], SWORD, ["rose_gold", "wood", "wood"]),  # gold has no head stats
     ]),
     "vanilla_wither_skeleton": ("minecraft:wither_skeleton", [
         (["minecraft:stone_sword"], SWORD, ["rock", "bone", "bone"]),
