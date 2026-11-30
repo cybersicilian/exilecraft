@@ -70,6 +70,7 @@ Status key:
 | Verdigris (copper carbonate) | 3 | Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541); the emerald reinforcement cast | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
+| Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
 | Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
 | Scorchsteel | 4 | Harder on what burns (Scorching) | gear | C5 |

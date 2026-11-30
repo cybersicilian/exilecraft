@@ -20079,7 +20079,7 @@
     {
       "id": "vinery:bolvar_wine",
       "act": 1,
-      "change": "hook",
+      "change": "gate",
       "skill": "cooking",
       "level": 5,
       "station": "vinery:fermentation_barrel"
@@ -20087,7 +20087,7 @@
     {
       "id": "vinery:bottle_mojang_noir",
       "act": 1,
-      "change": "hook",
+      "change": "config",
       "skill": "cooking",
       "level": 10,
       "station": "vinery:fermentation_barrel"
@@ -20103,14 +20103,14 @@
     {
       "id": "vinery:cherry",
       "act": 1,
-      "change": "hook",
+      "change": "loot",
       "skill": "farming",
       "level": 5
     },
     {
       "id": "vinery:cherry_bag",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 5,
       "station": "exile:workbench"
@@ -20126,7 +20126,7 @@
     {
       "id": "vinery:cherry_wine",
       "act": 1,
-      "change": "hook",
+      "change": "gate",
       "skill": "cooking",
       "level": 5,
       "station": "vinery:fermentation_barrel"
@@ -20620,7 +20620,7 @@
     {
       "id": "vinery:lilitu_wine",
       "act": 1,
-      "change": "hook",
+      "change": "gate",
       "skill": "cooking",
       "level": 5,
       "station": "vinery:fermentation_barrel"
@@ -20863,7 +20863,7 @@
     {
       "id": "vinery:rotten_cherry",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "farming",
       "level": 5
     },

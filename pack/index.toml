@@ -306,7 +306,7 @@ hash = "ceb617ce488650fa38414a104d069c8d3e7c14538e8d4a56efc69184400b3eb1"
 
 [[files]]
 file = "config/everycomp-entries.toml"
-hash = "6e2a14be48810e735db5b754003f18e6c72a8c6de9e805b432f9670cb1b8d14a"
+hash = "d9e0a32532be66f126c7a9ba9d0004bf763072aa9d094d892486462c55610c01"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"

@@ -1717,3 +1717,25 @@ suite) and the mods already pinned are left as they are.
    blocks on the server). LambDynamicLights (Sodium Dynamic Lights is the one dynamic light, for the belt lantern).
    Simple Clouds (Better Clouds took its place). Spawn Animations (a custom licence for a look only). Dark Paintings
    (Macaw's Paintings is the painting set, rule 1). YUNG's Menu Tweaks (FancyMenu themes those screens).
+
+## weave pass requests to the shared files (#621)
+
+1. **Tags landed.** `c:silk` (moth and spider silk), `c:foods/grape` and `c:crops/grape` (both `#c:grapes`),
+   `c:storage_blocks/grape` (the eight grape bags), the Delight jerkies, fish and meat cuts and bowls in
+   `c:foods/jerky`, `raw_fish`, `cooked_fish`, `raw_meat`, `cooked_meat` and `soup`, and `#c:fruits/banana` in
+   `c:foods/banana`. Radgill, irradiated cuts and fugu stay out of the raw tags: a recipe asking for raw fish or meat
+   must not take a poison. Species' frozen meat is a raw hide (it smelted to leather), and the bewereager head joins
+   `#neoforge:heads` with Species' other heads.
+2. **Cherries come back.** Dynamic Trees' cherry leaves drop `vinery:cherry` (2% a leaf, 10% at Fortune III; vanilla
+   apples drop at a quarter of that, because cherries are the only source), so the cherry, its bag and the four cherry
+   wines are no longer hooks.
+3. **Seasons.** Vinery's eight grape bushes and seeds grow in summer and autumn (Serene Seasons tags).
+4. **Every Compat** makes nothing from `vinery:dark_cherry`, the cut wood.
+5. **Neodymium** has its row in `material-roles.md` (Act 3, polarity). The Alex's Caves uranium merges are recorded in
+   `families/materials.md`.
+6. **`c:rubbers` stays empty** until the latex chain gives rubber its source (#54; `tfmg:rubber_sheet` is a hook). Then
+   it takes `#c:ingots/rubber` and Mystical Agriculture's rubber crop opens at Act 7 (rule 9: no crop for a material
+   with no first source).
+7. **Waiting:** the radrock uranium ore joins the Act 8 mining tier tag when that tier exists
+   (`mechanic:tconstruct:mining_tier_8`); the Exposure camera, film and lightroom station rows wait on the big-grid
+   station files (#700, on main only); the steel wire item is its own issue. The lute strings keep `#c:nuggets/steel`.
