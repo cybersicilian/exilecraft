@@ -15,7 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * The vanilla loom fires no craft event, so taking its result pays the {@code minecraft:loom} act (Tailoring, #829).
  * The loom's result slot is an anonymous subclass whose {@code onTake} ends in {@code super.onTake}, so this hooks
- * {@link Slot#onTake} and pays only for the open loom's own result slot (a click or a shift-click both end here).
+ * {@link Slot#onTake} and pays only for the open loom's own result slot (a click or a shift-click both end here; a
+ * shift-click passes the emptied stack, so its count isn't read).
  */
 @Mixin(Slot.class)
 abstract class LoomResultMixin {
@@ -23,7 +24,7 @@ abstract class LoomResultMixin {
 
     @Inject(method = "onTake", at = @At("HEAD"))
     private void exile$woven(Player player, ItemStack stack, CallbackInfo ci) {
-        if (player instanceof ServerPlayer sp && !stack.isEmpty() && player.containerMenu instanceof LoomMenu loom
+        if (player instanceof ServerPlayer sp && player.containerMenu instanceof LoomMenu loom
                 && loom.getResultSlot() == (Object) this) {
             ActXpTable.award(sp, LOOM, null, 0);
         }
