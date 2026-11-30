@@ -52,7 +52,8 @@ public final class ResourceScannerClientEvents {
     }
 
     @SubscribeEvent
-    static void render(RenderLevelStageEvent.AfterLevel event) {
+    static void render(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return; // 1.21.1 port: 26.1 AfterLevel
         int scanRange = SatiscraftoryConfig.RESOURCE_SCANNER_RANGE.get();
         scanRange = Math.min(scanRange, 2048);
         double scanDurationTicks = scanRange / ClientResourceScanState.PING_SPEED_BLOCKS_PER_TICK;

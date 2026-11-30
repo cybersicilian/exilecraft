@@ -24,7 +24,8 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+import io.github.stainlessstasis.manifold.port.client.SubmitCustomGeometryEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
@@ -44,6 +45,10 @@ public final class LaneRoutePreviewRenderer {
     }
 
     @SubscribeEvent
+    static void onRenderStage(RenderLevelStageEvent event) {
+        SubmitCustomGeometryEvent.dispatch(event, LaneRoutePreviewRenderer::render); // 1.21.1 port
+    }
+
     static void render(SubmitCustomGeometryEvent event) {
         previewedRoute = null;
 

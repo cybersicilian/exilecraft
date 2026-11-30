@@ -18,7 +18,7 @@ import io.github.stainlessstasis.satiscraftory.building.demolition.DemolitionTar
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
@@ -30,7 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.minecraft.client.gui.LayeredDraw;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -40,7 +40,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public final class BuildGunHUD implements GuiLayer {
+public final class BuildGunHUD implements LayeredDraw.Layer {
     public static final String PATH = "build_gun_hud";
 
     private static final int TITLE_PADDING_X = 10;
@@ -64,7 +64,7 @@ public final class BuildGunHUD implements GuiLayer {
     private record ItemBox(ItemStack icon, Component amountText, int color, int width) {}
 
     @Override
-    public void render(@NotNull GuiGraphicsExtractor graphics, @NotNull DeltaTracker deltaTracker) {
+    public void render(@NotNull GuiGraphics graphics, @NotNull DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || !(player.level() instanceof ClientLevel level)) return;
@@ -135,7 +135,7 @@ public final class BuildGunHUD implements GuiLayer {
         return Component.translatable(Satiscraftory.MODID + ".build_gun.name_with_mode", name, modeLabel);
     }
 
-    private void renderSwapModePrompt(GuiGraphicsExtractor graphics, Minecraft mc, BlockItem selected, int screenWidth, int screenHeight) {
+    private void renderSwapModePrompt(GuiGraphics graphics, Minecraft mc, BlockItem selected, int screenWidth, int screenHeight) {
         if (!(selected.getBlock() instanceof Laneable)) return;
 
         LaneBuildMode current = LaneBuildModeManager.getClientSide();
@@ -157,7 +157,7 @@ public final class BuildGunHUD implements GuiLayer {
         return DemolitionResolver.resolve(level, blockHit.getBlockPos(), LaneBuildModeManager.getClientSide().isLane());
     }
 
-    private void renderHoldProgressBar(GuiGraphicsExtractor graphics, int centerX, int screenHeight) {
+    private void renderHoldProgressBar(GuiGraphics graphics, int centerX, int screenHeight) {
         int holdTicks = DemolitionSelectionManager.clientHoldTicks();
         if (holdTicks <= 0) return;
 
@@ -172,14 +172,14 @@ public final class BuildGunHUD implements GuiLayer {
     }
 
     private void renderPanel(
-            GuiGraphicsExtractor graphics, Font font, int screenHeight, int centerX,
+            GuiGraphics graphics, Font font, int screenHeight, int centerX,
             Component title, List<ItemBox> itemBoxes
     ) {
         renderPanel(graphics, font, screenHeight, centerX, null, title, itemBoxes);
     }
 
     private void renderPanel(
-            GuiGraphicsExtractor graphics, Font font, int screenHeight, int centerX,
+            GuiGraphics graphics, Font font, int screenHeight, int centerX,
             @Nullable Component label, Component name, List<ItemBox> itemBoxes
     ) {
         int itemBoxHeight = ITEM_BOX_PADDING_TOP + ITEM_SIZE + ITEM_BOX_PADDING_BETWEEN + font.lineHeight + ITEM_BOX_PADDING_BOTTOM;
@@ -192,7 +192,7 @@ public final class BuildGunHUD implements GuiLayer {
         renderItemRow(graphics, font, itemBoxes, centerX, rowTop, itemBoxHeight);
     }
 
-    private void renderTitleBox(GuiGraphicsExtractor graphics, Font font, @Nullable Component label, Component name, int centerX, int boxBottom) {
+    private void renderTitleBox(GuiGraphics graphics, Font font, @Nullable Component label, Component name, int centerX, int boxBottom) {
         int labelWidth = label != null ? Math.round(font.width(label) * LABEL_SCALE) : 0;
         int nameWidth = font.width(name);
         int boxWidth = Math.max(labelWidth, nameWidth) + TITLE_PADDING_X * 2;
@@ -277,7 +277,7 @@ public final class BuildGunHUD implements GuiLayer {
         return boxes;
     }
 
-    private void renderItemRow(GuiGraphicsExtractor graphics, Font font, List<ItemBox> itemBoxes, int centerX, int rowTop, int itemBoxHeight) {
+    private void renderItemRow(GuiGraphics graphics, Font font, List<ItemBox> itemBoxes, int centerX, int rowTop, int itemBoxHeight) {
         if (itemBoxes.isEmpty()) return;
 
         int rowWidth = itemBoxes.stream().mapToInt(ItemBox::width).sum()
@@ -290,7 +290,7 @@ public final class BuildGunHUD implements GuiLayer {
 
             int iconX = boxX + (box.width() - ITEM_SIZE) / 2;
             int iconY = rowTop + ITEM_BOX_PADDING_TOP;
-            graphics.item(box.icon(), iconX, iconY);
+            graphics.renderItem(box.icon(), iconX, iconY);
 
             int textY = iconY + ITEM_SIZE + ITEM_BOX_PADDING_BETWEEN;
             GuiRenderUtils.centeredText(graphics, font, box.amountText(), boxX + box.width() / 2, textY, box.color());

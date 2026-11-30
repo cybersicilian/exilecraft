@@ -8,9 +8,8 @@ import io.github.stainlessstasis.satiscraftory.building.BuildingCatalog;
 import io.github.stainlessstasis.satiscraftory.building.BuildingCategory;
 import io.github.stainlessstasis.satiscraftory.network.serverbound.SelectBuildingPacket;
 import io.github.stainlessstasis.satiscraftory.progression.TierUnlocks;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -67,7 +66,9 @@ public class BuildingSelectScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        // 1.21.1 port: the blur draws straight away here (26.1 sorts it below), so it goes first.
+        super.renderBackground(graphics, mouseX, mouseY, partialTick);
         graphics.fill(0, 0, this.width, this.height, 0xB0000000);
         graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, PANEL_BG);
 
@@ -78,11 +79,9 @@ public class BuildingSelectScreen extends Screen {
         if (hoveredBuildingEntry != null) {
             renderTooltip(graphics, hoveredBuildingEntry, mouseX, mouseY);
         }
-
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
     }
 
-    private void renderTabs(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void renderTabs(GuiGraphics graphics, int mouseX, int mouseY) {
         BuildingCategory[] categories = BuildingCategory.values();
         int tabWidth = gridWidth / categories.length;
 
@@ -98,7 +97,7 @@ public class BuildingSelectScreen extends Screen {
         }
     }
 
-    private void renderGrid(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void renderGrid(GuiGraphics graphics, int mouseX, int mouseY) {
         List<BuildingCatalog.BuildingEntry> entries = BuildingCatalog.byCategory(selectedCategory);
         hoveredBuildingEntry = null;
 
@@ -124,7 +123,7 @@ public class BuildingSelectScreen extends Screen {
             graphics.fill(cellX, cellY, cellX + CELL_SIZE, cellY + CELL_SIZE, bg);
 
             ItemStack icon = new ItemStack(entry.blockItem());
-            graphics.item(icon, cellX + (CELL_SIZE - 16) / 2, cellY + (CELL_SIZE - 16) / 2);
+            graphics.renderItem(icon, cellX + (CELL_SIZE - 16) / 2, cellY + (CELL_SIZE - 16) / 2);
 
             if (!unlocked) {
                 graphics.fill(cellX, cellY, cellX + CELL_SIZE, cellY + CELL_SIZE, GRID_CELL_LOCKED_TINT);
@@ -134,7 +133,7 @@ public class BuildingSelectScreen extends Screen {
         graphics.disableScissor();
     }
 
-    private void renderPreviewPanel(GuiGraphicsExtractor graphics) {
+    private void renderPreviewPanel(GuiGraphics graphics) {
         int previewX = gridX + gridWidth + 8;
         int previewY = panelY + TAB_HEIGHT + 8;
         int previewWidth = PREVIEW_PANEL_WIDTH - 8;
@@ -156,7 +155,7 @@ public class BuildingSelectScreen extends Screen {
                 centerX, previewY + previewHeight - 12, TEXT_COLOR_DIM);
     }
 
-    private void renderTooltip(GuiGraphicsExtractor graphics, BuildingCatalog.BuildingEntry entry, int mouseX, int mouseY) {
+    private void renderTooltip(GuiGraphics graphics, BuildingCatalog.BuildingEntry entry, int mouseX, int mouseY) {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable(entry.blockItem().getDescriptionId()));
         if (!TierUnlocks.isUnlockedOnClient(entry.unlock())) {
@@ -176,13 +175,13 @@ public class BuildingSelectScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0) {
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0) {
             BuildingCategory[] categories = BuildingCategory.values();
             int tabWidth = gridWidth / categories.length;
             for (int i = 0; i < categories.length; i++) {
                 int tabX = gridX + i * tabWidth;
-                if (ScreenUtils.isInside(event.x(), event.y(), tabX, panelY, tabWidth, TAB_HEIGHT)) {
+                if (ScreenUtils.isInside(mouseX, mouseY, tabX, panelY, tabWidth, TAB_HEIGHT)) {
                     selectedCategory = categories[i];
                     scrollOffset = 0;
                     return true;
@@ -195,7 +194,7 @@ public class BuildingSelectScreen extends Screen {
             }
         }
 
-        return super.mouseClicked(event, doubleClick);
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override

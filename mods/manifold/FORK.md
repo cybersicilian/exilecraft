@@ -52,12 +52,16 @@ Server side:
   and `MultiblockFillerBlock.onRemove` call it when the block really changes.
 - **Block entity NBT.** `port/ValueInput`, `port/ValueOutput`: records over `CompoundTag` + registries with the slice
   of 26.1's API upstream uses (`store`, `read`, `putX`, `getXOr`).
+- **Saved data for others.** `port/SavedDataType` is 26.1's `SavedDataType` (id, constructor, codec) over
+  `SavedData.Factory`, for Satiscraftory's saved data (`TYPE.get(storage)`, `TYPE.save(this, tag, registries)`).
 - **Menus with extra data.** `port/MenuDataProvider` replaces `IMenuProviderExtension.writeClientSideData`; open
   with `MenuDataProvider.open(player, provider)`.
 - Reload listeners register through `AddReloadListenerEvent`; `DeferredRegister.Blocks.registerBlock` takes
   properties, not a supplier; `BlockEntityType` gets a null data type.
 - Access transformer (`META-INF/accesstransformer.cfg`): `AnimationState.lastTime/accumulatedTime`, for
-  `PhasedAnimationStates.copyFrom` and `timeInMillis` (26.1's `copyFrom`, `getTimeInMillis`).
+  `PhasedAnimationStates.copy`/`copyFrom` and `timeInMillis` (26.1's `copyFrom`, `getTimeInMillis`); both are public
+  so Satiscraftory needs no access transformer of its own for them. `MultiblockRenderer.MODEL_Y_OFFSET` is public
+  for the same reason.
 
 Client side (26.1's render-state/submit pipeline does not exist in 1.21.1):
 - `port/client/GeometryCollector` stands in for `SubmitNodeCollector` (`submitCustomGeometry`, `submitModel`),

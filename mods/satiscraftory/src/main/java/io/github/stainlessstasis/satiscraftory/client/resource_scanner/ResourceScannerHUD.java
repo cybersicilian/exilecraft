@@ -11,7 +11,7 @@ import io.github.stainlessstasis.satiscraftory.item.ResourceScannerItem;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
@@ -20,7 +20,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.minecraft.client.gui.LayeredDraw;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -28,7 +28,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public final class ResourceScannerHUD implements GuiLayer {
+public final class ResourceScannerHUD implements LayeredDraw.Layer {
     public static final String PATH = "resource_scanner_hud";
 
     private static final int BAR_WIDTH = 180;
@@ -48,7 +48,7 @@ public final class ResourceScannerHUD implements GuiLayer {
     private final Set<BlockPos> pingedNodes = new HashSet<>();
 
     @Override
-    public void render(@NotNull GuiGraphicsExtractor graphics, @NotNull DeltaTracker deltaTracker) {
+    public void render(@NotNull GuiGraphics graphics, @NotNull DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null || !(player.getMainHandItem().getItem() instanceof ResourceScannerItem)) return;
@@ -118,12 +118,12 @@ public final class ResourceScannerHUD implements GuiLayer {
     }
 
     private void renderMarker(
-            GuiGraphicsExtractor graphics, Font font, MarkerPlacement placement, List<MarkerPlacement> allPlacements,
+            GuiGraphics graphics, Font font, MarkerPlacement placement, List<MarkerPlacement> allPlacements,
             ItemStack icon, int barY
     ) {
         int iconX = Math.round(placement.centerX() - MARKER_ICON_SIZE / 2f);
         int iconY = barY + BAR_HEIGHT + MARKER_GAP;
-        graphics.item(icon, iconX, iconY);
+        graphics.renderItem(icon, iconX, iconY);
 
         if (!isClosestInCluster(placement, allPlacements)) return;
 

@@ -16,7 +16,8 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+import io.github.stainlessstasis.manifold.port.client.SubmitCustomGeometryEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 import java.awt.Color;
 import java.util.List;
@@ -30,6 +31,10 @@ public final class DemolitionPreviewRenderer {
     private DemolitionPreviewRenderer() {}
 
     @SubscribeEvent
+    public static void onRenderStage(RenderLevelStageEvent event) {
+        SubmitCustomGeometryEvent.dispatch(event, DemolitionPreviewRenderer::renderDemolishOutlines); // 1.21.1 port
+    }
+
     public static void renderDemolishOutlines(SubmitCustomGeometryEvent event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
