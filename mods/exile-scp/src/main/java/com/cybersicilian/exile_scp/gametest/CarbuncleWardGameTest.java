@@ -34,6 +34,7 @@ public final class CarbuncleWardGameTest {
 
     /** A doorway three blocks high: a stone floor at y 0 and a lintel at y 4. */
     private static void doorway(GameTestHelper h) {
+        CarbuncleGameTest.clear(h, 4);
         for (int x = 0; x < 3; x++) {
             for (int z = 0; z < 3; z++) {
                 h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
@@ -59,7 +60,7 @@ public final class CarbuncleWardGameTest {
         return released;
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "specimen_cell", timeoutTicks = 200)
     public static void aCagedFedCarbuncleGripsTheLintelAndTakesARaider(GameTestHelper h) {
         doorway(h);
         CarbuncleEntity ward = releaseFromCage(h);
