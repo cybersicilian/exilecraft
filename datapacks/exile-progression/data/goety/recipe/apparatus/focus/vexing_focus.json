@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "minecraft:amethyst_block"
+    },
+    {
+      "tag": "c:ender_pearls"
+    },
+    {
+      "item": "minecraft:anvil"
+    },
+    {
+      "item": "minecraft:note_block"
+    },
+    {
+      "item": "minecraft:sculk_sensor"
+    },
+    {
+      "tag": "c:rods/blaze"
+    },
+    {
+      "tag": "c:feathers"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    }
+  ],
+  "reagent": {
+    "item": "goety:animation_core"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:vexing_focus"
+  },
+  "sourceCost": 150
+}

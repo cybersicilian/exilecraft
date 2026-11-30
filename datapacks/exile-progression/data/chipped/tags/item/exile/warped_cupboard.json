@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:warped_cabinet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:warped_cupboard",
+      "required": false
+    }
+  ]
+}

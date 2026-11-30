@@ -1,0 +1,22 @@
+{
+  "entity": "naturalist:firefly",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_swamp",
+    "#c:is_mushroom",
+    "#c:is_plains",
+    "#minecraft:is_forest",
+    "minecraft:mangrove_swamp",
+    "minecraft:mushroom_fields",
+    "minecraft:plains",
+    "minecraft:swamp"
+  ],
+  "drops": "naturalist:entities/firefly",
+  "lore": "exile_core.bestiary.naturalist.firefly.lore",
+  "behaviour": "exile_core.bestiary.naturalist.firefly.behaviour",
+  "weaknesses": [
+    "blunt"
+  ]
+}

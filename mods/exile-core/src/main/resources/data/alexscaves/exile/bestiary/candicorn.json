@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:candicorn",
+  "kind": "creature",
+  "act": 5,
+  "habitat": [
+    "alexscaves:candy_cavity"
+  ],
+  "drops": "alexscaves:entities/candicorn",
+  "lore": "exile_core.bestiary.alexscaves.candicorn.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.candicorn.behaviour"
+}

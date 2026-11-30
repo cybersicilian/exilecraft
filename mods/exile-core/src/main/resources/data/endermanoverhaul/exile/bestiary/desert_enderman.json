@@ -1,0 +1,20 @@
+{
+  "entity": "endermanoverhaul:desert_enderman",
+  "kind": "monster",
+  "act": 8,
+  "level": 80,
+  "habitat": [
+    "#endermanoverhaul:desert_spawns"
+  ],
+  "drops": "endermanoverhaul:entities/desert_enderman",
+  "weaknesses": [
+    "blades",
+    "cold"
+  ],
+  "resistances": [
+    "fire",
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.endermanoverhaul.desert_enderman.lore",
+  "behaviour": "exile_core.bestiary.endermanoverhaul.desert_enderman.behaviour"
+}

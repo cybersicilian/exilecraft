@@ -1,0 +1,56 @@
+mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
+artifacts,artifacts:*,Artifacts (default),item,1,Artifacts content not placed by a later row: Act 1,,,,keep,none,,catch-all; every accessory is worn in the generic pool
+artifacts,artifacts:running_shoes,Running Shoes,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:snowshoes,Snowshoes,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:flippers,Flippers,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:snorkel,Snorkel,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:digging_claws,Digging Claws,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:feral_claws,Feral Claws,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:kitty_slippers,Kitty Slippers,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:villager_hat,Villager Hat,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:anglers_hat,Angler's Hat,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:cowboy_hat,Cowboy Hat,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:plastic_drinking_hat,Plastic Drinking Hat,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:novelty_drinking_hat,Novelty Drinking Hat,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:cross_necklace,Cross Necklace,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:panic_necklace,Panic Necklace,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:charm_of_sinking,Charm of Sinking,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:whoopee_cushion,Whoopee Cushion,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:umbrella,Umbrella,item,1,"Found in Act 0-1 loot (villages, mineshafts, dungeons, campsites, buried treasure)",,,,keep,none,,
+artifacts,artifacts:bunny_hoppers,Bunny Hoppers,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:cloud_in_a_bottle,Cloud in a Bottle,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:helium_flamingo,Helium Flamingo,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:night_vision_goggles,Night Vision Goggles,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:power_glove,Power Glove,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:pocket_piston,Pocket Piston,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:aqua_dashers,Aqua-Dashers,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:steadfast_spikes,Steadfast Spikes,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:rooted_boots,Rooted Boots,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:superstitious_hat,Superstitious Hat,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:lucky_scarf,Lucky Scarf,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:antidote_vessel,Antidote Vessel,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:thorn_pendant,Thorn Pendant,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:shock_pendant,Shock Pendant,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:universal_attractor,Universal Attractor,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:vampiric_glove,Vampiric Glove,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:charm_of_shrinking,Charm of Shrinking,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:scarf_of_invisibility,Scarf of Invisibility,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:onion_ring,Onion Ring,item,2,"Found in deeper loot (desert and jungle temples, shipwrecks, outposts, mimics) from Act 2",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:obsidian_skull,Obsidian Skull,item,4,"Found in Nether loot (fortresses, bastions, ruined portals) after the Foundry Keeper",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:fire_gauntlet,Fire Gauntlet,item,4,"Found in Nether loot (fortresses, bastions, ruined portals) after the Foundry Keeper",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:flame_pendant,Flame Pendant,item,4,"Found in Nether loot (fortresses, bastions, ruined portals) after the Foundry Keeper",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:strider_shoes,Strider Shoes,item,4,"Found in Nether loot (fortresses, bastions, ruined portals) after the Foundry Keeper",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:withered_bracelet,Withered Bracelet,item,5,"Wither skeletons and fortress loot, Act 5",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:crystal_heart,Crystal Heart,item,5,Deep loot (ancient cities) from Act 5,,,,loot,datapack,,numbers only (max health); kept as a rare find
+artifacts,artifacts:chorus_totem,Chorus Totem,item,8,"End city loot, after the Ender Dragon",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:warp_drive,Warp Drive,item,8,"End city loot, after the Ender Dragon",,,,loot,datapack,,act-split loot is #418
+artifacts,artifacts:everlasting_beef,Everlasting Beef,item,-,Cut: never found or made,,,,cut,datapack,exile_core food (calories),infinite food breaks the calorie and spoilage rules; loot table emptied
+artifacts,artifacts:eternal_steak,Eternal Steak,item,-,Cut: never found or made,,,,cut,datapack,exile_core food (calories),recipes off; loot table emptied
+artifacts,artifacts:golden_hook,Golden Hook,item,-,Cut: never found or made,,,,cut,datapack,Exile Core skills,more vanilla XP from kills; the pack has no vanilla XP
+artifacts,artifacts:pickaxe_heater,Pickaxe Heater,item,-,Cut: never found or made,,,,cut,datapack,Create crushing then smelting,smelting ore as it is mined skips the ore processing chain
+artifacts,artifacts:mimic_spawn_egg,Mimic Spawn Egg,item,0,Creative only,,,,hide,none,,
+artifacts,mob:artifacts:mimic,Mimic,mob,1,Disguised as a chest in campsites; drops an artifact,,,,keep,none,,
+artifacts,structure:artifacts:campsite,Campsite,structure,1,"Underground camps (feature) with a chest, sometimes a mimic",,,,keep,none,,
+exile_core,mechanic:accessory_pool,Accessory pool,mechanic,0,"start: 3 generic slots, growing to 6",,,,hook,core-hook,,every mod's per-kind Curios slots taken off the player (tools/accessories/gen_slots.py)
+exile_core,mechanic:accessory_combinations,Accessory combinations,mechanic,1,"two finished accessories, a coin and a tier part on the crafting stump",exile:crafting_stump,,,hook,core-hook,,exile_core:accessory_combo recipes in datapacks/exile-progression/data/exile_core/recipe/combo
+simplehats,simplehats:*,Simple Hats,item,0,"Hat bags from mob drops, opened for a random hat; four scraps of duplicates make a bag",,,,keep,none,,"Cosmetic only, worn in its own Curios hat slot, not the accessory pool (docs/accessories.md); seasonal bags follow the calendar (#592)"

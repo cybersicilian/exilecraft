@@ -1,0 +1,12 @@
+{
+  "cookingTime": 20,
+  "grim": true,
+  "ingredient": {
+    "tag": "c:obsidians"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:crypt_stone"
+  },
+  "type": "goety:cursed_infuser_recipes"
+}

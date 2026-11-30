@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:kangaroo",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_savanna"
+  ],
+  "drops": "alexsmobs:entities/kangaroo",
+  "lore": "exile_core.bestiary.alexsmobs.kangaroo.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.kangaroo.behaviour"
+}

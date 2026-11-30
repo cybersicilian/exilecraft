@@ -1,0 +1,20 @@
+{
+  "_comment": "Fauna: one animal, one mod: Duckling owns the duck (Ian, 2026-11-29, #614). The turducken takes Duckling's raw duck.",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hybrid_birds:turkey"
+    },
+    {
+      "item": "duckling:raw_duck"
+    },
+    {
+      "item": "minecraft:chicken"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "hybrid_birds:turducken"
+  }
+}

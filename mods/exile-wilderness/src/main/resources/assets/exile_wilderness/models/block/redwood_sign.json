@@ -1,5 +1,5 @@
 {
   "textures": {
-    "particle": "minecraft:block/mangrove_planks"
+    "particle": "exile_wilderness:block/redwood_planks"
   }
 }

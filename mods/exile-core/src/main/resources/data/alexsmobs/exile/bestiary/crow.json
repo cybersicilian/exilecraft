@@ -1,0 +1,15 @@
+{
+  "entity": "alexsmobs:crow",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_plains"
+  ],
+  "drops": "alexsmobs:entities/crow",
+  "weaknesses": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.crow.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.crow.behaviour"
+}

@@ -1,0 +1,13 @@
+{
+  "entity": "aquamirae:golden_moth",
+  "kind": "creature",
+  "act": 3,
+  "level": 24,
+  "habitat": [
+    "minecraft:deep_frozen_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "drops": "aquamirae:entities/golden_moth",
+  "lore": "exile_frontier.bestiary.aquamirae.golden_moth.lore",
+  "behaviour": "exile_frontier.bestiary.aquamirae.golden_moth.behaviour"
+}

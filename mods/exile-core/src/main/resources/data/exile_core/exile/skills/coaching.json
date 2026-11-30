@@ -1,0 +1,79 @@
+{
+  "skill": "coaching",
+  "area": "odd",
+  "discovered": "New skill: Coaching. You didn't fight. But you had opinions.",
+  "trained_by": "an ally killing a foe within 8 blocks of you while you've dealt no damage for ten seconds.",
+  "stations": "None",
+  "root": {
+    "name": "Coaching",
+    "text": "Free: names Coaching as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "coaching.callout_range",
+      "at99": 0.3,
+      "text": "callout range"
+    },
+    {
+      "stat": "coaching.allies_near_gain",
+      "at99": 0.2,
+      "text": "allies near you gain adrenaline faster"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Callout: point at a foe and it glows for your allies"
+    },
+    {
+      "level": 45,
+      "text": "Watch Out: an ally about to be hit from behind hears your warning"
+    },
+    {
+      "level": 70,
+      "text": "Game Plan: mark a spot, and allies who reach it get a short burst of speed"
+    },
+    {
+      "level": 99,
+      "text": "Halftime: once a fight, call a timeout and every ally near you gets a quarter of their stamina back"
+    }
+  ],
+  "branches": [
+    {
+      "id": "sideline",
+      "name": "Sideline",
+      "nodes": [
+        {
+          "id": "told_you_so",
+          "name": "Told You So",
+          "text": "when a foe you called out hits an ally, you both gain adrenaline",
+          "level": 15
+        },
+        {
+          "id": "hype",
+          "name": "Hype",
+          "text": "cheer and allies within 8 blocks gain adrenaline",
+          "level": 30
+        },
+        {
+          "id": "scouting_report",
+          "name": "Scouting Report",
+          "text": "watch a foe for three seconds and everyone sees its weak limb",
+          "level": 50
+        },
+        {
+          "id": "read_the_play",
+          "name": "Read the Play",
+          "text": "you and your allies see where a foe is about to strike",
+          "level": 70
+        },
+        {
+          "id": "championship_season",
+          "name": "Championship Season",
+          "text": "while you coach, allies within 16 blocks never lose a charge or combo to a hit",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

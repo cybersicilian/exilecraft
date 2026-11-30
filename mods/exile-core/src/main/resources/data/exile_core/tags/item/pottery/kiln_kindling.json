@@ -1,0 +1,29 @@
+{
+  "values": [
+    {
+      "id": "exile_core:dry_grass",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:straw",
+      "required": false
+    },
+    "minecraft:wheat",
+    "minecraft:dried_kelp",
+    {
+      "id": "exile_tinkers:plant_fibre",
+      "required": false
+    },
+    {
+      "id": "exile_core:plant_fibre",
+      "required": false
+    },
+    "minecraft:short_grass",
+    "minecraft:fern",
+    "minecraft:dead_bush",
+    {
+      "id": "#immersive_weathering:leaf_piles",
+      "required": false
+    }
+  ]
+}

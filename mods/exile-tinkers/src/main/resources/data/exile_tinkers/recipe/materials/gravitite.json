@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "aether:enchanted_gravitite"
+  },
+  "material": "exile_tinkers:gravitite",
+  "needed": 1,
+  "value": 1
+}

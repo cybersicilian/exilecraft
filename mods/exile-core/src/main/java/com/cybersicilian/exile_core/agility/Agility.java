@@ -1,0 +1,88 @@
+package com.cybersicilian.exile_core.agility;
+
+import com.cybersicilian.exile.rules.Attribute;
+import com.cybersicilian.exile.rules.FlatBonus;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile.rules.agility.AgilityConfig;
+import com.cybersicilian.exile.rules.agility.AgilityRules;
+import com.cybersicilian.exile.rules.agility.AgilityRules.Move;
+import com.cybersicilian.exile.rules.agility.AgilityRules.Verdict;
+import com.cybersicilian.exile_core.body.ExileBody;
+import com.cybersicilian.exile_core.config.RecordConfig;
+import com.cybersicilian.exile_core.data.ExileXp;
+import com.cybersicilian.exile_core.skills.SkillTable;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+
+/**
+ * Exile Core's Agility door for the movement mod (design bible: Body, movement and implants). The private fork of
+ * Parkour Movement (or Simple Parkour as the fallback) drops its own points and tree and calls this instead:
+ * {@link #allowed} before a move, {@link #maxStamina} and {@link #staminaCost} for its bar, {@link #moved} after a
+ * move to train Agility. {@link AgilitySync} tells the client which moves are open (Jump Over Fences' hop, #670).
+ * Numbers are in {@code config/exile_core-agility.toml}. Until the fork exists nothing in the
+ * pack calls it but {@code /exile agility}, which shows a player's moves.
+ */
+public final class Agility {
+    static final RecordConfig<AgilityConfig> SETTINGS =
+            new RecordConfig<>(AgilityConfig.class, AgilityConfig.DEFAULTS, "exile_core-agility.toml", "agility");
+
+    private Agility() {}
+
+    public static void init(IEventBus modBus, ModContainer container) {
+        SETTINGS.register(container, modBus);
+        AgilitySync.init(modBus);
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> register(e.getDispatcher()));
+    }
+
+    public static AgilityConfig cfg() { return SETTINGS.get(); }
+
+    /** Whether the player can do a move now: unlocked by Agility level and both legs sound enough. */
+    public static Verdict allowed(ServerPlayer player, Move move) {
+        return AgilityRules.allowed(move, ExileXp.of(player).level(Skill.AGILITY), ExileBody.penalties(player), cfg());
+    }
+
+    /** The stamina bar's size: base, Stamina picks, the torso and sickness. */
+    public static double maxStamina(ServerPlayer player) {
+        int picks = ExileXp.of(player).progress().attribute(Attribute.STAMINA);
+        return AgilityRules.maxStamina(picks, ExileBody.penalties(player), cfg());
+    }
+
+    /** What a move whose own cost is {@code base} costs this player: more in armour, less with Agility's bonus. */
+    public static double staminaCost(ServerPlayer player, double base) {
+        double discount = FlatBonus.at(SkillTable.at99("agility.stamina_cost"), ExileXp.of(player).level(Skill.AGILITY));
+        return AgilityRules.staminaCost(base, player.getArmorValue(), discount, cfg());
+    }
+
+    /** A move was done: Agility XP. */
+    public static void moved(ServerPlayer player, Move move) {
+        ExileXp.award(player, Skill.AGILITY, cfg().xpPerMove());
+    }
+
+    static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("exile").then(Commands.literal("agility").executes(Agility::show)));
+    }
+
+    private static int show(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        StringBuilder sb = new StringBuilder("Agility ").append(ExileXp.of(p).level(Skill.AGILITY))
+                .append(String.format(java.util.Locale.ROOT, ", stamina %.0f: ", maxStamina(p)));
+        for (Move m : Move.values()) {
+            sb.append(m.id()).append(' ').append(switch (allowed(p, m)) {
+                case ALLOWED -> "ok";
+                case INJURED -> "hurt leg";
+                case LOCKED -> "at " + AgilityRules.unlockLevel(m, cfg());
+            }).append("; ");
+        }
+        c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+        return 1;
+    }
+}

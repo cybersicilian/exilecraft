@@ -1,0 +1,43 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:andesite_funnel"
+    },
+    "E": {
+      "item": "oritech:magnetic_coil"
+    },
+    "P": {
+      "item": "oritech:processing_unit"
+    },
+    "b": {
+      "item": "oritech:accelerator_motor"
+    },
+    "f": {
+      "item": "oritech:duratium_ingot"
+    },
+    "s": {
+      "item": "oritech:flux_gate"
+    }
+  },
+  "pattern": [
+    "ffffff",
+    "fECPEf",
+    "s bb s"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:accelerator_controller"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

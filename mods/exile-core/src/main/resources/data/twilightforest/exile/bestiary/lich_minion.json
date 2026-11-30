@@ -1,0 +1,10 @@
+{
+  "entity": "twilightforest:lich_minion",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "twilightforest:lich_tower"
+  ],
+  "lore": "exile_core.bestiary.twilightforest.lich_minion.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.lich_minion.behaviour"
+}

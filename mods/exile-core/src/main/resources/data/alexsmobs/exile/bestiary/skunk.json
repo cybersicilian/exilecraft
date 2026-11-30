@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:skunk",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "alexsmobs:entities/skunk",
+  "lore": "exile_core.bestiary.alexsmobs.skunk.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.skunk.behaviour"
+}

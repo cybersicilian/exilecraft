@@ -18,7 +18,7 @@ Who owns what: the boss and biome roster, the four Reaches and town folk belong 
 
 The pack should feel like one mod (Ian, 28 Nov 2026). Aesthetics, cohesion and no redundancy come first, before features. This rule is checked, not hoped for:
 
-1. **One system per job.** If two mods do the same job, one goes, or they merge behind one face. Players should never see two ways to do the same thing at the same act.
+1. **One system per job.** If two mods do the same job, one goes, or they merge behind one face (rule 7: their content reworked into one system). Players should never see two ways to do the same thing at the same act.
 2. **One look and one voice.** Every screen, texture, name, tooltip and sound follows the style guide. Third-party content is retextured, renamed and re-skinned until it doesn't stand out.
 3. **Everything has a place.** Every item, block, machine and mob has an act, an input and an output. Orphans are cut.
 
@@ -28,7 +28,9 @@ The pack should feel like one mod (Ian, 28 Nov 2026). Aesthetics, cohesion and n
 
 **6. Decor is welcome** (Ian, 28 Nov 2026). Decorative variety is a feature, not clutter. Each material gets a full decorative family (cut, polished, bricks, tiles, pillars, chiseled, mossy and cracked where they fit), because decor feeds room scoring and towns. The redundancy rule is about systems and jobs, not about looks: many ways to make a wall look different is good, two machines that do the same job is not.
 
-**Before any mod enters the pack**, it passes a cohesion check: it has an act; it doesn't overlap a row of the audit table below (or it replaces that row's choice); there's a plan to retexture and rename it; and its screens fit the UI kit. Pack tests enforce the parts a machine can check: no item without an act, no recipe without a station, no two items sharing a unified tag, no mob without a bestiary entry, no furniture without a value row, no screen left on vanilla's default look, and no variant missing a member of its family.
+**7. Many mods, one system** (Ian, 29 Nov 2026). Overlapping mods are allowed, as long as their systems aren't replicated. Where two mods' content overlaps, that content is reworked into one cohesive system. We are free to use the content of many mods, reworked into one standard system. Rule 1 forbids two systems for one job, not two mods feeding one: a mod that overlaps a row of the audit table can enter when its content is folded into that row's system instead of running beside it.
+
+**Before any mod enters the pack**, it passes a cohesion check: it has an act; it doesn't overlap a row of the audit table below (or it replaces that row's choice, or its content is reworked into that row's system under rule 7); there's a plan to retexture and rename it; and its screens fit the UI kit. Pack tests enforce the parts a machine can check: no item without an act, no recipe without a station, no two items sharing a unified tag, no mob without a bestiary entry, no furniture without a value row, no screen left on vanilla's default look, and no variant missing a member of its family.
 
 ### Redundancy audit
 
@@ -48,6 +50,7 @@ The pack today, one job per row, with the single choice that stays:
 | Gear | Vanilla, Tinkers, Apotheosis, Oritech and Mekanism tools | Tinkers with Apotheosis | All other gear is removed |
 | Furniture | Handcrafted, Macaw's, Create: Interiors and decor addons | Handcrafted first; Macaw's and Create decor only for pieces Handcrafted lacks | Duplicate pieces are hidden; every piece left has one value row |
 | Block variety | Rechiseled, Chipped, Chisels and Bits | Rechiseled for variants, Chisels and Bits for bits | Chipped is not added |
+| Fishing | Vanilla fishing, Tide, Aquaculture 2, the Tinkers rod, Create: Integrated Farming's net | Tide (our fork) as the one engine, with Frontier's fish data; the Tinkers rod casts its hook (#349); Fishing opens waters by level (#322) | Aquaculture is not added; Tide's own rods, angling table, journal (a screen; the Ledger instead, #350) and satchel go, the rods once the Tinkers rod casts Tide's hook; the trawler net catches river fish only (#352) |
 | Food | Farmer's Delight, Create food addons, food mods | One food table; duplicates unified | Duplicate foods are merged by tag |
 | Seasons and climate | Serene Seasons, other season or temperature mods | Serene Seasons plus Exile Core's climate | No second season mod |
 | Health | First Aid, other body or health mods | First Aid New | No second health mod |
@@ -56,11 +59,11 @@ The pack today, one job per row, with the single choice that stays:
 | Maps | Minimaps, JourneyMap, Xaero's | The drawn map in the Ledger | No minimap mods |
 | Quests and guides | FTB Quests, Patchouli books, mod wikis in game | The Ledger | Mod guide books are folded into the Ledger |
 | Chunk loading | Mekanism, FTB Chunks, Create addons | Towns and Outpost Deeds | All other chunk loaders are cut |
-| Money | Emeralds, Numismatics | Four coins | Others are cut |
+| Money | Emerald trades, Numismatics | Four coins | Others are cut; the emerald stays as a gem |
 | Signals | Redstone, Create links, logic mods | Terraria-style wiring on a redstone carrier; Create links as wireless wiring | Redstone dust and its parts are removed |
 | Vehicles | Create contraptions and trains, vehicle mods | One vehicle family (below) | No second vehicle mod |
 
-The audit is redone whenever a mod is added. If a new mod overlaps a row, it either replaces that row's choice or stays out.
+The audit is redone whenever a mod is added. If a new mod overlaps a row, it replaces that row's choice, has its content reworked into that row's system (rule 7), or stays out.
 
 ### Logical completion: the families
 
@@ -195,7 +198,7 @@ Ian's rule: no menus. Every interface is a surface in the world: a screen, dial,
 | Accessories and implants | Curios slots | Worn items show on your body and are equipped by using them. A mirror block shows your slots to take things off |
 | The Ledger, skill book and bestiary | Book screens | Books held open in first person: turn pages with the scroll wheel, and point at an entry to open it. A lectern shows any of them to the room |
 | The map | Already an item | A paper map held in both hands, drawn more finely as Exploration rises |
-| The Chemist's Chart | ChemLib's screen | A wall chart that fills in as you isolate elements; look at a square for its card |
+| The Chemist's Chart | ChemLib's screen | A round star chart, acts as rings and families as sectors, that fills in as you isolate elements; look at a square for its card |
 | Factory planner | A planning screen | A drafting table with blueprint sheets |
 | Enchanting and modifiers (Apotheosis, Tinkers) | Large screens | Items laid on the Arcana bench's focus, with Resonium poured in; parts assembled on the anvil and struck |
 | AE2 terminals | Large screens | A big wall screen in the electric style, with a scrolling grid |
@@ -211,9 +214,9 @@ Game settings, the pause screen and server lists are outside the world and stay 
 
 ## Progression map
 
-The pack is played in twelve acts. Each act ends with a boss, and each boss drops a core that the next act's tech needs. Act 8, the Ender Dragon, starts Hardmode (the Second Starfall). Act 10 is the four Reaches, pillar-style dimensions as large as the Nether or the End, played in any order. Each Reach ends in a boss that drops a key. The Stellar Cannon fires the four keys to open the Dark Realm, where the Hollow Star is fought.
+The pack is played in eleven acts, 0 to 10. Each act ends with a boss, and each boss drops a core that the next act's tech needs. Act 8, the Ender Dragon, starts Hardmode (the Second Starfall). Act 10, the final act, is the four Reaches, pillar-style dimensions as large as the Nether or the End, played in any order. Each Reach ends in a boss that drops a key. The Stellar Cannon fires the four keys to open the Dark Realm, still Act 10, where the Hollow Star is fought.
 
-&#91;embedded content: progression map · 12 acts, 4 Reaches, 1 finale\]
+&#91;embedded content: progression map · 11 acts, 4 Reaches, 1 finale\]
 
 What each act gives you. Level bands are Exile Core monster levels (and the item level of their drops). Coins are the highest coin that act's trade deals in.
 
@@ -223,14 +226,13 @@ What each act gives you. Level bands are Exile Core monster levels (and the item
 | 1 The Tolling Ring | Cracked Tuning Fork, at night | Create brass tier, the smeltery's first casts | Starfall craters | Iron, zinc, tin, Starglass | 5–12 | Copper |
 | 2 Splinter Matriarch | Three Discord Hearts broken | The Harmonizer (purifier), Shardglass parts | The Dissonance, purified | Shardglass, lead | 12–20 | Silver |
 | 3 Mossback Engine | The shrine's heart repaired with Create parts | First electricity (Crafts and Additions), first multiblocks | Verdigris Wilds shrines | Verdigris, bronze | 20–28 | Silver |
-| 4 Foundry Keeper | The bound Archivist, in the Sunken Foundry | Tinkers foundry and alloying, the forging step's quench | The Descent, the only way into the Nether | Nether metals | 28–36 | Silver |
+| 4 Foundry Keeper | The bound Archivist, in the Sunken Foundry | Tinkers foundry and alloying, the forging step's quench | The Descent, the only way into the Nether; below the deep mine, the Undergarden (its portal of deepslate bricks lit with a steel Catalyst; its catacombs and the Forgotten Guardian, whose forgotten ingot is its core, are Act 5) | Nether metals | 28–36 | Silver |
 | 5 Overworld bosses | Their own structures | Mid-tier Tinkers materials from their cores | The reworked Nether | Cobalt, Nether alloys | 36–45 | Gold |
-| 6 The Warden | A Sculk Tuning Bell, in an Ancient City | Echo resonators: Apotheosis enchanting tiers, Ars Nouveau | The deep Deep Dark | Echo-bearing ores | 45–55 | Gold |
+| 6 The Warden | A Sculk Tuning Bell, in an Ancient City | Echo resonators: Apotheosis enchanting tiers, Ars Nouveau | The deep Deep Dark, and past the Warden the Otherside (Deeper and Darker: its portal in the Ancient City opens with the Heart of the Deep, the Warden's drop) | Echo-bearing ores | 45–55 | Gold |
 | 7 The Wither | The Nether fortress altar | AE2, Oritech power, the first infinite sources | Nether fortresses, wide open | Nether Star alloys | 55–65 | Gold |
 | 8 The Ender Dragon | The End | Hardmode recipes, CelesTech rockets | The outer End | End and asteroid ores | 65–75 | Platinum |
 | 9 Second wave | Woken by the Second Starfall | The CelesTech space tier, the Stellar Cannon's frame | Orbit and the Moon | Space metals | 75–85 | Platinum |
-| 10 The four Reaches | Each Reach's own tech gate (below) | Each key's tech: motion, heat, current, light | The Gearward, the Kiln, the Stormwire, the Prism | One exotic per Reach | 85–95 | Platinum |
-| 11 The Dark Realm | The four keys, fired from the Stellar Cannon | None: this is the end | The Dark Realm | None | 95–100 | Platinum |
+| 10 The final act: the four Reaches, then the Dark Realm | Each Reach's own tech gate (below); then the four keys, fired from the Stellar Cannon | Each key's tech: motion, heat, current, light; past the Dark Realm none, this is the end | The Gearward, the Kiln, the Stormwire, the Prism; then the Dark Realm | Tensium, Pyrrhium, Fulgurium, Prismium (one per Reach), then Nullium | 85–100 | Platinum |
 
 **The four Reaches.** Each is gated by the tech it's named for, so you need your whole factory to reach all four: the Gearward needs a Create kinetic gate, the Kiln a Tinkers foundry gate, the Stormwire an FE gate (AE2 or Mekanism power), and the Prism a CelesTech optics gate. The Terraria-track thread designs the Reaches themselves; their ores get rows in the ore data pack.
 
@@ -364,7 +366,7 @@ The numbers every mod, config and data pack follows. Exile Core reads most of th
 | The four Reach bosses | 5 to 8 minutes | 3 |
 | The Hollow Star | 12 to 15 minutes | 3 or more |
 
-**Character level and perks.** Your character level (1 to 100) rises from every skill, as in Skyrim: each skill level-up gives character XP equal to the new skill level (Ian, 28 Nov 2026). Each character level gives one perk point for any skill's constellation and every tenth level gives a feat, a verb that belongs to no one skill. Skill levels also give flat bonuses to their own work. The Skills and perks tab has the detail and wins on skills.
+**Character level and perks.** Your character level (from 1, with no cap; Ian, 29 Nov 2026) rises from every skill, as in Skyrim: each skill level-up gives character XP equal to the new skill level (Ian, 28 Nov 2026). Each character level gives one perk point for any skill's constellation and every tenth level gives a feat, a verb that belongs to no one skill. Skill levels also give flat bonuses to their own work. The Skills and perks tab has the detail and wins on skills.
 
 **Skill XP.** Skills use the RuneScape curve: level 99 takes 13,034,431 XP, and level 92 is about halfway there. Every action's base XP is multiplied by meals × home. Meals range from 0.5 (one food, raw, over and over) to 2.0 (a varied, cooked, balanced diet), and home ranges from 1.0 (no valid room) to 3.0 (a large, varied, well-lit home with top-tier furniture). The whole multiplier runs from 0.5× to 6×. Base XP is set so a focused player at about 3× reaches level 60 in a main skill around Act 6 and level 99 near the finale.
 
@@ -383,7 +385,7 @@ Each removal has a replacement that fits the rest of the pack, so nothing leaves
 | Mending, Bottle o' Enchanting, the grindstone's XP | Tinkers repair and Smithing perks | Mending leaves the enchantment pool. |
 | Create: Enchantment Industry's liquid XP | Liquid Resonance | Same machines; the fluid comes from Resonance machines, not from mobs. |
 | Vanilla tools, weapons and armor | Tinkers gear with Apotheosis on top | As the plan's gear rule says. |
-| Emeralds and emerald trading | Copper, silver, gold and platinum coins | The villages thread owns prices. Create: Numismatics leaves the roster. |
+| Emerald trading (the emerald stays as a gem) | Copper, silver and gold coins and diamond chips | The villages thread owns prices. Create: Numismatics leaves the roster. |
 | Chests holding blocks | Stockpiles and storehouses for blocks; chests for everything else | See "Storage" below. |
 | Infinite water and lava sources | Finite fluids, wells and pumps | See "Finite world" below. |
 | Free automated farms | Farms that need soil, feed, space and upkeep | See "Finite world" below. |
@@ -524,16 +526,27 @@ Most vanilla redstone content goes, and a Terraria-style wiring system replaces 
 - **Removed:** redstone dust, repeaters, comparators and observers, plus hoppers in favour of Create's funnels and chutes. Redstone ore stays as an ore, and the dust is a crafting material for wire and electronics.
 - **On the map:** the wrench, red wire and switches at Act 1; all four colours, timers and actuators at Act 3; logic gates and Create's redstone links as wireless wiring at Act 4; and compact circuit boards later, with [Create: Circuit Board](https://github.com/cubypig/Create-Circuit-Board) (NeoForge 1.21.1) as a candidate.
 
-No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power stays separate: FE runs on cables from its own mods, and rotation runs on Create's shafts.
+**Signals run on electricity (Ian, 2026-11-29; #405).** A trigger passes on only the power it is given: a lever,
+button, plate or sensor emits nothing unless a charged cell or a block holding FE touches it, and the wires and dust
+carry that signal on unchanged. The Block of Redstone is the first cell, a single-use battery whose charge decays
+with a half-life and makes you mildly sick close by. Pistons, dispensers, droppers, observers and redstone lamps are
+cut for Create's machines and Advanced Electricity's lamps. A closed switch draws nothing from its source, and the
+traps in vanilla structures stay dead (`docs/progression/DESIGN-CALLS.md`, redstone on electricity). How it is built:
+`docs/progression/families/vanilla.md`, "Redstone runs on electricity".
+
+No 1.21.1 mod does Terraria's in-block wiring, so Exile Core builds it. Power stays separate: FE runs on the energy wires, and rotation runs on Create's shafts.
+
+**Energy wires.** FE has one carrier: energy wires on Ender IO's conduits, in the same four colours (red, blue, green and yellow). All four share one block and never join, so four power networks can run through one wall, hidden behind facades and shown by the wrench like signal wires. They arrive at Act 3 with Crafts & Additions' first electricity, carry 10,000 FE/t each, and replace Oritech's and CelesTech's cables; the rest of Ender IO (its machines and its item, fluid and redstone conduits) is cut. Signal wiring stays Exile Core's own, above.
 
 ### Vehicles
 
-Vehicles carry goods and do work, as in Eco, and you build them yourself. There's one vehicle family: simple carts from Exile Core early on, then vehicles built block by block on [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) (NeoForge 1.21.1, 1.3.3), which builds cars, trucks, planes and airships as physical contraptions. [Create: Vehicle Surplus](https://github.com/PhlompfDev/CreateVehicleSurplus) (MIT) adds fuel tanks, a differential and a gearshift transmission. Create Aeronautics uses its own Simulated Project License, which we check before it goes in.
+Vehicles carry goods and do work, as in Eco, and you build them yourself. There's one vehicle family: animal-drawn carts from [AstikorCarts Redux](https://modrinth.com/mod/astikorcarts-redux) (MIT, NeoForge 1.21.1, 1.2.4) early on, then vehicles built block by block on [Create Aeronautics](https://modrinth.com/mod/create-aeronautics) (NeoForge 1.21.1, 1.3.3), which builds cars, trucks, planes and airships as physical contraptions. [Create: Vehicle Surplus](https://github.com/PhlompfDev/CreateVehicleSurplus) (MIT) adds fuel tanks, a differential and a gearshift transmission. Create Aeronautics uses its own Simulated Project License, which we check before it goes in.
 
 | Act | Vehicle | Does |
 | --- | --- | --- |
-| 0 | Hand cart | Carries a small stockpile of blocks; costs calories to push |
-| 1 | Ox cart and wagon | Larger loads, pulled by livestock that needs feed |
+| 0 | AstikorCarts hand cart | Carries a small stockpile of blocks; costs calories to push |
+| 1 | AstikorCarts supply and animal carts, plow and seed drill | Larger loads, pulled by livestock that needs feed; the plow tills behind a draft animal |
+| 1 | Mounts and pack animals | A plain saddle anyone crafts (leather over cordage, a copper nugget); tamed, chested donkeys, mules and llamas count as nearby storage; [Horseman](https://modrinth.com/mod/horseman) keeps a horse where you leave it; a horse walking a [Create Horse Power](https://modrinth.com/mod/create-horse-power) mill turns a shaft before water wheels |
 | 3 | Steam tractor (built on Aeronautics) | Pulls work heads: plow, seeder, harvester |
 | 4 | Skid steer and excavator | A digging bucket and a loader, for moving earth and mining |
 | 5 | Create trains | Bulk haulage between storehouses and towns |
@@ -579,6 +592,8 @@ Crops, wild plants and animals are driven by a climate system and by the soil, a
 **Climate.** Every place has a temperature and a rainfall, read from four things: its biome, its altitude, the season, and local pollution. Seasons come from [Serene Seasons](https://www.curseforge.com/minecraft/mc-mods/serene-seasons) (NeoForge 1.21.1, 10.1.0.3), which already shifts temperature, snow, foliage colour and seasonal crops. Exile Core adds a climate layer on top: rainfall by biome and season, altitude cooling, and air pollution that slowly warms and dries a region (Eco's greenhouse effect, kept local). The Ledger shows the climate where you stand, and the survey map shows it for land you've surveyed.
 
 **Crops have climate ranges.** Each crop has a temperature and rainfall range and growing seasons, in one JSON table. Inside its range it grows at full speed; outside, it grows slowly or not at all. Greenhouses (glass rooms the room scanner recognizes, with heating from Create or Oritech) stretch the season, and the space tier's sealed greenhouses ignore climate entirely.
+
+**Pace.** The world runs on slower clocks than vanilla (Ian, 29 Nov 2026: "a more casual pace"): crops keep a third of their growth ticks, Dynamic Trees grows at a third of its default, a sub-season lasts 14 days and seasons wait while the server is empty, and to match, calories burn at half rate and food keeps three times longer. Bone meal and the work you do yourself keep their price; only time is slowed. Factors and where they live: `docs/pacing.md`.
 
 **Soil.** Each farmland block holds three nutrients, as in Eco: nitrogen, phosphorus and potassium. Each crop uses its own mix, so planting the same crop again drains the same nutrient, and rotating crops keeps a field healthy. Nutrients come back from:
 
@@ -651,9 +666,9 @@ Turned down:
 
 Alchemy is applied chemistry. Every material in the pack is made of elements on one periodic table, and every process that changes a material is a reaction you can read. That covers ore, metal, flask, fertilizer and smoke. There is no separate magic substance, no second ore list and no potion system beside it.
 
-**The table.** [ChemLib](https://www.curseforge.com/minecraft/mc-mods/chemlib) (1.21.1-2.1.4 on NeoForge; its code is LGPL-2.1) supplies the elements, compounds, metals, gases and fluids as shared items, plus a periodic table screen. The UI kit reskins that screen as the Chemist's Chart. The pack shows only the elements its world uses, about 35 real ones. The rest are hidden in EMI and cannot be obtained, so the chart never shows a dead square. Alchemistry's machines are cut. Its dissolver turns anything into elements, which breaks the finite world and duplicates Create's processing.
+**The table.** [ChemLib](https://www.curseforge.com/minecraft/mc-mods/chemlib) (1.21.1-2.1.4 on NeoForge; its code is LGPL-2.1) supplies the elements, compounds, metals, gases and fluids as shared items, plus a periodic table screen. The UI kit reskins that screen as the Chemist's Chart. The pack shows only the elements its world uses: every element some item's makeup holds (below), about 40 real ones. The rest are hidden in EMI and cannot be obtained, so the chart never shows a dead square. Alchemistry's machines are cut. Its dissolver turns anything into elements, which breaks the finite world and duplicates Create's processing.
 
-**Fantasy elements.** Row 8 of the chart holds six elements that the real table lacks. Each comes from one place in the story and has one job.
+**Fantasy elements.** Six elements that the real table lacks, the Starfall elements, sit at the chart's centre. Each comes from one place in the story and has one job.
 
 | Element | Symbol | Where it comes from | What it does |
 | --- | --- | --- | --- |
@@ -665,6 +680,25 @@ Alchemy is applied chemistry. Every material in the pack is made of elements on 
 | Nullium | Nl | The Dark Realm | The last element. It unmakes other matter, and the Hollow Star is made of it |
 
 The ore table's Reach materials (spring steel, kiln glass, charged copper, starlit crystal) become the alloys and compounds of these elements.
+
+**The chart is a star chart** (Ian, 29 Nov 2026). The fallen star sits at the centre. Rings going outward are acts, the act in which you can first isolate an element. Sectors are families: life (C H N O P S), earth and salts (the light metals, metalloids and halogens), working metals, precious and heavy metals, and the Starfall elements. Reading outward is progress, and the act you are in is the edge of what you know.
+
+**Every item has a makeup** (Ian, 29 Nov 2026). Every item in the pack, from a stick to a reactor, is made of elements on the chart, and its tooltip lists them. Raw materials get theirs from what they are (the ore table's minerals, wood, stone, flesh), and everything made gets the elements of what it is made from, following its recipe. Minecraft's own fantasy substances fold into the six Starfall elements, by each element's job, so no seventh element is needed:
+
+| Substance | Its makeup | Why |
+| --- | --- | --- |
+| Redstone | Cinnabar HgS carrying Fulgurium | Fulgurium is signal |
+| Glowstone, glow ink, glow berries, glow lichen | Phosphor (Ca, P) with Prismium | Prismium is light |
+| Prismarine, sea lanterns, the heart of the sea | Silica with Prismium | Light under water |
+| Blaze rods and powder, magma cream, fire charges | Sulfur with Pyrrhium | Pyrrhium is heat |
+| Ancient debris, netherite scrap | Tungsten with Pyrrhium; netherite adds gold | Fire-proof, as tungsten is heat-proof |
+| Soul sand and soil, sculk, echo shards, the Wither and its star | Resonium | Echo ore is already Resonium in sculk |
+| Enchanting, spells, scrolls, ghast tears, phantom membranes | Resonium | Resonium is the root of Arcana |
+| Slime and gels | Protein with Tensium | Tensium is elasticity |
+| Ender pearls, chorus, purpur, shulkers, end stone, the dragon | Nullium | The void; teleport draughts already take a Nullium trace |
+| Nether wart and fungi | Organic matter with sulfur | Real chemistry |
+
+An item can hold a trace of an element long before you can isolate it, as Starglass holds Resonium from Act 1 and only gives it up at Act 3. Redstone carries Fulgurium from Act 1, and an ender pearl carries Nullium from Act 8; refining them out waits for the element's act. The new squares this adds to the chart are real elements only (beryllium from emerald, magnesium and manganese from rock, chromium, titanium, tungsten, osmium and others that makeups need).
 
 **Ores are minerals.** Each ore block is a mineral, and its tooltip shows the formula. Examples are hematite Fe₂O₃, chalcopyrite CuFeS₂, cassiterite SnO₂, galena PbS, sphalerite ZnS and bauxite. The ore data pack places them. Processing is chemistry done on Create: crush, wash, roast, reduce and refine. Each step frees elements and byproducts:
 
@@ -742,7 +776,7 @@ The pack should look warm and lamplit and run well on a friend's laptop. There i
 
 C2ME is left out for now, because its threaded world generation is risky with the ore data pack and the Frontier biomes. It can be tried later behind a test.
 
-**The shader pack.** The default is Complementary Reimagined on a pack-set profile: warm lamplight, soft shadows, light bloom and no heavy motion blur. It suits the brass-and-parchment look and the look-by-act table. Each Reach and the Dark Realm get their own colour grading through the shader's per-dimension settings, so the style guide's palette for each place survives with shaders on. MakeUp UltraFast is the fallback for weak machines. Shaders ship switched on, and the settings screen turns them off in one click.
+**The shader pack.** Exile Lantern, written for this pack (Ian, 29 Nov 2026: "bespoke and custom to this, not a pre-determined shader pack, but handcrafted and artisanal"); no stock pack ships. Warm lamplight and parchment-warm sun, soft shadows, blacks that rest on soot, a page-edge vignette and paper grain. Six rings round the Sunken Foundry each have their own air and grade (Wake gold, Settling mist, Frontier's amber redwood haze and sunbeams, Hardlands' clear cold, Outlands ash), and the Foundry itself turns soot-red inside. The sky tells the story: the broken starfield and the fixed Hollow Star. Resonance glows breathe together; Foundry stone keeps a banked ember. The Nether is soot over molten glow with heat haze; each Reach and the Dark Realm has its own folder and grade. Blocks get specular, normals and parallax depth from LabPBR maps, which the art pipeline draws for our textures, with a generated fallback for everything else. Four tiers: Candle (no shadows), Lantern (default), Hearth and Starglass. Shaders ship switched on; F8 turns them off. Source and notes in `shaders/README.md`.
 
 **The budget.** With shaders on, the target is 60 fps at 12 chunks on a mid-range laptop in a busy Act 6 base. With shaders off, it is 90 fps. The pack tests measure both with spark in a saved benchmark world, and a mod that blows the budget gets fixed, configured or cut. This is part of the one-mod rule.
 
@@ -769,9 +803,9 @@ What the fork changes:
 | Act | Multiblocks |
 | --- | --- |
 | 1 | Bloomery and the first forge (ours) |
-| 3 | Storehouse (ours), Oritech's pulverizer and foundry, scrubbers |
-| 4 | Power hammer and quench tank (ours), Oritech's centrifuge and assembler |
-| 7 | Oritech's large reactors and generators, laser drills, the endless well |
+| 3 | Storehouse (ours), scrubbers; ore processing stays Create's |
+| 4 | Power hammer and quench tank (ours); Immersive Engineering's multiblocks fill Acts 4 to 6 (#329) |
+| 7 | Oritech opens, gated on nickel: its pulverizer, foundry, centrifuge and assembler, large reactors and generators, laser drills, the endless well |
 | 8 | Oritech's particle accelerator, Hardmode processing |
 | 9 | The Stellar Cannon (ours) |
 
@@ -873,6 +907,8 @@ Every system takes something from another and gives something back. This table i
 | Bosses, biomes, Reaches | Each act's tech | Cores, keys, exotic materials | Exile Frontier |
 | Ore and worldgen | Nothing: it is the start | Every ore, by act | Ore data pack |
 | Pollution and garbage | Machines, fuel, meals, broken parts | Pressure on crops, homes and village mood; recycling outputs | Exile Core |
+
+**The weave: each tier's signature parts go into the next tier's.** A new tech tier is built from the one before it, never beside it: Oritech's first machine core is a ring of Create casing, AE2's inscriber starts on a Create press, CelesTech's structure assembler runs on an Oritech motor and an AE2 processor. Each tier still starts its ore chain from raw ore, so no step is done two ways (Create's crushed ore does not feed Oritech's fragment forge). The hand-off list is `docs/progression/weave.md`, written and checked by `tools/progression/check_weave.py` from `docs/progression/weave.json`.
 
 ### Gaps this pass found
 

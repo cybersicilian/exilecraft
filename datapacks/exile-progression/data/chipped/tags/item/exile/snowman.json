@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:mini_snowman",
+      "required": false
+    },
+    {
+      "id": "mcwholidays:snowman",
+      "required": false
+    }
+  ]
+}

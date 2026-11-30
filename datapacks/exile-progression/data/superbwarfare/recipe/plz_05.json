@@ -1,0 +1,15 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "land",
+  "inputs": [
+    "10 #c:storage_blocks/steel",
+    "superbwarfare:cannon_core",
+    "superbwarfare:heavy_armament_module",
+    "9 superbwarfare:small_battery_pack",
+    "2 superbwarfare:track",
+    "oritech:motor"
+  ],
+  "result": {
+    "entity": "superbwarfare:plz_05"
+  }
+}

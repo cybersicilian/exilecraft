@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
 import com.cybersicilian.exile_commons.town.Settlement;
@@ -34,13 +35,13 @@ public class OutpostDeedItem extends Item {
         SettlementData data = SettlementData.get(level.getServer());
         Optional<SettlementData.Town> found = data.nearest(level, ctx.getClickedPos(), MAX_DISTANCE);
         if (found.isEmpty()) {
-            player.displayClientMessage(Component.translatable("message.exile_commons.deed.no_town"), true);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, ctx.getClickedPos());
             return InteractionResult.FAIL;
         }
         Settlement s = found.get().settlement;
         boolean scribe = s.people.stream().anyMatch(p -> "scribe".equals(p.profession));
         if (!ChunkKeeping.canBindDeed(s.tier, s.standing(player.getUUID()), scribe)) {
-            player.displayClientMessage(Component.translatable("message.exile_commons.deed.refused", s.name), true);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, ctx.getClickedPos());   // the town won't seal it for you yet
             return InteractionResult.FAIL;
         }
         ChunkKeeping.Claim claim = new ChunkKeeping.Claim(UUID.randomUUID(), s.id, player.getUUID(), true,
@@ -52,8 +53,9 @@ public class OutpostDeedItem extends Item {
         data.addClaim(claim, level.dimension().location().toString());
         Keeping.apply(level, claim, true);
         ctx.getItemInHand().shrink(1);
-        player.displayClientMessage(Component.translatable("message.exile_commons.deed.bound", s.name,
-                Coins.format(claim.dailyFee())), false);
+        // sealed: wax pressed on the deed (its fee and town show on the claim's tooltip in the town's ledger)
+        level.playSound(null, ctx.getClickedPos(), net.minecraft.sounds.SoundEvents.BOOK_PUT, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 0.8f);
+        Cue.done(level, ctx.getClickedPos());
         return InteractionResult.CONSUME;
     }
 }

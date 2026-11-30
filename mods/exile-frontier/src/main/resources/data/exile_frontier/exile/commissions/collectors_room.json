@@ -1,0 +1,12 @@
+{
+  "_doc": "A builder's commission (#459): Exile Commons commission/Commission.java reads it.",
+  "by": "exile_frontier:builder",
+  "title": "exile_frontier.commission.collectors_room",
+  "room": "any",
+  "min_score": 10,
+  "furniture": {
+    "decor": 6,
+    "trophy": 2
+  },
+  "reward": "minecraft:prize_pottery_sherd"
+}

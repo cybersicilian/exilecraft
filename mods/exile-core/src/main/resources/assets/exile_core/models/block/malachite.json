@@ -1,0 +1,7 @@
+{
+  "parent": "exile_core:block/specimen",
+  "textures": {
+    "stone": "minecraft:block/oxidized_copper",
+    "particle": "minecraft:block/oxidized_copper"
+  }
+}

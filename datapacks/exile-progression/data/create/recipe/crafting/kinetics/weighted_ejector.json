@@ -1,0 +1,36 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/gold"
+    },
+    "D": {
+      "item": "create:depot"
+    },
+    "I": {
+      "item": "create:cogwheel"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "AAAA",
+    "LDDL",
+    "PIIP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:weighted_ejector"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

@@ -120,7 +120,12 @@ SUB = {
     "minecraft:golden_horse_armor": [(1, "minecraft:iron_horse_armor"), (0, "minecraft:leather_horse_armor")],
     "minecraft:diamond_horse_armor": [(2, "minecraft:golden_horse_armor"), (1, "minecraft:iron_horse_armor"), (0, "minecraft:leather_horse_armor")],
 }
-COIN = {0: "copper", 1: "copper", 2: "silver", 3: "silver", 4: "silver", 5: "gold", 6: "gold", 7: "gold", 8: "platinum"}
+def coin_item(coin):
+    """The item for a coin kind: the top coin is the diamond chip (Ian, 2026-11-29), the rest are coins."""
+    return "exile_commons:diamond_chip" if coin == "diamond" else f"exile_commons:{coin}_coin"
+
+
+COIN = {0: "copper", 1: "copper", 2: "silver", 3: "silver", 4: "silver", 5: "gold", 6: "gold", 7: "gold", 8: "diamond"}
 STATS = {"removed_gear": 0, "emerald": 0, "xp": 0, "book": 0, "potion": 0, "downgraded": 0}
 ENCHANT_FUNCS = {"minecraft:enchant_randomly", "minecraft:enchant_with_levels", "minecraft:set_enchantments"}
 
@@ -198,7 +203,7 @@ def fix_entry(e, act):
         factor = 10 if coin == "copper" else 1
         if name.endswith("block"):
             factor = 90 if coin == "copper" else 3
-        return dict(e, name=f"exile_commons:{coin}_coin", functions=scale_count(clean_funcs(fs), factor))
+        return dict(e, name=coin_item(coin), functions=scale_count(clean_funcs(fs), factor))
     if name == "minecraft:experience_bottle":
         STATS["xp"] += 1
         return dict(e, name="exile_commons:copper_coin", functions=scale_count(clean_funcs(fs), 3))
@@ -249,7 +254,7 @@ def coin_pools(act):
     lo, hi = {0: (2, 6), 1: (4, 12), 2: (6, 20), 3: (10, 30), 4: (15, 40), 5: (20, 60), 6: (25, 70), 7: (30, 80), 8: (40, 90)}[min(act, 8)]
 
     def pool(coin, a, b, chance=None):
-        p = {"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": f"exile_commons:{coin}_coin",
+        p = {"rolls": 1, "bonus_rolls": 0.0, "entries": [{"type": "minecraft:item", "name": coin_item(coin),
              "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": float(a), "max": float(b)}}]}]}
         if chance:
             p["conditions"] = [{"condition": "minecraft:random_chance", "chance": chance}]
@@ -260,7 +265,7 @@ def coin_pools(act):
     if act >= 5:
         ps.append(pool("gold", 1, 1 + (act - 5) // 2, chance=0.1 + 0.05 * (act - 5)))
     if act >= 8:
-        ps.append(pool("platinum", 1, 1, chance=0.1))
+        ps.append(pool("diamond", 1, 1, chance=0.1))
     return ps
 
 

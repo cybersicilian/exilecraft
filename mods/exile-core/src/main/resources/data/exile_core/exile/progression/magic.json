@@ -280,15 +280,12 @@
     {
       "id": "irons_spellbooks:alchemical_trade_route",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:alchemist_cauldron",
       "act": 1,
-      "change": "hook",
-      "skill": "alchemy",
-      "level": 5,
-      "station": "exile:alchemy_bench"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:amethyst_rapier",
@@ -303,7 +300,7 @@
     {
       "id": "irons_spellbooks:ancient_battleground_map",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:ancient_knowledge_fragment",
@@ -313,12 +310,12 @@
     {
       "id": "irons_spellbooks:antiquated_compass",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:antiquated_compass_desc",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:apothecarist_spawn_egg",
@@ -358,7 +355,7 @@
     {
       "id": "irons_spellbooks:arcane_salvage_desc",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:archevoker_boots",
@@ -383,7 +380,7 @@
     {
       "id": "irons_spellbooks:archevoker_log",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:archevoker_logbook_translated",
@@ -589,7 +586,7 @@
     {
       "id": "irons_spellbooks:citadel_map",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:claymore",
@@ -771,8 +768,11 @@
     },
     {
       "id": "irons_spellbooks:concentration_amulet",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 30,
+      "station": "exile:arcana_bench"
     },
     {
       "id": "irons_spellbooks:conjurers_talisman",
@@ -840,7 +840,7 @@
     {
       "id": "irons_spellbooks:crypt_skull",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:cultist_boots",
@@ -958,7 +958,7 @@
     {
       "id": "irons_spellbooks:eldritch_manuscript_desc",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:electromancer_boots",
@@ -993,7 +993,7 @@
     {
       "id": "irons_spellbooks:enchanted_ward_amulet_desc",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:ender_rune",
@@ -1036,7 +1036,7 @@
     {
       "id": "irons_spellbooks:evoker_fort_battle_plans",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:evoker_spell_book",
@@ -1064,7 +1064,7 @@
     {
       "id": "irons_spellbooks:failed_arctic_voyage_map",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:fiery_dagger",
@@ -1218,7 +1218,7 @@
     {
       "id": "irons_spellbooks:handwritten_invoice",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:heavy_chain_necklace",
@@ -1263,7 +1263,7 @@
     {
       "id": "irons_spellbooks:ice_spider_den_map",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:ice_spider_egg",
@@ -1303,7 +1303,7 @@
     {
       "id": "irons_spellbooks:illusioner_spell_book",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:improved_blood_staff",
@@ -1794,7 +1794,7 @@
     {
       "id": "irons_spellbooks:scroll_pouch",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:shadowwalker_boots",
@@ -1824,7 +1824,7 @@
     {
       "id": "irons_spellbooks:shriving_stone_desc",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:silver_ring",
@@ -1844,7 +1844,7 @@
     {
       "id": "irons_spellbooks:spell_slot_upgrade_desc",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:spellbreaker",
@@ -1909,7 +1909,7 @@
     {
       "id": "irons_spellbooks:translated_archevoker_log",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:truthseeker",
@@ -2002,7 +2002,7 @@
     {
       "id": "irons_spellbooks:wayward_compass_desc",
       "act": 1,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:weapon_parts",

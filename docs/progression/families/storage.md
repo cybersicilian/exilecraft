@@ -48,7 +48,7 @@ Data pack (`datapacks/exile-progression/data/{ae2,extendedae,megacells,storagedr
 - **Curios.** `curio` slot size 3 and `back` size 1, assigned to players.
 
 Configs: `pack/config/sophisticatedbackpacks-common.toml` (no chest loot), `pack/config/sophisticatedcore-common.toml`
-(42 items switched off), `pack/defaultconfigs/sophisticatedbackpacks-server.toml` (slot counts 9/18/27/36, upgrade
+(42 items switched off), `pack/config/sophisticatedbackpacks-server.toml` (slot counts 9/18/27/36, upgrade
 slots 1/2/4/6, mobs never wear backpacks, one worn backpack, no XP mending), `pack/config/storagedrawers-common.v2.toml`
 (four density tiers, creative, hopper, magnet, redstone and portability upgrades off), `pack/config/extendedae-common.toml`
 (crystal assembler can't skip the presses). Every key exists in the installed defaults.

@@ -227,6 +227,96 @@
         "timber": 0.5
       },
       "skill": "arcana"
+    },
+    "shepherd": {
+      "work_room": "farmhouse",
+      "product": "wool",
+      "output": 2,
+      "inputs": {
+        "grain": 0.25
+      },
+      "skill": "farming"
+    },
+    "butcher": {
+      "work_room": "kitchen",
+      "product": "meat",
+      "output": 1.5,
+      "inputs": {
+        "grain": 0.75
+      },
+      "skill": "cooking"
+    },
+    "tailor": {
+      "work_room": "workshop",
+      "product": "cloth",
+      "output": 1,
+      "inputs": {
+        "wool": 1
+      },
+      "skill": "tailoring"
+    },
+    "cartographer": {
+      "work_room": "study",
+      "product": "deeds",
+      "output": 0.25,
+      "inputs": {
+        "paper": 1
+      },
+      "skill": "exploration"
+    },
+    "cleric": {
+      "work_room": "shrine",
+      "product": "flasks",
+      "output": 0.5,
+      "inputs": {
+        "glass": 0.5,
+        "produce": 0.5
+      },
+      "skill": "alchemy"
+    },
+    "fletcher": {
+      "work_room": "workshop",
+      "product": "tools",
+      "output": 0.5,
+      "inputs": {
+        "timber": 1
+      },
+      "skill": "archery"
+    },
+    "toolsmith": {
+      "work_room": "workshop",
+      "product": "tools",
+      "output": 0.75,
+      "inputs": {
+        "ingots": 0.5
+      },
+      "skill": "smithing"
+    },
+    "armorer": {
+      "work_room": "workshop",
+      "product": "tinkers_parts",
+      "output": 0.4,
+      "inputs": {
+        "ingots": 1
+      },
+      "skill": "smithing"
+    },
+    "weaponsmith": {
+      "work_room": "workshop",
+      "product": "tinkers_parts",
+      "output": 0.4,
+      "inputs": {
+        "ingots": 1,
+        "fuel": 0.25
+      },
+      "skill": "smithing"
+    },
+    "mason": {
+      "work_room": "workshop",
+      "product": "stone",
+      "output": 3,
+      "inputs": {},
+      "skill": "construction"
     }
   }
 }

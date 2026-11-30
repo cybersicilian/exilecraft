@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "c": {
+      "tag": "c:gems/lapis"
+    },
+    "s": {
+      "item": "create:brass_casing"
+    }
+  },
+  "pattern": [
+    "sss",
+    "scs",
+    "sss"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:machine_core_2"
+  },
+  "type": "minecraft:crafting_shaped"
+}

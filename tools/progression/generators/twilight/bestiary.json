@@ -1,0 +1,587 @@
+{
+  "_comment": "Twilight Forest: kind, habitat (its biome spawners and structure spawn lists; bosses and summoned mobs take their structure), lore and behaviour (#362); acts from docs/progression/ledger/twilight.csv. bestiary.py writes the pages. No page: adherent, harbinger_cube, roving_cube and plateau_boss, which never spawn in survival (TF's unfinished final castle).",
+  "_loot": [
+    "twilightforest:alpha_yeti",
+    "twilightforest:armored_giant",
+    "twilightforest:bighorn_sheep",
+    "twilightforest:blockchain_goblin",
+    "twilightforest:boar",
+    "twilightforest:carminite_broodling",
+    "twilightforest:carminite_ghastguard",
+    "twilightforest:carminite_ghastling",
+    "twilightforest:carminite_golem",
+    "twilightforest:death_tome",
+    "twilightforest:deer",
+    "twilightforest:dwarf_rabbit",
+    "twilightforest:fire_beetle",
+    "twilightforest:giant_miner",
+    "twilightforest:hedge_spider",
+    "twilightforest:helmet_crab",
+    "twilightforest:hostile_wolf",
+    "twilightforest:hydra",
+    "twilightforest:ice_crystal",
+    "twilightforest:king_spider",
+    "twilightforest:knight_phantom",
+    "twilightforest:kobold",
+    "twilightforest:lich",
+    "twilightforest:lower_goblin_knight",
+    "twilightforest:maze_slime",
+    "twilightforest:minoshroom",
+    "twilightforest:minotaur",
+    "twilightforest:mist_wolf",
+    "twilightforest:naga",
+    "twilightforest:penguin",
+    "twilightforest:raven",
+    "twilightforest:redcap",
+    "twilightforest:redcap_sapper",
+    "twilightforest:rising_zombie",
+    "twilightforest:skeleton_druid",
+    "twilightforest:slime_beetle",
+    "twilightforest:snow_guardian",
+    "twilightforest:snow_queen",
+    "twilightforest:squirrel",
+    "twilightforest:stable_ice_core",
+    "twilightforest:swarm_spider",
+    "twilightforest:tiny_bird",
+    "twilightforest:towerwood_borer",
+    "twilightforest:troll",
+    "twilightforest:unstable_ice_core",
+    "twilightforest:upper_goblin_knight",
+    "twilightforest:ur_ghast",
+    "twilightforest:winter_wolf",
+    "twilightforest:wraith",
+    "twilightforest:yeti"
+  ],
+  "twilightforest:bighorn_sheep": {
+    "kind": "creature",
+    "habitat": [
+      "twilightforest:clearing",
+      "twilightforest:dense_forest",
+      "twilightforest:dense_mushroom_forest",
+      "twilightforest:enchanted_forest",
+      "twilightforest:firefly_forest",
+      "twilightforest:forest",
+      "twilightforest:highlands",
+      "twilightforest:lake",
+      "twilightforest:mushroom_forest",
+      "twilightforest:oak_savannah",
+      "twilightforest:stream"
+    ],
+    "lore": "The Twilight Forest's sheep: horned, shaggy and hardier than ours.",
+    "behaviour": "Grazes the clearings in flocks; shears for wool."
+  },
+  "twilightforest:boar": {
+    "kind": "creature",
+    "habitat": [
+      "twilightforest:clearing",
+      "twilightforest:dense_forest",
+      "twilightforest:dense_mushroom_forest",
+      "twilightforest:enchanted_forest",
+      "twilightforest:firefly_forest",
+      "twilightforest:forest",
+      "twilightforest:highlands",
+      "twilightforest:lake",
+      "twilightforest:mushroom_forest",
+      "twilightforest:oak_savannah",
+      "twilightforest:stream"
+    ],
+    "lore": "A pig that went back to the woods and did not miss the farm.",
+    "behaviour": "Roots in the undergrowth and wanders off when approached."
+  },
+  "twilightforest:deer": {
+    "kind": "creature",
+    "habitat": [
+      "twilightforest:clearing",
+      "twilightforest:dense_forest",
+      "twilightforest:dense_mushroom_forest",
+      "twilightforest:enchanted_forest",
+      "twilightforest:firefly_forest",
+      "twilightforest:forest",
+      "twilightforest:highlands",
+      "twilightforest:lake",
+      "twilightforest:mushroom_forest",
+      "twilightforest:oak_savannah",
+      "twilightforest:stream"
+    ],
+    "lore": "Light-footed, and always half a step from bolting.",
+    "behaviour": "Flees at the first sound; venison and hide for a hunter who is quicker."
+  },
+  "twilightforest:dwarf_rabbit": {
+    "kind": "creature",
+    "habitat": [
+      "twilightforest:clearing",
+      "twilightforest:dense_forest",
+      "twilightforest:dense_mushroom_forest",
+      "twilightforest:enchanted_forest",
+      "twilightforest:firefly_forest",
+      "twilightforest:forest",
+      "twilightforest:highlands",
+      "twilightforest:lake",
+      "twilightforest:mushroom_forest",
+      "twilightforest:oak_savannah",
+      "twilightforest:stream"
+    ],
+    "lore": "A rabbit small enough to sit in a cupped hand.",
+    "behaviour": "Hops between roots and bolts from footsteps."
+  },
+  "twilightforest:squirrel": {
+    "kind": "creature",
+    "habitat": [
+      "twilightforest:clearing",
+      "twilightforest:dense_forest",
+      "twilightforest:dense_mushroom_forest",
+      "twilightforest:enchanted_forest",
+      "twilightforest:firefly_forest",
+      "twilightforest:forest",
+      "twilightforest:highlands",
+      "twilightforest:lake",
+      "twilightforest:mushroom_forest",
+      "twilightforest:oak_savannah",
+      "twilightforest:stream"
+    ],
+    "lore": "It knows which tree every acorn went into.",
+    "behaviour": "Darts about the forest floor and scatters when you come near."
+  },
+  "twilightforest:tiny_bird": {
+    "kind": "creature",
+    "habitat": [
+      "twilightforest:clearing",
+      "twilightforest:dense_forest",
+      "twilightforest:dense_mushroom_forest",
+      "twilightforest:enchanted_forest",
+      "twilightforest:firefly_forest",
+      "twilightforest:forest",
+      "twilightforest:highlands",
+      "twilightforest:lake",
+      "twilightforest:mushroom_forest",
+      "twilightforest:oak_savannah",
+      "twilightforest:stream"
+    ],
+    "lore": "Songbirds of the twilight canopy, brighter than the light they live in.",
+    "behaviour": "Flits from branch to ground and away at the first step."
+  },
+  "twilightforest:raven": {
+    "kind": "creature",
+    "habitat": [
+      "twilightforest:clearing",
+      "twilightforest:dense_forest",
+      "twilightforest:dense_mushroom_forest",
+      "twilightforest:enchanted_forest",
+      "twilightforest:firefly_forest",
+      "twilightforest:forest",
+      "twilightforest:highlands",
+      "twilightforest:lake",
+      "twilightforest:mushroom_forest",
+      "twilightforest:oak_savannah",
+      "twilightforest:stream",
+      "twilightforest:final_plateau"
+    ],
+    "lore": "It watches the Forest's travellers, and it remembers them.",
+    "behaviour": "Hops about open ground and takes wing when approached; drops its feathers."
+  },
+  "twilightforest:penguin": {
+    "kind": "creature",
+    "habitat": [
+      "twilightforest:glacier"
+    ],
+    "lore": "It has never seen the sun and does not miss it.",
+    "behaviour": "Waddles the glacier in small flocks and keeps its distance."
+  },
+  "twilightforest:hostile_wolf": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:hedge_maze"
+    ],
+    "lore": "The Forest's wolves have never met a shepherd, and they are not tamed.",
+    "behaviour": "Hostile wolf of the hedge maze's spawners; hunts in packs and cannot be tamed."
+  },
+  "twilightforest:skeleton_druid": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:dark_forest",
+      "twilightforest:spooky_forest"
+    ],
+    "lore": "Skeleton druids still tend the Forest's dark groves, with a hoe and a curse.",
+    "behaviour": "Hostile: casts slowing magic at range and fights with a hoe. Drops bones and torchberries."
+  },
+  "twilightforest:redcap": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:small_hollow_hill",
+      "twilightforest:medium_hollow_hill",
+      "twilightforest:large_hollow_hill"
+    ],
+    "lore": "Redcaps mine the hollow hills for a treasure that is never enough.",
+    "behaviour": "Hostile goblin of the hollow hills: swings a pickaxe and lights the dark. Drops coal."
+  },
+  "twilightforest:redcap_sapper": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:medium_hollow_hill",
+      "twilightforest:large_hollow_hill",
+      "twilightforest:knight_stronghold"
+    ],
+    "lore": "A redcap sapper's barrel of powder is the hollow hills' answer to a door.",
+    "behaviour": "Hostile: carries explosives and blows up walls and players."
+  },
+  "twilightforest:kobold": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:dark_forest",
+      "twilightforest:underground",
+      "twilightforest:highlands_underground",
+      "twilightforest:knight_stronghold",
+      "twilightforest:small_hollow_hill",
+      "twilightforest:medium_hollow_hill"
+    ],
+    "lore": "Kobolds are small, hungry and brave in numbers. Mostly hungry.",
+    "behaviour": "Hostile in groups; eats bread and wheat it finds. Drops wheat and gold nuggets."
+  },
+  "twilightforest:swarm_spider": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:small_hollow_hill",
+      "twilightforest:medium_hollow_hill"
+    ],
+    "lore": "Swarm spiders come in dozens, each one barely worth a blade.",
+    "behaviour": "Hostile: tiny spiders that spawn and attack in swarms, often riding larger kin."
+  },
+  "twilightforest:hedge_spider": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:hedge_maze"
+    ],
+    "lore": "Hedge spiders live in the maze walls and come out when someone loses their way.",
+    "behaviour": "Hostile spider of the hedge maze, spawned by its spawners; climbs and leaps like its overworld kin."
+  },
+  "twilightforest:king_spider": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:dark_forest"
+    ],
+    "lore": "The king spider wears a druid on its back, and both of them want you dead.",
+    "behaviour": "Hostile giant spider of the dark forest, often ridden by a skeleton druid."
+  },
+  "twilightforest:wraith": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:large_hollow_hill"
+    ],
+    "lore": "Wraiths drift through the deepest hollow hills, cold and patient.",
+    "behaviour": "Hostile flying spirit of the large hollow hill: phases toward you and strikes. Drops glowstone dust."
+  },
+  "twilightforest:rising_zombie": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:lich_tower"
+    ],
+    "lore": "In the Lich's tower the dead dig their own way up through the floor.",
+    "behaviour": "Hostile: rises from the ground around the Lich's tower and fights as a zombie."
+  },
+  "twilightforest:quest_ram": {
+    "kind": "creature",
+    "habitat": [
+      "twilightforest:quest_grove"
+    ],
+    "lore": "The questing ram has a fleece of every colour but one. It wants the rest.",
+    "behaviour": "Passive: feed it one wool of each colour and it gives its reward (the pack's reward blocks pay silver coins, not emeralds or diamonds)."
+  },
+  "twilightforest:helmet_crab": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:knight_stronghold"
+    ],
+    "lore": "A helmet crab lives in a dead knight's helmet and pinches whoever comes for it.",
+    "behaviour": "Hostile crab of the stronghold, shelled in an iron helm. Drops cod."
+  },
+  "twilightforest:death_tome": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:lich_tower"
+    ],
+    "lore": "In the Lich's library the books bite, and some of them burn.",
+    "behaviour": "Hostile flying book of the Lich's tower: shoots magic and sets fire. Drops paper, books and the magic map focus."
+  },
+  "twilightforest:lich_minion": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:lich_tower"
+    ],
+    "lore": "The Lich raises minions from the dead it keeps around for the purpose.",
+    "behaviour": "Hostile: summoned by the Lich during its fight; a zombie that fights for its master and drops nothing."
+  },
+  "twilightforest:mist_wolf": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:dark_forest"
+    ],
+    "lore": "A mist wolf bites, and then you cannot see.",
+    "behaviour": "Hostile wolf of the dark forest whose bite blinds."
+  },
+  "twilightforest:mosquito_swarm": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:swamp"
+    ],
+    "lore": "The swamp's mosquitoes come as one cloud, and the cloud is hungry.",
+    "behaviour": "Hostile: a buzzing swarm that bites and drains; best avoided with the swamp's charms."
+  },
+  "twilightforest:minotaur": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:labyrinth"
+    ],
+    "lore": "Minotaurs guard the labyrinth's halls and charge on sight.",
+    "behaviour": "Hostile: charges and swings an axe. Drops raw meef and the maze map focus."
+  },
+  "twilightforest:maze_slime": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:labyrinth"
+    ],
+    "lore": "Maze slime oozes from the labyrinth's walls and grows when it splits.",
+    "behaviour": "Hostile slime of the labyrinth: tougher than its overworld kin. Drops slime balls."
+  },
+  "twilightforest:fire_beetle": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:labyrinth",
+      "twilightforest:medium_hollow_hill",
+      "twilightforest:large_hollow_hill"
+    ],
+    "lore": "A fire beetle breathes flame from its jaws, so stand behind it.",
+    "behaviour": "Hostile beetle: sprays fire at short range. Drops gunpowder."
+  },
+  "twilightforest:pinch_beetle": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:labyrinth",
+      "twilightforest:large_hollow_hill",
+      "twilightforest:dark_tower"
+    ],
+    "lore": "A pinch beetle picks you up and carries you away, whether you like it or not.",
+    "behaviour": "Hostile: grabs and holds its target in its pincers."
+  },
+  "twilightforest:slime_beetle": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:knight_stronghold",
+      "twilightforest:labyrinth",
+      "twilightforest:medium_hollow_hill",
+      "twilightforest:large_hollow_hill"
+    ],
+    "lore": "Slime beetles spit slime and walk away covered in it.",
+    "behaviour": "Hostile: spits slimy projectiles. Drops slime balls."
+  },
+  "twilightforest:blockchain_goblin": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:knight_stronghold"
+    ],
+    "lore": "The blockchain goblin swings a ball and chain longer than it is tall.",
+    "behaviour": "Hostile goblin of the knight stronghold: whirls its ball and chain. Drops armour shards."
+  },
+  "twilightforest:lower_goblin_knight": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:knight_stronghold"
+    ],
+    "lore": "A goblin knight comes in two pieces: the one carrying, and the one with the spear.",
+    "behaviour": "Hostile: carries an upper goblin knight on its shoulders, and fights alone when the rider falls. Drops armour shards."
+  },
+  "twilightforest:upper_goblin_knight": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:knight_stronghold"
+    ],
+    "lore": "The upper goblin knight rides into battle on its partner's shoulders, spear first.",
+    "behaviour": "Hostile: rides a lower goblin knight, blocks with its shield and jabs with its spear. Drops armour shards."
+  },
+  "twilightforest:towerwood_borer": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:dark_tower"
+    ],
+    "lore": "Towerwood borers live in the dark tower's walls and come out when the wood breaks.",
+    "behaviour": "Hostile insect of infested towerwood: bursts out when the block is broken. Drops borer essence."
+  },
+  "twilightforest:carminite_golem": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:dark_tower"
+    ],
+    "lore": "Carminite golems were built to keep the dark tower. They keep it still.",
+    "behaviour": "Hostile golem of the dark tower: slow, heavy blows. Drops iron and towerwood."
+  },
+  "twilightforest:carminite_ghastguard": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:dark_tower"
+    ],
+    "lore": "Ghastguards float in the dark tower's shafts, the Ur-Ghast's lesser children.",
+    "behaviour": "Hostile ghast of the dark tower: fires fireballs at range."
+  },
+  "twilightforest:carminite_ghastling": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:dark_tower"
+    ],
+    "lore": "Ghastlings are young ghasts, and the dark tower is their nursery.",
+    "behaviour": "Hostile small ghast: fires fireballs; spawned by the Ur-Ghast and the tower's spawners."
+  },
+  "twilightforest:carminite_broodling": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:dark_tower"
+    ],
+    "lore": "Broodlings hatch in the dark tower's spawners and swarm like spiders.",
+    "behaviour": "Hostile: small fast spider-like creatures from the tower's spawners."
+  },
+  "twilightforest:yeti": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:snowy_forest",
+      "twilightforest:yeti_cave"
+    ],
+    "lore": "Yetis keep the snowy forest and throw what they catch.",
+    "behaviour": "Hostile: grabs its target and throws it. Drops leather."
+  },
+  "twilightforest:winter_wolf": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:snowy_forest"
+    ],
+    "lore": "A winter wolf breathes frost, and the snowy forest is full of them.",
+    "behaviour": "Hostile wolf of the snowy forest: breathes frost that slows. Drops leather."
+  },
+  "twilightforest:snow_guardian": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:aurora_palace"
+    ],
+    "lore": "Snow guardians keep the Snow Queen's palace and swing like falling ice.",
+    "behaviour": "Hostile guardian of the aurora palace. Drops snowballs."
+  },
+  "twilightforest:ice_crystal": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:aurora_palace"
+    ],
+    "lore": "The Snow Queen's ice crystals circle her and fall on whoever comes near.",
+    "behaviour": "Hostile: summoned by the Snow Queen during her fight. Drops snowballs."
+  },
+  "twilightforest:stable_ice_core": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:aurora_palace"
+    ],
+    "lore": "A stable ice core floats in the aurora palace and throws snowballs that chill.",
+    "behaviour": "Hostile: hovers and fires freezing snowballs. Drops snowballs."
+  },
+  "twilightforest:unstable_ice_core": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:aurora_palace"
+    ],
+    "lore": "An unstable ice core will explode, which is why it is called unstable.",
+    "behaviour": "Hostile: hovers close and bursts in an icy blast. Drops snowballs."
+  },
+  "twilightforest:troll": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:troll_cave"
+    ],
+    "lore": "Trolls live in the highland caves and throw rocks, and they grow magic beans.",
+    "behaviour": "Hostile: throws stone at range. Drops magic beans."
+  },
+  "twilightforest:giant_miner": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:giant_house",
+      "twilightforest:troll_cave"
+    ],
+    "lore": "A giant miner digs blocks four times the size of ours.",
+    "behaviour": "Hostile giant: mines and swings a giant pickaxe. Drops giant cobblestone (its pickaxe is out of the table)."
+  },
+  "twilightforest:armored_giant": {
+    "kind": "monster",
+    "habitat": [
+      "twilightforest:giant_house",
+      "twilightforest:troll_cave"
+    ],
+    "lore": "An armoured giant wears plate that would roof a house.",
+    "behaviour": "Hostile giant in armour: swings a giant sword. Drops giant obsidian (its sword is out of the table)."
+  },
+  "twilightforest:naga": {
+    "kind": "boss",
+    "level": 26,
+    "habitat": [
+      "twilightforest:naga_courtyard"
+    ],
+    "lore": "The Naga coils in the courtyard's hedges, a serpent longer than the walls.",
+    "behaviour": "Boss: charges and crushes with a body of many segments; the first boss of the Forest. Drops naga scales and its trophy."
+  },
+  "twilightforest:lich": {
+    "kind": "boss",
+    "level": 30,
+    "habitat": [
+      "twilightforest:lich_tower"
+    ],
+    "lore": "The Lich sits at the top of its tower, and every floor below is its defence.",
+    "behaviour": "Boss: three phases of shields, magic bolts, raised minions and a melee charge. Drops ender pearls, bones, its trophy and the pack's lich essence."
+  },
+  "twilightforest:minoshroom": {
+    "kind": "boss",
+    "level": 32,
+    "habitat": [
+      "twilightforest:labyrinth"
+    ],
+    "lore": "The Minoshroom guards the labyrinth's heart, and it is half mushroom and all axe.",
+    "behaviour": "Boss: charges and swings a great axe. Drops meef stroganoff and its trophy."
+  },
+  "twilightforest:hydra": {
+    "kind": "boss",
+    "level": 36,
+    "habitat": [
+      "twilightforest:hydra_lair"
+    ],
+    "lore": "The Hydra's lair is a fire swamp with three heads in it. Cut one off and it grows back.",
+    "behaviour": "Boss: three fire-breathing heads that bite and spit; heads regrow until the body falls. Drops hydra chops, fiery blood and its trophy."
+  },
+  "twilightforest:knight_phantom": {
+    "kind": "boss",
+    "level": 36,
+    "habitat": [
+      "twilightforest:knight_stronghold"
+    ],
+    "lore": "Six phantom knights wait in the stronghold's vault for whoever breaks the seal.",
+    "behaviour": "Boss: six spectral knights that fight in turns and together. Drops armour shard clusters and a trophy."
+  },
+  "twilightforest:ur_ghast": {
+    "kind": "boss",
+    "level": 42,
+    "habitat": [
+      "twilightforest:dark_tower"
+    ],
+    "lore": "The Ur-Ghast is the mother of the dark tower's ghasts, and it weeps fire.",
+    "behaviour": "Boss: fires volleys of fireballs and summons ghastlings; the tower's traps feed it. Drops carminite, fiery tears and its trophy."
+  },
+  "twilightforest:alpha_yeti": {
+    "kind": "boss",
+    "level": 40,
+    "habitat": [
+      "twilightforest:yeti_cave"
+    ],
+    "lore": "The Alpha Yeti rules the yeti cave and brings its ceiling down on you.",
+    "behaviour": "Boss: throws ice, grabs and slams, and shakes ice from the ceiling. Drops alpha yeti fur, ice bombs and its trophy."
+  },
+  "twilightforest:snow_queen": {
+    "kind": "boss",
+    "level": 46,
+    "habitat": [
+      "twilightforest:aurora_palace"
+    ],
+    "lore": "The Snow Queen sits at the top of the aurora palace and freezes the air around her.",
+    "behaviour": "Boss: summons ice crystals, hurls ice and drains. Drops packed ice, snowballs and her trophy."
+  }
+}

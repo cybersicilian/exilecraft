@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "tag": "culturaldelights:corn_kernels"
+  },
+  "result": {
+    "id": "culturaldelights:popcorn"
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

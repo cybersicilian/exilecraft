@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:underzealot",
+  "kind": "monster",
+  "act": 6,
+  "habitat": [
+    "alexscaves:forlorn_hollows"
+  ],
+  "drops": "alexscaves:entities/underzealot",
+  "lore": "exile_core.bestiary.alexscaves.underzealot.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.underzealot.behaviour"
+}

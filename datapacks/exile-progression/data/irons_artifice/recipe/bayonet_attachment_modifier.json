@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:ingots/iron"
+    },
+    "*": {
+      "item": "irons_artifice:simple_mechanical_components"
+    }
+  },
+  "pattern": [
+    "*",
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:bayonet_attachment_modifier"
+  }
+}

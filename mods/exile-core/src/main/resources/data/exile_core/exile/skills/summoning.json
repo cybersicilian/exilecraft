@@ -1,7 +1,7 @@
 {
   "skill": "summoning",
   "area": "fight",
-  "trained_by": "Commanding constructs and sentries in a fight",
+  "trained_by": "Commanding constructs, whips and sentries in a fight",
   "stations": "None",
   "root": {
     "name": "Summoning",
@@ -115,37 +115,37 @@
       ]
     },
     {
-      "id": "sentry",
-      "name": "Sentry",
+      "id": "keeper",
+      "name": "Keeper",
       "nodes": [
         {
-          "id": "totem",
-          "name": "Totem",
-          "text": "place a sentry where you stand",
+          "id": "pack_up",
+          "name": "Pack Up",
+          "text": "pick a placed sentry up whole, deck and all",
           "level": 15
         },
         {
-          "id": "mounts",
-          "name": "Mounts",
-          "text": "sentries go on walls and ceilings",
+          "id": "tripline",
+          "name": "Tripline",
+          "text": "wire a sentry to a tripwire so it fires only when the wire is crossed",
           "level": 30
         },
         {
           "id": "relay",
           "name": "Relay",
-          "text": "a sentry repeats the last spell you cast",
+          "text": "two sentries in sight of each other share targets",
           "level": 50
         },
         {
-          "id": "pickup",
-          "name": "Pickup",
-          "text": "lift and replace a sentry without breaking it",
+          "id": "carried_post",
+          "name": "Carried Post",
+          "text": "mount a sentry on a construct, which carries it",
           "level": 70
         },
         {
-          "id": "linked_grid",
-          "name": "Linked Grid",
-          "text": "wired sentries share targets and fire together",
+          "id": "standing_guard",
+          "name": "Standing Guard",
+          "text": "your sentries stay out when you leave and hold the spot until you return",
           "level": 90
         }
       ]

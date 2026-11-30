@@ -1,7 +1,9 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
+import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
@@ -25,6 +27,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 final class HedgeHutBuilder {
     static final ResourceKey<LootTable> LOOT = ResourceKey.create(Registries.LOOT_TABLE, ExileWilderness.id("chests/hedge_hut"));
     static final int DECK = 2;
+    static final ResourceLocation STYLE = DecorStyles.RUSTIC;
 
     private HedgeHutBuilder() {
     }
@@ -33,6 +36,8 @@ final class HedgeHutBuilder {
         BlockState planks = Blocks.SPRUCE_PLANKS.defaultBlockState();
         BlockState post = Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState();
         BlockState stilt = Blocks.MANGROVE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+
+        BlockState roof = pl.decor(STYLE, "roof", null, rnd, Blocks.SPRUCE_STAIRS.defaultBlockState());
 
         Ruin.clear(pl, -4, DECK, -4, 4, DECK + 8, 6);
 
@@ -76,7 +81,12 @@ final class HedgeHutBuilder {
                     }
                     boolean door = z == 3 && x == 0 && y <= DECK + 2;
                     boolean window = y == DECK + 2 && ((edgeX && z == 0) || (z == -3 && x == 0));
-                    if (door || window) {
+                    if (door) {
+                        continue;
+                    }
+                    if (window) {
+                        pl.decor(STYLE, "window", x, y, z, edgeX ? (x < 0 ? Direction.WEST : Direction.EAST) : Direction.NORTH, rnd,
+                                Blocks.AIR.defaultBlockState());
                         continue;
                     }
                     pl.set(x, y, z, planks);
@@ -88,9 +98,9 @@ final class HedgeHutBuilder {
             int y = DECK + 4 + (4 - Math.abs(z)) / 2;
             for (int x = -4; x <= 4; x++) {
                 if (z == 0) {
-                    pl.set(x, y, z, Blocks.DARK_OAK_PLANKS.defaultBlockState());
+                    pl.decor(STYLE, "roof_ridge", x, y, z, null, rnd, Blocks.DARK_OAK_PLANKS.defaultBlockState());
                 } else {
-                    pl.set(x, y, z, Ruin.stair(pl, Blocks.SPRUCE_STAIRS.defaultBlockState(), z < 0 ? Direction.SOUTH : Direction.NORTH, false));
+                    pl.set(x, y, z, Ruin.stair(pl, roof, z < 0 ? Direction.SOUTH : Direction.NORTH, false));
                 }
             }
             for (int yy = DECK + 4; yy < y; yy++) {
@@ -106,16 +116,22 @@ final class HedgeHutBuilder {
                 : Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, level));
         pl.loot(2, DECK + 1, -2, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), LOOT, rnd);
         Ruin.lectern(pl, 2, DECK + 1, 1, Direction.WEST, LandmarkLore.hedgeNotes(piece, RandomSource.create(piece.seed)));
-        pl.set(-2, DECK + 1, 1, Blocks.CRAFTING_TABLE.defaultBlockState());
+        pl.decor(STYLE, "desk", -2, DECK + 1, 1, Direction.EAST, rnd, Blocks.CRAFTING_TABLE.defaultBlockState());
+        pl.decor(STYLE, "chair", -1, DECK + 1, 1, Direction.WEST, rnd, Blocks.SPRUCE_STAIRS.defaultBlockState());
+        pl.furnish(STYLE, "shelf", -2, DECK + 3, -1, Direction.EAST, rnd);
+        pl.decor(STYLE, "store", 1, DECK + 1, -2, null, rnd, Blocks.BARREL.defaultBlockState());
+        pl.decor(STYLE, "pot", 2, DECK + 1, 2, null, rnd, Blocks.DECORATED_POT.defaultBlockState());
         BlockState[] pots = {Blocks.POTTED_RED_MUSHROOM.defaultBlockState(), Blocks.POTTED_BROWN_MUSHROOM.defaultBlockState(),
                 Blocks.POTTED_BLUE_ORCHID.defaultBlockState(), Blocks.POTTED_FERN.defaultBlockState(), Blocks.POTTED_DEAD_BUSH.defaultBlockState()};
         pl.set(-2, DECK + 1, 2, pots[rnd.nextInt(pots.length)]);
         pl.set(-1, DECK + 1, -2, pots[rnd.nextInt(pots.length)]);
-        pl.set(0, DECK + 1, -2, Blocks.CANDLE.defaultBlockState().setValue(BlockStateProperties.CANDLES, 1 + rnd.nextInt(4)));
-        pl.set(0, DECK + 4, 0, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
-        pl.set(0, DECK + 1, 0, Blocks.BROWN_CARPET.defaultBlockState());
+        pl.decor(STYLE, "lamp_table", 0, DECK + 1, -2, null, rnd,
+                Blocks.CANDLE.defaultBlockState().setValue(BlockStateProperties.CANDLES, 1 + rnd.nextInt(4)));
+        pl.decor(STYLE, "lamp_hanging", 0, DECK + 4, 0, null, rnd, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
+        pl.decor(STYLE, "rug", 0, DECK + 1, 0, null, rnd, Blocks.BROWN_CARPET.defaultBlockState());
+        Ruin.door(pl, STYLE, 0, DECK + 1, 3, Direction.SOUTH, rnd);
         // Porch rail.
-        BlockState fence = Blocks.SPRUCE_FENCE.defaultBlockState();
+        BlockState fence = pl.decor(STYLE, "rail", null, rnd, Blocks.SPRUCE_FENCE.defaultBlockState());
         pl.set(-2, DECK + 1, 5, Ruin.joined(pl, fence, Direction.NORTH));
         pl.set(-2, DECK + 1, 4, Ruin.joined(pl, fence, Direction.SOUTH));
         pl.set(2, DECK + 1, 5, Ruin.joined(pl, fence, Direction.NORTH));

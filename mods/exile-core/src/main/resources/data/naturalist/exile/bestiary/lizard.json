@@ -1,0 +1,22 @@
+{
+  "entity": "naturalist:lizard",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert",
+    "#c:is_swamp",
+    "#minecraft:is_forest",
+    "#minecraft:is_jungle",
+    "#minecraft:is_savanna",
+    "minecraft:desert",
+    "minecraft:mangrove_swamp",
+    "minecraft:swamp"
+  ],
+  "drops": "naturalist:entities/lizard",
+  "lore": "exile_core.bestiary.naturalist.lizard.lore",
+  "behaviour": "exile_core.bestiary.naturalist.lizard.behaviour",
+  "weaknesses": [
+    "cold"
+  ]
+}

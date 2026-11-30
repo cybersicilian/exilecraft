@@ -1,0 +1,19 @@
+{
+  "key": {
+    "#": {
+      "item": "minecraft:snow_block"
+    },
+    "$": {
+      "tag": "c:stones"
+    }
+  },
+  "pattern": [
+    "#$",
+    "$#"
+  ],
+  "result": {
+    "count": 4,
+    "id": "goety:snow_bricks"
+  },
+  "type": "minecraft:crafting_shaped"
+}

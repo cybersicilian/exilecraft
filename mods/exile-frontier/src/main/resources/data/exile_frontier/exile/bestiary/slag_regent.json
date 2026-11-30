@@ -1,0 +1,19 @@
+{
+  "entity": "exile_frontier:slag_regent",
+  "kind": "boss",
+  "act": 5,
+  "level": 50,
+  "habitat": ["minecraft:the_nether"],
+  "drops": "exile_frontier:entities/slag_regent",
+  "weaknesses": ["cold", "ranged"],
+  "resistances": ["fire", "blunt"],
+  "lore": "exile_frontier.bestiary.slag_regent.lore",
+  "behaviour": "exile_frontier.bestiary.slag_regent.behaviour",
+  "stages": [
+    {"at": 1, "reveals": ["name", "sketch"]},
+    {"at": 2, "reveals": ["habitat", "level", "health"]},
+    {"at": 3, "reveals": ["drops"]},
+    {"at": 5, "reveals": ["weaknesses", "resistances", "behaviour"]},
+    {"at": 8, "reveals": ["lore"]}
+  ]
+}

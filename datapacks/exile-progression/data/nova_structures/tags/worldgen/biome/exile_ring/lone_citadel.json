@@ -1,0 +1,22 @@
+{
+  "_comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): nova_structures:lone_citadel's own biomes from the Hardlands ring outward (Act 5); optional entries, so a biome a run lacks never breaks the load.",
+  "replace": true,
+  "values": [
+    {
+      "id": "minecraft:snowy_plains",
+      "required": false
+    },
+    {
+      "id": "minecraft:snowy_taiga",
+      "required": false
+    },
+    {
+      "id": "terralith:snowy_badlands",
+      "required": false
+    },
+    {
+      "id": "terralith:snowy_shield",
+      "required": false
+    }
+  ]
+}

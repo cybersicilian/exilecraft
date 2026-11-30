@@ -1,0 +1,108 @@
+{
+  "values": [
+    {
+      "id": "tide:alpha_fish",
+      "required": false
+    },
+    {
+      "id": "tide:amber_rockfish",
+      "required": false
+    },
+    {
+      "id": "tide:bedrock_bug",
+      "required": false
+    },
+    {
+      "id": "tide:blue_neonfish",
+      "required": false
+    },
+    {
+      "id": "tide:chorus_cod",
+      "required": false
+    },
+    {
+      "id": "tide:darkness_eater",
+      "required": false
+    },
+    {
+      "id": "tide:deep_blue",
+      "required": false
+    },
+    {
+      "id": "tide:dragon_fish",
+      "required": false
+    },
+    {
+      "id": "tide:dutchman_sock",
+      "required": false
+    },
+    {
+      "id": "tide:elytrout",
+      "required": false
+    },
+    {
+      "id": "tide:ender_glider",
+      "required": false
+    },
+    {
+      "id": "tide:enderfin",
+      "required": false
+    },
+    {
+      "id": "tide:endergazer",
+      "required": false
+    },
+    {
+      "id": "tide:incandescent_larva",
+      "required": false
+    },
+    {
+      "id": "tide:judgment_fish",
+      "required": false
+    },
+    {
+      "id": "tide:mantyvern",
+      "required": false
+    },
+    {
+      "id": "tide:nephrosilu",
+      "required": false
+    },
+    {
+      "id": "tide:pale_clubfish",
+      "required": false
+    },
+    {
+      "id": "tide:pentapus",
+      "required": false
+    },
+    {
+      "id": "tide:red_40",
+      "required": false
+    },
+    {
+      "id": "tide:shadow_shark",
+      "required": false
+    },
+    {
+      "id": "tide:sleepy_carp",
+      "required": false
+    },
+    {
+      "id": "tide:snatcher_squid",
+      "required": false
+    },
+    {
+      "id": "tide:vengeance",
+      "required": false
+    },
+    {
+      "id": "tide:violet_carp",
+      "required": false
+    },
+    {
+      "id": "tide:voidseeker",
+      "required": false
+    }
+  ]
+}

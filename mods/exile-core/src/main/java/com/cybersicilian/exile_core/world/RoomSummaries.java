@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.world;
 
+import com.cybersicilian.exile.rules.BlockGrid;
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.RoomScan;
 import com.cybersicilian.exile.rules.RoomSummary;
@@ -29,6 +30,27 @@ public final class RoomSummaries {
 
     private RoomSummaries() {}
 
+    /**
+     * The room around {@code pos} (a machine's or a block's place): scanned from the cell itself if open, else from the
+     * first open cell beside it, above first. Null when no cell beside it is open.
+     */
+    public static RoomSummary around(Level level, BlockPos pos) {
+        LevelBlockGrid grid = new LevelBlockGrid(level);
+        BlockPos start = openCellAt(grid, pos);
+        if (start == null) return null;
+        return of(level, RoomScan.scan(grid, new Pos(start.getX(), start.getY(), start.getZ()), RoomScan.DEFAULT_MAX_VOLUME));
+    }
+
+    private static BlockPos openCellAt(LevelBlockGrid grid, BlockPos pos) {
+        if (grid.kind(pos.getX(), pos.getY(), pos.getZ()) == BlockGrid.Kind.OPEN) return pos;
+        Direction[] order = {Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN};
+        for (Direction d : order) {
+            BlockPos n = pos.relative(d);
+            if (grid.kind(n.getX(), n.getY(), n.getZ()) == BlockGrid.Kind.OPEN) return n;
+        }
+        return null;
+    }
+
     public static RoomSummary of(Level level, RoomScan.Room room) {
         Map<String, Integer> furniture = new HashMap<>();
         Map<String, Integer> hints = new HashMap<>();
@@ -41,10 +63,12 @@ public final class RoomSummaries {
         Set<BlockPos> shell = new HashSet<>();
         long lightSum = 0;
         int crops = 0;
+        RoomClimates.Tally climate = new RoomClimates.Tally(level);
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (Pos p : room.interior()) {
             at.set(p.x(), p.y(), p.z());
             BlockState s = level.getBlockState(at);
+            climate.interior(at, s);
             lightSum += level.getBrightness(LightLayer.BLOCK, at);
             if (s.getBlock() instanceof CropBlock || s.is(Blocks.FARMLAND)) crops++;
             if ((s.hasBlockEntity() && !s.is(BlockTags.BEDS)) || s.is(WORK_BLOCKS)) work.add(BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString());
@@ -52,6 +76,7 @@ public final class RoomSummaries {
                 BlockPos n = at.relative(d);
                 if (!room.interior().contains(new Pos(n.getX(), n.getY(), n.getZ())) && shell.add(n)) {
                     BlockState w = level.getBlockState(n);
+                    climate.shell(n, w);
                     if (!w.isAir()) materials.merge(BuiltInRegistries.BLOCK.getKey(w.getBlock()).getPath(), 1, Integer::sum);
                     if (w.is(Blocks.FARMLAND)) crops++;
                 }
@@ -59,6 +84,6 @@ public final class RoomSummaries {
         }
         int light = room.interior().isEmpty() ? 0 : (int) (lightSum / room.interior().size());
         return new RoomSummary(room.volume(), furniture, hints, materials, work, light, room.windows(),
-                room.doors().size(), crops);
+                room.doors().size(), crops, climate.effects(room, crops));
     }
 }

@@ -1,0 +1,21 @@
+{
+  "type": "cucumber:shaped_tag",
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "exile_core:salt"
+    }
+  ],
+  "pattern": [
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:salt_essence"
+    }
+  },
+  "result": {
+    "tag": "c:dusts/salt",
+    "count": 8
+  }
+}

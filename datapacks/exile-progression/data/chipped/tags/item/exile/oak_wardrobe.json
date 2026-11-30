@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:oak_wardrobe",
+      "required": false
+    },
+    {
+      "id": "mcwfurnitures:oak_wardrobe",
+      "required": false
+    }
+  ]
+}

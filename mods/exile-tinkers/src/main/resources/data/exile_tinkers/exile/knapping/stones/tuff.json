@@ -1,0 +1,8 @@
+{
+  "items": [
+    "exile_tinkers:loose_tuff"
+  ],
+  "knappable": false,
+  "display": "minecraft:tuff",
+  "hammer_uses": 24
+}

@@ -1,5 +1,6 @@
 package rearth.oritech.block.entity.arcane;
 
+import rearth.oritech.util.Cues;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
@@ -248,14 +249,14 @@ public class SpawnerControllerBlockEntity extends BaseSoulCollectionEntity imple
     public void onBlockInteracted(Player player) {
         
         if (mobNbt.isEmpty()) {
-            player.sendSystemMessage(Component.translatable("message.oritech.spawner.no_mob"));
+            Cues.no(player, worldPosition);
             return;
         }
         
         reloadCage(player);
         
         if (hasCage)
-            player.sendSystemMessage(Component.translatable("tooltip.oritech.spawner.collected_souls", collectedSouls, maxSouls));
+            Cues.glance(player, worldPosition, "LIFE", collectedSouls / (double) Math.max(1, maxSouls));
     }
     
     private void reloadCage(@Nullable Player player) {
@@ -284,7 +285,7 @@ public class SpawnerControllerBlockEntity extends BaseSoulCollectionEntity imple
         }
         
         if (!hasCage && player != null) {
-            player.sendSystemMessage(Component.translatable("message.oritech.spawner.no_cage"));
+            Cues.no(player, worldPosition);
         }
         
         this.setChanged();

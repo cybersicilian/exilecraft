@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XDX",
+    "DID",
+    "XDX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:plates/iron"
+    },
+    "D": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "weather2:tornado_sensor"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "weather2:tornado_siren"
+  }
+}

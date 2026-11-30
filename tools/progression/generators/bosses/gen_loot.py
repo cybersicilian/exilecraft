@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# NOTE (2026-11-29): L_Ender's Cataclysm left the pack. This generator still emits its rows; do not rerun it
+# until the boss-ladder rework replaces them. bosses.csv is now edited directly.
+# Its rules (rewrite_table, Ctx, SIG, CUSTOM) are shared: tools/progression/structure_loot.py rebuilds every
+# structure's chest loot with them, by ring and dimension, and is the one writer of those tables.
 """Bosses family: write act-appropriate loot table overrides, recipe removals and rewrites, and biome tags into
 datapacks/exile-progression. Run from anywhere; writes into the repo. Re-runnable (overwrites its own files)."""
 import json, os, re, fnmatch, copy, sys
@@ -34,7 +38,7 @@ def W(path, obj):
 # ---------------------------------------------------------------- acts of things
 COIN = {0: "copper", 1: "copper", 2: "silver", 3: "silver", 4: "silver", 5: "gold", 6: "gold", 7: "gold"}
 def coin(act):
-    return "exile_commons:%s_coin" % COIN.get(act, "platinum")
+    return "exile_commons:%s_coin" % COIN[act] if act in COIN else "exile_commons:diamond_chip"
 
 def T(tag): return ("tag", tag)
 def I(item): return ("item", item)
@@ -48,7 +52,7 @@ SIG = {
     5: [T("c:ingots/cobalt"), I("minecraft:netherite_scrap"), T("c:ingots/steel"), T("c:nuggets/cobalt")],
     6: [T("c:gems/diamond"), I("minecraft:echo_shard"), T("c:ingots/cobalt"), T("c:ingots/manyullyn")],
     7: [T("c:ingots/nickel"), T("c:gems/certus_quartz"), T("c:gems/diamond"), T("c:ingots/hepatizon")],
-    8: [T("c:ingots/platinum"), I("minecraft:shulker_shell"), I("minecraft:ender_pearl"), I("cataclysm:enderite_ingot")],
+    8: [T("c:ingots/platinum"), I("minecraft:shulker_shell"), I("minecraft:ender_pearl"), I("minecraft:chorus_fruit")],
 }
 
 ACT = {}
@@ -66,7 +70,8 @@ CUT_ITEMS = set("experience_bottle".split())  # no vanilla XP (rule 8)
 EMERALD = {"emerald": (1, 3), "emerald_block": (3, 6), "emerald_ore": (1, 2), "deepslate_emerald_ore": (1, 2)}
 
 VANILLA_GEAR_RE = re.compile(r"^(wooden|stone|iron|golden|diamond|netherite|leather|chainmail|turtle)_(sword|axe|pickaxe|shovel|hoe|helmet|chestplate|leggings|boots|horse_armor)$")
-VANILLA_GEAR = {"fishing_rod", "bow", "crossbow", "trident", "shield", "mace", "elytra", "netherite_upgrade_smithing_template", "turtle_helmet", "wolf_armor"}
+VANILLA_GEAR = {"fishing_rod", "bow", "crossbow", "trident", "shield", "mace", "elytra", "netherite_upgrade_smithing_template", "turtle_helmet", "wolf_armor",
+                "arrow", "spectral_arrow", "tipped_arrow"}  # vanilla arrows are hidden: Tinkers arrows replace them (vanilla ledger)
 CATA_GEAR = set("""ancient_spear astrape athame azure_sea_shield black_steel_axe black_steel_hoe black_steel_pickaxe black_steel_shovel
 black_steel_sword black_steel_targe bloom_stone_pauldrons bone_reptile_chestplate bone_reptile_helmet brontes bulwark_of_the_flame ceraunus
 coral_bardiche coral_spear cursed_bow cursium_boots cursium_chestplate cursium_helmet cursium_leggings cursium_upgrade_smithing_template
@@ -100,7 +105,24 @@ def is_gear(i):
     if ns == "mowziesmobs": return p in MOWZIE_GEAR
     return False
 
+# The progression ledger as Exile Core ships it (item id -> (act, change)); empty unless a tool calls load_ledger().
+# When loaded it decides an item's act and whether it is cut, ahead of the hand lists above.
+LEDGER = {}
+
+def load_ledger(progression_dir):
+    import glob as _glob
+    for f in sorted(_glob.glob(os.path.join(progression_dir, "*.json"))):
+        for e in json.load(open(f)).get("entries", []):
+            if isinstance(e.get("act"), int):
+                LEDGER[e["id"]] = (e["act"], e.get("change", "keep"))
+    return LEDGER
+
+def is_cut(i):
+    return LEDGER.get(i, (0, ""))[1] == "cut"
+
 def act_of(i):
+    if i in LEDGER:
+        return LEDGER[i][0]
     ns, p = i.split(":", 1)
     if ns == "minecraft":
         return ACT.get(p, 0)
@@ -169,6 +191,9 @@ def rewrite_entry(e, ctx):
         return e
     if t != "item":
         return e
+    for f in e.get("functions", []):  # a container's contents (set_contents: bundles, shulker boxes) follow the rules too
+        if isinstance(f.get("entries"), list):
+            f["entries"] = [rewrite_entry(x, ctx) for x in f["entries"]]
     i = norm(e["name"]); e["name"] = i
     ns, p = i.split(":", 1)
     c = count_of(e)
@@ -189,9 +214,16 @@ def rewrite_entry(e, ctx):
     if p.endswith("_spawn_egg") or i in ("minecraft:jigsaw", "minecraft:command_block", "minecraft:structure_block"):
         ctx.changes.append("technical " + i)
         return {"type": "minecraft:empty", **({"weight": w} if w is not None else {})}
+    if is_cut(i):  # cut from play (ledger): the act's materials take its slot, so the chest keeps its odds
+        ctx.k += 1; ctx.changes.append("cut " + i)
+        return sig_entry(ctx.act, w, ctx.k, c)
     if i == "minecraft:enchanted_book":
         ctx.changes.append("enchanted book->book")
         return mk("item", "minecraft:book", w, c)
+    if i in POTIONS and any(f.get("function", "").endswith("set_potion") and f.get("id") != "minecraft:water"
+                            for f in e.get("functions", [])):
+        ctx.changes.append("brewed potion cut")  # no vanilla brewed potions (vanilla family); water bottles stay
+        return {"type": "minecraft:empty", **({"weight": w} if w is not None else {})}
     if act_of(i) > ctx.act:
         ctx.k += 1; ctx.changes.append("late " + i)
         return sig_entry(ctx.act, w, ctx.k, c)
@@ -203,6 +235,7 @@ def rewrite_entry(e, ctx):
         if not keep: e.pop("functions")
     return e
 ENCHANT_FNS = {"enchant_randomly", "enchant_with_levels", "set_enchantments"}
+POTIONS = {"minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_potion"}
 
 def rewrite_table(tbl, ctx):
     tbl = copy.deepcopy(tbl)
@@ -232,6 +265,8 @@ RULES = [  # (glob, act) first match wins
     ("create_ltab:normal/legend_loot", 2), ("create_ltab:normal/rare_loot", 1), ("create_ltab:normal/*", 0),
     ("create_ltab:desert/*", 3), ("create_ltab:snow/*", 1), ("create_ltab:water/*", 1), ("create_ltab:nether/*", 4),
     ("create_ltab:evoker_*", 2),
+    # Abridged (2026-11-29) is not in the index: its two chests were rewritten with tools/progression/rewrite_loot.py
+    ("abridged:chests/pillager_bridge", 1), ("abridged:chests/badlands_mining", 3),
 ]
 def table_act(tid):
     for g, a in RULES:

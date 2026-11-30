@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "createdieselgenerators:asphalt_block",
+      "required": false
+    }
+  ]
+}

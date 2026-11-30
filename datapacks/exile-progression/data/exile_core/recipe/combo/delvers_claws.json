@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "artifacts"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_commons"
+    }
+  ],
+  "type": "exile_core:accessory_combo",
+  "combo": "exile_core:combo/delvers_claws",
+  "parts": [
+    "artifacts:digging_claws",
+    "artifacts:night_vision_goggles"
+  ],
+  "cost": [
+    {
+      "item": "exile_commons:silver_coin"
+    },
+    {
+      "tag": "c:ingots/electrum"
+    }
+  ]
+}

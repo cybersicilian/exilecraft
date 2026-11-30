@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
+# RETIRED (2026-11-29): L_Ender's Cataclysm left the pack and this generator still emits its rows.
+# docs/progression/ledger/bosses.csv is the source now and is edited by hand; the Frontier bosses' rows
+# (#181) are added there as their items land. Kept for reference only.
 """Bosses family ledger: docs/progression/ledger/bosses.csv (globs first, specific rows after: later rows win)."""
-import csv, json, os
+import csv, json, os, sys
+if __name__ == "__main__" and "--force" not in sys.argv:
+    sys.exit("gen_ledger.py is retired: edit docs/progression/ledger/bosses.csv directly (see the note at the top).")
 REPO = "/home/user/friendsgiving-mc-27"
 OUT = os.path.join(REPO, "docs/progression/ledger/bosses.csv")
 COLS = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]
@@ -325,7 +330,6 @@ YUNG = [
  ("betteroceanmonuments", 5, "Ocean monuments, deep ocean (min ring Hardlands, ring edit)", "the Elder Guardian is an Act 5 Overworld boss (vehicles' turret capacitors), guardians its adds; chest loot stays prismarine (Act 3)"),
  ("betterfortresses", 4, "Nether fortresses", "Act 4 like vanilla's nether_bridge table; the Wither altar sits in one (Act 7); frames hold no weapons"),
  ("betterendisland", 8, "The End's main island and the Dragon's tower", "no loot of its own"),
- ("yungsbridges", 0, "Bridges over rivers", "no loot"),
  ("yungsextras", 3, "Desert wells, swamp and desert decorations", "emeralds to coins"),
 ]
 for mod, a, where, note in YUNG:
@@ -333,6 +337,10 @@ for mod, a, where, note in YUNG:
       "datapack" if mod not in ("yungsbridges", "betterendisland") else "none", notes=note)
     if mod not in ("yungsbridges", "betterendisland", "bettermineshafts"):
         R(mod, "loot:" + mod + ":*", where.split(",")[0] + " loot", "loot", a, where, "loot", "datapack", notes="no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped")
+# Abridged replaced YUNG's Bridges (Ian, 2026-11-29). Two of its eleven bridges keep a chest (#596).
+R("abridged", "structure:abridged:*", "Bridges over creeks, rivers and canyons", "structure", 0, "Bridges over creeks, rivers and canyons", "keep", "none", notes="replaces YUNG's Bridges; placement on Tectonic terrain to check (#596)")
+R("abridged", "loot:abridged:chests/pillager_bridge", "Pillager bridge chest", "loot", 1, "Pillager-held canyon bridges", "loot", "datapack", notes="rewritten by tools/progression/rewrite_loot.py: crossbow and trim template to act-1 ingots, emeralds to copper coins, book unenchanted (#596)")
+R("abridged", "loot:abridged:chests/badlands_mining", "Badlands mining bridge chest", "loot", 3, "Badlands canyons, Frontier ring", "loot", "datapack", notes="rewritten by tools/progression/rewrite_loot.py: iron pickaxe and trim template to act-3 materials, book unenchanted (#596)")
 IR = [("dead_king", "The Dead King", "Catacombs throne room (min ring Hardlands)", "the phylactery re-summons him",
        "necrotic bone (Tinkers material) 4-8, gold coins 8-14, arcane essence; core and trophy part are hooks"),
       ("fire_boss", "Echo of Tyros", "the Citadel, Nether (bastion biomes)", "the Cinderous Soulcaller",

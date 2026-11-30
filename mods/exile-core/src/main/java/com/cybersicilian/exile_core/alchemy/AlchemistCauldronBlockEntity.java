@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.alchemy.AlchemyBrew;
 import com.cybersicilian.exile.rules.alchemy.AlchemyCauldron;
@@ -40,7 +41,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * is rebuilt from them by the rules' replay, so saving them is saving the brew), who steers (their level and perks
  * are fixed for the brew), and bottling. The client gets only a view of the map, already fogged for the steersman.
  */
-public class AlchemistCauldronBlockEntity extends BlockEntity {
+public class AlchemistCauldronBlockEntity extends BlockEntity implements KeepsState {
     private String mapId;
     private List<AlchemyStep> savedSteps = new ArrayList<>();
     private AlchemySkill.Brewer brewer = AlchemySkill.Brewer.of(1);
@@ -52,6 +53,8 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
     private int viewerLevel = 1;
     private final Set<String> viewerElements = new LinkedHashSet<>();
     private long lastDropTick;
+    /** Thirds of plain water left for the vanilla uses (bottles, washing); a full fill is three. */
+    private int waterLevels;
     private AlchemyCauldron cauldron;
     /** Client only: what the renderer draws. */
     private CauldronView view = CauldronView.EMPTY;
@@ -74,9 +77,14 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
         if (cauldron == null) {
             AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
             if (entry == null) return null;
-            cauldron = AlchemyCauldron.replay(entry.map(), AlchemyEffects.CFG, brewer, savedSteps, AlchemyTables::ingredient);
+            cauldron = AlchemyCauldron.replay(map(entry), AlchemyEffects.CFG, brewer, savedSteps, AlchemyTables::ingredient);
         }
         return cauldron;
+    }
+
+    /** The base's map as this vessel reaches it: a clay cauldron only reaches the middle. */
+    private AlchemyMap map(AlchemyTables.MapEntry entry) {
+        return AlchemistCauldronBlock.vessel(getBlockState()).map(entry.map());
     }
 
     // --- actions (server) ------------------------------------------------------------------------------------
@@ -85,6 +93,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
         if (hasLiquid()) return false;
         reset();
         mapId = entry.map().id();
+        waterLevels = WATER_FULL;
         seed = level == null ? 0 : level.getRandom().nextLong();
         see(player);
         changed();
@@ -99,7 +108,50 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
         fromCard = false;
         vialsLeft = -1;
         xpPaid = false;
+        waterLevels = 0;
         changed();
+    }
+
+    // --- the old cauldron's uses, on plain water ---------------------------------------------------------------
+
+    public static final int WATER_FULL = 3;
+
+    /** Water with nothing added yet: it still serves as a cauldron of water (bottles, buckets, washing). */
+    public boolean plainWater() {
+        if (!"water".equals(mapId) || bottling()) return false;
+        AlchemyCauldron c = cauldron();
+        return c != null && c.isEmpty();
+    }
+
+    public int waterLevels() { return waterLevels; }
+
+    /** Takes a third of the plain water; the last third empties the cauldron. */
+    public void drawWater() {
+        waterLevels--;
+        if (waterLevels <= 0) reset();
+        else changed();
+    }
+
+    /** Fills plain water back to the brim (a water bucket); false when it is already full. */
+    public boolean topUp() {
+        if (!plainWater() || waterLevels >= WATER_FULL) return false;
+        waterLevels = WATER_FULL;
+        changed();
+        return true;
+    }
+
+    /** Pours a bottle of water in: fills an empty cauldron a third, or tops plain water up. False when full or brewing. */
+    public boolean pourWater(AlchemyTables.MapEntry water, ServerPlayer player) {
+        if (!hasLiquid()) {
+            fill(water, player);
+            waterLevels = 1;
+            changed();
+            return true;
+        }
+        if (!plainWater() || waterLevels >= WATER_FULL) return false;
+        waterLevels++;
+        changed();
+        return true;
     }
 
     /** Fixes the steersman's level and perks for this brew at its first step, so replays stay exact. */
@@ -284,7 +336,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
         brewerLocked = true;
         see(player);
         AlchemyTables.MapEntry entry = AlchemyTables.map(mapId);
-        cauldron = rc.repeat(entry.map(), AlchemyEffects.CFG, brewer, AlchemyTables::ingredient);
+        cauldron = rc.repeat(map(entry), AlchemyEffects.CFG, brewer, AlchemyTables::ingredient);
         fromCard = true;
         changed();
         return cauldron.result().isPresent() ? null : Component.translatable("exile_core.alchemy.card_failed");
@@ -325,6 +377,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
         tag.putInt("vials", vialsLeft);
         tag.putBoolean("paid", xpPaid);
         tag.putLong("seed", seed);
+        tag.putInt("water", waterLevels);
         tag.putInt("viewLevel", viewerLevel);
         ListTag els = new ListTag();
         for (String e : viewerElements) els.add(StringTag.valueOf(e));
@@ -355,6 +408,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
         vialsLeft = tag.contains("vials") ? tag.getInt("vials") : -1;
         xpPaid = tag.getBoolean("paid");
         seed = tag.getLong("seed");
+        waterLevels = tag.contains("water") ? tag.getInt("water") : WATER_FULL;
         viewerLevel = tag.contains("viewLevel") ? tag.getInt("viewLevel") : 1;
         viewerElements.clear();
         ListTag els = tag.getList("viewElements", Tag.TAG_STRING);
@@ -424,6 +478,7 @@ public class AlchemistCauldronBlockEntity extends BlockEntity {
         }
         v.put("far", new IntArrayTag(far));
         v.putInt("effects", c.landings().size());
+        v.putInt("water", plainWater() ? Math.max(1, waterLevels) : WATER_FULL);
         return v;
     }
 

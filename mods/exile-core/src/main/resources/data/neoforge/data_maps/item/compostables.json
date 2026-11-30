@@ -1,6 +1,17 @@
 {
   "replace": false,
   "values": {
-    "minecraft:chorus_flower": { "chance": 0.65 }
+    "minecraft:chorus_flower": {
+      "chance": 0.65
+    },
+    "exile_core:night_soil": {
+      "chance": 1.0
+    },
+    "exile_core:rot": {
+      "chance": 0.85
+    },
+    "exile_tinkers:bark_strip": {
+      "chance": 0.3
+    }
   }
 }

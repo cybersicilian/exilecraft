@@ -1,7 +1,7 @@
 {
   "title": "Starfall Wiki",
   "tagline": "The field wiki of the Friendsgiving 2027 pack",
-  "design_doc": "https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep",
+  "design_doc": "https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm",
   "compendium": "https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m",
   "gallery": "https://claude.ai/artifact/AeDEpHVCRMw4ndtsvEsoJ7",
   "design_src": "../encyclopedia/src",
@@ -86,6 +86,366 @@
       "image": "../encyclopedia/plates/scorchsteel-ingot.jpg",
       "caption": "Approved concept: blackened steel with molten cracks."
     }
+  },
+  "looks": {
+    "_about": "How code-drawn entities look in game, for their wiki icon when no model or tools/wiki/portraits picture exists: {like: vanilla mob, texture?}, {item: id}, {texture: key}, {face: skin}, {entity: texture} or {as: another page's id}. Keep in step with the mod's renderers.",
+    "exile_frontier:slag_regent": {
+      "like": "blaze"
+    },
+    "exile_frontier:gale_orrery": {
+      "item": "minecraft:clock"
+    },
+    "exile_frontier:orrery_planet": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "minecraft:polar_bear": {
+      "like": "polar_bear",
+      "texture": "minecraft:entity/bear/polarbear"
+    },
+    "minecraft:mooshroom": {
+      "like": "cow",
+      "texture": "minecraft:entity/cow/red_mooshroom"
+    },
+    "minecraft:giant": {
+      "like": "zombie",
+      "texture": "minecraft:entity/zombie/zombie"
+    },
+    "minecraft:magma_cube": {
+      "like": "magma_cube",
+      "texture": "minecraft:entity/slime/magmacube"
+    },
+    "twilightforest:boar": {
+      "like": "pig",
+      "texture": "twilightforest:entity/wildboar"
+    },
+    "twilightforest:hostile_wolf": {
+      "like": "wolf",
+      "texture": "minecraft:entity/wolf/wolf_angry"
+    },
+    "twilightforest:mist_wolf": {
+      "like": "wolf",
+      "texture": "twilightforest:entity/mistwolf"
+    },
+    "twilightforest:winter_wolf": {
+      "like": "wolf",
+      "texture": "twilightforest:entity/winterwolf"
+    },
+    "twilightforest:skeleton_druid": {
+      "like": "skeleton",
+      "texture": "twilightforest:entity/skeletondruid"
+    },
+    "twilightforest:swarm_spider": {
+      "like": "spider",
+      "texture": "twilightforest:entity/swarmspider"
+    },
+    "twilightforest:hedge_spider": {
+      "like": "spider",
+      "texture": "twilightforest:entity/hedgespider"
+    },
+    "twilightforest:king_spider": {
+      "like": "spider",
+      "texture": "twilightforest:entity/kingspider"
+    },
+    "twilightforest:carminite_broodling": {
+      "like": "spider",
+      "texture": "twilightforest:entity/towerbroodling"
+    },
+    "twilightforest:rising_zombie": {
+      "like": "zombie",
+      "texture": "minecraft:entity/zombie/zombie"
+    },
+    "twilightforest:maze_slime": {
+      "like": "slime",
+      "texture": "twilightforest:entity/mazeslime"
+    },
+    "twilightforest:carminite_ghastguard": {
+      "like": "ghast",
+      "texture": "twilightforest:entity/towerghast"
+    },
+    "twilightforest:carminite_ghastling": {
+      "like": "ghast",
+      "texture": "twilightforest:entity/towerghast"
+    },
+    "twilightforest:giant_miner": {
+      "like": "zombie",
+      "texture": "minecraft:entity/player/wide/steve"
+    },
+    "twilightforest:armored_giant": {
+      "like": "zombie",
+      "texture": "minecraft:entity/player/wide/steve"
+    },
+    "twilightforest:death_tome": {
+      "item": "minecraft:writable_book"
+    },
+    "minecraft:lodestone_compass": {
+      "texture": "minecraft:item/compass_16"
+    },
+    "minecraft:scute": {
+      "item": "minecraft:turtle_scute"
+    },
+    "minecraft:potion_lingering": {
+      "item": "minecraft:lingering_potion"
+    },
+    "minecraft:potion_splash": {
+      "item": "minecraft:splash_potion"
+    },
+    "minecraft:smithing_template": {
+      "item": "minecraft:netherite_upgrade_smithing_template"
+    },
+    "minecraft:set_spawn": {
+      "item": "minecraft:red_bed"
+    },
+    "minecraft:sign": {
+      "item": "minecraft:oak_sign"
+    },
+    "minecraft:harming": {
+      "texture": "minecraft:mob_effect/instant_damage"
+    },
+    "minecraft:strong_harming": {
+      "texture": "minecraft:mob_effect/instant_damage"
+    },
+    "minecraft:strong_healing": {
+      "texture": "minecraft:mob_effect/instant_health"
+    },
+    "exile_frontier:cast_copy": {
+      "item": "exile_frontier:scorchsteel_ingot"
+    },
+    "exile_frontier:molten_glob": {
+      "item": "minecraft:magma_cream"
+    },
+    "exile_commons:townsperson": {
+      "face": "exile_frontier:entity/resident/peddler"
+    },
+    "farmersdelight:rotten_tomato": {
+      "item": "farmersdelight:rotten_tomato"
+    },
+    "create:package": {
+      "item": "create:cardboard_package_12x12"
+    },
+    "irons_spellbooks:catacombs_zombie": {
+      "like": "zombie",
+      "texture": "minecraft:entity/zombie/zombie"
+    },
+    "irons_spellbooks:magehunter_vindicator": {
+      "like": "vindicator",
+      "texture": "minecraft:entity/illager/vindicator"
+    },
+    "irons_spellbooks:cursed_armor_stand": {
+      "item": "minecraft:armor_stand"
+    },
+    "gravestone:player_ghost": {
+      "like": "zombie",
+      "texture": "minecraft:entity/player/wide/steve"
+    },
+    "amendments:tool_hook": {
+      "item": "minecraft:tripwire_hook"
+    },
+    "copycats:wrapped_copycat": {
+      "texture": "create:block/copycat_base"
+    },
+    "create:crushing_wheel_controller": {
+      "item": "create:crushing_wheel"
+    },
+    "create:water_wheel_structure": {
+      "item": "create:large_water_wheel"
+    },
+    "dynamictrees:trunk_shell": {
+      "item": "minecraft:oak_log"
+    },
+    "oritech:framed_superconductor": {
+      "item": "oritech:superconductor"
+    },
+    "sophisticatedbackpacks:iron_backpack": {
+      "item": "sophisticatedbackpacks:backpack"
+    },
+    "sophisticatedbackpacks:diamond_backpack": {
+      "item": "sophisticatedbackpacks:backpack"
+    },
+    "sophisticatedbackpacks:netherite_backpack": {
+      "item": "sophisticatedbackpacks:backpack"
+    },
+    "supplementaries:jar_tinted": {
+      "item": "minecraft:tinted_glass"
+    },
+    "tconstruct:slimy_mud_green": {
+      "texture": "tconstruct:block/slime/dirt/earth"
+    },
+    "tconstruct:slimy_mud_blue": {
+      "texture": "tconstruct:block/slime/dirt/sky"
+    },
+    "tconstruct:slimy_mud_magma": {
+      "texture": "tconstruct:block/slime/dirt/ichor"
+    },
+    "apotheosis:invaders": {
+      "as": "minecraft:zombie"
+    },
+    "apotheosis:treasure_goblin": {
+      "item": "apotheosis:gem"
+    },
+    "ars_nouveau:wilden_boss": {
+      "as": "ars_nouveau:wilden_guardian"
+    },
+    "botania:gaia_guardian": {
+      "face": "minecraft:entity/player/wide/steve"
+    },
+    "incendium:hovering_inferno": {
+      "as": "minecraft:blaze"
+    },
+    "integrated_aether:keeper_of_meridian": {
+      "item": "integrated_aether:keepers_seal"
+    },
+    "integrated_aether:keeper_of_suns": {
+      "item": "integrated_aether:keepers_seal"
+    },
+    "integrated_aether:keeper_of_tides": {
+      "item": "integrated_aether:keepers_seal"
+    },
+    "integrated_aether:keeper_of_winds": {
+      "item": "integrated_aether:keepers_seal"
+    },
+    "neovitae:foreman": {
+      "entity": "neovitae:entity/daemonium_doloris"
+    },
+    "ae2:annihilation_plane": {
+      "item": "ae2:annihilation_core"
+    },
+    "ars_nouveau:novice_spell_book": {
+      "item": "ars_nouveau:worn_notebook"
+    },
+    "ars_nouveau:apprentice_spell_book": {
+      "item": "ars_nouveau:worn_notebook"
+    },
+    "ars_nouveau:archmage_spell_book": {
+      "item": "ars_nouveau:worn_notebook"
+    },
+    "ars_nouveau:lava_lily": {
+      "item": "ars_nouveau:lily"
+    },
+    "chemlib:lithium_dust": {
+      "texture": "chemlib:item/compound_dust_layer_0"
+    },
+    "chemlib:lithium_ingot": {
+      "texture": "chemlib:item/tin_ingot"
+    },
+    "chemlib:iridium_plate": {
+      "item": "create:iron_sheet"
+    },
+    "complicated_bees:drone": {
+      "item": "complicated_bees:princess"
+    },
+    "create_mobile_packages:drone_port": {
+      "item": "create_mobile_packages:bee_port"
+    },
+    "create_things_and_misc:diluted_bonemeal_bucket": {
+      "item": "minecraft:milk_bucket"
+    },
+    "exile_core:melon_juice": {
+      "item": "farmersdelight:melon_juice"
+    },
+    "fluid:c:argon": {
+      "texture": "chemlib:item/gas_bucket_layer_0"
+    },
+    "fluid:celestech:argon": {
+      "texture": "chemlib:item/gas_bucket_layer_0"
+    },
+    "fluid:celestech:helium": {
+      "texture": "chemlib:item/gas_bucket_layer_0"
+    },
+    "fluid:celestech:nitrogen": {
+      "texture": "chemlib:item/gas_bucket_layer_0"
+    },
+    "fluid:c:liquid_hydrogen": {
+      "texture": "chemlib:item/gas_bucket_layer_0"
+    },
+    "fluid:c:steam": {
+      "item": "oritech:still_steam_bucket"
+    },
+    "fluid:c:molten_metals": {
+      "item": "minecraft:lava_bucket"
+    },
+    "gnkinetics:planetary_gear_struct": {
+      "item": "gnkinetics:planetary_gear"
+    },
+    "gnkinetics:ring_gear_struct": {
+      "item": "gnkinetics:ring_gear"
+    },
+    "mcwwindows:stripped_crimson_window": {
+      "item": "mcwwindows:crimson_window"
+    },
+    "mcwwindows:stripped_warped_window": {
+      "item": "mcwwindows:warped_window"
+    },
+    "neovitae:essentia_vitae_bucket": {
+      "item": "minecraft:lava_bucket"
+    },
+    "petrolsparts:coaxial_gear": {
+      "item": "create:cogwheel"
+    },
+    "petrolsparts:large_coaxial_gear": {
+      "item": "create:large_cogwheel"
+    },
+    "tconstruct:flint_and_brick": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "exile_tinkers:socket": {
+      "item": "tconstruct:modifier_crystal"
+    },
+    "ars_nouveau:dummy": {
+      "face": "minecraft:entity/player/wide/steve"
+    },
+    "botania:diluted_ender_essence_cloud": {
+      "item": "botania:diluted_ender_essence"
+    },
+    "botania:pure_ender_essence_cloud": {
+      "item": "botania:pure_ender_essence"
+    },
+    "botania:ender_essence_flask": {
+      "texture": "botania:item/alfglass_flask"
+    },
+    "botania:mana_pool_minecart": {
+      "as": "botania:mana_pool"
+    },
+    "botania:pink_wither": {
+      "as": "minecraft:wither"
+    },
+    "exile_commons:coin_shot": {
+      "item": "exile_commons:copper_coin"
+    },
+    "exile_legends:peddler": {
+      "face": "exile_frontier:entity/resident/peddler"
+    },
+    "exile_legends:wayfarer": {
+      "face": "exile_frontier:entity/resident/peddler"
+    },
+    "exile_legends:shade": {
+      "face": "minecraft:entity/player/wide/steve"
+    },
+    "irons_artifice:drowned_pirate": {
+      "as": "minecraft:drowned"
+    },
+    "twilightforest:upper_goblin_knight": {
+      "as": "twilightforest:lower_goblin_knight"
+    },
+    "twilightforest:harbinger_cube": {
+      "item": "twilightforest:cube_talisman"
+    },
+    "twilightforest:roving_cube": {
+      "item": "twilightforest:cube_talisman"
+    }
+  },
+  "iconless": {
+    "_about": "Pages that stay without an icon on purpose (#311), left out of 'Pages without a sprite', each with why.",
+    "minecraft:air": "nothing to draw: air has no icon in game either",
+    "minecraft:cave_air": "nothing to draw: air has no icon in game either",
+    "minecraft:void_air": "nothing to draw: air has no icon in game either",
+    "botania:thrown_item": "a technical entity: an item in flight, drawn as that item",
+    "botania:mana_burst": "a technical entity: a beam of mana, drawn as particles",
+    "botania:manastorm_epicenter": "a technical entity: the Manastorm's centre, drawn as particles",
+    "botania:gaia_trap": "a technical entity: the Gaia Guardian's landmine, drawn as particles",
+    "celestech:drone_bolt": "a projectile: the combat drone's round, drawn as a streak",
+    "twilightforest:plateau_boss": "Twilight Forest leaves the Final Plateau's boss unfinished: no model or texture",
+    "minecraft:ominous_banner": "a banner is drawn by code from its patterns: no flat icon to borrow",
+    "exile_core:hunt_banner": "a banner is drawn by code from its patterns: no flat icon to borrow"
   },
   "tables": [
     {
@@ -359,7 +719,7 @@
     {
       "slug": "guide-progression",
       "title": "Progression",
-      "blurb": "The twelve acts, each gate and what it opens.",
+      "blurb": "The eleven acts, each gate and what it opens.",
       "generated": "progression"
     },
     {
@@ -383,20 +743,20 @@
     },
     {
       "slug": "guide-skills",
-      "title": "Skills and perks",
-      "blurb": "21 skills, the character level, perks and feats.",
+      "title": "How you grow",
+      "blurb": "Practice, the skills it shows you, and the hand each level deals.",
       "from": [
         [
           "skills-and-perks.md",
-          "Three axes, no overlap"
+          "Practice"
         ],
         [
           "skills-and-perks.md",
-          "How XP is earned"
+          "A skill shows itself"
         ],
         [
           "skills-and-perks.md",
-          "Character level, perks and feats"
+          "Your character level and the draft"
         ]
       ]
     },
@@ -517,5 +877,48 @@
   ],
   "art_packs": [
     "art/pixellab-art.zip"
-  ]
+  ],
+  "families": [
+    {
+      "title": "Coins",
+      "kind": "item",
+      "ids": [
+        "exile_commons:*_coin",
+        "exile_commons:*_coin_pile",
+        "exile_commons:diamond_chip",
+        "exile_commons:diamond_chip_pile"
+      ],
+      "order": [
+        "copper",
+        "silver",
+        "gold",
+        "diamond"
+      ],
+      "about_heading": "Getting coins",
+      "about": "<p>There is one coin per metal: <b>copper</b>, <b>silver</b>, <b>gold</b> coins and the <b>diamond chip</b>, each worth more than the last. Coins can't be crafted (no recipe or cast makes them): they come from loot chests, mob drops, trading with townsfolk and bounties. They live in the purse you carry, not in your inventory, and a stack placed in the world becomes a coin pile.</p><p>Create Deco's copper, iron and gold coins were merged into the copper, silver and gold coins; its other coins and coin stacks are cut.</p>"
+    }
+  ],
+  "chart_sources": {
+    "_about": "Chemist's Chart: for an element with no page of its own, the materials it comes from (design doc, Chemistry and alchemy / Materials). The square links to the first that has a page.",
+    "carbon": [
+      "Coal"
+    ],
+    "calcium": [
+      "Bone ash",
+      "Quicklime"
+    ],
+    "phosphorus": [
+      "Bone ash"
+    ],
+    "potassium": [
+      "Potash and lye"
+    ],
+    "sodium": [
+      "Salt"
+    ],
+    "chlorine": [
+      "Salt",
+      "Hydrogen, oxygen, chlorine"
+    ]
+  }
 }

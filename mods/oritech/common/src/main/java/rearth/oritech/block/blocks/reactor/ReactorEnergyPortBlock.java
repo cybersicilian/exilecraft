@@ -1,5 +1,6 @@
 package rearth.oritech.block.blocks.reactor;
 
+import rearth.oritech.util.EnergyUnits;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.init.OritechConfig;
 import rearth.oritech.Oritech;
@@ -57,7 +58,7 @@ public class ReactorEnergyPortBlock extends BaseReactorBlock implements EntityBl
         var showExtra = Screen.hasControlDown();
         
         if (showExtra) {
-            tooltip.add(Component.translatable("tooltip.oritech.reactor_energy_port.rate", OritechConfig.reactorMaxEnergyOutput.get()));
+            tooltip.add(Component.translatable("tooltip.oritech.reactor_energy_port.rate", EnergyUnits.watts(OritechConfig.reactorMaxEnergyOutput.get())));
         }
         
     }

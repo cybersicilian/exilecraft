@@ -1,0 +1,8 @@
+{
+  "values": [
+    "minecraft:silverfish",
+    "minecraft:endermite",
+    "minecraft:cave_spider",
+    { "id": "spawn:ant", "required": false }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "scs",
+    "cwc",
+    "scs"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:sheetmetals/steel"
+    },
+    "c": {
+      "tag": "c:plates/copper"
+    },
+    "w": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "id": "immersiveengineering:radiator",
+    "count": 2
+  },
+  "_comment": "#796: copper plates stand in for constantan (cut)"
+}

@@ -123,14 +123,15 @@ public class OritechJeiRecipeCategory implements IRecipeCategory<OritechRecipe> 
         var offsetY = 17;
         
         // inputs
-        var inputs = recipe.getInputs();
+        var inputs = recipe.getCountedInputs();
         for (int i = 0; i < inputs.size(); i++) {
             var input = inputs.get(i);
-            if (input.isEmpty()) continue;
+            if (input.ingredient().isEmpty()) continue;
             
             var pos = slots.get(slotOffsets.inputStart() + i);
             var usedY = Math.clamp(2, pos.y() - offsetY, getHeight() - 18 - 4);
-            builder.addInputSlot(pos.x() - offsetX, usedY).addIngredients(input).setBackground(background, -1, -1);
+            var stacks = java.util.Arrays.stream(input.ingredient().getItems()).map(stack -> stack.copyWithCount(input.count())).toList();
+            builder.addInputSlot(pos.x() - offsetX, usedY).addItemStacks(stacks).setBackground(background, -1, -1);
         }
         
         // fluid inputs

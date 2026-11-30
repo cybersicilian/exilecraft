@@ -71,8 +71,10 @@ public class OritechRecipeGenerator extends RecipeProvider {
         CentrifugeRecipeBuilder.build().input(Items.SCULK).result(ItemContent.ENDERIC_COMPOUND).timeMultiplier(4f).export(exporter, "endericsculk");
         // budding amethyst (amethyst shard x2, enderic compound, overcharged crystal)
         AssemblerRecipeBuilder.build().input(cItemTag("gems/amethyst")).input(cItemTag("gems/amethyst")).input(ItemContent.ENDERIC_COMPOUND).input(ItemContent.OVERCHARGED_CRYSTAL).result(Items.BUDDING_AMETHYST).time(160).export(exporter, "amethystbud");
-        // netherite alloying (yes this is pretty OP)
-        FoundryRecipeBuilder.build().input(cItemTag("ingots/gold")).input(Items.NETHERITE_SCRAP).result(Items.NETHERITE_INGOT).export(exporter, "netherite");
+        // netherite alloying: the pack's one netherite recipe, 4 scrap + 4 gold (Friendsgiving fork, #8)
+        var netherite = FoundryRecipeBuilder.build();
+        for (int i = 0; i < 4; i++) netherite.input(Items.NETHERITE_SCRAP).input(cItemTag("ingots/gold"));
+        netherite.result(Items.NETHERITE_INGOT).export(exporter, "netherite");
         // books
         AssemblerRecipeBuilder.build().input(Items.PAPER).input(Items.PAPER).input(Items.PAPER).input(cItemTag("leathers")).result(Items.BOOK, 2).timeMultiplier(0.8f).export(exporter, "book");
         // reinforced deepslate

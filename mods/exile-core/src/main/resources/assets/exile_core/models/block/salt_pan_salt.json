@@ -1,0 +1,25 @@
+{
+  "textures": {
+    "salt": "exile_core:block/salt_pan_salt",
+    "particle": "exile_core:block/salt_pan_salt"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        1.25,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#salt"
+        }
+      }
+    }
+  ]
+}

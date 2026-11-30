@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -25,15 +26,15 @@ public class CrackedTuningForkItem extends Item {
             return InteractionResultHolder.success(stack);
         }
         if (!server.isNight()) {
-            player.displayClientMessage(Component.translatable("exile_frontier.tuning_fork.day"), true);
+            fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
         if (!server.canSeeSky(player.blockPosition().above())) {
-            player.displayClientMessage(Component.translatable("exile_frontier.tuning_fork.sky"), true);
+            fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
         if (!server.getEntitiesOfClass(TollingRingEntity.class, player.getBoundingBox().inflate(128.0)).isEmpty()) {
-            player.displayClientMessage(Component.translatable("exile_frontier.tuning_fork.already"), true);
+            fizzle(player, false);
             return InteractionResultHolder.fail(stack);
         }
         TollingRingEntity ring = FrontierRegistries.TOLLING_RING.get().create(server);
@@ -48,5 +49,18 @@ public class CrackedTuningForkItem extends Item {
                 Component.translatable("exile_frontier.boss.tolling_ring.summoned"), false);
         stack.consume(1, player);
         return InteractionResultHolder.consume(stack);
+    }
+
+    /** It won't wake here: it buzzes dead in your hands. When it is the place that's wrong, the lore line on the item says where. */
+    private static void fizzle(Player player, boolean wantsRod) {
+        if (!(player instanceof net.minecraft.server.level.ServerPlayer sp)) return;
+        sp.playNotifySound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASEDRUM.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 0.8f);
+        if (wantsRod) Cue.want(sp, Cue.hands(sp), new ItemStack(net.minecraft.world.item.Items.LIGHTNING_ROD));
+        else Cue.no(sp);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+        lines.add(Component.translatable("item.exile_frontier.cracked_tuning_fork.lore").withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.ITALIC));
     }
 }

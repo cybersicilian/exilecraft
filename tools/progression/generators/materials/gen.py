@@ -724,31 +724,28 @@ for rid in J["alloyed"]["recipes"]:
         disable(rid)
 for rid in ["alloyed:crafting/forge", "alloyed:mixing/bronze_ingot_x3", "alloyed:crafting/bronze_bell_from_vanilla_resources"]:
     disable(rid)
-put("alloyed/recipe/mixing/bronze_ingot.json", {
-    "type": "create:mixing", "heat_requirement": "heated",
-    "ingredients": [{"tag": "c:ingots/copper"}, {"tag": "c:ingots/copper"}, {"tag": "c:ingots/copper"},
-                    {"tag": "c:ingots/tin"}],
-    "results": [{"id": "alloyed:bronze_ingot", "count": 4}]})
-put("alloyed/recipe/mixing/steel_ingot.json", {
-    "type": "create:mixing", "heat_requirement": "superheated",
-    "ingredients": [{"tag": "c:ingots/iron"}, {"tag": "c:coal_coke"}],
-    "results": [{"id": "alloyed:steel_ingot", "count": 1}]})
+# The material table owns these recipes; do not maintain a second set of ratios here.
+import importlib.util
+_spec = importlib.util.spec_from_file_location("exile_materials", os.path.join(REPO, "tools/materials/materials.py"))
+_materials = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_materials)
+_material_rows = json.loads(_materials.TABLE.read_text())["alloys"]
+for _row in _material_rows:
+    if _row["id"] in {"bronze", "steel"}:
+        _ns, _path = _row["recipe_id"].split(":", 1)
+        put(f"{_ns}/recipe/{_path}.json", _materials.recipe(_row))
 
 # ---------------------------------------------------------------- Wave 2 (R9 and requests)
-# R9 interim tin: alluvial cassiterite (SnO2) panned from sand at the millstone, smelted to tin. Act 1.
-put("chemlib/recipe/milling/cassiterite_from_sand.json", {
-    "type": "create:milling", "processing_time": 150, "ingredients": [{"item": "minecraft:sand"}],
-    "results": [{"id": "chemlib:tin_oxide_dust", "chance": 0.12}]})
+# R9 interim tin (sand milled to cassiterite) is cut: tin stone is placed by the ore pack now (#7).
+R("chemlib", "recipe:chemlib:milling/cassiterite_from_sand", "Cassiterite from sand (interim tin)", "recipe", 1,
+  "cut: tin stone is placed now (#7)", "cut", repl="exile_wilderness:cassiterite_ore", notes="R9 interim removed: the recipe file is deleted")
 put("chemlib/recipe/smelting/tin_ingot_from_cassiterite.json", {
     "type": "minecraft:smelting", "category": "misc", "cookingtime": 200, "experience": 0.2,
     "ingredient": {"item": "chemlib:tin_oxide_dust"}, "result": {"id": "chemlib:tin_ingot", "count": 1}})
-R("chemlib", "recipe:chemlib:milling/cassiterite_from_sand", "Cassiterite from sand (interim tin)", "recipe", 1,
-  "create:millstone", "recipe", station="create:millstone", skill="smithing",
-  notes="R9: no tin ore exists; 12% tin oxide per sand, smelted to tin. Remove when world generation places a tin ore (#7)")
 R("chemlib", "recipe:chemlib:smelting/tin_ingot_from_cassiterite", "Tin from cassiterite", "recipe", 1,
   "minecraft:furnace", "recipe", station="minecraft:furnace", skill="smithing")
-R("chemlib", "mechanic:tin_ore", "Tin ore (planned)", "hook", 1, "world generation (#7)", "hook", mech="core-hook",
-  notes="the real tin source; when it lands, drop the sand milling recipe")
+R("chemlib", "mechanic:tin_ore", "Tin ore", "mechanic", 1, "exile-ores row tin: tin stone in stone, -16 to 80", "worldgen",
+  notes="the real tin source (#7); the sand milling interim is cut")
 # salt before Act 3: evaporate water in a heated basin
 put("chemlib/recipe/mixing/salt_from_water.json", {
     "type": "create:mixing", "heat_requirement": "heated",

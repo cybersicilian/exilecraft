@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_tinkers:cordage"
+  },
+  "material": "exile_tinkers:cordage",
+  "needed": 2,
+  "value": 1
+}

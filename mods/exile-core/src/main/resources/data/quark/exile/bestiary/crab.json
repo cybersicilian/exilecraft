@@ -1,0 +1,14 @@
+{
+  "entity": "quark:crab",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_beach"
+  ],
+  "drops": "quark:entities/crab",
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.quark.crab.lore",
+  "behaviour": "exile_core.bestiary.quark.crab.behaviour"
+}

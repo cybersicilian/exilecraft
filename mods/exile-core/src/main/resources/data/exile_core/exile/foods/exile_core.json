@@ -1,0 +1,20 @@
+{
+  "exile_core:ash_flatbread": {
+    "calories": 350,
+    "carbs": 12,
+    "protein": 2,
+    "fat": 0,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "bread"
+  },
+  "exile_core:herb_tea": {
+    "calories": 30,
+    "carbs": 0,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 8,
+    "tier": "campfire",
+    "group": "cooked"
+  }
+}

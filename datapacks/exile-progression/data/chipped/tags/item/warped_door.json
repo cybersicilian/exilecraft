@@ -1,0 +1,100 @@
+{
+  "replace": true,
+  "values": [
+    "chipped:barred_warped_door",
+    "chipped:beach_warped_door",
+    "chipped:boarded_warped_door",
+    "chipped:dual_paneled_warped_door",
+    "chipped:fortified_warped_door",
+    "chipped:gated_warped_door",
+    "chipped:glass_warped_door",
+    "chipped:heavy_warped_door",
+    "chipped:paneled_warped_door",
+    "chipped:paper_warped_door",
+    "chipped:pressed_warped_door",
+    "chipped:screen_warped_door",
+    "chipped:secret_warped_door",
+    "chipped:shack_warped_door",
+    "chipped:supported_warped_door",
+    "chipped:tile_windowed_warped_door",
+    "chipped:tiled_warped_door",
+    "chipped:windowed_warped_door",
+    {
+      "id": "mcwdoors:warped_bamboo_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_barn_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_barn_glass_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_classic_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_cottage_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_four_panel_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_japanese2_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_japanese_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_modern_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_mystic_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_nether_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_stable_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_stable_head_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_stem_glass_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_swamp_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_tropical_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_waffle_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_western_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:warped_whispering_door",
+      "required": false
+    },
+    "minecraft:warped_door"
+  ]
+}

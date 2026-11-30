@@ -58,8 +58,6 @@ public final class FoundryBuilder {
     /** The Wake Hall's barrels: a newcomer's first few days of food, light and bandages. */
     static final ResourceKey<LootTable> WAKE_SUPPLIES =
             ResourceKey.create(Registries.LOOT_TABLE, ExileFrontier.id("chests/wake_supplies"));
-    /** Pages of the wake log on the lectern by the door. */
-    static final int WAKE_LOG_PAGES = 4;
 
     /** An open box inside the dungeon: interior from min to max, inclusive. */
     record Hall(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
@@ -73,7 +71,7 @@ public final class FoundryBuilder {
                  Block hangingLight, double depth) {
     }
 
-    /** What the builder made, for TownData, the wake and placing the captives. */
+    /** What the builder made, for FoundryData, the wake and placing the captives. */
     public record Layout(BlockPos archivist, BlockPos keeper, BlockPos mechanist, BlockPos descent,
                          List<BlockPos> seals, int top, int bottom, List<CryoData.Pod> pods, BlockPos spawn) {
     }
@@ -86,7 +84,12 @@ public final class FoundryBuilder {
 
     public FoundryBuilder(ServerLevel level) {
         this.level = level;
-        this.seed = level.getSeed() ^ 0x5EED_F0DEL;
+        this.seed = labyrinthSeed(level.getSeed());
+    }
+
+    /** The Foundry's own seed (its dressing and its labyrinth) for a world seed. */
+    static long labyrinthSeed(long worldSeed) {
+        return worldSeed ^ 0x5EED_F0DEL;
     }
 
     public Layout build() {
@@ -238,7 +241,8 @@ public final class FoundryBuilder {
     /**
      * The Wake Hall over the shaft, where everyone starts: a stone hall with a hipped roof, eleven cryopods set
      * into its walls, and the Foundry's stair opening in the middle of the floor. Each pod stands in an alcove,
-     * lit cold from above, its machinery bulging out of the wall behind. They start sealed.
+     * lit cold from above, its machinery bulging out of the wall behind. They start sealed. Beside the door, the
+     * Resonance panel sets the world's mode.
      */
     private List<CryoData.Pod> wakeHall(int y) {
         int r = WAKE_R;
@@ -331,6 +335,9 @@ public final class FoundryBuilder {
                     WAKE_SUPPLIES);
         }
         wakeLog(new BlockPos(-2, y + 1, r - 2));
+        // The Resonance panel beside the door, facing in: the group sets the world's mode here (#183).
+        set(-2, y + 2, r, FrontierRegistries.RESONANCE_PANEL.get().defaultBlockState()
+                .setValue(com.cybersicilian.exile_frontier.boss.ResonancePanelBlock.FACING, Direction.NORTH));
         set(r - 1, y + 2, r - 1, candles(3));
         for (CryoData.Pod pod : pods) {
             BlockPos front = pod.at().relative(pod.out(), 2);
@@ -344,17 +351,19 @@ public final class FoundryBuilder {
 
     /**
      * The wake log: a lectern just inside the door, facing the path from the pods to the door, holding the one
-     * short text that says who the sleepers are and where to go.
+     * short text that says who the sleepers are and what to do in the first hour. Its pages are data
+     * ({@link WakeLogText}, {@code exile/wake_log/wake_hall.json}), their words in the lang file.
      */
     private void wakeLog(BlockPos at) {
+        WakeLogText.Book text = WakeLogText.INSTANCE.get(WakeLogText.WAKE_HALL);
         List<Filterable<Component>> pages = new ArrayList<>();
-        for (int i = 1; i <= WAKE_LOG_PAGES; i++) {
-            pages.add(Filterable.passThrough(Component.translatable("exile_frontier.wake_log.page." + i)));
+        for (String key : text.pages()) {
+            pages.add(Filterable.passThrough(Component.translatable(key)));
         }
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
         book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
-                Filterable.passThrough("Wake Log"), "The Foundry", 0, pages, true));
-        book.set(DataComponents.CUSTOM_NAME, Component.translatable("exile_frontier.wake_log.title"));
+                Filterable.passThrough("Wake Log"), text.author(), 0, pages, true));
+        book.set(DataComponents.CUSTOM_NAME, Component.translatable(text.title()));
         set(at.getX(), at.getY(), at.getZ(), Blocks.LECTERN.defaultBlockState()
                 .setValue(LecternBlock.FACING, Direction.EAST).setValue(LecternBlock.HAS_BOOK, true));
         if (level.getBlockEntity(at) instanceof LecternBlockEntity lectern) {

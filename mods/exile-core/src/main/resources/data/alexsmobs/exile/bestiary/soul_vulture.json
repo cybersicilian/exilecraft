@@ -1,0 +1,18 @@
+{
+  "entity": "alexsmobs:soul_vulture",
+  "kind": "monster",
+  "act": 5,
+  "level": 50,
+  "habitat": [
+    "minecraft:soul_sand_valley"
+  ],
+  "drops": "alexsmobs:entities/soul_vulture",
+  "weaknesses": [
+    "ranged"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.soul_vulture.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.soul_vulture.behaviour"
+}

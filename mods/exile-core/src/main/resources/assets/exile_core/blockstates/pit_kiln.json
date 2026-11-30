@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "lit=false,stage=0": {
+      "model": "exile_core:block/pit_kiln_pieces"
+    },
+    "lit=true,stage=0": {
+      "model": "exile_core:block/pit_kiln_pieces"
+    },
+    "lit=false,stage=1": {
+      "model": "exile_core:block/pit_kiln_grass"
+    },
+    "lit=true,stage=1": {
+      "model": "exile_core:block/pit_kiln_grass"
+    },
+    "lit=false,stage=2": {
+      "model": "exile_core:block/pit_kiln_sticks"
+    },
+    "lit=true,stage=2": {
+      "model": "exile_core:block/pit_kiln_sticks"
+    },
+    "lit=false,stage=3": {
+      "model": "exile_core:block/pit_kiln_fuelled"
+    },
+    "lit=true,stage=3": {
+      "model": "exile_core:block/pit_kiln_fuelled"
+    },
+    "lit=false,stage=4": {
+      "model": "exile_core:block/pit_kiln_burning"
+    },
+    "lit=true,stage=4": {
+      "model": "exile_core:block/pit_kiln_burning"
+    },
+    "lit=false,stage=5": {
+      "model": "exile_core:block/pit_kiln_fired"
+    },
+    "lit=true,stage=5": {
+      "model": "exile_core:block/pit_kiln_fired"
+    }
+  }
+}

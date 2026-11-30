@@ -1,0 +1,52 @@
+package com.cybersicilian.exile_tinkers.registry;
+
+import com.cybersicilian.exile_tinkers.ExileTinkers;
+import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
+import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
+import slimeknights.tconstruct.library.tools.item.ModifiableItem;
+
+/**
+ * The pack's own tool types. Their parts, stats, slots and traits are data
+ * ({@code data/exile_tinkers/tinkering/tool_definitions}); their Tinker Station pages are
+ * {@code tinkering/station_layouts}. Tinkers' own javelin (thrown spear) and fishing rod are reused as they are.
+ */
+public final class TinkersItems {
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ExileTinkers.MODID);
+    private static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ExileTinkers.MODID);
+
+    /** Polearm: reach, two-handed feel, no throw. */
+    public static final ToolDefinition SPEAR_DEFINITION = ToolDefinition.create(ExileTinkers.id("spear"));
+    /** Blunt weapon with the fall-scaled smash (modifier {@code exile_tinkers:smash}). */
+    public static final ToolDefinition WARHAMMER_DEFINITION = ToolDefinition.create(ExileTinkers.id("warhammer"));
+
+    public static final DeferredItem<ModifiableItem> SPEAR = ITEMS.register("spear",
+            () -> new ModifiableItem(new Item.Properties().stacksTo(1), SPEAR_DEFINITION));
+    public static final DeferredItem<ModifiableItem> WARHAMMER = ITEMS.register("warhammer",
+            () -> new ModifiableItem(new Item.Properties().stacksTo(1), WARHAMMER_DEFINITION));
+
+    public static final List<DeferredItem<ModifiableItem>> TOOLS = List.of(SPEAR, WARHAMMER);
+
+    public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.exile_tinkers"))
+            .icon(() -> ToolBuildHandler.buildToolForRendering(WARHAMMER.get(), WARHAMMER_DEFINITION))
+            .displayItems((params, out) -> TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), "")))
+            .build());
+
+    private TinkersItems() {
+    }
+
+    public static void register(IEventBus modBus) {
+        ITEMS.register(modBus);
+        TABS.register(modBus);
+    }
+}

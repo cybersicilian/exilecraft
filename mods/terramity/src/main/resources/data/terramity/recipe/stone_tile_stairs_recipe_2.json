@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "terramity:stone_tiles"
+  },
+  "result": {
+    "id": "terramity:stone_tile_stairs",
+    "count": 1
+  }
+}

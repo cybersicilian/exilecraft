@@ -1,0 +1,15 @@
+{
+  "entity": "friendsandfoes:glare",
+  "kind": "creature",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:lush_caves"
+  ],
+  "drops": "friendsandfoes:entities/glare",
+  "weaknesses": [
+    "blades"
+  ],
+  "lore": "exile_core.bestiary.friendsandfoes.glare.lore",
+  "behaviour": "exile_core.bestiary.friendsandfoes.glare.behaviour"
+}

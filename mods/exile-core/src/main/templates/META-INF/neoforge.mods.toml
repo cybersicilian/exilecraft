@@ -6,6 +6,7 @@ license="${mod_license}"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+enumExtensions="META-INF/enumextensions.json"
 authors="${mod_authors}"
 description='''
 ${mod_name}, made in Modlab.
@@ -33,5 +34,28 @@ ${mod_name}, made in Modlab.
     ordering="NONE"
     side="BOTH"
 
+# Exile Core carries Mystical Agriculture's retexture, names and item text (assets/mysticalagriculture/, #332).
+# Loading after it puts our resources above its own.
+[[dependencies.${mod_id}]]
+    modId="mysticalagriculture"
+    type="optional"
+    versionRange="[8.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# No ordering against Paragliders: ParCool loads before it and Core before ParCool, so "after Paragliders" was a cycle
+# that stopped the pack at load. Core's renames of its Zelda names are a top pack instead (compat/TopPacks).
+
+# ParCool posts its stamina-type event from its constructor, so Exile Core must be constructed first (compat/movement).
+[[dependencies.${mod_id}]]
+    modId="parcool"
+    type="optional"
+    versionRange="[4.0,)"
+    ordering="BEFORE"
+    side="BOTH"
+
 [[mixins]]
     config="exile_core.mixins.json"
+
+[[mixins]]
+    config="exile_core.compat.mixins.json"

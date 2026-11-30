@@ -1,0 +1,14 @@
+{
+  "type": "mantle:replace_item",
+  "conditions": [
+    {
+      "condition": "tconstruct:has_context_set",
+      "set": "minecraft:entity"
+    }
+  ],
+  "original": {
+    "item": "minecraft:leather"
+  },
+  "replacement": "exile_core:raw_hide",
+  "functions": []
+}

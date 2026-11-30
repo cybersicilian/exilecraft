@@ -1,0 +1,48 @@
+{
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "garnished:yam_o_glow_puffs"
+    },
+    {
+      "item": "garnished:yam_o_glow_puffs"
+    },
+    {
+      "item": "garnished:yam_o_glow_puffs"
+    },
+    [
+      {
+        "item": "garnished:ungarnished_peanut"
+      },
+      {
+        "item": "expandeddelight:peanut"
+      }
+    ],
+    [
+      {
+        "item": "garnished:ungarnished_peanut"
+      },
+      {
+        "item": "expandeddelight:peanut"
+      }
+    ],
+    {
+      "item": "minecraft:hanging_roots"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "farmersdelight",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "garnished:shining_dish"
+  },
+  "type": "farmersdelight:cooking"
+}

@@ -3,15 +3,16 @@
 The Friendsgiving 2027 design document, bound as a skeuomorphic leather encyclopaedia: cover, marbled endpapers, frontispiece, contents, chapters with thumb tabs, page turns, a ribbon bookmark, find, and an index.
 
 - Published: https://claude.ai/artifact/FesyNqMGPSZNGhyqssWj8m
-- Source: the design document https://claude.ai/artifact/Ujt8iJHEGp1DKJyh1uttep (Claude Docs id `e0a37e74-cc2e-434a-adc2-bdc197926ef5`)
+- Source: the design document https://claude.ai/artifact/JQE1ytuzYsVpaN5YUYSwCm (Claude Docs id `8ce97c63-1e47-4f6c-80a4-9b5d229949ba`)
 
 ## Files
 
 - `book.json`: title, imprint, chapters (each with a doc tab id and a `src/` file), and plates (art from the Art Gallery).
 - `src/*.md`: Markdown exports of each doc tab. A `.md` file that `book.json` does not list is still bound, as an extra chapter.
+  Except `src/skills-and-perks.md`, which is written for players, not exported (#741): skills are discovery-first, so the book explains practice and the level-up draft without naming a skill, perk or feat. The design tab with the full lists stays in `docs/handoff/design-doc/04-skills-and-perks.md`; don't re-export it over this file.
 - `plates/`: approved concept art, embedded as data URIs.
 - `build.py`: Markdown to HTML, builds the index (headings, table first cells, perk names), and injects everything into `template.html`. Python 3, with no dependencies.
-- `template.html`: the book. It paginates in the browser: two-page spreads on wide screens and single pages on phones, repaginating when the window is resized.
+- `template.html`: the book. It paginates in the browser: two-page spreads on wide screens and single pages on phones, repaginating when the window is resized. Its `/*@include FILE*/` lines are filled from the partials beside it, inlined whole by `build.py`: `book.css` (the styles), `book-binding.js` (measuring, splitting and binding the pages) and `book-reading.js` (turning pages, layout, keys and find), which share one script scope. Keep each under 600 lines.
 - `dist/encyclopedia.html`: the build output (gitignored).
 
 ## Regenerate
@@ -22,6 +23,6 @@ The Friendsgiving 2027 design document, bound as a skeuomorphic leather encyclop
 
 ## Gotchas
 
-- Embedded diagrams export as `[embedded content: …]` and show up as a figure note (issue #69).
+- Embedded diagrams export as `[embedded content: …]`. `book.json` → `diagrams` maps a placeholder's title (the text before `·`) to a drawn SVG plate in `plates/diagrams/`, which the build inlines in its place (#69); `draw_diagrams.py` draws them. A placeholder with no plate still shows as a figure note.
 - Phrases like "the Materials tab" become cross-references to that chapter.
 - Measuring and display share the same page classes. If you change page padding in the CSS, change it for both verso and recto, or the text will clip.

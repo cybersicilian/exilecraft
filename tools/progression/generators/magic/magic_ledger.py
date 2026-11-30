@@ -56,9 +56,9 @@ r(ISS, "mechanic:upgrade_orbs", "Item upgrades (+school power, +mana, +cooldown)
 r(ISS, "mechanic:scroll_merging", "Merging scrolls to raise level", "mechanic", "-", "removed", "cut", mech="config",
   rep="Higher ink in the Create mixer", notes="scrollMerging = false")
 r(ISS, "mechanic:cauldron_potion_brewing", "Vanilla potions in the alchemist cauldron", "mechanic", "-", "removed", "cut",
-  mech="config", rep="exile_core:alchemist_cauldron (cauldron map, #63)", notes="allowCauldronBrewing = false")
+  mech="config", rep="exile_core:cauldron (cauldron map, #63)", notes="allowCauldronBrewing = false")
 r(ISS, "mechanic:scroll_recycling", "Scroll recycling in the alchemist cauldron", "mechanic", 1, "Act 1", "hook", mech="core-hook",
-  rep="exile_core:alchemist_cauldron or the Create mixer (#63)", notes="Rides on the Iron's cauldron until it goes")
+  rep="exile_core:cauldron or the Create mixer (#63)", notes="Rides on the Iron's cauldron until it goes")
 r(ISS, "mechanic:wandering_trader_trades", "Wandering trader scroll and ink trades", "mechanic", "-", "removed", "cut",
   mech="config", rep="Exile Commons Scribe trades in coins (#26)", notes="additionalWanderingTraderTrades = false; emeralds (rule 8)")
 r(ISS, "mechanic:spell_griefing", "Spells break terrain", "mechanic", "-", "removed", "cut", mech="config",
@@ -81,9 +81,9 @@ r(ISS, i("scroll_forge"), "Scroll Forge", "block", 1, "brass sheet and glass len
 r(ISS, i("arcane_anvil"), "Arcane Anvil", "block", "-", "", "cut", mech="datapack",
   rep="tconstruct:modifier_worktable (combining) and the inscription table (spells)", notes="Upgrades, imbuing and merging are numbers or foci")
 r(ISS, i("alchemist_cauldron"), "Alchemist Cauldron", "block", 1, "iron, essences", "hook", station="exile:alchemy_bench", skill="alchemy",
-  mech="core-hook", rep="exile_core:alchemist_cauldron (#63, PR #87)", notes="Ink moved to the Create mixer now; elixirs, blood vials, recycling ride here until #87 merges")
+  mech="core-hook", rep="exile_core:cauldron (#63, PR #87)", notes="Ink moved to the Create mixer now; elixirs, blood vials, recycling ride here until #87 merges")
 r(ISS, i("blood_cauldron"), "Blood Cauldron", "block", 5, "catacombs; blood school", "hook", mech="core-hook",
-  rep="exile_core:alchemist_cauldron (#63)", notes="Fills blood vials from mobs killed beside it; blood focus Act 5")
+  rep="exile_core:cauldron (#63)", notes="Fills blood vials from mobs killed beside it; blood focus Act 5")
 r(ISS, i("pedestal"), "Pedestal", "block", 0, "merged", "merge", mech="datapack", rep="supplementaries:pedestal",
   notes="Wave 3: same display pedestal from stone bricks; recipe off, the block drops Supplementaries' pedestal")
 
@@ -205,6 +205,10 @@ for p, n, a, why in [("fireward_ring", "Fireward Ring", 4, "fire ward verb; cind
                      ("expulsion_ring", "Ring of Expulsion", 3, "knock back attackers; wind charge + silver")]:
     r(ISS, i(p), n, "item", a, why, "recipe", station="exile:arcana_bench", skill="arcana", mech="datapack",
       notes="Verb accessory kept; mithril scrap -> silver")
+r(ISS, i("concentration_amulet"), "Spellguard Charm (Amulet of Concentration)", "item", 5, "silver, chains and epic ink; Arcana 30",
+  "recipe", station="exile:arcana_bench", skill="arcana", mech="datapack",
+  notes="The Spellguard charm (#550): a hit never breaks a held spell (Exile Core Concentrating, #exile_core:spellguard) "
+        "and long casts are not interrupted (Iron's own). Renamed in Core's one_resonance pack")
 for p, n, a, why in [("invisibility_ring", "Ring of Invisibility", 3, "loot only"), ("teleportation_amulet", "Amulet of Teleportation", 6, "loot only"),
                      ("enchanted_ward_amulet", "Amulet of Warding", 5, "loot only"), ("amethyst_resonance_charm", "Amethyst Resonance Charm", 2, "amethyst + leather"),
                      ("lurker_ring", "Ring of the Lurker", 5, "loot only"), ("betrayer_signet", "Signet of the Betrayer", 5, "Tyros drop"),
@@ -213,7 +217,7 @@ for p, n, a, why in [("invisibility_ring", "Ring of Invisibility", 3, "loot only
 for p, n in [("affinity_ring*", "Ring of Affinity (+1 level)"), ("mana_ring", "Ring of Mana"), ("cooldown_ring", "Ring of Recovery"),
              ("cast_time_ring", "Ring of Expediency"), ("silver_ring", "Silver Ring"), ("emerald_stoneplate_ring", "Emerald Stoneplate Ring"),
              ("conjurers_talisman", "Conjurer's Talisman"), ("greater_conjurers_talisman", "Greater Conjurer's Talisman"),
-             ("concentration_amulet", "Amulet of Concentration"), ("heavy_chain_necklace", "Heavy Chain"), ("ring", "ring model")]:
+             ("heavy_chain_necklace", "Heavy Chain"), ("ring", "ring model")]:
     cut(ISS, i(p), n, "item", "Channeling flat bonus; Magic tab verb accessories", "+X% mana/cooldown/level/summon damage (rule 2)")
 
 # ======================================================================= consumables

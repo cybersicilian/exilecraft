@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "exile_commons:gold_coin",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "exile_wilderness:landmark",
+  "landmark": "cold_camp",
+  "biomes": "#exile_wilderness:has_structure/cold_camp",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "max_radius": 3000
+}

@@ -1,0 +1,21 @@
+{
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "create:sticky_mechanical_piston"
+    },
+    "W": {
+      "tag": "botania:livingwood_logs"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "WPW",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "botania:spreader_turntable"
+  },
+  "type": "minecraft:crafting_shaped"
+}

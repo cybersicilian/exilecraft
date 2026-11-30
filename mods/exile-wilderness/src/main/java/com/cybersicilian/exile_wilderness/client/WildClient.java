@@ -2,12 +2,18 @@ package com.cybersicilian.exile_wilderness.client;
 
 import com.cybersicilian.exile_wilderness.ExileWilderness;
 import com.cybersicilian.exile_wilderness.block.WildBlocks;
+import com.cybersicilian.exile_wilderness.world.places.PlaceSync;
 import net.minecraft.client.renderer.Sheets;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /** Redwood needles keep one deep evergreen tint everywhere, like spruce, rather than the biome's foliage colour. */
 @EventBusSubscriber(modid = ExileWilderness.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -21,6 +27,20 @@ public final class WildClient {
     @SubscribeEvent
     static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> Sheets.addWoodType(WildBlocks.REDWOOD_TYPE));
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> PlaceSync.clear());
+    }
+
+    /** The compass bar and location tag at the top of the screen; the atlas's minimap at the bottom right. */
+    @SubscribeEvent
+    static void guiLayers(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.BOSS_OVERLAY, CompassBar.LAYER, CompassBar::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, Minimap.LAYER, Minimap::render);
+    }
+
+    /** Place names on maps, lettered in their own styles. */
+    @SubscribeEvent
+    static void mapLabels(RegisterMapDecorationRenderersEvent event) {
+        MapLabels.register(event);
     }
 
     @SubscribeEvent

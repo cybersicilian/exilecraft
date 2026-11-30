@@ -1,0 +1,79 @@
+{
+  "skill": "salvage",
+  "area": "odd",
+  "discovered": "New skill: Salvage. One person's wreck is another person's parts bin.",
+  "trained_by": "breaking down a worn-out tool or armour piece, a broken-down machine, or a wreck in the world (shipwrecks, ruined machines). The Ledger's teardown is research, which teaches; salvage only gives parts.",
+  "stations": "None",
+  "root": {
+    "name": "Salvage",
+    "text": "Free: names Salvage as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "salvage.parts_salvage",
+      "at99": 0.3,
+      "text": "parts from salvage"
+    },
+    {
+      "stat": "salvage.time_strip_wreck",
+      "at99": 0.3,
+      "text": "less time to strip a wreck"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Scrap Value: see what parts a broken thing would give"
+    },
+    {
+      "level": 45,
+      "text": "Strip Down: a worn-out tool or armour piece gives back part of its head or plates"
+    },
+    {
+      "level": 70,
+      "text": "Cannibalise: take a working part from one broken machine to fix another"
+    },
+    {
+      "level": 99,
+      "text": "Nothing Wasted: salvaged parts come back in their best grade"
+    }
+  ],
+  "branches": [
+    {
+      "id": "scrapyard",
+      "name": "Scrapyard",
+      "nodes": [
+        {
+          "id": "pick_clean",
+          "name": "Pick Clean",
+          "text": "stripping a shipwreck or ruin gives up its nails, hinges and fittings",
+          "level": 15
+        },
+        {
+          "id": "sort_the_scrap",
+          "name": "Sort the Scrap",
+          "text": "salvage sorts itself by metal as it comes off",
+          "level": 30
+        },
+        {
+          "id": "jury_rig",
+          "name": "Jury Rig",
+          "text": "a broken tool works one more time when you need it",
+          "level": 50
+        },
+        {
+          "id": "parts_catalogue",
+          "name": "Parts Catalogue",
+          "text": "the Ledger lists every part you've salvaged and what it fits",
+          "level": 70
+        },
+        {
+          "id": "rebuilt",
+          "name": "Rebuilt",
+          "text": "a machine you salvaged can be rebuilt from its own parts, nothing new needed",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

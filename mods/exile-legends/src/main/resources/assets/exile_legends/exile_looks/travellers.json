@@ -1,0 +1,28 @@
+{
+  "outfits": {
+    "merchant": [
+      {
+        "texture": "exile_legends:textures/entity/folk/outfit/merchant.png",
+        "slim": "exile_legends:textures/entity/folk/outfit/merchant_slim.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "refugee": [
+      {
+        "texture": "exile_legends:textures/entity/folk/outfit/refugee.png",
+        "slim": "exile_legends:textures/entity/folk/outfit/refugee_slim.png",
+        "female": 1,
+        "male": 1
+      }
+    ],
+    "pilgrim": [
+      {
+        "texture": "exile_legends:textures/entity/folk/outfit/pilgrim.png",
+        "slim": "exile_legends:textures/entity/folk/outfit/pilgrim_slim.png",
+        "female": 1,
+        "male": 1
+      }
+    ]
+  }
+}

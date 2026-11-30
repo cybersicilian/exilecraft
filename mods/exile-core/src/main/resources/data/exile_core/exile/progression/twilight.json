@@ -12,10 +12,10 @@
     {
       "id": "twilightforest:acacia_drying_rack",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "twilightforest:adherent_spawn_egg",
@@ -366,10 +366,10 @@
     {
       "id": "twilightforest:bamboo_drying_rack",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "twilightforest:banister_item",
@@ -417,10 +417,10 @@
     {
       "id": "twilightforest:birch_drying_rack",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "twilightforest:blackberry",
@@ -502,7 +502,7 @@
     {
       "id": "twilightforest:boarkchop",
       "act": 4,
-      "change": "keep",
+      "change": "hide",
       "skill": "cooking",
       "level": 22,
       "station": "exile:kitchen"
@@ -920,10 +920,10 @@
     {
       "id": "twilightforest:cherry_drying_rack",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "twilightforest:chicken_jerky",
@@ -1095,10 +1095,10 @@
     {
       "id": "twilightforest:crimson_drying_rack",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "twilightforest:crown_splinter",
@@ -2731,7 +2731,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 22,
-      "station": "minecraft:blast_furnace"
+      "station": "exile_core:blast_furnace"
     },
     {
       "id": "twilightforest:ironwood_leggings",
@@ -2814,10 +2814,10 @@
     {
       "id": "twilightforest:jungle_drying_rack",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "twilightforest:keepsake_casket",
@@ -3043,7 +3043,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 30,
-      "station": "minecraft:blast_furnace"
+      "station": "exile_core:blast_furnace"
     },
     {
       "id": "twilightforest:knightmetal_leggings",
@@ -3998,10 +3998,10 @@
     {
       "id": "twilightforest:oak_drying_rack",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "twilightforest:ominous_black_candle",
@@ -4906,10 +4906,10 @@
     {
       "id": "twilightforest:spruce_drying_rack",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "twilightforest:squirrel_spawn_egg",
@@ -6176,10 +6176,10 @@
     {
       "id": "twilightforest:vangrove_drying_rack",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "twilightforest:vanishing_block",
@@ -6223,10 +6223,10 @@
     {
       "id": "twilightforest:warped_drying_rack",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "exile_core:crafting_stump"
     },
     {
       "id": "twilightforest:weathered_deadrock",

@@ -1,0 +1,22 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:water_essence"
+    },
+    {
+      "item": "minecraft:powder_snow_bucket"
+    },
+    {
+      "item": "minecraft:ice"
+    },
+    {
+      "tag": "irons_spellbooks:ice_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_cold_snap"
+  },
+  "type": "ars_nouveau:glyph"
+}

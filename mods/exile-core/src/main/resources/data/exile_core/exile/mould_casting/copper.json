@@ -1,0 +1,53 @@
+{
+  "_comment": "Pouring into a clay mould (By hand tab). result.material is the Tinkers material, stored as custom_data Material. Amounts follow Tinkers' item_cost (2 ingots a head).",
+  "entries": [
+    {
+      "mould": "exile_core:pick_head_mould",
+      "fluid": "#c:molten_copper",
+      "amount": 180,
+      "cool_ticks": 400,
+      "result": {
+        "item": "tconstruct:pick_head",
+        "material": "tconstruct:copper"
+      }
+    },
+    {
+      "mould": "exile_core:axe_head_mould",
+      "fluid": "#c:molten_copper",
+      "amount": 180,
+      "cool_ticks": 400,
+      "result": {
+        "item": "tconstruct:small_axe_head",
+        "material": "tconstruct:copper"
+      }
+    },
+    {
+      "mould": "exile_core:blade_mould",
+      "fluid": "#c:molten_copper",
+      "amount": 180,
+      "cool_ticks": 400,
+      "result": {
+        "item": "tconstruct:small_blade",
+        "material": "tconstruct:copper"
+      }
+    },
+    {
+      "mould": "exile_core:ingot_mould",
+      "fluid": "#c:molten_copper",
+      "amount": 90,
+      "cool_ticks": 300,
+      "result": {
+        "item": "minecraft:copper_ingot"
+      }
+    },
+    {
+      "mould": "exile_core:ingot_mould",
+      "fluid": "#c:molten_tin",
+      "amount": 90,
+      "cool_ticks": 300,
+      "result": {
+        "tag": "c:ingots/tin"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "apothic_enchanting:knowledge_of_the_ages": "tconstruct:experienced",
+  "apothic_enchanting:scavenger": "tconstruct:luck",
+  "apothic_enchanting:boon_of_the_earth": "tconstruct:luck",
+  "apothic_enchanting:miners_fervor": "tconstruct:haste",
+  "apothic_enchanting:stable_footing": "tconstruct:hydraulic",
+  "apothic_enchanting:chainsaw": "tconstruct:expanded",
+  "apothic_enchanting:natures_blessing": "tconstruct:harvest",
+  "apothic_enchanting:tempting": "tconstruct:lure",
+  "apothic_enchanting:crescendo_of_bolts": "tconstruct:multishot",
+  "apothic_enchanting:endless_quiver": "tconstruct:crystalshot",
+  "apothic_enchanting:rebounding": "tconstruct:springy",
+  "apothic_enchanting:icy_thorns": "tconstruct:thorns",
+  "apothic_enchanting:reflective_defenses": "tconstruct:reflecting"
+}

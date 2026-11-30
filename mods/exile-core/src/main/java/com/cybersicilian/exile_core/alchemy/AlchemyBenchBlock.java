@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.AlchemyPotency;
@@ -42,13 +43,13 @@ public class AlchemyBenchBlock extends Block {
         ItemStack additive = player.getOffhandItem();
         AlchemyFinish finish = AlchemyTables.finishFor(additive);
         if (brew == null || finish == null) {
-            player.displayClientMessage(Component.translatable("exile_core.alchemy.bench_hint"), true);
+            Cue.no(sp, pos);   // a brew in hand and a finishing additive in the other
             return ItemInteractionResult.SUCCESS;
         }
         AlchemyFinish.Check check = AlchemyFinish.canAdd(brew.finishList(), finish, brew.brewKind(), brew.sludge(),
                 AlchemyPlayers.finishingSlots(sp));
         if (check != AlchemyFinish.Check.OK) {
-            player.displayClientMessage(Component.translatable("exile_core.alchemy.finish_refused." + check.name().toLowerCase(Locale.ROOT)), true);
+            Cue.no(sp, pos);
             return ItemInteractionResult.SUCCESS;
         }
         List<AlchemyComponents.BrewEffect> effects = new ArrayList<>(brew.effects());
@@ -69,8 +70,7 @@ public class AlchemyBenchBlock extends Block {
         if (!player.getInventory().add(one)) player.drop(one, false);
         ExileXp.award(sp, Skill.ALCHEMY, AlchemyXp.finish(AlchemyEffects.CFG));
         level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.8f, 1.2f);
-        player.displayClientMessage(Component.translatable("exile_core.alchemy.finished",
-                Component.translatable("exile_core.alchemy.finish." + finish.id())), true);
+        Cue.done(sp.serverLevel(), pos);
         return ItemInteractionResult.SUCCESS;
     }
 }

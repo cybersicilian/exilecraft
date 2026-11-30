@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Twilight Forest, Act 6.",
+  "random_sequence": "twilightforest:aurora_cache",
+  "type": "minecraft:chest",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -41,20 +44,19 @@
           "weight": 75
         },
         {
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard",
+          "weight": 75,
           "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "max": 12.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
-          ],
-          "name": "minecraft:arrow",
-          "type": "minecraft:item",
-          "weight": 75
+          ]
         },
         {
           "functions": [
@@ -209,90 +211,105 @@
           "weight": 75
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "enchantments": {
-                "minecraft:sharpness": 4.0
-              },
-              "function": "minecraft:set_enchantments"
-            }
-          ],
-          "name": "minecraft:enchanted_book",
           "type": "minecraft:item",
+          "name": "minecraft:book",
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "enchantments": {
-                "minecraft:power": 4.0
-              },
-              "function": "minecraft:set_enchantments"
-            }
-          ],
-          "name": "minecraft:enchanted_book",
           "type": "minecraft:item",
+          "name": "minecraft:book",
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "enchantments": {
-                "minecraft:punch": 2.0
-              },
-              "function": "minecraft:set_enchantments"
-            }
-          ],
-          "name": "minecraft:enchanted_book",
           "type": "minecraft:item",
+          "name": "minecraft:book",
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "enchantments": {
-                "minecraft:unbreaking": 2.0
-              },
-              "function": "minecraft:set_enchantments"
-            }
-          ],
-          "name": "minecraft:enchanted_book",
           "type": "minecraft:item",
+          "name": "minecraft:book",
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "twilightforest:chill_aura"
-            }
-          ],
           "name": "minecraft:book",
           "type": "minecraft:item",
           "weight": 25
         },
         {
-          "functions": [
-            {
-              "add": false,
-              "enchantments": {
-                "minecraft:infinity": 1.0
-              },
-              "function": "minecraft:set_enchantments"
-            }
-          ],
-          "name": "minecraft:enchanted_book",
           "type": "minecraft:item",
+          "name": "minecraft:book",
           "weight": 25
         }
       ],
       "rolls": 1.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 25,
+                "max": 70
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ]
     }
-  ],
-  "random_sequence": "twilightforest:aurora_cache",
-  "type": "minecraft:chest"
+  ]
 }

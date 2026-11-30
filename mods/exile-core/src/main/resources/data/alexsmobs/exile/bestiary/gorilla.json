@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:gorilla",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle"
+  ],
+  "drops": "alexsmobs:entities/gorilla",
+  "lore": "exile_core.bestiary.alexsmobs.gorilla.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.gorilla.behaviour"
+}

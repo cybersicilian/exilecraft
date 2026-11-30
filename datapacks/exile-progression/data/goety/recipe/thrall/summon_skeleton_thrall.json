@@ -1,0 +1,22 @@
+{
+  "activation_item": {
+    "tag": "c:bones"
+  },
+  "craftType": "necroturgy",
+  "duration": 10,
+  "entity_to_summon": "goety:skeleton_servant",
+  "ingredients": [
+    {
+      "tag": "c:strings"
+    },
+    {
+      "item": "minecraft:arrow"
+    }
+  ],
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:summon_tamed",
+  "soulCost": 1,
+  "type": "goety:ritual"
+}

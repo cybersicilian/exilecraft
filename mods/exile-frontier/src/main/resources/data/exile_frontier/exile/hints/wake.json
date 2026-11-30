@@ -1,0 +1,36 @@
+{
+  "wake_log": {
+    "trigger": "exile_frontier:wake",
+    "match": "1",
+    "text": "exile_frontier.cryo.open.first",
+    "delay": 20,
+    "order": 0
+  },
+  "wake_barrels": {
+    "trigger": "exile_frontier:wake",
+    "match": "1",
+    "text": "exile_frontier.hint.wake_barrels",
+    "delay": 80,
+    "order": 1
+  },
+  "wake_tree": {
+    "trigger": "exile_frontier:wake",
+    "match": "1",
+    "text": "exile_frontier.hint.wake_tree",
+    "delay": 80,
+    "order": 2
+  },
+  "wake_stair": {
+    "trigger": "exile_frontier:wake",
+    "match": "1",
+    "text": "exile_frontier.hint.wake_stair",
+    "delay": 80,
+    "order": 3
+  },
+  "iteration_2": {
+    "trigger": "respawn",
+    "text": "exile_frontier.hint.iteration_2",
+    "delay": 120,
+    "replaces": "exile_core:first_death"
+  }
+}

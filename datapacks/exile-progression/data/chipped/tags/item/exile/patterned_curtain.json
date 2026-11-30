@@ -1,0 +1,37 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:curtain_chambray",
+      "required": false
+    },
+    {
+      "id": "furniture:curtain_homespun",
+      "required": false
+    },
+    {
+      "id": "furniture:curtain_jacquard",
+      "required": false
+    },
+    {
+      "id": "furniture:curtain_linen",
+      "required": false
+    },
+    {
+      "id": "furniture:curtain_plaid",
+      "required": false
+    },
+    {
+      "id": "furniture:curtain_rustic",
+      "required": false
+    },
+    {
+      "id": "furniture:curtain_tweed",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:white_curtain",
+      "required": false
+    }
+  ]
+}

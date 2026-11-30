@@ -1,8 +1,9 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
-import com.cybersicilian.exile_frontier.resident.TownData;
+import com.cybersicilian.exile_frontier.foundry.FoundryData;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Set;
@@ -47,7 +48,10 @@ public class FoundryBarrierBlock extends Block {
         ServerLevel server = (ServerLevel) level;
         if (mode == Mode.CAST_LOCK) {
             if (!stack.is(FrontierRegistries.CAST_KEY.get())) {
-                player.sendSystemMessage(Component.translatable("exile_frontier.cast_lock.locked"));
+                if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    Cue.want(sp, pos, new ItemStack(FrontierRegistries.CAST_KEY.get()));   // the keyhole wants a Cast Key
+                    com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:sealed", "cast_lock");
+                }
                 return ItemInteractionResult.CONSUME;
             }
             if (!player.getAbilities().instabuild) {
@@ -56,10 +60,15 @@ public class FoundryBarrierBlock extends Block {
             open(server, pos, state.getBlock());
             return ItemInteractionResult.CONSUME;
         }
-        if (TownData.get(server.getServer()).hasFlag(FoundryKeeperEntity.FLAG)) {
+        if (FoundryData.get(server.getServer()).hasFlag(FoundryKeeperEntity.FLAG)) {
             open(server, pos, state.getBlock());
         } else {
-            player.sendSystemMessage(Component.translatable("exile_frontier.keeper_seal.holds"));
+            // the seal holds: a deep iron knock; the Notes say what it answers to
+            level.playSound(null, pos, net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE, net.minecraft.sounds.SoundSource.BLOCKS, 1f, 0.5f);
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                Cue.no(sp, pos);
+                com.cybersicilian.exile_core.hints.ExileHints.fire(sp, "exile_frontier:sealed", "keeper_seal");
+            }
         }
         return ItemInteractionResult.CONSUME;
     }

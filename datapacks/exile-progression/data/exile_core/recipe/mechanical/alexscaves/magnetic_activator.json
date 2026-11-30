@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "alexscaves:azure_neodymium_ingot"
+    },
+    "C": {
+      "item": "alexscaves:scarlet_neodymium_ingot"
+    },
+    "R": {
+      "tag": "alexscaves:storage_blocks/redstone"
+    },
+    "S": {
+      "item": "alexscaves:scrap_metal"
+    }
+  },
+  "pattern": [
+    "SSSS",
+    "A RC",
+    "SSSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "alexscaves:magnetic_activator"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alexscaves"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

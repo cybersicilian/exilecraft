@@ -1,0 +1,36 @@
+{
+  "name": "Archivist",
+  "order": 30,
+  "arrival": {
+    "flag": "boss/foundry_keeper",
+    "kind": "flag"
+  },
+  "work_block": "minecraft:lectern",
+  "skin": "exile_frontier:textures/entity/resident/archivist.png",
+  "slim": true,
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.archivist.greet.1",
+      "exile_frontier.archivist.greet.2",
+      "exile_frontier.archivist.greet.3"
+    ]
+  },
+  "bound": {
+    "structure": "exile_frontier:sunken_foundry",
+    "hook": "exile_frontier:free_captive"
+  },
+  "goods": [
+    "paper"
+  ],
+  "likes": [
+    "scribe",
+    "exile_frontier:wayfinder"
+  ],
+  "dislikes": [
+    "#c:is_swamp"
+  ],
+  "verb": {
+    "id": "exile_commons:study"
+  }
+}

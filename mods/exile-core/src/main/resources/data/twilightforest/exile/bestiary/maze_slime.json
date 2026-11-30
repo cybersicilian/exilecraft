@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:maze_slime",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "twilightforest:labyrinth"
+  ],
+  "drops": "twilightforest:entities/maze_slime",
+  "lore": "exile_core.bestiary.twilightforest.maze_slime.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.maze_slime.behaviour"
+}

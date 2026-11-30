@@ -273,12 +273,12 @@ public class MachineAddonBlock extends FaceAttachedHorizontalDirectionalBlock im
             if (addonSettings.addedCapacity() != 0) {
                 tooltip.add(
                   Component.translatable("tooltip.oritech.addon_capacity_desc").withStyle(ChatFormatting.DARK_GRAY)
-                    .append(TooltipHelper.getFormattedEnergyChangeTooltip(addonSettings.addedCapacity(), " RF")));
+                    .append(TooltipHelper.getFormattedEnergyAmountTooltip(addonSettings.addedCapacity())));
             }
             
             if (addonSettings.addedInsert() != 0) {
                 tooltip.add(Component.translatable("tooltip.oritech.addon_transfer_desc").withStyle(ChatFormatting.DARK_GRAY)
-                              .append(TooltipHelper.getFormattedEnergyChangeTooltip(addonSettings.addedInsert(), " RF/t")));
+                              .append(TooltipHelper.getFormattedPowerChangeTooltip(addonSettings.addedInsert())));
             }
             
             var item = (BlockItem) stack.getItem();

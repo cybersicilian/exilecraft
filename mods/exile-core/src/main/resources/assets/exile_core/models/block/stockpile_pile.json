@@ -1,0 +1,6 @@
+{
+  "_comment": "A pile is drawn by its block entity renderer (half-size copies of its block); this model only gives break particles.",
+  "textures": {
+    "particle": "minecraft:block/coarse_dirt"
+  }
+}

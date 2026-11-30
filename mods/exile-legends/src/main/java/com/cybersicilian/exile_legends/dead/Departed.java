@@ -1,0 +1,34 @@
+package com.cybersicilian.exile_legends.dead;
+
+import java.util.UUID;
+
+/**
+ * A townsperson who died (Living world, idea 4): who, of which town, when and how, and whether they have been
+ * buried and their stone carved. No Minecraft types; saved by the world glue as exile_legends_dead.
+ */
+public final class Departed {
+    public final UUID id;
+    public final UUID town;
+    public final String name;
+    public final long diedDay;
+    public final String how;
+    /** The day they were buried, or -1. */
+    public long buriedDay = -1;
+    public boolean carved;
+    /** Their shade's entity id while one walks, else null. */
+    public UUID shade;
+    /** Set once the Chronicle has noted their shade, so it is noted once. */
+    public boolean shadeRecorded;
+
+    public Departed(UUID id, UUID town, String name, long diedDay, String how) {
+        this.id = id;
+        this.town = town;
+        this.name = name;
+        this.diedDay = diedDay;
+        this.how = how;
+    }
+
+    public boolean buried() {
+        return buriedDay >= 0;
+    }
+}

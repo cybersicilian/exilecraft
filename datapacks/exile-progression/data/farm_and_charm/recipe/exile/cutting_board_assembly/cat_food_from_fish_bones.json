@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "wok_and_bowl:fish_bones"
+    },
+    {
+      "tag": "farm_and_charm:raw_chicken"
+    },
+    {
+      "tag": "farm_and_charm:cooked_beef"
+    }
+  ],
+  "result": {
+    "count": 6,
+    "id": "farm_and_charm:cat_food"
+  }
+}

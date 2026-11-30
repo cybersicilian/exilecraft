@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "s": {
+      "tag": "c:rods/wooden"
+    },
+    "p": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "sss",
+    "sps",
+    "sss"
+  ],
+  "result": {
+    "count": 1,
+    "id": "astikorcartsredux:wheel"
+  }
+}

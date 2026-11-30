@@ -1,0 +1,29 @@
+{
+  "ingredients": [
+    {
+      "item": "deeperdarker:sculk_stone_coal_ore"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "create",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:coal"
+    },
+    {
+      "chance": 0.25,
+      "id": "minecraft:coal"
+    },
+    {
+      "chance": 0.125,
+      "id": "deeperdarker:cobbled_sculk_stone"
+    }
+  ],
+  "type": "create:crushing"
+}

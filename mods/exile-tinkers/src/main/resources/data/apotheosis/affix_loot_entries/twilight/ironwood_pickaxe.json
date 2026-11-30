@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
+  "type": "apotheosis:affix_loot_entry",
+  "stack": {
+    "id": "twilightforest:ironwood_pickaxe"
+  },
+  "weights": {}
+}

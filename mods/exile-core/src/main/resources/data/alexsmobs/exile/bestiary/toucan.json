@@ -1,0 +1,15 @@
+{
+  "entity": "alexsmobs:toucan",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle"
+  ],
+  "drops": "alexsmobs:entities/toucan",
+  "weaknesses": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.toucan.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.toucan.behaviour"
+}

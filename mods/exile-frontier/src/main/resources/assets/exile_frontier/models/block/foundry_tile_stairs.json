@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "exile_frontier:block/foundry_tiles",
+    "top": "exile_frontier:block/foundry_tiles",
+    "side": "exile_frontier:block/foundry_tiles"
+  }
+}

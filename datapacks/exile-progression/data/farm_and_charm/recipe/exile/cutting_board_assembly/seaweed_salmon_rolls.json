@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "wok_and_bowl:steamed_rice"
+    },
+    {
+      "item": "wok_and_bowl:cut_salmon"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "wok_and_bowl:seaweed_salmon_rolls"
+  }
+}

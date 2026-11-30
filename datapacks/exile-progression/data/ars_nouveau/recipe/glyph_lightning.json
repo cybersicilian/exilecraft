@@ -1,0 +1,28 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:air_essence"
+    },
+    {
+      "item": "minecraft:lightning_rod"
+    },
+    {
+      "item": "minecraft:lightning_rod"
+    },
+    {
+      "item": "minecraft:lightning_rod"
+    },
+    {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    {
+      "tag": "irons_spellbooks:lightning_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_lightning"
+  },
+  "type": "ars_nouveau:glyph"
+}

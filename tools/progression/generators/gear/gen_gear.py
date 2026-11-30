@@ -168,7 +168,7 @@ add("tconstruct:smeltery/casting/metal/cast_iron/from_coal", {
 TC_CUT = ["tconstruct:smeltery/casting/diamond/smithing_template",  # duplicates smithing templates
           "tconstruct:common/encyclopedia", "tconstruct:common/materials_and_you", "tconstruct:common/puny_smelting",
           "tconstruct:common/mighty_smelting", "tconstruct:common/fantastic_foundry", "tconstruct:common/tinkers_gadgetry",
-          "tconstruct:tools/modifiers/upgrade/experienced", "tconstruct:tools/modifiers/upgrade/emerald",
+          "tconstruct:tools/modifiers/upgrade/experienced",
           "tconstruct:tools/building/vein_hammer",
           "tconstruct:smeltery/casting/obsidian/nahuatl", "tconstruct:smeltery/casting/obsidian/nahuatl_fence",
           "tconstruct:smeltery/casting/obsidian/nahuatl_slab", "tconstruct:smeltery/casting/obsidian/nahuatl_stairs",
@@ -184,7 +184,7 @@ for rid in sorted(ALLREC):
 for rid in sorted(set(TC_CUT)):
     remove(rid)
 er = json.loads(json.dumps(ALLREC["tconstruct:tools/modifiers/emerald_reinforcement"]))
-er["fluid"] = {"amount": 25, "tag": "c:molten_amethyst_bronze"}
+er["fluid"] = {"amount": 25, "fluid": "tconstruct:molten_emerald"}  # emerald's Tinkers role (2026-11-29)
 replace("tconstruct:tools/modifiers/emerald_reinforcement", er)
 
 # Tinkers' own cobalt ore is switched off (the Nether rework places cobalt; materials.md)

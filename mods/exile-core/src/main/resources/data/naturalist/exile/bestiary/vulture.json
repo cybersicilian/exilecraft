@@ -1,0 +1,19 @@
+{
+  "entity": "naturalist:vulture",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_badlands",
+    "#c:is_desert",
+    "#minecraft:is_badlands",
+    "#minecraft:is_savanna",
+    "minecraft:desert"
+  ],
+  "drops": "naturalist:entities/vulture",
+  "lore": "exile_core.bestiary.naturalist.vulture.lore",
+  "behaviour": "exile_core.bestiary.naturalist.vulture.behaviour",
+  "weaknesses": [
+    "ranged"
+  ]
+}

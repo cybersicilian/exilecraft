@@ -1,0 +1,20 @@
+{
+  "key": {
+    "e": {
+      "item": "goety:ectoplasm"
+    },
+    "g": {
+      "tag": "c:glass_blocks"
+    }
+  },
+  "pattern": [
+    " g ",
+    "geg",
+    " g "
+  ],
+  "result": {
+    "count": 4,
+    "id": "goety:haunted_glass"
+  },
+  "type": "minecraft:crafting_shaped"
+}

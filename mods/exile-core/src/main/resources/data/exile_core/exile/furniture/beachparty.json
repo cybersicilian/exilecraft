@@ -1,0 +1,92 @@
+{
+  "beachparty:beach_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:beach_parasol": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:beach_sun_lounger": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:beach_towel": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:hooded_beach_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:palm_bar_stool": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:palm_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:palm_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:palm_pressure_plate": {
+    "category": "tableware",
+    "value": 2,
+    "room": "kitchen",
+    "act": 0
+  },
+  "beachparty:palm_table": {
+    "category": "table",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:palm_torch": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:palm_wall_torch": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:potted_palm_sprout": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:radio": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "beachparty:tall_palm_torch": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  }
+}

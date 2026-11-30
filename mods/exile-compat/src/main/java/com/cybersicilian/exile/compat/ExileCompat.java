@@ -1,0 +1,22 @@
+package com.cybersicilian.exile.compat;
+
+import com.cybersicilian.exile.compat.extinguish.Extinguishing;
+import com.cybersicilian.exile.compat.extinguish.Snuffed;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+
+/**
+ * Compatibility patches between third-party mods. Most of the work is in mixins (see {@link CompatPatch}); the
+ * extinguishing patch ({@code extinguish/}) registers snuffed twins of other mods' burning blocks and puts flames out
+ * where the Aether forbids fire.
+ */
+@Mod(ExileCompat.MOD_ID)
+public final class ExileCompat {
+    public static final String MOD_ID = "exile_compat";
+
+    public ExileCompat(IEventBus modBus) {
+        modBus.addListener(Snuffed::register);
+        NeoForge.EVENT_BUS.addListener(Extinguishing::onPlace);
+    }
+}

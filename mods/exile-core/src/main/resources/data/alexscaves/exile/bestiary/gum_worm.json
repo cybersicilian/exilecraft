@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:gum_worm",
+  "kind": "boss",
+  "act": 5,
+  "habitat": [
+    "alexscaves:candy_cavity"
+  ],
+  "drops": "alexscaves:entities/gum_worm",
+  "lore": "exile_core.bestiary.alexscaves.gum_worm.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.gum_worm.behaviour"
+}

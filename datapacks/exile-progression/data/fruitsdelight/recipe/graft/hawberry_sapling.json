@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fruitsdelight:hawberry_leaves"
+    },
+    {
+      "item": "dynamictrees:spruce_seed"
+    },
+    {
+      "item": "farmersdelight:straw"
+    }
+  ],
+  "result": {
+    "id": "fruitsdelight:hawberry_sapling",
+    "count": 1
+  }
+}

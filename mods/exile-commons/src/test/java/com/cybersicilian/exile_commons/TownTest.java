@@ -6,10 +6,12 @@ import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.room.RoomType;
 import com.cybersicilian.exile_commons.town.Migration;
 import com.cybersicilian.exile_commons.town.Mood;
+import com.cybersicilian.exile_commons.town.Needs;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.ServiceGate;
 import com.cybersicilian.exile_commons.town.Settlement;
+import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +30,54 @@ class TownTest {
             s.people.add(new Townsperson(UUID.randomUUID(), null));
         }
         return s;
+    }
+
+    @Test
+    void eachSpeciesCountsOnceTowardPrestige() {
+        Settlement s = village(0);
+        assertEquals(0, s.prestige());
+        assertTrue(s.exhibit("minecraft:zombie"));
+        assertEquals(1, s.prestige());
+        assertFalse(s.exhibit("minecraft:zombie"), "a second zombie exhibit is no new donation");
+        assertEquals(1, s.prestige());
+        assertTrue(s.exhibit("minecraft:spider"));
+        assertEquals(2, s.prestige());
+    }
+
+    @Test
+    void aTownsGroundIsAColumnNotASphere() {
+        int r = TownGround.RADIUS;
+        assertTrue(TownGround.inColumn(0, 0, r - 1, 0));
+        assertTrue(TownGround.inColumn(10, 10, 10 + 60, 10 + 60));
+        assertFalse(TownGround.inColumn(0, 0, r, 1));
+    }
+
+    @Test
+    void aWeightedNeedMovesMoodMoreThanAnEvenOne() {
+        Needs even = new Needs(), wary = new Needs();
+        wary.weights = new Needs.Weights(1, 1, 1, 2, 1);   // a Wayfinder minds safety
+        assertEquals(even.mood(), wary.mood(), 1e-9);    // all needs at 50: weights change nothing
+        even.safety = wary.safety = 0;
+        assertTrue(wary.mood() < even.mood(), "the danger weighs more on the wary");
+        Needs.weightsOf = id -> "exile_frontier:wayfinder".equals(id) ? wary.weights : Needs.Weights.EVEN;
+        try {
+            assertEquals(wary.weights, new Townsperson(UUID.randomUUID(), "exile_frontier:wayfinder").needs.weights);
+            assertEquals(Needs.Weights.EVEN, new Townsperson(UUID.randomUUID(), null).needs.weights);
+        } finally {
+            Needs.weightsOf = id -> Needs.Weights.EVEN;
+        }
+    }
+
+    @Test
+    void poweredGuardGolemsRaiseSafetyUpToACap() {
+        Settlement s = village(1);
+        assertEquals(50, s.safetyWithGuards(), 1e-9);
+        s.guards = 2;
+        assertEquals(60, s.safetyWithGuards(), 1e-9);
+        s.guards = 40;
+        assertEquals(75, s.safetyWithGuards(), 1e-9);
+        s.safety = 95;
+        assertEquals(100, s.safetyWithGuards(), 1e-9);
     }
 
     @Test
@@ -65,6 +115,25 @@ class TownTest {
         assertEquals(5, fed.population());
         assertNotNull(r);
         assertEquals(0, fed.freeBedrooms);
+    }
+
+    @Test
+    void dailyArrivalChoosesAtMostOneSpecialistAndReservesOneBedroom() {
+        Settlement s = village(1);
+        s.freeBedrooms = 2;
+        s.market.setStock("meals", 100);
+        s.market.setStock("grain", 100);
+        s.safety = 100;
+        s.community = 100;
+        UUID id = UUID.randomUUID();
+        Settlement.DayReport report = s.step(GOODS, JOBS, () -> id,
+                () -> Optional.of("exile_frontier:wayfinder"));
+        assertEquals(Optional.of(id), report.newcomer());
+        assertEquals(2, s.population());
+        assertEquals(1, s.freeBedrooms);
+        Townsperson arrival = s.person(id).orElseThrow();
+        assertEquals("exile_frontier:wayfinder", arrival.specialist);
+        assertTrue(arrival.spawnPending);
     }
 
     @Test
@@ -107,6 +176,42 @@ class TownTest {
         assertEquals(near.id(), Migration.destination(home, List.of(near, far, full), Set.of()).orElseThrow().id());
         assertEquals(far.id(), Migration.destination(home, List.of(near, far, full), Set.of(far.id())).orElseThrow().id());
         assertTrue(Migration.destination(near, List.of(home), Set.of()).isEmpty());
+    }
+
+    @Test
+    void migrantsPreferATownTheirsStandsWellWith() {
+        Migration.Place home = new Migration.Place(UUID.randomUUID(), 0, 0, 20, 0);
+        Migration.Place happier = new Migration.Place(UUID.randomUUID(), 200, 0, 60, 1);
+        Migration.Place friend = new Migration.Place(UUID.randomUUID(), 300, 0, 55, 1);
+        Migration.Place gloomy = new Migration.Place(UUID.randomUUID(), 100, 0, 25, 1);
+        List<Migration.Place> all = List.of(happier, friend, gloomy);
+        assertEquals(happier.id(), Migration.destination(home, all, Set.of(), (a, b) -> 0).orElseThrow().id());
+        Migration.Ties aided = (a, b) -> b.equals(friend.id()) || a.equals(friend.id()) ? 20 : 0;
+        assertEquals(friend.id(), Migration.destination(home, all, Set.of(), aided).orElseThrow().id());
+        Migration.Ties fond = (a, b) -> b.equals(gloomy.id()) ? 1000 : 0;
+        assertEquals(happier.id(), Migration.destination(home, all, Set.of(), fond).orElseThrow().id(),
+                "standing never makes a town that isn't better enough a destination");
+    }
+
+    @Test
+    void feelingsFadeDailyExceptForABond() {
+        Settlement s = new Settlement(UUID.randomUUID(), "Fadewick", 0);
+        Townsperson ada = new Townsperson(UUID.randomUUID(), null);
+        s.people.add(ada);
+        UUID friend = UUID.randomUUID(), foe = UUID.randomUUID(), spouse = UUID.randomUUID();
+        ada.relationships.put(friend, 30);
+        ada.relationships.put(foe, -1);
+        ada.relationships.put(spouse, 95);
+        Relationship.Bond before = Relationship.bond;
+        Relationship.bond = (person, player) -> player.equals(spouse);
+        try {
+            s.drift();
+        } finally {
+            Relationship.bond = before;
+        }
+        assertEquals(29, ada.relationship(friend));
+        assertFalse(ada.relationships.containsKey(foe), "a feeling faded to neutral is forgotten");
+        assertEquals(95, ada.relationship(spouse));
     }
 
     @Test

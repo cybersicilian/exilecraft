@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "culturaldelights:beans",
+    "culturaldelights:budding_beans",
+    "culturaldelights:rope_beans",
+    "culturaldelights:stick_beans",
+    "culturaldelights:wild_beans",
+    "culturaldelights:cucumbers",
+    "culturaldelights:wild_cucumbers",
+    "culturaldelights:eggplants",
+    "culturaldelights:wild_eggplants",
+    "culturaldelights:mint",
+    "culturaldelights:agave",
+    "culturaldelights:avocado_sapling",
+    "culturaldelights:avocado_pit",
+    "culturaldelights:lemon_sapling"
+  ]
+}

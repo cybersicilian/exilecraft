@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Download the Minecraft 1.21.1 client jar and every mod jar in pack/mods/*.pw.toml, for the wiki's sprites.
+"""Download the Minecraft 1.21.1 client jar, every mod jar in pack/mods/*.pw.toml and Mojang's Bedrock mob
+geometry (bedrock-samples), for the wiki's sprites and 3D icons.
 
     python3 tools/wiki/fetch_jars.py [DEST]     # default tools/wiki/.jars (gitignored)
 
@@ -51,9 +52,24 @@ def jobs():
             yield t["filename"], url, d.get("hash-format"), d.get("hash")
 
 
+BEDROCK = "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/models/entity/"
+# Vanilla mob geometry (Java draws mobs from code; Mojang publishes the same models for Bedrock), for 3D portraits
+BEDROCK_FILES = """allay armadillo axolotl bat bee blaze bogged breeze camel cat cow creeper dolphin drowned ender_dragon
+enderman endermite evoker fox frog ghast glow_squid goat guardian hoglin horse_v2 husk iron_golem llama magma_cube
+mooshroom ocelot panda parrot phantom pig piglin pillager polar_bear ravager sheep shulker silverfish skeleton slime
+sniffer snow_golem spider squid stray strider tadpole turtle vex villager villager_v2 vindicator warden witch
+wither_skeleton wolf zombie zombie_villager zombie_villager_v2""".split()
+
+
+def bedrock_jobs():
+    for n in BEDROCK_FILES:
+        yield f"bedrock/{n}.geo.json", BEDROCK + f"{n}.geo.json", None, None
+
+
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
-    js = list(jobs())
+    (DEST / "bedrock").mkdir(exist_ok=True)
+    js = list(jobs()) + list(bedrock_jobs())
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(lambda j: (j[0], fetch(*j)), js))
     bad = [(n, r) for n, r in res if r not in ("ok", "cached")]

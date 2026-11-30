@@ -1,0 +1,33 @@
+package com.cybersicilian.exile_core.crafting.client;
+
+import com.cybersicilian.exile_core.crafting.CraftingEvents;
+import com.cybersicilian.exile_core.crafting.CraftingRegistry;
+import com.cybersicilian.exile_core.crafting.RackPayloads;
+import com.cybersicilian.exile_core.ui.client.BlockedSlot;
+import com.cybersicilian.exile_core.ui.client.InventoryViews;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.inventory.Slot;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ContainerScreenEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+/** Client side of crafting: the stump's grid renderer, your own grid's locked cells blocked out, and the rack screen. */
+public final class CraftingClient {
+    private CraftingClient() {}
+
+    public static void init(IEventBus modBus) {
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerBlockEntityRenderer(CraftingRegistry.STUMP_BE.get(), StumpRenderer::new));
+        NeoForge.EVENT_BUS.addListener((ContainerScreenEvent.Render.Foreground e) -> {
+            if (InventoryViews.of(e.getContainerScreen()) == null) return;
+            for (Slot slot : e.getContainerScreen().getMenu().slots) {
+                if (slot instanceof CraftingEvents.LockedSlot) BlockedSlot.draw(e.getGuiGraphics(), slot.x, slot.y);
+            }
+        });
+    }
+
+    public static void openRack(RackPayloads.Cards msg) {
+        Minecraft.getInstance().setScreen(new RackScreen(msg));
+    }
+}

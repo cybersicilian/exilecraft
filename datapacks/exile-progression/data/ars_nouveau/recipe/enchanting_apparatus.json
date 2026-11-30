@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "nsn",
+    "gdg",
+    "nsn"
+  ],
+  "key": {
+    "d": {
+      "tag": "c:ingots/steel"
+    },
+    "g": {
+      "tag": "c:ingots/gold"
+    },
+    "n": {
+      "tag": "c:nuggets/gold"
+    },
+    "s": {
+      "item": "ars_nouveau:sourcestone"
+    }
+  },
+  "result": {
+    "id": "ars_nouveau:enchanting_apparatus",
+    "count": 1
+  }
+}

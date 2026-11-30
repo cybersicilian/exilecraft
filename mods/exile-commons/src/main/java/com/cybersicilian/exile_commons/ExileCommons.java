@@ -1,6 +1,10 @@
 package com.cybersicilian.exile_commons;
 
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
+import com.cybersicilian.exile_commons.world.VillagerConversion;
+import com.cybersicilian.exile_commons.world.Workplaces;
+import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import com.cybersicilian.exile_commons.world.CoinDrops;
@@ -29,15 +33,41 @@ public final class ExileCommons {
 
     public ExileCommons(IEventBus modBus, ModContainer container) {
         CommonsRegistries.register(modBus);
+        com.cybersicilian.exile_commons.world.WorkSitePois.register(modBus); // core trades' sites on Exile Core's blocks
+        com.cybersicilian.exile_commons.town.MoodModifiers.register(com.cybersicilian.exile_commons.town.Affinities::offset);
         modBus.addListener(Keeping::registerController);
         modBus.addListener(CommonsRegistries::creativeTab);
         modBus.addListener(CommonsRegistries::capabilities);
         modBus.addListener(RoomViewNetwork::register);
+        com.cybersicilian.exile_commons.room.CommonsRoomTyper.install();   // Core names every room through Commons (#27)
+        modBus.addListener(com.cybersicilian.exile_commons.town.PlaceNamer::onImc); // town names from the world's geography
+        modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) ->
+                event.put(CommonsRegistries.TOWNSPERSON.get(), TownspersonEntity.createAttributes().build()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent event) ->
+                event.addListener(new ResidentDefinitions()));
 
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(EconomyData.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(Workplaces.INSTANCE));
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
+                event.addListener(new com.cybersicilian.exile_commons.commission.Commissions()));
+        if (net.neoforged.fml.ModList.get().isLoaded("exposure")) com.cybersicilian.exile_commons.compat.ExposureSurveys.init();
+        NeoForge.EVENT_BUS.addListener(VillagerConversion::onJoin);
+        NeoForge.EVENT_BUS.addListener(VillagerConversion::onServerTick);
         NeoForge.EVENT_BUS.register(DailyTick.class);
+        com.cybersicilian.exile_commons.world.TrophyWard.init();
+        // Core's coin turret fires our coins as Coin Cannon shots (#505).
+        com.cybersicilian.exile_core.defense.CoinLauncher.install((level, muzzle, coin) ->
+                new com.cybersicilian.exile_commons.world.CoinShot(level, muzzle.x, muzzle.y, muzzle.z, coin));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                e.register(com.cybersicilian.exile_commons.world.TrophyWardGameTest.class));
         NeoForge.EVENT_BUS.register(CoinDrops.class);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_commons.world.BossKills::onDeath); // killed/<mod> flags
+        // Forged coins stay items: the purse won't take them, so they must be passed at a Town Ledger.
+        com.cybersicilian.exile_core.purse.Purse.refuse(CommonsRegistries::forged);
         NeoForge.EVENT_BUS.addListener(CommonsCommands::register);
+        com.cybersicilian.exile_core.shop.ShopValues.register(new com.cybersicilian.exile_commons.economy.MarketBuyer()); // market goods sell at any merchant
+        com.cybersicilian.exile_core.ledger.LedgerView.registerLeadProvider(
+                com.cybersicilian.exile_commons.world.RefusalLeads::append);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             NeoForge.EVENT_BUS.register(com.cybersicilian.exile_commons.client.RoomViewCapture.class);

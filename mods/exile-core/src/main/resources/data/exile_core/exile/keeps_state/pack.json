@@ -1,0 +1,26 @@
+{
+  "_note": "Other mods' blocks that keep their state on the item (#207; rule: Ian, 29 Nov 2026). Add a type here only after checking its save keys: list every key that holds contents that spill on breaking under spilled, so nothing dupes. The audit of the candidates (Storage Drawers, AE2, Create, Tinkers, Iron's Spells, Apotheosis, Sophisticated Backpacks) is tracked in #207.",
+  "types": {
+    "storagedrawers:standard_drawers_1": {
+      "spilled": [],
+      "drops_itself": true
+    },
+    "storagedrawers:standard_drawers_2": {
+      "spilled": [],
+      "drops_itself": true
+    },
+    "storagedrawers:standard_drawers_4": {
+      "spilled": [],
+      "drops_itself": true
+    },
+    "storagedrawers:fractional_drawers_2": {
+      "spilled": [],
+      "drops_itself": true
+    },
+    "storagedrawers:fractional_drawers_3": {
+      "spilled": [],
+      "drops_itself": true
+    }
+  },
+  "_storagedrawers": "Storage Drawers 13.11.4 (checked 2026-11-29, BlockDrawers bytecode): with dropMode KEEP (its default; pack-run's generated config says KEEP) getDrops writes the whole block entity (contents, upgrades, settings) onto the drawer as block_entity_data, and onRemove spills only under DROP. So drawers drop themselves with their state in survival; listed here for creative only (drops_itself), nothing spilled. Controller, controller I/O and trim hold no state worth keeping; the framing table is a worksite."
+}

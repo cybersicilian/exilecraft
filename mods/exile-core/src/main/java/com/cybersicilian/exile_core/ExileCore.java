@@ -38,33 +38,109 @@ public final class ExileCore {
 
     public ExileCore(IEventBus modBus, ModContainer container) {
         ExileAttachments.TYPES.register(modBus);
+        com.cybersicilian.exile_core.lore.LoreBooks.init(modBus);
         com.cybersicilian.exile_core.gear.BrokenGear.init(modBus);
-        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.gear.GearGameTest.class));
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(com.cybersicilian.exile_core.gear.GearGameTest.class); e.register(com.cybersicilian.exile_core.kit.StarterKitGameTest.class); e.register(com.cybersicilian.exile_core.food.campfire.BowDrillGameTest.class); e.register(com.cybersicilian.exile_core.storage.PackAnimalGameTest.class); e.register(com.cybersicilian.exile_core.body.continence.ContinenceGameTest.class); e.register(com.cybersicilian.exile_core.power.PowerGameTest.class); e.register(com.cybersicilian.exile_core.vanity.VanityGameTest.class); });
         Alchemy.init(modBus);
+        com.cybersicilian.exile_core.pottery.PotteryRegistry.init(modBus);
+        com.cybersicilian.exile_core.work.WorkRegistry.init(modBus);
+        com.cybersicilian.exile_core.rockhound.Specimens.init(modBus);
+        com.cybersicilian.exile_core.smelting.SmeltingRegistry.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) ExileClient.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.client.motion.MotionClient.init(modBus, container);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.adrenaline.client.AdrenalineClient.init(modBus);
         JevSetup.init(modBus, container);
-        BodyInit.init(modBus);
+        com.cybersicilian.exile_core.ledger.Ledger.init(modBus);
+        com.cybersicilian.exile_core.cue.Cue.init(modBus);
+        com.cybersicilian.exile_core.house.Houses.init();
+        com.cybersicilian.exile_core.house.Sleep.init();
+        com.cybersicilian.exile_core.body.Grime.init();
+        com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.ledger.client.LedgerClient.init(modBus);
+        BodyInit.init(modBus, container);
+        com.cybersicilian.exile_core.body.continence.ExileContinence.init(modBus);
+        com.cybersicilian.exile_core.body.Needs.init();
+        com.cybersicilian.exile_core.agility.Agility.init(modBus, container);
+        com.cybersicilian.exile_core.survey.Survey.init(modBus, container);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.survey.MovementAndSicknessGameTest.class));
+        com.cybersicilian.exile_core.implant.ImplantInit.init(modBus, container);
+        com.cybersicilian.exile_core.adrenaline.Adrenaline.init(modBus);
+        com.cybersicilian.exile_core.naming.NameTags.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.naming.client.NameTagScreen.install();
+        com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(modBus, container);
+        com.cybersicilian.exile_core.stamina.Stamina.init(modBus);
+        com.cybersicilian.exile_core.food.SureFoot.init(modBus);
+        com.cybersicilian.exile_core.inventory.ExileInventory.init(modBus);
+        com.cybersicilian.exile_core.accessory.AccessoryRegistry.init(modBus);
+        com.cybersicilian.exile_core.purse.Purse.init(modBus);
+        com.cybersicilian.exile_core.vanity.Vanity.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.purse.client.PurseClient.init();
+        if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.itemtext.ItemTextClient.init();
         // Vitality picks (character level) give +1 health to every limb.
         com.cybersicilian.exile_core.body.ExileBody.setVitalitySource(p -> p instanceof net.minecraft.server.level.ServerPlayer sp
                 ? com.cybersicilian.exile_core.data.ExileXp.of(sp).progress().attribute(com.cybersicilian.exile.rules.Attribute.VITALITY) : 0);
         ExileCompat.init(modBus);
+        com.cybersicilian.exile_core.spellcraft.Spellcraft.init(modBus);
+        com.cybersicilian.exile_core.skills.Fishing.init(modBus);
         com.cybersicilian.exile_core.food.ExileFood.init(modBus);
+        com.cybersicilian.exile_core.hints.ExileHints.init(modBus, container);
+        com.cybersicilian.exile_core.kit.StarterKits.init(modBus);
+        com.cybersicilian.exile_core.power.ExilePower.init(modBus, container);
+        com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
+        com.cybersicilian.exile_core.leads.ExileLeads.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            com.cybersicilian.exile_core.leads.client.ActCardClient.init(modBus);
+            com.cybersicilian.exile_core.leads.client.ActFogClient.init();
+        }
+        com.cybersicilian.exile_core.automata.Automata.init(modBus);
 
         com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);
+        com.cybersicilian.exile_core.storage.StorageRegistry.init(modBus, container);
+        com.cybersicilian.exile_core.defense.DefenseRegistry.init(modBus);
+        com.cybersicilian.exile_core.storage.StockpileRegistry.init(modBus);
+        com.cybersicilian.exile_core.multiblock.MultiblockRegistry.init(modBus);
+        com.cybersicilian.exile_core.crafting.CraftingRegistry.init(modBus);
+        com.cybersicilian.exile_core.keep.KeptState.init(modBus);
+        com.cybersicilian.exile_core.world.FiniteWorld.init(modBus);
+        // The data tables a recipe viewer reads, shared with joining clients (viewer/ViewerTables).
+        com.cybersicilian.exile_core.viewer.ViewerTables.init(modBus);
+        com.cybersicilian.exile_core.viewer.ViewerTables.shareCore();
+        com.cybersicilian.exile_core.hunt.HuntTrophies.init(modBus);
+        modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(com.cybersicilian.exile_core.hunt.HuntTrophyGameTest.class));
+        com.cybersicilian.exile_core.world.weather.WeatherHazards.init(modBus);
+        com.cybersicilian.exile_core.compat.resonance.ResonanceNames.init(modBus);
+        // Paragliders' Zelda names renamed for the pack; a top pack, since ParCool's ordering puts Core before it.
+        com.cybersicilian.exile_core.compat.TopPacks.register(modBus, "paraglider_names", "Exile: Paragliders' names");
+        com.cybersicilian.exile_core.bestiary.BestiaryInit.init(modBus, container);
+
+        com.cybersicilian.exile_core.combat.CombatInit.init(modBus, container);
+        com.cybersicilian.exile_core.pollution.PollutionRegistry.init(modBus, container);
 
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
+        game.register(new com.cybersicilian.exile_core.event.HarvestEvents());
         game.register(new CombatEvents());
+        game.register(new com.cybersicilian.exile_core.event.SkillActs());
+        game.register(new com.cybersicilian.exile_core.event.NicheActs());
+        game.register(new com.cybersicilian.exile_core.event.NicheTicks());
         game.register(new SkillEffects());
+        game.register(new com.cybersicilian.exile_core.skills.SkillPassives());
+        com.cybersicilian.exile_core.world.DimensionLocks.init(game);
+        com.cybersicilian.exile_core.event.MobLevels.init(game);
+        com.cybersicilian.exile_core.skills.PerkUses.init();
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(SkillXpTable.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.data.ActXpTable.INSTANCE);
             e.addListener(FoodTable.INSTANCE);
             e.addListener(FurnitureTable.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.world.CleanRooms.INSTANCE);
             e.addListener(SkillTable.SKILLS);
             e.addListener(SkillTable.BACKGROUNDS);
             e.addListener(SkillTable.FEATS);
+            e.addListener(SkillTable.ICONS);
         });
         game.addListener((RegisterCommandsEvent e) -> {
             ExileCommand.register(e.getDispatcher());

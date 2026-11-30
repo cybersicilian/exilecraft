@@ -59,8 +59,11 @@ public final class ChunkKeeping {
             return side * side;
         }
 
+        /** The day's fee at the server's price level, so the sink keeps pace with inflation. */
         public long dailyFee() {
-            return chunks() * (outpost ? OUTPOST_FEE_PER_CHUNK : TOWN_FEE_PER_CHUNK);
+            return com.cybersicilian.exile_commons.economy.PriceLevel.apply(
+                    chunks() * (outpost ? OUTPOST_FEE_PER_CHUNK : TOWN_FEE_PER_CHUNK),
+                    com.cybersicilian.exile_commons.economy.Market.priceLevel());
         }
     }
 

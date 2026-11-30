@@ -1,0 +1,87 @@
+package com.cybersicilian.exile_frontier.gametest;
+
+import com.mojang.authlib.GameProfile;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayer;
+
+/**
+ * Survival test players for Frontier's GameTests. A plain FakePlayer can't be hurt, so it can't show a toll
+ * landing; this one can. Vanilla's mock player isn't usable yet: its login trips Exile Core's ledger_hud payload
+ * (#243). Players are added to the level (so entity searches find them) and removed when the test ends. Their
+ * teleports are recorded (and carried out within a level) and their system messages kept by translation key.
+ */
+public final class TestPlayers {
+    private TestPlayers() {
+    }
+
+    /** A teleport the game asked for: FakePlayers have no connection to carry one out, so it is recorded. */
+    public record Teleport(ResourceKey<Level> dimension, Vec3 to) {
+    }
+
+    public static final class TestPlayer extends FakePlayer {
+        public final List<String> messages = new ArrayList<>();
+        /** Every hit aimed at this player, whatever armor, effects or a health mod then make of it. */
+        public final List<DamageSource> hits = new ArrayList<>();
+        public Teleport lastTeleport;
+
+        TestPlayer(ServerLevel level, GameProfile profile) {
+            super(level, profile);
+            // A joining player is safe for 60 ticks, counted down in tick(), which a FakePlayer never runs.
+            try {
+                java.lang.reflect.Field field = net.minecraft.server.level.ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+                field.setAccessible(true);
+                field.setInt(this, 0);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("ServerPlayer has no spawnInvulnerableTime field", e);
+            }
+        }
+
+        @Override
+        public void teleportTo(ServerLevel level, double x, double y, double z, float yRot, float xRot) {
+            lastTeleport = new Teleport(level.dimension(), new Vec3(x, y, z));
+            if (level == level()) {
+                moveTo(x, y, z, yRot, xRot);
+            }
+        }
+
+        @Override
+        public boolean hurt(DamageSource source, float amount) {
+            hits.add(source);
+            return super.hurt(source, amount);
+        }
+
+        @Override
+        public void sendSystemMessage(Component message) {
+            messages.add(message.getContents() instanceof TranslatableContents t ? t.getKey() : message.getString());
+        }
+
+        @Override
+        public boolean isInvulnerableTo(DamageSource source) {
+            return false;
+        }
+    }
+
+    /** A survival player at an absolute position, in the level until the test ends. */
+    public static TestPlayer spawn(GameTestHelper helper, Vec3 at, String name) {
+        ServerLevel level = helper.getLevel();
+        TestPlayer player = new TestPlayer(level, new GameProfile(UUID.randomUUID(), name));
+        player.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        level.addFreshEntity(player);
+        return player;
+    }
+
+    /** Takes the player out of the level again (FakePlayers are never ticked, so nothing else removes them). */
+    public static void remove(TestPlayer player) {
+        player.discard();
+    }
+}

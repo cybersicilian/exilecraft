@@ -15,11 +15,12 @@ import java.util.Map;
  */
 public record Profession(String id, RoomType workRoom, String product, double output, Map<String, Double> inputs,
                          String skill) {
-    public static final int MAX_LEVEL = 99;
+    public static final int MAX_LEVEL = com.cybersicilian.exile.rules.work.StationPace.MAX_LEVEL;
 
-    /** Output multiplier for a skill level: +2% a level, so level 99 makes about three times level 1. */
+    /** Output multiplier for a skill level: +2% a level, so level 99 makes about three times level 1. Shared with
+     *  station work's pace ({@link com.cybersicilian.exile.rules.work.StationPace#levelFactor}). */
     public static double levelFactor(int level) {
-        return 1.0 + 0.02 * (Math.max(1, Math.min(MAX_LEVEL, level)) - 1);
+        return com.cybersicilian.exile.rules.work.StationPace.levelFactor(level);
     }
 
     /** Exile Core's skill curve, shared with players' skills. */

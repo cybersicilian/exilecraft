@@ -1,0 +1,11 @@
+{
+  "entity": "minecraft:phantom",
+  "kind": "monster",
+  "act": 0,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "minecraft:entities/phantom",
+  "lore": "exile_core.bestiary.minecraft.phantom.lore",
+  "behaviour": "exile_core.bestiary.minecraft.phantom.behaviour"
+}

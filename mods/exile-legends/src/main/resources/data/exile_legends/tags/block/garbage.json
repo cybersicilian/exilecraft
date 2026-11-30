@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:composter",
+    {
+      "id": "#c:garbage",
+      "required": false
+    }
+  ]
+}

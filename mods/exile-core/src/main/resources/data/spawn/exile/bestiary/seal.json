@@ -1,0 +1,13 @@
+{
+  "entity": "spawn:seal",
+  "kind": "creature",
+  "act": 2,
+  "level": 20,
+  "habitat": [
+    "minecraft:frozen_ocean",
+    "minecraft:deep_frozen_ocean",
+    "spawn:cold_island"
+  ],
+  "lore": "exile_core.bestiary.spawn.seal.lore",
+  "behaviour": "exile_core.bestiary.spawn.seal.behaviour"
+}

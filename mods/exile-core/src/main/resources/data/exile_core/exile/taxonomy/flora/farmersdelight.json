@@ -1,0 +1,18 @@
+{
+  "brown_mushroom_colony": "Agaricus campestris",
+  "cabbage": "Brassica oleracea capitata",
+  "cabbage_seeds": "Brassica oleracea capitata",
+  "onion": "Allium cepa",
+  "red_mushroom_colony": "Amanita muscaria",
+  "rice": "Oryza sativa",
+  "rice_panicle": "Oryza sativa",
+  "tomato": "Solanum lycopersicum",
+  "tomato_seeds": "Solanum lycopersicum",
+  "wild_beetroots": "Beta vulgaris",
+  "wild_cabbages": "Brassica oleracea capitata",
+  "wild_carrots": "Daucus carota",
+  "wild_onions": "Allium cepa",
+  "wild_potatoes": "Solanum tuberosum",
+  "wild_rice": "Oryza sativa",
+  "wild_tomatoes": "Solanum lycopersicum"
+}

@@ -1,0 +1,19 @@
+{
+  "category": "exile_core:mould_casting",
+  "steps": [
+    {
+      "items": [
+        "exile_core:pick_head_mould",
+        "exile_core:axe_head_mould",
+        "exile_core:blade_mould",
+        "exile_core:ingot_mould"
+      ]
+    },
+    {
+      "items": [
+        "exile_core:crucible"
+      ]
+    },
+    {}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "part": "lock",
+  "house": true,
+  "made": {
+    "forging": "exile_tinkers:parts/gun_lock_endmark"
+  },
+  "effects": [
+    {
+      "when": "last_round",
+      "stat": "damage",
+      "multiply": 3.0
+    },
+    {
+      "when": "last_round",
+      "stat": "piercing",
+      "add": 2
+    }
+  ]
+}

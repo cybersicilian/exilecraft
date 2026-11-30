@@ -8,10 +8,6 @@
     {
       "id": "celestech:steel_ingot",
       "required": false
-    },
-    {
-      "id": "cataclysm:black_steel_ingot",
-      "required": false
     }
   ],
   "remove": [

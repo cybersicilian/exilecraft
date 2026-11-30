@@ -1,0 +1,10 @@
+{
+  "_comment": "Dungeons and Taverns fit (#569; tools/progression/generators/bosses/fit_dungeons_and_taverns.py): nova_structures:toxic_lair's own biomes from the Frontier ring outward (Act 3); optional entries, so a biome a run lacks never breaks the load.",
+  "replace": true,
+  "values": [
+    {
+      "id": "minecraft:mangrove_swamp",
+      "required": false
+    }
+  ]
+}

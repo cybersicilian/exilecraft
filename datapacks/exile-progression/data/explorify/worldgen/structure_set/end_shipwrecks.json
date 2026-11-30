@@ -1,0 +1,17 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): every structure in this set is cut (explorify:end_shipwreck); frequency 0 keeps the set valid.",
+  "placement": {
+    "frequency": 0.0,
+    "salt": 12394461,
+    "separation": 6,
+    "spacing": 24,
+    "spread_type": "linear",
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "explorify:end_shipwreck",
+      "weight": 1
+    }
+  ]
+}

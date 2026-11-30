@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "minecraft:wooden_fences"
+    },
+    "R": {
+      "tag": "exile_core:cordage"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "S": {
+      "tag": "c:stones"
+    }
+  },
+  "pattern": [
+    " F ",
+    "RCR",
+    "SIS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "createhorsepower:horse_crank"
+  }
+}

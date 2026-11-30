@@ -1,0 +1,87 @@
+package com.cybersicilian.exile_legends.raids.invasion;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * One invasion as data: {@code data/<ns>/legends/invasions/<path>.json}. The Terraria-style event above a raid band:
+ * unlocked by a world flag, heralded a day ahead, fought in waves, with a flag set on victory. No Minecraft types, so
+ * the parsing is tested on its own.
+ *
+ * @param id           {@code <ns>:<path>}
+ * @param name         shown on the boss bar and in the Chronicle
+ * @param unlock       world flag (Frontier's {@code FoundryData}) that must be set first, or empty for always
+ * @param minTier      lowest town tier it targets (Commons' {@code Tier} ordinal: 0 hamlet)
+ * @param chance       chance per eligible night once unlocked
+ * @param cooldownDays days after one ends before it can be heralded again
+ * @param waves        in order; each comes from a different side
+ */
+public record InvasionDefinition(String id, String name, String unlock, int minTier, double chance, int cooldownDays,
+                                 List<Wave> waves) {
+    /** What a group does besides fighting. */
+    public enum Role {
+        /** Marches on the centre and fights what it meets. */
+        FIGHTER,
+        /** As a fighter, and breaks soft blocks (doors, planks, glass) that stand between it and the centre. */
+        BREACHER
+    }
+
+    /** {@code count} of {@code entity}, each worth {@code points} toward the bar. */
+    public record Group(String entity, int count, int points, Role role) {
+    }
+
+    public record Wave(List<Group> groups) {
+        public int points() {
+            int p = 0;
+            for (Group g : groups) p += g.count() * g.points();
+            return p;
+        }
+    }
+
+    /** The flag set when this invasion is beaten: {@code invasion/<path>}, for a resident's {@code arrival: flag}. */
+    public String victoryFlag() {
+        return "invasion/" + id.substring(id.indexOf(':') + 1);
+    }
+
+    public int points() {
+        int p = 0;
+        for (Wave w : waves) p += w.points();
+        return p;
+    }
+
+    /** Parses one file; throws {@link IllegalArgumentException} naming what is wrong. */
+    public static InvasionDefinition parse(String id, JsonObject o) {
+        String name = str(o, "name", id);
+        String unlock = str(o, "unlock", "");
+        int minTier = o.has("min_tier") ? o.get("min_tier").getAsInt() : 0;
+        double chance = o.has("chance") ? o.get("chance").getAsDouble() : 0.15;
+        int cooldown = o.has("cooldown_days") ? o.get("cooldown_days").getAsInt() : 10;
+        if (chance < 0 || chance > 1) throw new IllegalArgumentException(id + ": chance must be 0 to 1");
+        if (!o.has("waves") || !o.get("waves").isJsonArray()) throw new IllegalArgumentException(id + ": no waves");
+        List<Wave> waves = new ArrayList<>();
+        for (JsonElement w : o.getAsJsonArray("waves")) {
+            JsonArray groups = w.getAsJsonObject().getAsJsonArray("groups");
+            if (groups == null || groups.isEmpty()) throw new IllegalArgumentException(id + ": a wave has no groups");
+            List<Group> gs = new ArrayList<>();
+            for (JsonElement g : groups) {
+                JsonObject go = g.getAsJsonObject();
+                if (!go.has("entity")) throw new IllegalArgumentException(id + ": a group has no entity");
+                int count = go.has("count") ? go.get("count").getAsInt() : 1;
+                int points = go.has("points") ? go.get("points").getAsInt() : 1;
+                if (count < 1 || points < 0) throw new IllegalArgumentException(id + ": bad count or points");
+                Role role = Role.valueOf(str(go, "role", "fighter").toUpperCase(java.util.Locale.ROOT));
+                gs.add(new Group(go.get("entity").getAsString(), count, points, role));
+            }
+            waves.add(new Wave(List.copyOf(gs)));
+        }
+        if (waves.isEmpty()) throw new IllegalArgumentException(id + ": no waves");
+        return new InvasionDefinition(id, name, unlock, minTier, chance, cooldown, List.copyOf(waves));
+    }
+
+    private static String str(JsonObject o, String key, String fallback) {
+        return o.has(key) ? o.get(key).getAsString() : fallback;
+    }
+}

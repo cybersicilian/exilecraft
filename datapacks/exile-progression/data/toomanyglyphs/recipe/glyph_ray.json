@@ -1,0 +1,16 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:target"
+    },
+    {
+      "item": "ars_nouveau:source_gem"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "toomanyglyphs:glyph_ray"
+  },
+  "type": "ars_nouveau:glyph"
+}

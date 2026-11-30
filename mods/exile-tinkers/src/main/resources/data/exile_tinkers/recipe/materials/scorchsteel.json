@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exile_frontier"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "exile_frontier:scorchsteel_ingot"
+  },
+  "material": "exile_tinkers:scorchsteel",
+  "needed": 1,
+  "value": 1
+}

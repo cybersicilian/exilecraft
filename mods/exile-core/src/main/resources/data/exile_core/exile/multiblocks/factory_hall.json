@@ -1,0 +1,29 @@
+{
+  "_comment": "The factory hall (docs/factory-buildings.md; after Factorissimo): a 7 by 7 shell five high (floor, three wall rows, roof) of factory shell blocks, a two-high doorway in the middle of the front wall and the controller beside it. Inside the building's doorway is a 32 by 12 by 32 room in the factory dimension. Any wall or roof block may be a factory port instead, which pairs with a port in the same face of the room. The inside of the shell is never used: the room is elsewhere.",
+  "controller": "C",
+  "layers": [
+    ["FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF"],
+    ["WWWWWWW", "W     W", "W     W", "W     W", "W     W", "W     W", "WWCDWWW"],
+    ["WWWWWWW", "W     W", "W     W", "W     W", "W     W", "W     W", "WWWDWWW"],
+    ["WWWWWWW", "W     W", "W     W", "W     W", "W     W", "W     W", "WWWWWWW"],
+    ["RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"]
+  ],
+  "keys": {
+    "F": "#exile_core:factory_shell",
+    "W": "#exile_core:factory_shell",
+    "R": "#exile_core:factory_shell",
+    "D": "air"
+  },
+  "addon_slots": ["W", "R"],
+  "addons": {
+    "port": { "blocks": "exile_core:factory_port" }
+  },
+  "recheck_ticks": 100,
+  "properties": {
+    "factory": {
+      "interior": [32, 12, 32],
+      "door_key": "D",
+      "port_addon": "port"
+    }
+  }
+}

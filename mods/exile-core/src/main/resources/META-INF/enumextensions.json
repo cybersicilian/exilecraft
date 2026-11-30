@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "EXILE_CORE_BOW_DRILL",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/cybersicilian/exile_core/food/client/BowDrillClient",
+        "field": "POSE_PROXY"
+      }
+    }
+  ]
+}

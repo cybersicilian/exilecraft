@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
@@ -17,7 +18,10 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** A physical buffer for factory goods and their coin proceeds. */
-public final class TradePostBlockEntity extends BlockEntity {
+public final class TradePostBlockEntity extends BlockEntity implements KeepsState {
+    @Override
+    public java.util.Set<String> spilledKeys() { return java.util.Set.of("inventory"); }
+
     private static final double REACH = 1_000_000;
     private final ItemStackHandler inventory = new ItemStackHandler(5) {
         @Override protected void onContentsChanged(int slot) { setChanged(); }
@@ -44,9 +48,13 @@ public final class TradePostBlockEntity extends BlockEntity {
         SettlementData data = SettlementData.get(server.getServer());
         SettlementData.Town town = data.nearest(server, pos, REACH).orElse(null);
         if (town == null || commodity.minTier().ordinal() > town.settlement.tier.ordinal()) return;
+        TownStock.refresh(server, town);
         Market market = town.settlement.market;
         long price = market.price(commodity, town.settlement.target(commodity));
         if (market.treasury() < price || !post.canPay(price)) return;
+        ItemStack one = input.copyWithCount(1);
+        if (!TownStock.put(server, town, one, true).isEmpty()) return;
+        if (!TownStock.put(server, town, one, false).isEmpty()) return;
         Market.Trade trade = market.sellToTown(commodity, 1, town.settlement.target(commodity), 1.0);
         if (trade.units() != 1) return;
         post.inventory.extractItem(0, 1, false);

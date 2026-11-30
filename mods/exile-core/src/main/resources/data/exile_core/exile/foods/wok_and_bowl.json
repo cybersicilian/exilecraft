@@ -1,0 +1,258 @@
+{
+  "wok_and_bowl:beef_stir_fry": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "wok_and_bowl:broth": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "wok_and_bowl:burnt_rice": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "wok_and_bowl:chopped_pork": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.15
+  },
+  "wok_and_bowl:cured_meat": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 3,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.15
+  },
+  "wok_and_bowl:cut_cod": {
+    "calories": 100,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "wok_and_bowl:cut_salmon": {
+    "calories": 100,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "wok_and_bowl:egg_fried_rice": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "wok_and_bowl:fermented_sauce": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "wok_and_bowl:fish_stir_fry": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "wok_and_bowl:mixed_stir_fry": {
+    "calories": 60,
+    "carbs": 3,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 6,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "wok_and_bowl:noodle_bowl": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread"
+  },
+  "wok_and_bowl:pork_dumplings": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "wok_and_bowl:raw_pork_dumplings": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "wok_and_bowl:raw_savory_bun": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread"
+  },
+  "wok_and_bowl:raw_sweet_bun": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread"
+  },
+  "wok_and_bowl:raw_vegetable_dumplings": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "wok_and_bowl:rice_ball": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "wok_and_bowl:savory_bun": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread"
+  },
+  "wok_and_bowl:seaweed_salmon_rolls": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "wok_and_bowl:simple_fried_rice": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "wok_and_bowl:steamed_rice": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "wok_and_bowl:steamed_sticky_rice": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "wok_and_bowl:stir_fried_noodles": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread"
+  },
+  "wok_and_bowl:sweet_bun": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread"
+  },
+  "wok_and_bowl:sweet_rice_cake": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread"
+  },
+  "wok_and_bowl:vegetable_dumplings": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "wok_and_bowl:vegetable_fried_rice": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  }
+}

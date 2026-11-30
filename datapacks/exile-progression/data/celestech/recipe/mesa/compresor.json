@@ -1,27 +1,43 @@
 {
-  "category": "redstone",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "A": {
       "tag": "c:ingots/platinum"
     },
+    "N": {
+      "tag": "c:plates/nickel"
+    },
     "P": {
-      "item": "minecraft:piston"
+      "item": "create:mechanical_piston"
     },
     "R": {
       "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "tag": "c:plates/steel"
     },
     "Y": {
       "item": "minecraft:iron_block"
     }
   },
   "pattern": [
-    "APA",
-    "AYA",
-    "ARA"
+    "APNNPA",
+    "ASYRSA",
+    "SSSSSS"
   ],
   "result": {
     "count": 1,
     "id": "celestech:magnetic_rolling_mill"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

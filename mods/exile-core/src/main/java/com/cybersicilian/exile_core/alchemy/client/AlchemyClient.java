@@ -15,18 +15,19 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
-/** Client side of alchemy: the cauldron's liquid, the parchment scheme beside it, vial tints, and tooltips for ground and coated items. */
+/** Client side of alchemy: the cauldron's liquid, the parchment scheme beside it, vial tints, the bottles drawn on shelves and surfaces, and tooltips for ground and coated items. */
 public final class AlchemyClient {
     private AlchemyClient() {}
 
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) ->
                 e.registerBlockEntityRenderer(AlchemyRegistry.CAULDRON_BE.get(), ctx -> new CauldronMapRenderer()));
+        modBus.addListener(BrewBottles::register);
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(SchemeOverlay.LAYER, SchemeOverlay::render));
         modBus.addListener((RegisterClientReloadListenersEvent e) ->
                 e.registerReloadListener((ResourceManagerReloadListener) rm -> SchemeOverlay.clearIconCache()));
         modBus.addListener((RegisterColorHandlersEvent.Item e) -> e.register(
-                (stack, tint) -> tint == 1 ? BrewItem.tint(stack) : 0xFFFFFFFF,
+                (stack, tint) -> tint == 0 ? BrewItem.tint(stack) : 0xFFFFFFFF,
                 AlchemyRegistry.FLASK.get(), AlchemyRegistry.DRAUGHT.get(), AlchemyRegistry.COATING_VIAL.get()));
         NeoForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> {
             MortarItem.groundTooltip(e.getItemStack(), e.getToolTip());

@@ -1,0 +1,26 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwstairs:spruce_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:spruce_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:spruce_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:spruce_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:spruce_terrace_stairs",
+      "required": false
+    },
+    "minecraft:spruce_stairs"
+  ]
+}

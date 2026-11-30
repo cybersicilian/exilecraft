@@ -1,0 +1,11 @@
+{
+  "cookingTime": 60,
+  "ingredient": {
+    "item": "goety:jade"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:magic_emerald"
+  },
+  "type": "goety:cursed_infuser_recipes"
+}

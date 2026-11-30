@@ -1234,7 +1234,7 @@
     {
       "id": "create:crafting_blueprint",
       "act": 0,
-      "change": "hook"
+      "change": "hide"
     },
     {
       "id": "create:creative_blaze_cake",
@@ -3398,7 +3398,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:linked_controller/button",
@@ -3501,7 +3501,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 10,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:mechanical_bearing",
@@ -3904,7 +3904,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:package_transforms",
@@ -3917,7 +3917,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:peculiar_bell",
@@ -4893,7 +4893,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 10,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:sail_frame",
@@ -5543,7 +5543,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 10,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:steam_whistle",
@@ -5591,7 +5591,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:stockpile_switch",
@@ -6105,7 +6105,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 10,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:wheat_flour",
@@ -6288,7 +6288,7 @@
       "change": "keep",
       "skill": "smithing",
       "level": 5,
-      "station": "minecraft:furnace"
+      "station": "exile_core:blast_furnace"
     },
     {
       "id": "create:zinc_nugget",
@@ -8601,7 +8601,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create_mobile_packages:drone_port",
@@ -8617,7 +8617,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create_mobile_packages:portable_stock_ticker",
@@ -8666,11 +8666,8 @@
     },
     {
       "id": "create_power_loader:brass_chunk_loader",
-      "act": 4,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_power_loader:empty_andesite_chunk_loader",
@@ -8679,11 +8676,8 @@
     },
     {
       "id": "create_power_loader:empty_brass_chunk_loader",
-      "act": 4,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_things_and_misc:acacia_sail",
@@ -9065,7 +9059,7 @@
     {
       "id": "create_things_and_misc:obsidian_sand_paper",
       "act": 1,
-      "change": "keep",
+      "change": "hide",
       "skill": "engineering",
       "level": 5,
       "station": "exile:engineering_bench"
@@ -15365,6 +15359,480 @@
       "change": "hide"
     },
     {
+      "id": "numismatics:andesite_depositor",
+      "act": 1,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 1,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:bank_terminal",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:banking_guide",
+      "act": 4,
+      "change": "recipe",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:bevel",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "numismatics:black_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:black_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:black_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:blaze_banker",
+      "act": 4,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 22
+    },
+    {
+      "id": "numismatics:blue_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:blue_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:blue_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:brass_depositor",
+      "act": 4,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 22,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:brown_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:brown_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:brown_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:cog",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "numismatics:creative_vendor",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "numismatics:crown",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "numismatics:cyan_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:cyan_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:cyan_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:gray_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:gray_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:gray_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:green_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:green_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:green_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:light_blue_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:light_blue_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:light_blue_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:light_gray_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:light_gray_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:light_gray_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:lime_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:lime_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:lime_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:magenta_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:magenta_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:magenta_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:orange_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:orange_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:orange_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:pink_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:pink_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:pink_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:purple_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:purple_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:purple_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:red_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:red_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:red_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:salepoint",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:sprocket",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "numismatics:spur",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "numismatics:sun",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "numismatics:vendor",
+      "act": 1,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:white_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:white_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:white_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:yellow_authorized_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:yellow_card",
+      "act": 2,
+      "change": "hook",
+      "skill": "engineering",
+      "level": 10,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "numismatics:yellow_id_card",
+      "act": 1,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 5,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "petrolpark:badge/bestie",
       "act": 0,
       "change": "hide"
@@ -15836,8 +16304,8 @@
     },
     {
       "id": "petrolsparts:friction_heater",
-      "act": 4,
-      "change": "config",
+      "act": -1,
+      "change": "cut",
       "skill": "engineering",
       "level": 22,
       "station": "exile:engineering_bench"

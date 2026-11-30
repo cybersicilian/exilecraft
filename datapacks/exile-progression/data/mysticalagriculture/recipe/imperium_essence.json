@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "mysticalagriculture:tertium_essence"
+    },
+    "X": {
+      "tag": "c:ingots/platinum"
+    }
+  },
+  "result": {
+    "id": "mysticalagriculture:imperium_essence"
+  }
+}

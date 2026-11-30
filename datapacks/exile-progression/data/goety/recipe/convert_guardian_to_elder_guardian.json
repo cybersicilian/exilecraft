@@ -1,0 +1,38 @@
+{
+  "activation_item": {
+    "item": "minecraft:prismarine_crystals"
+  },
+  "craftType": "deep",
+  "duration": 10,
+  "entity_to_convert": {
+    "display_name": "entity.minecraft.guardian",
+    "tag": "goety:guardians"
+  },
+  "entity_to_convert_into": "goety:elder_guardian_servant",
+  "ingredients": [
+    {
+      "item": "minecraft:tide_armor_trim_smithing_template"
+    },
+    {
+      "tag": "minecraft:fishes"
+    },
+    {
+      "tag": "minecraft:fishes"
+    },
+    {
+      "tag": "minecraft:fishes"
+    },
+    {
+      "tag": "minecraft:fishes"
+    },
+    {
+      "item": "minecraft:nautilus_shell"
+    }
+  ],
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:convert_tamed",
+  "soulCost": 5,
+  "type": "goety:ritual"
+}

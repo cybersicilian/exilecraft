@@ -1,0 +1,15 @@
+{
+  "entity": "alexsmobs:blue_jay",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "alexsmobs:entities/blue_jay",
+  "weaknesses": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.alexsmobs.blue_jay.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.blue_jay.behaviour"
+}

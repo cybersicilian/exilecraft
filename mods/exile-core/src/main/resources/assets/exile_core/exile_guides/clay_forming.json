@@ -1,0 +1,20 @@
+{
+  "category": "exile_core:clay_forming",
+  "subjects": [
+    "#exile_core:pottery/firable"
+  ],
+  "steps": [
+    {
+      "items": [
+        "#exile_core:pottery/clay"
+      ]
+    },
+    {},
+    {
+      "items": [
+        "#exile_core:pottery/clay"
+      ]
+    },
+    {}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:atlas",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "lore": "exile_core.bestiary.butterflies.atlas.lore",
+  "behaviour": "exile_core.bestiary.butterflies.atlas.behaviour"
+}

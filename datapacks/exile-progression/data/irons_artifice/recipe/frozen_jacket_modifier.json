@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "*": {
+      "tag": "c:ingots/iron"
+    },
+    "B": {
+      "item": "minecraft:gunpowder"
+    },
+    "R": {
+      "item": "minecraft:blue_ice"
+    }
+  },
+  "pattern": [
+    " * ",
+    "*R*",
+    "RBR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:frozen_jacket_modifier"
+  }
+}

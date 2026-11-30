@@ -1,0 +1,16 @@
+{
+  "_comment": "Bosses family, world generation #40: switched off, the author's in-joke house (green concrete), placed in concentric rings around spawn. frequency 0 keeps the set valid.",
+  "structures": [
+    {
+      "structure": "create_ltab:not__junos_house",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 374464,
+    "spacing": 64,
+    "separation": 16,
+    "frequency": 0.0
+  }
+}

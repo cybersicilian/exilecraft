@@ -1,0 +1,160 @@
+package com.cybersicilian.exile_core.defense;
+
+import com.cybersicilian.exile.rules.Turrets;
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.gametest.Arena;
+import com.cybersicilian.exile_core.storage.StorageBoxBlockEntity;
+import com.cybersicilian.exile_core.storage.StorageRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.monster.Spider;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Turrets ({@code docs/ammo-and-turrets.md}). Each in a batch of its own, so a turret's 16-block reach never meets
+ * another test's mobs. The targets are spiders: hostile, and they don't burn in daylight, so only a hit can hurt them. Fire
+ * control's work on a real cannon mount needs Create Big Cannons, which the dev run lacks; here it is shown to stay
+ * idle and unpowered with no mount (the mount path is checked in the pack run).
+ *
+ * <p>Each test first claims the turret's reach ({@link Arena#claim}). The turret, its shots and its target lie outside
+ * the template's chunk, which is all the GameTest server keeps ticking, and whether they share it changed with each
+ * run's random grid origin, so the shoot test missed about half its runs with its arrows frozen mid-air (#530). The
+ * claim also clears mobs earlier tests left in reach (the fire control test's spider stands six blocks off), and a
+ * test that armed its turret disarms it when it passes.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class TurretGameTest {
+    // Off the template's own column: the test framework roofs the 1x1x1 template with barriers, which would blind it.
+    private static final BlockPos TURRET = new BlockPos(3, 1, 0), RACK = new BlockPos(4, 1, 0), TARGET = new BlockPos(3, 1, 6);
+
+    /** The turret's reach and a block over: the ground each test claims. */
+    private static final int REACH = (int) Turrets.ARROW.range() + 2;
+
+    private TurretGameTest() {}
+
+    private static void claim(GameTestHelper helper) {
+        Arena.claim(helper, TURRET, REACH);
+    }
+
+    /**
+     * Claims the turret's ground and runs the test once every chunk of it ticks entities. A forced chunk can take a
+     * few ticks to start ticking (many more on a loaded machine, hence the shoot tests' 400), and an arrow shot into
+     * one before then hangs in the air (#785).
+     */
+    private static void armed(GameTestHelper helper, Runnable test) {
+        claim(helper);
+        BlockPos r = new BlockPos(REACH, REACH, REACH);
+        Arena.whenLoaded(helper, TURRET.subtract(r), TURRET.offset(r), test);
+    }
+
+    private static Spider target(GameTestHelper helper) {
+        return target(helper, TARGET);
+    }
+
+    private static Spider target(GameTestHelper helper, BlockPos at) {
+        Spider s = helper.spawn(EntityType.SPIDER, at);
+        s.setNoAi(true);
+        return s;
+    }
+
+    private static StorageBoxBlockEntity rack(GameTestHelper helper, int arrows) {
+        helper.setBlock(RACK, StorageRegistry.ARROW_RACK.get());
+        StorageBoxBlockEntity rack = (StorageBoxBlockEntity) helper.getBlockEntity(RACK);
+        if (arrows > 0) rack.setItem(0, new ItemStack(Items.ARROW, arrows));
+        return rack;
+    }
+
+    @GameTest(template = "empty", batch = "defense_shoot", timeoutTicks = 400)
+    public static void arrowTurretShootsAHostileWithArrowsFromItsRack(GameTestHelper helper) {
+        armed(helper, () -> {
+            helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
+            StorageBoxBlockEntity rack = rack(helper, 16);
+            succeedOnHit(helper, rack, target(helper));
+        });
+    }
+
+    /**
+     * The target stands two blocks into the chunk next to the turret's, nearer border first, so the shot always
+     * crosses a chunk border, as many of the shoot test's runs did by chance before #530.
+     */
+    @GameTest(template = "empty", batch = "defense_border", timeoutTicks = 400)
+    public static void arrowTurretHitsAcrossAChunkBorder(GameTestHelper helper) {
+        armed(helper, () -> {
+            helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
+            StorageBoxBlockEntity rack = rack(helper, 16);
+            succeedOnHit(helper, rack, target(helper, acrossBorder(helper)));
+        });
+    }
+
+    /** {@link #TURRET}'s column moved along z to two blocks past the nearer chunk border. */
+    private static BlockPos acrossBorder(GameTestHelper helper) {
+        int m = Math.floorMod(helper.absolutePos(TURRET).getZ(), 16);
+        int dz = 16 - m <= m + 1 ? 16 - m + 1 : -(m + 1) - 1;
+        return TURRET.offset(0, 0, dz);
+    }
+
+    private static void succeedOnHit(GameTestHelper helper, StorageBoxBlockEntity rack, Spider spider) {
+        helper.succeedWhen(() -> {
+            helper.assertTrue(rack.getItem(0).getCount() < 16, "the turret drew no arrow from the rack: "
+                    + TurretBlockEntity.explain(helper.getLevel(), helper.absolutePos(TURRET)));
+            helper.assertTrue(spider.getHealth() < spider.getMaxHealth() || !spider.isAlive(), "the spider was not hit: "
+                    + arrows(helper));
+            disarm(helper);
+        });
+    }
+
+    /**
+     * Takes the turret and its rack away once the test has passed. The server never clears a finished test's ground,
+     * so a turret left with arrows would go on shooting the mobs of later tests within its reach.
+     */
+    private static void disarm(GameTestHelper helper) {
+        helper.setBlock(RACK, Blocks.AIR);
+        helper.setBlock(TURRET, Blocks.AIR);
+    }
+
+    /** Where the turret's arrows are, for a miss's message. */
+    private static String arrows(GameTestHelper helper) {
+        StringBuilder b = new StringBuilder("arrows=");
+        AABB around = new AABB(helper.absolutePos(TURRET)).inflate(REACH);
+        for (AbstractArrow a : helper.getLevel().getEntitiesOfClass(AbstractArrow.class, around)) {
+            b.append(helper.relativeVec(a.position())).append(" ticking=")
+                    .append(helper.getLevel().isPositionEntityTicking(a.blockPosition())).append("; ");
+        }
+        return b.toString();
+    }
+
+    @GameTest(template = "empty", batch = "defense_dry", timeoutTicks = 100)
+    public static void arrowTurretWithNoAmmoHoldsFire(GameTestHelper helper) {
+        claim(helper);
+        helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
+        rack(helper, 0);
+        Spider spider = target(helper);
+        helper.runAtTickTime(60, () -> {
+            AABB around = new AABB(helper.absolutePos(TURRET)).inflate(16);
+            if (!helper.getLevel().getEntitiesOfClass(AbstractArrow.class, around).isEmpty()) helper.fail("an empty turret fired");
+            else if (spider.getHealth() < spider.getMaxHealth()) helper.fail("the spider was hurt with no ammo to hand");
+            else helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", batch = "defense_cannon", timeoutTicks = 100)
+    public static void fireControlWithNoCannonMountStaysIdle(GameTestHelper helper) {
+        claim(helper);
+        helper.setBlock(TURRET, DefenseRegistry.FIRE_CONTROL.get());
+        Spider spider = target(helper);
+        helper.runAtTickTime(40, () -> {
+            if (helper.getBlockState(TURRET).getValue(TurretBlock.POWERED)) helper.fail("fire control powered with no cannon to fire");
+            else if (spider.getHealth() < spider.getMaxHealth()) helper.fail("something hurt the spider");
+            else helper.succeed();
+        });
+    }
+}

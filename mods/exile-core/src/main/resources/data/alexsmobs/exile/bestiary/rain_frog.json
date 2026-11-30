@@ -1,0 +1,12 @@
+{
+  "entity": "alexsmobs:rain_frog",
+  "kind": "creature",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_desert"
+  ],
+  "drops": "alexsmobs:entities/rain_frog",
+  "lore": "exile_core.bestiary.alexsmobs.rain_frog.lore",
+  "behaviour": "exile_core.bestiary.alexsmobs.rain_frog.behaviour"
+}

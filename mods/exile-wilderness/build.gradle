@@ -66,6 +66,11 @@ configurations {
 }
 
 repositories {
+    // Modrinth's maven, for Curios (the atlas's slot).
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
     // TerraBlender (biome placement) is published on Glitchfiend's releases, hosted by the Forge maven.
     maven {
         name = 'Glitchfiend'
@@ -78,6 +83,24 @@ dependencies {
     // TerraBlender places the redwood grove. Optional at runtime: the mod checks ModList before touching it.
     compileOnly "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     localRuntime "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
+    // Curios gives the atlas its own slot. Soft: only world/atlas/AtlasCurios names its classes, behind
+    // ModList.isLoaded("curios"). Same version as Exile Core's and pack/mods/curios.pw.toml.
+    compileOnly 'maven.modrinth:vvuO3ImH:8lywiRts'
+
+    // Plain JUnit for the logic with no Minecraft types in it (geo/: names, regions, rivers). Gson reads the shipped
+    // voice tables in the tests, as the mod does.
+    testImplementation platform('org.junit:junit-bom:5.11.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+repositories {
+    mavenCentral()
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

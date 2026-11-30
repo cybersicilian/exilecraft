@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "SBS"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "B": {
+      "tag": "c:storage_blocks/brass"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "immersive_melodies:handpan"
+  }
+}

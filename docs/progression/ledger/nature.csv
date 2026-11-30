@@ -1,7 +1,7 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 dynamictrees,mechanic:tree_felling,Whole-tree felling,mechanic,0,Any axe; Logging XP per tree from Exile Core,,logging,1,keep,none,,Dynamic Trees is the one felling system (audit row 'Tree felling'); Core's DynamicTreesCompat pays Logging XP and calories per tree
 dynamictrees,mechanic:tree_growth,Trees grow branch by branch,mechanic,0,Plant a seed; grows by season (Serene Seasons integration on),,farming,1,keep,none,,"treeGrowthMultiplier 0.5 default kept; seasonal growth, seed drop and fruit factors on"
-dynamictrees,mechanic:vanilla_sapling_replacement,Vanilla saplings plant dynamic trees,mechanic,0,Right-click a vanilla sapling,,,,config,config,,replaceVanillaSaplings=true so no non-dynamic tree ever grows (one tree system)
+dynamictrees,mechanic:vanilla_sapling_replacement,Vanilla saplings plant dynamic trees,mechanic,0,Right-click a vanilla sapling,,,,config,config,,"replaceVanillaSaplings=true so no vanilla tree ever grows (one tree system); the one exception is the orchard: Fruits Delight's grafted fruit trees (DESIGN-CALLS, fruit trees and grafting)"
 dynamictrees,mechanic:voluntary_seeding,Forests reseed themselves,mechanic,0,Seasonal; slow,,,,keep,none,,"Natural regrowth, not a player-built infinite source; wild flora regrows with time (design: Climate, soil and living things)"
 dynamictrees,mechanic:rooty_soil,Rooty soil under trees,mechanic,0,Under every dynamic tree,,,,hook,core-hook,Exile Core soil nutrients (#21),Rooty soil fertility should read and drain the same N-P-K as farmland; diseaseChance stays 0 until Core soil owns it
 dynamictrees,mob:dynamictrees:falling_tree,Falling tree,mob,0,Felling a tree,,,,keep,none,,Entity for the falling animation; deals damage
@@ -42,7 +42,7 @@ dynamictreesplus,dynamictreesplus:cactus_branch,Cactus branch,block,1,Desert,,,,
 dynamictreesplus,dynamictreesplus:mushroom_branch,Mushroom stem,block,0,Part of a huge mushroom,,,,hide,datapack,,
 dynamictreesplus,dynamictreesplus:saguaro_*,Saguaro cactus,block,1,Arid biomes (Acts 1-3),,,,keep,none,,
 dynamictreesplus,dynamictreesplus:saguaro_fruit,Saguaro fruit,block,1,Grows on saguaro,,,,keep,none,,Food family: give its drop a food-table row
-dynamictreesplus,dynamictreesplus:chorus_seed,Chorus seed,item,8,The End,,,,keep,none,,
+dynamictreesplus,dynamictreesplus:chorus_seed,Chorus seed,item,8,The End,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 dynamictreesplus,config:dynamictreesplus-common,Mushroom placement,config,0,-,,,,keep,none,,replaceMushroomSaplingOnPlacement stays false so placed mushrooms still work as decor and Farmer's Delight colonies
 dtquark,dtquark:*,"Dynamic Quark trees (ancient, azalea, blossom, glow shroom)",block,0,Wild,,,,keep,none,,
 dtquark,dtquark:ancient_*,Ancient tree,block,4,Glimmering Weald (underground),,,,keep,none,,Ancient fruit is Quark's; the quark family places it
@@ -176,3 +176,910 @@ exile_wilderness,structure:exile_wilderness:failed_gate,Failed Gate,structure,1,
 exile_wilderness,structure:exile_wilderness:hollowed_watch,Hollowed Watch,structure,1,Settling and Frontier rings; pillagers,,,,worldgen,datapack,,Replaces the pillager outpost (#157); loot minecraft:chests/pillager_outpost
 exile_wilderness,structure:exile_wilderness:reliquary,Reliquary,structure,3,"Frontier ring, deserts; a pressure-plate trap",,,,worldgen,datapack,,Replaces the desert pyramid (#157); loot minecraft:chests/desert_pyramid and archaeology/desert_pyramid
 exile_wilderness,structure:exile_wilderness:trapper_lodge,Trapper's Lodge,structure,5,"Hardlands ring, snow",,,,worldgen,datapack,,Replaces the igloo (#157); loot minecraft:chests/igloo_chest
+butterflies,butterflies:*,Butterflies and moths by species (names of the held critter),item,0,Caught with a net,,,,keep,none,,"Catch-all first, so later rows win: covers the item names Bok's keeps per species (monarch, monarch_caterpillar...), which are lang keys, not separate items"
+butterflies,mechanic:butterfly_life_cycle,Butterflies and moths (egg to caterpillar to chrysalis),mechanic,0,"Spawn by biome (forests, plains, wetlands, jungles, ice, villages); eggs on leaves",,farming,1,keep,none,,Bug collecting (#314). Pollinated flowers bud and bloom; mud puddles extend lifespans
+butterflies,mob:butterflies:*,Butterflies and moths,mob,0,"Common, uncommon and rare species by biome; lava (Nether) and obsidian (End) species reach later",,farming,1,retag,datapack,,"In supplementaries:jar_catchable with their caterpillars, so a Supplementaries jar is the terrarium (#314)"
+butterflies,mechanic:butterfly_catching,Catching with the net,mechanic,0,Swing a net at a butterfly or moth (left click),,exploration,1,hook,core-hook,Exile Core CritterCatch (#414),"A catch should be a bestiary study and pay Exploration XP like a jar or bucket catch. Bok's net catches on a left click (onLeftClickEntity), but CritterCatch watches right-click interacts with #exile_core:critter_catchers, so it needs an attack-path watch and the two nets in the tag"
+butterflies,butterflies:butterfly_net,Butterfly Net,item,0,"Sticks and string, at the crafting stump",,farming,1,keep,none,,"A catching tool like the bee scoop, not gear. Burnt and fireproof nets follow it. A net catch is a bestiary study (#exile_core:critter_catchers, #626)"
+butterflies,butterflies:fireproof_butterfly_net,Fireproof Butterfly Net,item,4,A net and magma cream (Act 4),,farming,22,keep,none,,Catches lava moths in the Nether; a plain net burns
+butterflies,butterflies:butterfly_net_*,Net holding a caught butterfly or moth (per species),item,0,A plain net used on that species,,farming,1,keep,none,,"Release it, bottle it (glass bottle) or pin it (paper and an iron nugget). One per species, same tags"
+butterflies,butterflies:fireproof_butterfly_net_*,Fireproof net holding a caught butterfly or moth (per species),item,4,A fireproof net used on that species,,farming,22,keep,none,,Same uses as the plain net
+butterflies,butterflies:butterfly_net_burnt,Burnt Butterfly Net,item,0,A plain net that touched a lava moth; also a Lepidopterist's gift,,,,keep,none,,A spent net; no use beyond the joke
+butterflies,butterflies:caterpillar_*,Caterpillar (per species),item,0,Picked up from a leaf; the codling caterpillar also from an infested apple,,farming,1,keep,none,,Place it on a leaf to grow; bottle it as a live display
+butterflies,butterflies:*_egg,Butterfly and moth eggs (per species),item,0,Laid by a fed butterfly on its host leaves; picked up,,farming,1,keep,none,,"Breeding: a butterfly that has eaten from its favourite flower lays eggs (egg_limit and max_density caps in its config, defaults kept)"
+butterflies,butterflies:template_*,Egg and caterpillar templates,item,0,Not obtainable,,,,hide,datapack,,Bok's code templates for the per-species items
+butterflies,butterflies:spawn_egg_*,Spawn egg,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
+butterflies,butterflies:bottled_*,Bottled butterflies and caterpillars,block,0,A caught butterfly or caterpillar and a glass bottle,,,,keep,none,,Decor 2 in Core's furniture table (#exile_core:butterfly_displays): a live critter scores above an empty jar
+butterflies,butterflies:butterfly_scroll*,"Butterfly scroll (pinned specimen, per species)",item,1,"A caught butterfly (net or bottle), paper and an iron nugget (Act 1)",,farming,5,keep,none,,"A hanging specimen card, placed on a wall like a painting (an entity, ButterflyScroll); it also files into the Lepidopterist's Book. Scoring it as decor needs the room scan to count hanging entities (hook in families/nature.md)"
+butterflies,butterflies:moth_scroll,Moth scroll,item,1,"As the butterfly scroll, for a moth",,farming,5,keep,none,,Name key of the moth scrolls
+butterflies,butterflies:bud_*,"Flower buds (poppy, dandelion, tulips, orchid...)",block,0,A butterfly pollinates a flower; the bud grows into that flower,,farming,1,keep,none,,"Pollination on (enable_pollination); 13 buds, one per small flower"
+butterflies,butterflies:butterfly_book,Lepidopterist's Book,item,0,Filled from scrolls through the microscope,,,,keep,none,,"Kept as the bug collection log, not a guide: it fills in as you catch. Design call for Ian (rule 4, guide books are hidden)"
+butterflies,butterflies:butterfly_microscope,Lepidopterist's Microscope,block,2,"Spyglass (Act 2), stick and stone slab",,,,keep,none,,Decor 1 in a study; the Lepidopterist's job site
+butterflies,butterflies:butterfly_feeder,Butterfly Feeder,block,1,"Iron, bamboo and string",,farming,5,keep,none,,Automates breeding with one stack of the species' food
+butterflies,butterflies:silk,Silk,item,0,Silk moth cocoons (kills the moth),,tailoring,1,keep,none,,Crafts into string or paper and the butterfly banner pattern. Spider silk (Critters and Companions) is the same material: request a shared #c: silk tag (families/nature.md)
+butterflies,butterflies:butterfly_origami_*,Butterfly origami,block,0,Paper and dye,,,,keep,none,,Decor 1 (#exile_core:butterfly_origami)
+butterflies,butterflies:banner_pattern_butterfly,Butterfly banner pattern,item,0,Silk,,,,keep,none,,
+butterflies,butterflies:butterfly_pottery_sherd,Butterfly pottery sherd,item,0,The Lepidopterist's gift (hero of the village) and the grave,,,,keep,none,,In #minecraft:decorated_pot_sherds
+butterflies,butterflies:butterfly_zhuangzi,An Ancient Book About Dreams,item,0,Peacemaker lair and the Lepidopterist's gift,,,,keep,none,,"Bok's lore book (Zhuangzi's butterfly dream); a found keepsake, not a guide"
+butterflies,butterflies:infested_apple,Infested Apple,item,0,An apple and a codling caterpillar,,,,keep,none,,Not food (no food component); it keeps a caterpillar and gives it back
+butterflies,butterflies:peacemaker_honey_bottle,Peacemaker Honey Bottle,item,0,Peacemaker lair,,,,keep,none,,Not food (a plain item); the lair's keepsake
+butterflies,mob:butterflies:peacemaker*,Peacemaker butterflies and the mobs they ride,mob,0,"Hostile butterflies latch onto villagers, traders, illagers, witches and cows (possession chances in config, defaults kept)",,,,keep,none,,Systema names in the bestiary (Pacificator concors and the pacificatus varieties)
+butterflies,mob:butterflies:butterfly_golem,Butterfly Golem,mob,1,Bok's swaps it in for an iron golem (butterfly_golem_spawn_chance),,,,loot,datapack,,"Its drop of 3-5 iron ingots is replaced by silk: golem farms would be infinite iron before Act 7, as for vanilla's golem. Core's NoVillagerGolems stops villager summons; check in game that the swap respects it"
+butterflies,loot:butterflies:entities/butterfly_golem,Butterfly Golem drops,loot,1,Killing a butterfly golem,,,,loot,datapack,,Poppies and 1-3 silk; no iron
+butterflies,mob:butterflies:lepidopterist,Lepidopterist (villager profession),mob,0,Villages with a microscope,,,,hook,core-hook,exile_commons townsperson (#25); trading over shop counters (#26),Like every villager: emerald trades become coins when Commons converts villagers
+butterflies,loot:butterflies:chests/peacemaker_lair,Peacemaker lair loot,loot,0,The peacemaker's lair,,,,loot,datapack,,"Crossbow, arrows, experience bottles and iron ingots removed (no gear, no vanilla XP, no Act 1 metal in an Act 0 lair under every biome); crops, string, books, the honey and the Zhuangzi stay"
+butterflies,loot:butterflies:gameplay/hero_of_the_village/lepidopterist,Lepidopterist's gift,loot,0,Hero of the Village,,,,keep,none,,"Zhuangzi, silk, a burnt net, the banner pattern or the sherd: nothing out of act"
+butterflies,loot:butterflies:entities/*_chrysalis,Silk moth cocoons,loot,0,Breaking a silk moth chrysalis,,,,keep,none,,1-3 silk
+butterflies,structure:butterflies:*,Lepidopterist houses and the grave,structure,0,"Plains, savanna and taiga villages; one grave structure",,,,keep,none,,Check against Commons' village pieces in the boot test
+exile_core,recipe:exile_core:bug_collectors_bible,Bug Collector's Bible,recipe,0,"A book and any small flower, at the crafting stump",exile_core:crafting_stump,,,keep,datapack,,"Generated with its pages by tools/guides/gen_bug_bible.py (#314): catching, keeping and breeding, every species by habitat, every jar and cage critter"
+supplementaries,mechanic:critter_capture,Critters in jars and cages,mechanic,0,An empty jar or cage used on a listed critter,,,,retag,datapack,,"jar_catchable, cage_catchable and cage_baby_catchable extended from tools/guides/critters.json (gen_bug_bible.py)"
+weather2,mechanic:storms,"Storm fronts, hail and high winds",mechanic,0,Always on in the Overworld; storms form where hot and cold biomes meet,,,,config,config,,"The pack's weather engine: rain is local to each storm, so Core's Sky (world/weather) answers 'is it raining here' for campfires, racks, kilns and rooms (docs/weather.md)"
+weather2,mechanic:tornadoes,Tornadoes and cyclones (F0 to F5),mechanic,0,"Funnels capped by ring: F0 in the Wake, F1 Settling, F2 Frontier, F3 Hardlands, F5 Outlands",,,,hook,core-hook,,"Exile Core compat/weather2 holds each funnel to TornadoCaps (data/exile_core/exile/weather); they rip up wooden blocks (RefinedGrabRules), so stone building is the answer"
+weather2,mechanic:particle_storms,Sandstorms and snowstorms,mechanic,0,Deserts and cold biomes,,,,hook,core-hook,,"Core's exposure: a snowstorm freezes a player in the open unless warm (leather, Warm Belly, a fire near); a sandstorm wears armour and cuts a bare face (#exile_core:face_covering). Block buildup off in config"
+weather2,mechanic:wildfire_and_flood,Wildfire and flash floods (Core),mechanic,0,Lightning on land dry for 3 days; heavy rain over rivers and swamps,,,,hook,core-hook,,Exile Core world/weather: Wildfires and Floods; floodwater is tracked and drains when the storm passes (finite world)
+weather2,weather2:weather_item,Weather sensor core,component,3,Create brass and electron tubes,,engineering,15,recipe,datapack,,"Brass, copper sheets and an electron tube; the part every weather instrument needs"
+weather2,weather2:weather_forecast,Weather forecast (radar),machine,3,Brass tier,,engineering,20,recipe,datapack,,Shows the storms around you; the instrument's tier of the Weatherwise feat
+weather2,weather2:tornado_sensor,Tornado sensor,machine,3,Brass tier,,engineering,20,recipe,datapack,,"Iron sheets; outputs a signal when a funnel is near (needs power, like every sensor)"
+weather2,weather2:tornado_siren,Tornado siren,machine,3,Brass tier,,engineering,20,recipe,datapack,,A town's warning: iron sheets round a sensor
+weather2,weather2:weather_deflector,Weather deflector,machine,4,Steel and precision mechanisms,,engineering,35,recipe,datapack,,"Turns funnels (stage 4+, config) away within 150 blocks; ordinary storms and their rain still pass, so farms keep their weather"
+weather2,weather2:wind_turbine,Wind turbine,machine,-,Not in the pack,,,,cut,datapack,createaddition (Create windmill and alternator),A second FE source; FE comes from rotation through the alternator. Its FE per tick is also 0 in config
+weather2,weather2:wind_vane,Wind vane,decor,-,Not in the pack,,,,cut,datapack,supplementaries:wind_vane,One wind vane in the pack (Supplementaries')
+weather2,weather2:anemometer,Anemometer,decor,-,Not in the pack,,,,cut,datapack,weather2:weather_forecast,The forecast block reads the weather; one instrument
+weather2,weather2:sand_layer,Sand layer,block,-,Not in the pack,,,,cut,datapack,minecraft:sand,Sand buildup is off in config
+weather2,weather2:weather_machine,Weather machine,machine,3,Creative only (no recipe),,,,hide,none,,A creative toy that spawns storms at will
+weather2,weather2:sand_layer_placeable,Placeable sand layer (item),item,-,Not in the pack,,,,cut,datapack,minecraft:sand,The item form of the cut sand layer; buildup is off in config
+weather2,weather2:pocket_sand,Pocket Sand,item,0,No recipe,,,,hide,datapack,,A thrown blinding item with no recipe; other mods' weapons stay out (rule 6)
+weather2,weather2:tornado_siren_manual,Manual redstone siren,block,3,No recipe,,,,hide,datapack,weather2:tornado_siren,One siren: the tornado siren sounds on its own and takes a redstone signal through its sensor
+weather2,weather2:tornado_sensor_new,Tornado sensor (new model),block,3,Not obtainable,,,,hide,datapack,weather2:tornado_sensor,A block-state variant id with no item
+weather2,weather2:tornado_siren_old,Tornado siren (old model),block,3,Not obtainable,,,,hide,datapack,weather2:tornado_siren,A legacy block id with no item
+coroutil,mechanic:library,CoroUtil (library),mechanic,0,A library; nothing to unlock,,,,keep,none,,Weather2's library; no content
+coroutil,coroutil:repairing_block,Repairing block,block,0,Placed by code only,,,,hide,none,,"CoroUtil's stand-in for a block a storm tore up, which later restores it; Weather2 here has no repair setting, so it should not appear (check in game after an F2+ funnel)"
+coroutil,coroutil:item_repairing_gel,Repairing gel,item,0,Creative only,,,,hide,datapack,,A debug tool for the repairing block
+coroutil,coroutil:blank,Blank block,block,0,Code only,,,,hide,none,,CoroUtil's placeholder block
+enhancedcelestials,mechanic:enhancedcelestials:lunar_events,"Lunar events (one at night, chosen from the dimension settings)",mechanic,0,"Overworld nights, clear skies; 2-98 days between events",,,,keep,none,,The pack's night-event engine (#458). Its own events and Exile Core's three quiet nights share one forecast
+enhancedcelestials,mechanic:enhancedcelestials:blood_moon,Blood moon (and super blood moon),mechanic,0,"10% of nights (super: 5%, full moon)",,,,keep,none,,Monsters x2.25 and surface spawning; no sleeping. Left as it ships until the boot test (ROSTER)
+enhancedcelestials,mechanic:enhancedcelestials:harvest_moon,Harvest moon (and super harvest moon),mechanic,0,10% of nights (super: 5%),,farming,1,keep,none,,Crops in #enhancedcelestials:harvest_moon_crops (c:crops) drop x2 (super x4): a Farming night. Left as it ships until the boot test
+enhancedcelestials,mechanic:enhancedcelestials:blue_moon,Blue moon (and super blue moon),mechanic,0,10% of nights (super: 5%),,,,config,datapack,,"Luck for everyone; its x2 vanilla XP and half-price anvil and enchanting table are set back to x1 (no vanilla XP, rule 8; the enchanting module is off)"
+enhancedcelestials,mechanic:enhancedcelestials:super_moon,Super moon,mechanic,0,"5% of nights, full moon",,,,keep,none,,Slimes spawn everywhere
+enhancedcelestials,mechanic:enhancedcelestials:lunar_loot,Lucky bonus chest loot,mechanic,-,Only with Luck (the blue moon),,,,cut,datapack,Act-placed chest loot (bosses and vanilla families),"Its append_loot_tables added diamonds, emeralds, ancient debris, totems and iron, chainmail and diamond gear to 16 vanilla chests: emptied (no gear, no emeralds, nothing out of act)"
+exile_core,mechanic:exile_core:moth_night,Moth Night (quiet night),mechanic,0,"7% of nights, 5 or more between",,exploration,1,keep,none,,"Exile Core's Enhanced Celestials event (#458): monsters x0.35, fireflies and Bok's 16 moths: the bug-collecting night. Bok's moths spawn in their own sparse category, so check how many come (#487)"
+exile_core,mechanic:exile_core:glow_tide,Glow Tide (quiet night),mechanic,0,Overworld nights,,fishing,1,keep,none,,"Exile Core (#458): monsters x0.5, jellyfish. Not held to coasts (an event cannot be held to a biome)"
+exile_core,mechanic:exile_core:aurora,Aurora (quiet night),mechanic,0,Overworld nights,,,,keep,none,,"Exile Core (#458): monsters x0.5, sky only. Not held to snow biomes"
+enhancedcelestials,enhancedcelestials:meteor,Meteor,block,0,Not registered in 6.0.2.6,,,,hide,none,,"A lang key left from older versions; no block, entity or item exists. The Starfall is the pack's meteor"
+enhancedcelestials,enhancedcelestials:space_moss_*,"Space moss block, carpet and grass",block,0,Not registered in 6.0.2.6,,,,hide,none,,Lang keys only (older versions' meteor craters)
+enhancedcelestials,enhancedcelestials:space_moss_bug_spawn_egg,Space Moss Bug spawn egg,item,0,Not registered in 6.0.2.6,,,,hide,none,,The bug is not registered either; no bestiary row needed until it is
+exile_wilderness,biome:exile_wilderness:sedgemere,Sedgemere,biome,0,"Wake ring (where the climate fits, #638); TerraBlender swamp slot",,,,keep,none,,"River flats: pools with mud and clay banks, rush beds (docs/biomes.md, #334)"
+exile_wilderness,biome:exile_wilderness:chalk_downs,Chalk Downs,biome,0,"Wake ring (where the climate fits, #638); TerraBlender sunflower plains slot",,,,keep,none,,"Chalk hills with flint nodules and bare chalk scars (docs/biomes.md, #334)"
+exile_wilderness,biome:exile_wilderness:hazel_coppice,Hazel Coppice,biome,0,Wake ring (guaranteed); TerraBlender dark forest slot,,,,keep,none,,"Coppice stools under a few tall oaks, cornflowers (docs/biomes.md, #334)"
+exile_wilderness,exile_wilderness:rush,Rush,block,0,"Sedgemere, thick by water",,,,keep,none,,"Cut for rush: two twist into cordage on the stump, four lay as Quark thatch"
+exile_wilderness,exile_wilderness:flinty_chalk,Flinty Chalk,block,0,Chalk Downs (worldgen),,,,keep,none,,Breaks into 1-2 flint (fortune adds); silk touch keeps the block. The Act 0 knapper's flint
+exile_wilderness,exile_wilderness:rushlight,Rushlight,block,0,"Two rush and one fat (naturalist:fat, rendered lard or tallow)",,,,keep,none,,Light 10; burns out a quarter-day after it is set and drops nothing (#471). The fat is the pack's one tallow
+exile_wilderness,exile_wilderness:cassiterite_ore,Tin Stone,block,1,"exile-ores: stone, -16 to 80 (#7)",,,,keep,none,,"Cassiterite (SnO2). Breaks into cassiterite dust (chemlib:tin_oxide_dust; fortune adds), smelted to tin. The one tin source"
+exile_wilderness,exile_wilderness:echo_ore,Echo-bearing Deepslate,block,6,"exile-ores: deepslate, -64 to -32 (#782)",,,,keep,none,,Echo crystal in sculk-veined deepslate. Breaks into echo shards (fortune adds); Silk Touch keeps the block. The mined echo source beside ancient-city loot
+exile_wilderness,exile_wilderness:fumarole,Fumarole,block,5,"fumarole fields (Hardlands outward, #503)",,,,keep,none,,"A steaming vent: scalds whoever stands on it without sneaking. Breaks into 1 to 3 sulphur (chemlib:sulfur_dust); Silk Touch keeps it. Sulphur straight from the ground, beside roasting (materials hook)"
+exile_wilderness,exile_wilderness:rubber_log,Rubber Log,block,0,rubber trees in jungles (#7),,,,keep,none,,"A jungle log (#minecraft:jungle_logs: planks, fuel, axes). Wild trees weep latex: a bowl held to the scar takes a Bowl of Latex, and the log weeps again over a few minutes. No sapling: rubber is wild-only (finite early)"
+exile_wilderness,exile_wilderness:latex,Bowl of Latex,item,0,tapping a weeping rubber log with a bowl (#7),,,,keep,none,,"The raw latex for vulcanized rubber (materials hook, #54: tfmg:rubber_sheet from latex with sulphur, heated)"
+exile_wilderness,mechanic:microbiomes,Microbiomes,mechanic,0,twelve landforms placed by biome tag and ring (#503),,,,worldgen,datapack,,"Cinder cone, crater lake, kettle pond, dry basin, warm spring, spring head, sinkhole, tor, erratic, salt lick, deadfall, fumarole field: exile_wilderness:landform features from tools/gen_microbiomes.py"
+exile_wilderness,exile_wilderness:chalk,Chalk,block,0,Chalk Downs (worldgen),,,,keep,none,,Soft white stone; the family's base
+exile_wilderness,exile_wilderness:chalk_*,"Chalk family (stairs, slab, wall, bricks)",block,0,Chalk,exile:masonry_table,construction,1,hook,core-hook,,Logical completion: each form has stairs; slab and wall
+exile_wilderness,exile_wilderness:polished_chalk*,Polished chalk family,block,0,Chalk,exile:masonry_table,construction,1,hook,core-hook,,
+exile_wilderness,exile_wilderness:coppice_stool,Coppice Stool,block,0,Hazel Coppice (worldgen); an axe keeps it,,,,keep,none,,Regrows withies over about two in-game days; empty-hand use cuts 2-3
+exile_wilderness,exile_wilderness:withy,Withy,item,0,Coppice stools,,,,keep,none,,"Four weave a basket without cordage; with sticks, wattle fences and gates"
+exile_wilderness,exile_wilderness:wattle_fence*,Wattle fence and gate,block,0,Withies and sticks,exile:workbench,construction,1,hook,core-hook,,Act 0 pens and hurdles
+enhancedcelestials,mechanic:lunar_events,"Lunar events (blood, blue, harvest and super moons)",mechanic,0,"Overworld nights at random (blood moon 1 in 10, at least 4 nights apart)",,,,keep,none,,"Ian asked for it (2026-11-29). Blood moon doubles monster spawns and blocks sleep; harvest moon better harvests; blue moon luck. Fitted (#613, DESIGN-CALLS § Enhanced Celestials): more spawns, not an invasion; no notification text (NONE); harvest moon doubles drops only"
+enhancedcelestials,mechanic:blue_moon_chest_loot,Blue moon luck rolls in vanilla chests,mechanic,0,Its luck pools in 16 vanilla chest tables,,,,loot,datapack,,Emptied: the pools added diamonds and enchanted diamond gear to dungeons and mineshafts at any act (append_loot_tables overrides in the data pack)
+exile_core,mechanic:exile_core:rockhounding,Rockhounding,mechanic,0,"Breaking stone or ore by hand with a pick, by depth band and biome",,mining,1,keep,none,,"#315: exile/specimens table, first find pays Mining XP once; specimens are decor"
+exile_core,exile_core:pyrite_cube,Pyrite Cube,block,0,"A specimen: Overworld stone, y -32 to 64, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+exile_core,exile_core:quartz_point,Quartz Point,block,0,"A specimen: Overworld stone, y 0 to 128, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+exile_core,exile_core:malachite,Malachite,block,0,"A specimen: Copper ore, y -16 to 112, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+exile_core,exile_core:geode_nodule,Geode Nodule,block,0,"A specimen: Overworld stone below y 0, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+exile_core,exile_core:fossil,Fossil,block,0,"A specimen: Sandstone, y 0 to 128, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+exile_core,exile_core:beryl_crystal,Beryl Crystal,block,0,"A specimen: Mountain stone above y 64, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+butterflies,butterflies:butterfly_net_fireproof,Fireproof Butterfly Net,item,4,A net and magma cream,,farming,22,keep,none,,Catches lava moths in the Nether; a plain net burns
+autumnity,mechanic:autumn_biomes,Maple forest and pumpkin fields,mechanic,1,"Settling ring (1,200 to 3,000 blocks): Blueprint's biome slice, kept to the ring by Exile Wilderness",,exploration,5,worldgen,datapack,,"Blueprint places them in a cold, low-weirdness niche of one slice in six (autumnity:autumn, weight 20 of 120) over Terralith's map, which keeps every other column; the ring layer allows them from the Settling ring and guarantees two maple forest anchors (rings/overworld.json). Their trees are static Autumnity maples until a Dynamic Trees species exists (nature hook 10)"
+autumnity,mechanic:maple_trees_in_vanilla_forests,Maples and spotted maples in vanilla forests,mechanic,-,Removed: the biome modifiers are neoforge:none,,,,cut,datapack,autumnity:maple_forest,"They added static trees to Dynamic Trees' forests, flower forests, windswept forests, dark forests and taiga (Act 0); maples now grow only in their own biome"
+autumnity,structure:autumnity:maple_hut,Maple hut,structure,1,Maple forests and pumpkin fields (Settling ring),,exploration,5,keep,none,,"A witch's cottage with a black cat; adopted as a Settler landmark (adopted.json, coordinator)"
+autumnity,loot:autumnity:chests/maple_hut,Maple hut chest,loot,1,The maple hut,,,,loot,datapack,,"Snail goo (cut) and glowstone dust (Nether, Act 4) removed; the maple leaf banner pattern, sap, foul berries and farm goods stay"
+autumnity,autumnity:*maple*,Maple wood set,block,1,Felled from Settling ring maple forests; the set at the carpentry bench,exile:carpentry_bench,construction,5,keep,none,,"Logs, wood, stripped, planks, stairs, slab, fence, gate, door, trapdoor, pressure plate, button, signs, hanging signs, boat and chest boat. Logging XP and fuel through #minecraft:logs and #minecraft:planks; Every Compat completes Chipped, Macaw's, Handcrafted, Farmer's Delight cabinets, Quark, Create windows and Storage Drawers; Tinkers takes the planks as wood"
+autumnity,autumnity:*maple_leaves,"Maple leaves (green, orange, red, yellow)",block,1,Maple forests,,farming,5,keep,none,,Compostable (Autumnity's data map); drop their own sapling
+autumnity,autumnity:*maple_sapling,Maple saplings,block,1,Drop from maple leaves,,farming,5,retag,datapack,,"Serene Seasons: spring and autumn, like every sapling; not a Dynamic Trees seed yet (nature hook 10)"
+autumnity,autumnity:potted_*,Potted plants,block,1,"Place a sapling, crocus or foul berries in a flower pot",,,,keep,none,,technical block
+autumnity,autumnity:*maple_leaf_pile,Maple leaf piles,block,1,Maple leaves in your own grid (four piles make the leaves); fallen in maple forests,,,,keep,none,,The pack's one set of maple leaf piles (woodworks:leaf_piles); Immersive Weathering's generated piles must skip Autumnity's leaves
+autumnity,autumnity:*maple_leaf_carpet,Maple leaf carpets,block,1,Lang key only: Autumnity 6.0.1 registers no leaf carpet,,,,hide,none,,Not a block in this version
+autumnity,autumnity:sappy_maple_*,Sappy maple log and wood,block,1,On wild maples; or a sap bottle on stripped maple,,logging,5,keep,none,,A glass bottle on it draws sap
+autumnity,autumnity:sap_bottle,Sap bottle,item,1,A glass bottle on a sappy maple log,,farming,5,keep,none,,Boiled into syrup
+autumnity,autumnity:maple_chest,Maple chest,block,1,Woodworks' recipe only (Woodworks dropped in #608),,,,hide,none,,Chests are vanilla's (Quark's variant chests are off too)
+autumnity,autumnity:trapped_maple_chest,Trapped maple chest,block,1,Woodworks' recipe only (Woodworks dropped in #608),,,,hide,none,,Chests are vanilla's
+autumnity,autumnity:*maple_bookshelf,Maple bookshelves,block,1,Woodworks' recipe only (Woodworks dropped in #608),,,,hide,none,,Every Compat's Quark module makes maple's bookshelf like every modded wood's (check on the first boot)
+autumnity,autumnity:maple_ladder,Maple ladder,block,1,Woodworks' recipe only (Woodworks dropped in #608),,,,hide,none,,Every Compat's Quark module makes maple's ladder (check on the first boot)
+autumnity,autumnity:maple_beehive,Maple beehive,block,1,Woodworks' recipe only (Woodworks dropped in #608),,,,hide,none,,The vanilla beehive is the one Act 1 skep
+autumnity,autumnity:maple_boards,Maple boards,block,1,Woodworks' recipe only (Woodworks dropped in #608),,,,hide,none,,
+autumnity,autumnity:maple_furnace_boat,Maple boat with furnace,item,1,Boatload's recipe only (not in the pack),,,,hide,none,,
+autumnity,autumnity:large_maple_boat,Large maple boat,item,1,Boatload's recipe only (not in the pack),,,,hide,none,,
+autumnity,autumnity:maple_leaf_banner_pattern,Banner pattern (maple leaf),item,1,Maple hut chests,exile:loom,tailoring,5,keep,none,,
+autumnity,autumnity:swirl_banner_pattern,Banner pattern (swirl),item,-,Cut: made from snail shell pieces,,,,cut,datapack,minecraft:flower_banner_pattern,Autumnity's snail is off
+autumnity,autumnity:painting/*,"Paintings (pumpkin, snail)",item,0,Painting variants: the vanilla painting places them,exile:carpentry_bench,construction,1,keep,none,,
+autumnity,autumnity:autumn_crocus,Autumn crocus,block,1,Maple forests and pumpkin fields,,farming,5,keep,datapack,,"Magenta dye; Create milling; a suspicious stew of Foul Taste; on the Alchemy map as colchicine, a poison (exile/alchemy_ingredients/autumnity.json, #658)"
+autumnity,autumnity:*foul_berry_bush,Foul berry bushes,block,1,Maple forests; plant foul berries,,farming,5,retag,datapack,,Serene Seasons summer and autumn; Farming XP when ripe (skill_xp/autumnity.json); RightClickHarvest picks them
+autumnity,autumnity:foul_berries,Foul berries,item,1,Picked from foul berry bushes,,farming,5,keep,none,,Food row in foods/autumnity.json; plants a bush; eating gives Foul Taste
+autumnity,autumnity:foul_berry_pips,Foul berry pips,item,1,Berry Good's recipe only (not in the pack),,,,hide,none,,Foul berries plant the bush themselves
+autumnity,autumnity:foul_berry_bush_pips,Foul berry pips (block),block,1,Lang key and model only,,,,hide,none,,technical block
+autumnity,autumnity:foul_berry_basket,Basket of foul berries,block,1,Berry Good's recipe only (not in the pack),,,,hide,none,,
+autumnity,autumnity:foul_soup,Foul soup,item,1,"Two foul berries, a spider eye and a bowl",exile:kitchen,cooking,5,keep,none,,Food row; a Cook's Table dish (kitchen_recipes/autumnity.json)
+autumnity,autumnity:syrup_bottle,Syrup bottle,item,1,"Sap boiled over a fire (furnace, campfire or the Cook's Table pot)",exile:kitchen,cooking,5,keep,none,,The pack's one maple syrup: a topping on Supplementaries' pancakes (supplementaries:pancake_syrup) and the sweetener in pumpkin bread; food row
+autumnity,autumnity:pumpkin_bread,Pumpkin bread,item,1,"Syrup, a pumpkin and two wheat",exile:kitchen,cooking,5,keep,none,,Food row; a Cook's Table dish
+autumnity,autumnity:pancake,Pancake (Autumnity),block,-,Cut: one pancake,,,,cut,datapack,supplementaries:pancake,Supplementaries' stackable pancake takes Autumnity's syrup as a topping
+autumnity,recipe:autumnity:sugar_from_sap_bottle,Sugar from sap,recipe,-,Removed,,,,cut,datapack,minecraft:sugar_cane,One way to make sugar: sap goes to syrup
+autumnity,mechanic:foul_taste,Foul Taste,mechanic,1,Eat foul berries or foul soup,,cooking,5,keep,none,,"Ruled (#658): kept for its one working half. Eat when full works under Exile Core (canEat is vanilla's gauge, which Core fills from calories), so a full reserve still takes a meal's nutrients and variety; the extra hunger it adds is cosmetic, since Core rewrites the vanilla food level from calories every second. No calorie bonus (lean; DESIGN-CALLS wave 8)"
+autumnity,mechanic:extension_potion,Potion of Extension,mechanic,-,"Cut: brewed from snail goo, which is gone",,,,cut,none,exile_core alchemy (the cauldron map),Its brewing-stand recipe can't be made without the snail; the Extension effect could join the cauldron map (issue)
+autumnity,autumnity:large_pumpkin_slice,Giant pumpkin slice,block,0,Four pumpkins; wild in pumpkin fields,exile:workbench,construction,1,keep,none,,Eight slices build a 2x2x2 giant pumpkin
+autumnity,autumnity:carved_large_pumpkin_slice,Carved giant pumpkin slice,block,0,Shears on a giant pumpkin slice,,,,keep,none,,
+autumnity,autumnity:large_jack_o_lantern_slice,Giant jack o'lantern slice,block,0,A carved slice and a torch,exile:workbench,construction,1,keep,none,,
+autumnity,autumnity:*soul_jack_o_lantern*,Soul jack o'lanterns,block,4,"A carved pumpkin or slice and a soul torch (soul soil, Nether)",exile:workbench,construction,22,keep,none,,Blue soul light; keeps piglins off
+autumnity,autumnity:*redstone_jack_o_lantern*,Redstone jack o'lanterns,block,1,A carved pumpkin or slice and a redstone torch,exile:workbench,construction,5,keep,none,,Lit by a redstone signal; follows the redstone torch when wiring replaces it (#22)
+autumnity,autumnity:*cupric_jack_o_lantern*,Cupric jack o'lanterns,block,1,Caverns and Chasms' torch only (not in the pack),,,,hide,none,,
+autumnity,autumnity:*ender_jack_o_lantern*,Ender jack o'lanterns,block,1,Endergetic's torch only (not in the pack),,,,hide,none,,
+autumnity,mob:autumnity:turkey,Turkey (Autumnity),mob,-,Never spawns: its biome modifier is off,,,,cut,datapack,hybrid_birds:turkey,Hybrid Birds owns the turkey (ROSTER: one mod per animal); Systema Meleagris gallopavo kept for the record
+autumnity,autumnity:turkey,Raw turkey (placed),block,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey,
+autumnity,autumnity:turkey_piece,Raw turkey piece,item,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey,
+autumnity,autumnity:cooked_turkey*,Cooked turkey and pieces,block,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:cooked_turkey,Design call: Autumnity's placed roast as the Friendsgiving centrepiece
+autumnity,autumnity:turkey_egg*,Turkey egg and crate,item,-,Its turkey never spawns,,,,cut,datapack,hybrid_birds:turkey_egg,
+autumnity,mob:autumnity:snail,Snail (Autumnity),mob,-,Never spawns: its biome modifier is off,,,,cut,datapack,spawn:snail,Spawn owns the snail (#657; ROSTER); Systema Cepaea nemoralis kept for the record
+autumnity,autumnity:snail_goo*,Snail goo and goo block,block,-,Its snail never spawns,,,,cut,datapack,minecraft:slime_ball,
+autumnity,autumnity:*snail_shell*,"Snail shell blocks, bricks and tiles",block,-,Its snail never spawns,,,,cut,datapack,spawn:snail_shell,Spawn's snail shell is the shell (#657) (rule 11)
+autumnity,autumnity:snail_shell_chestplate*,Snail shell chestplate,item,-,Cut (rule 6: no other mods' gear),,,,cut,datapack,Tinkers armor,Ask gear: a 'shell' modifier (crouch to take less damage) could carry the idea
+autumnity,autumnity:*_spawn_egg,Spawn eggs,item,0,Creative only,,,,hide,none,,
+blueprint,blueprint:template_chest,Template chest,block,0,Blueprint's technical block,,,,hide,none,,Library (Autumnity's); not an item in play
+exile_core,exile_core:pyrite_cube,Pyrite Cube,block,0,"A specimen: Overworld stone, y -32 to 64, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+exile_core,exile_core:quartz_point,Quartz Point,block,0,"A specimen: Overworld stone, y 0 to 128, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+exile_core,exile_core:malachite,Malachite,block,0,"A specimen: Copper ore, y -16 to 112, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+exile_core,exile_core:geode_nodule,Geode Nodule,block,0,"A specimen: Overworld stone below y 0, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+exile_core,exile_core:fossil,Fossil,block,0,"A specimen: Sandstone, y 0 to 128, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+exile_core,exile_core:beryl_crystal,Beryl Crystal,block,0,"A specimen: Mountain stone above y 64, broken by hand with a pick",,mining,1,keep,none,,#315 rockhounding; decor (furniture/specimens.json); placeholder art (vanilla textures) until drawn
+mysticalagradditions,mysticalagradditions:*,Mystical Agradditions,item,9,Insanium; Farming 65,,farming,65,keep,none,,"Fallback. Keep (Ian): Insanium, a sixth grist, and the boss seeds it grows"
+mysticalagradditions,mysticalagradditions:awakened_draconium_crux,Awakened Draconium Crux,item,0,Hidden: its mod is not in the pack,,,,hide,datapack,,no recipe without its source mod
+mysticalagradditions,mysticalagradditions:awakened_supremium_paxel,Awakened Supremium Paxel,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),awakened supremium is cut in Mystical Agriculture
+mysticalagradditions,mysticalagradditions:creative_essence,Creative Essence,item,0,Creative only,,,,hide,datapack,,creative item
+mysticalagradditions,mysticalagradditions:dragon_egg_chunk,Dragon Egg Chunk,item,9,Dropped by its crop,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagradditions:dragon_egg_crux,Dragon Egg Crux,item,9,"Insanium grist, diamond blocks and the boss material",,farming,65,keep,none,,the crop's soil block
+mysticalagradditions,mysticalagradditions:dragon_scale,Dragon Scale,item,9,Dropped by the Ender Dragon,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagradditions:end_inferium_ore,End Inferium Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
+mysticalagradditions,mysticalagradditions:end_prosperity_ore,End Prosperity Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
+mysticalagradditions,mysticalagradditions:gaia_spirit_crux,Gaia Spirit Crux,item,9,"Insanium grist, diamond blocks and the boss material",,farming,65,keep,none,,the crop's soil block
+mysticalagradditions,mysticalagradditions:imperium_apple,Imperium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:imperium_coal,Imperium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:imperium_coal_block,Imperium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:imperium_paxel,Imperium Paxel,item,8,Three blocks of bolted grist on two sticks; Farming 55,,farming,55,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:inferium_apple,Inferium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:inferium_coal,Inferium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:inferium_coal_block,Inferium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:inferium_paxel,Inferium Paxel,item,7,Three blocks of coarse grist on two sticks; Farming 46,,farming,46,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:insanium_apple,Insanium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:insanium_block,Insanium Block,item,9,Insanium grist,,farming,65,keep,none,,
+mysticalagradditions,mysticalagradditions:insanium_coal,Insanium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:insanium_coal_block,Insanium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:insanium_essence,Insanium Essence,item,9,Four pure grist around a Prometheum ingot (Act 9); Farming 65,,farming,65,recipe,datapack,,"Verb (rule 2): the boss seeds. Nether Star, Dragon Egg and Gaia Spirit seeds take it"
+mysticalagradditions,mysticalagradditions:insanium_farmland,Insanium Farmland,item,9,Insanium grist,,farming,65,keep,none,,
+mysticalagradditions,mysticalagradditions:insanium_gemstone,Insanium Gemstone,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:insanium_gemstone_block,Insanium Gemstone Block,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:insanium_ingot,Insanium Ingot,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:insanium_ingot_block,Insanium Ingot Block,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:insanium_nugget,Insanium Nugget,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_imperium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_imperium_bucket,Molten Imperium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_inferium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_inferium_bucket,Molten Inferium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_prudentium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_prudentium_bucket,Molten Prudentium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_soulium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_soulium_bucket,Molten Soulium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_supremium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_supremium_bucket,Molten Supremium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_tertium,,block,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:molten_tertium_bucket,Molten Tertium Bucket,item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,as Mystical Agriculture's essence ingots and their Tinkers fluids
+mysticalagradditions,mysticalagradditions:nether_inferium_ore,Nether Inferium Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
+mysticalagradditions,mysticalagradditions:nether_prosperity_ore,Nether Prosperity Ore,item,-,Cut,,,,cut,datapack,star grit,Mystical Agriculture's ores are cut: grist is grown
+mysticalagradditions,mysticalagradditions:nether_star_crux,Nether Star Crux,item,9,"Insanium grist, diamond blocks and the boss material",,farming,65,keep,none,,the crop's soil block
+mysticalagradditions,mysticalagradditions:nether_star_shard,Nether Star Shard,item,9,Dropped by its crop,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagradditions:neutronium_crux,Neutronium Crux,item,0,Hidden: its mod is not in the pack,,,,hide,datapack,,no recipe without its source mod
+mysticalagradditions,mysticalagradditions:nitro_crystal_crux,Nitro Crystal Crux,item,0,Hidden: its mod is not in the pack,,,,hide,datapack,,no recipe without its source mod
+mysticalagradditions,mysticalagradditions:prudentium_apple,Prudentium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:prudentium_coal,Prudentium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:prudentium_coal_block,Prudentium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:prudentium_paxel,Prudentium Paxel,item,7,Three blocks of sifted grist on two sticks; Farming 50,,farming,50,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:supremium_apple,Supremium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:supremium_coal,Supremium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:supremium_coal_block,Supremium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:supremium_paxel,Supremium Paxel,item,8,Three blocks of pure grist on two sticks; Farming 60,,farming,60,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:tertium_apple,Tertium Apple,item,-,Cut,,,,cut,datapack,minecraft:golden_apple,rule 2: an apple of stronger effects
+mysticalagradditions,mysticalagradditions:tertium_coal,Tertium Coal,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:tertium_coal_block,Tertium Coal Block,item,-,Cut,,,,cut,datapack,minecraft:coal,rule 2: a coal that only burns longer
+mysticalagradditions,mysticalagradditions:tertium_paxel,Tertium Paxel,item,7,Three blocks of fine grist on two sticks; Farming 54,,farming,54,recipe,datapack,,"Keep (Ian): pick, axe and shovel in one. Mystical Agriculture's own tools are cut, so the paxel takes its grist's blocks; repair it with that grist"
+mysticalagradditions,mysticalagradditions:withering_soul,Withering Soul,item,9,Dropped by the Wither,,farming,65,keep,none,,a boss-seed ingredient
+mysticalagradditions,mysticalagriculture:awakened_draconium_crop,,block,0,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:awakened_draconium_essence,,item,0,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:awakened_draconium_seeds,,item,0,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:dragon_egg_crop,,block,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows dragon egg
+mysticalagradditions,mysticalagriculture:dragon_egg_essence,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows dragon egg
+mysticalagradditions,mysticalagriculture:dragon_egg_seeds,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows dragon egg
+mysticalagradditions,mysticalagriculture:gaia_spirit_crop,,block,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows gaia spirit
+mysticalagradditions,mysticalagriculture:gaia_spirit_essence,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows gaia spirit
+mysticalagradditions,mysticalagriculture:gaia_spirit_seeds,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows gaia spirit
+mysticalagradditions,mysticalagriculture:nether_star_crop,,block,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows nether star
+mysticalagradditions,mysticalagriculture:nether_star_essence,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows nether star
+mysticalagradditions,mysticalagriculture:nether_star_seeds,,item,9,Insanium seeds at the infusion altar; Farming 65,,farming,65,keep,none,,boss seed: grows nether star
+mysticalagradditions,mysticalagriculture:neutronium_crop,,block,0,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:neutronium_essence,,item,0,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:neutronium_seeds,,item,0,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:nitro_crystal_crop,,block,0,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:nitro_crystal_essence,,item,0,Hidden: its mod is not in the pack,,,,hide,none,,
+mysticalagradditions,mysticalagriculture:nitro_crystal_seeds,,item,0,Hidden: its mod is not in the pack,,,,hide,none,,
+cucumber,cucumber:*,Cucumber library,mechanic,7,Library for Mystical Agriculture,,,,keep,none,,
+mysticalagriculture,mechanic:mysticalagriculture:resource_crops,Resource crops,mechanic,7,"Star grit (a Nether Star from the Wither, Act 7, crushed with certus quartz); Farming 46",,farming,46,gate,datapack,,"Rule 5: the first infinite sources. A seed's infusion consumes four of its own material, so no crop yields a material before that material's act. Grades of grist map onto Acts 7-8 (#332)."
+mysticalagriculture,mechanic:mysticalagriculture:ore_generation,"Inferium and prosperity ores, soulstone",mechanic,-,Never generate,,,,cut,config,mysticalagriculture:prosperity_shard,mysticalagriculture-common.toml [World]
+mysticalagriculture,mechanic:mysticalagriculture:mob_essence,Coarse grist from killed mobs,mechanic,-,inferiumDropChance 0,,,,cut,config,mysticalagriculture:inferium_seeds,Grist only grows; nothing of MA before Act 7
+mysticalagriculture,mechanic:mysticalagriculture:seed_crafting,Seeds in a crafting grid,mechanic,-,seedCraftingRecipes false,,,,cut,config,mysticalagriculture:infusion_altar,One way to make a seed (rule 1)
+mysticalagriculture,mechanic:mysticalagriculture:essence_farmland,Grist farmland,mechanic,7,Use grist on farmland; a crop on its own grade's farmland drops a second seed more often,,farming,46,keep,none,,
+mysticalagriculture,mechanic:mysticalagriculture:harvest_xp,Farming XP for ripe resource crops,mechanic,7,"Exile Core skill_xp/mysticalagriculture.json: coarse grist 3, sifted grist 4, fine grist 5, bolted grist 7, pure grist 9",,farming,46,hook,core-hook,Exile Core SkillXpTable,Ripe crops only (age 7); RightClickHarvest works (CropBlock)
+mysticalagriculture,mysticalagriculture:inferium_essence,Coarse grist,item,7,Grows from coarse grist seeds; Farming 46,,farming,46,keep,none,,Verb (rule 2): infuse: the Infusion Altar presses resource seeds. Seeds of tier 1 take it
+mysticalagriculture,mysticalagriculture:inferium_block,Block of coarse grist,block,7,Nine grist,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:inferium_farmland,Coarse grist farmland,block,7,Grist on farmland,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:prudentium_essence,Sifted grist,item,7,Four coarse grist and a certus quartz (Act 7); Farming 50,,farming,50,recipe,datapack,,Verb (rule 2): fertilise: star fertilizer ripens a crop at once. Seeds of tier 2 take it
+mysticalagriculture,mysticalagriculture:prudentium_block,Block of sifted grist,block,7,Nine grist,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:prudentium_farmland,Sifted grist farmland,block,7,Grist on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:tertium_essence,Fine grist,item,7,Four sifted grist and a fluix crystal (Act 7); Farming 54,,farming,54,recipe,datapack,,Verb (rule 2): quicken: the growth accelerator under the soil. Seeds of tier 3 take it
+mysticalagriculture,mysticalagriculture:tertium_block,Block of fine grist,block,7,Nine grist,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:tertium_farmland,Fine grist farmland,block,7,Grist on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:imperium_essence,Bolted grist,item,8,Four fine grist and a platinum ingot (Act 8); Farming 55,,farming,55,recipe,datapack,,Verb (rule 2): harvest: the harvester reaps and replants a field. Seeds of tier 4 take it
+mysticalagriculture,mysticalagriculture:imperium_block,Block of bolted grist,block,8,Nine grist,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:imperium_farmland,Bolted grist farmland,block,8,Grist on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:supremium_essence,Pure grist,item,8,Four bolted grist and dragon's breath (Act 8); Farming 60,,farming,60,recipe,datapack,,"Verb (rule 2): the rarest seeds: diamond, emerald, netherite, platinum. Seeds of tier 5 take it"
+mysticalagriculture,mysticalagriculture:supremium_block,Block of pure grist,block,8,Nine grist,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:supremium_farmland,Pure grist farmland,block,8,Grist on farmland,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:prosperity_shard,Star grit,item,7,"Star grit (a Nether Star from the Wither, Act 7, crushed with certus quartz)",,farming,46,recipe,datapack,,
+mysticalagriculture,mysticalagriculture:prosperity_block,Block of star grit,block,7,Nine star grit,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:prosperity_seed_base,Seed blank,item,7,Star grit around wheat seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:inferium_seeds,Coarse grist seeds,item,7,Star grit and bone meal around wheat seeds,,farming,46,recipe,datapack,,
+mysticalagriculture,mysticalagriculture:infusion_altar,Infusion altar,block,7,"A Nether Star, steel and obsidian",,farming,46,recipe,datapack,,
+mysticalagriculture,mysticalagriculture:infusion_pedestal,Infusion pedestal,block,7,"Star grit, steel and obsidian",,farming,46,recipe,datapack,,
+mysticalagriculture,mysticalagriculture:wand,Altar striker,item,7,"Coarse grist, a stick and stone",,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:*_agglomeratio,"Compounds (nature, dye, coral, honey...)",item,7,Grist of the crops they name,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:watering_can,Watering can,item,7,"Steel, a bowl and star grit",,farming,46,recipe,datapack,,
+mysticalagriculture,mysticalagriculture:fertilized_essence,Fertile grist,item,7,Dropped by ripe resource crops,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:mystical_fertilizer,Star fertilizer,item,7,Sifted grist; Farming 50,,farming,50,recipe,datapack,,The sifted grist verb
+mysticalagriculture,mysticalagriculture:inferium_growth_accelerator,Growth accelerator,block,7,Fine grist; Farming 54,,farming,54,recipe,datapack,,The fine grist verb
+mysticalagriculture,mysticalagriculture:machine_frame,Machine frame,block,8,Bolted grist; Farming 55,,farming,55,recipe,datapack,,The bolted grist verb
+mysticalagriculture,mysticalagriculture:harvester,Harvester,block,8,Bolted grist; Farming 55,,farming,55,recipe,datapack,,The bolted grist verb
+mysticalagriculture,mysticalagriculture:*_axe,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_pickaxe,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_shovel,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_hoe,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_sword,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_helmet,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_chestplate,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_leggings,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_boots,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_bow,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_crossbow,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_fishing_rod,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_staff,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_scythe,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_sickle,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_shears,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_pulling_*,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_cast,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_arrow,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_firework,"Essence and soulium gear (tools, weapons, armor, bows, rods, staffs, sickles, scythes, shears)",item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),
+mysticalagriculture,mysticalagriculture:*_augment,Augments for essence gear,item,-,Cut,,,,cut,datapack,Tinkers modifiers (rule 6),
+mysticalagriculture,mysticalagriculture:*_ingot,"Essence ingots, nuggets, gemstones and their blocks",item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,
+mysticalagriculture,mysticalagriculture:*_nugget,"Essence ingots, nuggets, gemstones and their blocks",item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,
+mysticalagriculture,mysticalagriculture:*_gemstone,"Essence ingots, nuggets, gemstones and their blocks",item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,
+mysticalagriculture,mysticalagriculture:*_ingot_block,"Essence ingots, nuggets, gemstones and their blocks",item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,
+mysticalagriculture,mysticalagriculture:*_gemstone_block,"Essence ingots, nuggets, gemstones and their blocks",item,-,Cut,,,,cut,datapack,Tinkers materials (rule 6); grist blocks,
+mysticalagriculture,mysticalagriculture:*_upgrade,Machine and farmland upgrades,item,-,Cut,,,,cut,datapack,Grades of grist each bring a verb (rule 2),
+mysticalagriculture,mysticalagriculture:upgrade_base,Machine and farmland upgrades,item,-,Cut,,,,cut,datapack,Grades of grist each bring a verb (rule 2),
+mysticalagriculture,mysticalagriculture:*_ore,"Inferium, prosperity and soulium ores",item,-,Cut,,,,cut,datapack,Star grit from a Nether Star; no ore before Act 7 (rule 5),
+mysticalagriculture,mysticalagriculture:*soul*,"Souls: soulium, soulstone, soul glass, soul jars, soul daggers, extractor, spawner",item,-,Cut,,,,cut,datapack,Mob drops from hunting; no mob farms in a box,
+mysticalagriculture,mysticalagriculture:armadillo_essence,Armadillo essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:armadillo_seeds,Armadillo seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:augment,Augment,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:awakened_supremium_block,Awakened supremium block,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:awakened_supremium_essence,Awakened supremium essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:awakened_supremium_growth_accelerator,Awakened supremium growth accelerator,item,-,Cut,,,,cut,datapack,mysticalagriculture:inferium_growth_accelerator,
+mysticalagriculture,mysticalagriculture:awakened_supremium_watering_can,Awakened supremium watering can,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:awakening_altar,Awakening altar,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:awakening_pedestal,Awakening pedestal,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:basalz_essence,Basalz essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:basalz_seeds,Basalz seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:blank_record,Blank record,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:blank_skull,Blank skull,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:blaze_essence,Blaze essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:blaze_seeds,Blaze seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:blitz_essence,Blitz essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:blitz_seeds,Blitz seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:blizz_essence,Blizz essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:blizz_seeds,Blizz seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:breeze_essence,Breeze essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:breeze_seeds,Breeze seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:chicken_essence,Chicken essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:chicken_seeds,Chicken seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:cognizant_dust,Cognizant dust,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:cow_essence,Cow essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:cow_seeds,Cow seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:creeper_essence,Creeper essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:creeper_seeds,Creeper seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:enchanter,Enchanter,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:enderman_essence,Enderman essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:enderman_seeds,Enderman seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:essence_vessel,Essence vessel,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:experience_capsule,Experience capsule,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:experience_droplet,Experience droplet,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:experience_essence,Experience essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:experience_seeds,Experience seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:fish_essence,Fish essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:fish_seeds,Fish seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:furnace,Furnace,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:ghast_essence,Ghast essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:ghast_seeds,Ghast seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:imperium_growth_accelerator,Imperium growth accelerator,item,-,Cut,,,,cut,datapack,mysticalagriculture:inferium_growth_accelerator,
+mysticalagriculture,mysticalagriculture:imperium_watering_can,Imperium watering can,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:inferium_watering_can,Inferium watering can,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:infusion_crystal,Infusion crystal,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:master_infusion_crystal,Master infusion crystal,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:phantom_essence,Phantom essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:phantom_seeds,Phantom seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:pig_essence,Pig essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:pig_seeds,Pig seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:prudentium_growth_accelerator,Prudentium growth accelerator,item,-,Cut,,,,cut,datapack,mysticalagriculture:inferium_growth_accelerator,
+mysticalagriculture,mysticalagriculture:prudentium_watering_can,Prudentium watering can,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:rabbit_essence,Rabbit essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:rabbit_seeds,Rabbit seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:seed_reprocessor,Seed reprocessor,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:sheep_essence,Sheep essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:sheep_seeds,Sheep seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:skeleton_essence,Skeleton essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:skeleton_seeds,Skeleton seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:slime_essence,Slime essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:slime_seeds,Slime seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:spider_essence,Spider essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:spider_seeds,Spider seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:squid_essence,Squid essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:squid_seeds,Squid seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:supremium_growth_accelerator,Supremium growth accelerator,item,-,Cut,,,,cut,datapack,mysticalagriculture:inferium_growth_accelerator,
+mysticalagriculture,mysticalagriculture:supremium_watering_can,Supremium watering can,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:tertium_growth_accelerator,Tertium growth accelerator,item,-,Cut,,,,cut,datapack,mysticalagriculture:inferium_growth_accelerator,
+mysticalagriculture,mysticalagriculture:tertium_watering_can,Tertium watering can,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:tinkering_table,Tinkering table,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:turtle_essence,Turtle essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:turtle_seeds,Turtle seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:wither_skeleton_essence,Wither skeleton essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:wither_skeleton_seeds,Wither skeleton seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:witherproof_block,Witherproof block,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:witherproof_bricks,Witherproof bricks,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:witherproof_glass,Witherproof glass,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:zombie_essence,Zombie essence,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:zombie_seeds,Zombie seeds,item,-,Cut,,,,cut,datapack,Infusion altar seeds,
+mysticalagriculture,mysticalagriculture:awakened_supremium_*,Awakened supremium line,item,-,Cut,,,,cut,datapack,Tinkers tools (rule 6),It only fed gear
+mysticalagriculture,mysticalagriculture:experience_capsule*,Experience capsules,item,-,Cut,,,,cut,datapack,Resonance (no vanilla XP),Fill levels are model ids
+mysticalagriculture,mysticalagriculture:*_growth_accelerator_static,Growth accelerator (static model),item,-,Cut,,,,cut,datapack,mysticalagriculture:inferium_growth_accelerator,
+mysticalagriculture,mysticalagriculture:inferium_growth_accelerator_static,Growth accelerator (static model),item,7,Model or name of a kept item,,farming,46,keep,none,,Model of the kept accelerator
+mysticalagriculture,mysticalagriculture:essence_*,"Grist model templates (diamond, dust, flame, gem...)",item,7,Model or name of a kept item,,farming,46,hide,datapack,,Item models MA tints per crop; not items
+mysticalagriculture,mysticalagriculture:mystical_essence,Grist name template,item,7,Model or name of a kept item,,farming,46,keep,none,,'%s grist': names every crop's grist
+mysticalagriculture,mysticalagriculture:mystical_seeds,Seed name template,item,7,Model or name of a kept item,,farming,46,keep,none,,'%s seeds': names every crop's seeds
+mysticalagriculture,mysticalagriculture:guide_book,Mystical Agriculture guide,item,-,Cut,,,,cut,datapack,The Ledger (rule 4),Guide books are hidden
+mysticalagriculture,mysticalagriculture:upgrade_base,Upgrade base,item,-,Cut,,,,cut,datapack,Grades of grist each bring a verb (rule 2),
+mysticalagriculture,mysticalagriculture:inferium_crop,Coarse grist crop,item,7,Model or name of a kept item,,farming,46,keep,none,,Grows coarse grist
+mysticalagriculture,mysticalagriculture:mystical_crop,Crop name template,item,7,Model or name of a kept item,,farming,46,keep,none,,'%s crop': names every resource crop
+mysticalagriculture,mysticalagriculture:mystical_resource_crop,Resource crop name template,item,7,Model or name of a kept item,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:mystical_mob_crop,Mob crop name template,item,-,Cut,,,,cut,datapack,Mob drops from hunting,Mob crops are cut
+mysticalagriculture,mysticalagriculture:air_seeds,Air seeds,item,7,Infusion: four air and four coarse grist around a seed blank,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:air_essence,Air grist,item,7,Grows from air seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:air_crop,Air crop,block,7,Plant air seeds on farmland,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:earth_seeds,Earth seeds,item,7,Infusion: four earth and four coarse grist around a seed blank,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:earth_essence,Earth grist,item,7,Grows from earth seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:earth_crop,Earth crop,block,7,Plant earth seeds on farmland,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:water_seeds,Water seeds,item,7,Infusion: four water and four coarse grist around a seed blank,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:water_essence,Water grist,item,7,Grows from water seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:water_crop,Water crop,block,7,Plant water seeds on farmland,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:fire_seeds,Fire seeds,item,7,Infusion: four fire and four coarse grist around a seed blank,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:fire_essence,Fire grist,item,7,Grows from fire seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:fire_crop,Fire crop,block,7,Plant fire seeds on farmland,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:stone_seeds,Stone seeds,item,7,Infusion: four stone and four coarse grist around a seed blank,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:stone_essence,Stone grist,item,7,Grows from stone seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:stone_crop,Stone crop,block,7,Plant stone seeds on farmland,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:dirt_seeds,Dirt seeds,item,7,Infusion: four dirt and four coarse grist around a seed blank,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:dirt_essence,Dirt grist,item,7,Grows from dirt seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:dirt_crop,Dirt crop,block,7,Plant dirt seeds on farmland,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:wood_seeds,Wood seeds,item,7,Infusion: four wood and four coarse grist around a seed blank,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:wood_essence,Wood grist,item,7,Grows from wood seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:wood_crop,Wood crop,block,7,Plant wood seeds on farmland,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:ice_seeds,Ice seeds,item,7,Infusion: four ice and four coarse grist around a seed blank,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:ice_essence,Ice grist,item,7,Grows from ice seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:ice_crop,Ice crop,block,7,Plant ice seeds on farmland,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:deepslate_seeds,Deepslate seeds,item,7,Infusion: four deepslate and four coarse grist around a seed blank,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:deepslate_essence,Deepslate grist,item,7,Grows from deepslate seeds,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:deepslate_crop,Deepslate crop,block,7,Plant deepslate seeds on farmland,,farming,46,keep,none,,
+mysticalagriculture,mysticalagriculture:nature_seeds,Nature seeds,item,7,Infusion: four nature and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:nature_essence,Nature grist,item,7,Grows from nature seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:nature_crop,Nature crop,block,7,Plant nature seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:dye_seeds,Dye seeds,item,7,Infusion: four dye and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:dye_essence,Dye grist,item,7,Grows from dye seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:dye_crop,Dye crop,block,7,Plant dye seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:nether_seeds,Nether seeds,item,7,Infusion: four nether and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:nether_essence,Nether grist,item,7,Grows from nether seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:nether_crop,Nether crop,block,7,Plant nether seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:coal_seeds,Coal seeds,item,7,Infusion: four coal and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:coal_essence,Coal grist,item,7,Grows from coal seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:coal_crop,Coal crop,block,7,Plant coal seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:coral_seeds,Coral seeds,item,7,Infusion: four coral and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:coral_essence,Coral grist,item,7,Grows from coral seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:coral_crop,Coral crop,block,7,Plant coral seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:honey_seeds,Honey seeds,item,7,Infusion: four honey and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:honey_essence,Honey grist,item,7,Grows from honey seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:honey_crop,Honey crop,block,7,Plant honey seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:amethyst_seeds,Amethyst seeds,item,7,Infusion: four amethyst and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:amethyst_essence,Amethyst grist,item,7,Grows from amethyst seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:amethyst_crop,Amethyst crop,block,7,Plant amethyst seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:pig_seeds,Pig seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:pig_essence,Pig essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:pig_crop,Pig crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:chicken_seeds,Chicken seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:chicken_essence,Chicken essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:chicken_crop,Chicken crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:cow_seeds,Cow seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:cow_essence,Cow essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:cow_crop,Cow crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:sheep_seeds,Sheep seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:sheep_essence,Sheep essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:sheep_crop,Sheep crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:squid_seeds,Squid seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:squid_essence,Squid essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:squid_crop,Squid crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:fish_seeds,Fish seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:fish_essence,Fish essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:fish_crop,Fish crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:slime_seeds,Slime seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:slime_essence,Slime essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:slime_crop,Slime crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:turtle_seeds,Turtle seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:turtle_essence,Turtle essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:turtle_crop,Turtle crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:armadillo_seeds,Armadillo seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:armadillo_essence,Armadillo essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:armadillo_crop,Armadillo crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:rubber_seeds,Rubber seeds,item,7,Infusion: four rubber and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:rubber_essence,Rubber grist,item,7,Grows from rubber seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:rubber_crop,Rubber crop,block,7,Plant rubber seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:silicon_seeds,Silicon seeds,item,7,Infusion: four silicon and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:silicon_essence,Silicon grist,item,7,Grows from silicon seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:silicon_crop,Silicon crop,block,7,Plant silicon seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:sulfur_seeds,Sulfur seeds,item,7,Infusion: four sulfur and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:sulfur_essence,Sulfur grist,item,7,Grows from sulfur seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:sulfur_crop,Sulfur crop,block,7,Plant sulfur seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:aluminum_seeds,Aluminum seeds,item,9,Infusion: four aluminum and four sifted grist around a seed blank,,farming,65,keep,none,,Never before its material (Act 9)
+mysticalagriculture,mysticalagriculture:aluminum_essence,Aluminum grist,item,9,Grows from aluminum seeds,,farming,65,keep,none,,Never before its material (Act 9)
+mysticalagriculture,mysticalagriculture:aluminum_crop,Aluminum crop,block,9,Plant aluminum seeds on farmland,,farming,65,keep,none,,Never before its material (Act 9)
+mysticalagriculture,mysticalagriculture:saltpeter_seeds,Saltpeter seeds,item,7,Infusion: four saltpeter and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:saltpeter_essence,Saltpeter grist,item,7,Grows from saltpeter seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:saltpeter_crop,Saltpeter crop,block,7,Plant saltpeter seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:apatite_seeds,Apatite seeds,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:apatite_essence,Apatite grist,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:apatite_crop,Apatite crop,block,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:grains_of_infinity_seeds,Grains of infinity seeds,item,7,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:grains_of_infinity_essence,Grains of infinity grist,item,7,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:grains_of_infinity_crop,Grains of infinity crop,block,7,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:mystical_flower_seeds,Mystical flower seeds,item,7,Infusion: four mystical flower and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:mystical_flower_essence,Mystical flower grist,item,7,Grows from mystical flower seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:mystical_flower_crop,Mystical flower crop,block,7,Plant mystical flower seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:marble_seeds,Marble seeds,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:marble_essence,Marble grist,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:marble_crop,Marble crop,block,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:limestone_seeds,Limestone seeds,item,7,Infusion: four limestone and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:limestone_essence,Limestone grist,item,7,Grows from limestone seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:limestone_crop,Limestone crop,block,7,Plant limestone seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:basalt_seeds,Basalt seeds,item,7,Infusion: four basalt and four sifted grist around a seed blank,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:basalt_essence,Basalt grist,item,7,Grows from basalt seeds,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:basalt_crop,Basalt crop,block,7,Plant basalt seeds on farmland,,farming,50,keep,none,,
+mysticalagriculture,mysticalagriculture:menril_seeds,Menril seeds,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:menril_essence,Menril grist,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:menril_crop,Menril crop,block,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:iron_seeds,Iron seeds,item,7,Infusion: four iron and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:iron_essence,Iron grist,item,7,Grows from iron seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:iron_crop,Iron crop,block,7,Plant iron seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:copper_seeds,Copper seeds,item,7,Infusion: four copper and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:copper_essence,Copper grist,item,7,Grows from copper seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:copper_crop,Copper crop,block,7,Plant copper seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:nether_quartz_seeds,Nether quartz seeds,item,7,Infusion: four nether quartz and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:nether_quartz_essence,Nether quartz grist,item,7,Grows from nether quartz seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:nether_quartz_crop,Nether quartz crop,block,7,Plant nether quartz seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:glowstone_seeds,Glowstone seeds,item,7,Infusion: four glowstone and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:glowstone_essence,Glowstone grist,item,7,Grows from glowstone seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:glowstone_crop,Glowstone crop,block,7,Plant glowstone seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:redstone_seeds,Redstone seeds,item,7,Infusion: four redstone and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:redstone_essence,Redstone grist,item,7,Grows from redstone seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:redstone_crop,Redstone crop,block,7,Plant redstone seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:obsidian_seeds,Obsidian seeds,item,7,Infusion: four obsidian and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:obsidian_essence,Obsidian grist,item,7,Grows from obsidian seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:obsidian_crop,Obsidian crop,block,7,Plant obsidian seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:prismarine_seeds,Prismarine seeds,item,7,Infusion: four prismarine and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:prismarine_essence,Prismarine grist,item,7,Grows from prismarine seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:prismarine_crop,Prismarine crop,block,7,Plant prismarine seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:sculk_seeds,Sculk seeds,item,7,Infusion: four sculk and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:sculk_essence,Sculk grist,item,7,Grows from sculk seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:sculk_crop,Sculk crop,block,7,Plant sculk seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:zombie_seeds,Zombie seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:zombie_essence,Zombie essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:zombie_crop,Zombie crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:skeleton_seeds,Skeleton seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:skeleton_essence,Skeleton essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:skeleton_crop,Skeleton crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:creeper_seeds,Creeper seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:creeper_essence,Creeper essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:creeper_crop,Creeper crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:spider_seeds,Spider seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:spider_essence,Spider essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:spider_crop,Spider crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:phantom_seeds,Phantom seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:phantom_essence,Phantom essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:phantom_crop,Phantom crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:rabbit_seeds,Rabbit seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:rabbit_essence,Rabbit essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:rabbit_crop,Rabbit crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:tin_seeds,Tin seeds,item,7,Infusion: four tin and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:tin_essence,Tin grist,item,7,Grows from tin seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:tin_crop,Tin crop,block,7,Plant tin seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:bronze_seeds,Bronze seeds,item,7,Infusion: four bronze and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:bronze_essence,Bronze grist,item,7,Grows from bronze seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:bronze_crop,Bronze crop,block,7,Plant bronze seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:zinc_seeds,Zinc seeds,item,7,Infusion: four zinc and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:zinc_essence,Zinc grist,item,7,Grows from zinc seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:zinc_crop,Zinc crop,block,7,Plant zinc seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:brass_seeds,Brass seeds,item,7,Infusion: four brass and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:brass_essence,Brass grist,item,7,Grows from brass seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:brass_crop,Brass crop,block,7,Plant brass seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:silver_seeds,Silver seeds,item,7,Infusion: four silver and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:silver_essence,Silver grist,item,7,Grows from silver seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:silver_crop,Silver crop,block,7,Plant silver seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:lead_seeds,Lead seeds,item,7,Infusion: four lead and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:lead_essence,Lead grist,item,7,Grows from lead seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:lead_crop,Lead crop,block,7,Plant lead seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:graphite_seeds,Graphite seeds,item,7,Infusion: four graphite and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:graphite_essence,Graphite grist,item,7,Grows from graphite seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:graphite_crop,Graphite crop,block,7,Plant graphite seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:blizz_seeds,Blizz seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:blizz_essence,Blizz essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:blizz_crop,Blizz crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:blitz_seeds,Blitz seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:blitz_essence,Blitz essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:blitz_crop,Blitz crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:basalz_seeds,Basalz seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:basalz_essence,Basalz essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:basalz_crop,Basalz crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:amethyst_bronze_seeds,Amethyst bronze seeds,item,7,Infusion: four amethyst bronze and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:amethyst_bronze_essence,Amethyst bronze grist,item,7,Grows from amethyst bronze seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:amethyst_bronze_crop,Amethyst bronze crop,block,7,Plant amethyst bronze seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:slimesteel_seeds,Slimesteel seeds,item,7,Infusion: four slimesteel and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:slimesteel_essence,Slimesteel grist,item,7,Grows from slimesteel seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:slimesteel_crop,Slimesteel crop,block,7,Plant slimesteel seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:pig_iron_seeds,Pig iron seeds,item,7,Not offered,,,,hide,datapack,,Pig iron is merged into cast iron; the iron crop covers it; infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:pig_iron_essence,Pig iron grist,item,7,Not offered,,,,hide,datapack,,Pig iron is merged into cast iron; the iron crop covers it; infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:pig_iron_crop,Pig iron crop,block,7,Not offered,,,,hide,datapack,,Pig iron is merged into cast iron; the iron crop covers it; infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:copper_alloy_seeds,Copper alloy seeds,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:copper_alloy_essence,Copper alloy grist,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:copper_alloy_crop,Copper alloy crop,block,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:redstone_alloy_seeds,Redstone alloy seeds,item,7,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:redstone_alloy_essence,Redstone alloy grist,item,7,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:redstone_alloy_crop,Redstone alloy crop,block,7,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:conductive_alloy_seeds,Conductive alloy seeds,item,7,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:conductive_alloy_essence,Conductive alloy grist,item,7,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:conductive_alloy_crop,Conductive alloy crop,block,7,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:manasteel_seeds,Manasteel seeds,item,7,Infusion: four manasteel and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:manasteel_essence,Manasteel grist,item,7,Grows from manasteel seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:manasteel_crop,Manasteel crop,block,7,Plant manasteel seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:steeleaf_seeds,Steeleaf seeds,item,7,Infusion: four steeleaf and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:steeleaf_essence,Steeleaf grist,item,7,Grows from steeleaf seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:steeleaf_crop,Steeleaf crop,block,7,Plant steeleaf seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:ironwood_seeds,Ironwood seeds,item,7,Infusion: four ironwood and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:ironwood_essence,Ironwood grist,item,7,Grows from ironwood seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:ironwood_crop,Ironwood crop,block,7,Plant ironwood seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:aquamarine_seeds,Aquamarine seeds,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:aquamarine_essence,Aquamarine grist,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:aquamarine_crop,Aquamarine crop,block,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:sky_stone_seeds,Sky stone seeds,item,7,Infusion: four sky stone and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:sky_stone_essence,Sky stone grist,item,7,Grows from sky stone seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:sky_stone_crop,Sky stone crop,block,7,Plant sky stone seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:certus_quartz_seeds,Certus quartz seeds,item,7,Infusion: four certus quartz and four fine grist around a seed blank,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:certus_quartz_essence,Certus quartz grist,item,7,Grows from certus quartz seeds,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:certus_quartz_crop,Certus quartz crop,block,7,Plant certus quartz seeds on farmland,,farming,54,keep,none,,
+mysticalagriculture,mysticalagriculture:quartz_enriched_iron_seeds,Quartz enriched iron seeds,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:quartz_enriched_iron_essence,Quartz enriched iron grist,item,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:quartz_enriched_iron_crop,Quartz enriched iron crop,block,7,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:gold_seeds,Gold seeds,item,8,Infusion: four gold and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:gold_essence,Gold grist,item,8,Grows from gold seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:gold_crop,Gold crop,block,8,Plant gold seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:lapis_lazuli_seeds,Lapis lazuli seeds,item,8,Infusion: four lapis lazuli and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:lapis_lazuli_essence,Lapis lazuli grist,item,8,Grows from lapis lazuli seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:lapis_lazuli_crop,Lapis lazuli crop,block,8,Plant lapis lazuli seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:end_seeds,End seeds,item,8,Infusion: four end and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:end_essence,End grist,item,8,Grows from end seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:end_crop,End crop,block,8,Plant end seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:experience_seeds,Experience seeds,item,-,Cut,,,,cut,datapack,Resonance (no vanilla XP),
+mysticalagriculture,mysticalagriculture:experience_essence,Experience essence,item,-,Cut,,,,cut,datapack,Resonance (no vanilla XP),
+mysticalagriculture,mysticalagriculture:experience_crop,Experience crop,block,-,Cut,,,,cut,datapack,Resonance (no vanilla XP),
+mysticalagriculture,mysticalagriculture:breeze_seeds,Breeze seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:breeze_essence,Breeze essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:breeze_crop,Breeze crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:blaze_seeds,Blaze seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:blaze_essence,Blaze essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:blaze_crop,Blaze crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:ghast_seeds,Ghast seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:ghast_essence,Ghast essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:ghast_crop,Ghast crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:enderman_seeds,Enderman seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:enderman_essence,Enderman essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:enderman_crop,Enderman crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:steel_seeds,Steel seeds,item,8,Infusion: four steel and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:steel_essence,Steel grist,item,8,Grows from steel seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:steel_crop,Steel crop,block,8,Plant steel seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:nickel_seeds,Nickel seeds,item,8,Infusion: four nickel and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:nickel_essence,Nickel grist,item,8,Grows from nickel seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:nickel_crop,Nickel crop,block,8,Plant nickel seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:constantan_seeds,Constantan seeds,item,8,Not offered,,,,hide,datapack,,TFMG's constantan is cut (materials); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:constantan_essence,Constantan grist,item,8,Not offered,,,,hide,datapack,,TFMG's constantan is cut (materials); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:constantan_crop,Constantan crop,block,8,Not offered,,,,hide,datapack,,TFMG's constantan is cut (materials); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:electrum_seeds,Electrum seeds,item,8,Infusion: four electrum and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:electrum_essence,Electrum grist,item,8,Grows from electrum seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:electrum_crop,Electrum crop,block,8,Plant electrum seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:invar_seeds,Invar seeds,item,8,Infusion: four invar and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:invar_essence,Invar grist,item,8,Grows from invar seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:invar_crop,Invar crop,block,8,Plant invar seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:uranium_seeds,Uranium seeds,item,8,Infusion: four uranium and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:uranium_essence,Uranium grist,item,8,Grows from uranium seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:uranium_crop,Uranium crop,block,8,Plant uranium seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:ruby_seeds,Ruby seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:ruby_essence,Ruby grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:ruby_crop,Ruby crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:sapphire_seeds,Sapphire seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:sapphire_essence,Sapphire grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:sapphire_crop,Sapphire crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:peridot_seeds,Peridot seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:peridot_essence,Peridot grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:peridot_crop,Peridot crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:soulium_seeds,Soulium seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:soulium_essence,Soulium essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:soulium_crop,Soulium crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:signalum_seeds,Signalum seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:signalum_essence,Signalum grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:signalum_crop,Signalum crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:lumium_seeds,Lumium seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:lumium_essence,Lumium grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:lumium_crop,Lumium crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:flux_infused_ingot_seeds,Flux-infused ingot seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:flux_infused_ingot_essence,Flux-infused ingot grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:flux_infused_ingot_crop,Flux-infused ingot crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:hop_graphite_seeds,Hop graphite seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:hop_graphite_essence,Hop graphite grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:hop_graphite_crop,Hop graphite crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:cobalt_seeds,Cobalt seeds,item,8,Infusion: four cobalt and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:cobalt_essence,Cobalt grist,item,8,Grows from cobalt seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:cobalt_crop,Cobalt crop,block,8,Plant cobalt seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:rose_gold_seeds,Rose gold seeds,item,8,Infusion: four rose gold and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:rose_gold_essence,Rose gold grist,item,8,Grows from rose gold seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:rose_gold_crop,Rose gold crop,block,8,Plant rose gold seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:soularium_seeds,Soularium seeds,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:soularium_essence,Soularium grist,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:soularium_crop,Soularium crop,block,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:dark_steel_seeds,Dark steel seeds,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:dark_steel_essence,Dark steel grist,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:dark_steel_crop,Dark steel crop,block,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:pulsating_alloy_seeds,Pulsating alloy seeds,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:pulsating_alloy_essence,Pulsating alloy grist,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:pulsating_alloy_crop,Pulsating alloy crop,block,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:energetic_alloy_seeds,Energetic alloy seeds,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:energetic_alloy_essence,Energetic alloy grist,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:energetic_alloy_crop,Energetic alloy crop,block,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:elementium_seeds,Elementium seeds,item,8,Infusion: four elementium and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:elementium_essence,Elementium grist,item,8,Grows from elementium seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:elementium_crop,Elementium crop,block,8,Plant elementium seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:osmium_seeds,Osmium seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:osmium_essence,Osmium grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:osmium_crop,Osmium crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:fluorite_seeds,Fluorite seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:fluorite_essence,Fluorite grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:fluorite_crop,Fluorite crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:refined_glowstone_seeds,Refined glowstone seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:refined_glowstone_essence,Refined glowstone grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:refined_glowstone_crop,Refined glowstone crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:refined_obsidian_seeds,Refined obsidian seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:refined_obsidian_essence,Refined obsidian grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:refined_obsidian_crop,Refined obsidian crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:knightmetal_seeds,Knightmetal seeds,item,8,Infusion: four knightmetal and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:knightmetal_essence,Knightmetal grist,item,8,Grows from knightmetal seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:knightmetal_crop,Knightmetal crop,block,8,Plant knightmetal seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:fiery_ingot_seeds,Fiery ingot seeds,item,8,Infusion: four fiery ingot and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:fiery_ingot_essence,Fiery ingot grist,item,8,Grows from fiery ingot seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:fiery_ingot_crop,Fiery ingot crop,block,8,Plant fiery ingot seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:starmetal_seeds,Starmetal seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:starmetal_essence,Starmetal grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:starmetal_crop,Starmetal crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:compressed_iron_seeds,Compressed iron seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:compressed_iron_essence,Compressed iron grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:compressed_iron_crop,Compressed iron crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:fluix_seeds,Fluix seeds,item,8,Infusion: four fluix and four bolted grist around a seed blank,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:fluix_essence,Fluix grist,item,8,Grows from fluix seeds,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:fluix_crop,Fluix crop,block,8,Plant fluix seeds on farmland,,farming,55,keep,none,,
+mysticalagriculture,mysticalagriculture:energized_steel_seeds,Energized steel seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:energized_steel_essence,Energized steel grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:energized_steel_crop,Energized steel crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:blazing_crystal_seeds,Blazing crystal seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:blazing_crystal_essence,Blazing crystal grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:blazing_crystal_crop,Blazing crystal crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:diamond_seeds,Diamond seeds,item,8,Infusion: four diamond and four pure grist around a seed blank,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:diamond_essence,Diamond grist,item,8,Grows from diamond seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:diamond_crop,Diamond crop,block,8,Plant diamond seeds on farmland,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:emerald_seeds,Emerald seeds,item,8,Not offered,,,,hide,datapack,,No emeralds (rule 8): money is the four coins; infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:emerald_essence,Emerald grist,item,8,Not offered,,,,hide,datapack,,No emeralds (rule 8): money is the four coins; infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:emerald_crop,Emerald crop,block,8,Not offered,,,,hide,datapack,,No emeralds (rule 8): money is the four coins; infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:netherite_seeds,Netherite seeds,item,8,Infusion: four netherite and four pure grist around a seed blank,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:netherite_essence,Netherite grist,item,8,Grows from netherite seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:netherite_crop,Netherite crop,block,8,Plant netherite seeds on farmland,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:wither_skeleton_seeds,Wither skeleton seeds,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:wither_skeleton_essence,Wither skeleton essence,item,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:wither_skeleton_crop,Wither skeleton crop,block,-,Cut,,,,cut,datapack,Mob drops from hunting,
+mysticalagriculture,mysticalagriculture:platinum_seeds,Platinum seeds,item,8,Infusion: four platinum and four pure grist around a seed blank,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:platinum_essence,Platinum grist,item,8,Grows from platinum seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:platinum_crop,Platinum crop,block,8,Plant platinum seeds on farmland,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:iridium_seeds,Iridium seeds,item,8,Not offered,,,,hide,datapack,,"Iridium has no source in the pack (hidden, Act 9); infusion and grist recipes off"
+mysticalagriculture,mysticalagriculture:iridium_essence,Iridium grist,item,8,Not offered,,,,hide,datapack,,"Iridium has no source in the pack (hidden, Act 9); infusion and grist recipes off"
+mysticalagriculture,mysticalagriculture:iridium_crop,Iridium crop,block,8,Not offered,,,,hide,datapack,,"Iridium has no source in the pack (hidden, Act 9); infusion and grist recipes off"
+mysticalagriculture,mysticalagriculture:enderium_seeds,Enderium seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:enderium_essence,Enderium grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:enderium_crop,Enderium crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:flux_infused_gem_seeds,Flux-infused gem seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:flux_infused_gem_essence,Flux-infused gem grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:flux_infused_gem_crop,Flux-infused gem crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:manyullyn_seeds,Manyullyn seeds,item,8,Infusion: four manyullyn and four pure grist around a seed blank,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:manyullyn_essence,Manyullyn grist,item,8,Grows from manyullyn seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:manyullyn_crop,Manyullyn crop,block,8,Plant manyullyn seeds on farmland,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:queens_slime_seeds,Queen's slime seeds,item,8,Infusion: four queens slime and four pure grist around a seed blank,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:queens_slime_essence,Queen's slime grist,item,8,Grows from queen's slime seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:queens_slime_crop,Queen's slime crop,block,8,Plant queen's slime seeds on farmland,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:hepatizon_seeds,Hepatizon seeds,item,8,Infusion: four hepatizon and four pure grist around a seed blank,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:hepatizon_essence,Hepatizon grist,item,8,Grows from hepatizon seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:hepatizon_crop,Hepatizon crop,block,8,Plant hepatizon seeds on farmland,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:vibrant_alloy_seeds,Vibrant alloy seeds,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:vibrant_alloy_essence,Vibrant alloy grist,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:vibrant_alloy_crop,Vibrant alloy crop,block,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:end_steel_seeds,End steel seeds,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:end_steel_essence,End steel grist,item,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:end_steel_crop,End steel crop,block,8,Not offered,,,,hide,datapack,,Ender IO keeps only its conduits; its alloys are cut (wiring); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:terrasteel_seeds,Terrasteel seeds,item,8,Infusion: four terrasteel and four pure grist around a seed blank,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:terrasteel_essence,Terrasteel grist,item,8,Grows from terrasteel seeds,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:terrasteel_crop,Terrasteel crop,block,8,Plant terrasteel seeds on farmland,,farming,60,keep,none,,
+mysticalagriculture,mysticalagriculture:rock_crystal_seeds,Rock crystal seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:rock_crystal_essence,Rock crystal grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:rock_crystal_crop,Rock crystal crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:draconium_seeds,Draconium seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:draconium_essence,Draconium grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:draconium_crop,Draconium crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:yellorium_seeds,Yellorium seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:yellorium_essence,Yellorium grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:yellorium_crop,Yellorium crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:cyanite_seeds,Cyanite seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:cyanite_essence,Cyanite grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:cyanite_crop,Cyanite crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:niotic_crystal_seeds,Niotic crystal seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:niotic_crystal_essence,Niotic crystal grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:niotic_crystal_crop,Niotic crystal crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:spirited_crystal_seeds,Spirited crystal seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:spirited_crystal_essence,Spirited crystal grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:spirited_crystal_crop,Spirited crystal crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:uraninite_seeds,Uraninite seeds,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:uraninite_essence,Uraninite grist,item,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mysticalagriculture:uraninite_crop,Uraninite crop,block,8,Not offered,,,,hide,datapack,,No such material in the pack (its mod is absent or its tag is empty); infusion and grist recipes off
+mysticalagriculture,mechanic:exile_core:mystical_crops,The pack's own resource crops,mechanic,7,35 crops for pack materials MA doesn't grow; Exile Core compat/mysticalagriculture,,farming,46,hook,core-hook,,Table: tools/progression/generators/nature/mystical_crops.py. A crop never opens before its material's act
+mysticalagriculture,mysticalagriculture:andesite_alloy_seeds,Andesite alloy seeds,item,7,Infusion: four andesite alloy and four sifted grist around a seed blank,,farming,50,keep,none,,Grade 2 (sifted grist); material c:ingots/andesite_alloy (Act 0: Create's first kinetic tier)
+mysticalagriculture,mysticalagriculture:andesite_alloy_essence,Andesite alloy grist,item,7,Grows from andesite alloy seeds; 3 make 8 andesite alloy,,farming,50,keep,none,,Grade 2 (sifted grist); material c:ingots/andesite_alloy (Act 0: Create's first kinetic tier)
+mysticalagriculture,mysticalagriculture:andesite_alloy_crop,Andesite alloy crop,block,7,Plant andesite alloy seeds on farmland,,farming,50,keep,none,,Grade 2 (sifted grist); material c:ingots/andesite_alloy (Act 0: Create's first kinetic tier)
+mysticalagriculture,mysticalagriculture:salt_seeds,Salt seeds,item,7,Infusion: four salt and four sifted grist around a seed blank,,farming,50,keep,none,,"Grade 2 (sifted grist); material c:dusts/salt (Act 0: brine, curing and preserving)"
+mysticalagriculture,mysticalagriculture:salt_essence,Salt grist,item,7,Grows from salt seeds; 3 make 8 salt,,farming,50,keep,none,,"Grade 2 (sifted grist); material c:dusts/salt (Act 0: brine, curing and preserving)"
+mysticalagriculture,mysticalagriculture:salt_crop,Salt crop,block,7,Plant salt seeds on farmland,,farming,50,keep,none,,"Grade 2 (sifted grist); material c:dusts/salt (Act 0: brine, curing and preserving)"
+mysticalagriculture,mysticalagriculture:cast_iron_seeds,Cast iron seeds,item,7,Infusion: four cast iron and four fine grist around a seed blank,,farming,54,keep,none,,"Grade 3 (fine grist); material c:ingots/cast_iron (Act 1: heavy, brittle, cheap armor)"
+mysticalagriculture,mysticalagriculture:cast_iron_essence,Cast iron grist,item,7,Grows from cast iron seeds; 8 make 6 cast iron,,farming,54,keep,none,,"Grade 3 (fine grist); material c:ingots/cast_iron (Act 1: heavy, brittle, cheap armor)"
+mysticalagriculture,mysticalagriculture:cast_iron_crop,Cast iron crop,block,7,Plant cast iron seeds on farmland,,farming,54,keep,none,,"Grade 3 (fine grist); material c:ingots/cast_iron (Act 1: heavy, brittle, cheap armor)"
+mysticalagriculture,mysticalagriculture:bellbronze_seeds,Bellbronze seeds,item,7,Infusion: four bellbronze and four fine grist around a seed blank,,farming,54,keep,none,,Grade 3 (fine grist); material c:ingots/bellbronze (Act 1: Tolling)
+mysticalagriculture,mysticalagriculture:bellbronze_essence,Bellbronze grist,item,7,Grows from bellbronze seeds; 8 make 6 bellbronze,,farming,54,keep,none,,Grade 3 (fine grist); material c:ingots/bellbronze (Act 1: Tolling)
+mysticalagriculture,mysticalagriculture:bellbronze_crop,Bellbronze crop,block,7,Plant bellbronze seeds on farmland,,farming,54,keep,none,,Grade 3 (fine grist); material c:ingots/bellbronze (Act 1: Tolling)
+mysticalagriculture,mysticalagriculture:scarlet_neodymium_seeds,Scarlet neodymium seeds,item,7,Infusion: four scarlet neodymium and four fine grist around a seed blank,,farming,54,keep,none,,Grade 3 (fine grist); material alexscaves:scarlet_neodymium_ingot (Act 3: polarity: pull)
+mysticalagriculture,mysticalagriculture:scarlet_neodymium_essence,Scarlet neodymium grist,item,7,Grows from scarlet neodymium seeds; 8 make 6 scarlet neodymium,,farming,54,keep,none,,Grade 3 (fine grist); material alexscaves:scarlet_neodymium_ingot (Act 3: polarity: pull)
+mysticalagriculture,mysticalagriculture:scarlet_neodymium_crop,Scarlet neodymium crop,block,7,Plant scarlet neodymium seeds on farmland,,farming,54,keep,none,,Grade 3 (fine grist); material alexscaves:scarlet_neodymium_ingot (Act 3: polarity: pull)
+mysticalagriculture,mysticalagriculture:azure_neodymium_seeds,Azure neodymium seeds,item,7,Infusion: four azure neodymium and four fine grist around a seed blank,,farming,54,keep,none,,Grade 3 (fine grist); material alexscaves:azure_neodymium_ingot (Act 3: polarity: push)
+mysticalagriculture,mysticalagriculture:azure_neodymium_essence,Azure neodymium grist,item,7,Grows from azure neodymium seeds; 8 make 6 azure neodymium,,farming,54,keep,none,,Grade 3 (fine grist); material alexscaves:azure_neodymium_ingot (Act 3: polarity: push)
+mysticalagriculture,mysticalagriculture:azure_neodymium_crop,Azure neodymium crop,block,7,Plant azure neodymium seeds on farmland,,farming,54,keep,none,,Grade 3 (fine grist); material alexscaves:azure_neodymium_ingot (Act 3: polarity: push)
+mysticalagriculture,mysticalagriculture:cloggrum_seeds,Cloggrum seeds,item,7,Infusion: four cloggrum and four fine grist around a seed blank,,farming,54,keep,none,,Grade 3 (fine grist); material undergarden:cloggrum_ingot (Act 4: the way home: the Crumbling Catalyst)
+mysticalagriculture,mysticalagriculture:cloggrum_essence,Cloggrum grist,item,7,Grows from cloggrum seeds; 8 make 6 cloggrum,,farming,54,keep,none,,Grade 3 (fine grist); material undergarden:cloggrum_ingot (Act 4: the way home: the Crumbling Catalyst)
+mysticalagriculture,mysticalagriculture:cloggrum_crop,Cloggrum crop,block,7,Plant cloggrum seeds on farmland,,farming,54,keep,none,,Grade 3 (fine grist); material undergarden:cloggrum_ingot (Act 4: the way home: the Crumbling Catalyst)
+mysticalagriculture,mysticalagriculture:froststeel_seeds,Froststeel seeds,item,8,Infusion: four froststeel and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:froststeel_ingot (Act 4: Shatter)
+mysticalagriculture,mysticalagriculture:froststeel_essence,Froststeel grist,item,8,Grows from froststeel seeds; 8 make 4 froststeel,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:froststeel_ingot (Act 4: Shatter)
+mysticalagriculture,mysticalagriculture:froststeel_crop,Froststeel crop,block,8,Plant froststeel seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:froststeel_ingot (Act 4: Shatter)
+mysticalagriculture,mysticalagriculture:utherium_seeds,Utherium seeds,item,8,Infusion: four utherium and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:utherium_crystal (Act 4: Rotbane; the corrupting catalyst)
+mysticalagriculture,mysticalagriculture:utherium_essence,Utherium grist,item,8,Grows from utherium seeds; 8 make 4 utherium,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:utherium_crystal (Act 4: Rotbane; the corrupting catalyst)
+mysticalagriculture,mysticalagriculture:utherium_crop,Utherium crop,block,8,Plant utherium seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:utherium_crystal (Act 4: Rotbane; the corrupting catalyst)
+mysticalagriculture,mysticalagriculture:regalium_seeds,Regalium seeds,item,8,Infusion: four regalium and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:regalium_crystal (Act 4: the Stoneborn's barter crystal)
+mysticalagriculture,mysticalagriculture:regalium_essence,Regalium grist,item,8,Grows from regalium seeds; 8 make 4 regalium,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:regalium_crystal (Act 4: the Stoneborn's barter crystal)
+mysticalagriculture,mysticalagriculture:regalium_crop,Regalium crop,block,8,Plant regalium seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:regalium_crystal (Act 4: the Stoneborn's barter crystal)
+mysticalagriculture,mysticalagriculture:rogdorium_seeds,Rogdorium seeds,item,8,Infusion: four rogdorium and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:rogdorium (Act 4: the purifying catalyst)
+mysticalagriculture,mysticalagriculture:rogdorium_essence,Rogdorium grist,item,8,Grows from rogdorium seeds; 8 make 4 rogdorium,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:rogdorium (Act 4: the purifying catalyst)
+mysticalagriculture,mysticalagriculture:rogdorium_crop,Rogdorium crop,block,8,Plant rogdorium seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:rogdorium (Act 4: the purifying catalyst)
+mysticalagriculture,mysticalagriculture:scorchsteel_seeds,Scorchsteel seeds,item,8,Infusion: four scorchsteel and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/scorchsteel (Act 4: Scorching)
+mysticalagriculture,mysticalagriculture:scorchsteel_essence,Scorchsteel grist,item,8,Grows from scorchsteel seeds; 8 make 4 scorchsteel,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/scorchsteel (Act 4: Scorching)
+mysticalagriculture,mysticalagriculture:scorchsteel_crop,Scorchsteel crop,block,8,Plant scorchsteel seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/scorchsteel (Act 4: Scorching)
+mysticalagriculture,mysticalagriculture:forgotten_metal_seeds,Forgotten metal seeds,item,8,Infusion: four forgotten metal and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:forgotten_ingot (Act 5: Homeground)
+mysticalagriculture,mysticalagriculture:forgotten_metal_essence,Forgotten metal grist,item,8,Grows from forgotten metal seeds; 8 make 4 forgotten metal,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:forgotten_ingot (Act 5: Homeground)
+mysticalagriculture,mysticalagriculture:forgotten_metal_crop,Forgotten metal crop,block,8,Plant forgotten metal seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material undergarden:forgotten_ingot (Act 5: Homeground)
+mysticalagriculture,mysticalagriculture:cinderite_seeds,Cinderite seeds,item,8,Infusion: four cinderite and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/cinderite (Act 5: cuts Foundry stone)
+mysticalagriculture,mysticalagriculture:cinderite_essence,Cinderite grist,item,8,Grows from cinderite seeds; 8 make 4 cinderite,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/cinderite (Act 5: cuts Foundry stone)
+mysticalagriculture,mysticalagriculture:cinderite_crop,Cinderite crop,block,8,Plant cinderite seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/cinderite (Act 5: cuts Foundry stone)
+mysticalagriculture,mysticalagriculture:zanite_seeds,Zanite seeds,item,8,Infusion: four zanite and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:zanite_gemstone (Act 5: Cling)
+mysticalagriculture,mysticalagriculture:zanite_essence,Zanite grist,item,8,Grows from zanite seeds; 8 make 4 zanite,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:zanite_gemstone (Act 5: Cling)
+mysticalagriculture,mysticalagriculture:zanite_crop,Zanite crop,block,8,Plant zanite seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:zanite_gemstone (Act 5: Cling)
+mysticalagriculture,mysticalagriculture:ambrosium_seeds,Ambrosium seeds,item,8,Infusion: four ambrosium and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:ambrosium_shard (Act 5: the light that burns in the Aether)
+mysticalagriculture,mysticalagriculture:ambrosium_essence,Ambrosium grist,item,8,Grows from ambrosium seeds; 8 make 4 ambrosium,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:ambrosium_shard (Act 5: the light that burns in the Aether)
+mysticalagriculture,mysticalagriculture:ambrosium_crop,Ambrosium crop,block,8,Plant ambrosium seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:ambrosium_shard (Act 5: the light that burns in the Aether)
+mysticalagriculture,mysticalagriculture:golden_amber_seeds,Golden amber seeds,item,8,Infusion: four golden amber and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:golden_amber (Act 5: seals)
+mysticalagriculture,mysticalagriculture:golden_amber_essence,Golden amber grist,item,8,Grows from golden amber seeds; 8 make 4 golden amber,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:golden_amber (Act 5: seals)
+mysticalagriculture,mysticalagriculture:golden_amber_crop,Golden amber crop,block,8,Plant golden amber seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:golden_amber (Act 5: seals)
+mysticalagriculture,mysticalagriculture:icestone_seeds,Icestone seeds,item,8,Infusion: four icestone and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:icestone (Act 5: freezes the fluids beside it)
+mysticalagriculture,mysticalagriculture:icestone_essence,Icestone grist,item,8,Grows from icestone seeds; 8 make 4 icestone,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:icestone (Act 5: freezes the fluids beside it)
+mysticalagriculture,mysticalagriculture:icestone_crop,Icestone crop,block,8,Plant icestone seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material aether:icestone (Act 5: freezes the fluids beside it)
+mysticalagriculture,mysticalagriculture:jade_seeds,Jade seeds,item,8,Infusion: four jade and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material c:gems/jade (Act 5: the soul gem)
+mysticalagriculture,mysticalagriculture:jade_essence,Jade grist,item,8,Grows from jade seeds; 8 make 4 jade,,farming,55,keep,none,,Grade 4 (bolted grist); material c:gems/jade (Act 5: the soul gem)
+mysticalagriculture,mysticalagriculture:jade_crop,Jade crop,block,8,Plant jade seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material c:gems/jade (Act 5: the soul gem)
+mysticalagriculture,mysticalagriculture:cursed_metal_seeds,Cursed metal seeds,item,8,Infusion: four cursed metal and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material goety:cursed_ingot (Act 5: binds a servant)
+mysticalagriculture,mysticalagriculture:cursed_metal_essence,Cursed metal grist,item,8,Grows from cursed metal seeds; 8 make 4 cursed metal,,farming,55,keep,none,,Grade 4 (bolted grist); material goety:cursed_ingot (Act 5: binds a servant)
+mysticalagriculture,mysticalagriculture:cursed_metal_crop,Cursed metal crop,block,8,Plant cursed metal seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material goety:cursed_ingot (Act 5: binds a servant)
+mysticalagriculture,mysticalagriculture:pyrium_seeds,Pyrium seeds,item,8,Infusion: four pyrium and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/pyrium (Act 5: Iron's Spells' fire metal)
+mysticalagriculture,mysticalagriculture:pyrium_essence,Pyrium grist,item,8,Grows from pyrium seeds; 8 make 4 pyrium,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/pyrium (Act 5: Iron's Spells' fire metal)
+mysticalagriculture,mysticalagriculture:pyrium_crop,Pyrium crop,block,8,Plant pyrium seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/pyrium (Act 5: Iron's Spells' fire metal)
+mysticalagriculture,mysticalagriculture:nethersteel_seeds,Nethersteel seeds,item,8,Infusion: four nethersteel and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/nethersteel (Act 5: cannon barrels)
+mysticalagriculture,mysticalagriculture:nethersteel_essence,Nethersteel grist,item,8,Grows from nethersteel seeds; 8 make 4 nethersteel,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/nethersteel (Act 5: cannon barrels)
+mysticalagriculture,mysticalagriculture:nethersteel_crop,Nethersteel crop,block,8,Plant nethersteel seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/nethersteel (Act 5: cannon barrels)
+mysticalagriculture,mysticalagriculture:lithium_seeds,Lithium seeds,item,8,Infusion: four lithium and four bolted grist around a seed blank,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/lithium (Act 8: batteries (from brine))
+mysticalagriculture,mysticalagriculture:lithium_essence,Lithium grist,item,8,Grows from lithium seeds; 8 make 4 lithium,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/lithium (Act 8: batteries (from brine))
+mysticalagriculture,mysticalagriculture:lithium_crop,Lithium crop,block,8,Plant lithium seeds on farmland,,farming,55,keep,none,,Grade 4 (bolted grist); material c:ingots/lithium (Act 8: batteries (from brine))
+mysticalagriculture,mysticalagriculture:cinderslime_seeds,Cinderslime seeds,item,8,Infusion: four cinderslime and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/cinderslime (Act 5: overslime that burns)
+mysticalagriculture,mysticalagriculture:cinderslime_essence,Cinderslime grist,item,8,Grows from cinderslime seeds; 8 make 2 cinderslime,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/cinderslime (Act 5: overslime that burns)
+mysticalagriculture,mysticalagriculture:cinderslime_crop,Cinderslime crop,block,8,Plant cinderslime seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/cinderslime (Act 5: overslime that burns)
+mysticalagriculture,mysticalagriculture:gravitite_seeds,Gravitite seeds,item,8,Infusion: four gravitite and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material aether:enchanted_gravitite (Act 6: Uplift)
+mysticalagriculture,mysticalagriculture:gravitite_essence,Gravitite grist,item,8,Grows from gravitite seeds; 8 make 2 gravitite,,farming,60,keep,none,,Grade 5 (pure grist); material aether:enchanted_gravitite (Act 6: Uplift)
+mysticalagriculture,mysticalagriculture:gravitite_crop,Gravitite crop,block,8,Plant gravitite seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material aether:enchanted_gravitite (Act 6: Uplift)
+mysticalagriculture,mysticalagriculture:echo_shard_seeds,Echo shard seeds,item,8,Infusion: four echo shard and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material minecraft:echo_shard (Act 6: Hushed)
+mysticalagriculture,mysticalagriculture:echo_shard_essence,Echo shard grist,item,8,Grows from echo shard seeds; 8 make 2 echo shard,,farming,60,keep,none,,Grade 5 (pure grist); material minecraft:echo_shard (Act 6: Hushed)
+mysticalagriculture,mysticalagriculture:echo_shard_crop,Echo shard crop,block,8,Plant echo shard seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material minecraft:echo_shard (Act 6: Hushed)
+mysticalagriculture,mysticalagriculture:adamant_seeds,Adamant seeds,item,8,Infusion: four adamant and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/adamant (Act 7: very hard heads; machine parts)
+mysticalagriculture,mysticalagriculture:adamant_essence,Adamant grist,item,8,Grows from adamant seeds; 8 make 2 adamant,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/adamant (Act 7: very hard heads; machine parts)
+mysticalagriculture,mysticalagriculture:adamant_crop,Adamant crop,block,8,Plant adamant seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/adamant (Act 7: very hard heads; machine parts)
+mysticalagriculture,mysticalagriculture:energite_seeds,Energite seeds,item,8,Infusion: four energite and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/energite (Act 7: power parts)
+mysticalagriculture,mysticalagriculture:energite_essence,Energite grist,item,8,Grows from energite seeds; 8 make 2 energite,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/energite (Act 7: power parts)
+mysticalagriculture,mysticalagriculture:energite_crop,Energite crop,block,8,Plant energite seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/energite (Act 7: power parts)
+mysticalagriculture,mysticalagriculture:chromatic_compound_seeds,Chromatic compound seeds,item,8,Infusion: four chromatic compound and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material create:chromatic_compound (Act 7: the step into radiance and shadow)
+mysticalagriculture,mysticalagriculture:chromatic_compound_essence,Chromatic compound grist,item,8,Grows from chromatic compound seeds; 8 make 2 chromatic compound,,farming,60,keep,none,,Grade 5 (pure grist); material create:chromatic_compound (Act 7: the step into radiance and shadow)
+mysticalagriculture,mysticalagriculture:chromatic_compound_crop,Chromatic compound crop,block,8,Plant chromatic compound seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material create:chromatic_compound (Act 7: the step into radiance and shadow)
+mysticalagriculture,mysticalagriculture:refined_radiance_seeds,Refined radiance seeds,item,8,Infusion: four refined radiance and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/refined_radiance (Act 7: Create's light casing)
+mysticalagriculture,mysticalagriculture:refined_radiance_essence,Refined radiance grist,item,8,Grows from refined radiance seeds; 8 make 2 refined radiance,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/refined_radiance (Act 7: Create's light casing)
+mysticalagriculture,mysticalagriculture:refined_radiance_crop,Refined radiance crop,block,8,Plant refined radiance seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/refined_radiance (Act 7: Create's light casing)
+mysticalagriculture,mysticalagriculture:shadow_steel_seeds,Shadow steel seeds,item,8,Infusion: four shadow steel and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/shadow_steel (Act 8: Create's dark casing)
+mysticalagriculture,mysticalagriculture:shadow_steel_essence,Shadow steel grist,item,8,Grows from shadow steel seeds; 8 make 2 shadow steel,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/shadow_steel (Act 8: Create's dark casing)
+mysticalagriculture,mysticalagriculture:shadow_steel_crop,Shadow steel crop,block,8,Plant shadow steel seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/shadow_steel (Act 8: Create's dark casing)
+mysticalagriculture,mysticalagriculture:duratium_seeds,Duratium seeds,item,8,Infusion: four duratium and four pure grist around a seed blank,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/duratium (Act 8: late machine frames)
+mysticalagriculture,mysticalagriculture:duratium_essence,Duratium grist,item,8,Grows from duratium seeds; 8 make 2 duratium,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/duratium (Act 8: late machine frames)
+mysticalagriculture,mysticalagriculture:duratium_crop,Duratium crop,block,8,Plant duratium seeds on farmland,,farming,60,keep,none,,Grade 5 (pure grist); material c:ingots/duratium (Act 8: late machine frames)
+mysticalagriculture,mysticalagriculture:titanium_seeds,Titanium seeds,item,9,Infusion: four titanium and four insanium grist around a seed blank,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/titanium (Act 9: light airframes)
+mysticalagriculture,mysticalagriculture:titanium_essence,Titanium grist,item,9,Grows from titanium seeds; 8 make 1 titanium,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/titanium (Act 9: light airframes)
+mysticalagriculture,mysticalagriculture:titanium_crop,Titanium crop,block,9,Plant titanium seeds on farmland,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/titanium (Act 9: light airframes)
+mysticalagriculture,mysticalagriculture:tungsten_seeds,Tungsten seeds,item,9,Infusion: four tungsten and four insanium grist around a seed blank,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/tungsten (Act 9: carbide drill bits)
+mysticalagriculture,mysticalagriculture:tungsten_essence,Tungsten grist,item,9,Grows from tungsten seeds; 8 make 1 tungsten,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/tungsten (Act 9: carbide drill bits)
+mysticalagriculture,mysticalagriculture:tungsten_crop,Tungsten crop,block,9,Plant tungsten seeds on farmland,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/tungsten (Act 9: carbide drill bits)
+mysticalagriculture,mysticalagriculture:prometheum_seeds,Prometheum seeds,item,9,Infusion: four prometheum and four insanium grist around a seed blank,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/prometheum (Act 9: Oritech's top material)
+mysticalagriculture,mysticalagriculture:prometheum_essence,Prometheum grist,item,9,Grows from prometheum seeds; 8 make 1 prometheum,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/prometheum (Act 9: Oritech's top material)
+mysticalagriculture,mysticalagriculture:prometheum_crop,Prometheum crop,block,9,Plant prometheum seeds on farmland,,farming,65,keep,none,,Grade 6 (insanium grist); material c:ingots/prometheum (Act 9: Oritech's top material)

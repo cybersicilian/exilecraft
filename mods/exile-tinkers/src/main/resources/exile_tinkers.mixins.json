@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cybersicilian.exile_tinkers.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LootCategoryMixin",
+    "ToolBuildingRecipeMixin",
+    "IronsModifierMenuMixin"
+  ],
+  "client": [
+    "client.ArmorLookLayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

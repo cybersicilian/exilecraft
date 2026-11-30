@@ -1,0 +1,26 @@
+{
+  "#exile_core:butterfly_displays": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "#exile_core:butterfly_origami": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "butterflies:butterfly_microscope": {
+    "category": "decor",
+    "value": 1,
+    "room": "study",
+    "act": 2
+  },
+  "butterflies:butterfly_feeder": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  }
+}

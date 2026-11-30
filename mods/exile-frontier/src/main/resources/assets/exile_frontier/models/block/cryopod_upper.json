@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/polished_deepslate",
-    "frame": "minecraft:block/polished_deepslate",
-    "trim": "minecraft:block/oxidized_cut_copper",
-    "inner": "minecraft:block/iron_block",
-    "glow": "minecraft:block/sea_lantern",
-    "panel": "minecraft:block/black_concrete"
+    "particle": "exile_frontier:block/cryopod_frame",
+    "frame": "exile_frontier:block/cryopod_frame",
+    "trim": "exile_frontier:block/cryopod_trim",
+    "inner": "exile_frontier:block/cryopod_inner",
+    "glow": "exile_frontier:block/cryopod_light",
+    "panel": "exile_frontier:block/cryopod_panel"
   },
   "elements": [
     {

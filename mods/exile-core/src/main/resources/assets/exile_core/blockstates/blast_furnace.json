@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,heat=0": {
+      "model": "exile_core:block/blast_furnace"
+    },
+    "facing=north,heat=1": {
+      "model": "exile_core:block/blast_furnace_1"
+    },
+    "facing=north,heat=2": {
+      "model": "exile_core:block/blast_furnace_2"
+    },
+    "facing=north,heat=3": {
+      "model": "exile_core:block/blast_furnace_3"
+    },
+    "facing=east,heat=0": {
+      "model": "exile_core:block/blast_furnace",
+      "y": 90
+    },
+    "facing=east,heat=1": {
+      "model": "exile_core:block/blast_furnace_1",
+      "y": 90
+    },
+    "facing=east,heat=2": {
+      "model": "exile_core:block/blast_furnace_2",
+      "y": 90
+    },
+    "facing=east,heat=3": {
+      "model": "exile_core:block/blast_furnace_3",
+      "y": 90
+    },
+    "facing=south,heat=0": {
+      "model": "exile_core:block/blast_furnace",
+      "y": 180
+    },
+    "facing=south,heat=1": {
+      "model": "exile_core:block/blast_furnace_1",
+      "y": 180
+    },
+    "facing=south,heat=2": {
+      "model": "exile_core:block/blast_furnace_2",
+      "y": 180
+    },
+    "facing=south,heat=3": {
+      "model": "exile_core:block/blast_furnace_3",
+      "y": 180
+    },
+    "facing=west,heat=0": {
+      "model": "exile_core:block/blast_furnace",
+      "y": 270
+    },
+    "facing=west,heat=1": {
+      "model": "exile_core:block/blast_furnace_1",
+      "y": 270
+    },
+    "facing=west,heat=2": {
+      "model": "exile_core:block/blast_furnace_2",
+      "y": 270
+    },
+    "facing=west,heat=3": {
+      "model": "exile_core:block/blast_furnace_3",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:king_spider",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "twilightforest:dark_forest"
+  ],
+  "drops": "twilightforest:entities/king_spider",
+  "lore": "exile_core.bestiary.twilightforest.king_spider.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.king_spider.behaviour"
+}

@@ -20,6 +20,8 @@ public final class Alchemy {
         AlchemyRegistry.register(modBus);
         modBus.addListener(Alchemy::creativeTabs);
         NeoForge.EVENT_BUS.register(new AlchemyEvents());
+        NeoForge.EVENT_BUS.register(new FlaskVerbs());
+        BrewWares.register();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {
             e.addListener(AlchemyTables.MAPS_LISTENER);
             e.addListener(AlchemyTables.INGREDIENTS_LISTENER);
@@ -31,6 +33,7 @@ public final class Alchemy {
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            e.accept(AlchemyRegistry.CLAY_CAULDRON_ITEM);
             e.accept(AlchemyRegistry.CAULDRON_ITEM);
             e.accept(AlchemyRegistry.BENCH_ITEM);
         } else if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
@@ -45,6 +48,7 @@ public final class Alchemy {
             e.accept(AlchemyRegistry.ROCK_SALT);
             e.accept(AlchemyRegistry.SALTPETER);
             e.accept(AlchemyRegistry.ALUM);
+            e.accept(AlchemyRegistry.GILT);
         }
     }
 }

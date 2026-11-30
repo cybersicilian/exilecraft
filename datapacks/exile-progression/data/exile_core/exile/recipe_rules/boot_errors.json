@@ -1,0 +1,17 @@
+{
+  "_doc": "Third-party recipes that fail to parse at load (pack/BOOT-TEST.md conflict 4, #108). Removing them before parsing silences the error and changes nothing in game: none of them ever loaded. createdeco:placard gives a dye as an item where a list is wanted; Misc and Things' two name a deleted item; Create Cafe's need Blood Magic or Botania's 1.20 format; Every Compat's five hedges name Dynamic Trees leaves, which are not items; Create's fluix milling has a fluid input milling can't take.",
+  "remove": [
+    "createdeco:placard",
+    "create_things_and_misc:schematic_chair",
+    "create_things_and_misc:copper_scaffolding_craft",
+    "createcafe:compat/mana_infusion/mana_berries",
+    "createcafe:compat/altar/blood_orange",
+    "createcafe:compat/altar/blood_orange2",
+    "everycomp:q/dtquark/azalea_hedge",
+    "everycomp:q/dtquark/ancient_hedge",
+    "everycomp:q/dtterralith/azalea_mangrove_hedge",
+    "everycomp:q/dtterralith/flowering_azalea_mangrove_hedge",
+    "everycomp:q/dtterralith/tall_dark_oak_hedge",
+    "create:milling/compat/ae2/fluix_crystal"
+  ]
+}

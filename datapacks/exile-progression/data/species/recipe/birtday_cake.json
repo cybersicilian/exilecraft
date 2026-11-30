@@ -1,0 +1,28 @@
+{
+  "_comment": "Fauna family: iron by tag (rule 7); Act 1.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "###",
+    "ARA"
+  ],
+  "key": {
+    "#": {
+      "item": "species:birt_egg"
+    },
+    "A": {
+      "tag": "c:ingots/iron"
+    },
+    "B": {
+      "item": "minecraft:milk_bucket"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "result": {
+    "id": "species:birtday_cake",
+    "count": 1
+  }
+}

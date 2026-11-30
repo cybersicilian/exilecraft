@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sprung=false": {
+      "model": "exile_legends:block/rat_trap"
+    },
+    "sprung=true": {
+      "model": "exile_legends:block/rat_trap_sprung"
+    }
+  }
+}

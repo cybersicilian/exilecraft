@@ -1,0 +1,79 @@
+{
+  "skill": "firemaking",
+  "area": "odd",
+  "discovered": "New skill: Firemaking. Welcome to the cutting edge of 400,000 BC.",
+  "trained_by": "lighting fires, campfires and torches by hand, and relighting snuffed ones (use-on-block with a fire starter).",
+  "stations": "None",
+  "root": {
+    "name": "Firemaking",
+    "text": "Free: names Firemaking as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "firemaking.fuel_burned_fires",
+      "at99": 0.3,
+      "text": "less fuel burned by fires you lit"
+    },
+    {
+      "stat": "firemaking.healing_campfire_radius",
+      "at99": 0.5,
+      "text": "Healing Campfire radius around them"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Rain Fire: light a campfire in the rain"
+    },
+    {
+      "level": 45,
+      "text": "Relight: walk past a snuffed torch with a lit one in hand and it lights"
+    },
+    {
+      "level": 70,
+      "text": "Smoke Signal: throw a blanket over a campfire to send a puff your allies see on their maps"
+    },
+    {
+      "level": 99,
+      "text": "Bonfire: a 3x3 of campfires burns as one bonfire that stops hostiles spawning within 24 blocks"
+    }
+  ],
+  "branches": [
+    {
+      "id": "hearth",
+      "name": "Hearth",
+      "nodes": [
+        {
+          "id": "bank_the_fire",
+          "name": "Bank the Fire",
+          "text": "a banked campfire keeps its embers overnight and relights at a touch",
+          "level": 15
+        },
+        {
+          "id": "fire_walk",
+          "name": "Fire Walk",
+          "text": "cross fire and campfires without burning",
+          "level": 30
+        },
+        {
+          "id": "firebreak",
+          "name": "Firebreak",
+          "text": "a fire you put out spreads no further, and its burnt blocks drop charcoal",
+          "level": 50
+        },
+        {
+          "id": "ember_eyes",
+          "name": "Ember Eyes",
+          "text": "fires, furnaces and lava glow through walls within 16 blocks",
+          "level": 70
+        },
+        {
+          "id": "tame_the_blaze",
+          "name": "Tame the Blaze",
+          "text": "point at a spreading fire and it stops spreading",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

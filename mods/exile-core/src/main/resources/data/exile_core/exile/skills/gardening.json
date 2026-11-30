@@ -1,0 +1,79 @@
+{
+  "skill": "gardening",
+  "area": "odd",
+  "discovered": "New skill: Gardening. Not farming. Gardening. The difference is mostly attitude.",
+  "trained_by": "planting flowers, shrubs and hedges within a home's bounds, and clipping hedges and leaves with shears there. Farming still trains on crops.",
+  "stations": "None",
+  "root": {
+    "name": "Gardening",
+    "text": "Free: names Gardening as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "gardening.flowers_shears_harvest",
+      "at99": 0.3,
+      "text": "flowers from shears and harvest"
+    },
+    {
+      "stat": "gardening.bees_visit_garden",
+      "at99": 0.3,
+      "text": "bees visit your garden more often"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Bloom Calendar: see when each flower blooms and for how long"
+    },
+    {
+      "level": 45,
+      "text": "Topiary: shears clip a leaf block into its Chipped shapes in place"
+    },
+    {
+      "level": 70,
+      "text": "Pollinator Patch: bees from wild hives within 32 blocks come to your garden"
+    },
+    {
+      "level": 99,
+      "text": "Show Garden: a garden judged in full bloom counts as a room in the home score"
+    }
+  ],
+  "branches": [
+    {
+      "id": "green_fingers",
+      "name": "Green Fingers",
+      "nodes": [
+        {
+          "id": "deadhead",
+          "name": "Deadhead",
+          "text": "clip a spent flower and it blooms again sooner",
+          "level": 15
+        },
+        {
+          "id": "trellis",
+          "name": "Trellis",
+          "text": "climbing flowers you plant grow up walls and fences",
+          "level": 30
+        },
+        {
+          "id": "cutting",
+          "name": "Cutting",
+          "text": "take a cutting from any flower or bush and plant it elsewhere",
+          "level": 50
+        },
+        {
+          "id": "hedge_maze",
+          "name": "Hedge Maze",
+          "text": "mobs that wander into a maze you planted lose their way",
+          "level": 70
+        },
+        {
+          "id": "evergreen",
+          "name": "Evergreen",
+          "text": "a garden you keep stays in bloom through winter",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

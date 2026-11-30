@@ -1,0 +1,16 @@
+{
+  "_comment": "Held here (#618): world data packs load above every jar, so Trek's 0.2 and its six variants can't win by mod order. Outposts are rebuilt as the Hollowed Watch (docs/worldgen.md).",
+  "structures": [
+    {
+      "structure": "minecraft:pillager_outpost",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 165745296,
+    "spacing": 32,
+    "separation": 8,
+    "frequency": 0.0
+  }
+}

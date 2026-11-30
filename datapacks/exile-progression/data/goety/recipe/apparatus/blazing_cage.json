@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "goety:cursed_cage"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "c:ingots/netherite"
+    },
+    {
+      "tag": "c:gems/lapis"
+    },
+    {
+      "item": "minecraft:nether_bricks"
+    },
+    {
+      "item": "minecraft:nether_bricks"
+    }
+  ],
+  "reagent": {
+    "item": "goety:blazing_focus"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:blazing_cage"
+  },
+  "sourceCost": 50
+}

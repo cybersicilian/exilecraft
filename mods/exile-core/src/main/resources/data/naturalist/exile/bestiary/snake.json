@@ -1,0 +1,30 @@
+{
+  "entity": "naturalist:snake",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#c:is_swamp",
+    "#c:is_beach",
+    "#c:is_desert",
+    "#c:is_plains",
+    "#c:is_sandy",
+    "#minecraft:is_badlands",
+    "#minecraft:is_forest",
+    "#minecraft:is_jungle",
+    "#minecraft:is_river",
+    "#minecraft:is_savanna",
+    "minecraft:beach",
+    "minecraft:desert",
+    "minecraft:mangrove_swamp",
+    "minecraft:plains",
+    "minecraft:stony_shore",
+    "minecraft:swamp"
+  ],
+  "drops": "naturalist:entities/snake",
+  "lore": "exile_core.bestiary.naturalist.snake.lore",
+  "behaviour": "exile_core.bestiary.naturalist.snake.behaviour",
+  "weaknesses": [
+    "cold"
+  ]
+}

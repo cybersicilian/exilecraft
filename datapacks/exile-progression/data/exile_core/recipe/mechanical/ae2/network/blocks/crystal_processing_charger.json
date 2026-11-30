@@ -1,0 +1,46 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/plastic"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "a": {
+      "tag": "c:ingots/steel"
+    },
+    "b": {
+      "tag": "c:ingots/nickel"
+    },
+    "c": {
+      "item": "oritech:magnetic_coil"
+    }
+  },
+  "pattern": [
+    "aabaa",
+    "Wc  a",
+    "aPbPa"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:charger"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

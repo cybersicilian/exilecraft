@@ -1,0 +1,30 @@
+{
+  "container": {
+    "id": "farmersdelight:pie_crust"
+  },
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "spawn:sunflower_seeds"
+    },
+    {
+      "item": "seeddelight:acorn_kernel"
+    },
+    {
+      "item": "alexscaves:pine_nuts"
+    },
+    {
+      "item": "farmersdelight:milk_bottle"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 4,
+    "id": "seeddelight:seed_tart"
+  },
+  "type": "farmersdelight:cooking"
+}

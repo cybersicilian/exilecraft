@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "exile_core:oak_crafting_stump",
+    "exile_core:spruce_crafting_stump",
+    "exile_core:birch_crafting_stump",
+    "exile_core:jungle_crafting_stump",
+    "exile_core:acacia_crafting_stump",
+    "exile_core:dark_oak_crafting_stump",
+    "exile_core:mangrove_crafting_stump",
+    "exile_core:cherry_crafting_stump",
+    "exile_core:crimson_crafting_stump",
+    "exile_core:warped_crafting_stump",
+    "exile_core:bamboo_crafting_stump",
+    "exile_core:redwood_crafting_stump"
+  ]
+}

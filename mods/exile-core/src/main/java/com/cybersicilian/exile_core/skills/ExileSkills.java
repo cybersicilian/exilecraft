@@ -27,8 +27,18 @@ public final class ExileSkills {
         return SkillTable.at99(stat) * progress(p).flatBonusScale(s);
     }
 
-    /** Whether the player has taken a perk node, e.g. "mining.tap_test". */
+    /** Whether the player has taken a perk node, e.g. "mining.tap_test" (kept from a level-up draft). */
     public static boolean has(ServerPlayer p, String nodeId) { return progress(p).has(nodeId); }
+
+    /**
+     * The sum of what the player's taken perks grant toward {@code grant}, e.g. {@code granted(p, "inventory.rows")}.
+     * Grants are listed on nodes in each skill's table file.
+     */
+    public static int granted(ServerPlayer p, String grant) {
+        int sum = 0;
+        for (String node : progress(p).perks()) sum += SkillTable.grants(node).getOrDefault(grant, 0);
+        return sum;
+    }
 
     /** Whether the player has taken a feat, e.g. "night_eyes". */
     public static boolean hasFeat(ServerPlayer p, String featId) { return progress(p).hasFeat(featId); }

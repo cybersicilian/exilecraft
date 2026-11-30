@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "exile_frontier:foundry_bricks"
+    }
+  },
+  "result": {
+    "id": "exile_frontier:foundry_brick_wall",
+    "count": 6
+  }
+}

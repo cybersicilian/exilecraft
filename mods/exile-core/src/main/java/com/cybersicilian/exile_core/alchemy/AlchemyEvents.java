@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -13,7 +14,16 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -82,14 +92,51 @@ public final class AlchemyEvents {
         }
     }
 
-    /** Vanilla brewing is removed (Materials tab: one brewing method, the cauldron map). */
+    /**
+     * Vanilla brewing is removed (Materials tab: one brewing method, the cauldron map). A vanilla cauldron (from an
+     * old world, a structure or another mod) becomes the pack's Cauldron the first time it is used, keeping its water,
+     * and the click goes on to the new block.
+     */
     @SubscribeEvent
     public void onUseBlock(PlayerInteractEvent.RightClickBlock e) {
-        if (e.getLevel().getBlockState(e.getPos()).is(Blocks.BREWING_STAND)) {
+        BlockState state = e.getLevel().getBlockState(e.getPos());
+        if (state.is(Blocks.BREWING_STAND)) {
             e.setCanceled(true);
             e.setCancellationResult(InteractionResult.FAIL);
-            if (!e.getLevel().isClientSide()) e.getEntity().displayClientMessage(Component.translatable("exile_core.alchemy.no_brewing_stand"), true);
+            if (e.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp) Cue.no(sp, e.getPos());   // brewing is the cauldron's
+            return;
         }
+        if (!state.is(BlockTags.CAULDRONS)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        if (!(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof ServerPlayer player)) return;
+        BlockState now = convert(level, e.getPos(), state, player);
+        ItemInteractionResult r = now.useItemOn(e.getItemStack(), level, player, e.getHand(), e.getHitVec());
+        if (r == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION && e.getHand() == InteractionHand.MAIN_HAND) {
+            now.useWithoutItem(level, player, e.getHitVec());
+        }
+    }
+
+    /** A vanilla cauldron placed by anything becomes the pack's Cauldron. */
+    @SubscribeEvent
+    public void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (e.getLevel() instanceof ServerLevel level && e.getPlacedBlock().is(BlockTags.CAULDRONS)) {
+            convert(level, e.getPos(), e.getPlacedBlock(), e.getEntity() instanceof ServerPlayer p ? p : null);
+        }
+    }
+
+    /** Swaps a vanilla cauldron for the Cauldron; water stays (as many thirds as it had), lava and snow do not. */
+    static BlockState convert(ServerLevel level, BlockPos pos, BlockState old, ServerPlayer player) {
+        BlockState now = AlchemyRegistry.CAULDRON.get().defaultBlockState();
+        level.setBlock(pos, now, Block.UPDATE_ALL);
+        AlchemyTables.MapEntry water = AlchemyTables.map("water");
+        if (old.is(Blocks.WATER_CAULDRON) && water != null && player != null
+                && level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be) {
+            be.fill(water, player);
+            int thirds = old.getValue(LayeredCauldronBlock.LEVEL);
+            for (int i = thirds; i < AlchemistCauldronBlockEntity.WATER_FULL; i++) be.drawWater();
+        }
+        return now;
     }
 
     @SubscribeEvent

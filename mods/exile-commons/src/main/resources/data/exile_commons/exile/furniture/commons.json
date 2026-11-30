@@ -64,5 +64,17 @@
     "value": 4,
     "room": "town_hall",
     "act": 0
+  },
+  "exile_command:command_post": {
+    "category": "command_post",
+    "value": 3,
+    "room": "command_post",
+    "act": 1
+  },
+  "tradingpost:trading_post": {
+    "category": "trading_post",
+    "value": 3,
+    "room": "market_hall",
+    "act": 1
   }
 }

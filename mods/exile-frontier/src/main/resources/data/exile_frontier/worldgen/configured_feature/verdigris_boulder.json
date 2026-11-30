@@ -2,7 +2,7 @@
   "type": "minecraft:forest_rock",
   "config": {
     "state": {
-      "Name": "minecraft:prismarine"
+      "Name": "minecraft:oxidized_copper"
     }
   }
 }

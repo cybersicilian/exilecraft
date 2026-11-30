@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwpaths:granite_crystal_floor_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_flagstone_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_running_bond_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_strewn_rocky_path",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:granite_windmill_weave_path",
+      "required": false
+    }
+  ]
+}

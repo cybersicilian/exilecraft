@@ -1,0 +1,27 @@
+{
+  "ingredients": [
+    {
+      "tag": "botania:petals/orange"
+    },
+    {
+      "tag": "botania:petals/orange"
+    },
+    {
+      "tag": "botania:petals/yellow"
+    },
+    {
+      "item": "botania:redstone_root"
+    },
+    {
+      "tag": "c:dusts/resonium"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "botania:rannuncarpus"
+  },
+  "reagent": {
+    "tag": "botania:seed_apothecary_reagent"
+  },
+  "type": "botania:petal_apothecary"
+}

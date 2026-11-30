@@ -1,0 +1,28 @@
+{
+  "part": "barrel",
+  "made": {
+    "forging": "exile_tinkers:parts/gun_barrel_heavy"
+  },
+  "effects": [
+    {
+      "when": "always",
+      "stat": "damage",
+      "multiply": 1.25
+    },
+    {
+      "when": "always",
+      "stat": "knockback",
+      "add": 0.5
+    },
+    {
+      "when": "always",
+      "stat": "fire_rate",
+      "multiply": 0.85
+    },
+    {
+      "when": "always",
+      "stat": "bullet_speed",
+      "multiply": 0.85
+    }
+  ]
+}

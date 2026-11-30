@@ -1,0 +1,22 @@
+{
+  "_comment": "Fauna family: iron by tag (rule 7); Act 1.",
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "BBB",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "species:werefang"
+    },
+    "B": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "species:cranktrap",
+    "count": 2
+  }
+}

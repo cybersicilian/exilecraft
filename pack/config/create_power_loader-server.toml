@@ -1,0 +1,14 @@
+# Friendsgiving 2027 (create-core, #72): only the keys the pack changes.
+# Chunks stay loaded only because Exile Commons' towns and Outpost Deeds keep them (paid for by the economy).
+# Both loaders' recipes are removed by datapacks/exile-progression and every mode is off here, so a loader from
+# loot or creative loads nothing. Create trains don't need one: they run through unloaded chunks on the rail graph,
+# and their stations sit in towns or under deeds.
+[andesite]
+	enableStatic = false
+	enableContraption = false
+	enableTrain = false
+[brass]
+	enableStatic = false
+	enableContraption = false
+	enableTrain = false
+	enableStation = false

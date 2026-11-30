@@ -1,17 +1,62 @@
 package com.cybersicilian.exile_tinkers;
 
+import com.cybersicilian.exile_tinkers.bridge.AccessoryCategory;
+import com.cybersicilian.exile_tinkers.bridge.ApothBridge;
+import com.cybersicilian.exile_tinkers.bridge.BridgeTables;
+import com.cybersicilian.exile_tinkers.bridge.ResonanceCosts;
+import com.cybersicilian.exile_tinkers.compat.FoundryBreakers;
+import com.cybersicilian.exile_tinkers.modifier.TinkersModifiers;
+import com.cybersicilian.exile_tinkers.registry.TinkersItems;
 import com.mojang.logging.LogUtils;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
+/**
+ * Exile Tinkers: the pack's gear layer. Every tool, weapon and armor piece is a Tinkers' Construct build; Apotheosis
+ * adds rarity, affixes and gems on top. This mod holds the seam between the two (package {@code bridge}), the pack's
+ * own tool types and modifiers, and the Frontier hook that lets Nether-metal heads cut Foundry stone.
+ */
 @Mod(ExileTinkers.MODID)
 public final class ExileTinkers {
     public static final String MODID = "exile_tinkers";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ExileTinkers(IEventBus modBus, ModContainer container) {
+        TinkersItems.register(modBus);
+        com.cybersicilian.exile_tinkers.act0.Act0.register(modBus);
+        com.cybersicilian.exile_tinkers.forge.Forge.register(modBus);
+        com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
+        com.cybersicilian.exile_tinkers.gunsmith.Gunsmith.register(modBus);
+        com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
+        com.cybersicilian.exile_tinkers.look.Looks.register(modBus);
+        com.cybersicilian.exile_tinkers.prefab.Prefabs.register(modBus);
+        com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
+        modBus.addListener(TinkersModifiers::register);
+        modBus.addListener(AccessoryCategory::register);
+        modBus.addListener(this::commonSetup);
+        NeoForge.EVENT_BUS.register(ApothBridge.class);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
+        NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.ThunderstrikeModifier::spareWielder);
+        com.cybersicilian.exile_tinkers.station.Worktops.register();
+        BridgeTables.register(NeoForge.EVENT_BUS);
+        com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);
+        ResonanceCosts.register(NeoForge.EVENT_BUS);
         LOGGER.info("Exile Tinkers loading");
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(FoundryBreakers::hookFrontier);
+        com.cybersicilian.exile_tinkers.compat.TinkersWares.register();
+        com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
+        com.cybersicilian.exile_tinkers.modifier.Conduction.register();
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 }

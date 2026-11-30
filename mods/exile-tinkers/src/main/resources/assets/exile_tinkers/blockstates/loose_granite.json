@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "exile_tinkers:block/loose_granite"
+      },
+      {
+        "model": "exile_tinkers:block/loose_granite",
+        "y": 90
+      },
+      {
+        "model": "exile_tinkers:block/loose_granite",
+        "y": 180
+      },
+      {
+        "model": "exile_tinkers:block/loose_granite",
+        "y": 270
+      }
+    ]
+  }
+}

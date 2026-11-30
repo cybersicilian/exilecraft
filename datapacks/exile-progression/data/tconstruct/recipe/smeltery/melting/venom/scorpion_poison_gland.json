@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:melting",
+  "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "naturalist"}],
+  "ingredient": {
+    "item": "naturalist:scorpion_poison_gland"
+  },
+  "result": {
+    "amount": 500,
+    "fluid": "tconstruct:venom"
+  },
+  "temperature": 10,
+  "time": 40
+}

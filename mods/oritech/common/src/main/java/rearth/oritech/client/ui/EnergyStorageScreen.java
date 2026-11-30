@@ -1,5 +1,6 @@
 package rearth.oritech.client.ui;
 
+import rearth.oritech.util.EnergyUnits;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -79,15 +80,15 @@ public abstract class EnergyStorageScreen<T extends UpgradableOritechScreenHandl
         var updateAll = this.menu.worldAccess.getGameTime() % 4 == 0;
         
         if (updateAll) {
-            inAvgSecond.setText(Component.translatable("title.oritech.energy.inAvgSecond", TooltipHelper.getEnergyText((long) statistics.avgInsertSecond())));
+            inAvgSecond.setText(Component.translatable("title.oritech.energy.inAvgSecond", EnergyUnits.watts(statistics.avgInsertSecond())));
             inSources.setText(Component.translatable("title.oritech.energy.inSources", statistics.insertionCountLastTick()));
-            inPeak.setText(Component.translatable("title.oritech.energy.inPeak", TooltipHelper.getEnergyText(statistics.maxInsertSecond())));
-            outAvgSecond.setText(Component.translatable("title.oritech.energy.outAvgSecond", TooltipHelper.getEnergyText((long) statistics.avgExtractSecond())));
-            outPeak.setText(Component.translatable("title.oritech.energy.outPeak", TooltipHelper.getEnergyText(statistics.maxExtractSecond())));
+            inPeak.setText(Component.translatable("title.oritech.energy.inPeak", EnergyUnits.watts(statistics.maxInsertSecond())));
+            outAvgSecond.setText(Component.translatable("title.oritech.energy.outAvgSecond", EnergyUnits.watts(statistics.avgExtractSecond())));
+            outPeak.setText(Component.translatable("title.oritech.energy.outPeak", EnergyUnits.watts(statistics.maxExtractSecond())));
         }
         
-        inLastTick.setText(Component.translatable("title.oritech.energy.inLastTick", TooltipHelper.getEnergyText(statistics.insertedLastTickTotal())));
-        outLastTick.setText(Component.translatable("title.oritech.energy.outLastTick", TooltipHelper.getEnergyText(statistics.extractedLastTickTotal())));
+        inLastTick.setText(Component.translatable("title.oritech.energy.inLastTick", EnergyUnits.watts(statistics.insertedLastTickTotal())));
+        outLastTick.setText(Component.translatable("title.oritech.energy.outLastTick", EnergyUnits.watts(statistics.extractedLastTickTotal())));
     }
     
     protected EnergyStatistics getStatistics(BlockEntity entity) {

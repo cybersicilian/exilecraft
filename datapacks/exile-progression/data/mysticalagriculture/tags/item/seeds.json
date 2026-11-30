@@ -1,0 +1,145 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalagriculture:andesite_alloy_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:salt_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cast_iron_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:bellbronze_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:scarlet_neodymium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:azure_neodymium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cloggrum_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:froststeel_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:utherium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:regalium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:rogdorium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:scorchsteel_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:forgotten_metal_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cinderite_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:zanite_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:ambrosium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:golden_amber_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:icestone_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:jade_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cursed_metal_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:pyrium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:nethersteel_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:lithium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cinderslime_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:gravitite_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:echo_shard_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:adamant_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:energite_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:chromatic_compound_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:refined_radiance_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:shadow_steel_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:duratium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:titanium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tungsten_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prometheum_seeds",
+      "required": false
+    }
+  ]
+}

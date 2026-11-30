@@ -145,7 +145,7 @@ variants and stonecut or chiselled forms take their colour from the dyed base bl
 ## Requests to families
 
 **create-core** (create, create_connected, create_dragons_plus, create_things_and_misc)
-1. `pack/defaultconfigs/create_dragons_plus-server.toml`: `[recipes] enableBulkColoring = false`. Garnished's dye
+1. `pack/config/create_dragons_plus-server.toml`: `[recipes] enableBulkColoring = false`. Garnished's dye
    blowing already takes Dragons Plus dye fluid (`#c:dyes/<colour>`) as its catalyst. Row
    `mechanic:fan_coloring` becomes `cut`, replaced_by `mechanic:garnished_dye_blowing`.
 2. Cut `create_connected:*_fan_dyeing_catalyst` (16 vanilla colours plus 16 `dye_depot_*`) and the recipes
@@ -234,7 +234,7 @@ variants and stonecut or chiselled forms take their colour from the dyed base bl
 
 **vehicles**
 1. Fan dyeing and splashing for Steam 'n' Rails' 16 locometal sets (`railways:*_locometal*`, the boilers and
-   `*_conductor_cap`), `aeronautics:*_envelope`, `createornithopterglider:ornithopterglider_*` and `wing_mesh_*`, and
+   `*_conductor_cap`), `aeronautics:*_envelope`, and
    `simulated:*_handle`, `*_nameplate` and `*_symmetric_sail`. Simulated's portable engine keeps its grid recipe.
 
 **storage, magic, nature, bosses, twilight, vanilla**: no change. (AE2's colour applicator stays as the functional cable

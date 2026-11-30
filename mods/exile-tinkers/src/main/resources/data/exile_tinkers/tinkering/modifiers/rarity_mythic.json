@@ -1,0 +1,19 @@
+{
+  "level_display": "tconstruct:no_levels",
+  "modules": [
+    {
+      "type": "tconstruct:rarity",
+      "rarity": "epic"
+    },
+    {
+      "type": "tconstruct:modifier_slot",
+      "name": "upgrades",
+      "flat": 2
+    },
+    {
+      "type": "tconstruct:modifier_slot",
+      "name": "abilities",
+      "flat": 2
+    }
+  ]
+}

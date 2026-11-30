@@ -21,7 +21,8 @@ public class OritechDisplay implements Display {
     
     @Override
     public List<EntryIngredient> getInputEntries() {
-        return CollectionUtils.map(entry.value().getInputs(), EntryIngredients::ofIngredient);
+        return CollectionUtils.map(entry.value().getCountedInputs(), input -> EntryIngredients.ofItemStacks(
+          java.util.Arrays.stream(input.ingredient().getItems()).map(stack -> stack.copyWithCount(input.count())).toList()));
     }
     
     @Override

@@ -1,97 +1,103 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 5.",
+  "type": "minecraft:chest",
   "pools": [
     {
+      "rolls": 1,
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
           "functions": [
             {
+              "function": "minecraft:set_components",
               "components": {
                 "minecraft:written_book_content": {
+                  "title": "\u00a7kInvestigations",
                   "author": "\u00a7kThe Ancients",
                   "generation": 3,
-                  "resolved": true,
-                  "title": "\u00a7kInvestigations"
+                  "resolved": true
                 }
-              },
-              "function": "minecraft:set_components"
+              }
             },
             {
               "function": "minecraft:set_written_book_pages",
-              "mode": "replace_all",
               "pages": [
                 {
                   "raw": {
-                    "fallback": "\u00a7kVvvvvvvvvvv vvv\u00a7r strange \u00a7kvvv\u00a7r pipes. \u00a7kVvvvv\u00a7r not known \u00a7kvvv\u00a7r built \u00a7kvvvv vvv\u00a7r with \u00a7kvvvvvvvvsdbdsdg: vvvvvv\u00a7r\u00a7kIt seems that the\u00a7r blaz\u00a7kes there are fuelled by fall\u00a7ren souls,\u00a7kand their\u00a7r atta\u00a7kcks move at an incredible\u00a7r speed.",
-                    "translate": "incendium.book.investigations.page1"
+                    "translate": "incendium.book.investigations.page1",
+                    "fallback": "\u00a7kVvvvvvvvvvv vvv\u00a7r strange \u00a7kvvv\u00a7r pipes. \u00a7kVvvvv\u00a7r not known \u00a7kvvv\u00a7r built \u00a7kvvvv vvv\u00a7r with \u00a7kvvvvvvvvsdbdsdg: vvvvvv\u00a7r\u00a7kIt seems that the\u00a7r blaz\u00a7kes there are fuelled by fall\u00a7ren souls,\u00a7kand their\u00a7r atta\u00a7kcks move at an incredible\u00a7r speed."
                   }
                 }
-              ]
+              ],
+              "mode": "replace_all"
             }
-          ],
-          "name": "minecraft:written_book",
-          "type": "minecraft:item"
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book"
+        }
+      ],
       "conditions": [
         {
-          "chance": 1,
-          "condition": "minecraft:random_chance"
+          "condition": "minecraft:random_chance",
+          "chance": 1
         }
-      ],
-      "entries": [
-        {
-          "name": "minecraft:book",
-          "type": "minecraft:item"
-        }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": {
+        "min": 2,
+        "max": 8
+      },
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 20,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 3,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
+                "min": 1,
+                "max": 3
+              }
             }
-          ],
-          "name": "minecraft:book",
-          "type": "minecraft:item",
-          "weight": 20
+          ]
         },
         {
-          "functions": [
-            {
-              "count": {
-                "max": 7,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
+          "type": "minecraft:item",
           "name": "minecraft:paper",
-          "type": "minecraft:item",
-          "weight": 20
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 2,
+                "max": 7
+              }
+            }
+          ]
         },
         {
+          "type": "minecraft:item",
           "name": "minecraft:compass",
-          "type": "minecraft:item",
           "weight": 10
         },
         {
+          "type": "minecraft:item",
           "name": "minecraft:piglin_banner_pattern",
-          "type": "minecraft:item",
           "weight": 10
         },
         {
-          "name": "minecraft:book",
           "type": "minecraft:item",
+          "name": "minecraft:book",
           "weight": 10
         },
         {
@@ -109,12 +115,75 @@
             }
           ]
         }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 20,
+                "max": 60
+              }
+            }
+          ]
+        }
       ],
-      "rolls": {
-        "max": 8,
-        "min": 2
-      }
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ]
     }
-  ],
-  "type": "minecraft:chest"
+  ]
 }

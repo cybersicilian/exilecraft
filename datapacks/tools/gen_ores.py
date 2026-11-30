@@ -14,10 +14,22 @@ ORES = [
  ("iron",     1, "minecraft:iron_ore",     "minecraft:deepslate_iron_ore",   -24,  72,  9, 10, 0.0, None),
  ("zinc",     1, "create:zinc_ore",        "create:deepslate_zinc_ore",      -16,  64,  9,  6, 0.0, "create"),
  ("redstone", 1, "minecraft:redstone_ore", "minecraft:deepslate_redstone_ore",-64, 16,  8,  5, 0.0, None),
+ # Tin stone (cassiterite, SnO2), Exile Wilderness's block (#7): the Act 1 tin, in stone above the deepslate.
+ ("tin",      1, "exile_wilderness:cassiterite_ore", None,                -16,  80,  9,  7, 0.0, "exile_wilderness"),
  ("gold",     2, "minecraft:gold_ore",     "minecraft:deepslate_gold_ore",   -64,  32,  9,  4, 0.3, None),
  ("lapis",    3, "minecraft:lapis_ore",    "minecraft:deepslate_lapis_ore",  -64,  32,  7,  2, 0.0, None),
  ("diamond",  6, None,                     "minecraft:deepslate_diamond_ore",-64, -40,  8,  3, 0.5, None),
+ # Echo-bearing deepslate, Exile Wilderness's block (#782): the Act 6 echo shards, deepest deepslate, rare.
+ ("echo",     6, None,                     "exile_wilderness:echo_ore",      -64, -32,  5,  2, 0.5, "exile_wilderness"),
+ # A gem, never money (README rule 8): single crystals, in mountains only (ORE_BIOMES), as vanilla places it.
+ ("emerald",  2, "minecraft:emerald_ore",  "minecraft:deepslate_emerald_ore",-16, 256,  3, 24, 0.0, None),
+ # Not an ore: water-bearing stone (Exile Legends, Living world idea 11). A band of wet stone that turns into a
+ # seep when the block beside it is broken. Placed only when Exile Legends is loaded.
+ ("wet_stone", 0, "exile_legends:wet_stone", None,                      8,  56, 24,  4, 0.0, "exile_legends"),
 ]
+
+# Ores kept to some biomes; every other ore goes in the whole Overworld.
+ORE_BIOMES = {"emerald": "#c:is_mountain"}
 
 feats = []
 for name, act, stone, deep, lo, hi, size, count, air, cond in ORES:
@@ -63,7 +75,48 @@ for name, act, block, lo, hi, size, count, biomes, cond in STONES:
     w(f"exile_ores/neoforge/biome_modifier/add_{name}.json", {"neoforge:conditions": c,
         "type": "neoforge:add_features", "biomes": biomes, "features": f"exile_ores:{name}", "step": "underground_ores"})
 
-# Vanilla's Overworld ore features, all removed. Emerald is removed and never re-added.
+# The Nether (#41): Acts 4 and 5. Vanilla's Nether ore features (Incendium's biomes list them too) are removed from
+# every Nether biome and these placed instead. Cobalt is Neo Tinkers' ore with its own generation switched off
+# (exile-progression's tconstruct cobalt_ore modifier). name, act, block, target ("block:" or "tag:"), min, max, size,
+# count, air_discard, condition_mod. Vanilla's numbers, one feature per ore for every Nether biome.
+NETHER = [
+ ("nether_quartz",  4, "minecraft:nether_quartz_ore", "block:minecraft:netherrack",      10, 117, 14, 16, 0.0, None),
+ ("nether_gold",    4, "minecraft:nether_gold_ore",   "block:minecraft:netherrack",      10, 117, 10, 10, 0.0, None),
+ ("cobalt",         5, "tconstruct:cobalt_ore",       "block:minecraft:netherrack",       8, 118,  5,  6, 0.0, "tconstruct"),
+ ("ancient_debris", 5, "minecraft:ancient_debris",    "tag:minecraft:base_stone_nether",  8,  24,  3,  2, 1.0, None),
+]
+VANILLA_NETHER = ["ore_gold_nether", "ore_quartz_nether", "ore_gold_deltas", "ore_quartz_deltas",
+                  "ore_ancient_debris_large", "ore_debris_small"]
+nether = []
+for name, act, block, target, lo, hi, size, count, air, cond in NETHER:
+    kind, ref = target.split(":", 1)
+    pred = {"predicate_type": "minecraft:tag_match", "tag": ref} if kind == "tag" else {"predicate_type": "minecraft:block_match", "block": ref}
+    cf = {"type": "minecraft:ore", "config": {"size": size, "discard_chance_on_air_exposure": air,
+          "targets": [{"target": pred, "state": {"Name": block}}]}}
+    pf = {"feature": f"exile_ores:{name}", "placement": [
+        {"type": "minecraft:count", "count": count}, {"type": "minecraft:in_square"},
+        {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
+            "min_inclusive": {"absolute": lo}, "max_inclusive": {"absolute": hi}}},
+        {"type": "minecraft:biome"}]}
+    if cond:
+        c = [{"type": "neoforge:mod_loaded", "modid": cond}]
+        cf = {"neoforge:conditions": c, **cf}
+        pf = {"neoforge:conditions": c, **pf}
+        w(f"exile_ores/neoforge/biome_modifier/add_{name}.json", {"neoforge:conditions": c,
+          "type": "neoforge:add_features", "biomes": "#minecraft:is_nether", "features": f"exile_ores:{name}",
+          "step": "underground_decoration"})
+    w(f"exile_ores/worldgen/configured_feature/{name}.json", cf)
+    w(f"exile_ores/worldgen/placed_feature/{name}.json", pf)
+    nether.append((name, cond))
+# No steps given: removed from whichever step a biome lists them in (vanilla and Incendium use underground_decoration).
+w("exile_ores/neoforge/biome_modifier/remove_vanilla_nether_ores.json", {
+  "type": "neoforge:remove_features", "biomes": "#minecraft:is_nether",
+  "features": [f"minecraft:{v}" for v in VANILLA_NETHER]})
+w("exile_ores/neoforge/biome_modifier/add_nether_ores.json", {
+  "type": "neoforge:add_features", "biomes": "#minecraft:is_nether",
+  "features": [f"exile_ores:{n}" for n, c in nether if not c], "step": "underground_decoration"})
+
+# Vanilla's Overworld ore features, all removed (the ORES table above places the pack's own).
 VANILLA = ["ore_coal_upper","ore_coal_lower","ore_iron_upper","ore_iron_middle","ore_iron_small",
  "ore_gold","ore_gold_lower","ore_gold_extra","ore_redstone","ore_redstone_lower",
  "ore_diamond","ore_diamond_medium","ore_diamond_large","ore_diamond_buried",
@@ -73,9 +126,13 @@ w("exile_ores/neoforge/biome_modifier/remove_vanilla_ores.json", {
   "features": [f"minecraft:{v}" for v in VANILLA], "steps": "underground_ores"})
 w("exile_ores/neoforge/biome_modifier/add_ores.json", {
   "type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
-  "features": [f"exile_ores:{n}" for n, c in feats if not c], "step": "underground_ores"})
+  "features": [f"exile_ores:{n}" for n, c in feats if not c and n not in ORE_BIOMES], "step": "underground_ores"})
 for n, c in feats:
-    if c:
+    if n in ORE_BIOMES:
+        w(f"exile_ores/neoforge/biome_modifier/add_{n}.json", {
+          "type": "neoforge:add_features", "biomes": ORE_BIOMES[n],
+          "features": f"exile_ores:{n}", "step": "underground_ores"})
+    elif c:
         w(f"exile_ores/neoforge/biome_modifier/add_{n}.json", {
           "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": c}],
           "type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
@@ -85,8 +142,11 @@ for f in ["zinc_ore", "striated_ores_overworld"]:
     w(f"create/neoforge/biome_modifier/{f}.json", {"type": "neoforge:none"})
 # The table, for tests and the Ledger later.
 w("exile_ores/ore_table.json", {"_comment": "Generated by datapacks/tools/gen_ores.py. One row per ore; act = the act whose tier mines it.",
-  "ores": [{"name": n, "act": a, "blocks": [b for b in (s, d) if b], "min_y": lo, "max_y": hi, "size": sz, "count": ct, "requires_mod": c}
-           for n, a, s, d, lo, hi, sz, ct, air, c in ORES],
+  "ores": [{"name": n, "act": a, "blocks": [b for b in (s, d) if b], "min_y": lo, "max_y": hi, "size": sz, "count": ct, "requires_mod": c,
+            **({"biomes": ORE_BIOMES[n]} if n in ORE_BIOMES else {})}
+           for n, a, s, d, lo, hi, sz, ct, air, c in ORES]
+          + [{"name": n, "act": a, "blocks": [b], "dimension": "the_nether", "min_y": lo, "max_y": hi, "size": sz,
+              "count": ct, "requires_mod": c} for n, a, b, tg, lo, hi, sz, ct, air, c in NETHER],
   "stones": [{"name": n, "act": a, "block": b, "min_y": lo, "max_y": hi, "size": sz, "count": ct, "biomes": bi, "requires_mod": c}
              for n, a, b, lo, hi, sz, ct, bi, c in STONES],
-  "removed_vanilla_features": [f"minecraft:{v}" for v in VANILLA]})
+  "removed_vanilla_features": [f"minecraft:{v}" for v in VANILLA + VANILLA_NETHER]})

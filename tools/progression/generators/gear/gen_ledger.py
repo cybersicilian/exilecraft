@@ -97,13 +97,19 @@ R(T, "tconstruct:blank_*cast", "Blank casts", "item", 1, "Sand blanks; carved in
 for p, a, g in [("pick_head", 0, ""), ("small_axe_head", 0, ""), ("small_blade", 0, ""), ("adze_head", 0, ""), ("tool_handle", 0, ""),
                 ("tool_binding", 0, ""), ("arrow_head", 0, ""), ("arrow_shaft", 0, ""), ("fletching", 0, ""), ("repair_kit", 0, ""),
                 ("bowstring", 1, ""), ("bow_limb", 1, ""), ("bow_grip", 1, ""), ("hammer_head", 1, "heavy part"), ("broad_blade", 1, "heavy part"),
-                ("broad_axe_head", 1, "heavy part"), ("large_plate", 1, "heavy part"), ("tough_handle", 1, "heavy part"), ("tough_binding", 1, "heavy part"),
+                ("broad_axe_head", 1, "heavy part"), ("large_plate", 1, "heavy part"), ("tough_binding", 1, "heavy part"),
                 ("helmet_plating", 1, "cast metal"), ("chestplate_plating", 1, "cast metal"), ("leggings_plating", 1, "cast metal"),
                 ("boots_plating", 1, "cast metal"), ("maille", 1, "cast metal"), ("shield_core", 1, "cast metal"),
                 ("laces", 4, "slimesuit"), ("ribcage", 4, "slimesuit"), ("shell", 4, "slimesuit")]:
     R(T, f"tconstruct:{p}", p.replace("_", " ").title(), "item", a,
       f"Part builder from a Tinkers material of the act (stone, flint, wood at Act 0), or cast in the smeltery from Act 1{'; ' + g if g else ''}",
       "keep", PB if a == 0 else SMELT, "smithing", LV[a])
+# One handle part (Ian, 29 Nov 2026): the tough handle is merged into the tool handle; heavy tools take 2 handles.
+R(T, "tconstruct:tough_handle", "Tough Handle", "item", 1, "Not offered: see replaced_by", "merge", mechanism="datapack",
+  replaced_by="tconstruct:tool_handle", notes="One handle part (Ian, 29 Nov 2026): every tool that took a tough handle takes a tool handle in that slot; heavy tools take 2 handles. Recipes off, out of piglin bartering (exile-tinkers tools/gen_one_handle.py)")
+for c, nm, a in [("cast", "Gold Cast", 2), ("sand_cast", "Sand Cast", 1), ("red_sand_cast", "Red Sand Cast", 1)]:
+    R(T, f"tconstruct:tough_handle_{c}", f"Tough Handle {nm}", "item", a, "Not offered: see replaced_by", "merge",
+      mechanism="datapack", replaced_by=f"tconstruct:tool_handle_{c}", notes="cast creation off with the tough handle")
 R(T, "tconstruct:fake_ingot", "Material ingot placeholder", "item", 0, "Recipe placeholder for travelers' gear", "keep")
 R(T, "tconstruct:fake_storage_block", "Material block placeholder", "block", 0, "Recipe placeholder for the anvils", "keep")
 
@@ -114,9 +120,9 @@ TOOLS = [("pickaxe", 0, "Pick head, handle, binding"), ("hand_axe", 0, "Small ax
          ("javelin", 0, "The thrown spear that replaces the trident; Polearms (Exile Tinkers adds Loyalty, Riptide, Channeling)"),
          ("shuriken", 0, "Flint throwing star"), ("arrow", 0, "Tinkers arrows replace vanilla arrows"),
          ("longbow", 1, "Bow limbs and string; Archery"), ("crossbow", 2, "Bow parts and a tough binding; Archery"),
-         ("sledge_hammer", 1, "Hammer head, tough handle; Blunt; interim mace until Exile Tinkers' hammer (#6)"),
-         ("excavator", 1, "Large plate; 3x3 digging"), ("broad_axe", 1, "Broad axe head; Blades"), ("scythe", 1, "Tough parts; Farming"),
-         ("cleaver", 1, "Broad blade; Blades"), ("battlesign", 1, "Large plate; Blunt"), ("throwing_axe", 1, "Small axe head; Polearms (thrown)"),
+         ("sledge_hammer", 1, "Hammer head, tool handle; Blunt; interim mace until Exile Tinkers' hammer (#6)"),
+         ("excavator", 1, "Large plate; takes 2 tool handles; 3x3 digging"), ("broad_axe", 1, "Broad axe head; Blades"), ("scythe", 1, "Broad blade and tough binding; takes 2 tool handles; Farming"),
+         ("cleaver", 1, "Broad blade; takes 2 tool handles; Blades"), ("battlesign", 1, "Large plate; Blunt"), ("throwing_axe", 1, "Small axe head; Polearms (thrown)"),
          ("war_pick", 3, "Pick and crossbow; Archery"), ("swasher", 3, "Blade and launcher; Blades"),
          ("melting_pan", 4, "Melts drops; needs the foundry's heat"), ("minotaur_axe", 5, "Twilight Forest compat axe; Blades")]
 for tl, a, g in TOOLS:
@@ -169,7 +175,7 @@ R(T, "tconstruct:silky_cloth", "Silky Cloth", "item", 2, "Cobweb with molten ros
 R(T, "tconstruct:modifier_crystal", "Modifier Crystal", "item", 2, "Extracted at the worktable, or converted from an enchanted book (Tinkers' own enchantment converting)", "keep", "tconstruct:modifier_worktable", "arcana", 10)
 for r, a in [("iron", 1), ("seared", 1), ("slimesteel", 1), ("gold", 2), ("obsidian", 4), ("cobalt", 5)]:
     R(T, f"tconstruct:{r}_reinforcement", f"{r.title()} Reinforcement", "item", a, f"Cast from {r}", "keep", SMELT, "smithing", LV[a])
-R(T, "tconstruct:emerald_reinforcement", "Emerald Reinforcement", "item", 4, "Emeralds are gone: cast from molten amethyst bronze on an obsidian pane", "recipe", FOUNDRY, "smithing", 22, mechanism="datapack")
+R(T, "tconstruct:emerald_reinforcement", "Emerald Reinforcement", "item", 4, "Cast from molten emerald on an obsidian pane", "recipe", FOUNDRY, "smithing", 22, mechanism="datapack", notes="Emerald's Tinkers role")
 
 # --- fluids (acts by metal); fluids of metals that aren't in the pack are hidden
 for f, a in [("molten_copper", 1), ("molten_iron", 1), ("molten_zinc", 1), ("molten_tin", 1), ("molten_brass", 1), ("molten_pig_iron", 1),
@@ -178,13 +184,12 @@ for f, a in [("molten_copper", 1), ("molten_iron", 1), ("molten_zinc", 1), ("mol
              ("molten_steel", 4), ("molten_obsidian", 4), ("molten_quartz", 4), ("blazing_blood", 4), ("molten_cobalt", 5), ("molten_debris", 5),
              ("molten_netherite", 5), ("molten_manyullyn", 5), ("molten_hepatizon", 5), ("molten_queens_slime", 5), ("molten_cinderslime", 5),
              ("molten_knightmetal", 5), ("molten_steeleaf", 5), ("fiery_liquid", 5), ("molten_diamond", 6), ("liquid_soul", 4),
-             ("molten_nickel", 7), ("molten_platinum", 8), ("molten_uranium", 8), ("molten_ender", 8), ("molten_emerald", 1),
+             ("molten_nickel", 7), ("molten_platinum", 8), ("molten_uranium", 8), ("molten_ender", 8), ("molten_emerald", 2),
              ("seared_stone", 1), ("scorched_stone", 4), ("meat_soup", 0), ("beetroot_soup", 0), ("mushroom_stew", 0), ("rabbit_stew", 0),
              ("honey", 0), ("earth_slime", 0), ("sky_slime", 1), ("ichor", 4), ("ender_slime", 8), ("magma", 4), ("venom", 1), ("molten_porcelain", 1)]:
     R(T, f"tconstruct:{f}_[bf]*", f.replace("_", " ").title(), "fluid", a, "Melted in the smeltery" if a < 4 else "Melted in the foundry", "keep")
 R(T, "tconstruct:molten_steeleaf", "Molten Steeleaf", "fluid", 5, "Twilight", "keep")
 R(T, "tconstruct:molten_pig_iron_*", "Molten Pig Iron", "fluid", 1, "Cast iron's melt is c:molten_cast_iron now", "hide", replaced_by="c:molten_cast_iron")
-R(T, "tconstruct:molten_emerald_*", "Molten Emerald", "fluid", 1, "Emeralds are gone", "hide", replaced_by="c:molten_amethyst_bronze")
 for f in ("aluminum", "bendalloy", "cadmium", "chromium", "constantan", "duralumin", "enderium", "invar", "knightslime", "lumium",
           "nicrosil", "osmium", "pewter", "refined_glowstone", "refined_obsidian", "signalum", "soulsteel", "tungsten"):
     R(T, f"tconstruct:molten_{f}_*", f"Molten {f.replace('_', ' ').title()}", "fluid", 9, "A metal the pack doesn't have", "hide", notes="no alloy or ore makes it")
@@ -217,7 +222,7 @@ R(T, "mechanic:tconstruct:alloying", "Smeltery alloying", "mechanic", 4, "Tinker
 R(T, "mechanic:tconstruct:cast_iron", "Cast iron in the smeltery", "mechanic", 1, "90 mB molten iron poured over coal on the casting table gives a cast iron ingot", "recipe", SMELT, "smithing", 5, mechanism="datapack")
 R(T, "recipe:tconstruct:tools/modifiers/*", "Tinkers modifiers", "recipe", 1, "At the modifier worktable or tinker station; each modifier's act is its rarest input (redstone, lapis 1-3; quartz, blaze, obsidian 4; cobalt, netherite 5; diamond, echo 6; ender, dragon 8)", "gate", TS, "smithing", 5)
 R(T, "recipe:tconstruct:tools/modifiers/upgrade/experienced", "Experienced", "recipe", 0, "Vanilla XP is gone", "cut", mechanism="datapack", replaced_by="Resonance (no XP)")
-R(T, "recipe:tconstruct:tools/modifiers/upgrade/emerald", "Emerald modifier", "recipe", 0, "Emeralds are gone", "cut", mechanism="datapack", replaced_by="tconstruct diamond and reinforced modifiers")
+R(T, "recipe:tconstruct:tools/modifiers/upgrade/emerald", "Emerald modifier", "recipe", 2, "An emerald at the tinker station", "gate", "tconstruct:tinker_station", "smithing", 15, notes="Emerald's signature verb (material-roles.md)")
 R(T, "recipe:tconstruct:tools/modifiers/upgrade/netherite", "Netherite modifier", "recipe", 5, "Netherite ingot with the netherite upgrade template from bastions; this is the only netherite upgrade (no smithing table)", "gate", TS, "smithing", 30)
 R(T, "recipe:tconstruct:tools/modifiers/ability/wings", "Wings", "recipe", 8, "An elytra from the End ships on a Tinkers chestplate", "gate", TS, "smithing", 55)
 R(T, "recipe:tconstruct:tools/modifiers/worktable/enchantment_converting/*", "Enchantment converting", "recipe", 3, "Tinkers turns enchanted books into modifiers at the worktable: the book path of the Apotheosis bridge already exists here", "keep", "tconstruct:modifier_worktable", "arcana", 15)
@@ -256,7 +261,9 @@ R(A, "apotheosis:gem_case", "Gem Case", "block", 2, "Gem storage", "keep", "exil
 R(A, "apotheosis:ender_gem_case", "Ender Gem Case", "block", 8, "Shared gem storage", "keep", "exile:workbench", "construction", 55)
 for s, a in [("socketing", 2), ("withdrawal", 3), ("unnaming", 1), ("rebirth", 5), ("enhancement", 5), ("malice", 4), ("supremacy", 8)]:
     R(A, f"apotheosis:sigil_of_{s}", f"Sigil of {s.title()}", "item", a, f"Sigil; Act {a}", "keep")
-R(A, "apotheosis:vial_of_*", "Vials", "item", 3, "Gem extraction, expulsion, unnaming", "keep", "exile:alchemy_bench", "alchemy", 15)
+R(A, "apotheosis:vial_of_extraction", "Vial of Arcane Extraction", "item", 3, "Prying at the vise lifts gems out (#685)", "cut", mechanism="none", replaced_by="prying at exile_tinkers:gunsmith_vise", notes="Not an item in Apotheosis 8.9 (1.21.1); the Sigil of Withdrawal is the paid route")
+R(A, "apotheosis:vial_of_expulsion", "Vial of Searing Expulsion", "item", 3, "Prying at the vise lifts gems out (#685)", "cut", mechanism="none", replaced_by="prying at exile_tinkers:gunsmith_vise", notes="Not an item in Apotheosis 8.9 (1.21.1); Gemcutting decides whether a pried gem survives")
+R(A, "apotheosis:vial_of_unnaming", "Vial of Unnaming", "item", 3, "Unnaming", "keep", "exile:alchemy_bench", "alchemy", 15)
 R(A, "apotheosis:lucky_foot", "Lucky Rabbit's Foot", "item", 1, "Loot", "keep")
 R(A, "apotheosis:star_cube", "Star Cube", "item", 7, "Loot", "keep")
 R(A, "apotheosis:ender_lead", "Ender Lead", "item", 8, "Carries a mob", "keep")
@@ -281,6 +288,7 @@ R(A, "mechanic:apotheosis:world_tiers", "World tiers", "mechanic", 0, "Haven act
 R(A, "mechanic:apotheosis:wanderer_trades", "Wandering trader trades", "mechanic", 0, "Emerald trades and vanilla gear: all Apotheosis trades are off", "cut", mechanism="datapack", replaced_by="Exile Commons coin trades")
 R(A, "mechanic:apotheosis:salvaging_vanilla", "Salvaging vanilla gear", "mechanic", 0, "Vanilla gear is gone", "cut", mechanism="datapack", replaced_by="salvaging affixed Tinkers gear")
 R(A, "mechanic:apotheosis:potion_charms", "Potion charms", "mechanic", 0, "Cut (decision)", "cut", mechanism="datapack", replaced_by="exile_core:flask")
+R(A, "mechanic:apotheosis:smithing_socketing", "Socketing at the smithing table", "mechanic", 0, "Gems are set and pried, and sigils struck, at the vise (#685)", "cut", mechanism="core-hook", replaced_by="exile_tinkers:gunsmith_vise", notes="exile_tinkers recipe rules remove socketing, widthdrawal and sigil_add_sockets")
 R(A, "structure:apotheosis:tower_*", "Tome towers", "structure", 2, "Overworld; loot rewritten to the Frontier band", "loot", mechanism="datapack")
 R(A, "structure:apotheosis:boss_dungeon*", "Boss dungeons", "structure", 1, "Overworld underground; loot rewritten", "loot", mechanism="datapack")
 R(A, "structure:apotheosis:rogue_spawner*", "Rogue spawners", "structure", 0, "Overworld caves; spawners can't be harvested", "loot", mechanism="datapack")

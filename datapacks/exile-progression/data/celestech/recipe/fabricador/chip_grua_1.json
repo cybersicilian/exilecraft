@@ -1,0 +1,29 @@
+{
+  "energia": 250,
+  "entradas": [
+    {
+      "count": 3,
+      "item": "celestech:basic_circuit"
+    },
+    {
+      "count": 1,
+      "item": "celestech:technetium_rod"
+    },
+    {
+      "count": 2,
+      "item": "create:mechanical_piston"
+    }
+  ],
+  "pasos": [
+    "ensamblar",
+    "soldar",
+    "cargar",
+    "calibrar"
+  ],
+  "salida": {
+    "count": 1,
+    "id": "celestech:fast_crane_chip"
+  },
+  "tier": 3,
+  "type": "celestech:fabricador"
+}

@@ -1,0 +1,22 @@
+{
+  "category": "exile_core:stockpile",
+  "steps": [
+    {
+      "items": [
+        "minecraft:stick"
+      ]
+    },
+    {
+      "items": [
+        "#exile_core:cordage"
+      ]
+    },
+    {},
+    {},
+    {
+      "items": [
+        "minecraft:shears"
+      ]
+    }
+  ]
+}

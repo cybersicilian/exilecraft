@@ -1,5 +1,6 @@
 package rearth.oritech.item.tools;
 
+import rearth.oritech.util.EnergyUnits;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.particles.ParticleOptions;
@@ -149,7 +150,7 @@ public class ElectricMaceItem extends MaceItem implements OritechEnergyItem {
     
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
-        var text = Component.translatable("tooltip.oritech.energy_indicator", TooltipHelper.getEnergyText(this.getStoredEnergy(stack)), TooltipHelper.getEnergyText(this.getEnergyCapacity(stack)));
+        var text = Component.translatable("tooltip.oritech.energy_indicator", EnergyUnits.joules(this.getStoredEnergy(stack)), EnergyUnits.joules(this.getEnergyCapacity(stack)));
         tooltip.add(text.withStyle(ChatFormatting.GOLD));
         
         var showExtra = Screen.hasControlDown();

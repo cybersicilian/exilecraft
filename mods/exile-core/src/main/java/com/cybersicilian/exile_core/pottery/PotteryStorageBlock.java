@@ -1,0 +1,131 @@
+package com.cybersicilian.exile_core.pottery;
+
+import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile.rules.Spoilage;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * A crock or a storage jar: fired clay that holds loose goods, never placeable blocks (Design tab: Storage).
+ * No screen: use it with a stack to put the stack in, with an empty hand to take the last stack out, and sneak with
+ * an empty hand to see what it holds. Food inside ages slower (a crock more than a jar).
+ */
+public class PotteryStorageBlock extends BaseEntityBlock {
+    private static final VoxelShape SHAPE = box(3, 0, 3, 13, 13, 13);
+    private final Spoilage.Container container;
+    private final int slots;
+    public static final MapCodec<PotteryStorageBlock> CODEC =
+            simpleCodec(p -> new PotteryStorageBlock(p, Spoilage.Container.STORAGE_JAR, 6));
+
+    public PotteryStorageBlock(Properties props, Spoilage.Container container, int slots) {
+        super(props);
+        this.container = container;
+        this.slots = slots;
+    }
+
+    public Spoilage.Container container() { return container; }
+
+    public int slots() { return slots; }
+
+    /** Items only: a block item goes in only when it is tagged loose (seeds, string, redstone). */
+    public static boolean accepts(ItemStack stack) {
+        // One items-only rule for every container (baskets, crates, chests, pots): StorageRules.
+        return !stack.isEmpty() && (stack.is(PotteryRegistry.LOOSE_ITEMS)
+                || !com.cybersicilian.exile_core.storage.StorageRules.refusedInItemStorage(stack));
+    }
+
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) { return SHAPE; }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new PotteryStorageBlockEntity(pos, state); }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
+        if (!accepts(stack)) {
+            if (stack.getItem() instanceof BlockItem && !level.isClientSide()) {
+                if (player instanceof ServerPlayer sp) Cue.no(sp, pos);   // blocks go on stockpiles
+            }
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+        if (!(level.getBlockEntity(pos) instanceof PotteryStorageBlockEntity be)) return ItemInteractionResult.FAIL;
+        ItemStack rest = stack.copy();
+        for (int i = 0; i < be.handler().getSlots() && !rest.isEmpty(); i++) rest = be.handler().insertItem(i, rest, false);
+        int moved = stack.getCount() - rest.getCount();
+        if (moved == 0) {
+            if (player instanceof ServerPlayer sp) Cue.glance(sp, pos, Cue.Gauge.FILL, 1.0, contents(be));
+        } else {
+            player.setItemInHand(hand, rest);
+            level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.7f, 1f);
+        }
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (!(level.getBlockEntity(pos) instanceof PotteryStorageBlockEntity be) || !(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
+        var h = be.handler();
+        if (sp.isShiftKeyDown()) {
+            // a peek inside: the fill dial, with what it holds turning in its face
+            int used = 0;
+            for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) used++;
+            Cue.glance(sp, pos, Cue.Gauge.FILL, used / (double) Math.max(1, h.getSlots()), contents(be));
+            return InteractionResult.CONSUME;
+        }
+        for (int i = h.getSlots() - 1; i >= 0; i--) {
+            if (h.getStackInSlot(i).isEmpty()) continue;
+            ItemStack out = h.extractItem(i, h.getStackInSlot(i).getCount(), false);
+            if (!sp.getInventory().add(out)) sp.drop(out, false);
+            level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 0.5f, 0.8f);
+            return InteractionResult.CONSUME;
+        }
+        Cue.no(sp, pos);   // empty: the lid knocks hollow
+        return InteractionResult.CONSUME;
+    }
+
+    private static ItemStack[] contents(PotteryStorageBlockEntity be) {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        for (int i = 0; i < be.handler().getSlots(); i++) if (!be.handler().getStackInSlot(i).isEmpty()) out.add(be.handler().getStackInSlot(i));
+        return out.toArray(ItemStack[]::new);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide() && level.getBlockEntity(pos) instanceof PotteryStorageBlockEntity be) {
+            var h = be.handler();
+            for (int i = 0; i < h.getSlots(); i++) {
+                if (h.getStackInSlot(i).isEmpty()) continue;
+                popResource(level, pos, h.extractItem(i, h.getStackInSlot(i).getCount(), false));
+            }
+        }
+        super.onRemove(state, level, pos, newState, moved);
+    }
+}

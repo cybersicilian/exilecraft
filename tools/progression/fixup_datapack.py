@@ -9,6 +9,8 @@ the game refuses. This pass is idempotent; run it last, then datapacks/tools/che
   - fluid ids: ChemLib's source fluids are chemlib:<name>_fluid (plain chemlib:<name> is the liquid block)
   - an item ingredient that names a tag (an "item" value that is a c: tag path) -> {"tag": ...}
   - recipes that name items that don't exist (REMOVE below) -> neoforge:false
+  - recipes in the namespace of a mod that is set aside (OPTIONAL_NS) -> neoforge:mod_loaded on that mod, so the
+    pack still loads without it (2026-11-29: Create's SequencedRecipe crashed the datapack load without Aeronautics, #203)
 Each rule names the boot test that found it (pack-run/server/progression-errors-2.txt, 2026-11-29).
 """
 import glob, json, os, re
@@ -19,6 +21,9 @@ CHEM_FLUIDS = {"chemlib:hydrogen", "chemlib:oxygen", "chemlib:nitrogen", "chemli
                "chemlib:chlorine", "chemlib:fluorine", "chemlib:neon"}
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 # boot test 2: Bits 'n' Bobs nixies are dyed on the placed block and have no yellow item; the fan recipes can't load
+# namespace -> mod id. Recipes there only load when that mod does.
+OPTIONAL_NS = {"aeronautics": "aeronautics", "simulated": "simulated", "offroad": "offroad",
+               "rocketnautics": "rocketnautics"}
 REMOVE_GLOBS = ["bits_n_bobs/recipe/dye_blowing/*/*nixie*.json", "bits_n_bobs/recipe/splashing/undye/*nixie*.json"]
 
 
@@ -50,6 +55,11 @@ def main():
             continue
         ch = []
         fix(j, ch)
+        ns = os.path.relpath(p, DP).split(os.sep)[0]
+        if ns in OPTIONAL_NS and isinstance(j, dict) and "/recipe/" in p.replace(os.sep, "/") \
+                and "neoforge:conditions" not in j:
+            j = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": OPTIONAL_NS[ns]}], **j}
+            ch.append("optional-mod")
         if ch:
             json.dump(j, open(p, "w", encoding="utf-8"), indent=2); n += 1
     for g in REMOVE_GLOBS:

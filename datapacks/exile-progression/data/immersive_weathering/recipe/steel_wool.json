@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:nuggets/steel"
+    }
+  },
+  "result": {
+    "id": "immersive_weathering:steel_wool",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "entity": "minecraft:sheep",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_taiga",
+    "#minecraft:is_hill",
+    "#minecraft:is_jungle",
+    "#minecraft:is_savanna",
+    "minecraft:birch_forest",
+    "minecraft:cherry_grove",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:meadow",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:swamp"
+  ],
+  "drops": "minecraft:entities/sheep",
+  "lore": "exile_core.bestiary.minecraft.sheep.lore",
+  "behaviour": "exile_core.bestiary.minecraft.sheep.behaviour"
+}

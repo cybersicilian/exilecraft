@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "terramity:moonstone_bricks"
+  },
+  "result": {
+    "id": "terramity:moonstone_brick_stairs",
+    "count": 1
+  }
+}

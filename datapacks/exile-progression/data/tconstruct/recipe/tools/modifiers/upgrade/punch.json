@@ -1,0 +1,22 @@
+{
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "item": "tconstruct:sky_slime"
+    }
+  ],
+  "level": {
+    "max": 3
+  },
+  "result": "tconstruct:punch",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/ranged/launcher"
+  },
+  "type": "tconstruct:modifier"
+}

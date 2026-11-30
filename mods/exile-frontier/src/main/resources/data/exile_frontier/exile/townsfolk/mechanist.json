@@ -1,0 +1,68 @@
+{
+  "name": "Mechanist",
+  "order": 40,
+  "arrival": {
+    "flag": "rescued/mechanist",
+    "kind": "flag"
+  },
+  "work_block": "minecraft:crafter",
+  "skin": "exile_frontier:textures/entity/resident/mechanist.png",
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.mechanist.greet.1",
+      "exile_frontier.mechanist.greet.2",
+      "exile_frontier.mechanist.greet.3"
+    ]
+  },
+  "bound": {
+    "structure": "exile_frontier:sunken_foundry",
+    "hook": "exile_frontier:free_captive"
+  },
+  "goods": [
+    "create_parts"
+  ],
+  "likes": [
+    "toolsmith",
+    "exile_frontier:archivist"
+  ],
+  "dislikes": [
+    "#c:is_swamp"
+  ],
+  "wares": [
+    {
+      "item": "enderio:conduit",
+      "count": 8,
+      "copper": 120,
+      "components": {
+        "enderio:conduit": "exile_core:red_wire"
+      }
+    },
+    {
+      "item": "enderio:conduit",
+      "count": 8,
+      "copper": 120,
+      "components": {
+        "enderio:conduit": "exile_core:blue_wire"
+      }
+    },
+    {
+      "item": "enderio:conduit",
+      "count": 8,
+      "copper": 120,
+      "components": {
+        "enderio:conduit": "exile_core:green_wire"
+      },
+      "after": "boss/foundry_keeper"
+    },
+    {
+      "item": "enderio:conduit",
+      "count": 8,
+      "copper": 120,
+      "components": {
+        "enderio:conduit": "exile_core:yellow_wire"
+      },
+      "after": "boss/foundry_keeper"
+    }
+  ]
+}

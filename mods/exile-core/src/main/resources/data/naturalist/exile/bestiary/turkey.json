@@ -1,0 +1,15 @@
+{
+  "entity": "naturalist:turkey",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "#minecraft:is_forest"
+  ],
+  "drops": "naturalist:entities/turkey",
+  "weaknesses": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.naturalist.turkey.lore",
+  "behaviour": "exile_core.bestiary.naturalist.turkey.behaviour"
+}

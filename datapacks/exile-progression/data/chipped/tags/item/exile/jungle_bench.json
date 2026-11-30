@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "furniture:jungle_bench",
+      "required": false
+    },
+    {
+      "id": "handcrafted:jungle_bench",
+      "required": false
+    }
+  ]
+}

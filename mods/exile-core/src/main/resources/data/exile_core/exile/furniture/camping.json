@@ -1,0 +1,194 @@
+{
+  "camping:sleeping_bag_black": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_blue": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_brown": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_cyan": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_gray": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_green": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_light_blue": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_light_gray": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_lime": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_magenta": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_orange": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_pink": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_purple": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_red": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_white": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:sleeping_bag_yellow": {
+    "category": "decor",
+    "value": 2,
+    "room": "bedroom",
+    "act": 0
+  },
+  "camping:tent_black": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_blue": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_brown": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_cyan": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_gray": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_green": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_light_blue": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_light_gray": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_lime": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_magenta": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_orange": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_pink": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_purple": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_red": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_white": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "camping:tent_yellow": {
+    "category": "decor",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  }
+}

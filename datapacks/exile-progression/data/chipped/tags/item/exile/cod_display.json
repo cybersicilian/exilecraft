@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "dustydecorations:cod_barrel",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:cod_wicker_basket",
+      "required": false
+    }
+  ]
+}

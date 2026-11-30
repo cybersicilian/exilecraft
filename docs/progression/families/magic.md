@@ -15,6 +15,8 @@ can be re-audited the same way.
 
 ## The act ladder
 
+The act-by-act pass of design against build is [../magic-by-act.md](../magic-by-act.md) (#368).
+
 | Act | What opens |
 | --- | --- |
 | 1 | Inscription table and scroll forge (brass, Arcana 5); scrolls (pages); common ink in a Create mixer; evocation (bell shard or brass sheet) and lightning (bottle o' lightning or redstone) schools; arcane cloth (loom) |
@@ -54,8 +56,8 @@ Data pack `datapacks/exile-progression/data/{irons_spellbooks,create_enchantment
   by act (0.3 / 0.55 / 0.75 / 0.9 / 1.0, matching the ink ladder); ink sub-tables re-pointed so no chest beats its act.
   The tables injected into vanilla mobs lose the blaze book, dragonskin, hogskin and evoker book.
 
-Configs: `pack/defaultconfigs/irons_spellbooks-server.toml` (cauldron potion brewing off, wandering trader trades off,
-scroll merging off, griefing off, priest house weight 0), `pack/defaultconfigs/create_enchantment_industry-server.toml`
+Configs: `pack/config/irons_spellbooks-server.toml` (cauldron potion brewing off, wandering trader trades off,
+scroll merging off, griefing off, priest house weight 0), `pack/config/create_enchantment_industry-server.toml`
 (no deployer or crushing-wheel XP, no enchanted-book printing, no over-cap levels, no lightning super-XP),
 `pack/config/create_enchantment_industry-common.toml` (classic enchanter pinned off).
 

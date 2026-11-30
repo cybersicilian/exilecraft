@@ -1,0 +1,29 @@
+{
+  "_comment": "The storehouse (design bible: Storage, Multiblocks): a 7 by 5 timber building, two storeys of storage inside a floor and a roof, with a doorway and the controller in the front wall. Build it with the front to any side; any wall block may be a storehouse rack. The interior (key I) becomes a stockpile while the building stands.",
+  "controller": "C",
+  "layers": [
+    ["FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF"],
+    ["WWWWWWW", "WIIIIIW", "WIIIIIW", "WIIIIIW", "WWCDWWW"],
+    ["WWWWWWW", "WIIIIIW", "WIIIIIW", "WIIIIIW", "WWWDWWW"],
+    ["RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"]
+  ],
+  "keys": {
+    "F": ["#minecraft:planks", "minecraft:stone_bricks", "minecraft:cobblestone"],
+    "W": ["#minecraft:logs", "#minecraft:planks"],
+    "R": ["#minecraft:planks", "#minecraft:wooden_slabs", "#minecraft:wooden_stairs"],
+    "D": ["air", "#minecraft:doors"],
+    "I": "any"
+  },
+  "addon_slots": ["W"],
+  "addons": {
+    "rack": { "blocks": "exile_core:storehouse_rack", "max": 8 }
+  },
+  "recheck_ticks": 100,
+  "properties": {
+    "storehouse": {
+      "interior_key": "I",
+      "per_cell": 16,
+      "per_cell_per_addon": { "rack": 2 }
+    }
+  }
+}

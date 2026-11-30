@@ -1,0 +1,93 @@
+package com.cybersicilian.exile.compat;
+
+import java.util.Arrays;
+import java.util.Optional;
+import java.util.Set;
+import net.neoforged.fml.loading.LoadingModList;
+
+/**
+ * One compatibility patch: the mixins of ours that carry it, the third-party mixin it replaces (if any) and the mods it
+ * touches. A patch applies only when every one of those mods is loaded, so the compat jar is safe in a pack that drops
+ * either side.
+ */
+public enum CompatPatch {
+    /** Immersive Portals' cross-portal collision, run inside Sable's sub-level collision (issue #107). */
+    SABLE_PORTAL_COLLISION("SableCollidePortalMixin", null, Mods.SABLE, Mods.IMMERSIVE_PORTALS),
+    /** Sable's sub-level entity tracking, moved into Immersive Portals' tracker (issue #107). */
+    SABLE_PORTAL_TRACKING("SableTrackingPortalMixin", "dev.ryanhcode.sable.mixin.entity.entity_tracking.TrackedEntityMixin",
+            Mods.SABLE, Mods.IMMERSIVE_PORTALS),
+    /** Sable's stand-up check (no standing up into a ship), re-applied inside Immersive Portals' overwrite (#107). */
+    SABLE_PORTAL_STANDUP("SableStandupPortalMixin", "dev.ryanhcode.sable.mixin.player_standup.PlayerMixin",
+            Mods.SABLE, Mods.IMMERSIVE_PORTALS),
+    /** Sable's sub-level entity getter given Immersive Portals' entity-section accessor (client crash near a portal). */
+    SABLE_PORTAL_ENTITY_GETTER("SableEntityGetterPortalMixin", null, Mods.SABLE, Mods.IMMERSIVE_PORTALS),
+    /** Sable's physics step skipped in a dimension with nothing to simulate: the idle tick lag of #203. */
+    SABLE_IDLE_PHYSICS("SableIdlePhysicsMixin", null, Mods.SABLE),
+    /**
+     * Create: Numismatics' machines on the pack's four coins (#507): denominations in copper, payments from the Core
+     * purse, bank accounts on the Town Ledger, and none of its own coins ever made ({@code numismatics.NumismaticsBridge}).
+     */
+    NUMISMATICS(Set.of("CoinAccessor", "CoinMixin", "SliderStylePriceBehaviourMixin", "AndesiteDepositorBlockMixin",
+            "VendorBlockEntityMixin", "AbstractDepositorBlockEntityMixin", "BankAccountMixin", "GlobalBankManagerMixin",
+            "CoinBagSlotMixin", "CoinDisplaySlotMixin"), null, Mods.NUMISMATICS, Mods.EXILE_CORE, Mods.EXILE_COMMONS),
+    /**
+     * Fuzs' Trading Post works only in an Exile Commons Market Hall and trades only with the merchants standing in it
+     * (Ian, 2026-11-29; {@code tradingpost.MarketHallPost}).
+     */
+    TRADING_POST("TradingPostHallMixin", null, Mods.TRADING_POST, Mods.EXILE_COMMONS),
+    /**
+     * The Undergarden's Denizens throw the Tinkers javelin they spawn holding, not only the cut Undergarden spear
+     * ({@code undergarden.DenizenSpears}, #331).
+     */
+    UNDERGARDEN_DENIZEN_SPEARS(Set.of("DenizenSpearGoalMixin", "DenizenThrowMixin"), null, Mods.UNDERGARDEN),
+    /**
+     * More Mob Variants: Renewed registers its payloads with handlers in its client class, which can't load on a
+     * dedicated server; there they're registered with server-side handlers instead (#631).
+     */
+    MORE_MOB_VARIANTS_PAYLOADS("ServerPayloadsMixin", null, Mods.MORE_MOB_VARIANTS);
+
+    private final Set<String> mixins;
+    private final Optional<String> replaces;
+    private final Set<String> requiredMods;
+
+    CompatPatch(String mixin, String replaces, String... requiredMods) {
+        this(Set.of(mixin), replaces, requiredMods);
+    }
+
+    CompatPatch(Set<String> mixins, String replaces, String... requiredMods) {
+        this.mixins = mixins;
+        this.replaces = Optional.ofNullable(replaces);
+        this.requiredMods = Set.of(requiredMods);
+    }
+
+    /** The third-party mixin (fully qualified) this patch cancels and does the job of instead. */
+    public Optional<String> replaces() {
+        return replaces;
+    }
+
+    public boolean active() {
+        LoadingModList mods = LoadingModList.get();
+        return mods != null && requiredMods.stream().allMatch(id -> mods.getModFileById(id) != null);
+    }
+
+    /** The patch carried by a mixin of ours, by its simple class name. */
+    public static Optional<CompatPatch> forMixin(String mixinClassName) {
+        String simple = mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1);
+        return Arrays.stream(values()).filter(p -> p.mixins.contains(simple)).findFirst();
+    }
+
+    /** Mod ids, as each mod's neoforge.mods.toml declares them. */
+    public static final class Mods {
+        public static final String SABLE = "sable";
+        public static final String IMMERSIVE_PORTALS = "immersive_portals_core";
+        public static final String NUMISMATICS = "numismatics";
+        public static final String EXILE_CORE = "exile_core";
+        public static final String EXILE_COMMONS = "exile_commons";
+        public static final String TRADING_POST = "tradingpost";
+        public static final String UNDERGARDEN = "undergarden";
+        public static final String MORE_MOB_VARIANTS = "moremobvariants";
+
+        private Mods() {
+        }
+    }
+}

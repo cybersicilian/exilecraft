@@ -1,0 +1,20 @@
+{
+  "category": "exile_core:crucible",
+  "subjects": [
+    "exile_core:crucible"
+  ],
+  "steps": [
+    {
+      "items": [
+        "exile_core:crucible"
+      ]
+    },
+    {
+      "items": [
+        "#c:nuggets/copper",
+        "#c:raw_materials/copper"
+      ]
+    },
+    {}
+  ]
+}

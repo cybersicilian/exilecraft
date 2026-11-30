@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:grottoceratops",
+  "kind": "creature",
+  "act": 2,
+  "habitat": [
+    "alexscaves:primordial_caves"
+  ],
+  "drops": "alexscaves:entities/grottoceratops",
+  "lore": "exile_core.bestiary.alexscaves.grottoceratops.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.grottoceratops.behaviour"
+}

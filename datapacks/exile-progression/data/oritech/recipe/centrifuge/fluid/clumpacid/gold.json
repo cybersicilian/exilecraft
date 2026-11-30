@@ -15,8 +15,12 @@
   ],
   "results": [
     {
-      "count": 3,
+      "count": 1,
       "id": "oritech:gold_gem"
+    },
+    {
+      "count": 3,
+      "id": "oritech:small_copper_dust"
     }
   ],
   "time": 150,

@@ -13,8 +13,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
 /**
- * The one door every skill XP award goes through: meals x home multiplier, and no calories, no XP. Each skill
- * level-up feeds the character level (Skills and perks tab). The vanilla XP bar shows the skill last trained.
+ * The one door every skill XP award goes through: meals x home multiplier, and no calories, no XP (with bodily needs
+ * off, body.Needs, the home alone and no calorie gate). Each skill level-up feeds the character level (Skills and
+ * perks tab). The vanilla XP bar shows the skill last trained.
  */
 public final class ExileXp {
     private ExileXp() {}
@@ -25,11 +26,15 @@ public final class ExileXp {
     public static long award(ServerPlayer player, Skill skill, double baseXp) {
         if (player instanceof FakePlayer) return 0; // machines (deployers, planes) running on their own train nothing
         PlayerData data = of(player);
-        long given = XpMultiplier.award(baseXp, data.multiplier(), !data.calories().empty());
+        data.setNeedsOff(com.cybersicilian.exile_core.body.Needs.off(player));
+        long given = XpMultiplier.award(baseXp, data.multiplier(), !data.calories().empty(), data.needsOff());
         if (given <= 0) return 0;
-        report(player, data.progress().addXp(skill, given));
+        Progress.Gain gain = data.progress().addXp(skill, given);
+        report(player, gain);
         data.lastTrained = skill;
         showBar(player, skill);
+        com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, given, gain.leveled());
+        com.cybersicilian.exile_core.event.NicheActs.taught(player, skill);
         return given;
     }
 
@@ -43,25 +48,22 @@ public final class ExileXp {
 
     /** Raises a skill one level directly (a treatise): no multiplier, no calories needed. */
     public static void grantLevel(ServerPlayer player, Skill skill) {
-        report(player, of(player).progress().grantLevel(skill));
+        Progress.Gain gain = of(player).progress().grantLevel(skill);
+        report(player, gain);
         showBar(player, skill);
+        com.cybersicilian.exile_core.ledger.Ledger.gained(player, skill, gain.xp(), true);
     }
 
     static void report(ServerPlayer player, Progress.Gain gain) {
+        // No text (one-mod rule: feedback is diegetic). A skill level shows as the HUD ticker's gold flash; a
+        // character level rings out, deals the next level-up draft, and the Ledger's bookmark glows on the HUD until
+        // every offer is chosen from.
         if (gain.leveled()) {
-            int lvl = gain.skillLevels().get(gain.skillLevels().size() - 1);
-            player.displayClientMessage(Component.translatable("exile_core.level_up",
-                    Component.translatable("exile_core.skill." + gain.skill().id()), lvl), true);
+            player.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.5f, 1.5f);
         }
         if (gain.characterLevelsGained() > 0) {
-            Progress p = of(player).progress();
-            player.sendSystemMessage(Component.translatable("exile_core.character_level_up", p.characterLevel(),
-                    p.perkPointsFree(), p.attributePicksFree()));
-            int before = p.characterLevel() - gain.characterLevelsGained();
-            if (Feats.earned(p.characterLevel()) > Feats.earned(before)) {
-                player.sendSystemMessage(Component.translatable("exile_core.feat_earned", p.featsFree()));
-            }
             player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1f);
+            com.cybersicilian.exile_core.skills.SkillDraft.dealIfNeeded(player);
         }
     }
 

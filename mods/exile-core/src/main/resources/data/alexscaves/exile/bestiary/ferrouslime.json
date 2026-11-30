@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:ferrouslime",
+  "kind": "monster",
+  "act": 3,
+  "habitat": [
+    "alexscaves:magnetic_caves"
+  ],
+  "drops": "alexscaves:entities/ferrouslime",
+  "lore": "exile_core.bestiary.alexscaves.ferrouslime.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.ferrouslime.behaviour"
+}

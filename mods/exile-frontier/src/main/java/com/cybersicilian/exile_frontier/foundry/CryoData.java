@@ -44,8 +44,8 @@ public final class CryoData extends SavedData {
         return pods;
     }
 
-    /** 0 until the player first wakes, then their current Iteration. */
-    int iteration(UUID player) {
+    /** 0 until the player first wakes, then their current Iteration. Public for other mods (Legends' Chronicle). */
+    public int iteration(UUID player) {
         return iteration.getOrDefault(player, 0);
     }
 

@@ -1,0 +1,78 @@
+{
+  "textures": {
+    "side": "exile_core:block/stick_post",
+    "top": "exile_core:block/stick_post_top",
+    "particle": "exile_core:block/stick_post"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            3,
+            9,
+            16
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            7,
+            3,
+            9,
+            16
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            7,
+            3,
+            9,
+            16
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            7,
+            3,
+            9,
+            16
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#top",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

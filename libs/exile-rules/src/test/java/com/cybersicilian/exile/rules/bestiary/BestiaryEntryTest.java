@@ -48,7 +48,7 @@ class BestiaryEntryTest {
         BestiaryEntry e = BestiaryEntry.parse(RING);
         assertEquals(EnumSet.noneOf(Field.class), e.revealed(0, 0, false));
         assertEquals(EnumSet.of(Field.NAME, Field.SKETCH), e.revealed(1, 0, false));
-        assertEquals(EnumSet.of(Field.NAME, Field.SKETCH, Field.HABITAT, Field.LEVEL, Field.HEALTH, Field.DROPS),
+        assertEquals(EnumSet.of(Field.NAME, Field.SKETCH, Field.HABITAT, Field.TAXON, Field.LEVEL, Field.HEALTH, Field.DROPS),
                 e.revealed(3, 0, false));
         assertEquals(EnumSet.allOf(Field.class), e.revealed(8, 0, false));
         assertEquals(4, e.stageReached(5, 0, false));

@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_frontier.foundry;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
+import com.cybersicilian.exile_core.hints.ExileHints;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -7,13 +9,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
-import net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -28,6 +26,7 @@ import org.jetbrains.annotations.Nullable;
  * A cryopod's machinery. It runs the wake cycle (shut, hiss, frost venting, unseal, the door swings open) and
  * keeps the last sleeper's name and Iteration (how many times they've woken here) for the panel over the door.
  */
+@KeepsState.Exempt("An unbreakable Wake Hall fixture with no item.")
 public class CryopodBlockEntity extends BlockEntity {
     /** Block event id: the door starts to open. */
     static final int EVENT_OPEN = 1;
@@ -35,9 +34,6 @@ public class CryopodBlockEntity extends BlockEntity {
     static final int VENT = 22;
     static final int UNSEAL = 46;
     static final int DONE = 70;
-    /** On a first wake, the cycle runs on past {@link #DONE} with a hint every this many ticks. */
-    static final int HINT_GAP = 80;
-    static final int HINTS = 2;
 
     @Nullable
     private UUID sleeper;
@@ -86,11 +82,7 @@ public class CryopodBlockEntity extends BlockEntity {
         player.setDeltaMovement(0, 0, 0);
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, UNSEAL, 0, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, DONE + 40, 2, false, false));
-        player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 30));
-        player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable(
-                "exile_frontier.cryo.subtitle." + Math.floorMod(iteration - 1, 4))));
-        player.connection.send(new ClientboundSetTitleTextPacket(
-                Component.translatable("exile_frontier.cryo.iteration", iteration)));
+        // No title card (#247): the dark, the hiss and the frost are the wake; the Iteration is on the panel.
         setChanged();
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
@@ -139,21 +131,13 @@ public class CryopodBlockEntity extends BlockEntity {
         if (t >= DONE) {
             boolean first = pod.iteration == 1;
             ServerPlayer player = pod.sleeper == null ? null : server.getServer().getPlayerList().getPlayer(pod.sleeper);
-            int after = t - DONE;
-            if (player != null && after % HINT_GAP == 0) {
-                int n = after / HINT_GAP;
-                if (n == 0) {
-                    player.displayClientMessage(Component.translatable(
-                            first ? "exile_frontier.cryo.open.first" : "exile_frontier.cryo.open"), true);
-                } else if (first) {
-                    // A first wake walks the newcomer through the hall: the log, the barrels, the stair.
-                    player.displayClientMessage(Component.translatable("exile_frontier.cryo.hint." + n), true);
-                }
+            if (player != null) {
+                // The walk through the hall (barrels, the way out, the stair) is first-steps hint data:
+                // data/exile_frontier/exile/hints/wake.json, matched on the Iteration, and written into the Ledger's Notes.
+                ExileHints.fire(player, "exile_frontier:wake", String.valueOf(pod.iteration));
             }
-            if (!first || after >= HINTS * HINT_GAP) {
-                pod.cycle = -1;
-                pod.setChanged();
-            }
+            pod.cycle = -1;
+            pod.setChanged();
         }
     }
 

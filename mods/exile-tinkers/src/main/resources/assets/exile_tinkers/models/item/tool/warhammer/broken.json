@@ -1,0 +1,51 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "tconstruct:item/base/tall",
+  "textures": {
+    "handle": "exile_tinkers:item/tool/warhammer/handle",
+    "head": "exile_tinkers:item/tool/warhammer/head_broken",
+    "back": "exile_tinkers:item/tool/warhammer/back_broken",
+    "front": "exile_tinkers:item/tool/warhammer/front_broken",
+    "large_handle": "exile_tinkers:item/tool/warhammer/large/handle",
+    "large_head": "exile_tinkers:item/tool/warhammer/large/head_broken",
+    "large_back": "exile_tinkers:item/tool/warhammer/large/back_broken",
+    "large_front": "exile_tinkers:item/tool/warhammer/large/front_broken"
+  },
+  "modifier_maps": [
+    "tconstruct:sledge_hammer_broken",
+    "tconstruct:sledge_hammer"
+  ],
+  "modifier_roots": {
+    "small": [
+      "tconstruct:item/tool/sledge_hammer/modifiers/broken/",
+      "tconstruct:item/tool/sledge_hammer/modifiers/"
+    ],
+    "large": [
+      "tconstruct:item/tool/sledge_hammer/large/modifiers/broken/",
+      "tconstruct:item/tool/sledge_hammer/large/modifiers/"
+    ]
+  },
+  "large": true,
+  "large_offset": [
+    -2,
+    2
+  ],
+  "parts": [
+    {
+      "name": "handle",
+      "index": 1
+    },
+    {
+      "name": "head",
+      "index": 0
+    },
+    {
+      "name": "back",
+      "index": 2
+    },
+    {
+      "name": "front",
+      "index": 2
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "candlelight:cherry_big_table",
+      "required": false
+    },
+    {
+      "id": "candlelight:cherry_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:cherry_table",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:table_cherry",
+      "required": false
+    }
+  ]
+}

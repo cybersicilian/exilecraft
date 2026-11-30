@@ -1,0 +1,25 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:air_essence"
+    },
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "tag": "irons_spellbooks:evocation_focus"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_gust"
+  },
+  "type": "ars_nouveau:glyph"
+}

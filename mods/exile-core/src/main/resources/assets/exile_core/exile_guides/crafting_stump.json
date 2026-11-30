@@ -1,0 +1,20 @@
+{
+  "category": "exile_core:crafting_stump",
+  "subjects": [
+    "#exile_core:crafting_stumps"
+  ],
+  "steps": [
+    {
+      "items": [
+        "#minecraft:logs"
+      ]
+    },
+    {},
+    {},
+    {
+      "items": [
+        "#exile_core:coins/copper"
+      ]
+    }
+  ]
+}

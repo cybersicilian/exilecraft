@@ -1,0 +1,11 @@
+{
+  "entity": "alexscaves:sea_pig",
+  "kind": "creature",
+  "act": 4,
+  "habitat": [
+    "alexscaves:abyssal_chasm"
+  ],
+  "drops": "alexscaves:entities/sea_pig",
+  "lore": "exile_core.bestiary.alexscaves.sea_pig.lore",
+  "behaviour": "exile_core.bestiary.alexscaves.sea_pig.behaviour"
+}

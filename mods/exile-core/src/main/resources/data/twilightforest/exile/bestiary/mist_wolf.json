@@ -1,0 +1,11 @@
+{
+  "entity": "twilightforest:mist_wolf",
+  "kind": "monster",
+  "act": 5,
+  "habitat": [
+    "twilightforest:dark_forest"
+  ],
+  "drops": "twilightforest:entities/mist_wolf",
+  "lore": "exile_core.bestiary.twilightforest.mist_wolf.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.mist_wolf.behaviour"
+}

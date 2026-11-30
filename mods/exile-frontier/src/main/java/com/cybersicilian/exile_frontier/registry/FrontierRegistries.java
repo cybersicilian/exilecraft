@@ -4,13 +4,17 @@ import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.boss.CastCopyProjectile;
 import com.cybersicilian.exile_frontier.boss.CrackedTuningForkItem;
 import com.cybersicilian.exile_frontier.boss.FoundryKeeperEntity;
+import com.cybersicilian.exile_frontier.boss.KindledCrucibleItem;
+import com.cybersicilian.exile_frontier.boss.MoltenGlobProjectile;
+import com.cybersicilian.exile_frontier.boss.SlagRegentEntity;
+import com.cybersicilian.exile_frontier.boss.GaleOrreryEntity;
+import com.cybersicilian.exile_frontier.boss.OrreryPlanetEntity;
+import com.cybersicilian.exile_frontier.boss.StormLensItem;
 import com.cybersicilian.exile_frontier.boss.TollingBellEntity;
 import com.cybersicilian.exile_frontier.boss.TollingRingEntity;
 import com.cybersicilian.exile_frontier.foundry.CryopodBlockEntity;
 import com.cybersicilian.exile_frontier.foundry.DescentGateBlock;
 import com.cybersicilian.exile_frontier.foundry.FoundryBarrierBlock;
-import com.cybersicilian.exile_frontier.resident.HousingLedgerItem;
-import com.cybersicilian.exile_frontier.resident.ResidentEntity;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -42,9 +46,6 @@ public final class FrontierRegistries {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ExileFrontier.MOD_ID);
 
     // Entities
-    public static final DeferredHolder<EntityType<?>, EntityType<ResidentEntity>> RESIDENT = ENTITIES.register("resident",
-            () -> EntityType.Builder.<ResidentEntity>of(ResidentEntity::new, MobCategory.MISC)
-                    .sized(0.6F, 1.95F).clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":resident"));
     public static final DeferredHolder<EntityType<?>, EntityType<TollingRingEntity>> TOLLING_RING = ENTITIES.register("tolling_ring",
             () -> EntityType.Builder.<TollingRingEntity>of(TollingRingEntity::new, MobCategory.MONSTER)
                     .sized(4.0F, 1.5F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":tolling_ring"));
@@ -58,6 +59,21 @@ public final class FrontierRegistries {
     public static final DeferredHolder<EntityType<?>, EntityType<CastCopyProjectile>> CAST_COPY = ENTITIES.register("cast_copy",
             () -> EntityType.Builder.<CastCopyProjectile>of(CastCopyProjectile::new, MobCategory.MISC)
                     .sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":cast_copy"));
+
+    // The Slag Regent (rung 5, Nether side) and the molten globs it lobs.
+    public static final DeferredHolder<EntityType<?>, EntityType<SlagRegentEntity>> SLAG_REGENT = ENTITIES.register("slag_regent",
+            () -> EntityType.Builder.<SlagRegentEntity>of(SlagRegentEntity::new, MobCategory.MONSTER)
+                    .sized(1.3F, 3.6F).fireImmune().clientTrackingRange(12).build(ExileFrontier.MOD_ID + ":slag_regent"));
+    public static final DeferredHolder<EntityType<?>, EntityType<MoltenGlobProjectile>> MOLTEN_GLOB = ENTITIES.register("molten_glob",
+            () -> EntityType.Builder.<MoltenGlobProjectile>of(MoltenGlobProjectile::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).fireImmune().clientTrackingRange(8).updateInterval(10).build(ExileFrontier.MOD_ID + ":molten_glob"));
+    // The Gale Orrery (#181), rung 5 sky boss, and the planets it sets spinning in its second phase.
+    public static final DeferredHolder<EntityType<?>, EntityType<GaleOrreryEntity>> GALE_ORRERY = ENTITIES.register("gale_orrery",
+            () -> EntityType.Builder.<GaleOrreryEntity>of(GaleOrreryEntity::new, MobCategory.MONSTER)
+                    .sized(3.5F, 3.0F).fireImmune().clientTrackingRange(16).build(ExileFrontier.MOD_ID + ":gale_orrery"));
+    public static final DeferredHolder<EntityType<?>, EntityType<OrreryPlanetEntity>> ORRERY_PLANET = ENTITIES.register("orrery_planet",
+            () -> EntityType.Builder.<OrreryPlanetEntity>of(OrreryPlanetEntity::new, MobCategory.MONSTER)
+                    .sized(0.9F, 0.9F).fireImmune().clientTrackingRange(10).build(ExileFrontier.MOD_ID + ":orrery_planet"));
 
     // Blocks: the Descent (Foundry floor, down to the Nether) and the Ascent (Nether landing, back up).
     private static BlockBehaviour.Properties gateProperties() {
@@ -111,6 +127,66 @@ public final class FrontierRegistries {
     public static final DeferredBlock<Block> CHISELED_FORGE_STONE =
             foundryStone("chiseled_forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
 
+    // Logical completion (#297): both Foundry stones carry the whole stone family. The ids must match
+    // tools/textures/families.json, which generates their textures, models, loot, tags, recipes and names.
+    public static final DeferredBlock<Block> RAW_FOUNDRY_STONE =
+            foundryStone("foundry_stone", MapColor.DEEPSLATE, SoundType.DEEPSLATE);
+    public static final DeferredBlock<Block> COBBLED_FOUNDRY_STONE =
+            foundryStone("cobbled_foundry_stone", MapColor.DEEPSLATE, SoundType.DEEPSLATE);
+    public static final DeferredBlock<Block> MOSSY_FOUNDRY_BRICKS =
+            foundryStone("mossy_foundry_bricks", MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+    public static final DeferredBlock<Block> CUT_FOUNDRY_STONE =
+            foundryStone("cut_foundry_stone", MapColor.DEEPSLATE, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> FOUNDRY_SHINGLES =
+            foundryStone("foundry_shingles", MapColor.DEEPSLATE, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> FOUNDRY_PILLAR =
+            foundryPillar("foundry_pillar", MapColor.DEEPSLATE, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> COBBLED_FORGE_STONE =
+            foundryStone("cobbled_forge_stone", MapColor.COLOR_BLACK, SoundType.DEEPSLATE);
+    public static final DeferredBlock<Block> POLISHED_FORGE_STONE =
+            foundryStone("polished_forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> FORGE_TILES =
+            foundryStone("forge_tiles", MapColor.COLOR_BLACK, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> CRACKED_FORGE_TILES =
+            foundryStone("cracked_forge_tiles", MapColor.COLOR_BLACK, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> MOSSY_FORGE_BRICKS =
+            foundryStone("mossy_forge_bricks", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> CUT_FORGE_STONE =
+            foundryStone("cut_forge_stone", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+    public static final DeferredBlock<Block> FORGE_SHINGLES =
+            foundryStone("forge_shingles", MapColor.COLOR_BLACK, SoundType.DEEPSLATE_TILES);
+    public static final DeferredBlock<Block> FORGE_PILLAR =
+            foundryPillar("forge_pillar", MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+
+    static {
+        foundryShapes("cobbled_foundry_stone", COBBLED_FOUNDRY_STONE, MapColor.DEEPSLATE, SoundType.DEEPSLATE);
+        foundryShapes("polished_foundry_stone", POLISHED_FOUNDRY_STONE, MapColor.DEEPSLATE, SoundType.POLISHED_DEEPSLATE);
+        foundryShapes("foundry_brick", FOUNDRY_BRICKS, MapColor.DEEPSLATE, SoundType.DEEPSLATE_BRICKS);
+        foundryShapes("foundry_tile", FOUNDRY_TILES, MapColor.DEEPSLATE, SoundType.DEEPSLATE_TILES);
+        foundryShapes("cobbled_forge_stone", COBBLED_FORGE_STONE, MapColor.COLOR_BLACK, SoundType.DEEPSLATE);
+        foundryShapes("polished_forge_stone", POLISHED_FORGE_STONE, MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+        foundryShapes("forge_brick", FORGE_BRICKS, MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE);
+        foundryShapes("forge_tile", FORGE_TILES, MapColor.COLOR_BLACK, SoundType.DEEPSLATE_TILES);
+    }
+
+    private static DeferredBlock<Block> foundryPillar(String name, MapColor color, SoundType sound) {
+        DeferredBlock<Block> block = BLOCKS.registerBlock(name,
+                net.minecraft.world.level.block.RotatedPillarBlock::new, foundryStone(color, sound));
+        FOUNDRY_STONE.add(block);
+        return block;
+    }
+
+    /** Stairs, slab and wall of a Foundry stone, as unyielding as the block they are cut from. */
+    private static void foundryShapes(String prefix, DeferredBlock<Block> base, MapColor color, SoundType sound) {
+        FOUNDRY_STONE.add(BLOCKS.registerBlock(prefix + "_stairs",
+                p -> new net.minecraft.world.level.block.StairBlock(base.get().defaultBlockState(), p),
+                foundryStone(color, sound)));
+        FOUNDRY_STONE.add(BLOCKS.registerBlock(prefix + "_slab",
+                net.minecraft.world.level.block.SlabBlock::new, foundryStone(color, sound)));
+        FOUNDRY_STONE.add(BLOCKS.registerBlock(prefix + "_wall",
+                net.minecraft.world.level.block.WallBlock::new, foundryStone(color, sound).forceSolidOn()));
+    }
+
     /** A cryopod in the Wake Hall: where players first wake, and where they wake again after each death. */
     public static final DeferredBlock<Block> CRYOPOD = BLOCKS.registerBlock("cryopod",
             com.cybersicilian.exile_frontier.foundry.CryopodBlock::new,
@@ -121,13 +197,21 @@ public final class FrontierRegistries {
                     .isSuffocating((state, getter, pos) -> false)
                     .isViewBlocking((state, getter, pos) -> false));
 
+    /** The Wake Hall's Resonance panel, where the group sets the world's mode (#183). Part of the hall: unbreakable. */
+    public static final DeferredBlock<Block> RESONANCE_PANEL = BLOCKS.registerBlock("resonance_panel",
+            com.cybersicilian.exile_frontier.boss.ResonancePanelBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.COPPER).lightLevel(s -> 3 + 3 * s.getValue(
+                            com.cybersicilian.exile_frontier.boss.ResonancePanelBlock.MODE).ordinal())
+                    .noLootTable().isValidSpawn((state, getter, pos, type) -> false));
+
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ExileFrontier.MOD_ID);
     public static final Supplier<BlockEntityType<CryopodBlockEntity>> CRYOPOD_ENTITY =
             BLOCK_ENTITIES.register("cryopod",
                     () -> BlockEntityType.Builder.of(CryopodBlockEntity::new, CRYOPOD.get()).build(null));
 
-    // Sounds: the cryopod's wake cycle. sounds.json points them at vanilla clips until the pack has its own.
+    // Sounds: the cryopod's wake cycle. The .ogg files are generated by tools/sounds/cryopod_sounds.py.
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(Registries.SOUND_EVENT, ExileFrontier.MOD_ID);
     public static final Supplier<SoundEvent> CRYOPOD_HISS = sound("block.cryopod.hiss");
@@ -141,8 +225,6 @@ public final class FrontierRegistries {
     // Items
     public static final List<DeferredItem<net.minecraft.world.item.BlockItem>> FOUNDRY_STONE_ITEMS =
             FOUNDRY_STONE.stream().map(ITEMS::registerSimpleBlockItem).toList();
-    public static final DeferredItem<Item> HOUSING_LEDGER = ITEMS.registerItem("housing_ledger",
-            HousingLedgerItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> CRACKED_TUNING_FORK = ITEMS.registerItem("cracked_tuning_fork",
             CrackedTuningForkItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     /** The Tolling Ring's boss core. It gates the Create brass tier and starts Starfall craters. */
@@ -160,9 +242,40 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> SCORCHSTEEL_INGOT = ITEMS.registerSimpleItem("scorchsteel_ingot",
             new Item.Properties().fireResistant());
 
+    // The Slag Regent: its summon item, its boss core and its metal.
+    /** Keeper's Crucible metal rekindled with magma cream. Used near the Nether landing, it calls the Slag Regent. */
+    public static final DeferredItem<Item> KINDLED_CRUCIBLE = ITEMS.registerItem("kindled_crucible",
+            KindledCrucibleItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant());
+    /**
+     * The Slag Regent's boss core. It opens Cinderite and Create's superheated tier. The gates that read it (the
+     * Exile Tinkers Cinderite material, the Foundry-stone breaker hook of #65, and the Create superheating gate)
+     * come later; for now it is a plain item.
+     */
+    public static final DeferredItem<Item> REGENTS_EMBER = ITEMS.registerSimpleItem("regents_ember",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    /**
+     * Cinderite: the first Nether-side Tinkers metal, the one that cuts Foundry stone (#65). Exile Tinkers turns it
+     * into a head material and adds it to #exile_frontier:foundry_breakers later; until then it is a plain ingot.
+     */
+    public static final DeferredItem<Item> CINDERITE_INGOT = ITEMS.registerSimpleItem("cinderite_ingot",
+            new Item.Properties().fireResistant());
+
     /** Opens one Cast Lock in the Sunken Foundry. Found in Foundry chests and on its guardians. */
     public static final DeferredItem<Item> CAST_KEY = ITEMS.registerSimpleItem("cast_key",
             new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+
+    // The Gale Orrery (#181): its summon item, its boss core and its spawn egg.
+    public static final DeferredItem<Item> STORM_LENS = ITEMS.registerItem("storm_lens",
+            StormLensItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    /**
+     * The Gale Orrery's boss core. It is meant to open Exile Tinkers' first wings; that hook lands with Exile
+     * Tinkers, so for now it is a plain item.
+     */
+    public static final DeferredItem<Item> ORRERY_GIMBAL = ITEMS.registerSimpleItem("orrery_gimbal",
+            new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    public static final DeferredItem<Item> GALE_ORRERY_SPAWN_EGG = ITEMS.registerItem("gale_orrery_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(GALE_ORRERY, 0xb5893a, 0x9fd3e6, p),
+            new Item.Properties());
 
     public static final DeferredItem<Item> TOLLING_RING_SPAWN_EGG = ITEMS.registerItem("tolling_ring_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(TOLLING_RING, 0x8a5a2b, 0xe8c67a, p),
@@ -170,17 +283,19 @@ public final class FrontierRegistries {
     public static final DeferredItem<Item> FOUNDRY_KEEPER_SPAWN_EGG = ITEMS.registerItem("foundry_keeper_spawn_egg",
             p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(FOUNDRY_KEEPER, 0x2b2b30, 0xd8641e, p),
             new Item.Properties());
-    public static final DeferredItem<Item> RESIDENT_SPAWN_EGG = ITEMS.registerItem("resident_spawn_egg",
-            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(RESIDENT, 0x6b4f2e, 0x4f9e7c, p),
+    public static final DeferredItem<Item> SLAG_REGENT_SPAWN_EGG = ITEMS.registerItem("slag_regent_spawn_egg",
+            p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(SLAG_REGENT, 0x3a2a24, 0xff7a1a, p),
             new Item.Properties());
-
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_frontier"))
             .icon(() -> new ItemStack(TUNED_CORE.get()))
             .displayItems((params, out) -> {
-                List.of(HOUSING_LEDGER, CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
-                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG,
-                    RESIDENT_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                List.of(CRACKED_TUNING_FORK, TUNED_CORE, BELLBRONZE_INGOT,
+                    BELL_SHARD, KEEPERS_CRUCIBLE, SCORCHSTEEL_INGOT, CAST_KEY, TOLLING_RING_SPAWN_EGG, FOUNDRY_KEEPER_SPAWN_EGG).forEach(i -> out.accept(i.get()));
+                // The Slag Regent's items.
+                List.of(KINDLED_CRUCIBLE, REGENTS_EMBER, CINDERITE_INGOT, SLAG_REGENT_SPAWN_EGG)
+                        .forEach(i -> out.accept(i.get()));
+                List.of(STORM_LENS, ORRERY_GIMBAL, GALE_ORRERY_SPAWN_EGG).forEach(i -> out.accept(i.get()));
                 FOUNDRY_STONE_ITEMS.forEach(i -> out.accept(i.get()));
             })
             .build());

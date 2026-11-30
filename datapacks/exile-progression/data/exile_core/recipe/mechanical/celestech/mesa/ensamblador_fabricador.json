@@ -1,0 +1,53 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:ingots/platinum"
+    },
+    "I": {
+      "item": "oritech:motor"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "item": "oritech:superconductor"
+    },
+    "V": {
+      "item": "celestech:containment_crystal"
+    },
+    "c": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "pattern": [
+    "BPPPPB",
+    "IcVScI",
+    "BB  BB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "celestech:structure_assembler"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

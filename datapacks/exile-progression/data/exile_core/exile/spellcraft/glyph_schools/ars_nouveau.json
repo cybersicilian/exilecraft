@@ -1,0 +1,33 @@
+{
+  "glyphs": {
+    "ars_nouveau:glyph_blink": "ender",
+    "ars_nouveau:glyph_bubble": "ice",
+    "ars_nouveau:glyph_cold_snap": "ice",
+    "ars_nouveau:glyph_conjure_water": "ice",
+    "ars_nouveau:glyph_crush": "nature",
+    "ars_nouveau:glyph_dispel": "holy",
+    "ars_nouveau:glyph_ender_inventory": "ender",
+    "ars_nouveau:glyph_explosion": "fire",
+    "ars_nouveau:glyph_fangs": "evocation",
+    "ars_nouveau:glyph_firework": "fire",
+    "ars_nouveau:glyph_flare": "fire",
+    "ars_nouveau:glyph_freeze": "ice",
+    "ars_nouveau:glyph_gravity": "evocation",
+    "ars_nouveau:glyph_grow": "nature",
+    "ars_nouveau:glyph_gust": "evocation",
+    "ars_nouveau:glyph_harm": "evocation",
+    "ars_nouveau:glyph_hex": "eldritch",
+    "ars_nouveau:glyph_ignite": "fire",
+    "ars_nouveau:glyph_intangible": "ender",
+    "ars_nouveau:glyph_launch": "evocation",
+    "ars_nouveau:glyph_lightning": "lightning",
+    "ars_nouveau:rewind": "eldritch",
+    "ars_nouveau:glyph_sense_magic": "eldritch",
+    "ars_nouveau:glyph_smelt": "fire",
+    "ars_nouveau:glyph_snare": "nature",
+    "ars_nouveau:glyph_wind_burst": "evocation",
+    "ars_nouveau:glyph_wind_shear": "evocation",
+    "ars_nouveau:glyph_wither": "blood",
+    "ars_nouveau:wololo": "evocation"
+  }
+}

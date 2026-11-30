@@ -1,0 +1,39 @@
+{
+  "_comment": "Feature order (#199): Ars Nouveau appends its Source berry bush and archwood mix to overworld biomes. In vanilla biomes they come before the features Blooming Nature appends there; in Blooming Nature's own biomes those same features come first, from the biome file. The two orders make a feature-order cycle (it ran through the redwood grove, the old-growth taigas and Blooming Nature's cold grassland), which Biolith breaks by dropping an edge. Keeping the two Ars features out of Blooming Nature's own biomes leaves one order everywhere. Removal runs after every addition (NeoForge modifier phases). Checked with datapacks/tools/feature_order.py.",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bloomingnature"
+    }
+  ],
+  "type": "neoforge:remove_features",
+  "biomes": [
+    "bloomingnature:aspen_forest",
+    "bloomingnature:baobab_savanna",
+    "bloomingnature:brushland",
+    "bloomingnature:cold_grassland",
+    "bloomingnature:cold_river",
+    "bloomingnature:cypress_fields",
+    "bloomingnature:desert_oasis",
+    "bloomingnature:desert_river",
+    "bloomingnature:fen",
+    "bloomingnature:flower_glade",
+    "bloomingnature:forest_edge",
+    "bloomingnature:golden_glade",
+    "bloomingnature:highland_woods",
+    "bloomingnature:jungle_river",
+    "bloomingnature:larch_forest",
+    "bloomingnature:marshland"
+  ],
+  "features": [
+    "ars_nouveau:placed_berry_bush",
+    "ars_nouveau:placed_mixed_archwoods"
+  ],
+  "steps": [
+    "vegetal_decoration"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "modid": "cataclysm",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "cataclysm:monstrous_horn"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "goety:ectoplasm"
+    }
+  ],
+  "reagent": {
+    "item": "goety:shrouded_blueprint"
+  },
+  "result": {
+    "count": 1,
+    "id": "goety:terminus_scroll"
+  },
+  "sourceCost": 30
+}

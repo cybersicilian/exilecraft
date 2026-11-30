@@ -1,0 +1,29 @@
+{
+  "activation_item": {
+    "tag": "c:ingots/iron"
+  },
+  "craftType": "necroturgy",
+  "duration": 30,
+  "entity_to_summon": "goety:blackguard_servant",
+  "ingredients": [
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "goety:dark_fabric"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "goety:cursed_metal_block"
+    }
+  ],
+  "research": "front",
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:summon_tamed_no_variant",
+  "soulCost": 5,
+  "type": "goety:ritual"
+}

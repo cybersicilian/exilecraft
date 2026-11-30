@@ -1,5 +1,6 @@
 {
-  "category": "redstone",
+  "type": "exile_core:shaped",
+  "category": "misc",
   "key": {
     "B": {
       "tag": "c:ingots/platinum"
@@ -10,6 +11,9 @@
     "H": {
       "item": "minecraft:hopper"
     },
+    "M": {
+      "item": "oritech:motor"
+    },
     "P": {
       "tag": "c:plates/steel"
     },
@@ -18,13 +22,22 @@
     }
   },
   "pattern": [
-    "PBP",
-    "CHC",
-    "PVP"
+    "PPBBPP",
+    "CMH MC",
+    "PPVVPP"
   ],
   "result": {
     "count": 1,
     "id": "celestech:structure_loader"
   },
-  "type": "minecraft:crafting_shaped"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
 }

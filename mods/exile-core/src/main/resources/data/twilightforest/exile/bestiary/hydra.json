@@ -1,0 +1,12 @@
+{
+  "entity": "twilightforest:hydra",
+  "kind": "boss",
+  "act": 5,
+  "level": 36,
+  "habitat": [
+    "twilightforest:hydra_lair"
+  ],
+  "drops": "twilightforest:entities/hydra",
+  "lore": "exile_core.bestiary.twilightforest.hydra.lore",
+  "behaviour": "exile_core.bestiary.twilightforest.hydra.behaviour"
+}

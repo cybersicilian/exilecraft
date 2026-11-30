@@ -1,0 +1,28 @@
+package com.cybersicilian.exile.compat;
+
+import com.bawnorton.mixinsquared.api.MixinCanceller;
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * Cancels each third-party mixin that a {@link CompatPatch} replaces, while that patch is active. The cases so far:
+ *
+ * <ul>
+ *   <li>Immersive Portals {@code @Overwrite}s {@code ChunkMap.TrackedEntity.updatePlayer} with an empty body and tracks
+ *       entities in its own {@code ip_updateEntityTrackingStatus}, so Sable's {@code TrackedEntityMixin} (a redirect
+ *       inside {@code updatePlayer}) cannot apply and the server crashes the first time an entity is tracked.
+ *   <li>Immersive Portals {@code @Overwrite}s {@code Player.canPlayerFitWithinBlocksAndEntitiesWhen} at priority 1000,
+ *       and Mixin refuses Sable's same-priority {@code player_standup.PlayerMixin} wrap inside it, so the client
+ *       crashes at start-up.
+ * </ul>
+ *
+ * Our replacement mixin in each case does the same job at a priority above Immersive Portals'.
+ */
+public final class CompatCanceller implements MixinCanceller {
+    @Override
+    public boolean shouldCancel(List<String> targetClassNames, String mixinClassName) {
+        String name = mixinClassName.replace('/', '.');
+        return Arrays.stream(CompatPatch.values())
+                .anyMatch(p -> p.replaces().filter(name::equals).isPresent() && p.active());
+    }
+}

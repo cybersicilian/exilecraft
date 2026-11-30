@@ -1,0 +1,217 @@
+"""The alchemy roster's second wave (Ian, 29 Nov 2026: "I want A TON of stuff ... dozens of potions and options").
+
+Imported by gen_alchemy.py. It adds every Terraria potion the first roster dropped (Genderchange: Turnabout; Red Potion:
+Ruddle), the brews Ian picked from the first proposals, and dozens more, each with one verb no other brew has and a
+system it plugs into. It also adds three bases, each its own map: brine (the sea), milk (tonics for animals) and
+gravewater (thrown curses, where restorative excess curdles instead of toxic).
+
+Effects that vanilla can already do (mob effects, attribute modifiers) work as soon as the data loads. "custom" effects
+are recorded on the player for their own system to read (AlchemyEffects.level); "instant" actions the build doesn't
+know yet cue a refusal. Both are tracked as issues until their systems read them.
+"""
+
+# Extra bases: id -> map settings. Nodes on these maps are only their own (unlike tincture, which holds water's too).
+BASES = {
+    "brine": dict(act=1, radius=10, scale=1.5, fill="#exile_core:alchemy_bases/brine",
+                  comment="Brine base (Act 1, sea water): brews for the sea, boats and fishing.",
+                  curdles=[(-5, -5, 1.4), (-7.5, -2, 1.1), (2, -7.5, 1.0)]),
+    "milk": dict(act=1, radius=10, scale=1.5, fill="#exile_core:alchemy_bases/milk",
+                 comment="Milk base (Act 1): tonics fed or splashed on animals, for husbandry.",
+                 curdles=[(-5, -5, 1.4), (-2.5, -7.5, 1.1), (-7.5, -2.5, 1.1)]),
+    "gravewater": dict(act=5, radius=14, scale=1.7, fill="#exile_core:alchemy_bases/gravewater",
+                       comment="Gravewater base (Act 5, water from the Dissonance's edge): thrown curses and dark draughts. "
+                               "Here restorative excess curdles, so the patches sit north.",
+                       curdles=[(0, 8, 1.6), (4.5, 9.5, 1.3), (-4.5, 9.5, 1.3), (8, 4, 1.1)]),
+}
+
+# id: (placeholder items, legs, element, display name). Existing species or drops; none is single-use.
+INGREDIENTS = {
+    "nautilus_shell": (["minecraft:nautilus_shell"], [(-1, 1.5), (0.5, 1)], None, "Nautilus shell"),
+    "ink_sac": (["minecraft:ink_sac"], [(-1, -1), (-0.5, -0.5)], None, "Ink sac"),
+    "phantom_membrane": (["minecraft:phantom_membrane"], [(-2, 0.5), (0.5, 0.5)], None, "Phantom membrane"),
+    "silver_dust": (["#c:dusts/silver", "#c:nuggets/silver"], [(0, 1.5), (1, -0.5)], None, "Silver dust"),
+    "spider_silk": (["minecraft:string", "minecraft:cobweb"], [(-1, 0), (0, -0.5)], None, "Spider silk"),
+}
+
+D, F, C = "draught", "flask", "coating"
+
+
+def att(id_, amount, op="add_value"):
+    return dict(id=id_, amount=amount, operation=op)
+
+
+def add(eff, ing):
+    ing.update(INGREDIENTS)
+    flask = dict(seconds=20, charges=3)
+
+    # -- completing Terraria
+    eff("turnabout_draught", D, 2, ["meadowsweet", "chime_lily"], "Turnabout tonic",
+        "Splashed on a penned or tamed animal: it flips the animal's sex, so a breeding line never stalls (Terraria: Genderchange)",
+        instant="turnabout", base="milk")
+    eff("ruddle", D, 3, ["gravebell", "cinderbloom"], "Ruddle",
+        "Deep in the curdle field: three random draughts at once, outside tolerance, and three banes (Terraria: Red Potion)",
+        instant="ruddle", at=(-7.2, -7.2))
+
+    # -- the body and its needs (water, tincture)
+    eff("purging_draught", D, 1, ["yarrow", "bone_ash"], "Purging draught", "Clears poison and venom", instant="purge")
+    eff("vigil_draught", D, 1, ["coffee_beans", "nightlace"], "Vigil draught",
+        "Holds off the need to sleep through one night; you sleep longer the next", seconds=600, custom=True)
+    eff("clearbreath_draught", D, 3, ["kelp", "lichen"], "Clearbreath draught",
+        "Polluted air builds no lung sickness", seconds=480, custom=True)
+    eff("earthing_draught", D, 3, ["quicklime", "chime_lily"], "Earthing draught",
+        "Working Resonance machines builds no Resonance sickness", seconds=480, custom=True)
+    eff("springheel_draught", D, 1, ["rabbit_foot", "deer_sinew"], "Springheel draught", "Jump higher",
+        seconds=300, mob_effect="minecraft:jump_boost")
+    eff("goatstep_draught", D, 1, ["goat_horn", "deer_sinew"], "Goatstep draught", "Step up full blocks without jumping",
+        seconds=300, attribute=att("minecraft:generic.step_height", 0.6))
+    eff("surefoot_draught", D, 1, ["deer_sinew", "bone_ash"], "Surefoot draught",
+        "Full speed through mud, snow, soul sand and bushes", seconds=300, attribute=att("minecraft:generic.movement_efficiency", 1.0))
+    eff("prowlers_draught", D, 2, ["nightlace", "deer_sinew"], "Prowler's draught", "Sneak at nearly walking speed",
+        seconds=300, attribute=att("minecraft:player.sneaking_speed", 0.4))
+    eff("moonstep_draught", D, 4, ["starmoss", "chicken_feather"], "Moonstep draught", "Half gravity: long, floating jumps",
+        seconds=180, attribute=att("minecraft:generic.gravity", -0.04))
+    eff("shrinking_draught", D, 3, ["truffle", "eel_slime"], "Shrinking draught", "Shrink to half size, to fit through one-block gaps",
+        seconds=180, attribute=att("minecraft:generic.scale", -0.5, "add_multiplied_base"))
+    eff("growing_draught", D, 5, ["truffle", "goat_milk"], "Growing draught", "Grow half again: longer reach and stride, a bigger target",
+        seconds=180, attribute=att("minecraft:generic.scale", 0.5, "add_multiplied_base"))
+
+    # -- senses and the world
+    eff("stillwing_draught", D, 1, ["meadowsweet", "glow_berries"], "Stillwing draught",
+        "Critters and bugs don't flee from you, so you can catch them by hand or net", seconds=300, custom=True)
+    eff("dowsing_draught", D, 1, ["rainleaf", "copperleaf"], "Dowsing draught",
+        "Groundwater and springs show through the ground within 32 blocks", seconds=300, custom=True)
+    eff("weatherglass_draught", D, 1, ["rainleaf", "starmoss"], "Weatherglass draught",
+        "Shows the next weather and how many days until the season turns", seconds=180, custom=True)
+    eff("lodestar_draught", D, 2, ["magnetite_dust", "sunwort"], "Lodestar draught",
+        "Your bed and the place you last died show as stars on the horizon", seconds=480, custom=True)
+    eff("mothlight_draught", D, 2, ["glow_berries", "honey"], "Mothlight draught",
+        "Lingering at night: moths and other critters gather to the cloud", seconds=240, custom=True)
+    eff("hive_draught", D, 1, ["honey", "bramble_berries"], "Hive draught",
+        "Bees follow you and pollinate what you walk past", seconds=300, custom=True, base="milk")
+    eff("quench", D, 1, ["kelp", "frostspine"], "Quench", "Puts out fire on you and every fire around you", instant="quench")
+    eff("bats_draught", D, 4, ["sculk_bloom", "glow_berries"], "Bat's draught",
+        "Darkness can't take your sight: the Warden's pulse and black caves leave you clear-eyed", seconds=300, custom=True)
+    eff("empath_draught", D, 2, ["chime_lily", "honey"], "Empath draught",
+        "Read a townsperson's mood and wants at a glance", seconds=300, custom=True)
+    eff("starwatch_draught", D, 2, ["starmoss", "fallen_star"], "Starwatch draught",
+        "Shows where tonight's fallen stars will land", seconds=480, custom=True)
+    eff("bloodhound_draught", D, 2, ["raw_meat", "nightlace"], "Bloodhound draught",
+        "Creatures you've hit leave a trail you can follow", seconds=300, custom=True)
+    eff("coaxing_draught", D, 2, ["rainleaf", "bone_ash"], "Coaxing draught",
+        "Splashed on a keystone herb: it blooms now, whatever the hour or weather", instant="coax")
+    eff("silvertongue_draught", D, 2, ["gold_dust", "chime_lily"], "Silvertongue draught",
+        "Merchants offer you better prices", seconds=300, custom=True)
+    eff("scholars_draught", D, 3, ["starmoss", "coffee_beans"], "Scholar's draught",
+        "Skills train a quarter faster", seconds=480, custom=True)
+    eff("stainwash_draught", D, 4, ["yarrow", "pearl"], "Stainwash draught", "Clears your spell stains", instant="stain_wash")
+
+    # -- flask properties
+    eff("quickhand", F, 2, ["coffee_beans", "rabbit_foot"], "Quickhand flask", "Swing faster",
+        attribute=att("minecraft:generic.attack_speed", 0.15, "add_multiplied_total"), **flask)
+    eff("lunge", F, 3, ["deer_sinew", "cogvine"], "Lunge flask", "Reach a block farther in melee",
+        attribute=att("minecraft:player.entity_interaction_range", 1.0), **flask)
+    eff("bulwark", F, 3, ["armadillo_scute", "goat_horn"], "Bulwark flask", "Shield blocks cost no stamina", custom=True, **flask)
+    eff("draw", F, 3, ["chicken_feather", "deer_sinew"], "Draw flask", "Bows and crossbows draw twice as fast", custom=True, **flask)
+    eff("second_wind", F, 2, ["rabbit_foot", "honey"], "Second-wind flask", "Each kill refills your stamina", custom=True, **flask)
+    eff("adrenal", F, 4, ["coffee_beans", "ember_pepper"], "Adrenal flask", "Adrenaline builds twice as fast", custom=True, **flask)
+    eff("bloodrage", F, 5, ["ember_pepper", "raw_meat"], "Bloodrage flask", "The lower your health, the faster you swing",
+        custom=True, **flask)
+    eff("bark", F, 3, ["armadillo_scute", "frostspine"], "Bark flask", "Take a fifth less damage",
+        mob_effect="minecraft:resistance", **flask)
+    eff("ward", F, 2, ["quicklime", "honey"], "Ward flask", "Two hearts of shielding", mob_effect="minecraft:absorption", **flask)
+    eff("focus", F, 3, ["chime_lily", "frostspine"], "Focus flask", "Hits don't break your concentration", custom=True, **flask)
+
+    # -- brine: the sea
+    B = dict(base="brine")
+    eff("saltblood_draught", D, 1, ["kelp", "salmon_roe"], "Saltblood draught", "Drink sea water as if it were fresh",
+        seconds=600, custom=True, **B)
+    eff("chum", D, 1, ["raw_meat", "salmon_roe"], "Chum",
+        "Thrown into water: fish gather there and bite fast for three minutes", instant="chum", **B)
+    eff("tailwind_draught", D, 3, ["chicken_feather", "nautilus_shell"], "Tailwind draught",
+        "Boats and gliders go faster, with the wind at your back", seconds=300, custom=True, **B)
+    eff("coral_bloom", D, 2, ["bone_ash", "nautilus_shell"], "Coral bloom", "Splash: dead coral nearby comes back to life",
+        instant="coral_bloom", **B)
+    eff("inkcloud", D, 2, ["ink_sac", "kelp"], "Inkcloud", "Thrown: blinds everything in the cloud",
+        seconds=8, mob_effect="minecraft:blindness", **B)
+    eff("divers_draught", D, 4, ["nautilus_shell", "kelp"], "Diver's draught",
+        "See clearly, breathe and mine at full speed underwater", seconds=300, mob_effect="minecraft:conduit_power", **B)
+
+    # -- milk: tonics for animals
+    M = dict(base="milk")
+    eff("broody_tonic", D, 1, ["chicken_feather", "sunwort"], "Broody tonic",
+        "Splashed on hens and ducks: they lay every few minutes for a day", instant="broody", **M)
+    eff("fattening_tonic", D, 1, ["earthworm", "goat_milk"], "Fattening tonic", "Splash: young animals nearby grow up at once",
+        instant="grow_up", **M)
+    eff("placid_tonic", D, 2, ["meadowsweet", "frostspine"], "Placid tonic", "Splash: angry animals nearby forget you",
+        instant="placid", **M)
+    eff("molting_tonic", D, 2, ["bone_ash", "rabbit_foot"], "Molting tonic",
+        "Splash: animals nearby shed a drop now (wool, feathers, scutes, horn), unharmed", instant="molt", **M)
+    eff("bellwether_tonic", D, 2, ["goat_horn", "honey"], "Bellwether tonic",
+        "Fed to one animal: its herd follows it, so one lead moves them all", instant="bellwether", **M)
+
+    # -- gravewater: thrown curses and dark draughts (mob effects land on every creature a thrown brew hits)
+    G = dict(base="gravewater")
+    eff("mire_curse", D, 5, ["lichen", "eel_slime"], "Mire curse", "Thrown: everything in the cloud wades as if through mud",
+        seconds=10, mob_effect="minecraft:slowness", **G)
+    eff("gloom_curse", D, 5, ["ink_sac", "sculk_bloom"], "Gloom curse", "Thrown: darkness closes over everything in the cloud",
+        seconds=12, mob_effect="minecraft:darkness", **G)
+    eff("ooze_curse", D, 5, ["eel_slime", "pitcher_plant_fluid"], "Ooze curse", "Thrown: struck creatures burst into slimes when they die",
+        seconds=30, mob_effect="minecraft:oozing", **G)
+    eff("web_curse", D, 5, ["spider_silk", "gravebell"], "Web curse", "Thrown: struck creatures leave cobwebs where they die",
+        seconds=30, mob_effect="minecraft:weaving", **G)
+    eff("swarm_curse", D, 5, ["lichen", "scorpion_venom"], "Swarm curse", "Thrown: struck creatures spill silverfish when hit",
+        seconds=30, mob_effect="minecraft:infested", **G)
+    eff("gust_curse", D, 5, ["chicken_feather", "gravebell"], "Gust curse", "Thrown: struck creatures burst into a blast of wind when they die",
+        seconds=30, mob_effect="minecraft:wind_charged", **G)
+    eff("levity_curse", D, 6, ["phantom_membrane", "gravebell"], "Levity curse", "Thrown: lifts everything in the cloud off the ground",
+        seconds=4, mob_effect="minecraft:levitation", **G)
+    eff("binding_curse", D, 6, ["goat_horn", "shardglass_dust"], "Binding curse",
+        "Thrown: struck creatures can't teleport (Endermen, rift-walkers)", seconds=30, custom=True, **G)
+    eff("lichs_draught", D, 6, ["gravebell", "bone_ash"], "Lich's draught", "The undead take you for one of their own",
+        seconds=180, custom=True, **G)
+    eff("soulsight_draught", D, 5, ["sculk_bloom", "starmoss"], "Soulsight draught", "See souls, spirits and the paths of the dead",
+        seconds=300, custom=True, **G)
+
+    # -- coatings (oil)
+    eff("rime_oil", C, 2, ["frostspine", "polar_bear_fat"], "Rime oil", "Hits chill: the target slows and loses body heat",
+        hits=20, on_hit=dict(mob_effect="minecraft:slowness", seconds=4))
+    eff("numbing_oil", C, 3, ["copperleaf", "eel_slime"], "Numbing oil", "Hits numb the struck limb, so its next attack lands weak",
+        hits=20, on_hit=dict(custom=True))
+    eff("sapping_oil", C, 4, ["nightlace", "mercury"], "Sapping oil", "Hits drain a caster's mana", hits=20, on_hit=dict(custom=True))
+    eff("hooked_oil", C, 3, ["goat_horn", "cogvine"], "Hooked oil", "Hits pull the target toward you", hits=20, on_hit=dict(custom=True))
+    eff("shatter_oil", C, 2, ["quicklime", "crater_beetle_shell"], "Shatter oil", "Hits knock a shield down for three seconds",
+        hits=20, on_hit=dict(custom=True))
+    eff("tracer_oil", C, 1, ["glow_ink", "glow_berries"], "Tracer oil", "Hits make the target glow through walls",
+        hits=30, on_hit=dict(mob_effect="minecraft:glowing", seconds=30))
+    eff("silver_oil", C, 2, ["silver_dust", "frostspine"], "Silver oil", "Hits bite the undead harder (silver's bane)",
+        hits=20, on_hit=dict(custom=True))
+    eff("sleep_oil", C, 3, ["phantom_membrane", "meadowsweet"], "Sleep oil",
+        "Three hits put a beast to sleep, for taming or penning", hits=12, on_hit=dict(custom=True))
+
+    # -- the far regions
+    eff("rainmaker", D, 8, ["fulgurium_reagent", "rainleaf"], "Rainmaker",
+        "Rain over the land for three minutes, so Rainleaf blooms and fields drink", instant="rainmaker", far="fulgurium")
+    eff("stormproof_draught", D, 9, ["fulgurium_reagent", "magnetite_dust"], "Stormproof draught",
+        "Lightning can't hurt you, and a strike charges your gear", seconds=300, custom=True, far="fulgurium")
+    eff("clearsight_draught", D, 8, ["prismium_reagent", "blind_cave_fish_eye"], "Clearsight draught",
+        "See invisible and veiled creatures, and through illusions", seconds=240, custom=True, far="prismium")
+    eff("mirage_draught", D, 8, ["prismium_reagent", "glow_ink"], "Mirage draught",
+        "Leaves a double made of light where you stood; creatures chase it for ten seconds", instant="mirage", far="prismium")
+    eff("kindle_draught", D, 8, ["pyrrhium_reagent", "ember_pepper"], "Kindle draught",
+        "You count as a lit fire: kegs, cauldrons, kilns and frosted crops near you get your heat", seconds=480, custom=True,
+        far="pyrrhium")
+    eff("ashen", F, 9, ["pyrrhium_reagent", "cinderbloom"], "Ashen flask",
+        "Once, a killing blow sets you alight instead and leaves you standing at one heart", seconds=60, charges=3, custom=True,
+        far="pyrrhium")
+    eff("starfire", F, 9, ["pyrrhium_reagent", "blaze_powder"], "Starfire flask", "Your hits leave starfire that water can't put out",
+        custom=True, far="pyrrhium", **flask)
+    eff("recoil", F, 9, ["tensium_reagent", "goat_horn"], "Recoil flask",
+        "Knockback you take is stored, and released into your next hit", custom=True, far="tensium", **flask)
+    eff("stride_draught", D, 8, ["tensium_reagent", "rabbit_foot"], "Stride draught", "Double-tap a direction to dash",
+        seconds=240, custom=True, far="tensium")
+    eff("anchor_draught", D, 8, ["nullium_reagent", "quicklime"], "Anchor draught",
+        "Nothing can teleport you: not Endermen, rifts or a Scatter draught", seconds=300, custom=True, far="nullium")
+    eff("attune_draught", D, 8, ["resonium_reagent", "chime_lily"], "Attune draught",
+        "Every school of spell counts as your strongest", seconds=240, custom=True, far="resonium")
+    eff("overflow", F, 9, ["resonium_reagent", "starmoss"], "Overflow flask", "Mana past your maximum is kept, up to half again",
+        custom=True, far="resonium", **flask)

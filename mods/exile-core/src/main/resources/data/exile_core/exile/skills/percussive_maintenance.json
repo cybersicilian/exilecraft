@@ -1,0 +1,79 @@
+{
+  "skill": "percussive_maintenance",
+  "area": "odd",
+  "discovered": "New skill: Percussive Maintenance. Have you tried hitting it?",
+  "trained_by": "hitting a broken-down machine and it starting again (a hit on a block in the breakdown state). Engineering still trains on proper repairs.",
+  "stations": "None",
+  "root": {
+    "name": "Percussive Maintenance",
+    "text": "Free: names Percussive Maintenance as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "percussive_maintenance.chance_thump_works",
+      "at99": 0.3,
+      "text": "chance a thump works"
+    },
+    {
+      "stat": "percussive_maintenance.harm_machine_thump",
+      "at99": 0.5,
+      "text": "less harm to the machine when a thump fails"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Good Thump: one hit in three gets a broken machine running for a minute"
+    },
+    {
+      "level": 45,
+      "text": "Sweet Spot: a broken machine shows the one place to hit it"
+    },
+    {
+      "level": 70,
+      "text": "Kick Start: a stalled shaft or a cold engine starts with a kick"
+    },
+    {
+      "level": 99,
+      "text": "Fixed It: a machine you thump back to life stays fixed until its next breakdown"
+    }
+  ],
+  "branches": [
+    {
+      "id": "wrench_monkey",
+      "name": "Wrench Monkey",
+      "nodes": [
+        {
+          "id": "rattle_test",
+          "name": "Rattle Test",
+          "text": "hit a machine to hear whether it's about to break down",
+          "level": 15
+        },
+        {
+          "id": "jiggle_the_handle",
+          "name": "Jiggle the Handle",
+          "text": "a jammed door, hopper or chute frees with a jiggle",
+          "level": 30
+        },
+        {
+          "id": "sympathetic_tap",
+          "name": "Sympathetic Tap",
+          "text": "a thump on one machine restarts every broken one linked to it by shaft or belt",
+          "level": 50
+        },
+        {
+          "id": "spite_fix",
+          "name": "Spite Fix",
+          "text": "a machine that broke on you twice in a day always takes a thump",
+          "level": 70
+        },
+        {
+          "id": "hammer_time",
+          "name": "Hammer Time",
+          "text": "a hit with a hammer gets a broken machine running at full speed for a minute",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "ingredients": [
+    {
+      "item": "minecraft:acacia_wood"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "minecraft:stripped_acacia_wood"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "exile_tinkers:bark_strip"
+      }
+    }
+  ],
+  "sound": {
+    "sound_id": "minecraft:item.axe.strip"
+  },
+  "tool": [
+    {
+      "action": "axe_strip",
+      "type": "farmersdelight:item_ability"
+    },
+    {
+      "tag": "minecraft:axes"
+    }
+  ],
+  "type": "farmersdelight:cutting"
+}

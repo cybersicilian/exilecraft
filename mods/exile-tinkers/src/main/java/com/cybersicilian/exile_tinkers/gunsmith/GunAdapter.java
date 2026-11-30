@@ -1,0 +1,21 @@
+package com.cybersicilian.exile_tinkers.gunsmith;
+
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * One gun mod's side of gunsmithing, a thin adapter in {@code compat/} registered only when that mod is loaded
+ * ({@link Gunsmith#register}). The core path (plans, builds, the vise) never names a gun mod.
+ */
+public interface GunAdapter {
+    /** Whether the stack is one of this mod's guns. */
+    boolean handles(ItemStack gun);
+
+    /**
+     * The gun was just built (or rebuilt). A mod that reads per-stack numbers from the stack writes them here, from
+     * {@link GunBuild#scale()} and the forms' {@link GunBuild#effects()}; one that asks at fire time (an event) need
+     * not.
+     */
+    default void built(ItemStack gun, GunBuild build, HolderLookup.Provider registries) {
+    }
+}

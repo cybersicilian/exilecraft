@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "exile_wilderness:chalk_wall",
+    "exile_wilderness:polished_chalk_wall",
+    "exile_wilderness:chalk_brick_wall"
+  ]
+}

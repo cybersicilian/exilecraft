@@ -1,0 +1,75 @@
+# Accessories
+
+Terraria-style accessories: many of them, worth hunting, worn in generic slots, rolling Apotheosis affixes, and
+joined by combinations (Ian, 28 and 29 Nov 2026; design document, Accessories). This is how the pack does it and how
+to add to it.
+
+## Slots
+
+| Slot | Holds | Size |
+| --- | --- | --- |
+| Accessory pool (`curio`) | every accessory of every mod: rings, necklaces, belts, charms, hats, gloves, shoes, goggles | 3, growing to 6 |
+| Back (`back`) | one backpack, or wings (the elytra): fly or carry. The Paraglider is held, not worn | 1 |
+| Spellbook (`spellbook`) | Iron's spell book (its casting reads only this slot) | 1 |
+| Armour (head, chest, legs, feet) | armour only: any `ArmorItem` (Tinkers' armour too) and `#exile_core:worn_as_armor` | 4 |
+
+- An item fits the pool when any mod tags it for any Curios slot kind, except the kinds that keep their own slot
+  (`AccessoryPool.OWN_SLOTS`: back, spellbook, the hidden parts slot, Neo Vitae's armour sockets). No retagging is
+  needed for a new mod. `#exile_core:accessories` adds an item; `#exile_core:not_accessories` keeps one out.
+- The per-kind slots mods give the player are taken off by data that `tools/accessories/gen_slots.py` writes into
+  `datapacks/exile-progression/data/<mod>/curios/entities/`. Mobs keep theirs (Artifacts' zombies still wear
+  artifacts). Re-run it when a mod is added: `python3 tools/accessories/gen_slots.py` (`--check` in CI).
+- Some mods give an accessory's stats only in the slot it was made for (Iron's rings only in `ring`). In the pool it
+  also gets what it would give in its own kind of slot (`compat/CuriosPool`), so nothing is lost by the move.
+- Using an equippable thing that isn't armour (Create's goggles, a pumpkin) puts it in a free pool slot. Armour slots
+  refuse it, placed or shift-clicked (`accessory/ArmorSlots`).
+
+## Affixes
+
+Accessories are an Apotheosis loot category, `exile_tinkers:accessory` (`mods/exile-tinkers/.../bridge/AccessoryCategory`):
+every item that fits the pool, plus `#exile_tinkers:accessories`, minus `#exile_tinkers:no_affixes` (wireless terminals,
+portable cells, Botania's cosmetics). They roll rarity and a small stat line, take gems and reforge like gear. Affixes
+count only while worn, in the pool or as a combined accessory's part: the category's slot group is those two Curios
+slots, registered with Apothic Attributes. Affixes: `data/exile_tinkers/affixes/accessory/attribute/` (hearty, swift,
+lucky, steady, reaching, surefooted, deep breath, quarrying).
+
+## Combinations
+
+Two or more finished accessories and a cost become one accessory that fills one slot and does what all its parts did,
+as in Terraria. Worked on the crafting stump's grid (it is a crafting recipe; a three-part combination needs a third
+cell open). The first part is the host: the result is that accessory, keeping its affixes, gems and look, named for the
+combination and listing its parts in the tooltip. Combinations chain: a part can be a combination's id.
+
+```json
+{"type": "exile_core:accessory_combo", "combo": "exile_core:combo/skyhopper_boots",
+ "parts": ["artifacts:bunny_hoppers", "artifacts:cloud_in_a_bottle"],
+ "cost": [{"item": "exile_commons:silver_coin"}, {"tag": "c:ingots/electrum"}]}
+```
+
+The cost is a coin of the act and a part from the tier both came from (Act 1 brass plate, Act 2 electrum, Act 3
+bronze, Act 4 Scorchsteel, Act 5 cobalt). The name goes in Exile Core's lang as `combo.exile_core.combo.<name>`.
+Recipes: `datapacks/exile-progression/data/exile_core/recipe/combo/` (13 so far).
+
+How the parts keep working: each part of a worn combined accessory is worn as a mirror in a hidden Curios slot
+(`fused`: no screen shows it, only mirrors fit it, and it is destroyed on death, never dropped). Every mod that looks
+among worn accessories for its own finds the mirror and runs it. The combined accessory is the truth; whatever happens
+to a mirror (wear, a part used up) is written back to it first (`libs/exile-rules/.../accessory/Mirrors`,
+`compat/CuriosFusedMirrors`). A combination can't be taken apart, as in Terraria.
+
+## Jewelry
+
+Rings, pendants and circlets are accessories the player builds from Tinkers parts on the assembly bench. Their gems are set at the vise, and a jewel can be a part in a combination ([gemcutting-and-jewelry.md](gemcutting-and-jewelry.md), #684).
+
+## Content
+
+Artifacts (MIT) gives about 45 Terraria-style accessories found in loot, campsites and mimics; their acts, cuts and
+gates are `docs/progression/ledger/accessories.csv`. Cut: Everlasting Beef and Eternal Steak (infinite food), Golden
+Hook (vanilla XP), Pickaxe Heater (skips ore processing). The pack's other mods add about 120 more (Botania, Ars, Iron's,
+Neo Vitae, Twilight, ParCool, Create).
+
+## Known limits
+
+- Artifacts rolls any artifact in any chest it injects into; loot is not yet split by act (#418).
+- A mod that reads its accessory from one named slot only, beyond stats, loses that behaviour in the pool. Checked by
+  scanning every jar for Curios lookups by slot name: only Iron's spellbook (kept) and TFMG's multimeter belt display.
+- If a mod later adds the Accessories mod (with its Curios compatibility layer), Artifacts may switch to it; re-check.

@@ -1,0 +1,28 @@
+{
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "tag": "c:ingots/steel"
+    },
+    {
+      "item": "create:mechanical_piston"
+    },
+    {
+      "tag": "c:slimeball/ichor"
+    },
+    {
+      "tag": "c:slimeball/ichor"
+    }
+  ],
+  "result": "tconstruct:multishot",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/ranged/crossbows"
+  },
+  "type": "tconstruct:modifier"
+}

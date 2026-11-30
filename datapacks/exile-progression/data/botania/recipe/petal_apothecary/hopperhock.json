@@ -1,0 +1,30 @@
+{
+  "ingredients": [
+    {
+      "tag": "botania:petals/gray"
+    },
+    {
+      "tag": "botania:petals/gray"
+    },
+    {
+      "tag": "botania:petals/light_gray"
+    },
+    {
+      "tag": "botania:petals/light_gray"
+    },
+    {
+      "item": "botania:redstone_root"
+    },
+    {
+      "tag": "c:dusts/resonium"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "botania:hopperhock"
+  },
+  "reagent": {
+    "tag": "botania:seed_apothecary_reagent"
+  },
+  "type": "botania:petal_apothecary"
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "exile_frontier:block/cut_forge_stone"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "entity": "naturalist:piranha",
+  "kind": "monster",
+  "act": 1,
+  "level": 10,
+  "habitat": [
+    "#c:is_jungle",
+    "#minecraft:is_jungle",
+    "minecraft:lush_caves"
+  ],
+  "drops": "naturalist:entities/piranha",
+  "lore": "exile_core.bestiary.naturalist.piranha.lore",
+  "behaviour": "exile_core.bestiary.naturalist.piranha.behaviour",
+  "weaknesses": [
+    "lightning"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "_comment": "Old currencies on other mods' merchants become coins at these rates (copper per item; 100 copper = 1 silver). MerchantCoins (#640).",
+  "currency": {
+    "minecraft:emerald": 100,
+    "minecraft:emerald_block": 900
+  }
+}

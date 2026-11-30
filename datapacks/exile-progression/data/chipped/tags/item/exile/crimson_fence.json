@@ -1,0 +1,22 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwfences:crimson_horse_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:crimson_picket_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:crimson_stockade_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:crimson_wired_fence",
+      "required": false
+    },
+    "minecraft:crimson_fence"
+  ]
+}

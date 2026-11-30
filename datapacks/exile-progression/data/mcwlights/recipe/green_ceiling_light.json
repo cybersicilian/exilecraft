@@ -1,0 +1,24 @@
+{
+  "group": "ceiling_light",
+  "key": {
+    "F": {
+      "tag": "minecraft:wooden_fences"
+    },
+    "L": {
+      "item": "minecraft:glowstone"
+    },
+    "W": {
+      "item": "minecraft:green_wool"
+    }
+  },
+  "pattern": [
+    " F ",
+    "WLW",
+    "WWW"
+  ],
+  "result": {
+    "count": 6,
+    "id": "mcwlights:green_ceiling_light"
+  },
+  "type": "minecraft:crafting_shaped"
+}

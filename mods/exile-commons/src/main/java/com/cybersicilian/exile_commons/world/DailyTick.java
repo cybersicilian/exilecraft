@@ -1,10 +1,22 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile.rules.automata.Automaton;
 import com.cybersicilian.exile_commons.ExileCommons;
+import com.cybersicilian.exile_core.automata.Automata;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
 import com.cybersicilian.exile_commons.town.Profession;
+import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.town.Migration;
+import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import com.cybersicilian.exile_commons.resident.ResidentDefinition;
+import com.cybersicilian.exile_commons.resident.ResidentDefinitions;
+import com.cybersicilian.exile_commons.resident.SpecialistArrivals;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.BiPredicate;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import com.cybersicilian.exile_commons.town.Settlement;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +43,10 @@ public final class DailyTick {
     public static CommodityRegistry goods = CommodityRegistry.defaults();
     public static Map<String, Profession> professions = Profession.defaults();
     public static int serverCap = ChunkKeeping.DEFAULT_SERVER_CAP;
+    /** Allows a content mod to supply its own progression flags without Commons depending on it. */
+    public static void setArrivalFlagPredicate(BiPredicate<ServerLevel, String> predicate) {
+        SpecialistArrivals.setFlagPredicate(predicate);
+    }
 
     private DailyTick() {
     }
@@ -41,8 +57,17 @@ public final class DailyTick {
         if (server.getTickCount() % 20 != 0) {
             return;
         }
-        long day = server.overworld().getDayTime() / 24000L;
         SettlementData data = SettlementData.get(server);
+        for (SettlementData.Town town : data.towns()) {
+            level(server, town.dimension).ifPresent(l -> {
+                spawnPending(l, data, town);
+                if (server.getTickCount() % 1200 == 0) {
+                    TownRooms.refresh(l, town);
+                    data.setDirty();
+                }
+            });
+        }
+        long day = server.overworld().getDayTime() / 24000L;
         if (data.lastDay() < 0) {
             data.setLastDay(day);
             return;
@@ -59,14 +84,148 @@ public final class DailyTick {
 
     public static void runDay(MinecraftServer server, SettlementData data, long day) {
         for (SettlementData.Town town : data.towns()) {
-            Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID);
+            Optional<ServerLevel> world = level(server, town.dimension);
+            world.ifPresent(l -> {
+                town.settlement.guards = guards(l, town);
+                com.cybersicilian.exile_commons.resident.CoreArrivals.survey(l, town);
+            });
+            Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
+                    () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
+            world.ifPresent(l -> {
+                spawnPending(l, data, town);
+                report.migrant().ifPresent(id -> migrate(l, data, town, id));
+                dress(l, town);
+            });
             if (report.tierChanged()) {
                 ExileCommons.LOG.info("{} is now a {}", town.settlement.name, report.tier());
             }
             ensureTownClaim(server, data, town, day);
         }
+        data.stepLinks();
         upkeep(server, data);
+        economyDay(server, data, day);
         data.setDirty();
+    }
+
+    /** Counts the coin in circulation, moves the server's price level and hands it to every market. */
+    static void economyDay(MinecraftServer server, SettlementData data, long day) {
+        var params = com.cybersicilian.exile_commons.economy.EconomyData.inflation();
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) see(data, p, day);
+        var report = data.economy().day(params, data.census(goods.all(), params.holdDays()), day);
+        com.cybersicilian.exile_commons.economy.Market.setPriceLevel(report.level());
+        if (Math.abs(report.inflation()) >= 0.005) {
+            ExileCommons.LOG.info("Price level {} ({}{}% today; money {}, demand {})",
+                    String.format(java.util.Locale.ROOT, "%.3f", report.level()), report.inflation() >= 0 ? "+" : "",
+                    String.format(java.util.Locale.ROOT, "%.1f", report.inflation() * 100), Coins.format(report.money()),
+                    Coins.format(Math.round(report.demand())));
+        }
+    }
+
+    /** Notes what a player holds, so their purse counts toward the money supply while they're offline too. */
+    static void see(SettlementData data, ServerPlayer p, long day) {
+        data.economy().see(p.getUUID(), com.cybersicilian.exile_core.purse.Purse.balance(p),
+                com.cybersicilian.exile_core.skills.ExileSkills.progress(p).characterLevel(), day);
+    }
+
+    @SubscribeEvent
+    public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        SettlementData data = SettlementData.get(p.getServer());
+        see(data, p, p.getServer().overworld().getDayTime() / 24000L);
+        data.setDirty();
+    }
+
+    /** Powered guard golems standing in town (loaded ones only; an unloaded town keeps no watch). */
+    static int guards(ServerLevel level, SettlementData.Town town) {
+        if (!level.hasChunkAt(town.center)) return 0;
+        return level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+                new net.minecraft.world.phys.AABB(town.center).inflate(SettlementData.TOWN_RADIUS),
+                m -> town.contains(level, m.blockPosition()) && Automata.powered(m)
+                        && Automata.duty(m).orElse(null) == Automaton.Duty.GUARD).size();
+    }
+
+    private static void spawnPending(ServerLevel level, SettlementData data, SettlementData.Town town) {
+        if (!level.hasChunkAt(town.center)) return;
+        for (Townsperson person : town.settlement.people) {
+            if (!person.spawnPending) continue;
+            // If a save happened between entity creation and marking the ledger, do not duplicate it.
+            if (level.getEntity(person.id) != null) {
+                person.spawnPending = false;
+                data.setDirty();
+                continue;
+            }
+            TownspersonEntity entity = CommonsRegistries.TOWNSPERSON.get().create(level);
+            if (entity == null) continue;
+            entity.setVillage(town.village);
+            if (person.specialist != null) {
+                ResourceLocation id = ResourceLocation.tryParse(person.specialist);
+                ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
+                if (def == null) continue;
+                entity.become(id, def, town.center);
+                person.profession = def.profession().orElse(null);
+            } else {
+                entity.setHome(town.center);
+                entity.setOutfit(person.profession);
+                entity.setChild(person.isChild(town.settlement.day));
+            }
+            entity.setUUID(person.id);
+            entity.moveTo(town.center.getX() + 0.5, town.center.getY(), town.center.getZ() + 0.5, 0, 0);
+            if (level.addFreshEntity(entity)) {
+                person.spawnPending = false;
+                data.setDirty();
+            }
+        }
+    }
+
+    /** Loaded townspeople wear the trade the ledger gave them today (specialists keep their own skins), and grow up. */
+    private static void dress(ServerLevel level, SettlementData.Town town) {
+        for (Townsperson person : town.settlement.people) {
+            if (person.isSpecialist()) continue;
+            if (level.getEntity(person.id) instanceof TownspersonEntity entity) {
+                entity.setOutfit(person.profession);
+                entity.setChild(person.isChild(town.settlement.day)); // comes of age at dawn
+            }
+        }
+    }
+
+    private static void migrate(ServerLevel level, SettlementData data, SettlementData.Town from, UUID id) {
+        if (!(level.getEntity(id) instanceof TownspersonEntity entity)) return;
+        List<Migration.Place> places = new ArrayList<>();
+        for (SettlementData.Town town : data.towns()) {
+            if (town.dimension.equals(from.dimension)) places.add(place(town));
+        }
+        if (entity.isMigrating()) return;
+        Set<UUID> rail = new java.util.HashSet<>();
+        for (var link : data.links()) {
+            if (link.built != com.cybersicilian.exile_commons.town.Transport.Kind.TRAIN || !link.inRange()) continue;
+            UUID other = link.a.equals(from.settlement.id) ? link.b
+                    : link.b.equals(from.settlement.id) ? link.a : null;
+            if (other != null && from.settlement.features.contains("train_station")
+                    && data.town(other).map(t -> t.settlement.features.contains("train_station")).orElse(false)) rail.add(other);
+        }
+        Migration.destination(place(from), places, rail).flatMap(p -> data.town(p.id()))
+                .ifPresent(to -> entity.migrateTo(to.settlement.id));
+    }
+
+    private static Migration.Place place(SettlementData.Town town) {
+        return new Migration.Place(town.settlement.id, town.center.getX(), town.center.getZ(),
+                town.settlement.averageMood(), town.settlement.freeBedrooms);
+    }
+
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof TownspersonEntity entity) || entity.isBound()
+                || !(entity.level() instanceof ServerLevel level)) return;
+        SettlementData data = SettlementData.get(level.getServer());
+        for (SettlementData.Town town : data.towns()) {
+            Optional<Townsperson> removed = town.settlement.remove(entity.getUUID());
+            if (removed.isPresent()) {
+                Townsperson person = removed.get();
+                if (person.specialist != null) town.specialistReturnDay.put(person.specialist, town.settlement.day + 3);
+                data.setDirty();
+                return;
+            }
+        }
     }
 
     /** A town keeps its own ground by tier; this keeps its claim in step with its tier. */
@@ -112,8 +271,8 @@ public final class DailyTick {
             if (c.outpost && o.status() != ChunkKeeping.Status.KEPT) {
                 ServerPlayer payer = server.getPlayerList().getPlayer(c.payer);
                 if (payer != null) {
-                    payer.sendSystemMessage(Component.translatable(
-                            "message.exile_commons.outpost." + o.status().name().toLowerCase(),
+                    com.cybersicilian.exile_core.cue.Words.letter(payer, "Outpost upkeep", "The keeper",
+                            Component.translatable("message.exile_commons.outpost." + o.status().name().toLowerCase(),
                             c.chunkX, c.chunkZ, Coins.format(c.dailyFee())));
                 }
             }

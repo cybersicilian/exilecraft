@@ -6,6 +6,8 @@
       "required": false
     },
     "minecraft:cauldron",
-    "minecraft:water_cauldron"
+    "minecraft:water_cauldron",
+    "exile_core:clay_cauldron",
+    "exile_core:cauldron"
   ]
 }

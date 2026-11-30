@@ -1,0 +1,55 @@
+{
+  "name": "Gunsmith",
+  "order": 60,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "cgs:nailgun",
+      "cgs:gatling",
+      "cgs:blazegun",
+      "cgs:launcher"
+    ]
+  },
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.gunsmith.greet.1",
+      "exile_frontier.gunsmith.greet.2",
+      "exile_frontier.gunsmith.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "cgs:nail",
+      "count": 16,
+      "copper": 40
+    },
+    {
+      "item": "cgs:nail_steel",
+      "count": 16,
+      "copper": 80,
+      "after": "boss/foundry_keeper"
+    },
+    {
+      "item": "cgs:round_gatling",
+      "count": 16,
+      "copper": 160,
+      "after": "boss/foundry_keeper"
+    },
+    {
+      "item": "cgs:rocket",
+      "count": 2,
+      "copper": 400,
+      "after": "boss/slag_regent",
+      "per_day": 2
+    }
+  ],
+  "likes": [
+    "weaponsmith",
+    "exile_frontier:sapper"
+  ],
+  "dislikes": [
+    "exile_frontier:herbalist"
+  ]
+}

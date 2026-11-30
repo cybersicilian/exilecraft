@@ -1,0 +1,30 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "tag": "c:ingots/cobalt"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "tag": "c:ingots/cobalt"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    }
+  ],
+  "level": 1,
+  "result": "tconstruct:wings",
+  "slots": {
+    "abilities": 2
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/armor/chestplate"
+  }
+}

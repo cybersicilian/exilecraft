@@ -1,0 +1,27 @@
+{
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "create:deployer"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "pattern": [
+    " I ",
+    "LIL",
+    "SDS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:schematicannon"
+  },
+  "type": "minecraft:crafting_shaped"
+}

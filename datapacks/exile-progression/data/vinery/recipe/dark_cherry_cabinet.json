@@ -1,0 +1,20 @@
+{
+  "group": "wine_rack",
+  "key": {
+    "#": {
+      "item": "minecraft:cherry_planks"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    }
+  },
+  "pattern": [
+    "# #",
+    "#B#",
+    "# #"
+  ],
+  "result": {
+    "id": "vinery:dark_cherry_cabinet"
+  },
+  "type": "minecraft:crafting_shaped"
+}

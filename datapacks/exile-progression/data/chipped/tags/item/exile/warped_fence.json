@@ -1,0 +1,22 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mcwfences:warped_horse_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:warped_picket_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:warped_stockade_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:warped_wired_fence",
+      "required": false
+    },
+    "minecraft:warped_fence"
+  ]
+}

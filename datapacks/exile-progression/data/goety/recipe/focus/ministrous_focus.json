@@ -1,0 +1,26 @@
+{
+  "key": {
+    "a": {
+      "tag": "c:storage_blocks/amethyst"
+    },
+    "c": {
+      "item": "goety:animation_core"
+    },
+    "l": {
+      "item": "minecraft:lava_bucket"
+    },
+    "s": {
+      "tag": "c:stones"
+    }
+  },
+  "pattern": [
+    "sas",
+    "lcl",
+    "sas"
+  ],
+  "result": {
+    "count": 1,
+    "id": "goety:ministrous_focus"
+  },
+  "type": "minecraft:crafting_shaped"
+}
