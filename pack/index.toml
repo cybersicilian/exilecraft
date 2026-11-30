@@ -768,6 +768,11 @@ hash = "438170e7e704a1b8ed67bf0521dc5d77cdeeaabf6f729dba9f8dfdad75330acf"
 metafile = true
 
 [[files]]
+file = "mods/better-fishtanks.pw.toml"
+hash = "6dc15ecea75abc93e4cf68e023cab9f008a1660bfa01785c26c076cc9dd178f4"
+metafile = true
+
+[[files]]
 file = "mods/better-library.pw.toml"
 hash = "73f6336113170bc505939f265477717afbeefd46d92b4f70b0bbccb41163ca71"
 metafile = true
@@ -2010,6 +2015,11 @@ metafile = true
 [[files]]
 file = "mods/miners-delight.pw.toml"
 hash = "13481133d139f134bd3407983e29f86df835ff66bacb013d9d43e14f155241f4"
+metafile = true
+
+[[files]]
+file = "mods/mint-lib.pw.toml"
+hash = "a9053c9b763dc2868baadb406e7ed12c3594ade4d9f4985d3723dbb51d500100"
 metafile = true
 
 [[files]]

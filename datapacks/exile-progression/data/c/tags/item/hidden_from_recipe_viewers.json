@@ -5326,6 +5326,50 @@
       "required": false
     },
     {
+      "id": "betterfishtanks:icon",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:random_fish_bag",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_andesite_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_calcite_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_deepslate_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_diorite_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_dripstone_block_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_granite_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_stone_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:structure_cave_tuff_emerald_block",
+      "required": false
+    },
+    {
+      "id": "betterfishtanks:translucent_lava_block",
+      "required": false
+    },
+    {
       "id": "bits_n_bobs:black_chair",
       "required": false
     },
@@ -38759,6 +38803,10 @@
     },
     {
       "id": "minersdelight:water_cup",
+      "required": false
+    },
+    {
+      "id": "mint_lib:template_spawn_egg",
       "required": false
     },
     {
