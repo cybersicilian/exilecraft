@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "immersiveengineering:slab_concrete",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_concrete_brick",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_concrete_tile",
+      "required": false
+    },
+    {
+      "id": "tfmg:concrete_slab",
+      "required": false
+    }
+  ]
+}

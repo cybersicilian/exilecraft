@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "alloyed:steel_sheet_metal",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_steel",
+      "required": false
+    }
+  ]
+}

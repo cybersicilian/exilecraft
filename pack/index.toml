@@ -290,7 +290,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "eb589eba9cab8ab7b310dcd4efbe0748cfd3a0ad490c9560b6018e3c16a30583"
+hash = "5b54a5837085b848429c7ec947bdc21628c89301ec58240e8f78d980cf633dfb"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -403,6 +403,10 @@ hash = "9048dd6c24161cdbeb032cd4614c13b8cc9dd02bc0829a8cee54c5bcf36d7b2a"
 [[files]]
 file = "config/immersive_weathering-common.toml"
 hash = "5636d0b9c29534507900435859693e22c78556459a20a7defb7b8d3df1884435"
+
+[[files]]
+file = "config/immersiveengineering-server.toml"
+hash = "6385f6d797d7b71fae6f9b8865361a948e0a1bbdf9bb27b79e369189bd96d44c"
 
 [[files]]
 file = "config/irons_spellbooks-server.toml"
@@ -592,6 +596,16 @@ metafile = true
 [[files]]
 file = "mods/ae2.pw.toml"
 hash = "e5a4c0315e40bab4b2ba410dd5d2dd8b7662eaea525c1b2e6bebfa35fe3e71c7"
+metafile = true
+
+[[files]]
+file = "mods/aero-player-tilt.pw.toml"
+hash = "ad3d44999f584145af3bcf2de4203d9e321034b5a49dc6c0c378a32ecdb70c53"
+metafile = true
+
+[[files]]
+file = "mods/aero_cam_sync.pw.toml"
+hash = "05d7fc1975485e44ed23c67f33d4f691523da2bacef29464f04433154929e6f8"
 metafile = true
 
 [[files]]
@@ -985,6 +999,11 @@ hash = "29634f863225c97c77a437c83a3192e32fd976aff3d467dd62bc2882fad3841f"
 metafile = true
 
 [[files]]
+file = "mods/create-aeronautics-curios-compat.pw.toml"
+hash = "e61d1d5d5c4681911e193c92cd6acf4c34dd8195b7a8d29d79618586f518c77a"
+metafile = true
+
+[[files]]
 file = "mods/create-aeronautics.pw.toml"
 hash = "19005d189b90d95b5b981784480f1a39bf24022535f71b9afd7175e17216a038"
 metafile = true
@@ -1247,6 +1266,11 @@ metafile = true
 [[files]]
 file = "mods/create-train-perspective.pw.toml"
 hash = "5ad3b96c8dc48db10264f815291c9da51ca4b649f0591df3b5e9f6652925cfce"
+metafile = true
+
+[[files]]
+file = "mods/create-transcontinental.pw.toml"
+hash = "607ae25240feec6fe72c583f11d23879a24573dada59c31cb8202f8fc678c9b6"
 metafile = true
 
 [[files]]
@@ -2287,6 +2311,11 @@ metafile = true
 [[files]]
 file = "mods/parcool.pw.toml"
 hash = "8877dd7cdcf5937785bad93aa6c35c575be2372ff82bb9322288328ed696fb90"
+metafile = true
+
+[[files]]
+file = "mods/parcoolxsable.pw.toml"
+hash = "9f2121f992035b2bc15591118fb1714e95411349dfac5c3d0167dc0f74ae60c5"
 metafile = true
 
 [[files]]

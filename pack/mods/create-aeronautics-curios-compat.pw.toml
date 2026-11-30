@@ -1,0 +1,13 @@
+name = "Create Aeronautics: Curios Compat"
+filename = "CreateAeronauticsCuriosLinkedTypewriter-1.21.1-1.0.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/sbx9wSAA/versions/GP5u2Fb9/CreateAeronauticsCuriosLinkedTypewriter-1.21.1-1.0.2.jar"
+hash-format = "sha512"
+hash = "456dcd481847639ad869cb3c7946f1a3180dad7e72cb51449190d440e5fbfe7782df749b4111ac26af0fd2ab156f6d785281a65da5ff3c2d9e37b31db395c7bd"
+
+[update]
+[update.modrinth]
+mod-id = "sbx9wSAA"
+version = "GP5u2Fb9"

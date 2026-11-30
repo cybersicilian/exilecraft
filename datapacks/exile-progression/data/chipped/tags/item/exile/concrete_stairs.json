@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "immersiveengineering:stairs_concrete",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stairs_concrete_brick",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stairs_concrete_tile",
+      "required": false
+    },
+    {
+      "id": "tfmg:concrete_stairs",
+      "required": false
+    }
+  ]
+}

@@ -6,6 +6,7 @@
   ],
   "slots": [
     "back",
+    "linked_typewriter",
     "sentient_armour_socket",
     "spellbook"
   ]

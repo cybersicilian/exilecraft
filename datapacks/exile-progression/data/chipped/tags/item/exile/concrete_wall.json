@@ -1,0 +1,21 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "immersiveengineering:wall_concrete",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wall_concrete_brick",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wall_concrete_tile",
+      "required": false
+    },
+    {
+      "id": "tfmg:concrete_wall",
+      "required": false
+    }
+  ]
+}

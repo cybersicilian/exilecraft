@@ -109129,6 +109129,494 @@
       "change": "hide"
     },
     {
+      "id": "immersiveengineering:concrete",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_brick",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_brick_cracked",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_chiseled",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_pillar",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_reinforced",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_reinforced_tile",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_sprayed",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:concrete_tile",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:metal_ladder_none",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:metal_ladder_steel",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_black",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_blue",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_brown",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_cyan",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_gray",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_green",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_light_blue",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_light_gray",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_lime",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_magenta",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_orange",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_pink",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_purple",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_red",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_white",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_colored_yellow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:sheetmetal_steel",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_concrete",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:slab_concrete_brick",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:slab_concrete_reinforced",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:slab_concrete_reinforced_tile",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:slab_concrete_tile",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_black",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_blue",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_brown",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_cyan",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_gray",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_green",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_light_blue",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_light_gray",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_lime",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_magenta",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_orange",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_pink",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_purple",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_red",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_white",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_colored_yellow",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:slab_sheetmetal_steel",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:stairs_concrete",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:stairs_concrete_brick",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:stairs_concrete_tile",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:steel_catwalk",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:steel_catwalk_stairs",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:steel_door",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:steel_fence",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:steel_trapdoor",
+      "act": 4,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 22,
+      "station": "chipped:tinkering_table"
+    },
+    {
+      "id": "immersiveengineering:wall_concrete",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:wall_concrete_brick",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
+      "id": "immersiveengineering:wall_concrete_tile",
+      "act": 1,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 5,
+      "station": "chipped:mason_table"
+    },
+    {
       "id": "interiors:black_chair",
       "act": 1,
       "change": "keep",

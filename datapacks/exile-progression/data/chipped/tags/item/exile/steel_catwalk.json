@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "alloyed:steel_catwalk",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:steel_catwalk",
+      "required": false
+    }
+  ]
+}
