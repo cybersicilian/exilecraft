@@ -1001,7 +1001,6 @@ tfmg,tfmg:napalm_potato,"TFMG tools, weapons and explosives",item,-,gear,,,,cut,
 tfmg,tfmg:concrete_smokestack,,block,1,industrial pipe,exile:masonry_table,construction,5,keep,none,,
 tfmg,tfmg:concrete_mixture,Concrete Mixture,item,1,"sand, cement and gravel",create:mechanical_mixer,construction,5,keep,none,,
 createoreexcavation,createoreexcavation:drill,Drill,block,8,"platinum (Act 8, Hardmode): endless veins wait for the End",exile:grand_assembly_table,engineering,55,gate,datapack,,split from the createoreexcavation:* row for its big-grid recipe; ring 6 recipe (#700)
-mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 chemlib,chemlib:*,ChemLib elements and compounds outside the Chemist's Chart set,item,0,not obtainable: hidden so the chart never shows a dead square,,,,hide,datapack,,About 750 of 814 ids; the chart keeps 32 elements and 35 compounds (families/materials.md)
 chemlib,chemlib:hydrogen,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:hydrogen_bucket,,item,3,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
