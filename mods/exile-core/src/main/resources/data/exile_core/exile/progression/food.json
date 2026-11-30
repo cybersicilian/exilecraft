@@ -18695,7 +18695,7 @@
     {
       "id": "goetydelight:ancient_enchanted_golden_apple",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -18728,7 +18728,7 @@
     {
       "id": "goetydelight:baklava",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -18773,7 +18773,7 @@
     {
       "id": "goetydelight:boat_stuffed_roasted_warden_block",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -18853,7 +18853,7 @@
     {
       "id": "goetydelight:bone_lord_ash_rice_block",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19219,11 +19219,8 @@
     },
     {
       "id": "goetydelight:false_proverbs",
-      "act": 5,
-      "change": "hook",
-      "skill": "summoning",
-      "level": 30,
-      "station": "goety:dark_altar"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "goetydelight:false_proverbs_inventory",
@@ -19262,7 +19259,7 @@
     {
       "id": "goetydelight:full_spider_feast",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19312,7 +19309,7 @@
     {
       "id": "goetydelight:hidden_pancake",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19449,7 +19446,7 @@
     {
       "id": "goetydelight:menemen_block",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19557,7 +19554,7 @@
     {
       "id": "goetydelight:ominous_ramune",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19602,7 +19599,7 @@
     {
       "id": "goetydelight:polarice",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19642,7 +19639,7 @@
     {
       "id": "goetydelight:raki",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19687,7 +19684,7 @@
     {
       "id": "goetydelight:roast_laowang_block",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19767,7 +19764,7 @@
     {
       "id": "goetydelight:royal_cake_block",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19812,7 +19809,7 @@
     {
       "id": "goetydelight:shawarma",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19841,7 +19838,7 @@
     {
       "id": "goetydelight:snap_unholy_tripe_block",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19849,7 +19846,7 @@
     {
       "id": "goetydelight:soul_convergence_room",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
@@ -19987,7 +19984,7 @@
     {
       "id": "goetydelight:villagers_feast",
       "act": 5,
-      "change": "hook",
+      "change": "keep",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"

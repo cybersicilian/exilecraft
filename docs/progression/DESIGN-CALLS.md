@@ -2584,6 +2584,12 @@ In-world checks: #1055.
   slice; its food row is a complex feast (warm belly). Autumnity's turkey pieces merge into Hybrid Birds' cooked turkey,
   so there is one cooked turkey item. Default applied; the other way, one turkey per roast, makes the feast no bigger
   than the bird.
+- **Goety's Delight's ritual dishes stay at the dark altar (#927).** #646 moved Goety's crafting rituals onto Ars'
+  apparatus unless they need a sacrifice. Of the 16 ritual dishes, 6 take a sacrifice and 4 more take 9 to 12
+  ingredients (the apparatus has eight pedestals), so the other 6 stay with them: the necromancer's feasts have one
+  station, the altar, and the rows read keep. False Proverbs, forged at the altar from the cut dark knife, is stat
+  gear and is cut (rule 6). Default applied; the other way, moving the 6 small dishes to the apparatus, splits one
+  menu across two stations.
 
 ## Pacing: spreading early content, soft gates (30 Nov 2026)
 

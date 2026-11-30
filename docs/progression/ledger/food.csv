@@ -1483,14 +1483,14 @@ incubation,incubation:twig_turkey_nest,Twig Turkey Nest,block,0,Filled by a bird
 animal_feeding_trough,animal_feeding_trough:feeding_trough,Feeding Trough,block,1,"Wooden slabs at the carpentry bench, Farming 10",exile:carpentry_bench,farming,10,keep,none,,"The one trough (Ian, 2026-11-29). Verb: livestock feed themselves from a stocked trough, so a pen breeds while you work. Feed is still finite crops; Husbandry takes the gate when that skill lands (#540)"
 farm_and_charm,farm_and_charm:feeding_trough,Feeding Trough,block,-,Cut: one trough,,,,cut,datapack,animal_feeding_trough:feeding_trough,"Rule 1. Animal Feeding Trough is the one trough (Ian, 2026-11-29); the water trough stays"
 goetydelight,goetydelight:*,,item,5,"Act 5 kitchen, Cooking 30: Goety's larder",exile:kitchen,cooking,30,keep,none,,"Fallback for every Goety's Delight id. Keep: the necromancer's kitchen, dishes from ectoplasm, corpse maggots and spider eggs on Farmer's Delight's pot and board; nutrition in exile/foods/goetydelight.json"
-goetydelight,goetydelight:ancient_enchanted_golden_apple,Ancient Enchanted Golden Apple,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:ancient_enchanted_golden_apple,Ancient Enchanted Golden Apple,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: a sacrifice, and the apparatus takes no living mob (#646)"
 goetydelight,goetydelight:apocalyptium_ingot_brush,,item,-,Cut,,,,cut,datapack,minecraft:brush,the vanilla brush in another metal
 goetydelight,goetydelight:apocalyptium_knife,,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: a stat-tier knife; Farmer's Delight's knife is the kitchen's
 goetydelight,goetydelight:attached_ectoplasmic_melon_stem,,block,5,Ectoplasmic melon fields (structure); planted on farmland,,farming,30,keep,none,,herbarium row #598; field placement by ring at #632
-goetydelight,goetydelight:baklava,Baklava,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:baklava,Baklava,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: more ingredients than the apparatus's eight pedestals (#927)"
 goetydelight,goetydelight:blue_marble,Blue Marble,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
-goetydelight,goetydelight:boat_stuffed_roasted_warden_block,Stuffed Roasted Warden Block,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
-goetydelight,goetydelight:bone_lord_ash_rice_block,Bone Lord Ash Rice Block,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:boat_stuffed_roasted_warden_block,Stuffed Roasted Warden Block,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: more ingredients than the apparatus's eight pedestals (#927)"
+goetydelight,goetydelight:bone_lord_ash_rice_block,Bone Lord Ash Rice Block,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: a sacrifice, and the apparatus takes no living mob (#646)"
 goetydelight,goetydelight:cursed_ingot_knife,Cursed Ingot Knife,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: a stat-tier knife; Farmer's Delight's knife is the kitchen's
 goetydelight,goetydelight:cursed_ingot_pot,Cursed Ingot Pot,item,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,a second cooking pot
 goetydelight,goetydelight:cursed_metal_brush,Cursed Metal Brush,item,-,Cut,,,,cut,datapack,minecraft:brush,the vanilla brush in another metal
@@ -1530,14 +1530,14 @@ goetydelight,goetydelight:doll_zswj,,item,-,Cut,,,,cut,datapack,Simple Hats (cos
 goetydelight,goetydelight:dripmarble_block,,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
 goetydelight,goetydelight:ectoplasmic_melon_seeds,Ectoplasmic Melon Seeds,item,5,Ectoplasmic melon fields (structure); planted on farmland,,farming,30,keep,none,,herbarium row #598; field placement by ring at #632
 goetydelight,goetydelight:ectoplasmic_melon_stem,,block,5,Ectoplasmic melon fields (structure); planted on farmland,,farming,30,keep,none,,herbarium row #598; field placement by ring at #632
-goetydelight,goetydelight:false_proverbs,False Proverbs,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:false_proverbs,False Proverbs,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),"rule 6: stat gear, forged at the altar from the dark knife (itself cut, #927)"
 goetydelight,goetydelight:false_proverbs_inventory,,item,5,Creative only,,,,hide,none,,internal or a spawn egg
 goetydelight,goetydelight:false_proverbs_model,,item,5,Creative only,,,,hide,none,,internal or a spawn egg
-goetydelight,goetydelight:full_spider_feast,Full Spider Feast,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:full_spider_feast,Full Spider Feast,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: a sacrifice, and the apparatus takes no living mob (#646)"
 goetydelight,goetydelight:ghost_farmer_spawn_egg,Wraith Melon Farmer Spawn Egg,item,5,Creative only,,,,hide,none,,internal or a spawn egg
 goetydelight,goetydelight:goetydelight_icon,,item,5,Creative only,,,,hide,none,,internal or a spawn egg
 goetydelight,goetydelight:grass_cutting_focus,Grass Cutting Focus,item,5,A dark altar ritual (farming),goety:dark_altar,channeling,30,keep,none,,Goety spell: a focus in the Dark Wand that works soil and crops. Trains Channeling (hook #99)
-goetydelight,goetydelight:hidden_pancake,Hidden Pancake,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:hidden_pancake,Hidden Pancake,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: the altar keeps every culinary ritual, so the feasts have one station (#927)"
 goetydelight,goetydelight:hoe_focus,Hoe Focus,item,5,A dark altar ritual (farming),goety:dark_altar,channeling,30,keep,none,,Goety spell: a focus in the Dark Wand that works soil and crops. Trains Channeling (hook #99)
 goetydelight,goetydelight:jungle_marble,Jungle Marble,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
 goetydelight,goetydelight:laowang_focus,Laowang Focus,item,5,A dark altar ritual (farming),goety:dark_altar,channeling,30,keep,none,,Goety spell: a focus in the Dark Wand that works soil and crops. Trains Channeling (hook #99)
@@ -1554,27 +1554,27 @@ goetydelight,goetydelight:marble_slab,Marble Slab,item,-,Cut,,,,cut,datapack,goe
 goetydelight,goetydelight:marble_stairs,Marble Stairs,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
 goetydelight,goetydelight:marble_trapdoor,Marble Trapdoor,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
 goetydelight,goetydelight:marble_wall,Marble Wall,block,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
-goetydelight,goetydelight:menemen_block,Menemen,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:menemen_block,Menemen,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: the altar keeps every culinary ritual, so the feasts have one station (#927)"
 goetydelight,goetydelight:menu,Menu(wip),item,5,Creative only,,,,hide,none,,internal or a spawn egg
 goetydelight,goetydelight:nether_marble,Nether Marble,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
 goetydelight,goetydelight:night_stove,Night Stove,item,-,Cut,,,,cut,datapack,farmersdelight:stove,a second stove; pots sit on any #farmersdelight:heat_sources
 goetydelight,goetydelight:not_anything,Not Anything,item,5,Creative only,,,,hide,none,,internal or a spawn egg
-goetydelight,goetydelight:ominous_ramune,Ominous Ramune,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:ominous_ramune,Ominous Ramune,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: the altar keeps every culinary ritual, so the feasts have one station (#927)"
 goetydelight,goetydelight:pointed_dripmarble,Pointed Dripmarble,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
-goetydelight,goetydelight:polarice,polaRice,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
-goetydelight,goetydelight:raki,Raki,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:polarice,polaRice,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: a sacrifice, and the apparatus takes no living mob (#646)"
+goetydelight,goetydelight:raki,Raki,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: the altar keeps every culinary ritual, so the feasts have one station (#927)"
 goetydelight,goetydelight:restaurant,Restaurant(wip),item,5,Creative only,,,,hide,none,,internal or a spawn egg
 goetydelight,goetydelight:rich_soil_focus,Rich Soil Focus,item,5,A dark altar ritual (farming),goety:dark_altar,channeling,30,keep,none,,Goety spell: a focus in the Dark Wand that works soil and crops. Trains Channeling (hook #99)
-goetydelight,goetydelight:roast_laowang_block,Roast Pig Block,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
-goetydelight,goetydelight:royal_cake_block,Royal Cake,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:roast_laowang_block,Roast Pig Block,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: a sacrifice, and the apparatus takes no living mob (#646)"
+goetydelight,goetydelight:royal_cake_block,Royal Cake,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: more ingredients than the apparatus's eight pedestals (#927)"
 goetydelight,goetydelight:shade_stove,Shade Stove,item,-,Cut,,,,cut,datapack,farmersdelight:stove,a second stove
-goetydelight,goetydelight:shawarma,Shawarma,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:shawarma,Shawarma,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: the altar keeps every culinary ritual, so the feasts have one station (#927)"
 goetydelight,goetydelight:silt_marble_heavy,,item,-,Cut,,,,cut,datapack,goety:marble,rule 1: Goety owns marble (goety:*marble*)
-goetydelight,goetydelight:snap_unholy_tripe_block,Snap Unholy Tripe Block,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
-goetydelight,goetydelight:soul_convergence_room,Soul Convergence Room,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:snap_unholy_tripe_block,Snap Unholy Tripe Block,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: a sacrifice, and the apparatus takes no living mob (#646)"
+goetydelight,goetydelight:soul_convergence_room,Soul Convergence Room,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: more ingredients than the apparatus's eight pedestals (#927)"
 goetydelight,goetydelight:spectre_knife,,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: a stat-tier knife; Farmer's Delight's knife is the kitchen's
 goetydelight,goetydelight:venomous_spider_knife,,item,-,Cut,,,,cut,datapack,Tinkers + Apotheosis (gear family),rule 6: a stat-tier knife; Farmer's Delight's knife is the kitchen's
-goetydelight,goetydelight:villagers_feast,Villagers Feast,item,5,A dark altar ritual,goety:dark_altar,summoning,30,hook,none,#646,ritual-made dish: moves with Goety's crafting rituals
+goetydelight,goetydelight:villagers_feast,Villagers Feast,item,5,A dark altar ritual,goety:dark_altar,summoning,30,keep,none,,"A necromancer's feast, cooked at the dark altar: the altar keeps every culinary ritual, so the feasts have one station (#927)"
 fruitsdelight,fruitsdelight:*,,item,1,"Fallback: Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Fallback for every Fruits Delight id. Keep: its verb is the orchard, fruit trees that flower and fruit in their season (Serene Seasons) and are picked by hand; jams and jellies in the cauldron. Nutrition in exile/foods/fruitsdelight.json"
 fruitsdelight,mechanic:fruitsdelight:grafting,Grafting,mechanic,2,"Workbench: scion (fruit leaves, cut with shears) + Dynamic Trees seed of its wood + straw; Farming 10",exile:workbench,farming,10,recipe,datapack,,The one way to a fruit tree: leaves drop no sapling. Orchardist branch builds on it (perk-trees-30.md)
 fruitsdelight,fruitsdelight:apple_crate,Apple Crate,item,0,Nine of its fruit at the workbench,exile:workbench,,,keep,none,,storage block of its fruit

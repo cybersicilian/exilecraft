@@ -12,8 +12,9 @@ DIR is a content index (tools/progression/index_pack.sh) holding goetydelight-*.
 The calls (docs/progression/DESIGN-CALLS.md, "Goety's Delight"):
   - Keep the necromancer's kitchen: its dishes cook on Farmer's Delight's pot and board from Goety's larder (ectoplasm,
     corpse maggots, spider eggs, the ectoplasmic melon), so they open with necromancy at Act 5. Ritual-made dishes and
-    feasts stay at the dark altar with Goety's crafting rituals (hook #646). Its farming foci stay, as Goety's do.
-  - Cut, rule 6 (no stat gear): its five knives and the Marble OP Sword (Tinkers + Apotheosis); its three brushes are
+    feasts stay at the dark altar: a sacrifice or more than eight ingredients can't go on Ars' apparatus (#646), and the
+    rest keep them company, so the necromancer's feasts have one station (#927). Its farming foci stay, as Goety's do.
+  - Cut, rule 6 (no stat gear): its five knives, the Marble OP Sword and False Proverbs (Tinkers + Apotheosis); its three brushes are
     the vanilla brush in metal.
   - Cut, one mod per job: the night and shade stoves (Farmer's Delight's stove) and the cursed ingot pot (the cooking
     pot); its marble family and the marble focus (Goety's marble palette); the dolls (head cosmetics: Simple Hats).
@@ -40,6 +41,7 @@ MARBLE = ("marble", "blue_marble", "jungle_marble", "nether_marble", "dripmarble
 CUT = {
     **{k: (GEAR, "rule 6: a stat-tier knife; Farmer's Delight's knife is the kitchen's") for k in KNIVES},
     "marble_op_sword": (GEAR, "rule 6: stat gear"),
+    "false_proverbs": (GEAR, "rule 6: stat gear, forged at the altar from the dark knife (itself cut, #927)"),
     **{b: ("minecraft:brush", "the vanilla brush in another metal") for b in
        ("apocalyptium_ingot_brush", "cursed_metal_brush", "dark_brush")},
     "night_stove": ("farmersdelight:stove", "a second stove; pots sit on any #farmersdelight:heat_sources"),
@@ -76,9 +78,25 @@ FOOD = {
 POISON = {"toxic_meal": 0.6, "tainted_drink": 0.4, "corpse_maggot": 0.5}
 
 
+APPARATUS_PEDESTALS = 8
+
+
+def altar_reason(rs):
+    """Why a ritual dish stays at the dark altar rather than Ars' enchanting apparatus (#646's rule, #927)."""
+    if any(r.get("entity_to_sacrifice") for r in rs):
+        return "a sacrifice, and the apparatus takes no living mob (#646)"
+    if any(len(r.get("ingredients", [])) > APPARATUS_PEDESTALS for r in rs):
+        return "more ingredients than the apparatus's eight pedestals (#927)"
+    return "the altar keeps every culinary ritual, so the feasts have one station (#927)"
+
+
 def rows(d):
     L, lv = d.get("lang", {}), fk.LEVEL[ACT]
-    ritual = {o for r in d["recipes"].values() if r.get("type") == "goety:ritual" for o in fk.outputs(r)}
+    ritual = {}  # output -> its rituals
+    for r in d["recipes"].values():
+        if r.get("type") == "goety:ritual":
+            for o in fk.outputs(r):
+                ritual.setdefault(o, []).append(r)
     out = [fu.row(NS, f"{NS}:*", "", "item", ACT, f"Act {ACT} kitchen, Cooking {lv}: Goety's larder", "exile:kitchen",
                   "cooking", lv, notes="Fallback for every Goety's Delight id. Keep: the necromancer's kitchen, dishes "
                   f"from ectoplasm, corpse maggots and spider eggs on Farmer's Delight's pot and board; nutrition in "
@@ -101,7 +119,7 @@ def rows(d):
                               "Channeling (hook #99)"))
         elif i in ritual:
             out.append(fu.row(NS, i, name, kind, ACT, "A dark altar ritual", "goety:dark_altar", "summoning", 30,
-                              change="hook", rb="#646", notes="ritual-made dish: moves with Goety's crafting rituals"))
+                              notes="A necromancer's feast, cooked at the dark altar: " + altar_reason(ritual[i])))
         elif "ectoplasmic_melon" in p and ("seeds" in p or "stem" in p):
             out.append(fu.row(NS, i, name, kind, ACT, "Ectoplasmic melon fields (structure); planted on farmland",
                               skill="farming", level=lv, notes="herbarium row #598; field placement by ring at #632"))
