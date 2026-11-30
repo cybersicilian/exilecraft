@@ -46,6 +46,7 @@ public final class ExileTinkers {
         BridgeTables.register(NeoForge.EVENT_BUS);
         com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);
         ResonanceCosts.register(NeoForge.EVENT_BUS);
+        com.cybersicilian.exile_tinkers.bridge.WorldTiers.register(NeoForge.EVENT_BUS);
         LOGGER.info("Exile Tinkers loading");
     }
 
