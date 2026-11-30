@@ -3334,3 +3334,13 @@ Ian: "Something is generating non-dynamic trees in the world. This is a failure 
 4. **Checked twice:** `tools/pack-audit/static_trees.py` (offline, CI when a pack-run is present) and
    `StaticTreesGameTest` (`-PwithDynamicTrees`). Autumnity's maple has its own feature type and stays static in the
    maple forest until #1023; our redwoods are not tree features (#71).
+
+## Worn tools don't place (30 Nov 2026)
+
+Ruled by Ian: a stone or anything else that has no durability of its own but gains it in use (today: a loose rock,
+flint or cobblestone worn as a hammerstone, Exile: Tinkers' `HammerWear`) cannot be placed as a block. Placing it and
+mining it back would hand over a fresh stone and wipe the wear. Exile Core's `gear/WornPlacement` stops only the
+place step, so using the block in front of you (striking the knapping surface) works as before. **Still placed:**
+food (a cake is food first) and blocks with a block entity, which hold state of their own; a stack whose item has
+durability by default was a tool all along and is untouched. Gap left as is: a worn food or block-entity item that is
+placed and picked back up comes back fresh. No such item wears today; give it its own wear store if one ever does.
