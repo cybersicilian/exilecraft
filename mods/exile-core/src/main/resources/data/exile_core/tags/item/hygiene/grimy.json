@@ -1,0 +1,9 @@
+{
+  "_comment": "Handling these makes a player grimy (body/Grime, #855): rot and dung.",
+  "replace": false,
+  "values": [
+    "minecraft:rotten_flesh",
+    "exile_core:night_soil",
+    { "id": "farm_and_charm:fertilizer", "required": false }
+  ]
+}
