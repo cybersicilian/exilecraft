@@ -2,7 +2,9 @@ package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
+import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.spellcraft.Stain;
+import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.spellcraft.Stains;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -77,6 +79,7 @@ final class AlchemyInstants {
                 player.removeEffect(MobEffects.POISON);
                 player.removeEffect(MobEffects.WITHER);
             }
+            case "purge_radiation" -> ExileBody.cure(player, Sickness.Cure.IODINE_DRAUGHT);
             case "quench" -> {
                 player.clearFire();
                 for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(r))) e.clearFire();

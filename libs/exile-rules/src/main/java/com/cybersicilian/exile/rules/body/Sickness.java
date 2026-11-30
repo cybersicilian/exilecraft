@@ -16,15 +16,15 @@ public enum Sickness {
     INFECTION(Source.WOUNDS, Cure.MEDICINAL_DISH, true, false, true, false),
     /** Working Arcana machines without shielding (Arcana). Cured by a town healer (settlements). Less stamina, slower. */
     RESONANCE_SICKNESS(Source.RESONANCE, Cure.TOWN_HEALER, false, true, true, false),
-    /** A dose from fission without shielding (Oritech's reactor, #875). Cured by a town healer. Slows healing, drains
-     *  stamina, turns the stomach. */
-    RADIATION_SICKNESS(Source.RADIATION, Cure.TOWN_HEALER, true, true, false, true);
+    /** A dose from fission without shielding (Oritech's reactor, #875). Cured by its own brew, the iodine draught
+     *  (Alchemy, #1037), not a town healer. Slows healing, drains stamina, turns the stomach. */
+    RADIATION_SICKNESS(Source.RADIATION, Cure.IODINE_DRAUGHT, true, true, false, true);
 
     /** Where a sickness comes from. */
     public enum Source { MEALS, POLLUTION, WOUNDS, RESONANCE, RADIATION }
 
     /** What cures it; every sickness has a cure from a different system than its source. */
-    public enum Cure { RESTORATIVE_FLASK, GOOD_HOME_BED, MEDICINAL_DISH, TOWN_HEALER }
+    public enum Cure { RESTORATIVE_FLASK, GOOD_HOME_BED, MEDICINAL_DISH, TOWN_HEALER, IODINE_DRAUGHT }
 
     public final Source source;
     public final Cure cure;

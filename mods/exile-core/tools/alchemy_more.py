@@ -215,3 +215,7 @@ def add(eff, ing):
         "Every school of spell counts as your strongest", seconds=240, custom=True, far="resonium")
     eff("overflow", F, 9, ["resonium_reagent", "starmoss"], "Overflow flask", "Mana past your maximum is kept, up to half again",
         custom=True, far="resonium", **flask)
+
+    # -- radiation (#1037, Ian 30 Nov: its own brew, not the town healer). Iodine is the sea's: kelp over bone ash, on brine
+    eff("iodine_draught", D, 8, ["kelp", "bone_ash"], "Iodine draught", "Purges radiation sickness",
+        instant="purge_radiation", base="brine")

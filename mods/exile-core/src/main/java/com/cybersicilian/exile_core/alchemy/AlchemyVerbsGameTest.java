@@ -1,8 +1,10 @@
 package com.cybersicilian.exile_core.alchemy;
 
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
+import com.cybersicilian.exile.rules.body.Sickness;
 import com.cybersicilian.exile.rules.spellcraft.Stain;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.spellcraft.SpellcraftTestKit;
 import com.cybersicilian.exile_core.spellcraft.Stains;
 import java.util.List;
@@ -63,6 +65,19 @@ public final class AlchemyVerbsGameTest {
         p.removeAllEffects();
         p.clearFire();
         p.setHealth(p.getMaxHealth());
+        h.succeed();
+    }
+
+    /** Radiation sickness is the iodine draught's to purge, not the town healer's (#1037). */
+    @GameTest(template = "empty")
+    public static void theIodineDraughtPurgesRadiationSickness(GameTestHelper h) {
+        ServerPlayer p = SpellcraftTestKit.caster(h, "alchemy-iodine");
+        h.assertTrue(ExileBody.sicken(p, Sickness.RADIATION_SICKNESS), "dosed");
+        ExileBody.mend(p);
+        h.assertFalse(ExileBody.sicken(p, Sickness.RADIATION_SICKNESS), "a town healer does not cure radiation sickness");
+        drink(p, "iodine_draught");
+        h.assertTrue(ExileBody.sicken(p, Sickness.RADIATION_SICKNESS), "the iodine draught purged it, so it can set in again");
+        ExileBody.cure(p, Sickness.Cure.IODINE_DRAUGHT);
         h.succeed();
     }
 

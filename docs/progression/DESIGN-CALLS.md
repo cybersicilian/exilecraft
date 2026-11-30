@@ -2713,3 +2713,11 @@ the measure of success is the curve.
    (as alchemy's `bone_ash` ingredient already reads it), so no new item; bone keeps its one role ("the cupel for
    refining silver", material-roles.md). Three nuggets is a starting number (rule: don't block on balance).
 2. **Washing crushed gold** keeps a 25% silver nugget byproduct, the second source.
+
+## Radiation sickness: the iodine draught (#1037, 30 Nov 2026)
+
+1. **Ian's call:** radiation sickness is cured by its own brew, not the town healer. `Sickness.Cure.IODINE_DRAUGHT`
+   replaces `TOWN_HEALER` on `RADIATION_SICKNESS`; the healer still cures Resonance sickness.
+2. **Default applied:** the iodine draught is kelp over bone ash (iodine is the sea's), Act 8 with Oritech's
+   reactor, on the brine map where there was room (the tincture map was full). Its instant `purge_radiation`
+   is in `AlchemyInstants`; `AlchemyVerbsGameTest.theIodineDraughtPurgesRadiationSickness` covers it.

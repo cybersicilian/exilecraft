@@ -1530,6 +1530,15 @@
         "starmoss"
       ]
     },
+    "iodine_draught": {
+      "kind": "draught",
+      "instant": "purge_radiation",
+      "act": 8,
+      "ingredients": [
+        "kelp",
+        "bone_ash"
+      ]
+    },
     "sludge": {
       "kind": "draught",
       "act": 0,

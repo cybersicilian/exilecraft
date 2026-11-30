@@ -27,16 +27,16 @@
     {
       "id": "tailwind_draught",
       "kind": "draught",
-      "x": -0.19,
-      "y": 6.56,
+      "x": 0.01,
+      "y": 6.86,
       "radius": 1.0,
       "xp": 15
     },
     {
       "id": "coral_bloom",
       "kind": "draught",
-      "x": -1.63,
-      "y": 4.9,
+      "x": -1.11,
+      "y": 5.06,
       "radius": 1.0,
       "xp": 12
     },
@@ -55,6 +55,14 @@
       "y": 6.91,
       "radius": 1.0,
       "xp": 18
+    },
+    {
+      "id": "iodine_draught",
+      "kind": "draught",
+      "x": -2.97,
+      "y": 4.05,
+      "radius": 1.0,
+      "xp": 30
     }
   ],
   "curdles": [

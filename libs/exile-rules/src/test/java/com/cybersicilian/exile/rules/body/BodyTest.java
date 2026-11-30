@@ -232,6 +232,7 @@ class BodyTest {
             case GOOD_HOME_BED -> "HOMES";
             case MEDICINAL_DISH -> "MEALS";
             case TOWN_HEALER -> "SETTLEMENTS";
+            case IODINE_DRAUGHT -> "ALCHEMY";
         };
     }
 }
