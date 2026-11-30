@@ -1,0 +1,73 @@
+{
+  "values": [
+    "minecraft:bat",
+    {
+      "id": "butterflies:atlas",
+      "required": false
+    },
+    {
+      "id": "butterflies:carpet",
+      "required": false
+    },
+    {
+      "id": "butterflies:clothes",
+      "required": false
+    },
+    {
+      "id": "butterflies:codling",
+      "required": false
+    },
+    {
+      "id": "butterflies:diamondback",
+      "required": false
+    },
+    {
+      "id": "butterflies:domestic_silk",
+      "required": false
+    },
+    {
+      "id": "butterflies:hummingbird",
+      "required": false
+    },
+    {
+      "id": "butterflies:indianmeal",
+      "required": false
+    },
+    {
+      "id": "butterflies:luna",
+      "required": false
+    },
+    {
+      "id": "butterflies:orizaba",
+      "required": false
+    },
+    {
+      "id": "butterflies:peppered",
+      "required": false
+    },
+    {
+      "id": "butterflies:spongy",
+      "required": false
+    },
+    {
+      "id": "butterflies:spongymale",
+      "required": false
+    },
+    {
+      "id": "naturalist:firefly",
+      "required": false
+    },
+    {
+      "id": "naturalist:dragonfly",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:dragonfly",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:fly",
+      "required": false
+    }
+  ]
+}

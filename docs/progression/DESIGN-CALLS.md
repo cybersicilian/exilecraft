@@ -2469,6 +2469,18 @@ Defaults under rules 2 and 10 (verbs, sensible numbers); tune in playtest (#672)
 7. **Chum** baits the drinker's own line: for three minutes your bites come two lure levels faster (Tide's lure bonus),
    whether you drank it or were caught in its splash. Baiting a patch of water would need a place-bound bite rule
    Tide doesn't expose. Turnabout waits for animal sexes and coax for the keystone herbs' bloom (#58).
+8. **The last wave-2 draughts (#1029, 30 Nov 2026).** Stillwing works on every creature that flees players through
+   vanilla's avoid goal (rabbits, fish, cats, mods' critters that use it), not a critter list. Mothlight draws
+   `#exile_core:drawn_to_light` (bats, the Butterflies mod's moths, fireflies, dragonflies, flies) from 24 blocks at
+   night to the drinker; it is drunk, not a lingering cloud, since custom brews make no cloud. Saltblood (Ian's call):
+   water breathing and half a heart every 4 s while in water in an ocean biome. Kindle: the drinker is a lit fire
+   (`Heat` reads FIRE) for blocks within 4: alchemy cauldrons, a keg's heat count (+1), kilns and forges through
+   `Heat.at`, and frost on crops. Overflow: refills past the bar (stars, mana flasks, flow) are held up to half the
+   bar and pour back as you cast; the held Resonance is lost when the flask ends. Stride: a double-tapped direction
+   key dashes 1.1 blocks a tick that way for 15 stamina, then rests a second (double-tapping forward also sprints, as
+   in vanilla). Tailwind: the boat you steer gains about half again its top speed while you row ahead, and a
+   paraglider is pushed the way it faces, up to the glider gust's top speed. Empath: the townsperson you look at
+   within 8 blocks shows a mood dial with their lowest need's token (bread, bed, crafting table, torch, bell).
 
 ## Exile Genomics, crops first (#54, 30 Nov 2026)
 

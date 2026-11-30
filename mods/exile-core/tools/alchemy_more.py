@@ -85,7 +85,7 @@ def add(eff, ing):
     eff("lodestar_draught", D, 2, ["magnetite_dust", "sunwort"], "Lodestar draught",
         "Your bed and the place you last died show as stars on the horizon", seconds=480, custom=True)
     eff("mothlight_draught", D, 2, ["glow_berries", "honey"], "Mothlight draught",
-        "Lingering at night: moths and other critters gather to the cloud", seconds=240, custom=True)
+        "At night, moths, fireflies and bats gather to you", seconds=240, custom=True)
     eff("hive_draught", D, 1, ["honey", "bramble_berries"], "Hive draught",
         "Bees follow you and pollinate what you walk past", seconds=300, custom=True, base="milk")
     eff("quench", D, 1, ["kelp", "frostspine"], "Quench", "Puts out fire on you and every fire around you", instant="quench")
@@ -123,7 +123,8 @@ def add(eff, ing):
 
     # -- brine: the sea
     B = dict(base="brine")
-    eff("saltblood_draught", D, 1, ["kelp", "salmon_roe"], "Saltblood draught", "Drink sea water as if it were fresh",
+    eff("saltblood_draught", D, 1, ["kelp", "salmon_roe"], "Saltblood draught",
+        "In salt water you breathe, and slowly mend (oceans only)",
         seconds=600, custom=True, **B)
     eff("chum", D, 1, ["raw_meat", "salmon_roe"], "Chum",
         "Thrown into water: fish gather there and bite fast for three minutes", instant="chum", **B)

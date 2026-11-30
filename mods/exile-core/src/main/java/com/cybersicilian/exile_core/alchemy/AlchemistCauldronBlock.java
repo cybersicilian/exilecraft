@@ -118,10 +118,12 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new AlchemistCauldronBlockEntity(pos, state); }
 
+    /** A lit heat source of the vessel's kind below it, or a kindle drinker beside it ({@link com.cybersicilian.exile_core.heat.Heat#kindled}). */
     public static boolean heated(Level level, BlockPos pos) {
         BlockState below = level.getBlockState(pos.below());
-        if (!below.is(vessel(level.getBlockState(pos)).heat())) return false;
-        return !below.hasProperty(BlockStateProperties.LIT) || below.getValue(BlockStateProperties.LIT);
+        if (below.is(vessel(level.getBlockState(pos)).heat())
+                && (!below.hasProperty(BlockStateProperties.LIT) || below.getValue(BlockStateProperties.LIT))) return true;
+        return com.cybersicilian.exile_core.heat.Heat.kindled(level, pos);
     }
 
     @Override

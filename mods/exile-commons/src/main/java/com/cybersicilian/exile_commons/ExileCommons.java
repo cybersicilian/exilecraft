@@ -55,6 +55,7 @@ public final class ExileCommons {
         NeoForge.EVENT_BUS.addListener(VillagerConversion::onServerTick);
         NeoForge.EVENT_BUS.register(DailyTick.class);
         com.cybersicilian.exile_commons.world.TrophyWard.init();
+        com.cybersicilian.exile_commons.world.EmpathSight.init();   // the empath draught reads townsfolk (#1029)
         // Core's coin turret fires our coins as Coin Cannon shots (#505).
         com.cybersicilian.exile_core.defense.CoinLauncher.install((level, muzzle, coin) ->
                 new com.cybersicilian.exile_commons.world.CoinShot(level, muzzle.x, muzzle.y, muzzle.z, coin));

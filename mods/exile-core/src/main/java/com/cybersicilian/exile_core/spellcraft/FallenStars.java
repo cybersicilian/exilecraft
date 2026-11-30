@@ -140,7 +140,7 @@ public final class FallenStars {
             ItemStack stack = player.getItemInHand(hand);
             if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
             SpellBody body = Spellcraft.body();
-            if (body == SpellBody.NONE || body.mana(sp) >= body.maxMana(sp)) return InteractionResultHolder.pass(stack);
+            if (body == SpellBody.NONE || body.mana(sp) >= body.maxMana(sp) && !ManaOverflow.room(sp)) return InteractionResultHolder.pass(stack);
             body.addMana(sp, Casting.STAR_REFILL);
             stack.consume(1, player);
             level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1.4f);

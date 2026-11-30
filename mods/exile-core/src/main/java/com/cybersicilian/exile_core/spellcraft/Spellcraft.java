@@ -59,6 +59,7 @@ public final class Spellcraft {
         StainTicks.init();
         StainReaders.init();
         Concentrating.init();
+        ManaOverflow.init();
         ModList mods = ModList.get();
         if (mods.isLoaded("irons_spellbooks")) com.cybersicilian.exile_core.compat.irons.IronsSpellcraft.init();
         if (mods.isLoaded("ars_nouveau")) com.cybersicilian.exile_core.compat.ars.ArsSpellcraft.init();
@@ -71,8 +72,8 @@ public final class Spellcraft {
     /** The caster's body: Iron's when it is loaded, else {@link SpellBody#NONE}. */
     public static SpellBody body() { return body; }
 
-    /** Installs the body (compat/irons does, at load). */
-    public static void body(SpellBody b) { body = b; }
+    /** Installs the body (compat/irons does, at load), with overflow kept past its bar ({@link ManaOverflow}). */
+    public static void body(SpellBody b) { body = b == SpellBody.NONE || b instanceof ManaOverflow ? b : new ManaOverflow(b); }
 
     /** Banks a cast's marks: one in each school its words belong to (a two-school spell banks in both). */
     public static void mark(Player p, Collection<School> schools) {

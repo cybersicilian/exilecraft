@@ -18,6 +18,7 @@
     "DryingRackWeatherMixin",
     "DryingRackTakeMixin",
     "KegFermentingMixin",
+    "StillwingAvoidMixin",
     "VineryBarrelMixin",
     "VineryStompMixin",
     "CookingPotMealMixin",

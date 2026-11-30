@@ -90,6 +90,7 @@ public final class FieldWater {
      */
     public static boolean frostHolds(ServerLevel level, BlockPos crop, BlockState state) {
         if (state.is(FROST_HARDY) || ExileServices.cropTraits().frostHardy(level, crop, state)) return false;
+        if (com.cybersicilian.exile_core.heat.Heat.kindled(level, crop)) return false;   // a kindle drinker beside it (#1029)
         if (RoomClimate.read(RoomClimate.Effects.NONE, RoomClimates.outdoor(level, crop), RoomClimates.sunNow(level)).cropsGrow()) return false;
         return !RoomClimates.nearby(level, crop, false).cropsGrow();
     }
