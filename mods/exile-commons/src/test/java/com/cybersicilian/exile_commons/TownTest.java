@@ -179,6 +179,21 @@ class TownTest {
     }
 
     @Test
+    void migrantsPreferATownTheirsStandsWellWith() {
+        Migration.Place home = new Migration.Place(UUID.randomUUID(), 0, 0, 20, 0);
+        Migration.Place happier = new Migration.Place(UUID.randomUUID(), 200, 0, 60, 1);
+        Migration.Place friend = new Migration.Place(UUID.randomUUID(), 300, 0, 55, 1);
+        Migration.Place gloomy = new Migration.Place(UUID.randomUUID(), 100, 0, 25, 1);
+        List<Migration.Place> all = List.of(happier, friend, gloomy);
+        assertEquals(happier.id(), Migration.destination(home, all, Set.of(), (a, b) -> 0).orElseThrow().id());
+        Migration.Ties aided = (a, b) -> b.equals(friend.id()) || a.equals(friend.id()) ? 20 : 0;
+        assertEquals(friend.id(), Migration.destination(home, all, Set.of(), aided).orElseThrow().id());
+        Migration.Ties fond = (a, b) -> b.equals(gloomy.id()) ? 1000 : 0;
+        assertEquals(happier.id(), Migration.destination(home, all, Set.of(), fond).orElseThrow().id(),
+                "standing never makes a town that isn't better enough a destination");
+    }
+
+    @Test
     void relationshipsMoveAndGateService() {
         UUID player = UUID.randomUUID();
         Townsperson smith = new Townsperson(UUID.randomUUID(), "exile_frontier:tinker_smith");

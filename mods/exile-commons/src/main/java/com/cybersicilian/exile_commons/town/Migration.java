@@ -15,6 +15,18 @@ public final class Migration {
     /** The destination must be at least this much happier. */
     public static final double MOOD_MARGIN = 10;
 
+    /** Each point of standing between two towns counts as this much mood when a migrant picks where to go. */
+    public static final double STANDING_MOOD = 0.5;
+
+    /** How two settlements stand toward each other: Exile Legends' TownTies, raised by aid and lowered by neglect. */
+    @FunctionalInterface
+    public interface Ties {
+        int standing(UUID a, UUID b);
+    }
+
+    /** Set by Exile Legends (#901); without it every pair stands at 0. */
+    public static volatile Ties ties = (a, b) -> 0;
+
     /** A settlement as migration sees it: where it is and how life is there. */
     public record Place(UUID id, double x, double z, double mood, int freeBedrooms) {
     }
@@ -23,12 +35,21 @@ public final class Migration {
     }
 
     public static Optional<Place> destination(Place from, Collection<Place> others, Set<UUID> railLinked) {
+        return destination(from, others, railLinked, ties);
+    }
+
+    /**
+     * The happiest town in reach with a free bedroom and a better life, a friendly town counted happier by its
+     * standing ({@link #STANDING_MOOD}): refugees and migrants prefer towns that stood by theirs. Standing picks among
+     * the towns that would take them; it never makes a worse town good enough.
+     */
+    public static Optional<Place> destination(Place from, Collection<Place> others, Set<UUID> railLinked, Ties ties) {
         return others.stream()
                 .filter(p -> !p.id().equals(from.id()))
                 .filter(p -> p.freeBedrooms() > 0)
                 .filter(p -> p.mood() >= from.mood() + MOOD_MARGIN)
                 .filter(p -> distance(from, p) <= (railLinked.contains(p.id()) ? RAIL_RANGE : ROAD_RANGE))
-                .max(Comparator.comparingDouble(Place::mood));
+                .max(Comparator.comparingDouble(p -> p.mood() + STANDING_MOOD * ties.standing(from.id(), p.id())));
     }
 
     public static double distance(Place a, Place b) {
