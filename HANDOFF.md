@@ -120,6 +120,9 @@ Next wave: run the lane brief again on what is still open, smallest first, after
 - Agents: [#664](https://github.com/cybersicilian/friendsgiving-mc-27/issues/664) small: `KeepsState` for the turret, ramp and fish display block entities, then `keeps_state.py` into CI; done when it exits 0 in checks.yml.
 - Agents: [#675](https://github.com/cybersicilian/friendsgiving-mc-27/issues/675) medium: generator and checker drift (vitae_gen, materials, check_holes, check_merges, weave, matrix.md); done when every rerun is an empty diff.
 - Agents: [#663](https://github.com/cybersicilian/friendsgiving-mc-27/issues/663) small: Iron's reports Firebolt as evocation on the dev server; done when a GameTest asserts fire.
+- Agents: [#527](https://github.com/cybersicilian/friendsgiving-mc-27/issues/527) small: the Sedgemere pool (`minecraft:lake` with `in_square`) crashes chunk generation ("Requested chunk unavailable"); done when pools never read outside the 3×3 region and a run through Sedgemere chunks generates cleanly.
+- Agents: [#603](https://github.com/cybersicilian/friendsgiving-mc-27/issues/603) small: three Core GameTests fail on main (turret, Iron's dual cast, blizzard roof); done when they pass or the cause is recorded.
+- Agents: #510 small: positionless `isRaining()`/`isThundering()` under WS&T (cauldrons, sleeping); done when a `-PwithWeather2` GameTest fills a cauldron under a storm only.
 - Agents: #480 medium (client): boot with WS&T, tour each storm, spark-profile one; done when the boot test passes and particle rates are set.
 - Agents: [#499](https://github.com/cybersicilian/friendsgiving-mc-27/issues/499) small (dev client, then Ian): look pass on the `wayside` tour, tune spacing and loot; done when the shots pass and docs/worldgen.md records the tuning.
 - Agents: [#476](https://github.com/cybersicilian/friendsgiving-mc-27/issues/476) small (dev client): first look at the Wake biomes (`-PlensTour=wake`) and the void beyond the border; done when the issue's boxes are ticked.
@@ -179,6 +182,7 @@ Entries marked (…) keep their first sentence; the full text is in [pack-state/
 - [#666](https://github.com/cybersicilian/friendsgiving-mc-27/issues/666) Cloud regen for Abridged, Barbeque's, Crabber's and Dusty (build.py, gen_looks, matrix, merge and hole checks need the index) … (…)
 - [#578](https://github.com/cybersicilian/friendsgiving-mc-27/issues/578) Species mod (added 2026-11-29): verdicts on its weapons and gear (Crankbow, Ricoshield, Harpoon, Spectralibur, Wicked Mask, Youth Potion) against the Tinkers gear rule.
 - Weather (docs/weather.md): #480 boot and client check; #510 positionless vanilla weather; #511 towns sending each other relief.
+- [#534](https://github.com/cybersicilian/friendsgiving-mc-27/issues/534) CC: Tweaked: pack boot and Core GameTests pass with the Tinkers tool turtles (`claude/cc-turtle-checks`, f603060c); the in-game turtle checks on the issue need a client. [#603](https://github.com/cybersicilian/friendsgiving-mc-27/issues/603): three Core GameTests fail on main (turret, Iron's dual cast, blizzard roof).
 
 - [#485](https://github.com/cybersicilian/friendsgiving-mc-27/issues/485) Named geography: region-kind tuning on more seeds, fords for #131, Commons town name check.
 - [#520](https://github.com/cybersicilian/friendsgiving-mc-27/issues/520) Maps: drawing by skill, the atlas screen, cartography-table merging, a census for `discovery_xp` densities.
