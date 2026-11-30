@@ -53,11 +53,11 @@ Carbuncle, Raw Carbuncle, Entities, Allies, Category:Fish, Farming, Category:Far
 | Specimen | From the game | Verdict | Its one job | Plugs into | Act |
 | --- | --- | --- | --- | --- | --- |
 | **EX-001 Carbuncle** | Carbuncle (IS-0171), with mushroom and tainted variants | **Take** (Jon's request, #521) | The thing on the ceiling: teaches looking up; caught, it guards a door | Bestiary, Systema, food, alchemy, cages, base defense | 1 to 4 |
-| Pest | Pests, a rodent with volatile, electro, snow and magma variants | Candidate | A breach swarm in ruins. The volatile mutation bursts, so a pack of them is a minefield that runs at you. Not the settlement rat: it never enters towns | Ruins, mutations | 1 to 3 |
-| Power leech | Power leeches | Candidate | Latches onto wires and machines and drains them; a base pest you hunt down by the dimming lights | Wiring and conduits, Create and Oritech power | 3+ |
-| Stalker | Leyak (a hunter that stalks and vanishes) | Candidate | The horror centrepiece: something in the ruins that follows you and is only seen at the edge of light. Kept lit, it can't come close | Lighting, ruins, a lore log that explains it | 2 to 4 |
-| Glowbulb | Antelight (a glowing plant, harvested once, grown again) | Candidate | A light grown, not crafted: picked bulbs glow without fuel and wilt after some days, so the bed is kept up. Found wild around breached cells and in echo maps | Farming, home light | 1+ |
-| Gem crab | Gem crab, opal crab (fish list) | Candidate | A pool catch cleaned for a rough gem | Fishing (#351), rockhounding (#315) | 2+ |
+| Pest | Pests, a rodent with volatile, electro, snow and magma variants | **Take** (#522) | A breach swarm in ruins. The volatile mutation bursts, so a pack of them is a minefield that runs at you. Not the settlement rat: it never enters towns | Ruins, mutations | 1 to 3 |
+| Power leech | Power leeches | **Take** (#522) | Latches onto wires and machines and drains them; a base pest you hunt down by the dimming lights | Wiring and conduits, Create and Oritech power | 3+ |
+| Stalker | Leyak (a hunter that stalks and vanishes) | **Take** (#522) | The horror centrepiece: something in the ruins that follows you and is only seen at the edge of light. Kept lit, it can't come close | Lighting, ruins, a lore log that explains it | 2 to 4 |
+| Glowbulb | Antelight (a glowing plant, harvested once, grown again) | **Take** (#522) | A light grown, not crafted: picked bulbs glow without fuel and wilt after some days, so the bed is kept up. Found wild around breached cells and in echo maps | Farming, home light | 1+ |
+| Gem crab | Gem crab, opal crab (fish list) | **Take** (#522) | A pool catch cleaned for a rough gem | Fishing (#351), rockhounding (#315) | 2+ |
 | Peccaries, skinks | Herd animals and lizards | Drop | Pigs, boars, Naturalist's lizard and Farm & Charm (#330) do these jobs | | |
 | Alien crops, rope plant, glow tulip | Wheat, rice, lettuce, tomato; cordage; a Core Keeper crossover | Drop | A second wheat is a second recipe for one output; rush makes cordage | | |
 | The other fish | Radfish, portal koi, bettas, eels | Drop | Tide and #351 give per-biome fish | | |
@@ -125,8 +125,13 @@ SCP's roster is set by #522.
 **Order.** These wait on #522's frame and on the first specimen (#521). The gut is built first, since mutation by
 feeding needs its reagents.
 
-## Left to Ian (#522)
+## Ian's calls (#522)
 
-1. The frame: specimens from the echo worlds, found in the order's breached cells, explained by its logs.
-2. The carbuncle as designed, especially the living ward.
-3. Which candidates go in: pest, power leech, stalker, glowbulb, gem crab.
+Ian, 2026-11-29, each a yes:
+
+1. **The frame: yes.** Specimens come from the echo worlds, are found in the order's breached cells, and are
+   explained by its logs.
+2. **The carbuncle as designed: yes**, the living ward included (built under #821, #822, #823).
+3. **Which candidates join: all five.** Pest, power leech, stalker, glowbulb and gem crab join Exile: SCP inside the
+   echo-world frame, alongside the carbuncle. Each has its own build issue (listed in `HANDOFF.md`'s open work).
+
