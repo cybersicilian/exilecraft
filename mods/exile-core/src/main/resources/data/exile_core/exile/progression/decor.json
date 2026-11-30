@@ -109769,6 +109769,22 @@
       "station": "chipped:carpenters_table"
     },
     {
+      "id": "mannequins:mannequin",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "mannequins:statue",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
+    },
+    {
       "id": "mcwbridges:acacia_bridge_pier",
       "act": 1,
       "change": "keep",

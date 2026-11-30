@@ -2392,3 +2392,11 @@ update). One call per mod; each names the mod's one verb.
    and shop counters (#365). Frames stay vanilla's items (Act 0 at the carpentry bench, glow frames Act 1); the
    mod's two block ids are the placed form and are hidden. More Culling already culls frames; this goes further by
    baking them, so it sits in the fps table as a gain.
+11. **Mannequins (#886): try, Act 0.** Verb: armour and held items shown in a pose you set, and a training dummy you
+   strike to try a swing. The XP check passes from the jar: the mannequin is a block entity; its one entity type
+   (`mannequins:dummy`) is built only on the client to draw it and is never added to a server level, so no
+   `LivingIncomingDamageEvent` reaches Core's skills and no orb drops (Core cancels orbs anyway, `VanillaXpRemoval`).
+   The statue is the mannequin's stone look, not a second job; Supplementaries' statue (a player figure holding an
+   item) stays beside it. Rule 1 says one armour display: the vanilla armour stand keeps its row while Mannequins is a
+   release candidate (never leave a hole); when the trial passes, the stand's recipe goes, replaced by the mannequin.
+   Its pose editor is a screen, allowed as a tool's settings (rule 4), like the Chipped benches.

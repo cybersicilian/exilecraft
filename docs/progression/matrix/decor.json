@@ -2,6 +2,31 @@
   "family": "decor",
   "about": "Building blocks and furniture. Each mod brings one verb: Handcrafted furnishes, Macaw's fills the pieces Handcrafted lacks, Chipped varies a block's look, Chisels & Bits carves it, FramedBlocks shapes a frame that copies any look, Copycats+ puts a look on a working Create part, Every Compat completes every wood, and the Create addons dress Create's metals and parts. Most are sinks: they end in rooms (exile_core:home counts them through exile/furniture/<mod>.json).",
   "mods": {
+    "mannequins": {
+      "name": "Mannequins",
+      "subsystems": {
+        "mannequins": {
+          "name": "Posed mannequins and statues",
+          "pillar": "build",
+          "act": 0,
+          "role": "Tinkers armour and held items shown on a posed figure at home or in the museum; struck, it sways like a training dummy and gives nothing back.",
+          "takes": [
+            {
+              "from": "minecraft:workshop",
+              "via": "gate",
+              "what": "planks, sticks and smooth stone in the grid"
+            },
+            {
+              "from": "tconstruct:armor",
+              "via": "host",
+              "what": "the armour it wears",
+              "optional": true
+            }
+          ],
+          "leaf": "a look: a display stand"
+        }
+      }
+    },
     "fastitemframes": {
       "name": "Fast Item Frames",
       "subsystems": {
