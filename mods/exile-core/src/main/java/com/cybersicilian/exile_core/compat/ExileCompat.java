@@ -68,6 +68,10 @@ public final class ExileCompat {
             CuriosPool.init();
             modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(CuriosAccessoryGameTest.class));
         }
+        if (mods.isLoaded("mysticalagriculture")) {   // the crops register through MA's plugin scan (compat/mysticalagriculture)
+            modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) ->
+                    e.register(com.cybersicilian.exile_core.compat.mysticalagriculture.MysticalCropsGameTest.class));
+        }
         if (mods.isLoaded(SOPHISTICATED_BACKPACKS)) SophisticatedPacks.init(modBus);
         if (mods.isLoaded(CARRY_ON)) CarryOnCompat.init(game);
         if (mods.isLoaded(WEATHER2)) com.cybersicilian.exile_core.compat.weather2.Weather2Compat.init(modBus, game);

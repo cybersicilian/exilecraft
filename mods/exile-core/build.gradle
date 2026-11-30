@@ -121,6 +121,18 @@ dependencies {
     compileOnly 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
     // Serene Seasons 10.1.0.9 (project e0bNACJD, version pHEgQQUE; ARR): the season, for wildfire's drying (compat/sereneseasons).
     compileOnly 'maven.modrinth:e0bNACJD:pHEgQQUE'
+    // Mystical Agriculture 8.0.29 (project C95ReXie, version 4Wc9oVPI; MIT) and Cucumber 8.0.16 (Rw1NrDzF, 8421rqFF; MIT):
+    // the pack's own resource crops (compat/mysticalagriculture). MA finds the plugin by its annotation, so nothing
+    // loads it when MA is absent. Same versions as pack/mods/mystical-agriculture.pw.toml and cucumber.pw.toml.
+    compileOnly 'maven.modrinth:C95ReXie:4Wc9oVPI'
+    compileOnly 'maven.modrinth:Rw1NrDzF:8421rqFF'
+    // In the dev run only with -PwithMysticalAgriculture (runs MysticalCropsGameTest). Without the pack's data pack MA's
+    // ores and reprocessor are live there, so the congruency audit (everyPieceWorksWithItsSiblingsSystems) fails in
+    // that run, as with -PwithEnderIO.
+    if (project.hasProperty('withMysticalAgriculture')) {
+        localRuntime 'maven.modrinth:C95ReXie:4Wc9oVPI'
+        localRuntime 'maven.modrinth:Rw1NrDzF:8421rqFF'
+    }
     compileOnly 'maven.modrinth:4ZVIxU8x:9DZs33ZX'   // Goety 3.2.3 (MIT): its lich (#669) and soul energy as Resonance (#645), behind ModList/CompatMixinPlugin (compat/goety)
     // In the dev run only with -PwithWeather2 (runs Weather2GameTest), so storms never touch the other GameTests.
     if (project.hasProperty('withWeather2')) {

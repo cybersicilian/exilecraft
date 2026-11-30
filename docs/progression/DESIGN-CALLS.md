@@ -2271,3 +2271,19 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
 - **Immersive Machinery (#868):** not with Immersive Aircraft. Add a thematic replacement that fills its Act 6 role without needing Aircraft.
 - **Oh My Meteors (#871):** meteors start when the Ender Dragon dies (the Second Starfall); Exile Core switches them on, and the mod waits for that hook. Its meteor cat stays as a rare critter with a bestiary entry and a Systema name.
 - **Froststeel (#616):** its verb is Shatter (1.5x damage on a frozen target, paired with Tinkers' Freezing).
+
+## nature: Mystical Agriculture for the pack's own materials (30 Nov 2026)
+
+Ian: "make sure Mystic Ag is thoroughly supported throughout all the new content we're adding." Details in
+`families/nature.md`, "The pack's own crops".
+
+1. **Which materials get a crop.** Options: (a) every material with an item that is mined, grown, smelted or alloyed
+   (35 crops: Undergarden, Aether, Exile Frontier, Alex's Caves, Goety, Oritech, Create, Tinkers, ChemLib, Big Cannons,
+   Iron's Spells); (b) only metals. Recommend (a): rule 3 (logical completion), since MA already grows iron, tin and
+   bronze. Applied: (a). Mob and boss drops, loot-only war metals, coins and processed forms get none.
+2. **Act 9 metals (titanium, tungsten, prometheum).** Options: (a) Agradditions' insanium grade (Act 9); (b) pure grist
+   with an act override. Recommend (a): the grade's act is the material's. Applied: (a).
+3. **Seasons.** Options: (a) resource crops grow year-round; (b) a season per material. Recommend (a): an infinite
+   source that stops in winter isn't one, and per-material seasons add numbers, not verbs. Applied: (a).
+4. **Cast iron.** It now has its own crop; the pig iron crop stays hidden (nature design call 1 settled).
+5. **Rubber.** `c:rubbers` holds the rubber sheet, so MA's rubber crop opens (Act 7). Applied.
