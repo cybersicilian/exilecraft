@@ -163,12 +163,15 @@ def index_extras(idxdir):
     jars ship it."""
     named, blocks, tables, raw = set(), set(), {}, {}
     wg = {"structure": {}, "template_pool": {}}
+    langs = []  # (kind, id) from every jar's lang, kept once mod ids are known
+    mod_ids = {"minecraft"}
     def walk(d):
         blocks.update(d.get("blocks", []))
+        mod_ids.update(m.get("id", "") for m in d.get("mods", []))
         for k in d.get("lang", {}):
             p = k.split(".")
             if p[0] in ("item", "block") and len(p) == 3:
-                (named if p[0] == "item" else blocks).add(p[1] + ":" + p[2])
+                langs.append((p[0], p[1] + ":" + p[2]))
         tables.update(d.get("loot_tables", {}))
         for k, v in d.get("worldgen", {}).items():
             kind = k.split(":", 1)[-1].split("/", 1)[0]
@@ -182,6 +185,9 @@ def index_extras(idxdir):
             walk(json.load(open(f)))
         except (OSError, ValueError):
             pass
+    for kind, i in langs:  # a lang key outside any mod's namespace is a tooltip (item.modifiers.head), not an item
+        if i.split(":")[0] in mod_ids:
+            (named if kind == "item" else blocks).add(i)
     tables.update(our_data("loot_table"))
     for kind, d in wg.items():
         d.update((k, v) for k, v in our_data("worldgen/" + kind) if isinstance(v, dict))
