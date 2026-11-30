@@ -1263,6 +1263,11 @@ hash = "9ba9429afe373ac3b955325120adfd18d5cb342db0f7e12fb7774839a05c587d"
 metafile = true
 
 [[files]]
+file = "mods/cyberspace.pw.toml"
+hash = "2c83d06a840e5e3a919b07f3d896f2706369a899052ae86c0f1f6eebf124c287"
+metafile = true
+
+[[files]]
 file = "mods/data-anchor.pw.toml"
 hash = "d025359648bc99d4eec57a159fe07ba3638c519a7b568b414041fe15fb196066"
 metafile = true
@@ -1305,6 +1310,11 @@ metafile = true
 [[files]]
 file = "mods/ding.pw.toml"
 hash = "54c0985498a40c7b9c63e336c11c1c48770dbfdf50c07dff988c1b086d26ba2f"
+metafile = true
+
+[[files]]
+file = "mods/display-delight.pw.toml"
+hash = "063634f47239896738fe3c27d33e3449f6f69cdef4400e2852240b2acf5fdfab"
 metafile = true
 
 [[files]]
@@ -1385,6 +1395,11 @@ metafile = true
 [[files]]
 file = "mods/effecttimerplus.pw.toml"
 hash = "37b9a90822a2a8c0d38f49c0f427f1c61b9c6dcf572b572b60a3d6ede86a2b99"
+metafile = true
+
+[[files]]
+file = "mods/effortless-building.pw.toml"
+hash = "acca756841ee5e088eaec9474758e402247965f3adf6d7ccd612bb715aa836c9"
 metafile = true
 
 [[files]]
@@ -1543,6 +1558,11 @@ hash = "82fa9ba3194d4d010c8627e4948505caf6ed6ddf5ab11fb78f5d83239c63713b"
 metafile = true
 
 [[files]]
+file = "mods/fish-of-thieves.pw.toml"
+hash = "4b6a425ac048eb8fd932d99e04413d247d2fe48327d160143a4b8b90488c7f19"
+metafile = true
+
+[[files]]
 file = "mods/flerovium.pw.toml"
 hash = "875d85990bd50cc8dd7bc3e1699b722e7aa1a78704a6ade47952e7e971daf951"
 metafile = true
@@ -1610,6 +1630,11 @@ metafile = true
 [[files]]
 file = "mods/goetydelight.pw.toml"
 hash = "7d97b0212702fbbe3c50394e4ec3b364328e80bfe536b6778b3957f8c783d95c"
+metafile = true
+
+[[files]]
+file = "mods/gravelminer.pw.toml"
+hash = "d5f214f1b0e43a03eee71f4800e1a38b80efc36b38f9e2e40de7177d9e87f054"
 metafile = true
 
 [[files]]
@@ -2003,6 +2028,11 @@ hash = "9dff522b00f5269538d0351536f34b22384996de30be454ef1369f1b1e5c1aeb"
 metafile = true
 
 [[files]]
+file = "mods/merequester.pw.toml"
+hash = "b93a8c2cb2ec7515207f9ad906cb9a500744f7d270c6409ddbf2dd1a02640daa"
+metafile = true
+
+[[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "f1fecbcbee6806a14efb3bd38ccf10166b48004967fbe72b6c31224e5e9fc5ea"
 metafile = true
@@ -2393,6 +2423,11 @@ hash = "dd46fad79cf33a00123be0a74c73581da72cd98503ef23822a624a08f4b10ff2"
 metafile = true
 
 [[files]]
+file = "mods/terra-curio.pw.toml"
+hash = "b6fd906ab0f2f0083e18d61e28236f24f73e3679ee1096962ce7f92fa82f95c9"
+metafile = true
+
+[[files]]
 file = "mods/terrablender.pw.toml"
 hash = "15962183bec2468058c70e87aa32e902a08489b0f86741088cdc9aa958ba4931"
 metafile = true
@@ -2433,6 +2468,11 @@ hash = "72c0db4d726a16d80c2337cc9dc4d220ba8298deb5db5d9d58082d15a245ea3f"
 metafile = true
 
 [[files]]
+file = "mods/trailtales-delight.pw.toml"
+hash = "d7e263535cc736e7f2b1efddaa3d50dd48230a9dca28a539a6ef1417c76bb0ba"
+metafile = true
+
+[[files]]
 file = "mods/trashslot.pw.toml"
 hash = "c1e0c805d5ccd49535a6820aa8a2461a516437f90312fcadd393f928e3ce7bf2"
 metafile = true
@@ -2440,6 +2480,11 @@ metafile = true
 [[files]]
 file = "mods/trek.pw.toml"
 hash = "856519bd5d0f0736c86a2ebbc833b8499075be4b1d6613988f4e5104ba2d9a32"
+metafile = true
+
+[[files]]
+file = "mods/twilight-delight.pw.toml"
+hash = "1260d7365988c968f614711ac0fcb737ac5460c5074c8b8a1c731617863a07f6"
 metafile = true
 
 [[files]]

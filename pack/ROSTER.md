@@ -596,3 +596,22 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 ## Set aside
 
 - None. Create Aeronautics, Sable and Create Cosmonautics were set aside on 2026-11-29 for tick lag and brought back the same day (Ian: "we like them"): Sable steps once per tick and `exile_compat`'s `SABLE_IDLE_PHYSICS` patch skips the physics step in a dimension with no sub-level (#203).
+
+## mods asked for 2026-11-29 (evening wave): pinned, fits pending
+
+Pinned by `packwiz modrinth add` on branch `claude/mod-wave-1129c`; ledger, gating and cuts not yet written (boot test deferred to #632).
+
+| Name | Slug | Version | License | Role and pending fit |
+| --- | --- | --- | --- | --- |
+| ME Requester | `merequester` | 1.21.1-1.5.1 | LGPL-3.0 | Ian asked for it again, reversing the 28 Nov "out": one block keeps chosen items and fluids in stock (fewer clicks than a level emitter and crafting card per item). Act of AE2; late-tech ledger rows pending |
+| Terra Curio | `terra-curio` | 1.1.1 | LGPL-3.0 | 150+ Terraria accessories into the accessory pool (docs/accessories.md). Pending: cut its duplicates of Artifacts (cloud in a bottle and others), loot by act, recipes onto pack materials |
+| Trail&Tales Delight | `trailtales-delight` | 2.40 | MIT | Farmer's Delight dishes from 1.20 content (cherry, pitcher, sniffer egg). Food family fit pending (fit_kitchen_mods pattern) |
+| GravelMiner | `gravelminer` | 21.1.3 | ARR | Breaks falling gravel that drops into a mined gap. QoL, no items; needs Balm (in the pack) |
+| Fish of Thieves | `fish-of-thieves` | 21.1.3.1 | MIT | Sea of Thieves fish as mobs. Pending: its catches into Tide's tables (Tide is the one fishing engine, #322), its 24 placed features, 3 structures and fishing loot against the rings and acts |
+| Twilight's Flavor & Delight | `twilight-delight` | 3.2.10 | LGPL-2.1 | Twilight Forest food for Farmer's Delight, at Twilight's act. Food family fit pending |
+| Display Delight | `display-delight` | 1.7.0 | LGPL-3.0 | Places Farmer's Delight foods in 3D (397 food blocks) and food plates. Ian: "should extend to everything": every food in the pack sets down, through Exile Core's set-down group (`storage/SetDown.java`) for foods Display Delight has no model for. Its wandering-trader emerald trades go (rule 8) |
+| Effortless Building | `effortless-building` | 4.2 | LGPL-3.0 | Mirrors, arrays and build modes, survival places from the inventory. Pending: reach and block caps by config, gated by Construction like FTB Ultimine by Mining |
+
+- Players Drop Heads (asked for 2026-11-29): its 1.21.1 build is a data pack (the mod jar is Forge/Fabric only), and the pack ships no loader for third-party data packs (datapacks/README.md), so Exile Core does the same job: a player killed by another player drops their own head (`hunt/HuntEvents.onPlayerDrops`).
+- Cyberspace (asked for 2026-11-29; Ian: "Gate at Act 7+"): pinned. A per-player 4096x4096 pocket dimension with survival flight, ARR. Opens at Act 7 at the earliest: its dimensions go behind Exile Core's dimension lock as the Aether's do, and its Virtual Machine's parts at Act 7 in the late-tech ledger (fit pending).
+- Minerally (asked for 2026-11-29, "add support for naturally all the ores"): Fabric 1.20/1.21 only and ARR, so no port. Its idea, ore piles mined several times, crystals, mineral rocks and geodes, is to be built in the pack for every ore in `datapacks/exile-ores`'s act table.
