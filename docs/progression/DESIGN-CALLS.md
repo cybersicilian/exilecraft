@@ -2411,3 +2411,14 @@ update). One call per mod; each names the mod's one verb.
    (`BlockEntityPacket`, the deferred-register holders and more), so pinning both is a duplicate-mod crash and
    pinning either alone breaks one. Its other pieces were already cut by #776. Reopen only if Neo Tinkers moves to
    upstream Mantle.
+13. **Nuclear Radiation, borrowed (#875): the dose rule lands in Core's sickness, the Geiger counter is next.** The
+   mod stays out (its HUD is a second meter); its model comes in. A fifth sickness, radiation sickness, from a new
+   exposure trigger `radiating`: each source block entity in range gives `activity / distance²` a second, halved by
+   every block on the line between (lead blocks, concrete and water three times), rule `body/Radiation` in
+   exile-rules. Source: Oritech's reactor fuel ports (`#exile_core:exposure/radioactive`; Oritech is the one fission
+   reactor, Act 8), activity 0.03: about 30 s on top of an unshielded port, 5 min at three blocks. Protection: worn
+   `#exile_core:radiation_shielding`, which Tinkers lead lining counts as (one lined piece, a tenth of the dose), the
+   same hook as Resonance shielding. Cure: a town healer, like Resonance sickness (another system than its source);
+   effects: slower healing, less stamina, nausea. Draft numbers (rule 10). The Block of Redstone's cell sickness
+   (Hunger and Weakness near a charged cell) now stops for a player wearing radiation shielding, as the earlier call
+   "Cell sickness and lead lining" planned; it stays its own effect, since cells are plain blocks the scan never sees.
