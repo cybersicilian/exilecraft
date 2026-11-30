@@ -736,6 +736,31 @@ yet built, so nothing in the ledger changes.
    sells the shop out. Default applied. Lot sizes (about 32 copper, or ten silver for goods over a silver each) and the
    16-lot visit cap are balance numbers, not calls. Seven commodities have no item tag yet, so their trades sell nothing (#593).
 
+1. **Rustic Delight keeps its bell peppers, pancakes and cheesecakes, and turns off its coffee, cotton and calamari**
+   (rule 1). Create Cafe owns coffee, and HerbalBrews brews it too. Cotton only made string, paper and canvas, and
+   each of those already has its own way. Squid already drop calamari through Alex's Mobs Continued Delight.
+   Villager and wandering trader trades are off (rule 8), and so are its potions (no brewing stand).
+   `pack/config/rusticdelight-common.toml`. Option: bring cotton back if a later system needs a farmed fibre with a
+   verb of its own. Its ledger and food rows come from
+   `tools/progression/generators/food/fit_rusticdelight.py` (#605).
+2. **Healing Campfire is the camp's rest verb:** regeneration I within 6 blocks of a *lit* campfire (shipped: 16).
+   It heals passive mobs as well. Exile Core's campfires burn their fuel down and go out in rain, so the fuel is
+   what the healing costs. Soul campfires work the same way. `pack/config/serilum/healingcampfire.json`.
+3. **Crops Love Rain is kept as shipped:** crops under open rain get extra growth ticks. It is the "wet" side of the
+   planned per-crop rainfall bands (#21). Revisit when those bands land, so that rain growth and irrigation (#475)
+   don't stack past the band.
+4. **Scholar is kept as shipped.** It adds no items or recipes, only the book screens, book dyeing, and mobs that now
+   and then carry or drop a book. Its verb is writing and reading books. The guide books are untouched (the Ledger
+   replaces those).
+5. **Rustic Delight sits at Act 1, in the kitchen, with Cooking 5** (10 for its placed feasts and stacks). Its wild
+   peppers grow only in jungles (Settling and Frontier rings), so all three pepper crops get the climate band "hot and
+   wet" until #21 gives crops a band in data. Each dish has its own numbers (no template rows, #747). The placed feasts
+   carry a table effect: the medleys Warm Belly, the rice roll royale Taut Line, and each pancake stack and cheesecake
+   its own. Defaults (rule 10).
+6. **The cooking pot is the one way to make Rustic's pancake stacks and pepper soup** (rule 1). The crafting-grid
+   copies of the five pancake stacks and the soup are off, and so is its fried egg from cooking oil (Farmer's Delight
+   already fries eggs). Pepper dyes stay, like every other plant dye.
+
 ## mods added 2026-11-29 (WATUT, Macaw's, Cull Leaves, Crafting Tweaks, Double Doors, Immersive Melodies, Ocean's Delight, Explorify, MVS)
 
 Ian asked for each of these by name; the calls below settle how they fit the rules. Defaults are applied.

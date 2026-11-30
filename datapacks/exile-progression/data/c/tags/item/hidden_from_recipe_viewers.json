@@ -4638,6 +4638,30 @@
       "required": false
     },
     {
+      "id": "ascended_quark:phoenix_flamerang",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:quicksoil_framed_glass",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:quicksoil_framed_glass_pane",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:skyroot_chest",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:trapped_skyroot_chest",
+      "required": false
+    },
+    {
+      "id": "ascended_quark:valkyrie_pickarang",
+      "required": false
+    },
+    {
       "id": "astikorcartsredux:acacia_reaper",
       "required": false
     },
@@ -27022,10 +27046,6 @@
       "required": false
     },
     {
-      "id": "eternalnether:corpor_spawn_egg",
-      "required": false
-    },
-    {
       "id": "eternalnether:cutlass",
       "required": false
     },
@@ -27035,34 +27055,6 @@
     },
     {
       "id": "eternalnether:gilded_netherite_shield_blocking",
-      "required": false
-    },
-    {
-      "id": "eternalnether:piglin_hunter_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "eternalnether:piglin_prisoner_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "eternalnether:warped_enderman_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "eternalnether:wex_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "eternalnether:wither_skeleton_horse_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "eternalnether:wither_skeleton_knight_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "eternalnether:wraither_spawn_egg",
       "required": false
     },
     {
@@ -28066,10 +28058,6 @@
       "required": false
     },
     {
-      "id": "goety:apostle_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:arca_compass",
       "required": false
     },
@@ -28202,19 +28190,11 @@
       "required": false
     },
     {
-      "id": "goety:bear_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:black_beast_cursed_armor",
       "required": false
     },
     {
       "id": "goety:black_beast_dark_armor",
-      "required": false
-    },
-    {
-      "id": "goety:black_beast_spawn_egg",
       "required": false
     },
     {
@@ -28238,18 +28218,6 @@
       "required": false
     },
     {
-      "id": "goety:black_wolf_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:blackguard_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:blackguard_variant_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:blade_of_ender",
       "required": false
     },
@@ -28262,27 +28230,7 @@
       "required": false
     },
     {
-      "id": "goety:blastling_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:blastling_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:blaze_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:blazing_helm",
-      "required": false
-    },
-    {
-      "id": "goety:bone_spider_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:bone_spider_spawn_egg",
       "required": false
     },
     {
@@ -28298,63 +28246,11 @@
       "required": false
     },
     {
-      "id": "goety:border_wraith_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:border_wraith_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:bound_cryologer_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:bound_evoker_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:bound_geomancer_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:bound_iceologer_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:bound_storm_caster_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:bound_wind_caller_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:breeze_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:brew",
       "required": false
     },
     {
       "id": "goety:brew_bag",
-      "required": false
-    },
-    {
-      "id": "goety:brood_mother_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:brood_mother_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:cairn_necromancer_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:cairn_necromancer_spawn_egg",
       "required": false
     },
     {
@@ -28366,31 +28262,11 @@
       "required": false
     },
     {
-      "id": "goety:carrion_fly_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:carrion_maggot_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:cauldron_ladle",
       "required": false
     },
     {
-      "id": "goety:cave_spider_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:cerberus_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:chipped_dark_anvil",
-      "required": false
-    },
-    {
-      "id": "goety:conquillager_spawn_egg",
       "required": false
     },
     {
@@ -28399,34 +28275,6 @@
     },
     {
       "id": "goety:crone_hat",
-      "required": false
-    },
-    {
-      "id": "goety:crone_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:crusher_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:crusher_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:cryologer_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:cryologer_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:crypt_slime_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:crypt_slime_spawn_egg",
       "required": false
     },
     {
@@ -28562,27 +28410,11 @@
       "required": false
     },
     {
-      "id": "goety:drowned_necromancer_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:drowned_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:eerie_pickaxe",
       "required": false
     },
     {
-      "id": "goety:elder_guardian_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:empty_totem",
-      "required": false
-    },
-    {
-      "id": "goety:enchanter_servant_spawn_egg",
       "required": false
     },
     {
@@ -28591,18 +28423,6 @@
     },
     {
       "id": "goety:end_mud_cauldron",
-      "required": false
-    },
-    {
-      "id": "goety:ender_keeper_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:endersent_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:envioker_spawn_egg",
       "required": false
     },
     {
@@ -28626,14 +28446,6 @@
       "required": false
     },
     {
-      "id": "goety:evoker_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:extra_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:fanged_dagger",
       "required": false
     },
@@ -28654,23 +28466,11 @@
       "required": false
     },
     {
-      "id": "goety:flame_construct_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:flying_ointment",
       "required": false
     },
     {
       "id": "goety:focus_pack",
-      "required": false
-    },
-    {
-      "id": "goety:frayed_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:frayed_spawn_egg",
       "required": false
     },
     {
@@ -28694,10 +28494,6 @@
       "required": false
     },
     {
-      "id": "goety:frozen_zombie_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:full_totem",
       "required": false
     },
@@ -28711,18 +28507,6 @@
     },
     {
       "id": "goety:geo_staff",
-      "required": false
-    },
-    {
-      "id": "goety:geomancer_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:ghast_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:gnasher_spawn_egg",
       "required": false
     },
     {
@@ -28742,27 +28526,11 @@
       "required": false
     },
     {
-      "id": "goety:grave_cube_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:grave_glove",
       "required": false
     },
     {
-      "id": "goety:grave_golem_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:grave_monstrosity_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:graverobber_shovel",
-      "required": false
-    },
-    {
-      "id": "goety:gray_warg_spawn_egg",
       "required": false
     },
     {
@@ -28778,14 +28546,6 @@
       "required": false
     },
     {
-      "id": "goety:guardian_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:haunt_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:haunted_broom",
       "required": false
     },
@@ -28795,42 +28555,6 @@
     },
     {
       "id": "goety:haunted_broom_model",
-      "required": false
-    },
-    {
-      "id": "goety:hellhound_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:heresiarch_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:heretic_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:heretic_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:hoglin_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:hostile_black_wolf_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:hostile_redstone_golem_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:hostile_redstone_monstrosity_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:hostile_warg_spawn_egg",
       "required": false
     },
     {
@@ -28854,34 +28578,6 @@
       "required": false
     },
     {
-      "id": "goety:hurricane_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:hurricane_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:husk_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:ice_golem_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:iceologer_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:icy_spider_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:icy_spider_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:illusion_robe",
       "required": false
     },
@@ -28890,31 +28586,11 @@
       "required": false
     },
     {
-      "id": "goety:imperial_guard_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:infernal_tome_close",
       "required": false
     },
     {
       "id": "goety:infernal_tome_open",
-      "required": false
-    },
-    {
-      "id": "goety:inferno_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:inquillager_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:irk_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:irk_spawn_egg",
       "required": false
     },
     {
@@ -28942,14 +28618,6 @@
       "required": false
     },
     {
-      "id": "goety:jungle_zombie_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:leapleaf_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:lingering_brew",
       "required": false
     },
@@ -28958,59 +28626,11 @@
       "required": false
     },
     {
-      "id": "goety:magma_cube_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:malefic_helm",
       "required": false
     },
     {
-      "id": "goety:malghast_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:maverick_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:maverick_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:mid_totem",
-      "required": false
-    },
-    {
-      "id": "goety:mini_ghast_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:minister_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:mossy_necromancer_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:mossy_necromancer_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:mossy_skeleton_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:mountaineer_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:muck_wraith_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:muck_wraith_spawn_egg",
       "required": false
     },
     {
@@ -29054,18 +28674,6 @@
       "required": false
     },
     {
-      "id": "goety:necromancer_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:necromancer_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:neollager_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:nether_crown",
       "required": false
     },
@@ -29087,10 +28695,6 @@
     },
     {
       "id": "goety:netherite_trampler_armor",
-      "required": false
-    },
-    {
-      "id": "goety:obsidian_monolith_spawn_egg",
       "required": false
     },
     {
@@ -29126,10 +28730,6 @@
       "required": false
     },
     {
-      "id": "goety:phantom_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:philosophers_mace",
       "required": false
     },
@@ -29142,71 +28742,7 @@
       "required": false
     },
     {
-      "id": "goety:piker_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:piker_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:pillager_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:poison_anemone_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:poison_quill_vine_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:polar_bear_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:preacher_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:prisoner_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:quick_growing_kelp_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:quick_growing_vine_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:rampaging_axe",
-      "required": false
-    },
-    {
-      "id": "goety:rattled_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:rattled_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:ravaged_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:ravager_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:reaper_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:reaper_spawn_egg",
       "required": false
     },
     {
@@ -29218,35 +28754,11 @@
       "required": false
     },
     {
-      "id": "goety:redstone_cube_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:redstone_golem_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:redstone_ministrosity_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:redstone_monstrosity_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:reinforced_ice_axe",
       "required": false
     },
     {
       "id": "goety:repair_putty",
-      "required": false
-    },
-    {
-      "id": "goety:reprobate_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:reprobate_spawn_egg",
       "required": false
     },
     {
@@ -29298,75 +28810,11 @@
       "required": false
     },
     {
-      "id": "goety:ripper_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:ripper_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:rogueguard_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:royal_guard_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:scythe",
       "required": false
     },
     {
       "id": "goety:sea_amulet",
-      "required": false
-    },
-    {
-      "id": "goety:signaler_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:skeletal_warg_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:skeleton_pillager_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:skeleton_pillager_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:skeleton_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:skeleton_wolf_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:skull_lord_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:slime_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:snapper_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:snareling_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:snareling_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:sorcerer_spawn_egg",
       "required": false
     },
     {
@@ -29398,10 +28846,6 @@
       "required": false
     },
     {
-      "id": "goety:spider_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:spiteful_belt",
       "required": false
     },
@@ -29410,31 +28854,11 @@
       "required": false
     },
     {
-      "id": "goety:sprite_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:squall_golem_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:star_amulet",
       "required": false
     },
     {
       "id": "goety:stash_urn",
-      "required": false
-    },
-    {
-      "id": "goety:stone_ministrosity_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:storm_caster_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:storm_caster_spawn_egg",
       "required": false
     },
     {
@@ -29450,14 +28874,6 @@
       "required": false
     },
     {
-      "id": "goety:storm_warg_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:stormhound_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:stormlander",
       "required": false
     },
@@ -29467,14 +28883,6 @@
     },
     {
       "id": "goety:stormlander_model",
-      "required": false
-    },
-    {
-      "id": "goety:stray_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:sunken_skeleton_servant_spawn_egg",
       "required": false
     },
     {
@@ -29498,19 +28906,7 @@
       "required": false
     },
     {
-      "id": "goety:tormentor_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:totem_of_souls",
-      "required": false
-    },
-    {
-      "id": "goety:trampler_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:trampler_spawn_egg",
       "required": false
     },
     {
@@ -29534,14 +28930,6 @@
       "required": false
     },
     {
-      "id": "goety:tropical_slime_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:twilight_goat_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:unholy_hat",
       "required": false
     },
@@ -29551,26 +28939,6 @@
     },
     {
       "id": "goety:unholy_robe",
-      "required": false
-    },
-    {
-      "id": "goety:vanguard_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:vex_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:vindicator_chef_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:vindicator_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:vizier_spawn_egg",
       "required": false
     },
     {
@@ -29606,10 +28974,6 @@
       "required": false
     },
     {
-      "id": "goety:warg_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:warlock_robe",
       "required": false
     },
@@ -29619,30 +28983,6 @@
     },
     {
       "id": "goety:warlock_sash",
-      "required": false
-    },
-    {
-      "id": "goety:warlock_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:warlock_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:wartling_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:watchling_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:watchling_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:wavewhisperer_spawn_egg",
       "required": false
     },
     {
@@ -29658,23 +28998,7 @@
       "required": false
     },
     {
-      "id": "goety:web_spider_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:web_spider_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:whisperer_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:wicked_boline",
-      "required": false
-    },
-    {
-      "id": "goety:wight_spawn_egg",
       "required": false
     },
     {
@@ -29690,14 +29014,6 @@
       "required": false
     },
     {
-      "id": "goety:wildfire_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:wind_caller_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:wind_crown",
       "required": false
     },
@@ -29707,14 +29023,6 @@
     },
     {
       "id": "goety:wind_staff",
-      "required": false
-    },
-    {
-      "id": "goety:winter_warg_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:winter_wolf_spawn_egg",
       "required": false
     },
     {
@@ -29738,59 +29046,7 @@
       "required": false
     },
     {
-      "id": "goety:witch_servant_spawn_egg",
-      "required": false
-    },
-    {
       "id": "goety:witches_brew",
-      "required": false
-    },
-    {
-      "id": "goety:wither_necromancer_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:wither_necromancer_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:wither_skeleton_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:wraith_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:wraith_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:zombie_ravager_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:zombie_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:zombie_villager_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:zombie_vindicator_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:zombie_vindicator_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:zpiglin_brute_servant_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "goety:zpiglin_servant_spawn_egg",
       "required": false
     },
     {
@@ -47307,6 +46563,150 @@
     },
     {
       "id": "rocketnautics:titanium_sheet",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:calamari",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:calamari_crate",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:calamari_roll",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:calamari_slice",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:calamari_soup",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:chocolate_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_beans",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_beans_bag",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_braised_beef",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_cheesecake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_cheesecake_slice",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_cookie",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:coffee_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cooked_calamari",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cooked_calamari_slice",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cotton",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cotton_boll",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cotton_boll_crate",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cotton_seeds",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cotton_seeds_bag",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:dark_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:fried_calamari",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:golden_coffee_beans",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:honey_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:milk_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:potted_wild_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:potted_wild_cotton",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pumpkin_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_coffee_beans",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_coffee_beans_bag",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:syrup_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:wild_coffee",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:wild_cotton",
       "required": false
     },
     {
