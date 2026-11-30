@@ -2462,3 +2462,8 @@ update). One call per mod; each names the mod's one verb.
    effects: slower healing, less stamina, nausea. Draft numbers (rule 10). The Block of Redstone's cell sickness
    (Hunger and Weakness near a charged cell) now stops for a player wearing radiation shielding, as the earlier call
    "Cell sickness and lead lining" planned; it stays its own effect, since cells are plain blocks the scan never sees.
+
+## Ian's calls, 30 Nov 2026 morning (#886, #875)
+
+- **Armor stand (#886):** when the Mannequins trial ends as a keep, the vanilla armor stand recipe is cut.
+- **Radiation sickness (#875):** cured by a dedicated alchemy brew (iodine / rad-away), not by the town healer (#1037).
