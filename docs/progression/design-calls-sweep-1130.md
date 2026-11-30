@@ -398,3 +398,15 @@ Defaults taken to give #347's seven depth drops their ladder jobs:
    `exile_tinkers:modifiers` slot; the headlines (the broadhead, tempering, Hushed) stay unchanged.
 2. **The soul crystal goes to Fight, not Magic.** Its role row is `gear`: it feeds Tinkers' Soulbound in the echo shard's
    place, so its verb (keep a tool through death) is gear, and Magic 6's forbidden school doesn't use it.
+
+## Macaw's classic trapdoor stays vanilla-wood only (#1232)
+
+The issue read the Every Compat blacklist entry `mcwtrpdoors:classic_trapdoor` as a hand list contradicting the ledger.
+It doesn't: the ledger hides all ten of Macaw's classic trapdoors for Chipped's same-named ones (#570), and
+`tools/progression/unload.py` derives the same entry from the ledger (take the hand line out and `--check` reports the
+section stale until it writes it back). Default taken: keep it off, and say why in the ledger
+(`mechanic:everycomp_wood_sets`). The classic trapdoor is oak's trapdoor pattern in another wood, so neither Macaw's nor
+Chipped has an oak one; every vanilla wood's is Chipped's; and Chipped's looks are vanilla-wood only since the 8 GB call
+(#1047, no Every Compat Chipped modules). Modded woods therefore have the classic look as Chipped's other looks do:
+not at all. The state cost (about 50 modded woods at 64 states, some 3,200) is not the reason. Undo with the Chipped
+modules, not with Macaw's.
