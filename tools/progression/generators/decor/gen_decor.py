@@ -955,13 +955,10 @@ DS = {"dndesires:cog_crank": ("cut", "gnkinetics:cog_crank", "G&N Kinetics' cog 
 for i, (ch, rb, why) in DS.items():
     assert i in IDS["dndesires"], i
     w3("dndesires", i, ch, rb, "Cut: " + rb, notes="Wave 3: " + why, kind="item" if "whisk" in i else "block")
-put("dndesires", "recipe", "crafting/gold_mixer", {
-    "type": "minecraft:crafting_shaped", "category": "misc",
-    "key": {"A": {"item": "create:andesite_alloy"}, "P": {"item": "create:precision_mechanism"},
-            "B": {"item": "create:brass_casing"}, "G": {"tag": "c:plates/gold"}},
-    "pattern": ["APA", "GBG", "GGG"], "result": {"count": 1, "id": "dndesires:gold_mixer"}})
-row("dndesires", "recipe:dndesires:crafting/gold_mixer", 2, "Precision mechanism, brass casing, gold plates and andesite alloy",
-    "recipe", "exile:engineering_bench", "engineering", kind="recipe", notes="Wave 3: the golden whisk folded in (same inputs)")
+# The golden mixer is cut with D&D's other faster machines (Rule 1, #432; DESIGN-CALLS rule-1 item 9): the recipe
+# rules remove dndesires:crafting/gold_mixer, so this generator writes no recipe for it (#994).
+row("dndesires", "recipe:dndesires:crafting/gold_mixer", "-", "Off: its recipe", "cut", kind="recipe",
+    mechanism="datapack", replaced_by="create:mechanical_mixer", notes="Rule 1 (#432): the golden mixer is cut")
 W3["fold"] += 1
 
 # 8. Copycats+: its base block repeats Create's
@@ -1003,7 +1000,7 @@ for mm in W3MODS:
         cur = WRITES.get(fp, v)
         if cur == FALSE:
             continue
-        if rid == "dndesires:crafting/gold_mixer":
+        if rid == "dndesires:crafting/gold_mixer":  # cut above; the recipe rules remove it
             continue
         if has_loser_result(v):
             WRITES[fp] = FALSE

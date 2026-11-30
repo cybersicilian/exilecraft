@@ -27,6 +27,8 @@ public final class CarbuncleRules {
     public static final int MAX_SPAWN_Y = 40;
     /** How far above a spawn point it looks for a ceiling to grip. */
     public static final int CEILING_SEARCH = 8;
+    /** How far up a settled carbuncle, let go from a cage, climbs to find a ceiling to grip. */
+    public static final double REGRIP = 4.0;
     /** Anything wider than this is too big to lift. */
     public static final double MAX_PREY_WIDTH = 1.4;
 

@@ -6,6 +6,7 @@ and writes one self-contained HTML page to dist/encyclopedia.html.
 
     python3 tools/encyclopedia/build.py            # build
     python3 tools/encyclopedia/build.py --check    # build and print a short report
+    python3 tools/encyclopedia/build.py --reference  # keep skill and perk names (the design document's text)
 
 No third-party packages. See README.md for how to refresh src/ from the document.
 """
@@ -19,6 +20,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+import player
 
 HERE = Path(__file__).resolve().parent
 
@@ -358,6 +361,8 @@ def main() -> int:
     ap.add_argument("--book", default=str(HERE / "book.json"))
     ap.add_argument("--out", default=str(HERE / "dist" / "encyclopedia.html"))
     ap.add_argument("--check", action="store_true", help="print a report of what was built")
+    ap.add_argument("--reference", action="store_true",
+                    help="skip the player pass: keep the skill, perk and feat names (#741)")
     args = ap.parse_args()
 
     book = json.loads(Path(args.book).read_text())
@@ -377,12 +382,19 @@ def main() -> int:
     inline = Inline(chapter_links)
     ids = IdMaker()
     chapters: list[Chapter] = []
+    named = None if args.reference else player.mention_re()
+    left: list[str] = []  # the player pass's misses and what is still named
     for c in confs:
         p = src_dir / c["file"]
         if not p.exists():
             print(f"warning: {p} is missing; skipping chapter {c['id']}", file=sys.stderr)
             continue
-        chapters.append(Chapter(c, p.read_text(encoding="utf-8"), inline, ids))
+        text = p.read_text(encoding="utf-8")
+        if named:
+            text, miss = player.apply(book.get("player", {}), c["file"], text)
+            left += [f"{c['file']}: no match for {m}" for m in miss]
+            left += [f"{c['file']}:{n}: names {w!r}" for n, w in player.mentions(text, named)]
+        chapters.append(Chapter(c, text, inline, ids))
 
     plates = []
     for pl in book.get("plates", []):
@@ -391,7 +403,7 @@ def main() -> int:
 
     built = dt.date.today()
     data = {
-        "meta": {k: v for k, v in book.items() if k not in ("chapters", "plates", "src")}
+        "meta": {k: v for k, v in book.items() if k not in ("chapters", "plates", "src", "player")}
         | {"built": built.isoformat(), "builtLong": f"{built.day} {built.strftime('%B %Y')}"},
         "chapters": [
             {
@@ -424,6 +436,10 @@ def main() -> int:
         for ch in chapters:
             print(f"  {ch.id:24} {len(ch.html) / 1024:6.0f} KB  {len(ch.sections):3} sections  {len(ch.terms):4} index refs")
         print(f"  index: {len(data['index'])} entries; plates: {len(plates)}")
+        print("reference build: skill and perk names kept" if args.reference else
+              f"player build: {len(left)} skill or perk mentions or stale edits left")
+        for line in left:
+            print(f"  {line}")
     return 0
 
 

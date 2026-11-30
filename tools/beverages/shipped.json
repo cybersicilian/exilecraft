@@ -10,6 +10,7 @@
     "farmersdelight:apple_cider",
     "farmersdelight:hot_cocoa",
     "farmersdelight:milk_bottle",
+    "farmersdelight:tomato_sauce",
     "garnished:sweet_tea"
   ],
   "filling": [
@@ -33,9 +34,24 @@
     "dndesires:strawberry_milkshake",
     "dndesires:vanilla_milkshake",
     "farmersdelight:apple_cider",
+    "farmersdelight:baked_cod_stew",
+    "farmersdelight:beef_stew",
+    "farmersdelight:bone_broth",
+    "farmersdelight:chicken_soup",
+    "farmersdelight:cooked_rice",
+    "farmersdelight:dog_food",
+    "farmersdelight:fish_stew",
     "farmersdelight:hot_cocoa",
     "farmersdelight:milk_bottle",
-    "garnished:sweet_tea"
+    "farmersdelight:noodle_soup",
+    "farmersdelight:pumpkin_soup",
+    "farmersdelight:ratatouille",
+    "farmersdelight:tomato_sauce",
+    "farmersdelight:vegetable_soup",
+    "garnished:sweet_tea",
+    "minecraft:beetroot_soup",
+    "minecraft:mushroom_stew",
+    "minecraft:rabbit_stew"
   ],
   "pouring": [
     "brewinandchewin:beer",

@@ -29,7 +29,7 @@ public final class AccessoryPool {
      * sentient armour sockets (opened by its armour, not worn).
      */
     public static final Set<String> OWN_SLOTS =
-            Set.of(BACK, "spellbook", FUSED, "ammo", "bullets", "sentient_armour_socket");
+            Set.of(BACK, "spellbook", FUSED, "ammo", "bullets", "sentient_armour_socket", "linked_typewriter");
     /** Items that go in the pool though no accessory mod tags them. */
     public static final TagKey<Item> EXTRA = TagKey.create(Registries.ITEM, AccessoryRegistry.id("accessories"));
     /** Items that never go in the pool, whatever their tags. */

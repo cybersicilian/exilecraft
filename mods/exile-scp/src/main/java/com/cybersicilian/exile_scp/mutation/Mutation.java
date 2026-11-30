@@ -13,7 +13,8 @@ import java.util.Set;
  * in a texture, a Systema epithet and one or more rule changes from {@link MutationRule}.
  *
  * <p>Where it appears is data too: a specimen spawning in one of {@code biomes} (ids, or {@code #tags}) or inside one
- * of {@code structures} takes the mutation. {@code specimens} limits it to some entity ids (empty: any specimen).
+ * of {@code structures}, or standing on (or clinging to) a block in {@code ground}, takes the mutation.
+ * {@code specimens} limits it to some entity ids (empty: any specimen).
  * Among several matches, {@code weight} decides. {@code extra_loot} names a loot table rolled on death beside the
  * specimen's own. The record holds plain strings so it can be tested and reused without Minecraft.
  *
@@ -22,17 +23,19 @@ import java.util.Set;
  * @param rules      the rule changes
  * @param biomes     biome ids or {@code #tag} ids it appears in
  * @param structures structure ids it appears in
+ * @param ground     block ids or {@code #tag} ids it appears on (the block under it or the ceiling it grips)
  * @param specimens  entity ids that can carry it; empty means any specimen
  * @param weight     its share among several matching mutations, at least 1
  * @param extraLoot  a loot table id rolled on death, or null
  */
 public record Mutation(String id, String epithet, Set<MutationRule> rules, List<String> biomes, List<String> structures,
-                       List<String> specimens, int weight, String extraLoot) {
+                       List<String> ground, List<String> specimens, int weight, String extraLoot) {
 
     public Mutation {
         rules = rules.isEmpty() ? EnumSet.noneOf(MutationRule.class) : EnumSet.copyOf(rules);
         biomes = List.copyOf(biomes);
         structures = List.copyOf(structures);
+        ground = List.copyOf(ground);
         specimens = List.copyOf(specimens);
         if (weight < 1) throw new IllegalArgumentException("weight must be at least 1");
     }
@@ -58,7 +61,7 @@ public record Mutation(String id, String epithet, Set<MutationRule> rules, List<
         int weight = o.has("weight") ? o.get("weight").getAsInt() : 1;
         String loot = o.has("extra_loot") ? o.get("extra_loot").getAsString() : null;
         return new Mutation(id, o.get("epithet").getAsString(), rules, strings(o, "biomes"), strings(o, "structures"),
-                strings(o, "specimens"), weight, loot);
+                strings(o, "ground"), strings(o, "specimens"), weight, loot);
     }
 
     private static List<String> strings(JsonObject o, String key) {

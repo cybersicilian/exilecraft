@@ -85,4 +85,10 @@ changes what data cannot:
    dusts, clumps and small clumps, gems, ingots, nuggets, raw chunks, pellets) as our own shapes, one per kind, each
    coloured through its material's `palette.json` ramp (plutonium and prometheum ramps added there). `--check` fails
    if any is stale; `--sheet` writes before/after at 8x and hotbars. The style audit flags none of them. Still
-   upstream's art: tools, armour, components, paints, buckets and the fluids.
+   upstream's art: components (tools, armour and paints are hidden by the gear rule). Every fluid's bucket (17) is
+   one iron pail drawn by the same script, filled with the fluid's ramp (#799).
+11. **Fluids redrawn (#800).** `tools/textures/oritech_fluids.py` redraws `molten_metal`, `molten_metal_flow`,
+   `fluid_roiling_plasma` and `fluid_strange_mixture` as looping clumps cut by rank (no gradients), with the same frame
+   counts so the `.mcmeta` files stay: the molten metals in neutral greys for their tints, Sheol fire on the `ember`
+   ramp, strange matter on a new `strange_matter` ramp. `--check` fails if any is stale. Still upstream's:
+   `fluid_molten` (heavy oil, naphtha), `fluid_steam` and `fluid_strange_pale_2` (32 colours each).

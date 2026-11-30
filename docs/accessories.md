@@ -11,10 +11,11 @@ to add to it.
 | Accessory pool (`curio`) | every accessory of every mod: rings, necklaces, belts, charms, hats, gloves, shoes, goggles | 3, growing to 6 |
 | Back (`back`) | one backpack, or wings (the elytra): fly or carry. The Paraglider is held, not worn | 1 |
 | Spellbook (`spellbook`) | Iron's spell book (its casting reads only this slot) | 1 |
+| Linked Typewriter (`linked_typewriter`) | Simulated's Linked Typewriter, worn to drive a ship's links with Y (Create Aeronautics: Curios Compat reads only this slot) | 1 |
 | Armour (head, chest, legs, feet) | armour only: any `ArmorItem` (Tinkers' armour too) and `#exile_core:worn_as_armor` | 4 |
 
 - An item fits the pool when any mod tags it for any Curios slot kind, except the kinds that keep their own slot
-  (`AccessoryPool.OWN_SLOTS`: back, spellbook, the hidden parts slot, Neo Vitae's armour sockets). No retagging is
+  (`AccessoryPool.OWN_SLOTS`: back, spellbook, the linked typewriter, the hidden parts slot, Neo Vitae's armour sockets). No retagging is
   needed for a new mod. `#exile_core:accessories` adds an item; `#exile_core:not_accessories` keeps one out.
 - The per-kind slots mods give the player are taken off by data that `tools/accessories/gen_slots.py` writes into
   `datapacks/exile-progression/data/<mod>/curios/entities/`. Mobs keep theirs (Artifacts' zombies still wear
@@ -71,5 +72,6 @@ Neo Vitae, Twilight, ParCool, Create).
 
 - Artifacts rolls any artifact in any chest it injects into; loot is not yet split by act (#418).
 - A mod that reads its accessory from one named slot only, beyond stats, loses that behaviour in the pool. Checked by
-  scanning every jar for Curios lookups by slot name: only Iron's spellbook (kept) and TFMG's multimeter belt display.
+  scanning every jar for Curios lookups by slot name: only Iron's spellbook (kept), TFMG's multimeter belt display and
+  the Linked Typewriter's compat (kept as its own slot, 2026-11-30).
 - If a mod later adds the Accessories mod (with its Curios compatibility layer), Artifacts may switch to it; re-check.

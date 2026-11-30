@@ -6,7 +6,7 @@
   "mutation.exile_scp.fungal": "Mushroom",
   "mutation.exile_scp.tainted": "Tainted",
   "bestiary.exile_scp.carbuncle.lore": "Specimen EX-001. Came through in the order's first openings and bred in the dark of their cells. The file calls it a pest, not a threat, and says: look up.",
-  "bestiary.exile_scp.carbuncle.behaviour": "Grips a dark ceiling and drops a sticky tentacle on whatever walks beneath, monsters included, hauling it to the mouth. It cannot sense a crouching walker, and a crouching blow kills it. A hit makes it let go. Fed raw meat, it stays and leaves people alone.",
+  "bestiary.exile_scp.carbuncle.behaviour": "Grips a dark ceiling and drops a sticky tentacle on whatever walks beneath, monsters included, hauling it to the mouth. It cannot sense a crouching walker, and a crouching blow kills it. A hit makes it let go. Fed raw meat, it stays, leaves people and their animals alone and takes only monsters; caged and let go under a doorway's lintel, it climbs up and guards the door.",
   "entity.exile_scp.composer": "Composer",
   "item.exile_scp.composer_spawn_egg": "Composer Spawn Egg",
   "item.exile_scp.porcelain_shard": "Porcelain Shard",

@@ -1,7 +1,7 @@
 {
   "parent": "exile_core:block/specimen",
   "textures": {
-    "stone": "minecraft:block/raw_gold_block",
-    "particle": "minecraft:block/raw_gold_block"
+    "stone": "exile_core:block/specimen_pyrite_cube",
+    "particle": "exile_core:block/specimen_pyrite_cube"
   }
 }

@@ -100130,11 +100130,8 @@
     },
     {
       "id": "dndesires:gold_mixer",
-      "act": 2,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 10,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:gold_whisk",
@@ -100231,11 +100228,8 @@
     },
     {
       "id": "dndesires:industrial_fan",
-      "act": 3,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:workbench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dndesires:inverse_gearshift",

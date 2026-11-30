@@ -1,7 +1,7 @@
 {
   "parent": "exile_core:block/specimen",
   "textures": {
-    "stone": "minecraft:block/bone_block_side",
-    "particle": "minecraft:block/bone_block_side"
+    "stone": "exile_core:block/specimen_fossil",
+    "particle": "exile_core:block/specimen_fossil"
   }
 }

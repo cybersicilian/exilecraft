@@ -11,7 +11,7 @@
 #   CLIENT_SKIP     jar name prefixes to leave out, space-separated
 #   CLIENT_TIMEOUT  seconds before giving up (default 900)
 #   CLIENT_XMX      heap ceiling (default 8G, the pack's floor, #1047)
-#   CLIENT_JVM      extra JVM options, space-separated (e.g. "-XX:+UseZGC -Xlog:gc:file=gc.log" to measure the heap)
+#   CLIENT_JVM      extra JVM options, space-separated (e.g. "-Xlog:gc:file=gc.log" to measure the heap)
 #   CLIENT_OURS=0   leave out our own built mods (default: in, as boot-test.sh's BOOT_OURS; Exile Compat carries the
 #                   Sable and Immersive Portals mixin fixes, so a full-pack client without it crashes at load, #637)
 #

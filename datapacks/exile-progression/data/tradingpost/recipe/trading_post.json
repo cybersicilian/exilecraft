@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tradingpost"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "minecraft:writable_book"
+    }
+  },
+  "pattern": [
+    " X ",
+    "###",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tradingpost:trading_post"
+  }
+}

@@ -40,7 +40,7 @@ def shell(title: str, body: str, rail_html: str, here: str, rev: str, desc: str 
 <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-controls="rail">☰</button>
 <a class="brand" href="index.html"><canvas id="logo" width="16" height="16"></canvas><b>Starfall Wiki<small>Friendsgiving 2027</small></b></a>
 <form class="search" action="search.html" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-<input id="q" name="q" type="search" placeholder="Search items, mobs, perks…  ( / )" autocomplete="off" aria-label="Search the wiki"><div class="sugg" id="sugg" hidden></div></form>
+<input id="q" name="q" type="search" placeholder="Search items, mobs, brews…  ( / )" autocomplete="off" aria-label="Search the wiki"><div class="sugg" id="sugg" hidden></div></form>
 <button class="theme-btn" id="theme-btn" type="button">Auto</button>
 </div></header>
 <div class="shell"><nav class="rail" id="rail" aria-label="Wiki">{rail_html}</nav>
@@ -183,7 +183,8 @@ def view_main(site: Site, n_recipes: int) -> str:
     bosses = sorted((p for p in site.pages if p["k"] == "boss" and p.get("order")), key=lambda p: p["order"])
     quotes = [[q, p["s"], p["t"]] for p in site.pages if p.get("q") for q in p["q"]][:200]
     stats = "".join(f"<span><b>{v}</b>{k}</span>" for k, v in (("pages", len(site.pages)), ("recipes", n_recipes), ("bosses", cnt["boss"]),
-                                                                ("skills", cnt["skill"]), ("perks", cnt["perk"])))
+                                                                ("skills", cnt["skill"]), ("perks", cnt["perk"])) if v)
+    every = "item, block, mob, boss, brew, dish, skill and perk" if cnt["skill"] else "item, block, mob, boss, brew and dish"
     ladder = "".join(f'<a class="rung{" hm" if a["a"] >= 8 else ""}" href="{site.href(a["s"])}"><span class="no">{a["a"]}</span><span>{esc(w["acts"].get(str(a["a"])) or a["t"])}</span></a>'
                      for a in site.acts)
     tiles = "".join(f'<a class="tile" href="{site.href(cat_slug(TYPE[k]))}">{esc(TYPE[k])}<span>{cnt[k]}</span></a>' for k in BROWSE if cnt[k])
@@ -195,7 +196,7 @@ def view_main(site: Site, n_recipes: int) -> str:
     ledger = f'{m["ledger_rows"]} progression ledger rows.' if m.get("ledger_rows") else "The progression ledger is not merged yet."
     quote_box = (f'<section class="box"><h2>Overheard</h2><div class="in" id="overheard" data-q=\'{esc(json.dumps(quotes, ensure_ascii=False))}\'>'
                  f'<p class="quote">“{esc(quotes[0][0])}”</p><div>The {site.link(quotes[0][1], quotes[0][2])}</div></div></section>') if quotes else ""
-    return f"""<section class="hero"><canvas id="sky"></canvas><div><h1>Starfall Wiki</h1><p>{esc(m.get("tagline"))}. Every item, block, mob, boss, brew, dish, skill and perk, generated from the pack's own data and its design document.</p>
+    return f"""<section class="hero"><canvas id="sky"></canvas><div><h1>Starfall Wiki</h1><p>{esc(m.get("tagline"))}. Every {every}, generated from the pack's own data and its design document.</p>
 <div class="stats">{stats}</div></div></section>
 <div class="mp"><div class="col">
 <section class="box"><h2>The ladder</h2><div class="in"><div class="ladder">{ladder}</div><p class="meta">Act 8, the Ender Dragon, starts Hardmode: the Second Starfall.</p></div></section>

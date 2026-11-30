@@ -290,7 +290,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "eb589eba9cab8ab7b310dcd4efbe0748cfd3a0ad490c9560b6018e3c16a30583"
+hash = "5b54a5837085b848429c7ec947bdc21628c89301ec58240e8f78d980cf633dfb"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -558,7 +558,7 @@ hash = "4c8abdb9b1be5da22ca17babc1923b12b9ca503f540054d96a36e05c5d45528a"
 
 [[files]]
 file = "config/tide/tide_server.json"
-hash = "e5a0c895128eb4bc373d70944f044372003bd17f400b1e01d804ac277724b256"
+hash = "4d0db7298ac27d5a2bf39bacab395ba781f90b9e11bec9e6eccb218ed70c728c"
 
 [[files]]
 file = "config/twilightforest-common.toml"
@@ -600,6 +600,16 @@ metafile = true
 [[files]]
 file = "mods/ae2.pw.toml"
 hash = "e5a4c0315e40bab4b2ba410dd5d2dd8b7662eaea525c1b2e6bebfa35fe3e71c7"
+metafile = true
+
+[[files]]
+file = "mods/aero-player-tilt.pw.toml"
+hash = "ad3d44999f584145af3bcf2de4203d9e321034b5a49dc6c0c378a32ecdb70c53"
+metafile = true
+
+[[files]]
+file = "mods/aero_cam_sync.pw.toml"
+hash = "05d7fc1975485e44ed23c67f33d4f691523da2bacef29464f04433154929e6f8"
 metafile = true
 
 [[files]]
@@ -993,6 +1003,11 @@ hash = "29634f863225c97c77a437c83a3192e32fd976aff3d467dd62bc2882fad3841f"
 metafile = true
 
 [[files]]
+file = "mods/create-aeronautics-curios-compat.pw.toml"
+hash = "e61d1d5d5c4681911e193c92cd6acf4c34dd8195b7a8d29d79618586f518c77a"
+metafile = true
+
+[[files]]
 file = "mods/create-aeronautics.pw.toml"
 hash = "19005d189b90d95b5b981784480f1a39bf24022535f71b9afd7175e17216a038"
 metafile = true
@@ -1223,6 +1238,11 @@ hash = "d1a7402cc94a8a857d380f68bb9a19d8981a2b3223068a53d9054e97232f4167"
 metafile = true
 
 [[files]]
+file = "mods/create-propulsion-simulated.pw.toml"
+hash = "50276a346ef873e29358c451a9d5cfc966c25b10ec8d9a39795c597aa5007549"
+metafile = true
+
+[[files]]
 file = "mods/create-railways-navigator.pw.toml"
 hash = "7b93c5bccdde48fd52022ea2fa1dc9e3d08de2864e0744a4f3bcda17e6c0de8e"
 metafile = true
@@ -1255,6 +1275,11 @@ metafile = true
 [[files]]
 file = "mods/create-train-perspective.pw.toml"
 hash = "5ad3b96c8dc48db10264f815291c9da51ca4b649f0591df3b5e9f6652925cfce"
+metafile = true
+
+[[files]]
+file = "mods/create-transcontinental.pw.toml"
+hash = "607ae25240feec6fe72c583f11d23879a24573dada59c31cb8202f8fc678c9b6"
 metafile = true
 
 [[files]]
@@ -2285,6 +2310,11 @@ metafile = true
 [[files]]
 file = "mods/parcool.pw.toml"
 hash = "8877dd7cdcf5937785bad93aa6c35c575be2372ff82bb9322288328ed696fb90"
+metafile = true
+
+[[files]]
+file = "mods/parcoolxsable.pw.toml"
+hash = "9f2121f992035b2bc15591118fb1714e95411349dfac5c3d0167dc0f74ae60c5"
 metafile = true
 
 [[files]]

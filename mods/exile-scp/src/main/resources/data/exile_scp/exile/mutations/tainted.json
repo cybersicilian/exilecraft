@@ -1,5 +1,5 @@
 {
-  "_comment": "Fouled by the order's last works: its grip poisons and fire does nothing. Appears in the Sunken Foundry once it is a structure (exile_frontier:sunken_foundry); until then only from a spawner, egg or command.",
+  "_comment": "Fouled by the order's last works: its grip poisons and fire does nothing. Appears on ground fouled by mercury and arsenic (#exile_scp:tainted_ground: mine tailings and garbage heaps) and, once it is a structure, in the Sunken Foundry's cells (exile_frontier:sunken_foundry).",
   "epithet": "infectus",
   "rules": [
     "poisons_on_hit",
@@ -7,5 +7,8 @@
   ],
   "structures": [
     "exile_frontier:sunken_foundry"
+  ],
+  "ground": [
+    "#exile_scp:tainted_ground"
   ]
 }

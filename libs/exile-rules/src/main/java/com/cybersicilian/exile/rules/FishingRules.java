@@ -106,6 +106,32 @@ public final class FishingRules {
         return (int) Math.round(Math.max(0, biteSpeed) * TYPICAL_WAIT_TICKS / TICKS_PER_LURE);
     }
 
+    /** The Fishing level that lets an angler release an undersized fish (the table's 45 unlock, #817). */
+    public static final int RELEASE_LEVEL = 45;
+    /** Fishing XP for a clean release, which keeps the stock up. */
+    public static final double RELEASE_XP = 3;
+
+    /**
+     * Whether a fish {@code lengthCm} long is undersized against its species' legal length {@code legalCm} (Tide's
+     * typical low length, the 10th percentile, so about one catch in ten). Unknown lengths are never undersized.
+     */
+    public static boolean undersized(double lengthCm, double legalCm) {
+        return lengthCm > 0 && legalCm > 0 && lengthCm < legalCm;
+    }
+
+    /** Whether an angler at {@code level} may let this fish go: only an undersized one, from Fishing 45. */
+    public static boolean mayRelease(int level, double lengthCm, double legalCm) {
+        return level >= RELEASE_LEVEL && undersized(lengthCm, legalCm);
+    }
+
+    /** A boat moving faster than this, in blocks per tick across the water, is under way. */
+    public static final double UNDER_WAY = 0.05;
+
+    /** Whether a line out from a boat snaps: only under way, and never for an angler with Sea Legs (Deepwater 15). */
+    public static boolean lineSnaps(boolean inBoat, double boatSpeed, boolean seaLegs) {
+        return inBoat && boatSpeed > UNDER_WAY && !seaLegs;
+    }
+
     /** The water a Tide fishing medium stands for, by its id's path ({@code lava}, {@code void}); anything else is RIVER. */
     public static Water forMedium(String path) {
         return switch (path) {

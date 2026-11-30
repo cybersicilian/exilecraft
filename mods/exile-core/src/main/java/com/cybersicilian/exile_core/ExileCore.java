@@ -125,6 +125,7 @@ public final class ExileCore {
         game.register(new com.cybersicilian.exile_core.event.HarvestEvents());
         game.register(new CombatEvents());
         game.register(new com.cybersicilian.exile_core.event.SkillActs());
+        game.register(new com.cybersicilian.exile_core.combat.Warband());
         game.register(new com.cybersicilian.exile_core.event.NicheActs());
         game.register(new com.cybersicilian.exile_core.event.NicheTicks());
         game.register(new com.cybersicilian.exile_core.event.NicheMakes());

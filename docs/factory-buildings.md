@@ -35,7 +35,10 @@ building.
   a later building with its own verb may pick another.
 - **Nesting works**, as in Factorissimo; a factory standing inside its own room, however deep, stays shut.
 - **Act 9, Prometheum** by its role (non-locality). Iron for the housing and door, brass for the port's mechanism.
-  Ian kept Act 9 (29 Nov 2026, #715). Art: #713. GameTests: #714.
+  Ian kept Act 9 (29 Nov 2026, #715). GameTests: #714.
+- **Art** (#713, `tools/textures/factory.py`): items pass a square grated hatch, fluids a round flanged socket, power a
+  copper terminal; 'in' ports carry four brass chevrons pointing inward, 'out' ports outward, on every face. The
+  controller's Prometheum window is dark until the hall forms. The room's wall is riveted iron panels.
 
 ## Where the code is
 

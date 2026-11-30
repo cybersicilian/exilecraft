@@ -3,8 +3,9 @@
 Dusts are a heap of grains (Mystical Agriculture's heap, so every dust in the pack is one shape); small dusts the
 small heap; ingots the Frontier ingot; and clumps, small clumps, gems, nuggets, raw chunks and pellets are drawn
 here. Each shape is shaded once and coloured through the material's palette.json ramp, so two items of one material
-share a ramp and two materials of one kind share a silhouette. Machines' model atlases, Oritech's tools, armour,
-components, paints and buckets are out of this slice.
+share a ramp and two materials of one kind share a silhouette. Every fluid's bucket is one iron pail drawn here,
+filled with that fluid's ramp (#799). Machines' model atlases and Oritech's components are out of this slice;
+its tools, armour and paints are hidden by the gear rule.
 
     python3 tools/textures/oritech_items.py                      # write the textures
     python3 tools/textures/oritech_items.py --sheet review.png   # plus before/after at 8x and a hotbar
@@ -57,6 +58,21 @@ PELLET = [  # an upright fuel pellet: a lit end face over a turned body (digits 
     "....03443320....", "....03433220....", "....03333220....", "....02332210....", ".....022110.....",
     "......0000......"]
 
+# A bucket: our own iron pail (digits are iron shades; a-d the fluid, dark to glint), one drawing for every fluid.
+BUCKET = [
+    "................", "................", ".....443221.....", "....4......1....", "...4........1...",
+    "..3..........0..", ".00111111111100.", ".015bbcdbbbbb40.", ".015abbbbbbaa40.", ".01555555555430.",
+    "..043332221110..", "..054443332210..", "...0332221110...", "...0322211100...", "....00000000....",
+    "................"]
+FLUID_SHADES = {"a": 1, "b": 2, "c": 4, "d": 5}
+# bucket -> the fluid's ramp: Oritech's materials and the pack's glow ramps, or its process fluid's own ramp
+BUCKETS: dict[str, str] = {
+    **{f"still_{f}_bucket": f for f in ("biofuel", "diesel", "fuel", "heavy_oil", "mineral_slurry", "naphtha", "steam",
+                                        "sulfuric_acid", "silicon_wash")},
+    "still_oil_bucket": "crude_oil", "still_sheol_fire_bucket": "ember", "still_strange_matter_bucket": "strange_matter",
+    **{f"still_molten_{m}_bucket": m for m in ("adamant", "biosteel", "duratium", "energite", "fluxite")},
+}
+
 # item -> (kind, ramp)
 ITEMS: dict[str, tuple[str, str]] = {
     **{f"{m}_dust": ("dust", m) for m in ("adamant", "biosteel", "copper", "duratium", "electrum", "energite", "gold",
@@ -105,6 +121,15 @@ def draw(kind: str, mat: str, seed: int) -> Canvas:
     return lump(NUGGET if kind == "nugget" else RAW, mat, seed, grain=1.0, noise=0.5 if kind == "raw" else 0.3)
 
 
+def bucket(fluid: str) -> Canvas:
+    c = digits(BUCKET, "iron")
+    for y, row in enumerate(BUCKET):
+        for x, ch in enumerate(row):
+            if ch in FLUID_SHADES:
+                c.mat[y, x], c.idx[y, x], c.alpha[y, x] = fluid, FLUID_SHADES[ch], 255
+    return c
+
+
 def nodules(spec: list[tuple[float, float, float]], mat: str, seed: int) -> Canvas:
     c = Canvas(mat, 0)
     c.alpha[:] = 0
@@ -115,7 +140,9 @@ def nodules(spec: list[tuple[float, float, float]], mat: str, seed: int) -> Canv
 
 
 def images() -> dict[str, Image.Image]:
-    return {name: draw(kind, mat, 500 + i).render(RAMPS) for i, (name, (kind, mat)) in enumerate(sorted(ITEMS.items()))}
+    out = {name: draw(kind, mat, 500 + i).render(RAMPS) for i, (name, (kind, mat)) in enumerate(sorted(ITEMS.items()))}
+    out.update({name: bucket(fluid).render(RAMPS) for name, fluid in BUCKETS.items()})
+    return out
 
 
 def before(name: str) -> Image.Image | None:

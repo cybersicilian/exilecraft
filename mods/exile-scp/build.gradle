@@ -74,6 +74,9 @@ dependencies {
     testImplementation 'com.google.code.gson:gson:2.11.0'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // -PwithCore (dev only): Exile Core in the run, so #exile_scp:tainted_ground has its blocks for
+    // MutationTriggerGameTest (#822). Without it that test passes as skipped.
+    if (project.hasProperty('withCore')) localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
 }
 
 tasks.named('test', Test) {

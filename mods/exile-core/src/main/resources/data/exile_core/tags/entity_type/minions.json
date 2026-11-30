@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:warband",
+    { "id": "#modulargolems:golems", "required": false },
+    { "id": "modulargolems:metal_golem", "required": false },
+    { "id": "modulargolems:humanoid_golem", "required": false },
+    { "id": "modulargolems:dog_golem", "required": false }
+  ]
+}

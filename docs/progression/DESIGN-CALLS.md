@@ -1684,6 +1684,22 @@ is in `docs/invasions-and-command.md` § "Settled by default".
 4. **Building view later:** the post's roster grows a stockpiles-and-rooms tab once #27 reads them from the world.
    Applied: not built now.
 
+## command post: from Villager Recruits (Ian, 2026-11-30)
+
+Ian named Villager Recruits as the RTS mode's inspiration. Full text in `docs/invasions-and-command.md` § "From
+Villager Recruits". Built in #1048 (orders) and #1049 (squads).
+
+1. **Orders stay town only** (Ian). There is no warband in the field and no first-person orders; the post's rule stands.
+2. **Taken** (Ian): volley and shield wall orders, and squads with upkeep. **Not taken** (Ian): classes set by what a
+   unit is handed, and sieges won by holding ground.
+3. **Squads belong to the town, not the player.** Every commander of the town sees and orders the same squads,
+   because the server is co-op. Applied by default.
+4. **Upkeep is enlisting.** Only squad members eat and draw the station workers' daily coin wage (soldier's rate);
+   townspeople outside a squad, golems and tamed mobs cost nothing. Three unfed or unpaid days and the soldier leaves
+   the squad. Applied by default; the rate is a config value.
+5. **Volley arrows are paid as `Combat`'s shots are today**, not drawn from the stores. Applied by default; revisit if
+   arrows ever become a town supply.
+
 ## world generation: the rings (#106)
 
 1. **Act per ring, confirmed against the ledger.** Wake 0, Settling 1 to 2, Frontier 3 to 4, Hardlands 5 to 6,
@@ -2089,7 +2105,8 @@ cut or moved rows in the ledger; check_holes adds no hole.
    Parts' steps (its slides are made from them); Bells and Whistles' door steps are cut. Grab rails, pilots and the
    rest of Bells and Whistles stay.
 9. **D&D's faster machines.** The golden mixer (with its whisk), the industrial fan and the gatling breaker are cut
-   under rule 2: each only ran Create's mixer, fan or drill recipes faster.
+   under rule 2: each only ran Create's mixer, fan or drill recipes faster. The big-grid recipes (#700) that later brought the
+   mixer and the fan back under `exile_core:big_grid/` ids are removed, and their ledger rows are cut (#994).
 10. **Bees.** Settled by nature hook 8: vanilla bees fold into Complicated Bees' one genome. Recorded only.
 11. **Nine-of-a-crop blocks.** Both stay: Farmer's Delight crates and Garnished nut sacks hold different crops, so no
     crop has two storage blocks.
@@ -2150,6 +2167,11 @@ Trophies on stands (Supplementaries pedestals and statues, Mannequins) are still
    pay their own per-tree Logging when felled. Nature hook 9 (#812) covers the DT species half.
 2. **The Starfall Wiki has two builds (#741).** The player build, the default and the one CI publishes, has no skill,
    perk or feat pages and no skill names in gate lines (discovery-first). A reference build keeps them, for us.
+   The Compendium follows (#839, default call): its player build rewrites every skill, perk and branch mention in the
+   design tabs as practice ("with practice", "practised farmers"), drops the Alchemy skill section and every table's
+   Skill column, and `--reference` keeps the design text. The rewrites live in `tools/encyclopedia/book.json` → `player`.
+   The wiki's player build also leaves out the Ledger notes guides (`docs/progression/families/*.md` and this file):
+   they are our design notes and name skills about 110 times; the reference build keeps them (#741, default call).
 3. **Ledger levels stay descriptive (#803).** Only crafts that need a gate get an `exile/recipe_skills` rule (grafting
    at Farming 10 is the first). `build.py` does not write gates from the ledger, so no balance pass blocks on it.
 4. **Unmerged session branches merge now.** `claude/paragliders-weathering-wave` and `claude/undergarden` (PR #630)
@@ -2511,3 +2533,31 @@ written at every server start) names the cost per mod. Defaults applied; each is
 3. **No Every Compat Quark posts for modded woods.** A post has 4,374 states; Every Compat made two per modded wood,
    about 440 K states. Quark's posts for the vanilla woods stay (`everycomp-entries.toml`).
 
+## Ship and rail mods (30 Nov 2026)
+
+Ian's links: Create: Transcontinental, Aeronautics Player Tilt, ParcoolXSable. One call per mod; each names its verb.
+In-world checks: #1055.
+
+1. **Create: Transcontinental: keep.** Verb: the world comes with railway lines (no other mod lays track in the
+   world; Steam 'n' Rails and the train addons make what runs on it). The lines are walkable from Act 0 and ridden
+   once trains open at Act 5, so they tease the train act rather than open it. Its track breaks into `create:track`,
+   which costs a cobalt nugget to make: that is finite salvage found in the world (rule: finite early), it saves a
+   line's nuggets but can't open trains without the cobalt casing. Default `bondLength` 512 kept for now; it and the
+   mod's minor version must be settled before the group's world is made, since either change breaks lines across
+   old and new chunks. Risks to watch at the boot: v1.0.0's structure avoidance near the Foundry and towns, and
+   chunk-gen cost.
+2. **Aeronautics Player Tilt: keep, with Camera Sync as its other half.** Verb: you lean with a banking deck (body and
+   hitbox; mobs and items too). Camera Sync turns the view and aim with the deck; Player Tilt requires it, so the two
+   are one job (riding a tilting deck) and Camera Sync is excluded in the matrix as a no-content client half. It
+   matches what Create: Train Perspective already does on trains.
+3. **ParcoolXSable: keep.** Verb: parkour on a moving ship. A compat fix, not a new system: Sable keeps a ship's
+   blocks far off the map, so ParCool saw hulls as air; this answers ParCool's checks against the ship. Every move
+   should keep its Agility level and stamina cost (ParCool decides what you may do; this only fixes what it sees).
+   Built for ParCool 4.0.0.2; we run 4.0.2.0, and the boot (#1055) checks its hooks still match.
+
+## Exile: SCP and fishing, wave 3 scp-fishing (30 Nov 2026)
+
+- **Tainted ground (#822):** the tainted carbuncle's trigger is ground fouled by mercury and arsenic, `#exile_scp:tainted_ground` (Core's mine tailings and garbage heaps), beside the Sunken Foundry's structure id. The Foundry is a ring landmark at (0, 0), not a structure, so its id alone never fired. Mutation files take a `ground` list (blocks or tags under a specimen or the ceiling it grips), so any specimen can be placed by what it stands on.
+- **The living ward is a fed carbuncle (#823):** feeding raw meat settles it (it stays, never grabs a player), and a settled one takes only monsters (`Enemy`: raiders, zombies), so a ward over a door spares villagers, pets and stock. Supplementaries' cage keeps the settled state when it is moved, and a settled carbuncle let go under a ceiling within 4 blocks climbs to it and grips. The cage itself does not tame it: a released mob can't tell it was caged, and feeding is the counter the specimen log teaches. A doorway ward needs a lintel 3 blocks up (a 2-high door leaves the raider's head above the tentacle's mouth).
+- **Clean Gut's yield (#819):** "fish meal and oil" is bone meal (the pack's fertiliser stands for fish meal; no mod in the pack makes fish meal) and Wilder Nature's fish oil, one each per fish, from the item tag `#exile_core:fishing/gut_yield`, so the yield is data. Junk and crates are not gutted.
+- **Sea Legs and Wreck Diver (#820):** without Sea Legs a line cast from a boat under way (over 0.05 blocks a tick, measured between checks since a rowed boat moves on the client) snaps, any rod; a boat at rest is fine. Wreck Diver's "crates from shipwreck tables" is one roll of the shipwreck tables (supply 3 : treasure 1, `exile_core:gameplay/fishing/wreck_diver`) given with each crate a diver pulls, beside the crate's own loot; the shipwreck tables already carry the pack's loot rules. Cold Water ("fish through ice", Tide's permafrost hook) waits on #349: the hook becomes a Tinkers rod part, and that part then needs the node.

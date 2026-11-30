@@ -84,7 +84,7 @@ crafting stump), `eat`, `stockpile`, `night`, `hungry`, `respawn`, and other mod
   it opens. Nothing is stuck behind the order the book expected.
 - **Every step is sticky.** A `have` step done stays done if the items are used or dropped.
 - **Kills are shared** with every player within 48 blocks of the beast, so a boss fought together closes the lead for
-  everyone there. Everything else is per player.
+  everyone there. Everything else is per player, until the quest party lands (#262): players in a party share one book.
 - State steps (`have`, `skill`, `biome`, `dimension`, `advancement`) are read every two seconds, on login, on a
   dimension change and when an advancement is earned.
 
@@ -92,8 +92,8 @@ Code: rules in `libs/exile-rules/.../rules/leads/` (`LeadBook`, `LeadProgress`, 
 `mods/exile-core/.../exile_core/leads/` (`ExileLeads`, `LeadTable`, `LeadEvents`, `LeadsSaved`); the page in
 `ledger/client/LedgerScreen#leads`. Op commands: `/exile leads list|reset|close <id>|forget <id>`.
 
-Open work: playtest #259, chapters for the other acts #260, shared town leads #262, the pinned
-lead's next step outside the book #263.
+The plot of every chapter, Act 0 to Afterlight, with the trade chapters, is [leads-plot.md](leads-plot.md).
+Open work: the chapters' data #260, the quest party #262, trade chapters #906, new triggers #907.
 Check the data with `python3 tools/leads/check_leads.py`: chapters, `after`, notes and lang keys, and every item,
 mob and dimension a step names (`tools/leads/ids.py`). An id must have a progression-ledger row or be named in one of
 our mods' `en_us.json`, and must not be cut or merged; that fails the check. A step whose every alternative belongs to
