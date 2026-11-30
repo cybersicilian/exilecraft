@@ -70,11 +70,11 @@ class NodeStrainTest {
     @Test
     void reliefIsProportionalToPowerAndCapsAtTheRatedDraw() {
         int rated = StrainRules.DEFAULT.ratedDrawFe();
-        assertEquals(0, strain.reliefPerTick(0, BASE));
-        assertEquals(1.0 / BASE, strain.reliefPerTick(rated, BASE), 1e-12);
-        assertEquals(0.5 / BASE, strain.reliefPerTick(rated / 2, BASE), 1e-12);
-        assertEquals(1.0 / BASE, strain.reliefPerTick(rated * 10L, BASE), 1e-12, "no more relief above the rated draw");
-        assertEquals(0, strain.relieve(0.0001, rated, BASE), "strain never goes below zero");
+        assertEquals(0, strain.reliefFromPower(0, BASE));
+        assertEquals(1.0 / BASE, strain.reliefFromPower(rated, BASE), 1e-12);
+        assertEquals(0.5 / BASE, strain.reliefFromPower(rated / 2, BASE), 1e-12);
+        assertEquals(1.0 / BASE, strain.reliefFromPower(rated * 10L, BASE), 1e-12, "no more relief above the rated draw");
+        assertEquals(0, strain.relieve(0.0001, strain.reliefFromPower(rated, BASE)), "strain never goes below zero");
         assertEquals(rated, strain.drawFor(0.5));
         assertEquals(0, strain.drawFor(0), "no strain, no draw");
     }
@@ -88,7 +88,7 @@ class NodeStrainTest {
             assertEquals(BASE, refill, "a held node refills at the base time, cycle " + cycle);
             s = strain.afterHarvest(s);
             for (int t = 0; t < refill; t++) {
-                s = strain.relieve(s, rated, BASE);
+                s = strain.relieve(s, strain.reliefFromPower(rated, BASE));
             }
             assertFalse(strain.isSpent(s, Purity.PURE));
         }
@@ -123,8 +123,18 @@ class NodeStrainTest {
         int rated = StrainRules.DEFAULT.ratedDrawFe();
         double s = strain.reserve(Purity.IMPURE);
         assertTrue(strain.isSpent(s, Purity.IMPURE));
-        s = strain.relieve(s, rated, BASE);
+        s = strain.relieve(s, strain.reliefFromPower(rated, BASE));
         assertFalse(strain.isSpent(s, Purity.IMPURE));
+    }
+
+    @Test
+    void reliefFromAnySourceTakesStrainOffAndNeverBelowZero() {
+        assertEquals(7.5, strain.relieve(10, 2.5), 1e-12);
+        assertEquals(0, strain.relieve(3, 50), "relief past the strain stops at zero");
+        assertEquals(10, strain.relieve(10, -4), "negative relief does nothing");
+        assertEquals(10, strain.relieve(10, 0));
+        // A whole-harvest relief (a ritual, a fertilizer) revives a spent node at once.
+        assertFalse(strain.isSpent(strain.relieve(strain.reserve(Purity.NORMAL), 1), Purity.NORMAL));
     }
 
     @Test
@@ -160,7 +170,7 @@ class NodeStrainTest {
         int refill = strain.refillTicks(BASE, s, Purity.IMPURE);
         s = strain.afterHarvest(s);
         for (int t = 0; t < refill && s > 0; t++) {
-            s = strain.relieve(s, drawFe, BASE);
+            s = strain.relieve(s, strain.reliefFromPower(drawFe, BASE));
         }
         return s;
     }

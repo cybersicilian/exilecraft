@@ -2,6 +2,7 @@ package com.jamming_dino.jd_resource_nodes.gametest;
 
 import com.jamming_dino.jd_resource_nodes.ResourceNodes;
 import com.jamming_dino.jd_resource_nodes.ResourceNodesConfig;
+import com.jamming_dino.jd_resource_nodes.api.NodeStrainAccess;
 import com.jamming_dino.jd_resource_nodes.block.ResourceNodeBlock;
 import com.jamming_dino.jd_resource_nodes.block.entity.ResourceNodeBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -86,6 +87,23 @@ public final class NodeStrainGameTest {
 
         helper.setBlock(PRESSURIZER, ResourceNodes.NODE_PRESSURIZER.get());
         energy(helper).receiveEnergy(ResourceNodesConfig.strain().rules().ratedDrawFe() * 4, false);
+        helper.succeedWhen(() -> {
+            if (node.isSpent()) helper.fail("Still spent at strain " + node.getStrain());
+            if (node.getTimer() <= 0) helper.fail("A revived node should be refilling");
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void anyRoadCanReviveASpentNodeThroughTheApi(GameTestHelper helper) {
+        ResourceNodeBlockEntity node = placeNode(helper, "node_iron_normal");
+        BlockPos at = helper.absolutePos(NODE);
+        int reserve = NodeStrainAccess.reserve(helper.getLevel(), at);
+        for (int i = 0; i < reserve; i++) harvest(helper);
+        if (!NodeStrainAccess.isSpent(helper.getLevel(), at)) helper.fail("The node should be spent");
+        // A ritual, a fertilizer or a contraption delivers relief in harvests, with no pressurizer and no power.
+        double taken = NodeStrainAccess.relieve(helper.getLevel(), at, 2.5);
+        if (Math.abs(taken - 2.5) > 1e-9) helper.fail("The API should report the relief it applied, got " + taken);
+        if (NodeStrainAccess.relieve(helper.getLevel(), at.above(), 5) != 0) helper.fail("Relief on a non-node applies nothing");
         helper.succeedWhen(() -> {
             if (node.isSpent()) helper.fail("Still spent at strain " + node.getStrain());
             if (node.getTimer() <= 0) helper.fail("A revived node should be refilling");

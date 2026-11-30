@@ -70,9 +70,12 @@ public class ResourceNodeBlockEntity extends BlockEntity {
         setChanged();
     }
 
-    /** Takes strain off with the FE a pressurizer gives this tick. */
-    public void relieve(long energyFe) {
-        setStrain(ResourceNodesConfig.strain().relieve(strain, energyFe, ResourceNodesConfig.getRegenerateTicks()));
+    /** Takes up to {@code relief} harvests of strain off; returns what it took. Callers go through NodeStrainAccess. */
+    public double relieve(double relief) {
+        double before = strain;
+        double after = ResourceNodesConfig.strain().relieve(strain, relief);
+        if (after != before) setStrain(after);
+        return before - after;
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, ResourceNodeBlockEntity be) {

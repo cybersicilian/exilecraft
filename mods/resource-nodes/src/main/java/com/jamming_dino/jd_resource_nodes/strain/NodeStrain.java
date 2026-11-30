@@ -10,9 +10,10 @@ package com.jamming_dino.jd_resource_nodes.strain;
  *       carried when it was mined, so a fresh node refills at the base time and a strained one ever slower.</li>
  *   <li>At strain at or above the reserve the node is spent: it stays its base block and never refills (rule 5,
  *       finite early).</li>
- *   <li>A node pressurizer (Act 7) relieves strain in proportion to the power it gets. At its rated draw it takes off
- *       one harvest's strain per base refill time, which is exactly what a node mined as fast as it refills adds, so
- *       a powered node holds steady at its base rate. A spent node revives once strain falls below its reserve.</li>
+ *   <li>Relief takes strain off, whatever delivers it ({@link #relieve}). A spent node revives once strain falls
+ *       below its reserve. The node pressurizer (Act 7) is the first road: it turns FE into relief
+ *       ({@link #reliefFromPower}), one harvest's strain per base refill time at its rated draw, which is exactly what
+ *       a node mined as fast as it refills adds, so a powered node holds steady at its base rate.</li>
  * </ul>
  */
 public final class NodeStrain {
@@ -65,20 +66,24 @@ public final class NodeStrain {
     }
 
     /**
-     * Strain a pressurizer takes off in one tick when it gets {@code energyFe} for this node: one harvest per base
-     * refill time at the rated draw, in proportion below it, and no more above it.
+     * Strain taken off by relief from any source: power, a ritual, a fertilizer, a contraption (Ian, 2026-11-30:
+     * "solutions to problems shouldn't be specific, but allow creativity"). Relief is in harvests of strain; the
+     * result is never below zero, and negative relief does nothing.
      */
-    public double reliefPerTick(long energyFe, int baseTicks) {
+    public double relieve(double strain, double relief) {
+        return Math.max(0, Math.max(0, strain) - Math.max(0, relief));
+    }
+
+    /**
+     * The node pressurizer's road: relief one tick of {@code energyFe} buys. One harvest per base refill time at the
+     * rated draw, in proportion below it, and no more above it.
+     */
+    public double reliefFromPower(long energyFe, int baseTicks) {
         if (energyFe <= 0) {
             return 0;
         }
         double share = Math.min(1.0, (double) energyFe / rules.ratedDrawFe());
         return share / Math.max(1, baseTicks);
-    }
-
-    /** Strain after one powered tick; never below zero. */
-    public double relieve(double strain, long energyFe, int baseTicks) {
-        return Math.max(0, strain - reliefPerTick(energyFe, baseTicks));
     }
 
     /** FE a pressurizer should spend this tick on a node: none when it carries no strain, else its rated draw. */
