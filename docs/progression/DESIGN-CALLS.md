@@ -2738,3 +2738,14 @@ the measure of success is the curve.
    decor crystal to collect (Ian wants rockhounding). Small pockets in the stone layer (y 0-48, size 10, one a chunk),
    one colour per climate so the set takes travel: red badlands, orange savanna, yellow desert, green jungle, blue
    ocean, indigo forest, violet mountains, white snowy, black swamp. The blocks grow their clusters as Quark's do.
+
+## The Geiger counter (#1033, 30 Nov 2026)
+
+1. **Default applied:** `exile_core:geiger_counter` is a Core item whose one verb is hearing radiation: held in either
+   hand it clicks at `Radiation.clicksPerSecond(dose)`, in proportion to `RadiationDose.at`'s dose up to one click a
+   tick (a fuel port one block off). It counts the dose before worn shielding, so lead lining protects you without
+   silencing it. The click is vanilla's note-block hat, pitched up; no new sound asset.
+2. **Default applied:** made at the engineering bench (Act 8, Engineering 55, with the reactor) from brass (the
+   precision case), a glass pane (the dial and tube), an Oritech processing unit (the counting circuit) and copper
+   wire (the probe's cord); the recipe loads only with Oritech. The other way, an Act 7 counter, would arrive before
+   anything radiates.

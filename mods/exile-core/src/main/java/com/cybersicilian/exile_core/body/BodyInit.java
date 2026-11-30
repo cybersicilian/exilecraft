@@ -38,6 +38,9 @@ public final class BodyInit {
             p -> new TreatmentItem(p, Treatment.BANDAGE), new Item.Properties().stacksTo(16));
     public static final DeferredItem<Item> SPLINT = ITEMS.registerItem("splint",
             p -> new TreatmentItem(p, Treatment.SPLINT), new Item.Properties().stacksTo(8));
+    /** Clicks with the radiation dose where it is held (#1033). */
+    public static final DeferredItem<Item> GEIGER_COUNTER = ITEMS.registerItem("geiger_counter",
+            GeigerCounterItem::new, new Item.Properties().stacksTo(1));
 
     private BodyInit() {}
 
@@ -52,6 +55,7 @@ public final class BodyInit {
                 e.accept(BANDAGE.get());
                 e.accept(SPLINT.get());
             }
+            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(GEIGER_COUNTER.get());
         });
         if (ModList.get().isLoaded(FirstAidBackend.MODID)) {
             ExileBody.backend = FirstAidBackend.create();

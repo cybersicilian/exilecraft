@@ -3029,6 +3029,14 @@
       "change": "cut"
     },
     {
+      "id": "exile_core:geiger_counter",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:engineering_bench"
+    },
+    {
       "id": "oritech:accelerator_controller",
       "act": 8,
       "change": "gate",

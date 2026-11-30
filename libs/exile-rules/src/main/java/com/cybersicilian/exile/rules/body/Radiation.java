@@ -13,6 +13,16 @@ public final class Radiation {
     /** Halvings through one block of dense shielding (one through any other solid block). */
     public static final int DENSE_HALVINGS = 3;
 
+    /** A Geiger counter's top rate: on top of a fuel port it chatters at one click a tick (#1033). */
+    public static final double MAX_CLICKS_PER_SECOND = 20;
+    /** Clicks a second per unit of dose: a fuel port's activity (0.03) one block off reaches the top rate. */
+    public static final double CLICKS_PER_DOSE = MAX_CLICKS_PER_SECOND / 0.03;
+
+    /** How fast a Geiger counter clicks at a dose per second of {@code dose}: in proportion, up to its top rate. */
+    public static double clicksPerSecond(double dose) {
+        return dose <= 0 ? 0 : Math.min(MAX_CLICKS_PER_SECOND, dose * CLICKS_PER_DOSE);
+    }
+
     /** The fraction that gets through {@code solid} ordinary blocks and {@code dense} shielding blocks. */
     public static double transmitted(int solid, int dense) {
         return Math.pow(0.5, Math.max(0, solid) + DENSE_HALVINGS * Math.max(0, dense));

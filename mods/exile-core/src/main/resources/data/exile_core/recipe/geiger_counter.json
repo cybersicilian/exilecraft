@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "oritech" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BGB",
+    "BPB",
+    " W "
+  ],
+  "key": {
+    "B": { "tag": "c:ingots/brass" },
+    "G": { "tag": "c:glass_panes" },
+    "P": { "item": "oritech:processing_unit" },
+    "W": { "tag": "c:wires/copper" }
+  },
+  "result": {
+    "id": "exile_core:geiger_counter",
+    "count": 1
+  }
+}

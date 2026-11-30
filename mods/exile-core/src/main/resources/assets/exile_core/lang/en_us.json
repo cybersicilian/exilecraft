@@ -38,6 +38,8 @@
   "exile_core.area.odd": "Odd jobs",
   "item.exile_core.bandage": "Bandage",
   "item.exile_core.splint": "Splint",
+  "item.exile_core.geiger_counter": "Geiger Counter",
+  "item.exile_core.geiger_counter.desc": "Hold it: it clicks faster the stronger the radiation where you stand",
   "exile_core.body.part.head": "head",
   "exile_core.body.part.torso": "torso",
   "exile_core.body.part.left_arm": "left arm",
