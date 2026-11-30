@@ -3291,3 +3291,26 @@ Ian's call: fluids keep their age, it averages out naturally, and age matters on
    keys name, a cook below the level may get suspicious stew instead (the pot's no-match result). The stockpot move's
    keys now name the `kaleidoscope_cookery:stockpot` and `flex_stockpot` machines (6 keys became 130).
 3. Both blocks joined `exile_core:kitchen/vessels`, so their last user is the cook the gate reads.
+
+## No static trees in any overworld biome (#1235, 30 Nov 2026)
+
+Ian: "Something is generating non-dynamic trees in the world. This is a failure of the continuity" (rule 1, Dynamic Trees owns trees).
+
+1. **Every overworld biome cancels static trees.** Dynamic Trees' own canceller reaches only `minecraft:*` biomes and
+   dtterralith's only `terralith:*`; Exile Core's tree pack (`trees/exile_core/world_gen/feature_cancellers.json`)
+   cancels `minecraft:`-type tree features in every biome tagged `#minecraft:is_overworld` or `#c:is_overworld`. On main
+   that left 55 static tree placements in 35 biomes (Blooming Nature's, ours, Ars', Spawn's). Left alone: Terralith's
+   floating alpha islands (no Dynamic Trees populator; dtterralith skips them too) and the Twilight Forest (its own
+   dimension, #812).
+2. **Stand-in species until #812.** The biomes that lost their trees grow the nearest Dynamic Trees wood
+   (`trees/exile_core/world_gen/default.json`): Blooming Nature's aspen as birch, larch, fir and cypress as spruce,
+   baobab as acacia, fan palm and ebony as jungle, swamp cypress as swamp oak; the hazel coppice's standards as oak; the
+   verdigris wilds' azalea grove as Dynamic Trees' azalea. Blooming Nature's own woods come back with their species.
+3. **Kept static trees are a tag, each with a reason** (`#dynamictrees:feature_canceller_exclusions`): the wild fruit
+   trees (Fruits Delight, Cultural Delights' lemon; the orchard call and #661), the crop trees under that call
+   (Expanded Delight's cinnamon, Garnished's nut trees: their only source), the rubber tree (#7) and Ars Nouveau's
+   archwood forest (its only archwood until #812). Dynamic Trees' vanilla canceller had been removing the fruit and crop
+   trees and rubber from vanilla biomes too, since they use `minecraft:tree`; the tag brings them back as designed.
+4. **Checked twice:** `tools/pack-audit/static_trees.py` (offline, CI when a pack-run is present) and
+   `StaticTreesGameTest` (`-PwithDynamicTrees`). Autumnity's maple has its own feature type and stays static in the
+   maple forest until #1023; our redwoods are not tree features (#71).

@@ -1,0 +1,61 @@
+[
+  {
+    "_comment": "Dynamic trees for the overworld biomes whose static trees trees/exile_core/world_gen/feature_cancellers.json cancels and that no Dynamic Trees pack populates. Blooming Nature's own woods (aspen, baobab, fir, cypress, larch, fan palm, ebony, swamp cypress) are off as static trees (#581) and grow as stand-in species of the nearest Dynamic Trees wood until our addon gives them their own (#812). Numbers follow Dynamic Trees' vanilla analogue for each biome; tune in playtest (rule 10, #672).",
+    "select": { "names": [ "bloomingnature:aspen_forest" ] },
+    "apply": { "species": { "random": { "birch": 3, "tall_birch": 1, "spruce": 1 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:larch_forest" ] },
+    "apply": { "species": { "random": { "spruce": 4, "mega_spruce": 1 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:highland_woods" ] },
+    "apply": { "species": { "random": { "spruce": 4, "oak": 2, "birch": 1 } }, "density": "noise()", "chance": 1.0, "forestness": 1.0 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:forest_edge" ] },
+    "apply": { "species": { "random": { "oak": 4, "birch": 1 } }, "density": "noise() * 0.6", "chance": 1.0 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:cold_grassland" ] },
+    "apply": { "species": "spruce", "density": 0, "chance": 0.04 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:fen" ] },
+    "apply": { "species": "spruce", "density": "noise() * 0.3", "chance": 0.6 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:marshland" ] },
+    "apply": { "species": { "random": { "swamp_oak": 3, "oak": 1 } }, "density": "noise() * 0.2", "chance": 0.75 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:baobab_savanna", "bloomingnature:brushland" ] },
+    "apply": { "species": "acacia", "density": "noise() * 0.1", "chance": "standard" }
+  },
+  {
+    "select": { "names": [ "bloomingnature:cypress_fields" ] },
+    "apply": { "species": "spruce", "density": "noise() * 0.2", "chance": 0.5 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:desert_oasis", "bloomingnature:jungle_river" ] },
+    "apply": { "species": { "random": { "jungle": 6, "jungle_undergrowth": 4, "cocoa": 1 } }, "density": "noise() * 0.2", "chance": 0.5 }
+  },
+  {
+    "_comment": "The verdigris wilds kept a sparse jungle and an azalea grove (exile_frontier:azalea_grove, minecraft:azalea_tree at rarity 5): Dynamic Trees' azalea stands in for the grove.",
+    "select": { "names": [ "exile_frontier:verdigris_wilds" ] },
+    "apply": { "species": { "random": { "jungle": 6, "jungle_undergrowth": 4, "azalea": 3, "cocoa": 1 } }, "density": "noise() * 0.2", "chance": 0.5 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:flower_glade", "exile_wilderness:sedgemere", "spawn:ant_gardens" ] },
+    "apply": { "species": { "random": { "oak": 24, "apple_oak": 1 } }, "density": 0, "chance": 0.03 }
+  },
+  {
+    "select": { "names": [ "bloomingnature:golden_glade" ] },
+    "apply": { "species": { "random": { "birch": 2, "oak": 1 } }, "density": "noise() * 0.3", "chance": 0.6 }
+  },
+  {
+    "_comment": "The hazel coppice's standards: big oaks over the coppiced stools (coppice_oaks placed minecraft:fancy_oak at rarity 2).",
+    "select": { "names": [ "exile_wilderness:hazel_coppice" ] },
+    "apply": { "species": "oak", "density": "noise() * 0.4", "chance": 0.8 }
+  }
+]

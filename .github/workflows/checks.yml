@@ -36,6 +36,14 @@ jobs:
           else
             echo "no content index at $idx or pack-run at $run: no_vanilla_gear.py skipped (regen.sh --check runs it)"
           fi
+      - name: No static trees in the overworld (Dynamic Trees owns trees, #1235)
+        run: |
+          run="${EXILE_PACK_RUN:-pack-run}"
+          if [ -d "$run/client/mods" ]; then
+            python3 tools/pack-audit/static_trees.py --run "$run"
+          else
+            echo "no pack-run at $run: static_trees.py skipped"
+          fi
       - name: Every pillar has a verb at every act, every material a job (tier ladder)
         run: python3 tools/progression/check_ladder.py --check
       - name: Every later-tier problem has several orthogonal roads (problem register)
