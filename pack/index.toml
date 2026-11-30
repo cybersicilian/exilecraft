@@ -62,7 +62,7 @@ hash = "4b0e2eb9318e39a40a011adb1c033c394d49a607624eab1d266d3175f800cb80"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "7b6b76f96e20101029f3c2c165d5a3d0d2315957775222a309049ffdbb5239b3"
+hash = "383465e948384c0dcb16aa22d824e1ee6c756d968a49414cdee8923a588e2053"
 
 [[files]]
 file = "config/amcdelight.json"
@@ -237,14 +237,6 @@ file = "config/create_mobile_packages-server.toml"
 hash = "815c32361f87b16b872f67b30509c448caf4c130b820c8589c221a462e8c237b"
 
 [[files]]
-file = "config/create_power_loader-server.toml"
-hash = "541f91a604d14cca77b783247a0a80b89ee804cbd39050054f77e22bbe7964f5"
-
-[[files]]
-file = "config/create_stats-common.toml"
-hash = "0179426f16109e3863c9b00edce872de30fea1c1b3d6800f698c9e99a26788be"
-
-[[files]]
 file = "config/createaddition-common.toml"
 hash = "302e79cbbb49638239352014f964dcf8b9480937e8bbb4909eacacab68ef8fd6"
 
@@ -286,7 +278,7 @@ hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "5b54a5837085b848429c7ec947bdc21628c89301ec58240e8f78d980cf633dfb"
+hash = "c78bd1d581534649f1e579014bf270b68e5f99cd18fdb53476dfcb5d3533dc24"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -310,7 +302,7 @@ hash = "d9e0a32532be66f126c7a9ba9d0004bf763072aa9d094d892486462c55610c01"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "f4fb1c7383451603f4565004d31219998961ad7f65137323ff83496b810f6406"
+hash = "6e1d57f17430762812acb569263931e1bf4484c2465b21b352e5a45ddf8d34a0"
 
 [[files]]
 file = "config/exposure-server.toml"
