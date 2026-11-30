@@ -140,21 +140,21 @@ def grid(rid: str, j: dict, resolve: Resolver, unify: Callable[[str], str]) -> G
         return None
     if "pattern" in j:
         cells = "".join(j.get("pattern", [])).replace(" ", "")
-        keys = set(cells)
-        if len(keys) != 1 or cells[0] not in j.get("key", {}):
+        if not cells or any(ch not in j.get("key", {}) for ch in cells):
             return None
-        label, ids = ingredient(j["key"][cells[0]], resolve)
-        copies = len(cells)
+        ings = [ingredient(j["key"][ch], resolve) for ch in cells]
     else:
         ings = [ingredient(i, resolve) for i in j.get("ingredients", [])]
-        if not ings or len({lab for lab, _ in ings}) != 1:
-            return None
-        label, ids = ings[0]
-        copies = len(ings)
-    if not label or not ids:
+    if not ings or any(not lab or not ids for lab, ids in ings):
         return None
+    # one repeated ingredient, though a mod may spell it two ways (Tinkers: the tag around, its own nugget centre)
+    common = frozenset.intersection(*(frozenset(unify(i) for i in ids) for _, ids in ings))
+    if not common:
+        return None
+    labels = sorted({lab for lab, _ in ings}, key=lambda lab: (not lab.startswith("#"), lab))
+    copies = len(ings)
     if copies > 1 and n == 1 or copies == 1 and n > 1:
-        return Grid(rid, label, frozenset(unify(i) for i in ids), copies, unify(out), n)
+        return Grid(rid, labels[0], common, copies, unify(out), n)
     return None
 
 
