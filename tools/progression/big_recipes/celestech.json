@@ -34,7 +34,7 @@
    "key": {
     "A": "minecraft:lightning_rod",
     "S": "celestech:basic_circuit",
-    "C": "#c:ingots/platinum",
+    "C": "#c:ingots/copper",
     "I": "#c:ingots/iron",
     "R": "#c:dusts/redstone"
    },
@@ -157,7 +157,7 @@
    "key": {
     "Q": "celestech:quantum_circuit",
     "G": "celestech:containment_crystal",
-    "I": "#c:ingots/invar",
+    "I": "#c:ingots/steel",
     "N": "celestech:basic_circuit",
     "C": "#c:plates/steel"
    },

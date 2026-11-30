@@ -67,10 +67,13 @@ function renderLadder() {
   html += `<tr><th class="rowlab" scope="row">Ledger rows<small>items placed here</small></th>${acts.map(a => `<td>${ledgerBar(a.act, maxLedger)}</td>`).join("")}</tr>`;
   html += `<tr class="divider"><th colspan="${acts.length + 1}"><span>Subsystems by pillar · ${subsystems.length} subsystems, ${PM.data.stats.matrix.links.toLocaleString()} links</span></th></tr>`;
   for (const [pid, pname, pdesc] of PILLARS) {
-    html += `<tr data-pillar="${pid}"><th class="rowlab pillar" scope="row" style="--pc:${pillarVar(pid)}">${pname}<small>${pdesc}</small></th>`;
+    html += `<tr data-pillar="${pid}" style="--pc:${pillarVar(pid)}"><th class="rowlab pillar" scope="row" style="--pc:${pillarVar(pid)}">${pname}<small>${pdesc}</small></th>`;
     for (const a of acts) {
       const here = subsystems.filter(s => s.pillar === pid && s.act === a.act);
-      html += `<td>${here.length ? `<span class="count">${here.length}</span><div class="chips">${here.map(chip).join("")}</div>` : '<span class="faint">·</span>'}</td>`;
+      const t = ((PM.data.tiers || {})[pid] || {})[String(a.act)];
+      const line = e => `<p class="verb st-${esc(e.status || "hole")}" title="${esc([e.status, e.issue, e.gate].filter(Boolean).join(" · "))}">${esc(e.verb || "")}${e.materials && e.materials.length ? `<small>${esc(e.materials.join(", "))}</small>` : ""}</p>`;
+      const verb = t ? [t, ...(t.also || [])].map(line).join("") : "";
+      html += `<td>${verb}${here.length ? `<span class="count">${here.length}</span><div class="chips">${here.map(chip).join("")}</div>` : (verb ? "" : '<span class="faint">·</span>')}</td>`;
     }
     html += "</tr>";
   }

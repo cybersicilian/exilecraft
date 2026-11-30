@@ -151,5 +151,5 @@ check (#569).
 - **#647 (now #632):** in-game checks at the #632 boot: what each kept focus summons, Goety's configs (raid waves, the lich and
   villager conversion off by config too), the Command Post, the 98 MB jar against the memory budget (#443), and its
   "Resonance Crystal" block renamed in #385.
-- **The gear family:** Goety's metals (cursed metal, dark alloy, pale steel) are Tinkers material candidates. Their roles
-  are in material-roles.md.
+- **Goety's metals:** dark alloy and pale steel merge into cursed metal, the chain's one metal (DESIGN-CALLS
+  materials 19, default 2026-11-30); the recipe and hide moves are #1083.

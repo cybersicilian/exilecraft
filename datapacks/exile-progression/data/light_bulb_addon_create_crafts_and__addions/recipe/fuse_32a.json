@@ -5,10 +5,10 @@
       "item": "minecraft:brick"
     },
     "N": {
-      "tag": "c:nuggets/gold"
+      "tag": "c:nuggets/copper"
     },
     "W": {
-      "tag": "c:wires/gold"
+      "item": "createaddition:copper_spool"
     }
   },
   "pattern": [

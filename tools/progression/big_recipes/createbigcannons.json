@@ -14,7 +14,7 @@
     "C": "create:cogwheel",
     "S": "create:shaft",
     "P": "#minecraft:planks",
-    "B": "#c:plates/bronze",
+    "B": "#c:plates/cast_iron",
     "L": "#minecraft:logs"
    },
    "why": "A long timber bed on bronze-shod axles, with a cogwheel to lay the gun (4x3)."
@@ -28,7 +28,7 @@
     "GSSG"
    ],
    "key": {
-    "I": "#c:plates/bronze",
+    "I": "#c:plates/cast_iron",
     "S": "create:shaft",
     "L": "create:large_cogwheel",
     "C": "create:andesite_casing",

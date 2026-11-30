@@ -5,16 +5,19 @@
       "item": "minecraft:brick"
     },
     "S": {
-      "tag": "c:plates/brass"
+      "tag": "c:plates/iron"
     },
     "W": {
-      "item": "createaddition:electrum_spool"
+      "item": "createaddition:copper_spool"
+    },
+    "G": {
+      "tag": "c:ingots/graphite"
     }
   },
   "pattern": [
-    " S ",
+    "GSG",
     "BWB",
-    " S "
+    "GSG"
   ],
   "result": {
     "count": 2,

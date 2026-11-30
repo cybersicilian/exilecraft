@@ -1,0 +1,6 @@
+{
+  "_comment": "Material roles C9 (#404): mercury is quicksilver, the quick finish at the Alchemy bench. The ghast tear stays beside it until mercury has a source (ChemLib's mercury is hidden with no recipe yet); unknown ids never match.",
+  "finishes": {
+    "quick": ["chemlib:mercury"]
+  }
+}

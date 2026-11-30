@@ -83,6 +83,14 @@
             {"from": "minecraft:nether", "via": "place", "what": "the Citadel in bastion biomes"},
             {"from": "irons_spellbooks:spells", "via": "gate", "what": "fire and blood spells good enough to win"}
           ]},
+        "eldritch": {"name": "The eldritch school: knowledge fragments and the eldritch manuscript", "pillar": "magic", "act": 6,
+          "role": "The forbidden school of the Warden's deep: ancient knowledge fragments from ancient-city libraries, bound with an echo shard into the eldritch manuscript, teach eldritch spells; the school's reagent gate opens only at Act 6.",
+          "leaf": "A school cast from the one mana bar; nothing is made from it.",
+          "takes": [
+            {"from": "irons_spellbooks:spells", "via": "gate", "what": "the eldritch school on the act ladder (the scroll forge's school tag, Act 6)"},
+            {"from": "mr_dungeons_andtavernsancientcityoverhaul:ancient_city", "via": "drop", "what": "ancient knowledge fragments in the ancient city's library chests"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Channeling: eldritch spells sit at the higher circles"}
+          ]},
         "elixirs": {"name": "Iron's elixirs and tinctures (loot stand-ins)", "pillar": "magic", "act": 2,
           "role": "Loot-only drinks (evasion, oakskin, caster's tea, fire ale, netherward, forgetfulness) kept until Exile Core's draughts replace them; the alchemist cauldron that brewed them is off.",
           "leaf": "Drunk by the player; a stand-in for exile_core:alchemy (#63).",

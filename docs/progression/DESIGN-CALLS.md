@@ -595,6 +595,49 @@ the defaults applied, are in its notes:
    argon Act 8 (CelesTech's gases), chromium Act 8, radon Act 8 (uranium's decay), technetium Act 9 (the reactor
    rod), beryllium Act 9 (from emerald, beside aluminium). An element a new page brings in gets the same treatment.
 
+**Material roles (#404, rule 11).** Calls 9-18 are `material-roles.md`'s C1-C10. Each recommendation was applied as the
+default on 2026-11-30 (rule 10); the options and the details are in that file's Collisions section. What is left is
+#1083 (data) and #934 (materials Tinkers still lacks).
+
+9. **Heavy metals (C1).** Options: (a) lead mass, cast iron the casting metal, manyullyn hits harder each hit;
+   (b) merge cast iron's gear row into iron. Default applied: (a). Lead keeps Tinkers' Heavy; cast iron (pig iron) is
+   Dense and makes no armor; manyullyn trades Ambush for Insatiable.
+10. **Armor metals (C2).** Options: (a) a verb each; (b) the stats ladder. Default applied: (a). Bronze is
+    Weatherproof (`exile_tinkers:weatherproof`, no wear while wet); leather Tanned; duratium machine frames only;
+    netherite the modifier. Departure: hepatizon keeps Tinkers' Recurrent instead of "projectiles glance off", which
+    iron armor's projectile protection already does. Overrule by naming another verb for hepatizon.
+11. **Regrowth (C3).** Options: (a) slimes keep overslime, verdigris is sun-fed; (b) verdigris keeps regrowth.
+    Default applied: (a). Verdigris alloy lands with Sunfed (#934).
+12. **Luck (C4).** Options: (a) rose gold owns luck, the lapis Luck modifier goes, steeleaf the gardener; (b) Luck
+    stays and rose gold gets a new verb. Default applied: (a). Rose gold's trait is Luck; the lapis Luck recipes are
+    removed (`recipe_rules/material_roles.json`); steeleaf's trait is Harvest (it lost Experienced, an XP trait).
+    Books that map to Luck are open (#1083).
+13. **Fire metals (C5).** Options: (a) fiery lights, scorchsteel hits the lit; (b) merge. Default applied: (a).
+14. **Power (C6).** Options: (a) copper carries, energite power cores, lithium cells, fluix ME only, graphite
+    contacts, electrum Resonance only; (b) fluix keeps power and energite merges into it. Default applied: (a). Flux
+    gate, solar array and unstable container on energite; the fluix battery removed; the basic battery lead-acid; the
+    advanced battery a lithium cell.
+15. **Top tiers (C7).** Options: (a) netherite the modifier, adamant Hardbite, Prometheum a machine role; (b) stat
+    tops. Default applied: (a). Prometheum is non-locality (portal frame, top backpack and drawer upgrade).
+16. **War-engine metals (C8).** Options: (a) fold them; (b) three loot-only Tinkers rows. Default applied: (a). Drill
+    carbide is tungsten's form, gunmetal nethersteel, engine bronze cut.
+17. **Verbs still missing (C9).** Defaults applied: ironwood keeps Deciduous (Rooted would repeat the Heavy prefab's
+    Immovable, gear 10); diamond precise cuts; mercury the quick finish (needs a source, #1083); ender slime
+    Enderdodging; titanium rocket exhaust, iridium alloy stellar containment, helium star cores. Options for each:
+    the proposal in `material-roles.md` C9, or another single verb.
+18. **Ingredient moves (C10 a-j).** Options per move: the recommendation, or leave the metal as the gate. Default
+    applied: the recommendations, file by file (copper fuses with graphite contacts, neodymium magnets in the motor and
+    alternator, lead-sheathed wire, gold-and-ink spell books, Prometheum portal frame, iron-brass-Prometheum storage,
+    steel rails, cast iron cookware and cannon mounts, iron drawers, invar into steel). The moves still open are #1083.
+
+19. **Goety's dark alloy and pale steel (material roles, rule 11).** Their uses are Goety's dark gear, anvil and
+    scythes (all cut: rule 6, Tinkers repair) plus dungeon chains, ominous shackles, the saddle and the mandala, which
+    repeat cursed metal's job (binding a servant). Options: (a) merge both into cursed metal: their kept recipes take a
+    cursed ingot, the ingots and blocks are hidden; (b) make one a Tinkers material with its own verb. **Default
+    applied: (a)** in material-roles.md; the recipe and hide moves are in #1083.
+20. **Regalium's job (#617).** Applied: the Stoneborn's barter crystal, the Undergarden's one market currency, never
+    coin and never melted to coin (rule: coins can't be made). Its row is `ok`.
+
 ## nature
 
 1. **Redwood and Dynamic Trees.** Our redwoods grow 1x1 to 7x7 trunks from GregTech-style squares, and elders are

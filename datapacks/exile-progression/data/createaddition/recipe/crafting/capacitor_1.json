@@ -9,7 +9,7 @@
       "tag": "c:plates/zinc"
     },
     "B": {
-      "tag": "c:plates/bronze"
+      "item": "minecraft:paper"
     },
     "T": {
       "item": "minecraft:redstone_torch"

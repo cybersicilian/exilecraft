@@ -499,6 +499,7 @@
     }
   },
   "excluded": {
+    "fastitemframes": "Cut: Botania declares it incompatible (#881); vanilla item frames stay.",
     "create_wooden_sails": "All content cut: its 11 sail recipes are removed for Create: Things and Misc's wooden sails (ruling R5)."
   }
 }

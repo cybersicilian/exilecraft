@@ -3,12 +3,12 @@
   "category": "misc",
   "pattern": [
     "DHH",
-    "TET",
+    "TEI",
     "DHH"
   ],
   "key": {
     "D": {
-      "tag": "c:ingots/cobalt"
+      "tag": "c:ingots/gold"
     },
     "H": {
       "tag": "c:leathers"
@@ -18,6 +18,9 @@
     },
     "E": {
       "item": "irons_spellbooks:iron_spell_book"
+    },
+    "I": {
+      "item": "irons_spellbooks:epic_ink"
     }
   },
   "result": {

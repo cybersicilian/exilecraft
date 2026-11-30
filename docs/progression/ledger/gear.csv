@@ -501,7 +501,7 @@ apotheosis,mob:apotheosis:invaders,Apothic invaders and elites,boss,1,Spawn by w
 apotheosis,mob:apotheosis:treasure_goblin,Treasure goblin,mob,1,World tier loot,,,,keep,,,
 apotheosis,config:apotheosis,Apotheosis config,config,0,World tiers set by act only,,,,config,config,,
 apothic_enchanting,apothic_enchanting:*,Apothic Enchanting (default),item,3,Enchanting opens with Resonium (Act 3),exile:arcana_bench,arcana,15,keep,,,
-apothic_enchanting,apothic_enchanting:apothic_enchanting_table,Enchanting Table,block,3,"Book, amethyst and bronze (was diamond and obsidian); level cost becomes Resonance; results become Tinkers modifiers",exile:arcana_bench,arcana,15,recipe,datapack,,Resonium ingredient when the materials family adds one
+apothic_enchanting,apothic_enchanting:apothic_enchanting_table,Enchanting Table,block,3,"Book, amethyst and gold (was diamond and obsidian; gold: inscription, C10b #404); level cost becomes Resonance; results become Tinkers mod",exile:arcana_bench,arcana,15,recipe,datapack,,Resonium ingredient when the materials family adds one
 apothic_enchanting,apothic_enchanting:raven_enchanting_table,Raven Enchanting Table,block,3,Cosmetic variant,exile:arcana_bench,arcana,15,keep,,,
 apothic_enchanting,apothic_enchanting:stoneshelf,Stoneshelf,block,0,Andesite and a book; lowers Eterna,exile:carpentry_bench,arcana,1,keep,,,
 apothic_enchanting,apothic_enchanting:beeshelf,Beeshelf,block,1,Hives and honey,exile:carpentry_bench,arcana,5,keep,,,

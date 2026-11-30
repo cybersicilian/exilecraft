@@ -3,12 +3,12 @@
   "category": "misc",
   "pattern": [
     "CLL",
-    "TPP",
+    "TPI",
     "CLL"
   ],
   "key": {
     "C": {
-      "tag": "c:ingots/silver"
+      "tag": "c:ingots/gold"
     },
     "L": {
       "tag": "c:leathers"
@@ -18,6 +18,9 @@
     },
     "T": {
       "item": "irons_spellbooks:magic_cloth"
+    },
+    "I": {
+      "item": "irons_spellbooks:uncommon_ink"
     }
   },
   "result": {

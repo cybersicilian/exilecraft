@@ -637,9 +637,9 @@
    "material": "Hides and leather",
    "act": 0,
    "acts": "0",
-   "role": "Light armor that never slows you",
+   "role": "Light armor that never slows you (Tinkers' Tanned: no double wear)",
    "where": "gear",
-   "status": "ok (and C2)"
+   "status": "ok (C2 applied)"
   },
   {
    "material": "Cordage, bark, rawhide",
@@ -685,9 +685,9 @@
    "material": "Cast iron",
    "act": 1,
    "acts": "1",
-   "role": "Heavy and brittle; cheap armor",
-   "where": "gear",
-   "status": "C1, C2"
+   "role": "Casting: the heavy cast bodies (stove, cooking pot, skillet, diesel engine blocks, cannon mounts and carriage). As a Tinkers head it is Dense; it makes no armor",
+   "where": "machine, world",
+   "status": "ok (C1, C2 applied)"
   },
   {
    "material": "Coke",
@@ -730,6 +730,38 @@
    "status": "ok"
   },
   {
+   "material": "Zinc",
+   "act": 1,
+   "acts": "1",
+   "role": "Brass's other half: no brass without it; Create's zinc parts and decor",
+   "where": "machine",
+   "status": "ok"
+  },
+  {
+   "material": "Tin",
+   "act": 1,
+   "acts": "1",
+   "role": "Solder: the join in the processing unit, computers' plates and the tin can; bronze's other half",
+   "where": "machine",
+   "status": "ok (C10g applied)"
+  },
+  {
+   "material": "Redstone",
+   "act": 1,
+   "acts": "1",
+   "role": "Carries signals, never power: every logic wire, comparator and contraption link",
+   "where": "machine",
+   "status": "ok"
+  },
+  {
+   "material": "Starglass",
+   "act": 1,
+   "acts": "1",
+   "role": "The first star material: cut whole on the Arcana bench into Act 1 focus shards; holds Resonium only Act 3 can refine out",
+   "where": "magic",
+   "status": "ok"
+  },
+  {
    "material": "Bellbronze",
    "act": 1,
    "acts": "1",
@@ -741,17 +773,17 @@
    "material": "Earth and sky slime, slimesteel",
    "act": 0,
    "acts": "0-1",
-   "role": "Overslime: durability that grows back",
+   "role": "Overslime, each slime its own way: earth Overgrowth (grows it), sky Skyfall, slimesteel Overcast (holds more)",
    "where": "gear",
-   "status": "C3"
+   "status": "ok (C3 applied)"
   },
   {
    "material": "Lead",
    "act": 2,
    "acts": "2",
-   "role": "Mass: knockback heads, and later radiation shielding",
+   "role": "Mass (Tinkers' Heavy). Seals: the lead sheath on energy wire, the lead-acid battery, lead lining against radiation",
    "where": "gear, world",
-   "status": "C1"
+   "status": "ok (C1 applied)"
   },
   {
    "material": "Silver",
@@ -773,41 +805,57 @@
    "material": "Rose gold",
    "act": 2,
    "acts": "2",
-   "role": "Luck on drops",
+   "role": "Luck on drops: Tinkers' Luck is its trait, and the lapis Luck modifier is gone",
    "where": "gear",
-   "status": "C4"
+   "status": "ok (C4 applied)"
   },
   {
    "material": "Electrum",
    "act": 2,
    "acts": "2",
-   "role": "Carries Resonance: contacts in Resonance parts",
+   "role": "Carries Resonance: contacts in Resonance parts. The fuses left it for copper (C6)",
    "where": "magic",
-   "status": "ok, if call C6 gives graphite the electrical contacts"
+   "status": "ok (C6 applied)"
+  },
+  {
+   "material": "Shardglass",
+   "act": 2,
+   "acts": "2",
+   "role": "Soured Resonium: purified in the Harmonizer into Act 2 focus shards; the Dissonance's crystal",
+   "where": "magic",
+   "status": "ok"
+  },
+  {
+   "material": "Amethyst",
+   "act": 2,
+   "acts": "2",
+   "role": "Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks)",
+   "where": "machine, gear",
+   "status": "ok"
   },
   {
    "material": "Mercury",
    "act": 2,
    "acts": "2",
-   "role": "Alchemy reagent",
+   "role": "Quickens: quicksilver is the Alchemy bench's quick finish (needs a source, #1083)",
    "where": "alchemy",
-   "status": "open (C9)"
+   "status": "ok (C9 applied)"
   },
   {
    "material": "Bronze",
    "act": 3,
    "acts": "3",
-   "role": "Never corrodes: rain, acid and toxins don't wear it",
-   "where": "gear",
-   "status": "ok (and C2)"
+   "role": "Never corrodes: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net)",
+   "where": "gear, machine",
+   "status": "ok (C2 applied)"
   },
   {
    "material": "Verdigris alloy",
    "act": 3,
    "acts": "3",
-   "role": "Grows back durability in sunlight",
+   "role": "Sunfed: stronger in daylight (the Mossback Engine's drop); the material lands with #934",
    "where": "gear",
-   "status": "C3"
+   "status": "ok (C3 applied)"
   },
   {
    "material": "Verdigris (copper carbonate)",
@@ -834,6 +882,14 @@
    "status": "ok"
   },
   {
+   "material": "Lapis",
+   "act": 3,
+   "acts": "3",
+   "role": "Ultramarine: the blue pigment of rare ink and glazes",
+   "where": "magic",
+   "status": "ok (its Luck modifier is removed, C4)"
+  },
+  {
    "material": "Neodymium",
    "act": 3,
    "acts": "3",
@@ -843,8 +899,8 @@
   },
   {
    "material": "Acids and lye",
-   "act": 3,
-   "acts": "3",
+   "act": 1,
+   "acts": "1",
    "role": "Reagents: leaching, tanning, soap",
    "where": "alchemy",
    "status": "ok"
@@ -861,9 +917,9 @@
    "material": "Scorchsteel",
    "act": 4,
    "acts": "4",
-   "role": "Harder on what burns (Scorching)",
+   "role": "Harder on what burns (Scorching): pairs with fiery, which lights them",
    "where": "gear",
-   "status": "C5"
+   "status": "ok (C5 applied)"
   },
   {
    "material": "Obsidian",
@@ -871,6 +927,14 @@
    "acts": "4",
    "role": "Blast-proof plates",
    "where": "world",
+   "status": "ok"
+  },
+  {
+   "material": "Nether quartz",
+   "act": 4,
+   "acts": "4",
+   "role": "The oscillator: comparators, observers and timing parts; reduced to silicon from Act 7",
+   "where": "machine",
    "status": "ok"
   },
   {
@@ -885,22 +949,22 @@
    "material": "Ironwood (Twilight)",
    "act": 4,
    "acts": "4",
-   "role": "None given",
+   "role": "Deciduous: shares its durability with the other tools you carry (Tinkers' own). Rooted would repeat the Heavy prefab's Immovable",
    "where": "gear",
-   "status": "open (C9)"
+   "status": "ok (C9 applied)"
   },
   {
    "material": "Steeleaf (Twilight)",
    "act": 4,
    "acts": "4",
-   "role": "None given (Twilight's own steeleaf gives fortune and looting)",
+   "role": "The gardener's metal: Harvest, reaps ripe crops and replants them (Tinkers' Harvest as its trait; no XP, no looting arrows)",
    "where": "gear",
-   "status": "C4"
+   "status": "ok (C4 applied)"
   },
   {
    "material": "Chromatic compound",
-   "act": 4,
-   "acts": "4",
+   "act": 7,
+   "acts": "7",
    "role": "The step into refined radiance and shadow steel",
    "where": "machine",
    "status": "ok"
@@ -941,9 +1005,9 @@
    "material": "Regalium (Undergarden)",
    "act": 4,
    "acts": "4",
-   "role": "The Stoneborn's barter crystal",
+   "role": "The Stoneborn's barter crystal: what the Undergarden's one market pays in, never coin and never melted to coin (#617)",
    "where": "world",
-   "status": "open (#617)"
+   "status": "ok"
   },
   {
    "material": "Cobalt",
@@ -957,39 +1021,39 @@
    "material": "Manyullyn",
    "act": 5,
    "acts": "5",
-   "role": "Heavy hitters",
+   "role": "Insatiable: each hit in a fight hits harder than the last",
    "where": "gear",
-   "status": "C1"
+   "status": "ok (C1 applied)"
   },
   {
    "material": "Hepatizon",
    "act": 5,
    "acts": "5",
-   "role": "Defensive heads and armor",
+   "role": "Recurrent: a hit taken raises its protection for a while (armor); Momentum on tools (Tinkers' own)",
    "where": "gear",
-   "status": "C2"
+   "status": "ok (C2 applied)"
   },
   {
    "material": "Netherite",
    "act": 5,
    "acts": "5",
-   "role": "\"Top Overworld armor\". The gear family has made it the Tinkers netherite modifier",
+   "role": "The upgrade on a thing you already have: only the Tinkers netherite modifier, never a head or armor",
    "where": "gear",
-   "status": "C7"
+   "status": "ok (C7 applied)"
   },
   {
    "material": "Queen's slime, cinderslime",
    "act": 5,
    "acts": "5",
-   "role": "Overslime variants",
+   "role": "Overslime variants: queen's Overlord (durability becomes overslime), cinder Overburn (fuel becomes overslime)",
    "where": "gear",
-   "status": "C3"
+   "status": "ok (C3 applied)"
   },
   {
    "material": "Knightmetal (Twilight)",
    "act": 5,
    "acts": "5",
-   "role": "Extra damage to armored targets (Twilight's own behaviour; to confirm in Tinkers)",
+   "role": "Valiant: more damage to armored targets; Stalwart armor (confirmed in Tinkers 3.12)",
    "where": "gear",
    "status": "ok"
   },
@@ -997,9 +1061,9 @@
    "material": "Fiery (Twilight)",
    "act": 5,
    "acts": "5",
-   "role": "Sets its targets alight",
+   "role": "Sets its targets alight (Tinkers' Fiery); its armor resists burning attackers",
    "where": "gear",
-   "status": "C5"
+   "status": "ok (C5 applied)"
   },
   {
    "material": "Zanite (Aether)",
@@ -1032,6 +1096,326 @@
    "role": "Freezes the fluids beside it, water to ice and lava to obsidian, which no ice does; also a room_cold source (#634)",
    "where": "world",
    "status": "ok"
+  },
+  {
+   "material": "Forgotten metal (Undergarden)",
+   "act": 5,
+   "acts": "5",
+   "role": "Homeground: more damage to the Undergarden's creatures (not its boss) and faster through its stone, as the forgotten tools did",
+   "where": "gear",
+   "status": "ok (#616)"
+  },
+  {
+   "material": "Skyroot, holystone (Aether)",
+   "act": 5,
+   "acts": "5",
+   "role": "A wood species (the lightest handles) and a building stone",
+   "where": "gear, world",
+   "status": "ok"
+  },
+  {
+   "material": "Swet ball (Aether)",
+   "act": 5,
+   "acts": "5",
+   "role": "Slime (`#c:slime_balls`), plus spreading grass on dirt",
+   "where": "world",
+   "status": "ok"
+  },
+  {
+   "material": "Arsenic",
+   "act": 5,
+   "acts": "5",
+   "role": "Poison reagent",
+   "where": "alchemy",
+   "status": "ok"
+  },
+  {
+   "material": "Gravitite (Aether)",
+   "act": 6,
+   "acts": "6",
+   "role": "Uplift: a full hit throws the target about three blocks up, less by knockback resistance; Galebrass's Ballast inverted (exile_tinkers:gravitite, #633). Vehicle lift stays levitite's",
+   "where": "gear",
+   "status": "ok"
+  },
+  {
+   "material": "Echo shard",
+   "act": 6,
+   "acts": "6",
+   "role": "Hushed: kills and footsteps make no vibration (sculk, the Warden and listeners don't hear them)",
+   "where": "gear",
+   "status": "ok (#541)"
+  },
+  {
+   "material": "Echo-bearing ore",
+   "act": 6,
+   "acts": "6",
+   "role": "Resonium bound in sculk: the echo resonators that open Apotheosis's deeper enchanting tiers",
+   "where": "magic",
+   "status": "ok"
+  },
+  {
+   "material": "Diamond",
+   "act": 6,
+   "acts": "6",
+   "role": "Precise cuts: the abrasive and cutting edge (gem cutting, quarry bits, silk touch, scrying lenses) and adamant's ingredient",
+   "where": "machine",
+   "status": "ok (C9 applied)"
+  },
+  {
+   "material": "Emerald",
+   "act": 2,
+   "acts": "2",
+   "role": "The Tinkers emerald modifier and emerald reinforcement. Also the emerald block (building) and a gem for Gemcutting and rockhounding. Never money (rule 8)",
+   "where": "gear, world",
+   "status": "ok (Ian, 2026-11-29)"
+  },
+  {
+   "material": "Starsteel",
+   "act": 7,
+   "acts": "7",
+   "role": "Spends Resonance: the gear end of the Resonance chain",
+   "where": "gear, magic",
+   "status": "restated"
+  },
+  {
+   "material": "Certus quartz",
+   "act": 7,
+   "acts": "7",
+   "role": "Stores Resonance charge",
+   "where": "magic",
+   "status": "ok"
+  },
+  {
+   "material": "Nickel",
+   "act": 7,
+   "acts": "7",
+   "role": "Magnetic coils, and through them every Oritech motor",
+   "where": "machine",
+   "status": "ok"
+  },
+  {
+   "material": "Adamant",
+   "act": 7,
+   "acts": "7",
+   "role": "Hardbite: mines faster the more blast-resistant the block (obsidian, debris, deepslate); machine parts. The material lands with #934",
+   "where": "gear",
+   "status": "ok (C7 applied)"
+  },
+  {
+   "material": "Energite",
+   "act": 7,
+   "acts": "7",
+   "role": "Power cores: Oritech's generators, flux gates, the solar array, the advanced battery's core",
+   "where": "machine",
+   "status": "ok (C6 applied)"
+  },
+  {
+   "material": "Fluix",
+   "act": 7,
+   "acts": "7",
+   "role": "ME and data only (machine frames, condensers); the gem-step catalyst",
+   "where": "machine",
+   "status": "ok (C6 applied)"
+  },
+  {
+   "material": "Silicon",
+   "act": 7,
+   "acts": "7",
+   "role": "Logic: processors",
+   "where": "machine",
+   "status": "ok"
+  },
+  {
+   "material": "Plastic",
+   "act": 7,
+   "acts": "7",
+   "role": "Rigid housings and insulation",
+   "where": "machine",
+   "status": "ok"
+  },
+  {
+   "material": "Rubber",
+   "act": 3,
+   "acts": "3",
+   "role": "Seals, belts, tires: latex tapped from rubber trees (#7) becomes the tires of the first built vehicles",
+   "where": "machine",
+   "status": "ok"
+  },
+  {
+   "material": "Graphite",
+   "act": 1,
+   "acts": "1",
+   "role": "Electrical contacts: the brushes in Crafts & Additions' alternator and electric motor (#429); pantograph contacts",
+   "where": "machine",
+   "status": "ok (C6 a)"
+  },
+  {
+   "material": "Refined radiance, shadow steel",
+   "act": 7,
+   "acts": "7, 8",
+   "role": "Create's light and dark casings",
+   "where": "machine",
+   "status": "ok (decor pair)"
+  },
+  {
+   "material": "Biosteel",
+   "act": 7,
+   "acts": "7",
+   "role": "Merged into steel (late-tech, \"one steel\")",
+   "where": "none",
+   "status": "resolved"
+  },
+  {
+   "material": "Platinum",
+   "act": 8,
+   "acts": "8",
+   "role": "Catalysts",
+   "where": "machine, alchemy",
+   "status": "ok (its coin role is gone)"
+  },
+  {
+   "material": "Uranium",
+   "act": 8,
+   "acts": "8",
+   "role": "Fission fuel",
+   "where": "world",
+   "status": "ok"
+  },
+  {
+   "material": "Duratium",
+   "act": 8,
+   "acts": "8",
+   "role": "Late machine frames only: no armor, no Tinkers row",
+   "where": "machine",
+   "status": "ok (C2 applied)"
+  },
+  {
+   "material": "Lithium",
+   "act": 8,
+   "acts": "8-9",
+   "role": "The light cell: the advanced battery (portable power)",
+   "where": "machine",
+   "status": "ok (C6 applied)"
+  },
+  {
+   "material": "Aluminium",
+   "act": 9,
+   "acts": "9",
+   "role": "Light airframes and rocket hulls. No Tinkers row: this is the one exception to rule 4",
+   "where": "machine",
+   "status": "ok"
+  },
+  {
+   "material": "Tungsten",
+   "act": 9,
+   "acts": "9",
+   "role": "Carbide: drill bits. Drill carbide is its form (Superb Warfare's cemented carbide)",
+   "where": "machine",
+   "status": "ok (C8 applied)"
+  },
+  {
+   "material": "Engine bronze, gunmetal, drill carbide",
+   "act": 9,
+   "acts": "9",
+   "role": "Folded: drill carbide is tungsten's form, gunmetal merged into nethersteel, engine bronze cut",
+   "where": "none",
+   "status": "resolved (C8)"
+  },
+  {
+   "material": "Nethersteel (Big Cannons)",
+   "act": 5,
+   "acts": "5+",
+   "role": "Cannon barrels; gunmetal merged into it",
+   "where": "machine",
+   "status": "ok (C8 applied)"
+  },
+  {
+   "material": "Prometheum",
+   "act": 9,
+   "acts": "9",
+   "role": "Non-locality: spatial IO, wireless, quantum ring, the portal frame, the top backpack and drawer upgrade",
+   "where": "machine",
+   "status": "ok (C7 applied)"
+  },
+  {
+   "material": "Titanium, iridium, helium",
+   "act": 9,
+   "acts": "9",
+   "role": "Titanium takes rocket exhaust (nozzles); iridium alloy contains stellar matter (containment cells, top tanks and pipes); helium is what the condenser packs into star cores",
+   "where": "machine",
+   "status": "ok (C9 applied)"
+  },
+  {
+   "material": "Tensium, Pyrrhium, Fulgurium, Prismium, Nullium",
+   "act": 10,
+   "acts": "10",
+   "role": "A stored strike; Starfire heat without fuel (Pyrrhium coils: a ring of them in a furnace shell gives Blazing or Starfire with an empty fuel input, `#exile_core:coils/*`, #448); energy weapons; the Stellar Cannon's lens; unmaking",
+   "where": "gear, world",
+   "status": "ok"
+  },
+  {
+   "material": "Enderitium (Legendary Monsters)",
+   "act": 8,
+   "acts": "8",
+   "role": "None: a stat tier of End tools",
+   "where": "-",
+   "status": "cut for platinum (2026-11-29): ore feature off, recipes off, drops become platinum (bosses family)"
+  },
+  {
+   "material": "Enderite (outer-End ore)",
+   "act": 8,
+   "acts": "8",
+   "role": "Displace: a melee lunge ends behind the target; an arrow pulls the target to you",
+   "where": "gear",
+   "status": "ok (#541)"
+  },
+  {
+   "material": "Ender slime",
+   "act": 8,
+   "acts": "8",
+   "role": "Enderdodging: a hit you take may be dodged by blinking away (Tinkers' own; Enderite's Displace moves you to the foe)",
+   "where": "gear",
+   "status": "ok (C9 applied)"
+  },
+  {
+   "material": "Manasteel, terrasteel, elementium (Botania)",
+   "act": 4,
+   "acts": "4-6",
+   "role": "Mana's metals inside Botania's chain; as Exile Tinkers materials (#766) manasteel's wear is paid from carried mana (Manaborne), a full terrasteel swing sends the Terra Blade's beam (Terra Beam), elementium raises the pixie chance (Pixie Kin)",
+   "where": "magic, gear",
+   "status": "ok"
+  },
+  {
+   "material": "Invar (CelesTech)",
+   "act": 9,
+   "acts": "9",
+   "role": "Merged into steel: the security console takes steel (C10j)",
+   "where": "none",
+   "status": "resolved (C10j)"
+  },
+  {
+   "material": "Jade (Goety)",
+   "act": 5,
+   "acts": "5",
+   "role": "The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8)",
+   "where": "magic",
+   "status": "ok"
+  },
+  {
+   "material": "Cursed metal (Goety)",
+   "act": 5,
+   "acts": "5",
+   "role": "Binds a servant: cursed cages, bars and golem cores",
+   "where": "magic",
+   "status": "ok"
+  },
+  {
+   "material": "Dark alloy, pale steel (Goety)",
+   "act": 5,
+   "acts": "5-6",
+   "role": "None left: their gear, anvils and scythes are cut (rule 6), and the chains and shackles repeat cursed metal's binding",
+   "where": "none",
+   "status": "merged into cursed metal (default, 2026-11-30; data in #1083)"
   }
  ],
  "subsystems": [
@@ -2488,6 +2872,11 @@
      "to": "bits_n_bobs:lights_and_tiles",
      "via": "host",
      "what": "nixie tubes show what a display link sends"
+    },
+    {
+     "to": "exile_core:factories",
+     "via": "carry",
+     "what": "belts, funnels and pipes reach through the shell's ports"
     }
    ]
   },
@@ -4797,6 +5186,11 @@
      "what": "Arcana 5 (table, forge, common ink) up to Arcana 46 (legendary ink)"
     },
     {
+     "to": "irons_spellbooks:eldritch",
+     "via": "gate",
+     "what": "Channeling: eldritch spells sit at the higher circles"
+    },
+    {
      "to": "irons_spellbooks:portals",
      "via": "gate",
      "what": "Arcana 55 at the Arcana bench"
@@ -5707,6 +6101,11 @@
     }
    ],
    "feeds": [
+    {
+     "to": "exile_core:factories",
+     "via": "host",
+     "what": "the room's stockpiles and containers count as stored at the controller"
+    },
     {
      "to": "exile_core:station_work",
      "via": "hook",
@@ -14041,6 +14440,11 @@
      "what": "fire and blood spells good enough to win"
     },
     {
+     "to": "irons_spellbooks:eldritch",
+     "via": "gate",
+     "what": "the eldritch school on the act ladder (the scroll forge's school tag, Act 6)"
+    },
+    {
      "to": "irons_spellbooks:portals",
      "via": "gate",
      "what": "the ender school (Act 8)"
@@ -16158,7 +16562,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "createaddition:power",
+     "via": "part",
+     "what": "scarlet and azure neodymium ingots: the magnets of the alternator and electric motor (material roles C6, #404)"
+    }
+   ]
   },
   {
    "id": "alloyed:alloys",
@@ -16217,11 +16627,6 @@
      "to": "create:vaults",
      "via": "material",
      "what": "bronze ingots in every vault"
-    },
-    {
-     "to": "createaddition:power",
-     "via": "part",
-     "what": "bronze plates in the alternator, motor and capacitor"
     },
     {
      "to": "createdieselgenerators:burner",
@@ -16917,6 +17322,11 @@
      "to": "botania:flowers",
      "via": "power",
      "what": "mana from a bound spreader or pool"
+    },
+    {
+     "to": "botania:elven",
+     "via": "power",
+     "what": "5,000 Source for terrasteel on the apparatus"
     }
    ]
   },
@@ -17570,9 +17980,9 @@
      "optional": false
     },
     {
-     "from": "alloyed:alloys",
+     "from": "alexscaves:tech",
      "via": "part",
-     "what": "bronze plates in the alternator, motor and capacitor",
+     "what": "scarlet and azure neodymium ingots: the magnets of the alternator and electric motor (material roles C6, #404)",
      "known": true,
      "optional": false
     },
@@ -18908,6 +19318,11 @@
      "what": "runes, terrasteel and the elven materials are assembled on the enchanting apparatus"
     },
     {
+     "to": "botania:elven",
+     "via": "gate",
+     "what": "every elven recipe is assembled on the enchanting apparatus (the Alfheim portal is cut)"
+    },
+    {
      "to": "goety:necromancy",
      "via": "gate",
      "what": "every summon focus is assembled on the apparatus (#646)"
@@ -19038,6 +19453,11 @@
      "to": "botania:trinkets",
      "via": "part",
      "what": "manasteel, runes, mana diamond and elementium"
+    },
+    {
+     "to": "botania:elven",
+     "via": "material",
+     "what": "manasteel, mana diamond and runes as the elven recipes' base"
     },
     {
      "to": "botania:gaia",
@@ -21489,6 +21909,47 @@
    "feeds": []
   },
   {
+   "id": "botania:elven",
+   "family": "botania",
+   "mod": "botania",
+   "modName": "Botania",
+   "name": "The elven materials: terrasteel, elementium, dragonstone, pixie dust, dreamwood, alfglass",
+   "pillar": "magic",
+   "act": 6,
+   "role": "Botania's Alfheim tier without the portal: a terrasteel nugget on every elven recipe holds them at Act 6 on the enchanting apparatus, so terrasteel (Terra Beam) and elementium (Pixie Kin) become Tinkers metals and the elven spreader, fabulous pool and sin runes open.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "botania:materials",
+     "via": "material",
+     "what": "manasteel, mana diamond and runes as the elven recipes' base",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "botania:mana",
+     "via": "power",
+     "what": "5,000 Source for terrasteel on the apparatus",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "ars_nouveau:apparatus",
+     "via": "gate",
+     "what": "every elven recipe is assembled on the enchanting apparatus (the Alfheim portal is cut)",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": [
+    {
+     "to": "botania:gaia",
+     "via": "material",
+     "what": "elementium and pixie dust are the elven tier's (Act 6)"
+    }
+   ]
+  },
+  {
    "id": "create_things_and_misc:sculk_gadgets",
    "family": "create-core",
    "mod": "create_things_and_misc",
@@ -21577,6 +22038,41 @@
      "from": "exile_core:skills",
      "via": "gate",
      "what": "Construction and Engineering",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
+  },
+  {
+   "id": "irons_spellbooks:eldritch",
+   "family": "magic",
+   "mod": "irons_spellbooks",
+   "modName": "Iron's Spells 'n Spellbooks",
+   "name": "The eldritch school: knowledge fragments and the eldritch manuscript",
+   "pillar": "magic",
+   "act": 6,
+   "role": "The forbidden school of the Warden's deep: ancient knowledge fragments from ancient-city libraries, bound with an echo shard into the eldritch manuscript, teach eldritch spells; the school's reagent gate opens only at Act 6.",
+   "gap": "",
+   "takes": [
+    {
+     "from": "irons_spellbooks:spells",
+     "via": "gate",
+     "what": "the eldritch school on the act ladder (the scroll forge's school tag, Act 6)",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "mr_dungeons_andtavernsancientcityoverhaul:ancient_city",
+     "via": "drop",
+     "what": "ancient knowledge fragments in the ancient city's library chests",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:skills",
+     "via": "gate",
+     "what": "Channeling: eldritch spells sit at the higher circles",
      "known": true,
      "optional": false
     }
@@ -21675,7 +22171,13 @@
      "optional": false
     }
    ],
-   "feeds": []
+   "feeds": [
+    {
+     "to": "irons_spellbooks:eldritch",
+     "via": "drop",
+     "what": "ancient knowledge fragments in the ancient city's library chests"
+    }
+   ]
   },
   {
    "id": "ae2:certus",
@@ -22852,6 +23354,13 @@
      "optional": false
     },
     {
+     "from": "botania:elven",
+     "via": "material",
+     "what": "elementium and pixie dust are the elven tier's (Act 6)",
+     "known": true,
+     "optional": false
+    },
+    {
      "from": "chemlib:elements",
      "via": "material",
      "what": "#c:ingots/platinum in each pylon",
@@ -23348,6 +23857,11 @@
    ],
    "feeds": [
     {
+     "to": "exile_core:factories",
+     "via": "material",
+     "what": "Prometheum in the factory controller, by its non-locality role"
+    },
+    {
      "to": "oritech:reactor",
      "via": "part",
      "what": "duratium in the better pellets and the reactor parts"
@@ -23710,6 +24224,41 @@
      "what": "the quantum ring entangles through a CelesTech quantum circuit (weave, #759)"
     }
    ]
+  },
+  {
+   "id": "exile_core:factories",
+   "family": "exile",
+   "mod": "exile_core",
+   "modName": "Exile Core",
+   "name": "Factory buildings",
+   "pillar": "build",
+   "act": 9,
+   "role": "A building bigger on the inside (after Factorissimo): a 7 by 7 shell's doorway opens onto a 32 by 12 by 32 room in the factory dimension, ports in the shell pass items, fluids and power, and the room's storage counts as stored at the controller (docs/factory-buildings.md).",
+   "gap": "",
+   "takes": [
+    {
+     "from": "oritech:atomic",
+     "via": "material",
+     "what": "Prometheum in the factory controller, by its non-locality role",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "exile_core:stockpiles",
+     "via": "host",
+     "what": "the room's stockpiles and containers count as stored at the controller",
+     "known": true,
+     "optional": false
+    },
+    {
+     "from": "create:logistics",
+     "via": "carry",
+     "what": "belts, funnels and pipes reach through the shell's ports",
+     "known": true,
+     "optional": false
+    }
+   ],
+   "feeds": []
   },
   {
    "id": "magnumtorch:ward_torch",
@@ -24090,6 +24639,1283 @@
    ]
   }
  ],
+ "tiers": {
+  "build": {
+   "0": {
+    "verb": "Build by hand: fired clay bricks, timber and glass windows shaped at the masonry table and carpentry bench, furniture that scores a room, and every block's looks at a Chipped bench.",
+    "materials": [
+     "wood",
+     "clay",
+     "glass"
+    ],
+    "gate": "start; Construction",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "1": {
+    "verb": "Pour concrete: limestone burned to cement, mixed to liquid concrete, poured from a bucket or spout and left to set; rebar concrete and cinder block.",
+    "materials": [
+     "concrete"
+    ],
+    "gate": "The Tolling Ring; Construction 5",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "2": {
+    "verb": "Copy a carving: the bit printer reproduces a chiseled design from the bits you supply, so a carved detail repeats across a build.",
+    "materials": [],
+    "gate": "Splinter Matriarch; the chisel station",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "3": {
+    "verb": "Hide the works in the walls: a facade takes any block's look over a wire, conduit or pipe, so machinery runs inside finished rooms.",
+    "materials": [],
+    "gate": "Mossback Engine; first electricity",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "4": {
+    "verb": "Build blast-proof: obsidian-hardened facades and plates stand through explosions, so a wall can face a siege or a cannon.",
+    "materials": [
+     "obsidian"
+    ],
+    "gate": "Foundry Keeper; obsidian",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "5": {
+    "verb": "Build in the sky: skyroot and holystone are the Aether's palette, swet balls spread grass over bare dirt, and ambrosium torches are the only light that burns there.",
+    "materials": [
+     "skyroot",
+     "swet ball",
+     "ambrosium"
+    ],
+    "gate": "The Gale Orrery opens the Aether",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "6": {
+    "verb": "Build silent: soundproof glass of glass and sculk stops vibrations, so the Warden and sculk sensors can't hear through a wall.",
+    "materials": [
+     "glass"
+    ],
+    "gate": "The Warden; sculk from the Otherside",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "7": {
+    "verb": "Pave roads: asphalt bound with heavy oil lays the pack's paved road surface, with road lines painted on it.",
+    "materials": [],
+    "gate": "The Wither; Oritech heavy oil",
+    "status": "built",
+    "issue": null,
+    "also": [
+     {
+      "verb": "Clad in light and dark: chromatic compound, charged in a mixer, splits into refined radiance and shadow steel, the glowing and the light-swallowing casings.",
+      "materials": [
+       "chromatic compound",
+       "refined radiance"
+      ],
+      "gate": "Act 7; Create mixer",
+      "by": [
+       "create:processing",
+       "createcasing:encased"
+      ],
+      "status": "built"
+     }
+    ]
+   },
+   "8": {
+    "verb": "Print from the network: the schematicannon draws its blocks from the ME network and autocrafts the ones it lacks.",
+    "materials": [],
+    "gate": "The Ender Dragon; AE2",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "9": {
+    "verb": "Build bigger on the inside: a factory building's doorway opens onto a whole room in the factory dimension, its ports passing items, fluids and power through the shell.",
+    "materials": [
+     "prometheum"
+    ],
+    "gate": "Second wave; Prometheum (#715)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "10": {
+    "verb": "Build to a Reach's rule: in each Reach one rule changes how a base works (rotation only, free heat but costly cooling, salvage instead of ore, power carried by light along silvered mirrors).",
+    "materials": [
+     "silver"
+    ],
+    "gate": "Each Reach's tech gate",
+    "status": "designed",
+    "issue": "#1076",
+    "also": null
+   }
+  },
+  "explore": {
+   "0": {
+    "verb": "Range the rings: the overworld's biomes, Create ruins, old railway lines and per-player loot, in a finite world whose sources run dry so you have to move on.",
+    "materials": [],
+    "gate": "Landfall (start)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "1": {
+    "verb": "Find fallen stars: Starfall craters of sky stone hold Starglass and the inscriber presses, while dungeons and mineshafts open under every ring.",
+    "materials": [],
+    "gate": "The Tolling Ring (Act 1)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "2": {
+    "verb": "Go deep by map: cave tablets become maps to Alex's Caves, where depth is progression, starting with the Primordial Caves.",
+    "materials": [],
+    "gate": "Splinter Matriarch (Act 2)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "3": {
+    "verb": "Raid the frozen sea: the Ice Maze's pirate ships and outposts in the deep frozen oceans, reached by the first powered boats.",
+    "materials": [],
+    "gate": "Mossback Engine (Act 3)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "4": {
+    "verb": "Cross into other worlds: the Descent opens the Nether, a Scorchsteel ingot opens the Twilight Forest and a steel Catalyst opens the Undergarden, whose way home is cloggrum's Crumbling Catalyst.",
+    "materials": [
+     "cloggrum"
+    ],
+    "gate": "Foundry Keeper (Act 4)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "5": {
+    "verb": "Climb to the sky world: the Aether's floating islands, reached by a glowstone frame lit with water, where falling off is the hazard.",
+    "materials": [],
+    "gate": "Overworld bosses (Act 5): the Gale Orrery",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "6": {
+    "verb": "Pass the Warden: the ancient city's portal, opened with the Heart of the Deep, leads into the Otherside.",
+    "materials": [],
+    "gate": "The Warden (Act 6): its drop, the Heart of the Deep",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "7": {
+    "verb": "Enter a dungeon realm: the blood school's rituals open the Demon Realm's Antechamber and Endless Realm, and the Lost Castle in the Outlands heralds the End.",
+    "materials": [],
+    "gate": "The Wither (Act 7)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "8": {
+    "verb": "Cross the End: the main island, the outer End's broken islands and their citadels, and asteroid missions that bring back space matter.",
+    "materials": [],
+    "gate": "The Ender Dragon (Act 8): Hardmode",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "9": {
+    "verb": "Land on the Moon: orbit and the Moon's seven biomes, reached by rocket.",
+    "materials": [],
+    "gate": "Second Starfall (Act 9): a crewed rocket",
+    "status": "wired",
+    "issue": "#943",
+    "also": null
+   },
+   "10": {
+    "verb": "Explore the four Reaches: Nether-sized dimensions in any order, each with its own hazard, signature verb, exotic, citadel and boss key.",
+    "materials": [],
+    "gate": "Each Reach's tech gate (#461 to #464)",
+    "status": "designed",
+    "issue": "#1081",
+    "also": null
+   }
+  },
+  "fight": {
+   "0": {
+    "verb": "Build your own weapon from parts: knap a flint edge, shape a stone head, bind it to a wood handle with cordage, and swing it in Better Combat's patterns; hide travelers' armor never slows you.",
+    "materials": [
+     "flint",
+     "stone",
+     "wood",
+     "cordage",
+     "hides and leather"
+    ],
+    "gate": "start (Landfall); the part builder and tinker station",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "1": {
+    "verb": "Ring the foe: the Tolling Ring falls to a jump on the beat, and its bellbronze rings on every hit, striking the enemies beside your target (Tolling). The smeltery casts iron tools (the plain baseline), cheap, heavy cast-iron plate and slimesteel whose overslime grows back.",
+    "materials": [
+     "bellbronze",
+     "cast iron",
+     "slimesteel",
+     "iron"
+    ],
+    "gate": "the Tolling Ring (Cracked Tuning Fork at night); the smeltery; Smithing 5",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "2": {
+    "verb": "Choose a head for the foe: silver banes the undead, a lead head's mass throws a foe back, rose gold brings luck on drops, an emerald adds its modifier, and a gold trim on any armour keeps piglins calm.",
+    "materials": [
+     "silver",
+     "lead",
+     "rose gold",
+     "emerald",
+     "gold"
+    ],
+    "gate": "the Splinter Matriarch (three Discord Hearts); Smithing 10",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "3": {
+    "verb": "Burst the wound: the amethyst broadhead (amethyst bronze, tuned by its amethyst grit) leaves crystal shards in a foe that your next hit bursts. Bronze gear never corrodes in rain or acid, and verdigris alloy grows its durability back in sunlight.",
+    "materials": [
+     "amethyst bronze",
+     "amethyst",
+     "bronze",
+     "verdigris alloy",
+     "verdigris"
+    ],
+    "gate": "the Mossback Engine; the Tinker's anvil; Smithing 15",
+    "status": "designed",
+    "issue": "#1073",
+    "also": null
+   },
+   "4": {
+    "verb": "Temper the blade: steel is the one metal that quenches and tempers at the forge (straw, bronze, blue). Beside it each Act 4 metal brings a trait: Scorchsteel hits burning targets harder, froststeel shatters what Freezing set, utherium banes rotspawn, manasteel pays its wear from carried mana, ironwood roots you, steeleaf tends the garden.",
+    "materials": [
+     "steel",
+     "scorchsteel",
+     "froststeel",
+     "utherium",
+     "manasteel",
+     "ironwood",
+     "steeleaf",
+     "obsidian"
+    ],
+    "gate": "the Foundry Keeper (quench it under a sluice); the foundry; Smithing 22",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "5": {
+    "verb": "Pick the metal for the fight: cobalt heads strike light and fast, manyullyn hits harder with each blow of a fight, knightmetal bites through armour, hepatizon plate hardens after each hit it takes, zanite clings to a wall mid-fall, and forgotten metal is at home in the Undergarden. Netherite is an upgrade, never a tier.",
+    "materials": [
+     "cobalt",
+     "manyullyn",
+     "knightmetal",
+     "hepatizon",
+     "zanite",
+     "forgotten metal",
+     "netherite",
+     "queen's slime",
+     "fiery",
+     "skyroot",
+     "nethersteel"
+    ],
+    "gate": "the Slag Regent (choke its flues) and the Gale Orrery (find the lee); Mowzie's, Twilight's, Goety's and Iron's bosses beside them; Smithing 30",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "6": {
+    "verb": "Go unheard: an echo shard on tool or armour makes kills and footsteps send no vibration, so sculk, the Warden and listeners never hear you (Hushed). Gravitite throws a foe skyward, and terrasteel and elementium come from the elven tier.",
+    "materials": [
+     "echo shard",
+     "gravitite",
+     "terrasteel",
+     "elementium"
+    ],
+    "gate": "the Warden (Sculk Tuning Bell); the Deep Dark; Smithing 38",
+    "status": "designed",
+    "issue": "#1073",
+    "also": null
+   },
+   "7": {
+    "verb": "Spend Resonance through the blade: starsteel gear draws its trait from the mana bar, the gear end of the Resonance chain; adamant heads (diamond is its ingredient) cut faster the harder the block. The Wither falls in phases and its skull adds Withering.",
+    "materials": [
+     "starsteel",
+     "adamant",
+     "diamond"
+    ],
+    "gate": "the Wither (fortress altar; Wither: Reincarnated's phased fight); Smithing 46",
+    "status": "designed",
+    "issue": "#934",
+    "also": null
+   },
+   "8": {
+    "verb": "Displace: an Enderite lunge ends behind the target, and an Enderite arrow pulls the target to you. The Gaia Guardian and the Void Worm are the End act's other fights.",
+    "materials": [
+     "enderite"
+    ],
+    "gate": "the Ender Dragon (the End); the Gaia ritual; Smithing 55",
+    "status": "designed",
+    "issue": "#1073",
+    "also": [
+     {
+      "verb": "Blink from a blow: ender slime's Enderdodging lets a hit you take be dodged by blinking away, the defensive half of Enderite's Displace.",
+      "materials": [
+       "ender slime"
+      ],
+      "gate": "the outer End's slime islands",
+      "by": [
+       "tconstruct:tools"
+      ],
+      "status": "built"
+     }
+    ]
+   },
+   "9": {
+    "verb": "Break the war engines: the Second Starfall brings the Siege Loom (plug its card), the Cannon Walker (get under the guns) and the Drill Abbot (dig in), and their metals come only from the wrecks: engine bronze, gunmetal and drill carbide.",
+    "materials": [
+     "engine bronze",
+     "gunmetal",
+     "drill carbide"
+    ],
+    "gate": "the Second Starfall; Smithing 65",
+    "status": "designed",
+    "issue": "#563",
+    "also": null
+   },
+   "10": {
+    "verb": "Take the Reaches: each Reach's boss guards a key (the Escapement, the Crucible Wyrm, the Arc Tyrant, the Prism Choir); Tensium stores a strike for the next swing and Fulgurium arms energy weapons, and the Hollow Star falls in the Dark Realm for Nullium, which unmakes.",
+    "materials": [
+     "tensium",
+     "fulgurium",
+     "nullium"
+    ],
+    "gate": "each Reach's tech gate; then the four keys from the Stellar Cannon; Smithing 75",
+    "status": "designed",
+    "issue": "#564",
+    "also": null
+   }
+  },
+  "magic": {
+   "0": {
+    "verb": "Gather mystical petals by hand: sixteen colours of wild flowers broken for petals, the seed stock every later Botania flower is grown from. No casting yet: magic starts with brass.",
+    "materials": [],
+    "gate": "start (Landfall)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "1": {
+    "verb": "Cast from your own body: write evocation and lightning onto scrolls at the scroll forge and cast them from the one mana bar, and cut a Starglass shard whole on the Arcana bench as the first wand's crystal (Spark wand, Gale staff).",
+    "materials": [
+     "starglass"
+    ],
+    "gate": "the Tolling Ring falls; brass buys the inscription table and scroll forge; Arcana 5",
+    "status": "wired",
+    "issue": "#736",
+    "also": [
+     {
+      "verb": "Brew on the cauldron map: grind, stir, ladle and pump heat to land the marker on an effect over the water, brine and milk maps; a pinch of salt (saltpeter, sea or rock salt, alum) turns the marker, black powder makes a brew splash, beeswax seals it.",
+      "materials": [
+       "saltpeter",
+       "glass"
+      ],
+      "gate": "the cauldron at the Forge (iron), Alchemy 5",
+      "by": [
+       "exile_core:alchemy"
+      ],
+      "status": "built"
+     }
+    ]
+   },
+   "2": {
+    "verb": "Prepare spells: a Field tome keeps three pages to cast again and again, and ice, nature and holy open, each with a focus of purified Shardglass (Frost needle, Rainleaf staff, Starmoss wand, the first heal). Silver ward rings turn fire, frost and poison.",
+    "materials": [
+     "shardglass",
+     "silver"
+    ],
+    "gate": "the Splinter Matriarch falls (three Discord Hearts); Arcana 10",
+    "status": "wired",
+    "issue": "#736",
+    "also": [
+     {
+      "verb": "Distil and render: still ethanol opens the tincture map (most draughts and the flask properties) and rendered oil the coatings map; a drop of quicksilver makes a flask act at once.",
+      "materials": [
+       "mercury"
+      ],
+      "gate": "Act 2; the still",
+      "by": [
+       "exile_core:alchemy"
+      ],
+      "status": "wired",
+      "issue": "#1082"
+     }
+    ]
+   },
+   "3": {
+    "verb": "Compose your own spells: Ars glyphs learned at the scribe's table become sentences in the novice book, paid in the Resonance the world now yields: refined Resonium, Botania's generating flowers, and Liquid Resonance down Create pipes, which also charges rare ink.",
+    "materials": [
+     "resonium",
+     "lapis"
+    ],
+    "gate": "the Mossback Engine (the shrine heart repaired); Arcana 15",
+    "status": "built",
+    "issue": null,
+    "also": [
+     {
+      "verb": "Repeat a brew by machine: a recipe card runs in a Create basin over a heater, faster than by hand but never better; steering a new brew stays by hand.",
+      "materials": [
+       "brass"
+      ],
+      "gate": "Act 3; Create basin and mechanical arm",
+      "by": [
+       "exile_core:alchemy",
+       "create:processing"
+      ],
+      "status": "designed",
+      "issue": "#1082"
+     }
+    ]
+   },
+   "4": {
+    "verb": "Assemble around a core: the enchanting apparatus rings a reagent with up to eight pedestal items (Botania's runes, manasteel charms, Ars' advanced pieces), and a rogdorium block under a mana pool turns infusion into purifying. Fire opens with the Nether.",
+    "materials": [
+     "manasteel",
+     "rogdorium"
+    ],
+    "gate": "the Foundry Keeper falls; the Nether; Arcana 22",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "5": {
+    "verb": "Bind the dead: Goety's Dark Wand raises zombies, skeletons and wraiths as servants that stay, level and obey; jade is the soul gem in its foci, cursed metal binds a servant in cages and golem cores, and is the chain's one metal.",
+    "materials": [
+     "jade",
+     "cursed metal"
+    ],
+    "gate": "the Overworld bosses (Slag Regent, Gale Orrery); Hardlands jade; Summoning 30",
+    "status": "built",
+    "issue": null,
+    "also": [
+     {
+      "verb": "Brew curses and poisons: gravewater from the Dissonance's edge opens a map where restorative curdles, for thrown curses and dark draughts; arsenic is the poison road to coatings; in the Aether, golden amber seals a brew as beeswax does.",
+      "materials": [
+       "arsenic",
+       "golden amber"
+      ],
+      "gate": "Act 5; the Dissonance's edge, the Aether",
+      "by": [
+       "exile_core:alchemy"
+      ],
+      "status": "built"
+     }
+    ]
+   },
+   "6": {
+    "verb": "Learn the forbidden school: knowledge fragments from the ancient city's libraries, bound with an echo shard, teach eldritch spells, and echo resonators (Resonium bound in sculk) open Apotheosis's deeper enchanting tiers.",
+    "materials": [
+     "echo-bearing ore"
+    ],
+    "gate": "the Warden (Sculk Tuning Bell); Channeling and Arcana 38",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "7": {
+    "verb": "Store Resonance in crystal: a Create spout fills certus with Liquid Resonance, and charged certus is legendary ink, the blood altar's fourth tier, the Sorcerer Blaze Burner's Source engine and the Resonance Coil's charge.",
+    "materials": [
+     "certus quartz"
+    ],
+    "gate": "the Wither falls; first infinite sources; Arcana 46",
+    "status": "built",
+    "issue": null,
+    "also": [
+     {
+      "verb": "Charge a base: water charged with Resonium opens the resonant map's outer ring, six far regions each reached only with its element's reagent; Resonium dust doubles a thrown brew's radius.",
+      "materials": [
+       "resonium"
+      ],
+      "gate": "Act 7; Resonance machines charge the base",
+      "by": [
+       "exile_core:alchemy"
+      ],
+      "status": "built"
+     }
+    ]
+   },
+   "8": {
+    "verb": "Fold space: the ender school opens, portal frames with electrum carrying Resonance open Iron's pocket dimension, and every Ender Source Jar opens onto one Source pool, so the base's Resonance is spent anywhere.",
+    "materials": [
+     "electrum"
+    ],
+    "gate": "the Ender Dragon falls; the End; Arcana 55",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "9": {
+    "verb": "Grow the bar from within: three CelesTech implants, one each for more mana, faster regeneration and quicker casts, each a single implant slot with no tiers.",
+    "materials": [],
+    "gate": "the Second Starfall; the implant table; Arcana 65",
+    "status": "designed",
+    "issue": "#558",
+    "also": null
+   },
+   "10": {
+    "verb": "Cast in a Reach's school: each Reach's tech makes one focus with one verb: a Tensium spring stores a cast for the next swing, Pyrrhium kiln glass casts with no fuel or reagent, Fulgurium chains each cast to one more target, a Prismium crystal splits a beam into three. The Hollow seal then gives the schools you never tuned.",
+    "materials": [
+     "tensium",
+     "pyrrhium",
+     "fulgurium",
+     "prismium"
+    ],
+    "gate": "each Reach's tech gate; Arcana and Engineering 75",
+    "status": "designed",
+    "issue": "#558",
+    "also": [
+     {
+      "verb": "Steer into the far regions: Tensium, Pyrrhium, Fulgurium, Prismium and Nullium reagents carry a resonant brew to the strongest effects on the map, one region per Reach.",
+      "materials": [
+       "tensium",
+       "pyrrhium",
+       "fulgurium",
+       "prismium",
+       "nullium"
+      ],
+      "gate": "each Reach's element",
+      "by": [
+       "exile_core:alchemy"
+      ],
+      "status": "built"
+     }
+    ]
+   }
+  },
+  "make": {
+   "0": {
+    "verb": "Make by hand: form wet clay into vessels and moulds, fire them in the pit kiln, and pour the first copper into the fired moulds before any machine.",
+    "materials": [
+     "clay"
+    ],
+    "gate": "Landfall (start); the crafting stump and Construction 1",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "1": {
+    "verb": "Process by rotation: Create's press, crusher, fan and heated mixer turn ore and stock into sheets and brass, the rolling mill draws copper into wire and spools, and the smeltery casts heavy bodies in cast iron.",
+    "materials": [
+     "brass",
+     "zinc",
+     "copper",
+     "iron",
+     "cast iron"
+    ],
+    "gate": "The Tolling Ring (Act 1): iron and zinc ore; Engineering 5",
+    "status": "built",
+    "issue": null,
+    "also": [
+     {
+      "verb": "Leach and boil: wood ash leached to lye at the alchemy bench, lye and fat boiled to soap, which clears dye off any item.",
+      "materials": [
+       "lye"
+      ],
+      "gate": "the alchemy bench",
+      "by": [
+       "supplementaries:soap"
+      ],
+      "status": "built"
+     }
+    ]
+   },
+   "2": {
+    "verb": "Refine a minor metal out of an ore: crushed galena heated over a bone-ash cupel gives up its silver, the pack's first refining step.",
+    "materials": [
+     "bone"
+    ],
+    "gate": "Splinter Matriarch (Act 2); lead from TFMG's deposits; a heated mixer",
+    "status": "designed",
+    "issue": "#1078",
+    "also": null
+   },
+   "3": {
+    "verb": "Program machines: a CC: Tweaked computer runs Lua against the blocks beside it and shows its state on monitors; its board is soldered with tin and wired with redstone and copper.",
+    "materials": [
+     "tin",
+     "redstone",
+     "copper"
+    ],
+    "gate": "Mossback Engine (Act 3); Engineering 15 at the engineering bench",
+    "status": "built",
+    "issue": null,
+    "also": [
+     {
+      "verb": "Push and pull metal: neodymium magnets from the Magnetic Caves push or pull up to 27 metal blocks, a contraption with no shafts.",
+      "materials": [
+       "neodymium"
+      ],
+      "gate": "the Magnetic Caves (Act 3)",
+      "by": [
+       "alexscaves:tech"
+      ],
+      "status": "built"
+     }
+    ]
+   },
+   "4": {
+    "verb": "Make steel in a blast furnace: a brick multiblock reduces iron with coke into the pack's one steel, the metal of every part under load from here on.",
+    "materials": [
+     "steel",
+     "coke"
+    ],
+    "gate": "Foundry Keeper (Act 4); Construction 22 at the masonry table",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "5": {
+    "verb": "Upgrade in place: netherite, alloyed from ancient debris and gold at Blazing heat, upgrades a thing you already own (a Tinkers tool's netherite modifier, the bulk cell, the sightshelf) instead of replacing it.",
+    "materials": [
+     "netherite"
+    ],
+    "gate": "Overworld bosses (Act 5): ancient debris in the reworked Nether; Smithing 30",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "6": {
+    "verb": "Prospect and excavate: a core sample finds a mineral vein underground, and the excavator's steel bucket wheel mines it until it runs dry.",
+    "materials": [
+     "steel"
+    ],
+    "gate": "The Warden (Act 6); Engineering 38 at the engineering bench",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "7": {
+    "verb": "Process electrically: Oritech's FE machines run the third tier of the ore chain (pulverizer, fragment forge, foundry, centrifuge), the assembler winds nickel coils and motors, quartz is reduced to silicon for processors, and the refinery turns crude into plastic.",
+    "materials": [
+     "nickel",
+     "silicon",
+     "nether quartz",
+     "plastic",
+     "diamond"
+    ],
+    "gate": "The Wither (Act 7): nickel ore; Engineering 46",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "8": {
+    "verb": "Reduce with plasma: CelesTech's arc furnace frees titanium from ilmenite under argon and its electrolyzer splits gases from water, on platinum electrodes and catalysts.",
+    "materials": [
+     "platinum"
+    ],
+    "gate": "The Ender Dragon (Act 8): platinum from the End, titanium ore; Engineering 55",
+    "status": "built",
+    "issue": null,
+    "also": [
+     {
+      "verb": "Mine a bedrock node: the deep drill, framed in duratium, draws an endless ore from a bedrock resource node, the first infinite ore.",
+      "materials": [
+       "duratium"
+      ],
+      "gate": "Act 8",
+      "by": [
+       "oritech:deep_drill"
+      ],
+      "status": "built"
+     }
+    ]
+   },
+   "9": {
+    "verb": "Sinter carbide: tungsten from the Moon's wolframite, pressed with carbon and fired in the arc furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet.",
+    "materials": [
+     "tungsten",
+     "aluminium"
+    ],
+    "gate": "Second Starfall (Act 9): the Moon; Engineering 65",
+    "status": "designed",
+    "issue": "#1080",
+    "also": null
+   },
+   "10": {
+    "verb": "Alloy the Reach exotics at Starfire heat: Tensium into spring steel that stores a strike, Fulgurium into charged copper for energy weapons, Prismium into starlit crystal for the Stellar Cannon's lens.",
+    "materials": [
+     "tensium",
+     "fulgurium",
+     "prismium"
+    ],
+    "gate": "The four Reaches (Act 10): each Reach's exotic; Starfire heat",
+    "status": "designed",
+    "issue": "#52",
+    "also": null
+   }
+  },
+  "move": {
+   "0": {
+    "verb": "Glide: the paraglider carries you down from a height and climbs on updrafts from fires, kilns and fans, spending the shared stamina wheel; roads speed walking and ParCool's rolls and ledge climbs start.",
+    "materials": [],
+    "gate": "Landfall (start); the loom, Tailoring 5",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "1": {
+    "verb": "Harness animals: a saddled horse stays where you leave it, and supply carts, plows and seed drills hitch behind a draft animal.",
+    "materials": [],
+    "gate": "The Tolling Ring (Act 1); a plain saddle at the workbench",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "2": {
+    "verb": "Fly a tamed beast: a subterranodon hatched and tamed from the Primordial Caves flies you, two acts before any other flight.",
+    "materials": [],
+    "gate": "Splinter Matriarch (Act 2): the Primordial Caves",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "3": {
+    "verb": "Build your own vehicle: the physics assembler turns a Create build into a rigid body that wheels drive over land and propellers push over water, with bronze for the fittings that face the weather.",
+    "materials": [
+     "bronze",
+     "rubber"
+    ],
+    "gate": "Mossback Engine (Act 3); Engineering 15",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "4": {
+    "verb": "Leave the ground in a built craft: hot-air envelopes over the burner and copycat wings lift a vehicle, a cockpit flies it, and the hover pack's steel air tank lifts a builder.",
+    "materials": [
+     "steel"
+    ],
+    "gate": "Foundry Keeper (Act 4): steel; Engineering 22",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "5": {
+    "verb": "Run trains: laid track, stations, signals and schedules carry freight and riders between towns, on fuel the trains burn.",
+    "materials": [
+     "iron"
+    ],
+    "gate": "Overworld bosses (Act 5); Engineering 30",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "6": {
+    "verb": "Wall jump and dash: at Agility 40 to 45 (the Act 6 skill band) you kick from wall to wall and long-jump across gaps.",
+    "materials": [],
+    "gate": "The Warden (Act 6); Agility 40",
+    "status": "wired",
+    "issue": "#933",
+    "also": null
+   },
+   "7": {
+    "verb": "Travel on grid power: a pantograph's graphite strip draws FE from copper catenary for electric trains, and ion thrusters push a ship on FE with no fuel.",
+    "materials": [
+     "graphite",
+     "copper"
+    ],
+    "gate": "The Wither (Act 7): the FE network; Engineering 46",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "8": {
+    "verb": "Float a base: levitite gives fuel-free lift that holds altitude, so an airship becomes a base that travels.",
+    "materials": [],
+    "gate": "The Ender Dragon (Act 8): End stone; Engineering 55",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "9": {
+    "verb": "Leave the world: a crewed rocket with a titanium-alloy hull and blast-proof obsidian nozzles flies to orbit and lands on the Moon.",
+    "materials": [
+     "titanium",
+     "obsidian"
+    ],
+    "gate": "Second Starfall (Act 9): titanium alloy; Engineering 65",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "10": {
+    "verb": "Ride the Gearward's machinery: turning gear blocks carry you like Create belts, and gusts throw you unless heavy armour holds you or wings ride them.",
+    "materials": [],
+    "gate": "The Great Flywheel opens the Gearward (Act 10)",
+    "status": "designed",
+    "issue": "#1081",
+    "also": null
+   }
+  },
+  "power": {
+   "0": {
+    "verb": "Turn shafts: water wheels, windmills and the hand crank drive Create's andesite-alloy shafts and cogs, and charcoal gives the first Fire heat.",
+    "materials": [
+     "andesite alloy",
+     "charcoal"
+    ],
+    "gate": "Landfall (start)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "1": {
+    "verb": "Raise the heat to Hot: coke from the coke oven burns hot enough to melt iron, and fireclay linings hold that heat in furnaces, kilns and the coal-fired burner.",
+    "materials": [
+     "coke",
+     "fireclay"
+    ],
+    "gate": "The Tolling Ring (Act 1): coal and the coke oven",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "2": {
+    "verb": "Raise steam: a boiler of copper Create tanks over a burner drives steam engines, the first big rotation, and the kinetic battery stores rotation for later.",
+    "materials": [
+     "copper"
+    ],
+    "gate": "Splinter Matriarch (Act 2): the precision mechanism; Engineering 10",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "3": {
+    "verb": "Make electricity: the alternator turns rotation into FE through copper coils and graphite brushes, energy wires carry it inside a building and overhead LV wire on treated-wood posts carries it between buildings.",
+    "materials": [
+     "copper",
+     "graphite"
+    ],
+    "gate": "Mossback Engine (Act 3); Engineering 15",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "4": {
+    "verb": "Reach Blazing heat: a captured blaze in the burner superheats basins, boilers and the foundry, the heat steel, cobalt and the Nether alloys need.",
+    "materials": [
+     "blaze powder"
+    ],
+    "gate": "Foundry Keeper (Act 4): blazes in the Nether",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "5": {
+    "verb": "Burn where fire won't: in the Aether every flame is snuffed, so ambrosium is the one light and fuel there (ambrosium torches, the Incubator).",
+    "materials": [
+     "ambrosium"
+    ],
+    "gate": "Overworld bosses (Act 5): the Gale Orrery opens the Aether",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "6": {
+    "verb": "Signal without a wire: amethyst-tuned vibration mechanisms hear movement and sound and turn it into a signal (the sculk radar on a display board, the brass speaker).",
+    "materials": [
+     "amethyst"
+    ],
+    "gate": "The Warden (Act 6): sculk from the Deep Dark; Engineering 38",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "7": {
+    "verb": "Generate FE without rotation: Oritech's generators burn fuel straight into one FE grid with batteries and the flux gate, beside diesel engines and solar heat for the Create floor.",
+    "materials": [
+     "energite",
+     "copper"
+    ],
+    "gate": "The Wither (Act 7): nickel; Engineering 46",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "8": {
+    "verb": "Split the atom: the uranium reactor turns fuel rods into FE, and its radiation is held back only by lead lining and leaded concrete.",
+    "materials": [
+     "uranium",
+     "lead"
+    ],
+    "gate": "The Ender Dragon (Act 8): uranium ore; Engineering 55",
+    "status": "wired",
+    "issue": "#938",
+    "also": [
+     {
+      "verb": "Carry power off the grid: the advanced battery is a lithium cell, light enough to ride in a vehicle, a jetpack or a backtank.",
+      "materials": [
+       "lithium"
+      ],
+      "gate": "Act 8; spodumene crushed for lithium",
+      "by": [
+       "oritech:power"
+      ],
+      "status": "built"
+     }
+    ]
+   },
+   "9": {
+    "verb": "Draw power from stars: the star radar finds a star, the Stellar Cannon breaks it, and star generators and nebula condensers turn star matter into power.",
+    "materials": [],
+    "gate": "Second Starfall (Act 9); Engineering 65",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "10": {
+    "verb": "Heat without fuel: Pyrrhium coils in a furnace shell give Blazing or Starfire heat with an empty fuel input.",
+    "materials": [
+     "pyrrhium"
+    ],
+    "gate": "The four Reach gates (Great Flywheel, Mega Foundry, Discharge Tower, Prism Array); Pyrrhium from the Kiln",
+    "status": "designed",
+    "issue": "#448",
+    "also": null
+   }
+  },
+  "settle": {
+   "0": {
+    "verb": "Make a home: an enclosed, lit, furnished room scores as a home, and the fields, trees and hives around it are yours to tend, fed with bone meal.",
+    "materials": [
+     "bone"
+    ],
+    "gate": "start",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "1": {
+    "verb": "Found a town: towns grow from the rooms you build, named residents move in, and hired townsfolk work your hand stations for a wage.",
+    "materials": [],
+    "gate": "The Tolling Ring",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "2": {
+    "verb": "Hold an outpost: a deed keeps a far claim's chunks loaded for as long as the town pays its upkeep.",
+    "materials": [],
+    "gate": "Splinter Matriarch; a town to pay the upkeep",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "3": {
+    "verb": "Set the climate yourself: the bronze mellarium's temperature, humidity and mutation units let a breeder dial what a hive needs instead of finding it.",
+    "materials": [
+     "bronze"
+    ],
+    "gate": "Mossback Engine; bronze",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "4": {
+    "verb": "Trade with a people below: the Stoneborn barter with travellers who keep the peace, in regalium, the Undergarden's only market.",
+    "materials": [
+     "regalium"
+    ],
+    "gate": "Foundry Keeper; the Undergarden",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "5": {
+    "verb": "Join towns by rail: two towns with train stations on one line share cargo and migrants across a far greater range than roads.",
+    "materials": [],
+    "gate": "Create trains (Act 5); a city-tier town with a train station",
+    "status": "wired",
+    "issue": "#29",
+    "also": null
+   },
+   "6": {
+    "verb": "Bring the Delver home: freed from the Ancient City, the Act 6 resident moves into a town, maps the echo caverns and repairs sculk gadgets.",
+    "materials": [],
+    "gate": "The Warden",
+    "status": "designed",
+    "issue": "#1074",
+    "also": null
+   },
+   "7": {
+    "verb": "Grow ore on farmland: essence seeds raise materials as crops, the first renewable source a farm can be.",
+    "materials": [],
+    "gate": "The Wither (first infinite sources)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "8": {
+    "verb": "Live aboard: End-stone lift holds an airship's altitude without fuel, so a home and its stores travel with you.",
+    "materials": [],
+    "gate": "The Ender Dragon; End stone",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "9": {
+    "verb": "Settle the Moon: an airlocked room the scanner judges sealed counts as a home, a greenhouse or a barn in vacuum.",
+    "materials": [],
+    "gate": "Second wave; the Moon",
+    "status": "designed",
+    "issue": "#1075",
+    "also": null
+   },
+   "10": {
+    "verb": "Rescue each Reach's resident: the Horologist, Glassblower, Lineman and Lens-grinder move into your town and repair their Reach's exotic gear.",
+    "materials": [],
+    "gate": "Each Reach's citadel",
+    "status": "designed",
+    "issue": "#1074",
+    "also": null
+   }
+  },
+  "store": {
+   "0": {
+    "verb": "Mark a stockpile: four stick posts roped together make a floor where blocks pile as real blocks, and fired clay crocks keep food slower to spoil.",
+    "materials": [
+     "clay"
+    ],
+    "gate": "start; Construction sets a stockpile's size",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "1": {
+    "verb": "Wear a pack: a backpack on iron hardware, worn on the back, whose upgrades pick up, filter and restock as you walk.",
+    "materials": [
+     "iron"
+    ],
+    "gate": "The Tolling Ring's Tuned Core",
+    "status": "built",
+    "issue": "#404",
+    "also": null
+   },
+   "2": {
+    "verb": "Pick and place: the mechanical arm moves items between containers and machines in its reach, and the weighted ejector throws them across a gap.",
+    "materials": [
+     "brass"
+    ],
+    "gate": "Splinter Matriarch; the precision mechanism",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "3": {
+    "verb": "Compact as you store: a Resonium drawer wall packs ingots into blocks, and its controller makes the whole wall one stockpile that crafting reaches.",
+    "materials": [
+     "resonium"
+    ],
+    "gate": "Mossback Engine; refined Resonium",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "4": {
+    "verb": "Order by address: packagers box items, frogports and postboxes send them to an address, and stock tickers request what a base is short of.",
+    "materials": [
+     "brass"
+    ],
+    "gate": "Foundry Keeper",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "5": {
+    "verb": "Run freight on a timetable: trains load and unload their vaults at stations on their own, so goods move between bases without you.",
+    "materials": [],
+    "gate": "Create trains (Act 5)",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "6": {
+    "verb": "Let the pack work for you: advanced backpack upgrades act on their own, swapping to the right tool, eating when you are hungry and smoking the food you pick up.",
+    "materials": [],
+    "gate": "The Warden",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "7": {
+    "verb": "Network and autocraft: an ME network on fluix and silicon processors indexes every store and crafts what you ask for.",
+    "materials": [
+     "fluix",
+     "silicon"
+    ],
+    "gate": "The Wither's Nether Star in the controller",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "8": {
+    "verb": "Keep one store everywhere: every ender chest opens onto the same personal store, and a shulker box carries a full chest whole.",
+    "materials": [],
+    "gate": "The Ender Dragon; shulker shells from End cities",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "9": {
+    "verb": "Reach your store from anywhere: Prometheum's quantum ring links networks across dimensions, wireless terminals carry the network, and spatial IO stores a room of the world.",
+    "materials": [
+     "prometheum"
+    ],
+    "gate": "Second wave; Prometheum",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "10": {
+    "verb": "Unmake waste: a Nullium bin destroys garbage and tailings outright, the one sink that never fills and leaves no pollution.",
+    "materials": [
+     "nullium"
+    ],
+    "gate": "The Hollow Star's Nullium",
+    "status": "designed",
+    "issue": "#1077",
+    "also": null
+   }
+  },
+  "survive": {
+   "0": {
+    "verb": "Keep a body alive: calories and a stomach to fill, food that spoils, and a climate from season, biome and altitude that shelter and a charcoal fire answer.",
+    "materials": [
+     "charcoal",
+     "clay"
+    ],
+    "gate": "start",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "1": {
+    "verb": "Cook on a stove: pot, skillet and stove over the one heat ladder turn raw crops and cuts into stews, soups and pies.",
+    "materials": [
+     "cast iron"
+    ],
+    "gate": "Cooking 5 at the workbench; brick and Act 1 metal",
+    "status": "built",
+    "issue": "#404",
+    "also": null
+   },
+   "2": {
+    "verb": "Set a feast: placed pies, roasts and pastas carry a table effect (steady hands, green thumb, taut line) for everyone who eats.",
+    "materials": [],
+    "gate": "Cooking 10; the Splinter Matriarch",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "3": {
+    "verb": "Cook by machine: Create mixers make soups as fluids, spouts bowl them, and sequenced assembly builds dishes, so one kitchen feeds a town.",
+    "materials": [],
+    "gate": "Mossback Engine; Cooking 15 and Create's Act 3 machines",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "4": {
+    "verb": "Eat the Nether: the far cuisine cooks sepia fungus, crimson tusk and soul roots, the only dishes from Nether flora.",
+    "materials": [],
+    "gate": "Foundry Keeper; the Descent into the Nether",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "5": {
+    "verb": "Chill a room without ice: placed icestone cools its room's climate band and never melts, so a home or larder in hot country stays cold.",
+    "materials": [
+     "icestone"
+    ],
+    "gate": "The Gale Orrery opens the Aether",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "6": {
+    "verb": "Keep your hearing: a long stay near sculk muffles sound and footsteps, and amethyst-tuned ear-cups restore it.",
+    "materials": [
+     "amethyst"
+    ],
+    "gate": "The Warden; the Ancient City and the Otherside",
+    "status": "designed",
+    "issue": "#1079",
+    "also": null
+   },
+   "7": {
+    "verb": "Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base.",
+    "materials": [],
+    "gate": "The Wither's Nether Star",
+    "status": "built",
+    "issue": null,
+    "also": null
+   },
+   "8": {
+    "verb": "Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it.",
+    "materials": [
+     "lead"
+    ],
+    "gate": "The Ender Dragon; uranium and the reactor",
+    "status": "wired",
+    "issue": "#938",
+    "also": null
+   },
+   "9": {
+    "verb": "Breathe in vacuum: CelesTech's hermetic seal implant, its contacts body-safe platinum, keeps you alive on the Moon and in orbit.",
+    "materials": [
+     "platinum"
+    ],
+    "gate": "Engineering 65; the implant table in a clean room",
+    "status": "wired",
+    "issue": "#942",
+    "also": null
+   },
+   "10": {
+    "verb": "Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes.",
+    "materials": [
+     "copper"
+    ],
+    "gate": "Each Reach's tech gate",
+    "status": "designed",
+    "issue": "#1076",
+    "also": null
+   }
+  }
+ },
  "weave": {
   "industry": {
    "create": "Create",
@@ -24369,8 +26195,8 @@
  },
  "stats": {
   "matrix": {
-   "subsystems": 457,
-   "links": 1367,
+   "subsystems": 460,
+   "links": 1377,
    "mods": 234
   },
   "ledger": {
@@ -24391,7 +26217,7 @@
    "byActChange": {
     "1": {
      "keep": 1905,
-     "hook": 85,
+     "hook": 87,
      "hide": 442,
      "recipe": 401,
      "loot": 50,
@@ -24415,7 +26241,7 @@
     },
     "4": {
      "loot": 141,
-     "recipe": 179,
+     "recipe": 180,
      "keep": 967,
      "worldgen": 13,
      "hook": 28,
@@ -24439,8 +26265,8 @@
     },
     "8": {
      "loot": 24,
-     "recipe": 49,
-     "gate": 219,
+     "recipe": 48,
+     "gate": 218,
      "keep": 465,
      "hide": 148,
      "worldgen": 37,
@@ -24481,10 +26307,10 @@
     "7": {
      "keep": 389,
      "loot": 34,
-     "recipe": 89,
+     "recipe": 88,
      "hide": 147,
      "worldgen": 6,
-     "gate": 40,
+     "gate": 41,
      "config": 1,
      "cut": 1,
      "merge": 122,
@@ -24493,8 +26319,8 @@
     },
     "3": {
      "keep": 927,
-     "hook": 24,
-     "recipe": 146,
+     "hook": 22,
+     "recipe": 145,
      "gate": 112,
      "hide": 220,
      "loot": 38,
@@ -24505,7 +26331,7 @@
      "retag": 10
     },
     "9": {
-     "recipe": 27,
+     "recipe": 29,
      "keep": 159,
      "retag": 1,
      "hide": 57,
@@ -24726,13 +26552,14 @@
     "magic": {
      "1": 60,
      "2": 40,
-     "8": 11,
+     "8": 10,
      "5": 51,
      "0": 7,
      "6": 7,
      "3": 9,
      "7": 3,
-     "4": 13
+     "4": 13,
+     "9": 1
     },
     "materials": {
      "0": 74,
@@ -24779,13 +26606,13 @@
     },
     "storage": {
      "7": 100,
-     "1": 28,
+     "1": 30,
      "0": 11,
-     "8": 45,
-     "9": 24,
-     "3": 31,
+     "8": 44,
+     "9": 25,
+     "3": 28,
+     "4": 6,
      "6": 14,
-     "4": 5,
      "2": 2
     },
     "twilight": {

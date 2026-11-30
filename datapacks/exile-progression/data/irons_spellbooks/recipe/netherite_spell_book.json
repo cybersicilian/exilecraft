@@ -2,16 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "TNT",
+    "GIG",
     "BRB",
     "TLT"
   ],
   "key": {
     "T": {
       "item": "irons_spellbooks:magic_cloth"
-    },
-    "N": {
-      "tag": "c:ingots/platinum"
     },
     "B": {
       "item": "irons_spellbooks:blood_vial"
@@ -21,6 +18,12 @@
     },
     "L": {
       "item": "irons_spellbooks:lightning_bottle"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "I": {
+      "item": "irons_spellbooks:legendary_ink"
     }
   },
   "result": {

@@ -126,7 +126,13 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
    - Done when: each has a Tinkers row in game and its act's tools can be built from it.
    - Status (audit 2026-11-29, #119): bellbronze and scorchsteel are materials; hand forging copper at Act 0 is the
      cold forging of #336. Ignitium and Enderite are void (Cataclysm left the pack). Open: brass, verdigris alloy,
-     starsteel, adamant, duratium, the war-engine metals, the pig iron to cast iron rename.
+     starsteel, adamant, the pig iron to cast iron rename (#934).
+   - Material roles (#404, 2026-11-30): duratium leaves the list (machine frames only, C2) and so do the war-engine
+     metals (drill carbide is tungsten's form, gunmetal merges into nethersteel, engine bronze is cut, C8). Verdigris
+     alloy lands with Sunfed (stronger in daylight, C3) and adamant with Hardbite (faster on blast-resistant blocks,
+     C7). Trait changes on Tinkers' own materials are overrides in `mods/exile-tinkers/.../data/tconstruct/tinkering/
+     materials/`: cast iron Dense and no armor, manyullyn Insatiable, bronze Weatherproof (new modifier), rose gold
+     Luck (the lapis Luck recipes are removed), steeleaf Harvest, fiery Fiery.
 3. **Exile Tinkers tools and modifiers**
    - What: the hammer (fall-scaled smash, heavy core head, replaces the mace); Loyalty and Riptide for the javelin;
      wing membranes for End ships (vanilla elytra unwearable); the goggles helmet modifier (Create's goggle predicate:
