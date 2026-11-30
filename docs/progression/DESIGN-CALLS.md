@@ -1873,3 +1873,15 @@ trophies would need a scan of the town's blocks, and the ward neither scans nor 
    at Farming 10 is the first). `build.py` does not write gates from the ledger, so no balance pass blocks on it.
 4. **Unmerged session branches merge now.** `claude/paragliders-weathering-wave` and `claude/undergarden` (PR #630)
    land on main, so their blocked issues can move.
+
+## Core climate, rest and hygiene numbers (wave 3 core-a, 29 Nov 2026)
+
+Draft numbers under rule 10 (don't block on balance); tune in playtest (#672).
+
+- **Rested (#854):** a night in your own bed counts as two nights; a Vigil draught active on a day stands in for that day's night; a player seen for the first time starts rested.
+- **Grimy (#855):** rotten flesh, night soil, Farm & Charm fertilizer, the composter and wading in swamps make you grimy; soap or rain washes it (plain water doesn't). Grimy hand food (raw and campfire tier) gets +0.15 poisoning chance; townsfolk prices x1.2 (#909).
+- **Grappling hook (#824):** half the configured reach at Agility 1, full at 50, 1.5x at 99.
+- **Thermals (#876):** +0.06 lift per tick right over the heat, fading to nothing over 24 blocks; wings only (Paragliders keeps its own updrafts).
+- **Lightning (#876):** each metal piece adds 1.5% per 10-second check, capped at 12%; a rod makes the strike harmless (#911).
+- **Lead lining (#828):** three lead ingots, one upgrade slot; one lined piece is enough.
+- **Loom (#829):** 3 Tailoring per pattern woven. **Grape stomping (#853):** 3 Cooking per batch.
