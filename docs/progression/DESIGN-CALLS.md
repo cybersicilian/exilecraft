@@ -1656,3 +1656,36 @@ the block to bring back, and its model is in the zip.
   `#exile_core:crops/frost_hardy`, so a crop the season allows is never stopped by frost too. Serene Seasons'
   greenhouse glass keeps its own out-of-season job.
 - Humidity stays irrigation's (#475): dry bands cost water and don't stop growth.
+
+
+## late-game holes wave (#451)
+
+Ian handed these to agents on 2026-11-29: each row of `docs/inspiration/2026-11-29-late-game-holes.md` settled under
+the design rules, and each accepted row gets its own issue. The doc's "Proposed" column now carries these verdicts.
+
+1. **In:** Ars Creo (Act 6; its Starbuncle Wheel cut, rule 1), Create Ars Nouveau (Act 7; Source as Create heat), Not
+   Enough Glyphs (Acts 7-8, glyphs only; SpellBinder and Plow cut, contingencies behind the archmage book), Ars
+   Additions (Act 8: the Ender Source Jar, Retaliate and the Wixie apparatus; Mark/Recall, the chunk-load ritual, the
+   Warp Index and its structures cut), Schematic Energistics (Act 8), MES (Act 8, chests to Lootr's Act 8 loot).
+   Weather, Storms & Tornadoes, Macaw's Lights and Lamps and Eternal Nether are already in the pack.
+2. **Try:** Immersive Machinery (Act 6, the Copperfin submarine only: its Tunnel Digger does Create's drill's job),
+   Wither: Reincarnated (the Act 7 rung's fight; bosses are the exception to lean), DnT Ancient City Overhaul (Act 6,
+   beside Deeper and Darker, now that Dungeons and Taverns is in), Oh My Meteors with its AE2 addon (Act 9, the Second
+   Starfall on `ae2:meteorites`; borrow the idea if the addon is unstable), Simple Greenhouses (Acts 5-7, under Core's
+   crop climate), Better Fishtanks (Act 4, the terrarium's next size).
+3. **Borrow:** Animus (three or four held sigil toggles into Exile Core) and Nuclear Radiation (the dose and shielding
+   model and the Geiger counter into Core's hazards, protection as Tinkers lead lining).
+4. **Hold:** Immersive Aircraft, the fallback if Sable's tick cost comes back. Echoes of the End, if MES leaves the End
+   sparse.
+5. **Out.** Ars Technica (rule 2: it runs Create recipes by hand at Act 7, which Create machines do from Act 3; CF
+   only). Ars Controle (its warp portal breaks the no-teleport travel rule, #29, and the Scryer's Linkage is AE2 P2P;
+   the prism alone is too little). Discerning the Eldritch (three spells for two extra libraries and a mod mostly cut).
+   Ars 'n Spells and Starbunclemania with Ars-Botania (the Resonance Bridge already makes one bar and its fluid faces,
+   #383, #384). Building Gadgets 2 (late building is tech, the schematicannon fed by AE2; Ars' place glyph stays the
+   magic hand tool, so a gadget would be a second builder, rule 1). Create Configured (rule 2: a faster train is a
+   bigger number). Dragon Mounts Remastered (rule 1: Aeronautics owns Act 8 flight, and one egg per Dragon kill is too
+   tight for a group; husbandry is #316's). Repurposed Structures (MES fills the End; YUNG's and Eternal Nether fill the
+   Nether). Hellish Trials (Act 7 Fight is the Catacombs and the Wither's rework). Smart Feeding Troughs (the pack keeps
+   one trough).
+6. **Matrix.** Act 9 Move takes the Flügel Tiara and CelesTech's asteroid missions; Act 9 Build stays empty. Each
+   accepted row adds its subsystem to the matrix when its issue lands, not before (the matrix lists what is in).
