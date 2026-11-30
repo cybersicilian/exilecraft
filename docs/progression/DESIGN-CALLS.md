@@ -1813,3 +1813,15 @@ cut or moved rows in the ledger; check_holes adds no hole.
 around it wards nothing until a player takes it down and hangs it again (a cue shows it was mounted). Finding old
 trophies would need a scan of the town's blocks, and the ward neither scans nor ticks (#299). Trophies on stands
 (Supplementaries pedestals and statues, Mannequins) are still open in #367.
+
+## Ian's calls, 29 Nov 2026 evening (#71, #741, #803, branches)
+
+1. **Redwoods fell by size (#71).** Young and mature redwoods become Dynamic Trees species and pay Logging per tree
+   like every DT tree. Great and elder redwoods stay ours (the 7x7 trunks, hollow elders with rooms and loot) and
+   pay their own per-tree Logging when felled. Nature hook 9 (#812) covers the DT species half.
+2. **The Starfall Wiki has two builds (#741).** The player build, the default and the one CI publishes, has no skill,
+   perk or feat pages and no skill names in gate lines (discovery-first). A reference build keeps them, for us.
+3. **Ledger levels stay descriptive (#803).** Only crafts that need a gate get an `exile/recipe_skills` rule (grafting
+   at Farming 10 is the first). `build.py` does not write gates from the ledger, so no balance pass blocks on it.
+4. **Unmerged session branches merge now.** `claude/paragliders-weathering-wave` and `claude/undergarden` (PR #630)
+   land on main, so their blocked issues can move.
