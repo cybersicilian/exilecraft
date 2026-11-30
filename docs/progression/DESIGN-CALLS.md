@@ -714,6 +714,11 @@ Defaults set:
     Management, Hugging, Freeloading and Coaching. That makes 31 niche skills beside the 30 core. Building them is #894.
     Two hooks are new: a "made by" mark on dishes and beds (Freeloading), and sneak-use with an empty hand split by
     target (animal pets, player hugs, block licks) through `exile_keys`.
+13. **Wave 3: Ian kept all fifteen** ([skills-niche-3.md](skills-niche-3.md)): Hosting, Gift Giving, Hitchhiking,
+    Middle Management, Pickpocketing, Cursed, Reading, Tidying, Undertaking, Pyrotechnics, Bartering, Dodging,
+    Skating, Shivering and Fasting. That makes 46 niche skills. Building them is #903. Defaults set: Pickpocketing
+    works on townsfolk and hostiles, never players; Middle Management trains the employer while work still trains
+    the worker; Undertaking waits on GraveStone letting a friend open a grave.
 
 ## acts 5-9 kits (#533)
 
