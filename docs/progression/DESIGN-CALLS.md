@@ -2518,3 +2518,6 @@ Draft numbers under rule 10; tune in playtest (#672).
 5. **Player-placed blocks pay no work XP (#81 item 5).** Breaking a block a player (or a deployer) placed costs its
    calories but trains nothing, as long as it is still the state it was placed in; a crop that grew pays as usual.
    Only blocks the skill XP table pays for are remembered, per chunk (`event/PlacedBlocks`).
+6. **Overreach's price (#341).** The feat sprints past an empty stamina bar "at the cost of limb strain". Applied
+   (rule 10 draft): while overreaching the bar does not regenerate and each second hurts a random leg by half a
+   heart (`Stamina.OVERREACH_STRAIN_PER_SECOND`), so a broken leg ends the sprint on its own. Tune in play (#672).

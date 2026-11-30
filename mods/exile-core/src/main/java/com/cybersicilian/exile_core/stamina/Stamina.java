@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.stamina;
 
+import com.cybersicilian.exile.rules.body.BodyPart;
+import com.cybersicilian.exile.rules.body.HitLocator;
 import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.data.ExileXp;
@@ -40,6 +42,9 @@ public final class Stamina {
     public static final float LOW_CALORIES = 0.10F;
     public static final float LOW_CALORIE_REGEN_FACTOR = 0.5F;
     private static final float TICKS_PER_SECOND = 20.0F;
+    /** The feat that sprints past empty (feats.json) and what each second of it costs a leg, in health. */
+    public static final String OVERREACH = "overreach";
+    public static final float OVERREACH_STRAIN_PER_SECOND = 0.5F;
     private static final float SYNC_STEP = 1.0F;
 
     public static final GameRules.Key<GameRules.BooleanValue> RULE = GameRules.register("exileStamina",
@@ -62,13 +67,14 @@ public final class Stamina {
     }
 
     /** Absolute value and effective maximum; a failed spend is an event, not a lasting meter state. */
-    public record Sync(float value, float max, boolean enabled, boolean shudder) implements CustomPacketPayload {
+    public record Sync(float value, float max, boolean enabled, boolean shudder, boolean overreach)
+            implements CustomPacketPayload {
         public static final Type<Sync> TYPE = new Type<>(id("stamina"));
         public static final StreamCodec<FriendlyByteBuf, Sync> CODEC = StreamCodec.of(
                 (buf, s) -> {
                     buf.writeFloat(s.value); buf.writeFloat(s.max);
-                    buf.writeBoolean(s.enabled); buf.writeBoolean(s.shudder);
-                }, buf -> new Sync(buf.readFloat(), buf.readFloat(), buf.readBoolean(), buf.readBoolean()));
+                    buf.writeBoolean(s.enabled); buf.writeBoolean(s.shudder); buf.writeBoolean(s.overreach);
+                }, buf -> new Sync(buf.readFloat(), buf.readFloat(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean()));
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -156,9 +162,18 @@ public final class Stamina {
         boolean enough = value >= cost;
         meter.value = Math.max(0.0F, value - cost);
         meter.lastSpend = now(player);
-        if (meter.value == 0.0F) player.setSprinting(false);
+        if (meter.value == 0.0F && !overreaches(player)) player.setSprinting(false);
         sync(player, !enough, false);
         return enough;
+    }
+
+    /** The Overreach feat: sprint on past an empty bar. */
+    public static boolean overreaches(ServerPlayer player) { return ExileSkills.hasFeat(player, OVERREACH); }
+
+    /** Overreach's price: each second sprinting on empty strains a leg (vanilla damage without First Aid). */
+    private static void strain(ServerPlayer player) {
+        BodyPart leg = player.getRandom().nextBoolean() ? BodyPart.LEFT_LEG : BodyPart.RIGHT_LEG;
+        ExileBody.hurt(player, leg, OVERREACH_STRAIN_PER_SECOND, HitLocator.Kind.UNLOCATED);
     }
 
     private static float costFactor(ServerPlayer player) {
@@ -169,9 +184,10 @@ public final class Stamina {
     public static boolean canSprint(Player player) {
         if (exempt(player)) return true;
         if (player.level().isClientSide) {
-            return !player.isLocalPlayer() || !ClientState.get().enabled() || get(player) > 0.0F;
+            return !player.isLocalPlayer() || !ClientState.get().enabled() || get(player) > 0.0F
+                    || ClientState.get().overreach();
         }
-        return !(player instanceof ServerPlayer sp) || !enabled(sp) || get(player) > 0.0F;
+        return !(player instanceof ServerPlayer sp) || !enabled(sp) || get(player) > 0.0F || overreaches(sp);
     }
 
     private static Meter meter(ServerPlayer player) {
@@ -222,7 +238,12 @@ public final class Stamina {
         } else if (player.isAlive()) {
             if (!canSprint(player)) player.setSprinting(false);
             if (!player.isPassenger() && (player.isSprinting() || player.isSwimming())) {
-                spend(player, (player.isSwimming() ? SWIM_PER_SECOND : SPRINT_PER_SECOND) / TICKS_PER_SECOND);
+                if (meter.value == 0.0F && player.isSprinting() && overreaches(player)) {
+                    meter.lastSpend = now(player); // overreaching: no regen, and a leg pays instead of the bar
+                    if (player.tickCount % 20 == 0) strain(player);
+                } else {
+                    spend(player, (player.isSwimming() ? SWIM_PER_SECOND : SPRINT_PER_SECOND) / TICKS_PER_SECOND);
+                }
             } else if (now(player) - meter.lastSpend >= REGEN_DELAY_TICKS) {
                 float food = ExileXp.of(player).calories().fraction() < LOW_CALORIES ? LOW_CALORIE_REGEN_FACTOR : 1.0F;
                 meter.value = Math.min(max, meter.value + REGEN_PER_SECOND / TICKS_PER_SECOND * food);
@@ -233,12 +254,13 @@ public final class Stamina {
 
     private static void sync(ServerPlayer player, boolean shudder, boolean force) {
         if (player instanceof FakePlayer) return;
-        Sync next = new Sync(get(player), max(player), enabled(player), shudder);
+        Sync next = new Sync(get(player), max(player), enabled(player), shudder, overreaches(player));
         Sync previous = SENT.get(player.getUUID());
         boolean endpoint = previous != null && next.value() != previous.value()
                 && (next.value() == 0.0F || next.value() == next.max());
         boolean low = previous != null && (next.value() < next.max() * 0.2F) != (previous.value() < previous.max() * 0.2F);
         if (force || shudder || previous == null || next.enabled() != previous.enabled() || next.max() != previous.max()
+                || next.overreach() != previous.overreach()
                 || Math.abs(next.value() - previous.value()) >= SYNC_STEP || endpoint || low) {
             SENT.put(player.getUUID(), next);
             ToClient.send(player, next);
@@ -248,7 +270,7 @@ public final class Stamina {
     /** Client-only data without references to client classes, so payload registration is dedicated-server safe. */
     public static final class ClientState {
         public static final long SHUDDER_MS = 300;
-        private static volatile Sync current = new Sync(BASE, BASE, false, false);
+        private static volatile Sync current = new Sync(BASE, BASE, false, false, false);
         private static volatile long shudderUntil;
 
         private ClientState() {}
@@ -263,7 +285,7 @@ public final class Stamina {
         }
 
         public static void clear() {
-            current = new Sync(BASE, BASE, false, false);
+            current = new Sync(BASE, BASE, false, false, false);
             shudderUntil = 0;
         }
     }
