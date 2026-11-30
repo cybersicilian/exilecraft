@@ -48938,10 +48938,6 @@
       "required": false
     },
     {
-      "id": "species:spectralibur_[0-5]",
-      "required": false
-    },
-    {
       "id": "species:spectre_spawn_egg",
       "required": false
     },
@@ -48991,10 +48987,6 @@
     },
     {
       "id": "species:v4",
-      "required": false
-    },
-    {
-      "id": "species:whenEaten",
       "required": false
     },
     {
