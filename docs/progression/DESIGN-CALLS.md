@@ -3280,3 +3280,13 @@ Ian's call: fluids keep their age, it averages out naturally, and age matters on
    keys name, a cook below the level may get suspicious stew instead (the pot's no-match result). The stockpot move's
    keys now name the `kaleidoscope_cookery:stockpot` and `flex_stockpot` machines (6 keys became 130).
 3. Both blocks joined `exile_core:kitchen/vessels`, so their last user is the cook the gate reads.
+
+## Worn tools don't place (30 Nov 2026)
+
+Ruled by Ian: a stone or anything else that has no durability of its own but gains it in use (today: a loose rock,
+flint or cobblestone worn as a hammerstone, Exile: Tinkers' `HammerWear`) cannot be placed as a block. Placing it and
+mining it back would hand over a fresh stone and wipe the wear. Exile Core's `gear/WornPlacement` stops only the
+place step, so using the block in front of you (striking the knapping surface) works as before. **Still placed:**
+food (a cake is food first) and blocks with a block entity, which hold state of their own; a stack whose item has
+durability by default was a tool all along and is untouched. Gap left as is: a worn food or block-entity item that is
+placed and picked back up comes back fresh. No such item wears today; give it its own wear store if one ever does.
