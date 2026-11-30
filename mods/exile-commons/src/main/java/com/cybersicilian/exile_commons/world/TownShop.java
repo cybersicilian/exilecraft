@@ -1,5 +1,8 @@
 package com.cybersicilian.exile_commons.world;
 
+import com.cybersicilian.exile_commons.commission.Commission;
+import com.cybersicilian.exile_commons.commission.CommissionData;
+import com.cybersicilian.exile_commons.commission.Commissions;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.EconomyData;
 import com.cybersicilian.exile_commons.economy.Market;
@@ -106,7 +109,8 @@ public final class TownShop {
 
     /**
      * A specialist's own shop, Terraria style: the town goods they deal in (from its stock), then their wares, each
-     * opened by its progression flag, restocked at dawn and priced by the seller's mood.
+     * opened by its progression flag, restocked at dawn and priced by the seller's mood, then the rewards of the
+     * commissions the town has done for them.
      */
     private static void specialistShop(ServerLevel level, SettlementData.Town town, Townsperson p, Stall stall,
                                        double markup) {
@@ -116,22 +120,35 @@ public final class TownShop {
         Settlement s = town.settlement;
         def.goods().forEach(commodity -> offer(stall, s, commodity, ShopLots.Side.SELLS, markup));
         town.rollWares(s.day);
+        double price = Mood.priceFactor(p.needs.mood()) * markup;
         List<ResidentDefinition.Ware> wares = def.wares();
         for (int i = 0; i < wares.size(); i++) {
             ResidentDefinition.Ware ware = wares.get(i);
             if (ware.after().isPresent() && !SpecialistArrivals.flag(level, ware.after().get())) continue;
             if (Wares.grownHere(ware, s.biomes)) continue;
-            ItemStack goods = Wares.stack(level, ware);
-            String key = p.specialist + "#" + i;
-            int left = ware.perDay() - town.waresSold.getOrDefault(key, 0);
-            if (goods.isEmpty() || left <= 0) continue;
-            long copper = ShopLots.warePrice(ware.copper(), Market.priceLevel(), Mood.priceFactor(p.needs.mood()) * markup);
-            List<ShopLots.Coin> coins = ShopLots.cost(copper);
-            Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
-            MerchantOffer o = new MerchantOffer(cost(coins.get(0)), second, goods, 0, left, 0, 0F);
-            stall.offers().add(o);
-            stall.wares().put(o, new WareLot(key, copper));
+            sellWare(stall, town, Wares.stack(level, ware), p.specialist + "#" + i, ware.perDay(), ware.copper(), price);
         }
+        // Rewards of the commissions this town has done for them, one a day (#486).
+        CommissionData done = CommissionData.get(level.getServer());
+        for (Map.Entry<ResourceLocation, Commission> e : Commissions.by(id)) {
+            Commission c = e.getValue();
+            if (c.copper() <= 0 || !done.isDone(s.id, e.getKey())) continue;
+            ItemStack reward = com.cybersicilian.exile_core.gear.Wares.make(BuiltInRegistries.ITEM.get(c.reward()), c.count());
+            sellWare(stall, town, reward, "commission:" + e.getKey(), 1, c.copper(), price);
+        }
+    }
+
+    /** One of a specialist's own goods on offer, {@code perDay} a day under {@code key}, at its base price times {@code price}. */
+    private static void sellWare(Stall stall, SettlementData.Town town, ItemStack goods, String key, int perDay, long base,
+                                 double price) {
+        int left = perDay - town.waresSold.getOrDefault(key, 0);
+        if (goods.isEmpty() || left <= 0) return;
+        long copper = ShopLots.warePrice(base, Market.priceLevel(), price);
+        List<ShopLots.Coin> coins = ShopLots.cost(copper);
+        Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
+        MerchantOffer o = new MerchantOffer(cost(coins.get(0)), second, goods, 0, left, 0, 0F);
+        stall.offers().add(o);
+        stall.wares().put(o, new WareLot(key, copper));
     }
 
     /**

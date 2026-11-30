@@ -18,10 +18,14 @@ import net.minecraft.resources.ResourceLocation;
  * @param furniture at least this many of each furniture category
  * @param work      work blocks it must hold
  * @param reward    the item it pays, found nowhere else
+ * @param copper    what the specialist sells the reward for afterwards, one a day (#486); 0 never sells it
  */
 public record Commission(ResourceLocation by, String title, String room, double minScore, int windows, int light,
                          Map<String, Integer> furniture, List<ResourceLocation> work, ResourceLocation reward,
-                         int count) {
+                         int count, long copper) {
+    /** A paid commission's reward costs this much at the specialist's shop unless its file says otherwise. */
+    public static final long DEFAULT_COPPER = 400;
+
     public static final Codec<Commission> CODEC = RecordCodecBuilder.create(i -> i.group(
             ResourceLocation.CODEC.fieldOf("by").forGetter(Commission::by),
             Codec.STRING.fieldOf("title").forGetter(Commission::title),
@@ -32,7 +36,8 @@ public record Commission(ResourceLocation by, String title, String room, double 
             Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("furniture", Map.of()).forGetter(Commission::furniture),
             ResourceLocation.CODEC.listOf().optionalFieldOf("work", List.of()).forGetter(Commission::work),
             ResourceLocation.CODEC.fieldOf("reward").forGetter(Commission::reward),
-            Codec.INT.optionalFieldOf("count", 1).forGetter(Commission::count)
+            Codec.INT.optionalFieldOf("count", 1).forGetter(Commission::count),
+            Codec.LONG.optionalFieldOf("copper", DEFAULT_COPPER).forGetter(Commission::copper)
     ).apply(i, Commission::new));
 
     /** The brief alone, for the rules' judge. */
