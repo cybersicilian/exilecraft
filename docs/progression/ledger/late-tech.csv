@@ -1401,7 +1401,7 @@ creatingspace,creatingspace:oxygen_sealer,Oxygen Sealer,item,-,none,,,,cut,datap
 creatingspace,creatingspace:room_pressuriser,Room Pressuriser,item,-,none,,,,cut,datapack,Exile Core room scanner (sealed rooms),
 creatingspace,creatingspace:air_liquefier,Air Liquefier,item,-,none,,,,cut,datapack,celestech:cryogenizer,
 creatingspace,creatingspace:mechanical_electrolyzer,Mechanical Electrolyzer,item,-,none,,,,cut,datapack,celestech:pem_electrolyzer,
-creatingspace,creatingspace:space_food,Space Food,item,-,none,,,,cut,datapack,the food family's Act 9 rations,
+creatingspace,creatingspace:space_food,Space Food,item,-,none,,,,cut,datapack,exile_core:space_ration,
 creatingspace,dimension:creatingspace:moon,Creating Space Moon,dimension,-,none,,,,cut,datapack,dimension:rocketnautics moon and orbit,Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
 creatingspace,dimension:creatingspace:mars,Mars,dimension,-,none,,,,cut,datapack,dimension:rocketnautics moon and orbit,Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).
 creatingspace,dimension:creatingspace:venus,Venus,dimension,-,none,,,,cut,datapack,dimension:rocketnautics moon and orbit,Unreachable without its rockets (recipes removed); the dimension ids are unverified (not in the content index).

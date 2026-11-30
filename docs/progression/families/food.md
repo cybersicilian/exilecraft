@@ -140,6 +140,8 @@ skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie
    - Why: logical completion; space travel needs food that keeps.
    - Where: a Core item or a food row for an existing preserved dish, with `group: preserved`.
    - Done when: an Act 9 ration exists with a food row and a recipe at the Act 9 station.
+   - State: done (#926). `exile_core:space_ration`: two cooked meats, bread and a plastic sheet at a ring-6 Cook's
+     Table with a cold store make two; its food row is group `never`, so it does not spoil.
 
 ## Requests to other families
 

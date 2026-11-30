@@ -67,6 +67,7 @@
   "item.exile_core.raw_hide": "Raw Hide",
   "item.exile_core.barked_hide": "Barked Hide",
   "item.exile_core.herb_tea": "Herb Tea",
+  "item.exile_core.space_ration": "Space Ration",
   "exile_core.campfire.fuel_minutes": "about %s min of fuel left",
   "exile_core.campfire.fuel_seconds": "about %s seconds left. Feed it",
   "exile_core.campfire.fuel_dying": "feed it now or it goes out",

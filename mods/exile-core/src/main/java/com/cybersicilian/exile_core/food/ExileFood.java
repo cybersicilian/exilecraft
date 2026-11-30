@@ -63,6 +63,10 @@ public final class ExileFood {
     /** What rotten food becomes; compost turns it back into soil (Design tab: food spoils). */
     public static final DeferredItem<Item> ROT = ITEMS.registerSimpleItem("rot", new Item.Properties());
 
+    /** Act 9's food for a voyage (#926): sealed at a Cook's Table with a cold store, it never spoils (foods row). */
+    public static final DeferredItem<Item> SPACE_RATION = ITEMS.registerSimpleItem("space_ration", new Item.Properties()
+            .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(8).saturationModifier(0.6f).build()));
+
     public static final DeferredBlock<CooksTableBlock> COOKS_TABLE = BLOCKS.registerBlock("cooks_table", CooksTableBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD));
     public static final DeferredItem<BlockItem> COOKS_TABLE_ITEM = ITEMS.registerSimpleBlockItem(COOKS_TABLE);
@@ -84,6 +88,7 @@ public final class ExileFood {
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(COOKS_TABLE_ITEM.get());
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) e.accept(ROT.get());
+            if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) e.accept(SPACE_RATION.get());
         });
         if (FMLEnvironment.dist == Dist.CLIENT) FoodClient.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.food.client.BowDrillClient.init(modBus);

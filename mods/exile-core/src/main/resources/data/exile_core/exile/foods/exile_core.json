@@ -16,5 +16,14 @@
     "vitamins": 8,
     "tier": "campfire",
     "group": "cooked"
+  },
+  "exile_core:space_ration": {
+    "calories": 1200,
+    "carbs": 30,
+    "protein": 20,
+    "fat": 10,
+    "vitamins": 6,
+    "tier": "complex",
+    "group": "never"
   }
 }

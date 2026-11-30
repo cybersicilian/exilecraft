@@ -626,7 +626,7 @@ SPEC = {
     "creatingspace:big_rocket_engine": "rocketnautics:booster_thruster", "creatingspace:rocket_controls": "aeronautics ship controls",
     "creatingspace:oxygen_sealer": "Exile Core room scanner (sealed rooms)", "creatingspace:room_pressuriser": "Exile Core room scanner (sealed rooms)",
     "creatingspace:air_liquefier": "celestech:cryogenizer", "creatingspace:mechanical_electrolyzer": "celestech:pem_electrolyzer",
-    "creatingspace:space_food": "the food family's Act 9 rations",
+    "creatingspace:space_food": "exile_core:space_ration",
 }
 for i, rb in SPEC.items():
     row(S, i, "-", "none", "cut", name_of(CS, i), "item", mechanism="datapack", replaced_by=rb)

@@ -5078,6 +5078,14 @@
       "station": "exile:kitchen"
     },
     {
+      "id": "exile_core:space_ration",
+      "act": 9,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 65,
+      "station": "exile:kitchen"
+    },
+    {
       "id": "expandeddelight:apple_juice",
       "act": 2,
       "change": "keep",

@@ -2591,6 +2591,10 @@ In-world checks: #1055.
   station, the altar, and the rows read keep. False Proverbs, forged at the altar from the cut dark knife, is stat
   gear and is cut (rule 6). Default applied; the other way, moving the 6 small dishes to the apparatus, splits one
   menu across two stations.
+- **Act 9's ration is a Core item that never spoils (#926).** No pack food fits (Creating Space left the pack), so
+  `exile_core:space_ration` is new: two cooked meats, bread and a plastic sheet at a ring-6 Cook's Table with a cold
+  store make two. Its verb is keeping: food group `never` (the canned-goods shelf), where every other cooked dish
+  spoils, so it is the food a voyage carries. Default applied; the other way, a `preserved` row, would spoil in orbit.
 
 ## Pacing: spreading early content, soft gates (30 Nov 2026)
 
