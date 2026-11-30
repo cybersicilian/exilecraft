@@ -30658,6 +30658,10 @@
       "required": false
     },
     {
+      "id": "herbalbrews:stove",
+      "required": false
+    },
+    {
       "id": "herbalbrews:top_hat",
       "required": false
     },

@@ -142,8 +142,9 @@ RULES = [
         replaced_by="exile:alchemy_bench", notes="Potion flasks belong to Alchemy (#63)")),
     ("herbalbrews", ["herbalbrews:wild_coffee_plant", "herbalbrews:potted_wild_coffee", "herbalbrews:coffee_plant"], dict(change="cut", act="-", gate="Cut", replaced_by="createcafe:coffee_seeds",
         notes="One coffee: Create Cafe's crop")),
-    ("herbalbrews", ["herbalbrews:stove"], dict(change="hook", act=1, gate="Act 1 kitchen, Cooking 5", **KITCHEN,
-        replaced_by="farmersdelight:stove", notes="Hide once the kettle is seen taking heat from #farmersdelight:heat_sources (#580, at the #632 boot)")),
+    ("herbalbrews", ["herbalbrews:stove"], dict(change="hide", act=1, gate="Hidden: Farmer's Delight's stove heats the kettles",
+        replaced_by="farmersdelight:stove", notes="One stove (#716): HerbalBrews' kettles read #farmersdelight:heat_sources "
+        "(HerbalBrews itself puts its stove there), so any pack heat source heats them. In-game look: #632")),
     # ---- Wok & Bowl: its dishes fold into Kaleidoscope's wok and steamer (Ian, 2026-11-29) ----
     ("wok_and_bowl", ["wok_and_bowl:wok"], dict(change="cut", act="-", gate="Cut", replaced_by="kaleidoscope_cookery:pot",
         notes="Ian: Kaleidoscope's in-world wok is the one wok; Wok & Bowl's stir-fries are Kaleidoscope wok recipes now")),
@@ -228,7 +229,8 @@ MOBS = {
     "wildernature:lioness": ("worldgen", "naturalist:lion"), "wildernature:turkey": ("worldgen", "hybrid_birds:turkey"),
     "wildernature:bison": ("worldgen", "alexsmobs:bison"), "wildernature:raccoon": ("worldgen", "alexsmobs:raccoon"),
     "brewery:beer_elemental": ("cut", "none: brewing events are off"),
-    "bloomingnature:wandering_gardener": ("cut", "Exile Commons merchants (they replace wandering traders)"),
+    "bloomingnature:wandering_gardener": ("cut", "Exile Commons merchants (they replace wandering traders)", "core-hook",
+                                          "No config for it: #exile_core:never_spawns (Exile Core NeverSpawns, #716)"),
 }
 # Systema names for the mobs that stay (tools/bestiary/species.csv).
 TAXA = {

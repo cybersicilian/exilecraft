@@ -13898,10 +13898,7 @@
     {
       "id": "herbalbrews:stove",
       "act": 1,
-      "change": "hook",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
+      "change": "hide"
     },
     {
       "id": "herbalbrews:tea_blossom",
