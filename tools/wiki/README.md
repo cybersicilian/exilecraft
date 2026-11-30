@@ -45,6 +45,7 @@ python3 tools/wiki/build.py --check    # report only
 python3 tools/wiki/sitegen.py          # re-render the pages from .cache/ without reading the jars (seconds, after icons are cached)
 python3 tools/wiki/check_links.py      # every local href and src in dist/ resolves (CI runs it)
 python3 tools/wiki/fetch_jars.py       # client + mod jars into tools/wiki/.jars (build.py reads that folder by default)
+python3 tools/wiki/fetch_jars.py --bedrock   # only Mojang's Bedrock mob models, for a build whose --jars is pack-run's mods
 python3 tools/wiki/build.py --vanilla ~/path/to/client.jar --jars ~/path/to/mods   # or point at jars you already have
 python3 tools/wiki/build.py --ledger-root ../other-checkout   # read the ledger (and exile-progression data pack) from another checkout, e.g. an unmerged branch
 ```

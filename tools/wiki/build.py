@@ -667,6 +667,20 @@ def read_bedrock(folder: Path) -> int:
     return n
 
 
+def check_bedrock(folder: Path) -> None:
+    """Read the Bedrock samples from the jars folder, else from the cache fetch_jars.py keeps (tools/wiki/.jars), and
+    warn when a model a {like} look or a vanilla mob portrait needs is missing: those sprites drop silently (#840)."""
+    for f in dict.fromkeys([folder, HERE / ".jars" / "bedrock"]):
+        if read_bedrock(f):
+            break
+    want = {lk["like"] for lk in CONF.get("looks", {}).values() if isinstance(lk, dict) and lk.get("like")} | set(MOB_ALIAS.values())
+    missing = sorted(m for m in want if f"minecraft:bedrock/{m}" not in W.geo)
+    if missing:
+        WARN.insert(0, f"{len(missing)} of {len(want)} Bedrock mob models missing ({', '.join(missing[:8])}"
+                       f"{', ...' if len(missing) > 8 else ''}): their {{like}} looks and vanilla mob portraits drop. "
+                       f"Fetch them: python3 tools/wiki/fetch_jars.py --bedrock")
+
+
 # vanilla mobs drawn with another mob's model
 MOB_ALIAS = {"wandering_trader": "villager", "illusioner": "evoker", "mule": "horse", "donkey": "horse",
              "skeleton_horse": "horse", "zombie_horse": "horse", "trader_llama": "llama", "glow_squid": "squid",
@@ -2826,7 +2840,7 @@ def main() -> int:
     read_portraits()
     read_vanilla(a.vanilla)
     read_jars(a.jars or (str(HERE / '.jars') if (HERE / '.jars').is_dir() else None))
-    read_bedrock(Path(a.jars or HERE / '.jars') / 'bedrock')
+    check_bedrock(Path(a.jars or HERE / '.jars') / 'bedrock')
     for k, v in W.jar_tags.items():  # the mods' tags, then the repository's (which may replace them)
         W.tags[k] |= v
     read_tags(ALL_ROOTS)
