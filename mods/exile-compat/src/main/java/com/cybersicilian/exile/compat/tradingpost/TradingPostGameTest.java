@@ -3,10 +3,13 @@ package com.cybersicilian.exile.compat.tradingpost;
 import com.cybersicilian.exile.compat.ExileCompat;
 import com.cybersicilian.exile_commons.economy.Market;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
+import com.cybersicilian.exile_commons.room.RoomsAt;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.MarketHalls;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownShop;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.gametest.Arena;
 import com.cybersicilian.exile_core.purse.Purse;
 import com.cybersicilian.exile_core.shop.Shop;
 import java.util.UUID;
@@ -24,7 +27,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
@@ -34,7 +39,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Fuzs' Trading Post in the pack's towns (run with {@code -PwithTradingPost}): out of doors it won't open; in a Market
  * Hall it lists the herder keeping shop inside and not the one standing just outside, and a trade there moves the
- * town's market. Each test builds its own hall above the test's spot, in a batch of its own.
+ * town's market. A post opened in a hall tells the town it has one, and forgets it once the post is gone (#1005); at
+ * the market hour a herder walks in through the door and stands by the post (#1006). Each test builds its own hall
+ * above the test's spot, in a batch of its own.
  */
 @GameTestHolder(ExileCompat.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -79,6 +86,13 @@ public final class TradingPostGameTest {
     }
 
     private static TownspersonEntity herder(GameTestHelper helper, SettlementData.Town town, BlockPos at) {
+        TownspersonEntity e = walker(helper, town, at);
+        e.setNoAi(true);
+        return e;
+    }
+
+    /** A herder of the town standing at {@code at}, with their wits about them and their home there. */
+    private static TownspersonEntity walker(GameTestHelper helper, SettlementData.Town town, BlockPos at) {
         ServerLevel level = helper.getLevel();
         Townsperson person = new Townsperson(UUID.randomUUID(), null);
         person.profession = "herder";
@@ -87,7 +101,7 @@ public final class TradingPostGameTest {
         e.setUUID(person.id);
         e.setOutfit("herder");
         e.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0F, 0F);
-        e.setNoAi(true);
+        e.setHome(at);
         level.addFreshEntity(e);
         return e;
     }
@@ -168,5 +182,68 @@ public final class TradingPostGameTest {
         } finally {
             done(helper, p);
         }
+    }
+
+    @GameTest(template = "empty", batch = BATCH + "_known")
+    public static void aTownKnowsItsHallUntilThePostGoes(GameTestHelper helper) {
+        if (!loaded()) {
+            helper.succeed();
+            return;
+        }
+        int r = MarketHalls.SCAN_REACH;
+        Arena.whenLoaded(helper, new BlockPos(2 + W / 2 - r, 0, 2 + D / 2 - r), new BlockPos(2 + W / 2 + r, 8, 2 + D / 2 + r),
+                () -> hallKnownThenForgotten(helper));
+    }
+
+    private static void hallKnownThenForgotten(GameTestHelper helper) {
+        BlockPos in = hall(helper);
+        BlockPos at = in.offset(W / 2, 0, D / 2);
+        SettlementData.Town town = town(helper, at);
+        helper.getLevel().setBlockAndUpdate(at, post().defaultBlockState());
+        done(helper, use(helper, at, in.offset(W / 2, 0, 1)));
+        if (!at.equals(town.marketHall)) {
+            helper.fail("Opening a post in a Market Hall should record the hall, but the town has " + town.marketHall);
+            return;
+        }
+        SettlementData data = SettlementData.get(helper.getLevel().getServer());
+        MarketHalls.check(helper.getLevel(), data, town);
+        if (town.marketHall == null) {
+            helper.fail("The daily check forgot a hall that is still a hall");
+            return;
+        }
+        helper.getLevel().setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+        MarketHalls.check(helper.getLevel(), data, town);
+        if (town.marketHall != null) helper.fail("With its post gone the room is no hall, but the town still records " + town.marketHall);
+        else helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH + "_market_hour", timeoutTicks = 1200)
+    public static void aShopkeeperWalksToTheHallAtTheMarketHour(GameTestHelper helper) {
+        if (!loaded()) {
+            helper.succeed();
+            return;
+        }
+        Arena.whenLoaded(helper, new BlockPos(0, 0, 0), new BlockPos(W + 10, 8, D + 4), () -> marketHour(helper));
+    }
+
+    private static void marketHour(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos in = hall(helper);
+        for (int x = W; x <= W + 6; x++) for (int z = -1; z <= D; z++) level.setBlockAndUpdate(in.offset(x, -1, z), Blocks.STONE_BRICKS.defaultBlockState());
+        BlockPos door = in.offset(W, 0, 2);
+        level.setBlockAndUpdate(door, Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.EAST));
+        level.setBlockAndUpdate(door.above(), Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.EAST)
+                .setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+        BlockPos at = in.offset(W / 2, 0, D / 2);
+        SettlementData.Town town = town(helper, at);
+        level.setBlockAndUpdate(at, post().defaultBlockState());
+        MarketHalls.record(level, at);
+        TownspersonEntity herder = walker(helper, town, in.offset(W + 4, 0, 2));
+        level.setDayTime(10_000); // the market hour, whatever the herder's own offset
+        helper.succeedWhen(() -> {
+            RoomsAt.Room hall = RoomsAt.roomAt(level, at).orElse(null);
+            helper.assertTrue(hall != null && hall.holds(herder), "the herder is not inside the hall yet: " + herder.blockPosition()
+                    + ", anchored at " + herder.getRestrictCenter() + " within " + herder.getRestrictRadius() + ", hall " + at);
+        });
     }
 }

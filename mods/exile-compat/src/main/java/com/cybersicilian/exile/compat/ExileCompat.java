@@ -18,5 +18,6 @@ public final class ExileCompat {
     public ExileCompat(IEventBus modBus) {
         modBus.addListener(Snuffed::register);
         NeoForge.EVENT_BUS.addListener(Extinguishing::onPlace);
+        if (CompatPatch.TRADING_POST.active()) NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile.compat.tradingpost.MarketHallPost::onPlace);
     }
 }

@@ -87,6 +87,7 @@ public final class DailyTick {
             Optional<ServerLevel> world = level(server, town.dimension);
             world.ifPresent(l -> {
                 town.settlement.guards = guards(l, town);
+                MarketHalls.check(l, data, town);
                 com.cybersicilian.exile_commons.resident.CoreArrivals.survey(l, town);
             });
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,

@@ -48,6 +48,8 @@ public final class SettlementData extends SavedData {
         public long waresDay;
         /** The vanilla village type it was founded from ("desert", "snow"), whose accent its folk wear; "" for none. */
         public String village = "";
+        /** The fixture (Trading Post) of the town's Market Hall, or null ({@link MarketHalls}). */
+        @javax.annotation.Nullable public BlockPos marketHall;
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
@@ -364,6 +366,7 @@ public final class SettlementData extends SavedData {
         tag.putString("dim", t.dimension);
         tag.putLong("center", t.center.asLong());
         if (!t.village.isEmpty()) tag.putString("village", t.village);
+        if (t.marketHall != null) tag.putLong("marketHall", t.marketHall.asLong());
         tag.putLong("treasury", s.market.treasury());
         tag.putInt("freeBedrooms", s.freeBedrooms);
         tag.putDouble("safety", s.safety);
@@ -458,6 +461,7 @@ public final class SettlementData extends SavedData {
         for (Tag f : tag.getList("features", Tag.TAG_STRING)) s.features.add(f.getAsString());
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
         t.village = tag.getString("village");
+        if (tag.contains("marketHall")) t.marketHall = BlockPos.of(tag.getLong("marketHall"));
         CompoundTag accounts = tag.getCompound("accounts");
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
         CompoundTag returns = tag.getCompound("specialistReturns");
