@@ -4418,6 +4418,194 @@
       "required": false
     },
     {
+      "id": "autumnity:chiseled_snail_shell_bricks",
+      "required": false
+    },
+    {
+      "id": "autumnity:cooked_turkey",
+      "required": false
+    },
+    {
+      "id": "autumnity:cooked_turkey_piece",
+      "required": false
+    },
+    {
+      "id": "autumnity:cupric_jack_o_lantern",
+      "required": false
+    },
+    {
+      "id": "autumnity:ender_jack_o_lantern",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berry_basket",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berry_bush_pips",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berry_pips",
+      "required": false
+    },
+    {
+      "id": "autumnity:large_cupric_jack_o_lantern_slice",
+      "required": false
+    },
+    {
+      "id": "autumnity:large_ender_jack_o_lantern_slice",
+      "required": false
+    },
+    {
+      "id": "autumnity:large_maple_boat",
+      "required": false
+    },
+    {
+      "id": "autumnity:maple_furnace_boat",
+      "required": false
+    },
+    {
+      "id": "autumnity:maple_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "autumnity:orange_maple_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "autumnity:pancake",
+      "required": false
+    },
+    {
+      "id": "autumnity:red_maple_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_goo",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_goo_block",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_block",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_brick_slab",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_brick_wall",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_bricks",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_amethyst_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_copper_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_diamond_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_emerald_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_gold_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_iron_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_lapis_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_netherite_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_quartz_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_chestplate_redstone_trim",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_piece",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_tile_slab",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_tile_wall",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_shell_tiles",
+      "required": false
+    },
+    {
+      "id": "autumnity:snail_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "autumnity:swirl_banner_pattern",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey_egg",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey_egg_crate",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey_piece",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "autumnity:yellow_maple_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "beachparty:thatch",
       "required": false
     },
@@ -4579,6 +4767,10 @@
     },
     {
       "id": "bits_n_bobs:yellow_chair",
+      "required": false
+    },
+    {
+      "id": "blueprint:template_chest",
       "required": false
     },
     {
@@ -18546,7 +18738,139 @@
       "required": false
     },
     {
+      "id": "createornithopterglider:ornithopterglider",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_black",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_blue",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_brown",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_cyan",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_damaged",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_gray",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_green",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_light_blue",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_light_gray",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_lime",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_magenta",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_orange",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_pink",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_purple",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_red",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:ornithopterglider_yellow",
+      "required": false
+    },
+    {
       "id": "createornithopterglider:rope",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_black",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_blue",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_brown",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_cyan",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_gray",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_green",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_light_blue",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_light_gray",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_lime",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_magenta",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_orange",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_pink",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_purple",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_red",
+      "required": false
+    },
+    {
+      "id": "createornithopterglider:wing_mesh_yellow",
       "required": false
     },
     {
@@ -19503,6 +19827,154 @@
     },
     {
       "id": "crittersandcompanions:weevil_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:acid",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:apple_cider",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:avocado_bundle",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:avocado_leaf_carpet",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:bamboo_mat",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:beer",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:bloody_mary",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:butter",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:caramelized_marshmallow_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:charred_marshmallow_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cheese_block",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cheese_wedge",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cinnamon",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cooked_calamari",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cooked_squid",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:corn",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:corn_cob",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:corn_cob_crate",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:corn_kernels",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:fried_eggplant_pasta",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:ginger",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:glow_squid",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:glow_wine",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:marshmallow",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:marshmallow_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:mead",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:raw_calamari",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:rum",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:salt",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:smoked_corn",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:squid",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:sunflower_seeds",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:vat",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:vodka",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:wild_corn",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:wine",
       "required": false
     },
     {
@@ -28571,6 +29043,326 @@
     },
     {
       "id": "immersive_portals:portal_wand",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:acacia_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:alexscaves/pewen_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:alexscaves/thornwood_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:alpinewhispers/arolla_pine_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:autumnity/maple_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bamboo_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:beachparty/palm_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:birch_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/aspen_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/baobab_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/chestnut_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/cypress_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/ebony_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/fan_palm_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/fir_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/larch_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/swamp_cypress_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:bloomingnature/swamp_oak_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:botania/dreamwood_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:botania/livingwood_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:cherry_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:crabbersdelight/palm_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:crimson_scales",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:dark_oak_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:deeperdarker/echo_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:enchanted_golden_moss_clump",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:exile_wilderness/redwood_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:expandeddelight/cinnamon_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:fire",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_ace",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_akashii",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_aro",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_bee",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_bi",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_bob",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_enby",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_flax",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_fluid",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_gay",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_genderqueer",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_intersex",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_jar",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_lesbian",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_nekomaster",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_pan",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_rainbow",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:flower_crown_trans",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:garnished/nut_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:garnished/sepia_scales",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:golden_moss_clump",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:ice_sickle",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:immersive_weathering/charred_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:jungle_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:mangrove_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:meadow/pine_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:mulch_block",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:nulch_block",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:oak_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:quark/ancient_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:quark/azalea_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:quark/blossom_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:soul_fire",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:spawn/date_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:spawn/rotten_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:spruce_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:tconstruct/bloodshroom_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:tconstruct/enderbark_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:tconstruct/greenheart_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:tconstruct/skyroot_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/canopy_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/dark_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/mangrove_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/mining_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/sorting_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/time_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/transformation_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:twilightforest/twilight_oak_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:vinery/dark_cherry_bark",
+      "required": false
+    },
+    {
+      "id": "immersive_weathering:warped_scales",
       "required": false
     },
     {
@@ -37966,6 +38758,58 @@
       "required": false
     },
     {
+      "id": "paraglider:anti_vessel",
+      "required": false
+    },
+    {
+      "id": "paraglider:enduring_elixir_1",
+      "required": false
+    },
+    {
+      "id": "paraglider:enduring_elixir_2",
+      "required": false
+    },
+    {
+      "id": "paraglider:enduring_elixir_3",
+      "required": false
+    },
+    {
+      "id": "paraglider:enduring_mixture",
+      "required": false
+    },
+    {
+      "id": "paraglider:energizing_elixir_1",
+      "required": false
+    },
+    {
+      "id": "paraglider:energizing_elixir_2",
+      "required": false
+    },
+    {
+      "id": "paraglider:energizing_elixir_3",
+      "required": false
+    },
+    {
+      "id": "paraglider:energizing_mixture",
+      "required": false
+    },
+    {
+      "id": "paraglider:essence",
+      "required": false
+    },
+    {
+      "id": "paraglider:horned_statue",
+      "required": false
+    },
+    {
+      "id": "paraglider:paraglider_on",
+      "required": false
+    },
+    {
+      "id": "paraglider:stamina_vessel",
+      "required": false
+    },
+    {
       "id": "parcool:hook",
       "required": false
     },
@@ -38778,6 +39622,10 @@
       "required": false
     },
     {
+      "id": "quark:acacia_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "quark:ancient_chest",
       "required": false
     },
@@ -38815,6 +39663,10 @@
     },
     {
       "id": "quark:birch_chest",
+      "required": false
+    },
+    {
+      "id": "quark:birch_leaf_carpet",
       "required": false
     },
     {
@@ -38866,6 +39718,10 @@
       "required": false
     },
     {
+      "id": "quark:cherry_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "quark:chiseled_limestone_bricks",
       "required": false
     },
@@ -38903,6 +39759,10 @@
     },
     {
       "id": "quark:dark_oak_chest",
+      "required": false
+    },
+    {
+      "id": "quark:dark_oak_leaf_carpet",
       "required": false
     },
     {
@@ -39007,6 +39867,10 @@
     },
     {
       "id": "quark:jungle_chest",
+      "required": false
+    },
+    {
+      "id": "quark:jungle_leaf_carpet",
       "required": false
     },
     {
@@ -39178,6 +40042,10 @@
       "required": false
     },
     {
+      "id": "quark:mangrove_leaf_carpet",
+      "required": false
+    },
+    {
       "id": "quark:matrix_enchanter",
       "required": false
     },
@@ -39191,6 +40059,10 @@
     },
     {
       "id": "quark:oak_chest",
+      "required": false
+    },
+    {
+      "id": "quark:oak_leaf_carpet",
       "required": false
     },
     {
@@ -39307,6 +40179,10 @@
     },
     {
       "id": "quark:spruce_chest",
+      "required": false
+    },
+    {
+      "id": "quark:spruce_leaf_carpet",
       "required": false
     },
     {
