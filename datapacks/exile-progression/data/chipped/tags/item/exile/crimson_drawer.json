@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "candlelight:crimson_drawer",
-    "handcrafted:crimson_drawer"
+    {
+      "id": "candlelight:crimson_drawer",
+      "required": false
+    },
+    {
+      "id": "handcrafted:crimson_drawer",
+      "required": false
+    }
   ]
 }

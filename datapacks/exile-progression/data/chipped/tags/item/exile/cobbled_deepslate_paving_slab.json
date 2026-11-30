@@ -1,9 +1,21 @@
 {
   "replace": true,
   "values": [
-    "mcwpaths:cobbled_deepslate_crystal_floor_slab",
-    "mcwpaths:cobbled_deepslate_flagstone_slab",
-    "mcwpaths:cobbled_deepslate_running_bond_slab",
-    "mcwpaths:cobbled_deepslate_windmill_weave_slab"
+    {
+      "id": "mcwpaths:cobbled_deepslate_crystal_floor_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_flagstone_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_running_bond_slab",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:cobbled_deepslate_windmill_weave_slab",
+      "required": false
+    }
   ]
 }

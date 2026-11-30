@@ -23,20 +23,62 @@
     "chipped:warted_bamboo_trapdoor",
     "chipped:windowed_bamboo_trapdoor",
     "chipped:woven_bamboo_trapdoor",
-    "mcwtrpdoors:bamboo_bark_trapdoor",
-    "mcwtrpdoors:bamboo_barn_trapdoor",
-    "mcwtrpdoors:bamboo_barrel_trapdoor",
-    "mcwtrpdoors:bamboo_beach_trapdoor",
-    "mcwtrpdoors:bamboo_blossom_trapdoor",
-    "mcwtrpdoors:bamboo_cottage_trapdoor",
-    "mcwtrpdoors:bamboo_four_panel_trapdoor",
-    "mcwtrpdoors:bamboo_glass_trapdoor",
-    "mcwtrpdoors:bamboo_mystic_trapdoor",
-    "mcwtrpdoors:bamboo_paper_trapdoor",
-    "mcwtrpdoors:bamboo_swamp_trapdoor",
-    "mcwtrpdoors:bamboo_trapdoor",
-    "mcwtrpdoors:bamboo_tropical_trapdoor",
-    "mcwtrpdoors:bamboo_whispering_trapdoor",
+    {
+      "id": "mcwtrpdoors:bamboo_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:bamboo_whispering_trapdoor",
+      "required": false
+    },
     "minecraft:bamboo_trapdoor"
   ]
 }

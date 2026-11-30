@@ -1,9 +1,21 @@
 {
   "replace": true,
   "values": [
-    "candlelight:bamboo_big_table",
-    "candlelight:bamboo_table",
-    "handcrafted:bamboo_table",
-    "kaleidoscope_cookery:table_bamboo"
+    {
+      "id": "candlelight:bamboo_big_table",
+      "required": false
+    },
+    {
+      "id": "candlelight:bamboo_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:bamboo_table",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:table_bamboo",
+      "required": false
+    }
   ]
 }

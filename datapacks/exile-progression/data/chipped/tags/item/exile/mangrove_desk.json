@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "furniture:mangrove_desk",
-    "handcrafted:mangrove_desk"
+    {
+      "id": "furniture:mangrove_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:mangrove_desk",
+      "required": false
+    }
   ]
 }

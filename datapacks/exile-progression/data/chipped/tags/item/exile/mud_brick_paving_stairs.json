@@ -1,9 +1,21 @@
 {
   "replace": true,
   "values": [
-    "mcwpaths:mud_brick_crystal_floor_stairs",
-    "mcwpaths:mud_brick_flagstone_stairs",
-    "mcwpaths:mud_brick_running_bond_stairs",
-    "mcwpaths:mud_brick_windmill_weave_stairs"
+    {
+      "id": "mcwpaths:mud_brick_crystal_floor_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_flagstone_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_running_bond_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mud_brick_windmill_weave_stairs",
+      "required": false
+    }
   ]
 }

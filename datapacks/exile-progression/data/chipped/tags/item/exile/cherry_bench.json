@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "furniture:cherry_bench",
-    "handcrafted:cherry_bench"
+    {
+      "id": "furniture:cherry_bench",
+      "required": false
+    },
+    {
+      "id": "handcrafted:cherry_bench",
+      "required": false
+    }
   ]
 }

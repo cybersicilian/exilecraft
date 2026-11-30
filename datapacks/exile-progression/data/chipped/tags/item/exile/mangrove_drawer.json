@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:mangrove_drawer",
-    "furniture:mangrove_dresser",
-    "handcrafted:mangrove_drawer"
+    {
+      "id": "candlelight:mangrove_drawer",
+      "required": false
+    },
+    {
+      "id": "furniture:mangrove_dresser",
+      "required": false
+    },
+    {
+      "id": "handcrafted:mangrove_drawer",
+      "required": false
+    }
   ]
 }

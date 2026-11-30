@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:salmon_barrel",
-    "dustydecorations:salmon_wicker_basket"
+    {
+      "id": "dustydecorations:salmon_barrel",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:salmon_wicker_basket",
+      "required": false
+    }
   ]
 }

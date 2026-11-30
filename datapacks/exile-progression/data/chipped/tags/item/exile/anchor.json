@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:giant_anchor",
-    "dustydecorations:rusted_anchor"
+    {
+      "id": "dustydecorations:giant_anchor",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:rusted_anchor",
+      "required": false
+    }
   ]
 }

@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:birch_banister",
-    "hearth_and_timber:birch_railing",
-    "mcwstairs:birch_railing"
+    {
+      "id": "dustydecorations:birch_banister",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:birch_railing",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:birch_railing",
+      "required": false
+    }
   ]
 }

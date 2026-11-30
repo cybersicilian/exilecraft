@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:sailor_flag",
-    "dustydecorations:sailor_pennon",
-    "supplementaries:flag_white"
+    {
+      "id": "dustydecorations:sailor_flag",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:sailor_pennon",
+      "required": false
+    },
+    {
+      "id": "supplementaries:flag_white",
+      "required": false
+    }
   ]
 }

@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "furniture:birch_wardrobe",
-    "mcwfurnitures:birch_wardrobe"
+    {
+      "id": "furniture:birch_wardrobe",
+      "required": false
+    },
+    {
+      "id": "mcwfurnitures:birch_wardrobe",
+      "required": false
+    }
   ]
 }

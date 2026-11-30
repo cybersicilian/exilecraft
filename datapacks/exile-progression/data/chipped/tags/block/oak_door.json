@@ -21,24 +21,78 @@
     "chipped:tile_windowed_oak_door",
     "chipped:tiled_oak_door",
     "chipped:windowed_oak_door",
-    "mcwdoors:oak_bamboo_door",
-    "mcwdoors:oak_bark_glass_door",
-    "mcwdoors:oak_barn_door",
-    "mcwdoors:oak_barn_glass_door",
-    "mcwdoors:oak_cottage_door",
-    "mcwdoors:oak_four_panel_door",
-    "mcwdoors:oak_japanese2_door",
-    "mcwdoors:oak_japanese_door",
-    "mcwdoors:oak_modern_door",
-    "mcwdoors:oak_mystic_door",
-    "mcwdoors:oak_nether_door",
-    "mcwdoors:oak_stable_door",
-    "mcwdoors:oak_stable_head_door",
-    "mcwdoors:oak_swamp_door",
-    "mcwdoors:oak_tropical_door",
-    "mcwdoors:oak_waffle_door",
-    "mcwdoors:oak_western_door",
-    "mcwdoors:oak_whispering_door",
+    {
+      "id": "mcwdoors:oak_bamboo_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_bark_glass_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_barn_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_barn_glass_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_cottage_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_four_panel_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_japanese2_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_japanese_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_modern_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_mystic_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_nether_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_stable_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_stable_head_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_swamp_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_tropical_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_waffle_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_western_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:oak_whispering_door",
+      "required": false
+    },
     "minecraft:oak_door"
   ]
 }

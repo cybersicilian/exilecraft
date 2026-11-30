@@ -20,9 +20,11 @@
             {
               "count": {
                 "max": 1.0,
-                "min": 0.0
+                "min": 0.0,
+                "type": "minecraft:uniform"
               },
-              "function": "minecraft:looting_enchant"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "minecraft:copper_ingot",
@@ -41,9 +43,11 @@
             {
               "count": {
                 "max": 1.0,
-                "min": 0.0
+                "min": 0.0,
+                "type": "minecraft:uniform"
               },
-              "function": "minecraft:looting_enchant"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "exile_commons:silver_coin",
@@ -72,9 +76,11 @@
             {
               "count": {
                 "max": 1.0,
-                "min": 0.0
+                "min": 0.0,
+                "type": "minecraft:uniform"
               },
-              "function": "minecraft:looting_enchant"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "minecraft:redstone",

@@ -335,8 +335,8 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "goety:gameplay/plushie_reward",
-          "type": "minecraft:loot_table"
+          "type": "minecraft:loot_table",
+          "value": "goety:gameplay/plushie_reward"
         }
       ],
       "rolls": 1.0

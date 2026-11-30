@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:birch_cabinet",
-    "furniture:birch_cabinet",
-    "handcrafted:birch_cupboard"
+    {
+      "id": "candlelight:birch_cabinet",
+      "required": false
+    },
+    {
+      "id": "furniture:birch_cabinet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:birch_cupboard",
+      "required": false
+    }
   ]
 }
