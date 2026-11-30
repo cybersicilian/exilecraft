@@ -15,14 +15,12 @@
     {
       "item": "minecraft:sugar"
     },
-    {
-      "item": "minecraft:glass_bottle"
-    },
+    [],
     []
   ],
   "result": {
-    "count": 1,
-    "id": "culturaldelights:whiskey"
+    "amount": 250,
+    "id": "exile_core:whiskey"
   },
   "temperature": 4,
   "unit": "millibuckets",

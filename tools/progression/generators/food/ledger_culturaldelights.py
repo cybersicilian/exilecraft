@@ -7,6 +7,8 @@ CSV = os.path.join(WT, "docs/progression/ledger/food.csv")
 EX = os.path.join(WT, "mods/exile-core/src/main/resources/data/exile_core/exile")
 JAR = os.path.join(SC, "cd-jar")
 CD = "culturaldelights:"
+DRINKS = {"cola", "ginger_beer", "lemonade", "tequila", "gin", "brandy", "whiskey", "lemon_liqueur", "butterbeer",
+          "mojito", "margarita"}   # Exile Core drink fluids (#659; gen_culturaldelights.py)
 idx = json.load(open(os.path.join(SC, "index/culturaldelights-1.21.1-0.19.8.json")))
 lang = idx["lang"]
 foods = json.load(open(os.path.join(EX, "foods/culturaldelights.json")))
@@ -195,7 +197,9 @@ for i, f in foods.items():
     ch, mech = "keep", "none"
     if "fermenting" in st:
         ch, mech = "recipe", "datapack"
-        n += ". Vat recipe rewritten for the keg; needs drink fluids to pour (hook)"
+        n += ". Vat recipe rewritten for the keg"
+    if i.split(":")[1] in DRINKS:   # #659: the drink is an Exile Core fluid first, a bottle when served
+        n += f"; makes the fluid exile_core:{i.split(':')[1]}, which a keg, spout or drain bottles and empties (#659)"
     add(i, "item", a, gate, station, "cooking", lvl, ch, mech, notes=n)
 
 # ---- mechanics
@@ -204,8 +208,9 @@ add("mechanic:culturaldelights:food_effects", "mechanic", "-", "Cheesy, intoxica
     notes="exile/food_effect_strip/culturaldelights.json: EatEffectMixin skips the eat effects of every CD food (none kept)")
 add("mechanic:culturaldelights:farmer_trades", "mechanic", 1, "An emerald for its crops (code)", change="keep", mech="core-hook",
     notes="Exile Core shop/MerchantCoins (#640) turns the emerald into coins when a player opens the trade; offers of cut items are dropped (#660)")
-add("mechanic:culturaldelights:drinks", "mechanic", 1, "Bottled drinks", change="hook", mech="core-hook",
-    rep="Exile Core drink fluids", notes="CD's unique drinks (cola, ginger beer, spirits, cocktails, lemonade) stay bottled items until Core registers fluids for them")
+add("mechanic:culturaldelights:drinks", "mechanic", 1, "Drinks as fluids", change="keep", mech="core-hook",
+    notes="Exile Core registers a fluid for each of CD's own drinks (food/Beverages FLUIDS); the beverage table gives "
+          "each a keg pouring, spout filling and drain emptying recipe at 250 mB a bottle (#659)")
 add("mechanic:culturaldelights:worldgen", "mechanic", 0, "Wild crops, trees, salt by biome tag", change="worldgen", mech="datapack",
     notes="Kept: they attach by biome tags, so they follow the ring plan. Wild corn off (F&C's). Lemon trees on #c:is_savanna "
           "(data pack biome modifier, #661), so custom savannas have them too")
