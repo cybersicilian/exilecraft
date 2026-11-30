@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.spellcraft.deck;
 
+import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.spellcraft.Card;
 import com.cybersicilian.exile.rules.spellcraft.Casting;
 import com.cybersicilian.exile.rules.spellcraft.Circles;
@@ -18,7 +19,6 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -145,11 +145,11 @@ public final class DeckRuntime {
             Casting.Charges ch = s.getOrDefault(DeckItems.CHARGES.get(), Casting.foundCharges(c.circle()));
             if (ch.spent()) {
                 spent.add(c);
-                p.displayClientMessage(Component.translatable("exile_core.spellcraft.card_spent", s.getHoverName()), true);
             } else {
                 s.set(DeckItems.CHARGES.get(), ch.use());
             }
         }
+        if (!spent.isEmpty()) Cue.no(p);   // a spent card fizzles in the hand: the knock, no words
         return spent;
     }
 

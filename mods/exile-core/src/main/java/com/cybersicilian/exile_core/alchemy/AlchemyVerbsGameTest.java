@@ -76,7 +76,7 @@ public final class AlchemyVerbsGameTest {
         h.assertTrue(SenseVerbs.priceFactor(p) == 1, "no draught, full price");
         drink(p, SenseVerbs.SILVERTONGUE);
         h.assertTrue(SenseVerbs.priceFactor(p) < 1, "silvertongue lowers the price: " + SenseVerbs.priceFactor(p));
-        h.assertTrue(!SenseVerbs.forecast(h.getLevel()).getString().isEmpty(), "the weatherglass reads the sky");
+        h.assertTrue(SenseVerbs.forecast(h.getLevel()).sky() != null, "the weatherglass reads the sky");
         AlchemyEffects.data(p).clearActive();
         h.succeed();
     }

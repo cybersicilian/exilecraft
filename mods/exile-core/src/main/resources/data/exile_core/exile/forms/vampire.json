@@ -5,7 +5,5 @@
   "needs_off": true,
   "silver_bane": true,
   "brew": "turn_vampire",
-  "cure": "cure_vampirism",
-  "gained": "Your heart stops, and the hunger begins. Keep out of the sun.",
-  "cured": "Your heart beats again. The sun is warm."
+  "cure": "cure_vampirism"
 }

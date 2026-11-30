@@ -22,8 +22,7 @@ import net.minecraft.world.entity.EntityType;
  * The forms table, {@code data/<ns>/exile/forms/<form>.json}: what each transformation is to the general systems.
  * <pre>{ "skill": "vampire", "discover_xp": 20, "needs_off": true, "silver_bane": true,
  *   "brew": "turn_vampire", "cure": "cure_vampirism",
- *   "carriers": "exile_core:forms/werewolf_carriers", "carrier_chance": 0.25, "carrier_at_night": true,
- *   "gained": "...", "cured": "..." }</pre>
+ *   "carriers": "exile_core:forms/werewolf_carriers", "carrier_chance": 0.25, "carrier_at_night": true }</pre>
  * <ul>
  *   <li>{@code skill}: the form's own skill. Its tree shows in the Ledger and the level-up draft only while the player
  *   has the form, and taking the form for the first time discovers it with {@code discover_xp}.</li>
@@ -33,7 +32,8 @@ import net.minecraft.world.entity.EntityType;
  *   <li>{@code carriers}: an entity type tag whose hits may pass the form on, at {@code carrier_chance} a hit, and only
  *   at night when {@code carrier_at_night}.</li>
  * </ul>
- * A form another mod owns (Goety's lich) leaves {@code brew} and {@code cure} out and registers its own test with
+ * What a player reads on taking or losing a form is hint data ({@code exile/hints/forms.json}, triggers
+ * {@code exile_core:form_gained} and {@code form_cured}). A form another mod owns (Goety's lich) leaves {@code brew} and {@code cure} out and registers its own test with
  * {@link Forms#source}. The form's id is its file name.
  */
 public final class FormTable extends SimpleJsonResourceReloadListener {
@@ -41,8 +41,7 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
 
     /** One form. {@code carriers} is null when no creature passes it on. */
     public record Def(String id, Skill skill, int discoverXp, boolean needsOff, boolean silverBane, String brew,
-                      String cure, TagKey<EntityType<?>> carriers, float carrierChance, boolean carrierAtNight,
-                      String gained, String cured) {}
+                      String cure, TagKey<EntityType<?>> carriers, float carrierChance, boolean carrierAtNight) {}
 
     private volatile Map<String, Def> forms = Map.of();
     private volatile Map<Skill, Def> bySkill = Map.of();
@@ -80,7 +79,6 @@ public final class FormTable extends SimpleJsonResourceReloadListener {
                 GsonHelper.getAsBoolean(o, "needs_off", false), GsonHelper.getAsBoolean(o, "silver_bane", false),
                 GsonHelper.getAsString(o, "brew", ""), GsonHelper.getAsString(o, "cure", ""),
                 carriers.isEmpty() ? null : TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse(carriers)),
-                GsonHelper.getAsFloat(o, "carrier_chance", 0f), GsonHelper.getAsBoolean(o, "carrier_at_night", false),
-                GsonHelper.getAsString(o, "gained", ""), GsonHelper.getAsString(o, "cured", ""));
+                GsonHelper.getAsFloat(o, "carrier_chance", 0f), GsonHelper.getAsBoolean(o, "carrier_at_night", false));
     }
 }

@@ -77,6 +77,7 @@
   "exile_commons.room.command_post": "command post",
   "exile_commons.room.bedroom": "bedroom",
   "exile_commons.commission.open": "Open commissions (bring a photo of the room):",
+  "exile_commons.stall.quote": "%1$s, %2$s apiece. I've %3$s left.",
   "exile_commons.commission.all_done": "Every commission here is done. Fine work, all of it.",
   "exile_commons.commission.not_yet": "Not yet for %s:",
   "exile_commons.commission.paid": "Commission done: %s. You're paid %s.",

@@ -3,11 +3,12 @@ package com.cybersicilian.exile.compat.extinguish;
 import com.cybersicilian.exile.compat.ExileCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -24,7 +25,7 @@ import java.util.Optional;
  * unlit form will not place. The Aether's own recipes handle vanilla's candles, campfire and jack o'lantern, and
  * Enhanced Extinguishing its torch, wall torch and lantern; this covers every other mod's. Igniters ({@link #IGNITERS})
  * are banned there by the Aether's item ban recipe ({@code data/exile_compat/recipe/aether/igniters_ban.json}) and
- * cannot relight a {@link SnuffedBlock}.
+ * cannot relight a {@link SnuffedBlock}. A flame refused either way {@link #fizzle}s: a hiss and smoke, no words.
  */
 public final class Extinguishing {
     public static final TagKey<Block> BURNS = TagKey.create(Registries.BLOCK, id("burns"));
@@ -54,14 +55,18 @@ public final class Extinguishing {
         return Outcome.PUT_OUT;
     }
 
+    /** A flame the thin air will not hold: it hisses out in a curl of smoke, heard and seen by everyone near. */
+    public static void fizzle(ServerLevel level, BlockPos pos) {
+        level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5f, 1.6f + level.getRandom().nextFloat() * 0.3f);
+        level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 6, 0.15, 0.1, 0.15, 0.01);
+    }
+
     /** NeoForge bus: a placement in a flameless biome. */
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !snuffsFlames(level, event.getPos())) return;
         if (putOut(level, event.getPos()) == Outcome.REFUSED) {
             event.setCanceled(true);
-            if (event.getEntity() instanceof Player player) {
-                player.displayClientMessage(Component.translatable("exile_compat.extinguish.too_thin"), true);
-            }
+            fizzle(level, event.getPos());
         }
     }
 }

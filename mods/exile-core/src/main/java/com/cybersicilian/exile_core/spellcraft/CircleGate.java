@@ -6,7 +6,6 @@ import com.cybersicilian.exile_core.leads.ExileLeads;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.spellcraft.Circles;
 import com.cybersicilian.exile_core.skills.ExileSkills;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -20,12 +19,12 @@ public final class CircleGate {
 
     /** Whether {@code p} can cast a spell of {@code circle}; tells them why not when they can't. */
     public static boolean mayCast(ServerPlayer p, int circle) {
-        return allowed(p, circle, Skill.CHANNELING, "cast");
+        return allowed(p, circle, Skill.CHANNELING);
     }
 
     /** Whether {@code p} can write a spell of {@code circle} onto a card, page or parchment. */
     public static boolean mayWrite(ServerPlayer p, int circle) {
-        return allowed(p, circle, Skill.ARCANA, "write");
+        return allowed(p, circle, Skill.ARCANA);
     }
 
     /**
@@ -44,10 +43,9 @@ public final class CircleGate {
         return Circles.reach(circle, Circles.capAt(ExileSkills.level(p, skill)));
     }
 
-    private static boolean allowed(ServerPlayer p, int circle, Skill skill, String verb) {
+    private static boolean allowed(ServerPlayer p, int circle, Skill skill) {
         if (p.isCreative() || reach(p, circle, skill) != Circles.Reach.BEYOND) return true;
-        int cap = Circles.capAt(ExileSkills.level(p, skill));
-        p.displayClientMessage(Component.translatable("exile_core.spellcraft.beyond_" + verb, circle, cap), true);
+        Cue.no(p);   // beyond the caster's (or the pen's) reach: the vessel's "no", as mayBind
         return false;
     }
 }

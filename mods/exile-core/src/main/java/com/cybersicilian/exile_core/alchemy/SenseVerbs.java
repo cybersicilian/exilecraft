@@ -7,9 +7,10 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.LivingEntity;
@@ -32,7 +33,8 @@ import org.joml.Vector3f;
  * they show are particles only the drinker sees.
  * <ul>
  *   <li>dowsing: groundwater within 32 blocks shows as blue motes on the ground above it.</li>
- *   <li>weatherglass: the next weather, and in how long, on the action bar every half minute.</li>
+ *   <li>weatherglass: every half minute, the weather of the next few minutes shows around the drinker: drips before
+ *       rain (more as it nears), a far rumble too before a storm, glints of sun before the rain clears.</li>
  *   <li>starwatch: fallen stars within 96 blocks rise as pillars of light.</li>
  *   <li>clearsight: invisible creatures within 32 blocks shimmer where they stand.</li>
  *   <li>soulsight: the undead within 32 blocks trail soul fire, and the place you last died smokes with it.</li>
@@ -43,7 +45,7 @@ import org.joml.Vector3f;
 public final class SenseVerbs {
     static final String DOWSING = "dowsing_draught", WEATHERGLASS = "weatherglass_draught", STARWATCH = "starwatch_draught",
             CLEARSIGHT = "clearsight_draught", SOULSIGHT = "soulsight_draught", SILVERTONGUE = "silvertongue_draught";
-    static final int DOWSE_RANGE = 32, DOWSE_DEPTH = 24, DOWSE_SAMPLES = 24, WEATHER_EVERY = 30;
+    static final int DOWSE_RANGE = 32, DOWSE_DEPTH = 24, DOWSE_SAMPLES = 24, WEATHER_EVERY = 30, FORECAST_MINUTES = 5;
     static final double STAR_RANGE = 96, SIGHT_RANGE = 32, DEATH_RANGE = 64, SILVER_PER_GRADE = 0.1, SILVER_MAX = 0.5;
     private static final Vector3f WATER = new Vector3f(0.25f, 0.45f, 1f);
     private static final double TRADE_REACH = 8;
@@ -63,7 +65,7 @@ public final class SenseVerbs {
             for (LivingEntity l : near(p, SIGHT_RANGE, LivingEntity::isInvisible)) show(p, ParticleTypes.ENCHANT, l.position().add(0, l.getBbHeight() / 2, 0), 6);
         }
         if (AlchemyEffects.level(p, SOULSIGHT) > 0) soulsight(p);
-        if (p.tickCount % (20 * WEATHER_EVERY) == 0 && AlchemyEffects.level(p, WEATHERGLASS) > 0) p.displayClientMessage(forecast(p.serverLevel()), true);
+        if (p.tickCount % (20 * WEATHER_EVERY) == 0 && AlchemyEffects.level(p, WEATHERGLASS) > 0) weatherglass(p);
     }
 
     /** Villagers take the silvertongue's share off as the trade window opens (they reset when trading stops). */
@@ -104,14 +106,29 @@ public final class SenseVerbs {
                 .ifPresent(g -> show(p, ParticleTypes.SOUL, Vec3.atCenterOf(g.pos()), 6));
     }
 
+    /** What the weatherglass reads: the sky's next change within {@link #FORECAST_MINUTES}, else SETTLED. */
+    enum Sky { SETTLED, RAIN, STORM, CLEARING }
+
+    record Reading(Sky sky, int minutes) {}
+
     /** The weather to come: what the sky does next and in how many minutes. */
-    static Component forecast(ServerLevel level) {
-        if (!(level.getLevelData() instanceof ServerLevelData d)) return Component.empty();
-        int clear = d.getClearWeatherTime();
-        if (clear > 0) return Component.translatable("exile_core.alchemy.weatherglass.clear_for", minutes(clear));
-        String next = level.isRaining() ? "exile_core.alchemy.weatherglass.clears_in" : "exile_core.alchemy.weatherglass.rain_in";
-        Component storm = d.isThundering() ? Component.translatable("exile_core.alchemy.weatherglass.storm") : Component.empty();
-        return Component.translatable(next, minutes(d.getRainTime())).append(storm);
+    static Reading forecast(ServerLevel level) {
+        if (!(level.getLevelData() instanceof ServerLevelData d) || d.getClearWeatherTime() > 0) return new Reading(Sky.SETTLED, 0);
+        int in = minutes(d.getRainTime());
+        if (in > FORECAST_MINUTES) return new Reading(Sky.SETTLED, in);
+        if (level.isRaining()) return new Reading(Sky.CLEARING, in);
+        return new Reading(d.isThundering() ? Sky.STORM : Sky.RAIN, in);
+    }
+
+    /** The glass's sign around the drinker, only they see and hear it; the nearer the change, the more of it. */
+    private static void weatherglass(ServerPlayer p) {
+        Reading r = forecast(p.serverLevel());
+        if (r.sky() == Sky.SETTLED) return;
+        int n = FORECAST_MINUTES + 1 - r.minutes();
+        Vec3 at = p.getEyePosition().add(0, 1.5, 0);
+        var sign = r.sky() == Sky.CLEARING ? ParticleTypes.END_ROD : ParticleTypes.FALLING_WATER;
+        p.serverLevel().sendParticles(p, sign, true, at.x, at.y, at.z, 2 * n, 1.2, 0.3, 1.2, 0);
+        if (r.sky() == Sky.STORM) p.playNotifySound(SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 0.12f, 0.6f);
     }
 
     private static int minutes(int ticks) { return Math.max(1, Math.round(ticks / 1200f)); }

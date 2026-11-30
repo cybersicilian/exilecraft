@@ -3,7 +3,5 @@
   "skill": "lich",
   "discover_xp": 20,
   "needs_off": true,
-  "silver_bane": false,
-  "gained": "Your flesh falls away. You need nothing now but your home.",
-  "cured": ""
+  "silver_bane": false
 }
