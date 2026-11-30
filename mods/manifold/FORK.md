@@ -25,10 +25,13 @@ root composite (`settings.gradle`), or on its own:
     ./gradlew -p mods/manifold test                 # JUnit only (inside a bootstrapped game: MDG unitTest)
     ./gradlew -p mods/manifold runGameTestServer    # GameTests; goes through the game slot (AGENTS.md)
 
-Tests: `src/test/java` (`BeltLaneTest`, `SplitterTest`, `PowerGridTest`, `FactoryClockTest`, `MeasuredClockTest`;
-upstream has none for the core) and
+Tests: `src/test/java` (`BeltLaneTest`, `SplitterTest`, `PowerGridTest`, `FactoryClockTest`, `MeasuredClockTest`,
+`PowerUnitsTest`, `MachineKindTest`, `PollutionAccumulatorTest`, `TransferBudgetTest`; upstream has none for the
+core) and two GameTest classes:
 `gametest/ManifoldGameTests` (a producer feeds a machine through a 16-block lane far outside any loaded chunk, across
-a chunk border, and the machine's output reaches a consumer; no chunk gets loaded).
+a chunk border, and the machine's output reaches a consumer; no chunk gets loaded) and `gametest/EdgeGameTests` (FE
+into the grid interface powers a machine; items put into a container through its item handler ride a lane to a
+consumer). The pollution bridge's GameTest is exile-compat's (`ManifoldAirGameTest`, `-PwithManifold`).
 
 ## What the port changed
 
@@ -111,16 +114,39 @@ Upstream ticks every component every tick, loaded or not. The pack runs unloaded
   a 20-tick lane step against 20 single ticks, a line straddling the loaded border conserves items, 1,000 and 10,000
   measured components against the budget).
 
-## Not changed yet (where the pack's rules hook in)
+## Wired into the pack (#35, #1141, #1144, #1145)
 
-- **Power units (#35).** The grid is unit-free doubles that upstream's content treats as MW
-  (`MachineBlockEntity.DEMAND_MW`, the `MW` strings in `GeneratorScreen`/`MachineScreen`). The pack's units are W
-  and J, with FE at the edges at 1 FE = 100 J, so 1 FE/t = 2,000 W. The hook is `factory_power/network/PowerGrid`:
-  supply and demand enter through `registerProducer(pos, rate)` and `registerConsumer(pos, rate, listener)` and are
-  summed per network in `tick()`. Plan: rates in W; an FE edge component (a grid node with an `IEnergyStorage`
-  capability) registers as a producer of `feIn * 2000` W or a consumer of `feOut * 2000` W each tick; the screens
-  print W. Nothing converts yet.
-- Machine kinds from data, adapters, pollution: phases of #1139, not started.
+- **Units (#35).** Every grid rate is watts; `rules/PowerUnits` holds the pack's rates (1 FE = 100 J, 1 FE/t =
+  2,000 W) and Satisfactory's scale onto them: **1 Satisfactory MW = 10 kW** (a constructor draws 40 kW, a miner
+  50 kW, the biomass burner gives 300 kW; beside them Crafts & Additions' alternator gives 144 kW). Screens print W
+  with an SI prefix and three significant figures (`40.0 kW`); the menus' fields and getters are W-named, and the
+  power debug commands take watts. Worlds saved before this hold MW numbers in their power nodes (4 read as 4 W).
+- **FE edge.** `manifold:grid_interface` (`factory_power/grid_interface`) is a power-linkable block with
+  `Capabilities.EnergyStorage.BLOCK`. Its `GridEnergyBuffer` (20,000 FE, 1,000 FE/t = 2 MW each way) is a
+  `PowerGrid.Storage` node: when a network's supply falls short the grid draws on its stores, and a surplus fills
+  them; FE pushed in is what the grid draws, FE in the store is what neighbours pull out, both at 2,000 W per FE/t.
+  Storage never adds demand, so it cannot unpower a network or make machines flicker (the plan was a producer or a
+  consumer re-registered each tick, which lags a tick and does). It joins the grid on load and leaves on unload: the
+  FE side only runs loaded (an unloaded FE edge is #1144's adapter work). No GUI; the model is a placeholder (the
+  producer's), and like every Manifold block it has no loot table yet.
+- **Item edge.** The container exposes `Capabilities.ItemHandler.BLOCK` (`container/ContainerItemHandler`): hoppers,
+  Create funnels and AE2 insert into it and extract from it. Each way moves one item a tick, as the container's own
+  output does, from a `rules/TransferBudget` refilled by game time (a burst of 20), so the rate holds for any caller
+  cadence or step size. Stacks with components are refused: a payload keeps only the item and count.
+- **Machine kinds (data part of #1144).** `data/<ns>/manifold/machine_kind/<id>.json`: `power_w` (watts reserved while
+  placed and linked; default 0) and `pollution_per_minute` (air while running; default 0, negative scrubs), loaded by
+  `kind/ManifoldMachineKinds`. The id is the component's type: a machine's recipe `machineType`, a generator's type,
+  and otherwise the block id (`PowerConsumingFactoryBlockEntity.getMachineKind`). Built in: `manifold:basic_machine`
+  (40 kW, 0.5/min). The draw is reserved, not only while crafting: a machine that dropped its demand when idle would
+  flicker on a short grid. Kinds are read when a block entity loads, so a `/reload` reaches placed machines when they
+  next load.
+- **Pollution (#1145).** `pollution/ManifoldPollution` is a sink with a static, replaceable instance (no-op by default):
+  `emit(ServerLevel, GlobalPos, amount)`. Components report finished work to a `RunMeter` (a craft with its duration,
+  a mined item with its interval, a burnt-out fuel item with its burn time), so the total does not depend on how the
+  clock steps. The network gives each machine, producer and generator a `PollutionMeter` that gathers its kind's rate
+  (`rules/PollutionAccumulator`) and emits once a second's worth has run. A producer's kind is saved with it.
+  exile-compat installs the sink into Exile Core's air (`exile-compat/.../manifold/ManifoldAir`).
+- Not started: adapters for other mods' machines (#1144).
 - Flywheel: compiled against (Flywheel 1.0.6 from Create 6.0.10's jar-in-jar, `extractCreateLibraries` in
   `build.gradle`, as `mods/exile-compat`); no visuals yet (#1147).
 

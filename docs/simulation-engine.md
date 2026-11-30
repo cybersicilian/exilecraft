@@ -33,9 +33,14 @@ biomass burner and tier unlocks (about 7,900 lines).
    for `SavedDataType`, the 1.21.1 render path for the 26.1 one, NeoForge 21.1.267 events and payloads.
 2. **The pack's units (#35).** Power in W and energy in J, never Satisfactory's flat MW. The grid speaks FE at the
    pack rate (1 FE = 100 J) at its edges, so a Manifold grid feeds and draws from the Act 7 FE network.
+   *Built 2026-11-30:* grid rates are watts, Satisfactory's MW scale at 1 MW = 10 kW (constructor 40 kW, miner
+   50 kW), screens print `40.0 kW`; the FE edge is `manifold:grid_interface` (a storage node on the grid, 2,000 W per
+   FE/t each way), and containers take and give items through `IItemHandler` (`mods/manifold/FORK.md`).
 3. **Components from data.** A machine kind (`data/<ns>/manifold/machine_kind/*.json`) names its recipe types,
    ports, power draw and pollution per minute, so a mod joins with data, not code. Satiscraftory's hard-coded
-   machine list becomes the first set of kinds.
+   machine list becomes the first set of kinds. *Built 2026-11-30:* `power_w` and `pollution_per_minute`, keyed by
+   the component's type (`manifold:basic_machine`, `satiscraftory:miner_mk1`, `satiscraftory:biomass`); recipe types
+   and ports from data are still to do.
 4. **Two clocks.** *Live*: a component in a loaded chunk ticks every tick. *Measured*: a component whose chunk is
    unloaded advances in steps of 20 ticks at the rate it last ran at, input-limited (it stops when an input lane or
    container runs dry, as live would). The same step code serves both, with tests that compare a live run against a
@@ -46,7 +51,10 @@ biomass burner and tier unlocks (about 7,900 lines).
    while unloaded, the engine runs it as a measured component at those sampled rates. A Create line therefore keeps
    producing unloaded at the rate it showed, without its contraptions moving. Create kinetics stay Create's.
 6. **Pollution through Exile Core.** Every component's pollution per minute goes into Exile Core's air model
-   (`PollutionService.addAir`), live or measured, so a distant factory still draws raids.
+   (`PollutionService.addAir`), live or measured, so a distant factory still draws raids. *Built 2026-11-30:*
+   Manifold emits through its own sink (`ManifoldPollution`), counted from finished work so any clock step gives the
+   same total; exile-compat's `ManifoldAir` installs `addAir`, which writes a saved per-chunk map and never loads a
+   chunk.
 7. **Rendering with Flywheel.** Lane belts and the items on them, nodes and miners draw through Flywheel 1.0.6 (the
    copy Create carries as jar-in-jar), as instanced visuals, not block entity renderers.
 
