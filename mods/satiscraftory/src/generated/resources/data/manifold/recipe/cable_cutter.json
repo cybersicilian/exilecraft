@@ -3,19 +3,19 @@
   "category": "misc",
   "key": {
     "P": {
-      "item": "satiscraftory:iron_plate"
+      "tag": "c:plates/iron"
     },
     "S": {
       "item": "minecraft:shears"
     },
     "W": {
-      "item": "satiscraftory:wire"
+      "tag": "c:wires/copper"
     }
   },
   "pattern": [
-    " W ",
+    "W  ",
     "PSW",
-    " P "
+    "P  "
   ],
   "result": {
     "id": "manifold:cable_cutter"

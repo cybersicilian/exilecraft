@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "satiscraftory:iron_rod"
+      "tag": "c:rods/iron"
     }
   ],
   "result": {

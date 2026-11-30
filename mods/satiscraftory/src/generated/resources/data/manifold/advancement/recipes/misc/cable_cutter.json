@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_cable": {
+    "has_copper_wire": {
       "conditions": {
         "items": [
           {
-            "items": "satiscraftory:cable"
+            "items": "#c:wires/copper"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_cable"
+      "has_copper_wire"
     ]
   ],
   "rewards": {

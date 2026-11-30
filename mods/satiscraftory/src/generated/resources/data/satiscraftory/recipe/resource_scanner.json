@@ -2,23 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
     "C": {
-      "item": "satiscraftory:cable"
+      "item": "minecraft:compass"
     },
     "P": {
-      "item": "satiscraftory:iron_plate"
-    },
-    "R": {
-      "item": "satiscraftory:iron_rod"
-    },
-    "W": {
-      "item": "satiscraftory:wire"
+      "tag": "c:plates/iron"
     }
   },
   "pattern": [
-    "W W",
-    "PWP",
-    "RC "
+    " B ",
+    "PCP",
+    " B "
   ],
   "result": {
     "id": "satiscraftory:resource_scanner"

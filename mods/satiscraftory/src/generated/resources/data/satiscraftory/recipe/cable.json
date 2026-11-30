@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "#": {
-      "item": "satiscraftory:wire"
+      "tag": "c:wires/copper"
     }
   },
   "pattern": [

@@ -10,7 +10,7 @@
   "outputs": [
     {
       "amount": 1,
-      "itemId": "satiscraftory:copper_sheet"
+      "itemId": "create:copper_sheet"
     }
   ]
 }

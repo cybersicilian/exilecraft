@@ -3,7 +3,7 @@
   "inputs": [
     {
       "amount": 2,
-      "itemId": "satiscraftory:wire"
+      "itemId": "createaddition:copper_wire"
     }
   ],
   "machineType": "manifold:basic_machine",

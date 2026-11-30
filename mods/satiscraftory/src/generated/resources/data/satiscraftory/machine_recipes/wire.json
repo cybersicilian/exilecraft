@@ -10,7 +10,7 @@
   "outputs": [
     {
       "amount": 2,
-      "itemId": "satiscraftory:wire"
+      "itemId": "createaddition:copper_wire"
     }
   ]
 }
