@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_frontier.boss;
 
+import com.cybersicilian.exile_core.combat.PartyScaling;
 import com.cybersicilian.exile_frontier.ExileFrontier;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers;
 import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
@@ -10,6 +11,8 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -32,10 +35,11 @@ public final class AttackDirectorGameTest {
                     "director_" + i));
         }
         GaleOrreryEntity boss = helper.spawn(FrontierRegistries.GALE_ORRERY.get(), new BlockPos(1, 2, 1));
-        float base = boss.getMaxHealth();
         helper.runAtTickTime(25, () -> {
-            float factor = boss.getMaxHealth() / base;
-            helper.assertTrue(Math.abs(factor - 3.25F) < 1.0E-3F, "four players scaled the boss by " + factor);
+            // The factor, not the health: vanilla caps max health at 1024, under 3.25 x 480 (see HANDOFF gotchas).
+            AttributeModifier party = boss.getAttribute(Attributes.MAX_HEALTH).getModifier(PartyScaling.MODIFIER);
+            double factor = party == null ? 1.0 : 1.0 + party.amount();
+            helper.assertTrue(Math.abs(factor - 3.25) < 1.0E-6, "four players scaled the boss by " + factor);
             helper.assertTrue(boss.getHealth() == boss.getMaxHealth(), "scaling lost the boss's share of health");
 
             AttackDirector director = new AttackDirector();

@@ -30,7 +30,7 @@ public final class PartyScaling {
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "party_scaled"));
     public static final TagKey<EntityType<?>> SCALES_ITSELF = TagKey.create(Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "scales_itself"));
-    static final ResourceLocation MODIFIER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "party_health");
+    public static final ResourceLocation MODIFIER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "party_health");
     /** Who counts as in the fight: players this close to the boss when a player hurts it. */
     public static final double RADIUS = 48.0;
 
