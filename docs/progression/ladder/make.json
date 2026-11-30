@@ -158,7 +158,20 @@
         "rocketnautics:titanium_ore"
       ],
       "status": "built",
-      "notes": "Titanium's role row is Act 9, so it is placed on Move 9 (the rocket hull). Oritech's deep drill (endless ore from bedrock nodes, on duratium) and atomic forge also open here."
+      "notes": "Titanium's role row is Act 9, so it is placed on Move 9 (the rocket hull). Oritech's deep drill (endless ore from bedrock nodes, on duratium) and atomic forge also open here.",
+      "also": [
+        {
+          "verb": "Mine a bedrock node: the deep drill, framed in duratium, draws an endless ore from a bedrock resource node, the first infinite ore.",
+          "materials": [
+            "duratium"
+          ],
+          "gate": "Act 8",
+          "by": [
+            "oritech:deep_drill"
+          ],
+          "status": "built"
+        }
+      ]
     },
     "9": {
       "verb": "Sinter carbide: tungsten from the Moon's wolframite, pressed with carbon and fired in the arc furnace, becomes carbide drill bits; the Moon's bauxite is reduced and rolled into aluminium airframe sheet.",

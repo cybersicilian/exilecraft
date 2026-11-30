@@ -81,7 +81,7 @@ Status key:
 | Resonium | 3 | The source of Resonance | magic | ok |
 | Lapis | 3 | Ultramarine: the blue pigment of rare ink and glazes | magic | ok (its Luck modifier is removed, C4) |
 | Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
-| Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |
+| Acids and lye | 1 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
 | Scorchsteel | 4 | Harder on what burns (Scorching): pairs with fiery, which lights them | gear | ok (C5 applied) |
 | Obsidian | 4 | Blast-proof plates | world | ok |
@@ -89,7 +89,7 @@ Status key:
 | Blaze powder | 4 | Blazing heat | world | ok |
 | Ironwood (Twilight) | 4 | Deciduous: shares its durability with the other tools you carry (Tinkers' own). Rooted would repeat the Heavy prefab's Immovable | gear | ok (C9 applied) |
 | Steeleaf (Twilight) | 4 | The gardener's metal: Harvest, reaps ripe crops and replants them (Tinkers' Harvest as its trait; no XP, no looting arrows) | gear | ok (C4 applied) |
-| Chromatic compound | 4 | The step into refined radiance and shadow steel | machine | ok |
+| Chromatic compound | 7 | The step into refined radiance and shadow steel | machine | ok |
 | Froststeel (Undergarden) | 4 | Shatter: half again the damage on a frozen target (Tinkers' Freezing sets the frost; froststeel breaks it) | gear | ok (#616) |
 | Utherium (Undergarden) | 4 | Rotbane: more damage to `#undergarden:rotspawn`; its block is the corrupting catalyst under a mana pool | gear | ok (#616) |
 | Rogdorium (Undergarden) | 4 | The purifying catalyst: a rogdorium block under a mana pool (it was the infuser's fuel) | magic | ok |
@@ -123,7 +123,7 @@ Status key:
 | Fluix | 7 | ME and data only (machine frames, condensers); the gem-step catalyst | machine | ok (C6 applied) |
 | Silicon | 7 | Logic: processors | machine | ok |
 | Plastic | 7 | Rigid housings and insulation | machine | ok |
-| Rubber | 7 | Seals, belts, tires | machine | ok |
+| Rubber | 3 | Seals, belts, tires: latex tapped from rubber trees (#7) becomes the tires of the first built vehicles | machine | ok |
 | Graphite | 1 | Electrical contacts: the brushes in Crafts & Additions' alternator and electric motor (#429); pantograph contacts | machine | ok (C6 a) |
 | Refined radiance, shadow steel | 7, 8 | Create's light and dark casings | machine | ok (decor pair) |
 | Biosteel | 7 | Merged into steel (late-tech, "one steel") | none | resolved |
