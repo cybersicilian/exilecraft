@@ -24,7 +24,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * control's work on a real cannon mount needs Create Big Cannons, which the dev run lacks; here it is shown to stay
  * idle and unpowered with no mount (the mount path is checked in the pack run).
  *
- * <p>Each test first claims the turret's reach ({@link Arena#claim}). The turret, its shots and its target lie outside
+ * <p>The idle tests claim the turret's reach ({@link Arena#claim}); the shoot tests force only the ground the shot
+ * crosses and clear the rest ({@code armed}). The turret, its shots and its target lie outside
  * the template's chunk, which is all the GameTest server keeps ticking, and whether they share it changed with each
  * run's random grid origin, so the shoot test missed about half its runs with its arrows frozen mid-air (#530). The
  * claim also clears mobs earlier tests left in reach (the fire control test's spider stands six blocks off), and a
@@ -46,14 +47,19 @@ public final class TurretGameTest {
     }
 
     /**
-     * Claims the turret's ground and runs the test once every chunk of it ticks entities. A forced chunk can take a
-     * few ticks to start ticking (many more on a loaded machine, hence the shoot tests' 400), and an arrow shot into
-     * one before then hangs in the air (#785).
+     * Force-loads the chunks the shot crosses (turret, rack and target) and runs the test once they tick entities:
+     * an arrow shot into a chunk before then hangs in the air (#785). Only those, not the turret's whole reach: the
+     * reach is up to sixteen chunks, each with its ring of neighbours to generate first, which on a loaded machine
+     * outlasted the test's 400 ticks ("chunk is still loading", #1031). Mobs earlier tests left within reach, in
+     * whatever of it is loaded, are cleared first, as {@link #claim} does.
      */
-    private static void armed(GameTestHelper helper, Runnable test) {
-        claim(helper);
-        BlockPos r = new BlockPos(REACH, REACH, REACH);
-        Arena.whenLoaded(helper, TURRET.subtract(r), TURRET.offset(r), test);
+    private static void armed(GameTestHelper helper, BlockPos target, Runnable test) {
+        BlockPos lo = new BlockPos(Math.min(TURRET.getX(), target.getX()), TURRET.getY(), Math.min(TURRET.getZ(), target.getZ()));
+        BlockPos hi = new BlockPos(Math.max(RACK.getX(), target.getX()), TURRET.getY(), Math.max(TURRET.getZ(), target.getZ()));
+        Arena.whenLoaded(helper, lo, hi, () -> {
+            Arena.clear(helper, TURRET, REACH);
+            test.run();
+        });
     }
 
     private static Spider target(GameTestHelper helper) {
@@ -75,7 +81,7 @@ public final class TurretGameTest {
 
     @GameTest(template = "empty", batch = "defense_shoot", timeoutTicks = 400)
     public static void arrowTurretShootsAHostileWithArrowsFromItsRack(GameTestHelper helper) {
-        armed(helper, () -> {
+        armed(helper, TARGET, () -> {
             helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
             StorageBoxBlockEntity rack = rack(helper, 16);
             succeedOnHit(helper, rack, target(helper));
@@ -88,10 +94,11 @@ public final class TurretGameTest {
      */
     @GameTest(template = "empty", batch = "defense_border", timeoutTicks = 400)
     public static void arrowTurretHitsAcrossAChunkBorder(GameTestHelper helper) {
-        armed(helper, () -> {
+        BlockPos across = acrossBorder(helper);
+        armed(helper, across, () -> {
             helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
             StorageBoxBlockEntity rack = rack(helper, 16);
-            succeedOnHit(helper, rack, target(helper, acrossBorder(helper)));
+            succeedOnHit(helper, rack, target(helper, across));
         });
     }
 

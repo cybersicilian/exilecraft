@@ -59,6 +59,14 @@ public final class Arena {
     public static void claim(GameTestHelper helper, BlockPos center, int radius) {
         BlockPos r = new BlockPos(radius, radius, radius);
         forceLoad(helper, center.subtract(r), center.offset(r));
+        clear(helper, center, radius);
+    }
+
+    /**
+     * Discards every entity but players in the cube of {@code radius} round {@code center} that is loaded now,
+     * without force-loading any of it. Same rule as {@link #claim}: only for a test alone in its batch.
+     */
+    public static void clear(GameTestHelper helper, BlockPos center, int radius) {
         AABB box = new AABB(helper.absolutePos(center)).inflate(radius);
         helper.getLevel().getEntitiesOfClass(Entity.class, box, e -> !(e instanceof Player)).forEach(Entity::discard);
     }
