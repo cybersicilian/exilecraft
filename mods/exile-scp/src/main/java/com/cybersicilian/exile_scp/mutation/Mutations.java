@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -51,7 +52,9 @@ public final class Mutations extends SimpleJsonResourceReloadListener {
     /** The mutation a specimen of this type takes spawning at {@code pos}, or null for the plain form. */
     public static Mutation pickFor(ServerLevel level, EntityType<?> type, BlockPos pos, RandomSource random) {
         if (BY_ID.isEmpty()) return null;
-        Holder<Biome> biome = level.getBiome(pos);
+        // The 4-block cell the spawn point is in, without the jitter level.getBiome adds between neighbouring cells.
+        Holder<Biome> biome = level.getNoiseBiome(QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()),
+                QuartPos.fromBlock(pos.getZ()));
         String specimen = BuiltInRegistries.ENTITY_TYPE.getKey(type).toString();
         BlockState below = level.getBlockState(pos.below());
         BlockState above = level.getBlockState(pos.above());

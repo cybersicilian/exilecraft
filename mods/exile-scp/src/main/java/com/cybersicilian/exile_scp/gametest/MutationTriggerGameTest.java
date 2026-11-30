@@ -39,6 +39,7 @@ public final class MutationTriggerGameTest {
 
     /** A carbuncle spawned as a natural spawn on a floor of {@code floor}, with no ceiling over it. */
     private static CarbuncleEntity spawnOn(GameTestHelper h, Block floor) {
+        CarbuncleGameTest.clear(h, 12); // no ceiling within its reach, so it stays on the floor
         for (int x = 0; x < 3; x++) for (int z = 0; z < 3; z++) h.setBlock(new BlockPos(x, 0, z), floor);
         CarbuncleEntity c = h.spawn(ScpRegistry.CARBUNCLE.get(), new Vec3(1.5, 1, 1.5));
         ServerLevel level = h.getLevel();
@@ -46,7 +47,7 @@ public final class MutationTriggerGameTest {
         return c;
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "specimen_cell")
     public static void aLushCaveGivesTheFungalForm(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         BlockPos from = h.absolutePos(new BlockPos(0, 0, 0));
@@ -66,7 +67,7 @@ public final class MutationTriggerGameTest {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "specimen_cell")
     public static void fouledGroundGivesTheTaintedForm(GameTestHelper h) {
         Optional<Block> fouled = BuiltInRegistries.BLOCK.getTag(TAINTED_GROUND)
                 .flatMap(set -> set.stream().findFirst()).map(Holder::value);
@@ -82,7 +83,7 @@ public final class MutationTriggerGameTest {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "specimen_cell")
     public static void plainStoneGivesThePlainForm(GameTestHelper h) {
         CarbuncleEntity c = spawnOn(h, Blocks.STONE);
         if (!c.mutationId().isEmpty()) {
