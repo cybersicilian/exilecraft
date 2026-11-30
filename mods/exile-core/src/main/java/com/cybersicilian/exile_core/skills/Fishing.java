@@ -62,6 +62,7 @@ public final class Fishing {
     public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(Fishing::onFished);
         FishRelease.init(modBus);
+        FishingPerks.init();
         if (ModList.get().isLoaded(TIDE)) modBus.addListener(Fishing::sendGates);
     }
 
