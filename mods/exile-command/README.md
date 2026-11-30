@@ -74,7 +74,7 @@ A unit with no order does its role's work (`role/`); an order always wins, and r
 | Role | Default for | Work | From the stores |
 | --- | --- | --- | --- |
 | Mender | builder, mechanic | Puts back blocks a mob or an explosion took out of a town, as they were | The block |
-| Hauler | farmer, herder, fisher, miner | Carries loose items in town home into the stores | (stores them) |
+| Hauler | farmer, butcher, fisher, miner | Carries loose items in town home into the stores | (stores them) |
 | Guard | smith, iron golems | Walks between home and the town centre, fights what it sees | Nothing |
 | Medic | scribe | Heals hurt units and players | One food each |
 | Civilian | everyone else | Its own routine | Nothing |

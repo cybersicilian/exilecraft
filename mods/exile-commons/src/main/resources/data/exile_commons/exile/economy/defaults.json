@@ -112,12 +112,26 @@
       "min_tier": "town",
       "tag": "exile_commons:commodities/create_parts"
     },
-    "tinkers_parts": {
+    "armor_parts": {
       "base_value": 150,
       "daily_use": 0.02,
       "food": false,
       "min_tier": "town",
-      "tag": "exile_commons:commodities/tinkers_parts"
+      "tag": "exile_commons:commodities/armor_parts"
+    },
+    "blade_parts": {
+      "base_value": 150,
+      "daily_use": 0.02,
+      "food": false,
+      "min_tier": "town",
+      "tag": "exile_commons:commodities/blade_parts"
+    },
+    "arrow_parts": {
+      "base_value": 30,
+      "daily_use": 0.05,
+      "food": false,
+      "min_tier": "hamlet",
+      "tag": "exile_commons:commodities/arrow_parts"
     },
     "flasks": {
       "base_value": 200,
@@ -154,15 +168,6 @@
       "product": "grain",
       "output": 3,
       "inputs": {},
-      "skill": "farming"
-    },
-    "herder": {
-      "work_room": "farmhouse",
-      "product": "meat",
-      "output": 1.5,
-      "inputs": {
-        "grain": 0.5
-      },
       "skill": "farming"
     },
     "fisher": {
@@ -276,7 +281,7 @@
     },
     "fletcher": {
       "work_room": "workshop",
-      "product": "tools",
+      "product": "arrow_parts",
       "output": 0.5,
       "inputs": {
         "timber": 1
@@ -294,7 +299,7 @@
     },
     "armorer": {
       "work_room": "workshop",
-      "product": "tinkers_parts",
+      "product": "armor_parts",
       "output": 0.4,
       "inputs": {
         "ingots": 1
@@ -303,7 +308,7 @@
     },
     "weaponsmith": {
       "work_room": "workshop",
-      "product": "tinkers_parts",
+      "product": "blade_parts",
       "output": 0.4,
       "inputs": {
         "ingots": 1,

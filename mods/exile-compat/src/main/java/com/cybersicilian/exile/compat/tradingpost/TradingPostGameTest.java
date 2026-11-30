@@ -95,11 +95,11 @@ public final class TradingPostGameTest {
     private static TownspersonEntity walker(GameTestHelper helper, SettlementData.Town town, BlockPos at) {
         ServerLevel level = helper.getLevel();
         Townsperson person = new Townsperson(UUID.randomUUID(), null);
-        person.profession = "herder";
+        person.profession = "butcher";
         town.settlement.people.add(person);
         TownspersonEntity e = CommonsRegistries.TOWNSPERSON.get().create(level);
         e.setUUID(person.id);
-        e.setOutfit("herder");
+        e.setOutfit("butcher");
         e.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0F, 0F);
         e.setHome(at);
         level.addFreshEntity(e);

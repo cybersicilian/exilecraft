@@ -17,14 +17,6 @@
       "#c:is_desert"
     ]
   },
-  "herder": {
-    "poi": [
-      "minecraft:shepherd",
-      "minecraft:butcher"
-    ],
-    "held": "minecraft:lead",
-    "villagers": []
-  },
   "shepherd": {
     "poi": [
       "minecraft:shepherd"

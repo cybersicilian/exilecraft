@@ -31,23 +31,22 @@ No requirement but a bedroom and the work site. Every one sells its product and 
 | Fisher | Barrel | fish | ocean or river, cook | desert |
 | Butcher | Smoker | meat | cook, farmer | shepherd |
 | Mason | Stonecutter | stone | mountains, toolsmith | swamp |
-| Toolsmith | Smithing Table | tools | mason, armorer | scribe |
-| Armorer | Exile Core Blast Furnace | Tinkers parts | weaponsmith, toolsmith | cleric |
-| Weaponsmith | Grindstone | Tinkers parts | armorer, fletcher | scribe |
+| Toolsmith | Smithing Table | tools (and Tinkers tool heads, handles, bindings) | mason, armorer | scribe |
+| Armorer | Exile Core Blast Furnace | armour plates and maille | weaponsmith, toolsmith | cleric |
+| Weaponsmith | Grindstone | blades and hilts | armorer, fletcher | scribe |
 | Tailor | Exile Core Cauldron | cloth | shepherd | butcher |
-| Fletcher | Fletching Table | tools | forest, weaponsmith | desert |
+| Fletcher | Fletching Table | arrow and bow parts | forest, weaponsmith | desert |
 | Scribe | Lectern | paper | cartographer, cleric | toolsmith, weaponsmith |
 | Cartographer | Cartography Table | deeds | scribe, beach | underground |
 | Cleric | Exile Core Alchemy Bench | flasks | scribe, snowy land | weaponsmith |
 
 The vanilla blast furnace, cauldron and brewing stand are cut, so the armorer, tailor and cleric work at the Exile
-Core blocks that replaced them (Commons registers them as work sites). Commons' own trades (miner, smith, herder,
+Core blocks that replaced them (Commons registers them as work sites). Commons' own trades (miner, smith,
 cook, mechanic, builder) aren't core: they come as ordinary hands and take the job when it pays.
 
-**Open collisions** (README rules 1 and 2, #701): toolsmith and fletcher both sell `tools`, armorer and weaponsmith
-both sell `tinkers_parts`, and Commons' herder and the butcher both make meat from grain. Default when it is taken
-up: split the Tinkers parts by kind (tool heads to the toolsmith, armour plates to the armorer, blades to the
-weaponsmith, arrow parts to the fletcher) and fold the herder into the butcher.
+No two trades sell the same commodity (README rules 1 and 2, #701): Tinkers parts are split by kind into `tools`,
+`armor_parts`, `blade_parts` and `arrow_parts`, and Commons' old herder is folded into the butcher (a saved herder
+loads as a butcher).
 
 ## Specialists
 

@@ -120,7 +120,7 @@ public final class TownShopGameTest {
 
     @GameTest(template = "empty")
     public static void aHerderSellsMeatAndBuysGrainAtTheMarketsPrices(GameTestHelper helper) {
-        Shop1 s = shop(helper, "herder");
+        Shop1 s = shop(helper, "butcher");
         Item meat = goods("meat"), grain = goods("grain");
         ServerPlayer p = customer(helper, 10_000);
         MerchantOffers offers = s.entity().getOffers();
@@ -172,7 +172,7 @@ public final class TownShopGameTest {
 
     @GameTest(template = "empty")
     public static void aHostileCustomerFindsTheShopSoldOut(GameTestHelper helper) {
-        Shop1 s = shop(helper, "herder");
+        Shop1 s = shop(helper, "butcher");
         ServerPlayer p = customer(helper, 10_000);
         for (int i = 0; i < 5; i++) s.person().feel(p.getUUID(), Relationship.Event.HARMED);
         MerchantOffers offers = s.entity().getOffers();
@@ -186,7 +186,7 @@ public final class TownShopGameTest {
     /** Hygiene (#909): a grimy customer pays more for the same meat; grimy and sick, the herder won't serve them. */
     @GameTest(template = "empty")
     public static void aGrimyCustomerPaysMoreAndAGrimySickOneIsTurnedAway(GameTestHelper helper) {
-        Shop1 s = shop(helper, "herder");
+        Shop1 s = shop(helper, "butcher");
         Item meat = goods("meat");
         ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), GRIMY);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);

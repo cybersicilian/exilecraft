@@ -32,10 +32,14 @@ public record Profession(String id, RoomType workRoom, String product, double ou
         return com.cybersicilian.exile.rules.XpCurve.levelForXp(xp);
     }
 
+    /** A saved trade under its current id: the herder folded into the butcher (#701). */
+    public static String renamed(String id) {
+        return "herder".equals(id) ? "butcher" : id;
+    }
+
     public static Map<String, Profession> defaults() {
         return Map.of(
                 "farmer", new Profession("farmer", RoomType.FARMHOUSE, "grain", 3.0, Map.of(), "farming"),
-                "herder", new Profession("herder", RoomType.FARMHOUSE, "meat", 1.5, Map.of("grain", 0.5), "farming"),
                 "fisher", new Profession("fisher", RoomType.FARMHOUSE, "fish", 1.5, Map.of(), "farming"),
                 "cook", new Profession("cook", RoomType.KITCHEN, "meals", 3.0,
                         Map.of("grain", 0.5, "meat", 0.25), "cooking"),

@@ -5,7 +5,7 @@
     "builder": "mender",
     "mechanic": "mender",
     "farmer": "hauler",
-    "herder": "hauler",
+    "butcher": "hauler",
     "fisher": "hauler",
     "miner": "hauler",
     "smith": "guard",

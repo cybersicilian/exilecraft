@@ -474,7 +474,7 @@ public final class SettlementData extends SavedData {
         for (Tag raw : tag.getList("people", Tag.TAG_COMPOUND)) {
             CompoundTag pt = (CompoundTag) raw;
             Townsperson p = new Townsperson(pt.getUUID("id"), pt.contains("specialist") ? pt.getString("specialist") : null);
-            p.profession = pt.contains("profession") ? pt.getString("profession") : null;
+            p.profession = pt.contains("profession") ? com.cybersicilian.exile_commons.town.Profession.renamed(pt.getString("profession")) : null;
             p.spawnPending = pt.getBoolean("spawnPending");
             p.housed = pt.getBoolean("housed");
             p.founder = pt.getBoolean("founder");

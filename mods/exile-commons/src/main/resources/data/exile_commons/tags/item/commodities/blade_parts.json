@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tconstruct:small_blade",
+      "required": false
+    },
+    {
+      "id": "tconstruct:broad_blade",
+      "required": false
+    },
+    {
+      "id": "tconstruct:tough_handle",
+      "required": false
+    }
+  ]
+}
