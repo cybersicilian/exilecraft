@@ -1787,3 +1787,12 @@ cut or moved rows in the ledger; check_holes adds no hole.
 14. **Asphalt.** Diesel's crude-oil asphalt block is the one mix; D&D's mix is off and its colours take Diesel's block
     through `#dndesires:asphalts`.
 15. **Drying racks.** Already done: Petrolpark's rack is off; Twilight's stays.
+
+
+## museum prestige (#756)
+
+1. **A donation is a trophy hung inside a room the rules type as a museum** (`RoomsAt.typeNear`, one scan when it is
+   hung). Hung anywhere else in town it still wards, but is no exhibit.
+2. **Each species counts once, for good.** A second exhibit of a species adds nothing, and taking one down does not
+   take the donation back (`Settlement.exhibited`, `prestige()`). Prestige has no reader yet; the inspiration doc's
+   use (an arrival condition for some residents) comes with the first resident that asks for it.

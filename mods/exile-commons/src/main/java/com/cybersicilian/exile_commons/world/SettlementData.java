@@ -418,6 +418,9 @@ public final class SettlementData extends SavedData {
             trophies.add(tt);
         });
         tag.put("trophies", trophies);
+        ListTag exhibited = new ListTag();
+        s.exhibited.forEach(sp -> exhibited.add(StringTag.valueOf(sp)));
+        tag.put("exhibited", exhibited);
         return tag;
     }
 
@@ -478,6 +481,7 @@ public final class SettlementData extends SavedData {
             BlockPos at = BlockPos.of(tt.getLong("pos"));
             s.ward.mount(tt.getString("species"), new Pos(at.getX(), at.getY(), at.getZ()));
         }
+        for (Tag sp : tag.getList("exhibited", Tag.TAG_STRING)) s.exhibited.add(sp.getAsString());
         return t;
     }
 

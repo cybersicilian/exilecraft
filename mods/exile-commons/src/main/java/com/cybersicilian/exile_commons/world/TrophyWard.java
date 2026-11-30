@@ -4,6 +4,8 @@ import com.cybersicilian.exile_core.cue.Cue;
 
 import com.cybersicilian.exile.rules.Pos;
 import com.cybersicilian.exile.rules.hunt.Ward;
+import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.room.RoomsAt;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_core.api.ExileServices;
 import com.cybersicilian.exile_core.hunt.HuntTrophies;
@@ -94,6 +96,8 @@ public final class TrophyWard {
         Optional<SettlementData.Town> town = data.townAt(level, pos);
         town.ifPresent(t -> {
             t.settlement.ward.mount(species.get().toString(), pos(pos));
+            // One room scan, on hanging only: a trophy hung in a museum is also a donation (#756).
+            if (RoomsAt.typeNear(level, pos).orElse(null) == RoomType.MUSEUM) t.settlement.exhibit(species.get().toString());
             changed(data);
         });
         if (by != null) {
