@@ -32,14 +32,20 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class IronsDeckChecks {
     private IronsDeckChecks() {}
 
-    /** Every Iron's spell cast since the last {@link #clear}, by id, after all listeners. */
-    private static final List<String> CAST = new ArrayList<>();
+    /**
+     * Every Iron's spell each caster cast since their {@link #clear}, by id, after all listeners. Kept per caster:
+     * tests in one batch run side by side, and one shared list mixed their casts (#785's run).
+     */
+    private static final java.util.Map<java.util.UUID, List<String>> CAST = new java.util.HashMap<>();
 
     static {
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (SpellOnCastEvent e) -> CAST.add(e.getSpellId()));
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (SpellOnCastEvent e) ->
+                CAST.computeIfAbsent(e.getEntity().getUUID(), k -> new ArrayList<>()).add(e.getSpellId()));
     }
 
-    private static void clear() { CAST.clear(); }
+    private static void clear(ServerPlayer p) { CAST.remove(p.getUUID()); }
+
+    private static List<String> cast(ServerPlayer p) { return CAST.getOrDefault(p.getUUID(), List.of()); }
 
     private static void fill(ServerPlayer p) { Spellcraft.body().addMana(p, Spellcraft.body().maxMana(p)); }
 
@@ -90,7 +96,7 @@ public final class IronsDeckChecks {
         expectTrue(!read.isCanceled(), "anyone can read a scroll, whatever its circle");
 
         fill(p);
-        clear();
+        clear(p);
         ItemStack twin = DeckItems.deckCard(DeckCard.TWIN);
         ItemStack w = wand(DeckItems.deckCard(DeckCard.TRIPLE),
                 twin.copy(), scroll(bolt, 1), scroll(bolt, 1),
@@ -99,7 +105,7 @@ public final class IronsDeckChecks {
         DeckRuntime.Played r = DeckRuntime.play(p, w, ROOMY);
         expectTrue(low + 4 >= 5, "the nested deck reaches circle 5: " + (low + 4));
         expectTrue(r.outcome() == DeckRuntime.Outcome.BEYOND, "a wand's circle-" + (low + 4) + " cast is refused: " + r);
-        expectTrue(CAST.isEmpty(), "nothing went off: " + CAST);
+        expectTrue(cast(p).isEmpty(), "nothing went off: " + cast(p));
         expect(0, w.getOrDefault(DeckItems.STATE.get(), DeckItems.State.TOP).cursor(), "the deck didn't move on");
 
         if (low == 1) {
@@ -116,11 +122,11 @@ public final class IronsDeckChecks {
         AbstractSpell bolt = SpellRegistry.FIREBOLT_SPELL.get(), icicle = SpellRegistry.ICICLE_SPELL.get();
         ItemStack w = wand(DeckItems.deckCard(DeckCard.TWIN), scroll(bolt, 1), scroll(icicle, 1));
         fill(p);
-        clear();
+        clear(p);
         DeckRuntime.Played r = DeckRuntime.play(p, w, DeckRuntime.TEST_WAND);
         expectTrue(r.outcome() == DeckRuntime.Outcome.CAST, "the wand cast: " + r);
         expect(2, r.fired(), "payloads that went off");
-        expectTrue(CAST.equals(List.of(bolt.getSpellId(), icicle.getSpellId())), "Firebolt then Icicle went off: " + CAST);
+        expectTrue(cast(p).equals(List.of(bolt.getSpellId(), icicle.getSpellId())), "Firebolt then Icicle went off: " + cast(p));
         expectTrue(r.recharge(), "the whole deck was played, so the wand recharges");
         DeckItems.State st = w.get(DeckItems.STATE.get());
         expectTrue(st != null && st.cursor() == 0 && st.cycle() == 1, "the deck is back at the top, once round: " + st);
@@ -141,12 +147,12 @@ public final class IronsDeckChecks {
         p.setYRot(0);
         p.setXRot(-30);
         fill(p);
-        clear();
+        clear(p);
         DeckRuntime.Played r = DeckRuntime.play(p, w, DeckRuntime.TEST_WAND);
         expect(1, r.fired(), "only the carrier went off at once");
-        expectTrue(CAST.equals(List.of(bolt.getSpellId())), "Firebolt went off: " + CAST);
+        expectTrue(cast(p).equals(List.of(bolt.getSpellId())), "Firebolt went off: " + cast(p));
         h.runAfterDelay(Follows.BEAT + 2, () -> {
-            expectTrue(CAST.equals(List.of(bolt.getSpellId(), icicle.getSpellId())), "Icicle followed a beat later: " + CAST);
+            expectTrue(cast(p).equals(List.of(bolt.getSpellId(), icicle.getSpellId())), "Icicle followed a beat later: " + cast(p));
             h.succeed();
         });
     }
