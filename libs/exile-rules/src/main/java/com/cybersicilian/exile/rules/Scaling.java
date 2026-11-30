@@ -34,6 +34,14 @@ public final class Scaling {
         return perUnit * (1 + cfg.bossExtraPerPlayer() * (Math.max(1, players) - 1));
     }
 
+    /**
+     * Health factor for a boss tuned for one player, fought by a party: 1 + extra x (players - 1), so four
+     * players face 3.25x at the default 0.75. Used for third-party bosses that have no scaling of their own.
+     */
+    public static double partyHealthFactor(int players, RulesConfig cfg) {
+        return 1 + cfg.bossExtraPerPlayer() * (Math.max(1, players) - 1);
+    }
+
     /** The act whose band contains this level (the lowest such act). */
     public static int actForLevel(int level) {
         for (int act = 0; act < ACT_BANDS.length; act++) if (level <= ACT_BANDS[act][1]) return act;

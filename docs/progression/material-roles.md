@@ -70,6 +70,7 @@ Status key:
 | Verdigris (copper carbonate) | 3 | Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |
 | Amethyst bronze | 3 | The amethyst broadhead: crystal shards stay in a foe and the next hit bursts them (#541); the emerald reinforcement cast | gear | ok (#541) |
 | Resonium | 3 | The source of Resonance | magic | ok |
+| Neodymium | 3 | Polarity: magnets push or pull up to 27 metal blocks; the Magnetic Caves' crystals supply it (Alex's Caves, depths) | world | ok (#621) |
 | Acids and lye | 3 | Reagents: leaching, tanning, soap | alchemy | ok |
 | Steel | 4 | The one metal that quenches, tempers and folds (Damascus) | gear | restated |
 | Scorchsteel | 4 | Harder on what burns (Scorching) | gear | C5 |
@@ -122,7 +123,7 @@ Status key:
 | Enderitium (Legendary Monsters) | 8 | None: a stat tier of End tools | - | cut for platinum (2026-11-29): ore feature off, recipes off, drops become platinum (bosses family) |
 | Enderite (outer-End ore) | 8 | Displace: a melee lunge ends behind the target; an arrow pulls the target to you | gear | ok (#541) |
 | Ender slime | 8 | Ender-themed, no verb set | gear | open (C9) |
-| Manasteel, terrasteel, elementium (Botania) | 3-6 | Mana's metals, used only inside Botania's chain | magic | ok, to check with the botania family |
+| Manasteel, terrasteel, elementium (Botania) | 4-6 | Mana's metals inside Botania's chain; as Exile Tinkers materials (#766) manasteel's wear is paid from carried mana (Manaborne), a full terrasteel swing sends the Terra Blade's beam (Terra Beam), elementium raises the pixie chance (Pixie Kin) | magic, gear | ok |
 | Invar (CelesTech) | 9 | CelesTech's own Fe-Ni ingot (`c:ingots/invar`), in the security console | machine | open (C10) |
 | Jade (Goety) | 5 | The soul gem: Goety's foci and soul vessels, in emerald's place (rule 8) | magic | ok |
 | Cursed metal (Goety) | 5 | Binds a servant: cursed cages, bars and golem cores | magic | ok |

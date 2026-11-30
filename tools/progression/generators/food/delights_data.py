@@ -123,14 +123,12 @@ def vinery(IX):
              notes="Wine never spoils; it ages on the bottle (Vinery's verb)" + ("; ingredient by tag" if tagged else ""))
     for w, src in (("cherry_wine", "red juice, cherries"), ("bolvar_wine", "red taiga juice, honey, cherries"),
                    ("lilitu_wine", "red savanna juice, honey, cherries")):
-        dish(f"vinery:{w}", 1, "barrel", src + " (cherries: hook)", food(180, 6, 0, 0, 1, "cooked", "never"),
-             change="hook", repl="Dynamic Trees cherry leaves drop vinery:cherry (nature family)",
-             notes="Vinery's cherry trees are off (Dynamic Trees owns trees), so cherries need a new source")
-    dish("vinery:bottle_mojang_noir", 1, "barrel", "red juice, honey, cherries, red wine (cherries: hook)",
-         food(220, 7, 0, 0, 1, "complex", "never"), change="hook",
-         repl="Dynamic Trees cherry leaves drop vinery:cherry (nature family)",
+        dish(f"vinery:{w}", 1, "barrel", src, food(180, 6, 0, 0, 1, "cooked", "never"), change="gate",
+             notes="Cherries come from Dynamic Trees cherry leaves (#621); Vinery's own cherry trees are off")
+    dish("vinery:bottle_mojang_noir", 1, "barrel", "red juice, honey, cherries, red wine",
+         food(220, 7, 0, 0, 1, "complex", "never"), change="config", mech="config",
          notes="Its experience effect is off in config (rule 8: no vanilla XP)")
-    dish("vinery:jellie_wine", 1, "barrel", "white juice, clark, chenet and bolvar wine (bolvar: cherries, hook)",
+    dish("vinery:jellie_wine", 1, "barrel", "white juice, clark, chenet and bolvar wine",
          food(220, 7, 0, 0, 1, "complex", "never"), change="recipe", mech="datapack",
          notes="Recipe took apple wine (merged into cider); now clark wine, the other white grape wine")
     REWRITE["vinery:wine_fermentation/jellie_wine"] = [({"item": "vinery:apple_wine"}, {"item": "vinery:clark_wine"})]
@@ -158,14 +156,13 @@ def vinery(IX):
         L(V, f"vinery:{i}", 1, "Item with no recipe in this version", "hide", notes="Never obtainable")
     for i in ("loam", "loam_slab", "loam_stairs"):
         L(V, f"vinery:{i}", 0, "Named in the lang file only; not registered in 1.5.6", "hide", kind="block")
-    # cherries (trees off): hook
-    dish("vinery:cherry", 1, "forage", "Vinery cherry trees are off; Dynamic Trees cherry leaves (request)",
-         food(50, 3, 0, 0, 5, "raw", "fruit"), change="hook", repl="Dynamic Trees cherry leaves drop vinery:cherry (nature family)",
-         notes="In #c:berries")
-    dish("vinery:rotten_cherry", 1, "forage", "a cherry left too long", food(20, 1, 0, 0, 0, "raw", "fruit", poison=0.6),
-         change="hook", repl="Dynamic Trees cherry leaves drop vinery:cherry (nature family)")
-    L(V, "vinery:cherry_bag", 1, "Nine cherries", "hook", "exile:workbench", "construction", 5, kind="block",
-      repl="Dynamic Trees cherry leaves drop vinery:cherry (nature family)", notes="Crop storage block, like the grape bags")
+    # cherries: Vinery's trees are off, so Dynamic Trees cherry leaves drop them (#621, the pack's loot table override)
+    dish("vinery:cherry", 1, "forage", "Dynamic Trees cherry leaves (cherry groves); Vinery's own cherry trees are off",
+         food(50, 3, 0, 0, 5, "raw", "fruit"), change="loot", mech="datapack",
+         notes="In #c:berries. dynamictrees:trees/leaves/cherry gains a cherry pool (2% per leaf, more with Fortune)")
+    dish("vinery:rotten_cherry", 1, "forage", "a cherry left too long", food(20, 1, 0, 0, 0, "raw", "fruit", poison=0.6))
+    L(V, "vinery:cherry_bag", 1, "Nine cherries", "keep", "exile:workbench", "construction", 5, kind="block",
+      notes="Crop storage block, like the grape bags")
     L(V, "vinery:*grape_bag", 0, "Nine grapes at the workbench", "keep", "exile:workbench", "construction", 1, kind="block",
       notes="Crop storage blocks (Quark has crop crates but no grape crate); ask #c:storage_blocks/grape")
     L(V, "vinery:apple_bag", 0, "Merged", "merge", mech="datapack", repl="quark:apple_crate", kind="block",

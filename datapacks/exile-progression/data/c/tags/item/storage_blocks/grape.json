@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "vinery:red_grape_bag",
+      "required": false
+    },
+    {
+      "id": "vinery:red_savanna_grape_bag",
+      "required": false
+    },
+    {
+      "id": "vinery:red_taiga_grape_bag",
+      "required": false
+    },
+    {
+      "id": "vinery:red_jungle_grape_bag",
+      "required": false
+    },
+    {
+      "id": "vinery:white_grape_bag",
+      "required": false
+    },
+    {
+      "id": "vinery:white_savanna_grape_bag",
+      "required": false
+    },
+    {
+      "id": "vinery:white_taiga_grape_bag",
+      "required": false
+    },
+    {
+      "id": "vinery:white_jungle_grape_bag",
+      "required": false
+    }
+  ]
+}

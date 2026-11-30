@@ -1,15 +1,7 @@
 {
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "bellsandwhistles:metro_casing"
-    },
-    {
-      "tag": "c:glass_blocks"
+      "type": "neoforge:false"
     }
-  ],
-  "result": {
-    "count": 6,
-    "id": "bellsandwhistles:metro_window"
-  },
-  "type": "minecraft:crafting_shapeless"
+  ]
 }

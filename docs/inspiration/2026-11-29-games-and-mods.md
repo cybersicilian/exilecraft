@@ -27,6 +27,18 @@ TerraFirmaCraft, Valheim, RimWorld, Stardew Valley, Satisfactory and Factorio. T
   - The Curios users still work through the layer: Iron's Spells, Apotheosis, ParCool, AE2 wireless terminals, Create Big Cannons and the Ornithopter Glider. The layer doesn't yet implement Curios' active states or `ICurioSlotExtension`.
 - **Not yet booted to a world.** `main` itself no longer reaches `Done`: Create's sequenced-assembly parser fails at datapack load (#308). A control boot without the new mods fails the same way.
 
+## Settled by agents (2026-11-29, #274)
+
+Ian handed the rows still open to agents under the design rules (lean over elaborate). The reasons are in
+`docs/progression/DESIGN-CALLS.md` § "games-and-mods wave, the rows left open"; each In and Try row gets an issue.
+
+| Part | In | Try | Out |
+| --- | --- | --- | --- |
+| 1 (ideas) | 9 thermals and lightning; 5 goes to the Reaches (#434); 3, 7 and 11 were already in (#321, #365, Chalk) | | 1, 2, 4, 6, 8, 10 |
+| 2 | Chalk, Create: Train Perspective | | Comforts, Create: Sound of Steam, Mutant Monsters, Shoulder Surfing Reloaded, LambDynamicLights, Snow! Real Magic!, Camera Overhaul, Simple Clouds |
+| 4 | Fairy Lighting, Snow Under Trees, Mouse Tweaks, Simple Backups (Bedspreads is pinned) | Mannequins | Spawn Animations |
+| 5 | Banner Flags, Fast Item Frames, Better Clouds | Nyf's Spiders | Dark Paintings, YUNG's Menu Tweaks |
+
 ## Shortlist: most value for the work
 
 1. **Tide 2 as the fishing engine.** It answers the Fishing tab's open question, and Frontier ships data instead of building fishing from scratch.

@@ -3329,169 +3329,9 @@
       "change": "hide"
     },
     {
-      "id": "delightfulcreators:apple_cider_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "delightfulcreators:apple_cider_bucket",
       "act": -1,
       "change": "cut"
-    },
-    {
-      "id": "delightfulcreators:baked_cod_stew_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:baked_cod_stew_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:beef_stew_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:beef_stew_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:beetroot_soup_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:beetroot_soup_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:bone_broth_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:bone_broth_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:chicken_soup_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:chicken_soup_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:cooked_rice_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:cooked_rice_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:dog_food_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:dog_food_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:fish_stew_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:fish_stew_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:glow_berry_custard_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:glow_berry_custard_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:hot_cocoa_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
     },
     {
       "id": "delightfulcreators:hot_cocoa_bucket",
@@ -3655,134 +3495,6 @@
       "skill": "engineering",
       "level": 15,
       "station": "exile:workbench"
-    },
-    {
-      "id": "delightfulcreators:melon_juice_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:melon_juice_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:mushroom_stew_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:mushroom_stew_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:noodle_soup_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:noodle_soup_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:pumpkin_soup_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:pumpkin_soup_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:rabbit_stew_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:rabbit_stew_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:ratatouille_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:ratatouille_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:tomato_sauce_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:tomato_sauce_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:vegetable_soup_block",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "delightfulcreators:vegetable_soup_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
     },
     {
       "id": "dustydecorations:bratwurst_hot_dog",
@@ -6277,66 +5989,10 @@
       "station": "exile:carpentry_bench"
     },
     {
-      "id": "fruitsdelight:apple_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:apple_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:apple_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:apple_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:apple_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:apple_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:apple_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:apple_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:apple_leaves",
@@ -6356,22 +6012,6 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:baked_durian",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:baked_pear",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:bayberry",
       "act": 0,
       "change": "keep",
@@ -6379,74 +6019,10 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:bayberry_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:bayberry_cookie",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:bayberry_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:bayberry_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:bayberry_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:bayberry_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:bayberry_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:bayberry_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:bayberry_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:bayberry_leaves",
@@ -6460,22 +6036,6 @@
       "skill": "farming",
       "level": 10,
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:bayberry_soup",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:bellini_cocktail",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:blueberry",
@@ -6492,98 +6052,10 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:blueberry_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:blueberry_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:blueberry_custard",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:blueberry_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:blueberry_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:blueberry_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:blueberry_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:blueberry_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:blueberry_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:blueberry_muffin",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:bowl_of_pineapple_fried_rice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:chorus_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:chorus_jam",
@@ -6602,38 +6074,6 @@
       "station": "exile:kitchen"
     },
     {
-      "id": "fruitsdelight:chorus_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:chorus_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:chorus_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:chorus_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:cranberry",
       "act": 0,
       "change": "merge"
@@ -6644,97 +6084,9 @@
       "change": "merge"
     },
     {
-      "id": "fruitsdelight:cranberry_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:cranberry_cookie",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:cranberry_crate",
       "act": 0,
       "change": "merge"
-    },
-    {
-      "id": "fruitsdelight:cranberry_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:cranberry_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:cranberry_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:cranberry_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:cranberry_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:cranberry_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:cranberry_muffin",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:dried_persimmon",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:dummy_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:durian",
@@ -6744,94 +6096,14 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:durian_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:durian_flesh",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:durian_helmet",
       "act": -1,
       "change": "cut"
     },
     {
-      "id": "fruitsdelight:durian_helmet_base",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:durian_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:durian_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:durian_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:durian_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:durian_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:durian_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:durian_leaves",
       "act": 0,
       "change": "loot"
-    },
-    {
-      "id": "fruitsdelight:durian_pie",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:durian_sapling",
@@ -6842,35 +6114,11 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:durian_shell",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:fig",
       "act": 0,
       "change": "keep",
       "skill": "farming",
       "level": 1
-    },
-    {
-      "id": "fruitsdelight:fig_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:fig_chicken_stew",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:fig_crate",
@@ -6879,73 +6127,9 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:fig_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:fig_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:fig_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:fig_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:fig_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:fig_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:fig_leaves",
       "act": 0,
       "change": "loot"
-    },
-    {
-      "id": "fruitsdelight:fig_pudding",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:fig_pudding_slice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:fig_sapling",
@@ -6956,70 +6140,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:fig_tart",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:glowberry_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:glowberry_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:glowberry_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:glowberry_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:glowberry_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:glowberry_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:glowberry_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:hamimelon",
       "act": 0,
       "change": "keep",
@@ -7027,99 +6147,11 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:hamimelon_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hamimelon_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hamimelon_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hamimelon_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hamimelon_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hamimelon_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hamimelon_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hamimelon_juice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hamimelon_popsicle",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:hamimelon_seeds",
       "act": 0,
       "change": "keep",
       "skill": "farming",
       "level": 1
-    },
-    {
-      "id": "fruitsdelight:hamimelon_shaved_ice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hamimelon_slice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:hamimelon_stem",
@@ -7136,79 +6168,15 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:hawberry_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:hawberry_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:hawberry_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hawberry_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hawberry_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hawberry_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hawberry_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hawberry_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:hawberry_leaves",
       "act": 0,
       "change": "loot"
-    },
-    {
-      "id": "fruitsdelight:hawberry_roll",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:hawberry_sapling",
@@ -7219,51 +6187,11 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:hawberry_sheet",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hawberry_stick",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:hawberry_tea",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:jam_bread",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:kiwi",
       "act": 0,
       "change": "keep",
       "skill": "farming",
       "level": 1
-    },
-    {
-      "id": "fruitsdelight:kiwi_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:kiwi_crate",
@@ -7272,73 +6200,9 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:kiwi_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:kiwi_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:kiwi_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:kiwi_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:kiwi_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:kiwi_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:kiwi_juice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:kiwi_leaves",
       "act": 0,
       "change": "loot"
-    },
-    {
-      "id": "fruitsdelight:kiwi_popsicle",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:kiwi_sapling",
@@ -7356,82 +6220,10 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:lemon_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lemon_cookie",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:lemon_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:lemon_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lemon_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lemon_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lemon_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lemon_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lemon_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lemon_juice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:lemon_seeds",
@@ -7441,35 +6233,11 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:lemon_slice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lemon_tart",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:lemon_tree",
       "act": 0,
       "change": "keep",
       "skill": "farming",
       "level": 1
-    },
-    {
-      "id": "fruitsdelight:lemonade_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:lychee",
@@ -7479,82 +6247,10 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:lychee_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lychee_cherry_tea",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lychee_chicken",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:lychee_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:lychee_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lychee_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lychee_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lychee_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lychee_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:lychee_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:lychee_leaves",
@@ -7577,87 +6273,15 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:mango_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:mango_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:mango_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mango_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mango_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mango_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mango_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mango_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:mango_leaves",
       "act": 0,
       "change": "loot"
-    },
-    {
-      "id": "fruitsdelight:mango_milkshake",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mango_salad",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:mango_sapling",
@@ -7668,14 +6292,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:mango_tea",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:mangosteen",
       "act": 0,
       "change": "keep",
@@ -7683,74 +6299,10 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:mangosteen_cake",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mangosteen_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:mangosteen_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:mangosteen_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mangosteen_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mangosteen_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mangosteen_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mangosteen_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:mangosteen_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:mangosteen_leaves",
@@ -7766,91 +6318,11 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:mangosteen_tea",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:melon_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:melon_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:melon_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:melon_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:melon_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:melon_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:melon_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:orange",
       "act": 0,
       "change": "keep",
       "skill": "farming",
       "level": 1
-    },
-    {
-      "id": "fruitsdelight:orange_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:orange_chicken",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:orange_crate",
@@ -7859,73 +6331,9 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:orange_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:orange_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:orange_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:orange_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:orange_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:orange_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:orange_juice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:orange_leaves",
       "act": 0,
       "change": "loot"
-    },
-    {
-      "id": "fruitsdelight:orange_marinated_pork",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:orange_sapling",
@@ -7936,14 +6344,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:orange_slice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:peach",
       "act": 0,
       "change": "keep",
@@ -7951,66 +6351,10 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:peach_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:peach_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:peach_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:peach_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:peach_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:peach_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:peach_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:peach_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:peach_leaves",
@@ -8026,14 +6370,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:peach_tea",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:pear",
       "act": 0,
       "change": "keep",
@@ -8041,74 +6377,10 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:pear_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:pear_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:pear_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pear_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pear_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pear_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pear_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pear_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pear_juice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:pear_leaves",
@@ -8124,14 +6396,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "fruitsdelight:pear_with_rock_sugar",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:persimmon",
       "act": 0,
       "change": "keep",
@@ -8139,74 +6403,10 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:persimmon_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:persimmon_cookie",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:persimmon_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:persimmon_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:persimmon_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:persimmon_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:persimmon_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:persimmon_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:persimmon_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:persimmon_leaves",
@@ -8229,90 +6429,10 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:pineapple_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:pineapple_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "fruitsdelight:pineapple_fried_rice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pineapple_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pineapple_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pineapple_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pineapple_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pineapple_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pineapple_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pineapple_marinated_pork",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:pineapple_pie",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:pineapple_sapling",
@@ -8322,169 +6442,9 @@
       "level": 1
     },
     {
-      "id": "fruitsdelight:pineapple_slice",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "fruitsdelight:potted_apple_sapling",
       "act": -1,
       "change": "cut"
-    },
-    {
-      "id": "fruitsdelight:potted_bayberry_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_durian_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_fig_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_hawberry_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_kiwi_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_lychee_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_mango_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_mangosteen_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_orange_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_peach_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_pear_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:potted_persimmon_sapling",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:sweetberry_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:sweetberry_jam",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:sweetberry_jam_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:sweetberry_jam_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:sweetberry_jello",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:sweetberry_jello_block",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "fruitsdelight:sweetberry_jello_cauldron",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "fruitsdelight:wild_pineapple",
@@ -16626,14 +14586,6 @@
       "change": "cut"
     },
     {
-      "id": "goetydelight:ascension_mooncake",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:attached_ectoplasmic_melon_stem",
       "act": 5,
       "change": "keep",
@@ -16649,41 +14601,9 @@
       "station": "goety:dark_altar"
     },
     {
-      "id": "goetydelight:bear_paw",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:biscat",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:blue_ectoplasmic_sundae",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:blue_marble",
       "act": -1,
       "change": "cut"
-    },
-    {
-      "id": "goetydelight:boat_plate",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:boat_stuffed_roasted_warden_block",
@@ -16694,172 +14614,12 @@
       "station": "goety:dark_altar"
     },
     {
-      "id": "goetydelight:boat_stuffed_roasted_warden_body",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:boat_stuffed_roasted_warden_flank",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:boat_stuffed_roasted_warden_hand",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:boat_stuffed_roasted_warden_head",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:boat_stuffed_roasted_warden_leg",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:boat_stuffed_roasted_warden_meet",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:boat_stuffed_roasted_warden_soup",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:boiling_blood_brew",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:bone_lord_ash_rice",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:bone_lord_ash_rice_block",
       "act": 5,
       "change": "hook",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
-    },
-    {
-      "id": "goetydelight:bowl_of_snap_unholy_tripe",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:braised_bear_paw",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:bream",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:candy_fish",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:cold_leaf_candy",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:cooked_bream",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:cooked_shark_fin",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:corpse_maggot",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:creamy_berry_fish_paste_dumpling_with_chocolate_sauce",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:crisp_biscuit",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:cry_sugar_pack",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:cursed_ingot_knife",
@@ -16890,14 +14650,6 @@
       "id": "goetydelight:dark_knife",
       "act": -1,
       "change": "cut"
-    },
-    {
-      "id": "goetydelight:doll",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:doll/custom_doll",
@@ -17055,38 +14807,6 @@
       "change": "cut"
     },
     {
-      "id": "goetydelight:ectoplasm_jelly",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:ectoplasmic_melon",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:ectoplasmic_melon_block",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:ectoplasmic_melon_salad",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:ectoplasmic_melon_seeds",
       "act": 5,
       "change": "keep",
@@ -17099,38 +14819,6 @@
       "change": "keep",
       "skill": "farming",
       "level": 30
-    },
-    {
-      "id": "goetydelight:eternal_refusal_of_black_meat_soup",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:example_block",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:example_item",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:exotic_breakfast",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:false_proverbs",
@@ -17151,44 +14839,12 @@
       "change": "hide"
     },
     {
-      "id": "goetydelight:forbidden_soup_bun",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:frenzied_fungus_pop_rocks",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:frog_leg_sandwich",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:full_spider_feast",
       "act": 5,
       "change": "hook",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
-    },
-    {
-      "id": "goetydelight:gathering_soul_embryos",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:ghost_farmer_spawn_egg",
@@ -17201,28 +14857,12 @@
       "change": "hide"
     },
     {
-      "id": "goetydelight:grape_slush",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:grass_cutting_focus",
       "act": 5,
       "change": "keep",
       "skill": "channeling",
       "level": 30,
       "station": "goety:dark_altar"
-    },
-    {
-      "id": "goetydelight:grill_frog_leg",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:hidden_pancake",
@@ -17246,14 +14886,6 @@
       "change": "cut"
     },
     {
-      "id": "goetydelight:jungle_salad",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:laowang_focus",
       "act": 5,
       "change": "keep",
@@ -17262,44 +14894,12 @@
       "station": "goety:dark_altar"
     },
     {
-      "id": "goetydelight:lichs_chaos_stew",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:lichs_chaos_stew_block",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:liquid_void_tea_drink",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:love_and_fertility_focus",
       "act": 5,
       "change": "keep",
       "skill": "channeling",
       "level": 30,
       "station": "goety:dark_altar"
-    },
-    {
-      "id": "goetydelight:magic_quartz_cookie",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:marble",
@@ -17370,78 +14970,14 @@
       "station": "goety:dark_altar"
     },
     {
-      "id": "goetydelight:menemen_with_bread",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:menu",
       "act": 5,
       "change": "hide"
     },
     {
-      "id": "goetydelight:metamorphic_scent_fruit",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:metamorphic_scent_grass",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:metamorphic_scent_grass_seeds",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:nether_marble",
       "act": -1,
       "change": "cut"
-    },
-    {
-      "id": "goetydelight:nether_style_fried_egg_sandwich",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:nether_wart_omelette",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:night_heart_pea_soup",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:night_heart_pea_soup_block",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:night_stove",
@@ -17454,60 +14990,12 @@
       "change": "hide"
     },
     {
-      "id": "goetydelight:obsidian_thick_soup",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:ominous_ice_cream",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:ominous_ramune",
       "act": 5,
       "change": "hook",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
-    },
-    {
-      "id": "goetydelight:onion_pork_chop_rice",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:parasitized_warden",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:poached_nether_wart_egg",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:poached_spider_egg",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:pointed_dripmarble",
@@ -17523,52 +15011,12 @@
       "station": "goety:dark_altar"
     },
     {
-      "id": "goetydelight:possible_holy_representative",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:promotion_hard_candy",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:pure_drink",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:quick_growing_seed_popcorn",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:raki",
       "act": 5,
       "change": "hook",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
-    },
-    {
-      "id": "goetydelight:rejected_dark_meat_soup",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:restaurant",
@@ -17584,100 +15032,12 @@
       "station": "goety:dark_altar"
     },
     {
-      "id": "goetydelight:ring_packed_void_gel_jelly",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:roast_laowang",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:roast_laowang_block",
       "act": 5,
       "change": "hook",
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
-    },
-    {
-      "id": "goetydelight:roast_laowang_ear",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:roast_laowang_feet",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:roast_laowang_head",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:roast_laowang_leg",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:roast_spider_egg",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:roasted_corpse_maggots",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:rotten_corpse_maggot_feast",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:rotten_corpse_maggot_feast_block",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:royal_cake",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:royal_cake_block",
@@ -17688,41 +15048,9 @@
       "station": "goety:dark_altar"
     },
     {
-      "id": "goetydelight:ruby_hard_candy",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:ruby_syrup",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:sauce_grilled_candy_fish",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:shade_stove",
       "act": -1,
       "change": "cut"
-    },
-    {
-      "id": "goetydelight:shark_fin",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:shawarma",
@@ -17736,22 +15064,6 @@
       "id": "goetydelight:silt_marble_heavy",
       "act": -1,
       "change": "cut"
-    },
-    {
-      "id": "goetydelight:skull_shot",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:snap_unholy_tripe",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "goetydelight:snap_unholy_tripe_block",
@@ -17775,126 +15087,6 @@
       "change": "cut"
     },
     {
-      "id": "goetydelight:spider_egg_bubble_tea",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:spider_egg_bubble_tea_2",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:stuffed_tall_skull_rice",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:stuffed_tall_skull_rice_block",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:sugar_pack",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:sugar_scepter",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:sundae_of_the_philosophers_potion",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:sunshine_sugar_bun",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:sweet_berry_pudding",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:tainted_drink",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:taiyaki",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:ten_thousand_poison_feast",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:the_box_of_the_dead",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:toxic_meal",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:unholy_sauce",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "goetydelight:venomous_spider_knife",
       "act": -1,
       "change": "cut"
@@ -17906,30 +15098,6 @@
       "skill": "summoning",
       "level": 30,
       "station": "goety:dark_altar"
-    },
-    {
-      "id": "goetydelight:viziers_cookbook",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:void_gel_jelly_block",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "goetydelight:warped_wart_omelette",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
     },
     {
       "id": "incubation:chicken_egg",
@@ -20389,6 +17557,1184 @@
       "change": "keep"
     },
     {
+      "id": "rusticdelight:baked_potato_slices",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "rusticdelight:batter",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_black",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:bell_pepper_black_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_black_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_blue",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:bell_pepper_blue_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_blue_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_green",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:bell_pepper_green_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_green_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_medley",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_orange",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:bell_pepper_orange_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_orange_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_pasta",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_pink",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:bell_pepper_pink_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_pink_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_purple",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:bell_pepper_purple_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_purple_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_red",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:bell_pepper_red_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_red_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_black",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_blue",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_green",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_orange",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_pink",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_purple",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_red",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_white",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_yellow",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_seeds",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:bell_pepper_seeds_bag",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_black",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_blue",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_green",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_orange",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_pink",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_purple",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_red",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_white",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_slice_yellow",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_soup",
+      "act": 1,
+      "change": "recipe",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_white",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:bell_pepper_white_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_white_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_yellow",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:bell_pepper_yellow_block",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_pepper_yellow_crate",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:bell_peppers",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:calamari",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:calamari_crate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:calamari_roll",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:calamari_slice",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:calamari_soup",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_cheesecake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_cheesecake_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_coffee",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_cookie",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_pancake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_pancakes",
+      "act": 1,
+      "change": "recipe",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_roll",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:chocolate_coffee",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:chocolate_pancake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:chocolate_pancakes",
+      "act": 1,
+      "change": "recipe",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:coffee",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:coffee_beans",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:coffee_beans_bag",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:coffee_braised_beef",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:coffee_cheesecake",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:coffee_cheesecake_slice",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:coffee_cookie",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:coffee_pancake",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:coffee_pancakes",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:cooked_calamari",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:cooked_calamari_slice",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:cooking_oil",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:cotton",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:cotton_boll",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:cotton_boll_crate",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:cotton_seeds",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:cotton_seeds_bag",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:dark_bell_pepper_medley",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:dark_bell_pepper_seeds",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:dark_bell_pepper_seeds_bag",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:dark_bell_peppers",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:dark_coffee",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:fried_calamari",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:fried_chicken",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:fried_dough",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:fried_dumplings",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:fried_fish",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:fried_mushrooms",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:fruit_beignet",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:golden_coffee_beans",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:honey_coffee",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:honey_pancake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:honey_pancakes",
+      "act": 1,
+      "change": "recipe",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:milk_coffee",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:pale_bell_pepper_medley",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:pale_bell_pepper_seeds",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:pale_bell_pepper_seeds_bag",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:pale_bell_peppers",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:pancake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:pancakes",
+      "act": 1,
+      "change": "recipe",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:potato_salad",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:potato_slices",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:potted_wild_bell_peppers",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:potted_wild_coffee",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:potted_wild_cotton",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:potted_wild_dark_bell_peppers",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:potted_wild_pale_bell_peppers",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:pumpkin_coffee",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:pumpkin_pancake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:pumpkin_pancakes",
+      "act": 1,
+      "change": "recipe",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:rice_roll_royale",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_black",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_blue",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_green",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_orange",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_pink",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_purple",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_red",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_black",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_blue",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_green",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_orange",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_pink",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_purple",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_red",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_white",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_yellow",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_white",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_yellow",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "minecraft:campfire"
+    },
+    {
+      "id": "rusticdelight:roasted_coffee_beans",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:roasted_coffee_beans_bag",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:spring_rolls",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_black",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_blue",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_green",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_orange",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_pink",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_purple",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_red",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_white",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_yellow",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:sweet_salad",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:syrup",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:syrup_cheesecake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:syrup_cheesecake_slice",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:syrup_coffee",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:syrup_cookie",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:syrup_sandwich",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 5,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:vegetable_pancake",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "farmersdelight:cutting_board"
+    },
+    {
+      "id": "rusticdelight:vegetable_pancakes",
+      "act": 1,
+      "change": "keep",
+      "skill": "cooking",
+      "level": 10,
+      "station": "exile:kitchen"
+    },
+    {
+      "id": "rusticdelight:wild_bell_peppers",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:wild_coffee",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:wild_cotton",
+      "act": -1,
+      "change": "cut"
+    },
+    {
+      "id": "rusticdelight:wild_dark_bell_peppers",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
+      "id": "rusticdelight:wild_pale_bell_peppers",
+      "act": 1,
+      "change": "keep",
+      "skill": "farming",
+      "level": 5
+    },
+    {
       "id": "seeddelight:acorn",
       "act": 0,
       "change": "merge"
@@ -20398,30 +18744,6 @@
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
-    },
-    {
-      "id": "seeddelight:acorn_bread",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:acorn_kernel",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:acorn_tofu",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "seeddelight:cherry",
@@ -20438,70 +18760,14 @@
       "station": "exile:workbench"
     },
     {
-      "id": "seeddelight:cherry_ice_cream",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:cherry_jam_jar",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:cherry_jam_sandwich",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:cherry_pork",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "seeddelight:cherry_wine",
       "act": -1,
       "change": "cut"
     },
     {
-      "id": "seeddelight:dried_pumpkin_seed",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:dried_watermelon_seed",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "seeddelight:fried_sunflower_seed",
       "act": 0,
       "change": "merge"
-    },
-    {
-      "id": "seeddelight:milk_cherry_mouss",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "seeddelight:pine_needle_wine",
@@ -20528,54 +18794,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "seeddelight:pinenut_cake",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:pinenut_gruel",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:pinenut_with_meatballs",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:raw_acorn_noodle",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:roasted_beef_with_seed",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:rose_cookie",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "seeddelight:rosehip",
       "act": 0,
       "change": "keep",
@@ -20584,45 +18802,13 @@
       "station": "farmersdelight:cutting_board"
     },
     {
-      "id": "seeddelight:rosehip_cake",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "seeddelight:rosehip_crate",
       "act": 0,
       "change": "keep",
       "station": "exile:workbench"
     },
     {
-      "id": "seeddelight:rosehip_jam_jar",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:rosehip_jam_sandwich",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "seeddelight:rosehip_pie",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:rosehip_pie_slice",
       "act": 1,
       "change": "keep",
       "skill": "cooking",
@@ -20654,57 +18840,9 @@
       "station": "exile:kitchen"
     },
     {
-      "id": "seeddelight:rosehip_tea",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:seed_rosehip_pie",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:seed_tart",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:stir_fried_cabbage_with_acorn",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
       "id": "seeddelight:sunflower_seed",
       "act": 0,
       "change": "merge"
-    },
-    {
-      "id": "seeddelight:sunflower_seed_crisp",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
-    },
-    {
-      "id": "seeddelight:sunflower_seed_toast",
-      "act": 1,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 5,
-      "station": "exile:kitchen"
     },
     {
       "id": "ubesdelight:arroz_caldo",
@@ -21941,7 +20079,7 @@
     {
       "id": "vinery:bolvar_wine",
       "act": 1,
-      "change": "hook",
+      "change": "gate",
       "skill": "cooking",
       "level": 5,
       "station": "vinery:fermentation_barrel"
@@ -21949,7 +20087,7 @@
     {
       "id": "vinery:bottle_mojang_noir",
       "act": 1,
-      "change": "hook",
+      "change": "config",
       "skill": "cooking",
       "level": 10,
       "station": "vinery:fermentation_barrel"
@@ -21965,14 +20103,14 @@
     {
       "id": "vinery:cherry",
       "act": 1,
-      "change": "hook",
+      "change": "loot",
       "skill": "farming",
       "level": 5
     },
     {
       "id": "vinery:cherry_bag",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "construction",
       "level": 5,
       "station": "exile:workbench"
@@ -21988,7 +20126,7 @@
     {
       "id": "vinery:cherry_wine",
       "act": 1,
-      "change": "hook",
+      "change": "gate",
       "skill": "cooking",
       "level": 5,
       "station": "vinery:fermentation_barrel"
@@ -22482,7 +20620,7 @@
     {
       "id": "vinery:lilitu_wine",
       "act": 1,
-      "change": "hook",
+      "change": "gate",
       "skill": "cooking",
       "level": 5,
       "station": "vinery:fermentation_barrel"
@@ -22725,7 +20863,7 @@
     {
       "id": "vinery:rotten_cherry",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "farming",
       "level": 5
     },

@@ -247,7 +247,7 @@ createdeco,createdeco:*brass*,,block,1,Needs brass (Act 1),exile:masonry_table,c
 createdeco,createdeco:*industrial_iron*,,block,1,Needs industrial iron (Act 1),exile:masonry_table,construction,5,gate,none,,
 createdeco,createdeco:*_placard,,block,1,Needs an item frame and a sheet (Act 1),exile:carpentry_bench,construction,5,gate,none,,
 createdeco,createdeco:decal_*,,block,1,Needs an iron sheet and dye (Act 1),exile:masonry_table,construction,5,gate,none,,
-createdeco,createdeco:*_shipping_container,,block,3,Needs a Create item vault (Act 3),exile:engineering_bench,engineering,15,gate,none,,
+createdeco,createdeco:*_shipping_container,,block,-,Off: their recipes,,,,cut,datapack,dndecor:*container,Rule 1 (#432): Design n Decor's containers are the one item-vault skin set
 createdeco,createdeco:*netherite*,,block,5,Needs netherite (Act 5),exile:masonry_table,construction,30,gate,none,,
 createdeco,createdeco:copper_coin,Copper Coin,item,1,Merged into the copper coin,,,,merge,datapack,exile_commons:copper_coin,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
 createdeco,createdeco:copper_coinstack,Copper Coin Stack,block,1,Merged into the copper coin pile,,,,merge,datapack,exile_commons:copper_coin_pile,"Coins merged (Ian, 2026-11-29): one coin per metal, Exile Commons' four; a coin set down on a block is a Commons coin pile, Deco's coin stacks reworked"
@@ -488,7 +488,8 @@ createharmonics,createharmonics:creative_ethereal_record,,item,1,Creative only,,
 createharmonics,createharmonics:ethereal_record_block,,block,1,Internal block,,,,hide,datapack,,
 dndesires,dndesires:*,Dreams & Desires,block,1,"Create parts at the engineering bench, Engineering 5",exile:engineering_bench,engineering,5,keep,none,,
 dndesires,dndesires:*breccia*,,block,0,Needs stone,exile:engineering_bench,engineering,1,keep,none,,
-dndesires,dndesires:*asphalt*,,block,1,Needs Create's asphalt mix,exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:*asphalt*,,block,1,"Needs Diesel's asphalt block (the one asphalt mix, #432) and a dye",exile:engineering_bench,engineering,5,gate,none,,
+dndesires,recipe:dndesires:mixing/asphalt,Asphalt mix,recipe,-,Off: its recipe,,,,cut,datapack,createdieselgenerators:asphalt_block,Rule 1 (#432): Diesel's crude-oil asphalt is the one mix; D&D's colours take it through #dndesires:asphalts
 dndesires,dndesires:*bore_block*,,block,1,Needs andesite alloy and iron,exile:engineering_bench,engineering,5,gate,none,,
 dndesires,dndesires:cog_crank,,block,0,Needs a hand crank and a cogwheel,exile:engineering_bench,engineering,1,keep,none,,
 dndesires,dndesires:large_cog_crank,,block,0,Needs a hand crank and a large cogwheel,exile:engineering_bench,engineering,1,keep,none,,
@@ -506,9 +507,9 @@ dndesires,dndesires:hydraulic_press,,block,3,"Needs a press, a tank and copper; 
 dndesires,dndesires:gold_mixer,,block,2,"Needs gold whisk; same mixing recipes, faster",exile:workbench,engineering,10,gate,none,,ring 4 recipe (#700)
 dndesires,dndesires:gold_whisk,,block,2,Needs gold sheets (Act 2),exile:engineering_bench,engineering,10,gate,none,,
 dndesires,dndesires:stirling_engine,,block,1,Needs brass and zinc: a small fuel engine burning from the fuel table,exile:engineering_bench,engineering,5,gate,none,,
-dndesires,dndesires:sanding_sail,,block,1,Needs sand and cardboard: fan sanding (automates sandpaper and axe scraping),exile:engineering_bench,engineering,5,gate,none,,
+dndesires,dndesires:sanding_sail,,block,-,Off: its recipe,,,,cut,datapack,create:encased_fan,Rule 1 (#432): Dragons Plus fan sanding is the one fan sanding
 dndesires,dndesires:dragon_breathing_sail,,block,8,Needs a dragon head (Act 8): fan dragon breathing,exile:engineering_bench,engineering,55,gate,none,,
-dndesires,dndesires:gatling_breaker,,block,5,Needs netherite and diamond: a faster drill,exile:engineering_bench,engineering,30,gate,none,,
+dndesires,dndesires:gatling_breaker,,block,-,Off: its recipe,,,,cut,datapack,create:mechanical_drill,"Rule 1 (#432): a faster drill, no verb of its own"
 dndesires,dndesires:*_milkshake,,item,1,"Sugar, snow and flavour in a Create mixer (Act 1), Cooking 5",create:mechanical_mixer,cooking,5,keep,none,,Request food: food-table rows and nutrients for the five milkshakes
 dndesires,dndesires:*_milkshake_bucket,,item,1,"Sugar, snow and flavour in a Create mixer (Act 1), Cooking 5",create:mechanical_mixer,cooking,5,keep,none,,Request food: food-table rows and nutrients for the five milkshakes
 dndesires,dndesires:freezing_sail,,block,-,Cut,,,,cut,datapack,minecraft:packed_ice,"Every freezing recipe makes an output vanilla already makes another way (ice, snow, obsidian, slime)"
@@ -678,8 +679,8 @@ dndesires,dndesires:fluid_hatch,,block,-,Cut: create_dragons_plus:fluid_hatch,,,
 dndesires,dndesires:multimeter,,block,-,Cut: create:goggles,,,,cut,datapack,create:goggles,Wave 3: A second meter: goggles read speed and stress (as for Create Stats' multimeter)
 dndesires,dndesires:omni_gearbox,,block,-,Cut: create:gearbox,,,,cut,datapack,create:gearbox,Wave 3: Create's gearbox and vertical gearbox route rotation; no new verb
 dndesires,dndesires:omni_speed_controller,,block,-,Cut: create:rotation_speed_controller,,,,cut,datapack,create:rotation_speed_controller,Wave 3: Create's speed controller sets speed; no new verb
-dndesires,dndesires:gold_whisk,,item,-,Cut: dndesires:gold_mixer,,,,cut,datapack,dndesires:gold_mixer,Wave 3: Folded: a one-use step with no new verb; the golden mixer takes the gold plates and andesite alloy directly
-dndesires,recipe:dndesires:crafting/gold_mixer,,recipe,2,"Precision mechanism, brass casing, gold plates and andesite alloy",exile:engineering_bench,engineering,10,recipe,datapack,,Wave 3: the golden whisk folded in (same inputs)
+dndesires,dndesires:gold_whisk,,item,-,Off: its recipe,,,,cut,datapack,create:mechanical_mixer,"Rule 1 (#432): folded into the golden mixer, which is cut"
+dndesires,recipe:dndesires:crafting/gold_mixer,,recipe,-,Off: its recipe,,,,cut,datapack,create:mechanical_mixer,Rule 1 (#432): the golden mixer is cut
 copycats,copycats:copycat_base,,block,1,Not offered: Create's copycat base,,,,hide,datapack,create:copycat_base,Wave 3: same name and job as create:copycat_base
 createdeco,recipe:createdeco:netherite_ingot,,recipe,-,Removed: Tinkers' nugget-to-ingot recipe does it,,,,cut,datapack,tconstruct:netherite_nugget,"Wave 3, with the nugget merge"
 handcrafted,recipe:handcrafted:dye_blowing/*/cushion,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour cushion set; splashing/undye/cushion washes it back to handcrafted:white_cushion
@@ -687,7 +688,7 @@ handcrafted,recipe:handcrafted:dye_blowing/*/sheet,,recipe,1,Encased fan through
 interiors,recipe:interiors:dye_blowing/*/chair,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour chair set; splashing/undye/chair washes it back to interiors:white_chair
 interiors,recipe:interiors:dye_blowing/*/floor_chair,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour floor_chair set; splashing/undye/floor_chair washes it back to interiors:white_floor_chair
 createdeco,recipe:createdeco:dye_blowing/*/placard,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 15-colour placard set; splashing/undye/placard washes it back to create:placard
-createdeco,recipe:createdeco:dye_blowing/*/shipping_container,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour shipping_container set; splashing/undye/shipping_container washes it back to createdeco:white_shipping_container
+createdeco,recipe:createdeco:dye_blowing/*/shipping_container,,recipe,-,Off: its recipe,,,,cut,datapack,recipe:dndecor:dye_blowing/*/container,Rule 1 (#432): the container set takes the bulk dyeing
 dndecor,recipe:dndecor:dye_blowing/*/container,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour container set; splashing/undye/container washes it back to dndecor:container
 dndecor,recipe:dndecor:dye_blowing/*/solid_container,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour solid_container set; splashing/undye/solid_container washes it back to dndecor:solid_white_container
 dndecor,recipe:dndecor:dye_blowing/*/cogwheel,,recipe,1,Encased fan through a Dragons Plus dye fluid source (Garnished dye blowing),create:encased_fan,engineering,5,recipe,datapack,,Wave 3b colour framework: bulk dyeing for the 16-colour cogwheel set; splashing/undye/cogwheel washes it back to create:cogwheel

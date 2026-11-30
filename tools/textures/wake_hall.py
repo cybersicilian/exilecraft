@@ -196,6 +196,29 @@ def door_glass(seed: int = 361) -> Canvas:
     return c
 
 
+def resonance_panel(lit: int, seed: int = 391) -> Canvas:
+    """The Wake Hall's Resonance panel: a brass plate (the pod trim's metal) with three Resonance tubes in
+    blackened-iron sockets. One tube is lit per step of the world's mode, left to right (Standard 1, Dissonant 2,
+    Hollow 3); an unlit tube is smoked glass with one glint, so a glance across the hall reads the mode."""
+    c = trim(seed)
+    c.set(rows(7, 8), streaks(seed, 0, [2, 3, 4], [2, 9, 2], run=(2, 3)))  # no collar: the tubes cross it
+    for k, x in enumerate((2, 7, 12)):
+        socket = box(x - 1, 2, x + 2, 13)
+        tube = box(x, 3, x + 1, 12)
+        c.set(socket, 1, "blackened_iron")
+        c.set(box(x - 1, 2, x + 2, 2) | box(x - 1, 2, x - 1, 13), 0, "blackened_iron")  # socket rim in shadow
+        c.set(box(x - 1, 14, x + 2, 14), 5, "brass")  # the plate's lit lip under each socket
+        if k < lit:
+            core = streaks(seed + 1 + k, 0, [0, 1], [3, 1], run=(3, 7))
+            c.set(tube, 4, "resonance")
+            c.set(tube & cols(x), 5 + core, "resonance")
+            c.set(tube & cols(x + 1), 3, "resonance")
+        else:
+            c.set(tube, clumps(seed + 4 + k, [1, 2], [3, 1], grain=1), "blackened_iron")
+            c.idx[4, x] = 4
+    return c
+
+
 def anvil_body(seed: int = 371) -> Canvas:
     """Hammered steel. template_anvil samples it by region, so each region gets its own chamfer: the top block
     (rows 0-5, columns 3-12), the waist in the top's shadow (rows 6-10), the foot (11) and the base (12-15)."""
@@ -249,6 +272,9 @@ DESIGNS: dict[str, tuple[str, Design, str]] = {
     "cryopod_panel": (FRONTIER, panel, "block/tinted_glass"),
     "cryopod_glass": (FRONTIER, glass, "block/glass"),
     "cryopod_door_glass": (FRONTIER, door_glass, "block/glass"),
+    "resonance_panel_standard": (FRONTIER, lambda: resonance_panel(1), "block/redstone_lamp"),
+    "resonance_panel_dissonant": (FRONTIER, lambda: resonance_panel(2), "block/redstone_lamp_on"),
+    "resonance_panel_hollow": (FRONTIER, lambda: resonance_panel(3), "block/redstone_lamp_on"),
     "steel_anvil": (TINKERS, anvil_body, "block/anvil"),
     "steel_anvil_top": (TINKERS, anvil_top, "block/anvil_top"),
 }

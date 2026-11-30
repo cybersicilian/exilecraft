@@ -1,0 +1,49 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "amcdelight:cooked_fowl_cut",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cooked_game_cut",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cooked_kangaroo_cuts",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cooked_moose_cuts",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cooked_predator_cut",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cooked_reptile_cut",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cooked_small_game_cut",
+      "required": false
+    },
+    {
+      "id": "accdelight:cooked_gloom_cut",
+      "required": false
+    },
+    {
+      "id": "accdelight:cooked_saurian_cutlet",
+      "required": false
+    },
+    {
+      "id": "accdelight:cooked_trilocaris_meat",
+      "required": false
+    },
+    {
+      "id": "accdelight:cooked_vesper_strips",
+      "required": false
+    }
+  ]
+}

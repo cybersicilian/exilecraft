@@ -76,8 +76,8 @@ The ladder, the fighting roles and the difficulty modes now take their structure
 
 | Idea | Where it comes from | Our version | Where it lives |
 | --- | --- | --- | --- |
-| A long post-finale tier | Calamity's bosses after the Moon Lord | Afterlight (rung 11): three Echoes of fallen stars, then the Archon in the twelfth cryopod | Exile Frontier |
-| Boss rush | Calamity's Boss Rush | The Recurrence (rung 12): every boss in ladder order in the Wake Hall arena. Your Iteration counts deaths; three ends the run | Exile Frontier |
+| A long post-finale tier | Calamity's bosses after the Moon Lord | Afterlight (after the Hollow Star, Act 10): three Echoes of fallen stars, then the Archon in the twelfth cryopod | Exile Frontier |
+| Boss rush | Calamity's Boss Rush | The Recurrence (post-finale, Act 10): every boss in ladder order in the Wake Hall arena. Your Iteration counts deaths; three ends the run | Exile Frontier |
 | Difficulty modes that change fights | Calamity's Revengeance and Death | Resonance modes: Standard, Dissonant, Hollow (below) | Exile Frontier, with Core for Adrenaline |
 | Rogue class | Calamity's rogue | Rides Blades: thrown blades and Stealth | Exile Core and Exile Tinkers |
 | Healer class | Thorium's healer | Rides Channeling: ward spells that mend allies limb by limb | Exile Core |

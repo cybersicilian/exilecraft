@@ -83,6 +83,10 @@ public final class ExileCore {
         com.cybersicilian.exile_core.power.ExilePower.init(modBus, container);
         com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
         com.cybersicilian.exile_core.leads.ExileLeads.init(modBus);
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            com.cybersicilian.exile_core.leads.client.ActCardClient.init(modBus);
+            com.cybersicilian.exile_core.leads.client.ActFogClient.init();
+        }
         com.cybersicilian.exile_core.automata.Automata.init(modBus);
 
         com.cybersicilian.exile_core.congruency.CongruencyInit.init(modBus);

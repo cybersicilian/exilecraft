@@ -69,7 +69,7 @@
   },
   "text_components": {
     "end_notification": {
-      "type": "CHAT",
+      "type": "NONE",
       "component": {
         "key": "enhancedcelestials.notification.super_blue_moon.set"
       }
@@ -81,7 +81,7 @@
       }
     },
     "start_notification": {
-      "type": "CHAT",
+      "type": "NONE",
       "component": {
         "key": "enhancedcelestials.notification.super_blue_moon.rise",
         "style": {

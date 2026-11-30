@@ -59,6 +59,16 @@ public final class LeadBook {
 
     public Chapter chapter(String id) { return chapters.get(id); }
 
+    /** The act a player is in: one past the latest act whose chapter they have closed, or 0 (#774, #775). */
+    public int act(LeadProgress p) {
+        int act = 0;
+        for (String id : p.chaptersClosed()) {
+            Chapter c = chapters.get(id);
+            if (c != null) act = Math.max(act, c.act() + 1);
+        }
+        return act;
+    }
+
     /** A chapter's leads, in order. */
     public List<Lead> leads(String chapter) { return byChapter.getOrDefault(chapter, List.of()); }
 

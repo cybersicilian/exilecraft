@@ -5,26 +5,37 @@ import com.cybersicilian.exile_commons.commission.Survey;
 import io.github.mortuusars.exposure.Exposure;
 import io.github.mortuusars.exposure.neoforge.api.event.ModifyFrameExtraDataEvent;
 import io.github.mortuusars.exposure.world.camera.frame.Frame;
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.data.ExileXp;
 import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
 
 /**
  * Exposure's side of survey photos (#459). When a frame is taken, the room the photographer stands in is scanned and
  * stamped into the frame's extra data; Exposure carries that through developing, printing, copying and ageing. A
- * photograph handed to a builder is read back from its frame. Loaded only when Exposure is.
+ * photograph handed to a builder is read back from its frame. The first photograph taken in each biome and each
+ * structure pays Exploration once (#626 hook 3). Loaded only when Exposure is.
  */
 public final class ExposureSurveys {
     static final String KEY = "exile_commons:survey";
+    /** Base Exploration XP of a first photograph (a first pays five times this, once). */
+    static final double PHOTO_XP = 4;
 
     private ExposureSurveys() {
     }
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ExposureSurveys::stamp);
+        NeoForge.EVENT_BUS.addListener(ExposureSurveys::firstPhoto);
         Commissions.setPhotoReader(ExposureSurveys::read);
     }
 
@@ -32,6 +43,19 @@ public final class ExposureSurveys {
         Entity holder = e.getCameraHolderEntity();
         if (holder == null || holder.level().isClientSide()) return;
         Survey.of(holder.level(), holder.blockPosition()).ifPresent(s -> e.getData().put(KEY, s.save()));
+    }
+
+    /** The photographer's first frame in a biome, and in a structure, trains Exploration once each. */
+    private static void firstPhoto(ModifyFrameExtraDataEvent e) {
+        if (!(e.getCameraHolderEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
+        ServerLevel level = p.serverLevel();
+        BlockPos at = p.blockPosition();
+        level.getBiome(at).unwrapKey().ifPresent(k ->
+                ExileXp.awardFirst(p, Skill.EXPLORATION, PHOTO_XP, "photo:biome:" + k.location()));
+        var structures = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        for (var s : level.structureManager().getAllStructuresAt(at).keySet())
+            structures.getResourceKey(s).ifPresent(k ->
+                    ExileXp.awardFirst(p, Skill.EXPLORATION, PHOTO_XP, "photo:structure:" + k.location()));
     }
 
     static Optional<Survey> read(ItemStack stack) {
