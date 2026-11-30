@@ -8,6 +8,7 @@ import com.google.gson.JsonElement;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import net.neoforged.fml.ModList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -50,6 +51,8 @@ public final class BestiaryBook extends SimpleJsonResourceReloadListener {
             }
             ResourceLocation entity = ResourceLocation.tryParse(entry.entity());
             if (entity == null || !BuiltInRegistries.ENTITY_TYPE.containsKey(entity)) {
+                // a page for a mod that isn't installed (a dev run, a trimmed pack) is expected, not a mistake (#1027)
+                if (entity != null && !ModList.get().isLoaded(entity.getNamespace())) return;
                 ExileCore.LOGGER.warn("Bestiary entry {} names an unknown entity {}", file, entry.entity());
                 return;
             }

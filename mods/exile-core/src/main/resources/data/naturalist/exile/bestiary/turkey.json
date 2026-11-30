@@ -4,7 +4,12 @@
   "act": 0,
   "level": 1,
   "habitat": [
-    "#minecraft:is_forest"
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:grove",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:taiga"
   ],
   "drops": "naturalist:entities/turkey",
   "weaknesses": [

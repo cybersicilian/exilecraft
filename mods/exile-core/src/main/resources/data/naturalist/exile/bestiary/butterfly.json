@@ -4,7 +4,12 @@
   "act": 0,
   "level": 1,
   "habitat": [
-    "#c:is_plains"
+    "#c:is_plains",
+    "#c:is_swamp",
+    "#minecraft:is_forest",
+    "minecraft:mangrove_swamp",
+    "minecraft:plains",
+    "minecraft:swamp"
   ],
   "drops": "naturalist:entities/butterfly",
   "weaknesses": [

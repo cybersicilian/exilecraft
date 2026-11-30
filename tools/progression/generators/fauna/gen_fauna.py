@@ -440,6 +440,17 @@ def write_data(idx, table, gen, sp):
         if e in LINES or e in WAVE_ONE_LINES:
             page["lore"], page["behaviour"] = f"exile_core.bestiary.{ns}.{p}.lore", f"exile_core.bestiary.{ns}.{p}.behaviour"
         emit(os.path.join(CORE, ns, "exile/bestiary", p + ".json"), js(page))
+    # A deduped animal's page is written by its own wave, not the table: its habitat follows spawns.json like every
+    # other page here, so it doesn't keep a stale one (#1027). Its spawns are removed (exile_fauna_dedupe.json), and
+    # the Ledger's WorldRange reads the world's real spawn lists, so it is never counted as one to find.
+    for e in sorted(DEDUPE):
+        ns, p = e.split(":", 1)
+        path = os.path.join(CORE, ns, "exile/bestiary", p + ".json")
+        if os.path.exists(path) and SPAWN_HABITAT.get(e):
+            page = json.load(open(path))
+            if page.get("habitat") != SPAWN_HABITAT[e]:
+                page["habitat"] = SPAWN_HABITAT[e]
+                emit(path, js(page))
     crit_path = os.path.join(ROOT, "tools/guides/critters.json")
     crit = json.load(open(crit_path))
     # A critter that leaves for its dedupe partner hands the partner its gilding.

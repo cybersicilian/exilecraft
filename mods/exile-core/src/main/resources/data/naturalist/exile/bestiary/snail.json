@@ -4,11 +4,11 @@
   "act": 0,
   "level": 1,
   "habitat": [
-    "#minecraft:is_forest",
     "#c:is_mushroom",
     "#c:is_plains",
     "#c:is_swamp",
     "#c:is_underground",
+    "#minecraft:is_forest",
     "#minecraft:is_hill",
     "#minecraft:is_mountain",
     "#minecraft:is_river",

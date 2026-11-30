@@ -4,7 +4,6 @@
   "act": 1,
   "level": 10,
   "habitat": [
-    "#c:is_jungle",
     "#minecraft:is_badlands",
     "#minecraft:is_savanna",
     "minecraft:desert",

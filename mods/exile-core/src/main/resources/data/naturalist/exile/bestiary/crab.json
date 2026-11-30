@@ -4,7 +4,9 @@
   "act": 0,
   "level": 1,
   "habitat": [
-    "#c:is_beach"
+    "#c:is_beach",
+    "minecraft:beach",
+    "minecraft:stony_shore"
   ],
   "drops": "naturalist:entities/crab",
   "weaknesses": [
