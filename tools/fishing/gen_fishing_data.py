@@ -11,7 +11,7 @@ River and lake fish (Tide's freshwater, and vanilla fish) carry no tag. A fish i
 crates.json takes Tide's #tide:crates. Entries are optional, so Exile Core loads without Tide.
 
 Legal lengths (data_maps/item/legal_length.json, #817): each fish's typical low length in cm, Tide's 10th percentile, so
-about one catch in ten is undersized and may be let go at Fishing 45 (skills/FishRelease). Loaded only with Tide.
+about one catch in ten is undersized and may be let go at Fishing 45 (skills/FishRelease). Each entry loads only with Tide.
 
 Food (exile/foods/tide.json): a raw fish's calories follow the cooked fish it becomes (Tide's #tide:cookable/<dish>
 tags); fish that cook into nothing (Nether and legendary fish) are eaten raw. Kitchen (exile/kitchen_recipes/tide.json):
@@ -108,9 +108,10 @@ def main():
     write_food(all_fish)
     maps = CORE / "data_maps/item"
     maps.mkdir(parents=True, exist_ok=True)
-    (maps / "legal_length.json").write_text(json.dumps({
-        "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "tide"}],
-        "values": dict(sorted(legal.items()))}, indent=2) + "\n")
+    # Conditions go on each entry: NeoForge reads them per value in a data map, not on the file.
+    tide = [{"type": "neoforge:mod_loaded", "modid": "tide"}]
+    (maps / "legal_length.json").write_text(json.dumps({"values": {
+        fish: {"neoforge:conditions": tide, "value": cm} for fish, cm in sorted(legal.items())}}, indent=2) + "\n")
     print(f"legal lengths: {len(legal)}")
 
 

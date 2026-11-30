@@ -1,112 +1,922 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "tide"
-    }
-  ],
   "values": {
-    "tide:abyss_angler": 20.0,
-    "tide:alpha_fish": 40.0,
-    "tide:amber_rockfish": 35.0,
-    "tide:anchovy": 6.0,
-    "tide:angelfish": 10.0,
-    "tide:anglerfish": 20.0,
-    "tide:aquathorn": 32.0,
-    "tide:arapaima": 240.0,
-    "tide:ash_perch": 15.0,
-    "tide:bedrock_bug": 3.0,
-    "tide:bedrock_tetra": 2.8,
-    "tide:black_crappie": 25.0,
-    "tide:blazing_swordfish": 180.0,
-    "tide:blossom_bass": 35.0,
-    "tide:blue_neonfish": 20.0,
-    "tide:bluegill": 15.0,
-    "tide:brook_trout": 30.0,
-    "tide:bull_shark": 210.0,
-    "tide:carp": 40.0,
-    "tide:catfish": 40.0,
-    "tide:cave_crawler": 45.0,
-    "tide:cave_eel": 90.0,
-    "tide:chasm_eel": 120.0,
-    "tide:chorus_cod": 55.0,
-    "tide:coelacanth": 140.0,
-    "tide:crimson_fangjaw": 35.0,
-    "tide:crystal_shrimp": 4.0,
-    "tide:crystalline_carp": 40.0,
-    "tide:darkness_eater": 170.0,
-    "tide:deep_blue": 38.0,
-    "tide:deep_grouper": 55.0,
-    "tide:devils_hole_pupfish": 1.4,
-    "tide:dragon_fish": 550.0,
-    "tide:dripstone_darter": 35.0,
-    "tide:dutchman_sock": 4.0,
-    "tide:echo_snapper": 65.0,
-    "tide:elytrout": 35.0,
-    "tide:ember_koi": 40.0,
-    "tide:ender_glider": 48.0,
-    "tide:enderfin": 35.0,
-    "tide:endergazer": 25.0,
-    "tide:flounder": 40.0,
-    "tide:frostbite_flounder": 40.0,
-    "tide:gilded_minnow": 8.0,
-    "tide:glowfish": 55.0,
-    "tide:great_white_shark": 370.0,
-    "tide:guppy": 4.0,
-    "tide:incandescent_larva": 2.0,
-    "tide:inferno_guppy": 4.0,
-    "tide:iron_tetra": 2.8,
-    "tide:judgment_fish": 40.0,
-    "tide:lapis_lanternfish": 5.0,
-    "tide:largemouth_bass": 35.0,
-    "tide:luminescent_jellyfish": 40.0,
-    "tide:mackerel": 30.0,
-    "tide:magma_mackerel": 30.0,
-    "tide:mahi_mahi": 85.0,
-    "tide:manta_ray": 400.0,
-    "tide:mantyvern": 280.0,
-    "tide:marstilus": 100.0,
-    "tide:midas_fish": 50.0,
-    "tide:mirage_catfish": 40.0,
-    "tide:mooneye": 23.0,
-    "tide:nephrosilu": 55.0,
-    "tide:neptune_koi": 40.0,
-    "tide:obsidian_pike": 60.0,
-    "tide:ocean_perch": 40.0,
-    "tide:pale_clubfish": 40.0,
-    "tide:pentapus": 30.0,
-    "tide:pike": 60.0,
-    "tide:pluto_snail": 10.0,
-    "tide:rainbow_trout": 50.0,
-    "tide:red_40": 12.0,
-    "tide:red_snapper": 30.0,
-    "tide:sailfish": 180.0,
-    "tide:sand_tiger_shark": 215.0,
-    "tide:saturn_cuttlefish": 90.0,
-    "tide:shadow_shark": 250.0,
-    "tide:shadow_snapper": 35.0,
-    "tide:shooting_starfish": 70.0,
-    "tide:sleepy_carp": 40.0,
-    "tide:slimy_salmon": 55.0,
-    "tide:smallmouth_bass": 35.0,
-    "tide:snatcher_squid": 110.0,
-    "tide:snook": 38.0,
-    "tide:soulscale": 35.0,
-    "tide:spore_stalker": 35.0,
-    "tide:sturgeon": 140.0,
-    "tide:sun_emblem": 50.0,
-    "tide:swordfish": 180.0,
-    "tide:tuna": 90.0,
-    "tide:uranias_pisces": 180.0,
-    "tide:vengeance": 50.0,
-    "tide:violet_carp": 60.0,
-    "tide:voidseeker": 40.0,
-    "tide:volcano_tuna": 50.0,
-    "tide:walleye": 35.0,
-    "tide:warped_guppy": 4.0,
-    "tide:white_crappie": 20.0,
-    "tide:windbass": 32.0,
-    "tide:witherfin": 25.0,
-    "tide:yellow_perch": 15.0
+    "tide:abyss_angler": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 20.0
+    },
+    "tide:alpha_fish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:amber_rockfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:anchovy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 6.0
+    },
+    "tide:angelfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 10.0
+    },
+    "tide:anglerfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 20.0
+    },
+    "tide:aquathorn": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 32.0
+    },
+    "tide:arapaima": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 240.0
+    },
+    "tide:ash_perch": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 15.0
+    },
+    "tide:bedrock_bug": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 3.0
+    },
+    "tide:bedrock_tetra": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 2.8
+    },
+    "tide:black_crappie": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 25.0
+    },
+    "tide:blazing_swordfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 180.0
+    },
+    "tide:blossom_bass": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:blue_neonfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 20.0
+    },
+    "tide:bluegill": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 15.0
+    },
+    "tide:brook_trout": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 30.0
+    },
+    "tide:bull_shark": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 210.0
+    },
+    "tide:carp": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:catfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:cave_crawler": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 45.0
+    },
+    "tide:cave_eel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 90.0
+    },
+    "tide:chasm_eel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 120.0
+    },
+    "tide:chorus_cod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 55.0
+    },
+    "tide:coelacanth": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 140.0
+    },
+    "tide:crimson_fangjaw": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:crystal_shrimp": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 4.0
+    },
+    "tide:crystalline_carp": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:darkness_eater": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 170.0
+    },
+    "tide:deep_blue": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 38.0
+    },
+    "tide:deep_grouper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 55.0
+    },
+    "tide:devils_hole_pupfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 1.4
+    },
+    "tide:dragon_fish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 550.0
+    },
+    "tide:dripstone_darter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:dutchman_sock": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 4.0
+    },
+    "tide:echo_snapper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 65.0
+    },
+    "tide:elytrout": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:ember_koi": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:ender_glider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 48.0
+    },
+    "tide:enderfin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:endergazer": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 25.0
+    },
+    "tide:flounder": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:frostbite_flounder": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:gilded_minnow": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 8.0
+    },
+    "tide:glowfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 55.0
+    },
+    "tide:great_white_shark": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 370.0
+    },
+    "tide:guppy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 4.0
+    },
+    "tide:incandescent_larva": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 2.0
+    },
+    "tide:inferno_guppy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 4.0
+    },
+    "tide:iron_tetra": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 2.8
+    },
+    "tide:judgment_fish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:lapis_lanternfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 5.0
+    },
+    "tide:largemouth_bass": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:luminescent_jellyfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:mackerel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 30.0
+    },
+    "tide:magma_mackerel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 30.0
+    },
+    "tide:mahi_mahi": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 85.0
+    },
+    "tide:manta_ray": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 400.0
+    },
+    "tide:mantyvern": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 280.0
+    },
+    "tide:marstilus": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 100.0
+    },
+    "tide:midas_fish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 50.0
+    },
+    "tide:mirage_catfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:mooneye": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 23.0
+    },
+    "tide:nephrosilu": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 55.0
+    },
+    "tide:neptune_koi": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:obsidian_pike": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 60.0
+    },
+    "tide:ocean_perch": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:pale_clubfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:pentapus": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 30.0
+    },
+    "tide:pike": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 60.0
+    },
+    "tide:pluto_snail": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 10.0
+    },
+    "tide:rainbow_trout": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 50.0
+    },
+    "tide:red_40": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 12.0
+    },
+    "tide:red_snapper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 30.0
+    },
+    "tide:sailfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 180.0
+    },
+    "tide:sand_tiger_shark": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 215.0
+    },
+    "tide:saturn_cuttlefish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 90.0
+    },
+    "tide:shadow_shark": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 250.0
+    },
+    "tide:shadow_snapper": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:shooting_starfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 70.0
+    },
+    "tide:sleepy_carp": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:slimy_salmon": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 55.0
+    },
+    "tide:smallmouth_bass": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:snatcher_squid": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 110.0
+    },
+    "tide:snook": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 38.0
+    },
+    "tide:soulscale": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:spore_stalker": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:sturgeon": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 140.0
+    },
+    "tide:sun_emblem": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 50.0
+    },
+    "tide:swordfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 180.0
+    },
+    "tide:tuna": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 90.0
+    },
+    "tide:uranias_pisces": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 180.0
+    },
+    "tide:vengeance": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 50.0
+    },
+    "tide:violet_carp": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 60.0
+    },
+    "tide:voidseeker": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 40.0
+    },
+    "tide:volcano_tuna": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 50.0
+    },
+    "tide:walleye": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 35.0
+    },
+    "tide:warped_guppy": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 4.0
+    },
+    "tide:white_crappie": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 20.0
+    },
+    "tide:windbass": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 32.0
+    },
+    "tide:witherfin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 25.0
+    },
+    "tide:yellow_perch": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "tide"
+        }
+      ],
+      "value": 15.0
+    }
   }
 }
