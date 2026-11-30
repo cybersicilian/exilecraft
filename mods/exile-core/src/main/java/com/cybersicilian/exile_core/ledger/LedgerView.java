@@ -270,9 +270,10 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         m.put("recent", recent);
         t.put("meals", m);
 
-        // Notes: the first-steps hints this player has met, newest first, as translation keys (they were never
-        // shown on screen; the book is where they are written down)
+        // Notes: lines other systems wrote (a worker who quit, #694), then the first-steps hints this player has met,
+        // newest first, as translation keys (they were never shown on screen; the book is where they are written down)
         ListTag notes = new ListTag();
+        for (String key : LedgerNotes.of(player.server, player.getUUID())) notes.add(net.minecraft.nbt.StringTag.valueOf(key));
         List<String> seen = new ArrayList<>(player.getData(com.cybersicilian.exile_core.hints.ExileHints.SEEN).ids());
         for (int i = seen.size() - 1; i >= 0; i--) {
             com.cybersicilian.exile.rules.hints.Hint h = com.cybersicilian.exile_core.hints.HintTable.INSTANCE.book().byId(seen.get(i));

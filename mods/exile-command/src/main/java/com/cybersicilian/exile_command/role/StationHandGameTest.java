@@ -1,13 +1,16 @@
 package com.cybersicilian.exile_command.role;
 
+import com.cybersicilian.exile.rules.work.Wages;
 import com.cybersicilian.exile_command.ExileCommand;
 import com.cybersicilian.exile_commons.economy.Coins;
 import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.CoinItem;
 import com.cybersicilian.exile_commons.world.DailyTick;
+import com.cybersicilian.exile_commons.world.Payroll;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
+import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import com.cybersicilian.exile_core.pottery.KilnHatchBlock;
 import com.cybersicilian.exile_core.pottery.KilnHatchBlockEntity;
 import com.cybersicilian.exile_core.pottery.PotteryRegistry;
@@ -169,6 +172,25 @@ public final class StationHandGameTest {
                 h.succeed();
             }
         });
+    }
+
+    /** The third unpaid day: the worker quits, and the employer finds it in their Ledger Notes, even away (#694). */
+    @GameTest(template = "field")
+    public static void aWorkerWhoQuitsUnpaidIsNotedInTheEmployersLedger(GameTestHelper h) {
+        kiln(h);
+        crate(h, IN, WorkMark.IN);
+        crate(h, OUT, WorkMark.OUT);
+        TownspersonEntity worker = worker(h);
+        SettlementData.Town town = town(h, worker, "Skintby");
+        Townsperson booked = town.settlement.person(worker.getUUID()).orElseThrow();
+        UUID employer = UUID.randomUUID();   // nobody online: the note must wait for them
+        h.assertTrue(Payroll.hire(h.getLevel(), worker, h.absolutePos(HATCH), employer), "the town should hire the worker");
+        long today = Payroll.today(h.getLevel());
+        booked.employment.account = new Wages.Account(today - 3, today - 1, Wages.QUIT_AFTER - 1);
+        h.assertTrue(Payroll.payday(h.getLevel(), worker) == Payroll.Pay.QUIT, "a third unpaid day should end the job");
+        h.assertTrue(LedgerNotes.of(h.getLevel().getServer(), employer).contains("exile_commons.ledger.note.worker_quit"),
+                "the employer's Ledger Notes should say the worker left");
+        h.succeed();
     }
 
     @GameTest(template = "field")

@@ -6,6 +6,7 @@ import com.cybersicilian.exile_commons.registry.CommonsRegistries;
 import com.cybersicilian.exile_commons.town.Employment;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.ledger.LedgerNotes;
 import com.cybersicilian.exile_core.work.WorkCrateBlockEntity;
 import com.cybersicilian.exile_core.work.WorkCrates;
 import com.cybersicilian.exile_core.work.WorkMark;
@@ -103,6 +104,7 @@ public final class Payroll {
                 b.town.settlement.release(b.person);
                 b.data.setDirty();
                 Cue.say(person, Component.translatable("exile_commons.work.quit"));
+                LedgerNotes.add(level.getServer(), job.employer, "exile_commons.ledger.note.worker_quit");
                 yield Pay.QUIT;
             }
         };
