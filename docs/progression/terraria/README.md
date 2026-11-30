@@ -5,17 +5,18 @@ into our progression and narrative."
 
 This page is the audit's summary. It covers the finding, how Terraria's arc lines up with our eleven acts, what the
 story can borrow, the ranked build list with its issues, the calls for Ian and what other lanes should know. The detail
-is in four slices, one row per boss, biome, event, item family, NPC or mechanic. Each row says what verb the thing
+is in five slices, one row per boss, biome, event, item family, NPC or mechanic. Each row says what verb the thing
 gives the player, whether the pack already gives that verb (with the file that shows it), and what we would change if
 it doesn't.
 
 | Slice | What it covers | Rows | Covered | Partial | Gap | Skip |
 | --- | --- | --- | --- | --- | --- | --- |
 | [bosses.md](bosses.md) | Every boss and miniboss, summons, gating, relics, boss rush and modes | 94 | 60 | 11 | 7 | 16 |
-| [world-and-events.md](world-and-events.md) | Biomes, mini-biomes, worldgen, world spread, events, moons, weather, sky | 90 | 43 | 29 | 8 | 10 |
+| [world-and-events.md](world-and-events.md) | Biomes, mini-biomes, worldgen, world spread, events, moons, weather, sky | 90 | 40 | 32 | 8 | 10 |
 | [player-power.md](player-power.md) | Classes, weapon forms, armor, reforging, accessories, permanent upgrades, potions, mounts | 107 | 79 | 10 | 4 | 14 |
 | [town-and-collecting.md](town-and-collecting.md) | Town NPCs, happiness, travel, money, building, wiring, bestiary, critters, fishing, loot | 108 | 50 | 23 | 13 | 22 |
-| **All** | | **399** | **232** | **73** | **32** | **62** |
+| [structures.md](structures.md) | The dungeon, the pyramid, the temple, cabins, islands, shrines, the mods' set pieces (Ian's follow-up) | 58 | 25 | 24 | 6 | 3 |
+| **All** | | **457** | **254** | **100** | **38** | **65** |
 
 **Sources.** The sources are Terraria 1.4.4; Calamity, Thorium, Spirit, Starlight River, Exxo Avalon, Mod of
 Redemption, Secrets of the Shadows, Polarities, The Stars Above, Infernum and Fargo's; and the QoL mods (Magic Storage,
@@ -123,6 +124,32 @@ NPC. Where its shapes come in, they become conditions:
 | Abyss gear | Breath, pressure and light at a depth; anything that brings air or light down answers it | #1170 |
 | Bounty proof is the kill | Proof of the species: a kill, a sketch, a print or a jarred specimen | #1177 |
 
+## Structures: the pyramid and the dungeon
+
+Ian, 2026-11-30, after the first four slices: "specific Terraria structures should analogue here - I'd like a pyramid,
+for example, that is trap filled and has loot. The dungeon also should look more dungeon like." The fifth slice,
+[structures.md](structures.md), maps about 55 set pieces from Terraria and the mods. Most are covered by structure mods
+in the pack (YUNG's, Dungeons and Taverns, Alex's Caves, Incendium, Twilight Forest, the Aether, Explorify). Two
+earlier "covered" rows were wrong, and are now partial:
+
+- **The pyramid.** Ours, the Reliquary, is one hall, a ladder, four chests and one plate over TNT. The pack's one
+  trap-filled pyramid, YUNG's Better Desert Temples, is switched off (`ledger/bosses.csv`, frequency 0), though its
+  loot is already remapped to act materials. Sketch 1 turns it back on in the Frontier deserts and the Stormglass
+  Erg (Acts 3 to 4) and gives it our story: the order buried a still-ringing fallen star under the sand to muffle it
+  from the Hollow Star. The Starwatch's star chart is the puzzle that opens the deep chamber, and dead Hollowed
+  robbers left a dig tunnel as a second way in. Seven traps, each with a tell before it fires. The deep chamber always
+  holds one movement accessory. An optional small guardian off the ladder: *tip the scales* (#1196).
+- **The dungeon.** The Sunken Foundry reads as a mine or a factory. It is cast as one solid block and carved into 5 to
+  9 block rooms, with 3 by 4 tubes that bend once. Every room has workshop props and one lantern. The monsters are
+  vanilla stand-ins (#56), and the chests are shared vanilla ones although Lootr is in the pack. Half the Foundry stone
+  family (mossy, cobbled, pillar, shingle) and our stairs are registered but never placed. Sketch 2 has a palette that
+  uses them, plus bars, chains, banners and candles. It adds room kinds: cells, a cistern, an ossuary, archive stacks,
+  a pattern store and the Cast Lock vaults. It adds long halls, sloping halls and one atrium; lighting by room kind;
+  plate traps and spike pits; monster rosters by room and by act (new ones after the Second Starfall, as Terraria's
+  dungeon changes after its jungle boss); a see-through portcullis at the Keeper's gate; and per-player chests (#1198).
+- **Traps need a primitive.** The dispenser and piston are cut for Create, and Supplementaries' redstone blocks are
+  off. The default is a world-only dispenser that drops nothing; our own dart slit if wiring (#22) breaks it (#1197).
+
 ## The build list
 
 The ranked gaps from all four slices, merged and deduplicated. *Default* means the slice's recommendation is applied
@@ -155,6 +182,9 @@ unless Ian says otherwise; *call* means it waits on his verdict.
 | 23 | The Occultor and the Meridian share a verb | 7, 10 | (collision fix) | S | Frontier | #1168 | default: the Occultor changes |
 | 24 | Starfall nights: race to the hot crater | 1, 8 | Get there before it cools | M | Frontier | #952 (comment) | already planned |
 | 25 | Wiring, lean first slice | 3 | Wire a signal to a door or a block | L | Core | #22 (comment) | already planned |
+| 26 | The trap-filled pyramid | 3, 4 | Read each trap's tell; solve the star chart; tip the scales | M | Wilderness | #1196 | Ian's ask; build path a call |
+| 27 | The Sunken Foundry reads as a dungeon | 0 to 4 | Halls, cells, cisterns and vaults; traps; per-player chests; rosters by act | M-L | Frontier | #1198 | Ian's ask; layout a call |
+| 28 | A dart-trap primitive for structures | all | (enabler for 26 and 27) | S | Wilderness, vanilla family | #1197 | call |
 
 The tracker for all of them is #1183.
 
@@ -181,6 +211,13 @@ slice's recommended default, listed under *State* above.
    fitted at the pod. Recommend all three.
 8. **Town finds** (#1179, #1174, #1181): sealed vaults; carried instruments on the HUD; music cylinders. Recommend
    vaults and instruments; music cylinders only if you want another collection set.
+9. **The pyramid** (#1196): (a) turn YUNG's Better Desert Temples back on, retheme it and add three pieces of ours,
+   keeping the Reliquary as the small tomb; (b) grow the Reliquary into the full pyramid in code; (c) the Reliquary as
+   the cap with YUNG's rooms under it. Recommend (a), with the small guardian.
+10. **The Foundry rework** (#1198): (a) dressing only, on today's lattice; (b) dressing and layout (long and sloping
+   halls, an atrium). Recommend (b), and per-player chests. Either way only new worlds get it.
+11. **Dart traps** (#1197): (a) the dispenser back as a world-only trap block that drops nothing; (b) our own dart
+   slit. Recommend (a), and (b) if wiring (#22) can't drive placed traps.
 
 Smaller defaults, open to override: mob statues stay decor and Act 7's infinite mob drops come only from bestiary
 data cores; no tax or charter dividend (rule 8, active play); no boss duo, hidden superboss, Rage meter,

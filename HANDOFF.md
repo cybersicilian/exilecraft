@@ -59,7 +59,7 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-11-30: **Terraria audit** ([#1183](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1183); [docs/progression/terraria/](docs/progression/terraria/README.md)). It covers 399 rows of Terraria and its biggest mods, sorted by the verb each gives. Most are covered; the gaps are verbs, filed as #1163-#1182. Eight calls wait on Ian (Human lane). `problems.json` gains `the-deep` and `dissonance-front`.
+2026-11-30: **Terraria audit** ([#1183](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1183); [docs/progression/terraria/](docs/progression/terraria/README.md)). It covers 457 rows of Terraria and its biggest mods, sorted by the verb each gives; a fifth slice, [structures](docs/progression/terraria/structures.md), answers Ian's follow-up (a trap-filled pyramid, #1196; the Sunken Foundry rebuilt to read as a dungeon, #1198; a dart-trap primitive, #1197). Most are covered; the gaps are verbs, filed as #1163-#1182. Eight calls wait on Ian (Human lane). `problems.json` gains `the-deep` and `dissonance-front`.
 
 2026-11-30: **Unloaded what sits outside progression** ([#1105](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1105), DESIGN-CALLS § "Unloading what sits outside progression"). Nine jars whose every id the ledger cut or merged left the pack (Stats & Power, Power Grid, Better Motors, Wooden Sails, Power Loader, Mixed Casing, Chromatic Return, Metallurgy, Better Material). `tools/progression/unload.py` (in regen.sh) lists such jars and writes Every Compat's blacklist from the ledger: 920 fewer wood blocks at boot. Next tier: [#1106](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1106).
 

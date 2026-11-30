@@ -3114,6 +3114,12 @@ recommended default (applied only in the docs and issues; nothing is built yet):
 8. **Town finds** (#1179, #1174, #1181): sealed vaults that answer a condition, carried instruments on the HUD; music
    cylinders only if Ian wants the set. Default: vaults and instruments in, cylinders out.
 
+9. **Structures** (Ian's follow-up: a trap-filled pyramid, a dungeon that looks like one; `terraria/structures.md`).
+   The pyramid (#1196): YUNG's Better Desert Temples back on, rethemed, with three pieces of ours and the Reliquary
+   kept as the small tomb (default), or the Reliquary grown in code. The Foundry (#1198): dressing and layout (default)
+   or dressing only, with per-player chests. Dart traps (#1197): a world-only dispenser that drops nothing (default) or
+   our own dart slit.
+
 Defaults with no call: invasion leaders become barred minibosses (#1166), the Thrummother gets Settling sites (#53),
 the Occultor changes verb rather than the Meridian (#1168), mob statues stay decor, no tax dividend, nothing new in
 Act 5.
