@@ -6,6 +6,15 @@
       "rolls": 1,
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "exile_tinkers:wing_membrane"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
           "type": "minecraft:tag",
           "name": "c:ingots/platinum",
           "expand": true,

@@ -445,6 +445,8 @@ def recipes(d, cuts):
             ings = new["ingredients"]
             k = next(n for n, x in enumerate(ings) if x.get("item") == "minecraft:shulker_shell")
             ings[k] = {"tag": "c:ingots/prometheum"}
+            e = next(n for n, x in enumerate(ings) if x.get("item") == "minecraft:elytra")
+            ings[e] = {"item": "exile_tinkers:wing_membrane"}  # the elytra is cut: the End ships' membrane (#936)
         if rid == "goety:convert_guardian_to_elder_guardian":
             new = copy.deepcopy(new or r)
             new["activation_item"] = {"item": "minecraft:prismarine_crystals"}

@@ -36,10 +36,19 @@ public final class TinkersItems {
 
     public static final List<DeferredItem<ModifiableItem>> TOOLS = List.of(SPEAR, WARHAMMER);
 
+    /**
+     * The End-ship frame's prize in place of the elytra (#936): Lootr's {@code lootr:chests/elytra} pays it, and it
+     * is what the Tinkers wings modifier and the slime wings cast take (data overrides of Tinkers' elytra recipes).
+     */
+    public static final DeferredItem<Item> WING_MEMBRANE = ITEMS.registerSimpleItem("wing_membrane");
+
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.exile_tinkers"))
             .icon(() -> ToolBuildHandler.buildToolForRendering(WARHAMMER.get(), WARHAMMER_DEFINITION))
-            .displayItems((params, out) -> TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), "")))
+            .displayItems((params, out) -> {
+                TOOLS.forEach(tool -> ToolBuildHandler.addVariants(out::accept, tool.get(), ""));
+                out.accept(WING_MEMBRANE.get());
+            })
             .build());
 
     private TinkersItems() {

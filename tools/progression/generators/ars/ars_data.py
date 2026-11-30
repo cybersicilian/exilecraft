@@ -67,7 +67,8 @@ GLYPHS = {
     "leap": (1, None, None, None, 0, "wilden wings (Act 3 dens)"),
     "pull": (1, None, None, [I("minecraft:lead"), I("minecraft:string"), I("minecraft:string")], 0, "the fishing rod (cut gear) becomes a lead and string"),
     "slowfall": (2, None, None, None, 0, ""),
-    "glide": (3, None, None, None, 0, "elytra (Act 8)"),
+    "glide": (3, None, None, [ESS["air"], I("exile_tinkers:wing_membrane"), T("c:gems/diamond"),
+                              T("c:gems/diamond"), T("c:gems/diamond")], 0, "the elytra (cut) becomes the End ships' wing membrane (Act 8, #936)"),
     "bounce": (1, None, None, None, 0, ""),
     "reset": (1, None, None, None, 0, ""),
     # school glyphs that survive: each takes its school's reagent

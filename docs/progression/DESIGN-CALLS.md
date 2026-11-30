@@ -2721,3 +2721,13 @@ the measure of success is the curve.
 2. **Default applied:** the iodine draught is kelp over bone ash (iodine is the sea's), Act 8 with Oritech's
    reactor, on the brine map where there was room (the tincture map was full). Its instant `purge_radiation`
    is in `AlchemyInstants`; `AlchemyVerbsGameTest.theIodineDraughtPurgesRadiationSickness` covers it.
+## Wing membrane replaces the elytra (#936, 30 Nov 2026)
+
+1. **The frame becomes a chest.** Lootr's default turns the End ship's elytra frame into a Lootr item frame that
+   hard-codes an elytra, so the cut elytra was still the End's prize. `pack/config/lootr-common.toml` turns it into a
+   Lootr chest instead (`convert_elytras_to_chests`), which rolls `lootr:chests/elytra`: one wing membrane per player
+   (`exile_tinkers:wing_membrane`), with platinum and a shulker shell or phantom membranes beside it.
+2. **The membrane takes the elytra's place everywhere.** Slime wings cast over it; Tinkers' dragon-scale copying
+   copies it; Ars' Glide glyph and Goety's flying focus take it. The wings modifier takes one wing membrane between
+   two phantom membranes and two cobalt (it was five phantom membranes and cobalt, Act 5): Tinkers wings are Act 8,
+   as the gear ledger says, and the membrane is that act's one verb, flight. Ian to confirm Act 8 wings.

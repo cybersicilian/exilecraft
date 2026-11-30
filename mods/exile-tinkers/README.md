@@ -31,8 +31,9 @@ rarity. Everything that crosses is data.
 - **Warhammer** (`exile_tinkers:warhammer`): hammer head, tool handle, large plate. Its trait `smash`
   (`modifier/SmashModifier`) is the fall-scaled hit: land a blow after a 1.5-block fall for extra damage per block
   (capped at +15), no fall damage, and a shove to everything near the target. Tinkers' sledge hammer stays the mining tool.
-- **Wings**: Tinkers' own `wings` modifier on chestplates is the pack's flight. Its recipe is overridden to phantom
-  membranes on cobalt (no vanilla elytra in the pack).
+- **Wings**: Tinkers' own `wings` modifier on chestplates is the pack's flight (Act 8). Its recipe is overridden to a
+  wing membrane (`exile_tinkers:wing_membrane`, from the End ship's frame, now a Lootr chest) between phantom
+  membranes and cobalt; slime wings cast over a membrane (no vanilla elytra in the pack, #936).
 - **One handle**: Tinkers' tough handle is merged into the tool handle (`tools/gen_one_handle.py`, rerun against the
   jar's data after a Tinkers update). Every tool that took a tough handle takes a tool handle in that slot, so the
   cleaver, excavator and scythe take 2 tool handles; a heavier grip is always "takes 2 handles", never another part.

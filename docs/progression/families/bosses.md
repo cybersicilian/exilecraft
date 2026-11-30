@@ -127,6 +127,7 @@ Jelly), `furniture/cataclysm.json` (four trophies, the void lantern).
 5. **Wing membrane in the End-ship frame.**
    What: `lootr:chests/elytra` gives platinum and shulker shells until Exile Tinkers has a wing membrane. Where: Exile
    Tinkers, then that table. Done when the frame holds a membrane.
+   **Landed (#936):** the frame is a Lootr chest and the table leads with `exile_tinkers:wing_membrane`.
 6. **Boss refights and second cores.**
    What: decide whether a refight (Cataclysm's respawner, the phylactery) pays a second core; today it does. Where:
    Frontier or Core boss data. Done when the rule is set.

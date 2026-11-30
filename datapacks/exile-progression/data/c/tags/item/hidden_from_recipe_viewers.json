@@ -40878,6 +40878,10 @@
       "required": false
     },
     {
+      "id": "minecraft:elytra",
+      "required": false
+    },
+    {
       "id": "minecraft:ender_dragon_spawn_egg",
       "required": false
     },

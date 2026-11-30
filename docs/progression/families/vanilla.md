@@ -135,6 +135,7 @@ templates belong to the gear family, so this ledger has no rows for them.
    - Why: gear cuts the elytra, and this one sits in an item frame, not in loot.
    - Where: a structure processor or an entity-join hook (gear family, #6).
    - Done when: End ships hold membranes.
+   - Landed (#936): Lootr turns the frame into a chest (`pack/config/lootr-common.toml`) that pays a wing membrane.
 6. **Drowned drop spear parts**
    - What: drowned spawn with no vanilla trident; their drop is a Tinkers part instead.
    - Why: the trident is cut, and drowned get it from spawn equipment, not loot.

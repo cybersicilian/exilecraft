@@ -326,8 +326,10 @@ CUSTOM = {
     "mowziesmobs:entities/sculptor_test": {"type": "minecraft:entity", "pools": []},
     "mowziesmobs:entities/grottol": {"type": "minecraft:entity", "pools": [pool([{"type": "minecraft:item", "name": "minecraft:raw_iron",
         "functions": [{"function": "mowziesmobs:grottol_death_type"}]}], name="grottol_pickaxe")]},
-    # Lootr: the End-ship elytra frame. Elytra is cut (rule 6; wings are Exile Tinkers): Act 8 loot instead
-    "lootr:chests/elytra": {"type": "minecraft:chest", "pools": [pool([tg("c:ingots/platinum", 2, 4)], cond=False),
+    # Lootr: the End-ship elytra frame, a chest by Lootr's config (pack/config/lootr-common.toml). The elytra is cut
+    # (rule 6): its place goes to Exile Tinkers' wing membrane (#936), the wings' ingredient, with Act 8 loot beside it
+    "lootr:chests/elytra": {"type": "minecraft:chest", "pools": [pool([it("exile_tinkers:wing_membrane")], cond=False),
+        pool([tg("c:ingots/platinum", 2, 4)], cond=False),
         pool([it("minecraft:shulker_shell", 1, 2), it("minecraft:phantom_membrane", 2, 4)], cond=False), pool([it(coin(8), 1, 3)], cond=False)]},
 }
 for m in "bliss faith fear fury misery rage".split():

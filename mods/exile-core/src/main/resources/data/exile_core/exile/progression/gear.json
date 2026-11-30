@@ -1924,6 +1924,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_tinkers:wing_membrane",
+      "act": 8,
+      "change": "keep"
+    },
+    {
       "id": "firstaid:adrenaline_injector",
       "act": 2,
       "change": "hook",
@@ -2302,7 +2307,7 @@
     {
       "id": "minecraft:elytra",
       "act": 8,
-      "change": "hook"
+      "change": "cut"
     },
     {
       "id": "minecraft:eye_armor_trim_smithing_template",

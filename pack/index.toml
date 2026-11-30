@@ -441,6 +441,10 @@ file = "config/light_bulb_addon_create_crafts_and__addions-common.toml"
 hash = "5e3b7305477c63e6c4a51190efc90a179e35b942059b73e60395e8186ca7794b"
 
 [[files]]
+file = "config/lootr-common.toml"
+hash = "9ad85bc9bf0f99fd3714a8aadc3b52cd42bb21c85c001a7a35f5091618ff1603"
+
+[[files]]
 file = "config/magnumtorch-server.toml"
 hash = "d93e79f51fbef51b353161fde840bd08617099661c4ef8ce7c70e0d3d70f692e"
 

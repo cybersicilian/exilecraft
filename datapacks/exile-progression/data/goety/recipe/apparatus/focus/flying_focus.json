@@ -13,7 +13,7 @@
   "keepNbtOfReagent": false,
   "pedestalItems": [
     {
-      "item": "minecraft:elytra"
+      "item": "exile_tinkers:wing_membrane"
     },
     {
       "item": "minecraft:dragon_breath"

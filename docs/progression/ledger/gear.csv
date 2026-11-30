@@ -90,6 +90,7 @@ exile_tinkers,exile_tinkers:plant_fibre,Plant Fibre,item,0,"Short or tall grass 
 exile_tinkers,exile_tinkers:cordage,Cordage,item,0,Three plant fibre twisted on the crafting stump,exile_core:crafting_stump,construction,1,keep,datapack,,"Two make a cordage binding (material exile_tinkers:cordage, trait retwined); in #exile_core:cordage for the bow drill, stakes and basket; first hour step 2"
 exile_tinkers,exile_tinkers:bark_strip,Bark Strip,item,0,Strip any log with an axe or a bark-bound tool,,,,keep,core-hook,,"Exile Tinkers act0/BarkStrips; two make a bark binding (material exile_tinkers:bark, traits tconstruct:stripping and exile_tinkers:kindling); first hour step 5"
 exile_tinkers,exile_tinkers:rawhide_strip,Rawhide Strip,item,0,"Adult hoofed animals drop one or two (#exile_tinkers:drops_rawhide: cows, pigs, sheep, goats, horses, llamas, camels...)",,,,keep,datapack,,"Loot modifier exile_tinkers:rawhide; two make a rawhide binding (material exile_tinkers:rawhide, trait exile_tinkers:shrink_tight); first hour step 6"
+exile_tinkers,exile_tinkers:wing_membrane,Wing Membrane,item,8,The End-ship frame: Lootr turns it into a chest (lootr:chests/elytra) that pays one membrane per player,,,,keep,datapack,,"#936: replaces the elytra. Takes the elytra's place in the wings modifier, the slime wings cast, Tinkers' dragon-scale copy, Ars' Glide glyph and Goety's flying focus"
 exile_tinkers,mechanic:exile_tinkers:act0_first_hour,Act 0 first hour,mechanic,0,start,,,,keep,none,,"Walkthrough in docs/act0-first-hour.md: grass fibre and sticks, cordage, flint knife (no binding), stump and Tinker Station, first bound tool, bark, rawhide; the first_steps hints chain each step to the next"
 exile_core,exile_core:oak_crafting_stump,Oak Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
 exile_core,exile_core:oak_crate,Oak Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
@@ -250,7 +251,7 @@ tconstruct,tconstruct:slime_helmet,Slime Skull,item,4,Basin-cast over a mob head
 tconstruct,tconstruct:slimy_chestplate,Slime Chestplate,item,4,Slimesuit,tconstruct:foundry_controller,smithing,22,keep,,,
 tconstruct,tconstruct:slime_leggings,Slime Leggings,item,4,Slimesuit,tconstruct:foundry_controller,smithing,22,keep,,,
 tconstruct,tconstruct:slime_boots,Slime Boots,item,4,Slimesuit,tconstruct:foundry_controller,smithing,22,keep,,,
-tconstruct,tconstruct:slime_wings,Slime Wings,item,8,Basin-cast over an elytra from the End ships: the Tinkers wings that replace the elytra,tconstruct:foundry_controller,smithing,55,keep,,,
+tconstruct,tconstruct:slime_wings,Slime Wings,item,8,Basin-cast over a wing membrane from the End ships: the Tinkers wings that replace the elytra,tconstruct:foundry_controller,smithing,55,keep,,,
 tconstruct,tconstruct:copper_nugget,Copper Nugget (Tinkers),item,0,One copper nugget: Create's (more recipes),,,,merge,datapack,create:copper_nugget,wave 3 consolidation
 tconstruct,tconstruct:rose_gold_*,Rose Gold storage,item,2,rose gold: Act 2 on the Materials tab,tconstruct:smeltery_controller,smithing,10,keep,,,
 tconstruct,tconstruct:amethyst_bronze_*,Amethyst Bronze storage,item,3,amethyst bronze: Act 3 on the Materials tab,tconstruct:smeltery_controller,smithing,15,keep,,,
@@ -416,7 +417,7 @@ tconstruct,recipe:tconstruct:tools/modifiers/*,Tinkers modifiers,recipe,1,"At th
 tconstruct,recipe:tconstruct:tools/modifiers/upgrade/experienced,Experienced,recipe,-,Vanilla XP is gone,,,,cut,datapack,Resonance (no XP),
 tconstruct,recipe:tconstruct:tools/modifiers/upgrade/emerald,Emerald modifier,recipe,2,An emerald at the tinker station,tconstruct:tinker_station,smithing,15,gate,,,Emerald's signature verb (material-roles.md)
 tconstruct,recipe:tconstruct:tools/modifiers/upgrade/netherite,Netherite modifier,recipe,5,Netherite ingot with the netherite upgrade template from bastions; this is the only netherite upgrade (no smithing table),tconstruct:tinker_station,smithing,30,gate,,,
-tconstruct,recipe:tconstruct:tools/modifiers/ability/wings,Wings,recipe,8,An elytra from the End ships on a Tinkers chestplate,tconstruct:tinker_station,smithing,55,gate,,,
+tconstruct,recipe:tconstruct:tools/modifiers/ability/wings,Wings,recipe,8,A wing membrane from the End ships with phantom membranes and cobalt on a Tinkers chestplate,tconstruct:tinker_station,smithing,55,gate,,,
 tconstruct,recipe:tconstruct:tools/modifiers/worktable/enchantment_converting/*,Enchantment converting,recipe,3,Tinkers turns enchanted books into modifiers at the worktable: the book path of the Apotheosis bridge already exists here,tconstruct:modifier_worktable,arcana,15,keep,,,
 tconstruct,recipe:tconstruct:smeltery/casting/diamond/smithing_template,Template duplication by casting,recipe,-,Second way to copy templates,,,,cut,datapack,minecraft smithing template duplication,
 tconstruct,config:tconstruct-common,Tinkers common config,config,0,"No starting book, no cheap netherite, no wandering-trader ancient tools, no gravel-to-flint crafting, no ingotless compat alloys",,,,config,config,,
@@ -666,7 +667,7 @@ minecraft,minecraft:mace,Mace,item,-,No vanilla gear (rule 6),,,,cut,datapack,"t
 minecraft,minecraft:fishing_rod,Fishing Rod,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:fishing_rod,
 minecraft,minecraft:shears,Shears,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:kama,
 minecraft,minecraft:flint_and_steel,Flint and Steel,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:flint_and_brick,
-minecraft,minecraft:elytra,Elytra,item,8,"End ships only; becomes Tinkers wings (slime wings, or the wings modifier on a chestplate)",,,,hook,fork,tconstruct:slime_wings; Exile Tinkers wing membrane replaces End-ship elytra (#6),stays as the casting ingredient until the hook
+minecraft,minecraft:elytra,Elytra,item,8,Cut: the End-ship frame pays a wing membrane instead (#936),,,,cut,config,exile_tinkers:wing_membrane,"Lootr convert_elytras_to_chests on, _to_item_frames off (pack/config/lootr-common.toml); the frame's chest rolls lootr:chests/elytra"
 minecraft,minecraft:arrow,Arrow,item,0,Recipe removed: Tinkers arrows; skeleton drops still fire from Tinkers bows,,,,hide,datapack,tconstruct:arrow,
 minecraft,minecraft:spectral_arrow,Spectral Arrow,item,4,Recipe removed,,,,hide,datapack,tconstruct:arrow with the glowing modifier,
 minecraft,minecraft:tipped_arrow,Tipped Arrow,item,3,Recipe removed; Tinkers ammo tipping does it,,,,hide,datapack,tconstruct:arrow with ammo tipping,

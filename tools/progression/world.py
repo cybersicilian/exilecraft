@@ -40,7 +40,8 @@ def load(idxdir):
             recipes[r] = j
         for sub in d.get("jarjar", {}).values():
             walk(sub)
-    for f in glob.glob(os.path.join(idxdir, "*.json")):
+    # our own mods' resources (index files *_src_main_resources.json) load last: their recipes override the jars' (#936)
+    for f in sorted(glob.glob(os.path.join(idxdir, "*.json")), key=lambda f: (f.endswith("_src_main_resources.json"), f)):
         try:
             walk(json.load(open(f)))
         except Exception:
