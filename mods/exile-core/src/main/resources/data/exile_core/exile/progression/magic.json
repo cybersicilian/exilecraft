@@ -2113,6 +2113,16 @@
       "id": "patchouli:guide_book",
       "act": 0,
       "change": "hide"
+    },
+    {
+      "id": "patchouli:pamphlet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "patchouli:test_completion",
+      "act": 0,
+      "change": "hide"
     }
   ]
 }

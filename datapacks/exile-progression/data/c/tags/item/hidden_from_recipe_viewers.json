@@ -28562,6 +28562,14 @@
       "required": false
     },
     {
+      "id": "examplemod:example_block",
+      "required": false
+    },
+    {
+      "id": "examplemod:example_item",
+      "required": false
+    },
+    {
       "id": "exile_core:factory_wall",
       "required": false
     },
@@ -29295,6 +29303,10 @@
     },
     {
       "id": "ftblibrary:fluid_container",
+      "required": false
+    },
+    {
+      "id": "ftblibrary:icon_item",
       "required": false
     },
     {
@@ -31563,6 +31575,14 @@
     },
     {
       "id": "goetydelight:dripmarble_block",
+      "required": false
+    },
+    {
+      "id": "goetydelight:example_block",
+      "required": false
+    },
+    {
+      "id": "goetydelight:example_item",
       "required": false
     },
     {
@@ -43330,6 +43350,10 @@
       "required": false
     },
     {
+      "id": "mowziesmobs:test_structure",
+      "required": false
+    },
+    {
       "id": "mowziesmobs:thatch_block",
       "required": false
     },
@@ -49615,6 +49639,14 @@
     },
     {
       "id": "patchouli:guide_book",
+      "required": false
+    },
+    {
+      "id": "patchouli:pamphlet",
+      "required": false
+    },
+    {
+      "id": "patchouli:test_completion",
       "required": false
     },
     {

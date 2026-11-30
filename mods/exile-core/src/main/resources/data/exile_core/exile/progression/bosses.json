@@ -2244,8 +2244,8 @@
     },
     {
       "id": "mowziesmobs:test_structure",
-      "act": 5,
-      "change": "keep"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "mowziesmobs:thatch_block",

@@ -329,3 +329,5 @@ create_enchantment_industry,recipe:create_enchantment_industry:grinding/*,Grindi
 patchouli,patchouli:*,Patchouli guide books,item,0,-,,,,hide,datapack,The Ledger (#51),Rule 4: guide books hidden; Iron's patchouli_drop tag emptied
 patchouli,mechanic:patchouli,Patchouli (book library),mechanic,0,-,,,,keep,none,,library other mods need
 guideme,guideme:*,GuideME guide,item,0,-,,,,hide,datapack,The Ledger (#51),AE2's in-game guide
+patchouli,patchouli:pamphlet,Pamphlet,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"
+patchouli,patchouli:test_completion,Test Completion,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"

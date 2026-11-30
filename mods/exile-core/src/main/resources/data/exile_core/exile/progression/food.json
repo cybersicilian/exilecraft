@@ -19203,19 +19203,13 @@
     },
     {
       "id": "goetydelight:example_block",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "goetydelight:example_item",
-      "act": 5,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 30,
-      "station": "exile:kitchen"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "goetydelight:exotic_breakfast",
