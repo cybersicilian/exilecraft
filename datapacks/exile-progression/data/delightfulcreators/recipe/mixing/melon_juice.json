@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {"type": "neoforge:mod_loaded", "modid": "delightfulcreators"},
+    {"type": "neoforge:mod_loaded", "modid": "exile_core"}
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {"item": "minecraft:melon_slice"},
+    {"item": "minecraft:melon_slice"},
+    {"item": "minecraft:sugar"},
+    {"item": "minecraft:melon_slice"},
+    {"item": "minecraft:melon_slice"}
+  ],
+  "results": [{"amount": 250, "id": "exile_core:melon_juice"}]
+}

@@ -23778,6 +23778,10 @@
       "required": false
     },
     {
+      "id": "delightfulcreators:melon_juice_bucket",
+      "required": false
+    },
+    {
       "id": "dndecor:amber_cogwheel",
       "required": false
     },

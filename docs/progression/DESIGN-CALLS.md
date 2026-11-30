@@ -2550,3 +2550,10 @@ In-world checks: #1055.
 - **The living ward is a fed carbuncle (#823):** feeding raw meat settles it (it stays, never grabs a player), and a settled one takes only monsters (`Enemy`: raiders, zombies), so a ward over a door spares villagers, pets and stock. Supplementaries' cage keeps the settled state when it is moved, and a settled carbuncle let go under a ceiling within 4 blocks climbs to it and grips. The cage itself does not tame it: a released mob can't tell it was caged, and feeding is the counter the specimen log teaches. A doorway ward needs a lintel 3 blocks up (a 2-high door leaves the raider's head above the tentacle's mouth).
 - **Clean Gut's yield (#819):** "fish meal and oil" is bone meal (the pack's fertiliser stands for fish meal; no mod in the pack makes fish meal) and Wilder Nature's fish oil, one each per fish, from the item tag `#exile_core:fishing/gut_yield`, so the yield is data. Junk and crates are not gutted.
 - **Sea Legs and Wreck Diver (#820):** without Sea Legs a line cast from a boat under way (over 0.05 blocks a tick, measured between checks since a rowed boat moves on the client) snaps, any rod; a boat at rest is fine. Wreck Diver's "crates from shipwreck tables" is one roll of the shipwreck tables (supply 3 : treasure 1, `exile_core:gameplay/fishing/wreck_diver`) given with each crate a diver pulls, beside the crate's own loot; the shipwreck tables already carry the pack's loot rules. Cold Water ("fish through ice", Tide's permafrost hook) waits on #349: the hook becomes a Tinkers rod part, and that part then needs the node.
+
+## Data lane issue sweep (30 Nov 2026)
+
+- **One melon juice fluid: ours (#1053).** `exile_core:melon_juice` stays the beverage table's fluid. Delightful
+  Creators' filling and emptying of the bottle are removed by a recipe rule and its bucket is cut, as its cider and
+  cocoa were; its mixer recipe (four slices and sugar) is kept as Create's bulk route but now makes 250 mB of ours, one
+  bottle's serving, instead of 333 mB of its own.
