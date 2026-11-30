@@ -1,6 +1,6 @@
 # Handoff
 
-**Last updated:** 2026-11-30 14:34 MST, by local-agent-mode-eng-journal: The crafting stump comes from a crafting mat, not a recipe. Earlier hand-offs are under Deltas and in `ej handoff log`.
+**Last updated:** 2026-11-30 14:35 MST, by local-agent-mode-eng-journal: Worn tools don't place (#1229): Exile Core's gear/WornPlacement stops a block item that gained durability in use (a loose rock, flint or cobblestone worn as a hammerstone) from placing, via RightClickBlock setUseItem(FA… Earlier hand-offs are under Deltas and in `ej handoff log`.
 
 ## Handoff policy
 
@@ -231,11 +231,11 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 <!-- composite:deltas · newest first; Composite rewrites this block on every merge (ej handoff merge / merge_handoff) -->
 - _Older hand-offs, a line each; `ej handoff log` has them whole:_
+- **2026-11-30 14:35 MST** · local-agent-mode-eng-journal · `h-6feb50` — Worn tools don't place (#1229): Exile Core's gear/WornPlacement stops a block item that gained durability in use (a loose rock, flint or cobblestone worn as a hammerstone) from placing, via RightClickBlock setUseItem(FALSE) so the knapping strike still runs. **Next:** Nothing left for #1229. **Issues:** opened #1229; closed #1229.
 - **2026-11-30 14:34 MST** · local-agent-mode-eng-journal · `h-5a9212` — The crafting stump comes from a crafting mat, not a recipe. **Next:** At the #632 boot: peel a log, make the mat, lay it, and check that the stump faces you and the first-stump hint and lead step fire. **Issues:** opened #1243.
 - **2026-11-30 14:30 MST** · local-agent-mode-eng-journal · `h-a4e587` — No static trees in any overworld biome (#1235, 65a0c2c6). **Next:** Pack boot look at #632: dynamic trees in a Blooming Nature biome and the hazel coppice, no static ones; then close #1235. **Issues:** opened #1235.
 - **2026-11-30 14:29 MST** · local-agent-mode-eng-journal · `h-1fb332` — Ian settled the audit's mob and structure calls. **Issues:** opened #1226, #1236, #1237, #1238, #1239, #1240; closed #1192, #1193.
 - **2026-11-30 14:11 MST** · local-agent-mode-eng-journal · `h-11a582` — Purpose audit group 1 (#1133): the 19 mob drops orphaned by gear and brewing cuts each got one job. **Issues:** closed #1133.
-- **2026-11-30 14:06 MST** · local-agent-mode-eng-journal · `h-8d861a` — Factory games into the progression: one simulation engine (Manifold ported to 1.21.1, MIT; 9 JUnit tests and a GameTest across unloaded chunks pass), Satiscraftory ported (GPLv3, builds, client unchecked), the Resource Nodes fork with depleting throughput, op… **Next:** #1141 Satiscraftory onto the pack (W/FE at the PowerGrid hook, its nodes into Resource Nodes, #c: items); #1143 two clocks; #1144 adapters; #1225 dev-client look through the game slot; #1221 node pla… **Issues:** opened #1115, #1116, #1117, #1118, #1139, #1140, #1141, #1142, #1143, #1144, #1145, #1146, #1147, #1148, #1194, #1195, #1221, #1222, #1224, #1225; closed #1140.
 <!-- /composite:deltas -->
 
 Earlier plain-text deltas: [docs/handoff/deltas-archive.md](docs/handoff/deltas-archive.md).
