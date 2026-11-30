@@ -61,4 +61,15 @@ class AgilityRulesTest {
         assertEquals(16, AgilityRules.grappleReach(32, 0), 1e-9, "clamped below");
         assertTrue(AgilityRules.grappleReach(32, 30) < AgilityRules.grappleReach(32, 31));
     }
+
+    @Test
+    void parcoolActionsOpenByAgility() {
+        assertEquals(1, AgilityRules.parcoolLevel("breakfall"));
+        assertEquals(20, AgilityRules.parcoolLevel("wall_run"));
+        assertEquals(30, AgilityRules.parcoolLevel("slide"));
+        assertEquals(40, AgilityRules.parcoolLevel("wall_jump"));
+        assertEquals(45, AgilityRules.parcoolLevel("long_jump"));
+        assertEquals(60, AgilityRules.parcoolLevel("ride_zipline"));
+        assertEquals(10, AgilityRules.parcoolLevel("vault"), "unlisted actions open at 10");
+    }
 }

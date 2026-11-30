@@ -168,6 +168,9 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
       run; 30 slide; 40 wall jump; 45 fast run, long jump; 60 grapple, zipline; the rest at 10; then
       `enable_skill_tree_ui = false` in `parcool-server.toml`. Why: ParCool is the base of Agility. Where: Core skills.
       Done when: ParCool's own points are gone.
+    - Status: done (#933). `AgilityRules.PARCOOL_LEVELS` holds the levels; Core's `compat/movement/ParCoolGate` cancels
+      ParCool's `TryToStart` below them (a client reads the level `AgilitySync` sends). `enable_skill_tree` and
+      `enable_skill_tree_ui` are false in `parcool-server.toml`. Tests: `AgilityRulesTest`, `ParCoolGateGameTest`.
 11. **First Aid medicines to Core**
     - What: painkillers, morphine and the injectors become Core draughts once `ExileBody.treat` reads flasks; client
       `overlayMode = OFF` in `firstaid-client.toml` (key unverified). Why: one body system (#80). Where: Core. Done

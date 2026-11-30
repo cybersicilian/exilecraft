@@ -79,7 +79,10 @@ public final class ExileCompat {
         if (mods.isLoaded("complicated_bees")) com.cybersicilian.exile_core.compat.bees.BeeRooms.tests(modBus);   // #751
         if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // a lich has no bodily needs (#669)
-        if (mods.isLoaded(PARCOOL)) com.cybersicilian.exile_core.compat.movement.ParCoolStamina.init(modBus);
+        if (mods.isLoaded(PARCOOL)) {
+            com.cybersicilian.exile_core.compat.movement.ParCoolStamina.init(modBus);
+            com.cybersicilian.exile_core.compat.movement.ParCoolGate.init(game);   // actions by Agility (#933)
+        }
         if (mods.isLoaded("paraglider")) com.cybersicilian.exile_core.compat.movement.GliderGusts.init(game);   // #654
         // The Resonance pool is Iron's mana bar (#284); its scroll recycling moves to the one cauldron (#216).
         if (mods.isLoaded("irons_spellbooks")) {

@@ -3,6 +3,7 @@ package com.cybersicilian.exile.rules.agility;
 import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.body.BodyPenalties;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -66,6 +67,21 @@ public final class AgilityRules {
         double cost = base * (1 + Math.max(0, armorPoints) * cfg.armorCostPerPoint());
         return cost * (1 - Math.min(1, Math.max(0, levelDiscount)));
     }
+
+    /**
+     * The Agility level that unlocks each ParCool action, by its id path (#933; docs/progression/families/gear.md hook
+     * 10): ParCool's own skill tree and points are off, Agility is the tree. Actions not listed open at
+     * {@link #PARCOOL_DEFAULT_LEVEL}.
+     */
+    public static final Map<String, Integer> PARCOOL_LEVELS = Map.ofEntries(
+            Map.entry("breakfall", 1), Map.entry("dodge", 1), Map.entry("hang_on", 1), Map.entry("climb_up", 1),
+            Map.entry("crawl", 1), Map.entry("wall_run", 20), Map.entry("horizontal_wall_run", 20), Map.entry("slide", 30),
+            Map.entry("wall_jump", 40), Map.entry("fast_run", 45), Map.entry("long_jump", 45), Map.entry("grapple", 60),
+            Map.entry("ride_zipline", 60));
+    public static final int PARCOOL_DEFAULT_LEVEL = 10;
+
+    /** The Agility level a ParCool action ({@code path} of its id, e.g. {@code wall_run}) needs. */
+    public static int parcoolLevel(String path) { return PARCOOL_LEVELS.getOrDefault(path, PARCOOL_DEFAULT_LEVEL); }
 
     /** A grappling line's reach at Agility 1 and 99, as shares of the hook's own (#824); linear between. */
     public static final double GRAPPLE_REACH_MIN = 0.5, GRAPPLE_REACH_MAX = 1.5;
