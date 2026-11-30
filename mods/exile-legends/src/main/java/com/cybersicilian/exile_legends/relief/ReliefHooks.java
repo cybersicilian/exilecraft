@@ -4,6 +4,7 @@ import com.cybersicilian.exile_commons.town.Relationship;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.TownEvents;
 import com.cybersicilian.exile_commons.town.Townsperson;
+import com.cybersicilian.exile_commons.world.DailyTick;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_core.cue.Words;
 import com.cybersicilian.exile_core.world.weather.WeatherEvents;
@@ -82,6 +83,7 @@ public final class ReliefHooks implements TownEvents.Listener {
         }
         data.setDirty();
         Towns.chronicle(server, town, "disaster_" + d.word, Map.of("town", s.name), List.of(), true);
+        neighboursAid(server, town, data.relief(s.id));
         tell(server, town, s.name, Component.translatable("exile_legends.relief.struck." + d.word, s.name));
         return true;
     }
@@ -136,6 +138,37 @@ public final class ReliefHooks implements TownEvents.Listener {
                     List.of(), false);
         }
         folk.setDirty();
+        SettlementData.get(server).setDirty();
+    }
+
+    /**
+     * Neighbours send aid (#511): each town on the road with stock above its own target sends part of its surplus
+     * toward the struck town's relief asks, up to half of each ask, and the two towns' standing rises. Goods move
+     * between the towns' market stocks at once; the carts are the road's own traffic.
+     */
+    static void neighboursAid(MinecraftServer server, SettlementData.Town town, List<Ask> asks) {
+        Settlement s = town.settlement;
+        TownTies ties = TownTies.get(server);
+        for (SettlementData.Town n : neighbours(server, town)) {
+            Settlement from = n.settlement;
+            List<String> sent = new ArrayList<>();
+            for (Ask a : asks) {
+                Optional<com.cybersicilian.exile_commons.economy.Commodity> c = DailyTick.goods.get(a.commodity);
+                if (c.isEmpty()) continue;
+                int aided = a.delivered - a.givers.values().stream().mapToInt(Integer::intValue).sum();
+                int amount = ReliefRules.aid(from.market.stock(a.commodity), from.target(c.get()), a.amount, aided);
+                if (amount <= 0) continue;
+                from.market.addStock(a.commodity, -amount);
+                s.market.addStock(a.commodity, amount);
+                a.delivered += amount;
+                sent.add(amount + " " + a.commodity);
+            }
+            if (sent.isEmpty()) continue;
+            ties.raise(s.id, from.id, ReliefRules.AID_STANDING);
+            Towns.chronicle(server, town, "relief_sent", Map.of("from", from.name, "town", s.name,
+                    "what", String.join(" and ", sent)), List.of(), false);
+        }
+        ReeveData.get(server).setDirty();
         SettlementData.get(server).setDirty();
     }
 

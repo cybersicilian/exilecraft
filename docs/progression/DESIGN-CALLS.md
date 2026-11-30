@@ -1796,3 +1796,13 @@ cut or moved rows in the ledger; check_holes adds no hole.
 2. **Each species counts once, for good.** A second exhibit of a species adds nothing, and taking one down does not
    take the donation back (`Settlement.exhibited`, `prestige()`). Prestige has no reader yet; the inspiration doc's
    use (an arrival condition for some residents) comes with the first resident that asks for it.
+
+## relief between towns (#511)
+
+1. **Aid moves at once, between market stocks.** When a disaster strikes, each town linked by road with stock above
+   its own target sends half its surplus toward each relief ask. No cart or merchant leg carries it yet; the road's
+   traffic is the story. An escorted aid leg (counting as `DEFENDED_TOWN`) is a later slice.
+2. **Neighbours fill at most half of an ask.** The rest is the players' to bring, so relief stays a player's verb,
+   and aid alone never closes an ask. Aid counts toward "not abandoned".
+3. **Standing is one number per pair of towns, the same both ways** (`relief/TownTies`), +10 per aid sent. Nothing
+   lowers it yet (aid that never came) and nothing reads it yet (refugees, circuits, road building).

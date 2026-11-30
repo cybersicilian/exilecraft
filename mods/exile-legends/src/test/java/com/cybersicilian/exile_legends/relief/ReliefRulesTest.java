@@ -54,4 +54,13 @@ class ReliefRulesTest {
         assertTrue(ReliefRules.abandoned(7, 16));
         assertFalse(ReliefRules.abandoned(8, 16));
     }
+
+    @Test
+    void aNeighbourSendsHalfItsSurplusUpToHalfTheAsk() {
+        assertEquals(0, ReliefRules.aid(10, 20, 32, 0), "no surplus, no aid");
+        assertEquals(5, ReliefRules.aid(30, 20, 32, 0), "half of a surplus of ten");
+        assertEquals(16, ReliefRules.aid(1000, 20, 32, 0), "never more than half the ask");
+        assertEquals(6, ReliefRules.aid(1000, 20, 32, 10), "less what other neighbours sent");
+        assertEquals(0, ReliefRules.aid(1000, 20, 32, 16));
+    }
 }
