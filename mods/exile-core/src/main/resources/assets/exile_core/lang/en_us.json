@@ -2765,5 +2765,18 @@
   "exile_core.alchemy.effect.sanguine_draught": "Sanguine draught",
   "exile_core.alchemy.effect.sanguine_draught.desc": "Drunk: your heart stops, and you become a vampire. No needs, but the sun burns and you must feed",
   "exile_core.alchemy.effect.dawn_draught": "Dawn draught",
-  "exile_core.alchemy.effect.dawn_draught.desc": "Lifts vampirism: your heart beats again"
+  "exile_core.alchemy.effect.dawn_draught.desc": "Lifts vampirism: your heart beats again",
+  "block.exile_core.chemists_bench": "Chemist's Bench",
+  "block.exile_core.leaching_tub": "Leaching Tub",
+  "block.exile_core.roasting_hearth": "Roasting Hearth",
+  "block.exile_core.retort": "Retort",
+  "block.exile_core.cupel_hearth": "Cupel Hearth",
+  "item.exile_core.tannin": "Tannin",
+  "emi.category.exile_core.workshop_lab": "Chemist's Bench",
+  "exile_core.emi.workshop.lab.kind.tub": "A leaching tub",
+  "exile_core.emi.workshop.lab.kind.hearth": "A roasting hearth",
+  "exile_core.emi.workshop.lab.kind.retort": "A retort",
+  "exile_core.emi.workshop.lab.kind.cupel": "A cupel hearth",
+  "exile_core.emi.workshop.lab.kind.heat": "A lit fire touching the lab",
+  "exile_core.emi.workshop.lab.kind.storage": "Shelves and chests"
 }

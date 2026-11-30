@@ -1,0 +1,115 @@
+{
+  "_note": "Chemistry (Ian 2026-11-30: 'Alchemy and Chemistry both, depending'; docs/progression/chemistry-early.md §5, #1121). Hand chemistry in the Chemist's lab trains it: XP is paid when a batch is done (exile/workshop_recipes/lab, xp). Read in code today: the recovery bonus (exile/workshops/lab.json yield_stat) and the first node of each branch (quick_leach, clean_cupel, draught_hood), through the recipes' perks (workshop/WorkshopTableBlockEntity). The other nodes and the unlocks at 10, 45, 60 and 99 land with the flame test (#1122), the shard bath (#1123) and black powder (#986).",
+  "skill": "chemistry",
+  "area": "make",
+  "discovered": "New skill: Chemistry. Everything is made of something.",
+  "trained_by": "Leaching, roasting, distilling and cupelling in the Chemist's lab (paid when a batch is done); later, the flame test and first isolating an element.",
+  "stations": "Chemist's bench (the lab: leaching tub, roasting hearth, retort, cupel hearth)",
+  "root": {
+    "name": "Chemistry",
+    "text": "Free: names Chemistry as a skill you're working at and opens its three branches"
+  },
+  "bonuses": [
+    {
+      "stat": "chemistry.recovery",
+      "at99": 0.4,
+      "text": "chance of one more of a batch's first product (leaching, roasting, distilling, cupelling)"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 1,
+      "text": "the Chemist's bench works the lab's appliances touching it: leaching tub, roasting hearth, retort and cupel hearth"
+    },
+    {
+      "level": 10,
+      "text": "the flame test names compounds as well as elements"
+    },
+    {
+      "level": 45,
+      "text": "hold an unassayed specimen to the flame to read its makeup"
+    },
+    {
+      "level": 60,
+      "text": "dope one shard with two elements: a focus with a second school at half strength"
+    },
+    {
+      "level": 99,
+      "text": "the Chart shows every reaction of each element you have isolated"
+    }
+  ],
+  "branches": [
+    {
+      "id": "assayer",
+      "name": "Assayer",
+      "nodes": [
+        {
+          "id": "quick_leach",
+          "name": "Quick Leach",
+          "text": "your leaching tub batches take half as long",
+          "level": 15
+        },
+        {
+          "id": "streak_reader",
+          "name": "Streak Reader",
+          "text": "a streak plate names a mineral without the acid test",
+          "level": 35
+        },
+        {
+          "id": "nose_for_it",
+          "name": "Nose for It",
+          "text": "the flame test names everything in a mixed dust, not only its main element",
+          "level": 60
+        }
+      ]
+    },
+    {
+      "id": "refiner",
+      "name": "Refiner",
+      "nodes": [
+        {
+          "id": "clean_cupel",
+          "name": "Clean Cupel",
+          "text": "your cupel hearth batches give one more silver nugget",
+          "level": 15
+        },
+        {
+          "id": "double_distil",
+          "name": "Double Distil",
+          "text": "the retort gives a second product from strong inputs",
+          "level": 40
+        },
+        {
+          "id": "assay_grade",
+          "name": "Assay Grade",
+          "text": "metals you refine by hand count as the next purity grade",
+          "level": 70
+        }
+      ]
+    },
+    {
+      "id": "pyrochemist",
+      "name": "Pyrochemist",
+      "nodes": [
+        {
+          "id": "draught_hood",
+          "name": "Draught Hood",
+          "text": "your roasting and distilling give off half the smoke",
+          "level": 15
+        },
+        {
+          "id": "true_ratio",
+          "name": "True Ratio",
+          "text": "black powder you mix comes out one grade better",
+          "level": 40
+        },
+        {
+          "id": "flash_test",
+          "name": "Flash Test",
+          "text": "a pinch of powder in the flame tells its grade",
+          "level": 65
+        }
+      ]
+    }
+  ]
+}

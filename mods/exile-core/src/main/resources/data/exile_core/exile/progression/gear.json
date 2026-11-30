@@ -1541,6 +1541,13 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:chemists_bench",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1
+    },
+    {
       "id": "exile_core:cherry_crafting_stump",
       "act": 1,
       "change": "keep"
@@ -1579,6 +1586,13 @@
       "id": "exile_core:crucible",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:cupel_hearth",
+      "act": 2,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1
     },
     {
       "id": "exile_core:dark_oak_crafting_stump",
@@ -1629,6 +1643,13 @@
       "id": "exile_core:landfill",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:leaching_tub",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1
     },
     {
       "id": "exile_core:lined_landfill",
@@ -1689,6 +1710,20 @@
       "id": "exile_core:redwood_crafting_stump",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:retort",
+      "act": 1,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1
+    },
+    {
+      "id": "exile_core:roasting_hearth",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1
     },
     {
       "id": "exile_core:rock_salt",
@@ -1754,6 +1789,14 @@
       "id": "exile_core:storage_jar",
       "act": 0,
       "change": "keep"
+    },
+    {
+      "id": "exile_core:tannin",
+      "act": 0,
+      "change": "keep",
+      "skill": "chemistry",
+      "level": 1,
+      "station": "exile_core:leaching_tub"
     },
     {
       "id": "exile_core:toilet",

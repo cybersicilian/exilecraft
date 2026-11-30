@@ -1,0 +1,12 @@
+{
+  "_note": "The Chemist's lab (docs/progression/chemistry-early.md, docs/workshops.md, #1120): hand chemistry at Acts 0-2 trains Chemistry; a lit fire in the room is the heat kind; Chemistry's recovery bonus is the chance of one more result.",
+  "skill": "chemistry",
+  "skills": [
+    "chemistry"
+  ],
+  "heat": true,
+  "max_blocks": 48,
+  "speed_per_kind": 0.08,
+  "min_time_factor": 0.5,
+  "yield_stat": "chemistry.recovery"
+}

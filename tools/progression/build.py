@@ -36,6 +36,12 @@ HIDDEN = {"cut", "hide", "merge"}
 SKILLS = {"mining", "logging", "farming", "fishing", "construction", "exploration", "agility", "smithing",
           "engineering", "cooking", "alchemy", "arcana", "tailoring", "trade", "blades", "blunt", "polearms",
           "archery", "defense", "channeling", "summoning"}
+# Every skill a skill table file defines is known too (data skills such as Chemistry, #1121, and the niche ones).
+_SKILL_DIR = os.path.join(ROOT, "mods/exile-core/src/main/resources/data/exile_core/exile/skills")
+if os.path.isdir(_SKILL_DIR):
+    for _f in os.listdir(_SKILL_DIR):
+        if _f.endswith(".json"):
+            SKILLS.add(_f[:-5])
 MECHANISMS = {"datapack", "config", "core-hook", "fork", "none", ""}
 REQUIRED = ["mod", "item", "act", "gate", "change"]
 PREFIXES = ("mob:", "structure:", "loot:", "recipe:", "mechanic:", "dimension:", "fluid:", "config:", "biome:", "effect:", "enchantment:")

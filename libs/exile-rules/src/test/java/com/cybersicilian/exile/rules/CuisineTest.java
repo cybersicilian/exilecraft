@@ -204,18 +204,18 @@ class CuisineTest {
         world.put(new Pos(2, 64, 1), Set.of("storage"));     // touches the oven at a corner
         world.put(new Pos(-1, 65, 0), Set.of("prep"));
         world.put(new Pos(5, 64, 0), Set.of("pot"));         // not touching anything joined
-        Kitchen.Layout k = Kitchen.scan(table, world::get, food.maxKitchenBlocks());
+        Workshop.Layout k = Kitchen.scan(table, world::get, food.maxKitchenBlocks());
         assertEquals(3, k.size());
         assertEquals(Set.of("oven", "heat", "storage", "prep"), k.kinds());
         assertFalse(k.has("pot"));
 
-        assertEquals(Kitchen.Verdict.OK, Kitchen.check(k, List.of("oven", "prep"), 3, 1));
-        assertEquals(Kitchen.Verdict.MISSING_APPLIANCE, Kitchen.check(k, List.of("pot"), 3, 1));
+        assertEquals(Workshop.Verdict.OK, Kitchen.check(k, List.of("oven", "prep"), 3, 1));
+        assertEquals(Workshop.Verdict.MISSING_APPLIANCE, Kitchen.check(k, List.of("pot"), 3, 1));
         assertEquals(Set.of("pot"), Kitchen.missing(k, List.of("pot", "oven")));
-        assertEquals(Kitchen.Verdict.RING_TOO_SMALL, Kitchen.check(k, List.of("oven"), 4, 19));
-        assertEquals(Kitchen.Verdict.OK, Kitchen.check(k, List.of("oven"), 4, 20));
+        assertEquals(Workshop.Verdict.RING_TOO_SMALL, Kitchen.check(k, List.of("oven"), 4, 19));
+        assertEquals(Workshop.Verdict.OK, Kitchen.check(k, List.of("oven"), 4, 20));
 
-        Kitchen.Layout bare = Kitchen.scan(table, world::get, 1);
+        Workshop.Layout bare = Kitchen.scan(table, world::get, 1);
         assertTrue(Kitchen.cookSeconds(10, k, food) < Kitchen.cookSeconds(10, bare, food), "a fuller kitchen is faster");
         assertEquals(10, Kitchen.cookSeconds(10, Kitchen.scan(table, p -> null, 8), food), 1e-9);
     }

@@ -52,6 +52,15 @@ is kiln glass and a copper still-head at Act 1; the cupel hearth takes fireclay 
 own item, unhidden (rule 7: one item per element and compound). New items are only the bench, its tools and the salt
 line.
 
+**As built (#1120, #1121, 2026-11-30).** The bench is a workshop table (docs/workshops.md), not a station file. Its
+room is domain `lab`. The appliances are the leaching tub, roasting hearth, retort and cupel hearth, plus a lit fire
+touching the room as the `heat` kind. Recipes are `exile/workshop_recipes/lab/hand_chemistry.json`: potash, tannin,
+green vitriol, slaked lime, lye, quicklime, bone ash (ChemLib's hydroxylapatite), sulfur with iron oxide, quicksilver,
+phosphorus, and silver with litharge. The retort and cupel hearth are gated by their materials (glass and copper; bone
+ash and brick), not by skill level. Chemistry's recovery bonus and the first node of each branch (Quick Leach, Clean
+Cupel, Draught Hood) are read by the table today. The other nodes, the flame test and the saltpeter liquor wait on
+#1122, #1123 and #986. GameTest: `workshop/LabGameTest` (every appliance with `-PwithChemLib`).
+
 ## 2. The elements you can isolate before Act 3
 
 "Isolate" means first obtaining the element's canonical form (#34 hook 2), so salt counts for sodium and potash for

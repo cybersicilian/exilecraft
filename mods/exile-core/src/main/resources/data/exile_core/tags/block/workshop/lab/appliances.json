@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#exile_core:workshop/lab/tub",
+    "#exile_core:workshop/lab/hearth",
+    "#exile_core:workshop/lab/retort",
+    "#exile_core:workshop/lab/cupel",
+    "#exile_core:workshop/lab/storage",
+    "#minecraft:campfires",
+    "minecraft:furnace"
+  ]
+}

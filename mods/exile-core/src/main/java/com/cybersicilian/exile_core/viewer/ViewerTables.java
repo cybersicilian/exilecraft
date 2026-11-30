@@ -65,6 +65,8 @@ public final class ViewerTables {
         share("exile/fuel", com.cybersicilian.exile_core.fire.FuelTable.LISTENER::load);
         share("exile/stockpiles", com.cybersicilian.exile_core.storage.StockpileSizeTable.INSTANCE::load);
         share("exile/kitchen_recipes", com.cybersicilian.exile_core.food.kitchen.KitchenRecipes.INSTANCE::load);
+        share("exile/workshops", com.cybersicilian.exile_core.workshop.WorkshopDomains.INSTANCE::load);
+        share("exile/workshop_recipes", com.cybersicilian.exile_core.workshop.WorkshopRecipes.WORKSHOPS::load);
         share("exile/alchemy_maps", com.cybersicilian.exile_core.alchemy.AlchemyTables.MAPS_LISTENER::load);
         share("exile/alchemy_ingredients", com.cybersicilian.exile_core.alchemy.AlchemyTables.INGREDIENTS_LISTENER::load);
         share("exile/alchemy_effects", com.cybersicilian.exile_core.alchemy.AlchemyTables.EFFECTS_LISTENER::load);

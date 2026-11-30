@@ -18,5 +18,16 @@
  "kitchen/tide:cooked_fish": 0,
  "kitchen/tide:grilled_tuna": 5,
  "kitchen/tide:large_cooked_fish": 0,
- "kitchen/tide:small_cooked_fish": 0
+ "kitchen/tide:small_cooked_fish": 0,
+ "lab/exile_core:lab/bone_ash": 0,
+ "lab/exile_core:lab/green_vitriol": 0,
+ "lab/exile_core:lab/lye": 0,
+ "lab/exile_core:lab/phosphorus": 1,
+ "lab/exile_core:lab/potash": 0,
+ "lab/exile_core:lab/quicklime": 0,
+ "lab/exile_core:lab/quicksilver": 1,
+ "lab/exile_core:lab/silver": 2,
+ "lab/exile_core:lab/slaked_lime": 0,
+ "lab/exile_core:lab/sulfur": 0,
+ "lab/exile_core:lab/tannin": 0
 }

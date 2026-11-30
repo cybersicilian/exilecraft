@@ -39,9 +39,9 @@ Ledger: `ledger/materials.csv`, 988 rows (wave 2: cut globs that later rows over
 
 | Act | Materials |
 | --- | --- |
-| 0 | Copper and carbon (ChemLib elements: Chart only). Copper metal decor (TFMG). Chart compounds: water, salt, cellulose, starch, sucrose, protein, lime, silica, kaolinite. |
+| 0 | Copper and carbon (ChemLib elements: Chart only). Copper metal decor (TFMG). Chart compounds: water, salt, cellulose, starch, sucrose, protein, lime, silica, kaolinite. **Hand chemistry** (Chemist's lab, #1120): potash, quicklime and slaked lime, lye, green vitriol, bone ash, sulfur and iron oxide, tannin. |
 | 1 | **Cast iron** (TFMG: Fe + C, press, replaces pig iron). **Coke**: smelt coal by hand, or the TFMG coke oven (Create tier, recovers creosote). **Concrete**: limesand, cement, mixture, liquid concrete poured with bucket or spout, dyed by hand (8 set concrete + dye). Fireclay and fireproof bricks (the refractory). Smokestacks, factory floor, caution blocks. Sulfur block (mined). Gunpowder from KNO3 + S + C. Iron, tin, zinc, sulfur, potassium and calcium on the Chart. |
-| 2 | **Lead** (`tfmg:lead_ore`, raw lead; ChemLib lead ingot, plate and block). Lead decor. Silver, gold and mercury on the Chart. |
+| 2 | **Lead** (`tfmg:lead_ore`, raw lead; ChemLib lead ingot, plate and block). Lead decor. Silver, gold and mercury on the Chart. **Lab**: quicksilver and phosphorus in the retort; silver and litharge on the cupel hearth (#1120). |
 | 3 | **Bronze** (Alloyed: 3 Cu + 1 Sn, heated mixer; Tinkers alloying the same ratio). Bronze decor, casing and bell. H, Li, O, Na, P and Cl; sulfuric acid and lye on the Chart. |
 | 4 | **Steel** (Alloyed: Fe + coke, superheated mixer, Blazing; Tinkers foundry the same). Steel decor and casing, rebar concrete, cinder blocks. Chromatic compound (mixer). |
 | 5 | Cobalt (Tinkers ore, ChemLib ingot), arsenic. |

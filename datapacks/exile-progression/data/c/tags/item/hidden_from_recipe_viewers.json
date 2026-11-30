@@ -9594,10 +9594,6 @@
       "required": false
     },
     {
-      "id": "chemlib:calcium_hydroxide_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:calcium_ingot",
       "required": false
     },
@@ -9619,10 +9615,6 @@
     },
     {
       "id": "chemlib:calcium_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:calcium_oxide_dust",
       "required": false
     },
     {
@@ -10350,10 +10342,6 @@
       "required": false
     },
     {
-      "id": "chemlib:hydroxylapatite",
-      "required": false
-    },
-    {
       "id": "chemlib:indium",
       "required": false
     },
@@ -10442,10 +10430,6 @@
       "required": false
     },
     {
-      "id": "chemlib:iron_ii_sulfate_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:iron_iii_nitrate",
       "required": false
     },
@@ -10455,10 +10439,6 @@
     },
     {
       "id": "chemlib:iron_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:iron_oxide_dust",
       "required": false
     },
     {
@@ -10547,10 +10527,6 @@
     },
     {
       "id": "chemlib:lead_oxide",
-      "required": false
-    },
-    {
-      "id": "chemlib:lead_oxide_dust",
       "required": false
     },
     {
@@ -10799,10 +10775,6 @@
     },
     {
       "id": "chemlib:mendelevium",
-      "required": false
-    },
-    {
-      "id": "chemlib:mercury",
       "required": false
     },
     {
@@ -11114,10 +11086,6 @@
       "required": false
     },
     {
-      "id": "chemlib:phosphorus_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:platinum",
       "required": false
     },
@@ -11171,10 +11139,6 @@
     },
     {
       "id": "chemlib:potassium_carbonate",
-      "required": false
-    },
-    {
-      "id": "chemlib:potassium_carbonate_dust",
       "required": false
     },
     {
