@@ -34,6 +34,24 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    with the tool's attack damage (TurtleToolDamageMixin). The crafting turtle stays cut with the crafting table
    (#170). #534
 2. **The CC terminal is an allowed menu** (#38), like AE2's terminals; monitors are the in-world surface. Default applied.
+3. **Tool turtles beside Create's machines (rule 1).** Create's drills, saws, harvesters and deployers already mine, fell,
+   farm and fight. A turtle is kept because it brings a verb they lack, selective programmed work: it digs only the
+   ore a program looks for, follows a vein, or harvests only ripe crops. Option: cut the mining and felling jobs and
+   keep turtles for farming and fighting only. Default: keep all five. #534
+4. **The fighting turtle and rule 5.** Any tool turtle attacks, so a turtle at Act 4 can kill mobs in a dark room.
+   Rule 5 cuts what makes mobs (spawner cages, mob jars, cocoons), and a turtle makes none; Create's deployer already
+   kills with a held weapon. Option: hold turtle attacks on mobs until Act 7, which needs a small Core mixin.
+   Default: keep. #534
+5. **CC's HTTP API.** Programs can fetch from the web (`wget`, `pastebin`). CC blocks private and local addresses by
+   default. Options: keep it on (share programs between friends); or switch it off in `computercraft-server.toml`
+   for a closed server. Default: on, with CC's default rules (no pack config). #534
+6. **Turtle fuel stays on.** Turtles burn fuel to move, and CC reads an item's furnace burn time, the same base as the
+   pack's fuel table (`exile/fuel/fuel.json`). Turning `need_fuel` off would be free power (rule 5). Default applied.
+7. **Small overlaps kept.** These overlap with vanilla or Create, but each one is driven by a program, which theirs
+   are not. Default: keep, because removing them would need code.
+   - The disk drive also plays music discs, as a jukebox does.
+   - The printed book is a second kind of written book.
+   - The redstone relay carries redstone along a network, as Create's redstone link does without a program.
 
 ## create-core
 

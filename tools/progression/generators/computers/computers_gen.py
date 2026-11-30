@@ -237,6 +237,47 @@ ROWS = [
      "exile_core:needs_power tag (PowerCells); no code"),
 ]
 
+# Rule 2 and the README's "settle each piece": every kept piece names its one verb (Rules every family follows,
+# applied 29 Nov 2026). Prepended to the row's notes as "Verb: ...".
+VERBS = {
+    f"{NS}:computer_normal": "runs a program against the blocks beside it",
+    f"{NS}:monitor_normal": "shows a program's output in the world, a screen built from blocks",
+    f"{NS}:cable": "carries a program's data to blocks far away",
+    f"{NS}:wired_modem": "puts any block on a computer's network as a peripheral",
+    f"{NS}:wired_modem_full": "the wired modem as a full block (CC's conversion recipe)",
+    f"{NS}:wireless_modem_normal": "sends rednet messages between computers without a cable",
+    f"{NS}:disk_drive": "moves programs and files between computers on a floppy",
+    f"{NS}:disk": "carries a program from one computer to another",
+    f"{NS}:treasure_disk": "brings CC's sample programs, found as loot",
+    f"{NS}:printer": "puts a program's text on paper",
+    f"{NS}:printed_page": "text a program wrote, kept in the world",
+    f"{NS}:printed_pages": "printed pages bound with string",
+    f"{NS}:printed_book": "printed pages bound into a book that reads on a lectern",
+    f"{NS}:lectern": "shows a printed book on a lectern",
+    f"{NS}:speaker": "plays sounds and audio a program chooses",
+    f"{NS}:redstone_relay": "gives a computer redstone sides at the far end of a cable",
+    f"{NS}:pocket_computer_normal": "a computer you carry: rednet and programs on the move",
+    f"{NS}:pocket_computer_*": "the pocket computer's model and state forms",
+    f"{NS}:turtle_normal": "a program that moves and acts in the world, and works with a tool it carries",
+    f"{NS}:computer_advanced": "colour and mouse: menus and images a plain computer can't show",
+    f"{NS}:monitor_advanced": "touch: a monitor wall becomes a control panel",
+    f"{NS}:pocket_computer_advanced": "colour and mouse in the hand",
+    f"{NS}:turtle_advanced": "colour and mouse on a turtle",
+    f"{NS}:wireless_modem_advanced": "rednet without a range limit, across dimensions",
+    "mechanic:turtle_tool_upgrades": "selective, programmed work: a turtle digs, fells, farms or fights only where "
+                                     "its program says, where Create's drills, saws and harvesters clear a fixed "
+                                     "pattern",
+    "mechanic:create_peripherals": "a program reads and drives Create's own blocks",
+}
+
+
+def with_verb(row):
+    verb = VERBS.get(row[1])
+    if not verb:
+        return row
+    notes = row[-1]
+    return (*row[:-1], f"Verb: {verb}." + (f" {notes}" if notes else ""))
+
 
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -267,7 +308,7 @@ def main(argv):
     with open(LEDGER, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(COLS)
-        w.writerows(ROWS)
+        w.writerows(with_verb(r) for r in ROWS)
     print(f"{len(REWRITES)} CC recipes rewritten, {len(OFF_RECIPES)} switched off, {len(TOOL_JOBS)} Tinkers turtle "
           f"upgrades; {len(ROWS)} ledger rows")
     if argv:

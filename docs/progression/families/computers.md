@@ -95,3 +95,8 @@ gold recipes for that tier are off: gold's role is gilding, not electronics.
    The crafting turtle stays cut: it is made from the crafting table (#170). Mechanical crafters do that job.
 2. **The terminal is an allowed menu** (#38), like the AE2 terminals and the Chipped bench. Monitors are the
    in-world surface. **Default applied.**
+3. **Rules pass (29 Nov 2026).** Every kept piece names its one verb in the ledger ("Verb: ..."). The calls the rules
+   raised: tool turtles kept beside Create's machines for selective programmed work (rule 1); the fighting turtle
+   kept at Act 4 because a turtle kills but makes no mobs (rule 5); CC's HTTP API on; turtle fuel on, read from
+   burn time like the fuel table; and the disk drive's music, the printed book and the relay kept as small overlaps.
+   Each is in `../DESIGN-CALLS.md` with its option.
