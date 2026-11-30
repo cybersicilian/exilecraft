@@ -27,7 +27,7 @@ Each piece plugs into a system that already exists, with each mod keeping its ow
 | Piece | Mod | Built on |
 | --- | --- | --- |
 | **Workable stations**: one contract for a station's hand verbs, used by players and workers alike | Exile Core `work/` | The stations' own `useItemOn`/`useWithoutItem` handlers, `worktop/Worktop` |
-| **Work Crate**: the input and output block | Exile Core `work/` | Item handler (Create funnels, chutes, hoppers), `Worktop` for the lid sample |
+| **Work Crate**: the input and output block | Exile Core `work/` | Item handler (Create funnels and chutes), `Worktop` for the lid sample |
 | **Worker role**: the autopilot that works a station | Exile Command `role/work/` | `RoleKind`, `Work`, `RoleGoal`, the post's orders and roster |
 | **Employment and wages** | Exile Commons `town/` | `Duties` (leaving the job choice), `FolkDay` (the leash), `Coins`, the town treasury, profession levels |
 | **Haulers stock and empty crates** | Exile Command `role/work/Hauler` | `CoreStores.put` and take |
@@ -128,11 +128,11 @@ Built in #688 (`exile_core` `work/WorkCrateBlock`, `WorkCrateBlockEntity`, `Work
 - **Which station:** a crate serves the station it touches. For multiblocks that is the kiln hatch or the
   blast-furnace hearth. `WorkCrates.supply(level, station)` and `output(level, station)` join all its *in* crates or
   all its *out* crates into one inventory, ready for `StationWork.step`.
-- **Automation:** vanilla's sided-container rules, so hoppers, Create funnels and chutes respect the lid. *In* crates
+- **Automation:** vanilla's sided-container rules, so Create funnels and chutes respect the lid (hoppers move nothing, #959). *In* crates
   are filled and never emptied by automation; *out* crates are emptied and never filled. A worker reaches past that
   through `WorkCrateBlockEntity.worker()`.
 - **The chest rule:** a Work Crate holds blocks too (sand, logs, ore), since stations take them. So it takes anything,
-  from a hand, a hopper or a funnel, only while it stands against a station. Away from one it keeps what it holds and
+  from a hand, a chute or a funnel, only while it stands against a station. Away from one it keeps what it holds and
   takes nothing more, so it is never a way round the rule that blocks belong in stockpiles. That is its one verb, and
   what sets it apart from the wooden crate.
 
@@ -252,7 +252,7 @@ The riskiest step comes first: running the kiln's player path through the contra
 | Issue | Piece | Done when |
 | --- | --- | --- |
 | [#687](https://github.com/cybersicilian/friendsgiving-mc-27/issues/687) | Core: `Workable` contract, registry, pace rules; kilns (pit and built) through it, the player's path included | Kiln GameTests still pass; a new GameTest has a mock worker fire a kiln |
-| [#688](https://github.com/cybersicilian/friendsgiving-mc-27/issues/688) | Core: Work Crate (lid chalk, sample, item handlers, station binding) | A GameTest: a hopper fills an *in* crate, and the crate binds to the hatch it touches |
+| [#688](https://github.com/cybersicilian/friendsgiving-mc-27/issues/688) | Core: Work Crate (lid chalk, sample, item handlers, station binding) | A GameTest: a chute fills an *in* crate, and the crate binds to the hatch it touches |
 | [#689](https://github.com/cybersicilian/friendsgiving-mc-27/issues/689) | Command: `OrderKind.WORK`, `RoleKind.WORKER`, `StationHand`, roster columns | A GameTest: an assigned townsperson fires a kiln from *in* to *out* |
 | [#690](https://github.com/cybersicilian/friendsgiving-mc-27/issues/690) | Commons: hire and release, leaving the job choice, the leash, the wage, payday, quitting | A rules test for wage arithmetic; a GameTest: an unpaid worker stops, and a paid one works |
 | [#691](https://github.com/cybersicilian/friendsgiving-mc-27/issues/691) | Command: haulers empty *out* crates and stock sampled *in* crates | A GameTest: fired pieces reach a stockpile, and clay reaches the *in* crate |

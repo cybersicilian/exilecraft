@@ -11,16 +11,16 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.HopperBlock;
-import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
- * The Work Crate (docs/station-work.md, #688): a hopper fills an <i>in</i> crate set against a kiln hatch, and the
+ * The Work Crate (docs/station-work.md, #688): a chute fills an <i>in</i> crate set against a kiln hatch, and the
  * crate is the hatch's supply; a crate away from any station takes nothing (the chest rule); an <i>out</i> crate is
- * emptied by a hopper and never filled by one.
+ * emptied by a chute and never filled by one. (Hoppers move nothing in the pack, #959.)
  */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
@@ -46,10 +46,13 @@ public final class WorkCrateGameTest {
         return (WorkCrateBlockEntity) helper.getBlockEntity(at);
     }
 
-    private static HopperBlockEntity hopper(GameTestHelper helper, BlockPos at, ItemStack holding) {
-        helper.setBlock(at, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN));
-        HopperBlockEntity h = (HopperBlockEntity) helper.getBlockEntity(at);
-        h.setItem(0, holding);
+    /**
+     * What a chute or funnel on {@code side} of the block at {@code at} sees: its item handler. Hoppers move nothing in
+     * the pack (#959), so the tests move items through the same capability Create's logistics use.
+     */
+    private static IItemHandler side(GameTestHelper helper, BlockPos at, Direction side) {
+        IItemHandler h = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(at), side);
+        if (h == null) throw new IllegalStateException("no item handler at " + at + " from " + side);
         return h;
     }
 
@@ -59,55 +62,41 @@ public final class WorkCrateGameTest {
         return n;
     }
 
-    @GameTest(template = "room7", timeoutTicks = 200)
-    public static void aHopperFillsAnInCrateAgainstAKilnHatch(GameTestHelper helper) {
+    @GameTest(template = "room7")
+    public static void aChuteFillsAnInCrateAgainstAKilnHatch(GameTestHelper helper) {
         kiln(helper);
-        WorkCrateBlockEntity crate = crate(helper, FRONT, WorkMark.IN);
-        hopper(helper, FRONT.above(), new ItemStack(Items.SAND, 4));
+        crate(helper, FRONT, WorkMark.IN);
         BlockPos hatch = helper.absolutePos(HATCH);
-        if (WorkCrates.station(helper.getLevel(), helper.absolutePos(FRONT)).filter(hatch::equals).isEmpty()) {
-            helper.fail("A crate in front of a kiln hatch should serve the hatch");
-            return;
-        }
-        helper.succeedWhen(() -> {
-            IItemHandler supply = WorkCrates.supply(helper.getLevel(), hatch);
-            helper.assertTrue(count(supply, Items.SAND) == 4, "the hatch's supply should hold the hopper's 4 sand, has "
-                    + count(supply, Items.SAND) + " (crate holds " + crate.getItem(0) + ")");
-            helper.assertTrue(count(WorkCrates.output(helper.getLevel(), hatch), Items.SAND) == 0, "an in crate is not output");
-        });
+        helper.assertTrue(WorkCrates.station(helper.getLevel(), helper.absolutePos(FRONT)).filter(hatch::equals).isPresent(),
+                "A crate in front of a kiln hatch should serve the hatch");
+        ItemStack rest = ItemHandlerHelper.insertItem(side(helper, FRONT, Direction.UP), new ItemStack(Items.SAND, 4), false);
+        helper.assertTrue(rest.isEmpty(), "an in crate takes sand from above, left " + rest);
+        IItemHandler supply = WorkCrates.supply(helper.getLevel(), hatch);
+        helper.assertTrue(count(supply, Items.SAND) == 4, "the hatch's supply should hold the 4 sand, has " + count(supply, Items.SAND));
+        helper.assertTrue(count(WorkCrates.output(helper.getLevel(), hatch), Items.SAND) == 0, "an in crate is not output");
+        helper.succeed();
     }
 
-    @GameTest(template = "room7", timeoutTicks = 100)
+    @GameTest(template = "room7")
     public static void aCrateAwayFromAStationTakesNothing(GameTestHelper helper) {
         BlockPos at = new BlockPos(3, 2, 3);
         WorkCrateBlockEntity crate = crate(helper, at, WorkMark.IN);
-        HopperBlockEntity h = hopper(helper, at.above(), new ItemStack(Items.SAND, 4));
-        helper.runAfterDelay(60, () -> {
-            if (!crate.isEmpty() || h.getItem(0).getCount() != 4) {
-                helper.fail("A Work Crate standing against no station took sand from a hopper");
-                return;
-            }
-            helper.succeed();
-        });
+        ItemStack rest = ItemHandlerHelper.insertItem(side(helper, at, Direction.UP), new ItemStack(Items.SAND, 4), false);
+        helper.assertTrue(crate.isEmpty() && rest.getCount() == 4, "A Work Crate standing against no station took sand");
+        helper.succeed();
     }
 
-    @GameTest(template = "room7", timeoutTicks = 200)
+    @GameTest(template = "room7")
     public static void anOutCrateIsEmptiedButNeverFilled(GameTestHelper helper) {
         kiln(helper);
         WorkCrateBlockEntity crate = crate(helper, FRONT, WorkMark.OUT);
-        HopperBlockEntity above = hopper(helper, FRONT.above(), new ItemStack(Items.SAND, 4));
         BlockPos hatch = helper.absolutePos(HATCH);
-        ItemStack rest = net.neoforged.neoforge.items.ItemHandlerHelper.insertItem(
-                WorkCrates.output(helper.getLevel(), hatch), new ItemStack(Items.GLASS, 8), false);
-        if (!rest.isEmpty() || crate.getItem(0).getCount() != 8) {
-            helper.fail("The worker couldn't put 8 glass into the hatch's out crate");
-            return;
-        }
-        HopperBlockEntity below = hopper(helper, FRONT.below(), ItemStack.EMPTY);
-        helper.succeedWhen(() -> {
-            helper.assertTrue(below.getItem(0).is(Items.GLASS) && below.getItem(0).getCount() == 8,
-                    "a hopper under an out crate should empty it, has " + below.getItem(0));
-            helper.assertTrue(above.getItem(0).getCount() == 4, "a hopper above an out crate filled it");
-        });
+        ItemStack rest = ItemHandlerHelper.insertItem(WorkCrates.output(helper.getLevel(), hatch), new ItemStack(Items.GLASS, 8), false);
+        helper.assertTrue(rest.isEmpty() && crate.getItem(0).getCount() == 8, "The worker couldn't put 8 glass into the hatch's out crate");
+        ItemStack refused = ItemHandlerHelper.insertItem(side(helper, FRONT, Direction.UP), new ItemStack(Items.SAND, 4), false);
+        helper.assertTrue(refused.getCount() == 4, "a chute above an out crate filled it");
+        ItemStack out = side(helper, FRONT, Direction.DOWN).extractItem(0, 64, false);
+        helper.assertTrue(out.is(Items.GLASS) && out.getCount() == 8, "a chute under an out crate should empty it, got " + out);
+        helper.succeed();
     }
 }
