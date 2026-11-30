@@ -251,9 +251,11 @@ striker, agglomeratios are compounds. Old names show on the tooltip's second lin
 redrawn by `tools/textures/mystical_agriculture.py` (contact sheets in `docs/media/mystical-agriculture/`).
 
 **Design calls.**
-1. Bolted and pure grist sit at Act 8 because Acts 9 and 10 have no materials in the pack yet (rule 9). When space
-   metals and the Reach metals exist, move bolted grist to Act 9 and pure grist to Act 10 by changing their catalysts
-   in the generator (#360).
+1. Bolted and pure grist stay at Act 8 (platinum, dragon's breath). The Act 9 grade is Mystical Agradditions'
+   insanium grist (four pure grist around a Prometheum ingot, Farming 65), which came in after this call was first
+   written, so the ladder already reaches Act 9 with one material per step. Moving bolted grist onto Prometheum too
+   would give one material two grades. There is no Act 10 grade: the Reach metals are what the Reaches are for, and a
+   resource crop for them would be an infinite source of the last act's materials (#360, DESIGN-CALLS nature 5).
 2. Grist farmland keeps MA's code tint (it reuses vanilla farmland and dirt with a tint per grade); a texture override
    can't change the tint.
 3. Air, earth, water and fire grist, their compounds and MA's templates are grey textures that MA tints in code with

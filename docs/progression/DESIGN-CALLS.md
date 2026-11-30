@@ -582,6 +582,10 @@ the defaults applied, are in its notes:
 4. **The Lepidopterist's Book** (Bok's Banging Butterflies, #314). Rule 4 hides guide books, but this one is the bug
    collection log: it fills in as you catch and study species at the microscope. Options: (a) keep it as the log;
    (b) hide it and log species in the bestiary. Recommend (a), since it needs no new Ledger page. Default applied: kept.
+5. **Grist above Act 8** (#360). Bolted and pure grist stay Act 8 (platinum, dragon's breath); Agradditions'
+   insanium is the Act 9 grade on Prometheum; no Act 10 grade, since resource crops of the Reach metals would make the
+   last act's materials infinite. Options were (a) this; (b) bolted onto Prometheum at Act 9 and pure waiting for a
+   Reach metal (Prometheum would then gate two grades, and insanium would have to move to Act 10). Default applied: (a).
 
 ## quark
 
