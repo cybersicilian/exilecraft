@@ -2360,3 +2360,9 @@ update). One call per mod; each names the mod's one verb.
    kept (one day back), 40 GB cap, one after the last player leaves, no chat line (feedback stays diegetic). Partial
    backup types are off: they need their full backup kept, and the keep count deletes oldest first. Retune the timer
    and cap once the host and the world's size are known.
+5. **Snow Under Trees (#879): keep, defaults kept.** Verb: snow lies under the canopy as well as in the open, by the
+   season. Checked against the jar: the generated half is a biome modifier (snowy biomes only); the live half runs on
+   random ticks only while `level.isRaining()`, then asks Serene Seasons whether this spot is cold enough this
+   sub-season and melts by its melt chance. Defaults fit, so no config file ships. The live half barely runs under
+   Weather, Storms & Tornadoes (vanilla's world-wide rain is off most of the time, #510); routing it through Core's
+   `Sky` is a follow-up, not a blocker. Pinned on both sides, since it registers a biome modifier type.
