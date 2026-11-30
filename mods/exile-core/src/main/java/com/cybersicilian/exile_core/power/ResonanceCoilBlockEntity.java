@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.power;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.units.ResonancePower;
 import com.cybersicilian.exile_core.compat.resonance.LiquidResonance;
 import net.minecraft.core.BlockPos;
@@ -20,6 +21,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * The Resonance Coil's tank and FE buffer. Each server tick it burns what {@link ResonancePower#burn} allows, then
  * pushes FE to every neighbour that takes it. Its faces only take Resonance and only give FE: one way.
  */
+@KeepsState.Exempt("Its tank and FE buffer are working stock, lost when broken like a cauldron's water; it has no settings.")
 public class ResonanceCoilBlockEntity extends BlockEntity {
     private final FluidTank tank = new FluidTank(ResonancePower.TANK_MB, LiquidResonance::is) {
         @Override

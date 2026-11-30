@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.cosmetics;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * What a placed mug was made from: the head item and, for a player head, its profile. Both travel as the item's
  * components ({@link HeadMugs#HEAD}, {@code minecraft:profile}), so breaking, placing and pick-block keep them.
  */
+@KeepsState.Exempt("The head travels as the item's own components, copied by the loot table; nothing else is saved.")
 public final class HeadMugBlockEntity extends BlockEntity {
     private static final String HEAD_TAG = "head", PROFILE_TAG = "profile";
     @Nullable private Holder<Item> head;
