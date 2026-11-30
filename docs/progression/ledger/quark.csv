@@ -481,3 +481,4 @@ quark,quark:red_framed_glass_pane,Stained framed glass pane,block,1,Merged into 
 quark,quark:black_framed_glass,Stained framed glass,block,1,Merged into Create: Framed,exile:masonry_table,construction,5,merge,config,createframed:black_stained_framed_glass,"""Framed Glass"" module off; Create: Framed has all 16 colours"
 quark,quark:black_framed_glass_pane,Stained framed glass pane,block,1,Merged into Create: Framed,exile:masonry_table,construction,5,merge,config,createframed:black_stained_framed_glass_pane,"""Framed Glass"" module off"
 quark,mechanic:quark_double_door_opening,Double door opening,mechanic,-,Off,,,,cut,config,Double Doors (double-doors),"Rule 1: Double Doors opens pairs of doors, gates and trapdoors, Macaw's included"
+supplementaries,supplementaries:bunting,Buntings,block,0,Flax or wool at the loom,exile:loom,tailoring,1,keep,none,,verb: placed: hung on ropes (code)

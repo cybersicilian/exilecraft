@@ -36,7 +36,7 @@ mowziesmobs,mowziesmobs:umvuthana_mask_fury,Mask of Fury,item,-,removed: all gea
 mowziesmobs,mowziesmobs:umvuthana_mask_misery,Mask of Misery,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
 mowziesmobs,mowziesmobs:umvuthana_mask_rage,Mask of Rage,item,-,removed: all gear is Tinkers,,,,cut,datapack,Tinkers + Apotheosis (gear family),"recipe off, out of every loot table"
 mowziesmobs,mowziesmobs:naga_fang,Naga Fang,item,3,Naga (coastal cliffs),,,,keep,none,,Venom modifier ingredient (gear family)
-mowziesmobs,mowziesmobs:bluff_rod,Bluff Rod,item,5,Bluff (around the Monastery),,,,keep,none,,the Sculptor's trade
+mowziesmobs,mowziesmobs:bluff_rod,Bluff Rod,item,5,Bluff (around the Monastery),,,,keep,none,,verb: traded: to the Sculptor (code); the Sculptor's trade
 mowziesmobs,mowziesmobs:captured_grottol,Captured Grottol,item,1,a Grottol caught in a minecart,,,,keep,none,,its smelt-to-diamond recipes are off (diamond is Act 6)
 mowziesmobs,mowziesmobs:foliaath_seed,Foliaath Seed,item,3,Foliaath (jungle),,,,keep,none,,plants a Foliaath guard
 mowziesmobs,mowziesmobs:glowing_jelly,Luminous Jelly,item,1,Lantern (dark forest),,,,keep,none,,food: food family row
@@ -68,7 +68,7 @@ mowziesmobs,mob:mowziesmobs:umvuthana_crane,Umvuthana Crane,mob,5,grove; level b
 mowziesmobs,mob:mowziesmobs:bluff,Bluff,mob,5,Monastery; level band 36-45,,,,keep,datapack,,drops: Bluff Rod
 mowziesmobs,mob:mowziesmobs:elokosa,Elokosa,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops: moon paws
 mowziesmobs,mob:mowziesmobs:elokosa_howler,Elokosa Howler,mob,3,jungle; level band 20-28,,,,keep,datapack,,drops:
-mowziesmobs,structure:mowziesmobs:wrought_chamber,Wrought Chamber,structure,4,Frontier and Hardlands rings (config whitelist),,,,worldgen,config,,
+mowziesmobs,structure:mowziesmobs:wrought_chamber,Wrought Chamber,structure,4,Frontier and Hardlands rings (config whitelist),,,,worldgen,config,,verb: boss lair: the Ferrous Wroughtnaut's chamber (built in code)
 mowziesmobs,structure:mowziesmobs:frostmaw_spawn,Frostmaw Spawn,structure,5,Hardlands snow,,,,worldgen,config,,
 mowziesmobs,structure:mowziesmobs:umvuthana_grove,Umvuthana Grove,structure,5,Hardlands savannas,,,,worldgen,config,,
 mowziesmobs,structure:mowziesmobs:monastery,Monastery,structure,5,Hardlands peaks,,,,worldgen,config,,
@@ -119,7 +119,7 @@ immersive_portals_core,immersive_portals:nether_portal_block,Immersive nether po
 immersive_portals_core,mechanic:descent_doorway,See-through Descent doorway,mechanic,4,the Keeper falls (Act 4),,,,hook,fork,,"#48 (Frontier); config keeps vanilla portal modes, no mirrors, no datapack portals; boot conflict with Sable #107"
 betterdungeons,structure:betterdungeons:*,Dungeons (skeleton,structure,1,"Dungeons (skeleton, zombie, spider, small) under every ring",,,,loot,datapack,,loot capped at Act 1; spawners stay (Core: unattended kills drop basic loot only)
 betterdungeons,loot:betterdungeons:*,Dungeons (skeleton loot,loot,1,"Dungeons (skeleton, zombie, spider, small) under every ring",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
-bettermineshafts,structure:bettermineshafts:*,Mineshafts under every ring,structure,1,Mineshafts under every ring,,,,loot,datapack,,uses vanilla's mineshaft table (vanilla family); ore deposits off by config
+bettermineshafts,structure:bettermineshafts:*,Mineshafts under every ring,structure,1,Mineshafts under every ring,,,,loot,datapack,,verb: loot: chest minecarts with mineshaft loot (built in code); uses vanilla's mineshaft table (vanilla family); ore deposits off by config
 betterstrongholds,structure:betterstrongholds:*,Strongholds,structure,4,"Strongholds, the way to the End",,,,loot,datapack,,"Act 4 like vanilla's stronghold tables in the same structure (vanilla design call 7); armour stands empty, frames hold no weapons"
 betterstrongholds,loot:betterstrongholds:*,Strongholds loot,loot,4,"Strongholds, the way to the End",,,,loot,datapack,,"no vanilla gear, emeralds to coins, out-of-act items to the act's materials, enchantments stripped"
 betterdeserttemples,structure:betterdeserttemples:*,Desert temples,structure,-,"Desert temples, Frontier ring",,,,cut,datapack,structure:exile_wilderness:reliquary,Structure set off by frequency 0 in Exile Wilderness data; jar leaves the roster once the rebuild passes the tour (#157)
@@ -415,7 +415,7 @@ legendary_monsters,legendary_monsters:entity_warper,Entity Warper,item,-,removed
 legendary_monsters,legendary_monsters:void_entity_warper,Void Entity Warper,item,-,removed: travel is the waystones' job,,,,cut,datapack,Waystones (travel),"recipe off, out of every loot table"
 legendary_monsters,legendary_monsters:ender_anchor,Ender Anchor,item,-,removed: a second respawn anchor,,,,cut,datapack,beds and vanilla respawn anchors,"recipe off, out of every loot table; the one placed in the Space Station breaks to cobbled enderstone"
 legendary_monsters,legendary_monsters:teleport_machine,Teleport Machine,item,8,Space Station only; an Eye Crystal summons the Obliterator,,,,hide,datapack,,structure piece; no recipe in the jar
-legendary_monsters,legendary_monsters:eye_crystal,Eye Crystal,item,8,Annihilation Pursuer drop,,,,keep,none,,the Obliterator's summon (into the Teleport Machine)
+legendary_monsters,legendary_monsters:eye_crystal,Eye Crystal,item,8,Annihilation Pursuer drop,,,,keep,none,,"verb: summons: the Obliterator, into the Teleport Machine (code); the Obliterator's summon (into the Teleport Machine)"
 legendary_monsters,legendary_monsters:somber_key_blade,Somber Key Blade,item,7,Beheaded Knight drop,,,,keep,none,,half of the Somber Key
 legendary_monsters,legendary_monsters:somber_key_ring,Somber Key Ring,item,7,Resurrected Knight drop,,,,keep,none,,half of the Somber Key
 legendary_monsters,legendary_monsters:somber_key,Somber Key,item,7,blade and ring halves,,,,keep,none,,opens the Somber Trapdoors in the Collapsed Kingdom; damage multiplier 0 in config

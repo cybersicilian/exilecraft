@@ -20,7 +20,7 @@ ars_nouveau,ars_nouveau:creative_spell_book,Creative Spell Book,item,0,Creative 
 ars_nouveau,ars_nouveau:caster_tome,Caster Tome,item,-,Not offered: see replaced_by,,,,cut,datapack,irons_spellbooks scrolls (the loot spells),"Loot-only premade spells; spawnTomes = false, 50 tome recipes off"
 ars_nouveau,ars_nouveau:worn_notebook,Worn Notebook,item,3,Lapis and a book,exile:arcana_bench,,,keep,none,,Ars' guide stays until the Ledger holds it (#45). spawnBook = false: crafted when Ars opens
 ars_nouveau,ars_nouveau:scribes_table,Scribe's Table,block,3,"Archwood, gold nuggets and a source gem",exile:carpentry_bench,arcana,15,recipe,datapack,,Glyphs are crafted here. The source gem (Resonium) keeps it at Act 3
-ars_nouveau,ars_nouveau:annotated_codex,Annotated Codex,item,3,Blank parchment and leather,ars_nouveau:scribes_table,arcana,15,keep,none,,Copies glyph unlocks between players
+ars_nouveau,ars_nouveau:annotated_codex,Annotated Codex,item,3,Blank parchment and leather,ars_nouveau:scribes_table,arcana,15,keep,none,,verb: used: copies glyphs between spellbooks (code); Copies glyph unlocks between players
 ars_nouveau,ars_nouveau:blank_parchment,Blank Parchment,item,3,Paper and magebloom fiber,,arcana,15,keep,none,,
 ars_nouveau,ars_nouveau:spell_parchment,Spell Parchment,item,3,Inscribed at the scribe's table,ars_nouveau:scribes_table,arcana,15,keep,none,,
 ars_nouveau,ars_nouveau:glyph,Glyph (generic),item,0,Not obtainable: a model item,,,,hide,datapack,,
@@ -146,7 +146,7 @@ ars_nouveau,ars_nouveau:ring_of_potential,Ring of Potential,item,3,Iron nuggets 
 ars_nouveau,ars_nouveau:jump_ring,Ring of Jumping,item,-,"Apparatus: ring of potential, wilden wings, air essence",ars_nouveau:enchanting_apparatus,arcana,22,cut,datapack,botania:cirrus_amulet,"Rule 1 (#432): one double jump at Act 4, the Cirrus Amulet on the way to the Flugel Tiara"
 ars_nouveau,ars_nouveau:enchanters_mirror,Enchanter's Mirror,item,4,"Apparatus: source block, glass, manipulation essence, archwood, gold",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,Casts its spell on the user
 ars_nouveau,ars_nouveau:enchanters_eye,Enchanter's Eye,item,4,"Apparatus: scryer's crystal, blaze powder, ender pearls",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
-ars_nouveau,ars_nouveau:jar_of_light,Jar of Light,block,4,"Apparatus: glass bottle, glowstone, redstone lamps",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
+ars_nouveau,ars_nouveau:jar_of_light,Jar of Light,block,4,"Apparatus: glass bottle, glowstone, redstone lamps",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,verb: placed: a jar of light (code)
 ars_nouveau,ars_nouveau:decor_blossom,Decor Blossom,block,4,"Apparatus: spore blossom, conjuration essence",ars_nouveau:enchanting_apparatus,arcana,22,keep,none,,
 ars_nouveau,ars_nouveau:shapers_focus,Focus of Block Shaping,item,6,"Apparatus: manipulation essence, gold, piston, slime block, diamond (Act 6)",ars_nouveau:enchanting_apparatus,arcana,38,keep,none,,A verb focus: spells move blocks as falling blocks
 ars_nouveau,ars_nouveau:scryers_crystal,Scryer's Crystal,block,4,Eye of ender and a source gem,,arcana,22,keep,none,,

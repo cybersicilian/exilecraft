@@ -1,0 +1,281 @@
+"""The purpose audit's block, mob and structure passes (check_purpose.py builds the Ctx and writes the report).
+
+Each pass returns {id: finding}, a finding being a dict with at least id, why, row (the winning ledger row or {}) and
+detail (what the audit saw). Passes read only the Ctx, so another checker can reuse them.
+
+  blocks      a recipe type the pack still ships but whose every recipe is removed or impossible ("dead type"), with
+              the machine blocks of its namespace whose names match it ("machine with no recipes")
+  mobs        a live mob (spawn egg, loot table, bestiary page or ledger row) with no useful drop and no boss,
+              bestiary, taming, system or verb job
+  structures  a live structure whose chest loot (named in its pieces' NBT, followed through its jigsaw pools, or by a
+              chest table named after it) holds only cut or flagged items ("hollow loot"), or with no loot, spawner,
+              map target, data reference or ledger job at all ("scenery"; "unseen" when no NBT piece is found because the
+              mod builds it in code)
+
+A ledger row whose notes start with `verb:` names a verified job (check_purpose.verb_of); every pass skips it.
+"""
+import fnmatch, json, re
+from collections import defaultdict
+from dataclasses import dataclass, field
+from types import SimpleNamespace
+import world
+
+HIDDEN = ("cut", "hide", "merge")
+VERB = re.compile(r"^\s*verb:\s*(.+)", re.I | re.S)
+
+
+def verb_of(row):
+    """The verified verb a ledger row names (notes starting `verb:`), else ''."""
+    m = VERB.match((row or {}).get("notes", ""))
+    return m.group(1).split(";")[0].strip() if m else ""
+
+
+def live(row):
+    return not row or row.get("change") not in HIDDEN
+
+
+class Prefixed:
+    """Ledger rows for one prefix (mob:, structure:) by id; the later row wins, as build.py reads an item column."""
+    def __init__(self, rows, prefix):
+        self.exact, self.globs = {}, []
+        for n, r in enumerate(rows):
+            if r["item"].startswith(prefix):
+                key = r["item"][len(prefix):]
+                if "*" in key or "?" in key:
+                    self.globs.append((n, key, r))
+                else:
+                    self.exact[key] = (n, r)
+
+    def row(self, i):
+        best = self.exact.get(i, (-1, None))
+        for n, pat, r in self.globs:
+            if n > best[0] and fnmatch.fnmatchcase(i, pat):
+                best = (n, r)
+        return best[1] or {}
+
+
+@dataclass
+class Ctx:
+    """What the item pass already knows, shared with the other passes."""
+    w: SimpleNamespace                       # world.load(): items, recipes, disabled, last, idx, tags, mods
+    rows: list                               # build.read_rows()
+    blocks: set                              # block ids: the index's blocks and lang `block.` names
+    tables: dict                             # loot table id -> json, the data pack's overrides applied
+    raw: dict                                # every recipe as the jars ship it, before our removals
+    items: set                               # live items (named, not cut, hidden or merged)
+    flags: dict                              # item id -> finding (no purpose)
+    refs: dict                               # id -> data kinds that name it (check_purpose.data_refs)
+    structures: dict = field(default_factory=dict)  # structure id -> worldgen json
+    pools: dict = field(default_factory=dict)       # template pool id -> json
+    pieces: dict = field(default_factory=dict)      # structure piece (nbt) id -> namespaced strings inside it
+
+    def useful(self, i):
+        """A drop or chest item that does something: kept, and not flagged by the item pass."""
+        return i in self.w.items and live(self.w.last.get(i)) and i not in self.flags
+
+    def table_items(self, tid):
+        return {m for m in world.ID.findall(json.dumps(self.tables.get(tid, {}))) if m in self.w.items}
+
+
+def tokens(name):
+    return [t for t in re.split(r"[_/.-]+", name) if t]
+
+
+GENERIC = {"recipe", "recipes", "crafting", "shaped", "shapeless", "special", "block", "blocks", "item", "items", "type",
+           "simple", "basic", "advanced", "custom", "new", "the", "of", "and", "with", "from", "to", "in", "on", "tier",
+           "chests", "chest", "structure", "structures", "overworld", "nether", "end", "common", "rare", "loot", "default"}
+
+
+def stem(t):
+    for suf in ("ation", "ing", "ery", "ers", "er", "or", "ion", "es", "s"):
+        if t.endswith(suf) and len(t) - len(suf) >= 4:
+            return t[:-len(suf)]
+    return t
+
+
+def stems(name):
+    return {stem(t) for t in tokens(name) if t not in GENERIC and len(t) >= 4}
+
+
+CRAFTING = re.compile(r"crafting|shaped|shapeless|special|duplication|coloring|transform|attach|_add_|_remove_|upgrade")
+STATION = re.compile(r"(table|bench|station|furnace|oven|press|altar|crafter|mill|machine|forge|kiln|grinder|crusher|"
+                     r"infuser|smelter|assembl|anvil|cauldron|still|crucible|basin|mixer|kettle|pan$|pot$|stove|grill|"
+                     r"roaster|trap$|foundry|caster|reactor|centrifuge|extractor|pedestal|apparatus|enchanter|loom|keg|"
+                     r"barrel|fermenter|distiller|juicer|chamber|generator|engine|pool$|shipyard|"
+                     r"excavator|drill|condenser|electrolyzer|refinery|tank$|vat$|press$|bowl$|board$|generator_block|machine_block)")
+
+
+# ---- blocks ---------------------------------------------------------------------------------------------------------
+
+def blocks(c):
+    """Recipe types with no live recipe left, and the machine blocks named after them."""
+    total, alive = defaultdict(set), defaultdict(set)
+    for rid, j in list(c.raw.items()) + list(c.w.recipes.items()):
+        t = j.get("type") if isinstance(j, dict) else None
+        if not isinstance(t, str) or ":" not in t:
+            continue
+        total[t].add(rid)
+        if rid in c.w.recipes and rid not in c.w.disabled and c.w.possible(c.w.recipes[rid]):
+            alive[t].add(rid)
+    by_ns = defaultdict(list)
+    for b in c.blocks:
+        ns, name = b.split(":", 1)
+        if live(c.w.last.get(b)):
+            by_ns[ns].append(name)
+    out = {}
+    for t, rids in sorted(total.items()):
+        ns, path = t.split(":", 1)
+        if alive.get(t) or ns not in c.w.mods or ns == "minecraft":
+            continue
+        want = set() if CRAFTING.search(path) else stems(path)
+        machines = sorted(f"{ns}:{b}" for b in by_ns.get(ns, ()) if STATION.search(b) and want & stems(b))
+        machines = [m for m in machines if not verb_of(c.w.last.get(m))]
+        why = "machine" if machines else "dead-type"
+        out[t] = dict(id=t, why=why, row=c.w.last.get(machines[0], {}) if machines else {},
+                      detail=f"{len(rids)} recipes, all removed" + (": " + ", ".join(machines[:4]) if machines else ""))
+    return out
+
+
+# ---- mobs -----------------------------------------------------------------------------------------------------------
+
+MOB_JOB = re.compile(r"\b(boss|tam(e|ed|ing)|mount|rid(e|den|ing)|pets?|companion|breed|husbandry|bucket|catch|"
+                     r"collect|terrarium|milk|shear|trade[sr]?|merchant|ecology|pollinat\w*|guard|worker|familiar|"
+                     r"summon\w*|quest|lore|farm\w*|livestock|wandering|baker|villager|vendor|hunt\w*|bait|egg|feather|wool|hide|leather|meat)\b", re.I)
+
+
+def mob_jobs(c, e, row):
+    """The jobs a mob has: drop, boss, bestiary, tame, system (a data file), ledger, verb."""
+    jobs, refs = {}, c.refs.get(e, set())
+    if verb_of(row):
+        jobs["verb"] = verb_of(row)
+    if any(k.endswith("/exile/bestiary") for k in refs):
+        jobs["bestiary"] = ""
+    if any("boss" in k for k in refs) or any(e in c.w.tags.get(t, ()) for t in c.w.tags if "boss" in t and "entity_type/" in t):
+        jobs["boss"] = ""
+    strong = sorted(k for k in refs if not re.search(r"/exile/(bestiary|taxonomy)|biome_modifier|/exile/mob_levels", k))
+    if strong:
+        jobs["system"] = ", ".join(strong[:2])
+    ns, name = e.split(":", 1)
+    if {f"{ns}:{name}_bucket", f"{ns}:bucket_of_{name}", f"{ns}:{name}_net", f"{ns}:caught_{name}"} & c.w.items:
+        jobs["tame"] = "bucket"
+    text = " ".join([name.replace("_", " ")] + [row.get(k, "") for k in ("name", "gate", "notes", "replaced_by")])
+    m = MOB_JOB.search(text)
+    if m:
+        jobs["ledger"] = m.group(0).lower()
+    return jobs
+
+
+NOT_MOB = re.compile(r"(arrow|bolt|ball|beam|cloud|gas$|burst|thrown|falling|boat|cart$|^sit$|seat|trap$|flask|bullet|"
+                     r"shell|missile|projectile|spell|cyclone|wave$|potion|effect|orb$|_item$|_part$|_body$|_tail$|"
+                     r"corpse|stand$|target$|epicenter|delayed|bubble|cushion|marker|display|vortex|blast|spike|"
+                     r"fireball|breath|pool$|rain|thorn|shard|grenade|bomb|mine$|totem|lightning|portal|beam|hook$|"
+                     r"_head$|swarm|spit|web$|net$|smoke|explosion|flame|laser|rocket|drone_|wisp|ghost$)")
+SUMMON = re.compile(r"(servant|minion|summon|familiar|bound_|loyal_|ally|companion|clone|doppelganger|resident)")
+
+
+def mobs(c):
+    """Live mobs with no useful drop and no other job."""
+    led = Prefixed(c.rows, "mob:")
+    ents = (c.w.idx or {}).get("entities", set())
+    spawn_in = defaultdict(set)
+    for sid, j in c.structures.items():
+        for m in set(re.findall(r'"type":\s*"([a-z0-9_.-]+:[a-z0-9_/.-]+)"', json.dumps(j.get("spawn_overrides", {})))):
+            spawn_in[m].add(sid)
+    for pid, strings in c.pieces.items():
+        for m in strings & ents:
+            spawn_in[m].add(pid)
+    out = {}
+    for e in sorted(ents):
+        ns, name = e.split(":", 1)
+        table = f"{ns}:entities/{name}"
+        exact = e in led.exact
+        is_mob = (f"{e}_spawn_egg" in c.w.items or table in c.tables or exact
+                  or any(k.endswith("/exile/bestiary") for k in c.refs.get(e, ())))
+        row = led.row(e)
+        if not is_mob or not live(row) or NOT_MOB.search(name) or SUMMON.search(name):
+            continue
+        drops = c.table_items(table) | {i for t in c.tables if t.startswith(table + "/") for i in c.table_items(t)}
+        useful = sorted(i for i in drops if c.useful(i))
+        if useful or mob_jobs(c, e, row):
+            continue
+        spawns = ("biome" if any("biome_modifier" in k for k in c.refs.get(e, ())) else "") or \
+                 ("structure" if spawn_in.get(e) else "")
+        out[e] = dict(id=e, why="hollow-drops" if drops else "no-job", row=row, spawns=spawns or "-",
+                      detail=", ".join(f"`{d}`" for d in sorted(drops)[:4]) or "drops nothing")
+    return out
+
+
+# ---- structures -----------------------------------------------------------------------------------------------------
+
+STRUCT_JOB = re.compile(r"\b(boss|lore|gate[sd]?|key|portal|trader|village|quest|home|town|archaeolog\w*|vault|"
+                        r"dungeon|arena|lair|shrine|altar|camp|merchant|spawner|loot|landmark)\b", re.I)
+
+
+def reach(c, sid, j):
+    """The structure's pieces: its jigsaw pools followed through the pieces' jigsaw blocks, else pieces named after it."""
+    todo = [v for v in re.findall(r'"start_pool":\s*"([^"]+)"', json.dumps(j))]
+    seen, pieces = set(), set()
+    while todo:
+        p = todo.pop()
+        if p in seen:
+            continue
+        seen.add(p)
+        if p in c.pools:
+            for loc in world.ID.findall(json.dumps(c.pools[p].get("elements", []))):
+                if loc in c.pieces and loc not in pieces:
+                    pieces.add(loc)
+                    todo += [x for x in c.pieces[loc] if x in c.pools]
+    if not pieces:
+        ns, path = sid.split(":", 1)
+        leaf = path.rsplit("/", 1)[-1]
+        pieces = {p for p in c.pieces if p.startswith(ns + ":") and len(leaf) >= 4 and leaf in p.split(":", 1)[1]}
+    return pieces
+
+
+def structure_loot(c, sid, pieces):
+    """Loot tables the pieces name, and chest-like tables whose path names this structure (same namespace)."""
+    hits = {x for p in pieces for x in c.pieces[p] if x in c.tables or re.search(r":(chests|archaeology)/", x)}
+    ns, path = sid.split(":", 1)
+    names = {p for p in path.split("/") if p not in GENERIC and len(p) >= 4}
+    for t in c.tables:
+        tns, tpath = t.split(":", 1)
+        if tns != ns or tpath.startswith(("blocks/", "entities/")) or \
+                not re.search(r"chest|archaeolog|structure|barrel|vault|reward", tpath):
+            continue
+        leaf = tpath.rsplit("/", 1)[-1]
+        if any(n in tpath for n in names) or (len(leaf) >= 5 and leaf not in GENERIC and any(leaf in n for n in names)):
+            hits.add(t)
+    return sorted(hits)
+
+
+def structures(c):
+    """Live structures whose loot went hollow ("hollow-loot"), or with no job the data shows ("scenery", "unseen")."""
+    led, mob_led = Prefixed(c.rows, "structure:"), Prefixed(c.rows, "mob:")
+    ents = (c.w.idx or {}).get("entities", set())
+    mapped = {s for t, v in c.w.tags.items() if "worldgen/structure/" in t and re.search(r"located|map|compass|explor", t)
+              for s in v}
+    out = {}
+    for sid, j in sorted(c.structures.items()):
+        row = led.row(sid)
+        if not live(row) or verb_of(row):
+            continue
+        pieces = reach(c, sid, j)
+        tables = structure_loot(c, sid, pieces)
+        known = [t for t in tables if t in c.tables]
+        loot = set().union(*(c.table_items(t) for t in known)) if known else set()
+        if any(c.useful(i) for i in loot) or len(known) < len(tables):  # a table we can't read: assume it holds loot
+            continue
+        mobs_in = set(re.findall(r'"type":\s*"([a-z0-9_.-]+:[a-z0-9_/.-]+)"', json.dumps(j.get("spawn_overrides", {}))))
+        mobs_in |= {x for p in pieces for x in c.pieces[p] & ents}
+        spawns = sorted(m for m in mobs_in if live(mob_led.row(m)))
+        refs = sorted(k for k in c.refs.get(sid, ()) if "/exile/" in k)
+        # a mod-wide glob row ("chests use vanilla loot") says nothing about one log pile: only its own row counts
+        text = " ".join(row.get(k, "") for k in ("name", "gate", "notes", "replaced_by")) if sid in led.exact else ""
+        if known:
+            out[sid] = dict(id=sid, why="hollow-loot", row=row, detail=", ".join(f"`{t}`" for t in known[:3]))
+        elif not (spawns or refs or sid in mapped or STRUCT_JOB.search(text + " " + sid)):
+            # no piece found: the structure is built in code, so its chests and spawners are out of the audit's sight
+            out[sid] = dict(id=sid, why="scenery" if pieces else "unseen", row=row,
+                            detail=f"{len(pieces)} pieces, no chest, spawner, map or data job" if pieces else
+                            f"built in code ({j.get('type', '?')}): contents not visible")
+    return out

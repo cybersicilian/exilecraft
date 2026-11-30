@@ -124,8 +124,8 @@ tide,tide:*_bobber,Bobbers,item,0,Tide's recipes (dyes and trims),,,,keep,none,,
 tide,tide:bait,Bait,item,1,"Create mixer (bait plants, rotten flesh, seeds, bone meal)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/
 tide,tide:lucky_bait,Lucky Bait,item,1,"Create mixer (8 bait, a rabbit's foot)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/
 tide,tide:magnetic_bait,Magnetic Bait,item,3,"Create mixer (bait, lapis, redstone, iron nuggets, prismarine)",create:mechanical_mixer,fishing,15,recipe,datapack,,Fishing 15: bait from Create mixers (#353); Tide's crafting recipe replaced by create:mixing in datapacks/exile-progression/data/tide/recipe/
-tide,tide:abyss_bait,Abyss Bait,item,8,Tide's recipe,,fishing,,keep,none,,From the pale clubfish (void)
-tide,tide:incandescent_bait,Incandescent Bait,item,8,Tide's recipe,,fishing,,keep,none,,From the incandescent larva (void)
+tide,tide:abyss_bait,Abyss Bait,item,8,Tide's recipe,,fishing,,keep,none,,verb: baited: Tide fishing bait (code); From the pale clubfish (void)
+tide,tide:incandescent_bait,Incandescent Bait,item,8,Tide's recipe,,fishing,,keep,none,,verb: baited: Tide fishing bait (code); From the incandescent larva (void)
 tide,tide:wooden_crate,Wooden Crate,block,0,Pulled up in water,,fishing,,keep,none,,A crate pays Fishing XP; its loot is #354
 tide,tide:obsidian_crate,Obsidian Crate,block,4,Pulled up in lava (Fishing 60),,fishing,,keep,none,,A crate pays Fishing XP; its loot is #354
 tide,tide:purpur_crate,Purpur Crate,block,8,Pulled up in the void (Abyssal),,fishing,,keep,none,,A crate pays Fishing XP; its loot is #354

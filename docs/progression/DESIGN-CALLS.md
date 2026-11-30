@@ -3009,6 +3009,18 @@ solving that problem for players, and ideally facilitate emergent and creative g
 Defaults taken without asking: dev and test items shipped in jars are hidden (#1135); broken chains get their step back or
 are cut, item by item (#1134).
 
+Defaults taken in #1136 (blocks, mobs and structures; map groups 6 to 9):
+
+- **A verified verb lives in the ledger, not in the audit's regexes.** A row whose notes start `verb: <what it does>` is
+  skipped; `tools/progression/mark_verb.py` adds it (copying the winning glob row, so gates stay). About 330 code-driven
+  false leads were marked this way.
+- **Idle stations are cut** unless kept as decor (#1190): the Brewery kettle, Farm & Charm's cooking pan and Meadow's
+  cooking frame lost every recipe to "one cooking pot" and the keg.
+- **A bestiary page counts as a mob's job**, and so does being a summon or worker named in a `verb:`; mobs with neither
+  and no drop are leads (#1192). Asked of Ian: is fighting alone a job?
+- **Scenery is listed, not judged** (#1193): 182 structures with no chest, spawner or job wait for Ian's call on world
+  dressing.
+
 ## Accessory slots: only the pack's kinds (30 Nov 2026)
 
 1. **Ian's call:** a player has 3 to 6 generic accessory slots, the coin purse, 1 to 3 arrow slots, 1 to 3 bullet slots

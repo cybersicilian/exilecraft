@@ -256,7 +256,7 @@ beachparty,beachparty:sand_pile,Sand Pile,block,0,"Act 0 carpentry bench, Constr
 beachparty,beachparty:sand_seastars,Sand Seastars,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 beachparty,beachparty:sandcastle,Sandcastle,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 beachparty,beachparty:sandwaves,Sandwaves,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-beachparty,beachparty:seashell,Seashell,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+beachparty,beachparty:seashell,Seashell,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,"verb: kept: a keepsake, no use on purpose"
 beachparty,beachparty:seashell_block,Seashell,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 beachparty,beachparty:stripped_palm_log,Stripped Palm Log,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 beachparty,beachparty:stripped_palm_wood,Stripped Palm Wood,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,

@@ -402,7 +402,7 @@ hybrid_birds,hybrid_birds:turducken,Turducken,item,0,"Workbench: turkey, Ducklin
 crittersandcompanions,crittersandcompanions:acorn,Acorn,item,0,Oak leaves,,,,keep,none,,Weevil taming; the design's acorn feed and flour
 crittersandcompanions,crittersandcompanions:acorn_hat,Acorn Hat,item,0,Workbench: acorns,,,,keep,none,,Cosmetic
 crittersandcompanions,crittersandcompanions:clam,Clam (fished),item,0,Fishing in rivers,,,,keep,none,,Otters open it for a pearl
-crittersandcompanions,crittersandcompanions:dragonfly_wing,Dragonfly Wing,item,0,Dragonflies,,,,keep,none,,Tames the jumping spider
+crittersandcompanions,crittersandcompanions:dragonfly_wing,Dragonfly Wing,item,0,Dragonflies,,,,keep,none,,verb: fed: tames the jumping spider (code); Tames the jumping spider
 crittersandcompanions,crittersandcompanions:*bucket*,Buckets of critters,item,0,Catch in a water bucket,,,,keep,none,,
 crittersandcompanions,crittersandcompanions:sea_bunny_slime*,Sea bunny slime and its block,item,0,Glass bottle on a sea bunny,,,,keep,none,,Slime source
 crittersandcompanions,crittersandcompanions:silk_cocoon,Silk Cocoon,item,1,Lush caves and jungles,,,,keep,none,,Jumping spider home; silk
@@ -707,7 +707,7 @@ mobs_of_mythology,mobs_of_mythology:bronze_ingot,Bronze Ingot,item,3,Automatons 
 mobs_of_mythology,mobs_of_mythology:bronze_block,Bronze Block,block,3,Nine bronze ingots,,,,keep,none,,Tagged c:storage_blocks/bronze (Almost Unified)
 mobs_of_mythology,mobs_of_mythology:bronze_block_cut,,item,3,A bronze block,,,,keep,none,,Decor
 mobs_of_mythology,mobs_of_mythology:cut_bronze_block,Cut Bronze Block,block,3,A bronze block,,,,keep,none,,Decor
-mobs_of_mythology,mobs_of_mythology:gear,Automaton Gear,item,3,Automatons drop 0-2; or four bronze ingots,,,,keep,none,,Its one verb: tames an automaton (by chance) and mends a tame one
+mobs_of_mythology,mobs_of_mythology:gear,Automaton Gear,item,3,Automatons drop 0-2; or four bronze ingots,,,,keep,none,,verb: fed: tames an automaton (code); Its one verb: tames an automaton (by chance) and mends a tame one
 mobs_of_mythology,mobs_of_mythology:automaton_head,Automaton Head,item,3,"Automatons, as a head",,,,keep,none,,Trophy
 mobs_of_mythology,mobs_of_mythology:basilisk_head,Basilisk Head,item,3,"Basilisks, as a head",,,,keep,none,,Trophy
 mobs_of_mythology,mobs_of_mythology:drake_egg,,item,3,Drakes in the badlands and deserts,,,,keep,none,,Hatches a tameable drake
@@ -724,3 +724,4 @@ mobs_of_mythology,mob:mobs_of_mythology:sporeling,Sporeling,mob,1,Found in swamp
 species,species:whenEaten,,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 species,species:spectralibur_[0-5],,item,0,Not an item: a model or icon file only (never registered),,,,hide,datapack,,
 moremobvariants,mechanic:moremobvariants,More Mob Variants,mechanic,0,Vanilla mobs' coats by biome,,,,keep,none,,"Coats and small traits on vanilla mobs (horned sheep in the cold, mossy and sandy skeletons, muddy pigs); no items or entities. Its extra wolf spawns (sparse jungle, savanna plateau, wooded badlands) stand (#592)"
+alexsmobs,alexsmobs:falconry_glove,,item,0,"Dropped by its mob, or made from those drops where the mob lives",,,,keep,none,,verb: worn: perches and sends a tamed bird (code)

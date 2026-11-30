@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Find content that is in the pack but has no purpose: items nothing uses, and mobs whose drops are all such items.
+"""Find content that is in the pack but has no purpose: items, blocks, mobs and structures with no job.
 
     python3 tools/progression/check_purpose.py [--index DIR] [--out FILE] [--json FILE]
 
-An item is live when the ledger doesn't cut, hide or merge it and a mod registers it under a name (a lang entry, so
-model-only variants such as `minecraft:clock_07` don't count). Blocks are left out: a placed block is its own use.
+An item is live when the ledger doesn't cut, hide or merge it and a mod names it as an item (an `item.` lang entry, so
+model-only variants such as `minecraft:clock_07` don't count). Blocks (and `block.` names) are left out of the item
+pass: a placed block is its own use; the block pass asks whether a machine has anything left to do.
 A live item has a purpose when one of these holds:
   ingredient   an enabled recipe takes it, by id or by tag (world.recipe_io; rules and the data pack applied)
   use tag      it sits in a tag that means "used by holding, wearing, eating or slotting" (USE_TAG)
@@ -17,17 +18,23 @@ Everything else is flagged, with why:
   drop         a mob drops it and nothing uses it
   found        it is only found (chests, archaeology, gameplay loot) and nothing uses it
   made         a recipe makes it and nothing uses it
-  orphan       nothing makes, drops or uses it
+  orphan       nothing makes, drops or uses it (a vanilla id here is a stale lang key, so it is skipped)
 The name heuristics (KIND, FOOD) are deliberately generous: a flag is a lead to check, not a verdict. The report groups
-flags by family and lists mobs whose every drop is flagged. Settle each as keep (name its verb), merge, gate, hide or
-cut, per docs/progression/README.md "Rules every family follows".
+item flags by why, then lists the block, mob and structure passes. Settle each as keep (name its verb), merge, gate,
+hide or cut, per docs/progression/README.md "Rules every family follows".
+
+A ledger row whose notes start with `verb:` names a verified job the data can't show (a hat from a hat bag, a chip the
+implant table reads); the audit counts it as verified and skips it. purpose_passes.py adds blocks (recipe types with
+nothing left, and their machines), mobs (no useful drop and no job) and structures (hollow loot, scenery, or built in
+code). The passes read the jars in $PACK_RUN (data json and structure NBT) and take a couple of minutes.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import glob, json, re, zipfile
+import glob, gzip, json, re, zipfile
 from collections import defaultdict
 from repo_paths import CONTENT_INDEX, PACK_RUN, REPO
-import world
+import build, world
+import purpose_passes as passes
 
 USE_TAG = re.compile(
     r"(c:item/(foods|tools|armors|buckets|seeds|crops|ranged|shields|potions|drinks|spawn_eggs|music_discs|"
@@ -37,6 +44,7 @@ USE_TAG = re.compile(
     r"beacon_payment_items|piglin_loved))")
 # Data files that name an id without giving it a use.
 WEAK_REF = re.compile(r"^(exile_core/exile/progression|exile_core/exile/recipe_rules|[a-z_]+/exile/bestiary|"
+                      r"exile_core/exile/taxonomy|[a-z_]+/(neo)?forge/biome_modifier|"
                       r"twilightforest/museumexhibits|[a-z_]+/loot_modifiers|legacy/|teallib/|incendium/predicate)")
 SKIP_DATA = re.compile(r"/(advancements?|tags|loot_tables?|recipes?|worldgen|structures?|patchouli_books|modonomicon|"
                        r"guideme|lang)/")
@@ -76,23 +84,51 @@ FOOD = re.compile(
 LIVE = lambda row: row is None or row.get("change") not in ("cut", "hide", "merge")
 
 
-def scan_jsons():
-    """(path inside a data root, text) for every data json in the installed jars and our data roots."""
-    seen = set()
-    for jar in sorted(glob.glob(os.path.join(PACK_RUN, "client/mods/*.jar")) + glob.glob(os.path.join(PACK_RUN, "server/mods/*.jar"))):
-        if os.path.basename(jar) in seen:
-            continue
-        seen.add(os.path.basename(jar))
+def pack_jars():
+    """The installed jars, one per file name (client first, then server)."""
+    seen = {}
+    for jar in sorted(glob.glob(os.path.join(PACK_RUN, "client/mods/*.jar"))) + sorted(glob.glob(os.path.join(PACK_RUN, "server/mods/*.jar"))):
+        seen.setdefault(os.path.basename(jar), jar)
+    return list(seen.values())
+
+
+def jar_entries(want):
+    """(path inside the jar, bytes) for every entry `want(path)` accepts, across the installed jars."""
+    for jar in pack_jars():
         try:
             z = zipfile.ZipFile(jar)
         except (OSError, zipfile.BadZipFile):
             continue
         for n in z.namelist():
-            if n.startswith("data/") and n.endswith(".json"):
-                yield n, z.read(n).decode("utf-8", "replace")
+            if want(n):
+                yield n, z.read(n)
+
+
+def scan_jsons():
+    """(path inside a data root, text) for every data json in the installed jars and our data roots."""
+    for n, b in jar_entries(lambda n: n.startswith("data/") and n.endswith(".json")):
+        yield n, b.decode("utf-8", "replace")
     for root in [os.path.join(REPO, "datapacks")] + glob.glob(os.path.join(REPO, "mods/*/src/main/resources")):
         for p in glob.glob(os.path.join(root, "**/data/**/*.json"), recursive=True):
             yield p[p.index("/data/") + 1:], open(p, errors="replace").read()
+
+
+NBT = re.compile(r"^data/([a-z0-9_.-]+)/structures?/(.+)\.nbt$")
+
+
+def structure_pieces():
+    """Structure piece id (ns:path) -> the namespaced strings inside it: loot tables, jigsaw pools, spawner mobs."""
+    out = {}
+    ours = [(p[p.index("/data/") + 1:], open(p, "rb").read()) for p in
+            glob.glob(os.path.join(REPO, "mods/*/src/main/resources/data/*/structure*/**/*.nbt"), recursive=True)]
+    for n, b in list(jar_entries(NBT.match)) + ours:
+        m = NBT.match(n)
+        try:
+            b = gzip.decompress(b)
+        except (OSError, EOFError):
+            pass
+        out[m.group(1) + ":" + m.group(2)] = set(x.decode() for x in re.findall(rb"[a-z0-9_.-]+:[a-z0-9_/.-]+", b))
+    return out
 
 
 def data_refs(ids):
@@ -102,25 +138,42 @@ def data_refs(ids):
         if SKIP_DATA.search("/" + name):
             continue
         parts = name.split("/")
-        kind = "/".join(parts[1:4] if "exile" in parts[2:3] else parts[1:3])
+        kind = "/".join(parts[1:4] if parts[2:3] and parts[2] in ("exile", "neoforge", "forge") else parts[1:3])
         for m in idre.findall(text):
             if m in ids:
                 refs[m].add(kind)
     return refs
 
 
+def our_data(kind):
+    """(id, json) for every `kind` file in our data packs and mods, e.g. kind 'loot_table' or 'worldgen/structure'."""
+    roots = glob.glob(os.path.join(REPO, "datapacks/*/data")) + glob.glob(os.path.join(REPO, "mods/*/src/main/resources/data"))
+    for root in roots:
+        for p in glob.glob(os.path.join(root, f"*/{kind}/**/*.json"), recursive=True):
+            rel = os.path.relpath(p, root).split(os.sep)
+            try:
+                yield rel[0] + ":" + "/".join(rel[1 + len(kind.split("/")):])[:-5], json.load(open(p))
+            except (OSError, ValueError):
+                pass
+
+
 def index_extras(idxdir):
-    """Named ids (lang), blocks, loot (id -> {table}), and every recipe as the jars ship it (before our removals)."""
-    named, blocks, loot, raw = set(), set(), defaultdict(set), {}
+    """Item names (lang `item.`), blocks (index blocks and lang `block.`), loot tables (id -> json, our data's
+    overrides applied), worldgen {"structure", "template_pool"} (id -> json, ours applied), and every recipe as the
+    jars ship it."""
+    named, blocks, tables, raw = set(), set(), {}, {}
+    wg = {"structure": {}, "template_pool": {}}
     def walk(d):
         blocks.update(d.get("blocks", []))
         for k in d.get("lang", {}):
             p = k.split(".")
             if p[0] in ("item", "block") and len(p) == 3:
-                named.add(p[1] + ":" + p[2])
-        for table, lt in d.get("loot_tables", {}).items():
-            for m in world.ID.findall(json.dumps(lt)):
-                loot[m].add(table)
+                (named if p[0] == "item" else blocks).add(p[1] + ":" + p[2])
+        tables.update(d.get("loot_tables", {}))
+        for k, v in d.get("worldgen", {}).items():
+            kind = k.split(":", 1)[-1].split("/", 1)[0]
+            if kind in wg and isinstance(v, dict):
+                wg[kind][k[len("worldgen/"):].replace(f":{kind}/", ":", 1)] = v
         raw.update(d.get("recipes", {}))
         for sub in d.get("jarjar", {}).values():
             walk(sub)
@@ -129,12 +182,20 @@ def index_extras(idxdir):
             walk(json.load(open(f)))
         except (OSError, ValueError):
             pass
-    return named, blocks, loot, raw
+    tables.update(our_data("loot_table"))
+    for kind, d in wg.items():
+        d.update((k, v) for k, v in our_data("worldgen/" + kind) if isinstance(v, dict))
+    return named, blocks, tables, wg, raw
 
 
 def audit(idxdir):
     w = world.load(idxdir)
-    named, blocks, loot, raw = index_extras(idxdir)
+    named, blocks, tables, wg, raw = index_extras(idxdir)
+    structs = wg["structure"]
+    loot = defaultdict(set)
+    for table, lt in tables.items():
+        for m in world.ID.findall(json.dumps(lt)):
+            loot[m].add(table)
     made, used, lost = defaultdict(set), defaultdict(set), defaultdict(set)
     for rid, j in w.recipes.items():
         if rid in w.disabled or not w.possible(j):
@@ -155,55 +216,73 @@ def audit(idxdir):
         if ":item/" in t and USE_TAG.search(t):
             for i in w.resolve(t):
                 uses[i].add(t)
-    live = sorted(i for i in w.items if i in named and i not in blocks and LIVE(w.last.get(i)))
-    refs = data_refs(set(live))
-    flags = {}
+    live = sorted(i for i in w.items if i in named and i not in blocks and LIVE(w.last.get(i)) and world.ID.fullmatch(i)
+                  and i.count(":") == 1)
+    ents = (w.idx or {}).get("entities", set())
+    refs = data_refs(set(live) | ents | set(structs))
+    flags, verified = {}, {}
     for i in live:
         name = i.split(":", 1)[1]
+        if passes.verb_of(w.last.get(i)):
+            verified[i] = passes.verb_of(w.last.get(i))
+            continue
         strong = sorted(k for k in refs.get(i, ()) if not WEAK_REF.search(k))
         if used.get(i) or uses.get(i) or strong or KIND.search(name) or FOOD.search(name):
             continue
-        tables = sorted(loot.get(i, ()))
-        drops = [t for t in tables if "entities/" in t or "/entity/" in t]
+        tables_of = sorted(loot.get(i, ()))
+        drops = [t for t in tables_of if "entities/" in t or "/entity/" in t]
         if lost.get(i):
             why = "lost-use"
         elif drops:
             why = "drop"
-        elif tables:
+        elif tables_of:
             why = "found"
         elif made.get(i):
             why = "made"
+        elif i.startswith("minecraft:"):
+            continue  # a vanilla name nothing makes, drops or tags: a stale lang key (scute, pottery_shard_*)
         else:
             why = "orphan"
         row = w.last.get(i) or {}
         flags[i] = dict(id=i, why=why, family=row.get("_family", "") or w.nsfam.get(i.split(":")[0], ""),
                         act=row.get("act", ""), change=row.get("change", "(no row)"), notes=row.get("notes", ""),
-                        lost=sorted(lost.get(i, ()))[:3], loot=tables[:4], made=sorted(made.get(i, ()))[:2])
-    # mobs whose every item drop is flagged
-    mobs = defaultdict(set)
-    for i, tables in loot.items():
-        for t in tables:
-            if ":entities/" in t:
-                mobs[t].add(i)
-    hollow = {t: sorted(x for x in d if x in flags) for t, d in mobs.items()
-              if all(x in flags or x not in named for x in d) and any(x in flags for x in d)}
-    return flags, hollow
+                        lost=sorted(lost.get(i, ()))[:3], loot=tables_of[:4], made=sorted(made.get(i, ()))[:2])
+    ctx = passes.Ctx(w=w, rows=build.read_rows()[0], blocks=blocks, tables=tables, raw=raw, items=set(live),
+                     flags=flags, refs=refs, structures=structs, pools=wg["template_pool"], pieces=structure_pieces())
+    return dict(items=flags, verified=verified, blocks=passes.blocks(ctx), mobs=passes.mobs(ctx),
+                structures=passes.structures(ctx))
 
 
 WHY = {"lost-use": "Lost its use to a cut (its only consumers were removed)",
        "drop": "Mob drop nothing uses", "found": "Found in loot, nothing uses it",
        "made": "Made by a recipe, nothing uses it", "orphan": "Nothing makes, drops or uses it"}
+# (kind, why) -> heading, for the block, mob and structure passes
+OTHER = {("blocks", "machine"): "Machines whose every recipe is removed",
+         ("blocks", "dead-type"): "Recipe types with every recipe removed (no machine block matched by name)",
+         ("mobs", "hollow-drops"): "Mobs that drop only flagged items and have no other job",
+         ("mobs", "no-job"): "Mobs that drop nothing and have no job",
+         ("structures", "hollow-loot"): "Structures whose chest loot is all cut or flagged",
+         ("structures", "unseen"): "Structures built in code, with no job the data shows (check each; mark `verb:`)",
+         ("structures", "scenery"): "Structures with no loot, spawner, map, data or ledger job (scenery), by mod"}
+NOTE = lambda r: (r or {}).get("notes", "").replace("|", "/").replace("\n", " ")[:120]
 
 
-def report(flags, hollow):
+def report(res):
+    flags = res["items"]
     out = ["# Content with no purpose", "",
-           "Generated by `tools/progression/check_purpose.py`. Do not edit: settle each item in the ledger (keep with its verb, "
+           "Generated by `tools/progression/check_purpose.py`. Do not edit: settle each one in the ledger (keep with its verb, "
            "merge, gate, hide or cut) and rerun. A flag is a lead to check, not a verdict: the tool can't see uses that "
-           "live only in a mod's code.", ""]
+           "live only in a mod's code. When the use is real, start the ledger row's notes with `verb: <what it does>` "
+           f"and the audit skips it ({len(res['verified'])} rows do today).", ""]
     counts = defaultdict(int)
     for f in flags.values():
         counts[f["why"]] += 1
-    out += ["| Why | Items |", "| --- | --- |"] + [f"| {WHY[k]} | {counts[k]} |" for k in WHY if counts[k]] + [""]
+    out += ["| Kind | Why | Count |", "| --- | --- | --- |"]
+    out += [f"| item | {WHY[k]} | {counts[k]} |" for k in WHY if counts[k]]
+    for (kind, why), head in OTHER.items():
+        n = sum(1 for f in res[kind].values() if f["why"] == why)
+        out += [f"| {kind[:-1]} | {head} | {n} |"] if n else []
+    out.append("")
     for why in WHY:
         rows = sorted((f for f in flags.values() if f["why"] == why), key=lambda f: (f["family"], f["id"]))
         if not rows:
@@ -215,23 +294,46 @@ def report(flags, hollow):
             note = f["notes"].replace("|", "/")[:120]
             out.append(f"| `{f['id']}` | {f['family'] or '-'} | {f['act'] or '-'} | {f['change']} | {src} | {note} |")
         out.append("")
-    out += [f"## Mobs whose every drop is flagged ({len(hollow)})", "",
-            "They still fight or fill the world; what they drop has no use yet.", "", "| Loot table | Drops |", "| --- | --- |"]
-    out += [f"| `{t}` | {', '.join(f'`{d}`' for d in ds)} |" for t, ds in sorted(hollow.items())]
-    return "\n".join(out) + "\n"
+    for (kind, why), head in OTHER.items():
+        rows = sorted((f for f in res[kind].values() if f["why"] == why), key=lambda f: f["id"])
+        if not rows:
+            continue
+        if why in ("scenery", "dead-type"):
+            by = defaultdict(list)
+            for f in rows:
+                by[f["id"].split(":")[0]].append(f["id"].split(":", 1)[1])
+            out += [f"## {head} ({len(rows)})", "", "| Mod | Count | Ids |", "| --- | --- | --- |"]
+            out += [f"| {ns} | {len(v)} | {', '.join(v[:12])}{' ...' if len(v) > 12 else ''} |"
+                    for ns, v in sorted(by.items(), key=lambda kv: -len(kv[1]))] + [""]
+            continue
+        extra = " | Spawns" if kind == "mobs" else ""
+        out += [f"## {head} ({len(rows)})", "", f"| Id | Family | Act | Ledger | What the audit saw{extra} | Ledger note |",
+                "| --- | --- | --- | --- | ---" + (" | ---" if extra else "") + " | --- |"]
+        for f in rows:
+            r = f["row"]
+            sp = f" | {f.get('spawns', '-')}" if extra else ""
+            out.append(f"| `{f['id']}` | {r.get('_family', '-') or '-'} | {r.get('act', '-') or '-'} | "
+                       f"{r.get('change', '(no row)') or '-'} | {f['detail']}{sp} | {NOTE(r)} |")
+        out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
 
 
 def main(argv):
     idxdir = argv[argv.index("--index") + 1] if "--index" in argv else CONTENT_INDEX
-    flags, hollow = audit(idxdir)
-    text = report(flags, hollow)
+    res = audit(idxdir)
+    text = report(res)
     if "--json" in argv:
-        json.dump(dict(flags=flags, hollow=hollow), open(argv[argv.index("--json") + 1], "w"), indent=1)
+        strip = lambda d: {k: {**v, "row": {c: v["row"].get(c, "") for c in ("_family", "act", "change", "notes")}}
+                           for k, v in d.items()}
+        json.dump(dict(items=res["items"], verified=res["verified"], blocks=strip(res["blocks"]),
+                       mobs=strip(res["mobs"]), structures=strip(res["structures"])),
+                  open(argv[argv.index("--json") + 1], "w"), indent=1)
     if "--out" in argv:
         open(argv[argv.index("--out") + 1], "w").write(text)
     else:
         sys.stdout.write(text)
-    print(f"{len(flags)} items flagged, {len(hollow)} mobs drop only flagged items", file=sys.stderr)
+    print(f"{len(res['items'])} items flagged ({len(res['verified'])} verified by verb:), {len(res['blocks'])} block "
+          f"leads, {len(res['mobs'])} mobs, {len(res['structures'])} structures", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -55,7 +55,7 @@ aquamirae,aquamirae:sea_casserole,Sea Casserole,item,4,treasure pouches,,,,keep,
 aquamirae,aquamirae:poseidon_breakfast,Poseidon Breakfast,item,4,"spinefish, esca and jelly",,,,keep,none,,food row
 aquamirae,aquamirae:music_disc_horizon,Music Disc,item,4,ship holds,,,,keep,none,,
 aquamirae,aquamirae:music_disc_forsaken_drownage,Music Disc,item,5,Captain Cornelia,,,,keep,none,,
-aquamirae,aquamirae:cracked_record,Cracked Record,item,4,treasure pouches,,,,keep,none,,
+aquamirae,aquamirae:cracked_record,Cracked Record,item,4,treasure pouches,,,,keep,none,,"verb: kept: a keepsake, no use on purpose"
 aquamirae,aquamirae:pirate_pouch,Pirate Pouch,block,3,found in the maze; right-click to open,,,,hide,datapack,,"loot container, not craftable"
 aquamirae,aquamirae:treasure_pouch,Treasure Pouch,block,4,maze creatures and Cornelia; right-click to open,,,,hide,datapack,,"loot container, not craftable"
 aquamirae,aquamirae:frozen_chest,Frozen Chest,block,5,deep in the maze; the Frozen Key opens it,,,,hide,datapack,,structure container
@@ -104,7 +104,7 @@ deeperdarker,deeperdarker:sonorous_staff*,Sonorous Staff,item,-,removed: all gea
 deeperdarker,deeperdarker:soul_elytra*,Soul Elytra,item,-,removed: all gear is Tinkers,,,,cut,datapack,Exile Tinkers wings (gear family),"recipe off, out of every loot table and loot modifier"
 deeperdarker,deeperdarker:resonarium,Resonarium,item,6,Sludge,,,,keep,none,,Tinkers material candidate (#347)
 deeperdarker,deeperdarker:warden_carapace,Warden Carapace,item,6,the Warden; Ancient City and temple chests,,,,keep,none,,Tinkers material candidate (#347); the reinforced echo shard and ancient compass need it
-deeperdarker,deeperdarker:heart_of_the_deep,Heart of the Deep,item,6,the Warden's drop,,,,keep,none,,"the key to the Otherside portal; rung 6's Echo Heart, renamed in the style pass"
+deeperdarker,deeperdarker:heart_of_the_deep,Heart of the Deep,item,6,the Warden's drop,,,,keep,none,,"verb: used: lights the Otherside portal (code); the key to the Otherside portal; rung 6's Echo Heart, renamed in the style pass"
 deeperdarker,deeperdarker:reinforced_echo_shard,Reinforced Echo Shard,item,6,"warden carapace, echo shard and phantom membrane",,,,keep,none,,Otherside material
 deeperdarker,deeperdarker:ancient_compass,Ancient Compass,item,6,a compass ringed with warden carapace,,,,keep,none,,points to the Otherside's ancient temples
 deeperdarker,deeperdarker:ancient_compass_*,,item,6,technical model,,,,hide,datapack,,compass needle frames
@@ -385,20 +385,20 @@ alexscaves,mob:alexscaves:corrodent,Corrodent,mob,6,the Forlorn Hollows: burrows
 alexscaves,mob:alexscaves:underzealot,Underzealot,mob,6,the Forlorn Hollows: forlorn ruins; level band 45-55,,,,loot,datapack,,turns Vespers into Forsaken by ritual; Systema Zelotes subterraneus (bestiary request)
 alexscaves,mob:alexscaves:watcher,Watcher,mob,6,the Forlorn Hollows: forlorn canyons; level band 45-55,,,,keep,none,,takes the camera (possession); occult gems; Systema Spectator occultus (bestiary request)
 alexscaves,mob:alexscaves:tremorzilla,Tremorzilla,mob,5,"Toxic Caves: hatched from an egg and tamed, its beam breaks no blocks",,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
-alexscaves,structure:alexscaves:dino_bowl,Dino Bowl,structure,2,the Primordial Caves,,,,keep,none,,
+alexscaves,structure:alexscaves:dino_bowl,Dino Bowl,structure,2,the Primordial Caves,,,,keep,none,,verb: terrain: part of its cave biome
 alexscaves,structure:alexscaves:volcano,Volcano,structure,2,the Primordial Caves,,,,keep,none,,the Luxtructosaurus wakes here (Act 4)
 alexscaves,structure:alexscaves:underground_cabin,Underground Cabin,structure,2,the Primordial Caves,,,,keep,none,,
-alexscaves,structure:alexscaves:ferrocave,Ferrocave,structure,3,the Magnetic Caves,,,,keep,none,,
+alexscaves,structure:alexscaves:ferrocave,Ferrocave,structure,3,the Magnetic Caves,,,,keep,none,,verb: terrain: part of its cave biome
 alexscaves,structure:alexscaves:abyssal_ruins,Abyssal Ruins,structure,4,"the Abyssal Chasm, under deep ocean",,,,keep,none,,
-alexscaves,structure:alexscaves:ocean_trench,Ocean Trench,structure,4,"the Abyssal Chasm, under deep ocean",,,,keep,none,,
-alexscaves,structure:alexscaves:cake_cave,Cake Cave,structure,5,the Candy Cavity,,,,keep,none,,
-alexscaves,structure:alexscaves:donut_arch,Donut Arch,structure,5,the Candy Cavity,,,,keep,none,,
+alexscaves,structure:alexscaves:ocean_trench,Ocean Trench,structure,4,"the Abyssal Chasm, under deep ocean",,,,keep,none,,verb: terrain: part of its cave biome
+alexscaves,structure:alexscaves:cake_cave,Cake Cave,structure,5,the Candy Cavity,,,,keep,none,,verb: terrain: part of its cave biome
+alexscaves,structure:alexscaves:donut_arch,Donut Arch,structure,5,the Candy Cavity,,,,keep,none,,verb: terrain: part of its cave biome
 alexscaves,structure:alexscaves:gingerbread_town,Gingerbread Town,structure,5,the Candy Cavity,,,,keep,none,,
 alexscaves,structure:alexscaves:licowitch_tower,Licowitch Tower,structure,5,the Candy Cavity,,,,keep,none,,
 alexscaves,structure:alexscaves:soda_bottle,Soda Bottle,structure,5,the Candy Cavity,,,,keep,none,,
-alexscaves,structure:alexscaves:forlorn_bridge,Forlorn Bridge,structure,6,the Forlorn Hollows,,,,keep,none,,
-alexscaves,structure:alexscaves:forlorn_canyon,Forlorn Canyon,structure,6,the Forlorn Hollows,,,,keep,none,,
-alexscaves,structure:alexscaves:acid_pit,Acid Pit,structure,8,the Toxic Caves,,,,keep,none,,
+alexscaves,structure:alexscaves:forlorn_bridge,Forlorn Bridge,structure,6,the Forlorn Hollows,,,,keep,none,,verb: terrain: part of its cave biome
+alexscaves,structure:alexscaves:forlorn_canyon,Forlorn Canyon,structure,6,the Forlorn Hollows,,,,keep,none,,verb: terrain: part of its cave biome
+alexscaves,structure:alexscaves:acid_pit,Acid Pit,structure,8,the Toxic Caves,,,,keep,none,,verb: terrain: part of its cave biome
 alexscaves,mob:alexscaves:forsaken,Forsaken,mob,6,"Forlorn Hollows, called with the ominous catalyst",,,,loot,datapack,,Boss: band and first-kill drop in docs/bosses (#574); loot held to its act
 alexscaves,mob:alexscaves:nucleeper,Nucleeper,mob,8,the Toxic Caves: toxic caves; level band 65-75,,,,keep,none,,fissile cores; a radioactive blast (no block damage: config); Systema Nucleocreeperus fissilis (bestiary request)
 alexscaves,mob:alexscaves:raycat,Raycat,mob,8,the Toxic Caves: toxic caves; level band 65-75,,,,keep,none,,tameable; Systema Felis radians (bestiary request)
@@ -500,3 +500,6 @@ alexscaves,alexscaves:notor_gizmo,Notor Gizmo,item,3,Notors,,,,keep,none,,"holoc
 alexscaves,alexscaves:heavyweight,Heavyweight,item,3,Boundroids,,,,keep,none,,"Tinkers material candidate (its only use, the quarry smasher, is cut)"
 alexscaves,alexscaves:heart_of_iron,Heart of Iron,block,3,the Magnetron,,,,keep,none,,Tinkers material candidate (Polarity pulse); the quarry and shield it made are cut
 alexscaves,alexscaves:holocoder*,,item,3,"a Notor gizmo, telecore and azure neodymium",exile:engineering_bench,engineering,15,keep,none,,binds an entity for the projector
+alexscaves,alexscaves:cave_map_filled,,item,2,a tablet at the spelunkery table,alexscaves:spelunkery_table,exploration,10,keep,none,,verb: held: a cave map that leads to a cave biome (code)
+alexscaves,alexscaves:cave_map_inventory,,item,2,a tablet at the spelunkery table,alexscaves:spelunkery_table,exploration,10,keep,none,,verb: held: a cave map that leads to a cave biome (code)
+alexscaves,alexscaves:cave_map_loading,,item,2,a tablet at the spelunkery table,alexscaves:spelunkery_table,exploration,10,keep,none,,verb: held: a cave map that leads to a cave biome (code)

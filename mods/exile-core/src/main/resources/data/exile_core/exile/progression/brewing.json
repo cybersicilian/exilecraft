@@ -380,6 +380,16 @@
       "skill": "cooking",
       "level": 46,
       "station": "brewinandchewin:keg"
+    },
+    {
+      "id": "exile_core:coating",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:draught",
+      "act": 1,
+      "change": "keep"
     }
   ]
 }

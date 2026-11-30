@@ -108,7 +108,7 @@ railways,railways:track_*create_dd_*,Tracks for create_dd woods,block,-,Not in t
 railways,railways:track_switch_*,Track Switches,block,5,Engineering 30,exile:engineering_bench,engineering,30,keep,none,,
 railways,railways:*locometal*,Locometal palette,block,1,Construction; iron (Act 1),exile:masonry_table,construction,5,keep,none,,Decor family (dye and wrap variants); decor is welcome
 railways,railways:*locometal_boiler,Locometal Boilers,block,4,Construction; a blaze rod (Act 4),create:mechanical_crafter,construction,22,keep,none,,
-railways,railways:smokestack_*,Smokestacks,block,1,Construction; iron and a campfire,exile:workbench,construction,5,keep,none,,Decor
+railways,railways:smokestack_*,Smokestacks,block,1,Construction; iron and a campfire,exile:workbench,construction,5,keep,none,,verb: placed: a smokestack variant (code-registered block item); Decor
 railways,railways:*conductor_cap,Conductor Caps (16 colours),item,5,Engineering 30,create:sequenced_assembly,engineering,30,keep,none,,"A conductor is a clockwork automaton: it drives trains and presses buttons, never fights (Engineering, design: Summoning vs Engineering)"
 railways,mob:railways:conductor,Conductor,mob,5,Made from a copper golem body and a cap,,,,keep,none,,"Loot: 0 to 1 andesite alloy, fits"
 railways,railways:handcar,Handcar,item,5,Engineering 30,exile:engineering_bench,engineering,30,keep,none,,Pumped by hand: costs calories (handcarHungerMultiplier); ring 5 recipe (#700)
@@ -342,3 +342,7 @@ createpropulsion,createpropulsion:propulsion_core/depleted_ring2,Propulsion core
 createpropulsion,createpropulsion:propulsion_core/ring1,Propulsion core ring1,item,0,No recipe ships,,,,hide,datapack,,"Unobtainable upstream (legacy wing, a model part, or unfinished); the reaction wheel would be fuel-free attitude control, so it stays hidden (#1050)"
 createpropulsion,createpropulsion:propulsion_core/ring2,Propulsion core ring2,item,0,No recipe ships,,,,hide,datapack,,"Unobtainable upstream (legacy wing, a model part, or unfinished); the reaction wheel would be fuel-free attitude control, so it stays hidden (#1050)"
 createpropulsion,mechanic:createpropulsion:atmospheres,Air density by dimension,mechanic,4,Data: minecraft/atmospheres,,,,keep,none,,Keep. Wings and propellers lose lift as air thins with height and in other dimensions; thrusters don't. Check it agrees with Sable's own (#1050)
+railways,railways:copycat_headstock_*,Steam 'n' Rails parts,block,5,Create trains rung (design Vehicles: Act 5); Engineering 30,exile:engineering_bench,engineering,30,keep,none,,verb: placed: a copycat headstock variant (code-registered)
+createbigcannons,createbigcannons:ram_rod,Create Big Cannons,block,3,Artillery opens at Act 3: mounts and carriages need bronze,exile:engineering_bench,engineering,15,keep,none,,verb: used: rams a cannon load (code)
+createbigcannons,createbigcannons:machine_gun_round,Machine Gun Rounds,item,4,Engineering 22; spring wire from steel sheet (Act 4),create:mechanical_crafter,engineering,22,keep,none,,verb: loaded: machine gun ammunition (code)
+create_jetpack,create_jetpack:jetpack_placeable,Jetpack,item,4,"Engineering 22; steel sheet, a Create fluid tank and a propeller",create:mechanical_crafter,engineering,22,recipe,datapack,,verb: placed: the jetpack set down as a block (code)

@@ -234,7 +234,7 @@ botania,botania:lexica_botania,Lexica Botania,item,0,a book and a sapling,,,,hoo
 botania,botania:lexica_botania_elven,Elven Lexica Botania,item,-,removed,,,,cut,datapack,lexica_botania,Made only by the elven trade
 botania,botania:wand_of_the_forest*,Wand of the Forest,item,3,livingwood twigs and petals,,arcana,15,keep,datapack,,Binds flowers and spreaders
 botania,botania:wand_of_the_elven_forest*,Wand of the Elven Forest,item,6,dreamwood twigs and petals,,,,keep,datapack,,
-botania,botania:floral_obedience_stick,Floral Obedience Stick,item,4,manasteel and twigs,,,,keep,datapack,,Rebinds flowers in bulk
+botania,botania:floral_obedience_stick,Floral Obedience Stick,item,4,manasteel and twigs,,,,keep,datapack,,verb: used: binds flowers to the nearest spreader or pool (code); Rebinds flowers in bulk
 botania,botania:flower_pouch,Flower Pouch,item,3,wool and petals,,,,keep,datapack,,
 botania,botania:petal_pouch,Petal Pouch,item,3,a flower pouch and mana powder,,,,keep,datapack,,
 botania,botania:pasture_seeds,Pasture Seeds,item,3,grass in a pool,botania:mana_pool,farming,15,keep,datapack,,
@@ -243,7 +243,7 @@ botania,botania:boreal_seeds,Boreal Seeds,item,3,a dead bush in a pool,botania:m
 botania,botania:infestation_spores,Infestation Spores,item,3,a mushroom in a pool,botania:mana_pool,,,keep,datapack,,
 botania,botania:mana_in_a_bottle*,Mana in a Bottle,item,3,a glass bottle in a pool,botania:mana_pool,,,keep,datapack,,A random-effect drink
 botania,botania:biscuit_of_totality,Biscuit of Totality,item,3,a cookie in a pool,botania:mana_pool,,,keep,datapack,,
-botania,botania:phantom_ink,Phantom Ink,item,3,a mana pearl and dye,,,,keep,datapack,,
+botania,botania:phantom_ink,Phantom Ink,item,3,a mana pearl and dye,,,,keep,datapack,,verb: applied: hides a block's face (code)
 botania,botania:cosmetic_*,Cosmetic overrides (31),item,3,petals and mana string,,,,keep,datapack,,"Looks only, attach to accessories"
 botania,botania:manaseer_monocle,Manaseer Monocle,item,4,"managlass, manasteel, gold",,,,keep,datapack,,Shows mana in blocks
 botania,botania:the_spectator,The Spectator,item,3,"iron, an ender eye, amethyst (was emerald)",,,,recipe,datapack,,Finds items in nearby containers

@@ -8735,6 +8735,11 @@
       "change": "keep"
     },
     {
+      "id": "manure:manure",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "mysticalagradditions:awakened_draconium_crux",
       "act": 0,
       "change": "hide"
