@@ -10810,10 +10810,6 @@
       "required": false
     },
     {
-      "id": "chemlib:mercury_sulfide_dust",
-      "required": false
-    },
-    {
       "id": "chemlib:methane",
       "required": false
     },

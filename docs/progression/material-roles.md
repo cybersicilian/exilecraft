@@ -73,7 +73,7 @@ Status key:
 | Electrum | 2 | Carries Resonance: contacts in Resonance parts. The fuses left it for copper (C6) | magic | ok (C6 applied) |
 | Shardglass | 2 | Soured Resonium: purified in the Harmonizer into Act 2 focus shards; the Dissonance's crystal | magic | ok |
 | Amethyst | 2 | Tunes: the grit in amethyst bronze and the crystal in tuned instruments (calibrated sculk sensors, tuning forks) | machine, gear | ok |
-| Mercury | 2 | Quickens: quicksilver is the Alchemy bench's quick finish (needs a source, #1083) | alchemy | ok (C9 applied) |
+| Mercury | 2 | Quickens: quicksilver is the Alchemy bench's quick finish (cinnabar from crushed redstone ore, roasted in the retort, #1083) | alchemy | ok (C9 applied) |
 | Bronze | 3 | Never corrodes: Weatherproof (no wear while wet) on gear, and the wet parts (fermenter, rain shield, press, net) | gear, machine | ok (C2 applied) |
 | Verdigris alloy | 3 | Sunfed: stronger in daylight (the Mossback Engine's drop); the material lands with #934 | gear | ok (C3 applied) |
 | Verdigris (copper carbonate) | 3 | Verdigris alloy's ingredient; only from crushing patina copper, the Verdigris Wilds' boulders (#427) | gear | ok |

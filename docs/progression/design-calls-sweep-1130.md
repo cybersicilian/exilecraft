@@ -88,3 +88,35 @@ tanks keeps the later settle day, so at most a day of cold credit is lost on a t
   water at their hour and depth, seen only by a player who has the node.
 - **Lures (#1151):** wear out after about 64 casts and are mended at the bench. **Night lines (#1152):** a baited rod
   set in a rod-holder block.
+
+## Alchemy base fills (#1082)
+
+Ian (30 Nov): tincture comes in at Act 3 from Create-tier ethanol; the still stays cut (#762). Each base fills from the
+obvious pack fluid, a Create-made one where there is one. Defaults taken for the rest:
+
+1. **Fills** (`exile_core:alchemy_bases/*` item tags): tincture Diesel Generators' ethanol bucket (the pack's one
+   ethanol, fermented in a basin); oil Diesel's plant oil bucket (the one plant oil, pressed seeds), so oil keeps Act 2;
+   milk any plain milk bucket (vanilla, Expanded Delight's goat, Let's Do Meadow's wooden ones); gravewater Tinkers'
+   liquid soul bucket (soul sand melted in the foundry, Act 4), standing in for "water from the Dissonance's edge",
+   which has no fluid; resonant Liquid Resonance (CEI's bucket). Every modded entry is optional.
+2. **Liquid Resonance is an Act 3 fluid on an Act 7 map.** Left so: the resonant map's inner ring repeats the water and
+   tincture brews, and its six far regions need the Act 7+ element reagents, so the reagents are the soft gate.
+3. **Brine stays empty.** No brine or seawater fluid exists in the pack, and a water bucket already fills the water
+   map. Needs a Core "bucket of brine" (water bucket and salt, by hand at Act 1) or another source; open on #1082.
+4. **The container comes back.** Filling returns an iron bucket for a bucket item, else the item's crafting remainder
+   (milk and wooden buckets), and the client predicts the click from the umbrella tag `exile_core:alchemy_bases`.
+
+## Ingredient moves: mercury, books, flux gate (#1083)
+
+Ian (30 Nov): crushing redstone ore gives cinnabar and roasting cinnabar gives mercury; enchanting books map to silver,
+the magic metal, not Luck; uranium holds Oritech's flux gate at Act 8 in place of platinum. Defaults taken:
+
+1. **Cinnabar is ChemLib's mercury sulfide dust**, now kept. Create crushing of redstone ore (and deepslate) gives one,
+   plus a quarter chance of a second, beside the redstone. The Chemist's retort roasts one into one quicksilver
+   (`lab/quicksilver`, which took four redstone dust before). Redstone ore needs silk touch to reach the wheels, which
+   Tinkers' Silky (silky cloth, Act 2) gives, so mercury stays at Act 2.
+2. **"Books map to silver" reads as silver's Tinkers trait.** Fortune, Looting, Luck of the Sea, Scavenger, Boon of the
+   Earth and anything tagged luck-like now become Smite (silver's trait on tools and weapons) when a book goes on a
+   Tinkers tool (`datapacks/exile-progression/data/tconstruct/tinkering/enchantments_to_modifiers.json`, which loads
+   above the jars). Luck on drops is rose gold's alone. If Ian meant something else by silver, only that file changes.
+3. **The flux gate takes a uranium ingot** (`#c:ingots/uranium`, ChemLib's canonical ingot) where it took platinum.

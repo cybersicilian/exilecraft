@@ -1,0 +1,8 @@
+{
+  "#tconstruct:modifier_like/luck": "tconstruct:smite",
+  "minecraft:fortune": "tconstruct:smite",
+  "minecraft:looting": "tconstruct:smite",
+  "minecraft:luck_of_the_sea": "tconstruct:smite",
+  "apothic_enchanting:scavenger": "tconstruct:smite",
+  "apothic_enchanting:boon_of_the_earth": "tconstruct:smite"
+}

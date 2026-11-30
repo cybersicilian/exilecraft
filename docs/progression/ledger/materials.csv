@@ -120,7 +120,7 @@ chemlib,chemlib:platinum_metal_block,,block,8,made from platinum (Act 8),,,,keep
 chemlib,chemlib:gold,,item,2,no recipe makes it in this pack,,,,hide,datapack,minecraft:gold_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:gold_dust,,item,2,made from gold (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:gold_plate,,item,2,one item: create:golden_sheet,,,,merge,config,create:golden_sheet,the other mod's item does this job (wave 3)
-chemlib,chemlib:mercury,,item,2,Retort: redstone (cinnabar) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
+chemlib,chemlib:mercury,,item,2,Retort: cinnabar (crushed redstone ore) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
 chemlib,chemlib:mercury_bucket,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:lead,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lead_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,no source: hidden (wave 3)
@@ -172,7 +172,7 @@ chemlib,chemlib:calcium_hydroxide_dust,,item,0,Leaching tub: quicklime in water 
 chemlib,chemlib:sulfur_dioxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sulfur_dioxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:mercury_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:mercury_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:mercury_sulfide_dust,,item,1,Crushed redstone ore (Create crushing wheels),,,,keep,none,,Cinnabar: roasted in the retort for quicksilver (#1083)
 chemlib,chemlib:iron_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_oxide_dust,,item,0,"Roasting hearth: pyrite on a fire, with sulfur (Chemist's lab)",exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Byproduct of roasting pyrite (#1120)
 chemlib,chemlib:iron_ii_sulfate_dust,,item,0,Leaching tub: pyrite in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,"Green vitriol (#1120); iron-gall ink (#1124), mordants"
@@ -1107,7 +1107,7 @@ chemlib,chemlib:platinum_metal_block,,block,8,made from platinum (Act 8),,,,keep
 chemlib,chemlib:gold,,item,2,no recipe makes it in this pack,,,,hide,datapack,minecraft:gold_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:gold_dust,,item,2,made from gold (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:gold_plate,,item,2,one item: create:golden_sheet,,,,merge,config,create:golden_sheet,the other mod's item does this job (wave 3)
-chemlib,chemlib:mercury,,item,2,Retort: redstone (cinnabar) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
+chemlib,chemlib:mercury,,item,2,Retort: cinnabar (crushed redstone ore) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
 chemlib,chemlib:mercury_bucket,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:lead,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lead_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,no source: hidden (wave 3)
@@ -1159,7 +1159,7 @@ chemlib,chemlib:calcium_hydroxide_dust,,item,0,Leaching tub: quicklime in water 
 chemlib,chemlib:sulfur_dioxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sulfur_dioxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:mercury_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:mercury_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:mercury_sulfide_dust,,item,1,Crushed redstone ore (Create crushing wheels),,,,keep,none,,Cinnabar: roasted in the retort for quicksilver (#1083)
 chemlib,chemlib:iron_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_oxide_dust,,item,0,"Roasting hearth: pyrite on a fire, with sulfur (Chemist's lab)",exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Byproduct of roasting pyrite (#1120)
 chemlib,chemlib:iron_ii_sulfate_dust,,item,0,Leaching tub: pyrite in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,"Green vitriol (#1120); iron-gall ink (#1124), mordants"

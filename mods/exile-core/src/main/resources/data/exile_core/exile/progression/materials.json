@@ -3022,7 +3022,7 @@
     {
       "id": "chemlib:mercury_sulfide_dust",
       "act": 1,
-      "change": "hide"
+      "change": "keep"
     },
     {
       "id": "chemlib:methane",
