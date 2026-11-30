@@ -1,7 +1,10 @@
 package com.jamming_dino.jd_resource_nodes.block.entity;
 
 import com.jamming_dino.jd_resource_nodes.ResourceNodes;
+import com.jamming_dino.jd_resource_nodes.ResourceNodesConfig;
 import com.jamming_dino.jd_resource_nodes.block.ResourceNodeBlock;
+import com.jamming_dino.jd_resource_nodes.strain.NodeStrain;
+import com.jamming_dino.jd_resource_nodes.strain.Purity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -12,15 +15,16 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ResourceNodeBlockEntity extends BlockEntity {
     private int timer = 0;
     private boolean permanentlyRemoved = false;
+    // Friendsgiving fork (FORK.md, change 2): harvests' worth of strain this node carries (NodeStrain).
+    private double strain = 0;
 
     public ResourceNodeBlockEntity(BlockPos pos, BlockState state) {
-        // We access the Registry Object via .get()
-        // This line will show an error until we update ResourceNodes.java in Step 6
         super(ResourceNodes.RESOURCE_NODE_BE.get(), pos, state);
     }
 
     public void activate(int ticks) {
         this.timer = ticks;
+        setChanged();
     }
 
     public int getTimer() {
@@ -35,32 +39,77 @@ public class ResourceNodeBlockEntity extends BlockEntity {
         return permanentlyRemoved;
     }
 
+    // --- Friendsgiving fork (FORK.md, change 2): strain ---
+
+    public double getStrain() {
+        return strain;
+    }
+
+    public void setStrain(double strain) {
+        this.strain = Math.max(0, strain);
+        setChanged();
+    }
+
+    public Purity purity() {
+        return getBlockState().getBlock() instanceof ResourceNodeBlock node ? node.getTier().purity() : Purity.NORMAL;
+    }
+
+    public boolean isSpent() {
+        return ResourceNodesConfig.strain().isSpent(strain, purity());
+    }
+
+    /**
+     * One harvest: adds strain and starts the refill, stretched by the strain the node carried when mined. A harvest
+     * that spends the node leaves no timer, so it stays its base block.
+     */
+    public void harvest() {
+        NodeStrain rule = ResourceNodesConfig.strain();
+        int refill = rule.refillTicks(ResourceNodesConfig.getRegenerateTicks(), strain, purity());
+        strain = rule.afterHarvest(strain);
+        timer = rule.isSpent(strain, purity()) ? 0 : refill;
+        setChanged();
+    }
+
+    /** Takes strain off with the FE a pressurizer gives this tick. */
+    public void relieve(long energyFe) {
+        setStrain(ResourceNodesConfig.strain().relieve(strain, energyFe, ResourceNodesConfig.getRegenerateTicks()));
+    }
+
     public static void tick(Level level, BlockPos pos, BlockState state, ResourceNodeBlockEntity be) {
         if (level.isClientSide) return;
 
-        if (be.timer > 0) {
-            be.timer--;
-            if (be.timer <= 0) {
-                // When timer hits 0, turn off "Regenerating"
-                level.setBlockAndUpdate(pos, state.setValue(ResourceNodeBlock.REGENERATING, false));
-            }
+        // A spent node stays its base block and never counts down.
+        if (be.isSpent()) {
+            be.timer = 0;
+            return;
         }
+
+        // Regenerating with no timer: a spent node a pressurizer has revived (or an old save). Start its refill now.
+        if (be.timer <= 0) {
+            be.activate(ResourceNodesConfig.strain().refillTicks(ResourceNodesConfig.getRegenerateTicks(), be.strain, be.purity()));
+            return;
+        }
+
+        be.timer--;
+        if (be.timer <= 0) {
+            // When timer hits 0, turn off "Regenerating"
+            level.setBlockAndUpdate(pos, state.setValue(ResourceNodeBlock.REGENERATING, false));
+        }
+        be.setChanged();
     }
 
-    // --- NBT CHANGES FOR 1.21 ---
-    // writeNbt -> saveAdditional
-    // NbtCompound -> CompoundTag
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt("Timer", timer);
+        tag.putDouble("Strain", strain);
         // We don't save permanentlyRemoved because it's transient logic for breaking
     }
 
-    // readNbt -> loadAdditional
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.timer = tag.getInt("Timer");
+        this.strain = Math.max(0, tag.getDouble("Strain"));
     }
 }

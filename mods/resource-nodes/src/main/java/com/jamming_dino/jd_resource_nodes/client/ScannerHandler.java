@@ -72,6 +72,8 @@ public class ScannerHandler {
     public static void onKeyInput(InputEvent.Key event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
+        // Friendsgiving fork (FORK.md, change 4): the scanner is off unless the config turns it on.
+        if (!com.jamming_dino.jd_resource_nodes.ResourceNodesConfig.isScannerEnabled()) return;
 
         // Unbound keys and some special keys both report -1, so an unbound scanner key must be ignored.
         if (!ResourceNodesKeys.PING_KEY.isUnbound() && event.getKey() == ResourceNodesKeys.PING_KEY.getKey().getValue()) {

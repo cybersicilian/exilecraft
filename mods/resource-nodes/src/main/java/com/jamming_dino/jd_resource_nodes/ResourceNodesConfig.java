@@ -1,6 +1,8 @@
 package com.jamming_dino.jd_resource_nodes;
 
 import com.google.gson.Gson;
+import com.jamming_dino.jd_resource_nodes.strain.NodeStrain;
+import com.jamming_dino.jd_resource_nodes.strain.StrainRules;
 import com.google.gson.GsonBuilder;
 import net.minecraft.util.RandomSource;
 import net.neoforged.fml.loading.FMLPaths;
@@ -27,11 +29,19 @@ public class ResourceNodesConfig {
     public boolean text_enabled = true;
 
     // Silk Touch picks a node up as an item (lets players move nodes, including natural ones).
-    public boolean silk_touch_pickup = true;
+    // Friendsgiving fork (FORK.md, change 4): off by default, since a picked-up node would come back unstrained.
+    public boolean silk_touch_pickup = false;
     public float text_scale = 1.0f;
 
     // Scanner settings
     public int scanner_radius = 128;
+
+    // Friendsgiving fork (FORK.md, change 4): the V-key scanner is off; Satiscraftory's resource scanner finds nodes.
+    public boolean scanner_enabled = false;
+
+    // Friendsgiving fork (FORK.md, change 1): the strain rule's numbers (NodeStrain, StrainRules).
+    public StrainConfig strain = new StrainConfig();
+    private transient NodeStrain strainRule;
 
     // World generation: replace 1 in N generated ores with a random-tier node.
     public boolean ore_replacement_enabled = true;
@@ -44,7 +54,26 @@ public class ResourceNodesConfig {
     public List<CustomNodeConfig> custom_nodes = new ArrayList<>();
 
     // Global (pack/server) node disable list.
-    public List<String> disabled_nodes_global = new ArrayList<>();
+    // Friendsgiving fork (FORK.md, change 4): emerald nodes are off (rule 8: emeralds are a gem, never a renewable).
+    public List<String> disabled_nodes_global = new ArrayList<>(EMERALD_NODES);
+
+    public static final List<String> EMERALD_NODES = List.of(
+            "jd_resource_nodes:node_emerald_impure", "jd_resource_nodes:node_emerald_normal",
+            "jd_resource_nodes:node_emerald_pure", "jd_resource_nodes:node_deepslate_emerald_impure",
+            "jd_resource_nodes:node_deepslate_emerald_normal", "jd_resource_nodes:node_deepslate_emerald_pure");
+
+    /** The strain rule built from the config (defaults if the file's numbers are nonsense). */
+    public static NodeStrain strain() {
+        ResourceNodesConfig config = INSTANCE != null ? INSTANCE : new ResourceNodesConfig();
+        if (config.strainRule == null) {
+            config.strainRule = new NodeStrain(config.strain == null ? StrainRules.DEFAULT : config.strain.toRules());
+        }
+        return config.strainRule;
+    }
+
+    public static boolean isScannerEnabled() {
+        return INSTANCE != null && INSTANCE.scanner_enabled;
+    }
 
     public static int getRegenerateTicks() {
         return INSTANCE.regeneration_ticks;
@@ -212,7 +241,10 @@ public class ResourceNodesConfig {
                         INSTANCE.custom_nodes = new ArrayList<>(deduped.values());
                     }
                     if (INSTANCE.disabled_nodes_global == null) {
-                        INSTANCE.disabled_nodes_global = new ArrayList<>();
+                        INSTANCE.disabled_nodes_global = new ArrayList<>(EMERALD_NODES);
+                    }
+                    if (INSTANCE.strain == null) {
+                        INSTANCE.strain = new StrainConfig();
                     }
                 }
                 save();
@@ -233,6 +265,28 @@ public class ResourceNodesConfig {
             ResourceNodes.LOGGER.info("Saved config file: {}", CONFIG_FILE.getAbsolutePath());
         } catch (IOException e) {
             ResourceNodes.LOGGER.error("Failed to save config.", e);
+        }
+    }
+
+    /** JSON form of {@link StrainRules}; field names are the config file's keys. */
+    public static class StrainConfig {
+        public int impure_reserve = StrainRules.DEFAULT.impureReserve();
+        public int normal_reserve = StrainRules.DEFAULT.normalReserve();
+        public int pure_reserve = StrainRules.DEFAULT.pureReserve();
+        public int impure_yield = StrainRules.DEFAULT.impureYield();
+        public int normal_yield = StrainRules.DEFAULT.normalYield();
+        public int pure_yield = StrainRules.DEFAULT.pureYield();
+        public double stretch = StrainRules.DEFAULT.stretch();
+        public int pressurizer_rated_draw_fe = StrainRules.DEFAULT.ratedDrawFe();
+
+        StrainRules toRules() {
+            try {
+                return new StrainRules(impure_reserve, normal_reserve, pure_reserve, impure_yield, normal_yield,
+                        pure_yield, stretch, pressurizer_rated_draw_fe);
+            } catch (IllegalArgumentException e) {
+                ResourceNodes.LOGGER.error("Bad strain numbers in jd_resource_nodes.json ({}); using the defaults.", e.getMessage());
+                return StrainRules.DEFAULT;
+            }
         }
     }
 

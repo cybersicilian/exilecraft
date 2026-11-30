@@ -27,6 +27,10 @@ public class ResourceNodesBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        // Friendsgiving fork (FORK.md, change 3): the pressurizer is a metal machine.
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ResourceNodes.NODE_PRESSURIZER.get());
+        tag(BlockTags.NEEDS_IRON_TOOL).add(ResourceNodes.NODE_PRESSURIZER.get());
+
         for (DeferredBlock<ResourceNodeBlock> holder : ResourceNodes.REGISTERED_NODES) {
             ResourceNodeBlock block = holder.get();
             Block original = block.getOriginalOre();

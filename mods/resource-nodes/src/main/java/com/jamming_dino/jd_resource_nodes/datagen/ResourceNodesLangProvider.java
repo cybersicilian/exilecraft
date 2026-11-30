@@ -28,6 +28,8 @@ public class ResourceNodesLangProvider extends LanguageProvider {
         add("item.jd_resource_nodes.purity.normal", "Normal");
         add("item.jd_resource_nodes.purity.pure", "Pure");
 
+        add(ResourceNodes.NODE_PRESSURIZER.get(), "Node Pressurizer"); // Friendsgiving fork (FORK.md, change 3)
+
         for (DeferredBlock<ResourceNodeBlock> holder : ResourceNodes.REGISTERED_NODES) {
             String path = holder.getId().getPath();
             add(holder.get(), generateDisplayName(path));

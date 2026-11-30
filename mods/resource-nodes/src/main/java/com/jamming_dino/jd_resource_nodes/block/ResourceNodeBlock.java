@@ -152,8 +152,8 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
         level.setBlock(pos, oldState.setValue(REGENERATING, true), 3);
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof ResourceNodeBlockEntity nodeBe) {
-            // Use global config for time
-            nodeBe.activate(ResourceNodesConfig.getRegenerateTicks());
+            // Friendsgiving fork (FORK.md, change 2): a harvest adds strain; the refill stretches, or the node is spent.
+            nodeBe.harvest();
         }
     }
 
@@ -176,6 +176,7 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
                     }
 
                     int oldTimer = nodeBe.getTimer();
+                    double oldStrain = nodeBe.getStrain(); // Friendsgiving fork (FORK.md, change 2)
                     boolean wasOre = !state.getValue(REGENERATING);
 
                     // A. Revive
@@ -184,15 +185,17 @@ public class ResourceNodeBlock extends Block implements EntityBlock {
                     // B. Restore BE
                     BlockEntity newBe = level.getBlockEntity(pos);
                     if (newBe instanceof ResourceNodeBlockEntity newNodeBe) {
+                        // Friendsgiving fork (FORK.md, change 2): the strain survives the machine break.
+                        newNodeBe.setStrain(oldStrain);
                         if (wasOre) {
-                            // Reset timer to global config
-                            newNodeBe.activate(ResourceNodesConfig.getRegenerateTicks());
+                            // A machine harvest counts like a hand harvest.
+                            newNodeBe.harvest();
 
                             // C. Machine Drops use configured output item.
                             dropConfiguredLoot(level, pos, tier.getDropCount());
                         } else {
-                            // If it was already regenerating, keep the old timer
-                            newNodeBe.activate(oldTimer > 0 ? oldTimer : ResourceNodesConfig.getRegenerateTicks());
+                            // If it was already regenerating, keep the old timer (a spent node keeps none, and stays spent)
+                            newNodeBe.activate(newNodeBe.isSpent() ? 0 : oldTimer);
                         }
                     }
                     return; // Stop removal

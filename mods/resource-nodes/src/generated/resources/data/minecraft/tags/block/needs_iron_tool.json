@@ -1,5 +1,6 @@
 {
   "values": [
+    "jd_resource_nodes:node_pressurizer",
     "jd_resource_nodes:node_gold_impure",
     "jd_resource_nodes:node_gold_normal",
     "jd_resource_nodes:node_gold_pure",

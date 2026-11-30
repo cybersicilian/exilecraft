@@ -1,5 +1,6 @@
 package com.jamming_dino.jd_resource_nodes;
 
+import com.jamming_dino.jd_resource_nodes.strain.Purity;
 import net.minecraft.util.StringRepresentable;
 
 public enum ResourceNodeTier implements StringRepresentable {
@@ -13,13 +14,17 @@ public enum ResourceNodeTier implements StringRepresentable {
         this.name = name;
     }
 
+    // Friendsgiving fork (FORK.md, change 1): the yield is the strain rule's data (upstream's 1/2/4 by default).
     public int getDropCount() {
-        switch (this) {
-            case IMPURE: return 1;
-            case NORMAL: return 2;
-            case PURE:   return 4;
-            default:     return 1;
-        }
+        return ResourceNodesConfig.strain().yield(purity());
+    }
+
+    public Purity purity() {
+        return switch (this) {
+            case IMPURE -> Purity.IMPURE;
+            case NORMAL -> Purity.NORMAL;
+            case PURE -> Purity.PURE;
+        };
     }
 
     @Override

@@ -5,6 +5,10 @@ import com.jamming_dino.jd_resource_nodes.block.entity.ResourceNodeBlockEntity;
 import com.jamming_dino.jd_resource_nodes.capability.ScannerUnlockData;
 import com.jamming_dino.jd_resource_nodes.item.CustomNodeBlockItem;
 import com.jamming_dino.jd_resource_nodes.item.NodeConfiguratorItem;
+import com.jamming_dino.jd_resource_nodes.pressurizer.NodePressurizerBlock;
+import com.jamming_dino.jd_resource_nodes.pressurizer.NodePressurizerBlockEntity;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.jamming_dino.jd_resource_nodes.world.OreToNodeFeature;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.HolderLookup;
@@ -138,6 +142,14 @@ public class ResourceNodes {
                     ).build(null)
             );
 
+    // --- Friendsgiving fork (FORK.md, change 3): the node pressurizer ---
+    public static final DeferredBlock<NodePressurizerBlock> NODE_PRESSURIZER = BLOCKS.register("node_pressurizer",
+            () -> new NodePressurizerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)));
+    public static final DeferredItem<BlockItem> NODE_PRESSURIZER_ITEM = ITEMS.registerSimpleBlockItem("node_pressurizer", NODE_PRESSURIZER);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NodePressurizerBlockEntity>> NODE_PRESSURIZER_BE =
+            BLOCK_ENTITIES.register("node_pressurizer", () ->
+                    BlockEntityType.Builder.of(NodePressurizerBlockEntity::new, NODE_PRESSURIZER.get()).build(null));
+
     public static final DeferredItem<NodeConfiguratorItem> NODE_CONFIGURATOR = ITEMS.register("node_configurator",
             () -> new NodeConfiguratorItem(new Item.Properties().stacksTo(1))
     );
@@ -152,6 +164,7 @@ public class ResourceNodes {
                     output.accept(block);
                 }
                 output.accept(NODE_CONFIGURATOR.get());
+                output.accept(NODE_PRESSURIZER_ITEM.get());
             })
             .build());
 
@@ -170,6 +183,10 @@ public class ResourceNodes {
 
         // REGISTER DATAGEN HERE
         modEventBus.addListener(ResourceNodesDataGen::gatherData);
+
+        // Friendsgiving fork (FORK.md, change 3): the pressurizer takes FE on every face.
+        modEventBus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK, NODE_PRESSURIZER_BE.get(), (be, side) -> be.energy()));
 
         // Register Packet Handler
         modEventBus.addListener(com.jamming_dino.jd_resource_nodes.network.ResourceNodesPacketHandler::register);
