@@ -40,10 +40,6 @@
           "type": "minecraft:item",
           "name": "spawn:ant_pupa",
           "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "name": "spawn:roly_poly"
         }
       ],
       "rolls": 1.0

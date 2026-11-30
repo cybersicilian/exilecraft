@@ -8,7 +8,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/village/village_plains_house"
+          "value": "minecraft:chests/village/village_plains_house"
         }
       ],
       "conditions": [
@@ -148,7 +148,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/village/village_plains_house"
+          "value": "minecraft:chests/village/village_plains_house"
         }
       ],
       "conditions": [
@@ -286,7 +286,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/village/village_plains_house"
+          "value": "minecraft:chests/village/village_plains_house"
         }
       ],
       "conditions": [
@@ -455,7 +455,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/village/village_plains_house"
+          "value": "minecraft:chests/village/village_plains_house"
         }
       ],
       "conditions": [
@@ -653,7 +653,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/village/village_plains_house"
+          "value": "minecraft:chests/village/village_plains_house"
         }
       ],
       "conditions": [

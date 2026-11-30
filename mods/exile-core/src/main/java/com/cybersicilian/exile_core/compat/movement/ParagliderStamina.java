@@ -3,6 +3,8 @@ package com.cybersicilian.exile_core.compat.movement;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import tictim.paraglider.api.plugin.ParagliderPlugin;
 import tictim.paraglider.api.stamina.Stamina;
 import tictim.paraglider.api.stamina.StaminaFactory;
@@ -28,7 +30,10 @@ public final class ParagliderStamina implements StaminaPlugin {
             @Override
             public Stamina createRemoteInstance(Player player) { return new Wheel(player); }
 
+            // Paraglider's own declaration is client-only too: unmarked, the server loads LocalPlayer to check this
+            // class and Paraglider fails to construct on a dedicated server.
             @Override
+            @OnlyIn(Dist.CLIENT)
             public Stamina createLocalClientInstance(LocalPlayer player) { return new Wheel(player); }
         };
     }

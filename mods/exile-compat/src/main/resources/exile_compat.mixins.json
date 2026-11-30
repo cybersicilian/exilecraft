@@ -21,7 +21,8 @@
     "numismatics.CoinDisplaySlotMixin",
     "tradingpost.TradingPostHallMixin",
     "undergarden.DenizenSpearGoalMixin",
-    "undergarden.DenizenThrowMixin"
+    "undergarden.DenizenThrowMixin",
+    "moremobvariants.ServerPayloadsMixin"
   ],
   "client": [
     "SableStandupPortalMixin"

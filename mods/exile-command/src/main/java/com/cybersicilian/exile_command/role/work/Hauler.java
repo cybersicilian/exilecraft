@@ -23,6 +23,8 @@ public final class Hauler extends Work {
     public static final int RANGE = 24;
     /** The drop-off's stores: this far round home (or the town's centre). */
     public static final int STORES = 24;
+    /** The stores right at the drop-off, filled before any further out (#784). */
+    public static final int NEAR_STORES = 4;
     public static final String UNSTORED = "exile_command.unstored";
     /** Items another hauler is already walking to. */
     private static final Set<UUID> CLAIMED = new HashSet<>();
@@ -66,7 +68,9 @@ public final class Hauler extends Work {
         }
         BlockPos drop = dropOff();
         if (!walk(drop, 2.5)) return true;
-        ItemStack rest = CoreStores.put(mob.level(), drop, STORES, carried);
+        // The nearest stores first: a wide box fills its containers lowest and northmost first, wherever they are.
+        ItemStack rest = CoreStores.put(mob.level(), drop, NEAR_STORES, carried);
+        if (!rest.isEmpty()) rest = CoreStores.put(mob.level(), drop, STORES, rest);
         if (!rest.isEmpty()) setDown(rest);
         carried = ItemStack.EMPTY;
         return false;
