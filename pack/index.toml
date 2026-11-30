@@ -501,6 +501,10 @@ file = "config/serilum/justmobheads.json"
 hash = "52c781282593b0547d1d9400f464ccf919ac3dd2af16b17ab8b5095e99caf1fd"
 
 [[files]]
+file = "config/simplebackups-common.toml"
+hash = "1c02436dac2122e4fa73fb111499a19147cd2364ac250f80ce4b8aee99d8b1c4"
+
+[[files]]
 file = "config/sophisticatedbackpacks-common.toml"
 hash = "f96f7a41917838dfee36c69b9558d13d38d595a5fc7e078de451d0e56296d7f5"
 
@@ -756,6 +760,11 @@ hash = "fc8954e0d3fa66b917d2c84ee04d07b073a9eb6f719d09e1ff85527c1d61a10e"
 metafile = true
 
 [[files]]
+file = "mods/banner-flags.pw.toml"
+hash = "7492e147749b34eff686d3da300a0b98ce0b030be431e57e2feb392540b4c68b"
+metafile = true
+
+[[files]]
 file = "mods/barbeques-delight-forge.pw.toml"
 hash = "1b8eb6843f324324f30e7d135e25ab89939e93ddd91421282fb6f0f358ec50c1"
 metafile = true
@@ -778,6 +787,11 @@ metafile = true
 [[files]]
 file = "mods/better-beds.pw.toml"
 hash = "8071f5bd344fcf5c1ecfd4dbf8830fcab70052931fdf17f372356df2e5bbb7b5"
+metafile = true
+
+[[files]]
+file = "mods/better-clouds.pw.toml"
+hash = "ff68a3c161324e02415d4f2b6806a3b3ebef9ea1c8fff6925ce65e6b8b9d1417"
 metafile = true
 
 [[files]]
@@ -863,6 +877,11 @@ metafile = true
 [[files]]
 file = "mods/cgs.pw.toml"
 hash = "dae8f38fa94bb1ce2108bf60fcce95eed3b5e9a3deb6759093a217e9b192f5ac"
+metafile = true
+
+[[files]]
+file = "mods/chalk-mod.pw.toml"
+hash = "22cd04474139e8f968068be7e9b3f02d2ce1a56b9d701fb309c069ed617723cc"
 metafile = true
 
 [[files]]
@@ -1226,6 +1245,11 @@ hash = "2df0e06c7f4e5d93e05935ad83394b4b3cea031931ea37246c6486a29c3e5f2e"
 metafile = true
 
 [[files]]
+file = "mods/create-train-perspective.pw.toml"
+hash = "5ad3b96c8dc48db10264f815291c9da51ca4b649f0591df3b5e9f6652925cfce"
+metafile = true
+
+[[files]]
 file = "mods/create-ultimate-factory.pw.toml"
 hash = "34d808989e71221b8e01a44bc8031f20af1c94981acb0cba4669e0e58be69629"
 metafile = true
@@ -1556,6 +1580,11 @@ hash = "1c516c3cdedc1a2b6bdd4d7ab12469142d5ee9dadc03e815be3f2a04b95f7135"
 metafile = true
 
 [[files]]
+file = "mods/fairy-lighting.pw.toml"
+hash = "4c86768e520a76a87d8d365bb9aa5ed91a389853d2ebb8a59fd53cfc3012d006"
+metafile = true
+
+[[files]]
 file = "mods/fancymenu.pw.toml"
 hash = "e645b7354a3ceb1cb1e32bebc98374308efb5f700ab3f6438d055e875e23acc8"
 metafile = true
@@ -1568,6 +1597,11 @@ metafile = true
 [[files]]
 file = "mods/farmers-spell.pw.toml"
 hash = "f07797dbb73e10ed3c6778c0425925ef39b6bf90249f9beb5e2f2d500d8b0829"
+metafile = true
+
+[[files]]
+file = "mods/fast-item-frames.pw.toml"
+hash = "d3a435d8304fc8aef17248da6ec5c456ed3fa8d8aeb351d54eec12b3c12824a5"
 metafile = true
 
 [[files]]
@@ -2061,6 +2095,11 @@ hash = "e0eb9856cfbcefd70a853efd4e5ab8deb6a3add9f97f927860ed19b8055f8b88"
 metafile = true
 
 [[files]]
+file = "mods/mannequins.pw.toml"
+hash = "0c53ddaaa2d828c91ea4f5fe920bf3935b48b4ee2507f9145225775a64a88669"
+metafile = true
+
+[[files]]
 file = "mods/mechanicals-lib.pw.toml"
 hash = "c9e181185e3177d43fc9bd8d919288ac1bc0ce6b85e7049890f3eb231f5be10d"
 metafile = true
@@ -2146,6 +2185,11 @@ hash = "e484cc8f8f03940addbb053b09e9efd2804785d95240719b81393942eb3883d3"
 metafile = true
 
 [[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "6bc414cc0f2d4c078fe83f384d786343f701f371d657c5279b5b0df1595804bd"
+metafile = true
+
+[[files]]
 file = "mods/mowzies-mobs.pw.toml"
 hash = "02aa4dcb8fa24cffcd2182c66683c2a476a95abf53002373f953a49737a587e3"
 metafile = true
@@ -2208,6 +2252,11 @@ metafile = true
 [[files]]
 file = "mods/numismatics.pw.toml"
 hash = "840eb517a83c586b9f543ab9781d4c8529b6fedf2d679f411577c7a583e50fe5"
+metafile = true
+
+[[files]]
+file = "mods/nyfs-spiders.pw.toml"
+hash = "8cf9452197ae7deae53c504a98406494cbd2468055bff5d9d0d981c50eb09748"
 metafile = true
 
 [[files]]
@@ -2391,6 +2440,11 @@ hash = "a5660f8f6c5ea56f4728c8ca44dd58b3108943e502827c2fea7eab0a4df295b9"
 metafile = true
 
 [[files]]
+file = "mods/simple-backups.pw.toml"
+hash = "bb3916bd466676b43fa6e5298a964c445191fa9178b956bf1692cc08249069a1"
+metafile = true
+
+[[files]]
 file = "mods/simple-hats.pw.toml"
 hash = "b66eafdfececfbf620287485b229d72ae613dc4766e23879e590bb8508acfc4a"
 metafile = true
@@ -2403,6 +2457,11 @@ metafile = true
 [[files]]
 file = "mods/smartbrainlib.pw.toml"
 hash = "6e7ce9c2aee5bb72d2698eb89035c9b2458d20daa0782e1a03cfba7a6647621e"
+metafile = true
+
+[[files]]
+file = "mods/snow-under-trees.pw.toml"
+hash = "dcb7e97ce31857dd53a4e97688a26f71b9605f5e42fa32ee6b4dbfba9a8b3cc7"
 metafile = true
 
 [[files]]

@@ -12,6 +12,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -32,13 +33,17 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * Wires the systems that make people sick to the body (Design tab: Sickness; #80 callers): a poisoned meal sets in
  * food poisoning, starving hurts the torso, and the {@link ExposureTable} sources build lung sickness (smoke, mining
- * dust) and Resonance sickness (working Arcana machines). Exposure fades in clean air. Infection is the body's own
+ * dust), Resonance sickness (working Arcana machines) and radiation sickness (a dose from fission, {@link RadiationDose}).
+ * Exposure fades in clean air. Infection is the body's own
  * ({@link BodyEvents}).
  */
 public final class SicknessSources {
     /** Worn armour that cuts Resonance exposure; Tinkers lead lining counts through {@link #shielding}. */
     public static final TagKey<Item> RESONANCE_SHIELDING = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "resonance_shielding"));
+    /** Worn armour that cuts a radiation dose (#875); Tinkers lead lining counts through {@link #shielding}. */
+    public static final TagKey<Item> RADIATION_SHIELDING = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "radiation_shielding"));
     /** Worn masks that cut lung exposure (smoke, dust, soot). */
     public static final TagKey<Item> RESPIRATORS = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "respirators"));
@@ -88,6 +93,12 @@ public final class SicknessSources {
             expose(player, s);
             topped.add(s.sickness());
         }
+        for (Source s : ExposureTable.INSTANCE.sources(Trigger.RADIATING)) {
+            double dose = RadiationDose.at(player, s);
+            if (dose <= 0) continue;
+            expose(player, s, dose);
+            topped.add(s.sickness());
+        }
         ExileBody.data(player).sicknesses.airOut(1, ExileBody.cfg(), topped);
     }
 
@@ -95,32 +106,36 @@ public final class SicknessSources {
     static List<Source> near(ServerPlayer player) {
         List<Source> sources = ExposureTable.INSTANCE.sources(Trigger.NEAR);
         if (sources.isEmpty()) return sources;
-        ServerLevel level = player.serverLevel();
         BlockPos at = player.blockPosition();
-        int reach = ExposureTable.INSTANCE.maxRadius();
         List<Source> found = new java.util.ArrayList<>();
-        int cx = at.getX() >> 4;
-        int cz = at.getZ() >> 4;
-        int span = (reach >> 4) + 1;
-        for (int x = cx - span; x <= cx + span && found.size() < sources.size(); x++) {
-            for (int z = cz - span; z <= cz + span; z++) {
-                LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
-                if (chunk == null) continue;
-                for (BlockEntity be : chunk.getBlockEntities().values()) {
-                    for (Source s : sources) {
-                        if (found.contains(s) || !be.getBlockState().is(s.blocks())) continue;
-                        if (be.getBlockPos().distSqr(at) <= (double) s.radius() * s.radius()) found.add(s);
-                    }
-                }
+        blockEntitiesNear(player.serverLevel(), at, ExposureTable.INSTANCE.maxRadius(), be -> {
+            for (Source s : sources) {
+                if (found.contains(s) || !be.getBlockState().is(s.blocks())) continue;
+                if (be.getBlockPos().distSqr(at) <= (double) s.radius() * s.radius()) found.add(s);
             }
-        }
+        });
         return found;
     }
 
+    /** Every loaded block entity in the chunks within {@code reach} blocks of {@code at} (callers check distance). */
+    static void blockEntitiesNear(ServerLevel level, BlockPos at, int reach, Consumer<BlockEntity> each) {
+        int cx = at.getX() >> 4;
+        int cz = at.getZ() >> 4;
+        int span = (reach >> 4) + 1;
+        for (int x = cx - span; x <= cx + span; x++) {
+            for (int z = cz - span; z <= cz + span; z++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
+                if (chunk != null) chunk.getBlockEntities().values().forEach(each);
+            }
+        }
+    }
+
     /** Adds one source's exposure, cut by worn protection; none while a ward against its sickness holds. */
-    static void expose(ServerPlayer player, Source s) {
+    static void expose(ServerPlayer player, Source s) { expose(player, s, s.amount()); }
+
+    /** Adds {@code amount} of a source's sickness, cut by worn protection. */
+    static void expose(ServerPlayer player, Source s, double amount) {
         for (Ward w : WARDS) if (w.sickness() == s.sickness() && w.holds().test(player)) return;
-        double amount = s.amount();
         if (s.protectedBy() != null && shielded(player, s.protectedBy())) amount *= 1 - s.protection();
         if (amount > 0) ExileBody.expose(player, s.sickness(), amount);
     }

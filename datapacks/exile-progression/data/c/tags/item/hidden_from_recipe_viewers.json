@@ -8754,6 +8754,206 @@
       "required": false
     },
     {
+      "id": "chalk:amber_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:aqua_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:beige_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:black_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:black_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:blue_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:blue_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:brown_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:brown_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:coral_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:cyan_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:cyan_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:dye_depot_chalks",
+      "required": false
+    },
+    {
+      "id": "chalk:forest_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:ginger_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:gray_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:gray_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:green_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:green_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:indigo_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:light_blue_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:light_blue_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:light_gray_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:light_gray_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:lime_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:lime_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:magenta_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:magenta_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:mark",
+      "required": false
+    },
+    {
+      "id": "chalk:maroon_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:mint_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:navy_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:olive_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:orange_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:orange_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:pink_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:pink_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:purple_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:purple_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:red_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:red_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:rose_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:slate_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:tan_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:teal_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:verdant_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:white_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:white_chalk_mark",
+      "required": false
+    },
+    {
+      "id": "chalk:yellow_chalk",
+      "required": false
+    },
+    {
+      "id": "chalk:yellow_chalk_mark",
+      "required": false
+    },
+    {
       "id": "chemlib:acetic_acid",
       "required": false
     },
@@ -28250,6 +28450,14 @@
       "required": false
     },
     {
+      "id": "fairylights:fastener",
+      "required": false
+    },
+    {
+      "id": "fairylights:ladder",
+      "required": false
+    },
+    {
       "id": "farm_and_charm:bacon",
       "required": false
     },
@@ -28471,6 +28679,14 @@
     },
     {
       "id": "farmersdelight:wheat_dough",
+      "required": false
+    },
+    {
+      "id": "fastitemframes:glow_item_frame",
+      "required": false
+    },
+    {
+      "id": "fastitemframes:item_frame",
       "required": false
     },
     {
