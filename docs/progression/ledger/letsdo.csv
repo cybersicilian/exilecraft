@@ -1795,7 +1795,7 @@ herbalbrews,herbalbrews:rooibos_leaf,Rooibos Leaf,item,0,"Act 0 kitchen, Cooking
 herbalbrews,herbalbrews:rooibos_plant,Rooibos Leaf,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 herbalbrews,herbalbrews:rooibos_tea,Rooibos Tea,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 herbalbrews,herbalbrews:rooibos_tea_block,Rooibos Tea,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
-herbalbrews,herbalbrews:stove,Stove,block,1,"Act 1 kitchen, Cooking 5",exile:kitchen,cooking,5,hook,none,farmersdelight:stove,"Hide once the kettle is seen taking heat from #farmersdelight:heat_sources (#580, at the #632 boot)"
+herbalbrews,herbalbrews:stove,Stove,block,1,Hidden: Farmer's Delight's stove heats the kettles,,,,hide,datapack,farmersdelight:stove,"One stove (#716): HerbalBrews' kettles read #farmersdelight:heat_sources (HerbalBrews itself puts its stove there), so any pack heat source heats them. In-game look: #632"
 herbalbrews,herbalbrews:tea_blossom,Tea Blossom,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 herbalbrews,herbalbrews:tea_kettle,Tea Kettle,block,1,"Act 1 kitchen: copper and iron, Cooking 5",exile:kitchen,cooking,5,keep,none,,"Verb: steeping (the keg ferments, the kettle steeps). The two kettles are the same job: copper kept for its look"
 herbalbrews,herbalbrews:tea_leaf_crate,Bag of Tea Leaves,block,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
@@ -2276,7 +2276,7 @@ meadow,mob:meadow:water_buffalo,Water Buffalo,mob,0,Act 0 wilds,,,,keep,none,,Sy
 meadow,mob:meadow:wooly_cow,Highland Cattle,mob,0,Act 0 wilds,,,,keep,none,,Systema: Bos taurus lanatus
 alpinewhispers,mob:alpinewhispers:alpine_sheep,Alpine Sheep,mob,0,Act 0 wilds,,,,keep,none,,Systema: Ovis aries alpina
 alpinewhispers,mob:alpinewhispers:reindeer,Reindeer,mob,0,Act 0 wilds,,,,keep,none,,Systema: Rangifer tarandus
-bloomingnature,mob:bloomingnature:wandering_gardener,Wandering Gardener,mob,-,Cut,,,,cut,config,Exile Commons merchants (they replace wandering traders),
+bloomingnature,mob:bloomingnature:wandering_gardener,Wandering Gardener,mob,-,Cut,,,,cut,core-hook,Exile Commons merchants (they replace wandering traders),"No config for it: #exile_core:never_spawns (Exile Core NeverSpawns, #716)"
 camping,mob:camping:mosquito_swarm,Mosquito Swarm,mob,0,Act 0 wilds,,,,keep,none,,Systema: Culex pipiens examen
 wildernature,mob:wildernature:beaver,Beaver,mob,0,Act 0 wilds,,,,keep,none,,Systema: Castor fiber
 wildernature,mob:wildernature:bison,Bison,mob,0,"Stops spawning: one animal, one mod",,,,worldgen,config,alexsmobs:bison,
