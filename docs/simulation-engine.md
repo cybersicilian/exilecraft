@@ -36,11 +36,11 @@ biomass burner and tier unlocks (about 7,900 lines).
 3. **Components from data.** A machine kind (`data/<ns>/manifold/machine_kind/*.json`) names its recipe types,
    ports, power draw and pollution per minute, so a mod joins with data, not code. Satiscraftory's hard-coded
    machine list becomes the first set of kinds.
-4. **Two clocks.** *Live*: a component in a loaded chunk ticks every tick. *Measured*: a component whose chunk is (#1143).
+4. **Two clocks.** *Live*: a component in a loaded chunk ticks every tick. *Measured*: a component whose chunk is
    unloaded advances in steps of 20 ticks at the rate it last ran at, input-limited (it stops when an input lane or
    container runs dry, as live would). The same step code serves both, with tests that compare a live run against a
    measured run of the same line.
-5. **Adapters for other mods' machines.** A Create, Oritech, Immersive Engineering or Crafts & Additions machine (#1144).
+5. **Adapters for other mods' machines.** A Create, Oritech, Immersive Engineering or Crafts & Additions machine
    that touches the engine through a port (a lane, a container, a grid link) becomes an **adapted component**:
    while loaded, the mod runs it and the engine samples what moves through its item, fluid and energy capabilities;
    while unloaded, the engine runs it as a measured component at those sampled rates. A Create line therefore keeps
