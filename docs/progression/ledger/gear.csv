@@ -560,22 +560,22 @@ create_sa,create_sa:brass_drone_item,Brass Drone,item,-,A second remote miner an
 create_sa,create_sa:drone_controller,Drone Controller,item,-,Drones are cut,,,,cut,datapack,Create contraptions,
 create_sa,create_sa:*_tank,Filling and fueling tanks,item,-,Fed the cut gadgets,,,,cut,datapack,create:copper_backtank,
 create_sa,create_sa:creative_filling_tank,Creative Filling Tank,item,-,Creative only,,,,cut,,create:copper_backtank,
-create_sa,create_sa:*engine,"Steam, heat and hydraulic engines",item,1,Gadget components; every gadget is cut,,,,hide,datapack,,recipes removed
-create_sa,create_sa:incomplete_*,Assembly intermediates,item,1,Their sequenced assemblies are cut,,,,hide,datapack,,
+create_sa,create_sa:*engine,"Steam, heat and hydraulic engines",item,-,Gadget components; every gadget is cut,,,,cut,none,"none (jar dropped, #1106)",recipes removed
+create_sa,create_sa:incomplete_*,Assembly intermediates,item,-,Their sequenced assemblies are cut,,,,cut,none,"none (jar dropped, #1106)",
 create_sa,create_sa:zinc_handle,Zinc Handle,item,-,Tool part,,,,cut,,tconstruct:tool_handle,
-create_sa,create_sa:fan_component,Fan Component,item,1,Gadget part,,,,hide,,,
+create_sa,create_sa:fan_component,Fan Component,item,-,Gadget part,,,,cut,none,"none (jar dropped, #1106)",
 create_sa,create_sa:vault_component,Vault Component,item,-,A second recipe for the item vault,,,,cut,datapack,create:item_vault (its own recipe),
-create_sa,create_sa:chains,Chains,item,1,Gadget part,,,,hide,,,
-create_sa,create_sa:brass_cube,Brass Cube,block,1,Decorative,exile:masonry_table,construction,5,keep,,,
-create_sa,create_sa:propeller_render_prop,Propeller prop,block,1,Render helper,,,,hide,,,
+create_sa,create_sa:chains,Chains,item,-,Gadget part,,,,cut,none,minecraft:chain,
+create_sa,create_sa:brass_cube,Brass Cube,block,1,A second plain brass block,,,,merge,none,create:brass_block,merged so the jar can go (#1106)
+create_sa,create_sa:propeller_render_prop,Propeller prop,block,-,Render helper for the cut jetpacks,,,,cut,none,"none (jar dropped, #1106)",
 create_sa,create_sa:heap_of_experience,Heap of Experience,item,-,Vanilla XP is gone,,,,cut,datapack,Resonance,
 create_sa,mechanic:create_sa:enchantments,"Digging, Impact, Gravity Gun, Hellfire, Chunk Eater, Above the Clouds",mechanic,-,Enchantments for the cut gadgets,,,,cut,config,Tinkers modifiers,
 create_sa,recipe:create_sa:*,Create SA conversions,recipe,-,"Cut: netherrack and deepslate from nothing, slime to magma cream, quartz to XP, books and cobwebs by assembly, vanilla armor haunting, vault component",,,,cut,datapack,"each output's own recipe (books, Apothic cobweb, Nether netherrack)",
-create_sa,recipe:create_sa:*_coral_revive,Coral revival,recipe,3,Filling dead coral with healing potion; kept,create:spout,alchemy,15,keep,,,
-create_sa,recipe:create_sa:sponge_*,Sponge filling and pressing,recipe,1,Kept,create:spout,,,keep,,,
-create_sa,recipe:create_sa:obsidian_haunting,Crying obsidian by haunting,recipe,4,Kept: the one way to make crying obsidian,create:encased_fan,,,keep,,,
-create_sa,recipe:create_sa:book_and_quill_haunting,Name tag by haunting,recipe,4,Kept: the one way to make name tags,create:encased_fan,,,keep,,,
-create_sa,config:create-stuff-additions,Create SA config,config,0,Enchantments and drone modules off,,,,config,config,,
+create_sa,recipe:create_sa:*_coral_revive,Coral revival,recipe,3,Filling dead coral with healing potion; kept,create:spout,alchemy,15,keep,datapack,,served by datapacks/exile-progression/data/create_sa/recipe; works without the jar (#1106)
+create_sa,recipe:create_sa:sponge_*,Sponge filling and pressing,recipe,1,Kept,create:spout,,,keep,datapack,,served by datapacks/exile-progression/data/create_sa/recipe; works without the jar (#1106)
+create_sa,recipe:create_sa:obsidian_haunting,Crying obsidian by haunting,recipe,4,Kept: the one way to make crying obsidian,create:encased_fan,,,keep,datapack,,served by datapacks/exile-progression/data/create_sa/recipe; works without the jar (#1106)
+create_sa,recipe:create_sa:book_and_quill_haunting,Name tag by haunting,recipe,4,Kept: the one way to make name tags,create:encased_fan,,,keep,datapack,,served by datapacks/exile-progression/data/create_sa/recipe; works without the jar (#1106)
+create_sa,config:create-stuff-additions,Create SA config,config,-,Jar dropped (#1106): its kept recipes are ours,,,,cut,none,datapacks/exile-progression/data/create_sa/recipe,
 creategoggles,creategoggles:*_backtank*,Goggle backtanks,item,-,Vanilla chestplates with a backtank,,,,cut,datapack,create:copper_backtank (Create's own),narrowed in wave 2 (was creategoggles:*) so the trim template is not cut
 creategoggles,creategoggles:goggle_*_helmet,Goggle helmets,item,-,Vanilla helmets with goggles,,,,cut,datapack,"goggles trimmed onto a Tinkers helmet (smithing), then the Exile Tinkers goggles modifier (#6)",narrowed in wave 2
 creategoggles,creategoggles:module_goggle_unit,Goggle module,item,-,Module for the cut goggle helmets,,,,cut,datapack,Exile Tinkers goggles modifier (#6),narrowed in wave 2

@@ -40,9 +40,6 @@ key_key.celestech.visor_alternar:key.keyboard.v:ALT
 key_key.celestech.visor_prospectar:key.keyboard.b:ALT
 key_key.chat:key.keyboard.t:NONE
 key_key.command:key.keyboard.slash:NONE
-key_key.create_sa.decrease_reach:key.keyboard.down:NONE
-key_key.create_sa.flying:key.keyboard.space:NONE
-key_key.create_sa.increase_reach:key.keyboard.up:NONE
 key_key.createbigcannons.fire_controlled_cannon:key.mouse.left:NONE
 key_key.createbigcannons.pitch_mode:key.keyboard.c:NONE
 key_key.creategbd.beam_reactor_toggle:key.keyboard.unknown:NONE

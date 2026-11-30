@@ -96,7 +96,7 @@
       "notes": "The Power pillar carries signals as well as energy (redstone, Create signals, wiring)."
     },
     "7": {
-      "verb": "Generate FE without rotation: Oritech's generators burn fuel straight into one FE grid with batteries and the flux gate, beside diesel engines and solar heat for the Create floor.",
+      "verb": "Generate FE without rotation: Oritech's generators burn fuel straight into one FE grid with batteries and the flux gate, beside diesel engines for the Create floor.",
       "materials": [
         "energite",
         "copper"
@@ -104,8 +104,7 @@
       "gate": "The Wither (Act 7): nickel; Engineering 46",
       "by": [
         "oritech:power",
-        "createdieselgenerators:engines",
-        "create_new_age:solar"
+        "createdieselgenerators:engines"
       ],
       "status": "built",
       "notes": "Energite for the power cores per C6(a); copper in the cables."

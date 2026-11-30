@@ -21,14 +21,6 @@
       "properties": {
         "enabled": "true"
       }
-    },
-    {
-      "block": [
-        "create_new_age:reactor_heat_vent"
-      ],
-      "properties": {
-        "facing": "up"
-      }
     }
   ]
 }

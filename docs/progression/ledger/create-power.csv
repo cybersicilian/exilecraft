@@ -67,14 +67,14 @@ create_new_age,create_new_age:electrical_connector,Electrical Connector,block,-,
 create_new_age,create_new_age:overcharged_*,"Overcharged iron, gold, diamond and sheets",item,-,Cut with the energisers,,,,cut,datapack,createaddition:tesla_coil,
 create_new_age,create_new_age:*circuit,Blank and Copper Circuit,item,-,Cut: second circuit part,,,,cut,datapack,create:electron_tube,
 create_new_age,create_new_age:heater,Heater,block,-,Cut: FE-to-heat for boilers repeats the burner,,,,cut,datapack,createdieselgenerators:burner,
-create_new_age,create_new_age:heat_pump,Heat Pump,block,-,Cut,,,,cut,datapack,create_new_age:heat_pipe,
+create_new_age,create_new_age:heat_pump,Heat Pump,block,-,Cut,,,,cut,datapack,oritech:big_solar_panel_block,
 create_new_age,create_new_age:stirling_engine,Stirling Engine,block,-,Cut: second heat-to-rotation engine,,,,cut,datapack,create:steam_engine,
 create_new_age,create_new_age:lamp_post,Lamp Post,block,-,Cut: one electric lamp line,,,,cut,datapack,mcwlights:classic_street_lamp,
 create_new_age,create_new_age:street_light,Street Light,block,-,Cut: one electric lamp line,,,,cut,datapack,mcwlights:classic_street_lamp,
 create_new_age,create_new_age:incomplete_enchanted_golden_apple,Incomplete Enchanted Golden Apple,item,-,Cut: makes a loot-only item from gold blocks,,,,cut,datapack,loot (minecraft:enchanted_golden_apple),
-create_new_age,create_new_age:advanced_solar_heating_plate,Advanced Solar Heating Plate,block,-,Cut: a bigger number of the same plate,,,,cut,datapack,create_new_age:basic_solar_heating_plate,
-create_new_age,create_new_age:basic_solar_heating_plate,Basic Solar Heating Plate,block,7,Engineering 46; nickel ingots (Act 7). Free power waits for Act 7,exile:engineering_bench,engineering,46,recipe,datapack,,"THE solar generator: sunlight heats a Create boiler, so it stays on the rotation path and loses through the alternator. New verb: a new fuel (sunlight); ring 5 recipe (#700)"
-create_new_age,create_new_age:heat_pipe,Heat Pipe,block,7,Nickel plates (Act 7),exile:engineering_bench,engineering,46,recipe,datapack,,Carries solar heating plate heat to a boiler
+create_new_age,create_new_age:advanced_solar_heating_plate,Advanced Solar Heating Plate,block,-,Cut: a bigger number of the same plate,,,,cut,datapack,oritech:big_solar_panel_block,
+create_new_age,create_new_age:basic_solar_heating_plate,Basic Solar Heating Plate,block,-,Cut: sunlight as boiler fuel,,,,cut,datapack,oritech:big_solar_panel_block,"Ian 2026-11-30 (#1106): the factory engine grid (biomass burner Act 6, geothermal vents Act 7) and Oritech's big solar panel (Act 8) cover it, so New Age leaves the pack"
+create_new_age,create_new_age:heat_pipe,Heat Pipe,block,-,Cut with the solar heating plate,,,,cut,datapack,oritech:big_solar_panel_block,"Ian 2026-11-30 (#1106): the factory engine grid (biomass burner Act 6, geothermal vents Act 7) and Oritech's big solar panel (Act 8) cover it, so New Age leaves the pack"
 create_new_age,create_new_age:thorium_ore,Thorium Ore,block,-,Mining 55; the ore data pack should place it in an Act 8 band,,,,cut,datapack,oritech:uranium_crystal (uranium ore),Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor; New Age's thorium reactor is cut (ore placement removed by biome modifier)
 create_new_age,create_new_age:thorium,Thorium,item,-,Mined thorium ore,,,,cut,datapack,oritech:raw_uranium,Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor; New Age's thorium reactor is cut
 create_new_age,create_new_age:radioactive_thorium,Radioactive Thorium,item,-,Crushed thorium (no XP nugget),,,,cut,datapack,oritech:uranium_dust,Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor; New Age's thorium reactor is cut
@@ -82,7 +82,7 @@ create_new_age,create_new_age:*fuel,"Nuclear Fuel, Incomplete Fuel",item,-,"Radi
 create_new_age,create_new_age:reactor_*,"Reactor glass, rod, heat vent, fuel acceptor",block,-,Reactor casing (Act 8),,,,cut,datapack,oritech:reactor_controller (Oritech reactor),Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor; New Age's thorium reactor is cut
 create_new_age,create_new_age:*reactor_casing,Reactor Casing,block,-,"Bricks, lead plates and platinum (Act 8)",,,,cut,datapack,oritech:reactor_wall,Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor; New Age's thorium reactor is cut
 create_new_age,create_new_age:reactor_rod,Reactor Rod,block,-,"Reactor casing, nuclear fuel, platinum plates (Act 8)",,,,cut,datapack,oritech:reactor_rod,Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor; New Age's thorium reactor is cut
-create_new_age,create_new_age:*corium,"Corium, Solid Corium",block,8,A melted-down reactor,,,,hide,none,,Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor; New Age's thorium reactor is cut; corium only exists in old worlds
+create_new_age,create_new_age:*corium,"Corium, Solid Corium",block,-,A melted-down thorium reactor,,,,cut,none,"none (jar dropped, #1106)",Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor; New Age's thorium reactor is cut
 create_new_age,recipe:create_new_age:mixing/thorium,Thorium from stone and clay,recipe,-,Cut: an infinite ore source,,,,cut,datapack,oritech:uranium_crystal (uranium ore),"Nothing infinite before Act 7, and ore comes from ore"
 create_new_age,recipe:create_new_age:energising/*,Energising,recipe,-,Cut with the energisers,,,,cut,datapack,createaddition:charging (tesla coil),
 create_new_age,mechanic:new_age_radiation,Reactor radiation,mechanic,-,Fission (Act 8) is the hazards rule's radiation,,,,cut,datapack,mechanic:oritech:reactor,Ian 2026-11-29: Oritech's uranium reactor is the one fission reactor; New Age's thorium reactor is cut
@@ -216,7 +216,7 @@ light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:transformer_box,Transformer Station,block,4,Steel plates (Act 4),exile:engineering_bench,engineering,22,recipe,datapack,,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:high_voltage_battery,High Voltage Battery,block,4,Steel plates (Act 4),exile:engineering_bench,engineering,22,recipe,datapack,,The HV grid's store (made from a CA accumulator)
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:low_voltage_battery,Low Voltage Battery,block,-,Cut: second battery,,,,cut,datapack,createaddition:modular_accumulator,
-light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:solar_panel*,"Solar panels (small, medium, large)",block,-,"Cut: one solar generator, and free power waits for Act 7",,,,cut,datapack,create_new_age:basic_solar_heating_plate,
+light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:solar_panel*,"Solar panels (small, medium, large)",block,-,"Cut: one solar generator, and free power waits for Act 7",,,,cut,datapack,oritech:big_solar_panel_block,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:wind_turbine_*,"Wind turbines (small, medium, large)",block,-,Cut: wind is Create's windmill,,,,cut,datapack,create:windmill_bearing and createaddition:alternator,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:subsea_*,Subsea Cable and Converter,block,-,Cut: a second cable,,,,cut,datapack,immersiveengineering:connector_mv,
 light_bulb_addon_create_crafts_and__addions,light_bulb_addon_create_crafts_and__addions:wall_cable,Power Cable (concealed),block,-,Cut: a second cable,,,,cut,datapack,immersiveengineering:connector_lv (and the Oritech fork's cables from Act 7),
@@ -267,7 +267,7 @@ powergrid,powergrid:generator_*,"Generator housing, rotors, commutators, clutch"
 powergrid,powergrid:vertical_generator_housing,Vertical Generator Housing,block,-,Cut: second alternator,,,,cut,datapack,createaddition:alternator,
 powergrid,powergrid:*motor,Electric and constant-speed motors,block,-,Cut: second motor,,,,cut,datapack,createaddition:electric_motor,
 powergrid,powergrid:*battery*,Batteries,block,-,Cut: second battery,,,,cut,datapack,createaddition:modular_accumulator,
-powergrid,powergrid:*solar*,Solar panels,block,-,Cut: one solar generator,,,,cut,datapack,create_new_age:basic_solar_heating_plate,
+powergrid,powergrid:*solar*,Solar panels,block,-,Cut: one solar generator,,,,cut,datapack,oritech:big_solar_panel_block,
 powergrid,powergrid:*light*,Lamps and bulbs,block,-,Cut: one lamp line,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:light_bulb,
 powergrid,powergrid:*lamp*,Lamps,block,-,Cut: one lamp line,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:industrial_lamp,
 powergrid,powergrid:*bulb,Bulbs,item,-,Cut: one lamp line,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:light_bulb,
@@ -289,7 +289,7 @@ create_stats,create_stats:*connector*,Power connectors,block,-,Cut with Stats & 
 create_stats,create_stats:*dynamo*,Dynamos,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:alternator,
 create_stats,create_stats:*breaker*,Breakers,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:breaker_16a,
 create_stats,create_stats:*outlet*,Outlets,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:wall_socket,
-create_stats,create_stats:*solar*,Solar panels,block,-,Cut with Stats & Power,,,,cut,datapack,create_new_age:basic_solar_heating_plate,
+create_stats,create_stats:*solar*,Solar panels,block,-,Cut with Stats & Power,,,,cut,datapack,oritech:big_solar_panel_block,
 create_stats,create_stats:*lamp*,Lamps,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:industrial_lamp,
 create_stats,create_stats:*light*,Lights,block,-,Cut with Stats & Power,,,,cut,datapack,mcwlights:classic_street_lamp,
 create_stats,create_stats:*display*,Displays,block,-,Cut with Stats & Power,,,,cut,datapack,create:display_board,
@@ -314,7 +314,7 @@ create_stats,create_stats:fe_battery_controller,FE Battery Controller,block,-,Cu
 create_stats,create_stats:starter_capacitor,Starter Capacitor,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:capacitor,
 create_stats,create_stats:power_*,"Power meter, limiter, track, distribution unit",block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:power_meter,
 create_stats,create_stats:pdu_cabinet,PDU Cabinet,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:distribution_box,
-create_stats,create_stats:photovoltaic_array,Photovoltaic Array,block,-,Cut with Stats & Power,,,,cut,datapack,create_new_age:basic_solar_heating_plate,
+create_stats,create_stats:photovoltaic_array,Photovoltaic Array,block,-,Cut with Stats & Power,,,,cut,datapack,oritech:big_solar_panel_block,
 create_stats,create_stats:storm_coil*,Storm Coil,block,-,Cut with Stats & Power,,,,cut,datapack,createaddition:tesla_coil,
 create_stats,create_stats:filament_bulb,Filament Bulb,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:light_bulb,
 create_stats,create_stats:wall_sconce,Wall Sconce,block,-,Cut with Stats & Power,,,,cut,datapack,light_bulb_addon_create_crafts_and__addions:room_lamp,

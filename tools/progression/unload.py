@@ -105,9 +105,10 @@ def read_index(index_dir):
 
 
 def ours(item):
-    """A `recipe:ns:path` row our own data packs serve (datapacks/*/data/ns/recipe/path.json) needs no jar: Chromatic
-    Return's create:mixing recipes make Create's refined radiance without Chromatic Return."""
-    if not item.startswith("recipe:") or "*" in item:
+    """A `recipe:ns:path` row our own data packs serve (datapacks/*/data/ns/recipe/path.json, globs allowed) needs no
+    jar: Chromatic Return's create:mixing recipes make Create's refined radiance without Chromatic Return, and Create
+    Stuff Additions' haunting and filling recipes use only Create's and vanilla's types (#1106)."""
+    if not item.startswith("recipe:"):
         return False
     ns, _, path = item[len("recipe:"):].partition(":")
     return bool(glob.glob(os.path.join(REPO, "datapacks", "*", "data", ns, "recipe", path + ".json")))
