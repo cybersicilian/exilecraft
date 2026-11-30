@@ -69,7 +69,15 @@
           "takes": [
             {"from": "exile_core:home", "via": "hook", "what": "piles inside a home's bounds"}
           ]},
-        "ledger": {"name": "The Ledger", "pillar": "survive", "act": 0,
+        "factories": {"name": "Factory buildings", "pillar": "build", "act": 9,
+          "role": "A building bigger on the inside (after Factorissimo): a 7 by 7 shell's doorway opens onto a 32 by 12 by 32 room in the factory dimension, ports in the shell pass items, fluids and power, and the room's storage counts as stored at the controller (docs/factory-buildings.md).",
+          "takes": [
+            {"from": "oritech:atomic", "via": "material", "what": "Prometheum in the factory controller, by its non-locality role"},
+            {"from": "exile_core:stockpiles", "via": "host", "what": "the room's stockpiles and containers count as stored at the controller"},
+            {"from": "create:logistics", "via": "carry", "what": "belts, funnels and pipes reach through the shell's ports"}
+          ],
+          "leaf": "A place: what the machines inside make leaves through the ports into the systems outside; nothing is made from the building itself."},
+        "ledger":{"name": "The Ledger", "pillar": "survive", "act": 0,
           "root": "Every player wakes with one.",
           "role": "The one guide book: hints, the bestiary and recipes in one place; every mod's guide or quest book is hidden in its favour.",
           "leaf": "A reader, not a resource: it shows the other systems."},

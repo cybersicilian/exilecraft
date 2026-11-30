@@ -1,0 +1,93 @@
+{
+  "pillar": "survive",
+  "acts": {
+    "0": {
+      "verb": "Keep a body alive: calories and a stomach to fill, food that spoils, and a climate from season, biome and altitude that shelter and a charcoal fire answer.",
+      "materials": ["charcoal", "clay"],
+      "gate": "start",
+      "by": ["exile_core:body", "exile_core:food", "exile_core:climate", "farmersdelight:kitchen", "twilightforest:drying"],
+      "status": "built",
+      "notes": "Clay crocks and jars slow spoilage; the drying rack makes jerky."
+    },
+    "1": {
+      "verb": "Cook on a stove: pot, skillet and stove over the one heat ladder turn raw crops and cuts into stews, soups and pies.",
+      "materials": ["cast iron"],
+      "gate": "Cooking 5 at the workbench; brick and Act 1 metal",
+      "by": ["farmersdelight:kitchen", "brewinandchewin:keg", "exile_core:fire"],
+      "status": "built",
+      "issue": "#404",
+      "notes": "The pot, skillet and stove are in; their recipes still take iron, and C10h moves cookware to cast iron. The keg's fermenting opens beside it."
+    },
+    "2": {
+      "verb": "Set a feast: placed pies, roasts and pastas carry a table effect (steady hands, green thumb, taut line) for everyone who eats.",
+      "materials": [],
+      "gate": "Cooking 10; the Splinter Matriarch",
+      "by": ["farmersdelight:feasts"],
+      "status": "built"
+    },
+    "3": {
+      "verb": "Cook by machine: Create mixers make soups as fluids, spouts bowl them, and sequenced assembly builds dishes, so one kitchen feeds a town.",
+      "materials": [],
+      "gate": "Mossback Engine; Cooking 15 and Create's Act 3 machines",
+      "by": ["delightfulcreators:kitchen", "garnished:kitchen", "create_confectionery:chocolate", "createcafe:drinks"],
+      "status": "built"
+    },
+    "4": {
+      "verb": "Eat the Nether: the far cuisine cooks sepia fungus, crimson tusk and soul roots, the only dishes from Nether flora.",
+      "materials": [],
+      "gate": "Foundry Keeper; the Descent into the Nether",
+      "by": ["garnished:far_cuisine"],
+      "status": "built"
+    },
+    "5": {
+      "verb": "Chill a room without ice: placed icestone cools its room's climate band and never melts, so a home or larder in hot country stays cold.",
+      "materials": ["icestone"],
+      "gate": "The Gale Orrery opens the Aether",
+      "by": ["aether:materials", "exile_core:climate"],
+      "status": "built",
+      "notes": "Icestone joins #exile_core:room_cold through the data pack (#634). Storm fronts and the Deflector (WS&T) are the act's weather."
+    },
+    "6": {
+      "verb": "Keep your hearing: a long stay near sculk muffles sound and footsteps, and amethyst-tuned ear-cups restore it.",
+      "materials": ["amethyst"],
+      "gate": "The Warden; the Ancient City and the Otherside",
+      "by": ["deeperdarker:otherside", "exile_core:body"],
+      "status": "designed",
+      "issue": "#1079"
+    },
+    "7": {
+      "verb": "Raise a beacon: a Nether Star on a built pyramid holds an area effect over a base.",
+      "materials": [],
+      "gate": "The Wither's Nether Star",
+      "by": ["minecraft:bosses"],
+      "status": "built",
+      "notes": "Smog (mercury and arsenic in food near polluted chunks) is the act's designed hazard, #981."
+    },
+    "8": {
+      "verb": "Shield against radiation: a fission reactor's fuel ports dose you through walls, and lead lining and lead walls stop it.",
+      "materials": ["lead"],
+      "gate": "The Ender Dragon; uranium and the reactor",
+      "by": ["oritech:reactor", "exile_core:body"],
+      "status": "wired",
+      "issue": "#938",
+      "notes": "The dose rule and exposure row landed (#875); the lead-lining GameTest is owed. Geiger counter #1033, cure #1037."
+    },
+    "9": {
+      "verb": "Breathe in vacuum: CelesTech's hermetic seal implant, its contacts body-safe platinum, keeps you alive on the Moon and in orbit.",
+      "materials": ["platinum"],
+      "gate": "Engineering 65; the implant table in a clean room",
+      "by": ["celestech:implants", "rocketnautics:vacuum_gear"],
+      "status": "wired",
+      "issue": "#942",
+      "notes": "Space rations #926."
+    },
+    "10": {
+      "verb": "Weather a Reach: each Reach has one hazard (gusts, radiant heat, arcing current, glare) answered by gear you already make, such as the copper rod that draws strikes.",
+      "materials": ["copper"],
+      "gate": "Each Reach's tech gate",
+      "by": ["exile_frontier:reaches", "exile_core:climate"],
+      "status": "designed",
+      "issue": "#1076"
+    }
+  }
+}
