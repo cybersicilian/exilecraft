@@ -1,41 +1,5 @@
 {
-  "type": "exile_core:shaped",
-  "category": "misc",
-  "key": {
-    "C": {
-      "item": "create:cogwheel"
-    },
-    "I": {
-      "item": "dndesires:industrial_casing"
-    },
-    "L": {
-      "tag": "c:plates/iron"
-    },
-    "P": {
-      "item": "create:propeller"
-    },
-    "S": {
-      "item": "create:shaft"
-    }
-  },
-  "pattern": [
-    " PP ",
-    "LIIL",
-    "SCCS"
-  ],
-  "result": {
-    "count": 1,
-    "id": "dndesires:industrial_fan"
-  },
   "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "dndesires"
-    },
     {
       "type": "neoforge:false"
     }

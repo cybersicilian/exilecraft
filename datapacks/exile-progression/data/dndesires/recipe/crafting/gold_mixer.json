@@ -1,40 +1,5 @@
 {
-  "type": "exile_core:shaped",
-  "key": {
-    "A": {
-      "item": "create:andesite_alloy"
-    },
-    "B": {
-      "item": "create:brass_casing"
-    },
-    "G": {
-      "tag": "c:plates/gold"
-    },
-    "P": {
-      "item": "create:precision_mechanism"
-    },
-    "S": {
-      "item": "create:shaft"
-    },
-    "W": {
-      "item": "create:whisk"
-    }
-  },
-  "pattern": [
-    "  S ",
-    "APBA",
-    "GWWG",
-    "GGGG"
-  ],
   "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
-    },
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "dndesires"
-    },
     {
       "type": "neoforge:false"
     }
