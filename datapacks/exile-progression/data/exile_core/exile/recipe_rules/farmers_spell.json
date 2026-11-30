@@ -1,0 +1,24 @@
+{
+  "remove_outputs": [
+    "farmers_spell:affinity_ring_glutton",
+    "farmers_spell:boreal_knife",
+    "farmers_spell:cherry_spoon",
+    "farmers_spell:cinderous_stove",
+    "farmers_spell:decrepit_scrap",
+    "farmers_spell:echoing_knife",
+    "farmers_spell:foodgeist_ring",
+    "farmers_spell:glutton_upgrade_orb",
+    "farmers_spell:gluttony_chef_apron",
+    "farmers_spell:gluttony_chef_boots",
+    "farmers_spell:gluttony_chef_hat",
+    "farmers_spell:gluttony_chef_leggings",
+    "farmers_spell:gluttony_upgrade_orb",
+    "farmers_spell:gospel",
+    "farmers_spell:grow_knife",
+    "farmers_spell:hell_knife",
+    "farmers_spell:iris_fork",
+    "farmers_spell:mithril_knife",
+    "farmers_spell:twilight_blade",
+    "farmers_spell:upgrade_orb_gluttony"
+  ]
+}

@@ -1,0 +1,526 @@
+{
+ "farmers_spell:amethyst_beetroot": {
+  "calories": 80,
+  "carbs": 4,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 6,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "farmers_spell:goodberry": {
+  "calories": 80,
+  "carbs": 4,
+  "protein": 0,
+  "fat": 0,
+  "vitamins": 6,
+  "tier": "raw",
+  "group": "fruit"
+ },
+ "farmers_spell:hogskin_slice": {
+  "calories": 300,
+  "carbs": 0,
+  "protein": 9,
+  "fat": 6,
+  "vitamins": 0,
+  "tier": "raw",
+  "group": "raw_meat",
+  "poison": 0.1
+ },
+ "farmers_spell:icy_egg": {
+  "calories": 300,
+  "carbs": 0,
+  "protein": 9,
+  "fat": 6,
+  "vitamins": 0,
+  "tier": "raw",
+  "group": "raw_meat",
+  "poison": 0.1
+ },
+ "farmers_spell:fired_ice_egg": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "farmers_spell:cinderoous_ham": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "farmers_spell:hogskin_sausage": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "farmers_spell:blood_tofu": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "farmers_spell:foodgeist_cheese": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "farmers_spell:mithril_cheese": {
+  "calories": 400,
+  "carbs": 0,
+  "protein": 12,
+  "fat": 8,
+  "vitamins": 0,
+  "tier": "campfire",
+  "group": "cooked"
+ },
+ "farmers_spell:amethyst_mooncake": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:amethyst_sugar": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:arcane_cocoa": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:butter_beer": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:catacombs_wine": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:ceric_cross_bun": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:cleric_heart": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:eden_apple_tart_slice": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:eden_baked_apple": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:energized_candy": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:energized_caramel": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:evasion_milk": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:frosted_shaved_ice": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:glided_divine_ice_cream": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:goodberry_juice": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:goodberry_muffin": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:goodberry_pie_slice": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:holy_milkshake": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:ice_venom_wine": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:icebergcream": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:ink_beer": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:mozhao": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:original_nectar": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:paofu": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:permafrost_popsicle": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:pumpkin_juice": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:red_velvet_cake_slice": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:snowy_tart": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:thunder_cotton_candy": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:tiramisu": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:vex_ginger": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:amethyst_tequila": {
+  "calories": 150,
+  "carbs": 9,
+  "protein": 0,
+  "fat": 1,
+  "vitamins": 0,
+  "tier": "cooked",
+  "group": "preserved"
+ },
+ "farmers_spell:amethyst_burger": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:bowl_of_dragon_skin_aspic": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:bowl_of_glutton_hotchpotch": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:bowl_of_pumpkin_soup": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:bowl_of_saingezi_chicken": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:butter_chicken": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:butter_potato": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:cinderous_hotpot": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:dragon_pizza": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:dragonskin_aspic_slice": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:frosted_tamago_sushi": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:icebergcream_sandwich": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:lasagnowledge": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:salmon_burger": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:wine_beef_stew": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ },
+ "farmers_spell:wine_rice": {
+  "calories": 1000,
+  "carbs": 10,
+  "protein": 14,
+  "fat": 8,
+  "vitamins": 10,
+  "tier": "complex",
+  "group": "cooked"
+ }
+}

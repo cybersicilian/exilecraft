@@ -43,6 +43,7 @@ Dependencies pulled in automatically are listed under the mod that needs them. P
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Iron's Spells 'n Spellbooks | `irons-spells-n-spellbooks` | 1.21.1-3.16.4 | LicenseRef-All-Rights-Reserved |  |
+| Farmer's Spell 'n Spell Book | `farmers-spell` | 1.0.7.1-1.21.1 | ARR | Ian, 2026-11-29: the School of Gluttony (food spells, its focus the Foodgeist's spice) and the Arcane Cooking Pot, whose dishes take Iron's essences and the schools you know. Act 3. Knives, blades, chef armour, orbs, rings and its stove cut (`docs/progression/design-calls-mod-wave-1129f.md`). Checks #895 |
 | Ars Nouveau | `ars-nouveau` | 1.21.1-5.13.5 | LicenseRef-All-Rights-Reserved | Glyph spellcraft on Iron's schools and a Source workshop, from Act 3 (docs/progression/magic-roots.md, #382) |
 | Botania | `botania` (maven URL) | 1.21.1-457-SNAPSHOT | Botania License | **Pre-release**: upstream's 1.21.1 beta port, pinned to one snapshot. The working garden, from Act 3 (#382) |
 | Neo Vitae | `neovitae` | 1.21.1-1.1.54 | MIT | Blood Magic's NeoForge 1.21.1 rewrite (Blood Magic itself has no 1.21.1 release). The blood school's deep end, from Act 5 (#382) |
@@ -113,6 +114,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
 | Tectonic | `tectonic` | 3.0.28-neoforge-21.1 | MIT | Default preset (#40) |
+| Streams Reflowing | `streams-reflowing` | 2.17.5 | ARR | Ian, 2026-11-29: streams that run downhill to rivers, lakes at their own heights, rivers with a current to the sea. Plain water, so fluids stay finite (`forceBakedFluid` off); its data pack makes vanilla's water and lava springs no-ops. Ships as a packwiz download. Worldgen time and the finite check #895 |
 | Lithostitched | `lithostitched` | 1.8.1-neoforge-21.1 | MIT |  |
 | Terralith | `terralith` | 2.6.2 | LicenseRef-Stardust-Labs-License | Its structures and recipe changes off (`pack/config/terralith.json`, #40) |
 | TerraBlender | `terrablender` | 4.1.0.8 (beta) | LGPL-3.0-only |  |
@@ -134,6 +136,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Create Cosmonautics | `create-cosmonatics` | 26.08.307 (beta) | GPL-3.0-or-later | Rockets on Sable; its titanium ore is the pack's titanium (Act 8). Back 2026-11-29 (Ian) |
 | Ender IO | `enderio` | 8.2.14-beta | Unlicense | Energy conduits only: Exile Core's four wire colours share a tile (docs/wiring-conduits.md, #22). Everything else is cut by the ledger (`wiring` family) |
 | CC: Tweaked | `cc-tweaked` | 1.122.0 (beta) | CCPL / MPL-2.0 | Lua computers at Act 3, turtles and the colour tier at Act 4; reads and drives Create through Create's own peripherals; redstone output needs power (`computers` family, #534) |
+| CC:C Bridge | `cccbridge` | 1.7.3 | Apache-2.0 | Ian, 2026-11-29: the Animatronic (Lua poses a puppet) and the Target block (Lua reads a Display Link). Source block (Create 6 does it), RedRouter (redstone without power, #534) and Scroller Pane cut. Act 3 |
 
 ## Create
 
@@ -198,6 +201,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Horseman | `horseman` | 1.5.13 (NeoForge 1.21.1) | MIT | Riding fixes: hitch to a fence with a lead, a saddled horse stays where you left it, swimming, boats. Its Copper Horn is the Herder's whistle: binding a horse needs the Training perk (Core `exile/perk_uses/horseman.json`); hotbar error text off (`pack/config/horseman-server.toml`, #337) |
 | Create Aeronautics | `create-aeronautics` | 1.3.3+mc1.21.1 | LicenseRef-Simulated-Project-License | Ships, propellers and the Eco-style work vehicles (#381). Back 2026-11-29 (Ian) |
 | Sable | `sable` | 2.0.6+mc1.21.1 | LicenseRef-PolyForm-Shield-License-1.0.0 | Aeronautics' physics. One substep per tick (`pack/config/sable-server.toml`); `exile_compat` skips the step in a dimension with nothing to simulate (#203) |
+| Create: Aeroworks | `create-aeroworks` | 1.5.0 | LicenseRef-Create-Aeroworks-License | Ian, 2026-11-29: the gyroscope (holds a ship level on rotation), servos, joystick and the control desk with lever, button, pedal, wheel, yoke and throttle modules on redstone links. Act 4, Engineering 22 |
 | Create: Ballast | `create-ballast` | 0.1.1 | LicenseRef-All-Rights-Reserved |  |
 | Create: Ornithopter Glider | `create-ornithopter-glider` | 1.2.1+1.21.1 | MIT |  |
 | Create Jetpack | `create-jetpack` | 5.2.1 | LicenseRef-Custom |  |
@@ -318,6 +322,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 | Colorful Hearts | `colorful-hearts` | 10.5.9 | MIT |  |
 | Complicated Bees | `complicated-bees` | 1.21.1-3.6.2 | MIT | Upstream for now; private fork planned (#54) |
 | Mystical Agriculture | `mystical-agriculture` | 8.0.29 | MIT | Resource crops from Act 7 (#332): star grit from a Nether Star is the way in; grades of grist on Acts 7-8; gear, souls, mob crops, ores and stat-tier machines cut; retextured and renamed by Exile Core |
+| Mystical Agradditions | `mystical-agradditions` | 8.0.15 | MIT | Ian, 2026-11-29: Insanium, a sixth grist at Act 9 (four pure grist around a Prometheum ingot), grows the boss seeds (Nether Star, Dragon Egg, Gaia Spirit). Paxels kept (Ian), made from their grist's blocks. Coals, apples, ores, ingots, molten fluids cut; Draconium, Neutronium and Nitro crops hidden (mods absent) |
 | Bok's Banging Butterflies | `boks-butterflies` | 7.10.12 | MIT on Modrinth; its jar's mods.toml says All Rights Reserved | Bug collecting (#314): net, bottled critters as decor 2, jar_catchable for Supplementaries jars; peacemaker lair loose of gear and XP (nature ledger) |
 | Carry On | `carry-on` | 2.2.6 | LGPL-3.0-only | Blocks only (entity whitelist empty), Lootr containers forbidden; Construction gates the weight (#298) |
 | Just Mob Heads | `just-mob-heads` | 1.21.1-9.7 | ARR | Random drops off (chance 0); heads drop every 50 kills as hunt trophies that ward towns (#299) |
@@ -381,6 +386,8 @@ are not part of this set; Let's Do EMI Compat is in, under the EMI addons.
 | Immersive UI | `immersive-ui` | 0.3.3 | ARR | Client only. Cursor item trails and wiggle, smooth hotbar selector (Ian, 2026-11-29). UI kit check (#592). Needs OctoLib |
 | Simple Hats | `simple-hats` | 1.21.1-Neo-0.4.1 | LicenseRef-Multiple | Cosmetic hats from hat bags (Ian, 2026-11-29). Slot vs the accessory pool, loot by act (#592). Needs owo-lib |
 | Chat Heads | `chat-heads` | 0.15.7 | MPL-2.0 | Client only. The speaker's head beside each chat line (Ian, 2026-11-29) |
+| Chat Notify | `chatnotify` | 2.6.9+1.21.1 | Apache-2.0 | Client only (Ian, 2026-11-29). Plays a ping when your name is said in chat, with custom alerts |
+| AppleSkin | `appleskin` | 3.0.9+mc1.21 | Unlicense | Both sides (Ian, 2026-11-29, overriding the earlier "the HUD is ours"): saturation and exhaustion on the hunger bar and food tooltips. Check it beside our HUD at #895 |
 | What Are They Up To | `what-are-they-up-to` | 1.21.0-1.2.7 | LicenseRef-All-Rights-Reserved | Both sides. Shows what other players are doing (typing, in a menu, idle) with poses and icons above them. Needs CoroUtil, already in (Ian, 2026-11-29) |
 | Let Me Despawn | `lmd` | 1.26.11.1 | LGPL-3.0-only | Server only. Mobs that picked up an item despawn as usual, dropping it, so they don't pile up and cost ticks (Ian, 2026-11-29). Needs Almanac |
 | What Are They Up To | `what-are-they-up-to` | 1.21.0-1.2.7 | LicenseRef-All-Rights-Reserved | Both sides. Shows what other players are doing (typing, in a menu, idle) with poses and icons above them. Needs CoroUtil, already in (Ian, 2026-11-29) |
@@ -412,6 +419,7 @@ The shader pack is our own, Exile Lantern (`shaders/`, shipped as `pack/shaderpa
 | ModernFix | `modernfix` | 5.28.0+mc1.21.1 | LGPL-3.0-only |  |
 | FerriteCore | `ferrite-core` | 7.0.3-neoforge | MIT |  |
 | Lithium | `lithium` | mc1.21.1-0.15.4-neoforge | LGPL-3.0-only |  |
+| Async | `async` | 0.2.0+alpha-1.21.1 (alpha) | GPL-3.0-or-later | **On trial**, server only (Ian, 2026-11-29). Ticks entities in parallel. An alpha build, risky with Create, Sable and GeckoLib entities; measured, then kept or dropped, in #896 |
 | spark | `spark` | 1.10.124-neoforge | GPL-3.0-only |  |
 | Observable | `observable` | 5.4.4+neoforge | MPL-2.0 | Ian, 2026-11-29. Its one job beside spark: it shows in the world which entities and block entities cost the server tick (an overlay), where spark samples threads. Admin use only. Needs Kotlin for Forge and Architectury API (already in) |
 | Dynamic FPS | `dynamic-fps` | 3.11.4 | MIT | Client only; less load in the background (Ian, 2026-11-29) |
@@ -560,6 +568,8 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | Grass Overhaul | Modrinth's 1.21.1 builds are Fabric only | Out (asked for 2026-11-29) until a NeoForge port appears |
 | Hearth & Home | Builds stop at 1.20.1 | Out (asked for 2026-11-29); Let's Do Hearth & Timber is in the pack |
 | Biomancy | Forge 1.20.1 only (Modrinth), MIT | Out as a mod (Ian, 2026-11-29): its ideas (flesh machines, bio-mutation) fold into Exile: SCP instead of a port (#757) |
+| Convenient Name Tags | Fabric only, stops at 1.20.1 (Apache-2.0) | Asked for 2026-11-29: renaming a name tag from the hand becomes an Exile Core feature (#897) |
+| Trackwork | Forge 1.18.2 and 1.20.1 only, and built on Valkyrien Skies 2, which the pack doesn't use | Out (asked for 2026-11-29): Create Aeronautics bundles Offroad (wheels and suspension on Sable), which does the job |
 
 ## Not added on purpose
 
@@ -573,6 +583,7 @@ Tough As Nails, Cold Sweat, Railways Untold (freezes the server 40-140 s per rou
 - Woodworks (added and dropped 2026-11-29, Ian): after its duplicates were cut (sawmill, chests, ladders, beehives, leaf piles, bookshelves) only boards and wooden chiseled bookshelves were left, two looks not worth a mod (#608).
 - Convenient Decor (asked for 2026-11-29, left out by Ian): Fabric 1.21.1 only, no NeoForge build, and All Rights Reserved, so no port (#601).
 - Asked for 2026-11-29, left out as overlaps (docs/progression/design-calls-mod-wave-1129d.md): Create: Copper & Zinc (renewable copper and zinc from veridium and asurine, the exact route cut under rule 5), Copper Age Backport (Friends&Foes owns the copper golem; its shelves and copper chests repeat Handcrafted and storage; its copper gear is cut; a beta), Aquaculture 2 (Tide is the one fishing engine, as above) and Fishermen's Trap (a second way to catch fish beside Tide; Crabber's trap is the bait trap, for shellfish).
+- Grappling Hook Mod (asked for 2026-11-29, left out): ParCool's grappling hook owns grappling at Agility 60, and Create SA's whisk already merged into it (cuts.md). One mod per job (docs/progression/design-calls-mod-wave-1129f.md).
 
 ## Set aside
 
