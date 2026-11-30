@@ -347,6 +347,9 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
     - **Loot: legendaries.** The chests and mobs that carried Immersive Armors' pieces carry prefab pieces with
       rolled materials and grade. Until that lands, its loot and mob armor are off (`pack/config/immersive_armors.json`)
       so no hidden piece drops.
+11. **Ultimine reach from Mining (#932).** FTB Ultimine's own limit stays 3 blocks; the Mining skill adds to it
+    through Ultimine's `max_blocks_modifier` attribute: 8 blocks at level 30, 16 at 45, 24 at 60, 32 at 70, 48 at 85,
+    64 at 99 (`libs/exile-rules/.../skills/UltimineRange.java`). A sensible default; the steps are the numbers to tune.
 
 ## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
 

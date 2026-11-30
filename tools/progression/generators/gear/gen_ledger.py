@@ -421,7 +421,7 @@ R("gravestone", "mob:gravestone:player_ghost", "Ghost of Player", "mob", 0, "Off
 
 # ============================================================== FTB Ultimine
 R("ftbultimine", "ftbultimine:ultiminer", "Ultiminer", "item", 0, "Internal", "hide")
-R("ftbultimine", "mechanic:ftbultimine:range", "Ultimine", "mechanic", 1, "Block cap from Mining: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64; never logs (Logging) or Foundry stone; costs calories", "hook", skill="mining", level=10, mechanism="core-hook", replaced_by="Exile Core sets ftbultimine:max_blocks_modifier from Mining level", notes="config max_blocks=3 until then")
+R("ftbultimine", "mechanic:ftbultimine:range", "Ultimine", "mechanic", 1, "Block cap from Mining: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64; never logs (Logging) or Foundry stone; costs calories", "keep", skill="mining", level=10, mechanism="core-hook", notes="Exile Core sets ftbultimine:max_blocks_modifier from Mining level (#932, rules UltimineRange); config max_blocks=3 is the floor")
 
 # ============================================================== vanilla gear (owned by gear)
 V = "minecraft"

@@ -602,7 +602,7 @@ gravestone,gravestone:gravestone,Grave,block,0,Placed on death and holds your it
 gravestone,gravestone:obituary,Obituary,item,0,Given on death,,,,keep,,,
 gravestone,mob:gravestone:player_ghost,Ghost of Player,mob,0,Off (spawn_ghost=false),,,,keep,,,
 ftbultimine,ftbultimine:ultiminer,Ultiminer,item,0,Internal,,,,hide,,,
-ftbultimine,mechanic:ftbultimine:range,Ultimine,mechanic,1,"Block cap from Mining: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64; never logs (Logging) or Foundry stone; costs calories",,mining,10,hook,core-hook,Exile Core sets ftbultimine:max_blocks_modifier from Mining level,config max_blocks=3 until then
+ftbultimine,mechanic:ftbultimine:range,Ultimine,mechanic,1,"Block cap from Mining: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64; never logs (Logging) or Foundry stone; costs calories",,mining,10,keep,core-hook,,"Exile Core sets ftbultimine:max_blocks_modifier from Mining level (#932, rules UltimineRange); config max_blocks=3 is the floor"
 minecraft,minecraft:wooden_sword,Wooden Sword,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:sword,
 minecraft,minecraft:wooden_pickaxe,Wooden Pickaxe,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:pickaxe,
 minecraft,minecraft:wooden_axe,Wooden Axe,item,-,No vanilla gear (rule 6),,,,cut,datapack,tconstruct:hand_axe,

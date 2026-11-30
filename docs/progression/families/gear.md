@@ -161,6 +161,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
 9. **Ultimine range from Mining**
    - What: `ftbultimine:max_blocks_modifier` by level: 10 = 3, 30 = 8, 45 = 16, 60 = 24, 70 = 32, 85 = 48, 99 = 64 (config
      floor 3). Why: the cap is gated by Mining. Where: Core skills. Done when: Mining 30 mines 8.
+   - Status: done (#932). `SkillEffects` adds `UltimineRange.bonus(level)` to the attribute; unit test `UltimineRangeTest`.
 10. **ParCool actions from Agility**
     - What: learn actions by Agility level: 1 breakfall, dodge, hang on, climb up, crawl; 20 wall run, horizontal wall
       run; 30 slide; 40 wall jump; 45 fast run, long jump; 60 grapple, zipline; the rest at 10; then
