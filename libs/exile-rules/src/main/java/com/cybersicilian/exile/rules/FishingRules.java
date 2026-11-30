@@ -124,6 +124,14 @@ public final class FishingRules {
         return level >= RELEASE_LEVEL && undersized(lengthCm, legalCm);
     }
 
+    /** A boat moving faster than this, in blocks per tick across the water, is under way. */
+    public static final double UNDER_WAY = 0.05;
+
+    /** Whether a line out from a boat snaps: only under way, and never for an angler with Sea Legs (Deepwater 15). */
+    public static boolean lineSnaps(boolean inBoat, double boatSpeed, boolean seaLegs) {
+        return inBoat && boatSpeed > UNDER_WAY && !seaLegs;
+    }
+
     /** The water a Tide fishing medium stands for, by its id's path ({@code lava}, {@code void}); anything else is RIVER. */
     public static Water forMedium(String path) {
         return switch (path) {

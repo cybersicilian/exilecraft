@@ -113,4 +113,12 @@ class FishingRulesTest {
         assertFalse(FishingRules.mayRelease(44, 20, 24), "below Fishing 45 nothing is released");
         assertFalse(FishingRules.mayRelease(99, 30, 24), "a legal fish is kept");
     }
+
+    @Test
+    void aLineFromABoatUnderWaySnapsWithoutSeaLegs() {
+        assertTrue(FishingRules.lineSnaps(true, 0.3, false));
+        assertFalse(FishingRules.lineSnaps(true, 0.3, true), "Sea Legs fishes from a moving boat");
+        assertFalse(FishingRules.lineSnaps(true, 0.01, false), "a boat at rest is a fine place to fish");
+        assertFalse(FishingRules.lineSnaps(false, 0.3, false), "only a boat");
+    }
 }

@@ -18,7 +18,10 @@ import net.neoforged.neoforge.event.entity.player.ItemFishedEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** The Fishing perk nodes in {@link FishingPerks}, on a vanilla hook (#819, #820). */
+/**
+ * The Fishing perk nodes in {@link FishingPerks}, on a vanilla hook (#819, #820). Sea Legs' speed rule is
+ * {@code FishingRules.lineSnaps} (rules test); here, a snapped line takes the hook in.
+ */
 @GameTestHolder(ExileCore.MODID)
 @PrefixGameTestTemplate(false)
 public final class FishingPerksGameTest {
@@ -51,6 +54,24 @@ public final class FishingPerksGameTest {
         if (plain.getInventory().countItem(Items.BONE_MEAL) != 0) { h.fail("without Clean Gut a cod gives nothing more"); return; }
         land(gutter, new ItemStack(Items.STICK));
         if (gutter.getInventory().countItem(Items.BONE_MEAL) != 1) { h.fail("junk on the hook is not gutted"); return; }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void wreckDiverBringsUpAShipwreckHaul(GameTestHelper h) {
+        ServerPlayer diver = angler(h, "wreck_diver", FishingPerks.WRECK_DIVER);
+        if (FishingPerks.wreckHaul(diver).isEmpty()) { h.fail("the wreck haul table rolled nothing: is it loaded?"); return; }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void aSnappedLineTakesTheHookIn(GameTestHelper h) {
+        ServerPlayer boater = angler(h, "sea_legs_test");
+        FishingHook hook = new FishingHook(boater, boater.level(), 0, 0);
+        h.getLevel().addFreshEntity(hook);
+        if (boater.fishing != hook) { h.fail("the cast hook should be the boater's line"); return; }
+        FishingPerks.snapLine(boater);
+        if (!hook.isRemoved() || boater.fishing != null) { h.fail("a snapped line should take the hook in"); return; }
         h.succeed();
     }
 }
