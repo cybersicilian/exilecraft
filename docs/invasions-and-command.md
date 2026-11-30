@@ -87,6 +87,8 @@ Commons gives townspeople an attack attribute (fists), lists them in the tag and
 
 ### Autopilot roles
 
+Station workers, hired from the post to work a hand-worked station for a daily coin wage with Work Crates beside it, are designed in [station-work.md](station-work.md) (#695).
+
 Ian, the same day: different villagers should have different autopilot roles, such as taking things from
 stockpiles to repair things, and the Command Post should be useful out of combat too.
 
