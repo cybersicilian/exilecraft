@@ -185,6 +185,10 @@ A warm spring warms the air (#786, Core's `world/WarmSprings`): within 6 blocks 
 lying on `#exile_core:warm_spring_bed` (calcite), the outdoor temperature reads at least 15 °C, the warm band, so a
 camp or a crop there gets through the winter. Only cold spots look, the answer is cached per 4-block cell for a minute,
 and unloaded chunks are never read. A flooded calcite geode would count too; that is rare enough to leave.
+Grazers gather at salt licks at dawn and dusk (#787, Core's `world/SaltLicks`): a wild (untamed, unleashed) mob in
+`#exile_core:grazers` looks now and then at dawn (22500 to 1000) and dusk (11500 to 13500) for a `#exile_core:salt_lick`
+block on the ground within 24 blocks (the lick's calcite, or another mod's salt ore), walks there and stays about 20
+seconds. The look reads only the top block of every other column, so a hunter or herder knows where and when to wait.
 
 ## How they would be built
 

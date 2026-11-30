@@ -48,6 +48,7 @@ public final class FiniteWorld {
         FieldWater.init();
         DrySpawners.init();
         NeverSpawns.init();
+        SaltLicks.init();
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(FiniteWorldTable.INSTANCE));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(PaceTable.INSTANCE));
         // Low priority, so drops other mods add (affixed gear, coins) are filtered too.
