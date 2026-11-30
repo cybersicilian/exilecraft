@@ -60,6 +60,11 @@ public final class GiltGameTest {
 
     @GameTest(template = "empty")
     public static void aGildedDraughtIsSharedWithPlayersNearby(GameTestHelper helper) {
+        // The stranger stands 20 blocks out, past the template: wait until every player's chunk is loaded.
+        Arena.whenLoaded(helper, BlockPos.ZERO, new BlockPos(22, 3, 2), () -> sharedDraught(helper));
+    }
+
+    private static void sharedDraught(GameTestHelper helper) {
         // Plain mock players added to the level: in-world server players would need a client for Curios' sync.
         Vec3 at = helper.absoluteVec(new Vec3(1.5, 2, 1.5));
         Player drinker = joined(helper, at), friend = joined(helper, at.add(3, 0, 0)), stranger = joined(helper, at.add(20, 0, 0));
