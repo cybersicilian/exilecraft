@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -25,8 +26,10 @@ public final class Progress {
         public boolean leveled() { return !skillLevels.isEmpty(); }
     }
 
-    private final EnumMap<Skill, Long> xp = new EnumMap<>(Skill.class);
-    private final EnumMap<Skill, Integer> legendary = new EnumMap<>(Skill.class);
+    private final Map<Skill, Long> xp = new HashMap<>();
+    private final Map<Skill, Integer> legendary = new HashMap<>();
+    /** XP saved under a skill id no table defines now (a niche skill's file removed): kept and saved back, unused. */
+    private final Map<String, Long> shelvedXp = new java.util.TreeMap<>();
     private final EnumMap<Attribute, Integer> attributes = new EnumMap<>(Attribute.class);
     private final Set<String> perks = new LinkedHashSet<>();
     private final Set<String> feats = new LinkedHashSet<>();
@@ -259,6 +262,10 @@ public final class Progress {
     // --- restore (persistence) ---
 
     public void restoreXp(Skill s, long v) { xp.put(s, Math.max(0, v)); }
+    /** Keeps XP saved under an id no skill has now, so a skill whose data comes back finds it again. */
+    public void shelveXp(String id, long v) { if (v > 0) shelvedXp.put(id, v); }
+    /** XP kept under ids no skill has now, by id. */
+    public Map<String, Long> shelvedXp() { return Collections.unmodifiableMap(shelvedXp); }
     public void restoreLegendary(Skill s, int v) { if (v > 0) legendary.put(s, v); }
     public void restoreAttribute(Attribute a, int v) { if (v > 0) attributes.put(a, v); }
     /** Restores a taken perk node (older saves stored ranks; any rank above zero counts as taken). Roots are dropped. */

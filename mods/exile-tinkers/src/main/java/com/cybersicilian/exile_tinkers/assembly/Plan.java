@@ -25,4 +25,7 @@ public interface Plan {
 
     /** The output once the joint locks with this fit, carrying its grade; empty if it can't be made. */
     ItemStack finish(ForgeQuality fit);
+
+    /** The skill assembling it trains: Smithing for tools, Gunsmithing for guns (#548). */
+    default com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.SMITHING; }
 }

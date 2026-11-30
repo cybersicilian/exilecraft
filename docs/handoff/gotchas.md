@@ -21,6 +21,9 @@ Moved from HANDOFF.md's Known issues on 2026-11-29 to keep the hand-off under it
 
 Moved from HANDOFF.md's Known issues on 2026-11-29 evening (compaction).
 
+- First Aid New cancels vanilla `actuallyHurt` for players, so `LivingDamageEvent.Post` never fires when a player is the victim. Hits a player takes must be read in `LivingIncomingDamageEvent` (Sentinel XP does, at LOWEST priority, #548).
+- Tinkers `viseUnseatsTheLastNtglAttachment` fails with guns on and logs no reason: [#971](https://github.com/cybersicilian/friendsgiving-mc-27/issues/971).
+- XP is floored after the meal multiplier (a fresh player has 0.5), so a base XP of 1 gives nothing; give every act_xp or skill_xp row a base of 2 or more.
 - Named geography's core is in Exile Wilderness (`geo/`), not `libs/exile-rules`: Wilderness doesn't depend on Core (Lens's runtime lacks it). Commons gets the namer over IMC.
 - Stockpiles: only axis-aligned rectangles form. A pile added by using a block on a block flickers on the client until the server corrects it. The rope a player is holding is lost on restart (#228).
 - Progression: specific ledger rows must come after globs, because later rows win in both `build.py` and `check_holes.py`. Reindex jars on the Mac VM with `tools/progression/index_jars.py` in the foreground; device_bash background jobs die when the call ends. Data pack stand-ins: `c:dusts/resonium` uses amethyst, `c:gems/starglass` glass, `c:gems/shardglass` tinted glass, and tin comes from milling sand, all until #122.
