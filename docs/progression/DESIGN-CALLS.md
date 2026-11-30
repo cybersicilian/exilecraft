@@ -3110,3 +3110,19 @@ recommended default (applied only in the docs and issues; nothing is built yet):
 Defaults with no call: invasion leaders become barred minibosses (#1166), the Thrummother gets Settling sites (#53),
 the Occultor changes verb rather than the Meridian (#1168), mob statues stay decor, no tax dividend, nothing new in
 Act 5.
+
+## MineTorio into the pack (factory-sim, #1146, 30 Nov 2026)
+
+Defaults taken without asking (`families/factory-sim.md` § Applied); Ian can overrule any:
+
+1. **Flyers open at Act 7.** MineTorio's guide puts them only in the biter dimension, so they come with the gate, not at
+   Act 5 as the audit's act table had them. Chargers and burrowers are 5, bombardiers 6, tankers 7 and overminds 8,
+   following its evolution order.
+2. **Nests from the Frontier ring.** `nestMinDistanceFromSpawn=3000`, where the Settling ring ends, so small biters wake at Act 3.
+3. **Its floors stay as paving.** Stone brick (0), concrete (1) and refined concrete (4) speed walkers and stop mob
+   spawns, and burrowers can't dig under concrete. Its walls and gate are cut for vanilla walls and Superb Warfare.
+4. **Recipes by material role.** The kept pieces' recipes are new. Redstone carries the signal wires, quartz the
+   combinators, cobalt the defender, sculk sensors and amethyst the distractor, silicon and plastic the destroyer,
+   nickel the gate, aluminium and lithium the spidertron, and Prometheum its remote. The key pieces are big grids (#700).
+5. **Its death body is a hook, not a cut.** No config key turns it off. The #632 boot shows whether it or Gravestone
+   takes a dead player's things.

@@ -176,8 +176,8 @@ older than the committed outputs of ten other families, so `build.py --write` wr
   stop it.
 - Evolution grows with time, pollution and nests killed. With its pollution off, #1115 has to drive the sizes from
   Exile Core's cumulative air.
-- Seven biter drops have no use yet ("no use yet" in its guide). Jobs as Tinkers modifiers or Alchemy reagents are
-  asked of the gear and alchemy families. The Queen's heart and the Overmind's ganglion go to the bosses family.
+- Seven biter drops have no use yet ("no use yet" in its guide). Their jobs are
+  for #1133 (orphaned mob drops become alchemy ingredients or Tinkers modifiers). The Queen's heart and the Overmind's ganglion go to the bosses family.
 - The recipes are defaults picked by material role. The materials family may revise them, and the decor family may
   fold the floors into a Chipped group.
 - Hand crafting is bound to G, and its key may clash (contextual keys, Exile Core's `exile_keys`).

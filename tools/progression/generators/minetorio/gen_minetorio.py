@@ -110,7 +110,7 @@ TAKEN = {
 # Mob drops MineTorio gives no use yet ("no use yet", its guide): kept as drops; jobs asked of gear and alchemy.
 DROPS = {"acid_gland": 7, "flyer_stinger": 7, "pincer_claw": 7, "digging_claw": 5, "charger_horn": 5,
          "plasma_bladder": 6, "tanker_plate": 7}
-DROP_NOTE = "MineTorio gives it no use yet: a Tinkers modifier or Alchemy reagent is asked of the gear and alchemy families (#1146)"
+DROP_NOTE = "MineTorio gives it no use yet: an orphaned mob drop, made a Core alchemy ingredient or a Tinkers modifier by its verb (#1133)"
 BOSS_DROPS = {"queen_heart": (7, "The Queen, roaming the biter dimension"), "overmind_ganglion": (8, "The Overmind, leading the biter dimension's attacks")}
 WITHERED = re.compile(r"withered_\w+_leaves$")
 

@@ -1,6 +1,6 @@
 mod,item,name,kind,act,gate,station,skill,level,change,mechanism,replaced_by,notes
 minetorio,minetorio:accumulator,Accumulator,block,-,Not offered: see replaced_by,,,,cut,datapack,"Crafts & Additions, Oritech, Ender IO wires, Create: New Age (create-power, late-tech); FE breakers #1117",
-minetorio,minetorio:acid_gland,Acid Gland,item,7,A biter-dimension or nest mob's drop,,,,keep,none,,MineTorio gives it no use yet: a Tinkers modifier or Alchemy reagent is asked of the gear and alchemy families (#1146)
+minetorio,minetorio:acid_gland,Acid Gland,item,7,A biter-dimension or nest mob's drop,,,,keep,none,,"MineTorio gives it no use yet: an orphaned mob drop, made a Core alchemy ingredient or a Tinkers modifier by its verb (#1133)"
 minetorio,minetorio:advanced_circuit,Advanced Circuit,item,-,Not offered: see replaced_by,,,,cut,datapack,#c:silicon,Factorio intermediate
 minetorio,minetorio:arithmetic_combinator,Arithmetic Combinator,block,4,Engineering 22: nether quartz's timing (Act 4),exile:workbench,engineering,22,recipe,datapack,,numeric signals: the road beside the four boolean wire colours and CC: Tweaked's programs (#22); verb: compute a number from signals; ring 4 recipe (#700)
 minetorio,minetorio:artillery_shell,Artillery Shell,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
@@ -61,7 +61,7 @@ minetorio,minetorio:car,Car,item,-,Not offered: see replaced_by,,,,cut,datapack,
 minetorio,minetorio:cargo_wagon,Cargo Wagon,item,-,Not offered: see replaced_by,,,,cut,datapack,Create trains and Steam 'n' Rails (vehicles family),
 minetorio,minetorio:centrifuge,Centrifuge,block,-,Not offered: see replaced_by,,,,cut,datapack,"Crafts & Additions, Oritech, Ender IO wires, Create: New Age (create-power, late-tech); FE breakers #1117",
 minetorio,mob:minetorio:charger,Charger,mob,5,Nests from the Frontier ring (nestMinDistanceFromSpawn 3000); level band 36-45,,,,hook,core-hook,,"size by the world's cumulative pollution (evolution, #1115); waves through Exile Core's invasions, Smog Night is theirs (#1146)"
-minetorio,minetorio:charger_horn,Charger Horn,item,5,A biter-dimension or nest mob's drop,,,,keep,none,,MineTorio gives it no use yet: a Tinkers modifier or Alchemy reagent is asked of the gear and alchemy families (#1146)
+minetorio,minetorio:charger_horn,Charger Horn,item,5,A biter-dimension or nest mob's drop,,,,keep,none,,"MineTorio gives it no use yet: an orphaned mob drop, made a Core alchemy ingredient or a Tinkers modifier by its verb (#1133)"
 minetorio,minetorio:charger_spawn_egg,Charger Spawn Egg,item,5,Creative only,,,,hide,datapack,,
 minetorio,minetorio:chemical_plant,Chemical Plant,block,-,Not offered: see replaced_by,,,,cut,datapack,"Oritech's refinery and oil springs, TFMG (late-tech, materials)",
 minetorio,minetorio:chemical_science_pack,Chemical Science Pack,item,1,Not offered,,,,hide,datapack,,The engine's act kits replace Factorio's packs (#1145); research is off
@@ -85,7 +85,7 @@ minetorio,minetorio:decider_combinator,Decider Combinator,block,4,Engineering 22
 minetorio,minetorio:deconstruction_planner,Deconstruction Planner,item,-,Not offered: see replaced_by,,,,cut,datapack,"AE2, Create packages and frogports, Create schematics, Schematic Energistics (storage, create-core)",
 minetorio,minetorio:defender_capsule,Defender Capsule,item,5,Summoning 30: cobalt frames (Act 5),exile:engineering_bench,summoning,30,recipe,datapack,,"Summoning's tech road: a thrown drone that fights beside you; verb: deploy, not cast or raise; ring 5 recipe (#700)"
 minetorio,minetorio:destroyer_capsule,Destroyer Capsule,item,7,Summoning 46: silicon and plastic (Act 7),exile:engineering_bench,summoning,46,recipe,datapack,,Summoning's tech road: drones that chase and explode; ring 5 recipe (#700)
-minetorio,minetorio:digging_claw,Digging Claw,item,5,A biter-dimension or nest mob's drop,,,,keep,none,,MineTorio gives it no use yet: a Tinkers modifier or Alchemy reagent is asked of the gear and alchemy families (#1146)
+minetorio,minetorio:digging_claw,Digging Claw,item,5,A biter-dimension or nest mob's drop,,,,keep,none,,"MineTorio gives it no use yet: an orphaned mob drop, made a Core alchemy ingredient or a Tinkers modifier by its verb (#1133)"
 minetorio,minetorio:dimension_gate,Dimension Gate,block,7,"Engineering 46: biter frames from nests, nickel coils (Act 7)",exile:engineering_bench,engineering,46,recipe,datapack,,opens the biter dimension; an 18-block frame that charges from power (gateChargeGigajoules 50) and keeps both ends loaded while open: FE intake and the chunk loading are #632 checks; ring 5 recipe (#700)
 minetorio,minetorio:dimensional_converter,Dimensional Converter,block,-,Not offered: see replaced_by,,,,cut,datapack,"Almost Unified: its intermediates merge into the #c: items, so no conversion is left to make",
 minetorio,minetorio:discharge_defense_equipment,Discharge Defense,item,-,Not offered: see replaced_by,,,,cut,datapack,"Tinkers gear, prefabs and CelesTech implants (gear family, rule 6); flight waits for Act 9",
@@ -122,7 +122,7 @@ minetorio,minetorio:flamethrower,Flamethrower,item,-,Not offered: see replaced_b
 minetorio,minetorio:flamethrower_ammo,Flamethrower Ammo,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
 minetorio,minetorio:flamethrower_turret,Flamethrower Turret,block,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
 minetorio,minetorio:fluid_wagon,Fluid Wagon,item,-,Not offered: see replaced_by,,,,cut,datapack,Create trains and Steam 'n' Rails (vehicles family),
-minetorio,minetorio:flyer_stinger,Flyer Stinger,item,7,A biter-dimension or nest mob's drop,,,,keep,none,,MineTorio gives it no use yet: a Tinkers modifier or Alchemy reagent is asked of the gear and alchemy families (#1146)
+minetorio,minetorio:flyer_stinger,Flyer Stinger,item,7,A biter-dimension or nest mob's drop,,,,keep,none,,"MineTorio gives it no use yet: an orphaned mob drop, made a Core alchemy ingredient or a Tinkers modifier by its verb (#1133)"
 minetorio,minetorio:flying_robot_frame,Flying Robot Frame,item,-,Not offered: see replaced_by,,,,cut,datapack,"AE2, Create packages and frogports, Create schematics, Schematic Energistics (storage, create-core)",
 minetorio,minetorio:fusion_reactor_equipment,Portable Fusion Reactor,item,-,Not offered: see replaced_by,,,,cut,datapack,"Tinkers gear, prefabs and CelesTech implants (gear family, rule 6); flight waits for Act 9",
 minetorio,minetorio:gate,Gate,block,-,Not offered: see replaced_by,,,,cut,datapack,Vanilla walls and Superb Warfare's fortifications (warfare),
@@ -193,11 +193,11 @@ minetorio,minetorio:personal_roboport_mk2_equipment,Personal Roboport MK2,item,-
 minetorio,minetorio:petroleum_gas_barrel,Petroleum Gas Barrel,item,-,Not offered: see replaced_by,,,,cut,datapack,"Oritech's refinery and oil springs, TFMG (late-tech, materials)",
 minetorio,minetorio:piercing_rounds_magazine,Piercing Rounds Magazine,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
 minetorio,minetorio:piercing_shotgun_shell,Piercing Shotgun Shells,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
-minetorio,minetorio:pincer_claw,Pincer Claw,item,7,A biter-dimension or nest mob's drop,,,,keep,none,,MineTorio gives it no use yet: a Tinkers modifier or Alchemy reagent is asked of the gear and alchemy families (#1146)
+minetorio,minetorio:pincer_claw,Pincer Claw,item,7,A biter-dimension or nest mob's drop,,,,keep,none,,"MineTorio gives it no use yet: an orphaned mob drop, made a Core alchemy ingredient or a Tinkers modifier by its verb (#1133)"
 minetorio,minetorio:pipe,Pipe,block,-,Not offered: see replaced_by,,,,cut,datapack,"Create, Exile Core and the stations (chunk loading is never offered: the engine runs unloaded factories, #1143)",
 minetorio,minetorio:pipe_to_ground,Pipe to Ground,block,-,Not offered: see replaced_by,,,,cut,datapack,"Create, Exile Core and the stations (chunk loading is never offered: the engine runs unloaded factories, #1143)",
 minetorio,minetorio:pistol,Pistol,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
-minetorio,minetorio:plasma_bladder,Plasma Bladder,item,6,A biter-dimension or nest mob's drop,,,,keep,none,,MineTorio gives it no use yet: a Tinkers modifier or Alchemy reagent is asked of the gear and alchemy families (#1146)
+minetorio,minetorio:plasma_bladder,Plasma Bladder,item,6,A biter-dimension or nest mob's drop,,,,keep,none,,"MineTorio gives it no use yet: an orphaned mob drop, made a Core alchemy ingredient or a Tinkers modifier by its verb (#1133)"
 minetorio,mob:minetorio:plasma_blob,Plasma Blob,mob,6,A projectile of its biters,,,,keep,none,,projectile
 minetorio,minetorio:plastic_bar,Plastic Bar,item,-,Not offered: see replaced_by,,,,cut,datapack,#c:plates/plastic,Factorio intermediate
 minetorio,minetorio:poison_capsule,Poison Capsule,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",
@@ -279,7 +279,7 @@ minetorio,minetorio:sulfuric_acid_barrel,Sulfuric Acid Barrel,item,-,Not offered
 minetorio,minetorio:synthetic_biomass,Synthetic Biomass,item,7,Engineering 46: plastic (Act 7),exile:workbench,engineering,46,recipe,datapack,,"a second road to the biter frame: grow it, not hunt it (README § Principles (many roads, each distinct))"
 minetorio,minetorio:tank,Tank,item,-,Not offered: see replaced_by,,,,cut,datapack,"The gun line (guns), Superb Warfare's turrets, mines and vehicles (warfare), Create Big Cannons; Exile Core flasks for poison and slowness",entity too
 minetorio,mob:minetorio:tanker,Tanker,mob,7,Nests from the Frontier ring (nestMinDistanceFromSpawn 3000); level band 55-65,,,,hook,core-hook,,"size by the world's cumulative pollution (evolution, #1115); waves through Exile Core's invasions, Smog Night is theirs (#1146)"
-minetorio,minetorio:tanker_plate,Tanker Plate,item,7,A biter-dimension or nest mob's drop,,,,keep,none,,MineTorio gives it no use yet: a Tinkers modifier or Alchemy reagent is asked of the gear and alchemy families (#1146)
+minetorio,minetorio:tanker_plate,Tanker Plate,item,7,A biter-dimension or nest mob's drop,,,,keep,none,,"MineTorio gives it no use yet: an orphaned mob drop, made a Core alchemy ingredient or a Tinkers modifier by its verb (#1133)"
 minetorio,minetorio:tanker_spawn_egg,Tanker Spawn Egg,item,7,Creative only,,,,hide,datapack,,
 minetorio,mob:minetorio:train,Train,mob,-,Not offered: see replaced_by,,,,cut,datapack,Create trains and Steam 'n' Rails (vehicles family),the train entity of its cut rail set
 minetorio,minetorio:train_stop,Train Stop,block,-,Not offered: see replaced_by,,,,cut,datapack,Create trains and Steam 'n' Rails (vehicles family),
