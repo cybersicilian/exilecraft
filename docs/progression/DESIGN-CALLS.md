@@ -660,6 +660,12 @@ have been loaded in a game yet.
    recipe; gate binding a horse to it. Applied: binding needs Herder: Training (Farming 70), through Exile Core's
    generic `exile/perk_uses` table (an item use that needs a perk, refused with a puff of smoke); the recipe ships as
    it is, so anyone can carry and toot a horn but only a trained herder's horse answers.
+7. **AstikorCarts' reaper is cut (#335).** Options: cut it (Create's harvester is the unattended rung,
+   RightClickHarvest the hand rung); keep it with a hook so its swath harvest replants, pays Farming and depletes soil.
+   Applied: cut, since its harvest skips RightClickHarvest's replant, XP and soil rules (#101). Copper left every cart
+   (copper carries power); iron gates the Act 1 draft tier.
+8. **Carts in the pack's woods (#335).** Options: write cart entity types for redwood, rubber, palm and the rest
+   (Exile code; Every Compat has no Astikor module); vanilla woods only. Applied: vanilla woods only until asked.
 
 ## depths
 

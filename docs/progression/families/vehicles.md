@@ -250,23 +250,23 @@ GameTest never ran. This pass finishes the recipes and the ladder:
 - [x] Recipes at Act 1 (this pass; the hand cart is Act 0 by the design table; iron, not copper, is the gate).
 - [x] Supply cart's inventory as nearby storage (b1c28933, `PackAnimals.mobileStorage`).
 - [x] Plowing trains Farming (12c4c3dd, `UsePlowCriterionMixin`, hoe only).
-- [ ] Boot test and the supply-cart GameTest: not run (no game in this pass).
-- [ ] The design document's Vehicles table names the mod: not done (the design doc is outside this partition).
+- [ ] Boot test (deferred to #632) and the supply-cart GameTest (#624).
+- [x] The design document's Vehicles table names the mod (04c8b199).
 
-### Hooks and checks (each an issue to file)
+### Hooks and checks
 
-1. **Hand carts as nearby storage, carts hold blocks.** What: add `astikorcartsredux:hand_cart` to
+1. **Hand carts as nearby storage, carts hold blocks (#626).** What: add `astikorcartsredux:hand_cart` to
    `PackAnimals.mobileStorage`, and let cart inventories take placeable blocks like pack animals (decisions.md,
    2026-11-29). Why: the hand cart is the design's Act 0 block hauler. Where: Core `storage/PackAnimals.java` and the
    items-only container rule. Done when a hand cart beside a stockpile feeds a craft and holds stone.
-2. **Seed drill trains Farming and follows the soil.** What: each seed sown pays the driver Farming (as planting by
+2. **Seed drill trains Farming and follows the soil (#626).** What: each seed sown pays the driver Farming (as planting by
    hand) and reads soil fertility like hand sowing (#101). Where: a mixin on `SeedDrillEntity` (its
    `SeedDrillPlaceCriterion` trigger, as the plow's). Done when a sown row pays Farming once per seed.
 3. **Carts in the pack's woods** (redwood, rubber, date palm, mango and the rest): needs code (entity types per wood)
    or acceptance of vanilla woods only. Design call below.
-4. **Hand cart costs calories to pull** (design, Act 0 row). Where: Core body, on the player's pulled cart. Done when
+4. **Hand cart costs calories to pull (#626)** (design, Act 0 row). Where: Core body, on the player's pulled cart. Done when
    a loaded hand cart drains calories faster than walking.
-5. **Check:** boot test with the mod, `./gradlew :exile-core:runGameTestServer -PwithAstikor` for the supply-cart
+5. **Check (#624, boot #632):** boot test with the mod, `./gradlew :exile-core:runGameTestServer -PwithAstikor` for the supply-cart
    test, and that the overridden recipes load (no recipe errors in the log).
 
 ### Design calls
