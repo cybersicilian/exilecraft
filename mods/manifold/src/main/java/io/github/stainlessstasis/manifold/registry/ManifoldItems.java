@@ -15,6 +15,8 @@ public class ManifoldItems {
             ITEMS.registerSimpleBlockItem("producer", ManifoldBlocks.PRODUCER);
     public static final DeferredItem<BlockItem> POWER_PRODUCER =
             ITEMS.registerSimpleBlockItem("power_producer", ManifoldBlocks.POWER_PRODUCER);
+    public static final DeferredItem<BlockItem> GRID_INTERFACE =
+            ITEMS.registerSimpleBlockItem("grid_interface", ManifoldBlocks.GRID_INTERFACE);
     public static final DeferredItem<BlockItem> CONSUMER =
             ITEMS.registerSimpleBlockItem("consumer", ManifoldBlocks.CONSUMER);
     public static final DeferredItem<BlockItem> MACHINE =

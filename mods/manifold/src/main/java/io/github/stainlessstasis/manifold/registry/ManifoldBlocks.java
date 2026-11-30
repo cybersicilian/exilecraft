@@ -2,6 +2,7 @@ package io.github.stainlessstasis.manifold.registry;
 
 import io.github.stainlessstasis.manifold.Manifold;
 import io.github.stainlessstasis.manifold.factory_component.power_producer.PowerProducerBlock;
+import io.github.stainlessstasis.manifold.factory_power.grid_interface.GridInterfaceBlock;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockFillerBlock;
 import io.github.stainlessstasis.manifold.factory_component.consumer.ConsumerBlock;
 import io.github.stainlessstasis.manifold.factory_component.container.ContainerBlock;
@@ -24,6 +25,10 @@ public class ManifoldBlocks {
 
     public static final DeferredBlock<PowerProducerBlock> POWER_PRODUCER = BLOCKS.registerBlock("power_producer",
             properties -> new PowerProducerBlock(properties, PowerProducerBlock.DEFAULT_SUPPLY_RATE),
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
+
+    public static final DeferredBlock<GridInterfaceBlock> GRID_INTERFACE = BLOCKS.registerBlock("grid_interface",
+            GridInterfaceBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<ConsumerBlock> CONSUMER = BLOCKS.registerBlock("consumer",

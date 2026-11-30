@@ -1,0 +1,83 @@
+package io.github.stainlessstasis.manifold.factory_power;
+
+import io.github.stainlessstasis.manifold.factory_power.network.PowerGrid;
+import io.github.stainlessstasis.manifold.rules.PowerUnits;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+
+/**
+ * The FE edge's store: FE on one side ({@link IEnergyStorage}, for other mods' cables and machines), watts on the other
+ * ({@link PowerGrid.Storage}). FE pushed in is what the grid draws when its supply falls short; a grid surplus fills it,
+ * for FE neighbours to pull out. 1 FE/t = 2,000 W ({@link PowerUnits}). Held as a fractional FE count so a grid draw of
+ * any wattage over any step loses nothing to rounding.
+ */
+public final class GridEnergyBuffer implements IEnergyStorage, PowerGrid.Storage {
+    private final double capacityFe;
+    private final double maxFePerTick;
+    private double storedFe;
+
+    public GridEnergyBuffer(double capacityFe, double maxFePerTick) {
+        this.capacityFe = capacityFe;
+        this.maxFePerTick = maxFePerTick;
+    }
+
+    public double storedFe() {
+        return storedFe;
+    }
+
+    public void setStoredFe(double fe) {
+        storedFe = Math.max(0, Math.min(capacityFe, fe));
+    }
+
+    // --- FE side ---
+
+    @Override
+    public int receiveEnergy(int maxReceive, boolean simulate) {
+        int accepted = (int) Math.max(0, Math.min(maxReceive, Math.min(maxFePerTick, Math.floor(capacityFe - storedFe))));
+        if (!simulate) storedFe += accepted;
+        return accepted;
+    }
+
+    @Override
+    public int extractEnergy(int maxExtract, boolean simulate) {
+        int extracted = (int) Math.max(0, Math.min(maxExtract, Math.min(maxFePerTick, Math.floor(storedFe))));
+        if (!simulate) storedFe -= extracted;
+        return extracted;
+    }
+
+    @Override
+    public int getEnergyStored() {
+        return (int) storedFe;
+    }
+
+    @Override
+    public int getMaxEnergyStored() {
+        return (int) capacityFe;
+    }
+
+    @Override
+    public boolean canExtract() {
+        return true;
+    }
+
+    @Override
+    public boolean canReceive() {
+        return true;
+    }
+
+    // --- grid side ---
+
+    @Override
+    public double dischargeLimitW(double dtTicks) {
+        return dtTicks <= 0 ? 0 : PowerUnits.wattsFromFePerTick(Math.min(maxFePerTick, storedFe / dtTicks));
+    }
+
+    @Override
+    public double chargeLimitW(double dtTicks) {
+        return dtTicks <= 0 ? 0 : PowerUnits.wattsFromFePerTick(Math.min(maxFePerTick, (capacityFe - storedFe) / dtTicks));
+    }
+
+    @Override
+    public void settle(double watts, double dtTicks) {
+        setStoredFe(storedFe - PowerUnits.feOver(watts, dtTicks));
+    }
+}

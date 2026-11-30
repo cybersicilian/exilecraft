@@ -1,6 +1,7 @@
 {
   "block.manifold.producer": "Producer",
   "block.manifold.power_producer": "Power Producer",
+  "block.manifold.grid_interface": "Grid Interface",
   "block.manifold.splitter": "Splitter",
   "block.manifold.merger": "Merger",
   "block.manifold.machine": "Machine",
