@@ -12,9 +12,12 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player.BedSleepingProblem;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.EventHooks;
@@ -74,11 +77,22 @@ public final class VanillaWeatherGameTest {
         else h.succeed();
     }
 
-    /** A bed takes a sleeper by day under a local thunderstorm, and keeps one; not under plain rain. */
+    /**
+     * A bed takes a sleeper by day under a local thunderstorm, and keeps one; not under plain rain. It sets everything
+     * the bed reads (#1223): world weather clear at once (setWeatherParameters only fades thunder out over ten ticks,
+     * and vanilla thunder overhead is vanilla's own case), and no monster round the bed, which an earlier batch can
+     * leave outside its tiny template and which keeps a survival sleeper up.
+     */
     @GameTest(template = "empty", batch = BATCH)
     public static void aBedTakesASleeperInADaytimeThunderstorm(GameTestHelper h) {
-        h.getLevel().setWeatherParameters(6000, 0, false, false);
+        ServerLevel level = h.getLevel();
+        level.setWeatherParameters(6000, 0, false, false);
+        level.setRainLevel(0);
+        level.setThunderLevel(0);
         BlockPos bed = h.absolutePos(new BlockPos(0, 1, 0));
+        Vec3 c = Vec3.atBottomCenterOf(bed);
+        level.getEntitiesOfClass(Monster.class, new AABB(c.x - 9, c.y - 6, c.z - 9, c.x + 9, c.y + 6, c.z + 9))
+                .forEach(Entity::discard);
         ServerPlayer p = FakePlayerFactory.get(h.getLevel(), SLEEPER);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         Vec3 at = Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(1, 1, 0)));
@@ -86,8 +100,11 @@ public final class VanillaWeatherGameTest {
         p.setSleepingPos(bed);
         Either<BedSleepingProblem, Unit> day = Either.left(BedSleepingProblem.NOT_POSSIBLE_NOW);
         boolean[] r = new boolean[4];
+        String[] refused = {""};
         under(sky(over(h, Storm.Kind.THUNDER)), () -> {
-            r[0] = EventHooks.canPlayerStartSleeping(p, bed, day).right().isPresent();
+            Either<BedSleepingProblem, Unit> thunder = EventHooks.canPlayerStartSleeping(p, bed, day);
+            r[0] = thunder.right().isPresent();
+            refused[0] = thunder.left().map(String::valueOf).orElse("");
             r[1] = EventHooks.canEntityContinueSleeping(p, BedSleepingProblem.NOT_POSSIBLE_NOW);
         });
         under(sky(over(h, Storm.Kind.RAIN)), () -> {
@@ -95,7 +112,7 @@ public final class VanillaWeatherGameTest {
             r[3] = EventHooks.canEntityContinueSleeping(p, BedSleepingProblem.NOT_POSSIBLE_NOW);
         });
         p.clearSleepingPos();
-        if (!r[0]) h.fail("A daytime thunderstorm overhead didn't let the player sleep");
+        if (!r[0]) h.fail("A daytime thunderstorm overhead didn't let the player sleep: " + refused[0]);
         else if (!r[1]) h.fail("A daytime thunderstorm overhead woke the sleeper");
         else if (r[2]) h.fail("Daytime rain (no thunder) let the player sleep");
         else if (r[3]) h.fail("Daytime rain (no thunder) kept the sleeper asleep");
