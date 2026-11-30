@@ -8,9 +8,9 @@ import net.minecraft.world.entity.player.Player;
 
 /**
  * Wires show behind facades while you hold a wrench or wear a wiring lens (design document, Wiring). The lens is
- * whatever Create counts as goggles: its own goggles, a helmet with goggles smithed on (Create Goggles), and anything
- * that later adds a predicate through {@code GogglesItem.addIsWearingPredicate} (the Exile Tinkers goggles modifier,
- * #6). Create is a soft dependency, reached by reflection; without it nothing is worn.
+ * whatever Create counts as goggles: its own goggles on the head or in an accessory slot (Create's Curios hook, #918),
+ * a helmet with goggles smithed on (Create Goggles), and anything else that adds a predicate through
+ * {@code GogglesItem.addIsWearingPredicate}. Create is a soft dependency, reached by reflection; without it nothing is worn.
  */
 public final class WornReveal {
     private static final String GOGGLES = "com.simibubi.create.content.equipment.goggles.GogglesItem";

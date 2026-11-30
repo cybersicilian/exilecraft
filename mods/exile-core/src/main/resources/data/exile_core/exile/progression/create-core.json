@@ -2749,7 +2749,7 @@
     {
       "id": "create:goggles",
       "act": 2,
-      "change": "hook",
+      "change": "keep",
       "skill": "engineering",
       "level": 10,
       "station": "exile:engineering_bench"

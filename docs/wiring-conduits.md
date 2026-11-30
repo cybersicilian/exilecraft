@@ -50,8 +50,8 @@ control, priority). Energy text reads in J and W (`libs/exile-rules` `units/Ener
     turns them on.
 - **Worn reveal** (`mixin/compat/enderio/client/FacadeRevealMixin`, `compat/enderio/WornReveal`): Ender IO shows
   wires only for a held `#enderio:enderio/hide_facades` item; the mixin also shows them while the player wears what
-  Create's `GogglesItem.isWearingGoggles` counts (Create goggles, a helmet with goggles smithed on, and the Exile
-  Tinkers goggles modifier once it registers a predicate, #6). Create is reached by reflection.
+  Create's `GogglesItem.isWearingGoggles` counts (Create goggles on the head or worn as an accessory, #918, and a helmet
+  with goggles smithed on). Create is reached by reflection.
 - **Dependency**: Exile Core compiles against Ender IO 8.2.14-beta (`build.gradle`, compileOnly). The dev run loads it
   only with `-PwithEnderIO`, because without the pack's data pack all of Ender IO's machines are live and skew the
   congruency audit.
