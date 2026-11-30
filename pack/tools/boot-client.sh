@@ -42,13 +42,20 @@ rm -rf "$GAME/mods" "$GAME/config" "$GAME/saves" "$GAME/screenshots"
 mkdir -p "$GAME/mods"
 cp "$MODS_FROM"/*.jar "$GAME/mods/"
 if [ "${CLIENT_OURS:-1}" = 1 ]; then
-  ours=""
+  ours=""; stale=""
   for jar in "$ROOT"/mods/*/dist/*.jar "$ROOT"/mods/tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-*.jar; do
     [ -f "$jar" ] || continue
     case "$(basename "$jar")" in exile_lens*|*-sources.jar) continue ;; esac
     [ "$(wc -c < "$jar")" -gt 1000 ] || continue   # an empty Stonecutter build of Tide
     cp "$jar" "$GAME/mods/" && ours+=" $(basename "$jar")"
+    # A dist jar older than its mod's sources is a stale build: it crashes in ways the source no longer does
+    # (a half-built Terramity, 30 Nov 2026). Name it so the crash is not chased in the code.
+    src="${jar%/dist/*}/src"
+    if [ -d "$src" ] && [ -n "$(find "$src" -type f -newer "$jar" -print -quit)" ]; then
+      stale+=" $(basename "$jar")"
+    fi
   done
+  [ -n "${stale:-}" ] && echo "warning: built before their latest source change (run ./gradlew buildMods):$stale" >&2
   if [ -n "$ours" ]; then echo "Our mods:$ours"
   else echo "warning: no built jars in mods/*/dist (run ./gradlew buildMods): no Exile Compat, so Sable and Immersive Portals clash (#637)" >&2; fi
 fi
