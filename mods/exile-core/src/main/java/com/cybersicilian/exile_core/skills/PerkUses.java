@@ -60,6 +60,7 @@ public final class PerkUses extends SimpleJsonResourceReloadListener {
         files.forEach((file, json) -> {
             try {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
+                    if (e.getKey().startsWith("_")) continue; // a note, such as "_comment"
                     JsonObject o = e.getValue().getAsJsonObject();
                     String on = GsonHelper.getAsString(o, "on", "any");
                     Set<Target> targets = on.equals("any") ? EnumSet.allOf(Target.class)
