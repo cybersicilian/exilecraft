@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.manifold.command;
 
+import io.github.stainlessstasis.manifold.rules.PowerUnits;
 import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.factory_power.network.PowerGrid;
 import io.github.stainlessstasis.manifold.factory_power.network.PowerNetwork;
@@ -70,17 +71,17 @@ public final class PowerDebugCommands {
 
                 .then(Commands.literal("supply")
                         .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                                .then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
+                                .then(Commands.argument("watts", DoubleArgumentType.doubleArg(0))
                                         .executes(ctx -> setSupply(ctx,
                                                 BlockPosArgument.getBlockPos(ctx, "pos"),
-                                                DoubleArgumentType.getDouble(ctx, "amount"))))))
+                                                DoubleArgumentType.getDouble(ctx, "watts"))))))
 
                 .then(Commands.literal("demand")
                         .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                                .then(Commands.argument("amount", DoubleArgumentType.doubleArg(0))
+                                .then(Commands.argument("watts", DoubleArgumentType.doubleArg(0))
                                         .executes(ctx -> setDemand(ctx,
                                                 BlockPosArgument.getBlockPos(ctx, "pos"),
-                                                DoubleArgumentType.getDouble(ctx, "amount"))))))
+                                                DoubleArgumentType.getDouble(ctx, "watts"))))))
 
                 .then(Commands.literal("status")
                         .executes(PowerDebugCommands::status))
@@ -145,7 +146,7 @@ public final class PowerDebugCommands {
         PowerGrid grid = FactoryNetwork.get(level).getPowerGrid();
         grid.registerProducer(GlobalPos.of(level.dimension(), pos), amount);
         ctx.getSource().sendSuccess(() ->
-                Component.literal("Set supply " + amount + " at " + pos.toShortString()), false);
+                Component.literal("Set supply " + PowerUnits.watts(amount) + " at " + pos.toShortString()), false);
         return 1;
     }
 
@@ -154,7 +155,7 @@ public final class PowerDebugCommands {
         PowerGrid grid = FactoryNetwork.get(level).getPowerGrid();
         grid.registerConsumer(GlobalPos.of(level.dimension(), pos), amount, null);
         ctx.getSource().sendSuccess(() ->
-                Component.literal("Set demand " + amount + " at " + pos.toShortString()), false);
+                Component.literal("Set demand " + PowerUnits.watts(amount) + " at " + pos.toShortString()), false);
         return 1;
     }
 

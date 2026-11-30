@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.factory_component.AbstractDirectionalFactoryBlock;
 import io.github.stainlessstasis.manifold.registry.ManifoldBlockEntities;
+import io.github.stainlessstasis.manifold.rules.PowerUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
@@ -19,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.NotNull;
 
 public class PowerProducerBlock extends AbstractDirectionalFactoryBlock {
-    public static final double DEFAULT_SUPPLY_RATE = 20d;
+    public static final double DEFAULT_SUPPLY_RATE = PowerUnits.fromSatisfactoryMw(20); // watts
 
     public static final MapCodec<PowerProducerBlock> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(

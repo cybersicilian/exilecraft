@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.satiscraftory.client.miner;
 
+import io.github.stainlessstasis.manifold.rules.PowerUnits;
 import io.github.stainlessstasis.manifold.client.factory_component_screen.FactoryScreen;
 import io.github.stainlessstasis.satiscraftory.menu.miner.MinerMenu;
 import net.minecraft.client.gui.GuiGraphics;
@@ -44,7 +45,7 @@ public class MinerScreen extends FactoryScreen<MinerMenu> {
                 HEADER_TEXT_COLOR, 0.7f
         );
 
-        String powerText = String.format("%.1f / %.1f MW", menu.getCurrentPowerConsumptionMw(), menu.getRatedPowerConsumptionMw());
+        String powerText = PowerUnits.watts(menu.getCurrentPowerConsumptionW()) + " / " + PowerUnits.watts(menu.getRatedPowerConsumptionW());
         scaledCenteredText(
                 graphics, font, Component.literal(powerText),
                 headerX + HEADER_WIDTH / 2,

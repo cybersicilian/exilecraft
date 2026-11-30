@@ -23,17 +23,17 @@ public class GeneratorMenu extends SingleSlotMenu implements ProgressBar {
     public static final int FLAG_BURNING  = 1;
 
     private final Generator generator;
-    private final double powerRateMw;
+    private final double powerRateW;
 
     /**
      * Clientside dummy constructor
      */
     public GeneratorMenu(
-            int containerId, Inventory playerInventory, Generator dummyGenerator, double powerRateMw,
+            int containerId, Inventory playerInventory, Generator dummyGenerator, double powerRateW,
             int slotX, int slotY, int playerInvX, int playerInvY
     ) {
         this(
-                containerId, playerInventory, dummyGenerator, powerRateMw,
+                containerId, playerInventory, dummyGenerator, powerRateW,
                 slotX, slotY, playerInvX, playerInvY,
                 ContainerLevelAccess.NULL, new SimpleContainerData(DATA_SIZE)
         );
@@ -41,21 +41,21 @@ public class GeneratorMenu extends SingleSlotMenu implements ProgressBar {
 
     public static GeneratorMenu fromNetwork(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
         ResourceLocation generatorType = buf.readResourceLocation();
-        double powerRateMw = buf.readDouble();
+        double powerRateW = buf.readDouble();
 
         int slotX = buf.readVarInt();
         int slotY = buf.readVarInt();
         int playerInvX = buf.readVarInt();
         int playerInvY = buf.readVarInt();
 
-        Generator dummyGenerator = new Generator(generatorType, powerRateMw, new Scheduler());
+        Generator dummyGenerator = new Generator(generatorType, powerRateW, new Scheduler());
 
-        return new GeneratorMenu(containerId, playerInventory, dummyGenerator, powerRateMw,
+        return new GeneratorMenu(containerId, playerInventory, dummyGenerator, powerRateW,
                 slotX, slotY, playerInvX, playerInvY);
     }
 
     public GeneratorMenu(
-            int containerId, Inventory playerInventory, Generator generator, double powerRateMw,
+            int containerId, Inventory playerInventory, Generator generator, double powerRateW,
             int slotX, int slotY, int playerInvX, int playerInvY,
             ContainerLevelAccess access, ContainerData serverData
     ) {
@@ -65,7 +65,7 @@ public class GeneratorMenu extends SingleSlotMenu implements ProgressBar {
                 playerInvX, playerInvY, access, serverData, DATA_SIZE
         );
         this.generator = generator;
-        this.powerRateMw = powerRateMw;
+        this.powerRateW = powerRateW;
     }
 
     @Override
@@ -95,12 +95,12 @@ public class GeneratorMenu extends SingleSlotMenu implements ProgressBar {
         return (float) getBurnProgressTicks() / duration;
     }
 
-    public double getCurrentPowerOutputMw() {
-        return isBurning() ? powerRateMw : 0d;
+    public double getCurrentPowerOutputW() {
+        return isBurning() ? powerRateW : 0d;
     }
 
-    public double getRatedPowerOutputMw() {
-        return powerRateMw;
+    public double getRatedPowerOutputW() {
+        return powerRateW;
     }
 
     public Generator getGenerator() {

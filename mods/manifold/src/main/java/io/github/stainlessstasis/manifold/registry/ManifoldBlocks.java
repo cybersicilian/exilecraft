@@ -23,7 +23,7 @@ public class ManifoldBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<PowerProducerBlock> POWER_PRODUCER = BLOCKS.registerBlock("power_producer",
-            properties -> new PowerProducerBlock(properties, 20d),
+            properties -> new PowerProducerBlock(properties, PowerProducerBlock.DEFAULT_SUPPLY_RATE),
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).requiresCorrectToolForDrops());
 
     public static final DeferredBlock<ConsumerBlock> CONSUMER = BLOCKS.registerBlock("consumer",

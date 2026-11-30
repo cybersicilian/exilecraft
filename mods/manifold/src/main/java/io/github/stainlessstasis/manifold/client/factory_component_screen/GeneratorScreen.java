@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.manifold.client.factory_component_screen;
 
+import io.github.stainlessstasis.manifold.rules.PowerUnits;
 import io.github.stainlessstasis.manifold.menu.generator.GeneratorMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -42,7 +43,7 @@ public class GeneratorScreen extends FactoryScreen<GeneratorMenu> {
                 HEADER_TEXT_COLOR, 0.7f
         );
 
-        String powerText = String.format("%.1f / %.1f MW", menu.getCurrentPowerOutputMw(), menu.getRatedPowerOutputMw());
+        String powerText = PowerUnits.watts(menu.getCurrentPowerOutputW()) + " / " + PowerUnits.watts(menu.getRatedPowerOutputW());
         scaledCenteredText(
                 graphics, font, Component.literal(powerText),
                 headerX + HEADER_WIDTH / 2,

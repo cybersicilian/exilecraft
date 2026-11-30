@@ -36,18 +36,18 @@ public class MachineMenu extends AbstractFactoryMenu implements ProgressBar {
     private final ContainerData data;
     private final int inputCount;
     private final int outputCount;
-    private final double powerDemandMw;
+    private final double powerDemandW;
     private final BlockPos blockPos;
 
     /**
      * Clientside dummy constructor
      */
     public MachineMenu(
-            int containerId, Inventory playerInventory, Machine dummyMachine, double powerDemandMw,
+            int containerId, Inventory playerInventory, Machine dummyMachine, double powerDemandW,
             int[] inputX, int[] inputY, int[] outputX, int[] outputY,
             int playerInvX, int playerInvY, BlockPos blockPos
     ) {
-        this(containerId, playerInventory, dummyMachine, powerDemandMw,
+        this(containerId, playerInventory, dummyMachine, powerDemandW,
                 inputX, inputY, outputX, outputY, playerInvX, playerInvY,
                 ContainerLevelAccess.NULL, new SimpleContainerData(DATA_SIZE), blockPos);
     }
@@ -65,7 +65,7 @@ public class MachineMenu extends AbstractFactoryMenu implements ProgressBar {
         int[] outputX = new int[outputCount], outputY = new int[outputCount];
         for (int i = 0; i < outputCount; i++) { outputX[i] = buf.readVarInt(); outputY[i] = buf.readVarInt(); }
 
-        double powerDemandMw = buf.readDouble();
+        double powerDemandW = buf.readDouble();
 
         int playerInvX = buf.readVarInt();
         int playerInvY = buf.readVarInt();
@@ -75,7 +75,7 @@ public class MachineMenu extends AbstractFactoryMenu implements ProgressBar {
 
         Machine dummyMachine = new Machine(recipe, new Scheduler(), dummyPorts);
 
-        return new MachineMenu(containerId, playerInventory, dummyMachine, powerDemandMw,
+        return new MachineMenu(containerId, playerInventory, dummyMachine, powerDemandW,
                 inputX, inputY, outputX, outputY, playerInvX, playerInvY, pos);
     }
 
@@ -99,14 +99,14 @@ public class MachineMenu extends AbstractFactoryMenu implements ProgressBar {
 
     // SERVER STUFF
     public MachineMenu(
-            int containerId, Inventory playerInventory, Machine machine, double powerDemandMw,
+            int containerId, Inventory playerInventory, Machine machine, double powerDemandW,
             int[] inputX, int[] inputY, int[] outputX, int[] outputY,
             int playerInvX, int playerInvY,
             ContainerLevelAccess access, ContainerData serverData, BlockPos blockPos
     ) {
         super(ManifoldMenus.MACHINE.get(), containerId, machine.inputSlotCount() + machine.outputSlotCount());
         this.machine = machine;
-        this.powerDemandMw = powerDemandMw;
+        this.powerDemandW = powerDemandW;
         this.access = access;
         this.inputCount = machine.inputSlotCount();
         this.outputCount = machine.outputSlotCount();
@@ -160,11 +160,11 @@ public class MachineMenu extends AbstractFactoryMenu implements ProgressBar {
         return Math.min(1f, (float) getCraftProgressTicks() / duration);
     }
 
-    public double getCurrentPowerConsumptionMw() {
-        return isPowered() ? powerDemandMw : 0d;
+    public double getCurrentPowerConsumptionW() {
+        return isPowered() ? powerDemandW : 0d;
     }
-    public double getRatedPowerConsumptionMw() {
-        return powerDemandMw;
+    public double getRatedPowerConsumptionW() {
+        return powerDemandW;
     }
 
     public Machine getMachine() { return machine; }

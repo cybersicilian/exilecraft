@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.satiscraftory.registry.block;
 
+import io.github.stainlessstasis.manifold.rules.PowerUnits;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltBlock;
 import io.github.stainlessstasis.manifold.factory_component.generator.GeneratorBlock;
 import io.github.stainlessstasis.manifold.util.BeltConstants;
@@ -25,7 +26,7 @@ public class SCBlocks {
     public static final DeferredBlock<BeltBlock> BELT_MK3 = registerBelt("belt_mk3", 4.5f/20); // 270/min
     public static final DeferredBlock<PowerPoleBlock> POWER_POLE_MK1 = registerPowerPole("power_pole_mk1");
     public static final DeferredBlock<GeneratorBlock> BIOMASS_BURNER = BLOCKS.registerBlock("biomass_burner",
-            properties -> new BiomassBurnerBlock(properties, SCGeneratorTypes.BIOMASS, 30d),
+            properties -> new BiomassBurnerBlock(properties, SCGeneratorTypes.BIOMASS, PowerUnits.fromSatisfactoryMw(30)),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(2f)
