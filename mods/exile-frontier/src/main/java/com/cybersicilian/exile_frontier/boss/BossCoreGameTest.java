@@ -7,6 +7,7 @@ import com.cybersicilian.exile_frontier.gametest.TestPlayers.TestPlayer;
 import com.cybersicilian.exile_frontier.registry.FrontierRegistries;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -23,6 +24,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * #181: the rung 5 bosses, summoned and killed, drop their cores (Regent's Ember with Cinderite, the Orrery Gimbal)
@@ -102,21 +104,32 @@ public final class BossCoreGameTest {
             helper.assertTrue(!boss.isAlive(), "the boss survived kill()");
             helper.assertTrue(FoundryData.get(level.getServer()).hasFlag(flag), "its death did not set " + flag);
             AABB around = boss.getBoundingBox().inflate(6.0);
+            // Cores are counted by owner: any other player standing near (another test's) is paid its own.
             expect.core().ifPresent(core -> {
-                List<ItemEntity> found = items(level, around, core);
-                helper.assertTrue(found.size() == 1, "expected one " + core + " for the one player, found " + found.size());
-                CompoundTag saved = found.get(0).saveWithoutId(new CompoundTag());
-                helper.assertTrue(saved.hasUUID("Owner") && saved.getUUID("Owner").equals(player.getUUID()),
-                        "the " + core + " is not the present player's to pick up");
+                long mine = items(level, around, core).stream().filter(e -> ownedBy(e, player)).count();
+                helper.assertTrue(mine == 1, "expected one " + core + " for the player, found " + mine);
+                helper.assertTrue(items(level, around, core).stream().allMatch(e -> owner(e) != null),
+                        "a " + core + " lies free for anyone to pick up");
             });
             expect.drops().forEach(item -> helper.assertTrue(!items(level, around, item).isEmpty(),
                     "the boss dropped no " + item));
-            expect.absent().forEach(item -> helper.assertTrue(items(level, around, item).isEmpty(),
-                    "the boss paid a second " + item));
+            expect.absent().forEach(item -> helper.assertTrue(
+                    items(level, around, item).stream().noneMatch(e -> ownedBy(e, player)),
+                    "the boss paid the player a second " + item));
             level.getEntitiesOfClass(ItemEntity.class, around).forEach(ItemEntity::discard);
             level.setChunkForced(centre.x, centre.z, false);
             then.run();
         });
+    }
+
+    @Nullable
+    private static UUID owner(ItemEntity item) {
+        CompoundTag saved = item.saveWithoutId(new CompoundTag());
+        return saved.hasUUID("Owner") ? saved.getUUID("Owner") : null;
+    }
+
+    private static boolean ownedBy(ItemEntity item, TestPlayer player) {
+        return player.getUUID().equals(owner(item));
     }
 
     private static List<ItemEntity> items(ServerLevel level, AABB around, Item item) {
