@@ -37,6 +37,7 @@ public final class CarbuncleGameTest {
 
     /** A stone ceiling at y 6 with a carbuncle gripping it, over a stone floor at y 0. */
     private static CarbuncleEntity hang(GameTestHelper h) {
+        clear(h, 6);
         for (int x = 0; x < 3; x++) {
             for (int z = 0; z < 3; z++) {
                 h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
@@ -51,6 +52,21 @@ public final class CarbuncleGameTest {
     private static String state(GameTestHelper h, CarbuncleEntity c) {
         return "carbuncle alive=" + c.isAlive() + " removed=" + c.isRemoved() + " at " + h.relativeVec(c.position())
                 + " attached=" + c.attached() + " noGravity=" + c.isNoGravity() + " ticks=" + c.tickCount + " held=" + c.held();
+    }
+
+    /**
+     * Air over the 3 by 3 test floor below {@code top}. The {@code specimen_cell} template (3 by 12 by 3) keeps the whole
+     * setup inside the test's loaded, ticking chunks and inside the barriers the test framework walls it in with.
+     */
+    static void clear(GameTestHelper h, int top) {
+        for (int x = 0; x < 3; x++) for (int y = 1; y < top; y++) for (int z = 0; z < 3; z++) h.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+    }
+
+    /** The blocks between floor and ceiling over the middle, for a failure message. */
+    private static String column(GameTestHelper h) {
+        StringBuilder s = new StringBuilder();
+        for (int y = 1; y < 6; y++) s.append(h.getBlockState(new BlockPos(1, y, 1)).getBlock()).append(' ');
+        return s.toString();
     }
 
     private static Zombie prey(GameTestHelper h) {
@@ -68,14 +84,15 @@ public final class CarbuncleGameTest {
         return p;
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "specimen_cell", timeoutTicks = 200)
     public static void aCarbuncleHaulsAZombieUpAndLetsGoWhenHit(GameTestHelper h) {
         CarbuncleEntity c = hang(h);
         Zombie z = prey(h);
         double startY = z.getY();
         h.startSequence()
                 .thenWaitUntil(() -> {
-                    if (c.held() != z) h.fail("the carbuncle has not caught the zombie: " + state(h, c) + " zombie " + h.relativeVec(z.position()));
+                    if (c.held() != z) h.fail("the carbuncle has not caught the zombie: " + state(h, c) + " zombie " + h.relativeVec(z.position())
+                        + " canGrab=" + c.canGrab(z) + " sight=" + c.hasLineOfSight(z) + " column=" + column(h));
                     if (z.getY() < startY + 1.0) h.fail("the zombie has not been lifted");
                 })
                 .thenExecute(() -> {
@@ -85,7 +102,7 @@ public final class CarbuncleGameTest {
                 .thenSucceed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "specimen_cell")
     public static void aCrouchingPlayerIsUnseenAndACrouchingBlowKills(GameTestHelper h) {
         CarbuncleEntity c = hang(h);
         ServerPlayer standing = visitor(h, false);
@@ -97,7 +114,7 @@ public final class CarbuncleGameTest {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "specimen_cell")
     public static void arrowsHurtItTwiceAsMuch(GameTestHelper h) {
         CarbuncleEntity c = hang(h);
         float before = c.getHealth();
@@ -107,7 +124,7 @@ public final class CarbuncleGameTest {
         h.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "specimen_cell", timeoutTicks = 200)
     public static void aFedCarbuncleLeavesPlayersAloneButStillEatsMonsters(GameTestHelper h) {
         CarbuncleEntity c = hang(h);
         ServerPlayer keeper = visitor(h, false);
@@ -121,7 +138,7 @@ public final class CarbuncleGameTest {
         h.succeedWhen(() -> { if (c.held() != z) h.fail("a settled carbuncle should still catch monsters: " + state(h, c) + " zombie " + h.relativeVec(z.position())); });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "specimen_cell", timeoutTicks = 200)
     public static void theTaintedFormPoisonsAndShrugsOffFire(GameTestHelper h) {
         Mutation tainted = Mutations.get("exile_scp:tainted");
         if (tainted == null) { h.fail("the tainted mutation did not load"); return; }
@@ -140,7 +157,7 @@ public final class CarbuncleGameTest {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "specimen_cell")
     public static void theFungalFormBurnsTwiceAsEasily(GameTestHelper h) {
         Mutation fungal = Mutations.get("exile_scp:fungal");
         if (fungal == null) { h.fail("the fungal mutation did not load"); return; }
