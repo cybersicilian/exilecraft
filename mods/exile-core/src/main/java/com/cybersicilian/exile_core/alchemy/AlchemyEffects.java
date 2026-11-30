@@ -12,6 +12,7 @@ import com.cybersicilian.exile.rules.alchemy.AlchemyMap;
 import com.cybersicilian.exile.rules.alchemy.AlchemyPotency;
 import com.cybersicilian.exile.rules.alchemy.BrewKind;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.TreeTonics;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -133,7 +134,8 @@ public final class AlchemyEffects {
                     countsTolerance(spec, stats, thrown), true));
             recorded = true;
         }
-        if (spec.instant() != null) instant(player, spec.instant(), grade);
+        // a thrown tree tonic pours where it splashes (BrewItem.throwBrew), not round whoever stood in the splash
+        if (spec.instant() != null && !(thrown && TreeTonics.is(spec.instant()))) instant(player, spec.instant(), grade);
         if (!recorded && ticks > 0) {
             data(player).activate(new AlchemyData.Active(spec.id(), spec.kind().id(), grade,
                     AlchemyPotency.magnitude(1, grade, str, CFG), now + ticks, countsTolerance(spec, stats, thrown), false));

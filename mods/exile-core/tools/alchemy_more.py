@@ -219,3 +219,14 @@ def add(eff, ing):
     # -- radiation (#1037, Ian 30 Nov: its own brew, not the town healer). Iodine is the sea's: kelp over bone ash, on brine
     eff("iodine_draught", D, 8, ["kelp", "bone_ash"], "Iodine draught", "Purges radiation sickness",
         instant="purge_radiation", base="brine")
+
+    # -- tree tonics (#809): Dynamic Trees' agents leave the brewing stand for the cauldron map (one brewing method).
+    # Thrown, a tonic runs down the trunk to the roots; drunk, it reaches every tree rooted near you (TreeTonics).
+    eff("burgeoning_tonic", D, 2, ["earthworm", "bone_ash"], "Burgeoning tonic",
+        "Splash a tree, or drink beside one: it grows quickly for a while", instant="tree_burgeon")
+    eff("gigas_tonic", D, 2, ["truffle", "rainleaf"], "Gigas tonic",
+        "Splash a tree: it may grow into a giant with a two-by-two trunk", instant="tree_mega")
+    eff("depletion_tonic", D, 2, ["eel_slime", "gravebell"], "Depletion tonic",
+        "Splash a tree: its soil is spent, so it grows no further", instant="tree_deplete")
+    eff("harvest_tonic", D, 2, ["honey", "sunwort"], "Harvest tonic",
+        "Splash a tree: it drops more fruit and seed for a while", instant="tree_harvest")

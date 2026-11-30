@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.alchemy;
 
+import com.cybersicilian.exile_core.compat.TreeTonics;
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile.rules.alchemy.AlchemyFinish;
 import com.cybersicilian.exile.rules.alchemy.AlchemyPotency;
@@ -11,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -148,6 +150,12 @@ public class BrewItem extends Item {
         double r = AlchemyEffects.SPLASH_RADIUS * stats.radiusMult();
         level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 0.2, at.z, 30, r / 2, 0.2, r / 2, 0.1);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.SPLASH_POTION_BREAK, SoundSource.PLAYERS, 1f, 1f);
+        for (AlchemyComponents.BrewEffect e : brew.effects()) {   // tree tonics run down the trunk to the roots (#809)
+            AlchemyTables.EffectSpec spec = AlchemyTables.effect(e.id());
+            if (spec != null && spec.instant() != null && TreeTonics.is(spec.instant())) {
+                TreeTonics.splash(level, BlockPos.containing(at), (int) Math.ceil(r) + 1, spec.instant(), player);
+            }
+        }
         if (stats.lingering()) {
             List<MobEffectInstance> effects = new ArrayList<>();
             for (AlchemyComponents.BrewEffect e : brew.effects()) {

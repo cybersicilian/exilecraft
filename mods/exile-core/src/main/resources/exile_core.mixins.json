@@ -73,6 +73,7 @@
     "KegHandUseMixin",
     "BeeRoomTemperatureMixin",
     "BeeRoomHumidityMixin",
+    "DendroBrewingMixin",
     "CuttingBoardWorkMixin",
     "FarmersItemDropMixin",
     "BakingMatWorkMixin",

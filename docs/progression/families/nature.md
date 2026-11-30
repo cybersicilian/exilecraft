@@ -21,7 +21,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
 | --- | --- |
 | 0 | Dynamic trees everywhere, whole-tree felling (Logging XP from Core), seeds, mega seeds, dynamic mushrooms and cacti; seasons and crop fertility; wild bee nests (princesses and drones), the scoop; the calendar |
 | 1 | The Breeder's Loupe reads bees (Exile Genomics, #804; the analyzer is cut); the Ledger's climate readout in place of the meter (#807); season sensor (brass); cocoa and arid trees |
-| 2 | Apiary (silver, glass; Royal Comb later), frames, combs pressed on the Create press into beeswax, honey, propolis, royal jelly, silk; queens; wax decor; honey bread and porkchop; microscope and Apid Library (hooks); dendro potions (hook to cauldron brews) |
+| 2 | Apiary (silver, glass; Royal Comb later), frames, combs pressed on the Create press into beeswax, honey, propolis, royal jelly, silk; queens; wax decor; honey bread and porkchop; microscope and Apid Library (hooks); tree tonics on the cauldron map (burgeoning, gigas, depletion, harvest; #809) |
 | 3 | Mellarium, the alveary (bronze; energy cell on first electricity), mutator, temperature and humidity units, bee sorter, autolyzer (hook), ambrosia |
 | 4 | Nether trees and bees (infernal line), hot, twisting and deadly frames, twisted upgrade, steel frame housing, temporal simulator |
 | 5 | Large frame housing (cobalt) |
@@ -67,6 +67,7 @@ configs, design.md "Climate, soil and living things" and "Bees and genetics", th
 | Apiarist's guide, Dynamic Trees manual, first-join book | The Ledger |
 | Gyrofuge panel | (with the gyrofuge) |
 | Meter | The Ledger's climate readout (Home spread, #807) |
+| Dendro agents and their brewing-stand recipes | Tree tonics on the cauldron map (#809) |
 
 Hidden, not cut: tree branches, roots and technical blocks (never items in play), the Woodland Staff (creative only),
 Serene Seasons' tab icon, and the honeyed wood decor set (no log or tree to complete it, and the jar has no recipes for
@@ -111,6 +112,11 @@ sets for the woods below. **Gaps (no species exists):**
 6. **Dendro potions become cauldron brews**
    What: the tree verbs (grow, shrink, mega, change species, stop growth, strip) as tree tonics on the cauldron map.
    Why: one brewing method. Where: Exile Core alchemy. Done when the brewing-stand dendro recipes are gone.
+   **Done 2026-11-30:** four tonics on the tincture map (Act 2): burgeoning, gigas, depletion and harvest, one per
+   agent Dynamic Trees 1.7.2 has (shrink, change species, stop growth and strip were agents of older versions; stop
+   growth is depletion here). Splashed on a trunk a tonic runs down to the roots; drunk, it reaches the trees rooted
+   near you. Core hands each tree the matching agent (`compat/TreeTonics`), so Dynamic Trees' own rules apply, and
+   skips its code-registered brewing-stand recipes (`DendroBrewingMixin`); the agent item is cut.
 7. **One genome and the gene lab**
    What: bee genetics in exile-rules; Farming XP for first breeds and true-bred lines (the explorer effect's XP goes to
    Farming); each apiary upgrade checked to be a verb; tribute and resurrection effects checked to make no gear or ore;

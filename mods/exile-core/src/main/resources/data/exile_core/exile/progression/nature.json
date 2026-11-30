@@ -7941,11 +7941,8 @@
     },
     {
       "id": "dynamictrees:dendro_potion",
-      "act": 2,
-      "change": "hook",
-      "skill": "alchemy",
-      "level": 10,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "dynamictrees:dirt_bucket",

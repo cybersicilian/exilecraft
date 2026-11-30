@@ -671,6 +671,38 @@
       "y": 9.16,
       "radius": 0.9,
       "xp": 15
+    },
+    {
+      "id": "burgeoning_tonic",
+      "kind": "draught",
+      "x": -9.9,
+      "y": -2.52,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "gigas_tonic",
+      "kind": "draught",
+      "x": 0.84,
+      "y": 13.05,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "depletion_tonic",
+      "kind": "draught",
+      "x": -10.37,
+      "y": 1.17,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "harvest_tonic",
+      "kind": "draught",
+      "x": 6.26,
+      "y": 10.6,
+      "radius": 0.9,
+      "xp": 12
     }
   ],
   "curdles": [

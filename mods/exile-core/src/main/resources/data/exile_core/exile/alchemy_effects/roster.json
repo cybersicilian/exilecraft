@@ -1539,6 +1539,42 @@
         "bone_ash"
       ]
     },
+    "burgeoning_tonic": {
+      "kind": "draught",
+      "instant": "tree_burgeon",
+      "act": 2,
+      "ingredients": [
+        "earthworm",
+        "bone_ash"
+      ]
+    },
+    "gigas_tonic": {
+      "kind": "draught",
+      "instant": "tree_mega",
+      "act": 2,
+      "ingredients": [
+        "truffle",
+        "rainleaf"
+      ]
+    },
+    "depletion_tonic": {
+      "kind": "draught",
+      "instant": "tree_deplete",
+      "act": 2,
+      "ingredients": [
+        "eel_slime",
+        "gravebell"
+      ]
+    },
+    "harvest_tonic": {
+      "kind": "draught",
+      "instant": "tree_harvest",
+      "act": 2,
+      "ingredients": [
+        "honey",
+        "sunwort"
+      ]
+    },
     "sludge": {
       "kind": "draught",
       "act": 0,

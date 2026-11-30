@@ -24462,6 +24462,10 @@
       "required": false
     },
     {
+      "id": "dynamictrees:dendro_potion",
+      "required": false
+    },
+    {
       "id": "dynamictrees:jungle_branch",
       "required": false
     },

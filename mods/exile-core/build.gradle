@@ -164,6 +164,9 @@ dependencies {
     // run only with -PwithBees (runs BeeRoomGameTest, #751); -PwithBees=<jar> takes a local jar, for --offline runs.
     // Core reaches it by name (compat/bees), so no compileOnly.
     if (project.hasProperty('withBees')) localRuntime(project.withBees ? files(project.withBees) : 'maven.modrinth:uhqEKIQS:mgIcHfld')
+    // Dynamic Trees 1.7.2 (project vdjF5PL5, version G4uJ0UA0), as pack/mods/dynamictrees.pw.toml: in the dev run only with
+    // -PwithDynamicTrees (runs TreeTonicsGameTest, #809); -PwithDynamicTrees=<jar> takes a local jar. Reached by name.
+    if (project.hasProperty('withDynamicTrees')) localRuntime(project.withDynamicTrees ? files(project.withDynamicTrees) : 'maven.modrinth:vdjF5PL5:G4uJ0UA0')
     // The Tide fork (mods/tide, its own Gradle build; FORK.md) and Cloth Config 15.0.140, in the dev run only with
     // -PwithTide (runs FishReleaseGameTest, #817); -PwithTide=<jar> takes a built jar from elsewhere.
     if (project.hasProperty('withTide')) {
