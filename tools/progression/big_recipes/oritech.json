@@ -204,7 +204,7 @@
    ],
    "key": {
     "g": "oritech:silicon_wafer",
-    "f": "#c:gems/fluix",
+    "f": "#c:ingots/energite",
     "s": "oritech:flux_gate",
     "c": "oritech:advanced_battery",
     "b": "oritech:basic_generator_block"

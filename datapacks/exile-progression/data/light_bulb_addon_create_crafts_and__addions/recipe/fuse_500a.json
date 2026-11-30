@@ -5,10 +5,10 @@
       "item": "light_bulb_addon_create_crafts_and__addions:fuse_250a"
     },
     "S": {
-      "tag": "c:plates/brass"
+      "tag": "c:plates/iron"
     },
     "W": {
-      "item": "createaddition:electrum_spool"
+      "item": "createaddition:copper_spool"
     }
   },
   "pattern": [

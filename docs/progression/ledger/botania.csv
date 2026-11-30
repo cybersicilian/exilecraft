@@ -126,7 +126,7 @@ botania,botania:terrestrial_agglomeration_plate,Terrestrial Agglomeration Plate,
 botania,botania:elven_gateway_core,Elven Gateway Core,block,-,removed,,,,cut,datapack,"Ars enchanting apparatus (recipes moved to data/botania/recipe/apparatus/, magic-roots.md Shape)",No Alfheim portal
 botania,botania:natura_pylon,Natura Pylon,block,-,removed,,,,cut,datapack,"Ars enchanting apparatus (recipes moved to data/botania/recipe/apparatus/, magic-roots.md Shape)",Only the Alfheim portal used it
 botania,botania:mana_pylon,Mana Pylon,block,6,"gold, manasteel, mana diamond (Act 6)",,,,keep,datapack,,Kept as the gaia pylon's core
-botania,botania:gaia_pylon,Gaia Pylon,block,8,"mana pylon, elementium, pixie dust, platinum (Act 8)",,arcana,55,recipe,datapack,,Eight make the Gaia ritual
+botania,botania:gaia_pylon,Gaia Pylon,block,8,"mana pylon, elementium, pixie dust, gold (platinum left: catalysts only, C10d, #404)",,arcana,55,recipe,datapack,,Eight make the Gaia ritual
 botania,botania:botanical_brewery,Botanical Brewery,block,-,removed,,,,cut,datapack,exile_core:cauldron (#63),Exile Core owns alchemy
 botania,botania:incense_plate,Incense Plate,block,-,removed,,,,cut,datapack,exile_core:cauldron (#63),Burns brews
 botania,botania:crafty_crate,Crafty Crate,block,-,removed,,,,cut,datapack,create:mechanical_crafter,Autocrafting is Create's and AE2's

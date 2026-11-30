@@ -1,10 +1,10 @@
 {
   "key": {
     "#": {
-      "tag": "c:dusts/resonium"
+      "tag": "c:obsidians"
     },
     "/": {
-      "tag": "c:ingots/bronze"
+      "tag": "c:ingots/iron"
     },
     "X": {
       "item": "storagedrawers:upgrade_template"

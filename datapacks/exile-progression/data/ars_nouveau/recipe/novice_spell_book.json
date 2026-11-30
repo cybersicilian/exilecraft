@@ -12,10 +12,13 @@
       "tag": "c:gems/source"
     },
     {
-      "tag": "c:ingots/bronze"
+      "tag": "c:leathers"
     },
     {
-      "tag": "c:ingots/bronze"
+      "tag": "c:ingots/gold"
+    },
+    {
+      "item": "irons_spellbooks:common_ink"
     }
   ],
   "result": {
