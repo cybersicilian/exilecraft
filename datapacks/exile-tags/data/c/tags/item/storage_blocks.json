@@ -18,6 +18,10 @@
       "required": false
     },
     {
+      "id": "#c:storage_blocks/grape",
+      "required": false
+    },
+    {
       "id": "#c:storage_blocks/industrial_iron",
       "required": false
     },

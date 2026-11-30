@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "#c:foods/banana",
+      "required": false
+    },
+    {
       "id": "#c:foods/blueberry",
       "required": false
     },
@@ -22,6 +26,10 @@
       "required": false
     },
     {
+      "id": "#c:foods/grape",
+      "required": false
+    },
+    {
       "id": "#c:foods/milk",
       "required": false
     },
@@ -35,10 +43,6 @@
     },
     {
       "id": "#c:foods/strawberry",
-      "required": false
-    },
-    {
-      "id": "#c:foods/tentacles",
       "required": false
     },
     {

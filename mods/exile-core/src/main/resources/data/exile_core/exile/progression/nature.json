@@ -8233,6 +8233,21 @@
       "change": "cut"
     },
     {
+      "id": "mysticalagriculture:awakened_draconium_crop",
+      "act": -1,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:awakened_draconium_essence",
+      "act": -1,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:awakened_draconium_seeds",
+      "act": -1,
+      "change": "hide"
+    },
+    {
       "id": "mysticalagriculture:awakened_supremium_axe",
       "act": -1,
       "change": "cut"
@@ -8954,6 +8969,27 @@
       "level": 60
     },
     {
+      "id": "mysticalagriculture:dragon_egg_crop",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:dragon_egg_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:dragon_egg_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
       "id": "mysticalagriculture:dye_agglomeratio",
       "act": 7,
       "change": "keep",
@@ -9470,6 +9506,27 @@
       "id": "mysticalagriculture:furnace",
       "act": -1,
       "change": "cut"
+    },
+    {
+      "id": "mysticalagriculture:gaia_spirit_crop",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:gaia_spirit_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:gaia_spirit_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
     },
     {
       "id": "mysticalagriculture:ghast_crop",
@@ -10602,6 +10659,27 @@
       "level": 50
     },
     {
+      "id": "mysticalagriculture:nether_star_crop",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:nether_star_essence",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
+      "id": "mysticalagriculture:nether_star_seeds",
+      "act": 9,
+      "change": "keep",
+      "skill": "farming",
+      "level": 65
+    },
+    {
       "id": "mysticalagriculture:netherite_crop",
       "act": 8,
       "change": "keep",
@@ -10621,6 +10699,21 @@
       "change": "keep",
       "skill": "farming",
       "level": 60
+    },
+    {
+      "id": "mysticalagriculture:neutronium_crop",
+      "act": -1,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:neutronium_essence",
+      "act": -1,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:neutronium_seeds",
+      "act": -1,
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:nickel_crop",
@@ -10666,6 +10759,21 @@
       "change": "keep",
       "skill": "farming",
       "level": 60
+    },
+    {
+      "id": "mysticalagriculture:nitro_crystal_crop",
+      "act": -1,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:nitro_crystal_essence",
+      "act": -1,
+      "change": "hide"
+    },
+    {
+      "id": "mysticalagriculture:nitro_crystal_seeds",
+      "act": -1,
+      "change": "hide"
     },
     {
       "id": "mysticalagriculture:no_fall_damage_augment",
