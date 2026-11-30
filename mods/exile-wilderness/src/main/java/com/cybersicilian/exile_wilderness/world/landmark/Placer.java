@@ -214,6 +214,20 @@ public final class Placer {
         }
     }
 
+    /**
+     * Adds a decor piece into empty space only: nothing happens where a block already stands, or when the palette
+     * has nothing installed for the role. For furnishing a finished room without overwriting its fittings.
+     */
+    public void furnish(ResourceLocation style, String role, int x, int y, int z, Direction localFacing, RandomSource rnd) {
+        BlockPos p = world(x, y, z);
+        if (chunkBox.isInside(p) && level.getBlockState(p).isAir()) {
+            BlockState s = decor(style, role, localFacing, rnd, air());
+            if (!s.isAir()) {
+                level.setBlock(p, s, 2);
+            }
+        }
+    }
+
     /** A block from another mod when it's installed, else the fallback (Create's brass, say). */
     public static BlockState modBlock(String id, Block fallback) {
         return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(id)).orElse(fallback).defaultBlockState();

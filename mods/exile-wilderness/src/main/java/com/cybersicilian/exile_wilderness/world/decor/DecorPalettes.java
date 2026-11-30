@@ -79,7 +79,7 @@ public final class DecorPalettes extends SimpleJsonResourceReloadListener {
     }
 
     /** Sets a property by name when the block has it and the value is legal; otherwise leaves the state. */
-    static BlockState with(BlockState s, String name, String value) {
+    public static BlockState with(BlockState s, String name, String value) {
         Property<?> prop = s.getBlock().getStateDefinition().getProperty(name);
         return prop == null ? s : set(s, prop, value);
     }
