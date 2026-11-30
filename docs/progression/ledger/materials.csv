@@ -339,9 +339,9 @@ tfmg,tfmg:*fluid_valve,"material pipes, tanks, pumps and valves",block,-,stat ti
 tfmg,tfmg:*mechanical_pump,"material pipes, tanks, pumps and valves",block,-,stat tier,,,,cut,datapack,"create:fluid_pipe, create:fluid_tank, create:mechanical_pump",rule 2: Create's pipes carry every fluid; the hot-fluid machines they served are cut
 tfmg,tfmg:*smart_fluid_pipe,"material pipes, tanks, pumps and valves",block,-,stat tier,,,,cut,datapack,"create:fluid_pipe, create:fluid_tank, create:mechanical_pump",rule 2: Create's pipes carry every fluid; the hot-fluid machines they served are cut
 tfmg,tfmg:industrial_pipe,Industrial Pipe,item,1,cast iron (Act 1),exile:workbench,engineering,5,keep,none,,kept as the smokestack component
-tfmg,tfmg:blast_furnace_*,TFMG blast furnace (steel from crushed iron and flux),block,-,TFMG blast furnace (steel from crushed iron and flux),,,,cut,datapack,alloyed steel in the superheated mixer; Tinkers foundry alloying (gear family),rule 1
-tfmg,tfmg:rusted_blast_furnace_*,blast furnace decor,block,-,blast furnace decor,,,,cut,datapack,alloyed steel in the superheated mixer,rule 1
-tfmg,tfmg:blast_stove,blast furnace hot air,block,-,blast furnace hot air,,,,cut,datapack,alloyed steel in the superheated mixer,rule 1
+tfmg,tfmg:blast_furnace_*,TFMG blast furnace (steel from crushed iron and flux),block,-,TFMG blast furnace (steel from crushed iron and flux),,,,cut,datapack,IE's blast furnace steel (iron and coke); Tinkers foundry alloying (gear family),rule 1
+tfmg,tfmg:rusted_blast_furnace_*,blast furnace decor,block,-,blast furnace decor,,,,cut,datapack,IE's blast furnace steel (iron and coke),rule 1
+tfmg,tfmg:blast_stove,blast furnace hot air,block,-,blast furnace hot air,,,,cut,datapack,IE's blast furnace steel (iron and coke),rule 1
 tfmg,tfmg:firebox,vat and furnace heater,block,-,vat and furnace heater,,,,cut,datapack,create:blaze_burner (the heat ladder),rule 1
 tfmg,tfmg:casting_basin,TFMG casting,block,-,TFMG casting,,,,cut,datapack,Tinkers casting table and basin,rule 1
 tfmg,tfmg:*chemical_vat,chemical vat multiblock,block,-,chemical vat multiblock,,,,cut,datapack,create:basin with create:mechanical_mixer (reagents are mixed in basins),rule 1
@@ -1334,9 +1334,9 @@ tfmg,tfmg:*fluid_valve,"material pipes, tanks, pumps and valves",block,-,stat ti
 tfmg,tfmg:*mechanical_pump,"material pipes, tanks, pumps and valves",block,-,stat tier,,,,cut,datapack,"create:fluid_pipe, create:fluid_tank, create:mechanical_pump",rule 2: Create's pipes carry every fluid; the hot-fluid machines they served are cut
 tfmg,tfmg:*smart_fluid_pipe,"material pipes, tanks, pumps and valves",block,-,stat tier,,,,cut,datapack,"create:fluid_pipe, create:fluid_tank, create:mechanical_pump",rule 2: Create's pipes carry every fluid; the hot-fluid machines they served are cut
 tfmg,tfmg:industrial_pipe,Industrial Pipe,item,1,cast iron (Act 1),exile:workbench,engineering,5,keep,none,,kept as the smokestack component
-tfmg,tfmg:blast_furnace_*,TFMG blast furnace (steel from crushed iron and flux),block,-,TFMG blast furnace (steel from crushed iron and flux),,,,cut,datapack,alloyed steel in the superheated mixer; Tinkers foundry alloying (gear family),rule 1
-tfmg,tfmg:rusted_blast_furnace_*,blast furnace decor,block,-,blast furnace decor,,,,cut,datapack,alloyed steel in the superheated mixer,rule 1
-tfmg,tfmg:blast_stove,blast furnace hot air,block,-,blast furnace hot air,,,,cut,datapack,alloyed steel in the superheated mixer,rule 1
+tfmg,tfmg:blast_furnace_*,TFMG blast furnace (steel from crushed iron and flux),block,-,TFMG blast furnace (steel from crushed iron and flux),,,,cut,datapack,IE's blast furnace steel (iron and coke); Tinkers foundry alloying (gear family),rule 1
+tfmg,tfmg:rusted_blast_furnace_*,blast furnace decor,block,-,blast furnace decor,,,,cut,datapack,IE's blast furnace steel (iron and coke),rule 1
+tfmg,tfmg:blast_stove,blast furnace hot air,block,-,blast furnace hot air,,,,cut,datapack,IE's blast furnace steel (iron and coke),rule 1
 tfmg,tfmg:firebox,vat and furnace heater,block,-,vat and furnace heater,,,,cut,datapack,create:blaze_burner (the heat ladder),rule 1
 tfmg,tfmg:casting_basin,TFMG casting,block,-,TFMG casting,,,,cut,datapack,Tinkers casting table and basin,rule 1
 tfmg,tfmg:*chemical_vat,chemical vat multiblock,block,-,chemical vat multiblock,,,,cut,datapack,create:basin with create:mechanical_mixer (reagents are mixed in basins),rule 1
@@ -1719,7 +1719,7 @@ alloyed,alloyed:bronze_casing,Bronze Casing,block,3,bronze on stripped wood,crea
 alloyed,alloyed:bronze_encased_*,Bronze encased shafts and cogwheels,block,3,bronze casing,,engineering,15,keep,none,,"casing look, same Create parts"
 alloyed,alloyed:bronze_bell,Bronze Bell,block,3,bronze,,construction,15,keep,none,,
 alloyed,alloyed:*steel*,"Steel decor (bars, catwalks, sheet metal, doors, fence, scaffolding, ladder)",block,4,steel (Act 4),,construction,22,keep,none,,the one steel decor set
-alloyed,alloyed:steel_ingot,Steel Ingot,item,4,"iron with coke in a superheated mixer (Fe + C), or the Tinkers foundry",create:mechanical_mixer,smithing,22,recipe,datapack,,canonical steel; Blazing heat
+alloyed,alloyed:steel_ingot,Steel Ingot,item,4,"iron with coke in IE's blast furnace (Fe + C), or the Tinkers foundry",immersiveengineering:blast_furnace,smithing,22,recipe,datapack,,"canonical steel; the superheated-mixer recipe is cut (#797, #998)"
 alloyed,alloyed:steel_nugget,,item,4,steel,,,,keep,none,,canonical
 alloyed,alloyed:steel_block,,item,4,steel,,,,keep,none,,canonical
 alloyed,alloyed:steel_sheet,,item,4,steel,,,,keep,none,,canonical

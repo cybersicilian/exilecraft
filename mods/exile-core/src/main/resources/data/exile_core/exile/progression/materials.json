@@ -460,7 +460,8 @@
       "act": 4,
       "change": "recipe",
       "skill": "smithing",
-      "level": 22
+      "level": 22,
+      "station": "immersiveengineering:blast_furnace"
     },
     {
       "id": "alloyed:steel_knife",

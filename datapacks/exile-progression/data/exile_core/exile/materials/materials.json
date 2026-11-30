@@ -380,7 +380,7 @@
       "formula": "Fe with about 1% C",
       "act": "4",
       "heat": "Blazing",
-      "source": "Smeltery foundry, superheated mixing",
+      "source": "IE's blast furnace (iron and coke), Smeltery foundry",
       "tinkers": "The backbone tool metal",
       "forging": "Quench and temper; folds into Damascus"
     },
@@ -619,23 +619,6 @@
       "result": "alloyed:bronze_ingot",
       "count": 4,
       "heat": "heated"
-    },
-    {
-      "id": "steel",
-      "recipe_id": "alloyed:mixing/steel_ingot",
-      "ingredients": [
-        {
-          "tag": "c:ingots/iron",
-          "count": 1
-        },
-        {
-          "tag": "c:coal_coke",
-          "count": 1
-        }
-      ],
-      "result": "alloyed:steel_ingot",
-      "count": 1,
-      "heat": "superheated"
     }
   ]
 }
