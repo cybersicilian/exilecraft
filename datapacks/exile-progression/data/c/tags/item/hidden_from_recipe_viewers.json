@@ -28494,26 +28494,6 @@
       "required": false
     },
     {
-      "id": "enhancedcelestials:meteor",
-      "required": false
-    },
-    {
-      "id": "enhancedcelestials:space_moss_block",
-      "required": false
-    },
-    {
-      "id": "enhancedcelestials:space_moss_bug_spawn_egg",
-      "required": false
-    },
-    {
-      "id": "enhancedcelestials:space_moss_carpet",
-      "required": false
-    },
-    {
-      "id": "enhancedcelestials:space_moss_grass",
-      "required": false
-    },
-    {
       "id": "eternalnether:corpor_spawn_egg",
       "required": false
     },

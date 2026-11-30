@@ -269,6 +269,10 @@ file = "config/deeperdarker-common.toml"
 hash = "2a2d7a4d5939e4c5c6d6b634119c225920d78a5ebf8f114d2ef552d3ced7d25c"
 
 [[files]]
+file = "config/defaultoptions/extra/config/betterclouds-v1.json"
+hash = "335a610c1cb42f5db0af87ca296425d0e2621f8761826d7094c1aa7bb5cf59e5"
+
+[[files]]
 file = "config/defaultoptions/extra/config/iris.properties"
 hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
@@ -1508,8 +1512,18 @@ hash = "1045ba1bb46eb77e2fea9be04268c2c73c161b94f3bceddbd4c3dbff1c0bf555"
 metafile = true
 
 [[files]]
-file = "mods/enhanced-celestials.pw.toml"
-hash = "e50f87650e3a5becf3cd1772e8053a8bc04c48859a6fa814e75e6c71eaa87e6c"
+file = "mods/enhanced-celestials-2-core.pw.toml"
+hash = "d8f6c0e0e7c3477ce3f193f7e6cf6e1512b1bb3239c119b3cc0866f18ac6a16c"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-celestials-2-default-lunar-events.pw.toml"
+hash = "631b478954b07af5f974eac7a56bb7fb9cea2454fda79a1d3b8cfff0f5db27cf"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-celestials-2-shader-support.pw.toml"
+hash = "b1cf7e45691a1ea4f5b176949acd598e6879e2bfa51fb05eaee5fe7ea74a9c30"
 metafile = true
 
 [[files]]
