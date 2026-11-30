@@ -277,6 +277,7 @@ Added 2026-11-29 from Part 8 of `docs/inspiration/2026-11-29-games-and-mods.md` 
 
 | Mod | Slug | Version | License | Notes |
 |---|---|---|---|---|
+| Chalk | `chalk-mod` | 2.0.4 | MIT | Both sides (#877). Marks, arrows and symbols on any block face, glowing with glow ink: notes friends leave each other (idea 11). Act 0: one stick from calcite or the Wake's chalk stone in the grid (our recipe), dyed by any dye; the chalk box carries eight. Create-cardboard box recipe off; coloured 1.x sticks hidden. Ledger: decor |
 | Supplementaries | `supplementaries` | 1.21.1-4.1.4 | LicenseRef-Supplementaries-Team-License | Sacks, safes, cannon, slingshot, globe and redstone cut by config |
 | Bedspreads | `bedspreads` | 7.0.0+1.21.1 | LGPL-3.0-or-later | Both sides (Ian's list, 2026-11-29). A banner's pattern laid over a bed in the grid, taken back by crafting the bed alone |
 | Amendments | `amendments` | 1.21-2.3.1 | LicenseRef-Supplementaries-Team-License-1.1 |  |

@@ -2370,3 +2370,10 @@ update). One call per mod; each names the mod's one verb.
    and no rows. Its mixin targets vanilla's `Spider` class, so cave spiders and any modded spider that extends it climb
    too; mobs with their own classes keep their own movement. Defaults kept. What would end the trial: its 3D path
    finder costing server ticks where spiders crowd (spawners, the Splinter Matriarch's brood), checked at #672.
+7. **Chalk (#877): keep, Act 0.** Verb: marks on any block face, notes friends leave each other (idea 11). The stick
+   comes from calcite or the Wake's chalk stone (`exile_wilderness:chalk`), one for one in the grid: our recipe takes
+   both, so the Chalk Downs feed it as the inspiration wave asked. The chalk box stays (it carries eight sticks and
+   draws from them); its Create-cardboard recipe is a second recipe for one output (rule 1) and is off. Chalk 2 dyes
+   the one stick by component, so the sixteen coloured 1.x sticks and mark blocks are hidden (kept only so old worlds
+   load). Its chest loot (a few sticks in villages and dungeons) stays: an Act 0 item. Supplementaries' blackboard
+   is a different job (a drawn picture on one block), so both stay.

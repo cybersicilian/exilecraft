@@ -875,6 +875,11 @@ hash = "dae8f38fa94bb1ce2108bf60fcce95eed3b5e9a3deb6759093a217e9b192f5ac"
 metafile = true
 
 [[files]]
+file = "mods/chalk-mod.pw.toml"
+hash = "22cd04474139e8f968068be7e9b3f02d2ce1a56b9d701fb309c069ed617723cc"
+metafile = true
+
+[[files]]
 file = "mods/chat-heads.pw.toml"
 hash = "80455b28c3010ad153ccabc2998cb445b9854b26b386628243a9c8160b8d7e8e"
 metafile = true

@@ -1647,6 +1647,277 @@
       "station": "chipped:carpenters_table"
     },
     {
+      "id": "chalk:amber_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:aqua_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:beige_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:black_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:black_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:blue_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:blue_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:brown_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:brown_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:chalk",
+      "act": 0,
+      "change": "recipe",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "chalk:chalk_box",
+      "act": 0,
+      "change": "keep",
+      "skill": "construction",
+      "level": 1,
+      "station": "exile_core:crafting_stump"
+    },
+    {
+      "id": "chalk:chalk_box_glowing",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "chalk:coral_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:cyan_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:cyan_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:dye_depot_chalks",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:forest_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:ginger_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:gray_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:gray_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:green_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:green_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:indigo_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:light_blue_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:light_blue_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:light_gray_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:light_gray_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:lime_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:lime_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:magenta_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:magenta_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:maroon_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:mint_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:navy_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:olive_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:orange_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:orange_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:pink_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:pink_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:purple_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:purple_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:red_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:red_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:rose_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:slate_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:tan_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:teal_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:verdant_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:white_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:white_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:yellow_chalk",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "chalk:yellow_chalk_mark",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "chipped:acacia_barrel",
       "act": 0,
       "change": "keep",

@@ -2,6 +2,30 @@
   "family": "decor",
   "about": "Building blocks and furniture. Each mod brings one verb: Handcrafted furnishes, Macaw's fills the pieces Handcrafted lacks, Chipped varies a block's look, Chisels & Bits carves it, FramedBlocks shapes a frame that copies any look, Copycats+ puts a look on a working Create part, Every Compat completes every wood, and the Create addons dress Create's metals and parts. Most are sinks: they end in rooms (exile_core:home counts them through exile/furniture/<mod>.json).",
   "mods": {
+    "chalk": {
+      "name": "Chalk",
+      "subsystems": {
+        "marks": {
+          "name": "Chalk marks on any face",
+          "pillar": "explore",
+          "act": 0,
+          "role": "Arrows, symbols and glowing marks drawn on any block face: the way friends mark mines, routes and warnings for each other, made from the soft stone of the first act.",
+          "takes": [
+            {
+              "from": "minecraft:terrain",
+              "via": "material",
+              "what": "calcite, or the Wake's chalk stone"
+            },
+            {
+              "from": "minecraft:workshop",
+              "via": "gate",
+              "what": "the stick and the box in the grid"
+            }
+          ],
+          "leaf": "marks in the world: a verb, not a resource"
+        }
+      }
+    },
     "bedspreads": {
       "name": "Bedspreads",
       "subsystems": {
