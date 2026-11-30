@@ -172,6 +172,20 @@ After loose items, a hauler has two more jobs:
 
 The tuff golem's carry duty (`automata/Porter`) stays as it is in this pass.
 
+Built in #691 (`exile_command` `role/work/Hauler`, `compat/CoreWork.crates`/`takeOut`/`fill`; Core's
+`WorkCrates.near`; test `role/CrateHaulGameTest`). What landed, and the defaults it took:
+
+- A hauler takes the first job it finds, in this order: a loose item, an *out* crate that holds anything, then an *in*
+  crate short of a stack of its sample that the stores can top up. Crates count only within 24 blocks of the hauler
+  and inside a town. Each crate is claimed while a hauler is on its way, so two don't go for the same one.
+- An *out* crate is emptied a stack per trip, into the stores round home (else the town's centre). An *in* crate gets
+  up to the stack it is short of, as much as the stores have, matched by item. A coin works as a sample like
+  anything else, so a crate sampled with copper keeps a worker's wages stocked.
+- Work Crates are not stores: only blocks tagged `exile_core:items_only` are, so a hauler never fills an *in* crate
+  from another crate or stores into one.
+- Not built: beside a crafting station, the *out* crate's sample naming the *in* crate's needs. That comes with the
+  crafting stations (#693).
+
 ## Feedback
 
 Everything is shown in the world (`feedback.md`):
