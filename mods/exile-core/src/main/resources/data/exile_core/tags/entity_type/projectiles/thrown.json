@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#exile_core:projectiles/polearms",
+    {
+      "id": "tconstruct:thrown_tool",
+      "required": false
+    }
+  ]
+}

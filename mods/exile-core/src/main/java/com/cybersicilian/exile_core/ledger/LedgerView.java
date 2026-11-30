@@ -172,6 +172,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
             CompoundTag k = new CompoundTag();
             int lvl = p.level(s);
             k.putString("id", s.id());
+            k.putString("area", s.area().id());   // a data skill registers on the client from this
             k.putInt("level", lvl);
             k.putLong("xp", p.xp(s));
             k.putLong("from", XpCurve.xpForLevel(lvl));
@@ -438,8 +439,12 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         ListTag sl = t.getList("skills", Tag.TAG_COMPOUND);
         for (int i = 0; i < sl.size(); i++) {
             CompoundTag k = sl.getCompound(i);
-            Skill s = Skill.byId(k.getString("id")).orElse(null);
-            if (s == null) continue;
+            Skill s;
+            try {
+                s = Skill.of(k.getString("id"), Skill.Area.byId(k.getString("area")));
+            } catch (IllegalArgumentException bad) {
+                continue;
+            }
             List<Bonus> bonuses = new ArrayList<>();
             ListTag bl = k.getList("bonuses", Tag.TAG_COMPOUND);
             for (int j = 0; j < bl.size(); j++) bonuses.add(new Bonus(bl.getCompound(j).getString("text"), bl.getCompound(j).getString("value")));

@@ -43,7 +43,7 @@ public final class SkillEffects {
         if (event.getEntity() instanceof ServerPlayer victim) {
             // Armour efficiency: up to +30% of the armour's own share of protection, scaled by how armoured you are.
             double armor = Math.min(1.0, victim.getArmorValue() / 20.0);
-            amount *= (float) (1.0 - 0.5 * armor * ExileSkills.bonus(victim, "defense.armor_efficiency"));
+            amount *= (float) (1.0 - 0.5 * armor * ExileSkills.bonus(victim, "sentinel.armor_efficiency"));
         }
         event.setAmount(amount);
     }

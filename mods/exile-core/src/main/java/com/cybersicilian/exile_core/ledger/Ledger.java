@@ -82,21 +82,25 @@ public final class Ledger {
     }
 
     /** Server to client: XP just given to a skill, with the multiplier it was given at, for the HUD ticker. */
-    public record Gain(int skill, long amount, int level, float fraction, float multiplier, boolean leveled)
+    /** A skill gain, by skill id and area, so a client learns a data skill (a niche one) from its first gain. */
+    public record Gain(String skill, String area, long amount, int level, float fraction, float multiplier, boolean leveled)
             implements CustomPacketPayload {
         public static final Type<Gain> TYPE = new Type<>(id("ledger_gain"));
         public static final StreamCodec<FriendlyByteBuf, Gain> CODEC = StreamCodec.of(
                 (buf, g) -> {
-                    buf.writeVarInt(g.skill);
+                    buf.writeUtf(g.skill);
+                    buf.writeUtf(g.area);
                     buf.writeVarLong(g.amount);
                     buf.writeVarInt(g.level);
                     buf.writeFloat(g.fraction);
                     buf.writeFloat(g.multiplier);
                     buf.writeBoolean(g.leveled);
                 },
-                buf -> new Gain(buf.readVarInt(), buf.readVarLong(), buf.readVarInt(), buf.readFloat(), buf.readFloat(), buf.readBoolean()));
+                buf -> new Gain(buf.readUtf(), buf.readUtf(), buf.readVarLong(), buf.readVarInt(), buf.readFloat(),
+                        buf.readFloat(), buf.readBoolean()));
 
-        public Skill skillEnum() { return Skill.values()[Math.floorMod(skill, Skill.values().length)]; }
+        /** The skill gained, registered on this side if it is new here. */
+        public Skill skillOf() { return Skill.of(skill, Skill.Area.byId(area)); }
 
         @Override
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -266,7 +270,7 @@ public final class Ledger {
         long from = com.cybersicilian.exile.rules.XpCurve.xpForLevel(level);
         long to = level >= com.cybersicilian.exile.rules.XpCurve.MAX_LEVEL ? from : com.cybersicilian.exile.rules.XpCurve.xpForLevel(level + 1);
         float fraction = to == from ? 1f : (float) (xp - from) / (to - from);
-        ToClient.send(player, new Gain(skill.ordinal(), amount, level, fraction, (float) d.multiplier(), leveled));
+        ToClient.send(player, new Gain(skill.id(), skill.area().id(), amount, level, fraction, (float) d.multiplier(), leveled));
         if (leveled) syncHud(player, false);
     }
 
@@ -297,7 +301,7 @@ public final class Ledger {
                 Skill s = Skill.byId(arg).orElse(null);
                 ok = s != null && SkillTable.constellation(s).map(con -> p.makeLegendary(s, con)).orElse(false);
                 said = Component.translatable(ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary",
-                        Component.translatable("exile_core.skill." + arg));
+                        SkillTable.name(arg));
             }
             case PIN -> {
                 var lp = com.cybersicilian.exile_core.leads.ExileLeads.of(player);

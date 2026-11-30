@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 /**
  * XP and calorie cost for breaking blocks, from {@code data/<ns>/exile/skill_xp/*.json}:
  * <pre>{ "skill": "mining", "entries": { "minecraft:stone": { "xp": 1, "calories": 2 }, "#minecraft:logs": { "skill": "logging", "xp": 4 } } }</pre>
+ * A {@code "skill"} may be a list: every skill named gets the whole award ({@code ["foraging", "alchemy"]}). 
  * A block id wins over a tag, and a tag wins over a {@code "fallback": true} tag (such as {@code #c:ores}, for ores no
  * file names), whatever order the files load in. A block with an {@code age} property (crops, colonies) pays only when
  * fully grown, so planting and breaking a seedling trains nothing. Blocks with no entry give no XP and cost the base
@@ -39,7 +40,27 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
     public static final SkillXpTable INSTANCE = new SkillXpTable();
     public static final double BASE_WORK_CALORIES = 1.0;
 
-    public record Award(Skill skill, double xp, double calories) {}
+    /** What breaking (or picking) pays: {@code xp} to each of {@code skills}, the first being the main one. */
+    public record Award(List<Skill> skills, double xp, double calories) {
+        public Award {
+            skills = List.copyOf(skills);
+            if (skills.isEmpty()) throw new IllegalArgumentException("an award trains at least one skill");
+        }
+
+        public Award(Skill skill, double xp, double calories) { this(List.of(skill), xp, calories); }
+
+        /** The main skill trained (the first named). */
+        public Skill skill() { return skills.get(0); }
+
+        public boolean trains(Skill s) { return skills.contains(s); }
+
+        /** Pays every skill; returns the XP given in all. */
+        public long pay(net.minecraft.server.level.ServerPlayer player) {
+            long given = 0;
+            for (Skill s : skills) given += ExileXp.award(player, s, xp);
+            return given;
+        }
+    }
 
     /** A picking award: paid when a right-click changes a block standing in {@code state} (property name to value). */
     public record Use(Map<String, String> state, Award award) {
@@ -68,11 +89,11 @@ public final class SkillXpTable extends SimpleJsonResourceReloadListener {
         files.forEach((file, json) -> {
             try {
                 JsonObject root = json.getAsJsonObject();
-                String fileSkill = root.has("skill") ? root.get("skill").getAsString() : "mining";
+                List<Skill> fileSkills = JsonTables.skills(root, "mining");
                 for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("entries").entrySet()) {
                     JsonObject o = e.getValue().getAsJsonObject();
-                    Skill skill = Skill.valueOf((o.has("skill") ? o.get("skill").getAsString() : fileSkill).toUpperCase(Locale.ROOT));
-                    Award a = new Award(skill, JsonTables.num(o, "xp", 0), JsonTables.num(o, "calories", BASE_WORK_CALORIES));
+                    List<Skill> skills = o.has("skill") ? JsonTables.skills(o, null) : fileSkills;
+                    Award a = new Award(skills, JsonTables.num(o, "xp", 0), JsonTables.num(o, "calories", BASE_WORK_CALORIES));
                     if (o.has("use")) {   // a picking award, by block id only
                         Map<String, String> state = new HashMap<>();
                         o.getAsJsonObject("use").entrySet().forEach(u -> state.put(u.getKey(), u.getValue().getAsString()));

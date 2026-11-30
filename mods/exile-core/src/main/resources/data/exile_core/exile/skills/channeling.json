@@ -1,7 +1,7 @@
 {
   "skill": "channeling",
   "area": "fight",
-  "trained_by": "Casting with staves, wands and tomes",
+  "trained_by": "Casting with staves, wands and tomes, and spellcraft circles",
   "stations": "None",
   "root": {
     "name": "Channeling",
@@ -63,45 +63,9 @@
           "level": 70
         },
         {
-          "id": "overchannel",
-          "name": "Overchannel",
+          "id": "beam",
+          "name": "Beam",
           "text": "hold a staff's cast past full to release it as a beam",
-          "level": 90
-        }
-      ]
-    },
-    {
-      "id": "healer",
-      "name": "Healer",
-      "nodes": [
-        {
-          "id": "mend",
-          "name": "Mend",
-          "text": "a healing cast on an ally's chosen limb",
-          "level": 15
-        },
-        {
-          "id": "radiance",
-          "name": "Radiance",
-          "text": "bolts that hit a foe mend allies standing near it",
-          "level": 30
-        },
-        {
-          "id": "aegis_ward",
-          "name": "Aegis Ward",
-          "text": "shield an ally's limb against its next hit",
-          "level": 50
-        },
-        {
-          "id": "triage",
-          "name": "Triage",
-          "text": "see allies' limb health through walls and mend at range",
-          "level": 70
-        },
-        {
-          "id": "rekindle",
-          "name": "Rekindle",
-          "text": "raise a downed ally once a fight",
           "level": 90
         }
       ]
@@ -138,6 +102,42 @@
           "id": "storm_within",
           "name": "Storm Within",
           "text": "cast mid-roll",
+          "level": 90
+        }
+      ]
+    },
+    {
+      "id": "spellwright",
+      "name": "Spellwright",
+      "nodes": [
+        {
+          "id": "palm",
+          "name": "Palm",
+          "text": "tap to skip a wand's next card and hold it for a later cast",
+          "level": 15
+        },
+        {
+          "id": "next_card",
+          "name": "Next Card",
+          "text": "see the cards left in a wand's deck and the one coming up",
+          "level": 30
+        },
+        {
+          "id": "field_shuffle",
+          "name": "Field Shuffle",
+          "text": "reorder a wand's deck at any campfire or bed, without the Arcana bench",
+          "level": 50
+        },
+        {
+          "id": "reprise",
+          "name": "Reprise",
+          "text": "when a deck runs out, its last card casts once more for free",
+          "level": 70
+        },
+        {
+          "id": "grand_deck",
+          "name": "Grand Deck",
+          "text": "a staff's full charge plays its whole deck at once",
           "level": 90
         }
       ]

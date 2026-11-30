@@ -4136,7 +4136,7 @@
       "id": "tconstruct:flint_shuriken",
       "act": 0,
       "change": "keep",
-      "skill": "polearms",
+      "skill": "throwing",
       "level": 1,
       "station": "exile:workbench"
     },
@@ -6035,7 +6035,7 @@
       "id": "tconstruct:quartz_shuriken",
       "act": 4,
       "change": "keep",
-      "skill": "polearms",
+      "skill": "throwing",
       "level": 22,
       "station": "exile:workbench"
     },

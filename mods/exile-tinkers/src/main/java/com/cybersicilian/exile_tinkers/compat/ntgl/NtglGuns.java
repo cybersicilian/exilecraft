@@ -32,6 +32,10 @@ import net.neoforged.neoforge.common.NeoForge;
  * NTGL present.
  */
 public final class NtglGuns implements GunAdapter, ItemFitter {
+    /** Seating a gun's fittings trains Gunsmithing (#548). */
+    @Override
+    public com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.GUNSMITHING; }
+
     private static final NtglGuns INSTANCE = new NtglGuns();
 
     private NtglGuns() {
