@@ -397,6 +397,35 @@ def fit_wither_reincarnated(d, idx):
         leaf="a fight: the Nether Star it drops reaches Act 7 through minecraft:bosses")}})
     return len(rows)
 
+# ---------------------------------------------------------------- DnT Ancient City Overhaul (bosses, #870)
+
+ACO = "mr_dungeons_andtavernsancientcityoverhaul"  # its mod id; its files are minecraft: and nova_structures: ones
+
+
+@fit(ACO, "dungeons-and-taverns-ancient-city-overhaul")
+def fit_ancient_city_overhaul(d, idx):
+    rows = [row(ACO, "mechanic:dnt_ancient_city_overhaul", "The ancient city, overhauled", "structure", 6,
+                "The deep dark, as vanilla's ancient city (Act 6, the Warden's arena)", change="worldgen",
+                mech="datapack", notes="Try. Verb: the Warden's city becomes a place to explore: houses, alarm "
+                "towers, archaeology rubble, a bigger centre. It replaces minecraft:ancient_city's structure, set and "
+                "pools. Its three city centres keep reinforced deepslate in their palettes (the Otherside portal "
+                "frame, Deeper and Darker); the frame's shape is a playtest check (#672)"),
+            row(ACO, "loot:nova_structures:*ancient_city*", "Its city chests, ice boxes, pots and rubble", "loot", 6,
+                "In the city", change="loot", mech="datapack", notes="Rebuilt by structure_loot.py at Act 6 by ring, "
+                "as vanilla's ancient city chests: its iron and diamond gear is gone (rule 6), emeralds are coins. "
+                "Also minecraft:chests/ancient_city_center and minecraft:archaelogy/ancient_city. Its copies of "
+                "Dungeons and Taverns' illager mansion tables are the ones the pack already rebuilds")]
+    W.write_ledger("bosses", rows, {ACO})
+    W.write_matrix("bosses", ACO, {"name": "DnT Ancient City Overhaul", "subsystems": {"ancient_city": sub(
+        "The ancient city, overhauled", "explore", 6,
+        "Vanilla's ancient city rebuilt bigger, with houses, alarm towers and archaeology rubble: Act 6's place to "
+        "explore around the Warden and the Otherside's portal.",
+        [take("minecraft:structures", "host", "it replaces the vanilla ancient city's pieces"),
+         take("deeperdarker:otherside", "place", "the portal frame in its centre opens the Otherside"),
+         take("lootr:per_player_loot", "host", "every chest is per player")],
+        leaf="a place to find: its loot is the act's own")}})
+    return len(rows)
+
 # ---------------------------------------------------------------- main
 
 
