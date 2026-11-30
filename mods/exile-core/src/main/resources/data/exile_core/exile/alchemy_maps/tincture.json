@@ -705,6 +705,38 @@
       "xp": 12
     },
     {
+      "id": "dwarfing_tonic",
+      "kind": "draught",
+      "x": -1.68,
+      "y": 12.46,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "grafting_tonic",
+      "kind": "draught",
+      "x": -10.15,
+      "y": 4.47,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "stunting_tonic",
+      "kind": "draught",
+      "x": 0.97,
+      "y": -11.04,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
+      "id": "debarking_tonic",
+      "kind": "draught",
+      "x": 4.64,
+      "y": -10.21,
+      "radius": 0.9,
+      "xp": 12
+    },
+    {
       "id": "wolfsbane_draught",
       "kind": "draught",
       "x": -6.32,

@@ -1575,6 +1575,42 @@
         "sunwort"
       ]
     },
+    "dwarfing_tonic": {
+      "kind": "draught",
+      "instant": "tree_shrink",
+      "act": 2,
+      "ingredients": [
+        "frostspine",
+        "bone_ash"
+      ]
+    },
+    "grafting_tonic": {
+      "kind": "draught",
+      "instant": "tree_species",
+      "act": 2,
+      "ingredients": [
+        "meadowsweet",
+        "earthworm"
+      ]
+    },
+    "stunting_tonic": {
+      "kind": "draught",
+      "instant": "tree_stop",
+      "act": 2,
+      "ingredients": [
+        "lichen",
+        "quicklime"
+      ]
+    },
+    "debarking_tonic": {
+      "kind": "draught",
+      "instant": "tree_strip",
+      "act": 2,
+      "ingredients": [
+        "cactus",
+        "pitcher_plant_fluid"
+      ]
+    },
     "wolfsbane_draught": {
       "kind": "draught",
       "instant": "cure_lycanthropy",

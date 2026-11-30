@@ -107,7 +107,8 @@ final class AlchemyInstants {
                     level.getGameTime() + CHUM_TICKS, false, false));   // the line bites fast (skills/Fishing reads it)
             case "stain_wash" -> { for (Stain s : Stain.values()) Stains.remove(player, s); }
             case "coral_bloom" -> bloomCoral(level, player.blockPosition(), (int) Math.ceil(r));
-            case "tree_deplete", "tree_mega", "tree_burgeon", "tree_harvest" -> {   // tree tonics (#809), drunk beside the roots
+            case "tree_deplete", "tree_mega", "tree_burgeon", "tree_harvest", "tree_shrink", "tree_species", "tree_stop",
+                 "tree_strip" -> {   // tree tonics (#809, #1128), drunk beside the roots
                 return TreeTonics.around(level, player.blockPosition(), (int) Math.ceil(r), action, player) > 0;
             }
             case "mirage" -> mirage(player);

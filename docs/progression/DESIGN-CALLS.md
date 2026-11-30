@@ -2906,11 +2906,14 @@ the measure of success is the curve.
 1. **The meter folds into the Ledger.** The Home spread's last line reads °C and humidity where you stood when the book
    opened, from Core's room or outdoor climate; its tooltip says indoors or out and the bee bands Complicated Bees
    reads there. No item: the meter is cut. Default (rule 1, one climate source).
-2. **Four tree tonics, not six.** Dynamic Trees 1.7.2 has four agents (burgeoning, mega, depletion, harvest); the
-   older shrink, change-species, stop-growth and strip agents don't exist, so no tonic is made for them (depletion
-   is stop growth). They sit on the tincture map at Act 2 (the old dendro row's act). Splashed, a tonic runs down a
-   trunk to roots up to 12 blocks below; drunk, it reaches every tree rooted within the instant's radius, eight at
-   most. Defaults.
+2. **Eight tree tonics.** Dynamic Trees 1.7.2 has four agents (burgeoning, mega, depletion, harvest), which the
+   first four tonics hand it. Ian (30 Nov, #1128): build the other four in Core (`compat/TreeWork`): **dwarfing**
+   (every branch one thinner, the thinnest tips gone), **grafting** (the tree becomes the species of the seed in the
+   pourer's off hand, same family only, so the branches stay valid: oak to apple oak, not birch), **stunting** (the
+   tree never grows again; its root is kept in a level list Dynamic Trees' soil update checks, so depletion slows a
+   tree and stunting stops it) and **debarking** (every branch strips to its family's stripped branch). All eight
+   sit on the tincture map at Act 2 (the old dendro row's act). Splashed, a tonic runs down a trunk to roots up to 12
+   blocks below; drunk, it reaches every tree rooted within the instant's radius, eight at most. Defaults.
 3. **A vanilla bee is the common species.** Scooped, it is a princess and drone of `complicated_bees:common`; the
    biome species come from the nests. Babies are left alone. Default; Ian may want biome species instead.
 

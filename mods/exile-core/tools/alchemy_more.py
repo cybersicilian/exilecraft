@@ -81,7 +81,7 @@ def add(eff, ing):
     eff("dowsing_draught", D, 1, ["rainleaf", "copperleaf"], "Dowsing draught",
         "Groundwater and springs show through the ground within 32 blocks", seconds=300, custom=True)
     eff("weatherglass_draught", D, 1, ["rainleaf", "starmoss"], "Weatherglass draught",
-        "Shows the next weather and how many days until the season turns", seconds=180, custom=True)
+        "The sky to come shows around you: drips before rain, a far rumble before a storm, glints of sun before it clears", seconds=180, custom=True)
     eff("lodestar_draught", D, 2, ["magnetite_dust", "sunwort"], "Lodestar draught",
         "Your bed and the place you last died show as stars on the horizon", seconds=480, custom=True)
     eff("mothlight_draught", D, 2, ["glow_berries", "honey"], "Mothlight draught",
@@ -231,6 +231,15 @@ def add(eff, ing):
         "Splash a tree: its soil is spent, so it grows no further", instant="tree_deplete")
     eff("harvest_tonic", D, 2, ["honey", "sunwort"], "Harvest tonic",
         "Splash a tree: it drops more fruit and seed for a while", instant="tree_harvest")
+    # Dynamic Trees 1.7 has no agent for these four, so Core works them itself (compat/TreeWork, Ian 30 Nov, #1128)
+    eff("dwarfing_tonic", D, 2, ["frostspine", "bone_ash"], "Dwarfing tonic",
+        "Splash a tree: it comes down a size, every branch thinner and its tips gone", instant="tree_shrink")
+    eff("grafting_tonic", D, 2, ["meadowsweet", "earthworm"], "Grafting tonic",
+        "Splash a tree holding a seed of its family in your off hand: it becomes that kind", instant="tree_species")
+    eff("stunting_tonic", D, 2, ["lichen", "quicklime"], "Stunting tonic",
+        "Splash a tree: it stops growing for good, just as it stands", instant="tree_stop")
+    eff("debarking_tonic", D, 2, ["cactus", "pitcher_plant_fluid"], "Debarking tonic",
+        "Splash a tree: the bark comes off its trunk and branches", instant="tree_strip")
 
     # -- transformations (forms/Forms.java, exile/forms/*.json; Ian 30 Nov 2026). The instants are the forms' own:
     # a form's "brew" is only ever taken by drinking it (a thrown Sanguine draught turns nobody), its "cure" either way.
