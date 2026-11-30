@@ -1924,7 +1924,8 @@ build them, and cuts the rest by data once the jar is in (`immersiveengineering`
    deep drill (Act 8) all mine ore that is not placed in the world (design call 6 above). **Recommend:** IE's core
    samples and excavator are the one vein system, with finite veins (`immersiveengineering-server.toml`, mineral vein
    depletion on), and Ore Excavation is cut; the deep drill stays as Act 8's endless nodes. Default applied: as
-   recommended, Ian to confirm.
+   recommended, Ian to confirm. Ore Excavation cut 2026-11-30 (#1043): every recipe removed, items hidden, its matrix
+   entry and machine XP gone; the jar leaves the pack.
 4. **Wire between buildings.** CA's connectors and overhead wire do it from Act 3; IE's coils do the same job (rule 1).
    (a) IE's coils are the one overhead wire from Act 3, made from the rolling mill's copper wire, and CA's connectors
    and overhead wire are cut (IE's first piece then opens at Act 3); (b) CA's stays and IE's coils, connectors and
@@ -2093,7 +2094,8 @@ cut or moved rows in the ledger; check_holes adds no hole.
    Diesel's liquid burner (Act 3) stay.
 3. **Endless base ore.** The four ore-stone extruding recipes (asurine, crimsite, ochrum, veridium) are off. At Act 8
    Oritech's deep drill is the copper and iron source; Ore Excavation keeps its zinc, lead and water veins, and its
-   copper and iron veins and drilling recipes are off. One endless source per ore.
+   copper and iron veins and drilling recipes are off. One endless source per ore. (Superseded 2026-11-30: Ore
+   Excavation is cut, #1043; zinc and lead come from IE's finite veins and exile-ores.)
 4. **Double jump.** Botania's Cirrus Amulet stays; Ars' jump ring is cut.
 5. **Void a fluid.** Ars' Evaporate glyph (Act 3) is the one; Neo Vitae's void sigil is cut. The Sigil of Suppression
    takes the Evaporate glyph on its pedestal where the void sigil was.

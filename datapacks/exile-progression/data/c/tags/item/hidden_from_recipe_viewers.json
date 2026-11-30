@@ -21438,6 +21438,30 @@
       "required": false
     },
     {
+      "id": "createoreexcavation:drill",
+      "required": false
+    },
+    {
+      "id": "createoreexcavation:drilling_machine",
+      "required": false
+    },
+    {
+      "id": "createoreexcavation:extractor",
+      "required": false
+    },
+    {
+      "id": "createoreexcavation:io_block",
+      "required": false
+    },
+    {
+      "id": "createoreexcavation:kinetic_input",
+      "required": false
+    },
+    {
+      "id": "createoreexcavation:multiblock",
+      "required": false
+    },
+    {
       "id": "createoreexcavation:netherite_drill",
       "required": false
     },
@@ -21451,6 +21475,18 @@
     },
     {
       "id": "createoreexcavation:raw_redstone",
+      "required": false
+    },
+    {
+      "id": "createoreexcavation:sample_drill",
+      "required": false
+    },
+    {
+      "id": "createoreexcavation:vein_atlas",
+      "required": false
+    },
+    {
+      "id": "createoreexcavation:vein_finder",
       "required": false
     },
     {

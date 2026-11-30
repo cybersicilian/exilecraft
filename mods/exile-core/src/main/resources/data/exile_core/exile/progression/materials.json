@@ -6607,51 +6607,33 @@
     },
     {
       "id": "createoreexcavation:drill",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createoreexcavation:drilling_machine",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createoreexcavation:extractor",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createoreexcavation:io_block",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createoreexcavation:kinetic_input",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createoreexcavation:multiblock",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createoreexcavation:netherite_drill",
@@ -6675,27 +6657,18 @@
     },
     {
       "id": "createoreexcavation:sample_drill",
-      "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55,
-      "station": "create:mechanical_crafter"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createoreexcavation:vein_atlas",
-      "act": 8,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 55,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "createoreexcavation:vein_finder",
-      "act": 8,
-      "change": "keep",
-      "skill": "exploration",
-      "level": 55,
-      "station": "exile:survey_desk"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "tfmg:accumulator",

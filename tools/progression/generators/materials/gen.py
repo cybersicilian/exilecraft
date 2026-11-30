@@ -48,7 +48,9 @@ J = {
     "createmadlab": load("createmadlab-3.2-1.21.1.json"),
     "createchromaticreturn": load("createchromaticreturn-1.0.1-neoforge-1.21.1.json"),
     "better_material": load("better_material-1.0.0-neoforge-1.21.1.json"),
-    "createoreexcavation": load("createoreexcavation-1.21-1.6.8.json"),
+    # cut (#1043): read while its jar is still indexed, so the rule can name every recipe
+    "createoreexcavation": load("createoreexcavation-1.21-1.6.8.json")
+    if os.path.exists(os.path.join(IDX, "createoreexcavation-1.21-1.6.8.json")) else {},
     "create_diamond_factory": load("create_diamond_factory-1.0.2-1.21.1-neoforge.json"),
     "create_mechanical_extruder": load("create_mechanical_extruder-1.21.1-2.2.2-6.0.10.json"),
 }
@@ -328,9 +330,11 @@ for i in ["nickel_ore", "deepslate_nickel_ore", "raw_nickel", "raw_nickel_block"
       repl=f"oritech:{i}", notes="nickel ore is Oritech's (ore pack); TFMG nickel worldgen off")
 for i in ["lithium_ore", "deepslate_lithium_ore", "raw_lithium", "raw_lithium_block", "crushed_raw_lithium"]:
     R(T, f"tfmg:{i}", "", "block", 3, "lithium ore", "cut", mech="config",
-      repl="chemlib:lithium from brine (evaporation tower)", notes="lithium comes from brine; TFMG lithium worldgen off")
+      repl="celestech:spodumene (crushed to chemlib:lithium_dust)",
+      notes="lithium comes from spodumene (Act 8, exile-ores); TFMG lithium worldgen off. Brine is #946")
 R(T, "tfmg:sulfur", "Sulfur", "block", 1, "sulfur deposit, Act 1 pick", "keep", skill="mining", mech="config",
-  notes="the Act 1 sulfur source until roasting sulfide ores frees sulfur (Core #86); world gen may absorb it")
+  notes="The Act 1 sulfur source (fumaroles add sulphur from Act 5). Roasting sulfide ores frees sulfur once the "
+        "Oritech roast line exists (#795, which also catches its SO2 for acid); world gen may absorb the deposit then (#947)")
 for g in ["tfmg:bauxite*", "tfmg:*_bauxite*", "tfmg:small_bauxite*", "tfmg:layered_bauxite"]:
     R(T, g, "Bauxite stone family", "block", 9, "aluminium", "cut", mech="config",
       repl="chemlib:aluminum from space ores (Act 9)", notes="no aluminium before Act 9; bauxite worldgen off")
@@ -604,40 +608,15 @@ mb = json.loads(json.dumps(J["create_mechanical_extruder"]["recipes"]["create_me
 mb["key"]["G"] = {"tag": "c:ingots/nickel"}
 put("create_mechanical_extruder/recipe/mechanical_brass_extruder.json", mb)
 
-# ---------------------------------------------------------------- Ore Excavation (Act 8, base metals only)
+# ---------------------------------------------------------------- Ore Excavation: cut (#1043, IE call 3)
 O = "createoreexcavation"
-R(O, "createoreexcavation:*", "Ore Excavation drills and multiblock", "block", 8,
-  "platinum (Act 8, Hardmode): endless veins wait for the End", "gate", station="create:mechanical_crafter",
-  skill="engineering", notes="veins are infinite (defaultInfinite) and limited to base metals")
-for i, repl in [("raw_diamond", "minecraft:diamond (Act 6 ore)"), ("raw_emerald", "none: emeralds are out"),
-                ("raw_redstone", "minecraft:redstone (Act 1 ore)"), ("diamond_drill", "createoreexcavation:drill"),
-                ("netherite_drill", "createoreexcavation:drill")]:
-    R(O, f"createoreexcavation:{i}", "", "item", 8, "cut", "cut", repl=repl,
-      notes="rule 2 for the drill tiers; veins are base metals only")
-R(O, "createoreexcavation:vein_finder", "Ore Vein Finder", "item", 8, "amethyst and an ender eye", "keep",
-  skill="exploration", station="exile:survey_desk")
-R(O, "createoreexcavation:vein_atlas", "Ore Vein Atlas", "item", 8, "map and book", "keep", skill="exploration",
-  station="exile:survey_desk")
-R(O, "mechanic:createoreexcavation_veins", "Endless veins", "mechanic", 8,
-  "copper, iron, zinc, lead and water only; tin when its ore exists", "recipe",
-  notes="coal, gold, nether gold, redstone, lapis, glowstone, quartz, diamond, emerald and netherite veins removed")
-drop = ["coal", "gold", "nether_gold", "redstone", "lapis", "glowstone", "quartz", "diamond", "hardened_diamond",
-        "emerald", "netherite"]
-for v in drop:
-    disable(f"createoreexcavation:ore_vein_type/{v}")
-    disable(f"createoreexcavation:drilling/{v}")
-for rid in ["createoreexcavation:crushing/redstone_crushing", "createoreexcavation:milling/redstone_milling",
-            "createoreexcavation:cutting/diamond_cutting", "createoreexcavation:cutting/emerald_cutting",
-            "createoreexcavation:diamond_drill", "minecraft:netherite_drill_smithing"]:
+R(O, "createoreexcavation:*", "Create: Ore Excavation (all content)", "item", "-", "Cut", "cut",
+  repl="immersiveengineering:excavator (finite mineral veins, Act 6); exile-ores for zinc and lead",
+  notes="#1043 (IE call 3): endless veins broke finite early and repeated IE's excavator, the one vein system. "
+        "Every recipe removed by rule; the mod leaves the pack")
+for rid in sorted(J.get("createoreexcavation", {}).get("recipes", {})):
     disable(rid)
-oe = J["createoreexcavation"]["recipes"]
-zv = json.loads(json.dumps(oe["createoreexcavation:ore_vein_type/zinc"]))
-zv.update({"icon": {"id": "tfmg:raw_lead", "count": 1}, "name": "{\"translate\":\"item.tfmg.raw_lead\"}",
-           "placement": {"salt": 902113377, "separation": 8, "spacing": 128}})
-put("createoreexcavation/recipe/ore_vein_type/lead.json", zv)
-zd = json.loads(json.dumps(oe["createoreexcavation:drilling/zinc"]))
-zd.update({"output": [{"id": "tfmg:raw_lead"}], "veinId": "createoreexcavation:ore_vein_type/lead"})
-put("createoreexcavation/recipe/drilling/lead.json", zd)
+disable("minecraft:netherite_drill_smithing")  # Ore Excavation shipped it in the minecraft namespace
 for rid in ["createoreexcavation:drilling_machine", "createoreexcavation:extractor"]:
     r = json.loads(json.dumps(oe[rid]))
     r["key"]["B"] = {"tag": "c:storage_blocks/platinum"}

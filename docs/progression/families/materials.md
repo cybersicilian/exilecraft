@@ -249,7 +249,8 @@ The full list is in `ledger/materials.csv` and in the generated `docs/progressio
 - Material scrap and auto tuff are cut.
 - Its override of `create:crushing/tuff` goes back to Create's own recipe. That is a request to create-core, below.
 
-**Ore Excavation:**
+**Ore Excavation:** cut 2026-11-30 (#1043, IE call 3): IE's excavator is the one vein system. The notes below are
+history.
 
 - Diamond and netherite drills → the steel drill.
 - Raw diamond and raw redstone → their ores.

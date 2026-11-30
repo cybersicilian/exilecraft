@@ -35,7 +35,6 @@
             {"from": "petrolsparts:friction_heater", "via": "host", "what": "a basin over a friction heater counts as Heated"},
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 5"},
             {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
-            {"from": "createoreexcavation:veins", "via": "material", "what": "raw iron, copper, zinc and lead from drilled veins go to crushing", "optional": true},
             {"from": "create_mechanical_extruder:extruder", "via": "material", "what": "extruded crimsite, asurine, ochrum and veridium go to crushing", "optional": true},
             {"from": "dndesires:stirling_engine", "via": "power", "what": "rotation from fuel at Act 1, before steam"}
           ]},

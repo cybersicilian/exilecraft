@@ -79,7 +79,6 @@ _A part of [matrix.md](../matrix.md), split there to stay under the size limit._
 | OK | `creategoggles:goggles` | `create:processing` | Create's goggles and brass sheets | 2 recipes, e.g. `#c:plates/brass`, `create:goggles` |
 | OK | `createharmonics:jukebox` | `create:processing` | brass, electron tubes, a precision mechanism, polished rose quartz | 7 recipes, e.g. `#c:ingots/brass`, `#c:plates/iron`, `create:andesite_alloy` |
 | OK | `createhorsepower:horse_crank` | `create:kinetics` | a cogwheel in the crank | `createhorsepower:horse_crank` (Act 0 into Act 1) |
-| OK | `createoreexcavation:veins` | `create:kinetics` | a mechanical drill and brass casing in the drilling machine | `createoreexcavation:drilling_machine` (Act 1 into Act 8) |
 | OK | `createrailwaysnavigator:navigator` | `create:trains` | railway casing, display board, precision mechanism | 10 recipes, e.g. `#c:ingots/zinc`, `#c:plates/copper`, `#c:plates/iron` |
 | OK | `delightfulcreators:kitchen` | `create:processing` | the mixer, spout and deployer recipes | 5 recipes, e.g. `#c:plates/iron`, `create:andesite_casing`, `create:shaft` |
 | OK | `delightfulcreators:kitchen` | `farmersdelight:kitchen` | the dishes and intermediates it automates | 100 recipes, e.g. `#c:crops/onion`, `#c:crops/tomato`, `#c:foods/cabbage` |

@@ -81,23 +81,10 @@
             {"from": "exile_core:skills", "via": "gate", "what": "Engineering 46"}
           ]}
       }
-    },
-    "createoreexcavation": {
-      "name": "Create: Ore Excavation",
-      "subsystems": {
-        "veins": {"name": "Endless ore veins", "pillar": "make", "act": 8,
-          "role": "Found, charted and drilled with rotation, its veins give endless iron, copper, zinc, lead and water: the Hardmode end of the finite rule for base metals.",
-          "takes": [
-            {"from": "create:kinetics", "via": "part", "what": "a mechanical drill and brass casing in the drilling machine", "items": ["create:mechanical_drill", "createoreexcavation:drilling_machine"]},
-            {"from": "chemlib:elements", "via": "material", "what": "a platinum block in the drilling machine and extractor"},
-            {"from": "alloyed:alloys", "via": "material", "what": "steel for the drill"},
-            {"from": "exile_core:stations", "via": "gate", "what": "the survey desk (vein finder and atlas)"},
-            {"from": "exile_core:finite", "via": "gate", "what": "endless veins wait for the End"}
-          ]}
-      }
     }
   },
   "excluded": {
+    "createoreexcavation": "Cut (#1043; IE call 3): endless veins break finite early and repeat IE's excavator, the one vein system (finite veins, Act 6); zinc and lead come from exile-ores. All its recipes are removed and its items hidden.",
     "createmetallurgy": "All content cut or merged: the foundry and casting go to the Tinkers smeltery and Create mixer, its steel, coke, dusts and tungsten into Alloyed, TFMG and ChemLib.",
     "createchromaticreturn": "All items merged into Create's own chromatic compound, refined radiance and shadow steel; its three rewritten mixer recipes make Create's items (create-core places them).",
     "createbb": "No longer in the pack: Broken Bad was removed (materials design call 3); reagents are ChemLib compounds, effects Exile Core flasks.",
