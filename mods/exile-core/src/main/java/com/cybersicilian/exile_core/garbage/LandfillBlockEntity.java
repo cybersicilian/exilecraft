@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.garbage;
 
+import com.cybersicilian.exile_core.keep.KeepsState;
+
 import com.cybersicilian.exile.rules.world.Landfill;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -9,8 +11,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 
-/** What is buried in one landfill: garbage and tailings counted in items, against the capacity its sink row sets. */
-public final class LandfillBlockEntity extends BlockEntity {
+/**
+ * What is buried in one landfill: garbage and tailings counted in items, against the capacity its sink row sets. What
+ * is buried travels on the item when it is broken (KeepsState), so breaking a full landfill never empties it.
+ */
+public final class LandfillBlockEntity extends BlockEntity implements KeepsState {
     private int garbage;
     private int tailings;
     private final IItemHandler handler = new Hopper();

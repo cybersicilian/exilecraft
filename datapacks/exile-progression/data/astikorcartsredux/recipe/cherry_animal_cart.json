@@ -8,8 +8,8 @@
     "r": {
       "tag": "exile_core:cordage"
     },
-    "c": {
-      "tag": "c:ingots/copper"
+    "i": {
+      "tag": "c:ingots/iron"
     },
     "w": {
       "item": "astikorcartsredux:wheel"
@@ -17,7 +17,7 @@
   },
   "pattern": [
     "prp",
-    "pcp",
+    "pip",
     "wpw"
   ],
   "result": {

@@ -1,0 +1,1724 @@
+{
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld by ring (wake Act 0, settling Act 1, frontier Act 3, hardlands Act 5, outlands Act 7).",
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_1.png"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_2.png"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_3.png"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_4.png"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/copper",
+          "expand": true
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:andesite_alloy"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/copper",
+          "expand": true
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "wake"
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_1.png"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_2.png"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "settling"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_3.png"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_4.png"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "settling"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/zinc",
+          "expand": true
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/tin",
+          "expand": true
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "settling"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:red_stained_glass_pane"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:green_stained_glass_pane"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blue_stained_glass_pane"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "settling"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 12
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "settling"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_1.png"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_2.png"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "frontier"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_3.png"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_4.png"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "frontier"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:black_and_white_film",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:film_frame_size": 56,
+                "exposure:film_frames": [
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_crates_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_crates_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_crates_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_1_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_1_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_1_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_2_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_2_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_2_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:black_and_white_film",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:film_frame_size": 56,
+                "exposure:film_frames": [
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_1_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_1_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_1_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_2_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_2_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_2_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_3_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_3_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_3_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_4_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_4_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_4_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "frontier"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:red_stained_glass_pane"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:green_stained_glass_pane"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blue_stained_glass_pane"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "frontier"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 10,
+                "max": 30
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "frontier"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.5
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "frontier"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_1.png"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_2.png"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "hardlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_3.png"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_4.png"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "hardlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:black_and_white_film",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:film_frame_size": 56,
+                "exposure:film_frames": [
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_crates_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_crates_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_crates_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_1_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_1_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_1_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_2_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_2_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_2_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:black_and_white_film",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:film_frame_size": 56,
+                "exposure:film_frames": [
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_1_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_1_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_1_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_2_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_2_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_2_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_3_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_3_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_3_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_4_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_4_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_4_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "hardlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:red_stained_glass_pane"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:green_stained_glass_pane"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blue_stained_glass_pane"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "hardlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 20,
+                "max": 60
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "hardlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "hardlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "hardlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_1.png"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_2.png"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "outlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_3.png"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:aged_photograph",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:photograph_frame": {
+                  "identifier": {
+                    "texture": "exposure:textures/exposure/shipwreck/ship_dock_4.png"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "outlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exposure:black_and_white_film",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:film_frame_size": 56,
+                "exposure:film_frames": [
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_crates_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_crates_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_crates_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_1_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_1_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_1_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_2_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_2_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_2_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exposure:black_and_white_film",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "exposure:film_frame_size": 56,
+                "exposure:film_frames": [
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_1_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_1_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_1_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_2_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_2_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/cargo_gold_2_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_3_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_3_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_3_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_4_r.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "red"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_4_g.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "green"
+                    }
+                  },
+                  {
+                    "identifier": {
+                      "texture": "exposure:textures/exposure/shipwreck/chromatic/deck_sunset_4_b.png"
+                    },
+                    "type": "black_and_white",
+                    "extra_data": {
+                      "color_channel": "blue"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "outlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:red_stained_glass_pane"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:green_stained_glass_pane"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blue_stained_glass_pane"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "outlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 30,
+                "max": 80
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "outlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.8
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "outlands"
+          ],
+          "default": false
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.2
+        },
+        {
+          "condition": "exile_wilderness:ring",
+          "rings": [
+            "outlands"
+          ],
+          "default": false
+        }
+      ]
+    }
+  ]
+}

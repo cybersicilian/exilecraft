@@ -237,6 +237,30 @@
     {
       "id": "hybrid_birds:seagull",
       "required": false
+    },
+    {
+      "id": "spawn:hamster",
+      "required": false
+    },
+    {
+      "id": "spawn:iguana",
+      "required": false
+    },
+    {
+      "id": "spawn:booby",
+      "required": false
+    },
+    {
+      "id": "spawn:dodo",
+      "required": false
+    },
+    {
+      "id": "species:birt",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:sporeling",
+      "required": false
     }
   ]
 }

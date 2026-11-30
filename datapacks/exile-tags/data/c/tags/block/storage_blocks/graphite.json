@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "pantographsandwires:graphite_block",
+      "required": false
+    }
+  ]
+}

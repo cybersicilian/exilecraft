@@ -11,6 +11,7 @@ import glob, json, os, re
 from collections import defaultdict
 from types import SimpleNamespace
 import build
+import recipe_rules
 
 ROOT = build.ROOT
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
@@ -89,6 +90,11 @@ def load(idxdir):
         else:
             recipes[r] = j
             touched[r] = j
+    rules = recipe_rules.load()
+    disabled |= rules.remove.exact     # removed by a rule, whether or not the index knows the recipe
+    for r in rules.drop(recipes):
+        disabled.add(r)
+        touched.pop(r, None)
 
     def resolve(tag, seen=None):
         seen = seen or set()

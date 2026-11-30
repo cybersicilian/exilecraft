@@ -8,8 +8,8 @@
 	destructiveDiveBomb = false
 
 [drygmy_production]
-	# no Source reaches a jar until the Resonance Bridge (#382); the Drygmy is Act 7
-	drygmyManaCost = 0
+	# Ars' own cost: pipes fill Source jars (#384, #509); the Drygmy is Act 7
+	drygmyManaCost = 1000
 
 [item]
 	# caster tomes are cut; Iron's scrolls are the loot spells

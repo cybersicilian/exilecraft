@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:chest",
+  "random_sequence": "artifacts:inject/chests/underwater_ruin_big",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -21,7 +24,27 @@
         },
         {
           "type": "minecraft:loot_table",
+          "value": "artifacts:items/superstitious_hat"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/lucky_scarf"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/fire_gauntlet"
+        },
+        {
+          "type": "minecraft:loot_table",
           "value": "artifacts:items/cross_necklace"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/power_glove"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/cloud_in_a_bottle"
         },
         {
           "type": "minecraft:loot_table",
@@ -30,7 +53,5 @@
       ],
       "rolls": 1.0
     }
-  ],
-  "random_sequence": "artifacts:inject/chests/underwater_ruin_big",
-  "type": "minecraft:chest"
+  ]
 }

@@ -1,0 +1,227 @@
+{
+  "candlelight:beef_tartare": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "complex",
+    "group": "bread"
+  },
+  "candlelight:beef_wellington": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:beef_with_mushroom_in_wine_and_potatoes": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "candlelight:bolognese": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:chicken_alfredo": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:chicken_teriyaki": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "candlelight:chicken_with_vegetables": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "candlelight:chocolate_mousse": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:fillet_steak": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "candlelight:flower_crown": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "candlelight:harvest_plate": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "candlelight:lasagne": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:mushroom_soup": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:omelet": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:pasta_with_bolognese": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "candlelight:pasta_with_lettuce": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "candlelight:pasta_with_mozzarella": {
+    "calories": 300,
+    "carbs": 10,
+    "protein": 2,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "candlelight:pork_ribs": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:potroast": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:roastbeef_with_glazed_carrots": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:roasted_lamb_with_lettuce": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:salmon_on_white_wine": {
+    "calories": 150,
+    "carbs": 6,
+    "protein": 0,
+    "fat": 0,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "preserved"
+  },
+  "candlelight:tomato_mozzarella_salad": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "complex",
+    "group": "cooked"
+  },
+  "candlelight:tomato_soup": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "candlelight:tropical_fish_supreme": {
+    "calories": 450,
+    "carbs": 3,
+    "protein": 10,
+    "fat": 5,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked"
+  }
+}

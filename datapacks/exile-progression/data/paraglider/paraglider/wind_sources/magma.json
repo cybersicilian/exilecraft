@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "block": [
+        "minecraft:magma_block"
+      ]
+    },
+    {
+      "block": [
+        "alexscaves:primal_magma"
+      ],
+      "properties": {
+        "active": "true"
+      }
+    }
+  ],
+  "height": 4
+}

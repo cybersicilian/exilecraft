@@ -3,6 +3,7 @@ package com.cybersicilian.exile_commons;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.cybersicilian.exile_commons.economy.Market;
+import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.town.Transport;
 import com.cybersicilian.exile_commons.town.Transport.Kind;
@@ -80,4 +81,20 @@ class TransportTest {
         assertNull(link.building);
         assertEquals(48 * 0.95, Transport.deliver(link, 1_000), 1e-9);
     }
+    @Test
+    void surplusFoodMovesAcrossAThreeHundredBlockLinkWithSharedCapacity() {
+        Transport.Link link = Transport.open(UUID.randomUUID(), UUID.randomUUID(), 300,
+                ends(Tier.HAMLET, 0, false));
+        assertNotNull(link);
+        Market source = new Market(0), destination = new Market(0);
+        source.setStock("grain", 100);
+        source.setStock("produce", 100);
+        // a big destination, so its grain need alone outruns the trail's cargo (#29)
+        double moved = Transport.trade(link, source, 2, destination, 50, CommodityRegistry.defaults());
+        assertEquals(8 * 0.85, moved, 1e-9);
+        assertEquals(92, source.stock("grain"), 1e-9);
+        assertEquals(moved, destination.stock("grain"), 1e-9);
+        assertEquals(0, destination.stock("produce"), 1e-9, "cargo capacity is shared");
+    }
+
 }

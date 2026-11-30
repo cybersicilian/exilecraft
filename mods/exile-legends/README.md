@@ -16,6 +16,8 @@ job at world creation.
 | `memorial/` | 1 | Memorial stones and plaques carved with a chisel from nearby entries |
 | `storied/` | 2 | Maker's marks, deeds, earned names; the display case |
 | `folk/` | 3 | Townsfolk traits, likes, memories and ties; the Census Board; black moods (`/legends folk`) |
+| `family/` | 3 | Marriage by Betrothal Ring, household pregnancy, births through Commons' `Settlement.bear`, coming of age, and a family tree that outlives death (`exile_legends_family`). Rules in `FamilyRules` (#674) |
+| `talk/` | 3 | Sneak and use with an empty hand on a townsperson: a talk parchment whose options are data (`legends/talk.json`: id, order, conditions); the actions are in `TalkActions` (#674) |
 | `dead/` | 4 | Coffins, graves and tombs, headstones, shades of the unburied |
 | `roads/` | 5 | Travelling merchants who work circuits between linked towns (named, with a purse, goodwill and a half-day stay at each square; they replace the wandering trader), refugees and pilgrims; all drawn by Commons' folk renderer. Design: `docs/townsfolk-and-merchants.md` |
 | `raids/` | 6 | Raid bands with named leaders that learn a trick and return; lairs; trophies (`/legends raid`) |

@@ -139,7 +139,7 @@ public final class CommandNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("2")
+        event.registrar("3")
                 .playToClient(OpenView.TYPE, OpenView.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.open(msg)))
                 .playToClient(CloseView.TYPE, CloseView.CODEC, (msg, ctx) -> ctx.enqueueWork(ClientBridge::close))
                 .playToClient(Units.TYPE, Units.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> ClientBridge.units(msg)))

@@ -6,6 +6,7 @@ import com.cybersicilian.exile.rules.Kitchen;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.Cooking;
 import com.cybersicilian.exile_core.food.ExileFood;
+import com.cybersicilian.exile_core.skills.SkillPassives;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -100,7 +101,9 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
             Cue.spent(player);
             return;
         }
-        take(r, sources, false, rem -> player.getInventory().placeItemBackInInventory(rem));
+        List<ItemStack> used = new ArrayList<>();
+        take(r, sources, false, rem -> player.getInventory().placeItemBackInInventory(rem), used::add);
+        SkillPassives.spareOne(player, used, "cooking.waste");   // Cooking: less waste
         cooking = r.id();
         ticksLeft = (int) Math.ceil(Kitchen.cookSeconds(r.seconds(), kitchen, ExileFood.CFG) * 20);
         ticksTotal = Math.max(1, ticksLeft);
@@ -160,9 +163,14 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
     /**
      * Takes a recipe's ingredients from the sources, in order; with {@code simulate}, only checks they are all
      * there, counting each slot once across ingredients. Containers left behind (a milk bucket's bucket, a honey
-     * bottle's bottle) go to {@code remainders}.
+     * bottle's bottle) go to {@code remainders}; what was taken goes to {@code taken}.
      */
     static boolean take(KitchenRecipes.Recipe r, List<IItemHandler> sources, boolean simulate, Consumer<ItemStack> remainders) {
+        return take(r, sources, simulate, remainders, got -> {});
+    }
+
+    static boolean take(KitchenRecipes.Recipe r, List<IItemHandler> sources, boolean simulate, Consumer<ItemStack> remainders,
+                        Consumer<ItemStack> taken) {
         List<int[]> used = new ArrayList<>();   // {source, slot, count} already promised to an earlier ingredient
         for (KitchenRecipes.Ingredient ing : r.ingredients()) {
             int need = ing.count();
@@ -178,6 +186,7 @@ public final class CooksTableBlockEntity extends BlockEntity implements KeepsSta
                     if (simulate) used.add(new int[] {h, slot, n});
                     else {
                         ItemStack got = handler.extractItem(slot, n, false);
+                        taken.accept(got);
                         if (got.hasCraftingRemainingItem()) {
                             ItemStack rem = got.getCraftingRemainingItem();
                             for (int k = 0; k < got.getCount(); k++) remainders.accept(rem.copy());

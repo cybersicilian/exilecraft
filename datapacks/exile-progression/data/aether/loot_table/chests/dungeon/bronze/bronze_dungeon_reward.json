@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Aether, Act 5.",
+  "type": "minecraft:chest",
+  "random_sequence": "aether:chests/dungeon/bronze/bronze_dungeon_reward",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -9,9 +12,9 @@
         }
       ],
       "rolls": {
+        "type": "minecraft:uniform",
         "max": 1.0,
-        "min": 1.0,
-        "type": "minecraft:uniform"
+        "min": 1.0
       }
     },
     {
@@ -23,9 +26,9 @@
         }
       ],
       "rolls": {
+        "type": "minecraft:uniform",
         "max": 1.0,
-        "min": 1.0,
-        "type": "minecraft:uniform"
+        "min": 1.0
       }
     },
     {
@@ -37,38 +40,114 @@
         }
       ],
       "rolls": {
+        "type": "minecraft:uniform",
         "max": 2.0,
-        "min": 1.0,
-        "type": "minecraft:uniform"
+        "min": 1.0
       }
     },
     {
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:saddle",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 2
         },
         {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 2
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/cobalt",
+          "expand": true,
+          "weight": 2
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/cobalt",
+          "expand": true
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:saddle"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 4
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:nuggets/cobalt",
+          "expand": true,
+          "weight": 4
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 2.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "aether:zanite_gemstone",
-          "type": "minecraft:item",
           "weight": 3
         },
         {
-          "name": "aether:golden_amber",
           "type": "minecraft:item",
+          "name": "aether:golden_amber",
           "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap"
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true
         },
         {
           "type": "minecraft:loot_table",
@@ -76,42 +155,114 @@
           "weight": 8
         },
         {
-          "name": "aether:sentry_stone",
-          "type": "minecraft:item"
+          "type": "minecraft:tag",
+          "name": "c:nuggets/cobalt",
+          "expand": true
         },
         {
-          "name": "aether:carved_stone",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "aether:sentry_stone"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "aether:carved_stone"
         }
       ],
       "rolls": {
+        "type": "minecraft:uniform",
         "max": 5.0,
-        "min": 3.0,
-        "type": "minecraft:uniform"
+        "min": 3.0
       }
     },
     {
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "name": "minecraft:arrow",
-          "type": "minecraft:item",
-          "weight": 2
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
+          "weight": 5
         },
         {
-          "name": "aether:sentry_stone",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ingots/steel",
+          "expand": true,
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "aether:sentry_stone"
         }
       ],
       "rolls": {
+        "type": "minecraft:uniform",
         "max": 15.0,
-        "min": 4.0,
-        "type": "minecraft:uniform"
+        "min": 4.0
       }
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 20,
+                "max": 60
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
@@ -119,37 +270,18 @@
           "functions": [
             {
               "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 5
-              }
+              "count": 1
             }
           ]
         }
-      ]
-    },
-    {
-      "rolls": 1,
-      "bonus_rolls": 0.0,
-      "entries": [
+      ],
+      "name": "exile_coins",
+      "conditions": [
         {
-          "type": "minecraft:item",
-          "name": "aether:zanite_gemstone",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
-            }
-          ]
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
         }
       ]
     }
-  ],
-  "random_sequence": "aether:chests/dungeon/bronze/bronze_dungeon_reward",
-  "type": "minecraft:chest"
+  ]
 }

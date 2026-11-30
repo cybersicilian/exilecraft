@@ -1,0 +1,30 @@
+{
+  "carrier": {
+    "item": "minecraft:bowl"
+  },
+  "ingredients": [
+    {
+      "tag": "c:foods/raw_beef"
+    },
+    {
+      "tag": "c:foods/raw_beef"
+    },
+    {
+      "tag": "c:foods/raw_beef"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:braised_beef"
+  },
+  "type": "kaleidoscope_cookery:pot"
+}

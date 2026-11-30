@@ -1,0 +1,21 @@
+{
+  "ingredients": [
+    {
+      "tag": "minecraft:dirt"
+    },
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "tag": "minecraft:coals"
+    },
+    {
+      "tag": "c:sands"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "goety:detritus"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

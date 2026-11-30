@@ -361,51 +361,33 @@
     },
     {
       "id": "neovitae:blood_orb_apprentice",
-      "act": 5,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 30,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_orb_archmage",
-      "act": 8,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 55,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_orb_magician",
-      "act": 6,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 38,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_orb_master",
-      "act": 7,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 46,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_orb_transcendent",
-      "act": 9,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 65,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_orb_weak",
-      "act": 5,
-      "change": "hook",
-      "skill": "arcana",
-      "level": 30,
-      "station": "neovitae:ara_vitae"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "neovitae:blood_pearl",
@@ -3023,8 +3005,8 @@
     },
     {
       "id": "neovitae:sigil_void",
-      "act": 5,
-      "change": "recipe",
+      "act": -1,
+      "change": "cut",
       "skill": "arcana",
       "level": 30,
       "station": "ars_nouveau:enchanting_apparatus"

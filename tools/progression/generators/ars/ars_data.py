@@ -283,9 +283,8 @@ BOOK_UPGRADE = {
                               T("c:ingots/platinum"), T("c:ingots/platinum"), I("minecraft:nether_star"), I(f"{AN}:wilden_tribute"),
                               T("c:storage_blocks/source"), T("c:storage_blocks/source")],
 }
-# apparatus recipes edited in place: pedestal swaps and Source costs (no Source reaches a jar until the bridge)
+# apparatus recipes edited in place: pedestal swaps, and a Source cost where the pack's differs from Ars' (pipes fill
+# jars since #384, so spell writing and warp copying pay Ars' own costs again, #509)
 APPARATUS_EDIT = {
     "drygmy_charm": {"swap": {"c:gems/source": T("c:gems/certus_quartz")}, "once": True},  # Act 7
-    "warp_scroll_copy": {"source": 0},
-    "spell_write": {"source": 0},
 }

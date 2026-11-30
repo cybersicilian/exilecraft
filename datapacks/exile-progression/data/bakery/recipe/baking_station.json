@@ -1,0 +1,22 @@
+{
+  "key": {
+    "A": {
+      "item": "create:wheat_flour"
+    },
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "I": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "III",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "bakery:baker_station"
+  },
+  "type": "minecraft:crafting_shaped"
+}

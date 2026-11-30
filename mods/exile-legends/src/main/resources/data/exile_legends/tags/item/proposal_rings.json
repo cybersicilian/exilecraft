@@ -1,0 +1,6 @@
+{
+  "values": [
+    "exile_legends:betrothal_ring",
+    { "id": "exile_tinkers:ring", "required": false }
+  ]
+}

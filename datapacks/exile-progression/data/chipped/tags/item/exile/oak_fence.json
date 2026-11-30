@@ -1,10 +1,22 @@
 {
   "replace": true,
   "values": [
-    "mcwfences:oak_horse_fence",
-    "mcwfences:oak_picket_fence",
-    "mcwfences:oak_stockade_fence",
-    "mcwfences:oak_wired_fence",
+    {
+      "id": "mcwfences:oak_horse_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:oak_picket_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:oak_stockade_fence",
+      "required": false
+    },
+    {
+      "id": "mcwfences:oak_wired_fence",
+      "required": false
+    },
     "minecraft:oak_fence"
   ]
 }

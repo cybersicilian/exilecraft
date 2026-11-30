@@ -2,6 +2,19 @@
   "family": "magic",
   "about": "Iron's Spells is the pack's one combat-magic engine (schools open by act, scrolls written at the Arcana bench); Create: Enchantment Industry is Liquid Resonance and the Create machines that automate Apothic Enchanting and Apotheosis. Ars, Botania and Neo Vitae take Iron's schools as their reagent gates (magic-roots.md).",
   "mods": {
+    "farmers_spell": {
+      "name": "Farmer's Spell 'n Spell Book",
+      "subsystems": {
+        "gluttony": {"name": "The School of Gluttony and the arcane kitchen", "pillar": "magic", "act": 3,
+          "role": "A ninth school of food spells, and an arcane pot whose dishes take Iron's essences and the schools you know.",
+          "leaf": "meals and spells: its dishes are in the food table",
+          "takes": [
+            {"from": "irons_spellbooks:spells", "via": "host", "what": "the school, scrolls and casting"},
+            {"from": "farmersdelight:kitchen", "via": "part", "what": "the cooking pot, dough and sauces"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Cooking 15, Channeling"}
+          ]}
+      }
+    },
     "irons_spellbooks": {
       "name": "Iron's Spells 'n Spellbooks",
       "subsystems": {

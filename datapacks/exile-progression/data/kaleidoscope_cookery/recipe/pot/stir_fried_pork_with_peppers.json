@@ -1,0 +1,30 @@
+{
+  "carrier": {
+    "item": "minecraft:bowl"
+  },
+  "ingredients": [
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "item": "expandeddelight:chili_pepper"
+    },
+    {
+      "tag": "c:foods/raw_pork"
+    },
+    {
+      "tag": "c:foods/raw_pork"
+    },
+    {
+      "tag": "c:foods/raw_pork"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:stir_fried_pork_with_peppers"
+  },
+  "type": "kaleidoscope_cookery:pot"
+}

@@ -1,0 +1,22 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): removed trek:overworld/very_rare/floating_farm_large (duplicates; see the ledger's replaced_by).",
+  "placement": {
+    "frequency": 1,
+    "frequency_reduction_method": "default",
+    "salt": 98700004,
+    "separation": 48,
+    "spacing": 96,
+    "spread_type": "linear",
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "trek:overworld/very_rare/coves",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/very_rare/farm_island",
+      "weight": 1
+    }
+  ]
+}

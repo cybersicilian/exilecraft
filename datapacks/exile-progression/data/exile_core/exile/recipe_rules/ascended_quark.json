@@ -1,0 +1,10 @@
+{
+  "remove_outputs": [
+    "ascended_quark:phoenix_flamerang",
+    "ascended_quark:quicksoil_framed_glass",
+    "ascended_quark:quicksoil_framed_glass_pane",
+    "ascended_quark:skyroot_chest",
+    "ascended_quark:trapped_skyroot_chest",
+    "ascended_quark:valkyrie_pickarang"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "entity": "butterflies:chalkhill",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_hill",
+    "#c:is_plateau"
+  ],
+  "lore": "exile_core.bestiary.butterflies.chalkhill.lore",
+  "behaviour": "exile_core.bestiary.butterflies.chalkhill.behaviour"
+}

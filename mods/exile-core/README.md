@@ -59,7 +59,7 @@ window shrinks to the shop's offers, up to five rows, and scrolls past that.
 - **What sells** (`shop/ShopValues`): coins at face value; the merchant's "will buy" offers (by vanilla's trade, so
   stock, demand and XP apply); then registered `ShopValues.Buyer`s. Exile Commons registers `MarketBuyer`: its
   commodities (the market goods) **always sell, at the best rate** (Ian: "especially privileged"): each unit to the
-  town's market at its price when the player stands in a town that wants it (the Trade Post's rule: stock rises,
+  town's market at its price when the player stands in a town that wants it (the Export Post's rule: stock rises,
   the treasury pays), else at a traveller's cut (0.6 × base value). A merchant offer that pays less than the market
   is passed over. Market goods are tinted gold in the inventory and on the counter, with a "Market good" tooltip
   line; goods the merchant buys are green; counter goods nobody buys are red. Quotes come from the server
@@ -123,6 +123,10 @@ one per `Ammo.Kind`: **Ammo** (arrows and rockets, Curios slot `ammo`) and **Bul
 - **Refill:** opening an arrow rack or ammo crate (`refills` kind) tops up the worn slots of that kind first
   (`gear/AmmoRefills`, rules in exile-rules `AmmoRefill`): held slots take more of the same, then an empty slot takes
   what the store holds most of. Empty slots are filled through `AmmoSlots.Store.put`.
+- **Made goods** (`gear/Wares`): `Wares.make(item, count)` is a new stack as its maker hands it over. Anything that
+  hands out made goods in code (a relic forged on a tool, a shopkeeper's offer) asks here, not `new ItemStack`;
+  compat registers a `Maker` per kind (Exile Tinkers' `compat/TinkersWares` builds Tinkers tools from iron heads
+  and wood handles, so no tool is handed over as an empty shell).
 - **Turrets** (`defense/`): `TurretBlock` with a `Kind` and a `Launcher`; `TurretBlockEntity` re-aims every
   `Turrets.Profile.interval` ticks, picks the target (`Turrets.pick`: in range and sight, invaders and raiders first,
   then nearest), aims (`Turrets.aim`, low ballistic arc) and draws a round from the containers touching it.
@@ -193,6 +197,24 @@ What sits in a vanity place is drawn instead of the armour under it and gives no
 - Not checked in a client yet: the slot frames, the cloak's look (pattern side and mirroring), and how other players
   see it.
 
+## One stamina wheel (2026-11-29)
+
+Paragliders and ParCool spend from Exile Core's stamina meter (`stamina/Stamina`), so one bar covers sprinting,
+swimming, jumping, melee, gliding and parkour, and Agility's `agility.stamina_cost` discount applies to all of them.
+Both are soft dependencies (`compileOnly`; `-PwithMovement` adds them to the dev run).
+
+- `compat/movement/SharedWheel`: the bridge. Their units are scaled by 0.1 (a 1000-point Paraglider wheel is Exile's
+  100-point bar). A run-dry latch keeps a mod's "empty" state until the bar is full again, as Paraglider always did.
+  `Spend` is the client-to-server payload for ParCool's client-side costs; the server clamps it to the bar.
+- `compat/movement/ParagliderStamina`: a `@ParagliderPlugin` stamina factory; Paraglider finds it by annotation.
+  Its takes become spends on the server; its gives are refused (Exile regenerates); its wheel is hidden.
+- `compat/movement/ParCoolStamina`: ParCool's stamina type `exile_core:stamina` (selected in
+  `pack/config/parcool-server.toml`). It registers on ParCool's own mod bus, so Exile Core must load before ParCool
+  (`ordering="BEFORE"` in `neoforge.mods.toml`) and `ExileCompat` must call `ParCoolStamina.init`.
+- `assets/paraglider/lang/en_us.json`: the Deku Leaf is the Leaf Glider, Goddess Statues are Wayside Statues, and
+  their styles are Timber, Gilt and Flower.
+- Not checked in a game yet: the ParCool bus order, the glide drain and the hidden wheels.
+
 ## See-through portals ([#48](https://github.com/cybersicilian/friendsgiving-mc-27/issues/48))
 
 Every way into another dimension is a seamless, see-through Immersive Portals doorway: you see the far side and walk
@@ -252,6 +274,33 @@ and mods per station, with a default station for the rest. A recipe crafts only 
 (`exile_core:hand`, also any vanilla crafting menu, via `CraftingMenuStationMixin`) makes the recipes named for it
 plus any one-ingredient recipe nothing names. The vanilla crafting table no longer opens; it is a part, made on a stump.
 
+A few recipes belong to a skill, not their station: `data/<ns>/exile/recipe_skills/*.json` (`RecipeSkills`) names
+recipes (ids or globs) with a skill, a level and XP per craft. Below the level every station refuses them with a line
+saying what they need; at it they train that skill instead of the station's. Opt-in, recipe by recipe: the ledger's
+skill and level columns are not enforced here. Grafting (`fruitsdelight:graft/*`, Farming 10) is the first (#696).
+Picking pays too: a `"use"` entry in `exile/skill_xp` pays when a right-click changes a block in the named state
+(fruit on leaves, a ripe bush), and breaking it pays nothing.
+
+### Big grids (issue #700)
+
+The stump is one `StationKind` of the grid station block (`CraftingStumpBlock`, `CraftingStumpBlockEntity`; one block
+entity type for all). The others are the workbench (4x4, Act 1, made on a stump), the engineering bench (5x5, Act 4, a
+4x4 recipe made at the workbench) and the grand assembly table (6x6, Act 7, a 5x5 recipe made at the engineering
+bench). Each grows from its 2x2 by bought cells exactly as the stump does; cell costs per ring are in its station file
+(ring 4 silver, ring 5 gold, ring 6 diamond coins). Each also makes the smaller stations' recipes (`"also"`).
+
+Recipes up to 6x6 are `exile_core:shaped` (`GridShapedRecipe`: vanilla's shaped JSON with that type; NeoForge's
+pattern limit is raised to 6x6 in `CraftingRegistry.init`). A recipe's ring is its longer side
+(`StationAssignments.ring`); one too big for the station it was assigned to goes to the smallest station that fits it
+(`StationKind.forRing`), unless its file's station is big enough. EMI draws them on a `side` x `side` page per station
+(`StationPages.Grid.side`). `BigGridGameTest` covers parsing, routing and a placed workbench. Retooled third-party
+recipes come from `tools/progression/big_recipes.py`, which also writes each one's Create mechanical-crafting mirror.
+Not yet: multiblock caps, skill-level and part gates on rings 4-6, and drawn art (#723).
+
+## Recipe rules (2026-11-29)
+
+The pack removes recipes with rule files (`data/<ns>/exile/recipe_rules/**.json`: `remove`, `remove_types`, `remove_outputs`, `keep`), applied inside the recipe load by `mixin/RecipeManagerRulesMixin` and `crafting/rules/RecipeRuleFiles`; the matcher is `RecipeRules` in libs/exile-rules. Core's own file removes vanilla's brewing stand and cauldron (`RecipeRulesGameTest`). A rule beats a data pack file at the same id. Reference: [docs/recipe-rules.md](../../docs/recipe-rules.md).
+
 ## Resonance faces (issue #384, part of #382)
 
 Magic's vessels expose Liquid Resonance, so Create pipes, pumps, spouts and drains reach them (design:
@@ -298,4 +347,5 @@ recipe. The pattern for a new system:
 
 Pages so far: stations and the crafting stump (`StationPages`, including `Inlay`, buying the outer ring),
 pottery, the camp (fire lighting, salt pan, stockpiles), kitchen, guides, and alchemy (`AlchemyPages`: brews,
-finishes and `Salt`, a salt's turn of the map).
+finishes, `Salt`, a salt's turn of the map, and `Grind`, the mortar's grinding). Exile Tinkers adds knapping and a
+`Wear` page per hammerstone (its `hammer_uses`).

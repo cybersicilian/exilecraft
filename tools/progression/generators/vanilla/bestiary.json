@@ -211,11 +211,16 @@
   },
   "minecraft:zombie": {
     "kind": "monster",
+    "level": 3,
+    "weaknesses": ["fire"],
     "lore": "The dead walk at night and burn at dawn. They go for the villagers first and you second.",
     "behaviour": "Burns in sunlight, can turn the villagers it kills into zombie villagers, and breaks wooden doors on Hard; one that drowns becomes a drowned. Drops rotten flesh, and rarely copper, not iron."
   },
   "minecraft:skeleton": {
     "kind": "monster",
+    "level": 4,
+    "weaknesses": ["blunt"],
+    "resistances": ["piercing"],
     "lore": "Skeletons keep their bows long after they lose everything else. Their bones are the cheapest fertiliser there is.",
     "behaviour": "Shoots arrows from range, burns in sunlight, runs from wolves, and becomes a stray after freezing in powder snow. Drops bones, for bone meal and bone ash, and arrows; the bow it carries is the gear family's spawn equipment."
   },

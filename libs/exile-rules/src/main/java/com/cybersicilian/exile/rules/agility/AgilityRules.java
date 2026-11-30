@@ -14,9 +14,9 @@ import java.util.Optional;
 public final class AgilityRules {
     private AgilityRules() {}
 
-    /** The moves the bible names, in unlock order. */
+    /** The moves the bible names, in unlock order; FENCE_HOP is Jump Over Fences' hop (#670). */
     public enum Move {
-        ROLL, LEDGE_CLIMB, WALL_RUN, SLIDE, WALL_JUMP_CHAIN, AIR_DASH, ROPE_SWING, ROLL_CANCELS_FALL;
+        ROLL, LEDGE_CLIMB, FENCE_HOP, WALL_RUN, SLIDE, WALL_JUMP_CHAIN, AIR_DASH, ROPE_SWING, ROLL_CANCELS_FALL;
 
         public String id() { return name().toLowerCase(Locale.ROOT); }
 
@@ -36,6 +36,7 @@ public final class AgilityRules {
         return switch (move) {
             case ROLL -> cfg.rollLevel();
             case LEDGE_CLIMB -> cfg.ledgeClimbLevel();
+            case FENCE_HOP -> cfg.fenceHopLevel();
             case WALL_RUN -> cfg.wallRunLevel();
             case SLIDE -> cfg.slideLevel();
             case WALL_JUMP_CHAIN -> cfg.wallJumpChainLevel();
@@ -64,5 +65,14 @@ public final class AgilityRules {
     public static double staminaCost(double base, int armorPoints, double levelDiscount, AgilityConfig cfg) {
         double cost = base * (1 + Math.max(0, armorPoints) * cfg.armorCostPerPoint());
         return cost * (1 - Math.min(1, Math.max(0, levelDiscount)));
+    }
+
+    /** A grappling line's reach at Agility 1 and 99, as shares of the hook's own (#824); linear between. */
+    public static final double GRAPPLE_REACH_MIN = 0.5, GRAPPLE_REACH_MAX = 1.5;
+
+    /** How far a thrown grappling hook holds: half the hook's own reach at Agility 1, half again more at 99. */
+    public static double grappleReach(double base, int agilityLevel) {
+        double t = (Math.min(99, Math.max(1, agilityLevel)) - 1) / 98.0;
+        return base * (GRAPPLE_REACH_MIN + (GRAPPLE_REACH_MAX - GRAPPLE_REACH_MIN) * t);
     }
 }

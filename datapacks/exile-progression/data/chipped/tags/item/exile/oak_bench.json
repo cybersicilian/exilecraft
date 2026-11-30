@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "furniture:oak_bench",
-    "handcrafted:oak_bench"
+    {
+      "id": "furniture:oak_bench",
+      "required": false
+    },
+    {
+      "id": "handcrafted:oak_bench",
+      "required": false
+    }
   ]
 }

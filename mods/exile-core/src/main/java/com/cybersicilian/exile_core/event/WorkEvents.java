@@ -4,9 +4,16 @@ import com.cybersicilian.exile_core.carry.Carrying;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.data.PlayerData;
 import com.cybersicilian.exile_core.data.SkillXpTable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.TickTask;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
@@ -17,15 +24,41 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * right-click harvest (for claim mods), so a right-click harvest pays Farming XP and calories here exactly like
  * breaking the crop (#101). Listening at the lowest priority means a break or harvest that a claim mod cancels pays
  * nothing.
+ *
+ * <p>Picking pays too: right-clicking a block in a state its {@code "use"} entry names (fruit on Fruits Delight's
+ * leaves, a ripe berry bush) pays once the click has run and the block's state has changed, so a click that did
+ * nothing (a placed leaf, a sneak with an item in hand, a claim mod's refusal) pays nothing.
  */
 public final class WorkEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
         if (Carrying.moving(player)) return; // a lift, not a break (#298)
-        SkillXpTable.Award a = SkillXpTable.INSTANCE.forBlock(event.getState());
+        work(player, SkillXpTable.INSTANCE.forBlock(event.getState()));
+    }
+
+    /** The one work path: calories always, skill XP when the table names the block (also {@link HarvestEvents}). */
+    static void work(ServerPlayer player, SkillXpTable.Award a) {
         PlayerData data = ExileXp.of(player);
         data.calories().drain(a == null ? SkillXpTable.BASE_WORK_CALORIES : a.calories());
-        if (a != null) ExileXp.award(player, a.skill(), a.xp());
+        if (a != null) a.pay(player);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onUse(PlayerInteractEvent.RightClickBlock event) {
+        if (event.isCanceled() || event.getHand() != InteractionHand.MAIN_HAND) return;
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.isCreative()) return;
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        BlockPos pos = event.getPos().immutable();
+        BlockState before = level.getBlockState(pos);
+        SkillXpTable.Use use = SkillXpTable.INSTANCE.forUse(before);
+        if (use == null) return;
+        // the click runs after this event; tell() queues the check until the packet that carried it is done
+        MinecraftServer server = level.getServer();
+        server.tell(new TickTask(server.getTickCount(), () -> {
+            if (player.isRemoved() || level.getBlockState(pos) == before) return;
+            ExileXp.of(player).calories().drain(use.award().calories());
+            use.award().pay(player);
+        }));
     }
 }

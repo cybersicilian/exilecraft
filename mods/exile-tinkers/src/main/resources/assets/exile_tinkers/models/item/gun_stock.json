@@ -1,8 +1,7 @@
 {
-  "_comment": "Placeholder: Tinkers' tough_handle sprite until the gun part art (follow-up)",
   "parent": "neoforge:item/default",
   "loader": "tconstruct:material",
   "textures": {
-    "texture": "tconstruct:item/tool/parts/tough_handle"
+    "texture": "exile_tinkers:item/gun/stock"
   }
 }

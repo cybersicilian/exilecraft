@@ -8,6 +8,10 @@
     {
       "id": "alexsmobs:kangaroo_hide",
       "required": false
+    },
+    {
+      "id": "species:frozen_meat",
+      "required": false
     }
   ]
 }

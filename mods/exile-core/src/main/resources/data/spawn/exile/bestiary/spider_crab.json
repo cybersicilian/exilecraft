@@ -1,0 +1,18 @@
+{
+  "entity": "spawn:spider_crab",
+  "kind": "monster",
+  "act": 3,
+  "level": 30,
+  "habitat": [
+    "minecraft:cold_ocean",
+    "minecraft:frozen_ocean",
+    "spawn:cold_island",
+    "spawn:tide_pool"
+  ],
+  "drops": "spawn:entities/spider_crab",
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.spawn.spider_crab.lore",
+  "behaviour": "exile_core.bestiary.spawn.spider_crab.behaviour"
+}

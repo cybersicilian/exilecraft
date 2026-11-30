@@ -407,6 +407,14 @@ be emptied"; lore line: "It never fell. It only took."
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Health: only carried stars lower the bar.
+- Resonance drink: only through Hollow motes.
+- After the first kill the Cannon refires for the repeat table.
+
+The questions as the planning pass left them:
+
 1. **The hoard as its health.** In the plan, only carried stars lower the bar, and weapons only knock them loose.
    Option B: weapons take half the bar directly and stars the other half (a more ordinary damage race, less
    carrying). Option C: stars are a bonus that skips spills, so a group can ignore the verb and just hit harder.

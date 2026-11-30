@@ -181,6 +181,11 @@ Alchemy
                                                     radius for splash and    Resonium
                                                     lingering                dust
 
+    Gilded (draughts)       Gilt, brushed once a    Drinking it doses        Everyone's        1
+                            day from a living       every player within      dose lasts
+                            gilded critter          6 blocks too, outside    half as long
+                                                    their tolerance
+
 
   Finishes stack in the order you add them, and the ingredient list on the vial's tooltip shows
   each one. The same finish can't be added twice.

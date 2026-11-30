@@ -23,7 +23,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * The gunsmith's vise: where an item is modified by hand instead of in a menu (docs/guns-and-brewing.md). Use an item
  * some {@link ItemFitter} handles on the vise to clamp it; use a fitting on it to lay that in place; strike with a
- * hammer to seat it (Smithing XP). Sneak-use with an empty hand to take the last fitting out; use with an empty hand to
+ * hammer to seat it (XP in the fitter's {@link ItemFitter#skill}). Sneak-use with an empty hand to take the last fitting out; use with an empty hand to
  * unclamp. The clamped item lies in the jaws ({@code vise/client/ViseRenderer}). One call, {@link #register}.
  */
 public final class Vise {
@@ -61,7 +61,13 @@ public final class Vise {
         FITTERS.add(fitter);
     }
 
-    public static Optional<ItemFitter> fitter(ItemStack held) {
-        return FITTERS.stream().filter(f -> f.handles(held)).findFirst();
+    /** Every fitter that works on the item, in the order they were registered (an item can take several kinds). */
+    public static List<ItemFitter> fitters(ItemStack held) {
+        return FITTERS.stream().filter(f -> f.handles(held)).toList();
+    }
+
+    /** The first fitter that can seat this fitting in the held item now. */
+    public static Optional<ItemFitter> fitter(ItemStack held, ItemStack fitting) {
+        return fitters(held).stream().filter(f -> f.fits(held, fitting)).findFirst();
     }
 }

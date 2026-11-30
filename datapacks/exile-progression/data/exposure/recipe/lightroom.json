@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_trapdoor"
+    },
+    "G": {
+      "item": "minecraft:red_stained_glass_pane"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "IG ",
+    "PP ",
+    "PP "
+  ],
+  "result": {
+    "count": 1,
+    "id": "exposure:lightroom"
+  }
+}

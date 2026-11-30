@@ -28,15 +28,23 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
 from vanilla_kit import (VanillaJar, brightest_in, classify, contact_sheet, darkest, differs, frames, gradient_map,  # noqa: E402
                          luminance, parse_ramp, sample_ramp, saturated, strip, tone_map)
+import ctm  # noqa: E402
 import pbr  # noqa: E402
 from designs import DESIGNS  # noqa: E402
 from designs_wild import DESIGNS as WILD_DESIGNS  # noqa: E402
+from designs_town import DESIGNS as TOWN_DESIGNS  # noqa: E402
+from designs_redwood_items import DESIGNS as REDWOOD_ITEMS  # noqa: E402
 from pixel_style import clumps  # noqa: E402
 import blockdata  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DESIGNS = {**DESIGNS, **WILD_DESIGNS}
+DESIGNS = {**DESIGNS, **WILD_DESIGNS, **TOWN_DESIGNS, **REDWOOD_ITEMS}
 DIRS = ("north", "south", "east", "west", "up", "down")
+
+
+def glow_model(ns: str, tex: str) -> dict:
+    """A cube with an emissive overlay (blockdata.cube_model's glow form); mystical_agriculture.py imports it too."""
+    return blockdata.cube_model(ns, tex, True)
 
 
 class Out:
@@ -185,6 +193,16 @@ def build_family(jar: VanillaJar, fam: dict, ramps: dict, out: Out, sheet_rows: 
                 gn, gs = pbr.maps(glow_img, kind, sel)
                 out.png(stem + "_glow_n.png", gn)
                 out.png(stem + "_glow_s.png", gs)
+        if m.get("ctm"):  # Athena connected textures: four more sprites cut from this one, with their maps
+            for name, piece in ctm.sprites(img).items():
+                out.png(f"{stem}_ctm/{name}.png", piece)
+                if kind != "none":
+                    for suffix, mp in zip(("_n", "_s"), pbr.maps(piece, kind)):
+                        out.png(f"{stem}_ctm/{name}{suffix}.png", mp)
+            if "block" not in m:  # a family without block data: its blockstate is the simple one, wrapped
+                bid = m["out"].split("/")[-1]
+                out.json(os.path.join(root, "assets", ns, "blockstates", bid + ".json"), ctm.blockstate(
+                    ns, m["out"], {"variants": {"": {"model": f"{ns}:block/{bid}"}}}))
         if sheet_rows is not None:
             ref = m.get("compare", m.get("from"))
             sheet_rows.append((m["out"].split("/")[-1], [("vanilla", jar.texture(ref) if ref else None),

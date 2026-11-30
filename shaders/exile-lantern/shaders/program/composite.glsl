@@ -105,7 +105,7 @@ float sunbeams(vec2 coord, float dither, out vec2 sunUV) {
 // What: pixels on or just above hot surfaces (colortex1.b, from surfaceHeat), plus a faint floor.
 // When: in gusts. A slow noise on time and on world position lets it swell for a few seconds, then calm.
 vec2 heatHaze(vec2 uv) {
-  #if DIMENSION == DIM_NETHER || DIMENSION == DIM_KILN
+  #ifdef WORLD_HOT
     float region = 1.0;
   #else
     float region = foundryWeight();
@@ -203,7 +203,7 @@ void main() {
     }
 
     // Skyless worlds: paint the sky where nothing was drawn.
-#if DIMENSION == DIM_NETHER || DIMENSION == DIM_END || DIMENSION == DIM_KILN || DIMENSION == DIM_DARK
+#ifndef HAS_SKY
     if (!solid1) base = skyBehind(normalize(viewToWorld(view1)), ds, pl);
 #endif
 

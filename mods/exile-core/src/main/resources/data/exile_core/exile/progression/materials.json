@@ -985,7 +985,7 @@
     },
     {
       "id": "chemlib:argon",
-      "act": 0,
+      "act": 8,
       "change": "hide"
     },
     {
@@ -1135,7 +1135,7 @@
     },
     {
       "id": "chemlib:beryllium",
-      "act": 0,
+      "act": 9,
       "change": "hide"
     },
     {
@@ -1705,7 +1705,7 @@
     },
     {
       "id": "chemlib:chromium",
-      "act": 0,
+      "act": 8,
       "change": "hide"
     },
     {
@@ -2811,7 +2811,7 @@
     },
     {
       "id": "chemlib:magnesium",
-      "act": 0,
+      "act": 3,
       "change": "hide"
     },
     {
@@ -3091,7 +3091,7 @@
     },
     {
       "id": "chemlib:neon",
-      "act": 0,
+      "act": 7,
       "change": "hide"
     },
     {
@@ -3721,7 +3721,7 @@
     },
     {
       "id": "chemlib:radon",
-      "act": 0,
+      "act": 8,
       "change": "hide"
     },
     {
@@ -4326,7 +4326,7 @@
     },
     {
       "id": "chemlib:technetium",
-      "act": 0,
+      "act": 9,
       "change": "hide"
     },
     {
@@ -6612,7 +6612,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 55,
-      "station": "create:mechanical_crafter"
+      "station": "exile:grand_assembly_table"
     },
     {
       "id": "createoreexcavation:drilling_machine",

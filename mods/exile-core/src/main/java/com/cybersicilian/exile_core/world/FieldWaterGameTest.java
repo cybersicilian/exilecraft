@@ -66,27 +66,34 @@ public final class FieldWaterGameTest {
         return grew;
     }
 
-    /** A dry desert field keeps about a third of its growth. */
+    /** Whether {@code grew} of {@link #TRIES} is about {@code expected}, the share the pace and irrigation leave. */
+    private static boolean about(int grew, double expected) {
+        return Math.abs(grew / (double) TRIES - expected) <= 0.06;
+    }
+
+    /** The share the world's pace leaves a crop that irrigation leaves {@code irrigated} (docs/pacing.md). */
+    private static double paced(double irrigated) { return PaceTable.current().growth(irrigated); }
+
+    /** A dry desert field keeps about a third of its paced growth. */
     @GameTest(template = "empty", batch = "field_water")
     public static void parchedDesertFieldGrowsAtAThird(GameTestHelper h) {
         BlockState wheat = plot(h, 0);
         inBiome(h, Biomes.DESERT, () -> {
-            double share = grows(h, wheat) / (double) TRIES;
-            if (share < 0.25 || share > 0.42) h.fail("Parched wheat kept " + share + " of its growth, not about a third ("
-                    + FieldWater.fieldAt(h.getLevel(), h.absolutePos(CROP), wheat) + ", " + RoomClimates.outdoor(h.getLevel(), h.absolutePos(CROP))
-                    + ", " + h.getLevel().getBiome(h.absolutePos(CROP)).getRegisteredName() + ", " + h.getBlockState(SOIL) + ")");
+            double expected = paced(FiniteWorldTable.INSTANCE.irrigation().parchedGrowth());
+            int grew = grows(h, wheat);
+            if (!about(grew, expected)) h.fail("Parched wheat grew " + grew + " of " + TRIES + ", not about " + expected);
         });
         h.succeed();
     }
 
-    /** A watered desert field grows every time, and drinks its water block after a bucket's worth of stages. */
+    /** A watered desert field grows at the world's pace, and drinks its water block after a bucket's worth of stages. */
     @GameTest(template = "empty", batch = "field_water")
     public static void wateredDesertFieldDrinksItsWater(GameTestHelper h) {
         BlockState wheat = plot(h, 7);
         h.setBlock(WATER, Blocks.WATER);
         inBiome(h, Biomes.DESERT, () -> {
             int grew = grows(h, wheat);
-            if (grew != TRIES) { h.fail("Watered wheat grew " + grew + " of " + TRIES); return; }
+            if (!about(grew, paced(1.0))) { h.fail("Watered wheat grew " + grew + " of " + TRIES + ", not about " + paced(1.0)); return; }
             ServerLevel level = h.getLevel();
             Irrigation.Tuning t = FiniteWorldTable.INSTANCE.irrigation();
             int draw = Irrigation.stageDraw(RoomClimates.outdoor(level, h.absolutePos(CROP)), t);
@@ -100,18 +107,48 @@ public final class FieldWaterGameTest {
         h.succeed();
     }
 
-    /** In the plains the same dry farmland is untouched: full growth, nothing owed. */
+    /** In the plains the same dry farmland is untouched: the world's pace only, nothing owed. */
     @GameTest(template = "empty", batch = "field_water")
     public static void plainsFieldIsUntouched(GameTestHelper h) {
         BlockState wheat = plot(h, 0);
         inBiome(h, Biomes.PLAINS, () -> {
             int grew = grows(h, wheat);
-            if (grew != TRIES) { h.fail("Plains wheat grew " + grew + " of " + TRIES); return; }
+            if (!about(grew, paced(1.0))) { h.fail("Plains wheat grew " + grew + " of " + TRIES + ", not about " + paced(1.0)); return; }
             ChunkPos chunk = new ChunkPos(h.absolutePos(CROP));
             int before = FieldWaterData.get(h.getLevel()).owed(chunk);
             for (int i = 0; i < 50; i++) CommonHooks.fireCropGrowPost(h.getLevel(), h.absolutePos(CROP), wheat);
             int after = FieldWaterData.get(h.getLevel()).owed(chunk);
             if (after != before) h.fail("A plains field ran up a water debt: " + before + " -> " + after);
+        });
+        h.succeed();
+    }
+
+    /** Frost (#750): in the snowy plains, wheat in the open doesn't grow at all. */
+    @GameTest(template = "empty", batch = "field_water")
+    public static void frostStopsWheatInTheOpen(GameTestHelper h) {
+        BlockState wheat = plot(h, 7);
+        inBiome(h, Biomes.SNOWY_PLAINS, () -> {
+            int grew = grows(h, wheat);
+            if (grew > 0) h.fail("Wheat grew " + grew + " of " + TRIES + " times in the open snow");
+        });
+        h.succeed();
+    }
+
+    /** The same wheat in a glass room warmed by two furnaces grows: the room is a greenhouse (#750). */
+    @GameTest(template = "empty", batch = "field_water")
+    public static void aWarmGlassRoomIsAGreenhouse(GameTestHelper h) {
+        BlockState wheat = plot(h, 7);
+        for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = 1; y <= 4; y++) {
+            boolean shell = Math.abs(x) == 3 || Math.abs(z) == 3 || y == 4;
+            if (shell) h.setBlock(new BlockPos(x, y, z), Blocks.GLASS);
+        }
+        BlockState lit = Blocks.FURNACE.defaultBlockState().setValue(net.minecraft.world.level.block.FurnaceBlock.LIT, true);
+        h.setBlock(new BlockPos(2, 1, 2), lit);
+        h.setBlock(new BlockPos(-2, 1, -2), lit);
+        inBiome(h, Biomes.SNOWY_PLAINS, () -> {
+            int grew = grows(h, wheat);
+            if (grew == 0) h.fail("Wheat in a heated glass room in the snow never grew ("
+                    + RoomClimates.nearby(h.getLevel(), h.absolutePos(CROP), false).tempC() + " °C)");
         });
         h.succeed();
     }

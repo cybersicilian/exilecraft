@@ -8,9 +8,9 @@ public final class Scaling {
         Rarity(int minLevel) { this.minLevel = minLevel; }
     }
 
-    /** The act level bands, Acts 0..11 (index = act): {min, max}. */
+    /** The act level bands, Acts 0..10 (index = act): {min, max}. Act 10 runs 85-100 since #568 folded Act 11 into it. */
     public static final int[][] ACT_BANDS = {
-            {1, 5}, {5, 12}, {12, 20}, {20, 28}, {28, 36}, {36, 45}, {45, 55}, {55, 65}, {65, 75}, {75, 85}, {85, 95}, {95, 100}
+            {1, 5}, {5, 12}, {12, 20}, {20, 28}, {28, 36}, {36, 45}, {45, 55}, {55, 65}, {65, 75}, {75, 85}, {85, 100}
     };
 
     private Scaling() {}
@@ -32,6 +32,14 @@ public final class Scaling {
         double atFour = 1 + cfg.bossExtraPerPlayer() * 3;
         double perUnit = baseForFour / atFour;
         return perUnit * (1 + cfg.bossExtraPerPlayer() * (Math.max(1, players) - 1));
+    }
+
+    /**
+     * Health factor for a boss tuned for one player, fought by a party: 1 + extra x (players - 1), so four
+     * players face 3.25x at the default 0.75. Used for third-party bosses that have no scaling of their own.
+     */
+    public static double partyHealthFactor(int players, RulesConfig cfg) {
+        return 1 + cfg.bossExtraPerPlayer() * (Math.max(1, players) - 1);
     }
 
     /** The act whose band contains this level (the lowest such act). */

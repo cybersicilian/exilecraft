@@ -1,0 +1,30 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): every structure in this set is cut (trek:monster_room/lower/deep_dark, trek:monster_room/lower/dripstone, trek:monster_room/lower/lush, trek:monster_room/lower/default); frequency 0 keeps the set valid.",
+  "placement": {
+    "frequency": 0.0,
+    "frequency_reduction_method": "default",
+    "salt": 98700016,
+    "separation": 0,
+    "spacing": 1,
+    "spread_type": "linear",
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "trek:monster_room/lower/deep_dark",
+      "weight": 10
+    },
+    {
+      "structure": "trek:monster_room/lower/dripstone",
+      "weight": 10
+    },
+    {
+      "structure": "trek:monster_room/lower/lush",
+      "weight": 10
+    },
+    {
+      "structure": "trek:monster_room/lower/default",
+      "weight": 1
+    }
+  ]
+}

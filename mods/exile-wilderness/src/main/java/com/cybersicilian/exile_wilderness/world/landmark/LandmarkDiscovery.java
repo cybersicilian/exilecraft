@@ -17,6 +17,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -58,7 +59,7 @@ public final class LandmarkDiscovery {
             }
             for (StructurePiece piece : start.getPieces()) {
                 if (piece instanceof LandmarkPiece lp) {
-                    discover(player, lp);
+                    discover(player, lp, start.getChunkPos());
                     return;
                 }
             }
@@ -79,7 +80,7 @@ public final class LandmarkDiscovery {
         announce(player, name, Discoveries.credit(player, key, "landmark", at, Component.literal("Landmark")));
     }
 
-    static void discover(ServerPlayer player, LandmarkPiece lp) {
+    static void discover(ServerPlayer player, LandmarkPiece lp, ChunkPos start) {
         if (!lp.kind().announce) {
             return; // the wayside: found, not mapped
         }
@@ -88,6 +89,7 @@ public final class LandmarkDiscovery {
         if (all.contains(id)) {
             return;
         }
+        Charting.found(all, start); // a charted entry gives way to the found one
         record(player, all, id, lp.name(), lp.kind().id(), lp.origin());
         announce(player, lp.name(), Discoveries.credit(player, id, "landmark", lp.origin(), Component.literal("Landmark")));
     }

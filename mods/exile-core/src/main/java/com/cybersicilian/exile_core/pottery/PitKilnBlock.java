@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.pottery;
 import com.cybersicilian.exile_core.fire.FuelTable;
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nullable;
+import com.cybersicilian.exile_core.work.Worker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -114,23 +115,17 @@ public class PitKilnBlock extends BaseEntityBlock {
         boolean fuel = !ignite && !piece && stage <= FUELLED && FuelTable.burnable(stack);
         if (!ignite && !piece && !fuel) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
-        ServerPlayer sp = (ServerPlayer) player;
-        if (ignite) {
-            if (kiln.light(sp)) {
-                if (stack.isDamageableItem()) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
-                else if (!stack.is(net.minecraft.world.item.Items.TORCH) && !player.getAbilities().instabuild) stack.shrink(1);
-            }
-            return ItemInteractionResult.SUCCESS;
-        }
-        if (piece) kiln.addPiece(sp, stack);
-        else kiln.addFuel(sp, stack);
+        // The same calls a townsperson working the pit makes (Workable.Station; docs/station-work.md).
+        Worker who = Worker.of((ServerPlayer) player);
+        if (ignite) kiln.ignite(who, stack);
+        else kiln.offer(who, stack);
         return ItemInteractionResult.SUCCESS;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln && player instanceof ServerPlayer sp) kiln.handUse(sp);
+        if (level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln && player instanceof ServerPlayer sp) kiln.handUse(Worker.of(sp));
         return InteractionResult.CONSUME;
     }
 

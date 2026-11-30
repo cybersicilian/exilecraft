@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.body;
 import com.cybersicilian.exile.rules.body.BodyPart;
 import com.cybersicilian.exile.rules.body.HitLocator;
 import com.cybersicilian.exile.rules.body.Sickness;
+import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.body.ExposureTable.Source;
 import com.cybersicilian.exile_core.body.ExposureTable.Trigger;
 import com.cybersicilian.exile_core.food.FoodPoisoningEvent;
@@ -10,10 +11,16 @@ import com.cybersicilian.exile_core.food.StarvingEvent;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -29,6 +36,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * ({@link BodyEvents}).
  */
 public final class SicknessSources {
+    /** Worn armour that cuts Resonance exposure; Tinkers lead lining counts through {@link #shielding}. */
+    public static final TagKey<Item> RESONANCE_SHIELDING = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "resonance_shielding"));
+    /** Worn masks that cut lung exposure (smoke, dust, soot). */
+    public static final TagKey<Item> RESPIRATORS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "respirators"));
+
     @SubscribeEvent
     public void onFoodPoisoning(FoodPoisoningEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
@@ -106,14 +120,30 @@ public final class SicknessSources {
     /** Adds one source's exposure, cut by worn protection. */
     static void expose(ServerPlayer player, Source s) {
         double amount = s.amount();
-        if (s.protectedBy() != null && wears(player, s)) amount *= 1 - s.protection();
+        if (s.protectedBy() != null && shielded(player, s.protectedBy())) amount *= 1 - s.protection();
         if (amount > 0) ExileBody.expose(player, s.sickness(), amount);
     }
 
-    private static boolean wears(ServerPlayer player, Source s) {
+    /** Whether the player wears armour of {@code tag}, or protection registered to count as it ({@link #shielding}). */
+    public static boolean shielded(ServerPlayer player, TagKey<Item> tag) {
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (slot.isArmor() && player.getItemBySlot(slot).is(s.protectedBy())) return true;
+            if (slot.isArmor() && player.getItemBySlot(slot).is(tag)) return true;
+        }
+        for (Shield shield : SHIELDS) {
+            if (shield.counts().equals(tag) && shield.worn().test(player)) return true;
         }
         return false;
+    }
+
+    private record Shield(TagKey<Item> counts, Predicate<ServerPlayer> worn) {}
+
+    private static final List<Shield> SHIELDS = new CopyOnWriteArrayList<>();
+
+    /**
+     * Protection no item tag can see (a Tinkers modifier such as lead lining, #828): while {@code worn} holds, the
+     * player counts as wearing an item of {@code counts}, the tag an exposure source's {@code protected_by} names.
+     */
+    public static void shielding(TagKey<Item> counts, Predicate<ServerPlayer> worn) {
+        SHIELDS.add(new Shield(counts, worn));
     }
 }

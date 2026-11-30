@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "terramity:block/reinforced_blackstone_tiles"
+    }
+  }
+}

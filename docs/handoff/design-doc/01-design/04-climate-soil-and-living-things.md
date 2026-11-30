@@ -201,9 +201,9 @@ What the fork changes:
 | Act | Multiblocks |
 | --- | --- |
 | 1 | Bloomery and the first forge (ours) |
-| 3 | Storehouse (ours), Oritech's pulverizer and foundry, scrubbers |
-| 4 | Power hammer and quench tank (ours), Oritech's centrifuge and assembler |
-| 7 | Oritech's large reactors and generators, laser drills, the endless well |
+| 3 | Storehouse (ours), scrubbers; ore processing stays Create's |
+| 4 | Power hammer and quench tank (ours); Immersive Engineering's multiblocks fill Acts 4 to 6 (#329) |
+| 7 | Oritech opens, gated on nickel: its pulverizer, foundry, centrifuge and assembler, large reactors and generators, laser drills, the endless well |
 | 8 | Oritech's particle accelerator, Hardmode processing |
 | 9 | The Stellar Cannon (ours) |
 

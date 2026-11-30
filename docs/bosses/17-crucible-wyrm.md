@@ -415,6 +415,14 @@ tell, its tails curl in with a glass creak, 12%).
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Riders: stand on its back on a RideSurface (crouch to hold through a roll).
+- Monument: the set body crumbles after 6,000 ticks, so a refought Wyrm is no kiln-glass quarry (rule 5, finite early).
+- The Annealer keeps snapping its tails.
+
+The questions as the planning pass left them:
+
 1. **How riders hold on.** Stand on its back with `RideSurface` (free running along the beads, crouch to hold through a
    roll; simplest to read, harder to build on a moving multipart), or vanilla passenger seats on each bead (no slipping
    and cheap to build, but riders hop seat to seat and rolls become a scripted dismount)?

@@ -3,6 +3,14 @@
   "values": [
     "minecraft:carrot",
     "minecraft:potato",
-    "minecraft:beetroot"
+    "minecraft:beetroot",
+    {
+      "id": "#culturaldelights:commodities/produce",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berries",
+      "required": false
+    }
   ]
 }

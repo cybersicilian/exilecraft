@@ -1,6 +1,6 @@
 # The Echoes of the fallen stars
 
-**Rung / act / level band:** rung 11, Afterlight (optional, after the Hollow Star), Act 10 (the final act) in the Dark Realm, monster
+**Rung / act / level band:** Afterlight (optional, after the Hollow Star, past rung 10), Act 10 (the final act) in the Dark Realm, monster
 level 100 (band 95-100). **Fight:** three separate fights, any order, each 5-6 minutes (target 5.5 for four on-band
 players), 3 phases each (100-50%, 50-25%, 25-0%), as the Reach bosses before them; Dissonant changes the third.
 **Status:** new (issue #182).
@@ -418,7 +418,7 @@ Exile Core's Adrenaline (its burst dodge through attacks) is on in Dissonant and
 | Dissonant modifier (that Echo's own) | Dissonant and Hollow only, one | 25% |
 
 Death sets `boss/echo_fall`, `boss/echo_chord` or `boss/echo_voice`, calls `Resonance.bossFell`, and adds the star
-to the Realm's sky. The three Echoes join `Recurrence.LADDER` at rung 11, before the Archon, in the order Fall,
+to the Realm's sky. The three Echoes join `Recurrence.LADDER` after the Hollow Star, before the Archon, in the order Fall,
 Chord, Voice.
 
 ## Sound
@@ -521,6 +521,14 @@ two discords and a third unison in phases 2 and 3; the Voice has eleven answers 
 and the Hall has sixteen figures.
 
 ## Open questions
+
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Fight size: 3 phases, 5 to 6 minutes each.
+- Gate: any order; the pod opens on the Hollow Star.
+- Afterlight material: Echo glass as Starforge fuel.
+
+The questions as the planning pass left them:
 
 1. **Fight size.** Each Echo is now 3 phases and 5-6 minutes, Dissonant changing the third, about 17 minutes for
    all three, so the curve does not dip after the Hollow Star. The bosses table gives Afterlight no row: should it

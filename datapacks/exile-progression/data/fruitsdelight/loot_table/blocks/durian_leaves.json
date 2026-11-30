@@ -1,0 +1,77 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "children": [
+            {
+              "conditions": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "block": "fruitsdelight:durian_leaves",
+                    "condition": "minecraft:block_state_property",
+                    "properties": {
+                      "leaf": "bare"
+                    }
+                  }
+                },
+                {
+                  "condition": "minecraft:any_of",
+                  "terms": [
+                    {
+                      "condition": "minecraft:match_tool",
+                      "predicate": {
+                        "predicates": {
+                          "minecraft:enchantments": [
+                            {
+                              "enchantments": "minecraft:silk_touch",
+                              "levels": {
+                                "min": 1
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "condition": "minecraft:match_tool",
+                      "predicate": {
+                        "items": "#c:tools/shear"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "name": "fruitsdelight:durian_leaves",
+              "type": "minecraft:item"
+            },
+            {
+              "conditions": [
+                {
+                  "block": "fruitsdelight:durian_leaves",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "fruit": "fruits"
+                  }
+                }
+              ],
+              "name": "fruitsdelight:durian",
+              "type": "minecraft:item"
+            }
+          ],
+          "type": "minecraft:alternatives"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "fruitsdelight:blocks/durian_leaves",
+  "type": "minecraft:block"
+}

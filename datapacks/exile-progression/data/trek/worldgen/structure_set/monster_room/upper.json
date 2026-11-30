@@ -1,0 +1,30 @@
+{
+  "_comment": "Bosses family (docs/progression/families/bosses.md, 2026-11-29 structure mods): every structure in this set is cut (trek:monster_room/upper/dripstone, trek:monster_room/upper/lush, trek:monster_room/upper/oak, trek:monster_room/upper/default); frequency 0 keeps the set valid.",
+  "placement": {
+    "frequency": 0.0,
+    "frequency_reduction_method": "default",
+    "salt": 98700015,
+    "separation": 0,
+    "spacing": 1,
+    "spread_type": "linear",
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "trek:monster_room/upper/dripstone",
+      "weight": 10
+    },
+    {
+      "structure": "trek:monster_room/upper/lush",
+      "weight": 10
+    },
+    {
+      "structure": "trek:monster_room/upper/oak",
+      "weight": 1
+    },
+    {
+      "structure": "trek:monster_room/upper/default",
+      "weight": 1
+    }
+  ]
+}

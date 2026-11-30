@@ -1,9 +1,18 @@
 {
   "replace": true,
   "values": [
-    "mcwfences:oak_curved_gate",
-    "mcwfences:oak_highley_gate",
-    "mcwfences:oak_pyramid_gate",
+    {
+      "id": "mcwfences:oak_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:oak_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:oak_pyramid_gate",
+      "required": false
+    },
     "minecraft:oak_fence_gate"
   ]
 }

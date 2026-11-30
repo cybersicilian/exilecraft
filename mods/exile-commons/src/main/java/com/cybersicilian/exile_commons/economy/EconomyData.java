@@ -111,6 +111,11 @@ public final class EconomyData extends SimpleJsonResourceReloadListener {
         return o.has(key) ? o.get(key).getAsDouble() : fallback;
     }
 
+    /** The item tag that holds a commodity's goods. */
+    public static Optional<TagKey<Item>> tag(String commodity) {
+        return Optional.ofNullable(tags.get(commodity));
+    }
+
     public static Optional<Commodity> commodityFor(ItemStack stack) {
         return tags.entrySet().stream().sorted(Map.Entry.comparingByKey())
                 .filter(e -> stack.is(e.getValue())).map(e -> DailyTick.goods.get(e.getKey()).orElse(null))

@@ -1,0 +1,54 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "goety"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "item": "goety:dark_fabric"
+    },
+    {
+      "item": "goety:forbidden_piece"
+    },
+    {
+      "item": "goety:dark_fabric"
+    },
+    {
+      "item": "goety:forbidden_piece"
+    },
+    {
+      "item": "goety:dark_fabric"
+    },
+    {
+      "item": "goety:forbidden_piece"
+    },
+    {
+      "item": "goety:dark_fabric"
+    },
+    {
+      "item": "goety:forbidden_piece"
+    }
+  ],
+  "reagent": {
+    "components": {
+      "minecraft:custom_data": "{Pure:1b}"
+    },
+    "items": [
+      "goety:unholy_blood"
+    ],
+    "type": "neoforge:components"
+  },
+  "result": {
+    "count": 4,
+    "id": "goety:unholy_fabric"
+  },
+  "sourceCost": 50
+}

@@ -1,0 +1,23 @@
+{
+ "mod": "create_new_age",
+ "about": "Big-grid recipes (#700) for create_new_age: key items rewritten into 4x4 to 6x6 patterns. Generated into the data pack by tools/progression/big_recipes.py.",
+ "recipes": [
+  {
+   "item": "create_new_age:basic_solar_heating_plate",
+   "id": "create_new_age:shaped/basic_solar_heating_plate",
+   "pattern": [
+    "GGGGG",
+    "CPCPC",
+    "IFFFI"
+   ],
+   "key": {
+    "G": "#c:glass_blocks/colorless",
+    "C": "#c:plates/copper",
+    "P": "create_new_age:heat_pipe",
+    "I": "#c:ingots/nickel",
+    "F": "create:fluid_pipe"
+   },
+   "why": "A wide glazed collector: copper carries the heat (copper's role) into the pipes below (5x3, Act 7)."
+  }
+ ]
+}

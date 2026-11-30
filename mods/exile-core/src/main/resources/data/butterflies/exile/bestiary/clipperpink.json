@@ -1,0 +1,10 @@
+{
+  "entity": "butterflies:clipperpink",
+  "kind": "creature",
+  "act": 0,
+  "habitat": [
+    "#minecraft:is_jungle"
+  ],
+  "lore": "exile_core.bestiary.butterflies.clipperpink.lore",
+  "behaviour": "exile_core.bestiary.butterflies.clipperpink.behaviour"
+}

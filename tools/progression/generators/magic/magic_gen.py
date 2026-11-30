@@ -52,7 +52,7 @@ ISS_OFF += [
     "copper_spell_book", "gold_spell_book", "cursed_doll_spell_book", "dragonskin_spell_book", "druidic_spell_book",
     "ice_spell_book", "lesser_spell_slot_upgrade",
     "upgrade_orb", "uninscribe_rune", "shriving_stone", "arcane_anvil",
-    "affinity_ring", "cast_time_ring", "cooldown_ring", "mana_ring", "emerald_stoneplate_ring", "concentration_amulet",
+    "affinity_ring", "cast_time_ring", "cooldown_ring", "mana_ring", "emerald_stoneplate_ring",
     "conjurers_talisman", "greater_conjurers_talisman", "heavy_chain_necklace",
     "mithril_ingot_from_scrap", "mithril_scrap_from_ingot", "mithril_scrap_from_ore", "mithril_weave",
     "arcane_ingot", "ancient_debris_from_pyrium", "wisewood_bookshelf", "chiseled_wisewood_bookshelf",
@@ -93,6 +93,8 @@ REW = {
     "poisonward_ring": shaped(["M ", " X"], {"M": T("irons_spellbooks:nature_focus"), "X": T("c:ingots/silver")}, "irons_spellbooks:poisonward_ring"),
     "visibility_ring": shaped(["M ", " X"], {"M": I("minecraft:spyglass"), "X": T("c:ingots/silver")}, "irons_spellbooks:visibility_ring"),
     "expulsion_ring": shaped(["M ", " X"], {"M": I("minecraft:wind_charge"), "X": T("c:ingots/silver")}, "irons_spellbooks:expulsion_ring"),
+    # the Spellguard charm (Act 5, #550): a silver ward on chains, sealed with epic ink
+    "concentration_amulet": shaped([" C ", "CXC", " E "], {"C": T("c:chains"), "X": T("c:ingots/silver"), "E": I("irons_spellbooks:epic_ink")}, "irons_spellbooks:concentration_amulet"),
     # arcane ingot merges into electrum; mithril into platinum (portal frames are an Act 8 ender verb)
     "chronicle": {"type": "minecraft:crafting_shapeless", "ingredients": [I("minecraft:book"), T("c:ingots/gold"), T("c:ingots/electrum")], "result": {"id": "irons_spellbooks:chronicle", "count": 1}},
     "portal_frame": shaped(["MEM", "I I", "I I"], {"E": T("c:ender_pearls"), "I": T("c:ingots/electrum"), "M": T("c:ingots/platinum")}, "irons_spellbooks:portal_frame", 2),
@@ -156,7 +158,7 @@ for p in ISS["items"]:
     pp = p.split(":", 1)[1]
     if re.search(r"_(boots|chestplate|helmet|leggings)$", pp) or pp in ("wizard_hat", "gold_crown", "tarnished_helmet"):
         CUT.add(p)
-CUT |= {"irons_spellbooks:" + x for x in """affinity_ring cast_time_ring cooldown_ring mana_ring emerald_stoneplate_ring concentration_amulet
+CUT |= {"irons_spellbooks:" + x for x in """affinity_ring cast_time_ring cooldown_ring mana_ring emerald_stoneplate_ring
 conjurers_talisman greater_conjurers_talisman heavy_chain_necklace silver_ring upgrade_orb weapon_parts blank_rune
 mithril_scrap mithril_ingot raw_mithril mithril_weave arcane_ingot arcane_salvage dragonskin hogskin bloody_vellum divine_soulshard
 rotten_spell_book necronomicon_spell_book blaze_spell_book evoker_spell_book dragonskin_spell_book druidic_spell_book

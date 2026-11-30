@@ -4,7 +4,8 @@
 Handmade materials in warm browns: the alchemy bench (wood), the alchemist's iron cauldron, the salt pan (fired
 clay, brine and salt crust), kiln ash, twine, the fired clay of crocks, jars and moulds, and the five material
 swatches. The clay cauldron is drawn by mods/exile-core/tools/gen_clay_cauldron_art.py and the campfire stages by
-campfire_stages.py; both use the same ramps.
+campfire_stages.py; both use the same ramps. The bench's tool atlas (alchemy_bench_tools) is the art thread's
+hand art; its flask is plain glass, since the bench is a bench of physical tools, not a Resonance device.
 
 Several of these are UV atlases rather than tiles (the bench's side packs its shelf, legs and table edge; the
 cauldron's side its wall and legs); the layout notes on each function say which pixels each face samples.
@@ -266,6 +267,9 @@ def twine() -> Canvas:
 
 
 # ---------------------------------------------------------------- material swatches
+# No shipped model uses these yet: they are the faces of the alchemy props the art thread modelled but that have no
+# block yet (alembic and still: glass, copper; mortar and pestle: iron, wood; bellows: wood, copper; water jug: clay).
+# Their block models wait in tools/wiki/art/pixellab-art.zip until the blocks are registered (#587).
 
 def clay_material() -> Canvas:
     """Raw clay: damp blotches with finger smears (a lit ridge over its groove)."""

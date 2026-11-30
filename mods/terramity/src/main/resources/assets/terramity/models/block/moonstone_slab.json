@@ -1,0 +1,10 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "particle": "terramity:block/moonstone",
+    "bottom": "terramity:block/moonstone",
+    "top": "terramity:block/moonstone",
+    "side": "terramity:block/moonstone"
+  },
+  "render_type": "solid"
+}

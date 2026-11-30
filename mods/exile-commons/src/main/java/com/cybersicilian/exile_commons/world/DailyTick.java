@@ -59,7 +59,13 @@ public final class DailyTick {
         }
         SettlementData data = SettlementData.get(server);
         for (SettlementData.Town town : data.towns()) {
-            level(server, town.dimension).ifPresent(l -> spawnPending(l, data, town));
+            level(server, town.dimension).ifPresent(l -> {
+                spawnPending(l, data, town);
+                if (server.getTickCount() % 1200 == 0) {
+                    TownRooms.refresh(l, town);
+                    data.setDirty();
+                }
+            });
         }
         long day = server.overworld().getDayTime() / 24000L;
         if (data.lastDay() < 0) {
@@ -79,7 +85,10 @@ public final class DailyTick {
     public static void runDay(MinecraftServer server, SettlementData data, long day) {
         for (SettlementData.Town town : data.towns()) {
             Optional<ServerLevel> world = level(server, town.dimension);
-            world.ifPresent(l -> town.settlement.guards = guards(l, town));
+            world.ifPresent(l -> {
+                town.settlement.guards = guards(l, town);
+                com.cybersicilian.exile_commons.resident.CoreArrivals.survey(l, town);
+            });
             Settlement.DayReport report = town.settlement.step(goods, professions, UUID::randomUUID,
                     () -> world.flatMap(l -> SpecialistArrivals.next(l, town)));
             world.ifPresent(l -> {
@@ -147,6 +156,7 @@ public final class DailyTick {
             }
             TownspersonEntity entity = CommonsRegistries.TOWNSPERSON.get().create(level);
             if (entity == null) continue;
+            entity.setVillage(town.village);
             if (person.specialist != null) {
                 ResourceLocation id = ResourceLocation.tryParse(person.specialist);
                 ResidentDefinition def = id == null ? null : ResidentDefinitions.get(id);
@@ -156,6 +166,7 @@ public final class DailyTick {
             } else {
                 entity.setHome(town.center);
                 entity.setOutfit(person.profession);
+                entity.setChild(person.isChild(town.settlement.day));
             }
             entity.setUUID(person.id);
             entity.moveTo(town.center.getX() + 0.5, town.center.getY(), town.center.getZ() + 0.5, 0, 0);
@@ -166,11 +177,14 @@ public final class DailyTick {
         }
     }
 
-    /** Loaded townspeople wear the trade the ledger gave them today (specialists keep their own skins). */
+    /** Loaded townspeople wear the trade the ledger gave them today (specialists keep their own skins), and grow up. */
     private static void dress(ServerLevel level, SettlementData.Town town) {
         for (Townsperson person : town.settlement.people) {
             if (person.isSpecialist()) continue;
-            if (level.getEntity(person.id) instanceof TownspersonEntity entity) entity.setOutfit(person.profession);
+            if (level.getEntity(person.id) instanceof TownspersonEntity entity) {
+                entity.setOutfit(person.profession);
+                entity.setChild(person.isChild(town.settlement.day)); // comes of age at dawn
+            }
         }
     }
 
@@ -180,15 +194,17 @@ public final class DailyTick {
         for (SettlementData.Town town : data.towns()) {
             if (town.dimension.equals(from.dimension)) places.add(place(town));
         }
-        Migration.destination(place(from), places, Set.of()).flatMap(p -> data.town(p.id())).ifPresent(to -> {
-            from.settlement.remove(id).ifPresent(person -> {
-                com.cybersicilian.exile_commons.town.TownEvents.left(from.settlement, person, "migrated");
-                to.settlement.people.add(person);
-                to.settlement.freeBedrooms--;
-                entity.setHome(to.center);
-                data.setDirty();
-            });
-        });
+        if (entity.isMigrating()) return;
+        Set<UUID> rail = new java.util.HashSet<>();
+        for (var link : data.links()) {
+            if (link.built != com.cybersicilian.exile_commons.town.Transport.Kind.TRAIN || !link.inRange()) continue;
+            UUID other = link.a.equals(from.settlement.id) ? link.b
+                    : link.b.equals(from.settlement.id) ? link.a : null;
+            if (other != null && from.settlement.features.contains("train_station")
+                    && data.town(other).map(t -> t.settlement.features.contains("train_station")).orElse(false)) rail.add(other);
+        }
+        Migration.destination(place(from), places, rail).flatMap(p -> data.town(p.id()))
+                .ifPresent(to -> entity.migrateTo(to.settlement.id));
     }
 
     private static Migration.Place place(SettlementData.Town town) {

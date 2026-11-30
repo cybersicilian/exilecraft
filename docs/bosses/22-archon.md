@@ -1,6 +1,6 @@
 # The Archon
 
-**Rung / act / level band:** rung 11 (Afterlight, after the Hollow Star; the three Echoes are optional before him), boss
+**Rung / act / level band:** Afterlight, past rung 10 (after the Hollow Star; the three Echoes are optional before him), Act 10, boss
 level 100 (band 95-100). **Fight:** 8-10 minutes (target 9 for four on-band players), 3 phases (Dissonant adds a fourth).
 **Status:** new (one line in #182).
 **Signature verb:** choose where you'll be put back. On his Count the pods take a pattern of each of you where you
@@ -362,10 +362,18 @@ and fires half as often. With eight, Seal Arcs come in pairs at 180° and the Sp
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Summon: the hatch opens on the Hollow Star; the Echoes are optional.
+- Length: 8 to 10 minutes, 3 phases.
+- Put-back: position and health, both ways.
+
+The questions as the planning pass left them:
+
 1. **What calls him.** (a) The hatch frosts and opens by itself when the Hollow Star falls and the Echoes stay
    optional (the roster's gate, as written). (b) The three Echo Cores set into the twelfth pod's panel, which makes the
    Echoes required; that changes the roster's gate, so it is Ian's call, and the Echoes plan would need the same change.
-2. **Fight length.** The Bosses table has no row for rung 11. (a) 8-10 minutes and 3 phases as written, between the
+2. **Fight length.** The Bosses table has no row for Afterlight. (a) 8-10 minutes and 3 phases as written, between the
    Reach bosses and the finale. (b) Hollow Star length (12-15 minutes, 4 phases), as the true last fight.
 3. **What a put-back restores.** (a) Position and health both ways (as written), so healing before zero is wasted
    and damage is returned. (b) Position only, which is simpler to read but drops the five greedy seconds that give

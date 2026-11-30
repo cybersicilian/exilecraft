@@ -241,7 +241,8 @@ public final class FoundryBuilder {
     /**
      * The Wake Hall over the shaft, where everyone starts: a stone hall with a hipped roof, eleven cryopods set
      * into its walls, and the Foundry's stair opening in the middle of the floor. Each pod stands in an alcove,
-     * lit cold from above, its machinery bulging out of the wall behind. They start sealed.
+     * lit cold from above, its machinery bulging out of the wall behind. They start sealed. Beside the door, the
+     * Resonance panel sets the world's mode.
      */
     private List<CryoData.Pod> wakeHall(int y) {
         int r = WAKE_R;
@@ -334,6 +335,9 @@ public final class FoundryBuilder {
                     WAKE_SUPPLIES);
         }
         wakeLog(new BlockPos(-2, y + 1, r - 2));
+        // The Resonance panel beside the door, facing in: the group sets the world's mode here (#183).
+        set(-2, y + 2, r, FrontierRegistries.RESONANCE_PANEL.get().defaultBlockState()
+                .setValue(com.cybersicilian.exile_frontier.boss.ResonancePanelBlock.FACING, Direction.NORTH));
         set(r - 1, y + 2, r - 1, candles(3));
         for (CryoData.Pod pod : pods) {
             BlockPos front = pod.at().relative(pod.out(), 2);

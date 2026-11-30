@@ -40,13 +40,22 @@ public final class DamageLedger extends SavedData {
     public static final int CAP = 4096;
     public static final TagKey<Block> NOT_MENDED = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath("exile_command", "not_mended"));
+    /** Ground that only silk touch picks up whole (grass, podzol, mycelium): a mender fills it with dirt, which greens. */
+    public static final TagKey<Block> MENDED_WITH_DIRT = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath("exile_command", "mended_with_dirt"));
 
     public record Damage(BlockPos pos, BlockState state, long time) {
         /** The item a mender needs to put it back; AIR when the other half of something it already paid for. */
         public Item cost() {
             if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
                     && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER) return Items.AIR;
+            if (state.is(MENDED_WITH_DIRT)) return Items.DIRT;
             return state.getBlock().asItem();
+        }
+
+        /** The state a mender sets: what stood there, or plain dirt where that was ground silk touch alone keeps. */
+        public BlockState mended() {
+            return state.is(MENDED_WITH_DIRT) ? net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState() : state;
         }
     }
 

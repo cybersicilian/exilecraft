@@ -1,9 +1,21 @@
 {
   "replace": true,
   "values": [
-    "candlelight:acacia_big_table",
-    "candlelight:acacia_table",
-    "handcrafted:acacia_table",
-    "kaleidoscope_cookery:table_acacia"
+    {
+      "id": "candlelight:acacia_big_table",
+      "required": false
+    },
+    {
+      "id": "candlelight:acacia_table",
+      "required": false
+    },
+    {
+      "id": "handcrafted:acacia_table",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:table_acacia",
+      "required": false
+    }
   ]
 }

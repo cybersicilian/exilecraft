@@ -48,13 +48,16 @@ r("mechanic:altar_tiers", "Altar tiers by act", "mechanic", 5,
   "retag", station=ALTAR, skill="arcana", notes="t5 capstone tag replaced with #c:storage_blocks/platinum; blank runes carry the size bonus (altar_rune_stats)")
 r("mechanic:altar_rune_maths", "Specialised altar runes (speed, sacrifice, capacity, orb, charging...)", "mechanic", "-", "", "cut",
   rep="Blank runes: the altar's size sets rate and tank", notes="Rune-type altar maths cut (magic-roots.md Shape)")
-r("mechanic:self_sacrifice", "Self-sacrifice (bare altar draws blood; orb right-click)", "mechanic", 5,
-  "an Ara Vitae or a blood orb; the cut lands on an arm (First Aid)", "gate", station=ALTAR, skill="arcana",
+r("mechanic:self_sacrifice", "Self-sacrifice (a bare altar draws blood from players nearby)", "mechanic", 5,
+  "an Ara Vitae; the cut lands on an arm (First Aid)", "gate", station=ALTAR, skill="arcana",
   notes="Neo Vitae has no sacrificial dagger. data/neovitae/firstaid/damage_distributions/self_sacrifice.json sends neovitae:self_sacrifice to the arms")
-r("mechanic:mob_sacrifice", "Mob blood (spikes, kills with an orb in the off hand)", "mechanic", 5, "Ara Vitae; spikes", "keep",
+r("mechanic:mob_sacrifice", "Mob blood (spikes beside the altar)", "mechanic", 5, "Ara Vitae; spikes", "keep",
   station=ALTAR, mech="none", notes="entity_sacrifice_value data map kept; the Well of Suffering went with the rituals")
-r("mechanic:soul_network", "Soul network (Anima) and blood orbs", "mechanic", 5, "a blood orb", "hook", mech="core-hook", rep=BRIDGE,
-  notes="Stand-in until the bridge: sigils drain the orb's network; then orbs are cut")
+ORBS = "Exile Core body bar: sigils pay from Iron's bar (SigilBodyBar, #383)"
+r("mechanic:soul_network", "Soul network (Anima) and blood orbs", "mechanic", "-", "", "cut", rep=ORBS,
+  notes="No orb fills a network (#767): a sigil the bar can't pay costs health, as an empty network always has. Altar-tier keys "
+        "are the tier's own pieces (sands, blank rune, blood-stained glass, bloodstone brick, platinum); the two Demon Realm "
+        "rituals cost no LP (ritual_stats)")
 r("mechanic:sigils_held_toggles", "Sigils as held toggles", "mechanic", 5, "blood focus at the apparatus", "recipe", station=APP,
   skill="channeling", notes="Kept: divination, frost (water walking), magnetism, void, suppression. Activation should train Channeling (#99)")
 r("mechanic:rituals", "Ritual stones, diviners and the ritual grammar", "mechanic", "-", "", "cut", rep=BRAZIER,
@@ -104,7 +107,7 @@ r("recipe:neovitae:flask/*", "Flask recipes", "recipe", "-", "", "cut", rep="exi
 r("recipe:neovitae:meteor/*", "Meteor ritual recipes", "recipe", "-", "", "cut", rep="Botania's Orechid (Act 8)", notes="Endless ore; ritual cut")
 r("recipe:neovitae:downgrade/*", "Sentient downgrades", "recipe", "-", "", "cut", rep=TINK, notes="")
 r("recipe:neovitae:ara_vitae/*", "Altar crafting", "recipe", 5, "altar tier per recipe", "recipe", station=ALTAR, skill="arcana",
-  notes="Kept on the altar (blood-gated): orbs, blood vial, Essentia bucket, Sands of Vitae, scribe tools, weak activation crystal. Slates, lantern, spikes, disc moved to the mana pool")
+  notes="Kept on the altar (blood-gated): blood vial, Essentia bucket, Sands of Vitae, scribe tools, weak activation crystal. Slates, lantern, spikes, disc moved to the mana pool")
 r("recipe:neovitae:resonant/*", "Neo Vitae recipes in the Resonant Art stations", "recipe", 3, "mana pool (3) or apparatus (4) plus act materials",
   "recipe", station=APP, skill="arcana", notes="botania:mana_infusion and ars_nouveau:enchanting_apparatus, mod_loaded on both mods")
 r("effect:neovitae:*", "Flask and array effects", "effect", "-", "", "cut", rep="exile_core:flask effects", notes="Only the flasks and arrays applied them")
@@ -122,10 +125,10 @@ r(n("*_spawn_egg"), "Spawn eggs", "item", 0, "creative only", "hide")
 # ============================================================ the altar
 r(n("ara_vitae"), "Ara Vitae", "block", 5, "cobalt and Resonium; Arcana 30", "recipe", station="exile:arcana_bench", skill="arcana",
   notes="Gold swapped for cobalt and a Resonium dust: the first piece that holds charge takes Resonium (rule 2)")
-r(n("rune_blank"), "Blank Rune", "block", 5, "weak orb + slate; useful once the altar stands", "keep", station="exile:arcana_bench",
+r(n("rune_blank"), "Blank Rune", "block", 5, "Sands of Vitae + slate; useful once the altar stands", "keep", station="exile:arcana_bench",
   skill="arcana", notes="The only rune: each one in an upgrade slot adds capacity and sacrifice yield (altar_rune_stats)")
 r(n("rune_*"), "Specialised altar runes", "block", "-", "", "cut", rep="Blank runes (the altar's size)", notes="Rune maths (magic-roots.md)")
-r(n("rune_blank"), "Blank Rune", "block", 5, "weak orb + slate", "keep", station="exile:arcana_bench", skill="arcana",
+r(n("rune_blank"), "Blank Rune", "block", 5, "Sands of Vitae + slate", "keep", station="exile:arcana_bench", skill="arcana",
   notes="Re-stated after the rune_* cut")
 r(n("sands_of_vitae"), "Sands of Vitae", "block", 5, "soul sand on the altar (blood-gated)", "keep", station=ALTAR, skill="arcana")
 r(n("blood_stained_glass"), "Blood Stained Glass", "block", 6, "Sands of Vitae + echo shard at the apparatus (tier 3 capstone)", "recipe",
@@ -144,14 +147,9 @@ for g, nm, kind in [("hellforged_block", "Hellforged Block", "block"), ("ingot_h
     cut(n(g), nm, kind, "none needed", DEMON)
 r(n("prismatic_demonite"), "Prismatic Demonite Ore", "block", 8, "the Mines", "hide", mech="none",
   notes="Fed the Spiritus prismatic gem; left in the structures")
-r(n("blood_orb_weak"), "Novicius Orb of Vitae", "item", 5, "diamond on a tier 1 altar", "hook", station=ALTAR, skill="arcana", mech="core-hook", rep=BRIDGE)
-r(n("blood_orb_apprentice"), "Discipulus Orb of Vitae", "item", 5, "redstone block, tier 2", "hook", station=ALTAR, skill="arcana", mech="core-hook", rep=BRIDGE)
-r(n("blood_orb_magician"), "Veneficus Orb of Vitae", "item", 6, "gold block, tier 3", "hook", station=ALTAR, skill="arcana", mech="core-hook", rep=BRIDGE)
-r(n("blood_orb_master"), "Magus Orb of Vitae", "item", 7, "certus quartz block, tier 4", "hook", station=ALTAR, skill="arcana", mech="core-hook",
-  rep=BRIDGE, notes="Weak blood shard swapped for certus")
-r(n("blood_orb_archmage"), "Dominus Orb of Vitae", "item", 8, "platinum block, tier 5", "hook", station=ALTAR, skill="arcana", mech="core-hook",
-  rep=BRIDGE, notes="Hellforged block swapped for platinum")
-r(n("blood_orb_transcendent"), "Divinus Orb of Vitae", "item", 9, "crystal cluster, tier 6", "hook", station=ALTAR, skill="arcana", mech="core-hook", rep=BRIDGE)
+for o, nm in [("weak", "Novicius"), ("apprentice", "Discipulus"), ("magician", "Veneficus"), ("master", "Magus"),
+              ("archmage", "Dominus"), ("transcendent", "Divinus")]:
+    cut(n(f"blood_orb_{o}"), f"{nm} Orb of Vitae", "item", ORBS, "Filled the soul network; altar-tier keys moved to the tier's pieces (#767)")
 r(n("essentia_vitae_bucket"), "Bucket of Essentia Vitae", "item", 5, "bucket on the altar", "hook", station=ALTAR, mech="core-hook",
   rep="Liquid Resonance bucket (#382)")
 r(n("essentia_vitae_block"), "Essentia Vitae", "block", 5, "fluid block", "hide", mech="none", notes="fluid block")
@@ -193,8 +191,8 @@ cut(n("blood_light"), "Blood Light", "block", "Ars Light glyph", "Placed by a cu
 
 # ============================================================ ritual stand-ins (Demon Realm entry)
 for s, nm, kind, act, gate in [
-        ("ritual_stone", "Ritual Stone", "block", 7, "obsidian + Tabula Robur"),
-        ("master_ritual_stone", "Master Ritual Stone", "block", 7, "ritual stones, obsidian, certus quartz, a tier 3 orb"),
+        ("ritual_stone", "Ritual Stone", "block", 7, "obsidian, Tabula Robur, a blank rune"),
+        ("master_ritual_stone", "Master Ritual Stone", "block", 7, "ritual stones, obsidian, certus quartz, blood-stained glass"),
         ("air_ritual_stone", "Air Ritual Stone", "block", 7, "inscribed ritual stone"),
         ("earth_ritual_stone", "Earth Ritual Stone", "block", 7, "inscribed ritual stone"),
         ("fire_ritual_stone", "Fire Ritual Stone", "block", 7, "inscribed ritual stone"),
@@ -207,7 +205,7 @@ for s, nm, kind, act, gate in [
         ("tenebrae_scribe_tool", "Inscription Tool: Tenebrae", "item", 7, "coal block on a tier 4 altar"),
         ("ritual_diviner", "Ritual Diviner", "item", 6, "the four elemental tools"),
         ("activation_crystal_weak", "Weak Activation Crystal", "item", 6, "lava crystal on a tier 3 altar"),
-        ("lava_crystal", "Lava Crystal", "item", 4, "glass, lava, obsidian, diamond"),
+        ("lava_crystal", "Lava Crystal", "item", 4, "glass, lava, obsidian, diamond, Sands of Vitae"),
         ("inverted_master_ritual_stone", "Inverted Master Ritual Stone", "block", 7, "Demon Realm structure")]:
     r(n(s), nm, kind, act, gate, "hook", station=ALTAR if "scribe" in s or "crystal_weak" in s else "exile:arcana_bench",
       skill="arcana", mech="core-hook", rep=BRAZIER, notes="Stand-in for the two Demon Realm rituals only")
@@ -312,7 +310,7 @@ r(n("blood_battery"), "Blood Battery", "block", 0, "no recipe (creative)", "hide
 r(n("test_energy_block"), "Test energy block", "block", 0, "debug", "hide", mech="none")
 
 # ============================================================ decor, book
-r(n("*_path"), "Paths (wood, stone, worn stone, obsidian)", "block", 0, "planks or stone; obsidian paths from Act 4", "keep",
+r(n("*_path"), "Paths (wood, stone, worn stone, obsidian)", "block", 0, "planks or stone; brick paths take the altar tier's piece (blank rune, glass, bloodstone, platinum)", "keep",
   station="exile:masonry_table", notes="Decor now that the incense altar is cut")
 r(n("guide_book"), "Scriptura Vitae (guide book)", "item", 0, "book + redstone", "keep", station="exile:workbench", mech="none",
   notes="Guide books stay until the Ledger (#45); its ritual, Spiritus and flask chapters describe cut content (hook below)")
@@ -328,7 +326,7 @@ r(f"{MD}:*", "Modonomicon base books and leaflet", "item", 0, "no recipe: books 
   notes="Generic book items; each mod's own book item is what players craft")
 
 with open(OUT, "w", newline="", encoding="utf-8") as f:
-    wr = csv.DictWriter(f, fieldnames=COLS)
+    wr = csv.DictWriter(f, fieldnames=COLS, lineterminator="\n")
     wr.writeheader()
     wr.writerows(rows)
 print(f"{len(rows)} rows -> {os.path.relpath(OUT, ROOT)}")

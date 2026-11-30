@@ -1,1 +1,8 @@
-{ "_comment": "Worn armour that cuts sickness exposure (exile/exposure). Empty until the respirator and the Resonance-shielded gear exist (#80).", "values": [] }
+{
+  "_comment": "Worn armour that cuts smoke and mining-dust exposure (exile/exposure). Create's diving helmets carry their own air (#80).",
+  "replace": false,
+  "values": [
+    { "id": "create:copper_diving_helmet", "required": false },
+    { "id": "create:netherite_diving_helmet", "required": false }
+  ]
+}

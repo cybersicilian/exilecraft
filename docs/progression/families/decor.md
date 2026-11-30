@@ -149,9 +149,20 @@ hidden tag (the local index is not the full content index, so it touches nothing
   (value 1; not leaves, candy cane building blocks or snowy plants). The rest are building blocks, as Roofs are.
 - **Paintings** registers painting variants only (no blocks or items): one mechanic row; they come with vanilla's
   painting (carpentry bench, Act 0).
-- **Left as they are, for Ian to weigh (#594):** Paths and Pavings are now looks of Stoneworks' pavers (looks pass); Macaw's metal candle holders and chandeliers beside Supplementaries' candle holders
-  and rope chandeliers; Macaw's one-way glass beside FramedBlocks' one-way window; street lamps and ceiling lights
-  beside the Light Bulb addon's.
+- **Overlaps Ian ruled on (#594, 2026-11-29; `DESIGN-CALLS.md` decor 4 to 6):** Stoneworks' pavers are the paving,
+  so Macaw's pavings of the stones Stoneworks paves are hidden for its pavers (`PAVING` in `gen_macaws.py`); pavings
+  of other stones and every path form stay as looks. Macaw's wins the other three: Supplementaries' candle holders
+  and rope chandeliers, FramedBlocks' framed one-way window, and the Light Bulb addon's street lamp and ceiling light
+  are hidden for Macaw's pieces. Those are hand rows in `quark.csv`, `decor.csv` and `create-power.csv`; their
+  recipes are in the folded rule files.
+- **Recipe removals** go straight into `exile_core/exile/recipe_rules/progression/<namespace>.json` (#606): the
+  script deletes its namespaces' rule files and data-pack folders before it reads the world, then writes both again.
+  Run it on a full index (`tools/progression/index_pack.sh`): a partial one misses vanilla, so the looks groups built
+  on vanilla doors, fences and stairs drop out and their removals with them. Then run `gen_looks.py` on the same
+  index.
+- **Name twins kept** (`TWINS_KEPT`): the framed torch, the andesite pane window, the oak swamp door and trapdoor (a
+  swamp pattern, not Blooming Nature's swamp oak), and Holidays' witch hat and mistletoe (placed blocks; Simple Hats'
+  are worn).
 
 ## Looks pass (#615)
 
@@ -187,8 +198,8 @@ already offers is a duplicate and is hidden. Redundancy is judged by job, not by
     torch-lit paper lamp, so lamps stay Act 0; Macaw's needed glowstone only because the redstone lamp is cut), Let's
     Do's fabric patterns onto the white curtain and lamp, and awnings (Dusty Decorations onto Supplementaries). A
     group's base is its cheapest piece, so no look opens later than its job does.
-  - Stone groups: paving, its slab and stairs (Macaw's patterns onto Stoneworks' pavers), and paths (onto Macaw's
-    flagstone path). This settles the pavings half of #594.
+  - Stone groups: paving, its slab and stairs (Macaw's patterns onto the flagstone, for the stones Stoneworks does not
+    pave; Ian ruled Stoneworks' pavers the paving, #594), and paths (onto Macaw's flagstone path).
 - **Duplicates.** Thatch is Quark's: every Hearth & Timber stage (drying, aged, waxed) and Beachparty's thatch are
   hidden. Rope is Supplementaries', the jar boat is Supplementaries', and fairy lights are Dusty Decorations'.
 - **Block Runner.** Speed goes by job, never by look, and every look of a group has its base's speed. Paths are quick

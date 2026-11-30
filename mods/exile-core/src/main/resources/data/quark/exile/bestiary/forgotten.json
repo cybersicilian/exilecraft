@@ -1,0 +1,14 @@
+{
+  "entity": "quark:forgotten",
+  "kind": "monster",
+  "act": 1,
+  "habitat": [
+    "minecraft:overworld"
+  ],
+  "drops": "quark:entities/forgotten",
+  "weaknesses": [
+    "blunt"
+  ],
+  "lore": "exile_core.bestiary.quark.forgotten.lore",
+  "behaviour": "exile_core.bestiary.quark.forgotten.behaviour"
+}

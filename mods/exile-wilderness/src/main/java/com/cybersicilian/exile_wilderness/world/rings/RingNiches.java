@@ -101,7 +101,7 @@ final class RingNiches {
         return withMap(b, null);
     }
 
-    private static Niche withMap(Holder<Biome> b, double[] map) {
+    static Niche withMap(Holder<Biome> b, double[] map) {
         Biome biome = b.value();
         Biome.ClimateSettings c = biome.getModifiedClimateSettings();
         float t = biome.getBaseTemperature();

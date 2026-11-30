@@ -1,7 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:jungle_shelf",
-    "handcrafted:jungle_shelf"
+    {
+      "id": "candlelight:jungle_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:jungle_large_shelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:jungle_shelf",
+      "required": false
+    }
   ]
 }

@@ -97,6 +97,8 @@ Every system takes something from another and gives something back. This table i
 | Ore and worldgen | Nothing: it is the start | Every ore, by act | Ore data pack |
 | Pollution and garbage | Machines, fuel, meals, broken parts | Pressure on crops, homes and village mood; recycling outputs | Exile Core |
 
+**The weave: each tier's signature parts go into the next tier's.** A new tech tier is built from the one before it, never beside it: Oritech's first machine core is a ring of Create casing, AE2's inscriber starts on a Create press, CelesTech's structure assembler runs on an Oritech motor and an AE2 processor. Each tier still starts its ore chain from raw ore, so no step is done two ways (Create's crushed ore does not feed Oritech's fragment forge). The hand-off list is `docs/progression/weave.md`, written and checked by `tools/progression/check_weave.py` from `docs/progression/weave.json`.
+
 ### Gaps this pass found
 
 Each gap has an owner and, where it's code, an issue in the pack repo.

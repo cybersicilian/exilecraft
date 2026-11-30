@@ -53,6 +53,9 @@ metals: copper ball, then lead (Act 2), then steel core (Act 4).
 | Lock | binding | forged small parts; later locks take Create's precision mechanism as a fitting | fire rate, reload, misfire |
 | Stock | handle (wood or bone) | carved on the carving block (#403) | spread, recoil, handling |
 
+**Forms.** Each part is forged or carved to a form, the lock's form is the gun's house, the gun is named and
+coloured by its parts and grade, and parts (relics from bosses) are the gun loot: [gun-forms.md](gun-forms.md).
+
 **Plans.** The assembly bench already lists the tools a set of laid parts makes, from Tinkers' recipes. Guns add a
 second source: data files `data/<ns>/exile_tinkers/gun_plans/<gun>.json` naming the output gun, its parts and any
 fittings (Create parts, an air tank, a clockwork component) and their act gate. The bench shows guns among the tools,
@@ -67,7 +70,10 @@ per mod turns it into the gun's numbers:
   reload) when the gun is made or changed.
 
 Material traits come along: the barrel's material trait is the gun's (a material's signature verb, per
-[material roles](progression/material-roles.md)). Guns wear and are repaired at the vise with their barrel's metal.
+[material roles](progression/material-roles.md)). Guns wear and are repaired at the vise with their barrel's metal (#491, `gunsmith/GunWear`, rules `GunWear`): a
+built gun holds as many shots as its barrel's Tinkers head durability (at least 50) and shows it as a durability bar;
+worn through, it jams on every pull until an ingot of the barrel's metal is laid on it in the vise and struck in, each
+ingot mending a quarter. A Rough lock misfires 15% of pulls; Plain or better never does. A misfire clicks and smokes.
 
 **The gunsmith's vise** is where a gun is modified. No menus: Iron's G-key menu is turned off (its packet is refused
 server-side and its key unbound), and every CGS gun's `modules.attachmentScreen` is false.
@@ -93,7 +99,11 @@ The keg (Brewin' and Chewin') is the pack's fermenter for drinks, cheese and pre
 - **Food**: every drink and cheese gets a row in Exile Core's food tables (calories, group, spoilage). A filled keg is
   sealed storage (it keeps its contents when broken). Fermenting trains Cooking. Intoxication's saturation block is moot
   (the pack sets vanilla saturation to zero), and Tipsy stays as the small buff and balance cost the Alchemy tab gives ale.
-- **The keg's screen** stays for now (four input slots); an in-world keg is a follow-up.
+- **The keg is used by hand, with no screen (#498).** Lay ingredients in one at a time (any held item goes to its
+  four inputs), fill its base from a bucket, pour a drink from the tap into a held mug or bottle (the mod's own tap),
+  and take finished goods, or the last ingredient back, with an empty hand. Exile Core's `world/HandFed` does it
+  through the keg's own item and fluid capabilities (`KegHandUseMixin` replaces the call that opened the menu), so any
+  other container can be used the same way.
 
 ## Beverages are fluids
 

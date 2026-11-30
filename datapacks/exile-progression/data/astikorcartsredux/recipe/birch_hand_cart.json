@@ -2,25 +2,22 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "p": {
-      "item": "minecraft:birch_planks"
-    },
     "r": {
       "tag": "exile_core:cordage"
     },
-    "c": {
-      "tag": "c:ingots/copper"
+    "s": {
+      "item": "minecraft:chest"
+    },
+    "p": {
+      "item": "minecraft:birch_planks"
     },
     "w": {
       "item": "astikorcartsredux:wheel"
-    },
-    "s": {
-      "item": "minecraft:chest"
     }
   },
   "pattern": [
     "rs ",
-    "pcp",
+    "ppp",
     "w w"
   ],
   "result": {

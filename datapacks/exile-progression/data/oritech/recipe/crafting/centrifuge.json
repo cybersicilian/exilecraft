@@ -1,0 +1,46 @@
+{
+  "type": "exile_core:shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "c:plates/plastic"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "b": {
+      "tag": "oritech:plating"
+    },
+    "c": {
+      "tag": "c:ingots/steel"
+    },
+    "f": {
+      "item": "minecraft:glass_bottle"
+    },
+    "m": {
+      "item": "oritech:motor"
+    },
+    "s": {
+      "item": "oritech:processing_unit"
+    }
+  },
+  "pattern": [
+    "ff ff",
+    "mTcTm",
+    "sLbLs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "oritech:centrifuge_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ]
+}

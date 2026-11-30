@@ -23,20 +23,62 @@
     "chipped:warted_cherry_trapdoor",
     "chipped:windowed_cherry_trapdoor",
     "chipped:woven_cherry_trapdoor",
-    "mcwtrpdoors:cherry_bamboo_trapdoor",
-    "mcwtrpdoors:cherry_bark_trapdoor",
-    "mcwtrpdoors:cherry_barn_trapdoor",
-    "mcwtrpdoors:cherry_barrel_trapdoor",
-    "mcwtrpdoors:cherry_beach_trapdoor",
-    "mcwtrpdoors:cherry_cottage_trapdoor",
-    "mcwtrpdoors:cherry_four_panel_trapdoor",
-    "mcwtrpdoors:cherry_glass_trapdoor",
-    "mcwtrpdoors:cherry_mystic_trapdoor",
-    "mcwtrpdoors:cherry_paper_trapdoor",
-    "mcwtrpdoors:cherry_ranch_trapdoor",
-    "mcwtrpdoors:cherry_swamp_trapdoor",
-    "mcwtrpdoors:cherry_tropical_trapdoor",
-    "mcwtrpdoors:cherry_whispering_trapdoor",
+    {
+      "id": "mcwtrpdoors:cherry_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:cherry_whispering_trapdoor",
+      "required": false
+    },
     "minecraft:cherry_trapdoor"
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "activation_item": {
+    "item": "goety:occult_fabric"
+  },
+  "craftType": "expert_nether",
+  "duration": 30,
+  "entity_to_convert": {
+    "display_name": "entity.minecraft.wither_skeleton",
+    "tag": "goety:necromancer/wither_convert"
+  },
+  "entity_to_convert_into": "goety:wither_necromancer_servant",
+  "ingredients": [
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "item": "goety:soul_emerald"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "goety:flame_strike_focus"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "tag": "c:storage_blocks/gold"
+    }
+  ],
+  "research": "buried",
+  "result": {
+    "id": "goety:jei_dummy/none"
+  },
+  "ritual_type": "goety:convert_complete_tamed",
+  "soulCost": 5,
+  "type": "goety:ritual"
+}

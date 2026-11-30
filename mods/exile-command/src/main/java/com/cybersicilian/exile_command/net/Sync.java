@@ -51,7 +51,8 @@ public final class Sync {
             for (PathfinderMob m : inSight(level, p, s, near)) {
                 if (units.size() >= MAX_UNITS) break;
                 units.add(UnitState.of(m.getId(), Roles.role(m), Roles.task(m), m.getHealth(), m.getMaxHealth(),
-                        m.hasData(CommandRegistries.ORDER) ? Optional.of(m.getData(CommandRegistries.ORDER)) : Optional.empty()));
+                        m.hasData(CommandRegistries.ORDER) ? Optional.of(m.getData(CommandRegistries.ORDER)) : Optional.empty(),
+                        Roles.station(m)));
             }
             PacketDistributor.sendToPlayer(p, new CommandNetwork.Units(units));
             if (tickCount % TOWN_EVERY == 0) {

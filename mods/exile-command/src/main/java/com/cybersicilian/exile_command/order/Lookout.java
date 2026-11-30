@@ -47,6 +47,15 @@ public record Lookout(Vec3 eye, Footprint floor, int range, Territory land) {
         return eye.distanceToSqr(to) <= (double) range * range && land.contains(to.x, to.z) && clear(level, to);
     }
 
+    /** {@link #reaches} to a block: to just outside one of its faces, since a ray to its middle ends in itself. */
+    public boolean reachesBlock(BlockGetter level, net.minecraft.core.BlockPos pos) {
+        Vec3 c = Vec3.atCenterOf(pos);
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+            if (reaches(level, c.add(d.getStepX() * 0.6, d.getStepY() * 0.6, d.getStepZ() * 0.6))) return true;
+        }
+        return false;
+    }
+
     /** {@link #reaches} to the entity's eyes. */
     public boolean sees(BlockGetter level, Entity e) {
         return reaches(level, e.getEyePosition());

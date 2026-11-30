@@ -6,7 +6,7 @@
   "cooling_time": 34,
   "fluid": {
     "amount": 25,
-    "fluid": "tconstruct:molten_amethyst_bronze"
+    "fluid": "tconstruct:molten_emerald"
   },
   "result": "tconstruct:emerald_reinforcement",
   "type": "tconstruct:casting_table"

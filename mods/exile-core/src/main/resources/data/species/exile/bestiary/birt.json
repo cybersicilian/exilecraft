@@ -1,0 +1,17 @@
+{
+  "entity": "species:birt",
+  "kind": "creature",
+  "act": 0,
+  "level": 1,
+  "habitat": [
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:forest",
+    "minecraft:flower_forest"
+  ],
+  "weaknesses": [
+    "ranged"
+  ],
+  "lore": "exile_core.bestiary.species.birt.lore",
+  "behaviour": "exile_core.bestiary.species.birt.behaviour"
+}

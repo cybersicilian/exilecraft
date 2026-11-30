@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "furniture:spruce_shutter",
-    "mcwwindows:spruce_louvered_shutter",
-    "mcwwindows:spruce_shutter"
+    {
+      "id": "furniture:spruce_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:spruce_louvered_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:spruce_shutter",
+      "required": false
+    }
   ]
 }

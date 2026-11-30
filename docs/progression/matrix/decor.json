@@ -2,6 +2,17 @@
   "family": "decor",
   "about": "Building blocks and furniture. Each mod brings one verb: Handcrafted furnishes, Macaw's fills the pieces Handcrafted lacks, Chipped varies a block's look, Chisels & Bits carves it, FramedBlocks shapes a frame that copies any look, Copycats+ puts a look on a working Create part, Every Compat completes every wood, and the Create addons dress Create's metals and parts. Most are sinks: they end in rooms (exile_core:home counts them through exile/furniture/<mod>.json).",
   "mods": {
+    "bedspreads": {
+      "name": "Bedspreads",
+      "subsystems": {
+        "bedspreads": {"name": "Banner bedspreads", "pillar": "build", "act": 0,
+          "role": "A banner's pattern laid over a bed and taken back off: the one way a bed carries heraldry.",
+          "leaf": "a look: the bed stays a bed",
+          "takes": [
+            {"from": "minecraft:workshop", "via": "gate", "what": "a bed and a banner in the grid"}
+          ]}
+      }
+    },
     "handcrafted": {
       "name": "Handcrafted",
       "subsystems": {

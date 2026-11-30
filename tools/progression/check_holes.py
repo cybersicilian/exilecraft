@@ -9,12 +9,17 @@ ones. Reports, per family (by recipe namespace):
   missing-item a recipe names an item no jar or mod registers
   cut-made     a recipe still makes an item the ledger cuts (a leak)
   cut-used     an enabled recipe needs an item the ledger cuts (it can never be made)
-Only recipes the data pack touched are checked for empty-tag and missing-item, unless --all.
+Only recipes the data pack touched are checked for empty-tag and missing-item, unless --all. A fluid ingredient or
+result (under a fluid key, or a stack with an amount) is checked against fluid tags, never as an item, and a tag may be
+written with or without its leading '#' (Brewin' and Chewin's keg: {"tag": "#c:water"}).
 """
 import os, re, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import world
+
+FLUID_KEYS = {"fluid", "fluids", "base_fluid", "fluid_ingredient", "fluid_input", "input_fluid", "fluid_output",
+              "output_fluid", "fluid_result"}
 
 
 def main(argv):
@@ -24,23 +29,40 @@ def main(argv):
     w = world.load(idxdir)
     items, recipes, touched, resolve, cut, nsfam = w.items, w.recipes, w.touched, w.resolve, w.cut, w.nsfam
     problems = defaultdict(list)
-    def scan(o, rid, out_ids, in_ids, key=None):
+
+    def tag_key(tag, kind):
+        tag = tag.lstrip("#")
+        ns, path = tag.split(":", 1) if ":" in tag else ("minecraft", tag)
+        return f"{ns}:{kind}/{path}"
+
+    def fluid_tag_full(key, seen=frozenset()):
+        """A fluid tag holds something: a fluid id, or a nested fluid tag that does (no fluid registry to check ids)."""
+        if key in seen:
+            return False
+        return any(fluid_tag_full(tag_key(v, "fluid"), seen | {key}) if v.startswith("#") else bool(v)
+                   for v in w.tags.get(key, ()))
+
+    def scan(o, rid, out_ids, in_ids, key=None, fluid=False):
         if isinstance(o, dict):
+            # a fluid stack: an amount beside the fluid itself (items count with "count"; {"amount", "ingredient"} wraps items)
+            fluid = fluid or "amount" in o and any(k in o for k in ("fluid", "id", "tag", "FluidName"))
             if "tag" in o and isinstance(o["tag"], str) and key != "result":
-                if not resolve(o["tag"].split(":", 1)[0] + ":item/" + o["tag"].split(":", 1)[1] if ":" in o["tag"] else "minecraft:item/" + o["tag"]):
-                    in_ids.append(("#" + o["tag"], "empty"))
+                full = fluid_tag_full(tag_key(o["tag"], "fluid")) if fluid else resolve(tag_key(o["tag"], "item"))
+                if not full:
+                    in_ids.append(("#" + o["tag"].lstrip("#") + (" (fluid)" if fluid else ""), "empty"))
             for k in ("item", "id"):
                 v = o.get(k)
-                if isinstance(v, str) and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", v):
+                if not fluid and isinstance(v, str) and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", v):
                     (out_ids if key in ("result", "results", "output", "outputs") else in_ids).append((v, "item"))
             for k, v in o.items():
                 if k in ("neoforge:conditions", "conditions", "type"):
                     continue
-                scan(v, rid, out_ids, in_ids, k if k in ("result", "results", "output", "outputs", "key", "ingredients", "ingredient") else key)
+                scan(v, rid, out_ids, in_ids, k if k in ("result", "results", "output", "outputs", "key", "ingredients", "ingredient") else key,
+                     fluid or k in FLUID_KEYS)
         elif isinstance(o, list):
             for v in o:
-                scan(v, rid, out_ids, in_ids, key)
-        elif isinstance(o, str) and key in ("result", "output") and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", o):
+                scan(v, rid, out_ids, in_ids, key, fluid)
+        elif isinstance(o, str) and not fluid and key in ("result", "output") and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", o):
             out_ids.append((o, "item"))
 
     for rid, j in recipes.items():

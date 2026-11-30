@@ -437,12 +437,6 @@
     "room": "any",
     "act": 0
   },
-  "mcwholidays:garland": {
-    "category": "decor",
-    "value": 1,
-    "room": "any",
-    "act": 1
-  },
   "mcwholidays:garland_blue_lights": {
     "category": "decor",
     "value": 1,
@@ -759,7 +753,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "mcwholidays:orn_blue_wavy_garland": {
     "category": "decor",
@@ -771,7 +765,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "mcwholidays:orn_golden_wavy_garland": {
     "category": "decor",
@@ -783,7 +777,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "mcwholidays:orn_red_wavy_garland": {
     "category": "decor",
@@ -795,7 +789,7 @@
     "category": "decor",
     "value": 1,
     "room": "any",
-    "act": 1
+    "act": 0
   },
   "mcwholidays:orn_silver_wavy_garland": {
     "category": "decor",

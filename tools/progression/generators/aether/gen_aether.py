@@ -37,7 +37,8 @@ OTHER_CUTS = {
 }
 LOOT_DROP = {"minecraft:experience_bottle", "minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_potion",
              "aether:golden_parachute", "aether:cold_parachute", "aether:life_shard", "aether:skyroot_poison_bucket",
-             "aether:skyroot_remedy_bucket", "aether:skyroot_bucket"}
+             "aether:skyroot_remedy_bucket", "aether:skyroot_bucket",
+             "minecraft:arrow"}  # vanilla arrows are hidden: Tinkers arrows replace them (vanilla ledger)
 VANILLA_GEAR = re.compile(r"^minecraft:(\w+_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|bow|crossbow|shield|trident|mace|fishing_rod)$")
 
 # The Altar's conversions, now in Botania's mana pool (mana per item).
@@ -128,21 +129,27 @@ def ledger_rows(jars):
     # materials (one role each; the hooks are issues)
     R += [
         row("aether", "aether:ambrosium_ore", "Ambrosium Ore", "block", 5, skill="mining", level=30),
-        row("aether", "aether:ambrosium_shard", "Ambrosium Shard", "item", 5, change="hook", mech="core-hook",
-            notes="Role: Alchemy's healing salt (mending and regeneration bases) and the smokeless torch; not edible (config). Alchemy rows: #634"),
+        row("aether", "aether:ambrosium_shard", "Ambrosium Shard", "item", 5, mech="none",
+            notes="Verb: the light that burns in the Aether. Ambrosium torches stay lit where every other flame is snuffed "
+                  "(Enhanced Extinguishing, Exile Compat #639), and it fuels the Incubator. Not edible (config). Was 'Alchemy's "
+                  "healing salt': salts turn the map by an angle, so healing would be a number (#634, DESIGN-CALLS)"),
         row("aether", "aether:zanite_ore", "Zanite Ore", "block", 5, skill="mining", level=30),
-        row("aether", "aether:zanite_gemstone", "Zanite Gemstone", "item", 5, change="hook", mech="core-hook",
-            notes="Role: Plunge, the Tinkers trait for a falling hit (damage by distance fallen, ends the fall); Exile Tinkers material: #633"),
+        row("aether", "aether:zanite_gemstone", "Zanite Gemstone", "item", 5, station="tconstruct:part_builder", mech="core-hook",
+            notes="Verb: Cling. Exile Tinkers material exile_tinkers:zanite (diamond-tier head): use the tool on a block while "
+                  "falling and it bites in, stopping the fall. Was Plunge, which is the warhammer's Smash (#633, DESIGN-CALLS)"),
         row("aether", "aether:zanite_block", "Block of Zanite", "block", 5),
         row("aether", "aether:gravitite_ore", "Gravitite Ore", "block", 6, gate=PORTAL + "; an Act 6 (diamond-tier) pick",
             skill="mining", level=38, change="retag", mech="datapack", notes="needs_diamond_tool added (the Aether gave it iron)"),
         row("aether", "aether:enchanted_gravitite", "Enchanted Gravitite", "block", 6, gate="Gravitite ore infused in a Botania mana pool",
-            station="botania:mana_pool", change="hook", mech="core-hook",
-            notes="Role: Uplift, the Tinkers trait that throws struck foes upward (Galebrass's Ballast inverted); floats when powered. Exile Tinkers material: #633"),
-        row("aether", "aether:golden_amber", "Golden Amber", "item", 5, gate=PORTAL + "; stripped from golden oak logs", change="hook",
-            mech="core-hook", notes="Role: seals; an amber-sealed jar or crock stops spoilage. Core spoilage hook: #634"),
-        row("aether", "aether:icestone", "Icestone", "block", 5, station="exile:masonry_table", skill="mining", level=30, change="hook",
-            mech="core-hook", notes="Role: the placed cold source; cools its room's climate band (#436) and freezes water beside it (#634)"),
+            station="botania:mana_pool", mech="core-hook",
+            notes="Verb: Uplift. Exile Tinkers material exile_tinkers:gravitite (netherite-tier head): a full hit throws the "
+                  "target about three blocks up, less by knockback resistance; Galebrass's Ballast inverted (#633)"),
+        row("aether", "aether:golden_amber", "Golden Amber", "item", 5, gate=PORTAL + "; stripped from golden oak logs",
+            mech="datapack", notes="Verb: seals. The sealed finish at the Alchemy bench (alchemy_finishes/aether.json), "
+                                   "beside beeswax: a shared role, Ian's call in DESIGN-CALLS (keep as the Aether's wax, or cut) (#634)"),
+        row("aether", "aether:icestone", "Icestone", "block", 5, station="exile:masonry_table", skill="mining", level=30,
+            mech="datapack", notes="Verb: freezes the fluids beside it, water to ice and lava to obsidian (the Aether's own, "
+                                   "kept), which no ice does. Also a room_cold source for room climate (#436, #634)"),
         row("aether", "aether:swet_ball", "Swet Ball", "item", 5, change="retag", mech="none",
             notes="Already #c:slime_balls (the Aether tags it); its grass-spreading conversions stay"),
         row("aether", "aether:healing_stone", "Healing Stone", "item", 5, gate="Holystone infused in a Botania mana pool",
@@ -242,7 +249,6 @@ def write(path, obj):
         f.write("\n")
 
 
-OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 
 
 def result_id(r):
@@ -264,7 +270,6 @@ def recipes(a):
         if not gone:
             continue
         removed.append(rid)
-        write(os.path.join(DP, "aether/recipe", path + ".json"), OFF)
         short = out.split(":")[-1]
         if t == "aether:enchanting" and short in INFUSION_MANA:
             ing = r.get("ingredient") or r.get("ingredients")
@@ -274,6 +279,11 @@ def recipes(a):
                 "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "botania"}],
                 "type": "botania:mana_infusion", "input": ing, "mana": INFUSION_MANA[short],
                 "output": {"count": (r.get("result") or {}).get("count", 1), "id": out}})
+    # Removals go to Exile Core's recipe rules (docs/recipe-rules.md, #606), not one neoforge:false file each.
+    write(os.path.join(DP, "exile_core/exile/recipe_rules/progression/aether.json"), {
+        "_comment": "Generated by tools/progression/generators/aether/gen_aether.py (the Aether's gear, accessories, Altar and "
+                    "Freezer recipes). Edit the generator, not this file.",
+        "remove": sorted(removed)})
     return removed, infused
 
 

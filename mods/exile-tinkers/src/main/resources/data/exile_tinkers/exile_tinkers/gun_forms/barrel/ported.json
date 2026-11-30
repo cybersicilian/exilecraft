@@ -1,0 +1,18 @@
+{
+  "part": "barrel",
+  "made": {
+    "forging": "exile_tinkers:parts/gun_barrel_ported"
+  },
+  "effects": [
+    {
+      "when": "always",
+      "stat": "recoil",
+      "multiply": 0.5
+    },
+    {
+      "when": "always",
+      "stat": "bullet_speed",
+      "multiply": 0.9
+    }
+  ]
+}

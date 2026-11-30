@@ -3398,7 +3398,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:linked_controller/button",
@@ -3501,7 +3501,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 10,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:mechanical_bearing",
@@ -3904,7 +3904,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:package_transforms",
@@ -3917,7 +3917,7 @@
       "change": "gate",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:peculiar_bell",
@@ -4893,7 +4893,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 10,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:sail_frame",
@@ -5543,7 +5543,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 10,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:steam_whistle",
@@ -5591,7 +5591,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:stockpile_switch",
@@ -6105,7 +6105,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 10,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create:wheat_flour",
@@ -8601,7 +8601,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create_mobile_packages:drone_port",
@@ -8617,7 +8617,7 @@
       "change": "keep",
       "skill": "engineering",
       "level": 22,
-      "station": "exile:engineering_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "create_mobile_packages:portable_stock_ticker",
@@ -8666,11 +8666,8 @@
     },
     {
       "id": "create_power_loader:brass_chunk_loader",
-      "act": 4,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_power_loader:empty_andesite_chunk_loader",
@@ -8679,11 +8676,8 @@
     },
     {
       "id": "create_power_loader:empty_brass_chunk_loader",
-      "act": 4,
-      "change": "hook",
-      "skill": "engineering",
-      "level": 22,
-      "station": "exile:engineering_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "create_things_and_misc:acacia_sail",
@@ -15486,6 +15480,11 @@
       "change": "hide"
     },
     {
+      "id": "numismatics:creative_vendor",
+      "act": 0,
+      "change": "hide"
+    },
+    {
       "id": "numismatics:crown",
       "act": 0,
       "change": "hide"
@@ -16305,8 +16304,8 @@
     },
     {
       "id": "petrolsparts:friction_heater",
-      "act": 4,
-      "change": "config",
+      "act": -1,
+      "change": "cut",
       "skill": "engineering",
       "level": 22,
       "station": "exile:engineering_bench"

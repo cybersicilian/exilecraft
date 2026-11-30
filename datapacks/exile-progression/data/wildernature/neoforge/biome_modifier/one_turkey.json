@@ -1,0 +1,6 @@
+{
+  "_comment": "Fauna: one animal, one mod (Ian, 2026-11-29, #657): Hybrid Birds' turkey is the live bird, Autumnity's placed roast turkey the dish. WilderNature's turkey never spawns; remove_spawns runs after its code-driven add_animals.",
+  "type": "neoforge:remove_spawns",
+  "biomes": "#minecraft:is_overworld",
+  "entity_types": "wildernature:turkey"
+}

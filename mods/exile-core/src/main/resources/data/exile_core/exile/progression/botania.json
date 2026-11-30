@@ -178,8 +178,8 @@
     },
     {
       "id": "botania:band_of_mana",
-      "act": 4,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "botania:bellethorne",
@@ -2919,8 +2919,8 @@
     },
     {
       "id": "botania:greater_band_of_mana",
-      "act": 6,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "botania:greater_ring_of_magnetization",
@@ -4161,8 +4161,8 @@
     },
     {
       "id": "botania:mana_mirror",
-      "act": 6,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "botania:mana_pearl",
@@ -4271,8 +4271,8 @@
     },
     {
       "id": "botania:mana_tablet",
-      "act": 3,
-      "change": "hook"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "botania:mana_void",

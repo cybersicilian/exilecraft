@@ -30,7 +30,7 @@ final class RosterPanel {
 
     /** A table column: its header key, width, how it sorts and what it shows. */
     private enum Column {
-        NAME("name", 96), ROLE("role", 56), TASK("task", 92), HEALTH("health", 40), DISTANCE("distance", 34);
+        NAME("name", 96), ROLE("role", 56), TASK("task", 92), STATION("station", 72), HEALTH("health", 40), DISTANCE("distance", 34);
 
         final String key;
         final int width;
@@ -71,6 +71,7 @@ final class RosterPanel {
             case NAME -> Comparator.comparing(e -> Draw.name(e).getString());
             case ROLE -> Comparator.comparing(e -> role(e).ordinal());
             case TASK -> Comparator.comparing(e -> task(e).ordinal());
+            case STATION -> Comparator.comparing(this::station);
             case HEALTH -> Comparator.comparingDouble(e -> e.getHealth() / Math.max(1F, e.getMaxHealth()));
             case DISTANCE -> Comparator.comparingDouble(e -> e.distanceToSqr(Vec3.atCenterOf(screen.post)));
         };
@@ -84,6 +85,14 @@ final class RosterPanel {
 
     private static RoleKind role(PathfinderMob e) {
         return UnitBook.state(e.getId()).map(UnitState::role).orElse(RoleKind.CIVILIAN);
+    }
+
+    /** The block a worker works, by name ("-" for anyone without a station). */
+    private String station(PathfinderMob e) {
+        net.minecraft.client.multiplayer.ClientLevel level = Minecraft.getInstance().level;
+        return UnitBook.state(e.getId()).flatMap(UnitState::station)
+                .map(p -> level == null ? p.toShortString() : level.getBlockState(p).getBlock().getName().getString())
+                .orElse("-");
     }
 
     private static Task task(PathfinderMob e) {
@@ -128,6 +137,7 @@ final class RosterPanel {
             case NAME -> Draw.name(e).getString();
             case ROLE -> Component.translatable(role(e).langKey()).getString();
             case TASK -> UnitBook.state(e.getId()).map(s -> Component.translatable(s.task().langKey()).getString()).orElse("-");
+            case STATION -> station(e);
             case HEALTH -> Math.round(e.getHealth()) + "/" + Math.round(e.getMaxHealth());
             case DISTANCE -> Math.round(Math.sqrt(e.distanceToSqr(Vec3.atCenterOf(screen.post)))) + "m";
         };
@@ -140,7 +150,7 @@ final class RosterPanel {
             Task t = task(e);
             if (t == Task.IDLE) idle++;
             else if (t == Task.SHELTERING) sheltering++;
-            else working++;
+            else if (t != Task.ORDERED && t != Task.FIGHTING) working++; // under orders or in a fight is not work
         }
         g.drawString(font, Component.translatable("roster.exile_command.town", idle, working, sheltering, UnitBook.repairs()), X + PAD, Y + PAD, TEXT);
         if (!UnitBook.lacking().isEmpty()) {
@@ -206,7 +216,8 @@ final class RosterPanel {
     /** Steps the clicked unit's role, and every selected unit's with it when the clicked one is selected. */
     private void cycleRole(PathfinderMob e, int step) {
         RoleKind[] all = RoleKind.values();
-        RoleKind next = all[Math.floorMod(role(e).ordinal() + step, all.length)];
+        RoleKind next = role(e);
+        do next = all[Math.floorMod(next.ordinal() + step, all.length)]; while (!next.pickable()); // a worker needs a station
         List<Integer> units = screen.selected.contains(e.getId()) ? List.copyOf(screen.selected) : List.of(e.getId());
         if (Minecraft.getInstance().getConnection() == null) return;
         PacketDistributor.sendToServer(new CommandNetwork.SetRole(units, next));

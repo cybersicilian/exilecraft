@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
@@ -17,6 +18,8 @@ import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -27,25 +30,47 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The armory's storage tiles (#389; design bible: Storage): gear is the one kind of item the storage rules had no home
- * for, so it hangs where you can see it. A weapon rack holds four weapons or tools ({@code #exile_core:racks/weapons})
- * side by side; an armour rack holds one set ({@code #exile_core:racks/armour}), each piece at its own height, head
- * to feet. Using a piece on a rack hangs it in the place you point at; an empty hand takes back the piece you point
- * at, and sneaking opens the rack's row. They are storage boxes otherwise: the contents drop when broken, and nearby
+ * Storage you can see (#389; design bible: Storage): what it holds is drawn where it is kept, in a grid of places.
+ * <ul>
+ *   <li>A weapon rack holds four weapons or tools ({@code #exile_core:racks/weapons}) side by side.</li>
+ *   <li>An armour rack holds one set ({@code #exile_core:racks/armour}), each piece at its own height, head to feet.</li>
+ *   <li>A brew shelf holds 64 brews ({@code #exile_core:racks/brews}) on two boards of two places, as a drawer does:
+ *       bottles of one brew share a place, up to {@link Kind#perPlace} of them, and the bottles standing on the board
+ *       grow from one to six as the place fills.</li>
+ *   <li>Set-down brews are bottles stood on a surface (sneak-use a brew on the top of a block, {@link SetDown}): up to
+ *       four, one to a corner. The block is the bottles; taking the last one takes it away.</li>
+ * </ul>
+ * Using a piece on it puts it in the place you point at (a shelf takes the whole held stack); an empty hand takes back
+ * one from the place you point at. Sneaking with an empty hand opens a rack's row, and on a shelf takes the whole place. They are storage boxes otherwise: the contents drop when broken, and nearby
  * storage and the recipe rack read them ({@code #exile_core:items_only}).
  */
 public final class GearRackBlock extends StorageBoxBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public static final int PLACES = 4;
     /** Armour places, top to bottom. */
     private static final EquipmentSlot[] SET = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
+    /** A rack's grid: {@code cols} across as you face it, {@code rows} top to bottom (front to back when set down). */
     public enum Kind implements StringRepresentable {
-        WEAPONS, ARMOUR;
+        WEAPONS(4, 1, 1, "weapons"), ARMOUR(1, 4, 1, "armour"), BREWS(2, 2, 16, "brews"), SET_DOWN(2, 2, 1, "brews");
+
+        public final int cols, rows, perPlace;
+        /** The {@code #exile_core:racks/<holds>} tag it takes. */
+        public final String holds;
+
+        Kind(int cols, int rows, int perPlace, String holds) {
+            this.cols = cols;
+            this.rows = rows;
+            this.perPlace = perPlace;
+            this.holds = holds;
+        }
+
+        public int places() { return cols * rows; }
 
         @Override
         public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
@@ -55,14 +80,16 @@ public final class GearRackBlock extends StorageBoxBlock {
             StringRepresentable.fromEnum(Kind::values).fieldOf("kind").forGetter(GearRackBlock::kind),
             propertiesCodec()).apply(i, GearRackBlock::new));
 
-    /** Shapes facing north; turned for the others. */
+    /** Shapes facing north; turned for the others. The shelf stands against the block behind it. */
     private static final VoxelShape WEAPONS_NS = box(0, 0, 5, 16, 16, 11), WEAPONS_EW = box(5, 0, 0, 11, 16, 16),
-            ARMOUR = box(3, 0, 3, 13, 16, 13);
+            ARMOUR = box(3, 0, 3, 13, 16, 13), SET_DOWN = box(2, 0, 2, 14, 9, 14);
+    private static final VoxelShape[] SHELF = {box(0, 0, 8, 16, 16, 16), box(0, 0, 0, 8, 16, 16),
+            box(0, 0, 0, 16, 16, 8), box(8, 0, 0, 16, 16, 16)};   // north, east, south, west
 
     private final Kind kind;
 
     public GearRackBlock(Kind kind, Properties props) {
-        super(1, PLACES, false, StorageRegistry.rackTag(kind.getSerializedName()), null, props);
+        super(1, kind.places(), false, StorageRegistry.rackTag(kind.holds), null, props);
         this.kind = kind;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
@@ -75,10 +102,16 @@ public final class GearRackBlock extends StorageBoxBlock {
     @Override
     protected boolean crate() { return true; }
 
+    @Override
+    public boolean shown() { return true; }
+
+    @Override
+    public int perSlot() { return kind.perPlace; }
+
     /** Whether place {@code slot} takes {@code stack}: the rack's tag, and on an armour rack the piece for that height. */
     public boolean accepts(int slot, ItemStack stack) {
-        if (slot < 0 || slot >= PLACES || !stack.is(holds())) return false;
-        if (kind == Kind.WEAPONS) return true;
+        if (slot < 0 || slot >= kind.places() || !stack.is(holds())) return false;
+        if (kind != Kind.ARMOUR) return true;
         Equipable e = Equipable.get(stack);
         return e != null && e.getEquipmentSlot() == SET[slot];
     }
@@ -108,14 +141,50 @@ public final class GearRackBlock extends StorageBoxBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        if (kind == Kind.ARMOUR) return ARMOUR;
-        return state.getValue(FACING).getAxis() == Direction.Axis.Z ? WEAPONS_NS : WEAPONS_EW;
+        Direction facing = state.getValue(FACING);
+        return switch (kind) {
+            case ARMOUR -> ARMOUR;
+            case SET_DOWN -> SET_DOWN;
+            case BREWS -> SHELF[switch (facing) { case EAST -> 1; case SOUTH -> 2; case WEST -> 3; default -> 0; }];
+            case WEAPONS -> facing.getAxis() == Direction.Axis.Z ? WEAPONS_NS : WEAPONS_EW;
+        };
     }
 
-    /** The place under the point: across a weapon rack left to right as you face it; down an armour rack by height. */
-    static int aimed(BlockState state, BlockPos pos, BlockHitResult hit, Kind kind) {
-        double x = hit.getLocation().x - pos.getX(), y = hit.getLocation().y - pos.getY(), z = hit.getLocation().z - pos.getZ();
-        if (kind == Kind.ARMOUR) return Math.clamp((int) ((1 - y) * PLACES), 0, PLACES - 1);
+    /** Set-down bottles are walked through, as flowers are. */
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return kind == Kind.SET_DOWN ? Shapes.empty() : super.getCollisionShape(state, level, pos, ctx);
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        return kind != Kind.SET_DOWN || canSupportCenter(level, pos.below(), Direction.UP);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbour, LevelAccessor level, BlockPos pos, BlockPos from) {
+        if (kind == Kind.SET_DOWN && dir == Direction.DOWN && !canSurvive(state, level, pos)) {
+            return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();   // knocked over: onRemove drops the bottles
+        }
+        return super.updateShape(state, dir, neighbour, level, pos, from);
+    }
+
+    /** Pick-block on set-down bottles gives the bottle you point at, as there is no block item. */
+    @Override
+    public ItemStack getCloneItemStack(BlockState state, net.minecraft.world.phys.HitResult target, LevelReader level, BlockPos pos, Player player) {
+        if (kind == Kind.SET_DOWN && level.getBlockEntity(pos) instanceof StorageBoxBlockEntity box && target instanceof BlockHitResult hit) {
+            ItemStack s = box.getItem(nearest(box, aimed(state, pos, hit.getLocation(), kind)));
+            return s.copyWithCount(1);
+        }
+        return super.getCloneItemStack(state, target, level, pos, player);
+    }
+
+    /**
+     * The place under the point: across a rack left to right as you face it and down it by height; on set-down bottles,
+     * across and front to back.
+     */
+    public static int aimed(BlockState state, BlockPos pos, Vec3 at, Kind kind) {
+        double x = at.x - pos.getX(), y = at.y - pos.getY(), z = at.z - pos.getZ();
         Direction facing = state.getValue(FACING);
         double across = switch (facing) {
             case NORTH -> 1 - x;
@@ -123,7 +192,62 @@ public final class GearRackBlock extends StorageBoxBlock {
             case WEST -> z;
             default -> 1 - z;
         };
-        return Math.clamp((int) (across * PLACES), 0, PLACES - 1);
+        double down = 1 - y;
+        if (kind == Kind.SET_DOWN) {
+            down = switch (facing) {   // front row first: the side the bottles face
+                case NORTH -> z;
+                case SOUTH -> 1 - z;
+                case WEST -> x;
+                default -> 1 - x;
+            };
+        }
+        int col = Math.clamp((int) (across * kind.cols), 0, kind.cols - 1);
+        int row = Math.clamp((int) (down * kind.rows), 0, kind.rows - 1);
+        return row * kind.cols + col;
+    }
+
+    /** The filled place nearest {@code at}, or {@code at} itself when it holds something or nothing does. */
+    static int nearest(StorageBoxBlockEntity box, int at) {
+        if (!box.getItem(at).isEmpty()) return at;
+        for (int i = 0; i < box.openSlots(); i++) if (!box.getItem(i).isEmpty()) return i;
+        return at;
+    }
+
+    /**
+     * Puts what {@code held} can spare into place {@code at}, or another that takes it: a place already holding that
+     * brew first, then an empty one. A rack or set-down group takes one piece; a shelf place takes as many as it has
+     * room for. Returns how many went in.
+     */
+    public int put(StorageBoxBlockEntity box, int at, ItemStack held, Player player) {
+        int to = -1;
+        if (fits(box, at, held)) to = at;
+        for (int i = 0; i < kind.places() && to < 0; i++) {
+            if (!box.getItem(i).isEmpty() && fits(box, i, held)) to = i;
+        }
+        for (int i = 0; i < kind.places() && to < 0; i++) if (box.getItem(i).isEmpty() && fits(box, i, held)) to = i;
+        if (to < 0) return 0;
+        ItemStack there = box.getItem(to);
+        int room = Math.min(kind.perPlace, held.getMaxStackSize()) - there.getCount();
+        int n = kind == Kind.BREWS ? Math.min(room, held.getCount()) : 1;
+        ItemStack moved = held.copyWithCount(n);
+        if (!player.getAbilities().instabuild) held.shrink(n);
+        if (there.isEmpty()) box.setItem(to, moved);
+        else {
+            there.grow(n);
+            box.setChanged();
+        }
+        return n;
+    }
+
+    private boolean fits(StorageBoxBlockEntity box, int slot, ItemStack held) {
+        if (!accepts(slot, held)) return false;
+        ItemStack there = box.getItem(slot);
+        if (there.isEmpty()) return true;
+        return ItemStack.isSameItemSameComponents(there, held) && there.getCount() < Math.min(kind.perPlace, there.getMaxStackSize());
+    }
+
+    private SoundEvent putSound() {
+        return kind == Kind.WEAPONS || kind == Kind.ARMOUR ? SoundEvents.ARMOR_EQUIP_GENERIC.value() : SoundEvents.GLASS_PLACE;
     }
 
     @Override
@@ -131,32 +255,31 @@ public final class GearRackBlock extends StorageBoxBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (held.isEmpty() || player.isShiftKeyDown()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity rack)) return ItemInteractionResult.FAIL;
-        int at = kind == Kind.ARMOUR ? placeOf(held) : aimed(state, pos, hit, kind);
+        int at = kind == Kind.ARMOUR ? placeOf(held) : aimed(state, pos, hit.getLocation(), kind);
         if (at < 0 || !accepts(at, held)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (!rack.getItem(at).isEmpty()) {
-            at = -1;
-            for (int i = 0; i < PLACES && at < 0; i++) if (rack.getItem(i).isEmpty() && accepts(i, held)) at = i;
-            if (at < 0) return ItemInteractionResult.FAIL;   // full: nowhere to hang it
-        }
-        if (!level.isClientSide()) {
-            rack.setItem(at, held.split(1));
-            level.playSound(null, pos, SoundEvents.ARMOR_EQUIP_GENERIC.value(), SoundSource.BLOCKS, 0.8f, 1f);
-        }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+        if (put(rack, at, held, player) == 0) return ItemInteractionResult.FAIL;   // full: nowhere to put it
+        level.playSound(null, pos, putSound(), SoundSource.BLOCKS, 0.8f, kind == Kind.SET_DOWN ? 1.4f : 1f);
+        return ItemInteractionResult.CONSUME;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.isShiftKeyDown()) return super.useWithoutItem(state, level, pos, player, hit);   // the rack's row
+        boolean sneak = player.isShiftKeyDown();
+        // Sneaking opens a rack's row; on a shelf it takes the whole place, as a drawer gives a stack; set-down bottles have no row.
+        if (sneak && (kind == Kind.WEAPONS || kind == Kind.ARMOUR)) return super.useWithoutItem(state, level, pos, player, hit);
         // A held piece the rack refused falls through to here: leave the rack alone rather than hand back what hangs there.
         if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
         if (!(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity rack)) return InteractionResult.PASS;
-        int at = aimed(state, pos, hit, kind);
-        if (rack.getItem(at).isEmpty()) return super.useWithoutItem(state, level, pos, player, hit);
+        int at = aimed(state, pos, hit.getLocation(), kind);
+        if (kind == Kind.SET_DOWN) at = nearest(rack, at);
+        if (rack.getItem(at).isEmpty()) return kind == Kind.SET_DOWN ? InteractionResult.PASS : super.useWithoutItem(state, level, pos, player, hit);
         if (!level.isClientSide()) {
-            ItemStack taken = rack.removeItem(at, 1);
+            ItemStack taken = rack.removeItem(at, sneak && kind == Kind.BREWS ? rack.getItem(at).getCount() : 1);
             if (!player.addItem(taken)) player.drop(taken, false);
-            level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.8f, 1f);
+            level.playSound(null, pos, kind == Kind.SET_DOWN || kind == Kind.BREWS ? SoundEvents.BOTTLE_FILL
+                    : SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.6f, 1.2f);
+            if (kind == Kind.SET_DOWN && rack.isEmpty()) level.removeBlock(pos, false);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

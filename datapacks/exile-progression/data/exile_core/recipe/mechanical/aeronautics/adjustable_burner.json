@@ -1,0 +1,45 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "tag": "aeronautics:burner_fire"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "tag": "create:valve_handles"
+    }
+  },
+  "pattern": [
+    "S  S",
+    "SCVS",
+    "ARPA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeronautics:adjustable_burner"
+  },
+  "show_notification": false,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aeronautics"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

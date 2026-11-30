@@ -1,7 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:mangrove_shelf",
-    "handcrafted:mangrove_shelf"
+    {
+      "id": "candlelight:mangrove_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:mangrove_large_shelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:mangrove_shelf",
+      "required": false
+    }
   ]
 }

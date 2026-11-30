@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 4.",
+  "type": "minecraft:chest",
+  "random_sequence": "artifacts:inject/chests/nether_bridge",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -39,12 +42,14 @@
         },
         {
           "type": "minecraft:loot_table",
+          "value": "artifacts:items/withered_bracelet"
+        },
+        {
+          "type": "minecraft:loot_table",
           "value": "artifacts:items/drinking_hat"
         }
       ],
       "rolls": 1.0
     }
-  ],
-  "random_sequence": "artifacts:inject/chests/nether_bridge",
-  "type": "minecraft:chest"
+  ]
 }

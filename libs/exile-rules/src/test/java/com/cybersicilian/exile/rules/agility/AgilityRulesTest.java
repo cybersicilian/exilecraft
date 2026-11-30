@@ -29,6 +29,13 @@ class AgilityRulesTest {
     }
 
     @Test
+    void theFenceHopIsEarnedAtAgilityTen() { // #670, Ian 2026-11-29: "Earned through Agility"
+        assertEquals(Verdict.LOCKED, AgilityRules.allowed(Move.FENCE_HOP, 9, BodyPenalties.NONE, CFG));
+        assertEquals(Verdict.ALLOWED, AgilityRules.allowed(Move.FENCE_HOP, 10, BodyPenalties.NONE, CFG));
+        assertEquals(Move.FENCE_HOP, Move.byId("fence_hop").orElseThrow());
+    }
+
+    @Test
     void aHurtLegStopsEveryMove() {
         BodyHealth body = BodyHealth.full(0, BodyConfig.DEFAULTS);
         body.damage(BodyPart.LEFT_LEG, body.max(BodyPart.LEFT_LEG) * 0.5);
@@ -44,5 +51,14 @@ class AgilityRulesTest {
         assertEquals(10, AgilityRules.staminaCost(10, 0, 0, CFG), 1e-9);
         assertEquals(14, AgilityRules.staminaCost(10, 20, 0, CFG), 1e-9);
         assertEquals(7, AgilityRules.staminaCost(10, 0, 0.3, CFG), 1e-9);
+    }
+
+    @Test
+    void grappleReachFollowsAgility() {
+        assertEquals(16, AgilityRules.grappleReach(32, 1), 1e-9);
+        assertEquals(32, AgilityRules.grappleReach(32, 50), 1e-9);
+        assertEquals(48, AgilityRules.grappleReach(32, 99), 1e-9);
+        assertEquals(16, AgilityRules.grappleReach(32, 0), 1e-9, "clamped below");
+        assertTrue(AgilityRules.grappleReach(32, 30) < AgilityRules.grappleReach(32, 31));
     }
 }

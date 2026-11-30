@@ -1,0 +1,253 @@
+{
+  "spawn:angler_fish": {
+    "calories": 180,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "spawn:bluefish": {
+    "calories": 200,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 3,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "spawn:bluefish_roll": {
+    "calories": 300,
+    "carbs": 6,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "raw_fish"
+  },
+  "spawn:bluefish_slice": {
+    "calories": 100,
+    "carbs": 0,
+    "protein": 4,
+    "fat": 1,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "spawn:canned_herring": {
+    "calories": 120,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 3,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "spawn:clam_chowder": {
+    "calories": 650,
+    "carbs": 10,
+    "protein": 12,
+    "fat": 8,
+    "vitamins": 6,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "spawn:cooked_bluefish": {
+    "calories": 300,
+    "carbs": 0,
+    "protein": 12,
+    "fat": 5,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "spawn:cooked_bluefish_slice": {
+    "calories": 150,
+    "carbs": 0,
+    "protein": 6,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "spawn:cooked_clam": {
+    "calories": 160,
+    "carbs": 2,
+    "protein": 8,
+    "fat": 1,
+    "vitamins": 3,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "spawn:cooked_dodo": {
+    "calories": 380,
+    "carbs": 0,
+    "protein": 14,
+    "fat": 8,
+    "vitamins": 0,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "spawn:cooked_herring": {
+    "calories": 240,
+    "carbs": 0,
+    "protein": 10,
+    "fat": 6,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "spawn:cooked_herring_slice": {
+    "calories": 120,
+    "carbs": 0,
+    "protein": 5,
+    "fat": 3,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "spawn:cooked_tuna_chunk": {
+    "calories": 520,
+    "carbs": 0,
+    "protein": 22,
+    "fat": 6,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "spawn:cooked_tuna_slice": {
+    "calories": 260,
+    "carbs": 0,
+    "protein": 11,
+    "fat": 3,
+    "vitamins": 1,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "spawn:date_cookie": {
+    "calories": 200,
+    "carbs": 10,
+    "protein": 1,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "cooked",
+    "group": "bread"
+  },
+  "spawn:dates": {
+    "calories": 90,
+    "carbs": 8,
+    "protein": 1,
+    "fat": 0,
+    "vitamins": 4,
+    "tier": "raw",
+    "group": "fruit"
+  },
+  "spawn:dodo": {
+    "calories": 260,
+    "carbs": 0,
+    "protein": 10,
+    "fat": 6,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.3
+  },
+  "spawn:escargot": {
+    "calories": 300,
+    "carbs": 2,
+    "protein": 8,
+    "fat": 6,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "spawn:herring": {
+    "calories": 160,
+    "carbs": 0,
+    "protein": 7,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "spawn:herring_roll": {
+    "calories": 300,
+    "carbs": 6,
+    "protein": 5,
+    "fat": 3,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "raw_fish"
+  },
+  "spawn:herring_slice": {
+    "calories": 80,
+    "carbs": 0,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "spawn:roasted_sunflower_seeds": {
+    "calories": 140,
+    "carbs": 2,
+    "protein": 4,
+    "fat": 8,
+    "vitamins": 2,
+    "tier": "campfire",
+    "group": "cooked"
+  },
+  "spawn:steamed_clams": {
+    "calories": 650,
+    "carbs": 16,
+    "protein": 12,
+    "fat": 4,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "spawn:tuna_chunk": {
+    "calories": 350,
+    "carbs": 0,
+    "protein": 16,
+    "fat": 4,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  },
+  "spawn:tuna_roll": {
+    "calories": 300,
+    "carbs": 6,
+    "protein": 5,
+    "fat": 2,
+    "vitamins": 2,
+    "tier": "cooked",
+    "group": "raw_fish"
+  },
+  "spawn:tuna_sandwich": {
+    "calories": 700,
+    "carbs": 14,
+    "protein": 20,
+    "fat": 6,
+    "vitamins": 3,
+    "tier": "cooked",
+    "group": "cooked"
+  },
+  "spawn:tuna_slice": {
+    "calories": 175,
+    "carbs": 0,
+    "protein": 8,
+    "fat": 2,
+    "vitamins": 1,
+    "tier": "raw",
+    "group": "raw_fish",
+    "poison": 0.1
+  }
+}

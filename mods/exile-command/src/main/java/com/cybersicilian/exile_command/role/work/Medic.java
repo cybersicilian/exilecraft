@@ -9,7 +9,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
@@ -46,7 +45,7 @@ public final class Medic extends Work {
             return false;
         }
         patient = hurt.get();
-        mob.setItemSlot(EquipmentSlot.MAINHAND, food.copy());
+        hold(food.copy());
         return true;
     }
 
@@ -72,7 +71,6 @@ public final class Medic extends Work {
         }
         food = ItemStack.EMPTY;
         patient = null;
-        mob.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
     }
 
     @Override

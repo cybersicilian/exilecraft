@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "candlelight:warped_drawer",
-    "handcrafted:warped_drawer"
+    {
+      "id": "candlelight:warped_drawer",
+      "required": false
+    },
+    {
+      "id": "handcrafted:warped_drawer",
+      "required": false
+    }
   ]
 }

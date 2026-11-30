@@ -10,7 +10,9 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /**
  * Applies a compat mixin only when its mod is installed: the package under {@code mixin.compat} names the mod
  * ({@code pack} is Sophisticated Backpacks, {@code firstaid} First Aid New, {@code enderio} Ender IO, {@code ae2} Applied
- * Energistics 2, {@code computercraft} CC: Tweaked). Without this, a missing target class is a load error.
+ * Energistics 2, {@code computercraft} CC: Tweaked, {@code goety} Goety, {@code jumpoverfences} Jump Over Fences,
+ * {@code vitae} Neo Vitae, {@code botania} Botania,
+ * {@code weathering} Immersive Weathering). Without this, a missing target class is a load error.
  */
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String ASTIKOR = "com.cybersicilian.exile_core.mixin.compat.astikor.";
@@ -19,6 +21,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String ENDERIO = "com.cybersicilian.exile_core.mixin.compat.enderio.";
     private static final String AE2 = "com.cybersicilian.exile_core.mixin.compat.ae2.";
     private static final String COMPUTERCRAFT = "com.cybersicilian.exile_core.mixin.compat.computercraft.";
+    private static final String GOETY = "com.cybersicilian.exile_core.mixin.compat.goety.";
+    private static final String JUMP_OVER_FENCES = "com.cybersicilian.exile_core.mixin.compat.jumpoverfences.";
+    private static final String VITAE = "com.cybersicilian.exile_core.mixin.compat.vitae.";
+    private static final String BOTANIA = "com.cybersicilian.exile_core.mixin.compat.botania.";
+    private static final String WEATHERING = "com.cybersicilian.exile_core.mixin.compat.weathering.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
@@ -28,6 +35,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(ENDERIO)) return loaded("enderio");
         if (mixinClassName.startsWith(AE2)) return loaded("ae2");
         if (mixinClassName.startsWith(COMPUTERCRAFT)) return loaded("computercraft");
+        if (mixinClassName.startsWith(GOETY)) return loaded("goety");
+        if (mixinClassName.startsWith(JUMP_OVER_FENCES)) return loaded("jumpoverfences");
+        if (mixinClassName.startsWith(VITAE)) return loaded("neovitae");
+        if (mixinClassName.startsWith(BOTANIA)) return loaded("botania");
+        if (mixinClassName.startsWith(WEATHERING)) return loaded("immersive_weathering");
         return true;
     }
 

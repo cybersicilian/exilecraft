@@ -68,7 +68,7 @@ public final class Stains {
     private static float react(LivingEntity target, Reactions.Hit hit, float damage) {
         Set<Stain> before = on(target);
         boolean undead = target.getType().is(EntityTypeTags.UNDEAD);
-        Reactions.Outcome o = Reactions.resolve(Reactions.DEFAULT, before, hit, damage, undead);
+        Reactions.Outcome o = Reactions.resolve(StainReactions.INSTANCE.table(), before, hit, damage, undead);
         for (Stain s : before) if (!o.stains().contains(s)) remove(target, s);
         for (Stain s : o.stains()) if (!before.contains(s) || hitLeaves(hit, s)) put(target, s);
         for (Reactions.Effect fx : o.effects()) carryOut(target, fx, o.damage());

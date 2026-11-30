@@ -1,12 +1,12 @@
 name = "Friendsgiving 2027"
 author = "cybersicilian"
-version = "0.2.0"
+version = "0.1.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "c3ef3935807c07a84e166e25a17454d55393e951970c487091245dd1a9c3ab18"
+hash = "1781bd4264642a94ae8d4bb93a41ee7c75a45673bfc0515f213c7412efea8706"
 
 [versions]
 minecraft = "1.21.1"

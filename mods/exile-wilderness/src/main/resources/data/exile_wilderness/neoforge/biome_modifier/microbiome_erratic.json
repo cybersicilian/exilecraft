@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#exile_wilderness:has_microbiome/erratic",
+  "features": "exile_wilderness:erratic",
+  "step": "local_modifications"
+}

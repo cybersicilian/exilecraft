@@ -593,7 +593,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 46,
-      "station": "exile:arcana_bench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:bedrock",
@@ -2141,7 +2141,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 10,
-      "station": "exile:arcana_bench"
+      "station": "exile:workbench"
     },
     {
       "id": "minecraft:cooked_beef",
@@ -3113,8 +3113,10 @@
     },
     {
       "id": "minecraft:deepslate_emerald_ore",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "worldgen",
+      "skill": "mining",
+      "level": 10
     },
     {
       "id": "minecraft:deepslate_gold_ore",
@@ -3344,18 +3346,24 @@
     },
     {
       "id": "minecraft:emerald",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "keep",
+      "skill": "mining",
+      "level": 10
     },
     {
       "id": "minecraft:emerald_block",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "keep",
+      "skill": "smithing",
+      "level": 10
     },
     {
       "id": "minecraft:emerald_ore",
-      "act": -1,
-      "change": "cut"
+      "act": 2,
+      "change": "worldgen",
+      "skill": "mining",
+      "level": 10
     },
     {
       "id": "minecraft:enchanted_book",
@@ -7978,7 +7986,7 @@
       "change": "keep",
       "skill": "arcana",
       "level": 30,
-      "station": "exile:arcana_bench"
+      "station": "exile:engineering_bench"
     },
     {
       "id": "minecraft:rooted_dirt",

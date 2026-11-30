@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:spruce_cabinet",
-    "furniture:spruce_cabinet",
-    "handcrafted:spruce_cupboard"
+    {
+      "id": "candlelight:spruce_cabinet",
+      "required": false
+    },
+    {
+      "id": "furniture:spruce_cabinet",
+      "required": false
+    },
+    {
+      "id": "handcrafted:spruce_cupboard",
+      "required": false
+    }
   ]
 }

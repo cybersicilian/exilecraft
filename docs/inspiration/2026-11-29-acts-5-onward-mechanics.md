@@ -50,7 +50,7 @@ modifier materials, gems). No new structure.
 
 | Event | Act | When | What comes | What it leaves |
 | --- | --- | --- | --- | --- |
-| Storm night | 5 | A thunderstorm at night, after the Orrery falls | Gale-riders that hunt players above the treeline | Storm glass (the Storm Lens and lightning-rod upgrades) |
+| Storm night | 5 | A thunderstorm at night, after the Orrery falls | Gale-riders that hunt players above the treeline | The riders' drops; no new material |
 | Smog night | 7 | A region's pollution above the line | Soot wraiths that go for the most polluting machine | Soot (carbon black for rubber and ink) |
 | The Eclipse | 8 | One day in ten after the Seal breaks | Starborn elites in daylight | Resonant motes |
 
@@ -76,17 +76,14 @@ Each hazard uses Core's existing dose, sickness and climate rules, and each has 
 
 - **Rail towns** (5). Two Commons towns whose stations are joined by a scheduled train that completes the trip within
   a day share one market: stock and prices pool. Stop the train and they split again.
-- **Lava exchanger** (5). A Cinderite plate on a lava source heats a boiler above it to *heated* with no fuel. Every
-  10 minutes of use cools one source block to basalt, starting with the plate's. Nether lava lakes are large, so it is
-  long-lived but finite.
-- **Echo relay** (6). A pair of relays carries one wire signal up to 64 blocks without wire, through anything
-  (Terraria-style wiring, #22).
 - **Sealed rooms** (9). The room scanner marks a room *sealed* when its shell has no gaps and its doors are an
   airlock (two doors with a space between). A sealed room holds air in a vacuum, counts as a home on the Moon, and
   a sealed greenhouse grows crops there.
-- **A station step per act.** One upgrade at a station you already use, bought with the act's core: the Cinderite
-  anvil (5), the echo resonator on the Arcana bench (6), the star-fed Forge (7), the sealed Workbench for space parts
-  (9), and the Starforge after Afterlight.
+- **No station step per act** (cut, 2026-11-29). A station upgrade bought with the act's core uses a material as the
+  act's gate, which rule 11 forbids; acts already gate by skill level and boss. The lava exchanger (rules 1 and 5:
+  Heated already comes from the coal-fired burner, and it is free heat before Act 7) and the echo relay (rule 1:
+  Create's Redstone Link carries a signal without wire from Act 4) are cut too. The calls are in
+  [the kits doc](2026-11-29-acts-5-9-in-full.md#settled-against-the-rules-2026-11-29).
 
 ## The Reaches as places
 
@@ -112,6 +109,5 @@ Each hazard uses Core's existing dose, sickness and climate rules, and each has 
 | Events and invasions per rung | Exile Command (invasions) | #422, #423 |
 | Hazards | Exile Core | new (one for all five) |
 | Rail towns, sealed rooms | Exile Commons, Exile Core room scanner | new |
-| Lava exchanger, echo relay, station steps | Exile Core, Exile Frontier | new |
 
 Verdicts go on [#533](https://github.com/cybersicilian/friendsgiving-mc-27/issues/533), with the content plot's.

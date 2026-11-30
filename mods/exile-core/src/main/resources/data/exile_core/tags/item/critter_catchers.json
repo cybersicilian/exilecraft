@@ -1,9 +1,11 @@
 {
-  "_comment": "Items that catch a living critter whole (#414): a catch with one counts as a bestiary study. Supplementaries' jar and cage, and the water bucket that scoops fish, axolotls and tadpoles.",
+  "_comment": "Items that catch a living critter whole (#414): a catch with one counts as a bestiary study. Supplementaries' jar and cage, the water bucket that scoops fish, axolotls and tadpoles, and Bok's butterfly nets, which catch on a hit (#626).",
   "replace": false,
   "values": [
     "minecraft:water_bucket",
     {"id": "supplementaries:jar", "required": false},
-    {"id": "supplementaries:cage", "required": false}
+    {"id": "supplementaries:cage", "required": false},
+    {"id": "butterflies:butterfly_net", "required": false},
+    {"id": "butterflies:fireproof_butterfly_net", "required": false}
   ]
 }

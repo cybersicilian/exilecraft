@@ -16,6 +16,7 @@ tconstruct,tconstruct:budding_ichor_slime_crystal,Budding ichor slime crystal,bl
 tconstruct,tconstruct:blood_*,Blood slime set,item,4,The blood slime island (Act 4),,,,keep,,,islands placed by world generation
 tconstruct,tconstruct:*blood_slime*,Blood slime blocks,block,4,The blood slime island,,,,keep,,,
 tconstruct,tconstruct:budding_blood_slime_crystal,Budding blood slime crystal,block,4,Geode,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
+tconstruct,tconstruct:budding_blood_slime_crystal,Budding blood slime crystal,block,4,Geode,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tconstruct,tconstruct:ender_*,Ender slime set,item,8,The ender slime island (Act 8),,,,keep,,,islands placed by world generation
 tconstruct,tconstruct:*ender_slime*,Ender slime blocks,block,8,The ender slime island,,,,keep,,,
 tconstruct,tconstruct:budding_ender_slime_crystal,Budding ender slime crystal,block,8,Geode,,,,keep,,,
@@ -90,6 +91,92 @@ exile_tinkers,exile_tinkers:cordage,Cordage,item,0,Three plant fibre twisted on 
 exile_tinkers,exile_tinkers:bark_strip,Bark Strip,item,0,Strip any log with an axe or a bark-bound tool,,,,keep,core-hook,,"Exile Tinkers act0/BarkStrips; two make a bark binding (material exile_tinkers:bark, traits tconstruct:stripping and exile_tinkers:kindling); first hour step 5"
 exile_tinkers,exile_tinkers:rawhide_strip,Rawhide Strip,item,0,"Adult hoofed animals drop one or two (#exile_tinkers:drops_rawhide: cows, pigs, sheep, goats, horses, llamas, camels...)",,,,keep,datapack,,"Loot modifier exile_tinkers:rawhide; two make a rawhide binding (material exile_tinkers:rawhide, trait exile_tinkers:shrink_tight); first hour step 6"
 exile_tinkers,mechanic:exile_tinkers:act0_first_hour,Act 0 first hour,mechanic,0,start,,,,keep,none,,"Walkthrough in docs/act0-first-hour.md: grass fibre and sticks, cordage, flint knife (no binding), stump and Tinker Station, first bound tool, bark, rawhide; the first_steps hints chain each step to the next"
+exile_core,exile_core:oak_crafting_stump,Oak Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:oak_crate,Oak Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:spruce_crafting_stump,Spruce Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:spruce_crate,Spruce Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:birch_crafting_stump,Birch Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:birch_crate,Birch Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:jungle_crafting_stump,Jungle Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:jungle_crate,Jungle Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:acacia_crafting_stump,Acacia Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:acacia_crate,Acacia Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:dark_oak_crafting_stump,Dark Oak Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:dark_oak_crate,Dark Oak Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:mangrove_crafting_stump,Mangrove Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:mangrove_crate,Mangrove Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:cherry_crafting_stump,Cherry Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:cherry_crate,Cherry Crate,block,0,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:redwood_crafting_stump,Redwood Crafting Stump,block,0,"A log of its wood, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:bamboo_crafting_stump,Bamboo Crafting Stump,block,1,"A block of bamboo, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:bamboo_crate,Bamboo Crate,block,1,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:crimson_crafting_stump,Crimson Crafting Stump,block,4,"A Nether stem, through the Descent, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:crimson_crate,Crimson Crate,block,4,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:warped_crafting_stump,Warped Crafting Stump,block,4,"A Nether stem, through the Descent, by hand",,,,keep,none,,#165 Act 0 camp: the 2x2 work surface; one per wood (logical completion)
+exile_core,exile_core:warped_crate,Warped Crate,block,4,"Its planks and cordage, on the crafting stump",,,,keep,none,,#165 Act 0 storage: a crate per wood (logical completion)
+exile_core,exile_core:basket,Basket,item,0,"Sticks and cordage on the stump, or woven withies",,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:bow_drill,Bow Drill,item,0,Sticks and cordage on the stump; lights a campfire,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:hide_sack,Hide Sack,item,0,A hide and cordage on the stump,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:raw_hide,Raw Hide,item,0,Four rabbit hides on the stump,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:barked_hide,Barked Hide,item,0,A raw hide packed with two bark strips on the stump; tans into leather,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:salt_pan,Salt Pan,item,0,Bricks on the stump; dries sea water into salt,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:sea_salt,Sea Salt,item,0,"Fallback only: its recipe is off when ChemLib is loaded, and the salt pan makes ChemLib salt",,,,hide,datapack,chemlib:sodium_chloride_dust,#169: one salt
+exile_core,exile_core:rock_salt,Rock Salt,item,0,Calcite ground on the stump,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:dried_herbs,Dried Herbs,item,0,Herbs hung on a drying rack,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:herb_tea,Herb Tea,item,0,Dried herbs in a bottle of water,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:ash_flatbread,Ash Flatbread,item,0,Dough cooked on a campfire,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:ladle,Water Ladle,item,0,A bowl and a stick on the stump,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:mortar_and_pestle,Mortar and Pestle,item,0,"A bowl, a stone and a stick on the stump",,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:paddle,Paddle,item,0,Planks and a stick on the stump,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:splint,Splint,item,0,Two sticks and string on the stump,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:sketching_kit,Sketching Kit,item,0,"A feather, a stick and paper on the stump",,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:landfill,Landfill,item,0,Coarse dirt: the first waste pit,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:lined_landfill,Lined Landfill,item,0,A landfill lined with four clay balls,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:night_soil,Night Soil,item,0,"Emptied from a toilet, or left by penned livestock; composts fully",,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:rot,Rot,item,0,Food that spoils past its shelf life; composts,,,,keep,none,,#165 Act 0 camp
+exile_core,exile_core:stick_post,Stick Post,block,0,Sneak-use a stick on the ground,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"
+exile_core,exile_core:stockpile_stake,Old Stockpile Stake,block,0,A stick post roped into a stockpile's corner,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"
+exile_core,exile_core:stockpile_pile,Pile,block,0,Items dropped inside a roped stockpile,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"
+exile_core,exile_core:charcoal_pile,Charcoal Pile,block,0,What a charcoal pit's logs become; broken for charcoal,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"
+exile_core,exile_core:charcoal_pit,Charcoal Pit,block,0,Logs stacked over a lit firepit and sealed with earth; smoulders into charcoal piles,,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"
+exile_core,exile_core:pit_kiln,Pit Kiln,block,0,"A one-block pit lined with non-flammable blocks, packed with pottery, kindling and fuel, lit",,,,keep,none,,"#165 Act 0 camp: placed in the world, not crafted"
+exile_core,exile_core:unfired_axe_head_mould,Unfired Axe Head Mould,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:axe_head_mould,Axe Head Mould,item,0,Unfired Axe Head Mould fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:unfired_blade_mould,Unfired Blade Mould,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:blade_mould,Blade Mould,item,0,Unfired Blade Mould fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:unfired_bowl,Unfired Bowl,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:unfired_bricks,Unfired Bricks,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:unfired_clay_cauldron,Unfired Clay Cauldron,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:clay_cauldron,Clay Cauldron,item,0,Unfired Clay Cauldron fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:unfired_cooking_pot,Unfired Cooking Pot,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:clay_cooking_pot,Clay Cooking Pot,item,0,Unfired Cooking Pot fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:unfired_crock,Unfired Crock,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:crock,Crock,item,0,Unfired Crock fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:unfired_crucible,Unfired Crucible,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:crucible,Crucible,item,0,Unfired Crucible fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:unfired_flower_pot,Unfired Flower Pot,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:unfired_ingot_mould,Unfired Ingot Mould,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:ingot_mould,Ingot Mould,item,0,Unfired Ingot Mould fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:unfired_pick_head_mould,Unfired Pick Head Mould,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:pick_head_mould,Pick Head Mould,item,0,Unfired Pick Head Mould fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:unfired_roof_shingles,Unfired Roof Shingles,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:roof_shingles,Roof Shingles,item,0,Unfired Roof Shingles fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:unfired_storage_jar,Unfired Storage Jar,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:storage_jar,Storage Jar,item,0,Unfired Storage Jar fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_core,exile_core:unfired_toilet,Unfired Toilet,item,0,Clay formed by hand (16 voxels a clay ball),,,,keep,none,,#165 Act 0 pottery: fire it in a pit kiln
+exile_core,exile_core:toilet,Clay Toilet,item,0,Unfired Toilet fired in a pit kiln,,,,keep,none,,#165 Act 0 pottery
+exile_tinkers,exile_tinkers:knapping_surface,Knapping Stone,block,0,Sneak-use a flint or hard loose rock on a block,,,,keep,none,,#165 Act 0: the knapping step (docs/act0-first-hour.md 8)
+exile_tinkers,exile_tinkers:fallen_sticks,Fallen Sticks,block,0,Generated on forest floors; picked up by hand,,,,keep,none,,#165 Act 0: worldgen (no fallen sticks in plains)
+exile_tinkers,exile_tinkers:loose_stone,Loose Stone,block,0,Generated on the ground; picked up by hand,,,,keep,none,,"#165 Act 0: the first stones, knapped for blades and heads"
+exile_tinkers,exile_tinkers:loose_andesite,Loose Andesite,block,0,Generated on the ground; picked up by hand,,,,keep,none,,"#165 Act 0: the first stones, knapped for blades and heads"
+exile_tinkers,exile_tinkers:loose_basalt,Loose Basalt,block,0,Generated on the ground; picked up by hand,,,,keep,none,,"#165 Act 0: the first stones, knapped for blades and heads"
+exile_tinkers,exile_tinkers:loose_calcite,Loose Calcite,block,0,Generated on the ground; picked up by hand,,,,keep,none,,"#165 Act 0: the first stones, knapped for blades and heads"
+exile_tinkers,exile_tinkers:loose_deepslate,Loose Deepslate,block,0,Generated on the ground; picked up by hand,,,,keep,none,,"#165 Act 0: the first stones, knapped for blades and heads"
+exile_tinkers,exile_tinkers:loose_diorite,Loose Diorite,block,0,Generated on the ground; picked up by hand,,,,keep,none,,"#165 Act 0: the first stones, knapped for blades and heads"
+exile_tinkers,exile_tinkers:loose_granite,Loose Granite,block,0,Generated on the ground; picked up by hand,,,,keep,none,,"#165 Act 0: the first stones, knapped for blades and heads"
+exile_tinkers,exile_tinkers:loose_limestone,Loose Limestone,block,0,Generated on the ground; picked up by hand,,,,keep,none,,"#165 Act 0: the first stones, knapped for blades and heads"
+exile_tinkers,exile_tinkers:loose_sandstone,Loose Sandstone,block,0,Generated on the ground; picked up by hand,,,,keep,none,,"#165 Act 0: the first stones, knapped for blades and heads"
+exile_tinkers,exile_tinkers:loose_tuff,Loose Tuff,block,0,Generated on the ground; picked up by hand,,,,keep,none,,"#165 Act 0: the first stones, knapped for blades and heads"
 tconstruct,tconstruct:arrow_head,Arrow Head,item,0,"Knapped from flint at Act 0; part builder from Act 1, or cast in the smeltery",exile_tinkers:knapping_surface,smithing,1,keep,,,
 tconstruct,tconstruct:arrow_shaft,Arrow Shaft,item,0,"A stick in your own grid makes two at Act 0; part builder from Act 1",exile_core:hand,smithing,1,keep,,,
 tconstruct,tconstruct:fletching,Fletching,item,0,"A feather in your own grid at Act 0; part builder from Act 1",exile_core:hand,smithing,1,keep,,,
@@ -206,7 +293,7 @@ tconstruct,tconstruct:slimesteel_reinforcement,Slimesteel Reinforcement,item,1,C
 tconstruct,tconstruct:gold_reinforcement,Gold Reinforcement,item,2,Cast from gold,tconstruct:smeltery_controller,smithing,10,keep,,,
 tconstruct,tconstruct:obsidian_reinforcement,Obsidian Reinforcement,item,4,Cast from obsidian,tconstruct:smeltery_controller,smithing,22,keep,,,
 tconstruct,tconstruct:cobalt_reinforcement,Cobalt Reinforcement,item,5,Cast from cobalt,tconstruct:smeltery_controller,smithing,30,keep,,,
-tconstruct,tconstruct:emerald_reinforcement,Emerald Reinforcement,item,4,Emeralds are gone: cast from molten amethyst bronze on an obsidian pane,tconstruct:foundry_controller,smithing,22,recipe,datapack,,
+tconstruct,tconstruct:emerald_reinforcement,Emerald Reinforcement,item,4,Cast from molten emerald on an obsidian pane,tconstruct:foundry_controller,smithing,22,recipe,datapack,,Emerald's Tinkers role
 tconstruct,tconstruct:molten_copper_[bf]*,Molten Copper,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:molten_iron_[bf]*,Molten Iron,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:molten_zinc_[bf]*,Molten Zinc,fluid,1,Melted in the smeltery,,,,keep,,,
@@ -244,7 +331,7 @@ tconstruct,tconstruct:molten_nickel_[bf]*,Molten Nickel,fluid,7,Melted in the fo
 tconstruct,tconstruct:molten_platinum_[bf]*,Molten Platinum,fluid,8,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:molten_uranium_[bf]*,Molten Uranium,fluid,8,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:molten_ender_[bf]*,Molten Ender,fluid,8,Melted in the foundry,,,,keep,,,
-tconstruct,tconstruct:molten_emerald_[bf]*,Molten Emerald,fluid,1,Melted in the smeltery,,,,keep,,,
+tconstruct,tconstruct:molten_emerald_[bf]*,Molten Emerald,fluid,2,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:seared_stone_[bf]*,Seared Stone,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:scorched_stone_[bf]*,Scorched Stone,fluid,4,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:meat_soup_[bf]*,Meat Soup,fluid,0,Melted in the smeltery,,,,keep,,,
@@ -261,8 +348,8 @@ tconstruct,tconstruct:magma_[bf]*,Magma,fluid,4,Melted in the foundry,,,,keep,,,
 tconstruct,tconstruct:venom_[bf]*,Venom,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:molten_porcelain_[bf]*,Molten Porcelain,fluid,1,Melted in the smeltery,,,,keep,,,
 tconstruct,tconstruct:molten_steeleaf,Molten Steeleaf,fluid,4,Twilight,,,,hide,none,,"Fluid ID, not an item; the bucket and block variants are covered by the molten_steeleaf_[bf]* row. (#312)"
+tconstruct,tconstruct:molten_steeleaf,Molten Steeleaf,fluid,4,Twilight,,,,hide,none,,"Fluid ID, not an item; the bucket and block variants are covered by the molten_steeleaf_[bf]* row. (#312)"
 tconstruct,tconstruct:molten_pig_iron_*,Molten Pig Iron,fluid,1,Cast iron's melt is c:molten_cast_iron now,,,,hide,,c:molten_cast_iron,"wave 3b: when Exile Tinkers renames pig iron to cast iron (hook 2), this fluid becomes the one molten cast iron: frameworks adds it to c:molten_cast_iron, Big Cannons' merges into it, and the cast iron recipes switch to it"
-tconstruct,tconstruct:molten_emerald_*,Molten Emerald,fluid,1,Emeralds are gone,,,,hide,,c:molten_amethyst_bronze,
 tconstruct,tconstruct:molten_aluminum_*,Molten Aluminum,fluid,9,A metal the pack doesn't have,,,,hide,,,no alloy or ore makes it
 tconstruct,tconstruct:molten_bendalloy_*,Molten Bendalloy,fluid,9,A metal the pack doesn't have,,,,hide,,,no alloy or ore makes it
 tconstruct,tconstruct:molten_cadmium_*,Molten Cadmium,fluid,9,A metal the pack doesn't have,,,,hide,,,no alloy or ore makes it
@@ -319,6 +406,7 @@ tconstruct,tconstruct:*spaghetti,Spaghetti,item,0,Tinkers food joke items,,,,kee
 tconstruct,tconstruct:meat_soup,Meat Soup,item,0,Meat melted,,,,keep,,,
 tconstruct,tconstruct:*bottle,Slime bottles,item,1,Filled at a tank,,,,keep,,,
 tconstruct,tconstruct:skull,Skull,item,0,Model,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
+tconstruct,tconstruct:skull,Skull,item,0,Model,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 tconstruct,mechanic:tconstruct:materials,The Tinkers material table,mechanic,0,"Only the materials on the Materials tab (with act and heat): wood, rock, flint, bone, leather, string, feather, copper (0); iron, cast iron, sky slime, slimesteel (1); rose gold, electrum, lead, silver (2); bronze, amethyst bronze (3); steel, obsidian, ichor (4); cobalt, manyullyn, hepatizon, queen's slime, cinderslime, Twilight metals (5); platinum, ender slime (8)",,,,recipe,datapack,,"167 material recipes of 59 cut materials removed; new materials (brass, bellbronze, verdigris, scorchsteel, starsteel, adamant, duratium) are a hook"
 tconstruct,mechanic:tconstruct:new_materials,Pack materials Tinkers lacks,mechanic,1,"Brass (1), bellbronze (1 drop, 3 made), verdigris alloy (3), scorchsteel (4), starsteel (7), adamant (7), duratium (8), engine bronze/gunmetal/drill carbide (9) need Tinkers definitions with textures",,,,hook,fork,Exile Tinkers materials (#6),
 tconstruct,mechanic:tconstruct:forging,"Heat, shape, quench",mechanic,1,"Exile Tinkers' forging step between cast and station; hand forging copper at Act 0, quench at Act 4",exile:forge,smithing,5,hook,fork,Exile Tinkers forging (#6),
@@ -326,7 +414,7 @@ tconstruct,mechanic:tconstruct:alloying,Smeltery alloying,mechanic,4,"Tinkers al
 tconstruct,mechanic:tconstruct:cast_iron,Cast iron in the smeltery,mechanic,1,90 mB molten iron poured over coal on the casting table gives a cast iron ingot,tconstruct:smeltery_controller,smithing,5,recipe,datapack,,
 tconstruct,recipe:tconstruct:tools/modifiers/*,Tinkers modifiers,recipe,1,"At the modifier worktable or tinker station; each modifier's act is its rarest input (redstone, lapis 1-3; quartz, blaze, obsidian 4; cobalt, netherite 5; diamond, echo 6; ender, dragon 8)",tconstruct:tinker_station,smithing,5,gate,,,
 tconstruct,recipe:tconstruct:tools/modifiers/upgrade/experienced,Experienced,recipe,-,Vanilla XP is gone,,,,cut,datapack,Resonance (no XP),
-tconstruct,recipe:tconstruct:tools/modifiers/upgrade/emerald,Emerald modifier,recipe,-,Emeralds are gone,,,,cut,datapack,tconstruct diamond and reinforced modifiers,
+tconstruct,recipe:tconstruct:tools/modifiers/upgrade/emerald,Emerald modifier,recipe,2,An emerald at the tinker station,tconstruct:tinker_station,smithing,15,gate,,,Emerald's signature verb (material-roles.md)
 tconstruct,recipe:tconstruct:tools/modifiers/upgrade/netherite,Netherite modifier,recipe,5,Netherite ingot with the netherite upgrade template from bastions; this is the only netherite upgrade (no smithing table),tconstruct:tinker_station,smithing,30,gate,,,
 tconstruct,recipe:tconstruct:tools/modifiers/ability/wings,Wings,recipe,8,An elytra from the End ships on a Tinkers chestplate,tconstruct:tinker_station,smithing,55,gate,,,
 tconstruct,recipe:tconstruct:tools/modifiers/worktable/enchantment_converting/*,Enchantment converting,recipe,3,Tinkers turns enchanted books into modifiers at the worktable: the book path of the Apotheosis bridge already exists here,tconstruct:modifier_worktable,arcana,15,keep,,,
@@ -362,6 +450,7 @@ apotheosis,apotheosis:luminous_crystal_shard,Luminous Crystal Shard (rare),item,
 apotheosis,apotheosis:arcane_sands,Arcane Sands (epic),item,6,Epic rarity material: Summit band,,,,keep,,,
 apotheosis,apotheosis:godforged_pearl,Godforged Pearl (mythic),item,9,Mythic rarity material: Pinnacle band,,,,keep,,,
 apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,10,No rarity uses it in this build,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
+apotheosis,apotheosis:ancient_material,Manifestation of Infinity,item,11,No rarity uses it in this build,,,,hide,none,,No registered item or block with this ID in the installed version; retained as an invalid ledger alias. (#312)
 apotheosis,apotheosis:gem_cutting_table,Gem Cutting Table,block,1,Upgrades gems,exile:arcana_bench,arcana,5,keep,,,
 apotheosis,apotheosis:salvaging_table,Salvaging Table,block,1,Breaks affixed gear into rarity materials,exile:forge,smithing,5,keep,,,
 apotheosis,apotheosis:simple_reforging_table,Simple Reforging Table,block,1,Rerolls affixes up to rare; level cost paid in Resonance (bridge),exile:forge,smithing,5,hook,core-hook,Resonance cost via XpBridge (#81),
@@ -376,7 +465,9 @@ apotheosis,apotheosis:sigil_of_rebirth,Sigil of Rebirth,item,5,Sigil; Act 5,,,,k
 apotheosis,apotheosis:sigil_of_enhancement,Sigil of Enhancement,item,5,Sigil; Act 5,,,,keep,,,
 apotheosis,apotheosis:sigil_of_malice,Sigil of Malice,item,4,Sigil; Act 4,,,,keep,,,
 apotheosis,apotheosis:sigil_of_supremacy,Sigil of Supremacy,item,8,Sigil; Act 8,,,,keep,,,
-apotheosis,apotheosis:vial_of_*,Vials,item,3,"Gem extraction, expulsion, unnaming",exile:alchemy_bench,alchemy,15,keep,,,
+apotheosis,apotheosis:vial_of_extraction,Vial of Arcane Extraction,item,-,Prying at the vise lifts gems out (#685),,,,cut,none,prying at exile_tinkers:gunsmith_vise,Not an item in Apotheosis 8.9 (1.21.1); the Sigil of Withdrawal is the paid route
+apotheosis,apotheosis:vial_of_expulsion,Vial of Searing Expulsion,item,-,Prying at the vise lifts gems out (#685),,,,cut,none,prying at exile_tinkers:gunsmith_vise,Not an item in Apotheosis 8.9 (1.21.1); Gemcutting decides whether a pried gem survives
+apotheosis,apotheosis:vial_of_unnaming,Vial of Unnaming,item,3,Unnaming,exile:alchemy_bench,alchemy,15,keep,,,
 apotheosis,apotheosis:lucky_foot,Lucky Rabbit's Foot,item,1,Loot,,,,keep,,,
 apotheosis,apotheosis:star_cube,Star Cube,item,7,Loot,,,,keep,,,
 apotheosis,apotheosis:ender_lead,Ender Lead (Apotheosis),item,8,Legacy copy; no recipe makes it,,,,merge,none,apothic_enchanting:ender_lead,wave 3 consolidation
@@ -401,6 +492,7 @@ apotheosis,mechanic:apotheosis:world_tiers,World tiers,mechanic,0,"Haven acts 0-
 apotheosis,mechanic:apotheosis:wanderer_trades,Wandering trader trades,mechanic,-,Emerald trades and vanilla gear: all Apotheosis trades are off,,,,cut,datapack,Exile Commons coin trades,
 apotheosis,mechanic:apotheosis:salvaging_vanilla,Salvaging vanilla gear,mechanic,-,Vanilla gear is gone,,,,cut,datapack,salvaging affixed Tinkers gear,
 apotheosis,mechanic:apotheosis:potion_charms,Potion charms,mechanic,-,Cut (decision),,,,cut,datapack,exile_core:flask,
+apotheosis,mechanic:apotheosis:smithing_socketing,Socketing at the smithing table,mechanic,-,"Gems are set and pried, and sigils struck, at the vise (#685)",,,,cut,core-hook,exile_tinkers:gunsmith_vise,"exile_tinkers recipe rules remove socketing, widthdrawal and sigil_add_sockets"
 apotheosis,structure:apotheosis:tower_*,Tome towers,structure,2,Overworld; loot rewritten to the Frontier band,,,,loot,datapack,,
 apotheosis,structure:apotheosis:boss_dungeon*,Boss dungeons,structure,1,Overworld underground; loot rewritten,,,,loot,datapack,,
 apotheosis,structure:apotheosis:rogue_spawner*,Rogue spawners,structure,0,Overworld caves; spawners can't be harvested,,,,loot,datapack,,
@@ -607,6 +699,9 @@ tconstruct,mechanic:tconstruct:material/lead,Tinkers lead material,mechanic,2,#c
 tconstruct,mechanic:tconstruct:material/bronze,Tinkers bronze material,mechanic,3,#c:ingots/bronze; Materials tab act 3,tconstruct:smeltery_controller,smithing,15,keep,,,wave2: materials request (cast iron is mechanic:tconstruct:cast_iron)
 tconstruct,mechanic:tconstruct:material/steel,Tinkers steel material,mechanic,4,#c:ingots/steel; Materials tab act 4,tconstruct:foundry_controller,smithing,22,keep,,,wave2: materials request (cast iron is mechanic:tconstruct:cast_iron)
 tconstruct,mechanic:tconstruct:withering,Withering modifier,mechanic,7,"A wither skeleton skull (minecraft:wither_skeleton_skull) at the worktable",tconstruct:modifier_worktable,smithing,46,hook,fork,,"wave2: R3; Exile Tinkers modifier, wither on hit (#6). Was the Harbinger's witherite until L_Ender's Cataclysm left the pack (Nov 29)"
+exile_tinkers,mechanic:exile_tinkers:hushed,Hushed trait,mechanic,6,"Echo shards (the Warden's act, Act 6) as a Tinkers trait",,smithing,38,hook,fork,,"#541 (approved #540): kills and footsteps make no vibration; Act 6's gear verb now Ignitium is gone. Exile Tinkers material data (gear hook 2)"
+exile_tinkers,mechanic:exile_tinkers:displace,Enderite and Displace,mechanic,8,Enderite from outer-End ore through the ore table,,smithing,55,hook,fork,,"#541 (approved #540): a melee lunge ends behind the target; an arrow pulls the target to you. Replaces the Ender Guardian's Enderite; closes material-roles C9 for Enderite (gear hook 2)"
+exile_tinkers,mechanic:exile_tinkers:amethyst_broadhead,Amethyst broadhead,mechanic,3,Amethyst bronze arrow and thrown head,,archery,15,hook,fork,,"#541 (approved #540): crystal shards stay in a foe and the next hit bursts them; amethyst bronze's verb (C9)"
 tconstruct,mechanic:tconstruct:mining_tier_8,Act 8 mining tier,mechanic,8,"A Tinkers tier above netherite for platinum, ilmenite and spodumene",,mining,55,hook,fork,,wave2: vanilla and late-tech request; Exile Tinkers tier tag (#6)
 tconstruct,mechanic:tconstruct:mod_metals,Every kept mod metal as a Tinkers material,mechanic,1,"Zinc and andesite alloy (1), tin (1), wrought iron (4), nethersteel (5), pyrium (5), nickel, aluminum, invar (6), sky steel, biosteel, energite, prometheum (7), titanium, titanium alloy, tungsten (8), iridium (9) with traits",,,,hook,fork,,wave 3 (Ian): each mod's metals become Tinkers materials; Exile Tinkers materials (#6); merged metals ride their survivor
 immersive_melodies,immersive_melodies:trumpet,Trumpet,item,1,"Brass ingots and plates at the engineering bench, Summoning 5",exile:engineering_bench,summoning,5,hook,datapack,Exile Tinkers Brass horn (#542),"Call: one blast spends Inspiration on an instant effect. Stands in for the Brass horn until it is built; brass is the instrument metal. Immersive Melodies plays the songs, sound and animation for the Bard (design call, #576); call and song effects and Performance XP hook in #576"
@@ -620,3 +715,4 @@ immersive_melodies,immersive_melodies:vielle,Vielle,item,4,"Logs and steel strin
 immersive_melodies,immersive_melodies:handpan,Handpan,item,4,"Brass plates and steel at the engineering bench, Summoning 20",exile:engineering_bench,summoning,20,gate,datapack,,"Held-song voice; future in #576. Immersive Melodies plays the songs, sound and animation for the Bard (design call, #576); call and song effects and Performance XP hook in #576"
 immersive_melodies,immersive_melodies:piano,Piano,item,4,"Bone keys, note blocks and steel strings at the carpentry bench, Summoning 25",exile:carpentry_bench,summoning,25,gate,datapack,,"Held-song voice, placed like furniture; future in #576. Immersive Melodies plays the songs, sound and animation for the Bard (design call, #576); call and song effects and Performance XP hook in #576"
 immersive_melodies,immersive_melodies:ender_bass,Ender Bass,item,4,"Note blocks, an ender pearl and steel strings at the engineering bench, Summoning 25",exile:engineering_bench,summoning,25,gate,datapack,,"Held-song voice; future in #576. Immersive Melodies plays the songs, sound and animation for the Bard (design call, #576); call and song effects and Performance XP hook in #576"
+distractingtrims,mechanic:distractingtrims_gold_trim,Gold trims calm piglins,mechanic,2,A gold trim inlaid on Tinkers armour at the assembly bench,exile_tinkers:assembly,smithing,10,keep,none,,"Keep. Gold's world job is piglins (material-roles.md); the trim carries it onto real armour, since the pack has no gold armour (rule 6). The tag distractingtrims:distracts_piglins holds gold only. Check at #632 that the inlaid trim is the vanilla trim component the mod reads"

@@ -304,6 +304,30 @@
       "member": "minecraft:*warped*",
       "trait": "block_tag:exile_core:pottery/charcoal_pit_logs",
       "reason": "Nether wood is fireproof: it doesn't burn, so a charcoal pit can't char it (vanilla logs_that_burn)"
+    },
+    {
+      "family": "planks",
+      "member": "botania:*framed_*wood",
+      "trait": "recipe_in:create:cutting",
+      "reason": "A decorative look of the base planks with no slab or stair set of its own; the saw cuts the base planks (#760)"
+    },
+    {
+      "family": "planks",
+      "member": "botania:mossy_*_planks",
+      "trait": "recipe_in:create:cutting",
+      "reason": "A decorative look of the base planks with no slab or stair set of its own; the saw cuts the base planks (#760)"
+    },
+    {
+      "family": "planks",
+      "member": "botania:mossy_*_planks",
+      "trait": "recipe_out:create:cutting",
+      "reason": "Mossy planks are planks with moss added at the table, not cut from a log (#760)"
+    },
+    {
+      "family": "planks",
+      "member": "botania:shimmerwood_planks",
+      "trait": "recipe_out:create:cutting",
+      "reason": "Shimmerwood planks are dreamwood planks with a bifrost added at the table, not cut from a log (#760)"
     }
   ]
 }

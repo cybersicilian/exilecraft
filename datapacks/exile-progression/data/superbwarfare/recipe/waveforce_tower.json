@@ -1,0 +1,15 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "defense",
+  "inputs": [
+    "10 #c:storage_blocks/steel",
+    "2 superbwarfare:cemented_carbide_block",
+    "8 minecraft:redstone_block",
+    "9 superbwarfare:laser_unit",
+    "18 superbwarfare:small_battery_pack",
+    "oritech:motor"
+  ],
+  "result": {
+    "entity": "superbwarfare:waveforce_tower"
+  }
+}

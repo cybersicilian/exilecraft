@@ -1,0 +1,21 @@
+{
+  "type": "botania:mana_infusion",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "input": {
+    "item": "undergarden:ancient_root"
+  },
+  "mana": 2000,
+  "output": {
+    "count": 1,
+    "id": "undergarden:denizen_totem"
+  },
+  "catalyst": {
+    "type": "botania:block",
+    "block": "undergarden:rogdorium_block"
+  }
+}

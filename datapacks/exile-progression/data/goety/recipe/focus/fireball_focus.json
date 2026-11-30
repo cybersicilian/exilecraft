@@ -1,0 +1,28 @@
+{
+  "key": {
+    "b": {
+      "tag": "c:rods/blaze"
+    },
+    "c": {
+      "tag": "c:storage_blocks/coal"
+    },
+    "d": {
+      "item": "create:deployer"
+    },
+    "e": {
+      "item": "goety:ignite_focus"
+    },
+    "g": {
+      "tag": "c:gunpowders"
+    }
+  },
+  "pattern": [
+    "bdg",
+    "cec",
+    "gdb"
+  ],
+  "result": {
+    "id": "goety:fireball_focus"
+  },
+  "type": "minecraft:crafting_shaped"
+}

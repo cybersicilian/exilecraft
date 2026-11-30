@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ],
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "farmersdelight:raw_pasta"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "tag": "wok_and_bowl:mushrooms"
+    },
+    {
+      "tag": "wok_and_bowl:cured_meat"
+    },
+    {
+      "item": "wok_and_bowl:broth"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "wok_and_bowl:noodle_bowl"
+  }
+}

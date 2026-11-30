@@ -25,16 +25,14 @@
         "terralith:rocky_shrubland",
         "exile_wilderness:sedgemere",
         "exile_wilderness:chalk_downs",
-        "exile_wilderness:hazel_coppice"
+        "exile_wilderness:hazel_coppice",
+        "#spawn:is_island"
       ],
       "mountain": [
         "minecraft:meadow"
       ],
       "guaranteed": [
-        "minecraft:flower_forest",
         "minecraft:birch_forest",
-        "exile_wilderness:sedgemere",
-        "exile_wilderness:chalk_downs",
         "exile_wilderness:hazel_coppice"
       ]
     },
@@ -57,7 +55,10 @@
         "terralith:moonlight_valley",
         "terralith:cold_shrubland",
         "terralith:brushland",
-        "terralith:alpine_highlands"
+        "terralith:alpine_highlands",
+        "autumnity:maple_forest",
+        "autumnity:pumpkin_fields",
+        "spawn:ant_gardens"
       ],
       "mountain": [
         "minecraft:windswept_hills",
@@ -69,7 +70,8 @@
         "minecraft:dark_forest",
         "minecraft:swamp",
         "minecraft:taiga",
-        "minecraft:savanna"
+        "minecraft:savanna",
+        "autumnity:maple_forest"
       ]
     },
     {

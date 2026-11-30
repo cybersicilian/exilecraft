@@ -53,7 +53,7 @@ Each ore block is a mineral, and its tooltip shows the formula. Processing frees
 | Crude oil | Hydrocarbons, from Oritech's oil springs | 7 | Refined fuels, plastic, CO₂ | Finite wells; they never refill |
 | Uranium | Uraninite UO₂ | 8 | U | Oritech's reactor. Moves into the ore data pack |
 | Platinum | Sperrylite PtAs₂, in the End | 8 | Pt, As | Catalysts, duratium. Moves into the ore data pack |
-| Emerald |  | none |  | Not placed; emerald trading is gone |
+| Emerald | Beryl, Be₃Al₂Si₆O₁₈ coloured by chromium | 2 | Be, Al, Si, O | A gem, never money: the Tinkers emerald modifier and reinforcement, the emerald block, and gemcutting. Mountains only |
 
 Story materials from the Frontier biomes and the Starfall, each a row the ore data pack owes:
 

@@ -1,43 +1,46 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 5.",
+  "type": "minecraft:chest",
   "pools": [
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:empty"
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
-          "name": "minecraft:cake",
-          "type": "minecraft:item"
+          "type": "minecraft:item",
+          "name": "minecraft:cake"
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "minecraft:skeleton_skull",
           "functions": [
             {
               "function": "minecraft:set_name",
               "name": {
-                "color": "#ffccbb",
+                "translate": "incendium.mob.quartz.torte.name",
                 "fallback": "Torte",
-                "italic": false,
-                "translate": "incendium.mob.quartz.torte.name"
+                "color": "#ffccbb",
+                "italic": false
               }
             }
-          ],
-          "name": "minecraft:skeleton_skull",
-          "type": "minecraft:item"
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
@@ -53,94 +56,160 @@
             }
           ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": {
+        "min": 3,
+        "max": 3
+      },
       "entries": [
         {
-          "functions": [
-            {
-              "count": {
-                "max": 96,
-                "min": 32
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
+          "type": "minecraft:item",
+          "weight": 1,
           "name": "minecraft:quartz",
-          "type": "minecraft:item",
-          "weight": 1
-        },
-        {
           "functions": [
             {
-              "function": "minecraft:limit_count",
-              "limit": {
-                "max": 34,
-                "min": 16
-              }
-            },
-            {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 64,
-                "min": 32
-              },
-              "function": "minecraft:set_count"
+                "min": 32,
+                "max": 96
+              }
             }
-          ],
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
           "name": "minecraft:smooth_quartz",
-          "type": "minecraft:item",
-          "weight": 1
-        },
-        {
           "functions": [
             {
               "function": "minecraft:limit_count",
               "limit": {
-                "max": 34,
-                "min": 16
+                "min": 16,
+                "max": 34
               }
             },
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 64,
-                "min": 32
-              },
-              "function": "minecraft:set_count"
+                "min": 32,
+                "max": 64
+              }
             }
-          ],
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 1,
           "name": "minecraft:quartz_block",
-          "type": "minecraft:item",
-          "weight": 1
-        },
-        {
           "functions": [
             {
               "function": "minecraft:limit_count",
               "limit": {
-                "max": 30,
-                "min": 20
+                "min": 16,
+                "max": 34
               }
             },
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 50,
-                "min": 20
-              },
-              "function": "minecraft:set_count"
+                "min": 32,
+                "max": 64
+              }
             }
-          ],
-          "name": "minecraft:nether_quartz_ore",
+          ]
+        },
+        {
           "type": "minecraft:item",
-          "weight": 1
+          "weight": 1,
+          "name": "minecraft:nether_quartz_ore",
+          "functions": [
+            {
+              "function": "minecraft:limit_count",
+              "limit": {
+                "min": 20,
+                "max": 30
+              }
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 20,
+                "max": 50
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 20,
+                "max": 60
+              }
+            }
+          ]
         }
       ],
-      "rolls": {
-        "max": 3,
-        "min": 3
-      }
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ]
     }
-  ],
-  "type": "minecraft:chest"
+  ]
 }

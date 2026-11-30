@@ -27,7 +27,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -39,15 +38,14 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /**
- * Nearby storage from your own inventory (Ian, 2026-11-29; the same reach as crafting from nearby at the stump):
+ * Nearby storage from your own inventory (Ian, 2026-11-29; the stump's reach, grown by the storage ladder in
+ * {@link NearbyReach}):
  * see what the stockpiles and item containers around you hold, take a stack out, search them (the containers and
  * stockpile cells holding a match light up in the world), and stack your loose items into the storage that already
  * holds them, Terraria-style. Everything goes through {@link ExileServices#stockpiles()}, so the storage rules hold:
  * placeable blocks go to stockpiles, chests take only items.
  */
 public final class NearbyStorage {
-    /** Blocks from the player, in each direction: the stump's Act 0 reach. */
-    public static final int REACH = 4;
     /** Most positions one search lights up. */
     static final int MAX_FOUND = 64;
     /** Main inventory slots stacked by "stack to nearby": not the hotbar (0-8), not armour or the off hand. */
@@ -105,19 +103,20 @@ public final class NearbyStorage {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** Server to client: what nearby storage holds, by item. */
-    public record Contents(Map<ResourceLocation, Long> items) implements CustomPacketPayload {
+    /** Server to client: what nearby storage holds, by item, and how far it reaches ({@link NearbyReach}). */
+    public record Contents(int reach, Map<ResourceLocation, Long> items) implements CustomPacketPayload {
         public static final Type<Contents> TYPE = new Type<>(id("nearby_contents"));
         public static final StreamCodec<FriendlyByteBuf, Contents> CODEC = StreamCodec.of(
                 (buf, c) -> {
+                    buf.writeVarInt(c.reach);
                     buf.writeVarInt(c.items.size());
                     c.items.forEach((k, v) -> { buf.writeResourceLocation(k); buf.writeVarLong(v); });
                 },
                 buf -> {
-                    int n = buf.readVarInt();
+                    int reach = buf.readVarInt(), n = buf.readVarInt();
                     Map<ResourceLocation, Long> out = new LinkedHashMap<>();
                     for (int i = 0; i < n; i++) out.put(buf.readResourceLocation(), buf.readVarLong());
-                    return new Contents(out);
+                    return new Contents(reach, out);
                 });
 
         @Override
@@ -144,6 +143,8 @@ public final class NearbyStorage {
     public static volatile Consumer<Found> onFound = f -> {};
 
     public static void init(IEventBus modBus) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(NearbyReach.INSTANCE));
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToServer(Look.TYPE, Look.CODEC, (m, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p) sendContents(p);
@@ -161,17 +162,23 @@ public final class NearbyStorage {
                 .playToClient(Found.TYPE, Found.CODEC, (m, ctx) -> ctx.enqueueWork(() -> onFound.accept(m))));
     }
 
-    static Map<ResourceLocation, Long> contents(ServerPlayer p) {
-        return ExileServices.stockpiles().contentsNear(p.level(), p.blockPosition(), REACH);
+    /** How far this player's nearby storage reaches where they stand. */
+    static int reach(ServerPlayer p) {
+        return NearbyReach.INSTANCE.at(p.level(), p.blockPosition());
+    }
+
+    static Map<ResourceLocation, Long> contents(ServerPlayer p, int reach) {
+        return ExileServices.stockpiles().contentsNear(p.level(), p.blockPosition(), reach);
     }
 
     static void sendContents(ServerPlayer p) {
-        ToClient.send(p, new Contents(contents(p)));
+        int reach = reach(p);
+        ToClient.send(p, new Contents(reach, contents(p, reach)));
     }
 
     static void take(ServerPlayer p, Take t) {
         int want = Math.max(1, Math.min(com.cybersicilian.exile.rules.stack.StackSizes.MAX, t.count()));
-        ItemStack got = ExileServices.stockpiles().takeNear(p.level(), p.blockPosition(), REACH,
+        ItemStack got = ExileServices.stockpiles().takeNear(p.level(), p.blockPosition(), reach(p),
                 s -> BuiltInRegistries.ITEM.getKey(s.getItem()).equals(t.item()), want, false);
         if (!got.isEmpty()) {
             if (!p.getInventory().add(got)) p.drop(got, false);
@@ -182,13 +189,14 @@ public final class NearbyStorage {
 
     /** Stacks each loose main-inventory stack whose item nearby storage already holds; returns the items moved. */
     static int deposit(ServerPlayer p) {
-        Map<ResourceLocation, Long> near = contents(p);
+        int reach = reach(p);
+        Map<ResourceLocation, Long> near = contents(p, reach);
         Inventory inv = p.getInventory();
         int moved = 0;
         for (int i = FIRST_MAIN; i <= LAST_MAIN && i < inv.items.size(); i++) {
             ItemStack st = inv.items.get(i);
             if (st.isEmpty() || !near.containsKey(BuiltInRegistries.ITEM.getKey(st.getItem()))) continue;
-            ItemStack left = ExileServices.stockpiles().putNear(p.level(), p.blockPosition(), REACH, st, false);
+            ItemStack left = ExileServices.stockpiles().putNear(p.level(), p.blockPosition(), reach, st, false);
             moved += st.getCount() - left.getCount();
             inv.items.set(i, left);
         }
@@ -205,7 +213,8 @@ public final class NearbyStorage {
     static List<BlockPos> find(ServerPlayer p, Set<ResourceLocation> items) {
         List<BlockPos> out = new ArrayList<>();
         if (items.isEmpty() || !(p.level() instanceof ServerLevel level)) return out;
-        BlockPos c = p.blockPosition(), min = c.offset(-REACH, -REACH, -REACH), max = c.offset(REACH, REACH, REACH);
+        int reach = reach(p);
+        BlockPos c = p.blockPosition(), min = c.offset(-reach, -reach, -reach), max = c.offset(reach, reach, reach);
         Set<BlockPos> seen = new HashSet<>();
         for (Stockpiles.Area area : StockpileData.get(level).touching(min, max)) {
             for (Pos cell : area.cellsIn(StockpileData.pos(min), StockpileData.pos(max))) {
@@ -234,13 +243,13 @@ public final class NearbyStorage {
             }
         }
         // Pack animals light up where they stand.
-        for (AbstractChestedHorse animal : PackAnimals.near(level, min, max)) {
+        for (PackAnimals.MobileStorage storage : PackAnimals.mobileStorage(level, min, max)) {
             if (out.size() >= MAX_FOUND) break;
-            IItemHandler h = PackAnimals.packs(animal);
+            IItemHandler h = storage.handler();
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack st = h.getStackInSlot(i);
                 if (!st.isEmpty() && items.contains(BuiltInRegistries.ITEM.getKey(st.getItem()))) {
-                    if (seen.add(animal.blockPosition())) out.add(animal.blockPosition());
+                    if (seen.add(storage.entity().blockPosition())) out.add(storage.entity().blockPosition());
                     break;
                 }
             }

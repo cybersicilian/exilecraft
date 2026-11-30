@@ -22,21 +22,66 @@
     "chipped:warted_warped_trapdoor",
     "chipped:windowed_warped_trapdoor",
     "chipped:woven_warped_trapdoor",
-    "mcwtrpdoors:warped_bamboo_trapdoor",
-    "mcwtrpdoors:warped_bark_trapdoor",
-    "mcwtrpdoors:warped_barn_trapdoor",
-    "mcwtrpdoors:warped_barrel_trapdoor",
-    "mcwtrpdoors:warped_beach_trapdoor",
-    "mcwtrpdoors:warped_blossom_trapdoor",
-    "mcwtrpdoors:warped_cottage_trapdoor",
-    "mcwtrpdoors:warped_four_panel_trapdoor",
-    "mcwtrpdoors:warped_glass_trapdoor",
-    "mcwtrpdoors:warped_mystic_trapdoor",
-    "mcwtrpdoors:warped_paper_trapdoor",
-    "mcwtrpdoors:warped_ranch_trapdoor",
-    "mcwtrpdoors:warped_swamp_trapdoor",
-    "mcwtrpdoors:warped_tropical_trapdoor",
-    "mcwtrpdoors:warped_whispering_trapdoor",
+    {
+      "id": "mcwtrpdoors:warped_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:warped_whispering_trapdoor",
+      "required": false
+    },
     "minecraft:warped_trapdoor"
   ]
 }

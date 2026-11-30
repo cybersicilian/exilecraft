@@ -333,6 +333,14 @@ seconds), with no heart in its loot; see Open questions.
 
 ## Open questions
 
+**Defaults applied 2026-11-29 (#566), Ian to confirm.** Each is the plan's own recommendation or the ladder-wide call in [README.md](README.md#open-questions-for-ian):
+
+- Shrieker Warden: a vanilla hazard with no drops.
+- Size: scale 1.25, 3.6 blocks.
+- Darkness: none; dimming lanterns carry the dread.
+
+The questions as the planning pass left them:
+
 1. **The shrieker Warden.** (a) Keep vanilla's shrieker-summoned Warden as a drop-less hazard ("it comes up to look;
    the bell makes it stay"), which is the plan's choice; (b) shriekers call only Listener buds, so the Warden exists
    only as the boss; (c) shriekers call the boss itself, un-leashed (unfair for a group that is not ready; not

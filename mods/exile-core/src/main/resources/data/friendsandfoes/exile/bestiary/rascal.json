@@ -7,6 +7,9 @@
     "#c:is_cave"
   ],
   "drops": "friendsandfoes:entities/rascal",
+  "weaknesses": [
+    "blades"
+  ],
   "lore": "exile_core.bestiary.friendsandfoes.rascal.lore",
   "behaviour": "exile_core.bestiary.friendsandfoes.rascal.behaviour"
 }

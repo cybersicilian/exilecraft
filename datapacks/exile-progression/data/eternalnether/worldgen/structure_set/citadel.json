@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "exclusion_zone": {
+      "chunk_count": 4,
+      "other_set": "minecraft:nether_complexes"
+    },
+    "salt": 1621815507,
+    "separation": 12,
+    "spacing": 32,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "eternalnether:citadel",
+      "weight": 1
+    }
+  ]
+}

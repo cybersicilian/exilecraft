@@ -5,6 +5,7 @@ import com.cybersicilian.exile_commons.ExileCommons;
 import com.cybersicilian.exile_commons.economy.Tier;
 import com.cybersicilian.exile_commons.keeping.ChunkKeeping;
 import com.cybersicilian.exile_commons.room.RoomType;
+import com.cybersicilian.exile_commons.town.TownGround;
 import com.cybersicilian.exile_commons.town.Settlement;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import java.util.ArrayList;
@@ -32,7 +33,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class SettlementData extends SavedData {
     private static final String NAME = ExileCommons.MOD_ID + "_settlements";
     /** Blocks from the town hall that count as "in town". */
-    public static final int TOWN_RADIUS = 96;
+    public static final int TOWN_RADIUS = TownGround.RADIUS;
 
     /** A settlement and where it stands. */
     public static final class Town {
@@ -42,6 +43,11 @@ public final class SettlementData extends SavedData {
         public final Map<UUID, Long> accounts = new HashMap<>();
         /** Specialist definition to the first settlement day on which it may return. */
         public final Map<String, Long> specialistReturnDay = new HashMap<>();
+        /** Specialist wares sold today ("exile_frontier:peddler#0" to count), and the settlement day they count for. */
+        public final Map<String, Integer> waresSold = new HashMap<>();
+        public long waresDay;
+        /** The vanilla village type it was founded from ("desert", "snow"), whose accent its folk wear; "" for none. */
+        public String village = "";
 
         Town(Settlement settlement, String dimension, BlockPos center) {
             this.settlement = settlement;
@@ -49,14 +55,21 @@ public final class SettlementData extends SavedData {
             this.center = center;
         }
 
+        /** Restocks every specialist's wares on a new settlement day. */
+        public void rollWares(long day) {
+            if (waresDay == day) return;
+            waresSold.clear();
+            waresDay = day;
+        }
+
         public boolean contains(ServerLevel level, BlockPos pos) {
             return level.dimension().location().toString().equals(dimension)
-                    && center.distSqr(pos) <= (double) TOWN_RADIUS * TOWN_RADIUS;
+                    && TownGround.inColumn(center.getX(), center.getZ(), pos.getX(), pos.getZ());
         }
     }
 
     private final Map<UUID, Town> towns = new LinkedHashMap<>();
-    /** Refusals are retained for the player's eventual Core Ledger page (#51). */
+    /** Outstanding service refusals, shown on the Core Ledger's Leads spread. */
     public record Refusal(UUID town, UUID person, String reason, String detail) { }
     private static final int MAX_REFUSALS_PER_PLAYER = 64;
     private final Map<UUID, List<Refusal>> refusals = new HashMap<>();
@@ -64,6 +77,8 @@ public final class SettlementData extends SavedData {
     /** Claim id to the dimension its chunks are in. */
     private final Map<UUID, String> claimDimensions = new HashMap<>();
     private long lastDay = -1;
+    /** Progression flags Commons keeps itself, such as "killed/goety" ({@link BossKills}). */
+    private final java.util.Set<String> flags = new java.util.TreeSet<>();
     /** Links between towns, by {@link TownLinks#key} (#171). */
     private final Map<String, com.cybersicilian.exile_commons.town.Transport.Link> links = new LinkedHashMap<>();
     private final com.cybersicilian.exile_commons.economy.WorldEconomy economy =
@@ -113,10 +128,19 @@ public final class SettlementData extends SavedData {
     public void recordRefusal(UUID player, UUID town, UUID person, String reason, String detail) {
         List<Refusal> entries = refusals.computeIfAbsent(player, ignored -> new ArrayList<>());
         Refusal entry = new Refusal(town, person, reason, detail);
-        entries.remove(entry);
+        entries.removeIf(old -> old.town().equals(town) && old.person().equals(person));
         entries.add(entry);
         if (entries.size() > MAX_REFUSALS_PER_PLAYER) entries.remove(0);
         setDirty();
+    }
+
+    /** Remove a person's old objective after they agree to serve this player. */
+    public void clearRefusal(UUID player, UUID town, UUID person) {
+        List<Refusal> entries = refusals.get(player);
+        if (entries != null && entries.removeIf(old -> old.town().equals(town) && old.person().equals(person))) {
+            if (entries.isEmpty()) refusals.remove(player);
+            setDirty();
+        }
     }
 
     public Optional<Town> townAt(ServerLevel level, BlockPos pos) {
@@ -201,6 +225,17 @@ public final class SettlementData extends SavedData {
         setDirty();
     }
 
+    public boolean hasFlag(String flag) {
+        return flags.contains(flag);
+    }
+
+    /** Sets a flag; true when it is new. */
+    public boolean setFlag(String flag) {
+        boolean added = flags.add(flag);
+        if (added) setDirty();
+        return added;
+    }
+
     public long lastDay() {
         return lastDay;
     }
@@ -249,6 +284,9 @@ public final class SettlementData extends SavedData {
         tag.put("claims", cl);
         tag.put("links", TownLinks.write(links));
         tag.putLong("lastDay", lastDay);
+        ListTag flagList = new ListTag();
+        flags.forEach(f -> flagList.add(StringTag.valueOf(f)));
+        tag.put("flags", flagList);
         tag.put("economy", writeEconomy(economy));
         return tag;
     }
@@ -277,6 +315,7 @@ public final class SettlementData extends SavedData {
         }
         TownLinks.read(tag.getList("links", Tag.TAG_COMPOUND), d.links);
         d.lastDay = tag.getLong("lastDay");
+        for (Tag f : tag.getList("flags", Tag.TAG_STRING)) d.flags.add(f.getAsString());
         readEconomy(tag.getCompound("economy"), d.economy);
         return d;
     }
@@ -323,6 +362,7 @@ public final class SettlementData extends SavedData {
         tag.putString("name", s.name);
         tag.putString("dim", t.dimension);
         tag.putLong("center", t.center.asLong());
+        if (!t.village.isEmpty()) tag.putString("village", t.village);
         tag.putLong("treasury", s.market.treasury());
         tag.putInt("freeBedrooms", s.freeBedrooms);
         tag.putDouble("safety", s.safety);
@@ -344,6 +384,16 @@ public final class SettlementData extends SavedData {
         CompoundTag returns = new CompoundTag();
         t.specialistReturnDay.forEach(returns::putLong);
         tag.put("specialistReturns", returns);
+        CompoundTag sold = new CompoundTag();
+        t.waresSold.forEach(sold::putInt);
+        tag.put("waresSold", sold);
+        tag.putLong("waresDay", t.waresDay);
+        ListTag sites = new ListTag();
+        s.workSites.forEach(w -> sites.add(StringTag.valueOf(w)));
+        tag.put("workSites", sites);
+        ListTag biomes = new ListTag();
+        s.biomes.forEach(b -> biomes.add(StringTag.valueOf(b)));
+        tag.put("biomes", biomes);
         ListTag people = new ListTag();
         for (Townsperson p : s.people) {
             CompoundTag pt = new CompoundTag();
@@ -352,7 +402,10 @@ public final class SettlementData extends SavedData {
             if (p.profession != null) pt.putString("profession", p.profession);
             pt.putBoolean("spawnPending", p.spawnPending);
             pt.putBoolean("housed", p.housed);
+            if (p.founder) pt.putBoolean("founder", true);
             pt.putDouble("homeValue", p.homeValue);
+            if (p.grownOn > 0) pt.putLong("grownOn", p.grownOn);
+            if (!p.ownsBedroom) pt.putBoolean("sharesRoom", true);
             pt.putDouble("food", p.needs.food);
             pt.putDouble("home", p.needs.home);
             pt.putDouble("work", p.needs.work);
@@ -365,6 +418,7 @@ public final class SettlementData extends SavedData {
             CompoundTag rel = new CompoundTag();
             p.relationships.forEach((k, v) -> rel.putInt(k.toString(), v));
             pt.put("rel", rel);
+            if (p.employment != null) pt.put("employment", saveEmployment(p.employment));
             people.add(pt);
         }
         tag.put("people", people);
@@ -376,6 +430,9 @@ public final class SettlementData extends SavedData {
             trophies.add(tt);
         });
         tag.put("trophies", trophies);
+        ListTag exhibited = new ListTag();
+        s.exhibited.forEach(sp -> exhibited.add(StringTag.valueOf(sp)));
+        tag.put("exhibited", exhibited);
         return tag;
     }
 
@@ -399,17 +456,26 @@ public final class SettlementData extends SavedData {
         }
         for (Tag f : tag.getList("features", Tag.TAG_STRING)) s.features.add(f.getAsString());
         Town t = new Town(s, tag.getString("dim"), BlockPos.of(tag.getLong("center")));
+        t.village = tag.getString("village");
         CompoundTag accounts = tag.getCompound("accounts");
         for (String k : accounts.getAllKeys()) t.accounts.put(UUID.fromString(k), accounts.getLong(k));
         CompoundTag returns = tag.getCompound("specialistReturns");
         for (String k : returns.getAllKeys()) t.specialistReturnDay.put(k, returns.getLong(k));
+        CompoundTag sold = tag.getCompound("waresSold");
+        for (String k : sold.getAllKeys()) t.waresSold.put(k, sold.getInt(k));
+        t.waresDay = tag.getLong("waresDay");
+        for (Tag w : tag.getList("workSites", Tag.TAG_STRING)) s.workSites.add(w.getAsString());
+        for (Tag b : tag.getList("biomes", Tag.TAG_STRING)) s.biomes.add(b.getAsString());
         for (Tag raw : tag.getList("people", Tag.TAG_COMPOUND)) {
             CompoundTag pt = (CompoundTag) raw;
             Townsperson p = new Townsperson(pt.getUUID("id"), pt.contains("specialist") ? pt.getString("specialist") : null);
             p.profession = pt.contains("profession") ? pt.getString("profession") : null;
             p.spawnPending = pt.getBoolean("spawnPending");
             p.housed = pt.getBoolean("housed");
+            p.founder = pt.getBoolean("founder");
             p.homeValue = pt.getDouble("homeValue");
+            p.grownOn = pt.getLong("grownOn");
+            p.ownsBedroom = !pt.getBoolean("sharesRoom");
             p.needs.food = pt.getDouble("food");
             p.needs.home = pt.getDouble("home");
             p.needs.work = pt.getDouble("work");
@@ -420,6 +486,7 @@ public final class SettlementData extends SavedData {
             for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
             CompoundTag rel = pt.getCompound("rel");
             for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));
+            if (pt.contains("employment", Tag.TAG_COMPOUND)) p.employment = loadEmployment(pt.getCompound("employment"));
             s.people.add(p);
         }
         for (Tag raw : tag.getList("trophies", Tag.TAG_COMPOUND)) {
@@ -427,6 +494,24 @@ public final class SettlementData extends SavedData {
             BlockPos at = BlockPos.of(tt.getLong("pos"));
             s.ward.mount(tt.getString("species"), new Pos(at.getX(), at.getY(), at.getZ()));
         }
+        for (Tag sp : tag.getList("exhibited", Tag.TAG_STRING)) s.exhibited.add(sp.getAsString());
         return t;
+    }
+
+    private static CompoundTag saveEmployment(com.cybersicilian.exile_commons.town.Employment e) {
+        CompoundTag t = new CompoundTag();
+        t.putLong("station", e.station);
+        t.putString("dimension", e.dimension);
+        t.putUUID("employer", e.employer);
+        t.putLong("paidDay", e.account.paidDay());
+        t.putLong("missedDay", e.account.missedDay());
+        t.putInt("unpaid", e.account.unpaidStreak());
+        return t;
+    }
+
+    private static com.cybersicilian.exile_commons.town.Employment loadEmployment(CompoundTag t) {
+        return new com.cybersicilian.exile_commons.town.Employment(t.getLong("station"), t.getString("dimension"),
+                t.getUUID("employer"), new com.cybersicilian.exile.rules.work.Wages.Account(
+                        t.getLong("paidDay"), t.getLong("missedDay"), t.getInt("unpaid")));
     }
 }

@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.town;
 
 import com.cybersicilian.exile.rules.hunt.Ward;
+import com.cybersicilian.exile.rules.work.Wages;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Market;
@@ -38,6 +39,10 @@ public final class Settlement {
     public final Map<RoomType, Integer> rooms = new EnumMap<>(RoomType.class);
     /** Bedrooms nobody lives in yet. */
     public int freeBedrooms;
+    /** Core trades whose work site stands in town (a composter for the farmer...), reported by the world glue. */
+    public final Set<String> workSites = new java.util.TreeSet<>();
+    /** Biome tags at the town centre ("minecraft:is_ocean"), reported by the world glue, for townsfolk's likes. */
+    public final Set<String> biomes = new HashSet<>();
     /** Building features such as "mill" or "train_station", reported by the world glue. */
     public final Set<String> features = new HashSet<>();
     /** 0 to 100, from walls, light, guards, minus Dissonance, raids, deaths, pollution and garbage. */
@@ -52,11 +57,26 @@ public final class Settlement {
     public long day;
     /** Hunt trophies mounted in town and the species they keep from spawning here (#299). */
     public final Ward ward = new Ward();
+    /**
+     * Species this town has put on show in a museum (#756). A donation counts once: a second exhibit of a species adds
+     * nothing, and taking an exhibit down does not take the donation back.
+     */
+    public final Set<String> exhibited = new HashSet<>();
 
     public Settlement(UUID id, String name, long treasury) {
         this.id = id;
         this.name = name;
         this.market = new Market(treasury);
+    }
+
+    /** Records a museum exhibit of {@code species}; true when it is the town's first, which raises its prestige. */
+    public boolean exhibit(String species) {
+        return exhibited.add(species);
+    }
+
+    /** The town's prestige: one point per species it has exhibited. */
+    public int prestige() {
+        return exhibited.size();
     }
 
     public int population() {
@@ -104,7 +124,11 @@ public final class Settlement {
         return step(goods, professions, ids, () -> Optional.empty());
     }
 
-    /** Performs one arrival check as part of the daily ledger step. Specialists take precedence. */
+    /**
+     * Performs one arrival check as part of the daily ledger step, Terraria style: a specialist whose condition holds
+     * comes first, then a founder for a core trade whose work site stands in town; both need only a free bedroom.
+     * Anyone else comes only to a fed, content town.
+     */
     public DayReport step(CommodityRegistry goods, Map<String, Profession> professions, Supplier<UUID> ids,
                           Supplier<Optional<String>> specialistArrival) {
         day++;
@@ -114,6 +138,7 @@ public final class Settlement {
         updateNeeds(goods, food[0], (int) food[1], food[2]);
         chooseJobs(goods, professions);
         keepWatch();
+        comeOfAge();
         Optional<UUID> newcomer = grow(goods, ids, specialistArrival);
         Optional<UUID> migrant = pickMigrant();
         Tier before = tier;
@@ -128,8 +153,8 @@ public final class Settlement {
         Map<String, Double> made = new HashMap<>();
         Map<String, Integer> seats = new HashMap<>();
         for (Townsperson p : people) {
-            if (p.profession == null || Absences.away(this, p)) {
-                continue;
+            if (p.profession == null || p.isChild(day) || p.employed() || Absences.away(this, p)) {
+                continue; // a hired hand works their station, not their trade
             }
             Profession job = professions.get(p.profession);
             if (job == null) {
@@ -207,13 +232,15 @@ public final class Settlement {
         for (Townsperson p : people) {
             p.foodVariety = variety;
             double home = p.housed ? Needs.clamp(p.homeValue) : 0;
-            double work = p.isSpecialist() || p.profession != null ? (toolsDays >= 1 ? 80 : 50) : 20;
+            double work = p.isChild(day) ? 80 // children play; no job is no hardship yet
+                    : p.isSpecialist() || p.profession != null ? (toolsDays >= 1 ? 80 : 50) : 20;
             p.needs.food = smooth(p.needs.food, foodScore);
             p.needs.home = smooth(p.needs.home, home);
             p.needs.work = smooth(p.needs.work, work);
             p.needs.safety = smooth(p.needs.safety, safetyWithGuards());
             p.needs.community = smooth(p.needs.community, community);
             p.needs.modifier = MoodModifiers.total(this, p);
+            p.needs.weights = Needs.weightsOf.apply(p.specialist);
         }
     }
 
@@ -227,11 +254,31 @@ public final class Settlement {
         if (product.isEmpty()) {
             return 0;
         }
-        double perUnit = market.price(product.get(), target(product.get()));
+        double inputs = 0;
         for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
-            perUnit -= goods.get(in.getKey()).map(c -> (double) market.price(c, target(c))).orElse(0.0) * in.getValue();
+            inputs += goods.get(in.getKey()).map(c -> (double) market.price(c, target(c))).orElse(0.0) * in.getValue();
         }
-        return perUnit * job.output() * Profession.levelFactor(p.level(job.skill()));
+        return Wages.dayValue(job.output(), Profession.levelFactor(p.level(job.skill())),
+                market.price(product.get(), target(product.get())), inputs);
+    }
+
+    /**
+     * A station worker's daily wage in copper: a day of their trade at their level at this market ({@link #pay}),
+     * at least one copper, so someone with no trade still costs something.
+     */
+    public long wage(Townsperson p, Map<String, Profession> professions, CommodityRegistry goods) {
+        Profession job = p.profession == null ? null : professions.get(p.profession);
+        return Wages.daily(job == null ? 0 : pay(p, job, goods));
+    }
+
+    /** Hires a townsperson to work a station from a Command Post, from {@code day}. */
+    public void hire(Townsperson p, long station, String dimension, UUID employer, long day) {
+        p.employment = new Employment(station, dimension, employer, Wages.Account.hired(day));
+    }
+
+    /** Lets a hired hand go: they are back in the job market from the next day. */
+    public void release(Townsperson p) {
+        p.employment = null;
     }
 
     private void chooseJobs(CommodityRegistry goods, Map<String, Profession> professions) {
@@ -243,7 +290,7 @@ public final class Settlement {
             }
         }
         for (Townsperson p : people) {
-            if (p.isSpecialist() || Duties.is(p.profession)) {
+            if (p.keepsRole() || p.employed() || Duties.is(p.profession) || p.isChild(day)) {
                 continue;
             }
             Profession current = p.profession == null ? null : professions.get(p.profession);
@@ -281,7 +328,7 @@ public final class Settlement {
         int have = guards.size();
         for (int i = guards.size() - 1; i >= 0 && have > wanted; i--, have--) guards.get(i).profession = null;
         if (have >= wanted) return;
-        List<Townsperson> pool = people.stream().filter(p -> !p.isSpecialist() && !Duties.is(p.profession))
+        List<Townsperson> pool = people.stream().filter(p -> !p.keepsRole() && !p.employed() && !Duties.is(p.profession) && !p.isChild(day))
                 .sorted(Comparator.comparing((Townsperson p) -> p.profession != null)
                         .thenComparingLong(p -> p.skillXp.values().stream().mapToLong(Long::longValue).sum()))
                 .toList();
@@ -293,27 +340,75 @@ public final class Settlement {
     }
 
     private Optional<UUID> grow(CommodityRegistry goods, Supplier<UUID> ids, Supplier<Optional<String>> specialistArrival) {
-        if (freeBedrooms <= 0 || averageMood() < Mood.GROW_AT_LEAST) {
+        if (freeBedrooms <= 0) {
+            return Optional.empty();
+        }
+        Optional<String> specialist = specialistArrival.get();
+        if (specialist.isPresent()) {
+            return arrive(new Townsperson(ids.get(), specialist.get()));
+        }
+        Optional<String> trade = openTrade();
+        if (trade.isPresent()) {
+            Townsperson founder = new Townsperson(ids.get(), null);
+            founder.profession = trade.get();
+            founder.founder = true;
+            return arrive(founder);
+        }
+        if (averageMood() < Mood.GROW_AT_LEAST) {
             return Optional.empty();
         }
         double foodStock = goods.all().stream().filter(Commodity::food).mapToDouble(c -> market.stock(c.id())).sum();
         if (foodStock < GROW_FOOD_DAYS * Math.max(1, population())) {
             return Optional.empty();
         }
-        String specialist = specialistArrival.get().orElse(null);
-        Townsperson born = new Townsperson(ids.get(), specialist);
-        born.spawnPending = true;
-        people.add(born);
+        return arrive(new Townsperson(ids.get(), null));
+    }
+
+    /** The first core trade (by id) whose work site stands in town and that nobody here works yet. */
+    public Optional<String> openTrade() {
+        return workSites.stream().filter(t -> people.stream().noneMatch(p -> t.equals(p.profession))).findFirst();
+    }
+
+    private Optional<UUID> arrive(Townsperson newcomer) {
+        newcomer.spawnPending = true;
+        people.add(newcomer);
         freeBedrooms--;
-        return Optional.of(born.id);
+        return Optional.of(newcomer.id);
+    }
+
+    /**
+     * A child born here: shares a parent's room until {@code grownOn}, then needs one of their own. No bedroom is
+     * taken and no growth check applies; whoever decides a birth (Exile Legends' households) has checked the town.
+     */
+    public Townsperson bear(UUID id, long grownOn) {
+        Townsperson child = new Townsperson(id, null);
+        child.grownOn = grownOn;
+        child.ownsBedroom = false;
+        child.spawnPending = true;
+        people.add(child);
+        return child;
+    }
+
+    /** Grown children take a free bedroom when there is one; the rest live at home until one frees or they move out. */
+    private void comeOfAge() {
+        for (Townsperson p : people) {
+            if (p.livesAtHome(day) && freeBedrooms > 0) {
+                p.ownsBedroom = true;
+                freeBedrooms--;
+            }
+        }
     }
 
     private Optional<UUID> pickMigrant() {
+        Optional<UUID> leavingHome = people.stream().filter(p -> p.livesAtHome(day)).map(p -> p.id).findFirst();
+        if (leavingHome.isPresent()) {
+            return leavingHome; // grown, and no room of their own here: they go to find one
+        }
         if (day % MIGRATION_EVERY_DAYS != 0) {
             return Optional.empty();
         }
         return people.stream()
-                .filter(p -> !p.isSpecialist() && p.needs.mood() < Mood.LEAVE_BELOW)
+                .filter(p -> !p.keepsRole() && !p.isChild(day) && p.needs.mood() < Mood.LEAVE_BELOW)
                 .min(Comparator.comparingDouble(p -> p.needs.mood()))
                 .map(p -> p.id);
     }
@@ -327,7 +422,7 @@ public final class Settlement {
         Optional<Townsperson> p = person(id);
         p.ifPresent(t -> {
             people.remove(t);
-            if (t.housed) {
+            if (t.housed && t.ownsBedroom) {
                 freeBedrooms++;
             }
         });

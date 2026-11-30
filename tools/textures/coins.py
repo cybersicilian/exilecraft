@@ -13,8 +13,7 @@ Ian (2026-11-29): "the coins should be gussied up", and the platinum coin became
 - Coin piles (the block a stack of coins sets down as) follow the block rules and sit quietly in a room: overlapping
   coins (or chips) heaped every which way on top, coins stacked edge-on in staggered courses on the sides, mid shades
   dominant, low contrast, no outlines, tiling.
-- Ramps are palette.json's copper, iron (silver, plus one glint) and gold; the diamond chip has a calmer gem ramp
-  of its own (Ian, 2026-11-29 cohesion pass).
+- Ramps are palette.json's copper, silver, gold and diamond (Ian, 2026-11-29 cohesion pass).
 
 Writes mods/exile-commons/src/main/resources/assets/exile_commons/textures/{item,block}/.
 """
@@ -34,17 +33,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, "mods/exile-commons/src/main/resources/assets/exile_commons/textures")
 
 # Seven shades each, darkest first: 0 outline, 1 edge, 2 rim shadow, 3 field shadow, 4 field, 5 light, 6 glint.
-# Metals are the pack's shared ramps (palette.json); silver is iron's neutral greys with one brighter glint on top
-# (iron has six shades, a coin needs seven). The diamond chip keeps
-# a gem ramp of its own, calmer than vanilla's diamond (saturation about 0.55, not 0.8).
+# All four are palette.json's shared ramps: copper, silver (iron's neutral greys plus one brighter glint) and gold,
+# and the diamond chip's gem ramp, calmer than vanilla's diamond (saturation about 0.55, not 0.8).
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "palette.json")) as _f:
     _PALETTE = json.load(_f)["ramps"]
-RAMPS = {
-    "copper": _PALETTE["copper"],
-    "silver": _PALETTE["iron"] + ["ecedf0"],
-    "gold": _PALETTE["gold"],
-    "diamond": ["16332f", "21504b", "2f7069", "43908a", "63b3ab", "97d6cf", "d6f3ef"],
-}
+RAMPS = {k: _PALETTE[k] for k in ("copper", "silver", "gold", "diamond")}
 
 # A coin in its metal's shades (digits) with '.' clear, 'F' the field and 'h' a hole. The body is shared; each
 # coin stamps its emblem over the field (digits; '.' keeps the body).

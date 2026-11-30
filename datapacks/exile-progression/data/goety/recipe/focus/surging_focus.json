@@ -1,0 +1,31 @@
+{
+  "key": {
+    "b": {
+      "item": "minecraft:comparator"
+    },
+    "c": {
+      "tag": "c:strings"
+    },
+    "d": {
+      "item": "create:deployer"
+    },
+    "e": {
+      "item": "goety:electrocute_focus"
+    },
+    "r": {
+      "tag": "c:rods/blaze"
+    },
+    "w": {
+      "item": "goety:wind_core"
+    }
+  },
+  "pattern": [
+    "bcd",
+    "rer",
+    "dwb"
+  ],
+  "result": {
+    "id": "goety:surging_focus"
+  },
+  "type": "minecraft:crafting_shaped"
+}

@@ -8,10 +8,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
@@ -24,6 +28,19 @@ final class HuntEvents {
         if (!(e.getSource().getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) return;
         if (!HuntTrophies.earnsTrophies(e.getEntity().getType())) return;
         HuntTrophies.recordKill(player, e.getEntity());
+    }
+
+    /**
+     * A player killed by another player drops their own head (Ian, 2026-11-29: Players Drop Heads, whose data pack has
+     * no NeoForge 1.21.1 build). Deaths to mobs, falls or oneself drop none, so a head is a duel's trophy, not a toll.
+     */
+    @SubscribeEvent
+    public void onPlayerDrops(LivingDropsEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer victim) || victim instanceof FakePlayer) return;
+        if (!(e.getSource().getEntity() instanceof ServerPlayer killer) || killer instanceof FakePlayer || killer == victim) return;
+        ItemStack head = new ItemStack(Items.PLAYER_HEAD);
+        head.set(DataComponents.PROFILE, new ResolvableProfile(victim.getGameProfile()));
+        e.getDrops().add(new ItemEntity(victim.level(), victim.getX(), victim.getY(), victim.getZ(), head));
     }
 
     /**

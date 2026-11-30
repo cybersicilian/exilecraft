@@ -1,0 +1,320 @@
+{
+  "meadow:chambray_bed": {
+    "category": "bed",
+    "value": 10,
+    "room": "bedroom",
+    "act": 0
+  },
+  "meadow:chambray_carpet": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:cooking_frame": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "meadow:cracked_limestone_bricks": {
+    "category": "shelf",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:doormat": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:fondue_pot": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 1
+  },
+  "meadow:jacquard_bed": {
+    "category": "bed",
+    "value": 10,
+    "room": "bedroom",
+    "act": 0
+  },
+  "meadow:jacquard_carpet": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:linen_bed": {
+    "category": "bed",
+    "value": 10,
+    "room": "bedroom",
+    "act": 0
+  },
+  "meadow:linen_carpet": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:oil_lantern": {
+    "category": "lamp",
+    "value": 2,
+    "room": "any",
+    "act": 1
+  },
+  "meadow:photo_frame": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_chair": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_cheese_rack": {
+    "category": "shelf",
+    "value": 4,
+    "room": "any",
+    "act": 1
+  },
+  "meadow:pine_pressure_plate": {
+    "category": "tableware",
+    "value": 2,
+    "room": "kitchen",
+    "act": 0
+  },
+  "meadow:pine_sofa_chambray": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_sofa_jacquard": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_sofa_linen": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_sofa_plaid": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_sofa_rustic": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_sofa_tweed": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_sofa_warped": {
+    "category": "seat",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_table": {
+    "category": "table",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_wall_cabinet": {
+    "category": "storage",
+    "value": 4,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:pine_wardrobe": {
+    "category": "storage",
+    "value": 5,
+    "room": "bedroom",
+    "act": 0
+  },
+  "meadow:plaid_bed": {
+    "category": "bed",
+    "value": 10,
+    "room": "bedroom",
+    "act": 0
+  },
+  "meadow:plaid_carpet": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:potted_alpine_birch_sapling": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:potted_alpine_poppy": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:potted_delphinium": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:potted_enzian": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:potted_eriophorum": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:potted_fire_lily": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:potted_pine_sapling": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:potted_saxifrage": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:potted_yellow_pine_sapling": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:rustic_bed": {
+    "category": "bed",
+    "value": 10,
+    "room": "bedroom",
+    "act": 0
+  },
+  "meadow:rustic_carpet": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:stone_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:stone_table": {
+    "category": "table",
+    "value": 3,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:stove_tiles": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "meadow:stove_tiles_bench": {
+    "category": "seat",
+    "value": 3,
+    "room": "any",
+    "act": 1
+  },
+  "meadow:stove_tiles_lid": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "meadow:stove_tiles_wood": {
+    "category": "stove",
+    "value": 2,
+    "room": "kitchen",
+    "act": 1
+  },
+  "meadow:straw_bed": {
+    "category": "bed",
+    "value": 10,
+    "room": "bedroom",
+    "act": 0
+  },
+  "meadow:tweed_bed": {
+    "category": "bed",
+    "value": 10,
+    "room": "bedroom",
+    "act": 0
+  },
+  "meadow:tweed_carpet": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:warped_bed": {
+    "category": "bed",
+    "value": 10,
+    "room": "bedroom",
+    "act": 0
+  },
+  "meadow:warped_carpet": {
+    "category": "rug",
+    "value": 2,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:wooden_flower_pot_big": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  },
+  "meadow:wooden_flower_pot_small": {
+    "category": "decor",
+    "value": 1,
+    "room": "any",
+    "act": 0
+  }
+}

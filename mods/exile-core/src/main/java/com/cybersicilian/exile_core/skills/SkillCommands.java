@@ -1,8 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
-import com.cybersicilian.exile.rules.Attribute;
 import com.cybersicilian.exile.rules.Background;
-import com.cybersicilian.exile.rules.Feats;
+import com.cybersicilian.exile.rules.Draft;
 import com.cybersicilian.exile.rules.Perks;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Skill;
@@ -14,6 +13,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -22,43 +22,32 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * Typing is one of the pack's allowed interfaces, so until the Ledger's star pages exist the constellations are read
- * and spent by command: {@code /exile skill <skill>}, {@code /exile perk <node>}, {@code /exile attribute <pick>},
- * {@code /exile feat [id]}, {@code /exile background [id]}, {@code /exile legendary <skill>} and {@code /exile flaw}.
+ * Typing is one of the pack's allowed interfaces, so everything the Ledger does can be typed too, and shows no more
+ * than the Ledger does: {@code /exile skill <skill>} (a skill you have found: its level, bonuses and perks taken),
+ * {@code /exile draft} (the level-up offer on the table) and {@code /exile draft keep <card> <card>},
+ * {@code /exile background [id]}, {@code /exile legendary <skill>} and {@code /exile flaw}.
  */
 public final class SkillCommands {
     private SkillCommands() {}
 
     static final SuggestionProvider<CommandSourceStack> SKILLS = (c, b) ->
             SharedSuggestionProvider.suggest(Arrays.stream(Skill.values()).map(Skill::id), b);
-    static final SuggestionProvider<CommandSourceStack> ATTRS = (c, b) ->
-            SharedSuggestionProvider.suggest(Arrays.stream(Attribute.values()).map(Attribute::id), b);
-    static final SuggestionProvider<CommandSourceStack> FEATS = (c, b) ->
-            SharedSuggestionProvider.suggest(SkillTable.feats().keySet(), b);
     static final SuggestionProvider<CommandSourceStack> BACKGROUNDS = (c, b) ->
             SharedSuggestionProvider.suggest(SkillTable.backgrounds().keySet(), b);
-    static final SuggestionProvider<CommandSourceStack> NODES = (c, b) -> {
+    static final SuggestionProvider<CommandSourceStack> OFFER = (c, b) -> {
         ServerPlayer p = c.getSource().getPlayer();
-        if (p == null) return b.buildFuture();
-        Progress pr = ExileXp.of(p).progress();
-        return SharedSuggestionProvider.suggest(Arrays.stream(Skill.values())
-                .flatMap(s -> SkillTable.constellation(s).stream())
-                .flatMap(con -> con.nodes().stream())
-                .filter(n -> pr.check(n) == Perks.TakeResult.OK)
-                .map(Perks.Node::id), b);
+        return p == null ? b.buildFuture() : SharedSuggestionProvider.suggest(SkillDraft.dealIfNeeded(p), b);
     };
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("exile")
                 .then(Commands.literal("skill").then(Commands.argument("skill", StringArgumentType.word()).suggests(SKILLS)
                         .executes(SkillCommands::showSkill)))
-                .then(Commands.literal("perk").then(Commands.argument("node", StringArgumentType.string()).suggests(NODES)
-                        .executes(SkillCommands::takePerk)))
-                .then(Commands.literal("attribute").then(Commands.argument("pick", StringArgumentType.word()).suggests(ATTRS)
-                        .executes(SkillCommands::pickAttribute)))
-                .then(Commands.literal("feat").executes(SkillCommands::listFeats)
-                        .then(Commands.argument("id", StringArgumentType.word()).suggests(FEATS)
-                                .executes(SkillCommands::takeFeat)))
+                .then(Commands.literal("draft").executes(SkillCommands::showDraft)
+                        .then(Commands.literal("keep")
+                                .then(Commands.argument("first", StringArgumentType.string()).suggests(OFFER)
+                                        .then(Commands.argument("second", StringArgumentType.string()).suggests(OFFER)
+                                                .executes(SkillCommands::keep)))))
                 .then(Commands.literal("background").executes(SkillCommands::listBackgrounds)
                         .then(Commands.argument("id", StringArgumentType.word()).suggests(BACKGROUNDS)
                                 .executes(SkillCommands::chooseBackground)))
@@ -80,61 +69,46 @@ public final class SkillCommands {
         ServerPlayer p = c.getSource().getPlayerOrException();
         Skill s = skill(c);
         Progress pr = ExileXp.of(p).progress();
-        say(c, "exile_core.cmd.skill_header", Component.translatable("exile_core.skill." + s.id()), pr.level(s), pr.xp(s),
+        if (!pr.discovered(s)) {
+            say(c, "exile_core.cmd.skill_unknown");
+            return 0;
+        }
+        say(c, "exile_core.cmd.skill_header", SkillTable.name(s.id()), pr.level(s), pr.xp(s),
                 pr.ringCap(s), pr.legendary(s));
         SkillTable.def(s).ifPresent(def -> {
             def.bonuses().forEach((stat, at99) -> say(c, "exile_core.cmd.bonus",
                     String.format(Locale.ROOT, "%+.1f%s", ExileSkills.bonus(p, stat) * (at99 >= 2 ? 1 : 100), at99 >= 2 ? "" : "%"),
                     def.bonusText().get(stat)));
             for (Perks.Node n : def.constellation().nodes()) {
-                String mark = pr.has(n.id()) ? "*" : pr.check(n) == Perks.TakeResult.OK ? "+" : " ";
-                say(c, "exile_core.cmd.node", mark, n.id(), n.name(), n.level(), n.text());
+                if (pr.has(n.id())) say(c, "exile_core.cmd.node", "*", n.id(), n.name(), n.level(), n.text());
             }
         });
         return 1;
     }
 
-    static int takePerk(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+    static int showDraft(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
-        String id = StringArgumentType.getString(c, "node");
-        Perks.Node node = SkillTable.node(id).orElse(null);
-        if (node == null) {
-            say(c, "exile_core.cmd.no_node", id);
-            return 0;
+        List<String> offer = SkillDraft.dealIfNeeded(p);
+        say(c, "exile_core.cmd.draft_header", ExileXp.of(p).progress().draftsPending());
+        for (String key : offer) {
+            SkillDraft.describe(key).ifPresent(shown -> {
+                Draft.Card card = shown.card();
+                Component name = card.kind() == Draft.Kind.ATTRIBUTE
+                        ? Component.translatable("exile_core.attribute." + card.id()) : Component.literal(shown.name());
+                Component text = card.kind() == Draft.Kind.ATTRIBUTE
+                        ? Component.translatable("exile_core.ledger.attribute." + card.id()) : Component.literal(shown.text());
+                say(c, "exile_core.cmd.draft_card", key, name, text);
+            });
         }
-        Perks.TakeResult r = ExileXp.of(p).progress().take(node);
-        say(c, "exile_core.perk." + r.name().toLowerCase(Locale.ROOT), node.name(), node.level());
-        return r == Perks.TakeResult.OK ? 1 : 0;
+        return offer.isEmpty() ? 0 : 1;
     }
 
-    static int pickAttribute(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+    static int keep(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
-        Attribute a = Attribute.byId(StringArgumentType.getString(c, "pick")).orElse(null);
-        if (a == null || !ExileXp.of(p).progress().pickAttribute(a)) {
-            say(c, "exile_core.cmd.no_pick");
-            return 0;
-        }
-        say(c, "exile_core.cmd.picked", Component.translatable("exile_core.attribute." + a.id()), ExileXp.of(p).progress().attribute(a));
-        return 1;
-    }
-
-    static int listFeats(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        ServerPlayer p = c.getSource().getPlayerOrException();
-        Progress pr = ExileXp.of(p).progress();
-        say(c, "exile_core.cmd.feats_header", pr.featsFree(), pr.featsEarned());
-        for (Feats.Feat f : SkillTable.feats().values()) {
-            say(c, "exile_core.cmd.feat", pr.hasFeat(f.id()) ? "*" : " ", f.id(), f.name(), f.text());
-        }
-        return 1;
-    }
-
-    static int takeFeat(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
-        ServerPlayer p = c.getSource().getPlayerOrException();
-        String id = StringArgumentType.getString(c, "id");
-        Feats.TakeResult r = ExileXp.of(p).progress().takeFeat(id, SkillTable.feats().keySet());
-        Feats.Feat f = SkillTable.feats().get(id);
-        say(c, "exile_core.feat." + r.name().toLowerCase(Locale.ROOT), f == null ? id : f.name());
-        return r == Feats.TakeResult.OK ? 1 : 0;
+        Draft.ChooseResult r = SkillDraft.choose(p, List.of(StringArgumentType.getString(c, "first"),
+                StringArgumentType.getString(c, "second")));
+        say(c, "exile_core.draft." + r.name().toLowerCase(Locale.ROOT));
+        return r == Draft.ChooseResult.OK ? 1 : 0;
     }
 
     static int listBackgrounds(CommandContext<CommandSourceStack> c) {
@@ -160,7 +134,7 @@ public final class SkillCommands {
         ServerPlayer p = c.getSource().getPlayerOrException();
         Skill s = skill(c);
         boolean ok = SkillTable.constellation(s).map(con -> ExileXp.of(p).progress().makeLegendary(s, con)).orElse(false);
-        say(c, ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary", Component.translatable("exile_core.skill." + s.id()));
+        say(c, ok ? "exile_core.cmd.legendary" : "exile_core.cmd.not_legendary", SkillTable.name(s.id()));
         return ok ? 1 : 0;
     }
 

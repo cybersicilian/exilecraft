@@ -308,9 +308,9 @@ minecraft,minecraft:diamond,Diamond,item,6,Diamond ore (Act 6),,smithing,38,keep
 minecraft,minecraft:diamond_block,Diamond Block,item,6,Diamond ore (Act 6),,smithing,38,keep,none,,
 minecraft,minecraft:charcoal,Charcoal,item,0,Wood burnt in a charcoal pit (fuel table: Fire),,,,keep,none,,
 minecraft,minecraft:diamond_ore,Diamond Ore,block,6,Not placed: exile-ores puts diamonds in deepslate only,,mining,38,worldgen,datapack,,
-minecraft,minecraft:nether_gold_ore,Nether Gold Ore,block,4,The Nether (Act 4); Nether ores are the Nether rework's (#41),,mining,22,keep,none,,
-minecraft,minecraft:nether_quartz_ore,Nether Quartz Ore,block,4,The Nether (Act 4),,mining,22,keep,none,,
-minecraft,minecraft:ancient_debris,Ancient Debris,block,5,Deep Nether (Act 5); an Act 5 Tinkers pick,,mining,30,keep,none,,
+minecraft,minecraft:nether_gold_ore,Nether Gold Ore,block,4,The Nether (Act 4): exile-ores row nether_gold (#41),,mining,22,keep,none,,
+minecraft,minecraft:nether_quartz_ore,Nether Quartz Ore,block,4,The Nether (Act 4): exile-ores row nether_quartz (#41),,mining,22,keep,none,,
+minecraft,minecraft:ancient_debris,Ancient Debris,block,5,Deep Nether (Act 5): exile-ores row ancient_debris; an Act 5 Tinkers pick,,mining,30,keep,none,,
 minecraft,minecraft:netherite_scrap,Netherite Scrap,item,5,Ancient debris smelted (Blazing heat),exile_core:blast_furnace,smithing,30,keep,none,,
 minecraft,minecraft:netherite_ingot,Netherite Ingot,item,5,Four scrap and four gold: the one alloy recipe (Tinkers alloying is its faster tier),exile:forge,smithing,30,keep,none,,
 minecraft,minecraft:netherite_block,Block of Netherite,block,5,Nine ingots,exile:forge,smithing,30,keep,none,,
@@ -319,10 +319,10 @@ minecraft,minecraft:*_amethyst_bud,Amethyst bud,block,2,Grows on budding amethys
 minecraft,minecraft:budding_amethyst,Budding Amethyst,block,2,Geodes only; can't be moved,,mining,10,keep,none,,
 minecraft,minecraft:amethyst_cluster,Amethyst Cluster,block,1,"Geodes under every ring; the shard's source, Act 1 for the tuning fork (#470)",,mining,5,keep,none,,
 minecraft,minecraft:amethyst_shard,Amethyst Shard,item,1,"Amethyst clusters in geodes under every ring (Act 1, the Tolling Ring's tuning fork, #470)",,mining,5,keep,none,,
-minecraft,minecraft:emerald,Emerald,item,-,Not in the pack,,,,cut,datapack,exile_commons:copper_coin,"Money is the four coins (rule 8): recipes off, loot gives coins, ore not placed. Other mods' emerald recipes are their families' to re-ingredient"
-minecraft,minecraft:emerald_block,Block of Emerald,block,-,Not in the pack,,,,cut,datapack,exile_commons:silver_coin,
-minecraft,minecraft:emerald_ore,Emerald Ore,block,-,Not placed (exile-ores),,,,cut,datapack,exile_commons:copper_coin,
-minecraft,minecraft:deepslate_emerald_ore,Deepslate Emerald Ore,block,-,Not placed (exile-ores),,,,cut,datapack,exile_commons:copper_coin,
+minecraft,minecraft:emerald,Emerald,item,2,"Mountain emerald ore (Act 2): a gem, never money",,mining,10,keep,none,,"Roles (material-roles.md): the Tinkers emerald modifier and emerald reinforcement, the emerald block for building, and a gem for the gem systems (Gemcutting #548, rockhounding #315). No trade, shop or merchant takes or gives it (rule 8, #640)"
+minecraft,minecraft:emerald_block,Block of Emerald,block,2,Nine emeralds; a building block with its Chipped looks,,smithing,10,keep,none,,Emerald's building role
+minecraft,minecraft:emerald_ore,Emerald Ore,block,2,"Single crystals in mountain stone (exile-ores, #c:is_mountain)",,mining,10,worldgen,datapack,,datapacks/tools/gen_ores.py
+minecraft,minecraft:deepslate_emerald_ore,Deepslate Emerald Ore,block,2,Mountain roots below y 0 (exile-ores),,mining,10,worldgen,datapack,,datapacks/tools/gen_ores.py
 minecraft,minecraft:redstone,Redstone Dust,item,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
 minecraft,minecraft:redstone_wire,Redstone Wire,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
 minecraft,minecraft:repeater,Redstone Repeater,block,1,Redstone ore (Act 1); stays craftable until wiring lands,exile:engineering_bench,engineering,5,hook,core-hook,exile_core wiring (#22),Removed in favour of Terraria-style wiring; the dust stays as the wire and electronics material. Not cut until #22 ships
@@ -418,10 +418,10 @@ minecraft,minecraft:honey_block,Honey Block,block,0,Honey bottles,exile:workbenc
 minecraft,minecraft:slime_block,Slime Block,block,1,Slime balls,exile:workbench,construction,5,keep,none,,
 minecraft,minecraft:sponge,Sponge,block,3,Elder guardians (ocean monuments),,,,keep,none,,
 minecraft,minecraft:wet_sponge,Wet Sponge,block,3,Ocean monuments,,,,keep,none,,
-minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:arcana_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes)
-minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:arcana_bench,arcana,10,keep,none,,
+minecraft,minecraft:beacon,Beacon,block,7,A Nether Star (Act 7) on obsidian; a built pyramid tunes its effect,exile:engineering_bench,arcana,46,keep,none,,Area effects as a verb on a built pyramid (design: in-world recipes); ring 5 recipe (#700)
+minecraft,minecraft:conduit,Conduit,block,2,"A heart of the sea (buried treasure, Act 2) and nautilus shells",exile:workbench,arcana,10,keep,none,,ring 4 recipe (#700)
 minecraft,minecraft:end_crystal,End Crystal,item,8,"Glass, an eye and a ghast tear; respawns the dragon",exile:arcana_bench,arcana,55,keep,none,,
-minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:arcana_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner
+minecraft,minecraft:respawn_anchor,Respawn Anchor,block,5,Crying obsidian and glowstone; a Nether respawn point,exile:engineering_bench,arcana,30,keep,none,,Design call: kept (Frontier's CryoWake honours anchors); also an ingredient in Power Loader chunk loaders and Oritech's spawner; ring 5 recipe (#700)
 minecraft,minecraft:lodestone,Lodestone,block,5,Netherite (Act 5),exile:masonry_table,exploration,30,hook,core-hook,the Ledger map (#51),
 minecraft,minecraft:spawner,Monster Spawner,block,1,Dungeons only; can't be picked up,,,,hide,none,fauna rules (#21),Hook: dungeon spawners burn out after a set number of spawns (nothing infinite before Act 7)
 minecraft,minecraft:trial_spawner,Trial Spawner,block,3,Trial chambers only,,,,hide,none,fauna rules (#21),Hook: finite waves
@@ -795,7 +795,7 @@ minecraft,mechanic:xp_costs,Xp costs,mechanic,1,Enchanting and anvil level costs
 minecraft,mechanic:grindstone_xp,Grindstone xp,mechanic,-,The grindstone still disenchants but pays nothing,,,,cut,core-hook,exile_core skill XP,Orbs never spawn
 minecraft,mechanic:vanilla_enchanting,Vanilla enchanting,mechanic,6,The enchanting table's screen,,,,hook,core-hook,Apothic Enchanting through the Tinkers bridge (#6),The gear family's
 minecraft,mechanic:brewing,Brewing,mechanic,-,No brewing stand,,,,cut,datapack,"exile_core alchemy: cauldron, alchemy bench, flasks",Recipe disabled in Exile Core
-minecraft,mechanic:villager_trading,Villager trading,mechanic,0,Vanilla trade tables and the merchant screen,,,,hook,core-hook,Commons' market over shop counters (#26),Emeralds are gone from loot already
+minecraft,mechanic:villager_trading,Villager trading,mechanic,0,Vanilla trade tables and the merchant screen,,,,hook,core-hook,Commons' market over shop counters (#26),"Emeralds are a gem, not money: loot pays coins and #640 turns any merchant's emerald offer into coins"
 minecraft,mechanic:villager_breeding,Villager breeding,mechanic,0,Bread-breeding,,,,hook,core-hook,Commons growth and migration (#29),
 minecraft,mechanic:raids,Raids,mechanic,1,Bad Omen raids,,,,hook,core-hook,"pollution raids (Frontier spawns, Core trigger, #59)",The ominous bottle stays the deliberate call
 minecraft,mechanic:patrols,Patrols,mechanic,1,Pillager patrols,,,,keep,none,,Raiders at their act
@@ -834,7 +834,7 @@ minecraft,mechanic:iron_golem_farms,Iron golem farms,mechanic,0,Villagers summon
 minecraft,mechanic:tag_logs_that_burn,Darkwood burns,mechanic,4,#minecraft:logs_that_burn (block and item) gains #twilightforest:darkwood_logs,,,,retag,datapack,,Twilight family's request: congruency with every other overworld-style log
 minecraft,mechanic:tag_acquirable_job_site,Job sites,mechanic,0,#minecraft:acquirable_job_site replaced with vanilla's 13,,,,retag,datapack,,Drops AE2's fluix researcher (emerald trades for Act 7 certus and fluix; storage family's request); Commons owns professions
 minecraft,recipe:minecraft:*,Every other vanilla recipe,recipe,0,Unchanged; each output's row gives its station and act,,,,keep,none,,"Tool, weapon, armor, netherite-upgrade and trim recipes are the gear family's"
-minecraft,recipe:minecraft:emerald*,Emerald recipes,recipe,-,Removed (6 files),,,,cut,datapack,exile_commons coins,
+minecraft,recipe:minecraft:emerald*,Emerald recipes,recipe,2,Emerald block and back; emerald ore smelting and blasting,,,,keep,none,,"Back in the pack (2026-11-29): emerald is a gem, not money"
 minecraft,recipe:minecraft:dispenser,Dispenser,recipe,-,Cut: Create does this job,,,,cut,datapack,create:deployer,"Ian 2026-11-29: redstone runs on electricity; where Create has the machine, the vanilla one goes"
 minecraft,recipe:minecraft:ender_chest,Ender chest,recipe,8,Adds a shulker shell,exile:arcana_bench,arcana,55,recipe,datapack,,
 minecraft,recipe:minecraft:jukebox,Jukebox,recipe,2,Amethyst for the diamond,exile:carpentry_bench,construction,10,recipe,datapack,,

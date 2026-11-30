@@ -10,6 +10,8 @@
 #   CLIENT_EXTRA    extra jars to add, space-separated (e.g. a fresh exile_frontier.jar)
 #   CLIENT_SKIP     jar name prefixes to leave out, space-separated
 #   CLIENT_TIMEOUT  seconds before giving up (default 900)
+#   CLIENT_OURS=0   leave out our own built mods (default: in, as boot-test.sh's BOOT_OURS; Exile Compat carries the
+#                   Sable and Immersive Portals mixin fixes, so a full-pack client without it crashes at load, #637)
 #
 # The world is made by Exile Lens (mods/exile-lens, dev only, copied in from its build/libs jar) running tours/boot.json:
 # it waits for the world, takes one screenshot and quits. The client refuses to start while another Minecraft client
@@ -34,6 +36,17 @@ rm -rf "$GAME/mods" "$GAME/config" "$GAME/saves" "$GAME/screenshots"
 mkdir -p "$GAME/mods"
 cp "$MODS_FROM"/*.jar "$GAME/mods/"
 for skip in ${CLIENT_SKIP:-}; do rm -f "$GAME/mods/$skip"*.jar && echo "Leaving out $skip"; done
+if [ "${CLIENT_OURS:-1}" = 1 ]; then
+  ours=""
+  for jar in "$ROOT"/mods/*/dist/*.jar "$ROOT"/mods/tide/versions/1.21.1-neoforge/build/libs/tide-neoforge-1.21.1-*.jar; do
+    [ -f "$jar" ] || continue
+    case "$(basename "$jar")" in exile_lens*|*-sources.jar) continue ;; esac
+    [ "$(wc -c < "$jar")" -gt 1000 ] || continue   # an empty Stonecutter build of Tide
+    cp "$jar" "$GAME/mods/" && ours+=" $(basename "$jar")"
+  done
+  if [ -n "$ours" ]; then echo "Our mods:$ours"
+  else echo "warning: no built jars in mods/*/dist (run ./gradlew buildMods): no Exile Compat, so Sable and Immersive Portals clash (#637)" >&2; fi
+fi
 for jar in ${CLIENT_EXTRA:-}; do cp "$jar" "$GAME/mods/"; done
 cp "$LENS_JAR" "$GAME/mods/"
 [ -d "$CONFIG_FROM" ] && cp -R "$CONFIG_FROM" "$GAME/config"

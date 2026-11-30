@@ -8,7 +8,7 @@ This file is that system. It overrides the Magic tab's "Ars Nouveau is out" and 
 borrow". Everything else in the Magic tab stands: Iron's Spells is the combat engine, mana is Resonance your body holds,
 schools open with places, gear is Tinkers, and nothing is infinite before Act 7. Tracked in #382; the act-by-act pass of
 Iron's Spells is [magic-by-act.md](magic-by-act.md) (#368). How a mage makes their own spells (Skyrim, Terraria and D&D
-as sources, and Ars' damage glyphs coming back) is [spellcraft.md](spellcraft.md), a proposal waiting on Ian.
+as sources, and Ars' damage glyphs coming back) is [spellcraft.md](spellcraft.md), a proposal waiting on Ian. Where magic meets the late industry mods (Acts 4-10) is [magic-industry.md](magic-industry.md) (#558).
 
 ## The idea in one paragraph
 
@@ -76,6 +76,8 @@ All three draw on the body's one bar, and all three train Channeling.
 | Named spells | Iron's Spells, written whole onto cards, tome pages and scrolls | Set pieces by school and act: Fireball, Blizzard, the summons | Botania's combat rods |
 | Composed spells | Ars Nouveau's grammar: sentences of forms, effects and augments, written onto cards and played from wands as decks ([spellcraft.md](spellcraft.md)) | Fighting and shaping the world: bolts, zones and traps of any school; break, place, harvest, grow, light, blink, leap | Botania's rods (the Lands, Skies, Bifrost, Terra Firma and others are glyphs already); Neo Vitae's one-shot sigils |
 | Held toggles | Neo Vitae's sigils: switch one on, and it drains while it runs | Standing effects: magnetism, water walking, fire ward, projectile deflection, void-of-fluid | Sigils that repeat a glyph, a machine or a number: water, lava, blood light, green grove, phantom bridge, haste, holding |
+
+**A fourth mode: Goety's foci** (Ian, 2026-11-29: "Keep its spells too"). A focus in Goety's Dark Wand casts one of its 127 spells. Its 25 summon foci are the necromancer's (servants that stay) and train Summoning; the rest train Channeling. Its soul energy becomes the one bar through the bridge (#645). Where a focus repeats an Iron's spell (fireball, lightning, blizzard), both stay: one is cast from a focus, the other from a scroll or tome (families/goety.md).
 
 Since Spellcraft (2026-11-29, #528), Ars' ten damage glyphs are back, each under its Iron's school, and both kinds of
 spell are cast from the same vessels. A glyph or sigil with a school (Ignite and Freeze, for example) takes that school's reagent, the scroll forge's
@@ -168,5 +170,5 @@ Guide books (the Botania lexicon, Ars' worn notebook, Neo Vitae's book) stay unt
 Each mod has a ledger family: `docs/progression/ledger/{ars,botania,vitae}.csv`,
 `docs/progression/families/{ars,botania,vitae}.md`, and data under `datapacks/exile-progression/data/<namespace>/`.
 A recipe moved to another mod's station lives in the source mod's folder, in the destination's recipe format, with a
-`neoforge:mod_loaded` condition on both mods. Build with `python3 tools/progression/build.py`, and check with
+`neoforge:mod_loaded` condition on both mods. Build with `python3 tools/progression/build.py --index DIR --write`, and check with
 `tools/progression/check_holes.py --family <family>`.

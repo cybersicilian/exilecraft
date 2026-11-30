@@ -272,6 +272,227 @@ def withy(seed=82):
     return c, None
 
 
+# ---------------------------------------------------------------- ores
+
+
+CASSITERITE = [  # stubby tin-stone crystals in stone: 'c' crystal, 'h' resinous glint, 'd' deep face, 'k' twin seam
+    "................",
+    "..hc............",
+    ".hccd.......hc..",
+    ".cckd......hccd.",
+    "..cdd......cckd.",
+    "...d........cd..",
+    "................",
+    "......hc........",
+    ".....hccd.......",
+    ".....cckdd......",
+    "......cdd.......",
+    "................",
+    "..........hcc...",
+    ".hc......hcckd..",
+    ".cd.......cdd...",
+    "................",
+]
+
+
+def stone_face(seed: int) -> Canvas:
+    """Plain stone as vanilla draws it: clumps of three middle shades, a few lit and dark specks, no joints."""
+    c = Canvas("stone", 3)
+    c.set(ALL, clumps(seed, [2, 3, 4], [3, 7, 1], grain=1))
+    for x, y in ((4, 6), (13, 10), (8, 1), (1, 12)):
+        c.idx[y, x] = 4
+    for x, y in ((6, 13), (11, 4), (2, 3)):
+        c.idx[y, x] = 1
+    return c
+
+
+def cassiterite_ore(seed=113):
+    """Tin stone (cassiterite, SnO2) in stone: stubby brown-black crystals with a resinous amber glint on their
+    top-left, a darker twin seam, and a shadow cast on the stone below and to the right."""
+    c = stone_face(seed)
+    m = stamp(CASSITERITE)
+    xl = m["c"] | m["h"] | m["d"] | m["k"]
+    c.shift((np.roll(xl, 1, 0) | np.roll(xl, 1, 1)) & ~xl, -1, 1)
+    c.set(m["c"], clumps(seed + 3, [2, 3], [2, 3]), "cassiterite")
+    c.set(m["d"], 1, "cassiterite")
+    c.set(m["k"], 0, "cassiterite")
+    c.set(m["h"], 5, "cassiterite")
+    return c, None
+
+
+def rushlight(seed=131):
+    """A rushlight on vanilla's torch layout (template_torch reads x 7-8, y 6-15): a peeled rush stem coated in
+    tallow, lit on its left and shaded on its right, two drips of tallow run down it, and a small flame on top."""
+    c = Canvas("tallow", 3)
+    c.clear(ALL)
+    stem = np.zeros((N, N), bool)
+    stem[8:16, 7:9] = True
+    c.alpha[stem] = 255
+    c.set(stem, 3)
+    c.idx[8:16, 7] = [4, 4, 3, 4, 4, 3, 4, 3]
+    c.idx[8:16, 8] = [2, 2, 1, 2, 2, 1, 1, 0]
+    c.idx[9, 8] = 4  # drips
+    c.idx[12, 7] = 5
+    flame = np.zeros((N, N), bool)
+    flame[6:8, 7:9] = True
+    c.alpha[flame] = 255
+    c.set(flame, 3, "ember")
+    c.idx[6, 7], c.idx[6, 8], c.idx[7, 7], c.idx[7, 8] = 4, 2, 6, 4
+    return c, None
+
+
+ECHO = [  # echo crystal in deepslate: 'c' crystal, 'h' bone-white glint, 'd' deep face, 's' sculk vein
+    "................",
+    "...hc.......ss..",
+    "..hccd.....s....",
+    "..ccdd....s.....",
+    "...dd.....s.....",
+    ".........hc.....",
+    "........hccd....",
+    ".ss.....ccdd....",
+    "...s.....dd.....",
+    "....s...........",
+    "....s.hc.....hc.",
+    ".....hccd...hccd",
+    ".....ccdd...cdd.",
+    "......dd....s...",
+    "...........s....",
+    "................",
+]
+
+
+def deepslate_face(seed: int) -> Canvas:
+    """Deepslate as vanilla draws it: dark grey in short horizontal streaks (its bedding), a few lit specks."""
+    c = Canvas("deepslate", 2)
+    c.set(ALL, streaks(seed, 1, [1, 2, 3], [3, 6, 2], run=(2, 5)))
+    for x, y in ((3, 6), (12, 13), (9, 3)):
+        c.idx[y, x] = 4
+    return c
+
+
+def echo_ore(seed=131):
+    """Echo-bearing deepslate (Act 6): sculk-teal echo crystals with a bone-white glint on their top-left, threaded
+    by thin sculk veins, each crystal casting a shadow down and to the right on the deepslate."""
+    c = deepslate_face(seed)
+    m = stamp(ECHO)
+    xl = m["c"] | m["h"] | m["d"]
+    c.shift((np.roll(xl, 1, 0) | np.roll(xl, 1, 1)) & ~xl & ~m["s"], -1, 0)
+    c.set(m["s"], 1, "echo")
+    c.set(m["c"], clumps(seed + 3, [3, 4], [3, 2]), "echo")
+    c.set(m["d"], 2, "echo")
+    c.set(m["h"], 5, "echo")
+    return c, None
+
+
+FUMAROLE = [  # a vent's top: 'v' the dark throat, 'w' its wet lip, 'y' sulphur crust, 'b' bright crystals, 'r' crust shadow
+    "................",
+    "........b.......",
+    "......yyyy......",
+    "....byyyyyyy....",
+    "....yyrrrryy.b..",
+    "...yyrwwwwryy...",
+    "...yrwvvvvwry...",
+    "..byrwvvvvwryb..",
+    "...yrwvvvvwry...",
+    "...yyrwvvwrryy..",
+    "....yyrrrryyy...",
+    ".....yyyyyyb....",
+    "......byyy......",
+    "................",
+    "..b.............",
+    "................",
+]
+
+
+def fumarole(seed=149):
+    """A fumarole's top: tuff round a dark steaming throat with a wet lip, crusted with sulphur that thins outward,
+    a few bright crystals at the crust's edge."""
+    c = Canvas("tuff", 3)
+    c.set(ALL, clumps(seed, [2, 3, 4], [3, 6, 2], grain=1))
+    m = stamp(FUMAROLE)
+    c.set(m["y"], clumps(seed + 5, [2, 3], [2, 3]), "sulphur")
+    c.set(m["b"], 5, "sulphur")
+    c.set(m["r"], 1, "sulphur")
+    c.set(m["w"], 1, "tuff")
+    c.set(m["v"], 0, "tuff")
+    return c, None
+
+
+# ---------------------------------------------------------------- rubber tree (#7)
+
+
+def rubber_bark(seed: int, weeping: bool) -> Canvas:
+    """Smooth grey rubber-tree bark in faint vertical streaks, with a tapping scar: a diagonal groove cut down to the
+    pale wood, lit on its upper lip. Weeping, a white bead of latex runs down from the scar's low end."""
+    c = Canvas("rubber_bark", 3)
+    c.set(ALL, streaks(seed, 0, [2, 3, 4], [2, 7, 2], run=(3, 7)))
+    for i in range(9):
+        x, y = 3 + i, 4 + i // 2
+        c.idx[y, x] = 0
+        c.idx[y - 1, x] = 5
+        c.idx[y + 1, x] = 1
+    if weeping:
+        bead = np.zeros((N, N), bool)
+        bead[9:13, 11] = True
+        c.set(bead, 4, "latex")
+        bead[:] = False
+        bead[13, 11] = True
+        c.set(bead, 2, "latex")
+    return c
+
+
+def rubber_log(seed=161):
+    return rubber_bark(seed, False), None
+
+
+def rubber_log_weeping(seed=161):
+    return rubber_bark(seed, True), None
+
+
+def rubber_log_top(seed=162):
+    """The cut end: pale latex-stained rings inside a grey bark rim."""
+    d = rings(7.5, 7.5, p=3.5)
+    c = Canvas("rubber_wood", 4)
+    c.set(ALL, np.where(np.floor(d).astype(int) % 2 == 0, 4, 3))
+    c.set(d < 1.2, 2)
+    c.set(d >= 6.8, clumps(seed, [2, 3, 4], [2, 4, 2]), "rubber_bark")
+    return c, None
+
+
+LATEX_BOWL = [  # a bowl of latex: 'r' bowl rim, 'b' bowl body, 'd' bowl shadow, 'l' latex, 'h' latex highlight
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "..rrrrrrrrrrrr..",
+    ".rhhllllllllllr.",
+    ".rllllllllllllr.",
+    "..bbbbbbbbbbbb..",
+    "..bbbbbbbbbbbd..",
+    "...bbbbbbbbbd...",
+    "....bbbbbbdd....",
+    ".....dddddd.....",
+    "................",
+    "................",
+]
+
+
+def latex(seed=163):
+    """A wooden bowl brimming with white latex, lit from the top-left."""
+    c = Canvas("hazel_wood", 0)
+    m = stamp(LATEX_BOWL)
+    c.clear(~(m["r"] | m["b"] | m["d"] | m["l"] | m["h"]))
+    c.set(m["r"], 2, "hazel_wood")
+    c.set(m["b"], clumps(seed, [3, 4], [3, 2]), "hazel_wood")
+    c.set(m["d"], 1, "hazel_wood")
+    c.set(m["l"], 4, "latex")
+    c.set(m["h"], 5, "latex")
+    return c, None
+
+
 DESIGNS = {f.__name__: f for f in (
     chalk, flinty_chalk, polished_chalk, chalk_bricks, rush, coppice_stool_side, coppice_stool_top,
-    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy)}
+    coppice_shoots_1, coppice_shoots_2, coppice_shoots_3, wattle, withy, cassiterite_ore, rushlight, echo_ore, fumarole,
+    rubber_log, rubber_log_weeping, rubber_log_top, latex)}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "h",
+    "s",
+    "e"
+  ],
+  "key": {
+    "h": {
+      "item": "superbwarfare:he_head"
+    },
+    "s": {
+      "item": "superbwarfare:seeker"
+    },
+    "e": {
+      "item": "superbwarfare:missile_engine"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "superbwarfare:medium_anti_ground_missile"
+  }
+}

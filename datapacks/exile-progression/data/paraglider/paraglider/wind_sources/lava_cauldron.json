@@ -1,0 +1,8 @@
+{
+  "conditions": {
+    "block": [
+      "minecraft:lava_cauldron"
+    ]
+  },
+  "height": 6
+}

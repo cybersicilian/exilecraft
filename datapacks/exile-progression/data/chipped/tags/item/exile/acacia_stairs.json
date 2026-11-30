@@ -1,11 +1,26 @@
 {
   "replace": true,
   "values": [
-    "mcwstairs:acacia_bulk_stairs",
-    "mcwstairs:acacia_compact_stairs",
-    "mcwstairs:acacia_loft_stairs",
-    "mcwstairs:acacia_skyline_stairs",
-    "mcwstairs:acacia_terrace_stairs",
+    {
+      "id": "mcwstairs:acacia_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:acacia_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:acacia_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:acacia_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:acacia_terrace_stairs",
+      "required": false
+    },
     "minecraft:acacia_stairs"
   ]
 }

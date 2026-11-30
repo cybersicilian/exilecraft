@@ -9,5 +9,7 @@
   "drops": "naturalist:entities/duck",
   "weaknesses": [
     "ranged"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.duck.lore",
+  "behaviour": "exile_core.bestiary.naturalist.duck.behaviour"
 }

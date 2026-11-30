@@ -768,8 +768,11 @@
     },
     {
       "id": "irons_spellbooks:concentration_amulet",
-      "act": -1,
-      "change": "cut"
+      "act": 5,
+      "change": "recipe",
+      "skill": "arcana",
+      "level": 30,
+      "station": "exile:arcana_bench"
     },
     {
       "id": "irons_spellbooks:conjurers_talisman",

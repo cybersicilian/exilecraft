@@ -1,0 +1,22 @@
+{
+  "entity": "undergarden:rotbeast",
+  "kind": "monster",
+  "act": 4,
+  "habitat": [
+    "undergarden:barren_abyss",
+    "undergarden:dead_sea",
+    "undergarden:depths",
+    "undergarden:infected_depths",
+    "undergarden:puff_mushroom_forest",
+    "undergarden:smog_spires"
+  ],
+  "drops": "undergarden:entities/rotbeast",
+  "weaknesses": [
+    "fire"
+  ],
+  "resistances": [
+    "blades"
+  ],
+  "lore": "exile_core.bestiary.undergarden.rotbeast.lore",
+  "behaviour": "exile_core.bestiary.undergarden.rotbeast.behaviour"
+}

@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "furniture:spruce_desk",
-    "handcrafted:spruce_desk"
+    {
+      "id": "furniture:spruce_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:spruce_desk",
+      "required": false
+    }
   ]
 }

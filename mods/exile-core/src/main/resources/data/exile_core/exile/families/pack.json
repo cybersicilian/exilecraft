@@ -29,7 +29,10 @@
         "create_window",
         "chisel_variants",
         "tinkers_handle",
-        "dynamic_tree"
+        "dynamic_tree",
+        "crafting_stump",
+        "crate",
+        "drying_rack"
       ],
       "variants": {
         "redwood": {
@@ -147,41 +150,193 @@
               "tags": [
                 "minecraft:saplings"
               ]
+            },
+            "crafting_stump": {
+              "item": "exile_core:redwood_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:redwood_crate"
             }
           }
         },
         "oak": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:oak_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:oak_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:oak_drying_rack"
+            }
+          }
         },
         "spruce": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:spruce_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:spruce_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:spruce_drying_rack"
+            }
+          }
         },
         "birch": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:birch_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:birch_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:birch_drying_rack"
+            }
+          }
         },
         "jungle": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:jungle_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:jungle_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:jungle_drying_rack"
+            }
+          }
         },
         "acacia": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:acacia_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:acacia_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:acacia_drying_rack"
+            }
+          }
         },
         "dark_oak": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:dark_oak_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:dark_oak_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:dark_oak_drying_rack"
+            }
+          }
         },
         "mangrove": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:mangrove_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:mangrove_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:mangrove_drying_rack"
+            }
+          }
         },
         "cherry": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:cherry_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:cherry_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:cherry_drying_rack"
+            }
+          }
         },
         "bamboo": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:bamboo_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:bamboo_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:bamboo_drying_rack"
+            }
+          }
         },
         "crimson": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:crimson_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:crimson_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:crimson_drying_rack"
+            }
+          }
         },
         "warped": {
-          "members": {}
+          "members": {
+            "crafting_stump": {
+              "item": "exile_core:warped_crafting_stump",
+              "tags": [
+                "exile_core:crafting_stumps"
+              ]
+            },
+            "crate": {
+              "item": "exile_core:warped_crate"
+            },
+            "drying_rack": {
+              "item": "twilightforest:warped_drying_rack"
+            }
+          }
         },
         "rubber": {
           "members": {}
@@ -649,6 +804,9 @@
             "pillar": {
               "item": "exile_frontier:foundry_pillar"
             },
+            "shingles": {
+              "item": "exile_frontier:foundry_shingles"
+            },
             "chiseled": {
               "item": "exile_frontier:chiseled_foundry_stone"
             },
@@ -706,6 +864,9 @@
             },
             "pillar": {
               "item": "exile_frontier:forge_pillar"
+            },
+            "shingles": {
+              "item": "exile_frontier:forge_shingles"
             },
             "chiseled": {
               "item": "exile_frontier:chiseled_forge_stone"

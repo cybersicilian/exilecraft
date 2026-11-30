@@ -1,0 +1,29 @@
+{
+  "ingredients": [
+    {
+      "item": "deeperdarker:gloomslate_gold_ore"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "modid": "create",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "count": 3,
+      "id": "create:crushed_raw_gold"
+    },
+    {
+      "chance": 0.25,
+      "id": "create:crushed_raw_gold"
+    },
+    {
+      "chance": 0.125,
+      "id": "deeperdarker:cobbled_gloomslate"
+    }
+  ],
+  "type": "create:crushing"
+}

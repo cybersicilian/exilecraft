@@ -50,10 +50,12 @@ public final class Wielding {
 
     private record Held(ItemStack stack, boolean under) {}
 
-    /** The combat skill a held item belongs to: its blade/blunt/polearm class, or Archery for bows and crossbows. */
+    /** The combat skill a held item belongs to: Warrior for a melee weapon, Archery for a bow, Gunnery for a gun. */
     public static Skill classOf(ItemStack stack) {
         Skill melee = CombatEvents.classOf(stack);
-        return melee != null ? melee : stack.is(ARCHERY) ? Skill.ARCHERY : null;
+        if (melee != null) return melee;
+        if (stack.is(ARCHERY)) return Skill.ARCHERY;
+        return CombatEvents.isGun(stack) ? Skill.GUNNERY : null;
     }
 
     /** What the held stack costs this player right now. */
@@ -74,7 +76,7 @@ public final class Wielding {
             if (w.effectsOff()) EFFECTS_OFF.add(held); else EFFECTS_OFF.remove(held);
         }
         // A bow's attack speed only swings the bow as a club; its draw is not slowed.
-        setSpeed(player.getAttribute(Attributes.ATTACK_SPEED), classOf(held) == Skill.ARCHERY ? 0 : w.speedModifier());
+        setSpeed(player.getAttribute(Attributes.ATTACK_SPEED), classOf(held) == Skill.ARCHERY || classOf(held) == Skill.GUNNERY ? 0 : w.speedModifier());
         boolean toldAlready = prev != null && prev.under() && prev.stack().getItem() == held.getItem();
         if (w.underskilled() && !toldAlready) tell(player, held, w);
         HELD.put(player.getUUID(), new Held(held, w.underskilled()));

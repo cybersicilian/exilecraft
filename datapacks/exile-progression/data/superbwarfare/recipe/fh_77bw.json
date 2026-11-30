@@ -1,0 +1,15 @@
+{
+  "type": "superbwarfare:vehicle_assembling",
+  "category": "land",
+  "inputs": [
+    "12 #c:storage_blocks/steel",
+    "superbwarfare:cannon_core",
+    "superbwarfare:heavy_armament_module",
+    "9 superbwarfare:small_battery_pack",
+    "6 superbwarfare:wheel",
+    "oritech:motor"
+  ],
+  "result": {
+    "entity": "superbwarfare:fh_77bw"
+  }
+}

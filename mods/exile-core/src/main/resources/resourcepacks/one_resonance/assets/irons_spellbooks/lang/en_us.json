@@ -15,6 +15,8 @@
   "irons_spellbooks.tetra_effect.mana_siphon": "Resonance Siphon",
   "irons_spellbooks.tetra_effect.mana_siphon.tooltip": "Regenerate §e%s §rof damage dealt as Resonance, up to §e50 §rin one blow.",
   "item.irons_spellbooks.betrayer_signet.desc": "Deal extra damage to creatures based on their maximum Resonance",
+  "item.irons_spellbooks.concentration_amulet": "Spellguard Charm",
+  "item.irons_spellbooks.concentration_amulet.desc": "Struck, your held spell and long casts hold",
   "item.irons_spellbooks.mana_ring": "Ring of Resonance",
   "item.irons_spellbooks.mana_upgrade_orb": "Resonance Upgrade Orb",
   "item.minecraft.lingering_potion.effect.mana": "Lingering Potion of Resonance",

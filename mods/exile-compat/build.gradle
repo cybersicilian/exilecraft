@@ -109,6 +109,18 @@ dependencies {
     compileOnly "maven.modrinth:create:${create_version}"
     createJar "maven.modrinth:create:${create_version}"
     compileOnly fileTree(layout.buildDirectory.dir('create-libraries')) { builtBy extractCreateLibraries }
+    // More Mob Variants: Renewed V1.0.0 (project 2RlpMp81; CC0-1.0), the file pack/mods pins: only compiled against, for
+    // its server-safe payload registration (mixin/moremobvariants, #631).
+    compileOnly "maven.modrinth:more-mob-variants-renewed:${more_mob_variants_version}"
+    // Fuzs' Trading Post v21.1.1 (project 8pcjMDgj, version iAzPpBdI; MPL-2.0) and Puzzles Lib v21.1.66 (QAGBst4M,
+    // kmN5PWk9; MPL-2.0), the files pack/mods pins. TradingPostHallMixin names no class of theirs (a @Pseudo target), so
+    // nothing is compiled against them. In the dev run only with -PwithTradingPost (runs TradingPostGameTest).
+    if (project.hasProperty('withTradingPost')) {
+        localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+        localRuntime "com.cybersicilian.exile_commons:exile_commons:0.1.0"
+        localRuntime 'maven.modrinth:8pcjMDgj:iAzPpBdI'
+        localRuntime 'maven.modrinth:QAGBst4M:kmN5PWk9'
+    }
     // In the dev run only with -PwithNumismatics (runs NumismaticsGameTest), so the Sable patches' runs stay as they were.
     if (project.hasProperty('withNumismatics')) {
         localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
