@@ -2609,3 +2609,17 @@ records the principle; `pacing.json` holds the moves; `tools/progression/pacing.
    jukeboxes. Removed: the mod, its 18 decor ledger rows and their generated entries (hidden tag, decor progression,
    cuts, coverage, map), its matrix subsystem and the links to it, its data-pack recipes and recipe rules, its
    furniture scores, its Carry On entry and its section of the decor generator.
+
+## Shared tags: edibility and the audit's new materials (#697, 30 Nov 2026)
+
+1. **Edible means "in the food roster".** `audit_tags.py`'s `edible` rule puts every item with a row in Exile Core's
+   food rosters (`data/*/exile/foods/*.json`) into `c:foods` (1,009 items joined). The food component is code, so
+   the jars' data can't say what is edible; the roster is the diet's own list and already covers every food.
+   The roster's `group` is a shelf (spoilage) class, not a kind (milk bottles spoil like raw meat), so it opens
+   no `c:foods/*` subtag. Kind subtags stay with the sibling rule and the hand calls in #621 and #667.
+2. **No new materials adopted.** Each `new-material` line names one mod's own material that no second mod makes,
+   so a `c:` subtag would unify nothing: Alex's Caves' occult gem, Goety's cursed and dark ingots, Modular Golems'
+   wroughtnaut, the Undergarden's forgotten ingot and nugget. Tinkers' debris nugget and fake ingot are its own
+   casting and display items. Alex's Caves' dinosaur nugget is a food (it is in `c:foods` through the roster).
+   Oritech's `*_gem` items are ore-processing steps and stay out. Default applied; add any of them to `ADOPT`
+   if a second mod ever makes one.

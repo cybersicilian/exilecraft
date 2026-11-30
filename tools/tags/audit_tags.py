@@ -14,6 +14,10 @@ every data pack under datapacks/ except the one this tool writes (datapacks/exil
             tin_gear, tin_rod, tin_wire, ruby_gem, tomato_seeds -> c:seeds/tomato.
   parent    every member of c:<family>/<x> is in c:<family> (NeoForge's convention; recipes ask for #c:ingots too).
   wood      *_log, *_wood and stripped ones -> minecraft:logs, *_planks -> minecraft:planks, *_sapling and *_leaves.
+  edible    every item with a row in Exile Core's food rosters (data/*/exile/foods/*.json: every food the diet counts)
+            -> c:foods (#697). The roster stands in for the food component, which is code and not in the jars'
+            data. Its `group` is a shelf (spoilage) class, not a kind (milk spoils like raw meat), so it opens no
+            c:foods subtag: those stay with the sibling rule and hand calls (#621, #667).
 
 A material is "known" when some `c:` family subtag already names it (c:ingots/tin makes tin known), so the shape rule
 never invents materials; unknown shaped names are listed in the report as `new-material` for a person to judge.
@@ -72,6 +76,19 @@ ADOPT: tuple[tuple[str, str], ...] = (("ingots", "exile_frontier:cinderite_ingot
 # logs and Tinkers' slime trees are looks or their own tag family, not lumber).
 NOT_LUMBER = ("chipped:", "tconstruct:", "aether:", "twilightforest:cinder_")  # Aether keeps skyroot apart
 LOOK_WORDS = re.compile(r"(hollow|carved|cut|damaged|chiseled|stackable|rotten|clawed|giant|fallen|floating|mixed|snowy)_")
+
+
+def food_roster(root: str) -> set[str]:
+    """Every item with a row in a food roster in the repository's mods and data packs."""
+    out: set[str] = set()
+    for f in sorted(glob.glob(os.path.join(root, "mods", "*", "src", "main", "resources", "data", "*", "exile", "foods",
+                                           "*.json")) +
+                    glob.glob(os.path.join(root, "datapacks", "*", "data", "*", "exile", "foods", "*.json"))):
+        with open(f, encoding="utf-8") as fh:
+            for item, row in json.load(fh).items():
+                if isinstance(row, dict) and ":" in item:
+                    out.add(item)
+    return out
 
 
 @dataclass
@@ -254,6 +271,10 @@ def audit(idx: Index) -> tuple[list[Gap], list[tuple[str, str]]]:
         tag = {"log": "logs", "wood": "logs", "planks": "planks", "sapling": "saplings", "leaves": "leaves"}[m.group(2)]
         need("wood", f"minecraft:item/{tag}", b, f"{m.group(2)} of {m.group(1)}")
         need("wood", f"minecraft:block/{tag}", b, f"{m.group(2)} of {m.group(1)}")
+
+    # edible: the diet's roster names every food
+    for item in sorted(food_roster(ROOT) & live):
+        need("edible", "c:item/foods", item, "a food in Exile Core's roster")
 
     # parent: c:<family>/<x> is inside c:<family>, item and block alike
     for kind in ("item", "block"):

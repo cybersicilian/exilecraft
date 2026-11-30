@@ -56,6 +56,4042 @@
     {
       "id": "#c:foods/tropical_fish",
       "required": false
+    },
+    {
+      "id": "accdelight:abyssal_chowder",
+      "required": false
+    },
+    {
+      "id": "accdelight:bone_marrow",
+      "required": false
+    },
+    {
+      "id": "accdelight:candied_nut_brittle",
+      "required": false
+    },
+    {
+      "id": "accdelight:caramel_apple_slices",
+      "required": false
+    },
+    {
+      "id": "accdelight:cooked_irradiated_cut",
+      "required": false
+    },
+    {
+      "id": "accdelight:cooked_radgill_fillet",
+      "required": false
+    },
+    {
+      "id": "accdelight:deepsight_broth",
+      "required": false
+    },
+    {
+      "id": "accdelight:gloom_confit",
+      "required": false
+    },
+    {
+      "id": "accdelight:grub_meat",
+      "required": false
+    },
+    {
+      "id": "accdelight:grub_skewer",
+      "required": false
+    },
+    {
+      "id": "accdelight:hullbreaker_platter",
+      "required": false
+    },
+    {
+      "id": "accdelight:irradiated_cut",
+      "required": false
+    },
+    {
+      "id": "accdelight:irradiated_goulash",
+      "required": false
+    },
+    {
+      "id": "accdelight:peppermint_parfait",
+      "required": false
+    },
+    {
+      "id": "accdelight:pewen_nut_loaf",
+      "required": false
+    },
+    {
+      "id": "accdelight:pewen_porridge",
+      "required": false
+    },
+    {
+      "id": "accdelight:radgill_fillet",
+      "required": false
+    },
+    {
+      "id": "accdelight:roasted_grub_meat",
+      "required": false
+    },
+    {
+      "id": "accdelight:saurian_roast",
+      "required": false
+    },
+    {
+      "id": "accdelight:tremor_roast",
+      "required": false
+    },
+    {
+      "id": "accdelight:trilocaris_boil",
+      "required": false
+    },
+    {
+      "id": "accdelight:trilocaris_meat",
+      "required": false
+    },
+    {
+      "id": "accdelight:vesper_strips",
+      "required": false
+    },
+    {
+      "id": "alexscaves:alex_meal",
+      "required": false
+    },
+    {
+      "id": "alexscaves:biome_treat",
+      "required": false
+    },
+    {
+      "id": "alexscaves:caramel",
+      "required": false
+    },
+    {
+      "id": "alexscaves:caramel_apple",
+      "required": false
+    },
+    {
+      "id": "alexscaves:chocolate_ice_cream_scoop",
+      "required": false
+    },
+    {
+      "id": "alexscaves:cooked_dinosaur_chop",
+      "required": false
+    },
+    {
+      "id": "alexscaves:cooked_lanternfish",
+      "required": false
+    },
+    {
+      "id": "alexscaves:cooked_mussel",
+      "required": false
+    },
+    {
+      "id": "alexscaves:cooked_radgill",
+      "required": false
+    },
+    {
+      "id": "alexscaves:cooked_trilocaris_tail",
+      "required": false
+    },
+    {
+      "id": "alexscaves:cooked_tripodfish",
+      "required": false
+    },
+    {
+      "id": "alexscaves:darkened_apple",
+      "required": false
+    },
+    {
+      "id": "alexscaves:deep_sea_sushi_roll",
+      "required": false
+    },
+    {
+      "id": "alexscaves:dinosaur_chop",
+      "required": false
+    },
+    {
+      "id": "alexscaves:dinosaur_nugget",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gelatin_blue",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gelatin_green",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gelatin_pink",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gelatin_red",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gelatin_yellow",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gingerbread_crumbs",
+      "required": false
+    },
+    {
+      "id": "alexscaves:green_soylent",
+      "required": false
+    },
+    {
+      "id": "alexscaves:gumball_pile",
+      "required": false
+    },
+    {
+      "id": "alexscaves:hot_chocolate_bottle",
+      "required": false
+    },
+    {
+      "id": "alexscaves:jelly_bean",
+      "required": false
+    },
+    {
+      "id": "alexscaves:lanternfish",
+      "required": false
+    },
+    {
+      "id": "alexscaves:peppermint_powder",
+      "required": false
+    },
+    {
+      "id": "alexscaves:pine_nuts",
+      "required": false
+    },
+    {
+      "id": "alexscaves:primordial_soup",
+      "required": false
+    },
+    {
+      "id": "alexscaves:purple_soda_bottle",
+      "required": false
+    },
+    {
+      "id": "alexscaves:radgill",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sea_pig",
+      "required": false
+    },
+    {
+      "id": "alexscaves:seething_stew",
+      "required": false
+    },
+    {
+      "id": "alexscaves:serene_salad",
+      "required": false
+    },
+    {
+      "id": "alexscaves:slam",
+      "required": false
+    },
+    {
+      "id": "alexscaves:spelunkie",
+      "required": false
+    },
+    {
+      "id": "alexscaves:stinky_fish",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sundae",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetberry_ice_cream_scoop",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetish_fish_blue",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetish_fish_green",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetish_fish_pink",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetish_fish_red",
+      "required": false
+    },
+    {
+      "id": "alexscaves:sweetish_fish_yellow",
+      "required": false
+    },
+    {
+      "id": "alexscaves:trilocaris_tail",
+      "required": false
+    },
+    {
+      "id": "alexscaves:tripodfish",
+      "required": false
+    },
+    {
+      "id": "alexscaves:vanilla_ice_cream_scoop",
+      "required": false
+    },
+    {
+      "id": "alexscaves:vesper_stew",
+      "required": false
+    },
+    {
+      "id": "alexscaves:vesper_wing",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:banana",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:blobfish",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:boiled_emu_egg",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:cooked_catfish",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:cooked_kangaroo_meat",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:cooked_lobster_tail",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:cooked_moose_ribs",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:cosmic_cod",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:flying_fish",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:gongylidia",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:kangaroo_burger",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:kangaroo_meat",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:lobster_tail",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:moose_ribs",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:mosquito_repellent_stew",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:raw_catfish",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:shrimp_fried_rice",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:sopa_de_macaco",
+      "required": false
+    },
+    {
+      "id": "amcdelight:banana_bread",
+      "required": false
+    },
+    {
+      "id": "amcdelight:blubber",
+      "required": false
+    },
+    {
+      "id": "amcdelight:bug_skewer",
+      "required": false
+    },
+    {
+      "id": "amcdelight:calamari",
+      "required": false
+    },
+    {
+      "id": "amcdelight:catfish_gumbo",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cooked_lobster_meat",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cooked_shark_steak",
+      "required": false
+    },
+    {
+      "id": "amcdelight:cosmic_chowder",
+      "required": false
+    },
+    {
+      "id": "amcdelight:emu_omelette",
+      "required": false
+    },
+    {
+      "id": "amcdelight:farseer_confit",
+      "required": false
+    },
+    {
+      "id": "amcdelight:flying_fish_roll",
+      "required": false
+    },
+    {
+      "id": "amcdelight:fried_calamari",
+      "required": false
+    },
+    {
+      "id": "amcdelight:gongylidia_risotto",
+      "required": false
+    },
+    {
+      "id": "amcdelight:hemolymph_jelly",
+      "required": false
+    },
+    {
+      "id": "amcdelight:jungle_fruit_bowl",
+      "required": false
+    },
+    {
+      "id": "amcdelight:lobster_bisque",
+      "required": false
+    },
+    {
+      "id": "amcdelight:lobster_meat",
+      "required": false
+    },
+    {
+      "id": "amcdelight:mimicream_trifle",
+      "required": false
+    },
+    {
+      "id": "amcdelight:moose_roast",
+      "required": false
+    },
+    {
+      "id": "amcdelight:orca_platter",
+      "required": false
+    },
+    {
+      "id": "amcdelight:rainbow_jelly_parfait",
+      "required": false
+    },
+    {
+      "id": "amcdelight:rendered_blubber",
+      "required": false
+    },
+    {
+      "id": "amcdelight:shark_steak",
+      "required": false
+    },
+    {
+      "id": "amcdelight:sliced_banana",
+      "required": false
+    },
+    {
+      "id": "amcdelight:soul_broth",
+      "required": false
+    },
+    {
+      "id": "amcdelight:sunbird_roast",
+      "required": false
+    },
+    {
+      "id": "amcdelight:tiger_curry",
+      "required": false
+    },
+    {
+      "id": "amcdelight:void_worm_terrine",
+      "required": false
+    },
+    {
+      "id": "aquamirae:cooked_spinefish",
+      "required": false
+    },
+    {
+      "id": "aquamirae:esca_skewer",
+      "required": false
+    },
+    {
+      "id": "aquamirae:jellyfish_jelly",
+      "required": false
+    },
+    {
+      "id": "aquamirae:poseidon_breakfast",
+      "required": false
+    },
+    {
+      "id": "aquamirae:sea_casserole",
+      "required": false
+    },
+    {
+      "id": "aquamirae:sea_stew",
+      "required": false
+    },
+    {
+      "id": "aquamirae:spinefish",
+      "required": false
+    },
+    {
+      "id": "aquamirae:void_squid",
+      "required": false
+    },
+    {
+      "id": "autumnity:foul_berries",
+      "required": false
+    },
+    {
+      "id": "bakery:baguette",
+      "required": false
+    },
+    {
+      "id": "bakery:baked_sweet_dough",
+      "required": false
+    },
+    {
+      "id": "bakery:braided_bread",
+      "required": false
+    },
+    {
+      "id": "bakery:bread",
+      "required": false
+    },
+    {
+      "id": "bakery:bread_with_jam",
+      "required": false
+    },
+    {
+      "id": "bakery:bun",
+      "required": false
+    },
+    {
+      "id": "bakery:chocolate_truffle",
+      "required": false
+    },
+    {
+      "id": "bakery:cornet_shell",
+      "required": false
+    },
+    {
+      "id": "bakery:croissant",
+      "required": false
+    },
+    {
+      "id": "bakery:crusty_bread",
+      "required": false
+    },
+    {
+      "id": "bakery:grilled_bacon_sandwich",
+      "required": false
+    },
+    {
+      "id": "bakery:grilled_salmon_sandwich",
+      "required": false
+    },
+    {
+      "id": "bakery:misslilitu_biscuit",
+      "required": false
+    },
+    {
+      "id": "bakery:sandwich",
+      "required": false
+    },
+    {
+      "id": "bakery:sponge_sheet",
+      "required": false
+    },
+    {
+      "id": "bakery:toast",
+      "required": false
+    },
+    {
+      "id": "bakery:vegetable_sandwich",
+      "required": false
+    },
+    {
+      "id": "bakery:waffle",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:bibimbap",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:burnt_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:grilled_beef_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:grilled_chicken_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:grilled_cod_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:grilled_lamb_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:grilled_mushroom_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:grilled_pork_sausage_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:grilled_potato_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:grilled_rabbit_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:grilled_salmon_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:grilled_vegetable_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:kebab_sandwich",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:kebab_wrap",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:raw_beef_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:raw_chicken_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:raw_cod_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:raw_lamb_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:raw_mushroom_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:raw_pork_sausage_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:raw_potato_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:raw_rabbit_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:raw_salmon_skewer",
+      "required": false
+    },
+    {
+      "id": "barbequesdelight:raw_vegetable_skewer",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:beer",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:bloody_mary",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:dread_nog",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:egg_grog",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:glittering_grenadine",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:mead",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:pale_jane",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:quiche_slice",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:red_rum",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:rice_wine",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:saccharine_rum",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:salty_folly",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:steel_toe_stout",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:strongroot_ale",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:unripe_flaxen_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:unripe_scarlet_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:vodka",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:withering_dross",
+      "required": false
+    },
+    {
+      "id": "camping:roasted_marshmallow",
+      "required": false
+    },
+    {
+      "id": "candlelight:beef_tartare",
+      "required": false
+    },
+    {
+      "id": "candlelight:beef_wellington",
+      "required": false
+    },
+    {
+      "id": "candlelight:beef_with_mushroom_in_wine_and_potatoes",
+      "required": false
+    },
+    {
+      "id": "candlelight:bolognese",
+      "required": false
+    },
+    {
+      "id": "candlelight:chicken_alfredo",
+      "required": false
+    },
+    {
+      "id": "candlelight:chicken_teriyaki",
+      "required": false
+    },
+    {
+      "id": "candlelight:chicken_with_vegetables",
+      "required": false
+    },
+    {
+      "id": "candlelight:chocolate_mousse",
+      "required": false
+    },
+    {
+      "id": "candlelight:fillet_steak",
+      "required": false
+    },
+    {
+      "id": "candlelight:flower_crown",
+      "required": false
+    },
+    {
+      "id": "candlelight:harvest_plate",
+      "required": false
+    },
+    {
+      "id": "candlelight:lasagne",
+      "required": false
+    },
+    {
+      "id": "candlelight:mushroom_soup",
+      "required": false
+    },
+    {
+      "id": "candlelight:omelet",
+      "required": false
+    },
+    {
+      "id": "candlelight:pasta_with_bolognese",
+      "required": false
+    },
+    {
+      "id": "candlelight:pasta_with_lettuce",
+      "required": false
+    },
+    {
+      "id": "candlelight:pasta_with_mozzarella",
+      "required": false
+    },
+    {
+      "id": "candlelight:pork_ribs",
+      "required": false
+    },
+    {
+      "id": "candlelight:potroast",
+      "required": false
+    },
+    {
+      "id": "candlelight:roastbeef_with_glazed_carrots",
+      "required": false
+    },
+    {
+      "id": "candlelight:roasted_lamb_with_lettuce",
+      "required": false
+    },
+    {
+      "id": "candlelight:salmon_on_white_wine",
+      "required": false
+    },
+    {
+      "id": "candlelight:tomato_mozzarella_salad",
+      "required": false
+    },
+    {
+      "id": "candlelight:tomato_soup",
+      "required": false
+    },
+    {
+      "id": "candlelight:tropical_fish_supreme",
+      "required": false
+    },
+    {
+      "id": "complicated_bees:ambrosia",
+      "required": false
+    },
+    {
+      "id": "complicated_bees:honey_bread",
+      "required": false
+    },
+    {
+      "id": "complicated_bees:honey_porkchop",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:bar_of_black_chocolate",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:bar_of_caramel",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:bar_of_ruby_chocolate",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:bar_of_white_chocolate",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:black_chocolate_candy",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:black_chocolate_glazed_berries",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:black_chocolate_glazed_marshmallow",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:candy_cane",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:caramel_glazed_berries",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:caramelized_marshmellow_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:chocolate_candy",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:chocolate_glazed_marshmallow",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:full_black_chocolate_bar",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:full_chocolate_bar",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:full_ruby_chocolate_bar",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:full_white_chocolate_bar",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:gingerbread",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:gingerbread_man",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:gingerdough",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:honey_candy",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:marshmallow",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:marshmallow_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:ruby_chocolate_candy",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:ruby_chocolate_glazed_berries",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:ruby_chocolate_glazed_marshmallow",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:soothing_hot_chocolate",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:white_chocolate_candy",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:white_chocolate_glazed_berries",
+      "required": false
+    },
+    {
+      "id": "create_confectionery:white_chocolate_glazed_marshmallow",
+      "required": false
+    },
+    {
+      "id": "createcafe:apple_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:banana_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:banana_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:blackberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:blueberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:boba",
+      "required": false
+    },
+    {
+      "id": "createcafe:caramel_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:cassava_root",
+      "required": false
+    },
+    {
+      "id": "createcafe:coffee_fruit",
+      "required": false
+    },
+    {
+      "id": "createcafe:durian_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:fig_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:grape_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:iced_coffee_milk",
+      "required": false
+    },
+    {
+      "id": "createcafe:kiwi_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:lavender_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:lemon_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:lychee_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:mango_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:orange_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:oreo",
+      "required": false
+    },
+    {
+      "id": "createcafe:oreo_half",
+      "required": false
+    },
+    {
+      "id": "createcafe:oreo_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:peach_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:persimmon_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:pineapple_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:pumpkin_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:raspberry_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:raspberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:strawberry_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:strawberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:sweetberry_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:vanilla_iced_coffee",
+      "required": false
+    },
+    {
+      "id": "createcafe:vanilla_milk_tea",
+      "required": false
+    },
+    {
+      "id": "createcafe:watermelon_milk_tea",
+      "required": false
+    },
+    {
+      "id": "crittersandcompanions:koi_fish",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:avocado_toast",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:bean_pod",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:beef_burrito",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:brandy",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:butterbeer",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:buttered_toast",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:calamari_roll",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cheese_cracker",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cheesy_chip_wrap",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:chicken_roll",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:chicken_roll_slice",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:chicken_taco",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:chips_with_cheese",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:chocolate_muffin",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cinnamon_cracker",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cinnamon_mint_curry",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cola",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:cooked_sausage",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:corn_dog",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:creamed_corn",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:egg_roll",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:eggplant_burger",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:eggplant_parmesan",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:eggplant_parmesan_block",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:elote",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:empanada",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:exotic_roll_medley",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:fish_and_chips",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:fish_taco",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:fried_potato",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:gin",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:ginger_beer",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:hearty_salad",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:hot_dog",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:ice_cream",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:lemon_liqueur",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:lemon_muffin",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:lemonade",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:margarita",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:midori_roll",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:midori_roll_slice",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:mojito",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:mutton_sandwich",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:pickled_egg",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:poached_eggplants",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:popcorn",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:popcorn_bucket",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:pork_wrap",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:pufferfish_roll",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:raw_sausage",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:refried_beans",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:rice_ball",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:rustic_loaf",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:sausages_and_mash",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:smoked_tomato",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:snag",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:spicy_curry",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:tequila",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:tofu",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:tortilla",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:tortilla_chips",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:tropical_roll",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:vinegar",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:wafer",
+      "required": false
+    },
+    {
+      "id": "culturaldelights:whiskey",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:bloom_berries",
+      "required": false
+    },
+    {
+      "id": "dndesires:chocolate_milkshake",
+      "required": false
+    },
+    {
+      "id": "dndesires:glowberry_milkshake",
+      "required": false
+    },
+    {
+      "id": "dndesires:pumpkin_milkshake",
+      "required": false
+    },
+    {
+      "id": "dndesires:strawberry_milkshake",
+      "required": false
+    },
+    {
+      "id": "dndesires:vanilla_milkshake",
+      "required": false
+    },
+    {
+      "id": "duckling:cooked_duck",
+      "required": false
+    },
+    {
+      "id": "duckling:holiday_fruit_cake",
+      "required": false
+    },
+    {
+      "id": "duckling:raw_duck",
+      "required": false
+    },
+    {
+      "id": "enderzoology:enderios",
+      "required": false
+    },
+    {
+      "id": "exile_core:ash_flatbread",
+      "required": false
+    },
+    {
+      "id": "exile_core:herb_tea",
+      "required": false
+    },
+    {
+      "id": "exile_scp:cooked_carbuncle",
+      "required": false
+    },
+    {
+      "id": "exile_scp:raw_carbuncle",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:cooked_lamb_ham",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:amethyst_beetroot",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:amethyst_burger",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:amethyst_mooncake",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:amethyst_sugar",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:amethyst_tequila",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:arcane_cocoa",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:blood_tofu",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:bowl_of_dragon_skin_aspic",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:bowl_of_glutton_hotchpotch",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:bowl_of_pumpkin_soup",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:bowl_of_saingezi_chicken",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:butter_beer",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:butter_chicken",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:butter_potato",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:catacombs_wine",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:ceric_cross_bun",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:cinderoous_ham",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:cinderous_hotpot",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:cleric_heart",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:dragon_pizza",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:dragonskin_aspic_slice",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:eden_apple_tart_slice",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:eden_baked_apple",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:energized_candy",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:energized_caramel",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:evasion_milk",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:fired_ice_egg",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:foodgeist_cheese",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:frosted_shaved_ice",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:frosted_tamago_sushi",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:glided_divine_ice_cream",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:goodberry",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:goodberry_juice",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:goodberry_muffin",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:goodberry_pie_slice",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:hogskin_sausage",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:hogskin_slice",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:holy_milkshake",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:ice_venom_wine",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:icebergcream",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:icebergcream_sandwich",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:icy_egg",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:ink_beer",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:lasagnowledge",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:mithril_cheese",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:mozhao",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:original_nectar",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:paofu",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:permafrost_popsicle",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:pumpkin_juice",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:red_velvet_cake_slice",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:salmon_burger",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:snowy_tart",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:thunder_cotton_candy",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:tiramisu",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:vex_ginger",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:wine_beef_stew",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:wine_rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:apple_cider",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:hot_cocoa",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:melon_juice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:milk_bottle",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:apple_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:apple_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:baked_durian",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:baked_pear",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:bayberry_cookie",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:bayberry_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:bayberry_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:bayberry_soup",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:bellini_cocktail",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:blueberry_custard",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:blueberry_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:blueberry_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:blueberry_muffin",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:bowl_of_pineapple_fried_rice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:chorus_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:chorus_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:cranberry_cookie",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:cranberry_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:cranberry_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:cranberry_muffin",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:dried_persimmon",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:durian_flesh",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:durian_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:durian_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:fig_chicken_stew",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:fig_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:fig_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:fig_pudding_slice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:fig_tart",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:glowberry_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:glowberry_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hamimelon_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hamimelon_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hamimelon_juice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hamimelon_popsicle",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hamimelon_shaved_ice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hamimelon_slice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hawberry_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hawberry_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hawberry_roll",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hawberry_sheet",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hawberry_stick",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:hawberry_tea",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:jam_bread",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:kiwi_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:kiwi_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:kiwi_juice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:kiwi_popsicle",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lemon_cookie",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lemon_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lemon_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lemon_juice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lemon_slice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lemon_tart",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lychee_cherry_tea",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lychee_chicken",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lychee_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:lychee_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mango_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mango_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mango_milkshake",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mango_salad",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mango_tea",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mangosteen_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mangosteen_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:mangosteen_tea",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:melon_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:melon_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:orange_chicken",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:orange_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:orange_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:orange_juice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:orange_marinated_pork",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:orange_slice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:peach_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:peach_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:peach_tea",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pear_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pear_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pear_juice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pear_with_rock_sugar",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:persimmon_cookie",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:persimmon_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:persimmon_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pineapple_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pineapple_jello",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pineapple_marinated_pork",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:pineapple_slice",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:sweetberry_jam",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:sweetberry_jello",
+      "required": false
+    },
+    {
+      "id": "garnished:aching_tenebrous_clump",
+      "required": false
+    },
+    {
+      "id": "garnished:almond",
+      "required": false
+    },
+    {
+      "id": "garnished:almond_cheese",
+      "required": false
+    },
+    {
+      "id": "garnished:anniversary_cake",
+      "required": false
+    },
+    {
+      "id": "garnished:anniversary_cake_slice",
+      "required": false
+    },
+    {
+      "id": "garnished:baklava",
+      "required": false
+    },
+    {
+      "id": "garnished:bewildered_pastry",
+      "required": false
+    },
+    {
+      "id": "garnished:bitter_almond",
+      "required": false
+    },
+    {
+      "id": "garnished:bitter_apple_cider",
+      "required": false
+    },
+    {
+      "id": "garnished:blazing_delight",
+      "required": false
+    },
+    {
+      "id": "garnished:bok_choy",
+      "required": false
+    },
+    {
+      "id": "garnished:bok_choy_leaf",
+      "required": false
+    },
+    {
+      "id": "garnished:bottled_malodorous_mixture",
+      "required": false
+    },
+    {
+      "id": "garnished:bristled_tortilla",
+      "required": false
+    },
+    {
+      "id": "garnished:brownie_walnuts",
+      "required": false
+    },
+    {
+      "id": "garnished:brownie_walnuts_piece",
+      "required": false
+    },
+    {
+      "id": "garnished:cackling_pie",
+      "required": false
+    },
+    {
+      "id": "garnished:cashew",
+      "required": false
+    },
+    {
+      "id": "garnished:cashew_cookie",
+      "required": false
+    },
+    {
+      "id": "garnished:cashew_fruit",
+      "required": false
+    },
+    {
+      "id": "garnished:cashew_mixture",
+      "required": false
+    },
+    {
+      "id": "garnished:cashew_sorbet_delight",
+      "required": false
+    },
+    {
+      "id": "garnished:cashew_sorbet_scoop",
+      "required": false
+    },
+    {
+      "id": "garnished:champion_omelette",
+      "required": false
+    },
+    {
+      "id": "garnished:chestnut",
+      "required": false
+    },
+    {
+      "id": "garnished:chilled_apple",
+      "required": false
+    },
+    {
+      "id": "garnished:chocolate_glazed_almond",
+      "required": false
+    },
+    {
+      "id": "garnished:chocolate_glazed_cashew",
+      "required": false
+    },
+    {
+      "id": "garnished:chocolate_glazed_chestnut",
+      "required": false
+    },
+    {
+      "id": "garnished:chocolate_glazed_hazelnut",
+      "required": false
+    },
+    {
+      "id": "garnished:chocolate_glazed_macadamia",
+      "required": false
+    },
+    {
+      "id": "garnished:chocolate_glazed_nut_mix",
+      "required": false
+    },
+    {
+      "id": "garnished:chocolate_glazed_peanut",
+      "required": false
+    },
+    {
+      "id": "garnished:chocolate_glazed_pecan",
+      "required": false
+    },
+    {
+      "id": "garnished:chocolate_glazed_pistachio",
+      "required": false
+    },
+    {
+      "id": "garnished:chocolate_glazed_walnut",
+      "required": false
+    },
+    {
+      "id": "garnished:chorus_bowl",
+      "required": false
+    },
+    {
+      "id": "garnished:chorus_cocktail",
+      "required": false
+    },
+    {
+      "id": "garnished:chorus_cookie",
+      "required": false
+    },
+    {
+      "id": "garnished:chorus_tuft",
+      "required": false
+    },
+    {
+      "id": "garnished:cinder_almond",
+      "required": false
+    },
+    {
+      "id": "garnished:cinder_cashew",
+      "required": false
+    },
+    {
+      "id": "garnished:cinder_chestnut",
+      "required": false
+    },
+    {
+      "id": "garnished:cinder_hazelnut",
+      "required": false
+    },
+    {
+      "id": "garnished:cinder_macadamia",
+      "required": false
+    },
+    {
+      "id": "garnished:cinder_peanut",
+      "required": false
+    },
+    {
+      "id": "garnished:cinder_pecan",
+      "required": false
+    },
+    {
+      "id": "garnished:cinder_pistachio",
+      "required": false
+    },
+    {
+      "id": "garnished:cinder_roll",
+      "required": false
+    },
+    {
+      "id": "garnished:cinder_walnut",
+      "required": false
+    },
+    {
+      "id": "garnished:coal_truffle",
+      "required": false
+    },
+    {
+      "id": "garnished:cooked_polar_bear_meat",
+      "required": false
+    },
+    {
+      "id": "garnished:cooked_tenebrous_meat",
+      "required": false
+    },
+    {
+      "id": "garnished:coral_wrapping",
+      "required": false
+    },
+    {
+      "id": "garnished:cosmic_brew",
+      "required": false
+    },
+    {
+      "id": "garnished:cracked_almond",
+      "required": false
+    },
+    {
+      "id": "garnished:cracked_cashew",
+      "required": false
+    },
+    {
+      "id": "garnished:cracked_chestnut",
+      "required": false
+    },
+    {
+      "id": "garnished:cracked_hazelnut",
+      "required": false
+    },
+    {
+      "id": "garnished:cracked_macadamia",
+      "required": false
+    },
+    {
+      "id": "garnished:cracked_peanut",
+      "required": false
+    },
+    {
+      "id": "garnished:cracked_pecan",
+      "required": false
+    },
+    {
+      "id": "garnished:cracked_pistachio",
+      "required": false
+    },
+    {
+      "id": "garnished:cracked_walnut",
+      "required": false
+    },
+    {
+      "id": "garnished:crestfallen_flora",
+      "required": false
+    },
+    {
+      "id": "garnished:crimson_tusk",
+      "required": false
+    },
+    {
+      "id": "garnished:cryptic_apple_cider",
+      "required": false
+    },
+    {
+      "id": "garnished:desolate_spread",
+      "required": false
+    },
+    {
+      "id": "garnished:desolate_stew",
+      "required": false
+    },
+    {
+      "id": "garnished:dried_dulse_kelp",
+      "required": false
+    },
+    {
+      "id": "garnished:dried_vermilion_kelp",
+      "required": false
+    },
+    {
+      "id": "garnished:dulse_kelp",
+      "required": false
+    },
+    {
+      "id": "garnished:dusty_regale",
+      "required": false
+    },
+    {
+      "id": "garnished:ender_jelly",
+      "required": false
+    },
+    {
+      "id": "garnished:ender_jelly_bottle",
+      "required": false
+    },
+    {
+      "id": "garnished:ethereal_concoction",
+      "required": false
+    },
+    {
+      "id": "garnished:explorers_concoction",
+      "required": false
+    },
+    {
+      "id": "garnished:farseer_brew",
+      "required": false
+    },
+    {
+      "id": "garnished:fishy_surprise",
+      "required": false
+    },
+    {
+      "id": "garnished:frost",
+      "required": false
+    },
+    {
+      "id": "garnished:frosted_dessert",
+      "required": false
+    },
+    {
+      "id": "garnished:galactic_cane",
+      "required": false
+    },
+    {
+      "id": "garnished:galvanic_haunting",
+      "required": false
+    },
+    {
+      "id": "garnished:garnished_meal",
+      "required": false
+    },
+    {
+      "id": "garnished:garnished_sweet_berries",
+      "required": false
+    },
+    {
+      "id": "garnished:ghandercken",
+      "required": false
+    },
+    {
+      "id": "garnished:gloomy_gathering",
+      "required": false
+    },
+    {
+      "id": "garnished:glow_ink_roll",
+      "required": false
+    },
+    {
+      "id": "garnished:glow_ink_roll_slice",
+      "required": false
+    },
+    {
+      "id": "garnished:grim_stew",
+      "required": false
+    },
+    {
+      "id": "garnished:hazelnut",
+      "required": false
+    },
+    {
+      "id": "garnished:hollowed_chorus_fruit",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_almond",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_cashew",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_chestnut",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_hazelnut",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_macadamia",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_nut_mix",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_peanut",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_pecan",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_pistachio",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_sweet_berries",
+      "required": false
+    },
+    {
+      "id": "garnished:honeyed_walnut",
+      "required": false
+    },
+    {
+      "id": "garnished:illuminating_cocktail",
+      "required": false
+    },
+    {
+      "id": "garnished:incandescent_petal",
+      "required": false
+    },
+    {
+      "id": "garnished:incendiary_stew",
+      "required": false
+    },
+    {
+      "id": "garnished:iniquitous_brew",
+      "required": false
+    },
+    {
+      "id": "garnished:macadamia",
+      "required": false
+    },
+    {
+      "id": "garnished:meat_scraps",
+      "required": false
+    },
+    {
+      "id": "garnished:merry_treat",
+      "required": false
+    },
+    {
+      "id": "garnished:molten_stew",
+      "required": false
+    },
+    {
+      "id": "garnished:mud_pie",
+      "required": false
+    },
+    {
+      "id": "garnished:muesli",
+      "required": false
+    },
+    {
+      "id": "garnished:murky_jelly",
+      "required": false
+    },
+    {
+      "id": "garnished:murky_macadamia_malice",
+      "required": false
+    },
+    {
+      "id": "garnished:nopalito_wrap",
+      "required": false
+    },
+    {
+      "id": "garnished:nopalito_wrap_supreme",
+      "required": false
+    },
+    {
+      "id": "garnished:nut_mix",
+      "required": false
+    },
+    {
+      "id": "garnished:nut_nacho",
+      "required": false
+    },
+    {
+      "id": "garnished:nut_nacho_bowl",
+      "required": false
+    },
+    {
+      "id": "garnished:nutty_melody",
+      "required": false
+    },
+    {
+      "id": "garnished:omniscient_stew",
+      "required": false
+    },
+    {
+      "id": "garnished:overgrown_brew",
+      "required": false
+    },
+    {
+      "id": "garnished:peanut",
+      "required": false
+    },
+    {
+      "id": "garnished:peanut_cinder_sandwich",
+      "required": false
+    },
+    {
+      "id": "garnished:pecan",
+      "required": false
+    },
+    {
+      "id": "garnished:pecan_pie",
+      "required": false
+    },
+    {
+      "id": "garnished:pecan_pie_slice",
+      "required": false
+    },
+    {
+      "id": "garnished:phantom_beef_patty",
+      "required": false
+    },
+    {
+      "id": "garnished:phantom_burger",
+      "required": false
+    },
+    {
+      "id": "garnished:phantom_steak",
+      "required": false
+    },
+    {
+      "id": "garnished:piquant_pretzel",
+      "required": false
+    },
+    {
+      "id": "garnished:pistachio",
+      "required": false
+    },
+    {
+      "id": "garnished:porkchop_and_graze",
+      "required": false
+    },
+    {
+      "id": "garnished:prickly_pear",
+      "required": false
+    },
+    {
+      "id": "garnished:prickly_pear_stew",
+      "required": false
+    },
+    {
+      "id": "garnished:putrid_stew",
+      "required": false
+    },
+    {
+      "id": "garnished:raw_polar_bear_meat",
+      "required": false
+    },
+    {
+      "id": "garnished:raw_tenebrous_meat",
+      "required": false
+    },
+    {
+      "id": "garnished:rosy_cocktail",
+      "required": false
+    },
+    {
+      "id": "garnished:salad",
+      "required": false
+    },
+    {
+      "id": "garnished:senile_spread",
+      "required": false
+    },
+    {
+      "id": "garnished:senile_sweet_basalt",
+      "required": false
+    },
+    {
+      "id": "garnished:senile_sweet_blackstone",
+      "required": false
+    },
+    {
+      "id": "garnished:senile_sweet_scorchia",
+      "required": false
+    },
+    {
+      "id": "garnished:senile_sweet_scoria",
+      "required": false
+    },
+    {
+      "id": "garnished:sepia_fungus",
+      "required": false
+    },
+    {
+      "id": "garnished:shelled_dumpling",
+      "required": false
+    },
+    {
+      "id": "garnished:shining_dish",
+      "required": false
+    },
+    {
+      "id": "garnished:sinopia_rock_sweet",
+      "required": false
+    },
+    {
+      "id": "garnished:slime_drop",
+      "required": false
+    },
+    {
+      "id": "garnished:soul_khana",
+      "required": false
+    },
+    {
+      "id": "garnished:soul_roots",
+      "required": false
+    },
+    {
+      "id": "garnished:spirited_concoction",
+      "required": false
+    },
+    {
+      "id": "garnished:stew_of_the_damned",
+      "required": false
+    },
+    {
+      "id": "garnished:sturdy_waffle",
+      "required": false
+    },
+    {
+      "id": "garnished:sweet_tea",
+      "required": false
+    },
+    {
+      "id": "garnished:thorn_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "garnished:tophet_brew",
+      "required": false
+    },
+    {
+      "id": "garnished:ungarnished_almond",
+      "required": false
+    },
+    {
+      "id": "garnished:ungarnished_cashew",
+      "required": false
+    },
+    {
+      "id": "garnished:ungarnished_chestnut",
+      "required": false
+    },
+    {
+      "id": "garnished:ungarnished_hazelnut",
+      "required": false
+    },
+    {
+      "id": "garnished:ungarnished_macadamia",
+      "required": false
+    },
+    {
+      "id": "garnished:ungarnished_peanut",
+      "required": false
+    },
+    {
+      "id": "garnished:ungarnished_pecan",
+      "required": false
+    },
+    {
+      "id": "garnished:ungarnished_pistachio",
+      "required": false
+    },
+    {
+      "id": "garnished:ungarnished_walnut",
+      "required": false
+    },
+    {
+      "id": "garnished:vast_brew",
+      "required": false
+    },
+    {
+      "id": "garnished:venerable_delicacy_red",
+      "required": false
+    },
+    {
+      "id": "garnished:vermilion_kelp",
+      "required": false
+    },
+    {
+      "id": "garnished:vermilion_stew",
+      "required": false
+    },
+    {
+      "id": "garnished:void_mixture",
+      "required": false
+    },
+    {
+      "id": "garnished:void_stroganoff",
+      "required": false
+    },
+    {
+      "id": "garnished:walnut",
+      "required": false
+    },
+    {
+      "id": "garnished:walnut_gorge_cream",
+      "required": false
+    },
+    {
+      "id": "garnished:warped_brew",
+      "required": false
+    },
+    {
+      "id": "garnished:weeping_tangle",
+      "required": false
+    },
+    {
+      "id": "garnished:wheat_graze",
+      "required": false
+    },
+    {
+      "id": "garnished:wrapped_crimson_tangle",
+      "required": false
+    },
+    {
+      "id": "garnished:wrapped_sepia_tangle",
+      "required": false
+    },
+    {
+      "id": "garnished:wrapped_warped_tangle",
+      "required": false
+    },
+    {
+      "id": "garnished:yam_o_glow_puffs",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ascension_mooncake",
+      "required": false
+    },
+    {
+      "id": "goetydelight:baklava",
+      "required": false
+    },
+    {
+      "id": "goetydelight:bear_paw",
+      "required": false
+    },
+    {
+      "id": "goetydelight:biscat",
+      "required": false
+    },
+    {
+      "id": "goetydelight:blue_ectoplasmic_sundae",
+      "required": false
+    },
+    {
+      "id": "goetydelight:boiling_blood_brew",
+      "required": false
+    },
+    {
+      "id": "goetydelight:bone_lord_ash_rice",
+      "required": false
+    },
+    {
+      "id": "goetydelight:braised_bear_paw",
+      "required": false
+    },
+    {
+      "id": "goetydelight:bream",
+      "required": false
+    },
+    {
+      "id": "goetydelight:candy_fish",
+      "required": false
+    },
+    {
+      "id": "goetydelight:cold_leaf_candy",
+      "required": false
+    },
+    {
+      "id": "goetydelight:cooked_bream",
+      "required": false
+    },
+    {
+      "id": "goetydelight:cooked_shark_fin",
+      "required": false
+    },
+    {
+      "id": "goetydelight:corpse_maggot",
+      "required": false
+    },
+    {
+      "id": "goetydelight:creamy_berry_fish_paste_dumpling_with_chocolate_sauce",
+      "required": false
+    },
+    {
+      "id": "goetydelight:crisp_biscuit",
+      "required": false
+    },
+    {
+      "id": "goetydelight:cry_sugar_pack",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ectoplasm_jelly",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ectoplasmic_melon",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ectoplasmic_melon_salad",
+      "required": false
+    },
+    {
+      "id": "goetydelight:eternal_refusal_of_black_meat_soup",
+      "required": false
+    },
+    {
+      "id": "goetydelight:exotic_breakfast",
+      "required": false
+    },
+    {
+      "id": "goetydelight:forbidden_soup_bun",
+      "required": false
+    },
+    {
+      "id": "goetydelight:frenzied_fungus_pop_rocks",
+      "required": false
+    },
+    {
+      "id": "goetydelight:frog_leg_sandwich",
+      "required": false
+    },
+    {
+      "id": "goetydelight:grape_slush",
+      "required": false
+    },
+    {
+      "id": "goetydelight:grill_frog_leg",
+      "required": false
+    },
+    {
+      "id": "goetydelight:hidden_pancake",
+      "required": false
+    },
+    {
+      "id": "goetydelight:jungle_salad",
+      "required": false
+    },
+    {
+      "id": "goetydelight:lichs_chaos_stew",
+      "required": false
+    },
+    {
+      "id": "goetydelight:liquid_void_tea_drink",
+      "required": false
+    },
+    {
+      "id": "goetydelight:magic_quartz_cookie",
+      "required": false
+    },
+    {
+      "id": "goetydelight:menemen_with_bread",
+      "required": false
+    },
+    {
+      "id": "goetydelight:metamorphic_scent_fruit",
+      "required": false
+    },
+    {
+      "id": "goetydelight:nether_style_fried_egg_sandwich",
+      "required": false
+    },
+    {
+      "id": "goetydelight:nether_wart_omelette",
+      "required": false
+    },
+    {
+      "id": "goetydelight:night_heart_pea_soup",
+      "required": false
+    },
+    {
+      "id": "goetydelight:obsidian_thick_soup",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ominous_ice_cream",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ominous_ramune",
+      "required": false
+    },
+    {
+      "id": "goetydelight:onion_pork_chop_rice",
+      "required": false
+    },
+    {
+      "id": "goetydelight:poached_nether_wart_egg",
+      "required": false
+    },
+    {
+      "id": "goetydelight:poached_spider_egg",
+      "required": false
+    },
+    {
+      "id": "goetydelight:polarice",
+      "required": false
+    },
+    {
+      "id": "goetydelight:possible_holy_representative",
+      "required": false
+    },
+    {
+      "id": "goetydelight:promotion_hard_candy",
+      "required": false
+    },
+    {
+      "id": "goetydelight:pure_drink",
+      "required": false
+    },
+    {
+      "id": "goetydelight:quick_growing_seed_popcorn",
+      "required": false
+    },
+    {
+      "id": "goetydelight:raki",
+      "required": false
+    },
+    {
+      "id": "goetydelight:rejected_dark_meat_soup",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ring_packed_void_gel_jelly",
+      "required": false
+    },
+    {
+      "id": "goetydelight:roast_spider_egg",
+      "required": false
+    },
+    {
+      "id": "goetydelight:roasted_corpse_maggots",
+      "required": false
+    },
+    {
+      "id": "goetydelight:rotten_corpse_maggot_feast",
+      "required": false
+    },
+    {
+      "id": "goetydelight:royal_cake",
+      "required": false
+    },
+    {
+      "id": "goetydelight:ruby_hard_candy",
+      "required": false
+    },
+    {
+      "id": "goetydelight:sauce_grilled_candy_fish",
+      "required": false
+    },
+    {
+      "id": "goetydelight:shark_fin",
+      "required": false
+    },
+    {
+      "id": "goetydelight:shawarma",
+      "required": false
+    },
+    {
+      "id": "goetydelight:skull_shot",
+      "required": false
+    },
+    {
+      "id": "goetydelight:snap_unholy_tripe",
+      "required": false
+    },
+    {
+      "id": "goetydelight:spider_egg_bubble_tea",
+      "required": false
+    },
+    {
+      "id": "goetydelight:spider_egg_bubble_tea_2",
+      "required": false
+    },
+    {
+      "id": "goetydelight:stuffed_tall_skull_rice",
+      "required": false
+    },
+    {
+      "id": "goetydelight:sugar_pack",
+      "required": false
+    },
+    {
+      "id": "goetydelight:sundae_of_the_philosophers_potion",
+      "required": false
+    },
+    {
+      "id": "goetydelight:sunshine_sugar_bun",
+      "required": false
+    },
+    {
+      "id": "goetydelight:sweet_berry_pudding",
+      "required": false
+    },
+    {
+      "id": "goetydelight:tainted_drink",
+      "required": false
+    },
+    {
+      "id": "goetydelight:taiyaki",
+      "required": false
+    },
+    {
+      "id": "goetydelight:toxic_meal",
+      "required": false
+    },
+    {
+      "id": "goetydelight:warped_wart_omelette",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:black_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:coffee",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:green_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:hibiscus_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:lavender_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:milk_coffee",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:oolong_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:rooibos_tea",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:yerba_mate_tea",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:cooked_egg",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:cooked_goose",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:cooked_puffin",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:cooked_turducken",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:cooked_turkey",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:goose",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:puffin",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:turducken",
+      "required": false
+    },
+    {
+      "id": "hybrid_birds:turkey",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:cooked_ice_spider_egg",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:infected_chorus_fruit",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:cooked_cod_meal",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:grilled_tropical_fish",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:puffer_plater",
+      "required": false
+    },
+    {
+      "id": "meadow:sausage_with_cheese",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:chupacabra_meat",
+      "required": false
+    },
+    {
+      "id": "mobs_of_mythology:cooked_chupacabra_meat",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:glowing_jelly",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:baked_tentacle_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:braised_sea_pickle",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:cabbage_wrapped_elder_guardian",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:cooked_stuffed_cod",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:cooked_stuffed_squid",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:elder_guardian_roll",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:elder_guardian_slab",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:fugu_roll",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:fugu_slice",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:guardian",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:guardian_soup",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:honey_fried_kelp",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:kelp_encrusted_cod",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:seagrass_salad",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:squid_rings",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:stuffed_cod",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:stuffed_squid",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:tentacle_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "quark:ancient_fruit",
+      "required": false
+    },
+    {
+      "id": "quark:cooked_crab_leg",
+      "required": false
+    },
+    {
+      "id": "quark:crab_leg",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:baked_potato_slices",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:batter",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_medley",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_pasta",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_black",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_blue",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_green",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_orange",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_pink",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_purple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_red",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_white",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_roll_yellow",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:bell_pepper_soup",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_cheesecake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_cheesecake_slice",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:cherry_blossom_roll",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:chocolate_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:chocolate_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:dark_bell_pepper_medley",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:fried_chicken",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:fried_dough",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:fried_dumplings",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:fried_fish",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:fried_mushrooms",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:fruit_beignet",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:honey_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:honey_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pale_bell_pepper_medley",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:potato_salad",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pumpkin_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:pumpkin_pancakes",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:rice_roll_royale",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_black",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_blue",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_green",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_orange",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_pink",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_purple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_red",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_black",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_blue",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_green",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_orange",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_pink",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_purple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_red",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_white",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_slice_yellow",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_white",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:roasted_bell_pepper_yellow",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:spring_rolls",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_black",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_blue",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_green",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_orange",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_pink",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_purple",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_red",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_white",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:stuffed_bell_pepper_yellow",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:sweet_salad",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:syrup",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:syrup_cheesecake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:syrup_cheesecake_slice",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:syrup_sandwich",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:vegetable_pancake",
+      "required": false
+    },
+    {
+      "id": "rusticdelight:vegetable_pancakes",
+      "required": false
+    },
+    {
+      "id": "seeddelight:acorn_bread",
+      "required": false
+    },
+    {
+      "id": "seeddelight:acorn_kernel",
+      "required": false
+    },
+    {
+      "id": "seeddelight:acorn_tofu",
+      "required": false
+    },
+    {
+      "id": "seeddelight:cherry",
+      "required": false
+    },
+    {
+      "id": "seeddelight:cherry_ice_cream",
+      "required": false
+    },
+    {
+      "id": "seeddelight:cherry_jam_jar",
+      "required": false
+    },
+    {
+      "id": "seeddelight:cherry_jam_sandwich",
+      "required": false
+    },
+    {
+      "id": "seeddelight:cherry_pork",
+      "required": false
+    },
+    {
+      "id": "seeddelight:dried_pumpkin_seed",
+      "required": false
+    },
+    {
+      "id": "seeddelight:dried_watermelon_seed",
+      "required": false
+    },
+    {
+      "id": "seeddelight:milk_cherry_mouss",
+      "required": false
+    },
+    {
+      "id": "seeddelight:pinenut_cake",
+      "required": false
+    },
+    {
+      "id": "seeddelight:pinenut_gruel",
+      "required": false
+    },
+    {
+      "id": "seeddelight:pinenut_with_meatballs",
+      "required": false
+    },
+    {
+      "id": "seeddelight:roasted_beef_with_seed",
+      "required": false
+    },
+    {
+      "id": "seeddelight:rose_cookie",
+      "required": false
+    },
+    {
+      "id": "seeddelight:rosehip",
+      "required": false
+    },
+    {
+      "id": "seeddelight:rosehip_cake",
+      "required": false
+    },
+    {
+      "id": "seeddelight:rosehip_jam_jar",
+      "required": false
+    },
+    {
+      "id": "seeddelight:rosehip_jam_sandwich",
+      "required": false
+    },
+    {
+      "id": "seeddelight:rosehip_pie_slice",
+      "required": false
+    },
+    {
+      "id": "seeddelight:rosehip_tea",
+      "required": false
+    },
+    {
+      "id": "seeddelight:seed_rosehip_pie",
+      "required": false
+    },
+    {
+      "id": "seeddelight:seed_tart",
+      "required": false
+    },
+    {
+      "id": "seeddelight:stir_fried_cabbage_with_acorn",
+      "required": false
+    },
+    {
+      "id": "seeddelight:sunflower_seed_crisp",
+      "required": false
+    },
+    {
+      "id": "seeddelight:sunflower_seed_toast",
+      "required": false
+    },
+    {
+      "id": "spawn:angler_fish",
+      "required": false
+    },
+    {
+      "id": "spawn:bluefish",
+      "required": false
+    },
+    {
+      "id": "spawn:bluefish_roll",
+      "required": false
+    },
+    {
+      "id": "spawn:bluefish_slice",
+      "required": false
+    },
+    {
+      "id": "spawn:canned_herring",
+      "required": false
+    },
+    {
+      "id": "spawn:cooked_bluefish",
+      "required": false
+    },
+    {
+      "id": "spawn:cooked_bluefish_slice",
+      "required": false
+    },
+    {
+      "id": "spawn:cooked_clam",
+      "required": false
+    },
+    {
+      "id": "spawn:cooked_dodo",
+      "required": false
+    },
+    {
+      "id": "spawn:cooked_herring",
+      "required": false
+    },
+    {
+      "id": "spawn:cooked_herring_slice",
+      "required": false
+    },
+    {
+      "id": "spawn:cooked_tuna_chunk",
+      "required": false
+    },
+    {
+      "id": "spawn:cooked_tuna_slice",
+      "required": false
+    },
+    {
+      "id": "spawn:date_cookie",
+      "required": false
+    },
+    {
+      "id": "spawn:dates",
+      "required": false
+    },
+    {
+      "id": "spawn:dodo",
+      "required": false
+    },
+    {
+      "id": "spawn:escargot",
+      "required": false
+    },
+    {
+      "id": "spawn:herring",
+      "required": false
+    },
+    {
+      "id": "spawn:herring_roll",
+      "required": false
+    },
+    {
+      "id": "spawn:herring_slice",
+      "required": false
+    },
+    {
+      "id": "spawn:roasted_sunflower_seeds",
+      "required": false
+    },
+    {
+      "id": "spawn:steamed_clams",
+      "required": false
+    },
+    {
+      "id": "spawn:tuna_chunk",
+      "required": false
+    },
+    {
+      "id": "spawn:tuna_roll",
+      "required": false
+    },
+    {
+      "id": "spawn:tuna_sandwich",
+      "required": false
+    },
+    {
+      "id": "spawn:tuna_slice",
+      "required": false
+    },
+    {
+      "id": "species:birtday_cake_slice",
+      "required": false
+    },
+    {
+      "id": "species:cracked_wraptor_egg",
+      "required": false
+    },
+    {
+      "id": "species:ghoul_tongue",
+      "required": false
+    },
+    {
+      "id": "species:monster_meal",
+      "required": false
+    },
+    {
+      "id": "supplementaries:sugar_cube",
+      "required": false
+    },
+    {
+      "id": "tide:aquathorn",
+      "required": false
+    },
+    {
+      "id": "tide:ash_perch",
+      "required": false
+    },
+    {
+      "id": "tide:blazing_swordfish",
+      "required": false
+    },
+    {
+      "id": "tide:chorus_cod",
+      "required": false
+    },
+    {
+      "id": "tide:crimson_fangjaw",
+      "required": false
+    },
+    {
+      "id": "tide:ember_koi",
+      "required": false
+    },
+    {
+      "id": "tide:inferno_guppy",
+      "required": false
+    },
+    {
+      "id": "tide:magma_mackerel",
+      "required": false
+    },
+    {
+      "id": "tide:obsidian_pike",
+      "required": false
+    },
+    {
+      "id": "tide:shooting_starfish",
+      "required": false
+    },
+    {
+      "id": "tide:soulscale",
+      "required": false
+    },
+    {
+      "id": "tide:voidseeker",
+      "required": false
+    },
+    {
+      "id": "tide:volcano_tuna",
+      "required": false
+    },
+    {
+      "id": "tide:warped_guppy",
+      "required": false
+    },
+    {
+      "id": "tide:witherfin",
+      "required": false
+    },
+    {
+      "id": "twilightforest:shika_senbei",
+      "required": false
+    },
+    {
+      "id": "twilightforest:stale_bread",
+      "required": false
+    },
+    {
+      "id": "vinery:aegis_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:bolvar_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:bottle_mojang_noir",
+      "required": false
+    },
+    {
+      "id": "vinery:chenet_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:cherry",
+      "required": false
+    },
+    {
+      "id": "vinery:cherry_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:chorus_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:clark_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:creepers_crush",
+      "required": false
+    },
+    {
+      "id": "vinery:cristel_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:eiswein",
+      "required": false
+    },
+    {
+      "id": "vinery:glowing_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:jellie_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:jo_special_mixture",
+      "required": false
+    },
+    {
+      "id": "vinery:jungle_grapes_red",
+      "required": false
+    },
+    {
+      "id": "vinery:jungle_grapes_white",
+      "required": false
+    },
+    {
+      "id": "vinery:kelp_cider",
+      "required": false
+    },
+    {
+      "id": "vinery:lilitu_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:magnetic_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:mellohi_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:noir_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:red_grape",
+      "required": false
+    },
+    {
+      "id": "vinery:red_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:red_jungle_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:red_savanna_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:red_taiga_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:red_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:rotten_cherry",
+      "required": false
+    },
+    {
+      "id": "vinery:savanna_grapes_red",
+      "required": false
+    },
+    {
+      "id": "vinery:savanna_grapes_white",
+      "required": false
+    },
+    {
+      "id": "vinery:solaris_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:stal_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:strad_wine",
+      "required": false
+    },
+    {
+      "id": "vinery:taiga_grapes_red",
+      "required": false
+    },
+    {
+      "id": "vinery:taiga_grapes_white",
+      "required": false
+    },
+    {
+      "id": "vinery:villagers_fright",
+      "required": false
+    },
+    {
+      "id": "vinery:white_grape",
+      "required": false
+    },
+    {
+      "id": "vinery:white_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:white_jungle_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:white_savanna_grapejuice",
+      "required": false
+    },
+    {
+      "id": "vinery:white_taiga_grapejuice",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:fermented_sauce",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:raw_pork_dumplings",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:raw_savory_bun",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:raw_sweet_bun",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:raw_vegetable_dumplings",
+      "required": false
     }
   ]
 }
