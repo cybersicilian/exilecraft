@@ -42,7 +42,7 @@ SE = "schematicenergistics"
 
 
 @fit(SE, "schematicenergistics")
-def fit_schematic_energistics(d):
+def fit_schematic_energistics(d, idx):
     gate = "AE2 interface and engineering processor (Act 7), Engineering 55 at the engineering bench"
     rows = [row(SE, f"{SE}:*", "Cannon Interface", "block", 8, gate, "exile:engineering_bench", "engineering",
                 LEVEL[8], notes="Keep. Verb: the schematicannon prints from the ME network and autocrafts what is "
@@ -68,7 +68,7 @@ AC = "ars_creo"
 
 
 @fit(AC, "ars_creo")
-def fit_ars_creo(d):
+def fit_ars_creo(d, idx):
     rows = [row(AC, "mechanic:ars_creo_contraptions", "Spell turrets, Source jars and braziers on contraptions",
                 "mechanic", 3, "A spell turret (Act 3) mounted on a Create contraption", "", "arcana", LEVEL[3],
                 notes="Keep. Verb: a moving contraption casts: a drill train's turret breaks or harvests as it goes, "
@@ -89,6 +89,89 @@ def fit_ars_creo(d):
         leaf="spells cast in the world: a verb, not a resource")}})
     return len(rows)
 
+# ---------------------------------------------------------------- Create Ars Nouveau (ars, #863)
+
+CAN = "createarscompact"
+CAN_CUT = {  # path: (replaced_by, why)
+    **{f"source_mechanical_{m}": (f"create:mechanical_{m}", "rule 2: the same Create machine, faster on Source")
+       for m in ("drill", "mixer", "press", "saw")},
+    "brass_whisk": ("create:mechanical_mixer", "a part of the Source mixer only"),
+    "source_tank": ("ars_nouveau:source_jar (its fluid face, the Resonance Bridge #384)",
+                    "rule 1: a second Source vessel"),
+}
+# Its recipes that make another mod's item a second way (rule 1), and recipes for mods the pack lacks
+CAN_OFF = [f"{CAN}:{e}_essence" for e in ("abjuration", "air", "conjuration", "earth", "fire", "manipulation", "water")] \
+    + [f"{CAN}:{p}_pod" for p in ("bastion", "bombegranate", "frostaya", "mendosteen")] \
+    + [f"{CAN}:source_gem_{s}" for s in ("amethyst_shard", "lapis_amethyst_block", "lapis_lazuli", "lapis_lazuli_block")] \
+    + ["ars_technica:runic_spanner", "createages:magia_machine", "starbunclemania:fluid_jar",
+       "starbunclemania:star_bucket", "starbunclemania:star_saddle"]
+# Ars Nouveau recipes it replaces with brass (gold is the metal of inscription, material-roles.md): restored as Ars ships
+ARS_RESTORE = ["arcane_core", "arcane_pedestal", "basic_spell_turret", "redstone_relay", "dominion_wand",
+               "enchanters_mirror", "magelight_torch"]
+
+
+@fit(CAN, "createarscompact")
+def fit_create_ars_nouveau(d, idx):
+    ars = W.load(idx, "ars_nouveau")
+    rows = [row(CAN, f"{CAN}:*", "", "block", 7, "Source casing and sorcerer cage: brass and sourcestone",
+                "exile:engineering_bench", "engineering", LEVEL[7], notes="Keep: the Sorcerer Blaze Burner and its "
+                "parts. Casings and encased shafts are a casing look")]
+    for i in W.ids(d):
+        p, name, kind = i.split(":")[1], W.name_of(d, CAN, i), W.kind_of(d, i)
+        if p in CAN_CUT:
+            rows.append(cut_row(CAN, i, name, kind, *CAN_CUT[p]))
+        elif p.endswith("_essence_crate"):
+            rows.append(row(CAN, i, name, kind, 7, "No recipe", change="hide", notes="an essence storage block "
+                            "the mod ships without a recipe"))
+        elif p == "incomplete_source_engine":
+            rows.append(row(CAN, i, name, kind, 7, "Sequenced assembly intermediate", change="hide"))
+        elif p == "source_engine":
+            rows.append(row(CAN, i, name, kind, 7, "Sequenced assembly on a precision mechanism: fire essence, "
+                            "certus quartz (Act 7), a source tube", "create:sequenced_assembly", "engineering",
+                            LEVEL[7], change="recipe", mech="datapack", notes="Used on a blaze burner or a sorcerer "
+                            "cage, it makes the Sorcerer Blaze Burner. Certus (it stores Resonance charge) replaces "
+                            "the source gem step: that holds the burner at Act 7"))
+        elif p == "sorcerer_blaze_burner":
+            rows.append(row(CAN, i, name, kind, 7, "A source engine used on a blaze burner or a sorcerer cage", "",
+                            "engineering", LEVEL[7], notes="Keep. Verb: Source as Create heat. Source from nearby jars "
+                            "heats basins and boilers (Heated); four source tubes raise it to Superheated. On the "
+                            "heat ladder beside the blaze (tools/encyclopedia/src/materials.md)"))
+    W.write_rules(CAN, remove=CAN_OFF + [f"{CAN}:{p}" for p in ("brass_whisk", "source_tank", "source_tank_from_jar")]
+                  + [f"{CAN}:source_mechanical_{m}" for m in ("drill", "mixer", "press", "saw")],
+                  outputs_=[f"{CAN}:{p}" for p in CAN_CUT])
+    eng = json.loads(json.dumps(d["recipes"][f"{CAN}:source_engine"]))
+    step = next(s for s in eng["sequence"] if {"tag": "c:gems/source"} in s["ingredients"])
+    step["ingredients"][step["ingredients"].index({"tag": "c:gems/source"})] = {"tag": "c:gems/certus_quartz"}
+    W.write(W.rpath(f"{CAN}:source_engine"), eng)
+    for p in ARS_RESTORE:
+        W.write(W.rpath(f"ars_nouveau:{p}"), ars["recipes"][f"ars_nouveau:{p}"])
+    W.write_ledger("ars", rows, {CAN})
+    W.write_matrix("ars", CAN, {"name": "Create Ars Nouveau", "subsystems": {"sorcerer_burner": sub(
+        "The Sorcerer Blaze Burner: Source as Create heat", "power", 7,
+        "A burner that burns Source from nearby jars instead of fuel: Heated, and Superheated with four source "
+        "tubes, under basins and boilers. Magic's one way onto the heat ladder.",
+        [take("ars_nouveau:source", "power", "Source drawn from jars and relays"),
+         take("ars_nouveau:apparatus", "part", "the source tube is made at the enchanting apparatus"),
+         take("create:processing", "part", "a precision mechanism and electron tube in the engine and tubes"),
+         take("ae2:certus", "material", "certus quartz in the source engine (Act 7)"),
+         take("exile_core:skills", "gate", "Engineering 46")])}})
+    seam(os.path.join(W.MATRIX, "create-core.json"), '{"from": "createbiomass", "via": "material", "what": '
+         '"bio-pellets as burner fuel"},', {"from": f"{CAN}:sorcerer_burner", "via": "power", "optional": True,
+                                             "what": "from Act 7 Source heats a sorcerer burner (Create Ars Nouveau)"})
+    return len(rows)
+
+
+def seam(path, after, link):
+    """Add one link to another family's subsystem, as text after an existing line, so its file keeps its layout."""
+    text, line = open(path, encoding="utf-8").read(), json.dumps(link, ensure_ascii=False) + ","
+    if line not in text:
+        at = text.index(after) + len(after)
+        indent = text[text.rindex("\n", 0, at) + 1:at - len(after)]
+        text = text[:at] + "\n" + indent + line + text[at:]
+        json.loads(text)
+        open(path, "w", encoding="utf-8").write(text)
+    W.WRITTEN.append(os.path.relpath(path, W.ROOT))
+
 # ---------------------------------------------------------------- main
 
 
@@ -98,7 +181,7 @@ def main(argv):
         return 2
     idx = argv[argv.index("--index") + 1]
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else set(FITS)
-    counts = {ns: fn(W.load(idx, stem)) for ns, (stem, fn) in FITS.items() if ns in only}
+    counts = {ns: fn(W.load(idx, stem), idx) for ns, (stem, fn) in FITS.items() if ns in only}
     json.dump({"written": sorted(set(W.WRITTEN))}, open(REPORT, "w"), indent=1)
     print(f"ledger rows {counts}; report {os.path.relpath(REPORT, W.ROOT)}")
     return 0

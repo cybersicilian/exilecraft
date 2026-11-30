@@ -938,6 +938,11 @@ hash = "a8f71c53f768759944d1b6a02ccde1eb7556e303b2463f5ecc8fa701eb4088fe"
 metafile = true
 
 [[files]]
+file = "mods/create-ars-nouveau.pw.toml"
+hash = "852c173ed7717c15337ecdbd3fbc3dfd55c52178de2500263ef22d0caf21f87b"
+metafile = true
+
+[[files]]
 file = "mods/create-ballast.pw.toml"
 hash = "a1676d6720ff8a2427aa52eda47d2a51ae5aaaf77ac8b0635978999d0634ec75"
 metafile = true

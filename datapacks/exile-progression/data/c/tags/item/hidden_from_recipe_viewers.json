@@ -16494,6 +16494,62 @@
       "required": false
     },
     {
+      "id": "createarscompact:abjuration_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:air_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:brass_whisk",
+      "required": false
+    },
+    {
+      "id": "createarscompact:conjuration_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:earth_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:fire_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:incomplete_source_engine",
+      "required": false
+    },
+    {
+      "id": "createarscompact:manipulation_essence_crate",
+      "required": false
+    },
+    {
+      "id": "createarscompact:source_mechanical_drill",
+      "required": false
+    },
+    {
+      "id": "createarscompact:source_mechanical_mixer",
+      "required": false
+    },
+    {
+      "id": "createarscompact:source_mechanical_press",
+      "required": false
+    },
+    {
+      "id": "createarscompact:source_mechanical_saw",
+      "required": false
+    },
+    {
+      "id": "createarscompact:source_tank",
+      "required": false
+    },
+    {
+      "id": "createarscompact:water_essence_crate",
+      "required": false
+    },
+    {
       "id": "createbb:acetic_anhydride",
       "required": false
     },
