@@ -24,6 +24,7 @@
     "CraftingMenuStationMixin",
     "LoomResultMixin",
     "SureFootMixin",
+    "GrappleReachMixin",
     "MerchantPurseMixin",
     "MerchantCounterMixin",
     "ItemCostRefusedMixin",

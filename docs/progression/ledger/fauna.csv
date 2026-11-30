@@ -392,7 +392,7 @@ hybrid_birds,mob:hybrid_birds:pelican,Pelican,mob,0,"Spawns: beaches, temperate 
 hybrid_birds,mob:hybrid_birds:albatross,Albatross,mob,1,Spawns: deep oceans,,,,keep,none,,Ambient over open sea
 crittersandcompanions,recipe:crittersandcompanions:ender_pearl_from_pearl,Ender pearl from pearl,recipe,-,Recipe removed,,,,cut,datapack,minecraft:ender_pearl,Ender pearls come from endermen; a river-pearl route would skip the End's gate
 crittersandcompanions,crittersandcompanions:*_dragonfly_armor,Dragonfly armour,item,0,Workbench: three #c:ingots in a line,,,,gate,datapack,,"Pet armour, not player gear; its tier follows the ingot's act. Netherite by smithing at Act 5"
-crittersandcompanions,crittersandcompanions:grappling_hook,Grappling Hook,item,1,Workbench: silk and #c:ingots/iron,,,,hook,core-hook,exile_core:agility (#19),A traversal tool; Agility should gate its range (gear family call)
+crittersandcompanions,crittersandcompanions:grappling_hook,Grappling Hook,item,1,Workbench: silk and #c:ingots/iron,,,,keep,none,,"A traversal tool. Verb: swing to a ledge. Its reach follows Agility (Core GrappleReachMixin, AgilityRules.grappleReach: half the hook's reach at Agility 1, the hook's at 50, half again more at 99)"
 crittersandcompanions,crittersandcompanions:pearl_necklace_*,Pearl Necklace,item,1,Workbench: pearls,,,,keep,none,,A Curios necklace (its own curios tag); Exile Tinkers' accessory category takes it for affixes (#143)
 crittersandcompanions,crittersandcompanions:silk,Silk,item,1,Jumping spiders,,,,keep,none,,"Spider silk bowstrings (Tinkers), string, silk lead"
 crittersandcompanions,crittersandcompanions:pearl,Pearl,item,0,Otters open fished clams,,,,keep,none,,Trade good; Apotheosis gem base candidate
