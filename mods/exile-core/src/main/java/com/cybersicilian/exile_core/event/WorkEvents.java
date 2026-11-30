@@ -10,6 +10,7 @@ import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -34,7 +35,19 @@ public final class WorkEvents {
     public void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
         if (Carrying.moving(player)) return; // a lift, not a break (#298)
-        work(player, SkillXpTable.INSTANCE.forBlock(event.getState()));
+        SkillXpTable.Award a = SkillXpTable.INSTANCE.forBlock(event.getState());
+        if (a != null && PlacedBlocks.takeBack(player.level(), event.getPos(), event.getState())) {
+            ExileXp.of(player).calories().drain(a.calories()); // set down by a player: the work, not the XP (#81)
+            return;
+        }
+        work(player, a);
+    }
+
+    /** A block a player (or a deployer) set down pays no work XP when broken again ({@link PlacedBlocks}). */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onPlace(BlockEvent.EntityPlaceEvent event) {
+        if (event.isCanceled() || !(event.getEntity() instanceof Player)) return;
+        if (event.getLevel() instanceof ServerLevel level) PlacedBlocks.placed(level, event.getPos(), event.getPlacedBlock());
     }
 
     /** The one work path: calories always, skill XP when the table names the block (also {@link HarvestEvents}). */

@@ -2511,3 +2511,10 @@ Draft numbers under rule 10; tune in playtest (#672).
 3. **No dry grass or firewood items (#168).** `#exile_core:pottery/kiln_kindling` already takes straw, wheat,
    plant fibre, dried kelp, short grass, ferns, dead bushes and leaf piles, so a kindling item would be a third name
    for plant matter. Applied: none; the optional `exile_core:dry_grass` entry stays for a later act if one appears.
+4. **Thrown Tinkers tools train Polearms; the mattock trains Blades (#81 item 9).** `tconstruct:thrown_tool` is the
+   javelin's entity and any tool thrown with the Throwing modifier; the mattock sits in `#minecraft:axes`. Options:
+   split thrown tools by the tool thrown, or move the mattock to Blunt. Applied: keep both. A throw is a polearm's
+   verb, and every axe already trains Blades, so the mattock follows its head rather than becoming the one odd axe.
+5. **Player-placed blocks pay no work XP (#81 item 5).** Breaking a block a player (or a deployer) placed costs its
+   calories but trains nothing, as long as it is still the state it was placed in; a crop that grew pays as usual.
+   Only blocks the skill XP table pays for are remembered, per chunk (`event/PlacedBlocks`).
