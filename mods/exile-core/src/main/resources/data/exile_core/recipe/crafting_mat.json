@@ -1,14 +1,13 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
-  "group": "crafting_stump",
   "ingredients": [
     {
-      "tag": "minecraft:dark_oak_logs"
+      "tag": "exile_core:bark_strips"
     }
   ],
   "result": {
     "count": 1,
-    "id": "exile_core:dark_oak_crafting_stump"
+    "id": "exile_core:crafting_mat"
   }
 }

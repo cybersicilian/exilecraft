@@ -59,6 +59,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-11-30: **The crafting stump comes from a crafting mat** (Ian; `docs/progression/DESIGN-CALLS.md` § "The crafting stump comes from a mat", `docs/act0-first-hour.md` step 4). The one-log stump recipe shared its input with planks, so it is gone (all twelve `crafting_stump/<wood>` recipes). Now: use a log bare-handed to peel it (Exile Tinkers `BarkStrips.onBareHand`, the axe-strip path, sheds a bark strip); a bark strip in your own grid makes `exile_core:crafting_mat`; the mat used on top of any log turns it into that wood's stump (`crafting/CraftingMatItem`). A log in your own grid makes planks now. GameTest `exile_tinkers` `act0/CraftingMatGameTest`. Bark bindings are bare-handed from minute one as a consequence; watch it at the #632 boot.
+
 2026-11-30: **No static trees in the overworld** ([#1235](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1235); DESIGN-CALLS § "No static trees"). Exile Core's tree pack (`trees/exile_core/world_gen/`) widens Dynamic Trees' cancellers to every overworld biome and gives the biomes that lost static trees stand-in DT species until #812; kept static trees are `#dynamictrees:feature_canceller_exclusions`. Checked by `tools/pack-audit/static_trees.py` and `StaticTreesGameTest`; not yet seen in a pack boot.
 
 2026-11-30: **Worn tools don't place** ([#1229](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1229); DESIGN-CALLS § "Worn tools don't place"). Exile Core's `gear/WornPlacement` stops a block item that gained durability in use (a worn hammerstone) from placing; food and block-entity blocks still place. GameTest `wornBlockItemsDoNotPlace`.

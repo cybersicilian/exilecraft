@@ -81,6 +81,9 @@ public final class CraftingRegistry {
      * The grid stations after the stump (design: Crafting, The grid): workbench 4x4 (Act 1), engineering bench 5x5
      * (Act 4), grand assembly table 6x6 (Act 7). Each is a {@link CraftingStumpBlock} of its {@link StationKind}.
      */
+    /** The crafting mat: a bark strip in your own grid, laid on a log to make the stump ({@link CraftingMatItem}). */
+    public static final DeferredItem<CraftingMatItem> CRAFTING_MAT = ITEMS.registerItem("crafting_mat", CraftingMatItem::new);
+
     public static final Map<StationKind, DeferredBlock<CraftingStumpBlock>> STATIONS = new LinkedHashMap<>();
     public static final Map<StationKind, DeferredItem<BlockItem>> STATION_ITEMS = new LinkedHashMap<>();
 
@@ -127,6 +130,7 @@ public final class CraftingRegistry {
         COMPONENTS.register(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
+            e.accept(CRAFTING_MAT.get());
             for (DeferredItem<BlockItem> item : STUMP_ITEMS.values()) e.accept(item.get());
             for (DeferredItem<BlockItem> item : STATION_ITEMS.values()) e.accept(item.get());
             e.accept(PREP_TABLE_ITEM.get());

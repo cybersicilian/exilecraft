@@ -145,6 +145,7 @@ public final class Act0 {
         // High: a stick laid to whittle (knife in the other hand) must win over Core's sneak-use stick post.
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, KnapEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BarkStrips::onToolModify);
+        NeoForge.EVENT_BUS.addListener(BarkStrips::onBareHand);
         if (!net.neoforged.fml.loading.FMLEnvironment.production) {
             NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.act0.carving.CarvingDemo::register);
             NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.forge.ForgingDemo::register);
