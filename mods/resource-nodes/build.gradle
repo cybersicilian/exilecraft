@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.120'
+    id 'net.neoforged.moddev' version '2.0.148' // Friendsgiving fork: the house pin (FORK.md)
     id 'idea'
 }
 
@@ -18,7 +18,7 @@ version = mod_version
 group = mod_group_id
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    mavenCentral() // Friendsgiving fork: JUnit for the strain rules (FORK.md, change 1)
 }
 
 base {
@@ -112,6 +112,11 @@ configurations {
 }
 
 dependencies {
+    // Friendsgiving fork (FORK.md, change 1): NodeStrain is pure Java, tested with JUnit like libs/exile-rules.
+    testImplementation platform('org.junit:junit-bom:5.11.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -188,7 +193,14 @@ idea {
 }
 
 tasks.named('test') {
-    // This tells Gradle not to fail if it finds source files (TextureBaker)
-    // but no actual JUnit tests to run.
-    failOnNoDiscoveredTests = false
+    useJUnitPlatform()
 }
+
+// Friendsgiving fork: Modlab and pack/tools/export.sh install dist/<mod_id>.jar, like every other mods/*/dist jar.
+def distName = "${mod_id}.jar"
+var copyToDist = tasks.register('copyToDist', Copy) {
+    from tasks.named('jar')
+    into 'dist'
+    rename { distName }
+}
+tasks.named('build') { finalizedBy copyToDist }
