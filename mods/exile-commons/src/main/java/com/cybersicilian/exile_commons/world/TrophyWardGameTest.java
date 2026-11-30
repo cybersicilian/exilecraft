@@ -38,6 +38,26 @@ public final class TrophyWardGameTest {
 
     private TrophyWardGameTest() {}
 
+    /** #367: a trophy hanging before the town is founded wards it from the founding on. */
+    @GameTest(template = "empty")
+    public static void aTrophyHungBeforeTheTownWardsItOnceFounded(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        ResourceLocation stray = ResourceLocation.withDefaultNamespace("stray");
+        level.setBlockAndUpdate(at, Blocks.SKELETON_SKULL.defaultBlockState());
+        ItemStack trophy = new ItemStack(Items.SKELETON_SKULL);
+        trophy.set(HuntTrophies.TROPHY.get(), stray);
+        level.getBlockEntity(at).applyComponentsFromItemStack(trophy);
+        String dim = level.dimension().location().toString();
+        SettlementData.Town town = SettlementData.get(level.getServer()).found(level, at.offset(5, 0, 0), "Old Skull");
+        boolean warded = TrophyWard.blocks(EntityType.STRAY, dim, at.offset(20, 0, 0));
+        town.settlement.ward.unmount(new com.cybersicilian.exile.rules.Pos(at.getX(), at.getY(), at.getZ()));
+        level.removeBlock(at, false);
+        TrophyWard.refresh(level.getServer());
+        if (!warded) helper.fail("A stray trophy hanging before the town was founded should ward it");
+        else helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void aMountedTrophyWardsTheTown(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
