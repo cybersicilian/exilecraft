@@ -404,16 +404,16 @@ write("alchemy_maps/water.json", dict(
     base="water", act=0, inner_radius=10, outer_radius=10, fill=["minecraft:water_bucket"],
     nodes=[node_json(i, 1.0) for i in water], curdles=curd(CURDLES["water"]), far_regions=[]))
 write("alchemy_maps/tincture.json", dict(
-    _comment="Tincture base (Act 2, ethanol from the still): most draughts and the flask properties. Fill item is a placeholder until the still exists.",
-    base="tincture", act=2, inner_radius=16, outer_radius=16, fill=["#exile_core:alchemy_bases/tincture"],
+    _comment="Tincture base (Act 3, Diesel Generators' ethanol, fermented in a Create basin; the still stays cut, #762, #1082): most draughts and the flask properties.",
+    base="tincture", act=3, inner_radius=16, outer_radius=16, fill=["#exile_core:alchemy_bases/tincture"],
     nodes=[node_json(i, 1.0 if i in water else 0.9) for i in tinct],
     curdles=curd(CURDLES["water"] + CURDLES["tincture_extra"]), far_regions=[]))
 write("alchemy_maps/oil.json", dict(
-    _comment="Oil base (Act 2, rendered fat or seed oil): coatings only.",
+    _comment="Oil base (Act 2, Diesel Generators' plant oil, pressed from seeds): coatings only.",
     base="oil", act=2, inner_radius=12, outer_radius=12, fill=["#exile_core:alchemy_bases/oil"],
     nodes=[node_json(i, 1.0) for i in coat_ids], curdles=curd(CURDLES["oil"]), far_regions=[]))
 write("alchemy_maps/resonant.json", dict(
-    _comment="Resonant base (Act 7, water charged with Resonium): the outer ring opens six far regions, one per fantasy element.",
+    _comment="Resonant base (Act 7, Liquid Resonance: water charged with Resonium): the outer ring opens six far regions, one per fantasy element.",
     base="resonant", act=7, inner_radius=16, outer_radius=24, fill=["#exile_core:alchemy_bases/resonant"],
     nodes=[node_json(i, 1.0 if i in water else (1.2 if map_of(i) == "resonant" else 0.9)) for i in reson],
     curdles=curd(CURDLES["water"] + CURDLES["tincture_extra"] + CURDLES["resonant_extra"]),

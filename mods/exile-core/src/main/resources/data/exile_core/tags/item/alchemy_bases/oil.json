@@ -1,4 +1,9 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {
+      "id": "createdieselgenerators:plant_oil_bucket",
+      "required": false
+    }
+  ]
 }

@@ -33,7 +33,9 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -70,6 +72,10 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
     /** What heats a clay cauldron: a lit campfire, nothing hotter (it would crack). */
     public static final TagKey<Block> CLAY_HEAT_SOURCES =
             TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemy_clay_heat_sources"));
+    /** Every non-water base fill (the alchemy_bases/* tags). Tags reach the client, the maps don't, so the click is
+     *  predicted from this. */
+    public static final TagKey<Item> BASE_FILLS =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "alchemy_bases"));
 
     /**
      * A vessel: what heats it, how far across the map its marker can go (0 is the whole map), which bases it holds
@@ -131,7 +137,7 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
                                               InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof AlchemistCauldronBlockEntity be)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide()) {
-            return be.view().liquid() || stack.is(Items.WATER_BUCKET) || waterBottle(stack)
+            return be.view().liquid() || stack.is(Items.WATER_BUCKET) || waterBottle(stack) || stack.is(BASE_FILLS)
                     ? ItemInteractionResult.SUCCESS : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         ServerPlayer sp = (ServerPlayer) player;
@@ -147,8 +153,10 @@ public class AlchemistCauldronBlock extends BaseEntityBlock {
             }
             be.fill(base, sp);
             if (!player.getAbilities().instabuild) {
-                if (stack.getItem() instanceof BucketItem) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
-                else stack.shrink(1);
+                // the container comes back: an iron bucket, or a milk bucket's or wooden bucket's own remainder
+                ItemStack left = stack.getItem() instanceof BucketItem ? new ItemStack(Items.BUCKET) : stack.getCraftingRemainingItem();
+                if (left.isEmpty()) stack.shrink(1);
+                else player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, left));
             }
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1f, 1f);
             return ItemInteractionResult.SUCCESS;
