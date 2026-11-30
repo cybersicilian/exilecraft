@@ -3229,3 +3229,22 @@ Calls from the performance pass. Measurements are in `docs/memory-budget.md`.
    `clear_mixin_classinfo` stay off: each mod warns of crashes with other mods, and the pack has 559 mods.
    CC: Tweaked's start-up tab build, which passed the watchdog on the full pack (#833), is handled by #968's
    on-demand build (`CC_TABS_ON_DEMAND`).
+
+## Food fluids keep their age (#1051, 30 Nov 2026)
+
+Ian's call: fluids keep their age, it averages out naturally, and age matters only for fluids with spoilage.
+
+1. **The batch rides on the fluid.** A spoiling bowl or bottle emptied by Create (item drain, or by hand into a tank)
+   pours a fluid carrying `exile_core:fluid_batch`: its stamp's day, grade and cook level (an unstamped one counts as
+   made today). A food that never spoils pours a fluid with no batch, which behaves exactly as before.
+2. **Mixing averages by volume, never refuses.** Two batches of one fluid are one fluid to NeoForge's sameness test,
+   so tanks, pipes, basins and drains mix them. NeoForge's `FluidTank` (under Create's tanks, basins, drains and
+   spouts) sets the volume-weighted day as it fills; the day is kept as a fraction, so a trickle of fresh soup into a
+   big tank still moves it. Grade and cook level take the lower, as stacking does. Fluid that a machine made (no
+   batch) counts as today's when it meets a batch.
+3. **Filling takes the day.** A spout's filling recipe, or filling by hand from a tank, stamps the bowl or bottle with
+   the fluid's day rounded down to a whole day (never fresher than the average), the vessel's own shelf from the food
+   table, and the batch's grade.
+4. **Limits.** Another mod's tank that does not extend NeoForge's `FluidTank` keeps the day of what was there first
+   (it still mixes, because sameness ignores the batch). Fluids carry no storage climate: a tank is not a cellar
+   (Spoilage.Storage applies to items in rooms, not fluids), so a tank holds soup at room rate.

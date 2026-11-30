@@ -22,6 +22,17 @@ class SpoilageTest {
     }
 
     @Test
+    void mixedFluidsAverageTheirDaysByVolume() {
+        assertEquals(15.0, Spoilage.mix(10, 250, 20, 250), 1e-9);
+        assertEquals(12.5, Spoilage.mix(10, 750, 20, 250), 1e-9);
+        assertEquals(10.0, Spoilage.mix(10, 1000, 10, 5), 1e-9, "one batch day stays put");
+        assertEquals(10.0, Spoilage.mix(10, 0, 30, 0), 1e-9, "nothing poured keeps the older day");
+        assertTrue(Spoilage.mix(10, 8000, 20, 5) > 10.0, "a trickle of fresh fluid still counts");
+        assertEquals(12, Spoilage.pouredDay(12.99));
+        assertEquals(-3, Spoilage.pouredDay(-2.5));
+    }
+
+    @Test
     void coldStorageMovesTheBatchDayLater() {
         assertEquals(103, Spoilage.leaveStorage(100, 4, Spoilage.Storage.ICEBOX));
         assertEquals(100, Spoilage.leaveStorage(100, 4, Spoilage.Storage.WARM));
