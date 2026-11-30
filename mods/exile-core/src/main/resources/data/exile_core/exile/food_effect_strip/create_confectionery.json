@@ -1,0 +1,4 @@
+{
+  "_comment": "Create Confectionery's candies and chocolates give no eat effects (#923): their sugar buffs had no config switch. They carry calories, nutrients and table effects (exile/foods/create_confectionery.json).",
+  "keep": []
+}

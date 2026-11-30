@@ -2487,8 +2487,9 @@ update). One call per mod; each names the mod's one verb.
    season. Checked against the jar: the generated half is a biome modifier (snowy biomes only); the live half runs on
    random ticks only while `level.isRaining()`, then asks Serene Seasons whether this spot is cold enough this
    sub-season and melts by its melt chance. Defaults fit, so no config file ships. The live half barely runs under
-   Weather, Storms & Tornadoes (vanilla's world-wide rain is off most of the time, #510); routing it through Core's
-   `Sky` is a follow-up, not a blocker. Pinned on both sides, since it registers a biome modifier type.
+   Weather, Storms & Tornadoes (vanilla's world-wide rain is off most of the time, #510), so Core's
+   `SnowUnderTreesSkyMixin` (#1034) lets its tick run under a local engine and keeps only the spots a storm is
+   precipitating on now, as `Sky` says. Pinned on both sides, since it registers a biome modifier type.
 6. **Nyf's Spiders (#887): try, behaviour only.** Verb: spiders climb walls and ceilings as spiders do. No content
    and no rows. Its mixin targets vanilla's `Spider` class, so cave spiders and any modded spider that extends it climb
    too; mobs with their own classes keep their own movement. Defaults kept. What would end the trial: its 3D path
@@ -2520,6 +2521,8 @@ update). One call per mod; each names the mod's one verb.
    strike to try a swing. The XP check passes from the jar: the mannequin is a block entity; its one entity type
    (`mannequins:dummy`) is built only on the client to draw it and is never added to a server level, so no
    `LivingIncomingDamageEvent` reaches Core's skills and no orb drops (Core cancels orbs anyway, `VanillaXpRemoval`).
+   The bestiary and Systema checks ignore it (#1036, checked against the source): it is registered as
+   `MobCategory.MISC`, which `BestiaryBook` skips, and has no spawn egg, which `gen_systema.py --coverage` needs.
    The statue is the mannequin's stone look, not a second job; Supplementaries' statue (a player figure holding an
    item) stays beside it. Rule 1 says one armour display: the vanilla armour stand keeps its row while Mannequins is a
    release candidate (never leave a hole); when the trial passes, the stand's recipe goes, replaced by the mannequin.
@@ -2590,3 +2593,16 @@ In-world checks: #1055.
 - **The living ward is a fed carbuncle (#823):** feeding raw meat settles it (it stays, never grabs a player), and a settled one takes only monsters (`Enemy`: raiders, zombies), so a ward over a door spares villagers, pets and stock. Supplementaries' cage keeps the settled state when it is moved, and a settled carbuncle let go under a ceiling within 4 blocks climbs to it and grips. The cage itself does not tame it: a released mob can't tell it was caged, and feeding is the counter the specimen log teaches. A doorway ward needs a lintel 3 blocks up (a 2-high door leaves the raider's head above the tentacle's mouth).
 - **Clean Gut's yield (#819):** "fish meal and oil" is bone meal (the pack's fertiliser stands for fish meal; no mod in the pack makes fish meal) and Wilder Nature's fish oil, one each per fish, from the item tag `#exile_core:fishing/gut_yield`, so the yield is data. Junk and crates are not gutted.
 - **Sea Legs and Wreck Diver (#820):** without Sea Legs a line cast from a boat under way (over 0.05 blocks a tick, measured between checks since a rowed boat moves on the client) snaps, any rod; a boat at rest is fine. Wreck Diver's "crates from shipwreck tables" is one roll of the shipwreck tables (supply 3 : treasure 1, `exile_core:gameplay/fishing/wreck_diver`) given with each crate a diver pulls, beside the crate's own loot; the shipwreck tables already carry the pack's loot rules. Cold Water ("fish through ice", Tide's permafrost hook) waits on #349: the hook becomes a Tinkers rod part, and that part then needs the node.
+
+## Data lane issue sweep (30 Nov 2026)
+
+- **One melon juice fluid: ours (#1053).** `exile_core:melon_juice` stays the beverage table's fluid. Delightful
+  Creators' filling and emptying of the bottle are removed by a recipe rule and its bucket is cut, as its cider and
+  cocoa were; its mixer recipe (four slices and sugar) is kept as Create's bulk route but now makes 250 mB of ours, one
+  bottle's serving, instead of 333 mB of its own.
+- **Eat effects stripped mod by mod (#923).** Confectionery, Cafe, Farmer's Delight (Comfort and Nourishment), BBQ
+  Delight's skewers and Garnished join Cultural Delights in `exile/food_effect_strip/`, none kept. Vinery's foods are
+  stripped but its wines keep their effects (food family design call 1: aging is the payoff), so a few wines still
+  give vanilla effects (glowing, night vision, invisibility...) from `vinery-common.toml`; whether those become Vinery's
+  own effects or go is Ian's. Other food mods' effects are not stripped yet: each needs its own look (Herbal Brews'
+  teas are their verb); `check_foods.py` fails while any ledger row still waits on the strip.

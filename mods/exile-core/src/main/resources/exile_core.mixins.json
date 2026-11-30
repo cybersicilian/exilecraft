@@ -51,6 +51,7 @@
     "weather.FireRainMixin",
     "weather.WeatherCheckMixin",
     "weather.PrecipitationBlockMixin",
+    "weather.SnowUnderTreesSkyMixin",
     "stack.ItemStackCountMixin",
     "stack.StackComponentCodecMixin",
     "stack.ContainerStackMixin",

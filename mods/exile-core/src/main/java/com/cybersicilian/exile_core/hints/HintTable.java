@@ -19,7 +19,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
  * is {@code <ns>:<key>} (or the key itself, if it already has a namespace):
  * <pre>{ "first_log": { "trigger": "pickup", "match": "#minecraft:logs", "text": "exile_core.hint.first_log",
  *                    "delay": 20, "order": 0, "replaces": "other_mod:some_hint" } }</pre>
- * Only {@code trigger} and {@code text} are required. See {@link ExileHints} for the triggers Core fires.
+ * Keys starting with {@code _} are notes and skipped. Only {@code trigger} and {@code text} are required. See {@link ExileHints} for the triggers Core fires.
  */
 public final class HintTable extends SimpleJsonResourceReloadListener {
     public static final HintTable INSTANCE = new HintTable();
@@ -36,6 +36,7 @@ public final class HintTable extends SimpleJsonResourceReloadListener {
         files.forEach((file, json) -> {
             try {
                 for (Map.Entry<String, JsonElement> e : json.getAsJsonObject().entrySet()) {
+                    if (e.getKey().startsWith("_")) continue; // a note, such as "_note"
                     try {
                         JsonObject o = e.getValue().getAsJsonObject();
                         String id = e.getKey().contains(":") ? e.getKey() : file.getNamespace() + ":" + e.getKey();

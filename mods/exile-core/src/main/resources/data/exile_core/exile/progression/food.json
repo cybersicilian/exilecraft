@@ -4938,11 +4938,8 @@
     },
     {
       "id": "delightfulcreators:melon_juice_bucket",
-      "act": 3,
-      "change": "keep",
-      "skill": "cooking",
-      "level": 15,
-      "station": "exile:kitchen"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "delightfulcreators:mushroom_stew_block",
