@@ -68,6 +68,9 @@ Structure loot by place (2026-11-29, Ian: "rebuild loot tables across all struct
 
 2026-11-29 evening. **Phase:** Ian's rule of 29 Nov (AGENTS.md, "Boot tests paused"): wire every piece in, then hold it to the content design rules in `docs/progression/README.md`. No game launches for checks; every in-world check waits for the single boot after the wave, [#632](https://github.com/cybersicilian/friendsgiving-mc-27/issues/632). So almost everything below is built and checked headless, but **not yet seen in a world**.
 AstikorCarts ([#335](https://github.com/cybersicilian/friendsgiving-mc-27/issues/335)): supply carts participate in nearby storage and search highlighting; existing plow hook and 44 Act 1 recipes were inspected. A supply-cart GameTest was added but not run. Pack installation succeeded; boot and GameTest cannot start in this sandbox because process listing is denied and the game-slot check cannot safely verify the one-game limit. Run `pack/tools/boot-test.sh`, then `./gradlew :exile-core:runGameTestServer -PwithAstikor -I tools/game-slot/game-slot.init.gradle` outside that restriction; verify recipe loading and the cart test before closing #335.
+- #468: `postNeedsHeight` now controls all ring samples near the world ceiling; compilation passed, but the ten GameTest runs remain unverified because the sandbox cannot write the shared game-slot lock in `~/.cache`. Run `./gradlew :exile-command:runGameTestServer` ten times with the shared slot available.
+
+One build (2026-11-29): `main` now carries every branch and PR: `release/0.2.0` and `integrate/round2` (gunsmithing #500, brewing #501, combat bestiary), the seven lanes, Immersive Portals everywhere (#531), golem automata, Frontier playtest 9, and the cherry-picked Terraria wave, Gilt, Frontier art, stone family (#297), Numismatics (#507), the DH shader (#232), multiblocks, storehouse and pollution (#16), then the turret fix (#530) and CC: Tweaked (#534). JEI 19.76 needs MezzConfig, now pinned (#553), without which the pack didn't load. `wip/spellcraft-528` stays out on purpose (slice 1 of #528 is in). `./gradlew buildMods` and the rules tests pass, `check_datapacks` is clean, and `pack/tools/export.sh` writes one `.mrpack` with the Exile jars and the Tide fork inside. Generated outputs that couldn't be regenerated here are #537; Core's congruency audit fails on Iron's mithril (#545, also on `main` before the merge). The branches' older status paragraphs are in [docs/handoff/pack-state/05-merged-branches-status-2026-11-29.md](docs/handoff/pack-state/05-merged-branches-status-2026-11-29.md).
 
 Exile Core first slice ([#5](https://github.com/cybersicilian/friendsgiving-mc-27/issues/5)): skills, meals, house scanning and multiplied XP already exist; a pure-rules regression checks the scanned-room, meals and Mining XP calculation. Dev-world acceptance and actual Chisels & Bits wall scoring remain to verify; furniture-table blocks are treated as open, and only `chiselsandbits:chiseled_block` is listed.
 
@@ -525,6 +528,17 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
 - Third-party ARR mods (CelesTech, Ars Nouveau, Rechiseled, Macaw's) may be forked for this private pack only, never published.
 - `main` is stale (Forge 26.3); work merges into `user/Ian`.
+- Add later decisions to the journal page "Friendsgiving 2027 design log" (the journal is sometimes unreachable from cloud sessions; then append to `docs/journal/`).
+
+**Older branch note (`user/Ian` versus `main`, 2026-11-29 05:30):** moved to [docs/handoff/pack-state.md](docs/handoff/pack-state.md); see Where things live for which branch carries the pack now.
+
+More GameTest gotchas, from #9:
+- The GameTest world (`mods/exile-frontier/run/world`) persists between runs, so a one-shot test such as the Keeper kill fails on a rerun until that folder is deleted.
+- The GameTest world is flat, with no TerraBlender biomes. Test biomes with `runServer`.
+- The `empty` template leaves a barrier at relative (1, 2, 1).
+- NeoForge FakePlayers never tick, so they keep vanilla's 60-tick spawn invulnerability, and they cannot teleport, because they have no connection. Use `TestPlayers`, which handles both.
+- The GameTest keeps only its own chunks entity-ticking, so a mob that moves away freezes. Force-load the arena's chunks.
+- On a dev server, `/test` results go only to players' chat; failures also reach the log through `LogTestReporter`, so to read results over RCON, grep the log for `failed at`.
 
 ## Decisions
 
