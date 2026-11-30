@@ -25,8 +25,8 @@ import java.util.Map;
 /**
  * A real room's climate (#436): the scanner's tally of what warms, chills, dampens and shelters a room, and the
  * outdoor climate where it stands. The model itself is {@link RoomClimate}, pure and tested. Outdoors reads the
- * vanilla biome, the season ({@link #installOutdoor}) and altitude; when Core's climate (#21) lands, only
- * {@link #outdoor} changes.
+ * vanilla biome, the season ({@link #installOutdoor}), altitude and warm springs nearby; when Core's climate (#21)
+ * lands, only {@link #outdoor} changes.
  */
 public final class RoomClimates {
     /** Lit blocks that warm a room: the alchemy heat sources, furnaces, blaze burners. */
@@ -112,12 +112,12 @@ public final class RoomClimates {
 
     /**
      * The climate outside at {@code pos}: the biome's temperature (with the season, when a seasons mod is loaded, and
-     * cooled by altitude) and its rainfall, wetter in rain.
+     * cooled by altitude, and warmed beside a warm spring, {@link WarmSprings}) and its rainfall, wetter in rain.
      */
     public static RoomClimate.Outdoor outdoor(Level level, BlockPos pos) {
         double humidity = level.getBiome(pos).value().getModifiedClimateSettings().downfall();
         if (Sky.precipitating(level, pos)) humidity += 0.2;
-        return new RoomClimate.Outdoor(thermometer.celsius(level, pos), Math.min(1.0, humidity));
+        return new RoomClimate.Outdoor(WarmSprings.warm(level, pos, thermometer.celsius(level, pos)), Math.min(1.0, humidity));
     }
 
     /** Sun on a glass roof now: 1 by day, 0 by night. */

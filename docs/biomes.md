@@ -181,6 +181,10 @@ A crater lake has its own catch (#789, `tools/fishing/gen_local_waters.py`): fre
 12 blocks of the hook adds rainbow and brook trout, now and then a sturgeon, and the crystalline carp, which elsewhere
 bites only in deep caves. These are Tide merger entries (`data/exile_wilderness/fishing/fish/crater_lake/`), so they add
 bites without new journal entries, and Core's Fishing gates still apply.
+A warm spring warms the air (#786, Core's `world/WarmSprings`): within 6 blocks sideways and 3 up or down of still water
+lying on `#exile_core:warm_spring_bed` (calcite), the outdoor temperature reads at least 15 °C, the warm band, so a
+camp or a crop there gets through the winter. Only cold spots look, the answer is cached per 4-block cell for a minute,
+and unloaded chunks are never read. A flooded calcite geode would count too; that is rare enough to leave.
 
 ## How they would be built
 
