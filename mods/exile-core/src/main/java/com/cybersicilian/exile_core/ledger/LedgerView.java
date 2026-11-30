@@ -104,8 +104,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
      * isn't enclosed. bed and frontDoors are packed like plan.
      */
     public record Home(boolean present, boolean found, int width, int depth, int bed, int[] frontDoors,
-                       List<HomeRoom> rooms, double score, double multiplier) {
-        static final Home NONE = new Home(false, false, 0, 0, -1, new int[0], List.of(), 0, 1);
+                       List<HomeRoom> rooms, double score, double multiplier, boolean rested) {
+        static final Home NONE = new Home(false, false, 0, 0, -1, new int[0], List.of(), 0, 1, true);
     }
 
     // ---- Server: build --------------------------------------------------------------------------------------
@@ -380,6 +380,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
         h.putBoolean("present", house != null);
         h.putDouble("score", data.homeScore());
         h.putDouble("mult", data.homeMultiplier());
+        h.putBoolean("unrested", !data.rested());
         if (house == null) return h;
         h.putBoolean("found", house.found());
         int[] b = house.bounds;
@@ -496,7 +497,7 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
     static Home readHome(CompoundTag h) {
         if (!h.getBoolean("present")) {
             return new Home(false, false, 0, 0, -1, new int[0], List.of(), h.getDouble("score"),
-                    h.contains("mult") ? h.getDouble("mult") : 1);
+                    h.contains("mult") ? h.getDouble("mult") : 1, !h.getBoolean("unrested"));
         }
         List<HomeRoom> rooms = new ArrayList<>();
         ListTag rl = h.getList("rooms", Tag.TAG_COMPOUND);
@@ -508,7 +509,8 @@ public record LedgerView(Self character, List<Card> offer, List<SkillPage> skill
                     r.getString("climate")));
         }
         return new Home(true, h.getBoolean("found"), h.getInt("w"), h.getInt("d"), h.contains("bed") ? h.getInt("bed") : -1,
-                h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"));
+                h.getIntArray("front"), rooms, h.getDouble("score"), h.getDouble("mult"),
+                !h.getBoolean("unrested"));
     }
 
     public SkillPage skill(Skill s) {

@@ -752,6 +752,8 @@
   "exile_core.ledger.meals_lich_tip": "A lich neither eats nor drinks: the meals half stays at ×1 and the home alone sets your XP",
   "exile_core.ledger.home": "Home (score %s)",
   "exile_core.ledger.home_tip": "Your home is the house around the bed you sleep in. Its best room of each kind counts, so a varied, well-furnished, well-lit house rises furthest.",
+  "exile_core.ledger.unrested": "unrested ×1.00",
+  "exile_core.ledger.unrested_tip": "You haven't slept a night in your own bed for two nights, so your home adds nothing until you do.",
   "exile_core.ledger.all_xp": "All skill XP",
   "exile_core.ledger.recent_meals": "Lately eaten",
   "exile_core.ledger.no_meals": "Nothing eaten in the last two days.",

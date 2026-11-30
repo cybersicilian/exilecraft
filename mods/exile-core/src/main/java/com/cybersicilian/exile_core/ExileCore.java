@@ -52,6 +52,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.ledger.Ledger.init(modBus);
         com.cybersicilian.exile_core.cue.Cue.init(modBus);
         com.cybersicilian.exile_core.house.Houses.init();
+        com.cybersicilian.exile_core.house.Sleep.init();
         com.cybersicilian.exile_core.storage.nearby.NearbyStorage.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.ledger.client.LedgerClient.init(modBus);
         BodyInit.init(modBus, container);
