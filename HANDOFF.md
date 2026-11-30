@@ -58,7 +58,9 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
-2026-11-29 evening. **Phase:** Ian's rule of 29 Nov (AGENTS.md, "Boot tests paused"): wire every piece in, then hold it to the content design rules in `docs/progression/README.md`. No game launches for checks; every in-world check waits for the single boot after the wave, [#632](https://github.com/cybersicilian/friendsgiving-mc-27/issues/632). So almost everything below is built and checked headless, but **not yet seen in a world**.
+2026-11-29 evening. **Phase:** wire every piece in, then hold it to the content design rules in `docs/progression/README.md`. Game launches are permitted again through the single game slot (AGENTS.md); much of the work below has only been checked headless.
+
+- Alchemy [#63](https://github.com/cybersicilian/friendsgiving-mc-27/issues/63): cauldron capture now checks each node's own radius and interrupted heating resets on departure; focused rules tests pass. Recipe path/node alignment remains under #718; the roster and mechanic still need Ian's approval and a hand-brewed draught needs in-game verification.
 
 **One build.** `main` carries every branch and PR (the 29 Nov "one build" merge; `user/Ian` is an ancestor). `./gradlew buildMods`, the rules tests and `check_datapacks.py` passed at that merge, and `pack/tools/export.sh` writes one `.mrpack` with the Exile jars and the Tide fork inside. Known red checks: Core's congruency audit on Iron's mithril ([#545](https://github.com/cybersicilian/friendsgiving-mc-27/issues/545)); `recipe_rules.py` check until sessions fold their own removal files with `--ns` (about 581 unfolded); outputs not regenerated here ([#537](https://github.com/cybersicilian/friendsgiving-mc-27/issues/537)). Off `main` on purpose: `wip/spellcraft-528` (Core side of Spellcraft, does not compile), `claude/paragliders-weathering-wave` (Paragliders, Immersive Weathering and others, #648-#661, waiting to merge).
 
