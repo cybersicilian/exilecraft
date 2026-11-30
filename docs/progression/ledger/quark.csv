@@ -60,9 +60,9 @@ quark,quark:paper_lantern,Paper lantern,block,0,"Paper, bamboo and a torch at th
 quark,quark:bamboo_mat*,Bamboo mats,block,0,Bamboo at the workbench,exile:workbench,construction,1,keep,none,,
 quark,quark:cut_vine,Cut vine,block,0,Shear vines,,,,keep,none,,
 quark,quark:water_pink_petals,Petals on water,block,0,Pink petals placed on water,,,,keep,none,,
-quark,quark:jasper*,Jasper family,block,0,Mined where world generation places it (hook); the masonry table cuts it,exile:masonry_table,construction,1,hook,config,,"Stone family (#c:stones, base_stone_overworld). Quark no longer places it (Cluster Count 0); world generation places jasper in the arid ring (#106). Until then only Chipped/creative. Request: world generation"
-quark,quark:shale*,Shale family,block,0,Mined where world generation places it (hook); the masonry table cuts it,exile:masonry_table,construction,1,hook,config,,Stone family (#c:stones). Quark no longer places it; world generation places shale in the cold ring (#106). Fits the slate-and-deep-eaves cold villages
-quark,quark:permafrost*,Permafrost family,block,1,Mined where world generation places it (hook); the masonry table cuts it,exile:masonry_table,construction,5,hook,config,,Stone family (#c:stones). Quark no longer places it (frozen peaks); world generation decides (#106)
+quark,quark:jasper*,Jasper family,block,0,"Mined in the badlands, where world generation places it; the masonry table cuts it",exile:masonry_table,construction,1,worldgen,datapack,,"Stone family (#c:stones, base_stone_overworld). Quark no longer places it (Cluster Count 0); exile-ores places blobs in #minecraft:is_badlands, y 32-128 (#949)"
+quark,quark:shale*,Shale family,block,0,"Mined in the taiga, where world generation places it; the masonry table cuts it",exile:masonry_table,construction,1,worldgen,datapack,,"Stone family (#c:stones). Quark no longer places it. Fits the slate-and-deep-eaves cold villages; exile-ores places blobs in #minecraft:is_taiga, y 0-96 (#949)"
+quark,quark:permafrost*,Permafrost family,block,1,"Mined in snowy biomes, where world generation places it; the masonry table cuts it",exile:masonry_table,construction,5,worldgen,datapack,,"Stone family (#c:stones). Quark no longer places it (frozen peaks); exile-ores places blobs in #c:is_snowy, y 48-160 (#949)"
 quark,quark:limestone*,Quark limestone family,block,-,Cut: one limestone,,,,cut,config,create:limestone,"New Stone Types: Enable Limestone false. Create's limestone has its own cut, polished, brick, pillar and layered family (plus Bits n Bobs tiles); quicklime comes from limestone or calcite (Act 1). World generation asked to place create:limestone"
 quark,quark:polished_limestone*,Polished limestone,block,-,Cut: one limestone,,,,cut,config,create:polished_cut_limestone,
 quark,quark:chiseled_limestone_bricks,Chiseled limestone bricks,block,-,Cut: one limestone,,,,cut,config,create:cut_limestone_bricks,
@@ -74,10 +74,10 @@ quark,quark:duskbound_*,Duskbound blocks and lantern,block,8,Purpur and myalite 
 quark,quark:polished_calcite*,Polished calcite,block,0,Calcite at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:polished_dripstone*,Polished dripstone,block,0,Dripstone at the masonry table,exile:masonry_table,construction,1,keep,none,,
 quark,quark:polished_tuff*,Polished tuff,block,0,Tuff at the masonry table,exile:masonry_table,construction,1,keep,none,,
-quark,quark:polished_jasper*,Polished jasper,block,0,Jasper (hook: world generation),exile:masonry_table,construction,1,hook,config,,
-quark,quark:polished_shale*,Polished shale,block,0,Shale (hook: world generation),exile:masonry_table,construction,1,hook,config,,
-quark,quark:chiseled_jasper_bricks,Chiseled jasper bricks,block,0,Jasper (hook: world generation),exile:masonry_table,construction,1,hook,config,,
-quark,quark:chiseled_shale_bricks,Chiseled shale bricks,block,0,Shale (hook: world generation),exile:masonry_table,construction,1,hook,config,,
+quark,quark:polished_jasper*,Polished jasper,block,0,"Jasper (placed by world generation, #949)",exile:masonry_table,construction,1,keep,none,,
+quark,quark:polished_shale*,Polished shale,block,0,"Shale (placed by world generation, #949)",exile:masonry_table,construction,1,keep,none,,
+quark,quark:chiseled_jasper_bricks,Chiseled jasper bricks,block,0,"Jasper (placed by world generation, #949)",exile:masonry_table,construction,1,keep,none,,
+quark,quark:chiseled_shale_bricks,Chiseled shale bricks,block,0,"Shale (placed by world generation, #949)",exile:masonry_table,construction,1,keep,none,,
 quark,quark:blackstone*,Blackstone variants,block,4,Blackstone from Act 4,exile:masonry_table,construction,22,keep,none,,
 quark,quark:polished_blackstone*,Polished blackstone variants,block,4,Polished blackstone from Act 4,exile:masonry_table,construction,22,keep,none,,
 quark,quark:netherrack*,Netherrack bricks variants,block,4,Netherrack bricks from Act 4,exile:masonry_table,construction,22,keep,none,,
@@ -128,7 +128,7 @@ quark,quark:bonded_rabbit_hide,Bonded rabbit hide,block,0,Rabbit hide,exile:loom
 quark,quark:*_crystal_lamp,Crystal lamps,block,4,"Amethyst, glowstone and redstone at the workbench",exile:workbench,construction,22,keep,none,,Rainbow Lamps made from amethyst (Use Corundum false). Glowstone puts it at Act 4
 quark,quark:stone_lamp,Quark stone lamp,block,-,Cut: one lamp family,,,,cut,config,supplementaries:stone_lamp,Celebratory Lamps off
 quark,quark:stone_brick_lamp,Quark stone brick lamp,block,-,Cut: one lamp family,,,,cut,config,supplementaries:stone_lamp,
-quark,quark:*corundum*,"Corundum crystals, panes and lamps",block,2,Grown where world generation places corundum (hook),exile:workbench,construction,10,hook,config,,Quark no longer places corundum (dimensions list empty). World generation decides whether crystal caves belong in a ring (#106). Corundum is Al2O3: materials may want it as a gem row. Until then unobtainable in survival
+quark,quark:*corundum*,"Corundum crystals, panes and lamps",block,2,"Mined from crystal pockets world generation places, one colour per climate; clusters grow on the blocks",exile:workbench,construction,10,worldgen,datapack,,"exile-ores (#949), y 0-48: red badlands, orange savanna, yellow desert, green jungle, blue ocean, indigo forest, violet mountains, white snowy, black swamp. Quark's own placement stays off (dimensions list empty). A decor crystal for rockhounding; nothing in the pack uses alumina (materials.md)"
 quark,quark:*_boat,Boats and chest boats of Quark woods,item,0,Planks at the carpentry bench (same as the vanilla boat),exile:carpentry_bench,construction,1,keep,none,,Wood family members; act raised to the wood's act below
 quark,quark:azalea_*,Azalea wood family,block,0,Azalea trees (Quark replaces the azalea tree log); the carpentry bench,exile:carpentry_bench,logging,1,keep,none,,"Wood family: logs, planks, stairs, slab, fence, gate, door, trapdoor, button, plate, signs, boat. Every Compat completes other mods' sets"
 quark,quark:stripped_azalea_*,Stripped azalea,block,0,Azalea logs,exile:carpentry_bench,logging,1,keep,none,,
@@ -237,7 +237,7 @@ quark,mechanic:quark_diamond_repair,Diamond repair,mechanic,-,Off,,,,cut,config,
 quark,mechanic:quark_elytra_tweaks,Elytra tweaks,mechanic,-,"Off (Better Elytra Rocket, Campfires Boost Elytra)",,,,cut,config,Exile Tinkers wings,
 quark,mechanic:quark_fairy_rings,Fairy rings,mechanic,-,Off: they place ores,,,,cut,config,datapacks/exile-ores,
 quark,mechanic:quark_big_stone_clusters,Big stone clusters,mechanic,-,Off,,,,cut,config,world generation (#106),
-quark,mechanic:quark_new_stone_types_generation,New stone types generation,mechanic,0,"Stones kept, generation off",,,,hook,config,"world generation places jasper, shale, permafrost and corundum (#106)",Cluster counts 0; corundum and permafrost dimension lists empty
+quark,mechanic:quark_new_stone_types_generation,New stone types generation,mechanic,0,"Stones kept, generation off",,,,config,config,"exile-ores places jasper, shale, permafrost and corundum (#949)",Cluster counts 0; corundum and permafrost dimension lists empty
 quark,mechanic:quark_fallen_logs,Fallen logs,mechanic,0,World decoration (fallen and hollow logs),,,,keep,none,,Kept as a small world touch; world generation to judge it on the tour
 quark,mechanic:quark_glimmering_weald,Glimmering weald,mechanic,1,Underground biome (Biolith),,,,keep,none,,Cave biome with glow shrooms (dtquark); world generation to place it in the rings
 quark,mechanic:quark_spiral_spires,Spiral spires,mechanic,8,End decoration,,,,config,config,,Renewable Myalite off

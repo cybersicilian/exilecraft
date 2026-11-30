@@ -2731,3 +2731,10 @@ the measure of success is the curve.
    copies it; Ars' Glide glyph and Goety's flying focus take it. The wings modifier takes one wing membrane between
    two phantom membranes and two cobalt (it was five phantom membranes and cobalt, Act 5): Tinkers wings are Act 8,
    as the gear ledger says, and the membrane is that act's one verb, flight. Ian to confirm Act 8 wings.
+
+## Corundum placed for rockhounding (#949, 30 Nov 2026)
+
+1. **Placed, not cut.** Nothing in the pack uses alumina, so corundum could have been cut; it is placed instead as a
+   decor crystal to collect (Ian wants rockhounding). Small pockets in the stone layer (y 0-48, size 10, one a chunk),
+   one colour per climate so the set takes travel: red badlands, orange savanna, yellow desert, green jungle, blue
+   ocean, indigo forest, violet mountains, white snowy, black swamp. The blocks grow their clusters as Quark's do.

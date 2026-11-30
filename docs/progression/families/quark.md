@@ -89,6 +89,10 @@ potion mixing (alchemy); Simple Harvest (RightClickHarvest).
      `create:limestone`) are off in exile-ores.
    - Where: `datapacks/exile-world` or `datapacks/exile-ores`, the act rings (#106).
    - Done when: each is placed (or explicitly cut) and the Exile Lens tour shows it.
+   - Landed (#949): `datapacks/tools/gen_ores.py` STONES places limestone (overworld), jasper (badlands), shale
+     (taiga) and permafrost (snowy), and corundum as small crystal pockets, one colour per climate (red badlands,
+     orange savanna, yellow desert, green jungle, blue ocean, indigo forest, violet mountains, white snowy, black
+     swamp; y 0-48). `check_datapacks.py` counts each block placed once. The Exile Lens tour is still to look.
 
 (The first pass's third hook, bookshelf tags, is closed: materials put `quark:*_bookshelf` in `#c:bookshelves`, which
 reaches `#minecraft:enchantment_power_provider` through Quark's own tag.)

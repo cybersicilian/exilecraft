@@ -313,6 +313,105 @@
       "count": 3,
       "biomes": "#c:is_snowy",
       "requires_mod": "quark"
+    },
+    {
+      "name": "red_corundum",
+      "act": 2,
+      "block": "quark:red_corundum",
+      "min_y": 0,
+      "max_y": 48,
+      "size": 10,
+      "count": 1,
+      "biomes": "#minecraft:is_badlands",
+      "requires_mod": "quark"
+    },
+    {
+      "name": "orange_corundum",
+      "act": 2,
+      "block": "quark:orange_corundum",
+      "min_y": 0,
+      "max_y": 48,
+      "size": 10,
+      "count": 1,
+      "biomes": "#minecraft:is_savanna",
+      "requires_mod": "quark"
+    },
+    {
+      "name": "yellow_corundum",
+      "act": 2,
+      "block": "quark:yellow_corundum",
+      "min_y": 0,
+      "max_y": 48,
+      "size": 10,
+      "count": 1,
+      "biomes": "#c:is_desert",
+      "requires_mod": "quark"
+    },
+    {
+      "name": "green_corundum",
+      "act": 2,
+      "block": "quark:green_corundum",
+      "min_y": 0,
+      "max_y": 48,
+      "size": 10,
+      "count": 1,
+      "biomes": "#minecraft:is_jungle",
+      "requires_mod": "quark"
+    },
+    {
+      "name": "blue_corundum",
+      "act": 2,
+      "block": "quark:blue_corundum",
+      "min_y": 0,
+      "max_y": 48,
+      "size": 10,
+      "count": 1,
+      "biomes": "#minecraft:is_ocean",
+      "requires_mod": "quark"
+    },
+    {
+      "name": "indigo_corundum",
+      "act": 2,
+      "block": "quark:indigo_corundum",
+      "min_y": 0,
+      "max_y": 48,
+      "size": 10,
+      "count": 1,
+      "biomes": "#minecraft:is_forest",
+      "requires_mod": "quark"
+    },
+    {
+      "name": "violet_corundum",
+      "act": 2,
+      "block": "quark:violet_corundum",
+      "min_y": 0,
+      "max_y": 48,
+      "size": 10,
+      "count": 1,
+      "biomes": "#minecraft:is_mountain",
+      "requires_mod": "quark"
+    },
+    {
+      "name": "white_corundum",
+      "act": 2,
+      "block": "quark:white_corundum",
+      "min_y": 0,
+      "max_y": 48,
+      "size": 10,
+      "count": 1,
+      "biomes": "#c:is_snowy",
+      "requires_mod": "quark"
+    },
+    {
+      "name": "black_corundum",
+      "act": 2,
+      "block": "quark:black_corundum",
+      "min_y": 0,
+      "max_y": 48,
+      "size": 10,
+      "count": 1,
+      "biomes": "#c:is_swamp",
+      "requires_mod": "quark"
     }
   ],
   "removed_vanilla_features": [

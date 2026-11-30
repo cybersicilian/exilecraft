@@ -68,6 +68,12 @@ STONES = [
  ("shale",     0, "quark:shale",      0, 96, 48, 2, "#minecraft:is_taiga", "quark"),
  ("permafrost",0, "quark:permafrost", 48, 160, 48, 3, "#c:is_snowy", "quark"),
 ]
+# Quark's corundum (#949): its own generation is off. Small crystal pockets in the stone layer, one colour per climate,
+# so a rockhound travels for the set. The blocks grow their clusters as Quark's do; waxing stops that.
+CORUNDUM = [("red", "#minecraft:is_badlands"), ("orange", "#minecraft:is_savanna"), ("yellow", "#c:is_desert"),
+            ("green", "#minecraft:is_jungle"), ("blue", "#minecraft:is_ocean"), ("indigo", "#minecraft:is_forest"),
+            ("violet", "#minecraft:is_mountain"), ("white", "#c:is_snowy"), ("black", "#c:is_swamp")]
+STONES += [(f"{c}_corundum", 2, f"quark:{c}_corundum", 0, 48, 10, 1, biomes, "quark") for c, biomes in CORUNDUM]
 for name, act, block, lo, hi, size, count, biomes, cond in STONES:
     c = [{"type": "neoforge:mod_loaded", "modid": cond}]
     w(f"exile_ores/worldgen/configured_feature/{name}.json", {"neoforge:conditions": c, "type": "minecraft:ore", "config": {
