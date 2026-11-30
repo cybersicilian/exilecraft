@@ -3,6 +3,9 @@
   "ingredient": {
     "tag": "c:sandstone/blocks"
   },
-  "result": "goety:siltstone",
+  "result": {
+    "count": 1,
+    "id": "goety:siltstone"
+  },
   "type": "goety:cursed_infuser_recipes"
 }

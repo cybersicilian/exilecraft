@@ -52,7 +52,7 @@ def mods_toml(z):
 
 def loadjson(z, n):
     try:
-        return json.loads(z.read(n).decode("utf-8", "replace"))
+        return json.loads(z.read(n).decode("utf-8-sig", "replace"))  # -sig: some jars (Goety) write a BOM
     except Exception:
         return None
 
@@ -85,9 +85,13 @@ def index(z, out, src):
         if len(p) >= 4 and p[0] == "data" and n.endswith(".json"):
             ns, kind = p[1], p[2]
             rid = ns + ":" + "/".join(p[3:])[:-5]
-            if kind in ("recipe", "recipes"):
+            if kind in ("recipes", "loot_tables", "advancements"):
+                # 1.20's plural folders. 1.21 loads only recipe/, loot_table/ and advancement/, so these files are
+                # dead; a jar that ships both trees (Goety 3.2.3) would otherwise have its live files overwritten
+                out["legacy_data"] = out.get("legacy_data", 0) + 1
+            elif kind == "recipe":
                 out.setdefault("recipes", {})[rid] = loadjson(z, n)
-            elif kind in ("loot_table", "loot_tables"):
+            elif kind == "loot_table":
                 out.setdefault("loot_tables", {})[rid] = loadjson(z, n)
             elif kind == "tags":
                 d = loadjson(z, n) or {}
@@ -95,7 +99,7 @@ def index(z, out, src):
                 out.setdefault("tags", {})[tid] = d.get("values", [])
             elif kind == "worldgen" or (ns == "neoforge" and kind in ("biome_modifier",)) or kind in ("neoforge", "forge") or kind == "structure":
                 out.setdefault("worldgen", {})[kind + "/" + rid] = loadjson(z, n)
-            elif kind in ("advancement", "advancements"):
+            elif kind == "advancement":
                 out["advancements"] = out.get("advancements", 0) + 1
             elif kind in ("data_maps",):
                 out.setdefault("data_maps", {})[rid] = loadjson(z, n)

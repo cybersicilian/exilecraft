@@ -20,24 +20,78 @@
     "chipped:tile_windowed_spruce_door",
     "chipped:tiled_spruce_door",
     "chipped:windowed_spruce_door",
-    "mcwdoors:spruce_bamboo_door",
-    "mcwdoors:spruce_bark_glass_door",
-    "mcwdoors:spruce_barn_door",
-    "mcwdoors:spruce_barn_glass_door",
-    "mcwdoors:spruce_classic_door",
-    "mcwdoors:spruce_four_panel_door",
-    "mcwdoors:spruce_japanese2_door",
-    "mcwdoors:spruce_japanese_door",
-    "mcwdoors:spruce_modern_door",
-    "mcwdoors:spruce_mystic_door",
-    "mcwdoors:spruce_nether_door",
-    "mcwdoors:spruce_stable_door",
-    "mcwdoors:spruce_stable_head_door",
-    "mcwdoors:spruce_swamp_door",
-    "mcwdoors:spruce_tropical_door",
-    "mcwdoors:spruce_waffle_door",
-    "mcwdoors:spruce_western_door",
-    "mcwdoors:spruce_whispering_door",
+    {
+      "id": "mcwdoors:spruce_bamboo_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_bark_glass_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_barn_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_barn_glass_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_classic_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_four_panel_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_japanese2_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_japanese_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_modern_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_mystic_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_nether_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_stable_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_stable_head_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_swamp_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_tropical_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_waffle_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_western_door",
+      "required": false
+    },
+    {
+      "id": "mcwdoors:spruce_whispering_door",
+      "required": false
+    },
     "minecraft:spruce_door"
   ]
 }

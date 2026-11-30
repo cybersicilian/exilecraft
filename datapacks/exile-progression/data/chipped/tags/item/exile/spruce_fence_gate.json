@@ -1,9 +1,18 @@
 {
   "replace": true,
   "values": [
-    "mcwfences:spruce_curved_gate",
-    "mcwfences:spruce_highley_gate",
-    "mcwfences:spruce_pyramid_gate",
+    {
+      "id": "mcwfences:spruce_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:spruce_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:spruce_pyramid_gate",
+      "required": false
+    },
     "minecraft:spruce_fence_gate"
   ]
 }

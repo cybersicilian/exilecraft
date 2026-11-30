@@ -38,11 +38,13 @@
     }
   ],
   "reagent": {
-    "type": "neoforge:components",
-    "items": "goety:unholy_blood",
     "components": {
       "minecraft:custom_data": "{Pure:1b}"
-    }
+    },
+    "items": [
+      "goety:unholy_blood"
+    ],
+    "type": "neoforge:components"
   },
   "result": {
     "count": 4,

@@ -7,7 +7,7 @@
       "tag": "c:storage_blocks/coal"
     },
     "d": {
-      "item": "minecraft:dispenser"
+      "item": "create:deployer"
     },
     "e": {
       "item": "goety:ignite_focus"

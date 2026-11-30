@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "furniture:jungle_shutter",
-    "mcwwindows:jungle_louvered_shutter",
-    "mcwwindows:jungle_shutter"
+    {
+      "id": "furniture:jungle_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:jungle_louvered_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:jungle_shutter",
+      "required": false
+    }
   ]
 }

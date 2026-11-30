@@ -1,30 +1,42 @@
 {
   "replace": true,
   "values": [
-    "andesite",
+    {
+      "id": "andesite",
+      "required": false
+    },
     "chipped:andesite_mini_tiles",
     "chipped:andesite_pillar_top",
     "chipped:andesite_scales",
     "chipped:angry_andesite",
     "chipped:blank_andesite_carving",
+    "chipped:bordered_andesite",
+    "chipped:brick_bordered_andesite",
     "chipped:carved_andesite",
     "chipped:checkered_andesite_tiles",
     "chipped:cracked_disordered_andesite_bricks",
     "chipped:cracked_flat_andesite_tiles",
     "chipped:creeper_andesite_carving",
     "chipped:crying_andesite",
+    "chipped:curly_andesite_pillar",
+    "chipped:cut_andesite_column",
     "chipped:cut_blank_andesite",
-    "chipped:glad_andesite",
     "chipped:duh_andesite",
+    "chipped:edged_andesite_bricks",
     "chipped:engraved_andesite",
     "chipped:eroded_andesite",
     "chipped:etched_andesite_bricks",
+    "chipped:fine_andesite_pillar",
     "chipped:flat_andesite_tiles",
+    "chipped:glad_andesite",
     "chipped:inlayed_andesite",
     "chipped:inscribed_andesite",
     "chipped:layed_andesite_bricks",
     "chipped:loded_andesite",
+    "chipped:massive_andesite_bricks",
     "chipped:offset_andesite_bricks",
+    "chipped:ornate_andesite_pillar",
+    "chipped:overlapping_andesite_tiles",
     "chipped:pillar_andesite_bricks",
     "chipped:prismal_andesite_remnants",
     "chipped:rough_andesite",
@@ -32,14 +44,20 @@
     "chipped:runic_carved_andesite",
     "chipped:sad_andesite",
     "chipped:sanded_andesite",
+    "chipped:simple_andesite_pillar",
+    "chipped:smooth_andesite_column",
     "chipped:smooth_inlayed_andesite",
     "chipped:smooth_ringed_andesite",
     "chipped:smoothed_double_inlayed_andesite",
     "chipped:spider_andesite_carving",
     "chipped:spiraled_andesite",
     "chipped:stacked_andesite_bricks",
+    "chipped:thick_inlayed_andesite",
     "chipped:tiled_andesite",
+    "chipped:tiled_andesite_column",
+    "chipped:tiled_bordered_andesite",
     "chipped:tiny_andesite_bricks",
+    "chipped:tiny_brick_bordered_andesite",
     "chipped:tiny_layered_andesite_bricks",
     "chipped:tiny_layered_andesite_slabs",
     "chipped:trodden_andesite",
@@ -47,29 +65,41 @@
     "chipped:vertical_cut_andesite",
     "chipped:vertical_disordered_andesite_bricks",
     "chipped:weathered_andesite",
-    "chipped:bordered_andesite",
-    "chipped:brick_bordered_andesite",
-    "chipped:cut_andesite_column",
-    "chipped:edged_andesite_bricks",
-    "chipped:overlapping_andesite_tiles",
-    "chipped:smooth_andesite_column",
-    "chipped:thick_inlayed_andesite",
-    "chipped:tiled_andesite_column",
-    "chipped:tiled_bordered_andesite",
-    "chipped:tiny_brick_bordered_andesite",
-    "chipped:curly_andesite_pillar",
-    "chipped:fine_andesite_pillar",
-    "chipped:ornate_andesite_pillar",
-    "chipped:simple_andesite_pillar",
-    "chipped:massive_andesite_bricks",
-    "stoneworks:andesite_pavers",
-    "stoneworks:andesite_plates",
-    "stoneworks:andesite_shingles",
-    "stoneworks:chiseled_andesite",
-    "stoneworks:cobbled_andesite",
-    "stoneworks:cracked_andesite_bricks",
-    "stoneworks:cracked_andesite_tiles",
-    "stoneworks:mossy_andesite_bricks",
-    "stoneworks:mossy_cobbled_andesite"
+    {
+      "id": "stoneworks:andesite_pavers",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_plates",
+      "required": false
+    },
+    {
+      "id": "stoneworks:andesite_shingles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:chiseled_andesite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cobbled_andesite",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:cracked_andesite_tiles",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_andesite_bricks",
+      "required": false
+    },
+    {
+      "id": "stoneworks:mossy_cobbled_andesite",
+      "required": false
+    }
   ]
 }

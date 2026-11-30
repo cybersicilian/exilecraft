@@ -4,6 +4,9 @@
   "ingredient": {
     "tag": "c:obsidians"
   },
-  "result": "goety:crypt_stone",
+  "result": {
+    "count": 1,
+    "id": "goety:crypt_stone"
+  },
   "type": "goety:cursed_infuser_recipes"
 }

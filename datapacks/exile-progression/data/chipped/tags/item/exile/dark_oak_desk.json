@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "furniture:dark_oak_desk",
-    "handcrafted:dark_oak_desk"
+    {
+      "id": "furniture:dark_oak_desk",
+      "required": false
+    },
+    {
+      "id": "handcrafted:dark_oak_desk",
+      "required": false
+    }
   ]
 }

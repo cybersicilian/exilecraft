@@ -1,11 +1,26 @@
 {
   "replace": true,
   "values": [
-    "mcwstairs:jungle_bulk_stairs",
-    "mcwstairs:jungle_compact_stairs",
-    "mcwstairs:jungle_loft_stairs",
-    "mcwstairs:jungle_skyline_stairs",
-    "mcwstairs:jungle_terrace_stairs",
+    {
+      "id": "mcwstairs:jungle_bulk_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:jungle_compact_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:jungle_loft_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:jungle_skyline_stairs",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:jungle_terrace_stairs",
+      "required": false
+    },
     "minecraft:jungle_stairs"
   ]
 }

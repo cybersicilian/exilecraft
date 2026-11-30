@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "candlelight:bamboo_counter",
-    "handcrafted:bamboo_counter"
+    {
+      "id": "candlelight:bamboo_counter",
+      "required": false
+    },
+    {
+      "id": "handcrafted:bamboo_counter",
+      "required": false
+    }
   ]
 }

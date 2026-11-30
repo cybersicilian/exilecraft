@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "candlelight:birch_shelf",
-    "dustydecorations:birch_large_shelf",
-    "handcrafted:birch_shelf"
+    {
+      "id": "candlelight:birch_shelf",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:birch_large_shelf",
+      "required": false
+    },
+    {
+      "id": "handcrafted:birch_shelf",
+      "required": false
+    }
   ]
 }

@@ -1,9 +1,18 @@
 {
   "replace": true,
   "values": [
-    "mcwfences:jungle_curved_gate",
-    "mcwfences:jungle_highley_gate",
-    "mcwfences:jungle_pyramid_gate",
+    {
+      "id": "mcwfences:jungle_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:jungle_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:jungle_pyramid_gate",
+      "required": false
+    },
     "minecraft:jungle_fence_gate"
   ]
 }

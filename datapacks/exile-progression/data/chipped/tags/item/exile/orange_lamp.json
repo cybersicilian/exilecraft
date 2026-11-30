@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "furniture:lamp_orange",
-    "mcwlights:orange_lamp",
-    "mcwlights:orange_paper_lamp"
+    {
+      "id": "furniture:lamp_orange",
+      "required": false
+    },
+    {
+      "id": "mcwlights:orange_lamp",
+      "required": false
+    },
+    {
+      "id": "mcwlights:orange_paper_lamp",
+      "required": false
+    }
   ]
 }

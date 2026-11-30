@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:holiday_ornaments",
-    "mcwholidays:red_ornament"
+    {
+      "id": "dustydecorations:holiday_ornaments",
+      "required": false
+    },
+    {
+      "id": "mcwholidays:red_ornament",
+      "required": false
+    }
   ]
 }

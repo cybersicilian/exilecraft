@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:cowhide_rug",
-    "dustydecorations:mooshroom_cowhide_rug"
+    {
+      "id": "dustydecorations:cowhide_rug",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:mooshroom_cowhide_rug",
+      "required": false
+    }
   ]
 }

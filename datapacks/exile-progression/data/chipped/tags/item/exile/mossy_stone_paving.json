@@ -1,9 +1,21 @@
 {
   "replace": true,
   "values": [
-    "mcwpaths:mossy_stone_crystal_floor",
-    "mcwpaths:mossy_stone_flagstone",
-    "mcwpaths:mossy_stone_running_bond",
-    "mcwpaths:mossy_stone_windmill_weave"
+    {
+      "id": "mcwpaths:mossy_stone_crystal_floor",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_flagstone",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_running_bond",
+      "required": false
+    },
+    {
+      "id": "mcwpaths:mossy_stone_windmill_weave",
+      "required": false
+    }
   ]
 }

@@ -24,21 +24,66 @@
     "chipped:warted_birch_trapdoor",
     "chipped:windowed_birch_trapdoor",
     "chipped:woven_birch_trapdoor",
-    "mcwtrpdoors:birch_bamboo_trapdoor",
-    "mcwtrpdoors:birch_bark_trapdoor",
-    "mcwtrpdoors:birch_barn_trapdoor",
-    "mcwtrpdoors:birch_barrel_trapdoor",
-    "mcwtrpdoors:birch_beach_trapdoor",
-    "mcwtrpdoors:birch_blossom_trapdoor",
-    "mcwtrpdoors:birch_cottage_trapdoor",
-    "mcwtrpdoors:birch_four_panel_trapdoor",
-    "mcwtrpdoors:birch_glass_trapdoor",
-    "mcwtrpdoors:birch_mystic_trapdoor",
-    "mcwtrpdoors:birch_paper_trapdoor",
-    "mcwtrpdoors:birch_ranch_trapdoor",
-    "mcwtrpdoors:birch_swamp_trapdoor",
-    "mcwtrpdoors:birch_tropical_trapdoor",
-    "mcwtrpdoors:birch_whispering_trapdoor",
+    {
+      "id": "mcwtrpdoors:birch_bamboo_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_bark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_barn_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_barrel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_beach_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_blossom_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_cottage_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_four_panel_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_glass_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_mystic_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_paper_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_ranch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_swamp_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_tropical_trapdoor",
+      "required": false
+    },
+    {
+      "id": "mcwtrpdoors:birch_whispering_trapdoor",
+      "required": false
+    },
     "minecraft:birch_trapdoor"
   ]
 }

@@ -1,9 +1,18 @@
 {
   "replace": true,
   "values": [
-    "mcwfences:bamboo_curved_gate",
-    "mcwfences:bamboo_highley_gate",
-    "mcwfences:bamboo_pyramid_gate",
+    {
+      "id": "mcwfences:bamboo_curved_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_highley_gate",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_pyramid_gate",
+      "required": false
+    },
     "minecraft:bamboo_fence_gate"
   ]
 }

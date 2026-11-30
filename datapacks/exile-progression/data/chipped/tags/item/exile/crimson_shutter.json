@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "mcwwindows:crimson_louvered_shutter",
-    "mcwwindows:crimson_shutter"
+    {
+      "id": "mcwwindows:crimson_louvered_shutter",
+      "required": false
+    },
+    {
+      "id": "mcwwindows:crimson_shutter",
+      "required": false
+    }
   ]
 }

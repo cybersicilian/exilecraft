@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:oak_banister",
-    "hearth_and_timber:oak_railing",
-    "mcwstairs:oak_railing"
+    {
+      "id": "dustydecorations:oak_banister",
+      "required": false
+    },
+    {
+      "id": "hearth_and_timber:oak_railing",
+      "required": false
+    },
+    {
+      "id": "mcwstairs:oak_railing",
+      "required": false
+    }
   ]
 }

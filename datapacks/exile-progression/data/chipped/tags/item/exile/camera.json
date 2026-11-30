@@ -1,7 +1,13 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:camera",
-    "dustydecorations:movie_camera"
+    {
+      "id": "dustydecorations:camera",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:movie_camera",
+      "required": false
+    }
   ]
 }

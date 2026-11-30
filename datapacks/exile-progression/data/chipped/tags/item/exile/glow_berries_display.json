@@ -1,8 +1,17 @@
 {
   "replace": true,
   "values": [
-    "dustydecorations:glow_berries_barrel",
-    "dustydecorations:glow_berries_wicker_basket",
-    "quark:glowberry_sack"
+    {
+      "id": "dustydecorations:glow_berries_barrel",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:glow_berries_wicker_basket",
+      "required": false
+    },
+    {
+      "id": "quark:glowberry_sack",
+      "required": false
+    }
   ]
 }
