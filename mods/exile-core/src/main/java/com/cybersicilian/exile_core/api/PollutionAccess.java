@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_core.api;
 
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
@@ -33,6 +34,13 @@ public interface PollutionAccess {
     /** Raid evolution, 0 to 1, from {@link #cumulative}: Factorio's evolution, read by Legends' raid pressure. */
     double evolution(Level level);
 
+    /**
+     * What a raid on the smoke goes for (Factorio's attack groups, #1146): in the dirtiest chunk within
+     * {@code chunkRadius} of {@code center}'s, its strongest emitter, else the chunk's middle on the surface. Empty
+     * when every chunk in reach is clean.
+     */
+    Optional<BlockPos> polluter(Level level, BlockPos center, int chunkRadius);
+
     /** Garbage heaps (blocks in {@code #c:garbage}) in the loaded part of the box from {@code min} to {@code max}, inclusive. */
     int garbageIn(Level level, BlockPos min, BlockPos max);
 
@@ -51,6 +59,8 @@ public interface PollutionAccess {
         public double cumulative(Level l) { return 0; }
 
         public double evolution(Level l) { return 0; }
+
+        public Optional<BlockPos> polluter(Level l, BlockPos c, int r) { return Optional.empty(); }
 
         public int garbageIn(Level l, BlockPos a, BlockPos b) { return 0; }
     };

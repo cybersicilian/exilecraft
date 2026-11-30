@@ -1,5 +1,5 @@
 {
-  "_comment": "Air pollution (design bible: Finite world, Pollution). params: step_seconds is how often the model steps; half_life_seconds how long air takes to halve; spread the share of a chunk's air that drifts to its four neighbours each step; prune drops chunks below it; clean and heavy bound the 0..1 pressure curve (air at or below clean is 0, at or above heavy is 1); min_crop_growth is the crop growth multiplier at full pressure. emitters: per_minute air added to the block's chunk while 'when' holds (property=value, | for alternatives; none means always). Negative scrubs. Only block entities are scanned. A single lit furnace holds a chunk near 43 air (pressure 0.06); ten hold it near 430 (heavy). absorbers (#1115): air per minute a chunk wholly topped by that surface takes out, sampled at 16 columns (top block by the motion-blocking heightmap, so leaves and water count) and averaged; a block id beats a tag, the first tag listed wins, and a surface with no row takes absorb_default. Leaves 1.5 soak most of one furnace (2 per minute); ten furnaces outrun any land. evolution_half is the level's cumulative emission at which raid evolution reaches 0.5 (1 - 0.5^(total/half)); it only rises.",
+  "_comment": "Air pollution (design bible: Finite world, Pollution). params: step_seconds is how often the model steps; half_life_seconds how long air takes to halve; spread the share of a chunk's air that drifts to its four neighbours each step; prune drops chunks below it; clean and heavy bound the 0..1 pressure curve (air at or below clean is 0, at or above heavy is 1); min_crop_growth is the crop growth multiplier at full pressure. emitters: per_minute air added to the block's chunk while 'when' holds (property=value, | for alternatives; none means always). Negative scrubs. Only block entities are scanned. A single lit furnace holds a chunk near 43 air (pressure 0.06); ten hold it near 430 (heavy). absorbers (#1115): air per minute a chunk wholly topped by that surface takes out, sampled at 16 columns (top block by the motion-blocking heightmap, so leaves and water count) and averaged; a block id beats a tag, the first tag listed wins, and a surface with no row takes absorb_default. Leaves 1.5 soak most of one furnace (2 per minute); ten furnaces outrun any land. evolution_half is the level's cumulative emission at which raid evolution reaches 0.5 (1 - 0.5^(total/half)); it only rises. wither_pressure and wither_columns (#1146): where a chunk's pressure is at least wither_pressure, each step tries wither_columns random columns and turns a leaf on top (and the leaves just under it) into its withered block from a 'withers' map (minetorio.json); with no withers rows nothing withers. A file with 'requires': [mod ids] is skipped unless every one is loaded.",
   "params": {
     "step_seconds": 30,
     "half_life_seconds": 900,
@@ -9,7 +9,9 @@
     "heavy": 400,
     "min_crop_growth": 0.25,
     "absorb_default": 0.02,
-    "evolution_half": 20000
+    "evolution_half": 20000,
+    "wither_pressure": 0.5,
+    "wither_columns": 4
   },
   "absorbers": {
     "#minecraft:leaves": 1.5,

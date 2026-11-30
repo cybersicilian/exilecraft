@@ -23,6 +23,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.neoforged.fml.ModList;
 
 /**
  * Emitters, scrubbers and the model parameters, from {@code data/<ns>/exile/pollution/*.json}:
@@ -40,6 +41,11 @@ import net.minecraft.world.level.block.state.properties.Property;
  * per minute a chunk wholly of that surface takes out; a surface block with no row takes {@code absorb_default}. A
  * block id wins over a tag; among tags the first listed wins. {@code evolution_half} is the level's cumulative
  * emission at which raid evolution reaches 0.5 (exile-rules' {@code AirEvolution}).
+ *
+ * <p>Withering (#1146): {@code "withers": { "minecraft:oak_leaves": "minetorio:withered_oak_leaves" }} is the block a
+ * leaf turns into on top of a chunk whose pressure is at least {@code wither_pressure}; {@code wither_columns} random
+ * columns a step are tried in each such chunk. A row naming a block that isn't registered is dropped, and a file whose
+ * {@code "requires": ["modid"]} names a mod that isn't loaded is skipped whole, so another mod's rows wait for it.
  */
 public final class PollutionTable extends SimpleJsonResourceReloadListener {
     public static final PollutionTable INSTANCE = new PollutionTable();
@@ -69,6 +75,9 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
     private volatile List<Map.Entry<TagKey<Block>, Double>> absorbTag = List.of();
     private volatile double absorbDefault = 0.02;
     private volatile double evolutionHalf = 20000;
+    private volatile Map<Block, BlockState> withered = Map.of();
+    private volatile double witherPressure = 0.5;
+    private volatile int witherColumns = 4;
 
     private PollutionTable() { super(new Gson(), "exile/pollution"); }
 
@@ -78,6 +87,19 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
 
     /** The cumulative emission at which raid evolution reaches 0.5. */
     public double evolutionHalf() { return evolutionHalf; }
+
+    /** Whether any leaf withers at all (some {@code withers} row resolved). */
+    public boolean withers() { return !withered.isEmpty(); }
+
+    /** The pressure (0 to 1) at or over which a chunk's top leaves wither. */
+    public double witherPressure() { return witherPressure; }
+
+    /** Random columns tried per withering chunk and step. */
+    public int witherColumns() { return witherColumns; }
+
+    /** What this block withers into, or null if it doesn't. */
+    @Nullable
+    public BlockState withered(BlockState state) { return withered.get(state.getBlock()); }
 
     /** Air per minute absorbed by a surface with no row, and by a chunk never sampled. */
     public double absorbDefault() { return absorbDefault; }
@@ -103,13 +125,27 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
         Map<TagKey<Block>, Row> tags = new HashMap<>();
         Map<ResourceLocation, Double> absorbBlocks = new HashMap<>();
         Map<TagKey<Block>, Double> absorbTags = new LinkedHashMap<>();
+        Map<Block, BlockState> wither = new HashMap<>();
         double[] p = {model.halfLifeSeconds(), model.stepSeconds(), model.spread(), model.prune(),
-                effects.clean(), effects.heavy(), effects.minCropGrowth(), absorbDefault, evolutionHalf};
+                effects.clean(), effects.heavy(), effects.minCropGrowth(), absorbDefault, evolutionHalf, witherPressure,
+                witherColumns};
         String[] names = {"half_life_seconds", "step_seconds", "spread", "prune", "clean", "heavy", "min_crop_growth",
-                "absorb_default", "evolution_half"};
+                "absorb_default", "evolution_half", "wither_pressure", "wither_columns"};
         files.forEach((file, json) -> {
             try {
                 JsonObject root = json.getAsJsonObject();
+                if (root.has("requires")) {
+                    for (JsonElement mod : GsonHelper.getAsJsonArray(root, "requires")) {
+                        if (!ModList.get().isLoaded(mod.getAsString())) return;
+                    }
+                }
+                if (root.has("withers")) {
+                    for (Map.Entry<String, JsonElement> e : GsonHelper.getAsJsonObject(root, "withers").entrySet()) {
+                        var from = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(e.getKey()));
+                        var to = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(e.getValue().getAsString()));
+                        if (from.isPresent() && to.isPresent()) wither.put(from.get(), to.get().defaultBlockState());
+                    }
+                }
                 if (root.has("params")) {
                     JsonObject o = GsonHelper.getAsJsonObject(root, "params");
                     for (int i = 0; i < names.length; i++) if (o.has(names[i])) p[i] = GsonHelper.getAsDouble(o, names[i]);
@@ -142,12 +178,15 @@ public final class PollutionTable extends SimpleJsonResourceReloadListener {
         effects = new AirEffects(p[4], p[5], p[6]);
         absorbDefault = Math.max(0, p[7]);
         evolutionHalf = p[8];
+        witherPressure = p[9];
+        witherColumns = (int) Math.max(0, p[10]);
+        withered = Map.copyOf(wither);
         byBlock = Map.copyOf(blocks);
         byTag = List.copyOf(new ArrayList<>(tags.entrySet()));
         absorbBlock = Map.copyOf(absorbBlocks);
         absorbTag = List.copyOf(new ArrayList<>(absorbTags.entrySet()));
-        ExileCore.LOGGER.info("Exile Core: {} pollution emitters and {} tags, {} absorbers, step {} s", byBlock.size(), byTag.size(),
-                absorbBlock.size() + absorbTag.size(), model.stepSeconds());
+        ExileCore.LOGGER.info("Exile Core: {} pollution emitters and {} tags, {} absorbers, {} withering leaves, step {} s",
+                byBlock.size(), byTag.size(), absorbBlock.size() + absorbTag.size(), withered.size(), model.stepSeconds());
     }
 
     private static Map<String, List<String>> when(JsonObject row) {

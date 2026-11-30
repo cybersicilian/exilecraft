@@ -7,13 +7,17 @@ import com.cybersicilian.exile_core.api.PollutionAccess;
 import com.cybersicilian.exile_core.garbage.GarbageRegistry;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -23,7 +27,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * entities whose block has a row in {@link PollutionTable}; the loaded chunks are tracked from the chunk load and
  * unload events, so a step reads only each loaded chunk's block entities, never every block. Land absorption samples
  * sixteen surface columns of each polluted loaded chunk per step ({@link LandAbsorption}); an unloaded chunk keeps its
- * last sampled rate, or the table's default if it was never sampled.
+ * last sampled rate, or the table's default if it was never sampled. Heavy air withers leaves the same way, by a few
+ * random columns per chunk and step ({@link #wither}).
  */
 public final class PollutionService implements PollutionAccess {
     public static final PollutionService INSTANCE = new PollutionService();
@@ -31,6 +36,9 @@ public final class PollutionService implements PollutionAccess {
     private final Map<ResourceKey<Level>, Map<Long, LevelChunk>> loaded = new ConcurrentHashMap<>();
     /** Last sampled land rate (air per minute) of chunks that hold air, per level. */
     private final Map<ResourceKey<Level>, Map<Long, Double>> land = new ConcurrentHashMap<>();
+
+    /** How many leaves down from the top of a column one withering reaches (a crown's top layers, not the tree). */
+    private static final int WITHER_DEPTH = 4;
 
     private PollutionService() {}
 
@@ -90,6 +98,35 @@ public final class PollutionService implements PollutionAccess {
         Map<Long, Double> rates = land.get(level.dimension());
         if (rates != null) rates.keySet().retainAll(next.keySet());
         data.set(next);
+        wither(level, next);
+    }
+
+    /**
+     * Heavy air withers leaves (#1146, MineTorio's tree-killing done by our air): in each loaded chunk at or over the
+     * table's wither line, {@code wither_columns} random columns are read, and a leaf on top turns into its withered
+     * block, with the leaves under it down to {@link #WITHER_DEPTH}. Sampled, never ticked per block; neighbours get
+     * no shape update, so a withered crown doesn't make the rest of the tree decay. With no {@code withers} rows (the
+     * withered blocks' mod absent) it does nothing.
+     */
+    void wither(ServerLevel level, Map<Long, Double> air) {
+        PollutionTable table = PollutionTable.INSTANCE;
+        Map<Long, LevelChunk> chunks = loaded.get(level.dimension());
+        if (!table.withers() || chunks == null) return;
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (Map.Entry<Long, Double> e : air.entrySet()) {
+            LevelChunk c = chunks.get(e.getKey());
+            if (c == null || table.effects().pressure(e.getValue()) < table.witherPressure()
+                    || !level.shouldTickBlocksAt(e.getKey())) continue;
+            for (int i = 0; i < table.witherColumns(); i++) {
+                int ox = level.random.nextInt(16), oz = level.random.nextInt(16);
+                pos.set(c.getPos().getBlockX(ox), c.getHeight(Heightmap.Types.MOTION_BLOCKING, ox, oz), c.getPos().getBlockZ(oz));
+                for (int n = 0; n < WITHER_DEPTH; n++, pos.move(Direction.DOWN)) {
+                    BlockState dead = table.withered(c.getBlockState(pos));
+                    if (dead == null) break;
+                    level.setBlock(pos, dead, Block.UPDATE_CLIENTS);
+                }
+            }
+        }
     }
 
     /**
@@ -151,6 +188,42 @@ public final class PollutionService implements PollutionAccess {
 
     @Override
     public double evolution(Level level) { return AirEvolution.of(cumulative(level), PollutionTable.INSTANCE.evolutionHalf()); }
+
+    @Override
+    public Optional<BlockPos> polluter(Level level, BlockPos center, int chunkRadius) {
+        if (!(level instanceof ServerLevel sl)) return Optional.empty();
+        Map<Long, Double> air = PollutionData.get(sl).air();
+        int cx = center.getX() >> 4, cz = center.getZ() >> 4;
+        long worst = 0;
+        double most = 0;
+        for (int dx = -chunkRadius; dx <= chunkRadius; dx++) {
+            for (int dz = -chunkRadius; dz <= chunkRadius; dz++) {
+                long k = ChunkPos.asLong(cx + dx, cz + dz);
+                double a = air.getOrDefault(k, 0.0);
+                if (a > most) {
+                    most = a;
+                    worst = k;
+                }
+            }
+        }
+        if (most <= 0) return Optional.empty();
+        Map<Long, LevelChunk> m = loaded.get(sl.dimension());
+        LevelChunk c = m == null ? null : m.get(worst);
+        BlockPos best = null;
+        double rate = 0;
+        if (c != null) {
+            for (BlockEntity be : c.getBlockEntities().values()) {
+                PollutionTable.Row row = PollutionTable.INSTANCE.rowFor(be.getBlockState());
+                if (row != null && row.perMinute() > rate) {
+                    rate = row.perMinute();
+                    best = be.getBlockPos();
+                }
+            }
+        }
+        if (best != null) return Optional.of(best);
+        ChunkPos at = new ChunkPos(worst);
+        return Optional.of(sl.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getMiddleBlockPosition(center.getY())));
+    }
 
     @Override
     public int garbageIn(Level level, BlockPos min, BlockPos max) {

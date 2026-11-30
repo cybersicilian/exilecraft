@@ -1,0 +1,30 @@
+{
+  "_comment": "MineTorio's withered leaves, grown by Exile Core's air instead of MineTorio's own tree-killing (pollutionKillsTrees=false; #1146, docs/progression/families/factory-sim.md). Where a chunk's air is at or over wither_pressure (pollution.json), its top leaves turn into these. A dead crown soaks less smoke: 0.4 air a minute, like bare dirt, against living leaves' 1.5 (a block id beats the #minecraft:leaves tag MineTorio puts them in), so a forest under heavy air stops cleaning it. Skipped without MineTorio.",
+  "requires": [
+    "minetorio"
+  ],
+  "withers": {
+    "minecraft:oak_leaves": "minetorio:withered_oak_leaves",
+    "minecraft:spruce_leaves": "minetorio:withered_spruce_leaves",
+    "minecraft:birch_leaves": "minetorio:withered_birch_leaves",
+    "minecraft:jungle_leaves": "minetorio:withered_jungle_leaves",
+    "minecraft:acacia_leaves": "minetorio:withered_acacia_leaves",
+    "minecraft:dark_oak_leaves": "minetorio:withered_dark_oak_leaves",
+    "minecraft:mangrove_leaves": "minetorio:withered_mangrove_leaves",
+    "minecraft:cherry_leaves": "minetorio:withered_cherry_leaves",
+    "minecraft:azalea_leaves": "minetorio:withered_azalea_leaves",
+    "minecraft:flowering_azalea_leaves": "minetorio:withered_flowering_azalea_leaves"
+  },
+  "absorbers": {
+    "minetorio:withered_oak_leaves": 0.4,
+    "minetorio:withered_spruce_leaves": 0.4,
+    "minetorio:withered_birch_leaves": 0.4,
+    "minetorio:withered_jungle_leaves": 0.4,
+    "minetorio:withered_acacia_leaves": 0.4,
+    "minetorio:withered_dark_oak_leaves": 0.4,
+    "minetorio:withered_mangrove_leaves": 0.4,
+    "minetorio:withered_cherry_leaves": 0.4,
+    "minetorio:withered_azalea_leaves": 0.4,
+    "minetorio:withered_flowering_azalea_leaves": 0.4
+  }
+}
