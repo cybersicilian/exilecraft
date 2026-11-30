@@ -237,7 +237,6 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 ## Known issues and gotchas
 
-- Exile Command's GameTest `aHaulerCarriesLooseItemsHome` fails on main ("the wheat should be in the stores at home"), with or without the station-worker changes: [#784](https://github.com/cybersicilian/friendsgiving-mc-27/issues/784). The other 23 Command tests pass.
 - A built kiln's hatch in the middle of a face has only its front free for a Work Crate; set it beside an edge of the face (edges and corners aren't wall) so the edge cell takes the second crate ([docs/station-work.md](docs/station-work.md) §3).
 - Armor trims are inlaid by hand on the assembly bench (`TrimPlans.java`), not at the Tinker Station ([detail](docs/handoff/pack-state/08-moved-from-handoffmd-current-state-2026-11-29-fourth-pass.md)).
 - Mod-specific gotchas (Stockpile sorting, mock GameTest players, Apotheosis loot categories, Distant Horizons generation, perk ids, campfire burn stages): [docs/handoff/gotchas.md](docs/handoff/gotchas.md); more general ones (builds, cloud reach, progression order, ARR forks) are there too.
