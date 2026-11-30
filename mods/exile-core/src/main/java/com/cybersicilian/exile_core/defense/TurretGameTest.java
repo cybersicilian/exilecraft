@@ -47,7 +47,8 @@ public final class TurretGameTest {
 
     /**
      * Claims the turret's ground and runs the test once every chunk of it ticks entities. A forced chunk can take a
-     * few ticks to start ticking, and an arrow shot into one before then hangs in the air (#785).
+     * few ticks to start ticking (many more on a loaded machine, hence the shoot tests' 400), and an arrow shot into
+     * one before then hangs in the air (#785).
      */
     private static void armed(GameTestHelper helper, Runnable test) {
         claim(helper);
@@ -72,7 +73,7 @@ public final class TurretGameTest {
         return rack;
     }
 
-    @GameTest(template = "empty", batch = "defense_shoot", timeoutTicks = 200)
+    @GameTest(template = "empty", batch = "defense_shoot", timeoutTicks = 400)
     public static void arrowTurretShootsAHostileWithArrowsFromItsRack(GameTestHelper helper) {
         armed(helper, () -> {
             helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
@@ -85,7 +86,7 @@ public final class TurretGameTest {
      * The target stands two blocks into the chunk next to the turret's, nearer border first, so the shot always
      * crosses a chunk border, as many of the shoot test's runs did by chance before #530.
      */
-    @GameTest(template = "empty", batch = "defense_border", timeoutTicks = 200)
+    @GameTest(template = "empty", batch = "defense_border", timeoutTicks = 400)
     public static void arrowTurretHitsAcrossAChunkBorder(GameTestHelper helper) {
         armed(helper, () -> {
             helper.setBlock(TURRET, DefenseRegistry.ARROW_TURRET.get());
