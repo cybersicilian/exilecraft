@@ -36,6 +36,9 @@ public final class FamilyInit {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(RING.get());
         });
         TownEvents.register(FamilyHooks.INSTANCE);
+        // A townsperson's regard for the player they married never fades (#682).
+        com.cybersicilian.exile_commons.town.Relationship.bond = (person, player) -> com.cybersicilian.exile_legends.folk.Towns
+                .server().map(s -> FamilyData.get(s).tree.spouse(person).filter(player::equals).isPresent()).orElse(false);
         // Before Legends' gift handler and the townsperson's own use: a ring is a question, not a gift.
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, FamilyHooks::onInteract);
     }

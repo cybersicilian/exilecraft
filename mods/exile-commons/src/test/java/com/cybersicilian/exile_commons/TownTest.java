@@ -194,6 +194,27 @@ class TownTest {
     }
 
     @Test
+    void feelingsFadeDailyExceptForABond() {
+        Settlement s = new Settlement(UUID.randomUUID(), "Fadewick", 0);
+        Townsperson ada = new Townsperson(UUID.randomUUID(), null);
+        s.people.add(ada);
+        UUID friend = UUID.randomUUID(), foe = UUID.randomUUID(), spouse = UUID.randomUUID();
+        ada.relationships.put(friend, 30);
+        ada.relationships.put(foe, -1);
+        ada.relationships.put(spouse, 95);
+        Relationship.Bond before = Relationship.bond;
+        Relationship.bond = (person, player) -> player.equals(spouse);
+        try {
+            s.drift();
+        } finally {
+            Relationship.bond = before;
+        }
+        assertEquals(29, ada.relationship(friend));
+        assertFalse(ada.relationships.containsKey(foe), "a feeling faded to neutral is forgotten");
+        assertEquals(95, ada.relationship(spouse));
+    }
+
+    @Test
     void relationshipsMoveAndGateService() {
         UUID player = UUID.randomUUID();
         Townsperson smith = new Townsperson(UUID.randomUUID(), "exile_frontier:tinker_smith");
