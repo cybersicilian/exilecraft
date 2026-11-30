@@ -164,5 +164,6 @@
   "exile_commons.verb.mend.fine": "You look healthy to me. Off you go.",
   "exile_commons.verb.study.bring": "Hold up something a creature dropped and I'll write it up for your bestiary.",
   "exile_commons.verb.fish_request.none": "Nothing's biting today. Ask me tomorrow.",
-  "exile_commons.verb.buy_critters.bring": "Hold up a jar or cage with a creature in it and I'll pay you for it."
+  "exile_commons.verb.buy_critters.bring": "Hold up a jar or cage with a creature in it and I'll pay you for it.",
+  "exile_commons.work.quit": "Three days without pay. I'm done at this station."
 }

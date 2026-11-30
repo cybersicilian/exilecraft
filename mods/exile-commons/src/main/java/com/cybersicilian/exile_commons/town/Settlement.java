@@ -1,6 +1,7 @@
 package com.cybersicilian.exile_commons.town;
 
 import com.cybersicilian.exile.rules.hunt.Ward;
+import com.cybersicilian.exile.rules.work.Wages;
 import com.cybersicilian.exile_commons.economy.Commodity;
 import com.cybersicilian.exile_commons.economy.CommodityRegistry;
 import com.cybersicilian.exile_commons.economy.Market;
@@ -136,8 +137,8 @@ public final class Settlement {
         Map<String, Double> made = new HashMap<>();
         Map<String, Integer> seats = new HashMap<>();
         for (Townsperson p : people) {
-            if (p.profession == null || Absences.away(this, p)) {
-                continue;
+            if (p.profession == null || p.employed() || Absences.away(this, p)) {
+                continue; // a hired hand works their station, not their trade
             }
             Profession job = professions.get(p.profession);
             if (job == null) {
@@ -235,11 +236,31 @@ public final class Settlement {
         if (product.isEmpty()) {
             return 0;
         }
-        double perUnit = market.price(product.get(), target(product.get()));
+        double inputs = 0;
         for (Map.Entry<String, Double> in : job.inputs().entrySet()) {
-            perUnit -= goods.get(in.getKey()).map(c -> (double) market.price(c, target(c))).orElse(0.0) * in.getValue();
+            inputs += goods.get(in.getKey()).map(c -> (double) market.price(c, target(c))).orElse(0.0) * in.getValue();
         }
-        return perUnit * job.output() * Profession.levelFactor(p.level(job.skill()));
+        return Wages.dayValue(job.output(), Profession.levelFactor(p.level(job.skill())),
+                market.price(product.get(), target(product.get())), inputs);
+    }
+
+    /**
+     * A station worker's daily wage in copper: a day of their trade at their level at this market ({@link #pay}),
+     * at least one copper, so someone with no trade still costs something.
+     */
+    public long wage(Townsperson p, Map<String, Profession> professions, CommodityRegistry goods) {
+        Profession job = p.profession == null ? null : professions.get(p.profession);
+        return Wages.daily(job == null ? 0 : pay(p, job, goods));
+    }
+
+    /** Hires a townsperson to work a station from a Command Post, from {@code day}. */
+    public void hire(Townsperson p, long station, String dimension, UUID employer, long day) {
+        p.employment = new Employment(station, dimension, employer, Wages.Account.hired(day));
+    }
+
+    /** Lets a hired hand go: they are back in the job market from the next day. */
+    public void release(Townsperson p) {
+        p.employment = null;
     }
 
     private void chooseJobs(CommodityRegistry goods, Map<String, Profession> professions) {
@@ -251,7 +272,7 @@ public final class Settlement {
             }
         }
         for (Townsperson p : people) {
-            if (p.keepsRole() || Duties.is(p.profession)) {
+            if (p.keepsRole() || p.employed() || Duties.is(p.profession)) {
                 continue;
             }
             Profession current = p.profession == null ? null : professions.get(p.profession);
@@ -289,7 +310,7 @@ public final class Settlement {
         int have = guards.size();
         for (int i = guards.size() - 1; i >= 0 && have > wanted; i--, have--) guards.get(i).profession = null;
         if (have >= wanted) return;
-        List<Townsperson> pool = people.stream().filter(p -> !p.keepsRole() && !Duties.is(p.profession))
+        List<Townsperson> pool = people.stream().filter(p -> !p.keepsRole() && !p.employed() && !Duties.is(p.profession))
                 .sorted(Comparator.comparing((Townsperson p) -> p.profession != null)
                         .thenComparingLong(p -> p.skillXp.values().stream().mapToLong(Long::longValue).sum()))
                 .toList();

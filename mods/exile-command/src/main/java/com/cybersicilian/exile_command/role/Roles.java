@@ -3,8 +3,10 @@ package com.cybersicilian.exile_command.role;
 import com.cybersicilian.exile_command.CommandRegistries;
 import com.cybersicilian.exile_command.compat.CommonsRoles;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.PathfinderMob;
 import net.neoforged.fml.ModList;
 
@@ -29,11 +31,15 @@ public final class Roles {
         task(mob, Task.IDLE);
     }
 
-    /** Gives a unit a station to work (a WORK order): its role becomes WORKER and any standing order ends. */
-    public static void assign(PathfinderMob mob, BlockPos station) {
+    /**
+     * Gives a unit a station to work (a WORK order from {@code employer}): its role becomes WORKER, any standing order
+     * ends, and a townsperson is hired on its town's books for a daily wage (Exile Commons).
+     */
+    public static void assign(PathfinderMob mob, BlockPos station, UUID employer) {
         mob.removeData(CommandRegistries.ORDER);
         mob.setData(CommandRegistries.STATION, station.immutable());
         set(mob, RoleKind.WORKER);
+        if (commons() && mob.level() instanceof ServerLevel level) CommonsRoles.hire(level, mob, station, employer);
     }
 
     /** The station a worker works, if it has one. */
@@ -44,6 +50,7 @@ public final class Roles {
     /** Takes a worker off its station: it goes back to its default role. Anyone else keeps theirs. */
     public static void unassign(PathfinderMob mob) {
         if (role(mob) != RoleKind.WORKER) return;
+        if (commons() && mob.level() instanceof ServerLevel level) CommonsRoles.release(level, mob);
         mob.removeData(CommandRegistries.STATION);
         mob.removeData(CommandRegistries.ROLE);
         mob.getNavigation().stop();
@@ -56,6 +63,10 @@ public final class Roles {
 
     public static void task(PathfinderMob mob, Task task) {
         mob.setData(CommandRegistries.TASK, task);
+    }
+
+    private static boolean commons() {
+        return ModList.get().isLoaded("exile_commons");
     }
 
     /** The unit's profession (a Commons townsperson's job), if it has one. */

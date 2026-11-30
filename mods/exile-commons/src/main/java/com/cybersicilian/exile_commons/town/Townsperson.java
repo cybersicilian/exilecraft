@@ -28,6 +28,8 @@ public final class Townsperson {
     public double homeValue = 50;
     /** Distinct food commodities eaten recently, for variety. */
     public int foodVariety;
+    /** The station they were hired to work from a Command Post, or null. */
+    public Employment employment;
 
     public Townsperson(UUID id, String specialist) {
         this.id = Objects.requireNonNull(id);
@@ -46,6 +48,10 @@ public final class Townsperson {
     /** The key their likes are filed under: the specialist id, else the trade. */
     public String likesKey() {
         return specialist != null ? specialist : profession;
+    }
+
+    public boolean employed() {
+        return employment != null;
     }
 
     public int level(String skill) {

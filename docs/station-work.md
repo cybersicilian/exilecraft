@@ -111,8 +111,8 @@ in `order/Orders`, the right-click in `client/TacticalInput`, the station column
 - Cues: when the task turns to waiting for materials, `Cue.want` shows the missing input over the in crate; when it
   turns to output full, `Cue.no` knocks on the out crate. The "ghost of what it makes" on assigning is not built: a
   station doesn't say what it makes until it is loaded.
-- Commons' hire and release (#690) aren't called yet. Until then a worker's own day plan still runs outside the work
-  phase, the station isn't on the town's books, and there is no wage. `Task.UNPAID` is appended, unused until #690.
+- With Commons, `Roles.assign` hires and `Roles.unassign` releases (#690, section 4), and `StationHand` asks for
+  payday before each stretch of work.
 - Layout: the faces of a built kiln's shell are wall, but its edges and corners aren't. A hatch in the middle of a face
   has only its front free, room for one crate. Set it beside an edge of the face, and the edge cell beside it takes the
   second crate.
@@ -133,6 +133,20 @@ in `order/Orders`, the right-click in `client/TacticalInput`, the station column
 ### 4. Employment and wages (Exile Commons)
 
 Commons can't depend on Command (Command links Commons), so Commons owns the bookkeeping and Command calls it:
+
+Built in #690 (`libs/exile-rules` `rules/work/Wages`; `exile_commons` `town/Employment`, `world/Payroll`,
+`Settlement.hire`/`release`/`wage`; Command's `compat/CommonsRoles.payday`). What landed, and the defaults it took:
+
+- Payday is asked for, not scheduled: before each stretch of work the worker asks `Payroll.payday`. The first ask of
+  a day takes the wage. A day counts from sunrise (`dayTime / 24000`). Coins that arrive later the same day still pay
+  for it, so stocking a crate late doesn't lose the day. A failed payday counts toward quitting once a day, however
+  often it is tried (`Wages.Account.settle`, unit-tested).
+- Coins are taken smallest first, and only good ones (forged coins are left in the crate). The change goes back into
+  the in crates as the fewest coins. A townsperson no town has on its books works unpaid, since nobody could pay them.
+- While hired they are left out of the job market, the watch and their trade's daily output, and `FolkDay`'s
+  work-phase leash points at the station.
+- Quitting: the worker says so aloud (`Cue.say`, `exile_commons.work.quit`). The line in the employer's Ledger Notes
+  waits for #694, since Notes hold only hint text today.
 
 - `Settlement.hire(person, station, employer)` / `release(person)`. A hired person is left out of the daily job
   choice, the way `Duties` leaves out guards, and `FolkDay`'s work-phase leash points at the station instead of a POI.

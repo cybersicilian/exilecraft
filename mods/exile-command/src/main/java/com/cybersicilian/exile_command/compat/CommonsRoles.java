@@ -4,9 +4,11 @@ import com.cybersicilian.exile_commons.town.DayPlan;
 import com.cybersicilian.exile_commons.town.Profession;
 import com.cybersicilian.exile_commons.town.Townsperson;
 import com.cybersicilian.exile_commons.world.DailyTick;
+import com.cybersicilian.exile_commons.world.Payroll;
 import com.cybersicilian.exile_commons.world.SettlementData;
 import com.cybersicilian.exile_commons.world.TownspersonEntity;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.PathfinderMob;
@@ -66,6 +68,30 @@ public final class CommonsRoles {
             p.addXp(skill, xp);
             data.setDirty();
         });
+    }
+
+    /** What payday means for a worker's day: work it, wait for the wage, or the job is over. */
+    public enum Pay { WORK, UNPAID, LEFT }
+
+    /** Hires them in their town's books to work the station for {@code employer} (#690). */
+    public static void hire(ServerLevel level, PathfinderMob mob, BlockPos station, UUID employer) {
+        Payroll.hire(level, mob, station, employer);
+    }
+
+    public static void release(ServerLevel level, PathfinderMob mob) {
+        Payroll.release(level, mob);
+    }
+
+    /**
+     * Today's payday: work once paid; wait while unpaid; the job is over once they quit or the town let them go.
+     * Someone no town has on its books works unpaid, since nobody could pay them.
+     */
+    public static Pay payday(ServerLevel level, PathfinderMob mob) {
+        return switch (Payroll.payday(level, mob)) {
+            case PAID, NOT_ON_BOOKS -> Pay.WORK;
+            case UNPAID -> Pay.UNPAID;
+            case QUIT, NOT_EMPLOYED -> Pay.LEFT;
+        };
     }
 
     private static Optional<Townsperson> person(ServerLevel level, PathfinderMob mob) {

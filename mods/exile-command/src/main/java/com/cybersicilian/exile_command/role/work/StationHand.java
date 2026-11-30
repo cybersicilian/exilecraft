@@ -16,7 +16,8 @@ import net.neoforged.fml.ModList;
  * A worker's job (docs/station-work.md, #689): walk to the station it was given, then step it over and over (load
  * from the in crates, stroke, wait while it works, take out into the out crates) through the day plan's work phase.
  * Out of the work phase it lets the townsperson's own day run (home, market, bed); RoleGoal shelters it from hostiles
- * like every role but the guard. A station that is gone ends the job: the unit goes back to its default role.
+ * like every role but the guard. A station that is gone ends the job: the unit goes back to its default role. With
+ * Commons, each day's work waits for payday (the wage from the in crates); a worker who quits stops being one.
  */
 public final class StationHand extends Work {
     /** How near the station it stands to work it: next to it, reaching over its crates. */
@@ -25,6 +26,7 @@ public final class StationHand extends Work {
     public static final long XP_PER_STROKE = 1;
 
     private Task task = Task.WORKING;
+    private Task idle = Task.IDLE;
     private int wait;
 
     public StationHand(PathfinderMob mob) {
@@ -41,7 +43,29 @@ public final class StationHand extends Work {
             Roles.unassign(mob);
             return false;
         }
-        return workPhase(level);
+        idle = Task.IDLE;
+        if (!workPhase(level)) return false;
+        if (!commons()) return true;
+        // Paid before the day's work (#690): an unpaid worker waits by the station; one who quit is a worker no more.
+        switch (CommonsRoles.payday(level, mob)) {
+            case WORK -> {
+                return true;
+            }
+            case UNPAID -> {
+                idle = Task.UNPAID;
+                return false;
+            }
+            case LEFT -> {
+                Roles.unassign(mob);
+                return false;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public Task idleTask() {
+        return idle;
     }
 
     private boolean workPhase(ServerLevel level) {

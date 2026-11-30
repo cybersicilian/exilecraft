@@ -403,6 +403,7 @@ public final class SettlementData extends SavedData {
             CompoundTag rel = new CompoundTag();
             p.relationships.forEach((k, v) -> rel.putInt(k.toString(), v));
             pt.put("rel", rel);
+            if (p.employment != null) pt.put("employment", saveEmployment(p.employment));
             people.add(pt);
         }
         tag.put("people", people);
@@ -464,6 +465,7 @@ public final class SettlementData extends SavedData {
             for (String k : xp.getAllKeys()) p.skillXp.put(k, xp.getLong(k));
             CompoundTag rel = pt.getCompound("rel");
             for (String k : rel.getAllKeys()) p.relationships.put(UUID.fromString(k), rel.getInt(k));
+            if (pt.contains("employment", Tag.TAG_COMPOUND)) p.employment = loadEmployment(pt.getCompound("employment"));
             s.people.add(p);
         }
         for (Tag raw : tag.getList("trophies", Tag.TAG_COMPOUND)) {
@@ -472,5 +474,22 @@ public final class SettlementData extends SavedData {
             s.ward.mount(tt.getString("species"), new Pos(at.getX(), at.getY(), at.getZ()));
         }
         return t;
+    }
+
+    private static CompoundTag saveEmployment(com.cybersicilian.exile_commons.town.Employment e) {
+        CompoundTag t = new CompoundTag();
+        t.putLong("station", e.station);
+        t.putString("dimension", e.dimension);
+        t.putUUID("employer", e.employer);
+        t.putLong("paidDay", e.account.paidDay());
+        t.putLong("missedDay", e.account.missedDay());
+        t.putInt("unpaid", e.account.unpaidStreak());
+        return t;
+    }
+
+    private static com.cybersicilian.exile_commons.town.Employment loadEmployment(CompoundTag t) {
+        return new com.cybersicilian.exile_commons.town.Employment(t.getLong("station"), t.getString("dimension"),
+                t.getUUID("employer"), new com.cybersicilian.exile.rules.work.Wages.Account(
+                        t.getLong("paidDay"), t.getLong("missedDay"), t.getInt("unpaid")));
     }
 }
