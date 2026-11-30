@@ -866,41 +866,9 @@
       "station": "exile:engineering_bench"
     },
     {
-      "id": "immersiveengineering:concrete",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:concrete_brick",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:concrete_brick_cracked",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
       "id": "immersiveengineering:concrete_bucket",
       "act": -1,
       "change": "cut"
-    },
-    {
-      "id": "immersiveengineering:concrete_chiseled",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
     },
     {
       "id": "immersiveengineering:concrete_fluid_block",
@@ -916,31 +884,7 @@
       "station": "exile:masonry_table"
     },
     {
-      "id": "immersiveengineering:concrete_pillar",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
       "id": "immersiveengineering:concrete_quarter",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:concrete_reinforced",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:concrete_reinforced_tile",
       "act": 4,
       "change": "gate",
       "skill": "construction",
@@ -956,23 +900,7 @@
       "station": "exile:masonry_table"
     },
     {
-      "id": "immersiveengineering:concrete_sprayed",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
       "id": "immersiveengineering:concrete_three_quarter",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:concrete_tile",
       "act": 4,
       "change": "gate",
       "skill": "construction",
@@ -1708,22 +1636,6 @@
       "change": "gate",
       "skill": "construction",
       "level": 65,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:metal_ladder_none",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:metal_ladder_steel",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -2508,134 +2420,6 @@
       "station": "exile:masonry_table"
     },
     {
-      "id": "immersiveengineering:sheetmetal_colored_black",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_blue",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_brown",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_cyan",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_gray",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_green",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_light_blue",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_light_gray",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_lime",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_magenta",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_orange",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_pink",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_purple",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_red",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_white",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_colored_yellow",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
       "id": "immersiveengineering:sheetmetal_constantan",
       "act": -1,
       "change": "cut"
@@ -2694,14 +2478,6 @@
       "change": "gate",
       "skill": "construction",
       "level": 10,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:sheetmetal_steel",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -2809,47 +2585,7 @@
       "station": "exile:masonry_table"
     },
     {
-      "id": "immersiveengineering:slab_concrete",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_concrete_brick",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
       "id": "immersiveengineering:slab_concrete_leaded",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_concrete_reinforced",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_concrete_reinforced_tile",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_concrete_tile",
       "act": 4,
       "change": "gate",
       "skill": "construction",
@@ -2880,134 +2616,6 @@
       "change": "gate",
       "skill": "construction",
       "level": 65,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_black",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_blue",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_brown",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_cyan",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_gray",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_green",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_light_blue",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_light_gray",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_lime",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_magenta",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_orange",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_pink",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_purple",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_red",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_white",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_colored_yellow",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -3069,14 +2677,6 @@
       "change": "gate",
       "skill": "construction",
       "level": 10,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:slab_sheetmetal_steel",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
       "station": "exile:masonry_table"
     },
     {
@@ -3263,31 +2863,7 @@
       "station": "exile:masonry_table"
     },
     {
-      "id": "immersiveengineering:stairs_concrete",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:stairs_concrete_brick",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
       "id": "immersiveengineering:stairs_concrete_leaded",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:stairs_concrete_tile",
       "act": 4,
       "change": "gate",
       "skill": "construction",
@@ -3361,38 +2937,6 @@
       "station": "exile:carpentry_bench"
     },
     {
-      "id": "immersiveengineering:steel_catwalk",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:steel_catwalk_stairs",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:steel_door",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:steel_fence",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
       "id": "immersiveengineering:steel_fence_gate",
       "act": 4,
       "change": "gate",
@@ -3450,14 +2994,6 @@
     },
     {
       "id": "immersiveengineering:steel_slope",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:steel_trapdoor",
       "act": 4,
       "change": "gate",
       "skill": "construction",
@@ -3925,31 +3461,7 @@
       "station": "exile:masonry_table"
     },
     {
-      "id": "immersiveengineering:wall_concrete",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:wall_concrete_brick",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
       "id": "immersiveengineering:wall_concrete_leaded",
-      "act": 4,
-      "change": "gate",
-      "skill": "construction",
-      "level": 22,
-      "station": "exile:masonry_table"
-    },
-    {
-      "id": "immersiveengineering:wall_concrete_tile",
       "act": 4,
       "change": "gate",
       "skill": "construction",

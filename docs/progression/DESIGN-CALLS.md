@@ -1915,6 +1915,15 @@ build them, and cuts the rest by data once the jar is in (`immersiveengineering`
    transformers are cut; (c) CA's at Act 3 and IE's from Act 4 for higher ratings (two systems for one job).
    **Recommend (a)**: Ian named the coils, and it leaves one overhead wire system across the acts. Default applied:
    (a) when the IE family lands.
+5. **IE's decor as looks (#996).** Sixteen Chipped groups (`tools/progression/generators/decor/looks.json`), each
+   made from the piece the pack already crafts: IE's steel door, trapdoor, fence, catwalk, catwalk stairs, ladders and
+   steel sheet metal (block and slab) are looks of Alloyed's steel set (tinkering table); IE's plain, brick, tile,
+   chiseled, pillar and sprayed concrete and their slabs, stairs and walls are looks of TFMG's concrete, and IE's
+   reinforced concrete of TFMG's rebar concrete (mason table); the sixteen painted sheet metals are looks of IE's iron
+   sheet metal. Their own recipes are off (61 pieces, 103 recipes). **Kept apart**, each with its own job: steel
+   scaffolding (the excavator's frame, Act 6), leaded concrete (it shields radiation, #938), each metal's sheet metal
+   (that metal's cladding; no other mod makes it), the aluminium set (Act 9), and posts, wallmounts, slopes,
+   windows, signs and concrete sheets and quarters (no other mod makes those shapes).
 
 ## table effects and flask verbs (#97)
 

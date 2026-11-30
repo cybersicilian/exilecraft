@@ -562,10 +562,13 @@ IE_KEEP = [
      r"rs_engineering|radiator|component_iron|component_steel|(slab_|stairs_)?steel_scaffolding_\w+)$", 6, EB,
      "engineering", "Core samples and the excavator: the one vein system, finite veins (call 3); its parts"),
     (r"(steel_\w+|(slab_|stairs_)?alu_\w+|metal_ladder_\w+|aluminum_\w*sign|reinforced_window)$", None, MB, "construction",
-     "A metal post, fence, scaffold, catwalk or window: a look of its job (Chipped group, #796 split)"),
-    (r"((slab_)?sheetmetal_\w+)$", None, MB, "construction", "Sheet metal: a look (Chipped group, #796 split)"),
+     "IE's own metal pieces no other mod makes (posts, wallmounts, slopes, windows, gates, signs) and the "
+     "aluminium set (Act 9); its other steel pieces are looks of Alloyed's (DESIGN-CALLS IE call 5, #996)"),
+    (r"((slab_)?sheetmetal_\w+)$", None, MB, "construction", "Each metal's sheet cladding; the painted ones are looks of the iron one "
+     "(DESIGN-CALLS IE call 5, #996)"),
     (r"((slab_|stairs_|wall_)?concrete(?!_bucket|_fluid_block)\w*)$", 4, MB, "construction",
-     "IE concrete: a look in TFMG concrete's Chipped group (#796 split)"),
+     "Leaded concrete shields radiation (#938); sheets and quarters are shapes no other "
+     "concrete has; the rest are looks of TFMG's (DESIGN-CALLS IE call 5, #996)"),
     (r"((slab_|stairs_|wall_)?clinker_brick\w*|(slab_)?insulating_glass)$", 1, MB, "construction", "Brick and glass looks"),
     (r"warning_sign_\w+$", 3, WB, "construction", "Warning signs (decor)"),
 ]
@@ -643,12 +646,26 @@ def ie_recipes():
         "result": {"id": f"{IE}:component_electronic", "count": 1}})
 
 
+def ie_looks():
+    """IE ids looks.json names as members of a group (#996): gen_looks.py writes their rows, tags and recipe offs."""
+    import re
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "decor"))
+    import looks
+    table = looks.load_table()
+    pats = [re.compile(m.format(**sub)) for g in table["groups"] for sub in looks._subs(g, table)
+            for m in g["members"] if m.lstrip("^").startswith(IE + ":")]
+    return lambda i: any(p.match(i) for p in pats)
+
+
 @fit(IE, "ImmersiveEngineering")
 def fit_immersive_engineering(d, idx):
     import re
     rows = []
+    is_look = ie_looks()
     for i in W.ids(d):
         p, name, kind = i.split(":")[1], W.name_of(d, IE, i), W.kind_of(d, i)
+        if is_look(i):
+            continue  # a look of a crafted piece: gen_looks.py owns its row (#996)
         mat = ie_material(p)
         if mat and mat[0] == "merge":
             rows.append(row(IE, i, name, kind, mat[1], "The pack's one item of it", change="merge", mech="datapack",
