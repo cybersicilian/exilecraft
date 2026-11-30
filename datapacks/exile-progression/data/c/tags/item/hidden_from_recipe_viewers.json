@@ -48130,6 +48130,10 @@
       "required": false
     },
     {
+      "id": "schematicenergistics:display_base",
+      "required": false
+    },
+    {
       "id": "seeddelight:acorn",
       "required": false
     },

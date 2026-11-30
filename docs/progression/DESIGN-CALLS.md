@@ -2137,3 +2137,13 @@ Defaults applied, Ian to confirm.
 3. **Thunderstrike's rune (#849).** The Cumulonimbus drops 1-2 air runes on a player kill; the rune is kept (Act 3).
 4. **CGS's gunpowder (#850).** Its charcoal dust, its gunpowder-from-dust and its magma-block sulfur crushing are off
    with the dust and sulfur they make; gunpowder stays chemistry's (`tfmg:mixing/gunpowder`, docs/guns-and-brewing.md).
+
+
+## Mod verdicts, wave 3 mods-a
+
+The accepted late-game rows of #451, wired in by `tools/progression/generators/_waves/fit_wave3_mods_a.py` (re-run it
+with `--index` after a mod update). One call per mod; each names the mod's one verb.
+
+1. **Schematic Energistics (#866): keep.** Verb: the schematicannon prints from the ME network and autocrafts what is
+   missing. Its recipe needs only AE2 parts (Act 7), so Act 8 is held by Engineering 55 at the engineering bench:
+   copying a build stays Create's schematics, and mass printing from storage comes a step after the network opens.
