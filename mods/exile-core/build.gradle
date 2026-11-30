@@ -142,7 +142,9 @@ dependencies {
     localRuntime 'maven.modrinth:vvuO3ImH:8lywiRts'
     // Weather, Storms & Tornadoes 1.21.0-2.8.7 (Weather2, project dv5SFk5T, version yjf2exnB; ARR) and its library
     // CoroUtil 1.21.0-1.3.8 (project rLLJ1OZM, version H2YXCYUY; ARR): the pack's weather engine. Soft: only
-    // compat/weather2 names its classes, behind ModList.isLoaded("weather2"). Same versions as pack/mods/weather2.pw.toml.
+    // compat/weather2 names its classes, behind ModList.isLoaded("weather2"). Same versions as
+    // pack/mods/weather-storms-tornadoes.pw.toml and coroutil.pw.toml. CoroUtil 1.3.8 is the last for 1.21.1 and lacks
+    // CoroUtilColor.getColors, which Weather2's leaf particles call: Exile Compat's WEATHER2_LEAF_COLOURS fills it (#1096).
     compileOnly 'maven.modrinth:dv5SFk5T:yjf2exnB'
     compileOnly 'maven.modrinth:rLLJ1OZM:H2YXCYUY'
     // Serene Seasons 10.1.0.9 (project e0bNACJD, version pHEgQQUE; ARR): the season, for wildfire's drying (compat/sereneseasons).

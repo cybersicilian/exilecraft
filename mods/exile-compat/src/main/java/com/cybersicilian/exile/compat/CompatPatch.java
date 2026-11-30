@@ -49,7 +49,12 @@ public enum CompatPatch {
      * NTGL lists its config folder once per item on every reload, which froze the game for minutes on world creation
      * and load; the listing is now walked once per folder per reload ({@code listing.ListingCache}, #1072).
      */
-    NTGL_CONFIG_LISTING("ConfigListingMixin", null, Mods.NTGL);
+    NTGL_CONFIG_LISTING("ConfigListingMixin", null, Mods.NTGL),
+    /**
+     * Weather2's windblown leaves take their colours from {@code weather2.LeafPalette}: the CoroUtil method it calls is
+     * missing from the last CoroUtil for 1.21.1, so no leaf particle appeared and its thread spammed the log (#1096).
+     */
+    WEATHER2_LEAF_COLOURS("LeafColorMixin", null, Mods.WEATHER2, Mods.COROUTIL);
 
     private final Set<String> mixins;
     private final Optional<String> replaces;
@@ -92,6 +97,8 @@ public enum CompatPatch {
         public static final String UNDERGARDEN = "undergarden";
         public static final String MORE_MOB_VARIANTS = "moremobvariants";
         public static final String NTGL = "ntgl";
+        public static final String WEATHER2 = "weather2";
+        public static final String COROUTIL = "coroutil";
 
         private Mods() {
         }

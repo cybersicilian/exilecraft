@@ -26,7 +26,8 @@
     "ntgl.ConfigListingMixin"
   ],
   "client": [
-    "SableStandupPortalMixin"
+    "SableStandupPortalMixin",
+    "weather2.LeafColorMixin"
   ],
   "injectors": {
     "defaultRequire": 1
