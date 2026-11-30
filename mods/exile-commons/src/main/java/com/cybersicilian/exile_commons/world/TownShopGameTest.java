@@ -49,11 +49,12 @@ public final class TownShopGameTest {
     private TownShopGameTest() {}
 
     /** A town with a herder in it, meat in stock and no grain, and the herder standing at {@code AT}. */
-    private record Shop1(SettlementData.Town town, Townsperson person, TownspersonEntity entity) {
-        Market market() { return town.settlement.market; }
+    public record Shop1(SettlementData.Town town, Townsperson person, TownspersonEntity entity) {
+        public Market market() { return town.settlement.market; }
     }
 
-    private static Shop1 shop(GameTestHelper helper, String profession) {
+    /** Also the fixture of other mods' shop tests (Exile Tinkers' toolsmith). */
+    public static Shop1 shop(GameTestHelper helper, String profession) {
         ServerLevel level = helper.getLevel();
         SettlementData.Town town = SettlementData.get(level.getServer()).found(level, helper.absolutePos(AT), "Shop Test");
         Townsperson person = new Townsperson(UUID.randomUUID(), null);
@@ -73,7 +74,7 @@ public final class TownShopGameTest {
         return new Shop1(town, person, e);
     }
 
-    private static ServerPlayer customer(GameTestHelper helper, long purse) {
+    public static ServerPlayer customer(GameTestHelper helper, long purse) {
         ServerPlayer p = FakePlayerFactory.get(helper.getLevel(), CUSTOMER);
         p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         p.getInventory().clearContent();
@@ -201,7 +202,7 @@ public final class TownShopGameTest {
         else helper.succeed();
     }
 
-    private static long coinsIn(ServerPlayer p) {
+    public static long coinsIn(ServerPlayer p) {
         long v = 0;
         for (ItemStack st : p.getInventory().items) v += Purse.value(st) * st.getCount();
         return v;

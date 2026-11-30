@@ -173,9 +173,12 @@ public final class TownShop {
         });
     }
 
-    /** A lot as a vanilla offer: goods for coins in up to two stacks, or goods for one stack of coins. */
+    /**
+     * A lot as a vanilla offer: goods for coins in up to two stacks, or goods for one stack of coins. Goods sold are
+     * made whole ({@code gear.Wares}): a Tinkers tool with real materials, a flask with its brew.
+     */
     static MerchantOffer offerFor(ShopLots.Lot lot, Item item) {
-        ItemStack goods = new ItemStack(item, lot.units());
+        ItemStack goods = com.cybersicilian.exile_core.gear.Wares.make(item, lot.units());
         if (lot.side() == ShopLots.Side.SELLS) {
             List<ShopLots.Coin> coins = ShopLots.cost(lot.copper());
             Optional<ItemCost> second = coins.size() > 1 ? Optional.of(cost(coins.get(1))) : Optional.empty();
