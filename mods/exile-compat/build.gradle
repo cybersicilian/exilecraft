@@ -89,8 +89,7 @@ var extractCreateLibraries = tasks.register('extractCreateLibraries', Copy) {
 }
 
 dependencies {
-    // Only compiled against: the pack ships Immersive Portals and Sable itself (versions as in pack/mods/).
-    compileOnly "maven.modrinth:immersive-portals-neoforge:${immersive_portals_version}"
+    // Only compiled against: the pack ships Sable itself (version as in pack/mods/).
     sableJar "maven.modrinth:sable:${sable_version}"
     compileOnly "maven.modrinth:sable:${sable_version}"
     compileOnly files(layout.buildDirectory.file('sable-companion/sable-companion.jar')).builtBy(extractSableCompanion)
@@ -115,6 +114,13 @@ dependencies {
     // More Mob Variants: Renewed V1.0.0 (project 2RlpMp81; CC0-1.0), the file pack/mods pins: only compiled against, for
     // its server-safe payload registration (mixin/moremobvariants, #631).
     compileOnly "maven.modrinth:more-mob-variants-renewed:${more_mob_variants_version}"
+    // Manifold (mods/manifold, MIT; resolved from the root composite): only compiled against, for the pollution bridge
+    // (manifold.ManifoldAir). In the dev run only with -PwithManifold (runs ManifoldAirGameTest).
+    compileOnly "io.github.stainlessstasis:manifold:${manifold_version}"
+    if (project.hasProperty('withManifold')) {
+        localRuntime "com.cybersicilian.exile_core:exile_core:0.1.0"
+        localRuntime "io.github.stainlessstasis:manifold:${manifold_version}"
+    }
     // Fuzs' Trading Post v21.1.1 (project 8pcjMDgj, version iAzPpBdI; MPL-2.0) and Puzzles Lib v21.1.66 (QAGBst4M,
     // kmN5PWk9; MPL-2.0), the files pack/mods pins. TradingPostHallMixin names no class of theirs (a @Pseudo target), so
     // nothing is compiled against them. In the dev run only with -PwithTradingPost (runs TradingPostGameTest).

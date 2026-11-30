@@ -1,5 +1,6 @@
 package io.github.stainlessstasis.manifold.client.factory_component_screen;
 
+import io.github.stainlessstasis.manifold.rules.PowerUnits;
 import io.github.stainlessstasis.manifold.Manifold;
 import io.github.stainlessstasis.manifold.client.util.GuiRenderUtils;
 import io.github.stainlessstasis.manifold.client.util.ScreenUtils;
@@ -78,7 +79,7 @@ public class MachineScreen extends FactoryScreen<MachineMenu> {
                 HEADER_TEXT_COLOR, 0.7f
         );
 
-        String powerText = String.format("%.1f / %.1f MW", menu.getCurrentPowerConsumptionMw(), menu.getRatedPowerConsumptionMw());
+        String powerText = PowerUnits.watts(menu.getCurrentPowerConsumptionW()) + " / " + PowerUnits.watts(menu.getRatedPowerConsumptionW());
         scaledCenteredText(
                 graphics, font, Component.literal(powerText),
                 headerX + HEADER_WIDTH / 2,

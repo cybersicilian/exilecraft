@@ -73,13 +73,13 @@
     "wiring": {
       "parent": "spark",
       "required": false,
-      "icon": "enderio:conduit",
+      "icon": "exile_core:red_wire",
       "title": "Coloured wires",
       "description": "One wire carries one current. Sheathed and coloured, several could run side by side without crossing, each to its own machine.",
       "criteria": [
         {
           "kind": "have",
-          "match": "enderio:conduit",
+          "match": "#exile_core:energy_wires",
           "count": 16
         }
       ]

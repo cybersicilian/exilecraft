@@ -20,6 +20,7 @@ import rearth.oritech.block.entity.decorative.HangarDoorBlockEntity;
 import rearth.oritech.block.entity.decorative.TechDoorBlockEntity;
 import rearth.oritech.block.entity.generators.*;
 import rearth.oritech.block.entity.interaction.*;
+import rearth.oritech.block.entity.laser.*;
 import rearth.oritech.block.entity.pipes.EnergyPipeInterfaceEntity;
 import rearth.oritech.block.entity.pipes.FluidPipeInterfaceEntity;
 import rearth.oritech.block.entity.pipes.ItemFilterBlockEntity;
@@ -109,6 +110,10 @@ public class BlockEntitiesContent implements ArchitecturyRegistryContainer<Block
     @AssignSidedInventory
     @AssignSidedEnergy
     public static final BlockEntityType<LaserArmBlockEntity> LASER_ARM_ENTITY = BlockEntityType.Builder.of(LaserArmBlockEntity::new, BlockContent.LASER_ARM_BLOCK).build(null);
+    
+    public static final BlockEntityType<LaserMirrorBlockEntity> LASER_MIRROR_ENTITY = BlockEntityType.Builder.of(LaserMirrorBlockEntity::new, BlockContent.LASER_MIRROR).build(null);
+    @AssignSidedEnergy
+    public static final BlockEntityType<LaserReceiverBlockEntity> LASER_RECEIVER_ENTITY = BlockEntityType.Builder.of(LaserReceiverBlockEntity::new, BlockContent.LASER_RECEIVER).build(null);
     
     @AssignSidedInventory
     public static final BlockEntityType<DeepDrillEntity> DEEP_DRILL_ENTITY = BlockEntityType.Builder.of(DeepDrillEntity::new, BlockContent.DEEP_DRILL_BLOCK).build(null);

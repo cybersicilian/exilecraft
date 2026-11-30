@@ -8,6 +8,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
+/**
+ * Power networks over cable links. Every rate is in watts (#35; {@code rules.PowerUnits}): producers add supply,
+ * consumers reserve demand, and storage nodes (the FE edge) cover a shortfall or soak up a surplus. A network whose
+ * supply plus storage meets its demand powers all its consumers; otherwise none of them.
+ */
 public class PowerGrid {
     public static final int DEFAULT_MAX_CONNECTIONS = 2;
     private final Map<GlobalPos, Integer> maxConnectionsByNode = new HashMap<>();
@@ -30,10 +35,27 @@ public class PowerGrid {
     private final Map<GlobalPos, Boolean> poweredByNode = new HashMap<>();
 
     private final Map<GlobalPos, PowerStateListener> consumerListeners = new HashMap<>();
-
+    private final Map<GlobalPos, Storage> storageByNode = new HashMap<>();
+    private static final double POWERED_EPSILON = 1e-9;
 
     public interface PowerStateListener {
         void onPowerStateChanged(boolean powered);
+    }
+
+    /**
+     * A node that holds energy. When a network's supply falls short it draws on its storage, and a surplus charges
+     * it; storage never makes demand of its own, so it cannot unpower a network. Registered live (not saved): its
+     * owner registers it on load and drops it on unload.
+     */
+    public interface Storage {
+        /** The most watts this node can give over the next {@code dtTicks}. */
+        double dischargeLimitW(double dtTicks);
+
+        /** The most watts this node can take over the next {@code dtTicks}. */
+        double chargeLimitW(double dtTicks);
+
+        /** The grid settled: {@code watts} > 0 were drawn from this node over {@code dtTicks}, < 0 were put in. */
+        void settle(double watts, double dtTicks);
     }
 
     public void setDirtyListener(Runnable listener) {
@@ -56,10 +78,10 @@ public class PowerGrid {
         }
     }
 
-    public void registerProducer(GlobalPos pos, double supplyRate) {
+    public void registerProducer(GlobalPos pos, double supplyWatts) {
         addNode(pos);
-        Double previous = supplyByNode.put(pos, supplyRate);
-        if (previous == null || previous != supplyRate) notifyChanged();
+        Double previous = supplyByNode.put(pos, supplyWatts);
+        if (previous == null || previous != supplyWatts) notifyChanged();
     }
 
     public void unregisterProducer(GlobalPos pos) {
@@ -68,11 +90,11 @@ public class PowerGrid {
     }
 
 
-    public void registerConsumer(GlobalPos pos, double demandRate, @Nullable PowerStateListener listener) {
+    public void registerConsumer(GlobalPos pos, double demandWatts, @Nullable PowerStateListener listener) {
         addNode(pos);
-        Double previousDemand = demandByNode.put(pos, demandRate);
+        Double previousDemand = demandByNode.put(pos, demandWatts);
         consumerListeners.put(pos, listener);
-        if (previousDemand == null || previousDemand != demandRate) notifyChanged();
+        if (previousDemand == null || previousDemand != demandWatts) notifyChanged();
     }
 
     public void unregisterConsumer(GlobalPos pos) {
@@ -81,6 +103,15 @@ public class PowerGrid {
         poweredByNode.remove(pos);
         satisfactionByNode.remove(pos);
         notifyChanged();
+    }
+
+    public void registerStorage(GlobalPos pos, Storage storage) {
+        addNode(pos);
+        storageByNode.put(pos, storage);
+    }
+
+    public void unregisterStorage(GlobalPos pos) {
+        storageByNode.remove(pos);
     }
 
     /**
@@ -105,6 +136,7 @@ public class PowerGrid {
         supplyByNode.remove(pos);
         demandByNode.remove(pos);
         consumerListeners.remove(pos);
+        storageByNode.remove(pos);
         satisfactionByNode.remove(pos);
         poweredByNode.remove(pos);
         maxConnectionsByNode.remove(pos);
@@ -244,20 +276,25 @@ public class PowerGrid {
     }
 
     /**
-     * The supply rate at this node, or 0 if it isn't a producer
+     * The supply at this node in watts, or 0 if it isn't a producer
      */
     public double getSupply(GlobalPos pos) {
         return supplyByNode.getOrDefault(pos, 0d);
     }
 
     /**
-     * The demand rate at this node, or 0 if it isn't a consumer
+     * The demand at this node in watts, or 0 if it isn't a consumer
      */
     public double getDemand(GlobalPos pos) {
         return demandByNode.getOrDefault(pos, 0d);
     }
 
     public void tick() {
+        tick(1);
+    }
+
+    /** Settles every network over {@code dtTicks}: storage covers a shortfall or takes a surplus, then consumers switch. */
+    public void tick(double dtTicks) {
         if (ManifoldConfig.POWER_REQUIRED.isFalse()) {
             for (GlobalPos consumerPos : demandByNode.keySet()) {
                 satisfactionByNode.put(consumerPos, 1d);
@@ -278,8 +315,9 @@ public class PowerGrid {
                 totalDemand += demandByNode.getOrDefault(member, 0d);
             }
 
-            double supplyDemandRatio = totalDemand <= 0 ? 1 : Math.min(1, totalSupply / totalDemand);
-            boolean powered = supplyDemandRatio >= 1;
+            double fromStorage = settleStorage(network, totalSupply - totalDemand, dtTicks);
+            double supplyDemandRatio = totalDemand <= 0 ? 1 : Math.min(1, (totalSupply + fromStorage) / totalDemand);
+            boolean powered = supplyDemandRatio >= 1 - POWERED_EPSILON;
 
             for (GlobalPos member : network.getMembers()) {
                 satisfactionByNode.put(member, supplyDemandRatio);
@@ -292,6 +330,35 @@ public class PowerGrid {
                 }
             }
         }
+    }
+
+    /**
+     * Shares a network's imbalance among its storage nodes in proportion to what each can take or give.
+     *
+     * @return the watts storage gave the network (0 when it took a surplus instead)
+     */
+    private double settleStorage(PowerNetwork network, double balanceWatts, double dtTicks) {
+        if (balanceWatts == 0 || storageByNode.isEmpty()) return 0;
+        boolean discharging = balanceWatts < 0;
+        List<Storage> storages = new ArrayList<>();
+        List<Double> limits = new ArrayList<>();
+        double totalLimit = 0;
+        for (GlobalPos member : network.getMembers()) {
+            Storage storage = storageByNode.get(member);
+            if (storage == null) continue;
+            double limit = Math.max(0, discharging ? storage.dischargeLimitW(dtTicks) : storage.chargeLimitW(dtTicks));
+            storages.add(storage);
+            limits.add(limit);
+            totalLimit += limit;
+        }
+        if (totalLimit <= 0) return 0;
+
+        double moved = Math.min(Math.abs(balanceWatts), totalLimit);
+        for (int i = 0; i < storages.size(); i++) {
+            double share = moved * limits.get(i) / totalLimit;
+            storages.get(i).settle(discharging ? share : -share, dtTicks);
+        }
+        return discharging ? moved : 0;
     }
 
     /**
@@ -308,6 +375,7 @@ public class PowerGrid {
         satisfactionByNode.clear();
         poweredByNode.clear();
         consumerListeners.clear();
+        storageByNode.clear();
         maxConnectionsByNode.clear();
 
         networkByNode.clear();

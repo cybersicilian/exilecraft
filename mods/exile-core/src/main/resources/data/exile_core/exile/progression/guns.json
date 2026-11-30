@@ -39,12 +39,12 @@
     {
       "id": "cgs:barrel",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "cgs:barrel_sturdy",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "cgs:bayonet",
@@ -169,7 +169,7 @@
     {
       "id": "cgs:iron_sight",
       "act": 3,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "cgs:item_launcher",

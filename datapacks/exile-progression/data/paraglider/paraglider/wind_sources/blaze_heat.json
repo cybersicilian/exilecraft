@@ -3,7 +3,6 @@
     {
       "block": [
         "create:blaze_burner",
-        "create_new_age:heater",
         "createaddition:liquid_blaze_burner",
         "createdieselgenerators:burner"
       ],
@@ -14,7 +13,6 @@
     {
       "block": [
         "create:blaze_burner",
-        "create_new_age:heater",
         "createaddition:liquid_blaze_burner",
         "createdieselgenerators:burner"
       ],
@@ -25,7 +23,6 @@
     {
       "block": [
         "create:blaze_burner",
-        "create_new_age:heater",
         "createaddition:liquid_blaze_burner",
         "createdieselgenerators:burner"
       ],

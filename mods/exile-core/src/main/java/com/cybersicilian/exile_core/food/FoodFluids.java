@@ -1,9 +1,12 @@
 package com.cybersicilian.exile_core.food;
 
+import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile.rules.Spoilage;
+import com.cybersicilian.exile_core.world.RoomClimates;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.server.MinecraftServer;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -12,9 +15,9 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
  * Food fluids keep their age (#1051, Ian 30 Nov): a spoiling bowl or bottle drained into a tank gives a fluid that
  * carries its {@link FluidBatch}; batches poured together take the volume-weighted day, so tanks and pipes never
  * refuse to mix two days of one soup; a vessel filled from it takes that day. Fluids that don't spoil carry no batch
- * and behave as before. The hooks: {@code FluidStackBatchMixin} (two batches of one fluid are the same fluid),
+ * and behave as before; a tank in a cold room ages its batch slower ({@link #keep}). The hooks: {@code FluidStackBatchMixin} (two batches of one fluid are the same fluid),
  * {@code FluidTankBatchMixin} (NeoForge's tank, which Create's tanks, basins, drains and spouts extend, averages on
- * fill) and the Create emptying and filling mixins (drain and spout).
+ * fill), the Create emptying and filling mixins (drain and spout) and {@code CreateTankKeepMixin} (cold tanks).
  */
 public final class FoodFluids {
     private FoodFluids() {}
@@ -30,7 +33,7 @@ public final class FoodFluids {
     public static FluidBatch batchOf(Level level, ItemStack food) {
         if (food.isEmpty() || FoodStacks.shelf(FoodStacks.food(food)).neverSpoils()) return null;
         FoodStamp s = food.get(ExileFood.STAMP.get());
-        return s != null ? FluidBatch.of(s) : new FluidBatch(FoodStacks.today(level), 0, 0);
+        return s != null ? FluidBatch.of(s) : FluidBatch.made(FoodStacks.today(level));
     }
 
     /** A copy of {@code fluid} carrying {@code batch}; the fluid itself when there is no batch to carry. */
@@ -76,8 +79,26 @@ public final class FoodFluids {
         tank.set(type(), mixed);
     }
 
+    /**
+     * Cold tanks spoil slower (#1051, Ian 30 Nov): a tank holding a food fluid settles its batch once a day for the
+     * room it stands in, read from Core's room climate at a day's average sun as crocks read it
+     * ({@link RoomClimates#at}). A tank is an open container, so only the room slows it: a cellar halves the ageing,
+     * an icebox quarters it, a hot room speeds it up. Called from the tank's own tick ({@code CreateTankKeepMixin}).
+     */
+    public static void keep(BlockEntity tank, FluidStack fluid) {
+        Level level = tank.getLevel();
+        FluidBatch b = level == null || level.isClientSide() || fluid.isEmpty() ? null : batch(fluid);
+        if (b == null) return;
+        long today = FoodStacks.today(level);
+        if (b.kept() == today) return;
+        double rate = b.kept() == FluidBatch.NOT_KEPT || b.kept() > today ? Spoilage.Storage.WARM.rate()
+                : RoomClimates.at(level, tank.getBlockPos(), RoomClimate.AVERAGE_SUN).storage().rate();
+        fluid.set(type(), b.keptTo(today, rate));
+        tank.setChanged();
+    }
+
     private static FluidBatch today() {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        return server == null ? null : new FluidBatch(FoodStacks.today(server.overworld()), 0, 0);
+        return server == null ? null : FluidBatch.made(FoodStacks.today(server.overworld()));
     }
 }

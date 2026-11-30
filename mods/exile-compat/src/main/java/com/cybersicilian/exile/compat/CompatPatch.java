@@ -11,16 +11,6 @@ import net.neoforged.fml.loading.LoadingModList;
  * either side.
  */
 public enum CompatPatch {
-    /** Immersive Portals' cross-portal collision, run inside Sable's sub-level collision (issue #107). */
-    SABLE_PORTAL_COLLISION("SableCollidePortalMixin", null, Mods.SABLE, Mods.IMMERSIVE_PORTALS),
-    /** Sable's sub-level entity tracking, moved into Immersive Portals' tracker (issue #107). */
-    SABLE_PORTAL_TRACKING("SableTrackingPortalMixin", "dev.ryanhcode.sable.mixin.entity.entity_tracking.TrackedEntityMixin",
-            Mods.SABLE, Mods.IMMERSIVE_PORTALS),
-    /** Sable's stand-up check (no standing up into a ship), re-applied inside Immersive Portals' overwrite (#107). */
-    SABLE_PORTAL_STANDUP("SableStandupPortalMixin", "dev.ryanhcode.sable.mixin.player_standup.PlayerMixin",
-            Mods.SABLE, Mods.IMMERSIVE_PORTALS),
-    /** Sable's sub-level entity getter given Immersive Portals' entity-section accessor (client crash near a portal). */
-    SABLE_PORTAL_ENTITY_GETTER("SableEntityGetterPortalMixin", null, Mods.SABLE, Mods.IMMERSIVE_PORTALS),
     /** Sable's physics step skipped in a dimension with nothing to simulate: the idle tick lag of #203. */
     SABLE_IDLE_PHYSICS("SableIdlePhysicsMixin", null, Mods.SABLE),
     /**
@@ -66,7 +56,12 @@ public enum CompatPatch {
      * shield; Ian, 2026-11-30), whichever mod adds others ({@code accessories.PlayerSlots}); and what the cut kinds
      * held goes in the pool instead ({@code accessories.PoolKinds}).
      */
-    ACCESSORIES_PLAYER_SLOTS("PlayerSlotsMixin", null, Mods.ACCESSORIES, Mods.EXILE_CORE);
+    ACCESSORIES_PLAYER_SLOTS("PlayerSlotsMixin", null, Mods.ACCESSORIES, Mods.EXILE_CORE),
+    /**
+     * Manifold's factories pollute Exile Core's air, loaded or not ({@code manifold.ManifoldAir}, #1145). No mixin: the
+     * bridge installs Manifold's pollution sink.
+     */
+    MANIFOLD_POLLUTION(Set.of(), null, Mods.MANIFOLD, Mods.EXILE_CORE);
 
     private final Set<String> mixins;
     private final Optional<String> replaces;
@@ -101,7 +96,6 @@ public enum CompatPatch {
     /** Mod ids, as each mod's neoforge.mods.toml declares them. */
     public static final class Mods {
         public static final String SABLE = "sable";
-        public static final String IMMERSIVE_PORTALS = "immersive_portals_core";
         public static final String NUMISMATICS = "numismatics";
         public static final String EXILE_CORE = "exile_core";
         public static final String EXILE_COMMONS = "exile_commons";
@@ -113,6 +107,7 @@ public enum CompatPatch {
         public static final String COROUTIL = "coroutil";
         public static final String CC_TWEAKED = "computercraft";
         public static final String ACCESSORIES = "accessories";
+        public static final String MANIFOLD = "manifold";
 
         private Mods() {
         }

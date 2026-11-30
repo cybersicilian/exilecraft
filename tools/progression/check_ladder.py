@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_matrix import PILLARS, load_matrix, resolve, act as sub_act
 from world import ROOT
+from acts import acts as declared_acts
 
 LADDER = os.path.join(ROOT, "docs/progression/ladder")
 ROLES = os.path.join(ROOT, "docs/progression/material-roles.md")
@@ -119,7 +120,8 @@ def render(ladder, rows, used, problems):
     cells = [(p, a, ladder[p]["acts"].get(str(a), {})) for p in PILLARS if p in ladder for a in ACTS]
     n = Counter(c.get("status", "hole") for _, _, c in cells)
     L += [f"{len(cells)} cells: " + ", ".join(f"{n[s]} {s}" for s in STATUS) + f". {len(problems)} problems.", "",
-          "## The grid", "", "● built · ◐ wired, code or art owed · ○ designed · ✗ hole", "",
+          "## The grid", "", "Acts: " + "; ".join(f"{a.act} {a.name}, the {a.age}" for a in declared_acts()) + ".", "",
+          "● built · ◐ wired, code or art owed · ○ designed · ✗ hole", "",
           "| Pillar | " + " | ".join(str(a) for a in ACTS) + " |", "|---|" + "---|" * len(ACTS)]
     for p in PILLARS:
         if p in ladder:

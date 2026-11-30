@@ -15,6 +15,14 @@
       "id": "minecraft:redstone"
     },
     {
+      "count": 1,
+      "id": "chemlib:mercury_sulfide_dust"
+    },
+    {
+      "chance": 0.25,
+      "id": "chemlib:mercury_sulfide_dust"
+    },
+    {
       "chance": 0.125,
       "id": "minecraft:cobblestone"
     }

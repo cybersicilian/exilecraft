@@ -57,19 +57,19 @@ single rows wherever an item has its own place on the ladder.
 
 ## Acts
 
-| Act | Name | Opens with | Materials | Coin | Default skill level |
-| --- | --- | --- | --- | --- | --- |
-| 0 | Landfall | start | stone, flint, wood, copper, clay, andesite alloy | Copper | 1 |
-| 1 | The Tolling Ring | Cracked Tuning Fork at night | iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop) | Copper | 5 |
-| 2 | Splinter Matriarch | three Discord Hearts | Shardglass, lead, silver, rose gold, electrum | Silver | 10 |
-| 3 | Mossback Engine | shrine heart repaired | Verdigris, bronze, Resonium (refined), amethyst bronze | Silver | 15 |
-| 4 | Foundry Keeper | the Sunken Foundry | Nether metals, steel, Scorchsteel, obsidian, blaze heat | Silver | 22 |
-| 5 | Overworld bosses | their structures | cobalt, Nether alloys, netherite, manyullyn, hepatizon | Gold | 30 |
-| 6 | The Warden | Sculk Tuning Bell | echo-bearing ores | Gold | 38 |
-| 7 | The Wither | fortress altar | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | Gold | 46 |
-| 8 | The Ender Dragon (Hardmode) | the End | End and asteroid ores, platinum | Platinum | 55 |
-| 9 | Second wave | Second Starfall | space metals, prometheum | Platinum | 65 |
-| 10 | The final act: the four Reaches and the Dark Realm | each Reach's tech gate; then the four keys from the Stellar Cannon | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | Platinum | 75 |
+| Act | Name | Age | Opens with | Materials | Coin | Default skill level |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Landfall | Copper Age | start | stone, flint, wood, copper, clay, andesite alloy | Copper | 1 |
+| 1 | The Tolling Ring | Brass Age | Cracked Tuning Fork at night | iron, zinc, tin, Starglass, brass, cast iron, bellbronze (drop) | Copper | 5 |
+| 2 | Splinter Matriarch | Silver Age | three Discord Hearts | Shardglass, lead, silver, rose gold, electrum | Silver | 10 |
+| 3 | Mossback Engine | Electric Age | shrine heart repaired | Verdigris, bronze, Resonium (refined), amethyst bronze | Silver | 15 |
+| 4 | Foundry Keeper | Steel Age | the Sunken Foundry | Nether metals, steel, Scorchsteel, obsidian, blaze heat | Silver | 22 |
+| 5 | Overworld bosses | Alloy Age | their structures | cobalt, Nether alloys, netherite, manyullyn, hepatizon | Gold | 30 |
+| 6 | The Warden | Echo Age | Sculk Tuning Bell | echo-bearing ores | Gold | 38 |
+| 7 | The Wither | Silicon Age | fortress altar | Nether Star alloys, starsteel, nickel, certus, fluix, silicon, plastic; first infinite sources | Gold | 46 |
+| 8 | The Ender Dragon (Hardmode) | Void Age | the End | End and asteroid ores, platinum | Platinum | 55 |
+| 9 | Second wave | Orbital Age | Second Starfall | space metals, prometheum | Platinum | 65 |
+| 10 | The final act: the four Reaches and the Dark Realm | Starfire Age | each Reach's tech gate; then the four keys from the Stellar Cannon | Tensium, Pyrrhium, Fulgurium, Prismium; Nullium | Platinum | 75 |
 
 Power is a ladder of three grids: Create rotation from Act 0, electricity (Crafts and Additions, the energy wires) from
 Act 3, and laser power from Act 7 (the Enderic Laser's beams, bent by mirrors, feeding laser-only machines; a lossy
@@ -312,7 +312,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `accessories` | artifacts, simplehats; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
 | `fauna` | alexsmobs, magnumtorch, naturalist, duckling, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, spawn, species, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, ribbits, moremobvariants, hapi, yet_another_config_lib_v3, animal_feeding_trough; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |
-| `wiring` | enderio, endercore; Ender IO is kept only for its energy conduits, as Exile Core's four wire colours (`docs/wiring-conduits.md`) |
+| `wiring` | Exile Core's energy wires and facades (`docs/wiring-conduits.md`); Ender IO and Ender Core left the pack on 30 Nov 2026 (#1230) |
 | `computers` | computercraft; CC: Tweaked's computers (Act 3), turtles and colour tier (Act 4); tool turtles take Tinkers tools, no crafting turtle (`families/computers.md`, #534) |
 | `warfare` | superbwarfare; Superb Warfare shaped around base defence: fortifications, traps, crewed guns and self-aiming towers, vehicles late (Acts 9-10); its hand guns, perks, ores and gear cut (`docs/warfare.md`) |
 | `goety` | goety; Goety - The Dark Arts as Summoning's necromancy (Acts 5-8): servants, the dark altar, its bosses and structures; its gear, accessories, brewing and elemental foci cut (`families/goety.md`) |

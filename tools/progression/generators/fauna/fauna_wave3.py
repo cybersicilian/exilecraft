@@ -205,7 +205,7 @@ ITEMS = [
     ("mobs_of_mythology:bronze_block", "keep", 3, "Nine bronze ingots", "", "Tagged c:storage_blocks/bronze (Almost Unified)"),
     ("mobs_of_mythology:bronze_block_cut", "keep", 3, "A bronze block", "", "Decor"),
     ("mobs_of_mythology:cut_bronze_block", "keep", 3, "A bronze block", "", "Decor"),
-    ("mobs_of_mythology:gear", "keep", 3, "Automatons drop 0-2; or four bronze ingots", "", "Its one verb: tames an automaton (by chance) and mends a tame one"),
+    ("mobs_of_mythology:gear", "keep", 3, "Automatons drop 0-2; or four bronze ingots", "", "verb: fed: tames an automaton (code); Its one verb: tames an automaton (by chance) and mends a tame one"),
     ("mobs_of_mythology:automaton_head", "keep", 3, "Automatons, as a head", "", "Trophy"),
     ("mobs_of_mythology:basilisk_head", "keep", 3, "Basilisks, as a head", "", "Trophy"),
     ("mobs_of_mythology:drake_egg", "keep", 3, "Drakes in the badlands and deserts", "", "Hatches a tameable drake"),
@@ -226,7 +226,8 @@ ENCHANTMENTS = [("species", e, "") for e in ("capacity", "quick_crank", "scatter
 RECIPE_CUTS = [
     ("spawn:tnt_from_blasted_sand", "minecraft:tnt", "Second recipe for TNT, past the engineering bench"),
     ("spawn:hummingbird_feeder", "alexsmobs:hummingbird_feeder", "Second recipe for Alex's feeder"),
-    ("spawn:slime_ball_from_smelting_mucus", "minecraft:slime_ball", "Second slime source; snails make mucus without end"),
+    # restored as a road (#1137): its keep row is in fauna_rows.csv
+    # ("spawn:slime_ball_from_smelting_mucus", "minecraft:slime_ball", "Second slime source; snails make mucus without end"),
     ("spawn:rotten_flesh_from_zombified_flower", "minecraft:rotten_flesh", "Second recipe for rotten flesh"),
     ("spawn:bone_meal_from_dead_sea_star", "minecraft:bone_meal", "Second recipe for bone meal"),
     ("spawn:bone_meal_from_dead_sea_urchin", "minecraft:bone_meal", "Second recipe for bone meal"),
@@ -346,7 +347,7 @@ FOODS = {
     "species": {
         "ghoul_tongue": (90, 0, 4, 1, 0, "raw", "never", 0.8),
         "cracked_wraptor_egg": (320, 2, 14, 10, 2, "raw", "raw_meat", 0.2),
-        "birtday_cake_slice": (220, 5, 2, 2, 0, "complex", "bread", 0, {"variety": "cake_slice"}),
+        "birtday_cake_slice": (220, 5, 2, 2, 0, "complex", "bread", 0, {"variety": "cake_slice", "table_effect": "steady_hands"}),
         "monster_meal": (120, 0, 5, 3, 0, "raw", "never", 0.5),
     },
     "mobs_of_mythology": {

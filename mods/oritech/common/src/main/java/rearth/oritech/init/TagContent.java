@@ -102,6 +102,10 @@ public class TagContent {
     public static final TagKey<Block> LASER_PASSTHROUGH = oritechBlockTag("laser_passthrough");
     public static final TagKey<Block> LASER_ACCELERATED = oritechBlockTag("laser_accelerated");
     public static final TagKey<Block> LASER_FAST_BREAKING = oritechBlockTag("laser_fast_break");
+    /** Pack change 13 (#1104): the only blocks a beam powers; every other block it hits, it cuts. */
+    public static final TagKey<Block> LASER_POWERED = oritechBlockTag("laser_powered");
+    /** Pack change 13: blocks that bend a beam out of their FACING side. */
+    public static final TagKey<Block> LASER_MIRRORS = oritechBlockTag("laser_mirrors");
 
     // trees
     public static final TagKey<Block> CUTTER_LOGS_MINEABLE = oritechBlockTag("mineable/cutter_logs");

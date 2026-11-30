@@ -1,0 +1,121 @@
+{
+  "type": "enhancedcelestials2core:mob_spawn_settings",
+  "settings": {
+    "spawn_settings": {
+      "spawners": {
+        "monster": [],
+        "creature": [],
+        "ambient": [
+          {
+            "type": "naturalist:firefly",
+            "weight": 40,
+            "minCount": 2,
+            "maxCount": 5
+          },
+          {
+            "type": "butterflies:atlas",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:carpet",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:case-bearing-clothes",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:clearwing-hummingbird",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:clothes",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:codling",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:diamondback",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:domestic_silk",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:hummingbird",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:indianmeal",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:luna",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:oak-silk",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:orizaba",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:peppered",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:spongy",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          },
+          {
+            "type": "butterflies:white-lined-sphinx",
+            "weight": 6,
+            "minCount": 1,
+            "maxCount": 2
+          }
+        ],
+        "axolotls": [],
+        "underground_water_creature": [],
+        "water_creature": [],
+        "water_ambient": [],
+        "misc": []
+      },
+      "spawn_costs": {}
+    }
+  }
+}

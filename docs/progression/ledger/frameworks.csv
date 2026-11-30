@@ -38,3 +38,6 @@ frameworks,fluid:c:molten_metals,Molten metals,fluid,1,Tinkers smeltery and foun
 frameworks,fluid:c:molten_cast_iron,Molten cast iron,fluid,1,Tinkers smeltery,,,,keep,none,,Canonical: createbigcannons:molten_cast_iron. The only cast iron fluid until gear renames Tinkers' pig iron (request to gear)
 frameworks,fluid:c:steam,Steam,fluid,7,Oritech refinery and boiler addon,,,,keep,none,,Canonical: oritech:still_steam. Create's steam engine boils water in place and has no steam fluid
 ftblibrary,ftblibrary:fluid_container,Fluid container (FTB Library),item,0,Library technical item,,,,hide,none,,"FTB Library's internal fluid item; no recipe, never offered"
+examplemod,examplemod:example_item,Example Item,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"
+examplemod,examplemod:example_block,Example Block,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"
+ftblibrary,ftblibrary:icon_item,Icon item (FTB Library),item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"

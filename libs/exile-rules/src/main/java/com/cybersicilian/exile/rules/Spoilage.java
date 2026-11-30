@@ -161,6 +161,22 @@ public final class Spoilage {
     public static long pouredDay(double day) { return (long) Math.floor(day); }
 
     /**
+     * A mixed fluid's grade or cook level as a vessel filled from it takes it (#1051): batches average these by
+     * volume, as they do the day ({@link #mix}), and the vessel takes the nearest whole level.
+     */
+    public static int pouredLevel(double level) { return (int) Math.round(level); }
+
+    /**
+     * The batch day of a food fluid kept {@code daysKept} days in a room that ages food at {@code rate} (#1051): as
+     * {@link #leaveStorage(long, long, double)}, but kept as a fraction so a tank can settle it every day without
+     * rounding the cold away. A cellar (0.5) moves it half a day later per day kept; a hot room (1.5) half a day
+     * earlier.
+     */
+    public static double kept(double batchDay, long daysKept, double rate) {
+        return batchDay + Math.max(0, daysKept) * (1.0 - Math.max(0, rate));
+    }
+
+    /**
      * The batch day of a stack leaving storage: it aged only {@code rate} of the days it spent there, so the batch
      * day moves later by the rest, rounded down to whole days.
      */

@@ -14,7 +14,7 @@ import net.minecraft.sounds.SoundSource;
 
 /**
  * The one door every skill XP award goes through: meals x home multiplier, and no calories, no XP (with bodily needs
- * off, body.Needs, the home alone and no calorie gate). Each skill level-up feeds the character level (Skills and
+ * off, body.Needs, the home alone and no calorie gate). Fractions of a point carry to the skill's next award. Each skill level-up feeds the character level (Skills and
  * perks tab). The vanilla XP bar shows the skill last trained.
  */
 public final class ExileXp {
@@ -39,7 +39,8 @@ public final class ExileXp {
         if (player instanceof FakePlayer) return 0; // machines (deployers, planes) running on their own train nothing
         PlayerData data = of(player);
         data.setNeedsOff(com.cybersicilian.exile_core.body.Needs.off(player));
-        long given = XpMultiplier.award(baseXp * boost(player), data.multiplier(), !data.calories().empty(), data.needsOff());
+        long given = data.xpCarry().take(skill,
+                XpMultiplier.earned(baseXp * boost(player), data.multiplier(), !data.calories().empty(), data.needsOff()));
         if (given <= 0) return 0;
         Progress.Gain gain = data.progress().addXp(skill, given);
         report(player, gain);

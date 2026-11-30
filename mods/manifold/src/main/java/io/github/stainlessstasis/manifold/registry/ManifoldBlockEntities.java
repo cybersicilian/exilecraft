@@ -5,6 +5,8 @@ import io.github.stainlessstasis.manifold.factory_component.ManifoldBlockEntityT
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltBlock;
 import io.github.stainlessstasis.manifold.factory_component.power_producer.PowerProducerBlock;
 import io.github.stainlessstasis.manifold.factory_component.power_producer.PowerProducerBlockEntity;
+import io.github.stainlessstasis.manifold.factory_power.grid_interface.GridInterfaceBlock;
+import io.github.stainlessstasis.manifold.factory_power.grid_interface.GridInterfaceBlockEntity;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockFillerBlock;
 import io.github.stainlessstasis.manifold.multiblock.MultiblockFillerBlockEntity;
 import io.github.stainlessstasis.manifold.factory_component.belt.BeltBlockEntity;
@@ -75,6 +77,11 @@ public class ManifoldBlockEntities {
             BLOCK_ENTITIES.register("power_producer", () -> new ManifoldBlockEntityType<>(
                     PowerProducerBlockEntity::new,
                     block -> block instanceof PowerProducerBlock));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GridInterfaceBlockEntity>> GRID_INTERFACE =
+            BLOCK_ENTITIES.register("grid_interface", () -> new ManifoldBlockEntityType<>(
+                    GridInterfaceBlockEntity::new,
+                    block -> block instanceof GridInterfaceBlock));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeneratorBlockEntity>> GENERATOR =
             BLOCK_ENTITIES.register("generator", () -> new ManifoldBlockEntityType<>(

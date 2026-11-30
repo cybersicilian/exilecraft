@@ -10,6 +10,7 @@ import com.cybersicilian.exile.rules.Stomach;
 import com.cybersicilian.exile.rules.Progress;
 import com.cybersicilian.exile.rules.Rest;
 import com.cybersicilian.exile_core.skills.ProgressNbt;
+import com.cybersicilian.exile.rules.XpCarry;
 import com.cybersicilian.exile.rules.XpMultiplier;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +42,11 @@ public final class PlayerData implements INBTSerializable<CompoundTag> {
 
     /** Skill the player last trained, for the XP bar (not saved). */
     public Skill lastTrained;
+
+    /** Each skill's XP below a whole point, for the next award (not saved: a relog loses under one point a skill). */
+    private final XpCarry xpCarry = new XpCarry();
+
+    public XpCarry xpCarry() { return xpCarry; }
 
     public CalorieReserve calories() { return calories; }
 

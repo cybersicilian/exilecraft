@@ -19,8 +19,6 @@ public final class ExileCompat {
     public static final String DYNAMIC_TREES = "dynamictrees";
     public static final String APOTHEOSIS = "apotheosis";
     public static final String TINKERS = "tconstruct";
-    /** Ender IO: the energy conduits, as four wire colours (compat/enderio). */
-    public static final String ENDERIO = "enderio";
     /** Curios: the accessory slots, and the ammo slots (compat/curios, gear/AmmoSlots). */
     public static final String CURIOS = "curios";
     public static final String SOPHISTICATED_BACKPACKS = "sophisticatedbackpacks";
@@ -62,7 +60,6 @@ public final class ExileCompat {
         if (mods.isLoaded(TWILIGHT) && com.cybersicilian.exile_core.compat.portals.SeeThroughPortals.get().isPresent()) {
             com.cybersicilian.exile_core.compat.twilight.TwilightPools.init();
         }
-        if (mods.isLoaded(ENDERIO)) com.cybersicilian.exile_core.compat.enderio.EnergyWires.init(modBus);
         if (mods.isLoaded(CURIOS)) {
             CuriosAccessories.init();
             CuriosPool.init();
@@ -81,8 +78,9 @@ public final class ExileCompat {
             com.cybersicilian.exile_core.compat.bees.BeeRooms.tests(modBus);   // #751
             com.cybersicilian.exile_core.compat.bees.WildBees.init(game);      // vanilla bees are the common species (#811)
         }
-        if (mods.isLoaded(DYNAMIC_TREES)) modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> e.register(TreeTonicsGameTest.class));   // #809
+        if (mods.isLoaded(DYNAMIC_TREES)) modBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> { e.register(TreeTonicsGameTest.class); e.register(StaticTreesGameTest.class); });   // #809; no static trees
         if (mods.isLoaded(SERENE_SEASONS)) com.cybersicilian.exile_core.compat.sereneseasons.Seasons.init();
+        if (mods.isLoaded(com.cybersicilian.exile_core.compat.cif.FishTraps.MODID)) com.cybersicilian.exile_core.compat.cif.FishTraps.init(modBus);   // Fish Traps (#1062)
         if (mods.isLoaded(GOETY)) com.cybersicilian.exile_core.compat.goety.GoetyLich.init();   // the lich form: no bodily needs (#669) and its tree (forms/)
         if (mods.isLoaded(PARCOOL)) {
             com.cybersicilian.exile_core.compat.movement.ParCoolStamina.init(modBus);

@@ -2,6 +2,9 @@
   "_about": "What raw materials are made of, for makeup.py (design doc, Chemistry and alchemy: every item has a makeup). Each rule's 're' is a word pattern, matched from a word's start against an id's path read with '_', '/' and '-' as spaces ('deepslate iron ore'); put \\b at its end to match whole words only. Every matching rule adds its elements, main element first, in this file's order. 'weak' rules are shapes, not materials, used only when no recipe, breakdown or tag says more. 'fixed' sets an id outright. Minecraft's fantasy substances fold into the six Starfall elements, per the design doc's makeup table.",
   "_minerals": "Each ore block's mineral and formula (design doc, Materials: Ores and minerals; one row per ore in its table), shown as the first chemistry line of its tooltip and on its wiki page. Ores the table doesn't name have none.",
   "minerals": {
+    "exile_wilderness:cassiterite_ore": "Cassiterite SnO₂",
+    "exile_wilderness:echo_ore": "Echo crystal in sculk-veined deepslate",
+    "exile_wilderness:enderite_ore": "Enderite in end stone",
     "exile_core:pyrite_cube": "Pyrite FeS₂",
     "exile_core:quartz_point": "Quartz SiO₂",
     "exile_core:malachite": "Malachite Cu₂CO₃(OH)₂",

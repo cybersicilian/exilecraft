@@ -4,6 +4,7 @@ import io.github.stainlessstasis.manifold.command.FactoryCommands;
 import io.github.stainlessstasis.manifold.command.PowerDebugCommands;
 import io.github.stainlessstasis.manifold.factory.FactoryNetwork;
 import io.github.stainlessstasis.manifold.item.power_link.PowerLinkItem;
+import io.github.stainlessstasis.manifold.kind.ManifoldMachineKinds;
 import io.github.stainlessstasis.manifold.recipe.ManifoldGeneratorFuels;
 import io.github.stainlessstasis.manifold.recipe.ManifoldMachineRecipes;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,6 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 @EventBusSubscriber(modid = Manifold.MODID)
@@ -29,6 +31,17 @@ public class ManifoldEventHandlers {
         }
     }
 
+    // The factory clock re-sorts components into live and measured when chunks come and go (#1143).
+    @SubscribeEvent
+    static void onChunkLoad(ChunkEvent.Load event) {
+        if (!event.getLevel().isClientSide()) FactoryNetwork.onChunkLoadedOrUnloaded();
+    }
+
+    @SubscribeEvent
+    static void onChunkUnload(ChunkEvent.Unload event) {
+        if (!event.getLevel().isClientSide()) FactoryNetwork.onChunkLoadedOrUnloaded();
+    }
+
     @SubscribeEvent
     static void onRegisterCommands(RegisterCommandsEvent event) {
         var dispatcher = event.getDispatcher();
@@ -40,6 +53,7 @@ public class ManifoldEventHandlers {
     static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(new ManifoldMachineRecipes());
         event.addListener(new ManifoldGeneratorFuels());
+        event.addListener(new ManifoldMachineKinds());
     }
 
     @SubscribeEvent

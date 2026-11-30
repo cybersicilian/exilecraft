@@ -52,7 +52,9 @@ The Fishing table on Tide (#353):
 | Sea Legs (Deepwater 15) | Without it a line out from a boat under way snaps (`skills/FishingPerks`, #820) |
 | Wreck Diver (Deepwater 70) | A crate on the line also brings up a roll of the shipwreck tables (`exile_core:gameplay/fishing/wreck_diver`, #820) |
 | Salvage Hook (Netter 30) | A catch also brings up every dropped item lying in the water within 3 blocks of the hook, anyone's, your own included (`skills/FishingPerks`, #1062) |
-| Fly Casting, Lure Making, Night Lines, Legend Seeker; Cast Net, Fish Traps, Fleetmaster | Not yet (#1061, #1062): most need a Tide fork change, a new block or Create: Integrated Farming's net. Cold Water landed (#1063): the permafrost hook clips on only with the node |
+| Cast Net (Netter 15) | Placing Create: Integrated Farming's fishing net needs the node (`exile/perk_uses/create_integrated_farming.json`, PerkUses `on: block`, #1062) |
+| Fish Traps (Netter 50) | A net set by an angler with the node is their trap: on a contraption at rest it fishes unattended once per the net's catch delay, and each fish comes out of the chunk's trap stock (8, one back per quarter day; `FishingRules.trapStock`), so traps thin the local water (`compat/cif/FishTraps`, #1062) |
+| Fly Casting, Lure Making, Night Lines, Legend Seeker | Not yet: #1150, #1151 (Tide fork changes; lures wear out, about 64 casts, mended at the bench), #1152 (a baited rod in a rod holder), #1153 (map decorations, #520). Fleetmaster is dropped (Ian, #1154): deeded outposts already keep traps working. Cold Water landed (#1063): the permafrost hook clips on only with the node |
 
 ## What the data pack and configs change
 

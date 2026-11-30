@@ -25,17 +25,17 @@ public class MinerMenu extends SingleSlotMenu implements ProgressBar {
     public static final int FLAG_POWERED  = 2;
 
     private final Producer producer;
-    private final double powerDemandMw;
+    private final double powerDemandW;
 
     /**
      * Clientside dummy constructor
      */
     public MinerMenu(
-            int containerId, Inventory playerInventory, Producer dummyProducer, double powerDemandMw,
+            int containerId, Inventory playerInventory, Producer dummyProducer, double powerDemandW,
             int slotX, int slotY, int playerInvX, int playerInvY
     ) {
         this(
-                containerId, playerInventory, dummyProducer, powerDemandMw,
+                containerId, playerInventory, dummyProducer, powerDemandW,
                 slotX, slotY, playerInvX, playerInvY,
                 ContainerLevelAccess.NULL, new SimpleContainerData(DATA_SIZE)
         );
@@ -44,7 +44,7 @@ public class MinerMenu extends SingleSlotMenu implements ProgressBar {
     public static MinerMenu fromNetwork(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
         ResourceLocation itemId = buf.readResourceLocation();
         long intervalTicks = buf.readVarLong();
-        double powerDemandMw = buf.readDouble();
+        double powerDemandW = buf.readDouble();
 
         int slotX = buf.readVarInt();
         int slotY = buf.readVarInt();
@@ -56,12 +56,12 @@ public class MinerMenu extends SingleSlotMenu implements ProgressBar {
                 new Scheduler(), false, 0, 0, false, -1
         );
 
-        return new MinerMenu(containerId, playerInventory, dummyProducer, powerDemandMw,
+        return new MinerMenu(containerId, playerInventory, dummyProducer, powerDemandW,
                 slotX, slotY, playerInvX, playerInvY);
     }
 
     public MinerMenu(
-            int containerId, Inventory playerInventory, Producer producer, double powerDemandMw,
+            int containerId, Inventory playerInventory, Producer producer, double powerDemandW,
             int slotX, int slotY, int playerInvX, int playerInvY,
             ContainerLevelAccess access, ContainerData serverData
     ) {
@@ -71,7 +71,7 @@ public class MinerMenu extends SingleSlotMenu implements ProgressBar {
                 playerInvX, playerInvY, access, serverData, DATA_SIZE
         );
         this.producer = producer;
-        this.powerDemandMw = powerDemandMw;
+        this.powerDemandW = powerDemandW;
     }
 
     @Override
@@ -102,11 +102,11 @@ public class MinerMenu extends SingleSlotMenu implements ProgressBar {
         return (float) getProductionProgressTicks() / duration;
     }
 
-    public double getCurrentPowerConsumptionMw() {
-        return isPowered() ? powerDemandMw : 0d;
+    public double getCurrentPowerConsumptionW() {
+        return isPowered() ? powerDemandW : 0d;
     }
-    public double getRatedPowerConsumptionMw() {
-        return powerDemandMw;
+    public double getRatedPowerConsumptionW() {
+        return powerDemandW;
     }
 
     public Producer getProducer() {

@@ -21,7 +21,9 @@
 [leavestype]
 	#Exclude LeavesType from all of Modules
 	#	The example is same as WoodType's
-	blacklist = []
+	# Friendsgiving 2027 (#1047, 8 GB budget): Dynamic Trees' leaves are tree parts no player holds, and Chipped's
+	# leaves are already Chipped's variants, so Every Compat makes no carvings, hedges or carpets from either.
+	blacklist = ["dtterralith:.*", "dtquark:.*", "dynamictrees:.*", "dtbop:.*", "chipped:.*"]
 
 [block]
 	#Exclude a specific WoodType/LeavesType block
@@ -99,7 +101,6 @@
 		"mcwwindows:pane_window",
 		# unload.py begin (generated from the ledger, #1105)
 		# Entry sets whose vanilla-wood originals the ledger cuts, or hides for a named replacement
-		"enderio:silent_pressure_plate",
 		"quark:chest",
 		"quark:leaf_carpet",
 		"quark:lootr_chest",
@@ -109,6 +110,10 @@
 		"railways:track_tfc_narrow",
 		"railways:track_tfc_wide",
 		# unload.py end
+		# #1047: a Quark post has 4,374 block states; Every Compat made one and a stripped one per modded wood, 437,400
+		# states (14% of the game). The entries file's post = false never took effect. Quark's vanilla posts stay.
+		"quark:post",
+		"quark:stripped_post",
 	]
 
 [module]
@@ -118,7 +123,9 @@
 	#        "variantvanillablocks"
 	#    ]
 	#
-	blacklist = []
+	# Friendsgiving 2027 (#1047, 8 GB budget): Every Compat's five Chipped modules copied Chipped's variants onto every
+	# modded wood and leaf, about 9,200 blocks (half of everything Every Compat made). Chipped keeps its own variants.
+	blacklist = ["chipped"]
 
 [other]
 	#Disable all of Supported Mods on EveryCompat's side. This feature is same as Library-Section which do not have any Wood Modules.

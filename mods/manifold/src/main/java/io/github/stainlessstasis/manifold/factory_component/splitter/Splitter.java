@@ -75,11 +75,16 @@ public class Splitter implements FactoryComponent {
 
         @Override
         public void acceptWithOverflow(Payload payload, double overflowAmount) {
+            acceptAged(payload, overflowAmount, 0);
+        }
+
+        @Override
+        public void acceptAged(Payload payload, double overflowAmount, int ageTicks) {
             int index = nextAvailableFrom(nextOutputIndex, payload);
             if (index < 0) {
                 throw new IllegalStateException("Splitter is jammed at entry");
             }
-            outputs.get(index).acceptWithOverflow(payload, overflowAmount);
+            outputs.get(index).acceptAged(payload, overflowAmount, ageTicks);
             nextOutputIndex = (index + 1) % MAX_OUTPUTS;
         }
     };

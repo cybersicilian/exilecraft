@@ -8,9 +8,10 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * The plate's side strip: small icons for what you wear, in a narrow plate of the same face against the main
- * plate's left edge, so the HUD stays one instrument in one corner. Worn armour comes first (#326), then accessories
- * (#281, from the Curios compat); each source starts its own column, filled top down, and columns are added leftward.
+ * The wings' worn strips: small icons for what you wear, in a narrow plate of the same face against a wing's outer
+ * edge, so the HUD stays one instrument. Worn armour sits beside the left (body) wing (#326), accessories beside the
+ * right (#281, from the Curios compat); each source starts its own column, filled top down, and columns are added
+ * outward.
  * A piece's bar runs under its icon, a spent piece is veiled and crossed in red, and a cooldown darkens the icon.
  */
 public final class HudStrip {
@@ -25,23 +26,29 @@ public final class HudStrip {
     static final int ICON = HudStripLayout.ICON, ROW = HudStripLayout.ROW, COLUMN = HudStripLayout.COLUMN;
     static final int BROKEN = 0xFFB8352B;
 
-    record Entry(ResourceLocation id, int order, Source source) {}
+    record Entry(ResourceLocation id, int order, HudSide side, Source source) {}
 
     static final List<Entry> SOURCES = new ArrayList<>();
 
     private HudStrip() {}
 
-    /** Adds (or replaces, by id) a source of badges. Client side only; call it during client setup. */
-    public static synchronized void add(ResourceLocation id, int order, Source source) {
+    /** Adds (or replaces, by id) a source of badges beside the left wing. Client side only; call it during client setup. */
+    public static void add(ResourceLocation id, int order, Source source) {
+        add(id, order, HudSide.LEFT, source);
+    }
+
+    /** Adds (or replaces, by id) a source of badges beside the {@code side} wing. Client side only; call it during client setup. */
+    public static synchronized void add(ResourceLocation id, int order, HudSide side, Source source) {
         SOURCES.removeIf(e -> e.id.equals(id));
-        SOURCES.add(new Entry(id, order, source));
+        SOURCES.add(new Entry(id, order, side, source));
         SOURCES.sort(Comparator.comparingInt(Entry::order));
     }
 
-    /** Each source's badges, in order, leaving out sources with nothing to show. */
-    static synchronized List<List<HudBadge>> read(LocalPlayer p, float partialTick) {
+    /** Each {@code side} source's badges, in order, leaving out sources with nothing to show. */
+    static synchronized List<List<HudBadge>> read(LocalPlayer p, float partialTick, HudSide side) {
         List<List<HudBadge>> out = new ArrayList<>(SOURCES.size());
         for (Entry e : SOURCES) {
+            if (e.side != side) continue;
             List<HudBadge> b = e.source.read(p, partialTick);
             if (b != null && !b.isEmpty()) out.add(b);
         }
@@ -62,15 +69,20 @@ public final class HudStrip {
         return HudStripLayout.width(columns, HudPlate.PAD, Bezel.INSET);
     }
 
-    /** Draws the strip with its top right at {@code right}, {@code y}, {@code h} tall (the main plate's height). */
-    static void render(GuiGraphics g, HudFace f, List<List<HudBadge>> groups, int rows, int right, int y, int w, int h, long now) {
-        int x = right - w, ix = x + Bezel.INSET, iy = y + Bezel.INSET, innerW = w - Bezel.INSET * 2, innerH = h - Bezel.INSET * 2;
+    /**
+     * Draws the strip with its top left at {@code x}, {@code y}, {@code h} tall (its wing's height); columns grow away
+     * from the wing on {@code side}.
+     */
+    static void render(GuiGraphics g, HudFace f, List<List<HudBadge>> groups, int rows, HudSide side, int x, int y, int w, int h, long now) {
+        int ix = x + Bezel.INSET, iy = y + Bezel.INSET, innerW = w - Bezel.INSET * 2, innerH = h - Bezel.INSET * 2;
         f.plate(g, ix, iy, innerW, innerH, now);
         int col = 0;
         for (List<HudBadge> group : groups) {
             for (int i = 0; i < group.size(); i++) {
                 int c = col + i / rows;
-                badge(g, f, group.get(i), HudStripLayout.iconX(ix + innerW, HudPlate.PAD, c),
+                int bx = side == HudSide.LEFT ? HudStripLayout.iconX(ix + innerW, HudPlate.PAD, c)
+                        : HudStripLayout.iconXOutward(ix, HudPlate.PAD, c);
+                badge(g, f, group.get(i), bx,
                         HudStripLayout.iconY(iy, HudPlate.PAD, i % rows));
             }
             col += HudStripLayout.columnsOf(group.size(), rows);

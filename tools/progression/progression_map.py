@@ -19,6 +19,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from acts import acts as declared_acts  # noqa: E402  (the Acts table, read once)
+
 ROOT = Path(__file__).resolve().parents[2]
 PROG = ROOT / "docs" / "progression"
 OUT = PROG / "map"
@@ -63,14 +66,13 @@ def act_of(cell: str) -> int | None:
 
 
 def acts() -> list[dict]:
-    base = {int(r["Act"]): r for r in md_table(PROG / "README.md", "Act | Name")}
     design = {act_of(r["Act"]): r for r in md_table(ROOT / "tools/encyclopedia/src/design.md", "Act | Gate")}
     out = []
-    for n, r in sorted(base.items()):
-        d = design.get(n, {})
+    for a in declared_acts():
+        n, r, d = a.act, a.row, design.get(a.act, {})
         power, storage, heat = INFRA.get(n, ("", "", ""))
         out.append({
-            "act": n, "name": r["Name"], "opens": r["Opens with"], "materials": r["Materials"],
+            "act": n, "name": a.name, "age": a.age, "opens": r["Opens with"], "materials": r["Materials"],
             "coin": r["Coin"], "skill": int(r["Default skill level"]), "band": d.get("Level band", ""),
             "tech": d.get("Tech that opens", ""), "world": d.get("World that opens", ""),
             "power": power, "storage": storage, "heat": heat,

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "exile_core:block/crate/cinnamon_side",
+    "top": "exile_core:block/crate/cinnamon_top",
+    "bottom": "exile_core:block/crate/cinnamon_top"
+  }
+}

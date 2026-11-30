@@ -11,16 +11,21 @@ import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.agility.Agility;
 import com.cybersicilian.exile_core.body.ExileBody;
 import com.cybersicilian.exile_core.body.ExposureTable;
+import com.cybersicilian.exile_core.crafting.StationAssignments;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.food.FoodPoisoningEvent;
 import com.mojang.authlib.GameProfile;
 import java.util.EnumSet;
+import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -51,6 +56,25 @@ public final class MovementAndSicknessGameTest {
         helper.assertTrue(Survey.layers(p).equals(EnumSet.of(Layer.OUTLINE)), "level 1 draws the outline only, got " + Survey.layers(p));
         ExileXp.of(p).progress().addXp(Skill.EXPLORATION, XpCurve.xpForLevel(Survey.SETTINGS.get().terrainLevel()));
         helper.assertTrue(Survey.layers(p).equals(EnumSet.of(Layer.OUTLINE, Layer.TERRAIN)), "compass and chain at 15, got " + Survey.layers(p));
+        helper.succeed();
+    }
+
+    /** #1191: each survey tool has a recipe at its station (the star chart's legendary ink is Iron's Spellbooks'). */
+    @GameTest(template = "empty")
+    public static void surveyToolsAreMadeAtTheirStations(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        Map<String, String> stationOf = Map.of("brass_compass", "workbench", "survey_chain", "workbench", "sextant", "workbench",
+                "resonance_theodolite", "engineering_bench", "star_chart", "workbench");
+        stationOf.forEach((tool, station) -> {
+            if (tool.equals("star_chart") && !ModList.get().isLoaded("irons_spellbooks")) return;
+            var holder = recipes.byKey(ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "survey/" + tool));
+            helper.assertTrue(holder.isPresent(), "no recipe for the " + tool);
+            ItemStack out = holder.get().value().getResultItem(registries);
+            helper.assertTrue(BuiltInRegistries.ITEM.getKey(out.getItem()).getPath().equals(tool), tool + " recipe makes " + out);
+            ResourceLocation at = StationAssignments.INSTANCE.assign(holder.get(), registries).station();
+            helper.assertTrue(at.getPath().equals(station), tool + " is made at " + at + ", not the " + station);
+        });
         helper.succeed();
     }
 

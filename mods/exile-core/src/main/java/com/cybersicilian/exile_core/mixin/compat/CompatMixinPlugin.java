@@ -9,17 +9,17 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
  * Applies a compat mixin only when its mod is installed: the package under {@code mixin.compat} names the mod
- * ({@code pack} is Sophisticated Backpacks, {@code firstaid} First Aid New, {@code enderio} Ender IO, {@code ae2} Applied
+ * ({@code pack} is Sophisticated Backpacks, {@code firstaid} First Aid New, {@code ae2} Applied
  * Energistics 2, {@code computercraft} CC: Tweaked, {@code goety} Goety, {@code jumpoverfences} Jump Over Fences,
  * {@code vitae} Neo Vitae, {@code botania} Botania, {@code celestech} CelesTech,
- * {@code weathering} Immersive Weathering, {@code paraglider} Paragliders, {@code ars} Ars Nouveau). Without this, a missing target class is a
+ * {@code weathering} Immersive Weathering, {@code paraglider} Paragliders, {@code ars} Ars Nouveau,
+ * {@code cif} Create: Integrated Farming). Without this, a missing target class is a
  * load error.
  */
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String ASTIKOR = "com.cybersicilian.exile_core.mixin.compat.astikor.";
     private static final String PACK = "com.cybersicilian.exile_core.mixin.compat.pack.";
     private static final String FIRST_AID = "com.cybersicilian.exile_core.mixin.compat.firstaid.";
-    private static final String ENDERIO = "com.cybersicilian.exile_core.mixin.compat.enderio.";
     private static final String AE2 = "com.cybersicilian.exile_core.mixin.compat.ae2.";
     private static final String COMPUTERCRAFT = "com.cybersicilian.exile_core.mixin.compat.computercraft.";
     private static final String GOETY = "com.cybersicilian.exile_core.mixin.compat.goety.";
@@ -30,13 +30,13 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
     private static final String CELESTECH = "com.cybersicilian.exile_core.mixin.compat.celestech.";
     private static final String ARS = "com.cybersicilian.exile_core.mixin.compat.ars.";
     private static final String PARAGLIDER = "com.cybersicilian.exile_core.mixin.compat.paraglider.";
+    private static final String CIF = "com.cybersicilian.exile_core.mixin.compat.cif.";
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.startsWith(ASTIKOR)) return loaded("astikorcartsredux");
         if (mixinClassName.startsWith(PACK)) return loaded("sophisticatedbackpacks");
         if (mixinClassName.startsWith(FIRST_AID)) return loaded("firstaid");
-        if (mixinClassName.startsWith(ENDERIO)) return loaded("enderio");
         if (mixinClassName.startsWith(AE2)) return loaded("ae2");
         if (mixinClassName.startsWith(COMPUTERCRAFT)) return loaded("computercraft");
         if (mixinClassName.startsWith(GOETY)) return loaded("goety");
@@ -47,6 +47,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.startsWith(CELESTECH)) return loaded("celestech");
         if (mixinClassName.startsWith(ARS)) return loaded("ars_nouveau");
         if (mixinClassName.startsWith(PARAGLIDER)) return loaded("paraglider");
+        if (mixinClassName.startsWith(CIF)) return loaded("create_integrated_farming");
         return true;
     }
 

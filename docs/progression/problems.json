@@ -9,7 +9,7 @@
       "roads": [
         {"lens": "alchemy", "how": "Ember-hide draught: four minutes of fire resistance from cinderbloom and steam-toad oil.", "verb": "drink a timed shield", "by": ["exile_core:alchemy"], "status": "built"},
         {"lens": "move", "how": "Fly over it: a hot-air balloon craft or the hover pack.", "verb": "fly over it", "by": ["aeronautics:balloons", "create_jetpack:jetpack"], "status": "built"},
-        {"lens": "build", "how": "Bridge and wall it: obsidian and blast-proof facades.", "verb": "bridge and wall it", "by": ["enderio:facades", "minecraft:nether"], "status": "built"},
+        {"lens": "build", "how": "Bridge and wall it: obsidian and blast-proof facades.", "verb": "bridge and wall it", "by": ["exile_core:facades", "minecraft:nether"], "status": "built"},
         {"lens": "gear", "how": "Fire protection on Tinkers armour.", "verb": "wear protection", "by": ["tconstruct:modifiers"], "status": "built"}
       ]
     },

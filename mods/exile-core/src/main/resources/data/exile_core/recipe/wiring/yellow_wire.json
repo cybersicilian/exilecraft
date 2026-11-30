@@ -1,15 +1,9 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "enderio"
-    }
-  ],
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
     "B": {
-      "item": "enderio:conduit_binder"
+      "item": "exile_core:conduit_binder"
     },
     "W": {
       "tag": "c:wires/copper"
@@ -27,10 +21,7 @@
     "BPB"
   ],
   "result": {
-    "id": "enderio:conduit",
-    "count": 8,
-    "components": {
-      "enderio:conduit": "exile_core:yellow_wire"
-    }
+    "id": "exile_core:yellow_wire",
+    "count": 8
   }
 }

@@ -1,0 +1,9 @@
+{
+  "modifiers": [
+    "exile_core:moth_night_sky_light_color",
+    "exile_core:moth_night_moon_texture_color",
+    "exile_core:moth_night_name_color",
+    "exile_core:moth_night_spawn_category_multiplier",
+    "exile_core:moth_night_mob_spawn_settings"
+  ]
+}

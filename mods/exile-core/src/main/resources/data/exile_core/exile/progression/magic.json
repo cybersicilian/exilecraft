@@ -1273,7 +1273,7 @@
     {
       "id": "irons_spellbooks:ice_spider_pheromones",
       "act": 2,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "irons_spellbooks:ice_spider_spawn_egg",
@@ -2111,6 +2111,16 @@
     },
     {
       "id": "patchouli:guide_book",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "patchouli:pamphlet",
+      "act": 0,
+      "change": "hide"
+    },
+    {
+      "id": "patchouli:test_completion",
       "act": 0,
       "change": "hide"
     }

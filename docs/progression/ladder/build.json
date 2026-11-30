@@ -45,7 +45,7 @@
       "materials": [],
       "gate": "Mossback Engine; first electricity",
       "by": [
-        "enderio:facades"
+        "exile_core:facades"
       ],
       "status": "built",
       "notes": "Botania's Pure Daisy and Marimorphosis turn stone into livingrock and metamorphic stones at the same act."
@@ -57,7 +57,7 @@
       ],
       "gate": "Foundry Keeper; obsidian",
       "by": [
-        "enderio:facades",
+        "exile_core:facades",
         "minecraft:nether"
       ],
       "status": "built",

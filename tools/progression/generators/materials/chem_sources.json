@@ -1768,8 +1768,8 @@ false,
 false
 ],
 "chemlib:mercury_sulfide_dust": [
-false,
-false
+true,
+true
 ],
 "chemlib:methane": [
 false,

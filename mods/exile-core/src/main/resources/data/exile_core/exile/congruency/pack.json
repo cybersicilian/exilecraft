@@ -334,6 +334,12 @@
       "member": "botania:shimmerwood_planks",
       "trait": "recipe_out:create:cutting",
       "reason": "Shimmerwood planks are dreamwood planks with a bifrost added at the table, not cut from a log (#760)"
+    },
+    {
+      "family": "saplings",
+      "member": "minecraft:*",
+      "trait": "item_tag:dynamictrees:seeds",
+      "reason": "Dynamic Trees puts its own seeds in minecraft:saplings; a vanilla sapling is not one of them but plants a dynamic tree all the same (replaceVanillaSaplings, pack/config/dynamictrees-common.toml) (#1227)"
     }
   ]
 }

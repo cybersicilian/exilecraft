@@ -100,9 +100,6 @@ key.ae2.mouse_wheel_item_modifier:key.keyboard.left.shift
 key.ae2.part_placement_opposite:key.keyboard.left.control
 key.extendedae.viewpattern:key.keyboard.p
 key.extendedae.set_amount:key.mouse.middle
-key.create_sa.flying:key.keyboard.space
-key.create_sa.increase_reach:key.keyboard.up
-key.create_sa.decrease_reach:key.keyboard.down
 key.parcool.fast_move:key.keyboard.left.control
 key.parcool.crawl:key.keyboard.c
 key.parcool.hang:key.mouse.right

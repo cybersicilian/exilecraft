@@ -298,7 +298,14 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
    Recommend cut only the vein hammer: veining is Ultimine's, and 3x3 is a tool trait. Applied: vein hammer cut.
 5. **Smeltery alloying at Act 1.** The tab opens the alloy tank at Act 4, but Create's mixer makes brass at Act 1.
    Options: lock alloying (hook 4), or let the smeltery alloy the same recipes from Act 1 as a second machine.
-   Recommend lock. Applied: data unchanged, hook recorded.
+   Recommend lock. **Decided (Ian, 30 Nov 2026, #930):** no unlock flag. "It shouldn't be a hard unlock, but just
+   require the crucible. Skills and bosses are the only hard lock for content." The Keeper's Crucible (the Foundry
+   Keeper's drop) is now a block. A smeltery alloys only while one sits in its shell (wall, floor or a block
+   touching the structure); the alloyer only with one on a side (`exile_tinkers/alloy/AlloyCrucible`,
+   `AlloyingModuleMixin`, `AlloyCrucibleGameTest`). Melting and casting need no crucible. The crucible comes back
+   from a crafting grid like a bucket (`KeepersCrucibleItem`), so kindling it for the Slag Regent or fitting it to an
+   iron backpack never costs the player alloying; that makes the Regent's summon cost magma cream only. Create's mixer keeps its own
+   brass and bronze; whether other alloy routes need the crucible too is open in the report to Ian.
 6. **ParCool's own tree until the Agility hook.** Options: keep it (a second progression for a while), or unlock all
    moves now. Recommend keep. Applied: kept.
 7. **Lure modifier input (wave 2).** Cheese is cut. Options: spider eyes, a raw fish, or cut Lure. Applied: 3 spider eyes.
@@ -352,6 +359,11 @@ Spawn and Species (wave 3, `families/fauna.md`). Defaults are applied; each can 
     64 at 99 (`libs/exile-rules/.../skills/UltimineRange.java`). A sensible default; the steps are the numbers to tune.
 12. **Withering (#928).** Tinkers modifier from a wither skeleton skull at the tinker station: hits wither the target,
     armor with it keeps wither off the wearer. Default: keep, the skull's one verb.
+13. **The Act 8 mining tier (#929, #860; Ian, 30 Nov 2026).** Enderite is the tier-8 head
+    (`exile_tinkers:tier_8_heads`). Blocks in `exile_tinkers:needs_tier_8_tool` drop and mine at speed only for a tool
+    with an Enderite head (`compat/TierEight`, a harvest check; `TierEightGameTest`). Defaults applied for the tag:
+    platinum, ilmenite, spodumene and Alex's Caves radrock uranium (Ian's list), plus titanium and the deepslate
+    uranium and uranium crystal, which sit at the same act. Every entry is optional, so a missing mod is skipped.
 
 ## gemcutting and jewelry (Ian, 2026-11-29: "tinkers inspired and diegetic")
 
@@ -638,6 +650,10 @@ default on 2026-11-30 (rule 10); the options and the details are in that file's 
     applied: (a)** in material-roles.md; the recipe and hide moves are in #1083.
 20. **Regalium's job (#617).** Applied: the Stoneborn's barter crystal, the Undergarden's one market currency, never
     coin and never melted to coin (rule: coins can't be made). Its row is `ok`.
+21. **Lithium from brine (#946; Ian, 30 Nov 2026: brine earlier and slower, spodumene the later bulk source).**
+    Default applied: Create superheated mixing, Act 5 (the Slag Regent's blaze tier), a bucket of water and 4 salt
+    give back 2 salt and a 1 in 4 chance of a lithium dust (`chemlib/recipe/mixing/lithium_from_brine`). Spodumene
+    stays Act 8 and gives lithium by the ore. The numbers are the ones to tune.
 
 ## nature
 
@@ -1677,6 +1693,17 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    Resonance never makes a screen cheaper. A level-30 offer needs 30 R held; its three-level charge at Apothic's table
    costs 15 R. Option: a higher rate, which would make Focus capacity a second gate on top of Eterna.
 
+## Exile Core HUD layout: hotbar wings (2026-11-30)
+
+1. **The HUD is two wings beside the hotbar** (Ian, 2026-11-30, question cards): the bottom-right plate was hard to read
+   at a glance and in the wrong place (it also covered the Wilderness minimap). Options were the corner plate restyled,
+   a fading corner plate, or wings; Ian picked wings. Body readings (limbs, health, stamina, air, adrenaline,
+   continence, armour) on the left, spent and learnt ones (skill, mana, calories, casts, accessories) on the right.
+2. **Look stays brass and slate** (Ian, 2026-11-30), not the Friendsgiving harvest palette of the title screen, and not
+   near-vanilla. The instrument faces (slate, dial glass, amber) stay.
+3. **Default applied: continence is a body-wing gauge**, not its own bar over the hotbar, so every reading joins one
+   instrument (`HudGauge`'s rule).
+
 ## Exile Core HUD faces (#306)
 
 1. **Dial glass is Create's Engineer's Goggles** (Ian, 2026-11-29): `hud_face/gauge` keeps `create:goggles`, the
@@ -1726,19 +1753,23 @@ Ian, 2026-11-29: MCA Reborn as the baseline. "Marriage, pregnancy, family trees 
    trigger on a moon would make two systems decide when a town is attacked (rule 1). The blood moon stays a dangerous
    night to be indoors, which the sleep block already says.
 2. **No notification text.** Enhanced Celestials offers `CHAT`, `HOT_BAR` (the action bar) or `NONE` for each event's
-   rise and set lines. All seven of its moons and Core's three quiet nights are set to `NONE`, through data pack
-   overrides of its event files. The client already drops action-bar text (`ActionBarMixin`), so `HOT_BAR` would
+   rise and set lines. In EC2 those lines are each event's `text_components` modifier: the data pack's overrides of
+   the seven moons' event files leave it out, and Core's three quiet nights never list one. The client already drops action-bar text (`ActionBarMixin`), so `HOT_BAR` would
    show nothing either. The moon's colour, the sky light and each event's sound track are the cue (feedback is
    diegetic).
-3. **The harvest moon doesn't double-count.** It doubles drops of `#enhancedcelestials:harvest_moon_crops`. Farming
+3. **The harvest moon doesn't double-count.** It doubles drops of `#enhancedcelestials2defaultlunarevents:harvest_moon_crops`. Farming
    XP is paid per crop block broken (`exile/skill_xp`), not per item, so the XP stays the same. Serene Seasons
    decides growth, not drops. It stacks with Farming's yield bonus on purpose: a harvest moon is the good night.
 4. **Sleep.** The blood moons block sleep (`corgilib:any`), and the harvest and blue moons don't. That sits with the
    pack's rules: a storm night still lets you sleep (`StormSleep`, #510), and nearby monsters still keep you awake.
    A blood moon is the one night you can't skip, so it costs the "rested" home bonus (#772) unless you drink a
    Vigil draught.
-5. **No meteors.** Version 6.0.2.6 registers no blocks (no blockstates, only block tags), so there are no meteor or
-   space moss rows to add.
+5. **No meteors.** Enhanced Celestials 2 registers no blocks or items, so there are no meteor or space moss rows.
+6. **Enhanced Celestials 2 (2026-11-30).** 6.0.2.6 opened an "EC2 is now available" screen on every world join with
+   no config to stop it; Ian was fine with updating. EC2 splits each event into an event (its modifier list),
+   modifiers and a probability file. The blue moons' XP, anvil and enchanting modifiers are left out of their event
+   lists (no vanilla XP); the quiet nights' odds carry over as weight = EC1 chance x 100 (EC2's moons use 10 and 5
+   for EC1's 0.1 and 0.05). The 16 lucky chest appends moved to `enhancedcelestials2core` and stay emptied.
 
 ## command post (#423)
 
@@ -2610,6 +2641,37 @@ Draft numbers under rule 10; tune in playtest (#672).
 8. **Surface ore samples (#792, #793, #777):** the sample block lives in Exile Core; Wilderness's feature places it (Wilderness can't depend on exile-tinkers).
 9. **Blooming Nature trees (#581):** aspen, baobab, cypress and larch are switched off as static trees and come in as Dynamic Trees species through our addon (#812), per Ian's DT call.
 
+## The 8 GB client budget (#1047, 30 Nov 2026)
+
+The client must load into a world at `-Xmx8G`. At 30 Nov it held 4.6 M block states (vanilla has about 25 K) and ran
+out of heap while the singleplayer server loaded the world. Exile Core's state census (`logs/exile-blockstates.tsv`,
+written at every server start) names the cost per mod. Defaults applied; each is one line to undo.
+
+1. **Diagonal Walls and Diagonal Windows cut** (Ian added them, #274; his veto stands). They registered 2,191 hidden
+   blocks with 1.54 M states, a third of the game's states, for diagonal joins of walls, panes and bars. Diagonal
+   Fences stays (446 blocks, 232 K states): pens and paddocks are where diagonals earn their place. Undo: restore the
+   two `.pw.toml` files.
+2. **No Every Compat blocks from Dynamic Trees' leaves or Chipped's own leaves.** Dynamic Trees' leaves are tree parts
+   no player holds, and Chipped's leaves are already Chipped's variants (`everycomp-hazardous.toml`).
+3. **No Every Compat Quark posts for modded woods.** A post has 4,374 states; Every Compat made two per modded wood,
+   about 440 K states. Quark's posts for the vanilla woods stay. The `post = false` lines in `everycomp-entries.toml`
+   never took effect (the playtest instance still had 100 of them, 437,400 states, 14% of the game), so the cut now
+   sits in `everycomp-hazardous.toml`'s entry-set blacklist (`quark:post`, `quark:stripped_post`), which Every Compat
+   honours.
+4. **No Every Compat Chipped modules** (30 Nov, playtest "a ton of block lag, it's choppy", Ian: "it needs to run
+   smoothly on 8 GB"). Every Compat copied Chipped's carvings, doors, glass and leaves onto every modded wood: 9,175
+   blocks, half of what Every Compat made and a sixth of all blocks. Chipped's own variants of the vanilla woods stay,
+   and Chipped stays the variants mod. Undo: empty `[module] blacklist` in `everycomp-hazardous.toml`.
+5. **Every Compat caches its generated assets on disk** (`everycomp-client.toml`, `everycomp-common.toml`: `CACHED`, as
+   Supplementaries already does), instead of holding every generated texture, model and recipe in the heap all session.
+6. **Swinging doors wrap models on demand.** Exile Core's door swing wrapped the model of every state of every door,
+   trapdoor and fence gate at load; under ModernFix's dynamic resources each of those lookups baked the model and pinned
+   it for the session, a few hundred thousand models. It now wraps through ModernFix's `onBakedModelLoad` as models are
+   baked (`client/motion/SwingModelsOnDemand`); without ModernFix it wraps eagerly as before.
+7. **CoroUtil 1.3.9 (CurseForge only).** Weather2 2.8.7 calls `CoroUtilColor.getColors(BlockState)`, which the 1.3.8
+   build on Modrinth lacks, so its client thread threw on every leaf particle (2,868 error lines in seven minutes of
+   play). 1.3.9 only adds API.
+
 ## Ship and rail mods (30 Nov 2026)
 
 Ian's links: Create: Transcontinental, Aeronautics Player Tilt, ParcoolXSable. One call per mod; each names its verb.
@@ -2838,8 +2900,13 @@ the measure of success is the curve.
 3. **Displace's lunge is a sprinting, fully charged hit**, so ordinary swings never teleport you. It needs open ground
    behind the target. An arrow turns the hit's knockback toward the shooter (0.4 to 1.6, more for far targets),
    still reduced by knockback resistance.
-4. **Enderite waits for its ore.** The Displace modifier is built and tested; the Enderite ore, ingot and Tinkers
-   material that carry it are not (no Enderite item exists since Cataclysm left), so the Act 8 cells stay `designed`.
+4. **Enderite is Exile Wilderness's outer-End ore** (Ian, 30 Nov, #1073). `exile_wilderness:enderite_ore` (end stone,
+   diamond tool) breaks into raw enderite, smelted or blasted to `exile_wilderness:enderite_ingot` (`#c:ingots/enderite`).
+   The ore pack places it in the outer End only: size 4, 16 tries a chunk, half the air-exposed blocks discarded
+   (platinum is size 5, 40 tries), so it is dug for. `exile_tinkers:enderite` is a tool-only material (head, handle,
+   binding, grip, limb; no armour, since Displace is a blow), netherite mining tier, 1300 durability, 3.5 attack,
+   8.0 speed, trait Displace; forged hot at 1500 °C on the steel anvil like cobalt. It is also the Act 8 head
+   material that mines the tier-8 ores (#929). Starting numbers.
 
 ## Remaining mod metals (#934, 30 Nov 2026)
 
@@ -3077,6 +3144,25 @@ Defaults taken by the rule "one verb each", recorded in each item's ledger row:
 - New brews go to the tincture map (Act 2) when the water map has no room, and brews added to an extra base later
   (`alchemy_more.LATE`) take free spots around its shipped nodes instead of nudging them.
 
+## Mob uses and factions (30 Nov 2026)
+
+Design: [docs/mob-uses-and-factions.md](../mob-uses-and-factions.md), from the purpose audit's 130 mobs (#1192). Ian:
+"give uses to all of those; even if it is just decorative pelts … doesn't have to be every one … consider how we can
+have some of them be factions that tie into base defense and the empire building side."
+
+1. **Ian's call: factions turn friendly by reputation, not a truce.** Each town holds a standing with each invasion
+   force, raised by trade and gifts of its wants, lowered by kills on the town's land. Friendly (25): no bands or
+   muster there, and a member moves in. Allied (60): its fighters can join squads, paid in its wants ([#1239](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1239)).
+2. **Ian's call: all four friendly sides.** The Deep Ones, the Umvuthana, the kobolds, and the piglin prisoner as the
+   Cinder Host's resident. The Hush, the Gleaning and the Cinder Host stay locked hostile (default).
+3. **Ian's call: the Drowned Muster** is the 14th invasion: Deep Ones from the water at seaside towns, Act 4
+   ([#1240](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1240)).
+4. **Ian's call: pelts tan to leather or dry into rugs**; one rug tinted from the spawn egg for every species, and
+   own art for the big five (tiger, snow leopard, gorilla, elephant, rhinoceros) ([#1236](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1236)).
+5. **Defaults:** drops reuse the mod's own item where one exists, new items only where none does (four: snapper scute,
+   basilisk eye, hanger silk, grave dust) ([#1237](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1237)); jobs only code shows get a `verb:` row after a check,
+   critters go to `#exile_core:gildable` ([#1238](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1238)); a dozen odd ones are left as leads (doc § 5).
+
 ## Accessory slots: only the pack's kinds (30 Nov 2026)
 
 1. **Ian's call:** a player has 3 to 6 generic accessory slots, the coin purse, 1 to 3 arrow slots, 1 to 3 bullet slots
@@ -3159,6 +3245,26 @@ we can save on those resources (and then everything that in turn generates from 
    Create Stuff Additions its brass cube, New Age its solar plate); per-mod config switches that might unregister
    hidden blocks rather than hide them (each needs a boot to confirm). Macaw's classic trapdoor is blacklisted for
    modded woods by hand though the ledger now keeps it (`recipe`): a logical-completion gap for the decor family.
+5. **Tier 2 (#1106).** Create Stuff Additions leaves the pack. Its nine kept recipes (coral revival, sponge filling and
+   pressing, crying obsidian and name tags by haunting) use only Create's and vanilla's recipe types, so
+   `datapacks/exile-progression/data/create_sa/recipe` serves them. Its brass cube merges into Create's brass block.
+   Create: New Age leaves too. Ian asked, "given our working adding satisfactory and factorio; do we need anything
+   from New Age?", and the answer is no: the engine grid's biomass burner (Act 6) and geothermal vents (Act 7), plus
+   Oritech's big solar panel (Act 8), cover what its solar heating plate did. Neo Vitae reads
+   `config/neovitae/materials.json` at mod construction, so its diamond, emerald, lapis, quartz and amethyst
+   fragments, gravels and dusts (15 cut ids) are no longer registered. Its other materials stay, because its code
+   holds them by name. Ender IO goes once Exile Core has its own wires: Ian chose "rebuild wires, drop it"
+   ([#1230](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1230)).
+6. **What stays loaded, and why.** A code survey (javap) checked every other mod with a large cut set for a config
+   switch that skips registration. None has one. Quark (Zeta registers disabled modules), Supplementaries and
+   Amendments, Botania, Ars Nouveau, Copycats and Diesel Generators only hide content. Aether, Twilight Forest, TFMG,
+   Immersive Engineering, Iron's Spells, Superb Warfare, Goety, Deeper Darker, Legendary Monsters, Oritech and Create
+   Alloyed have no switch at all. Each also carries live progression content, so the jar stays, and their cut ids stay
+   registered but hidden, with no recipe. The one code-only lever is a Mystical Agriculture plugin that stops
+   registering cut crops ([#1231](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1231)). Railways'
+   compat tracks for absent mods are already unregistered (`registerMissingTracks = false`), so the census
+   over-counts them. Macaw's classic trapdoor gap is now
+   [#1232](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1232).
 
 ## Terraria and its mods (audit, 30 Nov 2026, #1183)
 
@@ -3280,6 +3386,96 @@ Ian's call: fluids keep their age, it averages out naturally, and age matters on
    keys name, a cook below the level may get suspicious stew instead (the pot's no-match result). The stockpot move's
    keys now name the `kaleidoscope_cookery:stockpot` and `flex_stockpot` machines (6 keys became 130).
 3. Both blocks joined `exile_core:kitchen/vessels`, so their last user is the cook the gate reads.
+
+## The crafting stump comes from a mat, not a recipe (Ian, 30 Nov 2026)
+
+The stump was one log in your own grid, and planks were one log on the stump: the same input for two results. Ian:
+make the stump a tangible interaction instead.
+
+1. **Peel a log bare-handed.** Use any log with an empty main hand (not sneaking, which is Carry On's lift): it strips
+   as an axe strips it, through the same tool-modification event, and sheds one bark strip (`exile_tinkers`
+   `act0/BarkStrips.onBareHand`). The axe keeps the verb too.
+2. **A bark strip makes a crafting mat** in your own 1x1 grid (`exile_core:crafting_mat`, recipe
+   `exile_core:crafting_mat` from `#exile_core:bark_strips`).
+3. **Lay the mat on top of any log** (stripped ones included, so the peeled log serves): it becomes that wood's
+   crafting stump where it stands, grid facing you, the mat used up (`crafting/CraftingMatItem`). It fires the `place`
+   hint and lead step, as setting a stump down did.
+4. **The twelve `exile_core:crafting_stump/<wood>` recipes are gone**, and the hand station names no recipes now, so
+   a log in your own grid makes planks.
+
+Consequence, accepted for now: bark strips (and so the bark binding) are bare-handed from minute one rather than after
+the first axe. Bindings carry no stats; bark's traits are stripping and kindling. If that makes the bark binding beat
+cordage too early, gate the bare-hand peel to one strip per log type or slow it, rather than bring the recipe back.
+
+## No static trees in any overworld biome (#1235, 30 Nov 2026)
+
+Ian: "Something is generating non-dynamic trees in the world. This is a failure of the continuity" (rule 1, Dynamic Trees owns trees).
+
+1. **Every overworld biome cancels static trees.** Dynamic Trees' own canceller reaches only `minecraft:*` biomes and
+   dtterralith's only `terralith:*`; Exile Core's tree pack (`trees/exile_core/world_gen/feature_cancellers.json`)
+   cancels `minecraft:`-type tree features in every biome tagged `#minecraft:is_overworld` or `#c:is_overworld`. On main
+   that left 55 static tree placements in 35 biomes (Blooming Nature's, ours, Ars', Spawn's). Left alone: Terralith's
+   floating alpha islands (no Dynamic Trees populator; dtterralith skips them too) and the Twilight Forest (its own
+   dimension, #812).
+2. **Stand-in species until #812.** The biomes that lost their trees grow the nearest Dynamic Trees wood
+   (`trees/exile_core/world_gen/default.json`): Blooming Nature's aspen as birch, larch, fir and cypress as spruce,
+   baobab as acacia, fan palm and ebony as jungle, swamp cypress as swamp oak; the hazel coppice's standards as oak; the
+   verdigris wilds' azalea grove as Dynamic Trees' azalea. Blooming Nature's own woods come back with their species.
+3. **Kept static trees are a tag, each with a reason** (`#dynamictrees:feature_canceller_exclusions`): the wild fruit
+   trees (Fruits Delight, Cultural Delights' lemon; the orchard call and #661), the crop trees under that call
+   (Expanded Delight's cinnamon, Garnished's nut trees: their only source), the rubber tree (#7) and Ars Nouveau's
+   archwood forest (its only archwood until #812). Dynamic Trees' vanilla canceller had been removing the fruit and crop
+   trees and rubber from vanilla biomes too, since they use `minecraft:tree`; the tag brings them back as designed.
+4. **Checked twice:** `tools/pack-audit/static_trees.py` (offline, CI when a pack-run is present) and
+   `StaticTreesGameTest` (`-PwithDynamicTrees`). Autumnity's maple has its own feature type and stays static in the
+   maple forest until #1023; our redwoods are not tree features (#71).
+
+## Worn tools don't place (30 Nov 2026)
+
+Ruled by Ian: a stone or anything else that has no durability of its own but gains it in use (today: a loose rock,
+flint or cobblestone worn as a hammerstone, Exile: Tinkers' `HammerWear`) cannot be placed as a block. Placing it and
+mining it back would hand over a fresh stone and wipe the wear. Exile Core's `gear/WornPlacement` stops only the
+place step, so using the block in front of you (striking the knapping surface) works as before. **Still placed:**
+food (a cake is food first) and blocks with a block entity, which hold state of their own; a stack whose item has
+durability by default was a tool all along and is untouched. Gap left as is: a worn food or block-entity item that is
+placed and picked back up comes back fresh. No such item wears today; give it its own wear store if one ever does.
+
+## Acts get Age names (30 Nov 2026)
+
+1. **Ian's call:** each Act carries an Age that names its technology: 0 Copper, 1 Brass, 2 Silver, 3 Electric, 4 Steel,
+   5 Alloy, 6 Echo, 7 Silicon, 8 Void, 9 Orbital, 10 Starfire. Drafted from each Act's materials, power, heat and
+   storage tiers; "Orbital Age" rather than "Space Age", which is a Factorio expansion's name.
+2. **Display form:** "Act 4: Foundry Keeper, the Steel Age", or the Age as a subtitle where a full line does not fit
+   (the progression map's column heads, the Compendium's progression plate, the in-game act card's small line).
+3. **One declaration:** the `Age` column of the Acts table in `docs/progression/README.md`. Tools read it through
+   `tools/progression/acts.py` (the progression map, the wiki's Act pages, the Compendium plate, the ladder report);
+   in game it is `exile_core.act.<n>.age`, and `python3 tools/progression/acts.py --check` fails when the two drift.
+
+## The 30 Nov issue sweep's calls (#918, #930, #946, #1051, #1062, #1073, #929, #860)
+Recorded in [design-calls-sweep-1130.md](design-calls-sweep-1130.md) while this file was being edited elsewhere:
+goggles worn as an accessory; the Netter's net perks; Enderite and its Foundry breaking; the Act 8 mining tier; the
+smeltery alloying only with the Keeper's Crucible (Create's mixer stays a road); brine lithium at Act 5; food-fluid
+batches averaged by volume and kept slower in cold tanks; Legend Seeker's marks, lures and night lines.
+## Energy wires without Ender IO (#1230, 30 Nov 2026)
+
+Ian chose "Rebuild wires, drop it": the four wire colours and the facades are Exile Core's own blocks
+(`docs/wiring-conduits.md`) and Ender IO left the pack. Defaults taken without asking; Ian can overrule any:
+
+1. **The wrench configures a side in place; there is no screen.** Right-clicking a strand's arm cycles that colour's
+   side both → insert → extract → off, and on a join to another wire turns it on or off; the action bar says which.
+   Fewer clicks than Ender IO's screen, and nothing to learn but the wrench.
+2. **No per-connection priority.** Ender IO let each connection carry a number; ours share round-robin, every insert
+   end in turn. Rule 2 (verbs, not numbers): a player who wants one machine fed first wires it on its own colour.
+3. **Redstone is a breaker.** A redstone signal into a wire tile stops it taking energy in; Ender IO's per-side
+   redstone modes are gone. A lever cuts a circuit, which is the one job redstone had on the wires.
+4. **Facades keep Ender IO's four kinds and their meaning.** Plain shows the wires only through a paint that lets light
+   through (glass); transparent hides them even then; hardened takes obsidian's blast resistance and hardness. An
+   unpainted facade can't be put on (it says to paint it at the bench first).
+5. **Ids kept 1:1 in Exile Core's namespace** (`exile_core:conduit_binder`, `exile_core:conduit_facade`, ...); the
+   four wires are `exile_core:<colour>_wire`, four items for one block, `exile_core:wire_bundle`. Recipes are the same
+   shapes as before (5 binder, 2 copper wire, a dye and a lead plate make 8).
+6. **Not checked in a client yet.** GameTests prove the colours, the flow, the rate and the facades; the look (strands,
+   facade tint, reveal) waits for a client check, #1252.
 
 ## Progression on advancements; Leads and other advancements gone (30 Nov 2026)
 

@@ -54,7 +54,7 @@ aeronautics,aeronautics:end_stone_powder,End Stone Powder,item,8,Crushing End st
 aeronautics,aeronautics:smart_propeller,Smart Propeller,block,5,Engineering 30; gyroscopic mechanism,exile:engineering_bench,engineering,30,keep,none,,Holds altitude and heading on its own: autopilot verb; ring 5 recipe (#700)
 aeronautics,aeronautics:gyroscopic_propeller_bearing,Gyroscopic Propeller Bearing,block,5,Engineering 30; gyroscopic mechanism,exile:engineering_bench,engineering,30,keep,none,,ring 5 recipe (#700)
 aeronautics,aeronautics:mounted_potato_cannon,Mounted Potato Cannon,block,-,Cut,,,,cut,datapack,Create Big Cannons autocannons (createbigcannons:*autocannon*),One mounted gun family: Big Cannons
-aeronautics,aeronautics:aviators_goggles,Aviator's Goggles,item,-,Cut,,,,cut,datapack,create:goggles (gear family: the goggles become a Tinkers helmet modifier),Head armor; gear rule 6
+aeronautics,aeronautics:aviators_goggles,Aviator's Goggles,item,-,Cut,,,,cut,datapack,"create:goggles (worn as an accessory, #918)",Head armor; gear rule 6
 aeronautics,aeronautics:music_disc_cloud_skipper,Music Disc (Cloud Skipper),item,8,Found aloft (converts a music disc),,,,keep,none,,
 aeronautics,mechanic:aeronautics:hot_air_lift,Hot-air lift,mechanic,4,Steel burner under an envelope,,,,keep,none,,"Slow, fuel-burning lift; pollutes with its fuel"
 aeronautics,mechanic:aeronautics:vehicle_skills,Vehicles train skills,mechanic,3,Exile Core,,,,hook,core-hook,Exile Core vehicle XP (#30),"Engineering for building (machine_xp data written; Core must watch the namespaces), Exploration for distance travelled, work heads train their job skill (borehead Mining, plow Farming)"

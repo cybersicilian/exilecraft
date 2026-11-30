@@ -44,7 +44,7 @@ the hearth (the same `heat_sources` tag the keg and pit kiln read). No screen. S
 | --- | --- | --- | --- |
 | Leaching tub | 0 | Soak and drain | Wood ash to potash (K₂CO₃); bark strips to tannin; weathered pyrite to green vitriol (FeSO₄); manure and cave crust to saltpeter liquor. The liquor dries to crystals on the hearth |
 | Hearth and roasting dish | 0 | Roast; flame test | Limestone and shell to quicklime (CaO); bones to bone ash; pyrite to sulfur and iron oxide (SO₂ to the pollution ledger). Hold any dust to the flame to read its element |
-| Retort | 1 | Distil and sublime | Cinnabar (redstone) to quicksilver (Hg) and SO₂, Act 2; bone ash with sand and charcoal to phosphorus, Act 2; vinegar to strong vinegar |
+| Retort | 1 | Distil and sublime | Cinnabar (crushed from redstone ore, #1083) to quicksilver (Hg) and SO₂, Act 2; bone ash with sand and charcoal to phosphorus, Act 2; vinegar to strong vinegar |
 | Cupel hearth | 2 | Cupel | Lead on a bone-ash cupel gives silver and litharge (PbO) |
 
 The Chart (#34 hook 1) hangs on the wall behind the bench. Materials: wood, fired clay and stone at Act 0; the retort

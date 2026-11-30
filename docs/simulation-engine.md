@@ -33,9 +33,14 @@ biomass burner and tier unlocks (about 7,900 lines).
    for `SavedDataType`, the 1.21.1 render path for the 26.1 one, NeoForge 21.1.267 events and payloads.
 2. **The pack's units (#35).** Power in W and energy in J, never Satisfactory's flat MW. The grid speaks FE at the
    pack rate (1 FE = 100 J) at its edges, so a Manifold grid feeds and draws from the Act 7 FE network.
+   *Built 2026-11-30:* grid rates are watts, Satisfactory's MW scale at 1 MW = 10 kW (constructor 40 kW, miner
+   50 kW), screens print `40.0 kW`; the FE edge is `manifold:grid_interface` (a storage node on the grid, 2,000 W per
+   FE/t each way), and containers take and give items through `IItemHandler` (`mods/manifold/FORK.md`).
 3. **Components from data.** A machine kind (`data/<ns>/manifold/machine_kind/*.json`) names its recipe types,
    ports, power draw and pollution per minute, so a mod joins with data, not code. Satiscraftory's hard-coded
-   machine list becomes the first set of kinds.
+   machine list becomes the first set of kinds. *Built 2026-11-30:* `power_w` and `pollution_per_minute`, keyed by
+   the component's type (`manifold:basic_machine`, `satiscraftory:miner_mk1`, `satiscraftory:biomass`); recipe types
+   and ports from data are still to do.
 4. **Two clocks.** *Live*: a component in a loaded chunk ticks every tick. *Measured*: a component whose chunk is
    unloaded advances in steps of 20 ticks at the rate it last ran at, input-limited (it stops when an input lane or
    container runs dry, as live would). The same step code serves both, with tests that compare a live run against a
@@ -46,7 +51,10 @@ biomass burner and tier unlocks (about 7,900 lines).
    while unloaded, the engine runs it as a measured component at those sampled rates. A Create line therefore keeps
    producing unloaded at the rate it showed, without its contraptions moving. Create kinetics stay Create's.
 6. **Pollution through Exile Core.** Every component's pollution per minute goes into Exile Core's air model
-   (`PollutionService.addAir`), live or measured, so a distant factory still draws raids.
+   (`PollutionService.addAir`), live or measured, so a distant factory still draws raids. *Built 2026-11-30:*
+   Manifold emits through its own sink (`ManifoldPollution`), counted from finished work so any clock step gives the
+   same total; exile-compat's `ManifoldAir` installs `addAir`, which writes a saved per-chunk map and never loads a
+   chunk.
 7. **Rendering with Flywheel.** Lane belts and the items on them, nodes and miners draw through Flywheel 1.0.6 (the
    copy Create carries as jar-in-jar), as instanced visuals, not block entity renderers.
 
@@ -71,6 +79,42 @@ biomass burner and tier unlocks (about 7,900 lines).
   ticks when a world has more; `/manifold stats` shows the cost. The one-game-slot rule holds for every test run.
 - **Contraptions and entities stay live-only.** Moving structures, mobs and players are not simulated unloaded.
 
+## Performance
+
+Built 2026-11-30 (#1143). Ian's worry was cost: tech mods are not built to run unloaded.
+
+- **Two clocks, one step code.** Every component (producer, lane, merger, machine, container, consumer) has
+  `step(tick, dt)`. A component whose chunk is loaded is *live*: `dt = 1` every tick, as before. Otherwise it is
+  *measured*: it steps every 20 ticks with `dt` = the ticks since it last moved. A lane steps without per-tick
+  positions: the items that reach the end leave one per tick while the output takes them, the rest move `dt * speed`.
+  Production and crafting stay on the scheduler, at their exact ticks, on both clocks.
+- **Hand-overs carry an age.** A measured step hands a step's items over at once. Each carries how many ticks ago it
+  left (`Port.acceptAged`), so a lane spreads the batch along the belt instead of jamming at its entry.
+- **Buffers stretch at the border.** While a component or anything feeding it is measured, its input buffer holds one
+  more step of its own throughput (consumer queue, machine slots, merger inputs). A lane is live while its head, its
+  tail or anything feeding it is loaded. So items cross between clocks in step-sized batches without losing rate.
+- **Who is loaded.** A component is live while any position it occupies is in a loaded chunk
+  (`ServerChunkCache.hasChunk`, asked once per chunk per check). The engine checks again when a chunk loads or unloads,
+  and at least once a step.
+- **Lines step together.** The components of one connected line share a phase, so they step on the same tick,
+  downstream first. Phases spread lines across the 20 ticks.
+- **Budget.** Measured steps get 2 ms of each tick. They run round-robin; when the 2 ms run out, the rest wait for the
+  next tick and their step covers the wait. Live components are never skipped.
+- **Dilation.** One step covers at most 5 steps (100 ticks). Time owed beyond that is dropped: a world with too much
+  unloaded factory slows the distant factories down instead of spiking the server.
+- **Config** (`manifold-common.toml`): `measuredStepTicks` (20), `measuredBudgetMs` (2.0), `maxCatchUpSteps` (5).
+- **`/manifold stats`** (operators): live and measured counts, engine and measured-clock ms per tick (mean and max over
+  the last 100 ticks), measured steps done and deferred, dilation, and the largest backlog.
+
+Measured on the dev Mac (JUnit, `MeasuredClockTest`, other agents' builds running): 1,000 measured components (250
+lines of producer, lane, machine, consumer) cost 0.013 ms of measured clock per tick on average (max 0.015 ms), 0.026 ms
+for the whole engine, with nothing deferred. 10,000 cost 0.55 ms on average; GC pauses put off about 2% of steps,
+and no time was dropped. A line run live and the same line run measured end within one step of each other.
+
+Limits: scheduler events (a production, a craft) run on time on both clocks and are outside the budget; they cost one
+event per item made, not per tick. Generators and power producers are not stepped (they run on the scheduler and
+the power grid).
+
 ## Where the code goes
 
 | Piece | Where | License |
@@ -93,7 +137,8 @@ Each phase is an issue under the epic #1139; done means the check in the issue p
    do, the scanner pulse is stubbed (#1224) and nothing client-side has been seen yet (#1225).*
 3. **Resource Nodes fork**: depletion, purity, Act 7 remediation, pack ores as nodes, worldgen in the act rings (#1142).
    *Done 2026-11-30 but placement per ring (#1221) and Mining XP and art (#1222).*
-4. **Two clocks**: the measured step and the live-versus-measured test (#1143).
+4. **Two clocks**: the measured step and the live-versus-measured test (#1143). *Built 2026-11-30, see
+   "Performance".*
 5. **Adapters**: Create first (the mechanical press and crafter), then Oritech, IE, Crafts & Additions (#1144).
 6. **Pollution and research** on the engine; MineTorio's kept systems (#1145).
 7. **Flywheel visuals** for lanes, items on lanes, nodes and miners (#1147). *Compile wiring done (Flywheel from

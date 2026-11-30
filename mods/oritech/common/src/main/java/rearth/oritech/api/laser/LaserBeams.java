@@ -1,0 +1,75 @@
+package rearth.oritech.api.laser;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import rearth.oritech.init.TagContent;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+/**
+ * A beam's path (pack change 13, #1104). The Enderic Laser aims at its first block; while that block is a laser
+ * mirror ({@code #oritech:laser_mirrors}), the beam leaves through the mirror's FACING side and goes on to the first
+ * block in that line it can't pass (air, fluids and {@code #oritech:laser_passthrough}, glass among them, let it by).
+ */
+public final class LaserBeams {
+    private LaserBeams() {}
+
+    /** One bend of a beam: a mirror and the block its beam reaches next (null when it reaches nothing in range). */
+    public record Bounce(BlockPos mirror, @Nullable BlockPos next) {}
+
+    /**
+     * Where a beam aimed at {@code first} ends. {@code target} is the block it acts on, or null when the last mirror
+     * points at nothing in range or the beam runs out of hops.
+     */
+    public record Path(@Nullable BlockPos target, List<Bounce> bounces) {}
+
+    public static boolean isMirror(BlockState state) {
+        return state.is(TagContent.LASER_MIRRORS) && state.hasProperty(BlockStateProperties.FACING);
+    }
+
+    public static Path trace(Level level, BlockPos first, int range, int maxHops) {
+        var bounces = new ArrayList<Bounce>();
+        var at = first;
+        while (at != null) {
+            var state = level.getBlockState(at);
+            if (!isMirror(state)) return new Path(at, bounces);
+            if (bounces.size() >= maxHops) return new Path(null, bounces);
+            var next = nextSolid(level, at, state.getValue(BlockStateProperties.FACING).getNormal(), range);
+            bounces.add(new Bounce(at, next));
+            at = next;
+        }
+        return new Path(null, bounces);
+    }
+
+    private static @Nullable BlockPos nextSolid(Level level, BlockPos from, Vec3i step, int range) {
+        var at = from.mutable();
+        for (int i = 0; i < range; i++) {
+            at.move(step);
+            if (!level.isLoaded(at)) return null;
+            var state = level.getBlockState(at);
+            if (!passes(state)) return at.immutable();
+        }
+        return null;
+    }
+
+    public static boolean passes(BlockState state) {
+        return state.isAir() || !state.getFluidState().isEmpty() || state.is(TagContent.LASER_PASSTHROUGH);
+    }
+
+    /** Every living thing whose box the segment {@code from}..{@code to} crosses. */
+    public static void crossing(Level level, Vec3 from, Vec3 to, Consumer<LivingEntity> hit) {
+        var box = new AABB(from, to).inflate(0.5);
+        for (var entity : level.getEntitiesOfClass(LivingEntity.class, box, LivingEntity::isAlive)) {
+            if (entity.getBoundingBox().inflate(0.1).clip(from, to).isPresent()) hit.accept(entity);
+        }
+    }
+}

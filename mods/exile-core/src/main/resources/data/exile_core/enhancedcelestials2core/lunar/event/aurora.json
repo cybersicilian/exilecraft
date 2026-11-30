@@ -1,0 +1,8 @@
+{
+  "modifiers": [
+    "exile_core:aurora_sky_light_color",
+    "exile_core:aurora_moon_texture_color",
+    "exile_core:aurora_name_color",
+    "exile_core:aurora_spawn_category_multiplier"
+  ]
+}

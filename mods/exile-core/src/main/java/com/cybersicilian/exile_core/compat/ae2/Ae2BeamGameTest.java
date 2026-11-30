@@ -1,0 +1,40 @@
+package com.cybersicilian.exile_core.compat.ae2;
+
+import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.compat.ExileCompat;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * AE2's quantum link runs on the beam (#1104). AE2 is in Core's dev run only with {@code -PwithAe2}; without it these
+ * pass as skipped, and the bodies ({@link Ae2BeamChecks}, which name AE2's classes) are never loaded.
+ */
+@GameTestHolder(ExileCore.MODID)
+@PrefixGameTestTemplate(false)
+public final class Ae2BeamGameTest {
+    private Ae2BeamGameTest() {}
+
+    private static boolean skipped(GameTestHelper helper) {
+        if (ModList.get().isLoaded(ExileCompat.AE2)) return false;
+        helper.succeed();
+        return true;
+    }
+
+    @GameTest(template = "room7", timeoutTicks = 300)
+    public static void quantumLinkRunsWhileTheBeamLasts(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2BeamChecks.linkRunsWhileTheBeamLasts(helper);
+    }
+
+    @GameTest(template = "room7", timeoutTicks = 300)
+    public static void quantumLinkWaitsForBothBeams(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2BeamChecks.linkWaitsForBothBeams(helper);
+    }
+
+    @GameTest(template = "empty")
+    public static void spatialPortTakesTheBeam(GameTestHelper helper) {
+        if (!skipped(helper)) Ae2BeamChecks.spatialPortTakesTheBeam(helper);
+    }
+}

@@ -28,6 +28,7 @@
     "exile_core:bamboo_crate",
     "exile_core:crimson_crate",
     "exile_core:warped_crate",
+    "#exile_core:pack_wood_crates",
     {
       "id": "farmersdelight:oak_cabinet",
       "required": false

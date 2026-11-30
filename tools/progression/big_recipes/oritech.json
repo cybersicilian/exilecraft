@@ -339,6 +339,41 @@
     "b": "oritech:advanced_battery"
    },
    "why": "A battery bank with energite power bus (energite's role: power parts) (6x3, Act 8)."
+  },
+  {
+   "item": "oritech:laser_mirror",
+   "id": "oritech:crafting/laser_mirror",
+   "pattern": [
+    "sLLLs",
+    "LgggL",
+    "sLLLs"
+   ],
+   "key": {
+    "s": "#c:ingots/steel",
+    "L": "#c:plates/silver",
+    "g": "#c:glass_blocks/colorless"
+   },
+   "count": 2,
+   "why": "A silver pane behind clear glass in a steel frame (silver's role: optics) (5x3, laser grid #1104)."
+  },
+  {
+   "item": "oritech:laser_receiver",
+   "id": "oritech:crafting/laser_receiver",
+   "pattern": [
+    "wwwwww",
+    "pSSSSp",
+    "pPEEPp",
+    "ssssss"
+   ],
+   "key": {
+    "w": "#c:silicon",
+    "S": "oritech:superconductor",
+    "p": "#c:ingots/platinum",
+    "P": "oritech:processing_unit",
+    "E": "oritech:enderic_lens",
+    "s": "#c:ingots/steel"
+   },
+   "why": "A silicon face takes the beam, superconductor carries it to platinum electrodes (platinum's role) (6x4, laser grid #1104)."
   }
  ]
 }

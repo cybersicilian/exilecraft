@@ -96,7 +96,7 @@ Wave 2 (holes, R3, R12):
   nahuatl, venombone items; the vein hammer (FTB Ultimine is the one vein-miner).
 - Create SA's gear to Tinkers gear; jetpacks to `create_jetpack`; grapplin' whisk to ParCool's hook; magnet to the
   Tinkers magnetic modifier; drones to Create contraptions; XP heap to Resonance.
-- Create Goggles' helmets and backtanks: goggles trimmed onto a Tinkers helmet, then the goggles modifier.
+- Create Goggles' helmets and backtanks: Create's goggles worn as an accessory, beside a Tinkers helmet (#918).
 - Apotheosis potion charms (Core flasks), spawner runes and modules (spawners stay fixed), vanilla upgrade templates.
 - First Aid's bandage and plaster (`exile_core:bandage`). Mending and Life-Mending leave the pool.
 
@@ -135,8 +135,7 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
      Luck (the lapis Luck recipes are removed), steeleaf Harvest, fiery Fiery.
 3. **Exile Tinkers tools and modifiers**
    - What: the hammer (fall-scaled smash, heavy core head, replaces the mace); Loyalty and Riptide for the javelin;
-     wing membranes for End ships (vanilla elytra unwearable); the goggles helmet modifier (Create's goggle predicate:
-     kinetic readout); a pneumatic drill modifier (Create SA, decor, late-tech drills); magnetic-anchor boots; a
+     wing membranes for End ships (vanilla elytra unwearable); a pneumatic drill modifier (Create SA, decor, late-tech drills); magnetic-anchor boots; a
      respirator helmet modifier (toxins; vehicles' gas mask); a bee-proof armor modifier; the boss-trophy
      modifiers (Cursed left with Cursium, #541); magic's foci, whips, mana-capacity trait, school wards, spellbound and autoloading
      modifiers; lead lining (radiation); the forging step.
@@ -215,10 +214,10 @@ Audit 2026-11-29 (#119): hooks 4, 5, 6, 7, 9 and 10 are open with nothing built;
 | storage | A certus or fluix Tinkers material | No: Act 7 already has starsteel and adamant; certus and fluix stay machine materials |
 | nature | Bee-proof armor modifier; scoop; Ultimine off branches | Add the modifier; the scoop stays a utility; branches are `#minecraft:logs`, excluded |
 | decor | A drill modifier | The pneumatic drill modifier above |
-| vehicles | Exile Tinkers respirator for the gas mask; aviator's goggles | Add a respirator helmet modifier (toxins); goggles go through the goggles modifier |
+| vehicles | Exile Tinkers respirator for the gas mask; aviator's goggles | Add a respirator helmet modifier (toxins); goggles are Create's, worn as an accessory (#918) |
 | vehicles (wave 2) | Jetpack in the chest slot; plunger launcher a tool; Tinkers wings at Act 8 | The jetpack is vehicles' item: allowed if it gives 0 armor (set that in its config, gear does not own it); plunger is a tool; wings are Act 8 (slime wings, wing membranes in hook 3) |
 | food | `tconstruct:dagger` in `#c:tools/knife`; Backstabbing and Garnished enchantments; Tinkers bacon | Dagger tagged (R12). Backstabbing becomes a dagger modifier (hook 3, unverified whether Tinkers has one already); Garnished enchantments map to nothing unless food lists them. `tconstruct:bacon` is the Tasty modifier's ingredient, kept; food may merge it into FD bacon if Tasty accepts `#c:foods/cooked_bacon` (no data change here) |
-| create-core | Goggles kinetic readout; Respiration, Depth Strider, Reach; a dagger for knives | Tinkers already has `respiration`, `depth_strider` and `reach` modifiers (kept); goggles in hook 3; dagger tagged |
+| create-core | Goggles kinetic readout; Respiration, Depth Strider, Reach; a dagger for knives | Tinkers already has `respiration`, `depth_strider` and `reach` modifiers (kept); goggles stay Create's, worn as an accessory (#918); dagger tagged |
 | create-power | Diving/air helmet modifier; lead lining | Tinkers' Respiration is the diving modifier; lead lining in hook 3 |
 | materials | Tinkers rows for cast iron (1), lead (2), bronze (3), steel (4); refined radiance, shadow steel; knightmetal | Rows written (`mechanic:tconstruct:material/*`, cast iron is `mechanic:tconstruct:cast_iron`). Refined radiance and shadow steel stay Create materials, not Tinkers. Tinkers' knightmetal reads `#c:ingots/knightmetal` (Twilight's wins) |
 | twilight | (a) metal acts 4, 4, 5, 5; (b) fur lining; (c) naga scale plating; (d) TF enchantments; (e) mystic crown; (f) ender-geode knightmetal | (a) applied. (b, c) twilight's own ledger cuts `arctic_fur` and `naga_scale`, so their Tinkers recycling is off; if twilight keeps them, the modifiers join hook 3. (d) hook 1. (e) unchecked: twilight's item. (f) accepted as late knightmetal (Act 8) |

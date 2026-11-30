@@ -23,7 +23,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Building any machine the table names pays its builder, whatever its mod (#544): before, only the namespaces a compat
  * class opted in (Create, AE2, Oritech, CC) paid, so 30 of the tables never did. Checks one machine from every loaded
- * namespace with a table (Ender IO's conduit with -PwithEnderIO, Create's with -PwithMagic) plus a stand-in row on a
+ * namespace with a table (Exile Core's wire bundle, Create's with -PwithMagic) plus a stand-in row on a
  * vanilla block, a namespace no compat class names, so the default run checks the rule too.
  */
 @GameTestHolder(ExileCore.MODID)

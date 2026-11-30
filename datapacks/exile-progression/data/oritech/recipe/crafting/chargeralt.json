@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "enderio"
-    }
-  ],
   "category": "misc",
   "key": {
     "b": {
@@ -17,41 +11,7 @@
       "tag": "c:ingots/steel"
     },
     "m": {
-      "type": "neoforge:compound",
-      "children": [
-        {
-          "type": "neoforge:components",
-          "items": "enderio:conduit",
-          "components": {
-            "enderio:conduit": "exile_core:red_wire"
-          },
-          "strict": false
-        },
-        {
-          "type": "neoforge:components",
-          "items": "enderio:conduit",
-          "components": {
-            "enderio:conduit": "exile_core:blue_wire"
-          },
-          "strict": false
-        },
-        {
-          "type": "neoforge:components",
-          "items": "enderio:conduit",
-          "components": {
-            "enderio:conduit": "exile_core:green_wire"
-          },
-          "strict": false
-        },
-        {
-          "type": "neoforge:components",
-          "items": "enderio:conduit",
-          "components": {
-            "enderio:conduit": "exile_core:yellow_wire"
-          },
-          "strict": false
-        }
-      ]
+      "tag": "exile_core:energy_wires"
     },
     "s": {
       "item": "create:deployer"

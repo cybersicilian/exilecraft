@@ -87,11 +87,21 @@
           "takes": [
             {"from": "exile_core:ledger", "via": "hook", "what": "pages to point at"}
           ]},
-        "wiring": {"name": "Wiring: four colours, redstone on electricity", "pillar": "power", "act": 3,
-          "role": "One energy wire with four colours that share a tile; switches and sensors need power, so redstone is part of the grid.",
+        "wiring": {"name": "Energy wires: red, blue, green, yellow", "pillar": "power", "act": 3,
+          "role": "The one FE cable inside a base (exile_core:wire_bundle, #1230): four colours share a tile and never join, so separate circuits run through one wall; a wrench sets each side; redstone into the tile breaks its circuit.",
           "takes": [
             {"from": "createaddition:power", "via": "power", "what": "FE from the first electricity"},
-            {"from": "minecraft:redstone", "via": "hook", "what": "dust, repeaters and comparators carry signal on the powered wire"}
+            {"from": "createaddition:rolling", "via": "material", "what": "copper wire (#c:wires/copper)"},
+            {"from": "exile_core:stations", "via": "gate", "what": "the engineering bench"},
+            {"from": "exile_core:skills", "via": "gate", "what": "Engineering 15"},
+            {"from": "minecraft:redstone", "via": "hook", "what": "a redstone signal into a wire tile stops it taking energy in"}
+          ]},
+        "facades": {"name": "Conduit facades (plain, transparent, hardened)", "pillar": "build", "act": 3,
+          "role": "Hides wires inside a wall: a facade takes any block's look at the bench, a held wrench or worn goggles show the wires, and hardened facades (Act 4) are blast-proof.",
+          "leaf": "Decor over the wires.",
+          "takes": [
+            {"from": "exile_core:wiring", "via": "host", "what": "the wires a facade covers"},
+            {"from": "exile_core:stations", "via": "gate", "what": "facade painting at the engineering bench"}
           ]},
         "congruency": {"name": "Congruency", "pillar": "make", "act": 0,
           "root": "A data rule, active from the start.",

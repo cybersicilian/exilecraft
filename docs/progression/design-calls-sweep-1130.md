@@ -1,0 +1,196 @@
+# Design calls: the 30 Nov issue sweep
+
+Calls Ian made on question cards during the 30 Nov issue sweep, kept apart from `DESIGN-CALLS.md` while that file was
+being edited elsewhere. Each names its issue.
+
+## Goggles are an accessory (#918)
+Create's Engineer's Goggles stay in the pack and are worn in the accessory pool, beside any Tinkers helmet. Create tags
+them `curios:head`, which the pool takes, and Create's own Curios hook already counts goggles in any Curios slot as worn,
+so the kinetic readouts and the wiring lens (#408) need no code. There is no Tinkers helmet modifier: the #6 "goggles
+modifier" is dropped. Create Goggles' helmets and module stay cut.
+
+## Netter on the fishing net: Cast Net and Fish Traps (#1062)
+
+Ian set the split (30 Nov): Cast Net gates placing Create: Integrated Farming's net, Fish Traps is the net fishing
+unattended on a stationary contraption. Defaults taken for the rest:
+
+1. **Cast Net gates placing only** (`exile/perk_uses/create_integrated_farming.json`, `on: block`). The net is never
+   used by hand (it fishes on a contraption), so placing it is the one use to gate.
+2. **A trap is a net set by an angler with Fish Traps.** The setter is remembered per chunk when the net is placed and
+   moves into the contraption's data at its first tick, so a net set before taking the node is no trap until set again.
+3. **A trap fishes at rest, at CIF's own pace:** once per the net's catch delay (5 to 30 seconds times CIF's cooldown
+   multiplier), in water a hook would fish. CIF's sweep chance (more water swept, more catches) is skipped at rest; the
+   stock below is the limit instead.
+4. **Traps thin the local stock** (rule 5, finite early): each chunk holds 8 fish for traps (`FishingRules.TRAP_STOCK`),
+   one comes back every quarter day (`TRAP_REFILL_TICKS`, 6000). A moving net and rods take nothing from it. Fish
+   ponds at Act 7 stay the endless source.
+5. **A trap trains no one**, as the moving net and other machines.
+6. **Fleetmaster (Netter 90) is dropped** (Ian, #1154): a deeded outpost already keeps its chunks loaded for
+   everyone, so traps there already work. The Netter's level 90 gets another perk later.
+
+## Enderite, the outer-End ore (#1073)
+Enderite is Exile Wilderness's outer-End ore (Ian, 30 Nov). `exile_wilderness:enderite_ore` (end stone, diamond tool)
+breaks into raw enderite, smelted or blasted to `exile_wilderness:enderite_ingot` (`#c:ingots/enderite`). The ore pack
+places it in the outer End only: size 4, 16 tries a chunk, half the air-exposed blocks discarded (platinum is size 5,
+40 tries), so it is dug for. `exile_tinkers:enderite` is a tool-only material (head, handle, binding, grip, limb; no
+armour, since Displace is a blow): netherite mining tier, 1300 durability, 3.5 attack, 8.0 speed, trait Displace,
+forged hot at 1500 °C on the steel anvil like cobalt. It is also the Act 8 head that mines the tier-8 ores (#929). The
+numbers are starting values. This replaces `DESIGN-CALLS.md` "Fight verbs built" item 4 ("Enderite waits for its
+ore"), and the `gear.csv` row `mechanic:exile_tinkers:displace` should become keep/fork, station
+`exile_tinkers:steel_anvil`, built in #1073; both files were held by another session at landing.
+
+## The Act 8 mining tier (#929, #860)
+Enderite is the tier-8 head (`exile_tinkers:tier_8_heads`, Ian, 30 Nov). Blocks in `exile_tinkers:needs_tier_8_tool`
+drop and mine at speed only for a tool with an Enderite head (`compat/TierEight`, a harvest check;
+`TierEightGameTest`). Defaults for the tag: platinum, ilmenite, spodumene and Alex's Caves radrock uranium (Ian's
+list), plus titanium, deepslate uranium and the uranium crystal, which sit at the same act. Every entry is optional, so
+a missing mod is skipped. The `gear.csv` row `mechanic:tconstruct:mining_tier_8` should become keep/fork with this
+description; the file was held by another session at landing.
+
+## Alloying needs the Keeper's Crucible (#930)
+Ian (30 Nov): no unlock flag. "It shouldn't be a hard unlock, but just require the crucible. Skills and bosses are the
+only hard lock for content." The Keeper's Crucible (the Foundry Keeper's drop) is now a block. A smeltery alloys only
+while one sits in its shell (wall, floor, or a block touching the structure); the alloyer only with one on a side
+(`exile_tinkers/alloy/AlloyCrucible`, `AlloyingModuleMixin`, `AlloyCrucibleGameTest`). Melting and casting need no
+crucible. Default: the crucible comes back from a crafting grid like a bucket (`KeepersCrucibleItem`), so kindling it
+for the Slag Regent or fitting it to an iron backpack never costs the player alloying; the Regent's summon then costs
+magma cream only. Create's mixer keeps its own brass and bronze. This settles `DESIGN-CALLS.md` gear call 5 ("Smeltery
+alloying at Act 1"), and the `gear.csv` row `tconstruct:smeltery_controller` (with Core's `progression/gear.json`)
+should go from hook to keep/fork; both were held by another session at landing.
+
+## Lithium from brine (#946)
+Ian (30 Nov): brine comes earlier as a slower lithium source; spodumene stays the later bulk source. Default: Create
+superheated mixing at Act 5 (the Slag Regent's blaze tier). A bucket of water and 4 salt give back 2 salt and a 1 in 4
+chance of a lithium dust (`chemlib/recipe/mixing/lithium_from_brine`). Spodumene stays Act 8 and gives lithium by the
+ore. The numbers are the ones to tune.
+
+## Mixed food fluids average grade and cook level; cold tanks spoil slower (#1051)
+Ian (30 Nov): when two batches of a food fluid mix, grade and cook level average by volume, as the day does (they
+used to take the lower). Defaults: the batch keeps them as fractions so trickles count; a bowl or bottle filled from
+it takes the nearest whole level (`Spoilage.pouredLevel`; the day still rounds down). A fluid with no batch (a
+machine's soup) counts as grade 0 by cook 0, as before.
+
+Ian (30 Nov): a tank of food fluid in a cold room ages slower. Defaults: a Create fluid tank settles its batch once a
+day for its room, read from Core's room climate at a day's average sun exactly as crocks read it, and ages at that
+room's storage rate (`Spoilage.kept`): cellar 0.5, icebox 0.25, cold room 0.1, warm 1.0, hot room 1.5. No new
+numbers: a tank is an open container (factor 1.0), so it never beats a crock in the same room. Only Create's fluid
+tanks keep (basins, drains, spouts and pipes hold fluid briefly and age it as a warm room); a batch moving between
+tanks keeps the later settle day, so at most a day of cold credit is lost on a transfer.
+
+## Second card on metals and fishing (Ian, 30 Nov)
+- **Slag Regent (#930):** repeatable is fine. The Keeper's Crucible comes back from crafting, so the summon costs only
+  magma cream.
+- **Alloy routes (#930):** only the Tinkers smeltery needs the crucible. Create's mixer stays a separate road to bronze
+  and brass.
+- **Brine lithium (#946):** Act 5 on the superheated mixer, a 25% chance, as built.
+- **Enderite (#1073):** Enderite heads also break Foundry stone (`exile_tinkers:foundry_breakers`), beside Displace.
+- **Legend Seeker (#1153):** map marks for the two biome legendaries. The other five show as ripples and a glint on the
+  water at their hour and depth, seen only by a player who has the node.
+- **Lures (#1151):** wear out after about 64 casts and are mended at the bench. **Night lines (#1152):** a baited rod
+  set in a rod-holder block.
+
+## Alchemy base fills (#1082)
+
+Ian (30 Nov): tincture comes in at Act 3 from Create-tier ethanol; the still stays cut (#762). Each base fills from the
+obvious pack fluid, a Create-made one where there is one. Defaults taken for the rest:
+
+1. **Fills** (`exile_core:alchemy_bases/*` item tags): tincture Diesel Generators' ethanol bucket (the pack's one
+   ethanol, fermented in a basin); oil Diesel's plant oil bucket (the one plant oil, pressed seeds), so oil keeps Act 2;
+   milk any plain milk bucket (vanilla, Expanded Delight's goat, Let's Do Meadow's wooden ones); gravewater Tinkers'
+   liquid soul bucket (soul sand melted in the foundry, Act 4), standing in for "water from the Dissonance's edge",
+   which has no fluid; resonant Liquid Resonance (CEI's bucket). Every modded entry is optional.
+2. **Liquid Resonance is an Act 3 fluid on an Act 7 map.** Left so: the resonant map's inner ring repeats the water and
+   tincture brews, and its six far regions need the Act 7+ element reagents, so the reagents are the soft gate.
+3. **Brine stays empty.** No brine or seawater fluid exists in the pack, and a water bucket already fills the water
+   map. Needs a Core "bucket of brine" (water bucket and salt, by hand at Act 1) or another source; open on #1082.
+4. **The container comes back.** Filling returns an iron bucket for a bucket item, else the item's crafting remainder
+   (milk and wooden buckets), and the client predicts the click from the umbrella tag `exile_core:alchemy_bases`.
+
+## Ingredient moves: mercury, books, flux gate (#1083)
+
+Ian (30 Nov): crushing redstone ore gives cinnabar and roasting cinnabar gives mercury; enchanting books map to silver,
+the magic metal, not Luck; uranium holds Oritech's flux gate at Act 8 in place of platinum. Defaults taken:
+
+1. **Cinnabar is ChemLib's mercury sulfide dust**, now kept. Create crushing of redstone ore (and deepslate) gives one,
+   plus a quarter chance of a second, beside the redstone. The Chemist's retort roasts one into one quicksilver
+   (`lab/quicksilver`, which took four redstone dust before). Redstone ore needs silk touch to reach the wheels, which
+   Tinkers' Silky (silky cloth, Act 2) gives, so mercury stays at Act 2.
+2. **Books become the Luck modifier, made with silver** (Ian, second card: "silver as a material", not Smite).
+   Fortune, Looting, Luck of the Sea, Scavenger, Boon of the Earth and anything tagged luck-like become Tinkers' Luck
+   (`tconstruct:luck`, the one modifier that does fortune and looting in Tinkers 3.12) when a book goes on a tool
+   (`datapacks/exile-progression/data/tconstruct/tinkering/enchantments_to_modifiers.json`). The three Luck modifier
+   recipes come back (no longer removed by `material_roles.json`) as overrides in
+   `datapacks/exile-progression/data/tconstruct/recipe/tools/modifiers/ability/luck_level_{1,2,3}.json`. Default
+   taken: every metal and gem slot becomes silver, the luck charm keeps its slot. Level 1: two silver ingots, two
+   silver blocks and a cornflower or blue orchid. Level 2: two silver ingots, a golden carrot and two ender pearls.
+   Level 3: two silver ingots, a silver block, a rabbit's foot and a name tag. Rose gold keeps Luck as its material
+   trait, so a rose-gold head is the early road and silver the upgrade road.
+3. **The flux gate takes a uranium ingot** (`#c:ingots/uranium`, ChemLib's canonical ingot) where it took platinum.
+
+## Crates for the pack's woods (#1025)
+
+Ian's call (30 Nov): land the generated crate textures without a review; he flags any that look wrong in game.
+Defaults taken (`mods/exile-core/tools/gen_crates.py`):
+
+1. **39 woods, not 41.** `pack_woods()` less redwood, and less the woods whose planks the ledger cuts or merges:
+   Crabber's Delight palm (merged into Beach Party's) and Vinery dark cherry (cut).
+2. **A name two mods share goes in the id and the name**: `aether_skyroot_crate` "Skyroot Crate (The Aether)" and
+   `tconstruct_skyroot_crate`, likewise Goety's and Meadow's pine, Goety's and Spawn's rotten. Every other crate is
+   `<wood>_crate`, named after the mod's own planks ("Ashen Crate" for Quark's ancient wood).
+3. **Each crate's act is its planks' act** in the ledger (gear.csv rows), recipe as the vanilla crates' behind
+   `neoforge:item_exists` on the planks.
+4. **One design for all**, our own (framed boards with a hand-hole; a lid of boards under a batten), drawn in seven
+   shades taken from each wood's planks texture. The vanilla twelve keep their hand art.
+
+## Fractions of skill XP carry over (#1119)
+
+Default taken (sensible, reversible): every skill award keeps the part below one whole point and adds it to that
+skill's next award (`exile-rules` `XpCarry`, used by Exile Core's `ExileXp.award`). Before, awards floored, so a 1 XP
+act at a multiplier under 1x paid nothing at all: stone broken by a player who hasn't eaten a dish yet (0.5x) never
+trained Mining. Now two such stones pay one point, and every award pays what the multiplier says over time. The
+fraction isn't saved, so a relog loses under one point a skill. No table values changed; actions of 1 or 2 XP pay a
+little more on average than before at non-whole multipliers, which is the multiplier as designed.
+
+## Survey tools get recipes (#1191)
+Defaults taken (no card): each of Exile Core's five survey tools is made at the workbench, beside the spyglass and
+brush, except the theodolite, a Resonance instrument, at the engineering bench (station files, recipes
+`exile_core:survey/*`). Skeuomorphic, from each act's materials: the brass compass is brass round an iron needle under
+glass (Act 1); the survey chain is iron-nugget links round a brass tally (Act 1); the sextant is a spyglass, a
+silvered mirror (silver) and a bronze arc (bronze faces water) on brass (Act 3); the resonance theodolite is a
+diamond lens (diamond's precise cuts) and a resonance cell with electrum contacts on a brass mount and wooden tripod
+(Act 6); the star chart is paper inked with legendary ink, glow ink for the stars and dragon's breath (Act 8, after
+the dragon). The ledger levels are the act's usual Exploration level; the layer each tool opens still needs its own
+level (15, 30, 50, 70).
+
+## Kitchen dishes at their ingredients' act; the Cook's Table at Act 0 (#1162)
+Defaults taken (no card): the cake and the cookie move to Act 1, the act of their milk and cocoa, rather than gaining
+an earlier road; the grilled tuna moves to Act 5, since Tide's `#tide:cookable/grilled_tuna` holds only the tuna. The
+Cook's Table is Act 0, not Act 1: the kitchen's first dishes (bread, stews, roasts) are Act 0, so a later table would
+make every one of them late. Its recipe is two wooden slabs and a bowl on two logs at the crafting stump, beside the
+Prep Table (slabs on logs) and the Chemist's Bench (bricks and a slab on logs). The workshop baseline is unchanged.
+
+## Unobtainable kept items, settled (#1135, group 5)
+
+Defaults taken while checking how a player gets each item the purpose audit called an orphan:
+
+1. **A lang key with nothing registered is a hide row, not a recipe.** Most of the list were names a jar ships with
+   no item behind them: Oritech's fine wire and machine plating (the plating is the block), Create Gunsmithing's
+   barrel, sturdy barrel and iron sight, Crabber's Delight's arid and soggy flesh, Naturalist's cattail, cattail
+   fluff and duckweed, Aquamirae's Niveis tear, Iron's ice spider pheromones, Apotheosis' vial of unnaming (cut, as
+   its other vials), Goety's pure unholy blood (a display name) and soul energy (a HUD model), Tinkers' tool forge
+   (the Tinkers' Anvil under that name). Stale keys from mods outside the pack (create_addon, voidvanguards,
+   spiritcompanions, dnt arrows) need no row: the audit no longer reads them as items.
+2. **The old Tinkers shurikens are hidden.** Nothing makes the flint or quartz shuriken in this Tinkers; the
+   modular Shuriken built at the tinker station is the throwing star.
+3. **Items whose only maker or use was cut go with it.** Goety's resilience lotion (only the witch's cauldron made
+   it) and end mud bottle (only fills the end mud cauldron) are hidden with Goety's witch brewing. Twilight's cube
+   talisman (WIP) and four-leaf clover, Tinkers' gold blank cast and Integrated Aether's keeper's seal have no source
+   and no job, and are hidden.
+4. **Code-given items keep a `verb:` row:** Tinkers' modifier crystal (worktable extracting and enchantment
+   converting), Goety's howling soul and hurricane core (your servant drops it and it revives them), Quark's
+   bottled cloud (a bottle at cloud height).
+5. **The housing ledger's leftovers are deleted.** The item left Frontier with the townsfolk move to Commons; its
+   model, texture, lang key and art entry stayed behind. Housing is a page of the Ledger.
+
+Naturalist's cattail row had claimed the design's reed (thatch, paper, bedding) and duckweed duck feed; neither
+exists in Naturalist 2.0.7 and nothing in the pack used them, so no hole opens.

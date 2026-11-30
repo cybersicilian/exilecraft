@@ -1,5 +1,5 @@
 {
-  "_comment": "Oil base (Act 2, rendered fat or seed oil): coatings only.",
+  "_comment": "Oil base (Act 2, Diesel Generators' plant oil, pressed from seeds): coatings only.",
   "base": "oil",
   "act": 2,
   "inner_radius": 12,

@@ -16,10 +16,11 @@ BASES = {
                   comment="Brine base (Act 1, sea water): brews for the sea, boats and fishing.",
                   curdles=[(-5, -5, 1.4), (-7.5, -2, 1.1), (2, -7.5, 1.0)]),
     "milk": dict(act=1, radius=10, scale=1.5, fill="#exile_core:alchemy_bases/milk",
-                 comment="Milk base (Act 1): tonics fed or splashed on animals, for husbandry.",
+                 comment="Milk base (Act 1, a bucket of milk): tonics fed or splashed on animals, for husbandry.",
                  curdles=[(-5, -5, 1.4), (-2.5, -7.5, 1.1), (-7.5, -2.5, 1.1)]),
     "gravewater": dict(act=5, radius=14, scale=1.7, fill="#exile_core:alchemy_bases/gravewater",
-                       comment="Gravewater base (Act 5, water from the Dissonance's edge): thrown curses and dark draughts. "
+                       comment="Gravewater base (Act 5, Tinkers' liquid soul, the stand-in for water from the Dissonance's edge): "
+                               "thrown curses and dark draughts. "
                                "Here restorative excess curdles, so the patches sit north.",
                        curdles=[(0, 8, 1.6), (4.5, 9.5, 1.3), (-4.5, 9.5, 1.3), (8, 4, 1.1)]),
 }

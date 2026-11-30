@@ -785,11 +785,11 @@ brewery,brewery:breathalyzer/blowing_breathalyzer_red,Breathalyzer/Blowing Breat
 brewery,brewery:breathalyzer/breathalyzer_green,Breathalyzer/Breathalyzer Green,item,-,Cut,,,,cut,datapack,none needed,A gauge for the drunkenness of the cut brewing events
 brewery,brewery:breathalyzer/breathalyzer_orange,Breathalyzer/Breathalyzer Orange,item,-,Cut,,,,cut,datapack,none needed,A gauge for the drunkenness of the cut brewing events
 brewery,brewery:breathalyzer/breathalyzer_red,Breathalyzer/Breathalyzer Red,item,-,Cut,,,,cut,datapack,none needed,A gauge for the drunkenness of the cut brewing events
-brewery,brewery:brew_kettle,Brew Kettle,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:brew_kettle_top,Brewing Station,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:brew_oven,Brewing Station,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:brew_timer,Brewing Station,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-brewery,brewery:brew_whistle,Brewing Station,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
+brewery,brewery:brew_kettle,Brew Kettle,block,-,Cut,,,,cut,datapack,brewinandchewin:keg,"Every brewery:brewing recipe is removed; beers ferment in Brewin' and Chewin's keg (rule 1, #1190)"
+brewery,brewery:brew_kettle_top,Brewing Station,block,-,Cut,,,,cut,datapack,brewinandchewin:keg,"Every brewery:brewing recipe is removed; beers ferment in Brewin' and Chewin's keg (rule 1, #1190)"
+brewery,brewery:brew_oven,Brewing Station,block,-,Cut,,,,cut,datapack,brewinandchewin:keg,"A part of the cut brewing station: every brewery:brewing recipe is removed (rule 1, #1190)"
+brewery,brewery:brew_timer,Brewing Station,block,-,Cut,,,,cut,datapack,brewinandchewin:keg,"A part of the cut brewing station: every brewery:brewing recipe is removed (rule 1, #1190)"
+brewery,brewery:brew_whistle,Brewing Station,block,-,Cut,,,,cut,datapack,brewinandchewin:keg,"A part of the cut brewing station: every brewery:brewing recipe is removed (rule 1, #1190)"
 brewery,brewery:brewery_banner,Completionist Banner: §6Brewery,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 brewery,brewery:brewery_wall_banner,Brewery Wall Banner,block,-,Cut,,,,cut,datapack,the Ledger,Completionist banners reward collecting; the Ledger tracks that (rule 4). WilderNature's bounty banners go with its bounties
 brewery,brewery:brewfest_blouse,Brewfest Blouse,item,-,Cut,,,,cut,datapack,Tinkers armor; Simple Hats for looks,Rule 6: no other mod's armor or wear in the armor slots
@@ -1077,6 +1077,7 @@ farm_and_charm,farm_and_charm:cooked_cod,Cooked Cod,item,0,"Act 0 kitchen, Cooki
 farm_and_charm,farm_and_charm:cooked_lamb_ham,Cooked Lamb Ham,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
 farm_and_charm,farm_and_charm:cooked_minced_beef,Cooked Minced Beef,item,0,Merged into farmersdelight:beef_patty,,,,merge,datapack,farmersdelight:beef_patty,Recipes off; recipes that took it take the pack's item
 farm_and_charm,farm_and_charm:cooked_salmon,Cooked Salmon,item,0,"Act 0 kitchen, Cooking 1",exile:kitchen,cooking,1,keep,none,,
+farm_and_charm,farm_and_charm:cooking_pan,Cooking Pan,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,"One cooking pot (rule 1): every farm_and_charm:pot_cooking recipe is removed (#1190)"
 farm_and_charm,farm_and_charm:cooking_pot,Cooking Pot,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,One cooking pot (rule 1). Every pot and roaster recipe of the Let's Do set is now a Farmer's Delight cooking recipe
 farm_and_charm,farm_and_charm:cooking_saucepan,Cooking Saucepan,item,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,One cooking pot (rule 1). Every pot and roaster recipe of the Let's Do set is now a Farmer's Delight cooking recipe
 farm_and_charm,farm_and_charm:corn,Corn,item,0,"Act 0 fields, Farming 1",,farming,1,keep,none,,"Crops: barley, oat, corn, lettuce, strawberry, emmer, nettle and ribwort are new to the pack"
@@ -1986,7 +1987,7 @@ meadow,meadow:cobbled_limestone_slab,Cobbled Limestone Slab,block,0,"Act 0 carpe
 meadow,meadow:cobbled_limestone_stairs,Cobbled Limestone Stairs,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:cobbled_limestone_wall,Cobbled Limestone Wall,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:cooked_buffalo_meat,Cooked Buffalo Meat,item,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
-meadow,meadow:cooking_frame,Cooking Frame,block,1,"Act 1 carpentry bench, Construction 5",exile:carpentry_bench,construction,5,keep,none,,
+meadow,meadow:cooking_frame,Cooking Frame,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,"One cooking pot (rule 1): every meadow:cooking recipe is removed (#1190)"
 meadow,meadow:cookpot,Cookpot,block,-,Cut,,,,cut,datapack,farmersdelight:cooking_pot,One pot; its recipes are Farmer's Delight cooking recipes
 meadow,meadow:cracked_limestone_bricks,Cracked Limestone Bricks,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,
 meadow,meadow:delphinium,Delphinium,block,0,"Act 0 carpentry bench, Construction 1",exile:carpentry_bench,construction,1,keep,none,,

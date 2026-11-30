@@ -105,9 +105,10 @@ def read_index(index_dir):
 
 
 def ours(item):
-    """A `recipe:ns:path` row our own data packs serve (datapacks/*/data/ns/recipe/path.json) needs no jar: Chromatic
-    Return's create:mixing recipes make Create's refined radiance without Chromatic Return."""
-    if not item.startswith("recipe:") or "*" in item:
+    """A `recipe:ns:path` row our own data packs serve (datapacks/*/data/ns/recipe/path.json, globs allowed) needs no
+    jar: Chromatic Return's create:mixing recipes make Create's refined radiance without Chromatic Return, and Create
+    Stuff Additions' haunting and filling recipes use only Create's and vanilla's types (#1106)."""
+    if not item.startswith("recipe:"):
         return False
     ns, _, path = item[len("recipe:"):].partition(":")
     return bool(glob.glob(os.path.join(REPO, "datapacks", "*", "data", ns, "recipe", path + ".json")))
@@ -200,14 +201,15 @@ def write_section(text, table, values, why):
     if not m:
         raise SystemExit(f"{HAZARDOUS}: no [{table}] blacklist")
     lines = [l for l in m.group(1).split("\n") if l.strip()]
+    at = len(lines)  # the block stays where it is, so hand entries added after it keep their place
     if BEGIN in "\n".join(lines):
-        a = next(i for i, l in enumerate(lines) if BEGIN in l)
+        at = next(i for i, l in enumerate(lines) if BEGIN in l)
         z = next(i for i, l in enumerate(lines) if END in l)
-        lines = lines[:a] + lines[z + 1:]
+        lines = lines[:at] + lines[z + 1:]
     lines = [l if l.rstrip().endswith(",") or l.strip().startswith("#") else l.rstrip() + "," for l in lines]
     values = [v for v in values if not any(f'"{v}"' in l for l in lines)]  # a hand-written entry stays as written
     block = [f"\t\t{BEGIN}", f"\t\t# {why}"] + [f'\t\t"{v}",' for v in values] + [f"\t\t{END}"]
-    body = "\n" + "\n".join(lines + block) + "\n\t"
+    body = "\n" + "\n".join(lines[:at] + block + lines[at:]) + "\n\t"
     return text[:m.start(1)] + body + text[m.end(1):].lstrip("\n \t")
 
 

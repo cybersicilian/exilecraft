@@ -11,7 +11,7 @@ retell it through the Starfall story.
 `docs/progression/README.md` (rules, acts), `docs/progression/problems.json`, `docs/progression/families/{depths,twilight,bosses,undergarden}.md`,
 `docs/bosses/03-splinter-matriarch.md`, `docs/handoff/design-doc/02-whats-in-the-pack/03-celestech-evaluation.md`,
 `docs/progression/ledger/{storage,depths,create-core}.csv` (rows cited), `pack/ROSTER.md`, `mods/terramity/FORK.md`, and code:
-`mods/exile-core/.../body/ExposureTable.java`, `.../world/` (listing), `mods/exile-core/src/main/resources/data/exile_core/enhancedcelestials/lunar/event/`,
+`mods/exile-core/.../body/ExposureTable.java`, `.../world/` (listing), `mods/exile-core/src/main/resources/data/exile_core/enhancedcelestials2core/lunar/event/`,
 `mods/exile-frontier/.../boss/TollingRingEntity.java`, `mods/exile-frontier/src/main/resources/data/exile_frontier/worldgen/biome/`,
 `mods/exile-wilderness/src/main/resources/data/exile_wilderness/worldgen/biome/`, `mods/exile-legends/src/main/resources/data/exile_legends/legends/invasions/`.
 
@@ -101,7 +101,7 @@ rings, landforms, landmarks, wayside), **Core** (weather, exposure, climate, pol
 | Terraria | Martian Madness | **A scout finds you; if it escapes, the tech invasion comes** | partial | Hangar crews, the tech invasion of Act 9 (`invasions-and-defense.md` roster 11); spotter kites are a war engine's adds (`acts-5-9-in-full.md` Act 9) | Thin spot 9, "Spotter kites": S | Legends |
 | Terraria | Pumpkin Moon / Frost Moon | **You summon a night of escalating waves scored by kills; better loot the further you get** | gap | Invasions come by chance with a herald and stop at a fixed total (`invasions-and-command.md` table); the Recurrence is the boss rush, not a wave ladder | Thin spot 3, "the Long Toll": M | Legends, Core |
 | Terraria | Old One's Army | **Defend a fixed object in lanes; it dies, you lose** | partial | Invasions target the town centre, stores, the loudest or the polluter (`invasions-and-defense.md` "target"), but losing is a timeout, not an object's death | Thin spot 6, "the Backlash" (defend the Harmonizer) | Legends, Frontier |
-| Terraria | Slime Rain | A rain of one harvestable mob | partial | Moth Night (monsters x0.35, moths and fireflies swarm lights, jar-catchable) (`enhancedcelestials/lunar/event/moth_night.json`; `games-and-mods.md` Part 8) | none | Core |
+| Terraria | Slime Rain | A rain of one harvestable mob | partial | Moth Night (monsters x0.35, moths and fireflies swarm lights, jar-catchable) (`enhancedcelestials2core/lunar/event/moth_night.json`; `games-and-mods.md` Part 8) | none | Core |
 | Terraria | Lunar events (four pillars with shields) | Kill enough of a pillar's creatures to drop its shield | covered (designed) | Each Reach's citadel is shielded until its mid-boss falls and enough Reach mobs die nearby (`acts-5-onward.md` Act 10) | none | Frontier |
 | Terraria | Meteor fall | A meteor lands somewhere in the world, announced | partial | Act 1 craters designed, not built (see above); Act 8 meteors; "a fresh crater gets a map record and a fall announcement" (`acts-5-9-in-full.md` design table, meteor compass cut) | Thin spot 4 | Frontier |
 | Terraria | Fallen stars at night | Stars fall at night; pick them up for mana | partial | Story: "Starfall nights begin: small shards come down again" (Act 1, `story-acts-0-10.md`); no code | Thin spot 4 | Frontier |
@@ -140,10 +140,10 @@ rings, landforms, landmarks, wayside), **Core** (weather, exposure, climate, pol
 | Spirit | Briar | An overgrown, thorny forest | covered | Verdigris Wilds (`frontier/.../worldgen/biome/verdigris_wilds.json`), Hazel Coppice | none | — |
 | Spirit | Spirit biome (hardmode light biome with layers) | A second "good" spreading biome | skip | — | The Starwake is the one counter-biome; a second would be rule 1 | — |
 | Spirit | Asteroid belt (world edge, low gravity) | Float and mine rocks at the edge | covered | CelesTech asteroid missions (`acts-5-9-in-full.md` Act 8); the border is void beyond 10,000 (`docs/worldgen.md` "Void beyond the border") | none | pack |
-| Spirit | Jelly Deluge | Jellyfish come in; a harvest night | covered (built) | Glow Tide: coasts glow, jellyfish inshore (`enhancedcelestials/lunar/event/glow_tide.json`) | none | Core |
-| Spirit | Mystic Moon / Calm Night | A peaceful night for critters | covered (built) | Moth Night, Aurora (`enhancedcelestials/lunar/event/`) | none | Core |
+| Spirit | Jelly Deluge | Jellyfish come in; a harvest night | covered (built) | Glow Tide: coasts glow, jellyfish inshore (`enhancedcelestials2core/lunar/event/glow_tide.json`) | none | Core |
+| Spirit | Mystic Moon / Calm Night | A peaceful night for critters | covered (built) | Moth Night, Aurora (`enhancedcelestials2core/lunar/event/`) | none | Core |
 | Spirit | The Tide | **An ocean invasion: the sea rises against the shore** | gap | — | Merged with the pirate row: Thin spot 5 | Legends |
-| Spirit | Aurora | A lit night sky in the cold | covered (built) | Aurora (`enhancedcelestials/lunar/event/aurora.json`) | none | Core |
+| Spirit | Aurora | A lit night sky in the cold | covered (built) | Aurora (`enhancedcelestials2core/lunar/event/aurora.json`) | none | Core |
 | Spirit | Luminous Ocean | Glowing coast | covered (built) | Glow Tide | none | Core |
 | Starlight River | Vitric Desert (glass desert, a glass forge temple) | Heat makes glass; a crystal desert temple | partial | Stormglass Erg: lightning fuses sand into fulgurite (`docs/biomes.md`); Reliquary | none | Wilderness |
 | Starlight River | Permafrost temple | An ice temple of puzzles | covered | Ice Maze (Aquamirae), TF Aurora Palace (`acts-5-9-in-full.md` Act 6) | none | pack |

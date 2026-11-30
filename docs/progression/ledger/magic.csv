@@ -68,7 +68,7 @@ irons_spellbooks,irons_spellbooks:frozen_bone,Frozen Bone,item,2,"strays, ice sp
 irons_spellbooks,irons_spellbooks:permafrost_shard,Permafrost Shard,item,2,impaled icebreaker,,,,keep,none,,
 irons_spellbooks,irons_spellbooks:icy_fang,Icy Fang,item,-,removed,,,,cut,datapack,Exile Core coatings (#63),"Wave 3: only brewed ice venom, which fed cut items"
 irons_spellbooks,irons_spellbooks:ice_venom_vial,Ice Venom Vial,item,-,removed,,,,cut,datapack,Exile Core coatings (#63),Wave 3: a dead end once the boreal blade and ice book are cut
-irons_spellbooks,irons_spellbooks:ice_spider_pheromones,Ice Spider Pheromones,item,2,ice spiders,,,,keep,none,,
+irons_spellbooks,irons_spellbooks:ice_spider_pheromones,Ice Spider Pheromones,item,2,Not an item in Iron's Spells 3.16.4,,,,hide,none,,"Not a registered item in Iron's Spells 3.16.4: a model and lang key only (purpose audit, #1135)"
 irons_spellbooks,irons_spellbooks:divine_pearl,Divine Pearl,item,2,gold + amethyst; holy focus,,,,keep,none,,
 irons_spellbooks,irons_spellbooks:blood_vial,Blood Vial,item,5,blood cauldron; blood focus,,,,keep,none,,
 irons_spellbooks,irons_spellbooks:energized_core,Energized Core,item,1,-,,,,hide,datapack,,No use left once the staffs are cut
@@ -290,7 +290,7 @@ irons_patreon_lib,irons_patreon_lib:transmog_table,Patreon Transmog Table,block,
 irons_lib,mechanic:irons_lib,Iron's Lib (library),mechanic,0,-,,,,keep,none,,library for Iron's Spells
 create_enchantment_industry,create_enchantment_industry:experience,Liquid experience -> Liquid Resonance,fluid,3,Create mixer (heated): amethyst + lapis + water (interim),create:mechanical_mixer,arcana,15,hook,datapack,Liquid Resonance from Resonance machines and Resonium (#81); rename and retexture in the resource pack (#32),Same fluid id; Exile Core cancels vanilla XP so mobs and players give none
 create_enchantment_industry,fluid:c:experience,c:experience fluid tag,fluid,3,Liquid Resonance,,,,retag,datapack,,Ruling R10: CEI's fluid in #c:experience and placeable (experienceVaporizeOnPlacement = false) for AE2's transforms
-create_enchantment_industry,create_enchantment_industry:experience_bucket,Bucket o' Enchanting (Liquid Resonance bucket),item,3,bucket of the fluid,,,,hook,core-hook,rename/retexture as Liquid Resonance (#32),
+create_enchantment_industry,create_enchantment_industry:experience_bucket,Bucket o' Enchanting (Liquid Resonance bucket),item,3,bucket of the fluid,,,,hook,core-hook,rename/retexture as Liquid Resonance (#32),Fills the alchemy cauldron's resonant base (#1082)
 create_enchantment_industry,create_enchantment_industry:experience_lantern,Experience Lantern,block,-,removed,,,,cut,datapack,Liquid Resonance from the Create mixer (#81),"drained player XP or orbs, which no longer exist"
 create_enchantment_industry,create_enchantment_industry:experience_hatch,Experience Hatch,block,-,removed,,,,cut,datapack,Liquid Resonance from the Create mixer (#81),"drained player XP or orbs, which no longer exist"
 create_enchantment_industry,create_enchantment_industry:experience_cake,Cake o' Enchanting,item,-,removed,,,,cut,datapack,Exile Core skill XP (no XP items),gave vanilla XP when eaten
@@ -329,3 +329,5 @@ create_enchantment_industry,recipe:create_enchantment_industry:grinding/*,Grindi
 patchouli,patchouli:*,Patchouli guide books,item,0,-,,,,hide,datapack,The Ledger (#51),Rule 4: guide books hidden; Iron's patchouli_drop tag emptied
 patchouli,mechanic:patchouli,Patchouli (book library),mechanic,0,-,,,,keep,none,,library other mods need
 guideme,guideme:*,GuideME guide,item,0,-,,,,hide,datapack,The Ledger (#51),AE2's in-game guide
+patchouli,patchouli:pamphlet,Pamphlet,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"
+patchouli,patchouli:test_completion,Test Completion,item,0,Dev or test item a jar ships; never offered,,,,hide,datapack,,"Purpose audit group 4 (#1135): no source, no use"

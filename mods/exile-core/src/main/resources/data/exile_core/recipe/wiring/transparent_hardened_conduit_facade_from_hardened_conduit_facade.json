@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "exile_core:hardened_conduit_facade"
+    },
+    {
+      "tag": "c:glass_blocks/colorless"
+    }
+  ],
+  "result": {
+    "id": "exile_core:transparent_hardened_conduit_facade",
+    "count": 1
+  }
+}

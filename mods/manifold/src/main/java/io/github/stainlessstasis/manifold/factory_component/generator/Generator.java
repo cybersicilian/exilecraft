@@ -3,6 +3,7 @@ package io.github.stainlessstasis.manifold.factory_component.generator;
 import io.github.stainlessstasis.manifold.util.Scheduler;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
+import io.github.stainlessstasis.manifold.factory_component.RunMeter;
 import io.github.stainlessstasis.manifold.factory_power.PowerProducingFactoryComponent;
 import io.github.stainlessstasis.manifold.recipe.GeneratorFuel;
 import io.github.stainlessstasis.manifold.recipe.ManifoldGeneratorFuels;
@@ -26,6 +27,7 @@ public class Generator implements Port, PowerProducingFactoryComponent {
     private long burnEndTick = -1;
     private long burnDurationTicks = -1;
     private Scheduler.@Nullable ScheduledTask burnTask;
+    private RunMeter meter = RunMeter.NONE;
 
     public Generator(ResourceLocation generatorType, double powerRate, Scheduler scheduler) {
         this.generatorType = generatorType;
@@ -52,6 +54,11 @@ public class Generator implements Port, PowerProducingFactoryComponent {
             generator.tryStartBurning();
         }
         return generator;
+    }
+
+    /** Told each fuel item's burn time when it burns out, under the generator type (its kind). */
+    public void setRunMeter(RunMeter meter) {
+        this.meter = meter;
     }
 
     public void setInputDirection(Direction direction) {
@@ -114,6 +121,7 @@ public class Generator implements Port, PowerProducingFactoryComponent {
 
     private void finishBurning() {
         burnTask = null;
+        meter.ran(generatorType, burnDurationTicks);
         burning = false;
         tryStartBurning();
     }

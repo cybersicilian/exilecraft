@@ -15,7 +15,7 @@ naturalist,naturalist:snail*,"Snail, snail shells and eggs",item,0,Snails; shell
 naturalist,naturalist:*_starfish,Starfish,item,0,Ocean floor,,,,keep,none,,Decor
 naturalist,naturalist:*_egg,"Alligator, ostrich and tortoise eggs",item,0,Laid by the animal; hatch when placed,,,,keep,none,,
 naturalist,naturalist:ant*,Ant hill and ants,item,1,Jungle and savanna ant hills,,,,keep,none,,
-naturalist,naturalist:cattail*,Cattail and its fluff,item,0,Swamps and rivers,,,,keep,none,,"The design's reed: thatch, paper, bedding"
+naturalist,naturalist:cattail*,Cattail and its fluff,item,0,Not in Naturalist 2.0.7,,,,hide,none,,"Not registered in Naturalist 2.0.7: lang keys and a block tag only, no block or item. Nothing in the pack names it (purpose audit, #1135)"
 naturalist,naturalist:music_disc_*,Music discs,item,1,Loot,,,,keep,none,,
 naturalist,naturalist:*_spawn_egg,,item,0,Creative only,,,,hide,datapack,,Every mob has its own mob: row
 naturalist,naturalist:*_bucket,,item,0,A water bucket on the fish or critter,,,,keep,none,,
@@ -331,7 +331,7 @@ naturalist,naturalist:scorpion_poison_gland,Scorpion Poison Gland,item,1,Scorpio
 naturalist,naturalist:glow_goop,Glow Goop,item,0,Fireflies,,,,keep,none,,Light; alchemy
 naturalist,naturalist:whistle,Whistle,item,0,Workbench: copper and string,,,,keep,none,,Calls tamed animals
 naturalist,naturalist:chrysalis,Chrysalis,item,0,No source: Naturalist's butterfly is off,,,,cut,datapack,butterflies:bottled_*,Hidden
-naturalist,naturalist:duckweed,Duckweed,item,0,Still water,,,,keep,none,,Duck feed; compost
+naturalist,naturalist:duckweed,Duckweed,item,0,Not in Naturalist 2.0.7,,,,hide,none,,"Not registered in Naturalist 2.0.7: a lang key only, no block or item (purpose audit, #1135)"
 naturalist,naturalist:cooked_fish_fillet,Cooked Fish Fillet,item,0,None: 2.0.7 has its name but registers no item,,,,keep,none,,"No food row, because there is no item"
 naturalist,naturalist:plush_bear,Bear plush,item,0,Workbench: fur,,,,keep,none,,Furniture value row owed
 naturalist,naturalist:knapsack_filled,Knapsack (filled),item,-,Recipe removed,,,,cut,datapack,sophisticatedbackpacks:backpack,
@@ -742,3 +742,5 @@ friendsandfoes,friendsandfoes:barnacle_tooth,Barnacle Tooth,item,0,Barnacle,,,,k
 friendsandfoes,friendsandfoes:penguin_feather,Penguin Feather,item,0,Penguin,,,,keep,none,,Role: the cold road. Core alchemy's Penguin feather: a three-leg path toward the Hearthblood draught and Rime oil (#1133)
 endermanoverhaul,endermanoverhaul:enderman_tooth,Enderman Tooth,item,1,Endermen,,,,keep,none,,Role: blink. Core alchemy's Enderman tooth: keys the Blink draught (step eight blocks the way you look; AlchemyInstants). Its corrupted blade and shield were cut (#1133)
 enderzoology,enderzoology:withering_dust,Withering Dust,item,1,"Wither cat, wither witch",,,,keep,none,,"Role: wither, thrown. Core alchemy's Withering dust: keys the Wither curse on gravewater (#1133)"
+crabbersdelight,crabbersdelight:arid_flesh,Arid Flesh,item,0,Not an item in Crabber's Delight 1.3.1,,,,hide,none,,"Not a registered item in Crabber's Delight 1.3.1: a texture and lang key only (purpose audit, #1135)"
+crabbersdelight,crabbersdelight:soggy_flesh,Soggy Flesh,item,0,Not an item in Crabber's Delight 1.3.1,,,,hide,none,,"Not a registered item in Crabber's Delight 1.3.1: a texture and lang key only (purpose audit, #1135)"

@@ -75,12 +75,7 @@ for wood, (tag, side_tex, end_tex, mod, name) in WOODS.items():
         }],
         "random_sequence": f"exile_core:blocks/{block}",
     })
-    recipe = {}
-    if mod:
-        recipe["neoforge:conditions"] = [{"type": "neoforge:mod_loaded", "modid": mod}]
-    recipe |= {"type": "minecraft:crafting_shapeless", "category": "building", "group": "crafting_stump",
-               "ingredients": [{"tag": tag}], "result": {"count": 1, "id": bid}}
-    write(os.path.join(D, f"recipe/crafting_stump/{wood}.json"), recipe)
+    # No recipe: a crafting mat (a bark strip) laid on a log makes the stump (crafting/CraftingMatItem).
     lang[f"block.exile_core.{block}"] = f"{name} crafting stump"
 
 ids = [f"exile_core:{w}_crafting_stump" for w in WOODS]

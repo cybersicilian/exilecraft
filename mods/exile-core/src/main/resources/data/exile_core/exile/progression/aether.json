@@ -5327,7 +5327,7 @@
     {
       "id": "integrated_aether:keepers_seal",
       "act": 7,
-      "change": "keep"
+      "change": "hide"
     },
     {
       "id": "integrated_aether:meridian_key",

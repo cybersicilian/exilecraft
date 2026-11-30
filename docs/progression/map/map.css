@@ -80,6 +80,7 @@ table { border-collapse: collapse; }
 .ladder thead th.rowlab { background: var(--soft); }
 .acthead .num { font: 700 2.4rem/0.9 var(--f-display); color: var(--brass); font-variant-numeric: tabular-nums; }
 .acthead .nm { font: 600 1.15rem/1.1 var(--f-display); display: block; margin-top: 2px; }
+.acthead .age { display: block; margin-top: 1px; font-size: 0.85rem; font-style: italic; color: var(--brass); }
 .acthead .meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .tag { display: inline-block; font: 500 .7rem var(--f-mono); padding: 1px 6px; border-radius: 3px; background: var(--soft); color: var(--muted); white-space: nowrap; }
 .acthead .tag { background: var(--panel); }

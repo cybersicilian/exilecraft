@@ -89,6 +89,8 @@ public final class ExileCore {
         com.cybersicilian.exile_core.hints.ExileHints.init(modBus, container);
         com.cybersicilian.exile_core.kit.StarterKits.init(modBus);
         com.cybersicilian.exile_core.power.ExilePower.init(modBus, container);
+        com.cybersicilian.exile_core.budget.StateCensus.init();
+        com.cybersicilian.exile_core.wiring.Wiring.init(modBus);
         com.cybersicilian.exile_core.critters.Gilding.init(modBus, container);
         com.cybersicilian.exile_core.progress.ProgressTriggers.init(modBus);   // also the act card and the tab sidecars
         if (FMLEnvironment.dist == Dist.CLIENT) {
@@ -124,6 +126,7 @@ public final class ExileCore {
         IEventBus game = NeoForge.EVENT_BUS;
         game.register(new com.cybersicilian.exile_core.gear.GearEvents());
         game.register(new com.cybersicilian.exile_core.gear.NoArmor());
+        game.register(new com.cybersicilian.exile_core.gear.WornPlacement());
         game.register(new VanillaXpRemoval());
         game.register(new WorkEvents());
         game.register(new com.cybersicilian.exile_core.event.HarvestEvents());

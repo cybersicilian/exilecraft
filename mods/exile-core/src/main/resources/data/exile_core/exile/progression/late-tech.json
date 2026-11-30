@@ -3611,10 +3611,7 @@
     {
       "id": "oritech:fine_wire",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "oritech:fluid_pipe",
@@ -3710,14 +3707,12 @@
     {
       "id": "oritech:framed_superconductor",
       "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55
+      "change": "cut"
     },
     {
       "id": "oritech:framed_superconductor_connection",
       "act": 7,
-      "change": "hide"
+      "change": "cut"
     },
     {
       "id": "oritech:fuel_generator_block",
@@ -3895,6 +3890,22 @@
       "station": "exile:engineering_bench"
     },
     {
+      "id": "oritech:laser_mirror",
+      "act": 7,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 46,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "oritech:laser_receiver",
+      "act": 8,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 55,
+      "station": "exile:grand_assembly_table"
+    },
+    {
       "id": "oritech:lava_generator_block",
       "act": 7,
       "change": "gate",
@@ -4045,10 +4056,7 @@
     {
       "id": "oritech:machine_plating",
       "act": 7,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 46,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "oritech:machine_plating_block",
@@ -5201,9 +5209,7 @@
     {
       "id": "oritech:superconductor_duct_block",
       "act": 8,
-      "change": "gate",
-      "skill": "engineering",
-      "level": 55
+      "change": "cut"
     },
     {
       "id": "oritech:tainted_refinery_block",

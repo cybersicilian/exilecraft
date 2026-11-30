@@ -500,11 +500,8 @@
     },
     {
       "id": "apotheosis:vial_of_unnaming",
-      "act": 3,
-      "change": "keep",
-      "skill": "alchemy",
-      "level": 15,
-      "station": "exile:alchemy_bench"
+      "act": -1,
+      "change": "cut"
     },
     {
       "id": "apotheosis:youthful_spawner_rune",
@@ -1481,12 +1478,37 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:aether_skyroot_crate",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ancient_crate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:arolla_pine_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:ash_flatbread",
       "act": 0,
       "change": "keep"
     },
     {
+      "id": "exile_core:aspen_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:axe_head_mould",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:azalea_crate",
       "act": 0,
       "change": "keep"
     },
@@ -1498,6 +1520,11 @@
     {
       "id": "exile_core:bamboo_crate",
       "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:baobab_crate",
+      "act": 0,
       "change": "keep"
     },
     {
@@ -1526,7 +1553,22 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:bloodshroom_crate",
+      "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:blossom_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:bow_drill",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cactus_crate",
       "act": 0,
       "change": "keep"
     },
@@ -1558,6 +1600,21 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:chestnut_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:chorus_crate",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:cinnamon_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:clay_cauldron",
       "act": 0,
       "change": "keep"
@@ -1565,6 +1622,11 @@
     {
       "id": "exile_core:clay_cooking_pot",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:corrupt_chorus_crate",
+      "act": 8,
       "change": "keep"
     },
     {
@@ -1595,6 +1657,11 @@
       "level": 1
     },
     {
+      "id": "exile_core:cypress_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:dark_oak_crafting_stump",
       "act": 1,
       "change": "keep"
@@ -1605,8 +1672,63 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:date_crate",
+      "act": 2,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:dreamwood_crate",
+      "act": 6,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:dried_herbs",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:ebony_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:echo_crate",
+      "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:enderbark_crate",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:fan_palm_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:fir_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:goety_pine_crate",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:goety_rotten_crate",
+      "act": 5,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:greenheart_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:haunted_crate",
+      "act": 5,
       "change": "keep"
     },
     {
@@ -1645,6 +1767,11 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:larch_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:leaching_tub",
       "act": 0,
       "change": "keep",
@@ -1654,6 +1781,11 @@
     {
       "id": "exile_core:lined_landfill",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:livingwood_crate",
+      "act": 3,
       "change": "keep"
     },
     {
@@ -1667,12 +1799,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:marsh_crate",
+      "act": 3,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:meadow_pine_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:mortar_and_pestle",
       "act": 0,
       "change": "keep"
     },
     {
       "id": "exile_core:night_soil",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:nut_crate",
       "act": 0,
       "change": "keep"
     },
@@ -1689,6 +1836,16 @@
     {
       "id": "exile_core:paddle",
       "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:palm_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:pewen_crate",
+      "act": 2,
       "change": "keep"
     },
     {
@@ -1751,7 +1908,17 @@
       "change": "hide"
     },
     {
+      "id": "exile_core:sepia_crate",
+      "act": 4,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:sketching_kit",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:spawn_rotten_crate",
       "act": 0,
       "change": "keep"
     },
@@ -1791,12 +1958,32 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:swamp_cypress_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:swamp_oak_crate",
+      "act": 0,
+      "change": "keep"
+    },
+    {
       "id": "exile_core:tannin",
       "act": 0,
       "change": "keep",
       "skill": "chemistry",
       "level": 1,
       "station": "exile_core:leaching_tub"
+    },
+    {
+      "id": "exile_core:tconstruct_skyroot_crate",
+      "act": 1,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:thornwood_crate",
+      "act": 6,
+      "change": "keep"
     },
     {
       "id": "exile_core:toilet",
@@ -1881,6 +2068,11 @@
     {
       "id": "exile_core:warped_crate",
       "act": 4,
+      "change": "keep"
+    },
+    {
+      "id": "exile_core:windswept_crate",
+      "act": 5,
       "change": "keep"
     },
     {
@@ -3109,11 +3301,8 @@
     },
     {
       "id": "tconstruct:blank_cast",
-      "act": 1,
-      "change": "keep",
-      "skill": "smithing",
-      "level": 5,
-      "station": "tconstruct:part_builder"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "tconstruct:blank_red_sand_cast",
@@ -4388,10 +4577,7 @@
     {
       "id": "tconstruct:flint_shuriken",
       "act": 0,
-      "change": "keep",
-      "skill": "polearms",
-      "level": 1,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "tconstruct:foundry_controller",
@@ -6287,10 +6473,7 @@
     {
       "id": "tconstruct:quartz_shuriken",
       "act": 4,
-      "change": "keep",
-      "skill": "polearms",
-      "level": 22,
-      "station": "exile:workbench"
+      "change": "hide"
     },
     {
       "id": "tconstruct:queens_slime_block",
@@ -7521,7 +7704,7 @@
     {
       "id": "tconstruct:smeltery_controller",
       "act": 1,
-      "change": "hook",
+      "change": "keep",
       "skill": "smithing",
       "level": 5,
       "station": "tconstruct:smeltery_controller"
@@ -8411,8 +8594,8 @@
     },
     {
       "id": "tconstruct:tool_forge",
-      "act": 1,
-      "change": "keep"
+      "act": 3,
+      "change": "hide"
     },
     {
       "id": "tconstruct:tool_handle",

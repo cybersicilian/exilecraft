@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import rearth.oritech.api.energy.EnergyApi;
+import rearth.oritech.api.laser.BeamSinks;
 import rearth.oritech.api.energy.containers.DynamicEnergyStorage;
 import rearth.oritech.block.blocks.interaction.LaserArmBlock;
 import rearth.oritech.block.entity.interaction.DestroyerBlockEntity;
@@ -31,13 +32,17 @@ public class LaserArmBlockBehavior {
         if (laserEntity.hasCropFilterAddon && DestroyerBlockEntity.isImmatureCrop(blockState, world, blockPos))
             return false;
         
-        // has an energy storage, try to transfer power to it
-        var storageCandidate = EnergyApi.BLOCK.find(world, blockPos, blockState, blockEntity, null);
-        // if the storage is not exposed (e.g. catalyst / deep drill / atomic forge), get it directly
-        if (storageCandidate == null && blockEntity instanceof EnergyApi.BlockProvider provider)
-            storageCandidate = provider.getEnergyStorage(null);
-        if (storageCandidate != null)
-            return transferPowerBehavior.fireAtBlock(world, laserEntity, block, blockPos, blockState, blockEntity);
+        // Pack change 13 (#1104): a beam powers only laser blocks. Any other block, energy store or not, it cuts.
+        if (blockState.is(TagContent.LASER_POWERED)) {
+            var storageCandidate = EnergyApi.BLOCK.find(world, blockPos, blockState, blockEntity, null);
+            // if the storage is not exposed (e.g. catalyst / deep drill / atomic forge), get it directly
+            if (storageCandidate == null && blockEntity instanceof EnergyApi.BlockProvider provider)
+                storageCandidate = provider.getEnergyStorage(null);
+            if (storageCandidate != null)
+                return transferPowerBehavior.fireAtBlock(world, laserEntity, block, blockPos, blockState, blockEntity);
+            // another mod's laser block with no store of its own (AE2's quantum link, the Stellar Cannon)
+            return BeamSinks.deliver(blockEntity, laserEntity.energyRequiredToFire()) > 0;
+        }
         
         // an unregistered budding block, attempt to energize it
         if (blockState.is(TagContent.LASER_ACCELERATED))

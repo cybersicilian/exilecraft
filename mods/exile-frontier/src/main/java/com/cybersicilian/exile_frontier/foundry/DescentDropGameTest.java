@@ -23,12 +23,12 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The fall into hell, headless. Run from the repository root with
- * {@code ./gradlew :exile-frontier:runGameTestServer [-PwithImmersivePortals]}.
+ * {@code ./gradlew :exile-frontier:runGameTestServer}.
  *
  * <p>The game test server runs its ticks back to back and never promotes Nether chunks to entity ticking (a forced
  * chunk there reports {@code isPositionEntityTicking == false}), so nothing in the Nether moves in these tests. They
- * check what holds without that: the shaft's shape, the fall handler, the floor opening and Immersive Portals carrying
- * an entity across. The fall itself is checked in a client.
+ * check what holds without that: the shaft's shape, the fall handler, the floor opening and, with a see-through portal
+ * mod installed, the portal carrying an entity across (none is since Immersive Portals left the pack, #1228). The fall itself is checked in a client.
  */
 @GameTestHolder(ExileFrontier.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -75,11 +75,11 @@ public final class DescentDropGameTest {
         helper.succeed();
     }
 
-    /** With Immersive Portals: the gate opens the floor, a portal covers it, and a pig walked in is carried away. */
+    /** With a see-through portal mod: the gate opens the floor, a portal covers it, and a pig walked in is carried away. */
     @GameTest(template = "empty", timeoutTicks = 300)
     public static void floorDropsIntoTheNether(GameTestHelper helper) {
         if (SeeThroughPortals.get().isEmpty()) {
-            ExileFrontier.LOG.info("floorDropsIntoTheNether: no Immersive Portals in this run, nothing to check");
+            ExileFrontier.LOG.info("floorDropsIntoTheNether: no see-through portal mod in this run, nothing to check");
             helper.succeed();
             return;
         }

@@ -1,0 +1,9 @@
+{
+  "modifiers": [
+    "exile_core:glow_tide_sky_light_color",
+    "exile_core:glow_tide_moon_texture_color",
+    "exile_core:glow_tide_name_color",
+    "exile_core:glow_tide_spawn_category_multiplier",
+    "exile_core:glow_tide_mob_spawn_settings"
+  ]
+}

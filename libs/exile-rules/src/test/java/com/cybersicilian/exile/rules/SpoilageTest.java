@@ -33,6 +33,23 @@ class SpoilageTest {
     }
 
     @Test
+    void mixedGradesAverageByVolumeAndPourToTheNearestLevel() {
+        assertEquals(2, Spoilage.pouredLevel(Spoilage.mix(3, 250, 1, 250)));
+        assertEquals(1, Spoilage.pouredLevel(Spoilage.mix(3, 250, 0, 750)), "0.75 pours as 1");
+        assertEquals(0, Spoilage.pouredLevel(Spoilage.mix(2, 100, 0, 900)), "0.2 pours as 0");
+    }
+
+    @Test
+    void aKeptFluidAgesAtItsRoomsRate() {
+        assertEquals(10.0, Spoilage.kept(10, 4, Spoilage.Storage.WARM.rate()), 1e-9, "a warm tank ages as usual");
+        assertEquals(12.0, Spoilage.kept(10, 4, Spoilage.Storage.CELLAR.rate()), 1e-9, "a cellar halves it");
+        assertEquals(13.6, Spoilage.kept(10, 4, Spoilage.Storage.COLD_ROOM.rate()), 1e-9);
+        assertEquals(8.0, Spoilage.kept(10, 4, Spoilage.Storage.HOT.rate()), 1e-9, "a hot room ages it faster");
+        assertEquals(10.75, Spoilage.kept(10, 1, Spoilage.Storage.ICEBOX.rate()), 1e-9, "one day settles a fraction");
+        assertEquals(10.0, Spoilage.kept(10, -3, Spoilage.Storage.CELLAR.rate()), 1e-9, "time set back keeps the day");
+    }
+
+    @Test
     void coldStorageMovesTheBatchDayLater() {
         assertEquals(103, Spoilage.leaveStorage(100, 4, Spoilage.Storage.ICEBOX));
         assertEquals(100, Spoilage.leaveStorage(100, 4, Spoilage.Storage.WARM));

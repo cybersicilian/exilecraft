@@ -73,6 +73,16 @@ Client side:
 - The biomass burner's leaf particles use oak-leaf block particles (26.1's tinted leaves particle, coloured
   `0xFFB07A2E`, does not exist in 1.21.1).
 
+## Pack wiring
+
+- **Power in W (#35).** Satisfactory's MW are scaled onto the pack's watts at 1 MW = 10 kW (Manifold's
+  `rules/PowerUnits`): the biomass burner gives 300 kW, the miner screen prints W (`50.0 kW`).
+- **Machine kinds from data.** The miner's draw and pollution come from `data/satiscraftory/manifold/machine_kind/
+  miner_mk1.json` (50 kW, 1 air/min while mining), its block id; `DEMAND_MW` is gone. The constructor is Manifold's
+  `manifold:basic_machine` (40 kW, Manifold's data). `satiscraftory/biomass.json` gives the burner 2 air/min while it
+  burns (a lit furnace's rate). New Satiscraftory machines add a file, not code.
+- The creative tab lists Manifold's grid interface (the FE edge).
+
 ## Stubbed (TODO)
 
 - **Resource scanner pulse.** `ScanEffectRenderer` drew a full-screen pass with a 26.1 `RenderPipeline`, GPU
@@ -85,7 +95,6 @@ Client side:
 
 - Nothing client-side has run yet: models, animations, HUDs, the build menu and the miner screen compile against the
   shims but are unchecked by eye. Neither has the world generation of resource nodes.
-- Power is in upstream's MW, not the pack's W/J (Manifold's FORK.md, #35).
 
 ## Updating from upstream
 

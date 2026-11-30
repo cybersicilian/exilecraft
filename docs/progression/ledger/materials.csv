@@ -12,8 +12,8 @@ chemlib,chemlib:radon,,item,8,collected from uranium's decay at Act 8 (Alex's Ca
 chemlib,chemlib:technetium,,item,9,made only in a reactor: CelesTech's technetium rod (Act 9),,,,hide,datapack,celestech:technetium_rod,"Isolation act decided (#371): synthetic, the rod is its one form"
 chemlib,chemlib:beryllium,,item,9,reduced from emerald (beryl) at Act 9 beside aluminium,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Isolation act decided (#371): held by emerald; isolated at Act 9; no item of its own
 chemlib,chemlib:lithium,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:lithium_dust,,item,8,"Crushed from spodumene (Act 8, Create crushing wheels or CelesTech)",,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lithium_ingot,,item,8,"Smelted from lithium dust (spodumene, Act 8)",,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_dust,,item,5,"Boiled from brine at a superheated mixer (Act 5, slow, #946); crushed from spodumene (Act 8, Create crushing wheels or CelesTech), the bulk source",,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_ingot,,item,5,"Smelted from lithium dust (brine from Act 5, spodumene at Act 8)",,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lithium_nugget,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
 chemlib,chemlib:lithium_plate,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
 chemlib,chemlib:lithium_metal_block,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
@@ -120,7 +120,7 @@ chemlib,chemlib:platinum_metal_block,,block,8,made from platinum (Act 8),,,,keep
 chemlib,chemlib:gold,,item,2,no recipe makes it in this pack,,,,hide,datapack,minecraft:gold_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:gold_dust,,item,2,made from gold (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:gold_plate,,item,2,one item: create:golden_sheet,,,,merge,config,create:golden_sheet,the other mod's item does this job (wave 3)
-chemlib,chemlib:mercury,,item,2,Retort: redstone (cinnabar) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
+chemlib,chemlib:mercury,,item,2,Retort: cinnabar (crushed redstone ore) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
 chemlib,chemlib:mercury_bucket,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:lead,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lead_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,no source: hidden (wave 3)
@@ -172,7 +172,7 @@ chemlib,chemlib:calcium_hydroxide_dust,,item,0,Leaching tub: quicklime in water 
 chemlib,chemlib:sulfur_dioxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sulfur_dioxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:mercury_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:mercury_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:mercury_sulfide_dust,,item,1,Crushed redstone ore (Create crushing wheels),,,,keep,none,,Cinnabar: roasted in the retort for quicksilver (#1083)
 chemlib,chemlib:iron_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_oxide_dust,,item,0,"Roasting hearth: pyrite on a fire, with sulfur (Chemist's lab)",exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Byproduct of roasting pyrite (#1120)
 chemlib,chemlib:iron_ii_sulfate_dust,,item,0,Leaching tub: pyrite in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,"Green vitriol (#1120); iron-gall ink (#1124), mordants"
@@ -420,7 +420,7 @@ tfmg,tfmg:asphalt_stairs,Asphalt,block,-,bitumen from oil,,,,cut,datapack,create
 tfmg,tfmg:asphalt_wall,Asphalt,block,-,bitumen from oil,,,,cut,datapack,createdieselgenerators:asphalt_block,one asphalt: Diesel Generators'; TFMG's needs the cut distillation tower
 tfmg,tfmg:synthetic_leather,,item,-,plastic chemistry,,,,cut,datapack,"minecraft:leather and minecraft:string (fauna, plants)","no synthetic substitutes: leather is tanned, string is spun"
 tfmg,tfmg:synthetic_string,,item,-,plastic chemistry,,,,cut,datapack,"minecraft:leather and minecraft:string (fauna, plants)","no synthetic substitutes: leather is tanned, string is spun"
-tfmg,tfmg:rubber_sheet,Rubber Sheet,item,1,"raw rubber from latex with sulfur, heated",,,,hook,core-hook,vulcanized rubber from latex (#54),kept as the vulcanized-rubber item; its oil recipe is removed; the latex recipe waits on raw rubber (#54)
+tfmg,tfmg:rubber_sheet,Rubber Sheet,item,1,"raw rubber from latex with sulfur, heated",,,,hook,core-hook,vulcanized rubber from latex (#54),kept as the vulcanized-rubber item; its oil recipe is removed. Vulcanized from latex: 2 bowls of latex and sulphur dust in a heated Create mixer give 2 sheets and the bowls back (#1258)
 tfmg,tfmg:lead_ore,Lead Ore,block,2,Act 2 pick; galena PbS,,mining,10,keep,config,,canonical c:ores/lead; TFMG places it until the ore pack adds a lead row (request)
 tfmg,tfmg:deepslate_lead_ore,Deepslate Lead Ore,block,2,Act 2 pick,,mining,10,keep,config,,
 tfmg,tfmg:raw_lead,Raw Lead,item,2,mined lead ore,,,,keep,none,,canonical c:raw_materials/lead
@@ -979,6 +979,7 @@ chemlib,recipe:chemlib:milling/cassiterite_from_sand,Cassiterite from sand (inte
 chemlib,recipe:chemlib:smelting/tin_ingot_from_cassiterite,Tin from cassiterite,recipe,1,smelted in a blast furnace,exile_core:blast_furnace,smithing,5,recipe,datapack,,
 chemlib,mechanic:tin_ore,Tin ore,mechanic,1,"exile-ores row tin: tin stone in stone, -16 to 80",,,,worldgen,datapack,,the real tin source (#7); the sand milling interim is cut
 chemlib,recipe:chemlib:mixing/salt_from_water,Salt by evaporation,recipe,1,create:mixer (heated),create:mechanical_mixer,alchemy,5,recipe,datapack,,the one salt (c:dusts/salt) before Garnished's Act 3 chain
+chemlib,recipe:chemlib:mixing/lithium_from_brine,Lithium from brine,recipe,5,create:mixer (superheated),create:mechanical_mixer,alchemy,30,recipe,datapack,,"#946: a bucket of water and four salt boiled down at a superheated mixer give two salt back and a 1 in 4 lithium dust; the slow lithium before spodumene (Act 8)"
 chemlib,recipe:chemlib:mixing/lye_from_ash,Lye from wood ash,recipe,1,create:mixer,create:mechanical_mixer,alchemy,5,recipe,datapack,,leach ash with water: the one lye recipe
 chemlib,recipe:chemlib:crushing/ilmenite,Crushed ilmenite,recipe,8,create:crushing_wheel,create:crushing_wheel,smithing,55,recipe,datapack,,
 chemlib,recipe:chemlib:crushing/spodumene,Crushed spodumene,recipe,8,create:crushing_wheel,create:crushing_wheel,smithing,55,recipe,datapack,,
@@ -998,8 +999,8 @@ chemlib,chemlib:hydrogen_bucket,,item,3,no recipe makes it in this pack,,,,hide,
 chemlib,chemlib:helium,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:helium_bucket,,item,9,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:lithium,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:lithium_dust,,item,8,"Crushed from spodumene (Act 8, Create crushing wheels or CelesTech)",,,,keep,none,,canonical form (Almost Unified)
-chemlib,chemlib:lithium_ingot,,item,8,"Smelted from lithium dust (spodumene, Act 8)",,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_dust,,item,5,"Boiled from brine at a superheated mixer (Act 5, slow, #946); crushed from spodumene (Act 8, Create crushing wheels or CelesTech), the bulk source",,,,keep,none,,canonical form (Almost Unified)
+chemlib,chemlib:lithium_ingot,,item,5,"Smelted from lithium dust (brine from Act 5, spodumene at Act 8)",,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:lithium_nugget,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
 chemlib,chemlib:lithium_plate,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
 chemlib,chemlib:lithium_metal_block,,item,3,no recipe makes it in this pack,,,,hide,datapack,chemlib:lithium_ingot,no source: hidden (wave 3)
@@ -1106,7 +1107,7 @@ chemlib,chemlib:platinum_metal_block,,block,8,made from platinum (Act 8),,,,keep
 chemlib,chemlib:gold,,item,2,no recipe makes it in this pack,,,,hide,datapack,minecraft:gold_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:gold_dust,,item,2,made from gold (Act 2),,,,keep,none,,canonical form (Almost Unified)
 chemlib,chemlib:gold_plate,,item,2,one item: create:golden_sheet,,,,merge,config,create:golden_sheet,the other mod's item does this job (wave 3)
-chemlib,chemlib:mercury,,item,2,Retort: redstone (cinnabar) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
+chemlib,chemlib:mercury,,item,2,Retort: cinnabar (crushed redstone ore) on a fire (Chemist's lab),exile_core:retort,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Quicksilver (#1120); the alchemy Quick finish (material roles C9)
 chemlib,chemlib:mercury_bucket,,item,2,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:lead,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:lead_dust,,item,2,no recipe makes it in this pack,,,,hide,datapack,chemlib:lead_ingot,no source: hidden (wave 3)
@@ -1158,7 +1159,7 @@ chemlib,chemlib:calcium_hydroxide_dust,,item,0,Leaching tub: quicklime in water 
 chemlib,chemlib:sulfur_dioxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:sulfur_dioxide_bucket,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
 chemlib,chemlib:mercury_sulfide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
-chemlib,chemlib:mercury_sulfide_dust,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),no source: hidden (wave 3)
+chemlib,chemlib:mercury_sulfide_dust,,item,1,Crushed redstone ore (Create crushing wheels),,,,keep,none,,Cinnabar: roasted in the retort for quicksilver (#1083)
 chemlib,chemlib:iron_oxide,,item,1,no recipe makes it in this pack,,,,hide,datapack,exile_core Chemist's Chart entry (#34),Chemist's Chart entry (#34) shows it by formula
 chemlib,chemlib:iron_oxide_dust,,item,0,"Roasting hearth: pyrite on a fire, with sulfur (Chemist's lab)",exile_core:roasting_hearth,chemistry,1,keep,none,exile_core Chemist's Chart entry (#34),Byproduct of roasting pyrite (#1120)
 chemlib,chemlib:iron_ii_sulfate_dust,,item,0,Leaching tub: pyrite in water (Chemist's lab),exile_core:leaching_tub,chemistry,1,keep,none,,"Green vitriol (#1120); iron-gall ink (#1124), mordants"
@@ -1406,7 +1407,7 @@ tfmg,tfmg:asphalt_stairs,Asphalt,block,-,bitumen from oil,,,,cut,datapack,create
 tfmg,tfmg:asphalt_wall,Asphalt,block,-,bitumen from oil,,,,cut,datapack,createdieselgenerators:asphalt_block,one asphalt: Diesel Generators'; TFMG's needs the cut distillation tower
 tfmg,tfmg:synthetic_leather,,item,-,plastic chemistry,,,,cut,datapack,"minecraft:leather and minecraft:string (fauna, plants)","no synthetic substitutes: leather is tanned, string is spun"
 tfmg,tfmg:synthetic_string,,item,-,plastic chemistry,,,,cut,datapack,"minecraft:leather and minecraft:string (fauna, plants)","no synthetic substitutes: leather is tanned, string is spun"
-tfmg,tfmg:rubber_sheet,Rubber Sheet,item,1,"raw rubber from latex with sulfur, heated",,,,hook,core-hook,vulcanized rubber from latex (#54),kept as the vulcanized-rubber item; its oil recipe is removed; the latex recipe waits on raw rubber (#54)
+tfmg,tfmg:rubber_sheet,Rubber Sheet,item,1,"raw rubber from latex with sulfur, heated",,,,hook,core-hook,vulcanized rubber from latex (#54),kept as the vulcanized-rubber item; its oil recipe is removed. Vulcanized from latex: 2 bowls of latex and sulphur dust in a heated Create mixer give 2 sheets and the bowls back (#1258)
 tfmg,tfmg:lead_ore,Lead Ore,block,2,Act 2 pick; galena PbS,,mining,10,keep,config,,canonical c:ores/lead; TFMG places it until the ore pack adds a lead row (request)
 tfmg,tfmg:deepslate_lead_ore,Deepslate Lead Ore,block,2,Act 2 pick,,mining,10,keep,config,,
 tfmg,tfmg:raw_lead,Raw Lead,item,2,mined lead ore,,,,keep,none,,canonical c:raw_materials/lead
@@ -1961,6 +1962,7 @@ chemlib,recipe:chemlib:milling/cassiterite_from_sand,Cassiterite from sand (inte
 chemlib,recipe:chemlib:smelting/tin_ingot_from_cassiterite,Tin from cassiterite,recipe,1,minecraft:furnace,minecraft:furnace,smithing,5,recipe,datapack,,
 chemlib,mechanic:tin_ore,Tin ore (planned),hook,1,world generation (#7),,,,hook,core-hook,,"the real tin source; when it lands, drop the sand milling recipe"
 chemlib,recipe:chemlib:mixing/salt_from_water,Salt by evaporation,recipe,1,create:mixer (heated),create:mechanical_mixer,alchemy,5,recipe,datapack,,the one salt (c:dusts/salt) before Garnished's Act 3 chain
+chemlib,recipe:chemlib:mixing/lithium_from_brine,Lithium from brine,recipe,5,create:mixer (superheated),create:mechanical_mixer,alchemy,30,recipe,datapack,,"#946: a bucket of water and four salt boiled down at a superheated mixer give two salt back and a 1 in 4 lithium dust; the slow lithium before spodumene (Act 8)"
 chemlib,recipe:chemlib:mixing/lye_from_ash,Lye from wood ash,recipe,1,create:mixer,create:mechanical_mixer,alchemy,5,recipe,datapack,,leach ash with water: the one lye recipe
 chemlib,recipe:chemlib:crushing/ilmenite,Crushed ilmenite,recipe,8,create:crushing_wheel,create:crushing_wheel,smithing,55,recipe,datapack,,
 chemlib,recipe:chemlib:crushing/spodumene,Crushed spodumene,recipe,8,create:crushing_wheel,create:crushing_wheel,smithing,55,recipe,datapack,,

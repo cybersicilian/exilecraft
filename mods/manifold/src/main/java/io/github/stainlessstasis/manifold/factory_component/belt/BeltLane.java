@@ -3,6 +3,7 @@ package io.github.stainlessstasis.manifold.factory_component.belt;
 import com.mojang.math.Constants;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
+import io.github.stainlessstasis.manifold.factory_component.Steppable;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceLocation;
 
@@ -10,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class BeltLane implements Port {
+public class BeltLane implements Port, Steppable {
     public static class BeltItem {
         private final long id;
         private final Payload payload;
@@ -121,9 +122,15 @@ public class BeltLane implements Port {
 
     @Override
     public void acceptWithOverflow(Payload payload, double overflowAmount) {
+        acceptAged(payload, overflowAmount, 0);
+    }
+
+    /** Places the item where it would be had it entered {@code ageTicks} ago, behind the last item. */
+    @Override
+    public void acceptAged(Payload payload, double overflowAmount, int ageTicks) {
         if (!canAccept(payload)) throw new IllegalStateException("Lane is jammed at entry");
 
-        double insertPosition = Math.max(overflowAmount, 0);
+        double insertPosition = Math.min(Math.max(overflowAmount, 0) + speed * ageTicks, totalLength);
         if (!items.isEmpty()) {
             double maxAllowed = items.getLast().position - minGap;
             insertPosition = Math.clamp(insertPosition, 0, Math.max(maxAllowed, 0));
@@ -139,36 +146,39 @@ public class BeltLane implements Port {
     }
 
     public void tick(long currentTick) {
-        int size = items.size();
-        if (size == 0) return;
+        step(currentTick, 1);
+    }
+
+    /**
+     * Advances the lane {@code dt} ticks in one pass, without per-tick positions (docs/simulation-engine.md,
+     * "Performance"). Front items that reach the end inside the window leave one per tick while the output takes
+     * them, each handed over with the ticks it has had since; the rest move {@code dt * speed}, packed behind the end
+     * and each other. With {@code dt = 1} this is exactly the per-tick lane.
+     */
+    @Override
+    public void step(long currentTick, int dt) {
+        if (items.isEmpty() || dt <= 0) return;
 
         ticking = true;
         try {
-            double[] proposed = new double[size];
-            for (int index = 0; index < size; index++) {
-                proposed[index] = items.get(index).position + speed;
-            }
+            long lastHandOver = 0; // ticks into the window of the last hand-over; at most one per tick
+            while (!items.isEmpty()) {
+                BeltItem front = items.getFirst();
+                long at = Math.max(ticksToEnd(front.position), lastHandOver + 1);
+                if (at > dt || output == null || !output.canAccept(front.payload)) break;
 
-            double previousClamped = totalLength;
-            for (int index = 0; index < size; index++) {
-                double cap = (index == 0) ? totalLength : Math.max(previousClamped - minGap, 0);
-                previousClamped = Math.clamp(proposed[index], 0, cap);
-                items.get(index).position = previousClamped;
-            }
-
-            BeltItem front = items.getFirst();
-            if (front.position >= totalLength - Constants.EPSILON && output != null && output.canAccept(front.payload)) {
-                double frontOvershoot = Math.max(proposed[0] - totalLength, 0);
-                output.acceptWithOverflow(front.payload, frontOvershoot);
+                double overshoot = Math.clamp(front.position + speed * at - totalLength, 0, speed);
                 items.removeFirst();
+                output.acceptAged(front.payload, overshoot, (int) (dt - at));
                 totalDischarged++;
+                lastHandOver = at;
+            }
 
-                double recomputedPrevious = totalLength;
-                for (int index = 0; index < items.size(); index++) {
-                    double cap = (index == 0) ? totalLength : Math.max(recomputedPrevious - minGap, 0);
-                    recomputedPrevious = Math.clamp(proposed[index + 1], 0, cap);
-                    items.get(index).position = recomputedPrevious;
-                }
+            double travel = speed * dt;
+            double cap = totalLength;
+            for (BeltItem item : items) {
+                item.position = Math.clamp(item.position + travel, 0, cap);
+                cap = Math.max(item.position - minGap, 0);
             }
         } finally {
             ticking = false;
@@ -177,6 +187,13 @@ public class BeltLane implements Port {
                 pendingAppends.clear();
             }
         }
+    }
+
+    /** Ticks until an item at {@code position} reaches the end, at least 1 (the end is checked after moving). */
+    private long ticksToEnd(double position) {
+        double remaining = totalLength - Constants.EPSILON - position;
+        if (remaining <= speed) return 1;
+        return (long) Math.ceil(remaining / speed - 1e-9);
     }
 
     public boolean isFrontJammed() {

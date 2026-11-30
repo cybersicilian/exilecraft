@@ -91,8 +91,8 @@ public record ResidentDefinition(String name, int order, Optional<ResourceLocati
     /**
      * One thing a specialist sells from their own stock: {@code count} of {@code item} for {@code copper} (before the
      * price level and their mood), at most {@code per_day} times a day per town, once the flag {@code after} is set.
-     * {@code components} are item components as JSON, read with the world's registries when offered (an Ender IO
-     * conduit's colour); {@code native} is a {@code #biome} tag where it grows wild, so it isn't sold in a town there.
+     * {@code components} are item components as JSON, read with the world's registries when offered (a
+     * dyed item's colour); {@code native} is a {@code #biome} tag where it grows wild, so it isn't sold in a town there.
      */
     public record Ware(ResourceLocation item, int count, long copper, Optional<String> after, int perDay,
                        Optional<JsonElement> components, Optional<String> nativeTo) {

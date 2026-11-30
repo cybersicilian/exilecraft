@@ -5,6 +5,8 @@ import io.github.stainlessstasis.manifold.util.Scheduler;
 import io.github.stainlessstasis.manifold.factory_power.PowerConsumingFactoryComponent;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
+import io.github.stainlessstasis.manifold.factory_component.Steppable;
+import io.github.stainlessstasis.manifold.factory_component.RunMeter;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -12,7 +14,7 @@ import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class Producer implements PowerConsumingFactoryComponent {
+public class Producer implements PowerConsumingFactoryComponent, Steppable {
     public static final ResourceLocation DEFAULT_ITEM_TYPE = ItemUtils.idOf(Items.RAW_IRON);
     public static final long DEFAULT_INTERVAL_TICKS = 1;
 
@@ -28,6 +30,8 @@ public class Producer implements PowerConsumingFactoryComponent {
 
     private boolean powered = true;
     private long pausedRemainingTicks = -1; // -1 = not paused
+    private @Nullable ResourceLocation kind; // its machine kind, e.g. satiscraftory:miner_mk1; null runs free and clean
+    private RunMeter meter = RunMeter.NONE;
 
     private Producer(ResourceLocation itemId, long interval, Port output, Scheduler scheduler, boolean active, int bufferedCount) {
         if (output == null) throw new IllegalArgumentException("Producer needs an output Port");
@@ -95,20 +99,28 @@ public class Producer implements PowerConsumingFactoryComponent {
         if (isBufferFull()) return;
 
         bufferedCount++;
+        if (kind != null) meter.ran(kind, interval);
         scheduleNextProduction(scheduler.getCurrentTick() + interval);
     }
 
     public void tick(long currentTick) {
-        if (bufferedCount == 0) return;
+        step(currentTick, 1);
+    }
 
+    /** Hands buffered items to the output, one per tick of {@code dt}; production itself runs on the scheduler. */
+    @Override
+    public void step(long currentTick, int dt) {
         boolean wasFull = isBufferFull();
-        Payload payload = new Payload(itemId, 1);
-        if (!output.canAccept(payload)) return;
+        int handed = 0;
+        while (handed < dt && bufferedCount > 0) {
+            Payload payload = new Payload(itemId, 1);
+            if (!output.canAccept(payload)) break;
+            output.acceptAged(payload, 0, Port.handOverAge(dt, handed));
+            bufferedCount--;
+            handed++;
+        }
 
-        output.accept(payload);
-        bufferedCount--;
-
-        if (wasFull && active && powered) {
+        if (handed > 0 && wasFull && active && powered) {
             scheduleNextProduction(currentTick + interval);
         }
     }
@@ -199,6 +211,19 @@ public class Producer implements PowerConsumingFactoryComponent {
 
     public void setBufferedCountClientSide(int amount) {
         this.bufferedCount = amount;
+    }
+
+    public void setKind(@Nullable ResourceLocation kind) {
+        this.kind = kind;
+    }
+
+    public @Nullable ResourceLocation getKind() {
+        return kind;
+    }
+
+    /** Told the interval each time an item is made, under {@link #getKind()}. */
+    public void setRunMeter(RunMeter meter) {
+        this.meter = meter;
     }
 
     public void setItemId(ResourceLocation itemId) {

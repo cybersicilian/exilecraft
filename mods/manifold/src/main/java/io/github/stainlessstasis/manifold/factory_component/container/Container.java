@@ -3,6 +3,7 @@ package io.github.stainlessstasis.manifold.factory_component.container;
 import io.github.stainlessstasis.manifold.factory_component.FactoryComponent;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
+import io.github.stainlessstasis.manifold.factory_component.Steppable;
 import io.github.stainlessstasis.manifold.util.ItemUtils;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
@@ -11,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class Container implements Port, FactoryComponent {
+public class Container implements Port, FactoryComponent, Steppable {
     private final Payload[] slots;
     private @Nullable Port output;
     private int nextExtractIndex = 0;
@@ -88,8 +89,19 @@ public class Container implements Port, FactoryComponent {
     }
 
     public void tick(long currentTick) {
-        if (output == null) return;
+        step(currentTick, 1);
+    }
 
+    /** Hands one item per tick of {@code dt} to the output, taking slots round-robin. */
+    @Override
+    public void step(long currentTick, int dt) {
+        if (output == null) return;
+        for (int handed = 0; handed < dt; handed++) {
+            if (!handOverOne(Port.handOverAge(dt, handed))) return;
+        }
+    }
+
+    private boolean handOverOne(int ageTicks) {
         for (int attempt = 0; attempt < slots.length; attempt++) {
             int i = (nextExtractIndex + attempt) % slots.length;
             Payload slot = slots[i];
@@ -98,11 +110,12 @@ public class Container implements Port, FactoryComponent {
             Payload single = slot.withCount(1);
             if (!output.canAccept(single)) continue;
 
-            output.accept(single);
+            output.acceptAged(single, 0, ageTicks);
             slots[i] = slot.count() > 1 ? slot.withCount(slot.count() - 1) : null;
             nextExtractIndex = (i + 1) % slots.length;
-            break;
+            return true;
         }
+        return false;
     }
 
     public List<Payload> snapshotSlots() {

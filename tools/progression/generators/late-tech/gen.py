@@ -162,11 +162,15 @@ W3 = {
     "steam_engine_block": ("cut", "create:steam_engine", "Wave 3: one steam engine. Create's boiler and steam engine with the Crafts & Additions alternator turn steam into power from Act 2."),
     "steam_boiler_addon": ("cut", "create:steam_engine (Create's boiler)", "Wave 3: made Oritech generators boil water for the cut steam engine."),
     "wrench": ("cut", "create:wrench", "Wave 3: one wrench. Oritech's is a pipe wrench and its pipes are cut."),
-    # #407: the energy wires (Ender IO conduits, Act 3) carry FE, so the energy pipe goes the way of the item and fluid pipes
-    **{k: ("cut", "enderio:conduit (an energy wire)", "One-mod rule (#407): the energy wires (Ender IO conduits, Act 3, 10,000 FE/t, docs/wiring-conduits.md) carry FE at the pipe's rate. The charger and the reactor energy port take an energy wire instead.")
+    # #407: the energy wires (Exile Core wiring, Act 3) carry FE, so the energy pipe goes the way of the item and fluid pipes
+    **{k: ("cut", "#exile_core:energy_wires (an energy wire)", "One-mod rule (#407): the energy wires (Exile Core wiring, Act 3, 10,000 FE/t, docs/wiring-conduits.md) carry FE at the pipe's rate. The charger and the reactor energy port take an energy wire instead.")
        for k in ("energy_pipe", "energy_pipe_duct_block", "framed_energy_pipe")},
-    **{k: ("cut", "enderio:conduit (an energy wire)", "Technical part of a cut pipe (#407).")
+    **{k: ("cut", "#exile_core:energy_wires (an energy wire)", "Technical part of a cut pipe (#407).")
        for k in ("energy_pipe_connection", "framed_energy_pipe_connection")},
+    # #1104 (late-tech call 9, Ian 2026-11-30): the superconductor is a crafting part only; the late carrier is the laser beam
+    **{k: ("cut", "oritech:laser_mirror (the laser grid)", "Late-tech call 9 (#1104): the superconductor is a crafting part only; power goes long distances as a laser beam (docs/progression/design-calls-laser-power.md). Its framed form and duct are cut.")
+       for k in ("framed_superconductor", "superconductor_duct_block")},
+    "framed_superconductor_connection": ("cut", "oritech:laser_mirror (the laser grid)", "Technical part of the cut framed superconductor (#1104)."),
     "ceiling_light": ("merge", "light_bulb_addon_create_crafts_and__addions:ceiling_light", "Wave 3 (create-power's request): plain decor (steel and glowstone, no power, no function); Advanced Electricity's ceiling light is the pack's industrial ceiling light."),
     "ceiling_light_hanging": ("merge", "light_bulb_addon_create_crafts_and__addions:ceiling_light", "Wave 3: the hanging form of the merged ceiling light (chain plus light)."),
     # wave 3b (frameworks)
@@ -397,10 +401,8 @@ ORI_OFF |= {"oritech:deepdrill/emerald", "oritech:deepdrill/platinum"} | ORI_EXT
 
 SUBS = {"oritech:fluxite": {"tag": "c:gems/fluix"}, "oritech:fluxite_block": {"tag": "c:storage_blocks/fluix"},
         "oritech:item_pipe": {"item": "minecraft:hopper"}, "oritech:fluid_pipe": {"tag": "c:plates/copper"},
-        # #407: any of the four energy wire colours (Ender IO conduit stacks differ only by component)
-        "oritech:energy_pipe": {"type": "neoforge:compound", "children": [
-            {"type": "neoforge:components", "items": "enderio:conduit", "components": {"enderio:conduit": f"exile_core:{c}_wire"}, "strict": False}
-            for c in ("red", "blue", "green", "yellow")]},
+        # #407: any of the four energy wire colours (#1230: Exile Core's own items, tag exile_core:energy_wires)
+        "oritech:energy_pipe": {"tag": "exile_core:energy_wires"},
         "create:zinc_ingot": {"tag": "c:ingots/zinc"},
         # wave 2: vanilla cuts the crafter, gear cuts vanilla tools
         "minecraft:crafter": {"item": "minecraft:crafting_table"}, "minecraft:iron_sword": {"tag": "c:ingots/steel"},
@@ -574,7 +576,7 @@ cids = sorted(set(cids))
 
 C_CUT = {
     # one ore chain, one power network, Create for items and fluids
-    "copper_cable": "enderio:conduit (an energy wire)", "steel_cable": "enderio:conduit (an energy wire)",  # #407 "solar_alloy_cable": "oritech:superconductor",
+    "copper_cable": "#exile_core:energy_wires (an energy wire)", "steel_cable": "#exile_core:energy_wires (an energy wire)",  # #407 "solar_alloy_cable": "oritech:superconductor",
     "superconductor_cable": "oritech:superconductor",
     "iron_item_tube": "create:belt, chutes and funnels", "steel_item_tube": "create:belt, chutes and funnels",
     "solar_alloy_item_tube": "create:belt, chutes and funnels", "iridium_item_tube": "create:belt, chutes and funnels",

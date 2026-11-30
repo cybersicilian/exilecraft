@@ -197,8 +197,7 @@
     },
     "ingredients": [
       {
-        "item": "minecraft:redstone",
-        "count": 4
+        "item": "chemlib:mercury_sulfide_dust"
       }
     ],
     "needs": [

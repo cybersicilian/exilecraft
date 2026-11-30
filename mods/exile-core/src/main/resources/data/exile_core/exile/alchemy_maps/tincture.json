@@ -1,7 +1,7 @@
 {
-  "_comment": "Tincture base (Act 2, ethanol from the still): most draughts and the flask properties. Fill item is a placeholder until the still exists.",
+  "_comment": "Tincture base (Act 3, Diesel Generators' ethanol, fermented in a Create basin; the still stays cut, #762, #1082): most draughts and the flask properties.",
   "base": "tincture",
-  "act": 2,
+  "act": 3,
   "inner_radius": 16,
   "outer_radius": 16,
   "fill": [

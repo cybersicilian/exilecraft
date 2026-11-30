@@ -324,7 +324,7 @@ create,create:cardboard_helmet*,Cardboard armor,item,-,Not offered: see replaced
 create,create:cardboard_chestplate*,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor,Gear rule 6
 create,create:cardboard_leggings*,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor,Gear rule 6
 create,create:cardboard_boots*,,item,-,Not offered: see replaced_by,,,,cut,datapack,Tinkers armor,Gear rule 6
-create,create:goggles,Engineer's Goggles,item,2,"Engineering 10; gold sheet, glass",exile:engineering_bench,engineering,10,hook,core-hook,Tinkers helmet modifier that shows kinetic readouts (gear family),"Stays until the modifier exists (rule 9), then cut"
+create,create:goggles,Engineer's Goggles,item,2,"Engineering 10; gold sheet, glass",exile:engineering_bench,engineering,10,keep,core-hook,,"Kept as an accessory (#918): worn in the accessory pool (Create tags it curios:head), Create's own Curios hook counts it as goggles, and it renders on the head; worn beside any Tinkers helmet"
 create,create:crafting_blueprint,Crafting Blueprint,item,0,Painting and crafting table,,,,hide,datapack,exile_core:crafting_stump recipe-card rack (#20),Crafted from the inventory with no station; recipe removed now the stump and its rack exist
 create,create:handheld_worldshaper,,item,0,Creative only,,,,hide,datapack,,
 create,create:handheld_worldshaper/*,,item,0,Model,,,,hide,datapack,,

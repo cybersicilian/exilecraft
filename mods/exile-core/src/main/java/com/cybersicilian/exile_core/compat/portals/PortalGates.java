@@ -7,8 +7,8 @@ import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Who may cross a tagged see-through portal. A portal mod asks {@link #allows} on the server before it lets a player
- * through ({@code mixin/PortalGateMixin} for Immersive Portals). A refused player stays on this side, so a gate keeps
+ * Who may cross a tagged see-through portal. A portal mod's bridge asks {@link #allows} on the server before it lets a
+ * player through (none is installed today, see {@link SeeThroughPortals}). A refused player stays on this side, so a gate keeps
  * a lock the old portal block had (the Twilight Forest's "unworthy" check). Ungated tags let everyone through.
  */
 public final class PortalGates {

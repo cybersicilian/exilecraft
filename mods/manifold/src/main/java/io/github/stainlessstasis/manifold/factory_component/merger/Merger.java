@@ -3,28 +3,34 @@ package io.github.stainlessstasis.manifold.factory_component.merger;
 import io.github.stainlessstasis.manifold.factory_component.FactoryComponent;
 import io.github.stainlessstasis.manifold.factory_component.Payload;
 import io.github.stainlessstasis.manifold.factory_component.Port;
+import io.github.stainlessstasis.manifold.factory_component.Steppable;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.EnumMap;
-import java.util.Map;
+import java.util.*;
 
-public class Merger implements FactoryComponent {
+public class Merger implements FactoryComponent, Steppable {
     public static final int MAX_INPUTS = 3;
 
-    private final Payload[] buffer = new Payload[MAX_INPUTS];
+    /** Per input, oldest first. One item while live; a measured merger holds one step's worth more per input. */
+    private final List<Deque<Payload>> buffer = new ArrayList<>(MAX_INPUTS);
     private final Map<Direction, Integer> inputFaces = new EnumMap<>(Direction.class);
     private @Nullable Port output;
     /** The index of which input the merger is accepting from. Mergers merge payloads as round-robin */
     private int nextInputIndex = 0;
+    private int measuredWindow = 0;
 
-    public static Merger restore(int nextInputIndex, Map<Direction, Integer> inputFaces, ResourceLocation[] bufferedItemIds) {
+    public Merger() {
+        for (int i = 0; i < MAX_INPUTS; i++) buffer.add(new ArrayDeque<>(1));
+    }
+
+    public static Merger restore(int nextInputIndex, Map<Direction, Integer> inputFaces, List<List<ResourceLocation>> bufferedItemIds) {
         Merger merger = new Merger();
         merger.nextInputIndex = nextInputIndex;
         for (var entry : inputFaces.entrySet()) merger.assignInputFace(entry.getKey(), entry.getValue());
-        for (int i = 0; i < MAX_INPUTS && i < bufferedItemIds.length; i++) {
-            if (bufferedItemIds[i] != null) merger.buffer[i] = new Payload(bufferedItemIds[i]);
+        for (int i = 0; i < MAX_INPUTS && i < bufferedItemIds.size(); i++) {
+            for (ResourceLocation itemId : bufferedItemIds.get(i)) merger.buffer.get(i).add(new Payload(itemId));
         }
         return merger;
     }
@@ -55,39 +61,69 @@ public class Merger implements FactoryComponent {
     @Override
     public int outputSlotCount() { return 1; }
 
+    @Override
+    public void setMeasuredWindow(int ticks) { this.measuredWindow = Math.max(ticks, 0); }
+
+    /** The front item of each input, null where empty (what the block shows). */
     public ResourceLocation[] getBufferedItemIds() {
         ResourceLocation[] result = new ResourceLocation[MAX_INPUTS];
-        for (int i = 0; i < MAX_INPUTS; i++) result[i] = (buffer[i] != null) ? buffer[i].itemId() : null;
+        for (int i = 0; i < MAX_INPUTS; i++) {
+            Payload front = buffer.get(i).peekFirst();
+            result[i] = front != null ? front.itemId() : null;
+        }
+        return result;
+    }
+
+    /** Every buffered item, per input, oldest first (for saving). */
+    public List<List<ResourceLocation>> getAllBufferedItemIds() {
+        List<List<ResourceLocation>> result = new ArrayList<>(MAX_INPUTS);
+        for (Deque<Payload> queue : buffer) {
+            List<ResourceLocation> ids = new ArrayList<>(queue.size());
+            for (Payload payload : queue) ids.add(payload.itemId());
+            result.add(ids);
+        }
         return result;
     }
 
     public Port getInputPort(int index) {
         return new Port() {
             @Override
-            public boolean canAccept(Payload payload) { return buffer[index] == null; }
+            public boolean canAccept(Payload payload) { return buffer.get(index).size() < 1 + measuredWindow; }
 
             @Override
             public void accept(Payload payload) { acceptWithOverflow(payload, 0); }
 
             @Override
             public void acceptWithOverflow(Payload payload, double overflowAmount) {
-                if (buffer[index] != null) throw new IllegalStateException("Merger input " + index + " is jammed at entry");
-                buffer[index] = payload;
+                if (!canAccept(payload)) throw new IllegalStateException("Merger input " + index + " is jammed at entry");
+                buffer.get(index).add(payload);
             }
         };
     }
 
     public void tick(long currentTick) {
+        step(currentTick, 1);
+    }
+
+    /** Hands one item per tick of {@code dt} to the output, taking inputs round-robin. */
+    @Override
+    public void step(long currentTick, int dt) {
+        if (output == null) return;
+        for (int handed = 0; handed < dt; handed++) {
+            if (!handOverOne(Port.handOverAge(dt, handed))) return;
+        }
+    }
+
+    private boolean handOverOne(int ageTicks) {
         for (int i = 0; i < MAX_INPUTS; i++) {
             int index = (nextInputIndex + i) % MAX_INPUTS;
-            Payload payload = buffer[index];
-            if (payload == null) continue;
-            if (output != null && output.canAccept(payload)) {
-                output.accept(payload);
-                buffer[index] = null;
-                nextInputIndex = (index + 1) % MAX_INPUTS;
-                return;
-            }
+            Payload payload = buffer.get(index).peekFirst();
+            if (payload == null || !output.canAccept(payload)) continue;
+            output.acceptAged(payload, 0, ageTicks);
+            buffer.get(index).removeFirst();
+            nextInputIndex = (index + 1) % MAX_INPUTS;
+            return true;
         }
+        return false;
     }
 }

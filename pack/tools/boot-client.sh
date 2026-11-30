@@ -14,8 +14,8 @@
 #                   none; 200 lets FancyMenu's layout and its fade settle)
 #   CLIENT_XMX      heap ceiling (default 8G, the pack's floor, #1047)
 #   CLIENT_JVM      extra JVM options, space-separated (e.g. "-Xlog:gc:file=gc.log" to measure the heap)
-#   CLIENT_TOUR     an Exile Lens tour file to run instead of the plain boot tour (its first shot must be named "boot",
-#                   which is how a reached world is detected)
+#   CLIENT_TOUR     an Exile Lens tour file to run instead of the one-shot boot tour (e.g. mods/exile-lens/tours/smooth.json,
+#                   the singleplayer smoothness run, docs/memory-budget.md); the run passes when its first stop's screenshot is saved
 #   CLIENT_OURS=0   leave out our own built mods (default: in, as boot-test.sh's BOOT_OURS; Exile Compat carries the
 #                   Sable and Immersive Portals mixin fixes, so a full-pack client without it crashes at load, #637)
 #
@@ -51,13 +51,13 @@ if [ "${CLIENT_OURS:-1}" = 1 ]; then
     [ "$(wc -c < "$jar")" -gt 1000 ] || continue   # an empty Stonecutter build of Tide
     cp "$jar" "$GAME/mods/" && ours+=" $(basename "$jar")"
     # A dist jar older than its mod's sources is a stale build: it crashes in ways the source no longer does
-    # (a half-built Terramity, 30 Nov 2026). Name it so the crash is not chased in the code.
+    # (a half-built Terramity, 30 Nov 2026, #668). Name it so the crash is not chased in the code.
     src="${jar%/dist/*}/src"
     if [ -d "$src" ] && [ -n "$(find "$src" -type f -newer "$jar" -print -quit)" ]; then
       stale+=" $(basename "$jar")"
     fi
   done
-  [ -n "${stale:-}" ] && echo "warning: built before their latest source change (run ./gradlew buildMods):$stale" >&2
+  [ -n "$stale" ] && echo "warning: built before their latest source change (run ./gradlew buildMods):$stale" >&2
   if [ -n "$ours" ]; then echo "Our mods:$ours"
   else echo "warning: no built jars in mods/*/dist (run ./gradlew buildMods): no Exile Compat, so Sable and Immersive Portals clash (#637)" >&2; fi
 fi
@@ -66,6 +66,9 @@ for jar in ${CLIENT_EXTRA:-}; do cp "$jar" "$GAME/mods/"; done
 for skip in ${CLIENT_SKIP:-}; do rm -f "$GAME/mods/$skip"*.jar && echo "Leaving out $skip"; done
 cp "$LENS_JAR" "$GAME/mods/"
 [ -d "$CONFIG_FROM" ] && cp -R "$CONFIG_FROM" "$GAME/config"
+# The pack's shader pack, so a first launch that turns shaders on (the pack's iris.properties, or Exile Core's graphics
+# profiles picking Ultra) finds it as a player's install would.
+mkdir -p "$GAME/shaderpacks" && cp "$ROOT"/pack/shaderpacks/*.zip "$GAME/shaderpacks/" 2>/dev/null || true
 # A fresh game directory opens the accessibility screen first; Exile Lens steps past it.
 mkdir -p "$GAME/lens-tours"
 cat > "$GAME/lens-tours/boot.json" <<'JSON'
@@ -77,7 +80,11 @@ cat > "$GAME/lens-tours/boot.json" <<'JSON'
   "stops": [{"name": "boot", "commands": ["tp @s ~ ~10 ~ 0 20"], "wait_ticks": 200}]
 }
 JSON
-[ -n "${CLIENT_TOUR:-}" ] && cp "$CLIENT_TOUR" "$GAME/lens-tours/boot.json"
+TOUR=boot
+if [ -n "${CLIENT_TOUR:-}" ]; then
+  TOUR="$(basename "$CLIENT_TOUR" .json)"
+  cp "$CLIENT_TOUR" "$GAME/lens-tours/$TOUR.json"
+fi
 
 CMD=()
 while IFS= read -r arg; do CMD+=("$arg"); done < <(python3 "$ROOT/pack/tools/client-launch.py" "$GAME" --xmx "${CLIENT_XMX:-8G}")
@@ -85,7 +92,7 @@ while IFS= read -r arg; do CMD+=("$arg"); done < <(python3 "$ROOT/pack/tools/cli
 MAIN=0
 for i in "${!CMD[@]}"; do [ "${CMD[$i]}" = "cpw.mods.bootstraplauncher.BootstrapLauncher" ] && MAIN=$i; done
 JVM_EXTRA=(); [ -n "${CLIENT_JVM:-}" ] && read -r -a JVM_EXTRA <<< "$CLIENT_JVM"
-CMD=("${CMD[@]:0:$MAIN}" ${JVM_EXTRA[@]+"${JVM_EXTRA[@]}"} "-Dexile.lens.tours=$GAME/lens-tours" "-Dexile.lens.autotour=boot" "-Dexile.lens.seed=2027"
+CMD=("${CMD[@]:0:$MAIN}" ${JVM_EXTRA[@]+"${JVM_EXTRA[@]}"} "-Dexile.lens.tours=$GAME/lens-tours" "-Dexile.lens.autotour=$TOUR" "-Dexile.lens.seed=2027"
      "-Dexile.lens.titleshot=${CLIENT_TITLE_SHOT:-0}" "${CMD[@]:$MAIN}")
 
 cd "$GAME"
@@ -100,7 +107,7 @@ kill "$TIMER" 2>/dev/null || true
 
 grep -E "Exile Lens: (creating world|Saved screenshot)|Mixin apply failed|Missing or unsupported mandatory|ERROR.*(Mixin|mixin)|Crash report saved|This crash report" \
   boot-client.log > boot-client-summary.txt || true
-if grep -q "Saved screenshot as lens-boot" boot-client.log; then
+if grep -q "Saved screenshot as lens-$TOUR" boot-client.log; then
   echo "Client reached a singleplayer world: $GAME/screenshots/"
 else
   echo "Client did not reach a world; see $GAME/boot-client-summary.txt and $GAME/crash-reports/" >&2

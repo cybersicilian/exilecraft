@@ -14,6 +14,9 @@
     "pack.TransferLockedRowsMixin",
     "pack.CraftingUpgradeStationMixin",
     "ae2.InscriberCleanRoomMixin",
+    "ae2.QuantumClusterBeamMixin",
+    "ae2.QuantumBridgeBeamMixin",
+    "ae2.SpatialIOPortBeamMixin",
     "celestech.ImplantTableCleanRoomMixin",
     "celestech.PipeWrenchMixin",
     "goety.SoulEnergyMixin",
@@ -32,12 +35,12 @@
     "weathering.IceRainMixin",
     "weathering.ThinIceRainMixin",
     "weathering.SandstormRainMixin",
-    "weathering.LeafPileTwinMixin"
+    "weathering.LeafPileTwinMixin",
+    "cif.FishingNetTrapMixin"
   ],
   "client": [
     "pack.client.StorageScreenBandMixin",
     "firstaid.client.StatusTextMixin",
-    "enderio.client.FacadeRevealMixin",
     "jumpoverfences.client.FenceHopMixin"
   ],
   "injectors": {

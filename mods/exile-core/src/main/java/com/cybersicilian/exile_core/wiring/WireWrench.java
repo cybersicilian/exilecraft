@@ -1,0 +1,62 @@
+package com.cybersicilian.exile_core.wiring;
+
+import com.cybersicilian.exile.rules.wiring.WireColour;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+
+/**
+ * Any wrench ({@code #c:tools/wrench}, Create's among them) sets wires up. A click on a strand's arm, or on the face
+ * of its core toward a side, turns that colour's mode there: toward a block both, insert, extract, off; toward
+ * another wire on and off. Sneak-clicking takes the facade off first, then the strand you aim at; the last strand
+ * takes the tile with it. Runs before the block and the wrench's own use, so Create's wrench never rotates a wire.
+ */
+final class WireWrench {
+    private WireWrench() {}
+
+    static void onUse(PlayerInteractEvent.RightClickBlock e) {
+        if (!e.getItemStack().is(Wiring.WRENCHES)) return;
+        Level level = e.getLevel();
+        BlockPos pos = e.getPos();
+        if (!(level.getBlockEntity(pos) instanceof WireBundleBlockEntity be)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+        if (level.isClientSide) return;
+        Player player = e.getEntity();
+        if (player.isSecondaryUseActive() && be.look().hasFacade()) {
+            give(player, be.facadeItem());
+            be.setFacade(null, null);
+            WireBundleBlock.click(level, pos);
+            return;
+        }
+        Vec3 px = e.getHitVec().getLocation().subtract(Vec3.atLowerCornerOf(pos)).scale(16);
+        WireGeometry.Part part = WireGeometry.aimed(be.look(), px);
+        if (part == null) return;
+        WireColour c = part.colour();
+        if (player.isSecondaryUseActive()) {
+            be.remove(c);
+            give(player, new ItemStack(Wiring.wire(c)));
+            if (be.empty()) level.removeBlock(pos, false);
+        } else {
+            Direction side = part.side() != null ? part.side() : e.getHitVec().getDirection();
+            boolean toWire = level.getBlockEntity(pos.relative(side)) instanceof WireBundleBlockEntity;
+            WireMode next = toWire ? be.mode(c, side).toggled() : be.mode(c, side).next();
+            be.setMode(c, side, next);
+            player.displayClientMessage(Component.translatable("message.exile_core.wire.mode",
+                    Wiring.wire(c).getDescription(), Component.translatable("message.exile_core.wire.side." + side.getName()),
+                    Component.translatable("message.exile_core.wire.mode." + next.id())), true);
+        }
+        WireBundleBlock.click(level, pos);
+    }
+
+    private static void give(Player player, ItemStack stack) {
+        if (stack.isEmpty() || player.getAbilities().instabuild) return;
+        if (!player.getInventory().add(stack)) player.drop(stack, false);
+    }
+}

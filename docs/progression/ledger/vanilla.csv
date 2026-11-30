@@ -429,7 +429,7 @@ minecraft,minecraft:vault,Vault,block,3,Trial chambers only; opened with a trial
 minecraft,minecraft:bucket,Bucket,item,1,Iron (Act 1),exile:forge,smithing,5,keep,none,,
 minecraft,minecraft:water_bucket,Water Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
 minecraft,minecraft:lava_bucket,Lava Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
-minecraft,minecraft:milk_bucket,Milk Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
+minecraft,minecraft:milk_bucket,Milk Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,Fills the alchemy cauldron's milk base (#1082)
 minecraft,minecraft:powder_snow_bucket,Powder Snow Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
 minecraft,minecraft:cod_bucket,Cod Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
 minecraft,minecraft:salmon_bucket,Salmon Bucket,item,1,"A filled bucket; water and lava sources are finite (game rules, exile-world)",,,,keep,none,,
@@ -445,6 +445,11 @@ minecraft,minecraft:recovery_compass,Recovery Compass,item,6,Echo shards (Act 6)
 minecraft,minecraft:lodestone_compass,Lodestone Compass,item,5,A compass used on a lodestone,exile:survey_desk,exploration,30,hook,core-hook,the Ledger map (#51),
 minecraft,minecraft:map,Empty Map,item,1,Paper and a compass,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),Explorer maps from loot stay until the Ledger draws them
 minecraft,minecraft:filled_map,Map,item,1,A used map,exile:survey_desk,exploration,5,hook,core-hook,the Ledger map (#51),
+exile_core,exile_core:brass_compass,Brass Compass,item,1,"Brass ingots round an iron needle under a glass pane, at the workbench",exile:workbench,exploration,5,keep,none,,"verb: carried with the survey chain, it opens the drawn map's terrain layer (terrain shading, biomes) at Exploration 15 (Exile Core survey/Survey, tag exile_core:survey/compass, #1191)"
+exile_core,exile_core:survey_chain,Survey Chain,item,1,"Eight iron nuggets as links round a brass tally, at the workbench",exile:workbench,exploration,5,keep,none,,"verb: carried with the brass compass, it opens the drawn map's terrain layer at Exploration 15 (tag exile_core:survey/chain, #1191)"
+exile_core,exile_core:sextant,Sextant,item,3,"A spyglass on a brass frame, a silvered mirror and a bronze arc (bronze faces the sea spray), at the workbench",exile:workbench,exploration,15,keep,none,,"verb: carried, it opens the drawn map's structures layer (structures and dungeons seen, with level badges) at Exploration 30 (tag exile_core:survey/sextant, #1191)"
+exile_core,exile_core:resonance_theodolite,Resonance Theodolite,item,6,"A diamond lens and a resonance cell on a brass mount with electrum contacts, on a wooden tripod, at the engineering bench",exile:engineering_bench,exploration,38,keep,none,,"verb: carried, it opens the drawn map's ore and level layer (ore regions in surveyed land, area monster levels) at Exploration 50 (tag exile_core:survey/theodolite, #1191). Diamond for the precise lens, electrum for the Resonance contacts (material roles); also a resonance trade good"
+exile_core,exile_core:star_chart,Star Chart,item,8,"Paper inked with legendary ink, glow ink for the stars and dragon's breath (after the Ender Dragon, Act 8), at the workbench",exile:workbench,exploration,55,keep,none,,"verb: carried, it opens the drawn map's sky layer (the Starfall craters, the Reaches' entrances) at Exploration 70 (tag exile_core:survey/star_chart, #1191)"
 minecraft,minecraft:lead,Lead,item,0,String and a slime ball,exile:workbench,farming,1,keep,none,,
 minecraft,minecraft:name_tag,Name Tag,item,0,Loot only,,,,keep,none,,
 minecraft,minecraft:saddle,Saddle,item,0,Loot only; riding is the Act 0-1 vehicle,,,,keep,none,,
@@ -520,7 +525,7 @@ minecraft,minecraft:beef,Beef,item,0,"Food: raw from the world, cooked at the ki
 minecraft,minecraft:beetroot,Beetroot,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:beetroot_soup,Beetroot Soup,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:bread,Bread,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
-minecraft,minecraft:cake,Cake,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cake,Cake,item,1,"Baked at the kitchen's oven from milk (a bucket, Act 1), sugar, eggs and wheat (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,5,keep,none,,"Act 1 by its milk (#1162)"
 minecraft,minecraft:carrot,Carrot,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:chicken,Chicken,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:cod,Cod,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
@@ -531,7 +536,7 @@ minecraft,minecraft:cooked_mutton,Cooked Mutton,item,0,"Food: raw from the world
 minecraft,minecraft:cooked_porkchop,Cooked Porkchop,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:cooked_rabbit,Cooked Rabbit,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:cooked_salmon,Cooked Salmon,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
-minecraft,minecraft:cookie,Cookie,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
+minecraft,minecraft:cookie,Cookie,item,1,"Baked at the kitchen's oven from wheat and cocoa beans (Act 1) (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,5,keep,none,,"Act 1 by its cocoa (#1162)"
 minecraft,minecraft:honey_bottle,Honey Bottle,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:mushroom_stew,Mushroom Stew,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,
 minecraft,minecraft:mutton,Mutton,item,0,"Food: raw from the world, cooked at the kitchen (Exile Core food table: foods/vanilla.json)",exile:kitchen,cooking,1,keep,none,,

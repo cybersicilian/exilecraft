@@ -1,6 +1,7 @@
 package io.github.stainlessstasis.manifold;
 
 import io.github.stainlessstasis.manifold.network.ManifoldNetworkSetup;
+import io.github.stainlessstasis.manifold.registry.ManifoldCapabilities;
 import io.github.stainlessstasis.manifold.registry.ManifoldRegistries;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -21,6 +22,7 @@ public class Manifold {
     public Manifold(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(ManifoldNetworkSetup::register);
+        modEventBus.addListener(ManifoldCapabilities::register);
         modContainer.registerConfig(ModConfig.Type.COMMON, ManifoldConfig.SPEC);
         ManifoldRegistries.register(modEventBus);
     }

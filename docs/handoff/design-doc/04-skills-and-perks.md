@@ -210,7 +210,7 @@ Each row is a branch of the skill's constellation, read left to right. The colum
 | Branch | 15 | 30 | 50 | 70 | 90 capstone |
 | --- | --- | --- | --- | --- | --- |
 | Angler | Fly Casting: cast to a spot you can see and choose which fish to target | Lure Making: tie lures that need no bait | Trophy Mounts: mount a catch as furniture that counts for room value | Night Lines: set lines overnight and check them in the morning | Legend Seeker: legendary fish leave signs you can track on the map |
-| Netter | Cast Net: throw a net over a school of small fish | Salvage Hook: fish up anything dropped or lost in water, your own things included | Fish Traps: passive traps, which thin the local stock before Act 7 | Clean Gut: every fish also gives fish meal and oil | Fleetmaster: your traps keep working at outposts you've deeded |
+| Netter | Cast Net: throw a net over a school of small fish | Salvage Hook: fish up anything dropped or lost in water, your own things included | Fish Traps: passive traps, which thin the local stock before Act 7 | Clean Gut: every fish also gives fish meal and oil | (Fleetmaster dropped, #1154; level 90 open) |
 | Deepwater | Sea Legs: fish from a moving boat | Tide Reader: the Ledger shows the best hours to fish | Cold Water: fish through ice | Wreck Diver: crates from shipwreck tables | Abyssal: fish the Reaches' strange fluids |
 
 ### Exploration

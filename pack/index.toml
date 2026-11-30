@@ -201,10 +201,6 @@ file = "config/create-server.toml"
 hash = "31395bafe1af4b7f6495e4065333e143ff0a73011b189ac7a4cbd1e64cbf3286"
 
 [[files]]
-file = "config/create-stuff-additions.toml"
-hash = "efbed55b82939d5d6d79ecc52a8dbf1a5537d35d7619de75c460676d1e572265"
-
-[[files]]
 file = "config/create-track-map.json"
 hash = "834b19288393b575fafd4f8cccf1d26d1b304272cad31fab2473d867e500a6f2"
 
@@ -273,12 +269,16 @@ file = "config/deeperdarker-common.toml"
 hash = "2a2d7a4d5939e4c5c6d6b634119c225920d78a5ebf8f114d2ef552d3ced7d25c"
 
 [[files]]
+file = "config/defaultoptions/extra/config/betterclouds-v1.json"
+hash = "335a610c1cb42f5db0af87ca296425d0e2621f8761826d7094c1aa7bb5cf59e5"
+
+[[files]]
 file = "config/defaultoptions/extra/config/iris.properties"
 hash = "1673b1e9ca60de26cb0c6c246e7d9a37819469f3e0e56bbc4137b15d0b50dcb7"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "c78bd1d581534649f1e579014bf270b68e5f99cd18fdb53476dfcb5d3533dc24"
+hash = "3804c6404b15f7c08aa7856e950c9980e37411d9215e09f3642082610b2afa88"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -301,12 +301,20 @@ file = "config/essential-mod-partner/hide_buttons.txt"
 hash = "ceb617ce488650fa38414a104d069c8d3e7c14538e8d4a56efc69184400b3eb1"
 
 [[files]]
+file = "config/everycomp-client.toml"
+hash = "66c3237df8657c042d059942b659dd245d92b37af1d3260ab51a3109f7d8f323"
+
+[[files]]
+file = "config/everycomp-common.toml"
+hash = "ca4c985cf9b67805e4689e880813568b24e2583fa27729ea60c49e6d1465828a"
+
+[[files]]
 file = "config/everycomp-entries.toml"
-hash = "d9e0a32532be66f126c7a9ba9d0004bf763072aa9d094d892486462c55610c01"
+hash = "fd43cf23fafdb7ea39351651f31e91ae989fb0f7418a88ba32383716fb163f3d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "6e1d57f17430762812acb569263931e1bf4484c2465b21b352e5a45ddf8d34a0"
+hash = "7e8df9a267ddb4e190ea9ac04e356610b93419f36ac79d455db1e8801226692a"
 
 [[files]]
 file = "config/exposure-server.toml"
@@ -417,10 +425,6 @@ file = "config/immersive_melodies.json"
 hash = "80507a5abd8ab605ab8e52ffa5d43157facb06902b56f39b3f28e8defec68b42"
 
 [[files]]
-file = "config/immersive_portals.json"
-hash = "9048dd6c24161cdbeb032cd4614c13b8cc9dd02bc0829a8cee54c5bcf36d7b2a"
-
-[[files]]
 file = "config/immersive_weathering-common.toml"
 hash = "5636d0b9c29534507900435859693e22c78556459a20a7defb7b8d3df1884435"
 
@@ -431,6 +435,10 @@ hash = "6385f6d797d7b71fae6f9b8865361a948e0a1bbdf9bb27b79e369189bd96d44c"
 [[files]]
 file = "config/irons_spellbooks-server.toml"
 hash = "5bd633c8fa8168b94a8d22c5bb0d53eb88088fba5e14aeac50288cde57ced51c"
+
+[[files]]
+file = "config/jd_resource_nodes.json"
+hash = "d2cabcdff344fc498fb763a1ae99fba0d07471d506813da67779cb0d56c8d861"
 
 [[files]]
 file = "config/legendary_monsters-common.toml"
@@ -467,6 +475,10 @@ hash = "c75e0fae7bc013413e442fa4209b01ba2ab98f8172e69ec38a9180cc9502921a"
 [[files]]
 file = "config/mysticalagriculture-common.toml"
 hash = "6db7df035e9de47f5fbdd48608fee0dd08b507604954c2893241c6701524c0cc"
+
+[[files]]
+file = "config/neovitae/materials.json"
+hash = "04a3285ea91da9d38310cbb71ef964a9d00d987f1c98935a42ff594f5f5436d1"
 
 [[files]]
 file = "config/numismatics-common.toml"
@@ -1016,7 +1028,7 @@ metafile = true
 
 [[files]]
 file = "mods/coroutil.pw.toml"
-hash = "d901f874a1e09747b8d0d072c38c426eceead1f29c8ba36680f8f0082996b152"
+hash = "8ff227007d3ea2f499193f04410000892bcc35b87572ae74d3f19494c6572368"
 metafile = true
 
 [[files]]
@@ -1210,11 +1222,6 @@ hash = "f341b8307a3a9efd08d777fb4e572351ca0dac96a280efbd6ecb0e838420f905"
 metafile = true
 
 [[files]]
-file = "mods/create-new-age.pw.toml"
-hash = "39499039e11a6e0f50542d80af94c172342fdb686f3a59d5ee4457d978a54e75"
-metafile = true
-
-[[files]]
 file = "mods/create-pantographs-and-wires.pw.toml"
 hash = "601229dee391c9a16ad43a64318d2b6ff5b4c403582ef394bbd0568991218d43"
 metafile = true
@@ -1242,11 +1249,6 @@ metafile = true
 [[files]]
 file = "mods/create-steam-n-rails-1.21.1.pw.toml"
 hash = "84cff9a09538552608e32a14b4f7f37d5ac0f4cface3953e68c3af5104217554"
-metafile = true
-
-[[files]]
-file = "mods/create-stuff-additions.pw.toml"
-hash = "2244c6c580c41f432e02bc82a6f78af0b1777de42400d1e5b702208376c56c6f"
 metafile = true
 
 [[files]]
@@ -1362,16 +1364,6 @@ metafile = true
 [[files]]
 file = "mods/diagonal-fences.pw.toml"
 hash = "632743d54d410c8b78fb92c94d8f3bb6a7a3faed45171f91e554877f94f82163"
-metafile = true
-
-[[files]]
-file = "mods/diagonal-walls.pw.toml"
-hash = "bbc15c019fd260bbb9058b14a8e03232a55df77608d9aca466d051007d62abd2"
-metafile = true
-
-[[files]]
-file = "mods/diagonal-windows.pw.toml"
-hash = "218dcd780f0251a15f78b097206ea22a519d57b974b39e2fdd43dce91ac07133"
 metafile = true
 
 [[files]]
@@ -1515,18 +1507,23 @@ hash = "5ecdb238120cf3760132f7d7960401999cda6a9f7a0f26bb4724fc2715469354"
 metafile = true
 
 [[files]]
-file = "mods/enderio.pw.toml"
-hash = "b4ffc2453548edcc9078d9eea9b54353a9634042f5c4b2ba4f1a7689abf9603a"
-metafile = true
-
-[[files]]
 file = "mods/enderman-overhaul.pw.toml"
 hash = "1045ba1bb46eb77e2fea9be04268c2c73c161b94f3bceddbd4c3dbff1c0bf555"
 metafile = true
 
 [[files]]
-file = "mods/enhanced-celestials.pw.toml"
-hash = "e50f87650e3a5becf3cd1772e8053a8bc04c48859a6fa814e75e6c71eaa87e6c"
+file = "mods/enhanced-celestials-2-core.pw.toml"
+hash = "d8f6c0e0e7c3477ce3f193f7e6cf6e1512b1bb3239c119b3cc0866f18ac6a16c"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-celestials-2-default-lunar-events.pw.toml"
+hash = "631b478954b07af5f974eac7a56bb7fb9cea2454fda79a1d3b8cfff0f5db27cf"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-celestials-2-shader-support.pw.toml"
+hash = "b1cf7e45691a1ea4f5b176949acd598e6879e2bfa51fb05eaee5fe7ea74a9c30"
 metafile = true
 
 [[files]]
@@ -1762,11 +1759,6 @@ metafile = true
 [[files]]
 file = "mods/immersive-melodies.pw.toml"
 hash = "39cd237dbf3da57a49ca7fd0db1a5a4ed65179e8a1c242677059fcdc721fa3db"
-metafile = true
-
-[[files]]
-file = "mods/immersive-portals-sodium-iris-dh-compat-fork.pw.toml"
-hash = "a68c466c09e6298d9473e88d89834bad62310a31c474ad8d125a3d89a83d4ba5"
 metafile = true
 
 [[files]]
@@ -2136,7 +2128,7 @@ metafile = true
 
 [[files]]
 file = "mods/minetorio.pw.toml"
-hash = "6d2957d5c34fd7a8fab226945b535757b49e2a94098742fc4f574e2efcaa1e7a"
+hash = "dcb30969cb2f0451625aaf4a1342d9d0c6f8ffea6fd943dbc7bb93ddf5def3c0"
 metafile = true
 
 [[files]]

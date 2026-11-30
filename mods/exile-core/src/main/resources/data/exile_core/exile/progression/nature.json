@@ -8502,31 +8502,6 @@
       "change": "keep"
     },
     {
-      "id": "enhancedcelestials:meteor",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "enhancedcelestials:space_moss_block",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "enhancedcelestials:space_moss_bug_spawn_egg",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "enhancedcelestials:space_moss_carpet",
-      "act": 0,
-      "change": "hide"
-    },
-    {
-      "id": "enhancedcelestials:space_moss_grass",
-      "act": 0,
-      "change": "hide"
-    },
-    {
       "id": "exile_core:beryl_crystal",
       "act": 0,
       "change": "keep",
@@ -8649,6 +8624,21 @@
     {
       "id": "exile_wilderness:echo_ore",
       "act": 6,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:enderite_ore",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:raw_enderite",
+      "act": 8,
+      "change": "keep"
+    },
+    {
+      "id": "exile_wilderness:enderite_ingot",
+      "act": 8,
       "change": "keep"
     },
     {

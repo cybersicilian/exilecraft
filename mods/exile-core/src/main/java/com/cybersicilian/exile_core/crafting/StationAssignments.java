@@ -39,7 +39,7 @@ import net.minecraft.world.level.Level;
  * station:
  * <pre>{ "station": "exile_core:crafting_stump", "skill": "construction", "xp_per_ingredient": 0.5, "reach": 4,
  *   "cell_costs": { "3": { "tag": "exile_core:coins/copper", "count": 3 } }, "default": true,
- *   "recipes": ["minecraft:stick", "exile_core:crafting_stump/*"], "mods": ["minecraft"], "output_tags": ["minecraft:planks"] }</pre>
+ *   "recipes": ["minecraft:stick"], "mods": ["minecraft"], "output_tags": ["minecraft:planks"] }</pre>
  * {@code "output_food_tiers": ["campfire", "cooked", "complex"]} claims every recipe whose result has a food-table row
  * of one of those tiers (the kitchen's prep table takes the dishes this way, so a new food mod needs no station line).
  * A recipe id wins over an id ending in {@code *}, which wins over an output tag, then a food tier, then a mod; a recipe

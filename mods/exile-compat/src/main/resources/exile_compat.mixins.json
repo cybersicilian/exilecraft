@@ -5,10 +5,7 @@
   "plugin": "com.cybersicilian.exile.compat.CompatMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "SableCollidePortalMixin",
-    "SableTrackingPortalMixin",
     "SableIdlePhysicsMixin",
-    "SableEntityGetterPortalMixin",
     "numismatics.CoinAccessor",
     "numismatics.CoinMixin",
     "numismatics.SliderStylePriceBehaviourMixin",
@@ -29,7 +26,6 @@
     "accessories.PlayerSlotsMixin"
   ],
   "client": [
-    "SableStandupPortalMixin",
     "weather2.LeafColorMixin"
   ],
   "injectors": {

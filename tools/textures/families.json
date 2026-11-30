@@ -28,6 +28,8 @@
   "cassiterite": ["1c1411", "2e201a", "453024", "5f4230", "7e5a3c", "b08452"],
   "deepslate": ["1d1d21", "2c2c31", "3d3d43", "505057", "68686f", "84848a"],
   "echo": ["0a2a2e", "0e4246", "135d61", "1f7e80", "3aa3a0", "d9d6c3"],
+  "end_stone": ["a9a26f", "c5be8b", "cdc68b", "d5da94", "dee6a4", "eef6b4", "f6fabd"],
+  "enderite": ["17142b", "231d40", "302858", "3f3672", "52478c", "6d62a8", "9a90cc"],
   "tuff": ["2e2f2a", "45463f", "5d5e55", "737468", "8a8b7d", "a3a494"],
   "sulphur": ["5a4a12", "7f6a16", "a68c1c", "c9ab2a", "e0c845", "f2e27a"],
   "rubber_bark": ["3a3a33", "50504a", "666660", "7c7b73", "918f86", "a9a69b"],
@@ -44,6 +46,7 @@
   {"glob": "mods/exile-commons/*/textures/block/*_pile_*.png", "by": "tools/textures/coins.py (coin piles, #225)"},
   {"glob": "mods/exile-core/*/assets/mysticalagriculture/textures/block/*", "by": "tools/textures/mystical_agriculture*.py (Mystical Agriculture restyle)"},
   {"glob": "mods/exile-core/*/textures/block/conduit/*.png", "by": "tools/textures/wire_conduits.py"},
+  {"glob": "mods/exile-core/*/textures/block/crate/*.png", "by": "mods/exile-core/tools/gen_crates.py (#1025): the pack's third-party woods, drawn from each wood's planks palette"},
   {"glob": "mods/exile-core/*/textures/block/*_crate_*.png", "by": "hand art, Act 0 art drop 1 (ad87b77d): each crate wears its vanilla wood's look on purpose"},
   {"glob": "mods/exile-core/*/textures/block/basket_*.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
   {"glob": "mods/exile-core/*/textures/block/hide_sack_*.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
@@ -124,6 +127,9 @@
   ]},
   {"name": "deep_ores", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/echo_ore", "draw": "echo_ore", "compare": "block/deepslate_diamond_ore"}
+  ]},
+  {"name": "end_ores", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
+   {"out": "block/enderite_ore", "draw": "enderite_ore", "compare": "block/ancient_debris_side"}
   ]},
   {"name": "wild_landforms", "namespace": "exile_wilderness", "root": "mods/exile-wilderness/src/main/resources", "pbr": "stone", "members": [
    {"out": "block/fumarole", "draw": "fumarole", "compare": "block/tuff"}
