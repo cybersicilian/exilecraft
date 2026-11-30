@@ -144,6 +144,12 @@ Ian's calls, recorded on each issue:
 Next wave: run the lane brief again on what is still open, smallest first, after the usage window resets (2026-12-01 21:00 MST). Things to know first:
 - Regenerate outputs with `build.py --index <dir>`, where the index comes from `tools/progression/index_pack.sh <dir> <run>` and `<run>/client/mods` points at the 0.2.0 instance's mods. pack-run lacks three jars (#537).
 - Never use `git stash` in a lane: the stash list is shared across worktrees.
+## Current state — 2026-11-28
+
+The repo was restructured on `user/Ian` from the old Forge 26.3 starter into the layout above. Both mods are bare
+`@Mod` classes from the template. Nothing has been built: the cloud session that wrote this cannot reach
+maven.neoforged.net (#2). No dev instance exists yet (#3). The pack manifest and ore data pack are empty skeletons.
+The design is far along in the plan doc; the next design pass is the progression map, content spec and style guides.
 
 ## Triage
 
@@ -426,6 +432,10 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 - The toolchain builds on Ian's Mac (#2 closed). The cloud cannot reach maven.neoforged.net, so compile through the Mac session. The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
 - A mod that compiles `libs/exile-rules` in and loads exile_core at runtime clashes on its package; use `compileOnly` plus `localRuntime` exile_core, as Frontier does ([gotchas](docs/handoff/gotchas.md)).
 - Mods that depend on another pack mod through the composite (Frontier on Core, Tinkers on Frontier and Core) must be built from the root, `./gradlew :exile-tinkers:build`; `cd mods/exile-tinkers && ../../gradlew build` cannot resolve `com.cybersicilian.exile_frontier`.
+- Not built yet (#2). The template's versions come from the official MDK-1.21.1-ModDevGradle; Gradle wrapper is 9.2.1.
+- Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
+- Third-party ARR mods (CelesTech, Ars Nouveau, Rechiseled, Macaw's) may be forked for this private pack only, never published.
+- `main` is stale (Forge 26.3); work merges into `user/Ian`.
 
 ## Decisions
 
