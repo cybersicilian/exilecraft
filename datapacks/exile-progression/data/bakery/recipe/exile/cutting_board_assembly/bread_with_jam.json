@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "bakery:bread"
+    },
+    {
+      "tag": "bakery:jam"
+    }
+  ],
+  "result": {
+    "count": 5,
+    "id": "bakery:bread_with_jam"
+  }
+}

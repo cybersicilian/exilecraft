@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.bestiary;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry;
 import com.cybersicilian.exile.rules.bestiary.BestiaryEntry.Field;
+import com.cybersicilian.exile.rules.bestiary.SpawnRange;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.skills.ExileSkills;
 import java.util.ArrayList;
@@ -75,15 +76,24 @@ public final class Bestiary {
         return BuiltInRegistries.ENTITY_TYPE.getOptional(entity).map(EntityType::getDescription).orElse(Component.literal(entity.toString()));
     }
 
-    /** The Ledger's Bestiary page for a player: every studied creature, with only what its stage reveals. */
+    /**
+     * The Ledger's Bestiary page for a player: every studied creature, with only what its stage reveals, and a count of
+     * the unstudied ones this world can hold ({@link WorldRange}). A creature that can never spawn here is left out
+     * unless the player has studied it anyway (a spawn egg, a summon).
+     */
     public static BestiaryView view(ServerPlayer p) {
         double fill = fillSpeed(p);
         boolean one = oneStudy(p);
+        SpawnRange range = WorldRange.current();
         List<BestiaryView.Page> pages = new ArrayList<>();
+        int unstudied = 0;
         for (Map.Entry<ResourceLocation, BestiaryEntry> e : BestiaryBook.all().entrySet()) {
             int count = studies(p).count(e.getKey());
-            if (count <= 0) continue;
             BestiaryEntry entry = e.getValue();
+            if (count <= 0) {
+                if (range.canSpawn(entry.entity(), entry.habitat())) unstudied++;
+                continue;
+            }
             Set<Field> shown = entry.revealed(count, fill, one);
             int mask = 0;
             for (Field f : shown) mask |= 1 << f.ordinal();
@@ -95,7 +105,7 @@ public final class Bestiary {
                     wk ? entry.weaknesses() : List.of(), rs ? entry.resistances() : List.of(),
                     shown.contains(Field.LORE) ? entry.lore() : "", shown.contains(Field.BEHAVIOUR) ? entry.behaviour() : ""));
         }
-        return new BestiaryView(pages);
+        return new BestiaryView(pages, unstudied);
     }
 
     /** A creature's base health, from its type's default attributes (0 when unknown). */

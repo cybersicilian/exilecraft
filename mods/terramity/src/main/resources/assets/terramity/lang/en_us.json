@@ -1,6 +1,7 @@
 {
   "block.terramity.accursed_lamp": "Accursed Lamp",
   "block.terramity.amethyst_block": "Polished Block of Amethyst",
+  "block.terramity.blank_void": "Blank Void",
   "block.terramity.brimslag": "Brimslag",
   "block.terramity.chiseled_dungeon_block": "Chiseled Dungeon Block",
   "block.terramity.chiseled_igneostone": "Chiseled Igneostone",
@@ -78,5 +79,10 @@
   "block.terramity.stone_tile_slab": "Stone Tile Slab",
   "block.terramity.stone_tile_stairs": "Stone Tile Stairs",
   "block.terramity.stone_tiles": "Stone Tiles",
-  "itemGroup.terramity": "Terramity"
+  "entity.terramity.blue_fairy": "Blue Fairy",
+  "entity.terramity.green_fairy": "Green Fairy",
+  "entity.terramity.pink_fairy": "Pink Fairy",
+  "item.terramity.fairy_dust": "Fairy Dust",
+  "itemGroup.terramity": "Terramity",
+  "subtitles.fairyambient": "Fairy noises"
 }

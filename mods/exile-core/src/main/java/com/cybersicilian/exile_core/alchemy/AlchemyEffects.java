@@ -242,7 +242,9 @@ public final class AlchemyEffects {
                 List<Animal> animals = player.level().getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(r));
                 for (Animal a : animals) if (a.canFallInLove() && !a.isBaby()) a.setInLove(player);
             }
-            default -> Cue.no(player);   // an action this build does not know yet
+            default -> {
+                if (!AlchemyInstants.run(player, action, grade)) Cue.no(player);   // an action this build does not know yet
+            }
         }
     }
 }

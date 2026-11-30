@@ -530,20 +530,6 @@
       "station": "exile:workbench"
     },
     {
-      "id": "crabbersdelight:palm_boat",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_button",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
       "id": "crabbersdelight:palm_cabinet",
       "act": 0,
       "change": "keep",
@@ -551,91 +537,7 @@
       "level": 1
     },
     {
-      "id": "crabbersdelight:palm_chest_boat",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_door",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_fence",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_fence_gate",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_hanging_sign",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_leaves",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_log",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_planks",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_pressure_plate",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
       "id": "crabbersdelight:palm_sapling",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_sign",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_slab",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_stairs",
       "act": 0,
       "change": "keep",
       "skill": "logging",
@@ -664,13 +566,6 @@
     },
     {
       "id": "crabbersdelight:palm_wall_sign",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:palm_wood",
       "act": 0,
       "change": "keep",
       "skill": "logging",
@@ -804,20 +699,6 @@
       "id": "crabbersdelight:squid_kebab",
       "act": -1,
       "change": "cut"
-    },
-    {
-      "id": "crabbersdelight:stripped_palm_log",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
-    },
-    {
-      "id": "crabbersdelight:stripped_palm_wood",
-      "act": 0,
-      "change": "keep",
-      "skill": "logging",
-      "level": 1
     },
     {
       "id": "crabbersdelight:stuffed_nautilus_shell",

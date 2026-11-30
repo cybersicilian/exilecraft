@@ -3408,10 +3408,7 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:ceiling_light",
       "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:chain_barrier",
@@ -4080,10 +4077,7 @@
     {
       "id": "light_bulb_addon_create_crafts_and__addions:street_lamp",
       "act": 3,
-      "change": "recipe",
-      "skill": "engineering",
-      "level": 15,
-      "station": "exile:engineering_bench"
+      "change": "hide"
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:subsea_cable",

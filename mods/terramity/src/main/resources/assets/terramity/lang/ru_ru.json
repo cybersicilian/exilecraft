@@ -1,6 +1,7 @@
 {
   "block.terramity.accursed_lamp": "Проклятая Лампа",
   "block.terramity.amethyst_block": "Полированный Блок Аметиста",
+  "block.terramity.blank_void": "Пустота",
   "block.terramity.brimslag": "Ободок",
   "block.terramity.chiseled_dungeon_block": "Резной Блок Подземелья",
   "block.terramity.chiseled_igneostone": "Резной Игнеокамень",
@@ -77,5 +78,10 @@
   "block.terramity.soul_lamp": "Лампа Души",
   "block.terramity.stone_tile_slab": "Плита Каменной Плитки",
   "block.terramity.stone_tile_stairs": "Лестница из Каменных Плит",
-  "block.terramity.stone_tiles": "Каменные Плитки"
+  "block.terramity.stone_tiles": "Каменные Плитки",
+  "entity.terramity.blue_fairy": "Синяя Фея",
+  "entity.terramity.green_fairy": "Зеленая Фея",
+  "entity.terramity.pink_fairy": "Розовая Фея",
+  "item.terramity.fairy_dust": "Пыль феи",
+  "subtitles.fairyambient": ""
 }

@@ -1963,11 +1963,6 @@
       "change": "cut"
     },
     {
-      "id": "crabbersdelight:crab_spawn_egg",
-      "act": 0,
-      "change": "hide"
-    },
-    {
       "id": "creeperoverhaul:badlands_creeper_spawn_egg",
       "act": 0,
       "change": "hide"

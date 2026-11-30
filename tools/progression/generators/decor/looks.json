@@ -143,7 +143,7 @@
      "base": ["mcwholidays:scarecrow"],
      "members": ["^dustydecorations:(beetroot|pumpkin)_scarecrow$"]},
     {"key": "garland", "bench": "chipped:loom_table",
-     "base": ["mcwholidays:garland"],
+     "base": ["alpinewhispers:garland", "mcwholidays:garland"],
      "members": ["^dustydecorations:(fall|winter)_garland$"]},
     {"key": "wreath", "bench": "chipped:loom_table",
      "base": ["mcwholidays:wreath_wall_deco_1"],

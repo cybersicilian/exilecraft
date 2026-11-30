@@ -7,6 +7,7 @@ import net.minecraft.core.Direction;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Containers;
 import com.cybersicilian.exile.rules.CraftGrid;
 import net.minecraft.world.item.Item;
@@ -43,11 +44,19 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
     public static final float CELL = 4f / 16f;
     private static final float HALF_GRID = 6f / 16f;
     private static final VoxelShape SHAPE = box(1, 0, 1, 15, 12, 15);
+    /** Which station file this block works by: its skill, reach, cell costs and the recipes it owns. */
+    private final ResourceLocation station;
 
-    public CraftingStumpBlock(Properties props) {
+    public CraftingStumpBlock(Properties props) { this(props, StationAssignments.STUMP); }
+
+    /** A station block on the stump's grid, working by another station file (the kitchen's prep table). */
+    public CraftingStumpBlock(Properties props, ResourceLocation station) {
         super(props);
+        this.station = station;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
+
+    public ResourceLocation station() { return station; }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
@@ -108,6 +117,6 @@ public final class CraftingStumpBlock extends BaseEntityBlock {
             int total = CraftingStumpBlockEntity.SIZE * CraftingStumpBlockEntity.SIZE;
             lines.add(Component.translatable("block.exile_core.crafting_stump.cells", owned, total).withStyle(ChatFormatting.GOLD));
         }
-        lines.add(Component.translatable("block.exile_core.crafting_stump.tip").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("block." + station.getNamespace() + "." + station.getPath() + ".tip").withStyle(ChatFormatting.GRAY));
     }
 }

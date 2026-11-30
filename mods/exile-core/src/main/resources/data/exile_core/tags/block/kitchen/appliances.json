@@ -12,6 +12,7 @@
     "#exile_core:kitchen/storage",
     "#exile_core:kitchen/cold",
     "#exile_core:kitchen/create",
-    "exile_core:cooks_table"
+    "exile_core:cooks_table",
+    "#exile_core:kitchen/dairy"
   ]
 }

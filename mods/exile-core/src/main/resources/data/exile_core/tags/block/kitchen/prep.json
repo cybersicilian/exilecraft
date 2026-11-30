@@ -6,6 +6,19 @@
       "required": false
     },
     "minecraft:crafting_table",
+    "exile_core:prep_table",
+    {
+      "id": "ubesdelight:baking_mat_bamboo",
+      "required": false
+    },
+    {
+      "id": "ubesdelight:baking_mat_kelp",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:crafting_bowl",
+      "required": false
+    },
     {
       "id": "culturaldelights:brick_counter",
       "required": false

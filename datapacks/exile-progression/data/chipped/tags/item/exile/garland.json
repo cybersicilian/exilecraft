@@ -1,8 +1,8 @@
 {
   "replace": true,
   "values": [
+    "alpinewhispers:garland",
     "dustydecorations:fall_garland",
-    "dustydecorations:winter_garland",
-    "mcwholidays:garland"
+    "dustydecorations:winter_garland"
   ]
 }

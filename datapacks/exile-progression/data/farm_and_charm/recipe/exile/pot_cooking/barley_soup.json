@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "experience": 0.0,
+  "ingredients": [
+    {
+      "tag": "farm_and_charm:barley"
+    },
+    {
+      "tag": "farm_and_charm:barley"
+    },
+    {
+      "tag": "farm_and_charm:water_bottles"
+    },
+    {
+      "item": "minecraft:egg"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farm_and_charm:barley_soup"
+  },
+  "container": {
+    "count": 1,
+    "id": "minecraft:bowl"
+  }
+}

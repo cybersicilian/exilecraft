@@ -1,0 +1,86 @@
+# Kitchen by hand: culinary tasks in the world
+
+Ian, 2026-11-29: "I would like certain culinary tasks to be more diegetic as well as part of the culinary system (and
+have culinary stations, etc.)". His answers on the question card the same day:
+
+- **Hand verbs:** all four, meaning dough (knead and roll), grinding (mortar and pestle), dairy (churn and press), and curing
+  and smoking meat.
+- **Grid food:** every dish made in the crafting grid moves to a Prep Table.
+- **Vessels:** one in-world vessel rule for every cooking vessel that opens a menu.
+- **Stations:** mods first (one installed mod's station per job), and Core builds only the missing ones.
+
+Design rules this follows: `docs/progression/README.md` § "Rules every family follows", above all rule 1 (one mod per
+job) and rule 4 (skeuomorphic first). Calls are in `docs/progression/DESIGN-CALLS.md` under "kitchen by hand".
+
+## The rule
+
+Every culinary task happens on a kitchen surface in the world, never in a menu or the plain crafting grid. Each one
+goes through `Cooking.dishCooked`, which pays Cooking XP and stamps the batch day and the cook's grade, and each
+surface joins the Cook's Table's kitchen through an `exile_core:kitchen/<kind>` block tag. A finished kitchen is a room
+of appliances you can see and use.
+
+## One station per job
+
+| Job | Station | From | State |
+| --- | --- | --- | --- |
+| Assemble dishes (sandwiches, salads, pastries, bottled drinks) | **Prep Table** | Core | Built: `exile_core:prep_table` station file |
+| Knead dough | Prep Table (flour and water laid out) | Core | Built: Create's crafting dough is the table's |
+| Roll dough flat | Ube's Delight baking mat with the wooden rolling pin | Ube's Delight | Kept by #598; joins the kitchen as `prep`; Cooking XP still to hook; Bakery's second pin is settled in #579 |
+| Cut | Farmer's Delight cutting board with the Tinkers dagger | Farmer's Delight | Already in-world; Cooking XP still to hook |
+| Grind | Core's mortar and pestle (the alchemy one) on the Prep Table | Core | Built: wheat to flour, the Act 0 flour (#169); spice mixes later |
+| Stir and mix, butter | Farm & Charm crafting bowl | Let's Do | Joins the kitchen as `prep`; fit in #579 |
+| Press cheese | Meadow's cheese form | Meadow | Joins the kitchen as `dairy`; one cheese (DESIGN-CALLS food item 4, #580) |
+| Cure meat with salt | Larder | **Core gap** | Issue |
+| Smoke meat and fish | Let's Do Smoker's smoking station | Smoker | Joins the kitchen as `smoker`; fit in #579 |
+| Dry | Twilight Forest drying rack | Twilight Forest | In-world already; Cooking XP (#169) |
+| Stew, soup, pot dishes | Farmer's Delight cooking pot | Farmer's Delight | Menu: goes in-world by the vessel rule |
+| Ferment, brew, tea | Brewin' and Chewin' keg, Vinery barrel, HerbalBrews kettle | Those mods | Menus: go in-world by the vessel rule (#498) |
+| Keep cold | Ice box, then cold room | **Core gap** | #84 |
+
+## The Prep Table
+
+`exile_core:prep_table` is the crafting stump's grid on a butcher's block. It is the same block code, but it works by its own
+station file (`data/exile_core/exile/stations/prep_table.json`):
+
+- It owns every shaped and shapeless recipe whose result has a food-table row of tier campfire, cooked or complex
+  (`"output_food_tiers"`, a new station-file selector), plus a short list of raw prep recipes (stuffed cod, turducken,
+  bratwurst, Create's dough). Crate and sack unpacking stays at the stump. A new food mod needs no station line.
+- What it makes goes through `Cooking.dishCooked` (skill `cooking`), so the dish trains Cooking and carries the cook's
+  grade. Cells of ring 3 cost copper, as on the stump. The recipe-card rack works as on the stump.
+- It is the kitchen's `prep` appliance, so a Cook's Table beside it counts it.
+- Recipe: two wooden slabs on two logs, at the stump. Its art is a placeholder (stripped oak) until the block-art pass.
+
+Counted from the installed jars on 2026-11-29: 175 dish recipes move (106 cooked, 60 complex, 9 campfire). 62 raw-tier
+grid recipes stay, and 11 of those are named for the table.
+
+## Handwork: tools on the board
+
+`food/kitchen/Handwork` reads `data/<ns>/exile/handwork/*.json`. To use it, lay an ingredient on a Prep Table cell and use a
+kitchen tool on that cell. Each use is one stroke: crumbs fly and the tool sounds, and a progress cue shows what the
+ingredient will become. After the recipe's strokes the ingredient turns into its worked form in place. That spends
+calories, trains Cooking and wears the tool. The tool is an item tag (`exile_core:kitchen_tools/<tool>`), so another mod's
+tool joins by tag. Strokes in progress are not saved; a restart loses a half-ground handful.
+
+First row: `#c:crops/wheat` under the pestle (`exile_core:mortar_and_pestle`, the same mortar alchemy grinds herbs with) becomes
+`create:wheat_flour` in 6 strokes. That is the Act 0 flour the millstone automates at Act 3.
+
+## The in-world vessel rule (to build)
+
+A vessel is used without its menu:
+1. **Load:** use an ingredient on the vessel to drop one in. The vessel shows what it holds, floating over it as on the stump.
+2. **Work:** heat comes from the stove or fire under it, as the mod already checks. Use it with an empty hand to stir. Some
+   recipes may ask for stirs.
+3. **Serve:** when it is done, use a bowl, bottle or cup on it to ladle out a serving.
+
+Core drives each mod's own block entity through its item handler, so the mod's recipes, timing and heat checks stay
+its own. Core only blocks the menu and does the loading and serving. Which blocks follow the rule is a block tag. The
+brewer or cook is credited through `Vessels.batchDone`, as the keg and barrel already are. Farmer's Delight's pot comes first, then the keg
+(#498), the kettle, Vinery's barrel and any Let's Do pot #579 keeps.
+
+## What is reusable
+
+- `output_food_tiers` lets any station claim recipes by what they make, with no per-recipe lists.
+- A `CraftingStumpBlock` takes its station id, so any later bench (workbench, carpentry bench) is the stump's grid with
+  its own station file and no new block code.
+- Handwork is a general "tool on an item lying on a surface" rule. Curing at the larder and gem or ore work could use the
+  same data shape with another surface tag.

@@ -1,6 +1,9 @@
 package com.cybersicilian.terramity;
 
 import com.cybersicilian.terramity.block.PortBlocks;
+import com.cybersicilian.terramity.entity.PortEntities;
+import com.cybersicilian.terramity.item.PortItems;
+import com.cybersicilian.terramity.registry.PortSounds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -27,11 +30,17 @@ public final class Terramity {
             CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.terramity"))
                     .icon(() -> new ItemStack(PortBlocks.get("moonstone_bricks").get()))
-                    .displayItems((params, out) -> PortBlocks.BLOCK_ITEMS.values().forEach(item -> out.accept(item.get())))
+                    .displayItems((params, out) -> {
+                        PortBlocks.BLOCK_ITEMS.values().forEach(item -> out.accept(item.get()));
+                        PortItems.accept(out::accept);
+                    })
                     .build());
 
     public Terramity(IEventBus modBus) {
         PortBlocks.register(modBus);
+        PortItems.register(modBus);
+        PortSounds.register(modBus);
+        PortEntities.register(modBus);
         TABS.register(modBus);
         modBus.addListener(Terramity::commonSetup);
     }

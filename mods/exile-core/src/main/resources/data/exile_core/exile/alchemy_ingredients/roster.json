@@ -699,6 +699,17 @@
         ]
       ]
     },
+    "fallen_star": {
+      "items": [
+        "exile_core:fallen_star"
+      ],
+      "path": [
+        [
+          0.72,
+          0.48
+        ]
+      ]
+    },
     "resonium_reagent": {
       "items": [
         "minecraft:amethyst_shard"
@@ -795,14 +806,80 @@
       ],
       "element": "prismium"
     },
-    "fallen_star": {
+    "nautilus_shell": {
       "items": [
-        "exile_core:fallen_star"
+        "minecraft:nautilus_shell"
       ],
       "path": [
         [
-          0.72,
-          0.48
+          -1,
+          1.5
+        ],
+        [
+          0.5,
+          1
+        ]
+      ]
+    },
+    "ink_sac": {
+      "items": [
+        "minecraft:ink_sac"
+      ],
+      "path": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -0.5,
+          -0.5
+        ]
+      ]
+    },
+    "phantom_membrane": {
+      "items": [
+        "minecraft:phantom_membrane"
+      ],
+      "path": [
+        [
+          -2,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    "silver_dust": {
+      "items": [
+        "#c:dusts/silver",
+        "#c:nuggets/silver"
+      ],
+      "path": [
+        [
+          0,
+          1.5
+        ],
+        [
+          1,
+          -0.5
+        ]
+      ]
+    },
+    "spider_silk": {
+      "items": [
+        "minecraft:string",
+        "minecraft:cobweb"
+      ],
+      "path": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -0.5
         ]
       ]
     }

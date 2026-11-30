@@ -3430,7 +3430,19 @@
       "required": false
     },
     {
+      "id": "alpinewhispers:alpine_sheep_spawn_egg",
+      "required": false
+    },
+    {
       "id": "alpinewhispers:fairy_lights",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:reindeer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "alpinewhispers:winter_hat",
       "required": false
     },
     {
@@ -4634,6 +4646,18 @@
       "required": false
     },
     {
+      "id": "bakery:bakery_banner",
+      "required": false
+    },
+    {
+      "id": "bakery:bakery_wall_banner",
+      "required": false
+    },
+    {
+      "id": "bakery:wandering_baker_spawn_egg",
+      "required": false
+    },
+    {
       "id": "barbequesdelight:barbeque_sauce",
       "required": false
     },
@@ -4658,6 +4682,70 @@
       "required": false
     },
     {
+      "id": "beachparty:beach_hat",
+      "required": false
+    },
+    {
+      "id": "beachparty:beachparty_banner",
+      "required": false
+    },
+    {
+      "id": "beachparty:beachparty_wall_banner",
+      "required": false
+    },
+    {
+      "id": "beachparty:bikini",
+      "required": false
+    },
+    {
+      "id": "beachparty:crocs",
+      "required": false
+    },
+    {
+      "id": "beachparty:floaty_boat",
+      "required": false
+    },
+    {
+      "id": "beachparty:floaty_chest_boat",
+      "required": false
+    },
+    {
+      "id": "beachparty:mini_fridge",
+      "required": false
+    },
+    {
+      "id": "beachparty:pool_noodle",
+      "required": false
+    },
+    {
+      "id": "beachparty:rubber_ring_axolotl",
+      "required": false
+    },
+    {
+      "id": "beachparty:rubber_ring_blue",
+      "required": false
+    },
+    {
+      "id": "beachparty:rubber_ring_pelican",
+      "required": false
+    },
+    {
+      "id": "beachparty:rubber_ring_pink",
+      "required": false
+    },
+    {
+      "id": "beachparty:rubber_ring_stripped",
+      "required": false
+    },
+    {
+      "id": "beachparty:sunglasses",
+      "required": false
+    },
+    {
+      "id": "beachparty:swim_wings",
+      "required": false
+    },
+    {
       "id": "beachparty:thatch",
       "required": false
     },
@@ -4667,6 +4755,10 @@
     },
     {
       "id": "beachparty:thatch_stairs",
+      "required": false
+    },
+    {
+      "id": "beachparty:trunks",
       "required": false
     },
     {
@@ -4819,6 +4911,22 @@
     },
     {
       "id": "bits_n_bobs:yellow_chair",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:bloomingnature_banner",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:bloomingnature_wall_banner",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:termite_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "bloomingnature:wandering_gardener_spawn_egg",
       "required": false
     },
     {
@@ -6274,6 +6382,94 @@
       "required": false
     },
     {
+      "id": "brewery:beer_elemental_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "brewery:breathalyzer",
+      "required": false
+    },
+    {
+      "id": "brewery:breathalyzer/blowing_breathalyzer_green",
+      "required": false
+    },
+    {
+      "id": "brewery:breathalyzer/blowing_breathalyzer_grey",
+      "required": false
+    },
+    {
+      "id": "brewery:breathalyzer/blowing_breathalyzer_orange",
+      "required": false
+    },
+    {
+      "id": "brewery:breathalyzer/blowing_breathalyzer_red",
+      "required": false
+    },
+    {
+      "id": "brewery:breathalyzer/breathalyzer_green",
+      "required": false
+    },
+    {
+      "id": "brewery:breathalyzer/breathalyzer_orange",
+      "required": false
+    },
+    {
+      "id": "brewery:breathalyzer/breathalyzer_red",
+      "required": false
+    },
+    {
+      "id": "brewery:brewery_banner",
+      "required": false
+    },
+    {
+      "id": "brewery:brewery_wall_banner",
+      "required": false
+    },
+    {
+      "id": "brewery:brewfest_blouse",
+      "required": false
+    },
+    {
+      "id": "brewery:brewfest_boots",
+      "required": false
+    },
+    {
+      "id": "brewery:brewfest_dress",
+      "required": false
+    },
+    {
+      "id": "brewery:brewfest_hat",
+      "required": false
+    },
+    {
+      "id": "brewery:brewfest_hat_red",
+      "required": false
+    },
+    {
+      "id": "brewery:brewfest_regalia",
+      "required": false
+    },
+    {
+      "id": "brewery:brewfest_shoes",
+      "required": false
+    },
+    {
+      "id": "brewery:brewfest_trousers",
+      "required": false
+    },
+    {
+      "id": "brewery:copper_brewingstation",
+      "required": false
+    },
+    {
+      "id": "brewery:netherite_brewingstation",
+      "required": false
+    },
+    {
+      "id": "brewery:wooden_brewingstation",
+      "required": false
+    },
+    {
       "id": "brewinandchewin:beer_tankard",
       "required": false
     },
@@ -6287,6 +6483,66 @@
     },
     {
       "id": "brewinandchewin:kombucha",
+      "required": false
+    },
+    {
+      "id": "camping:enderbag",
+      "required": false
+    },
+    {
+      "id": "camping:enderpack",
+      "required": false
+    },
+    {
+      "id": "camping:goodybag",
+      "required": false
+    },
+    {
+      "id": "camping:grill",
+      "required": false
+    },
+    {
+      "id": "camping:large_backpack",
+      "required": false
+    },
+    {
+      "id": "camping:mosquito_swarm_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "camping:multitool",
+      "required": false
+    },
+    {
+      "id": "camping:sheepbag",
+      "required": false
+    },
+    {
+      "id": "camping:small_backpack",
+      "required": false
+    },
+    {
+      "id": "camping:walking_stick",
+      "required": false
+    },
+    {
+      "id": "camping:wanderer_backpack",
+      "required": false
+    },
+    {
+      "id": "camping:wanderer_bag",
+      "required": false
+    },
+    {
+      "id": "candlelight:candlelight_banner",
+      "required": false
+    },
+    {
+      "id": "candlelight:candlelight_wall_banner",
+      "required": false
+    },
+    {
+      "id": "candlelight:cooking_hat",
       "required": false
     },
     {
@@ -10674,6 +10930,66 @@
       "required": false
     },
     {
+      "id": "crabbersdelight:palm_boat",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_button",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_chest_boat",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_door",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_fence",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_fence_gate",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_hanging_sign",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_leaves",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_log",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_planks",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_sign",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_slab",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_stairs",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:palm_wood",
+      "required": false
+    },
+    {
       "id": "crabbersdelight:pearl",
       "required": false
     },
@@ -10711,6 +11027,14 @@
     },
     {
       "id": "crabbersdelight:storm_lure",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:stripped_palm_log",
+      "required": false
+    },
+    {
+      "id": "crabbersdelight:stripped_palm_wood",
       "required": false
     },
     {
@@ -26654,7 +26978,175 @@
       "required": false
     },
     {
+      "id": "farm_and_charm:bacon",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:beetroot_bag",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:carrot_bag",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:chicken_parts",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:compost",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:cooked_bacon",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:cooked_chicken_parts",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:cooked_minced_beef",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:cooking_pot",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:cooking_saucepan",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:cutting_board",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:diamond_cleaver",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:dough",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:dungarees",
+      "required": false
+    },
+    {
       "id": "farm_and_charm:feeding_trough",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:fertilized_farmland",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:fertilized_soil",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:fertilizer",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:flour",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:iron_cleaver",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:minced_beef",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:netherite_cleaver",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:onion",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:onion_bag",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:onion_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:pitchfork",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:plow",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:potato_bag",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:raw_pasta",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:recipe_unlocker",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:roaster",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:rope",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:rotten_tomato",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:scarecrow_dungarees",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:seeder",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:supply_cart",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:tomato",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:tomato_bag",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:tomato_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:tomato_crop_body",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:tomato_seeds",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_onions",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:wild_tomatoes",
       "required": false
     },
     {
@@ -26715,6 +27207,10 @@
     },
     {
       "id": "framedblocks:framed_hopper",
+      "required": false
+    },
+    {
+      "id": "framedblocks:framed_one_way_window",
       "required": false
     },
     {
@@ -29259,6 +29755,70 @@
     },
     {
       "id": "hearth_and_timber:waxed_drying_thatch_stairs",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:cauldron",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:coffee_beans",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:coffee_plant",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:flask",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:flask_1",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:flask_2",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:flask_3",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:flask_4",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:flask_5",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:flask_6",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:herbalbrews_banner",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:herbalbrews_wall_banner",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:potted_wild_coffee",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:top_hat",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:wild_coffee_plant",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:witch_hat",
       "required": false
     },
     {
@@ -32262,6 +32822,10 @@
       "required": false
     },
     {
+      "id": "light_bulb_addon_create_crafts_and__addions:ceiling_light",
+      "required": false
+    },
+    {
       "id": "light_bulb_addon_create_crafts_and__addions:charging_station",
       "required": false
     },
@@ -32454,6 +33018,10 @@
       "required": false
     },
     {
+      "id": "light_bulb_addon_create_crafts_and__addions:street_lamp",
+      "required": false
+    },
+    {
       "id": "light_bulb_addon_create_crafts_and__addions:subsea_cable",
       "required": false
     },
@@ -32499,6 +33067,50 @@
     },
     {
       "id": "light_bulb_addon_create_crafts_and__addions:wind_turbine_small",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:anglers_hat",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:bamboo_fishing_rod",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:bamboo_fishing_rod_cast",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:dynamite",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:fish_net",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:fish_trap",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:fishing_net",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:fishing_net_full",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:lilis_lucky_lures_banner",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:lilis_lucky_lures_wall_banner",
+      "required": false
+    },
+    {
+      "id": "lilis_lucky_lures:spear",
       "required": false
     },
     {
@@ -32783,6 +33395,10 @@
     },
     {
       "id": "mcwfences:azalea_hedge",
+      "required": false
+    },
+    {
+      "id": "mcwfences:bamboo_fence",
       "required": false
     },
     {
@@ -34658,6 +35274,10 @@
       "required": false
     },
     {
+      "id": "mcwholidays:garland",
+      "required": false
+    },
+    {
       "id": "mcwholidays:green_present",
       "required": false
     },
@@ -35391,6 +36011,114 @@
     },
     {
       "id": "mcwwindows:warped_pane_window",
+      "required": false
+    },
+    {
+      "id": "meadow:alpine_salt",
+      "required": false
+    },
+    {
+      "id": "meadow:amethyst_cheese_slice",
+      "required": false
+    },
+    {
+      "id": "meadow:amethyst_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "meadow:buffalo_cheese_slice",
+      "required": false
+    },
+    {
+      "id": "meadow:buffalo_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "meadow:cheese_form",
+      "required": false
+    },
+    {
+      "id": "meadow:cheese_sandwich",
+      "required": false
+    },
+    {
+      "id": "meadow:cheese_slice",
+      "required": false
+    },
+    {
+      "id": "meadow:cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "meadow:cookpot",
+      "required": false
+    },
+    {
+      "id": "meadow:goat_cheese_slice",
+      "required": false
+    },
+    {
+      "id": "meadow:goat_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "meadow:grain_cheese_slice",
+      "required": false
+    },
+    {
+      "id": "meadow:grain_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "meadow:highland_wooly_cow_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "meadow:meadow_banner",
+      "required": false
+    },
+    {
+      "id": "meadow:meadow_wall_banner",
+      "required": false
+    },
+    {
+      "id": "meadow:rennet",
+      "required": false
+    },
+    {
+      "id": "meadow:sheep_cheese_slice",
+      "required": false
+    },
+    {
+      "id": "meadow:sheep_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "meadow:umbra_wooly_cow_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "meadow:warped_cheese_slice",
+      "required": false
+    },
+    {
+      "id": "meadow:warped_cheese_wheel",
+      "required": false
+    },
+    {
+      "id": "meadow:warped_wooly_cow_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "meadow:water_buffalo_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "meadow:woodcutter",
+      "required": false
+    },
+    {
+      "id": "meadow:wooly_cow_spawn_egg",
       "required": false
     },
     {
@@ -47450,6 +48178,90 @@
       "required": false
     },
     {
+      "id": "supplementaries:candle_holder",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_black",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_blue",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_brown",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_cupric",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_cyan",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_ender",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_gray",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_green",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_light_blue",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_light_gray",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_lime",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_magenta",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_orange",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_pink",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_purple",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_red",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_soul",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_spectacle",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_white",
+      "required": false
+    },
+    {
+      "id": "supplementaries:candle_holder_yellow",
+      "required": false
+    },
+    {
       "id": "supplementaries:cannon",
       "required": false
     },
@@ -47623,6 +48435,22 @@
     },
     {
       "id": "supplementaries:relayer",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope_chandelier",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope_ender_chandelier",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope_glow_chandelier",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope_soul_chandelier",
       "required": false
     },
     {
@@ -53119,6 +53947,214 @@
     },
     {
       "id": "weather2:wind_vane",
+      "required": false
+    },
+    {
+      "id": "wildernature:beaver_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:bison_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:bison_trophy",
+      "required": false
+    },
+    {
+      "id": "wildernature:blunderbuss",
+      "required": false
+    },
+    {
+      "id": "wildernature:boar_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:bounty_board",
+      "required": false
+    },
+    {
+      "id": "wildernature:bunny_stalker_banner",
+      "required": false
+    },
+    {
+      "id": "wildernature:bunny_stalker_wall_banner",
+      "required": false
+    },
+    {
+      "id": "wildernature:burst_of_experience",
+      "required": false
+    },
+    {
+      "id": "wildernature:cassowary_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:cod_catcher_banner",
+      "required": false
+    },
+    {
+      "id": "wildernature:cod_catcher_wall_banner",
+      "required": false
+    },
+    {
+      "id": "wildernature:deer_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:deer_trophy",
+      "required": false
+    },
+    {
+      "id": "wildernature:diamond_ammunition",
+      "required": false
+    },
+    {
+      "id": "wildernature:dog_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:elephant_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:elite_bounty",
+      "required": false
+    },
+    {
+      "id": "wildernature:field_guide",
+      "required": false
+    },
+    {
+      "id": "wildernature:field_notes",
+      "required": false
+    },
+    {
+      "id": "wildernature:flint_ammunition",
+      "required": false
+    },
+    {
+      "id": "wildernature:fox_trapper_banner",
+      "required": false
+    },
+    {
+      "id": "wildernature:fox_trapper_wall_banner",
+      "required": false
+    },
+    {
+      "id": "wildernature:fur_cloak",
+      "required": false
+    },
+    {
+      "id": "wildernature:giraffe_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:guild_commission",
+      "required": false
+    },
+    {
+      "id": "wildernature:hedgehog_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:hippo_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:lion_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:loot_bag",
+      "required": false
+    },
+    {
+      "id": "wildernature:minisheep_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:pathfinders_call",
+      "required": false
+    },
+    {
+      "id": "wildernature:provision_request",
+      "required": false
+    },
+    {
+      "id": "wildernature:raccoon_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:scorpion_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:squirrel_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:stylin_purple_hat",
+      "required": false
+    },
+    {
+      "id": "wildernature:swift_fox_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:swift_fox_trophy",
+      "required": false
+    },
+    {
+      "id": "wildernature:termite_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wildernature:thick_leather",
+      "required": false
+    },
+    {
+      "id": "wildernature:tracking_order",
+      "required": false
+    },
+    {
+      "id": "wildernature:turkey_spawn_egg",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:bamboo_steamer",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:rice",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:rice_bag",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:rice_bundle",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:rice_crop",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:wild_rice",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:wok",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:wok_and_bowl_banner",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:wok_and_bowl_wall_banner",
       "required": false
     }
   ]

@@ -22,7 +22,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * Registers the Artificer's Bestiary (#19): the loader of every mod's pages, the per-player studies, the sketching
- * kit and the book, the kill hook and the config. The Ledger shows it ({@code LedgerView}); the book item opens the
+ * kit and the book, the kill hook, the world's range ({@link WorldRange}) and the config. The Ledger shows it ({@code LedgerView}); the book item opens the
  * Ledger on its page.
  */
 public final class BestiaryInit {
@@ -62,6 +62,9 @@ public final class BestiaryInit {
         NeoForge.EVENT_BUS.addListener(BestiaryInit::onDeath);
         NeoForge.EVENT_BUS.addListener(CritterCatch::onInteract);
         NeoForge.EVENT_BUS.addListener(CritterCatch::settle);
+        NeoForge.EVENT_BUS.addListener(WorldRange::onStarted);
+        NeoForge.EVENT_BUS.addListener(WorldRange::onStopped);
+        NeoForge.EVENT_BUS.addListener(WorldRange::onTags);
     }
 
     /** A player's kill is a study of what died. */

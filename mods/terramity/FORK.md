@@ -22,7 +22,7 @@ git. Mod and registry ids stay `terramity:*`, so the structure files keep workin
 | Scorched Caves: igneostone blobs and lava deltas, placed through TerraBlender | Ported (data plus `world/ScorchedCavesRegion`) | S2 |
 | Fire lookout tower, mud hut, snow fort, mausoleum; the Chthonian breach | Ported; cut blocks and items swapped by `tools/structures.py` | S2 |
 | Moondrill Cannon and battery (moonstone's only source) | To port | S1b |
-| Fairies (pink, blue, green), bottling, jar display, the Fairy Fountain | To port | S3 |
+| Fairies (pink, blue, green) and the Fairy Fountain; fairy dust and fairystone | Ported (`entity/FairyEntity`, one class for three colours) | S3 |
 | Gnomes, Royal Gnome, Gob, Court of Gnomes and the gnome statue | To port | S4 |
 | Trial Spire, spire keys, padlock and keyhole, Trial Guardian and its hand, the dungeon effigy and sentry | To port | S5 |
 | Super Sniffer and Ultra Sniffer, with their beams | To port | S6 |
@@ -36,7 +36,7 @@ Terramity ore, gem and metal (ruby, sapphire, topaz, onyx, iridium, dimlite, con
 exodium, reverium, virentium, hellspec, void alloy, profanum, black matter, gaianite and the rest); the ocarina and
 its music sheets; the pills, milks and other consumables; bombs, black holes and antimatter; warp pipes and cardboard
 boxes; the other world mobs (Duskrok, Hellrok, Megabite, Uvogre, Echo Bug); the Prismatic Pond, the shrines, the
-church, the infested laboratory and the overgrown facility; the fairy revive; the multiplayer boss scaling (the pack
+church, the infested laboratory and the overgrown facility; the fairy bottles and the fairy revive; the multiplayer boss scaling (the pack
 has its own).
 
 ## Changes from upstream
@@ -50,6 +50,10 @@ has its own).
   generation in this pack (#527). Igneo ruby ore is cut with the rubies.
 - **Brimslag** drops itself: its chthonic crystal is cut. It needs a diamond-tier pick (the `needs_diamond_tool`
   tag), standing in for upstream's "virentium or better".
+- **Fairies** are caught in a Supplementaries jar (`tools/guides/critters.json`), not bottled, and can be gilded like
+  every other jar critter (Exile Core's `#exile_core:gildable`; gold skins by `tools/textures/gild_critters.py`). They
+  no longer drop dust on death: a fairy sheds a pinch every 5 to 10 minutes, as a chicken lays, so dust comes from
+  keeping fairies, not killing them. They follow glow berries. Spawns are limited to overworld biomes.
 - **Dungeon blocks** stay unbreakable, as upstream has them: they are the Trial Spire's walls, not a building set.
 - **Recipes** survive only when every ingredient is kept. The lamps, chthonic crystal block and one-way stones lost
   theirs to cut souls and crystals; they are structure-only until #668's wiring slice gives them pack recipes.

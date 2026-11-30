@@ -341,6 +341,12 @@
     "Anura",
     "Brevicipitidae"
   ],
+  "Bubalus": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Bovidae"
+  ],
   "Bubo": [
     "Animalia",
     "Aves",
@@ -352,6 +358,12 @@
     "Amphibia",
     "Anura",
     "Bufonidae"
+  ],
+  "Buthus": [
+    "Animalia",
+    "Arachnida",
+    "Scorpiones",
+    "Buthidae"
   ],
   "Caiman": [
     "Animalia",
@@ -448,6 +460,12 @@
     "Mammalia",
     "Rodentia",
     "Castoridae"
+  ],
+  "Casuarius": [
+    "Animalia",
+    "Aves",
+    "Casuariiformes",
+    "Casuariidae"
   ],
   "Cathartes": [
     "Animalia",
@@ -1373,6 +1391,12 @@
     "Lepidoptera",
     "Sphingidae"
   ],
+  "Macrotermes": [
+    "Animalia",
+    "Insecta",
+    "Blattodea",
+    "Termitidae"
+  ],
   "Magiflora": [
     "Plantae",
     "Magnoliopsida",
@@ -2062,6 +2086,12 @@
     "Amphibia",
     "Anura",
     "Ranidae"
+  ],
+  "Rangifer": [
+    "Animalia",
+    "Mammalia",
+    "Artiodactyla",
+    "Cervidae"
   ],
   "Ranidomus": [
     "Animalia",

@@ -120,7 +120,7 @@ skip on empty tags), Cafe blood orange, mana berries, black coffee, FD debug pie
    - Why: spoilage is Core's; these blocks hold food.
    - Where: Core storage aging.
    - Done when: food in a cabinet ages by the cellar rule and a crate of carrots ages like carrots.
-6. Cook's Table drives the cooking pot
+6. Cook's Table drives the cooking pot (now the in-world vessel rule, #704; docs/kitchen-by-hand.md)
    - What: the Cook's Table loads FD's cooking pot in-world (right-click ingredients).
    - Why: skeuomorphic first; the pot's menu is a stopgap.
    - Where: Core kitchen (exile:kitchen).
@@ -343,3 +343,11 @@ rows in `ledger/food.csv` and lists every data pack file it writes in `fit_kitch
   `expandeddelight:cinnamon`), its apple juice beside Vinery's (#580), and its cheese beside Meadow's and Brewin' and
   Chewin's (DESIGN-CALLS item 4). Kaleidoscope's crops still appear where its village crop processor places them.
   Food table rows (calories, spoilage) fall back to vanilla nutrition until they are written (#590).
+
+## Kitchen by hand (29 Nov 2026, #703)
+
+Ian: culinary tasks in the world, with stations. Every grid dish (campfire, cooked and complex tier, plus 11 named raw
+prep recipes) is now the Prep Table's (`exile_core:prep_table`), which trains Cooking and stamps the grade. Core's
+mortar and pestle (the alchemy one) grinds wheat to flour on the table (the Act 0 flour, #169); Garnished's stays
+hidden. Ube's baking mat, Farm & Charm's crafting bowl, Meadow's cheese form and the Smoker mod's station join the
+kitchen by tag. Design and the station-per-job table: `docs/kitchen-by-hand.md`; calls: DESIGN-CALLS § kitchen by hand.

@@ -74,9 +74,20 @@ public final class CraftingRegistry {
         }
     }
 
+    /**
+     * The kitchen's prep table (food tab: Building a kitchen): the stump's grid on a butcher's block, working by the
+     * {@code exile_core:prep_table} station file, which claims every dish recipe, trains Cooking and stamps each dish.
+     * It is the kitchen's {@code prep} appliance, and the surface the cook's hand tools work on ({@code food/kitchen/Handwork}).
+     */
+    public static final DeferredBlock<CraftingStumpBlock> PREP_TABLE = BLOCKS.registerBlock("prep_table",
+            p -> new CraftingStumpBlock(p, StationAssignments.PREP),
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredItem<BlockItem> PREP_TABLE_ITEM = ITEMS.registerSimpleBlockItem(PREP_TABLE);
+
     public static final Supplier<BlockEntityType<CraftingStumpBlockEntity>> STUMP_BE = BLOCK_ENTITIES.register("crafting_stump",
-            () -> BlockEntityType.Builder.of(CraftingStumpBlockEntity::new,
-                    STUMPS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
+            () -> BlockEntityType.Builder.of(CraftingStumpBlockEntity::new, java.util.stream.Stream.concat(
+                    STUMPS.values().stream().map(DeferredBlock::get), java.util.stream.Stream.of(PREP_TABLE.get()))
+                    .toArray(Block[]::new)).build(null));
 
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
@@ -86,6 +97,7 @@ public final class CraftingRegistry {
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
             for (DeferredItem<BlockItem> item : STUMP_ITEMS.values()) e.accept(item.get());
+            e.accept(PREP_TABLE_ITEM.get());
         });
         modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
                 .playToClient(RackPayloads.Cards.TYPE, RackPayloads.Cards.CODEC,

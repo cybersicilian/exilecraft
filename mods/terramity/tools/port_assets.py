@@ -225,6 +225,22 @@ def write_block_tags(w, table):
             w.json(f'data/{ns}/tags/item/{path}.json', {'replace': False, 'values': values})
 
 
+def port_sounds(jar, w, sounds):
+    """Keeps the named sound events: their sounds.json entries and every .ogg they play."""
+    if not sounds:
+        return
+    table = jar.json(f'assets/{NS}/sounds.json')
+    out = {}
+    for sound in sounds:
+        event = table[sound]
+        out[sound] = event
+        for entry in event['sounds']:
+            name = entry['name'] if isinstance(entry, dict) else entry
+            ogg = f'assets/{NS}/sounds/{name.split(":", 1)[1]}.ogg'
+            w.bytes(ogg, jar.read(ogg))
+    w.json(f'assets/{NS}/sounds.json', out)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -233,13 +249,15 @@ def main():
     w = Writer()
     table, keep, blocks, items, entities = kept_ids()
     port_assets(jar, w, blocks, items, entities)
-    port_lang(jar, w, blocks, items, entities, keep.get('lang', []))
+    subtitles = [f'subtitles.{x}' for x in keep.get('sounds', [])]
+    port_lang(jar, w, blocks, items, entities, keep.get('lang', []) + subtitles)
     port_recipes(jar, w, blocks + items)
     port_block_loot(jar, w, blocks, set(blocks + items))
     write_block_tags(w, table)
     structures.port(jar, w, keep.get('structures', {}), set(blocks), set(entities))
-    for sound in keep.get('sounds', []):
-        for n in jar.glob(f'assets/{NS}/sounds/{sound}'):
+    port_sounds(jar, w, keep.get('sounds', []))
+    for prefix in keep.get('files', []):
+        for n in jar.glob(f'assets/{NS}/{prefix}'):
             w.bytes(n, jar.read(n))
     LEDGER.write_text('\n'.join(sorted(set(w.written))) + '\n')
     print(f'wrote {len(set(w.written))} files')

@@ -75,7 +75,7 @@ public final class RecipeRack {
         for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
             CraftingRecipe r = h.value();
             List<int[]> cells = layout(r, grid);
-            if (cells == null || !StationAssignments.INSTANCE.allows(StationAssignments.STUMP, h, reg)) continue;
+            if (cells == null || !StationAssignments.INSTANCE.allows(stump.stationId(), h, reg)) continue;
             if (checked(r)) {
                 List<Ingredient> ings = ingredients(r);
                 for (Item kind : kinds(pool, ings.get(0))) {
@@ -124,7 +124,7 @@ public final class RecipeRack {
         Level level = player.level();
         RecipeHolder<?> any = level.getRecipeManager().byKey(id).orElse(null);
         if (any == null || !(any.value() instanceof CraftingRecipe recipe)) return 0;
-        if (!StationAssignments.INSTANCE.allows(StationAssignments.STUMP, any, level.registryAccess())) return 0;
+        if (!StationAssignments.INSTANCE.allows(stump.stationId(), any, level.registryAccess())) return 0;
         List<int[]> cells = layout(recipe, stump.grid());
         if (cells == null) return 0;
         List<Ingredient> ings = ingredients(recipe);

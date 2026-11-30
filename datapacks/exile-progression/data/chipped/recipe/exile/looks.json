@@ -128,6 +128,12 @@
       "tag": "chipped:exile/cherry_railing"
     },
     {
+      "tag": "chipped:exile/crimson_railing"
+    },
+    {
+      "tag": "chipped:exile/warped_railing"
+    },
+    {
       "tag": "chipped:exile/oak_window"
     },
     {
@@ -578,46 +584,16 @@
       "tag": "chipped:exile/black_awning"
     },
     {
-      "tag": "chipped:exile/andesite_paving"
-    },
-    {
-      "tag": "chipped:exile/blackstone_paving"
-    },
-    {
       "tag": "chipped:exile/brick_paving"
     },
     {
       "tag": "chipped:exile/cobbled_deepslate_paving"
     },
     {
-      "tag": "chipped:exile/deepslate_paving"
-    },
-    {
-      "tag": "chipped:exile/diorite_paving"
-    },
-    {
-      "tag": "chipped:exile/granite_paving"
-    },
-    {
       "tag": "chipped:exile/mud_brick_paving"
     },
     {
-      "tag": "chipped:exile/red_sandstone_paving"
-    },
-    {
-      "tag": "chipped:exile/sandstone_paving"
-    },
-    {
-      "tag": "chipped:exile/stone_paving"
-    },
-    {
       "tag": "chipped:exile/mossy_stone_paving"
-    },
-    {
-      "tag": "chipped:exile/andesite_paving_slab"
-    },
-    {
-      "tag": "chipped:exile/blackstone_paving_slab"
     },
     {
       "tag": "chipped:exile/brick_paving_slab"
@@ -626,34 +602,10 @@
       "tag": "chipped:exile/cobbled_deepslate_paving_slab"
     },
     {
-      "tag": "chipped:exile/deepslate_paving_slab"
-    },
-    {
-      "tag": "chipped:exile/diorite_paving_slab"
-    },
-    {
-      "tag": "chipped:exile/granite_paving_slab"
-    },
-    {
       "tag": "chipped:exile/mud_brick_paving_slab"
     },
     {
-      "tag": "chipped:exile/red_sandstone_paving_slab"
-    },
-    {
-      "tag": "chipped:exile/sandstone_paving_slab"
-    },
-    {
-      "tag": "chipped:exile/stone_paving_slab"
-    },
-    {
       "tag": "chipped:exile/mossy_stone_paving_slab"
-    },
-    {
-      "tag": "chipped:exile/andesite_paving_stairs"
-    },
-    {
-      "tag": "chipped:exile/blackstone_paving_stairs"
     },
     {
       "tag": "chipped:exile/brick_paving_stairs"
@@ -662,25 +614,7 @@
       "tag": "chipped:exile/cobbled_deepslate_paving_stairs"
     },
     {
-      "tag": "chipped:exile/deepslate_paving_stairs"
-    },
-    {
-      "tag": "chipped:exile/diorite_paving_stairs"
-    },
-    {
-      "tag": "chipped:exile/granite_paving_stairs"
-    },
-    {
       "tag": "chipped:exile/mud_brick_paving_stairs"
-    },
-    {
-      "tag": "chipped:exile/red_sandstone_paving_stairs"
-    },
-    {
-      "tag": "chipped:exile/sandstone_paving_stairs"
-    },
-    {
-      "tag": "chipped:exile/stone_paving_stairs"
     },
     {
       "tag": "chipped:exile/mossy_stone_paving_stairs"
@@ -720,12 +654,6 @@
     },
     {
       "tag": "chipped:exile/mossy_stone_path"
-    },
-    {
-      "tag": "chipped:exile/crimson_railing"
-    },
-    {
-      "tag": "chipped:exile/warped_railing"
     },
     {
       "tag": "chipped:exile/white_cushion"

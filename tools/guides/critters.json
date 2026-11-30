@@ -866,6 +866,27 @@
       "name": "Wraptor",
       "holder": "cage_baby",
       "where": "warped forest, wraptor coop"
+    },
+    {
+      "id": "terramity:pink_fairy",
+      "name": "Pink Fairy",
+      "holder": "jar",
+      "where": "anywhere in the overworld, rarest of the three",
+      "gild": true
+    },
+    {
+      "id": "terramity:blue_fairy",
+      "name": "Blue Fairy",
+      "holder": "jar",
+      "where": "anywhere in the overworld",
+      "gild": true
+    },
+    {
+      "id": "terramity:green_fairy",
+      "name": "Green Fairy",
+      "holder": "jar",
+      "where": "anywhere in the overworld, in twos and threes",
+      "gild": true
     }
   ]
 }

@@ -1,5 +1,9 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.food.Cooking;
+import com.cybersicilian.exile_core.food.FoodStacks;
+
 import com.cybersicilian.exile_core.cue.Cue;
 import com.cybersicilian.exile_core.keep.KeepsState;
 import com.cybersicilian.exile.rules.CraftGrid;
@@ -9,6 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentMap;
@@ -63,6 +68,11 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
 
     public CraftingStumpBlockEntity(BlockPos pos, BlockState state) { super(CraftingRegistry.STUMP_BE.get(), pos, state); }
 
+    /** The station file this block works by (the stump's, or the prep table's). */
+    public ResourceLocation stationId() {
+        return getBlockState().getBlock() instanceof CraftingStumpBlock b ? b.station() : StationAssignments.STUMP;
+    }
+
     public CraftGrid grid() { return new CraftGrid(SIZE, cells); }
 
     /** Whether any cell beyond the starting 2x2 has been inlaid. */
@@ -88,6 +98,15 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     }
 
     NonNullList<ItemStack> items() { return items; }
+
+    /** The item laid on a cell (empty if none). */
+    public ItemStack at(int row, int col) { return items.get(row * SIZE + col); }
+
+    /** Replaces the item on a cell, as hand tool work does (a rolling pin turns dough into crust in place). */
+    public void setAt(int row, int col, ItemStack stack) {
+        items.set(row * SIZE + col, stack);
+        changed();
+    }
 
     void setItem(int row, int col, ItemStack stack) { items.set(row * SIZE + col, stack); }
 
@@ -147,7 +166,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
             Cue.no(player, worldPosition);   // a new cell must touch an inlaid one
             return;
         }
-        StationAssignments.Cost cost = StationAssignments.INSTANCE.station(StationAssignments.STUMP).cellCost(ring);
+        StationAssignments.Cost cost = StationAssignments.INSTANCE.station(stationId()).cellCost(ring);
         if (cost != null && !player.getAbilities().instabuild && !pay(player, cost)) {
             Cue.want(player, worldPosition, Cue.of(cost.tag()));   // a ghost of the coin it takes
             return;
@@ -161,7 +180,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
     /** What a bare cell costs: a ghost of its coin over the stump (use again to pay). */
     void showCost(ServerPlayer player, int row, int col) {
         int ring = CraftGrid.ringOf(row, col);
-        StationAssignments.Cost cost = StationAssignments.INSTANCE.station(StationAssignments.STUMP).cellCost(ring);
+        StationAssignments.Cost cost = StationAssignments.INSTANCE.station(stationId()).cellCost(ring);
         if (cost == null || !grid().canBuy(row, col)) {
             buy(player, row, col); // explains why not, or (free cell) inlays it
             return;
@@ -226,8 +245,8 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
         if (layout == null || level == null) return null;
         RecipeHolder<CraftingRecipe> fallback = null;
         for (RecipeHolder<CraftingRecipe> h : level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, layout.input(), level)) {
-            if (!StationAssignments.INSTANCE.allows(StationAssignments.STUMP, h, level.registryAccess())) continue;
-            if (StationAssignments.INSTANCE.owns(StationAssignments.STUMP, h, level.registryAccess())) return h;
+            if (!StationAssignments.INSTANCE.allows(stationId(), h, level.registryAccess())) continue;
+            if (StationAssignments.INSTANCE.owns(stationId(), h, level.registryAccess())) return h;
             if (fallback == null) fallback = h;
         }
         return fallback;
@@ -241,7 +260,7 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
      */
     void craft(ServerPlayer player, boolean all) {
         if (level == null) return;
-        StationAssignments.Station station = StationAssignments.INSTANCE.station(StationAssignments.STUMP);
+        StationAssignments.Station station = StationAssignments.INSTANCE.station(stationId());
         if (all && gridEmpty() && last != null) RecipeRack.layOut(player, this, last, RecipeRack.MAX_SETS);
         int made = 0;
         ItemStack shown = ItemStack.EMPTY;
@@ -275,13 +294,17 @@ public final class CraftingStumpBlockEntity extends BlockEntity implements Keeps
                 else give(player, back);
             }
             out.onCraftedBy(level, player, out.getCount());
+            // a Cooking station (the prep table) makes dishes: stamped with batch day and grade, trained as Cooking
+            boolean dish = station.skill() == Skill.COOKING && FoodStacks.food(out) != null;
+            if (dish) Cooking.dishCooked(player, out, level, null);
             // the stump is a crafting grid too: hints and Leads hear what was made here
             com.cybersicilian.exile_core.hints.ExileHints.fire(player, "craft", out.copy());
             double xp = used * station.xpPerIngredient();
             String key = "make:" + BuiltInRegistries.ITEM.getKey(out.getItem());
             if (shown.isEmpty()) shown = out.copy();
             give(player, out);
-            if (n == 0) ExileXp.awardFirst(player, station.skill(), xp, key);
+            if (dish) { /* Cooking.dishCooked trained it */ }
+            else if (n == 0) ExileXp.awardFirst(player, station.skill(), xp, key);
             else ExileXp.award(player, station.skill(), xp);
             made++;
         }

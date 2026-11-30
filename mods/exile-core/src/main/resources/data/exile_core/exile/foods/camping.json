@@ -1,0 +1,11 @@
+{
+  "camping:roasted_marshmallow": {
+    "calories": 350,
+    "carbs": 8,
+    "protein": 3,
+    "fat": 2,
+    "vitamins": 8,
+    "tier": "cooked",
+    "group": "cooked"
+  }
+}

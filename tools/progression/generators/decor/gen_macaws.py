@@ -95,7 +95,11 @@ STATIONS = [
 
 # Name twins that do a different job: kept.
 TWINS_KEPT = {"mcwlights:framed_torch": "a torch in an iron frame; FramedBlocks' takes a camo",
-              "mcwwindows:andesite_pane_window": "an andesite stone frame; Create Deco's is andesite alloy"}
+              "mcwwindows:andesite_pane_window": "an andesite stone frame; Create Deco's is andesite alloy",
+              "mcwdoors:oak_swamp_door": "a swamp-pattern oak door; Blooming Nature's is a door of swamp oak wood",
+              "mcwtrpdoors:oak_swamp_trapdoor": "a swamp-pattern oak trapdoor; Blooming Nature's is of swamp oak wood",
+              "mcwholidays:witch_hat": "a placed decor block; Simple Hats' is worn",
+              "mcwholidays:mistletoe": "a hanging decor block; Simple Hats' is worn"}
 # Duplicates the names miss: id glob -> (replacement, why). {w} is the wood or leaves in the id.
 HIDE = {
     "mcwfences:*_hedge": ("quark:{w}_hedge", "Quark's leaf hedges do this job"),

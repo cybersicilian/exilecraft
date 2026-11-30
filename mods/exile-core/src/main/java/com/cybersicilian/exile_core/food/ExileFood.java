@@ -93,6 +93,7 @@ public final class ExileFood {
         game.register(new Vessels());
         game.addListener((AddReloadListenerEvent e) -> {
             e.addListener(KitchenRecipes.INSTANCE);
+            e.addListener(com.cybersicilian.exile_core.food.kitchen.Handwork.INSTANCE);
             e.addListener(Beverages.INSTANCE);
         });
         game.addListener((RegisterCommandsEvent e) -> FoodCommand.register(e.getDispatcher()));

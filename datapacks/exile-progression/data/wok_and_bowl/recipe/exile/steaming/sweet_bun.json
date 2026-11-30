@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ],
+  "type": "kaleidoscope_cookery:steamer",
+  "ingredient": {
+    "item": "wok_and_bowl:raw_sweet_bun"
+  },
+  "result": {
+    "count": 2,
+    "id": "wok_and_bowl:sweet_bun"
+  }
+}

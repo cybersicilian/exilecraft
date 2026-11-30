@@ -25,7 +25,8 @@ import net.minecraft.world.entity.LivingEntity;
 
 /**
  * The Bestiary spread of the Ledger (design bible: "Combat skills, the bestiary and the map"). The left page lists the
- * creatures you have studied; the right page is the selected one, showing only what its stage has revealed. Until the
+ * creatures you have studied, then a locked row for each other creature this world can hold (creatures that can never
+ * spawn here have no row), with studied of total in the header; the right page is the selected one, showing only what its stage has revealed. Until the
  * sketches land (#14) the creature itself is drawn where the sketch will be. Drawn by {@code LedgerScreen} inside its
  * book, with its colours and its hotspots.
  */
@@ -43,6 +44,8 @@ public final class BestiaryPage {
 
     public void draw(GuiGraphics g, Font font, BestiaryView view, int mouseX, int mouseY, int lx, int rx, int top, int bottom, Hot hot) {
         header(g, font, Component.translatable("exile_core.ledger.tab.bestiary"), lx, top);
+        String count = view.pages().size() + "/" + view.total();
+        g.drawString(font, count, lx + PAGE_W - 6 - font.width(count), top + 3, FADED, false);
         if (view.pages().isEmpty()) {
             wrap(g, font, Component.translatable("exile_core.ledger.bestiary.empty"), lx, top + 20, FADED);
             return;
@@ -50,8 +53,15 @@ public final class BestiaryPage {
         BestiaryView.Page open = view.pages().stream().filter(p -> p.entity().equals(selected)).findFirst().orElse(view.pages().get(0));
         int y = top + 20;
         int rows = Math.max(1, (bottom - y) / 11 - 1);
-        offset = Math.max(0, Math.min(offset, view.pages().size() - rows));
-        for (int i = offset; i < Math.min(view.pages().size(), offset + rows); i++) {
+        // Studied creatures first, then one locked row for each this world holds that is not studied yet.
+        int total = view.total();
+        offset = Math.max(0, Math.min(offset, total - rows));
+        for (int i = offset; i < Math.min(total, offset + rows); i++) {
+            if (i >= view.pages().size()) {
+                g.drawString(font, "  ???", lx, y, FADED, false);
+                y += 11;
+                continue;
+            }
             BestiaryView.Page p = view.pages().get(i);
             Component name = name(p);
             boolean on = p == open;
@@ -62,9 +72,9 @@ public final class BestiaryPage {
             y += 11;
         }
         if (offset > 0) hot.add(lx, bottom - 10, 40, 10, () -> offset = Math.max(0, offset - rows), null);
-        if (offset + rows < view.pages().size()) hot.add(lx + 50, bottom - 10, 40, 10, () -> offset += rows, null);
+        if (offset + rows < total) hot.add(lx + 50, bottom - 10, 40, 10, () -> offset += rows, null);
         if (offset > 0) g.drawString(font, "▲", lx, bottom - 10, FADED, false);
-        if (offset + rows < view.pages().size()) g.drawString(font, "▼", lx + 50, bottom - 10, FADED, false);
+        if (offset + rows < total) g.drawString(font, "▼", lx + 50, bottom - 10, FADED, false);
         detail(g, font, open, mouseX, mouseY, rx, top);
     }
 

@@ -1,11 +1,14 @@
 package com.cybersicilian.exile_core.crafting;
 
+import com.cybersicilian.exile.rules.FoodTier;
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.data.FoodTable;
 import com.cybersicilian.exile_core.ExileCore;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -37,7 +40,9 @@ import net.minecraft.world.level.Level;
  * <pre>{ "station": "exile_core:crafting_stump", "skill": "construction", "xp_per_ingredient": 0.5, "reach": 4,
  *   "cell_costs": { "3": { "tag": "exile_core:coins/copper", "count": 3 } }, "default": true,
  *   "recipes": ["minecraft:stick", "exile_core:crafting_stump/*"], "mods": ["minecraft"], "output_tags": ["minecraft:planks"] }</pre>
- * A recipe id wins over an id ending in {@code *}, which wins over an output tag, which wins over a mod; a recipe
+ * {@code "output_food_tiers": ["campfire", "cooked", "complex"]} claims every recipe whose result has a food-table row
+ * of one of those tiers (the kitchen's prep table takes the dishes this way, so a new food mod needs no station line).
+ * A recipe id wins over an id ending in {@code *}, which wins over an output tag, then a food tier, then a mod; a recipe
  * nothing names goes to the {@code "default": true} station. A recipe crafts only at its station, with three
  * allowances: any station also does what your own grid ({@link #HAND}) does; your own grid does any one-ingredient
  * recipe no file names; and a station's {@code "also": [station...]} makes those stations' recipes too (your own grid
@@ -48,6 +53,8 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
     /** Your own grid: the inventory's one cell (and any vanilla crafting menu, which counts as no station). */
     public static final ResourceLocation HAND = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "hand");
     public static final ResourceLocation STUMP = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "crafting_stump");
+    /** The kitchen's prep table: dishes, by food tier (its station file). */
+    public static final ResourceLocation PREP = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "prep_table");
 
     public record Cost(TagKey<Item> tag, int count) {}
 
@@ -65,6 +72,8 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
     private final Map<ResourceLocation, ResourceLocation> byRecipe = new HashMap<>();
     private final List<Map.Entry<String, ResourceLocation>> byPrefix = new ArrayList<>();
     private final List<Map.Entry<TagKey<Item>, ResourceLocation>> byOutputTag = new ArrayList<>();
+    /** Food tier -> station: a recipe whose result has a food-table row of that tier (the prep table's dishes). */
+    private final Map<FoodTier, ResourceLocation> byFoodTier = new EnumMap<>(FoodTier.class);
     private final Map<String, ResourceLocation> byMod = new HashMap<>();
     /** Station -> the other stations whose recipes it also makes. */
     private final Map<ResourceLocation, Set<ResourceLocation>> also = new HashMap<>();
@@ -81,6 +90,7 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         byRecipe.clear();
         byPrefix.clear();
         byOutputTag.clear();
+        byFoodTier.clear();
         byMod.clear();
         also.clear();
         fallback = STUMP;
@@ -109,6 +119,10 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
                 if (o.has("output_tags")) for (JsonElement e : o.getAsJsonArray("output_tags")) {
                     byOutputTag.add(Map.entry(TagKey.create(Registries.ITEM, ResourceLocation.parse(e.getAsString())), id));
                 }
+                if (o.has("output_food_tiers")) for (JsonElement e : o.getAsJsonArray("output_food_tiers")) {
+                    byFoodTier.put(FoodTier.byId(e.getAsString()).orElseThrow(() -> new IllegalArgumentException(
+                            "unknown food tier " + e.getAsString())), id);
+                }
                 if (o.has("mods")) for (JsonElement e : o.getAsJsonArray("mods")) byMod.put(e.getAsString(), id);
                 if (o.has("also")) for (JsonElement e : o.getAsJsonArray("also")) {
                     also.computeIfAbsent(id, k -> new HashSet<>()).add(ResourceLocation.parse(e.getAsString()));
@@ -117,8 +131,8 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
                 ExileCore.LOGGER.error("Bad station file {}: {}", file, ex.getMessage());
             }
         });
-        ExileCore.LOGGER.info("Exile Core: {} stations; {} recipe, {} prefix, {} output tag and {} mod assignments",
-                stations.size(), byRecipe.size(), byPrefix.size(), byOutputTag.size(), byMod.size());
+        ExileCore.LOGGER.info("Exile Core: {} stations; {} recipe, {} prefix, {} output tag, {} food tier and {} mod assignments",
+                stations.size(), byRecipe.size(), byPrefix.size(), byOutputTag.size(), byFoodTier.size(), byMod.size());
     }
 
     /** Every station a file defines (for the recipe viewer). */
@@ -139,6 +153,11 @@ public final class StationAssignments extends SimpleJsonResourceReloadListener {
         ItemStack out = holder.value().getResultItem(registries);
         if (!out.isEmpty()) for (Map.Entry<TagKey<Item>, ResourceLocation> e : byOutputTag) {
             if (out.is(e.getKey())) return new Assignment(e.getValue(), true);
+        }
+        if (!out.isEmpty() && !byFoodTier.isEmpty()) {
+            FoodTable.Entry row = FoodTable.INSTANCE.entry(out.getItem());
+            s = row == null ? null : byFoodTier.get(row.food().tier());
+            if (s != null) return new Assignment(s, true);
         }
         s = byMod.get(id.getNamespace());
         if (s != null) return new Assignment(s, true);

@@ -169,6 +169,10 @@ file = "config/botania-common.toml"
 hash = "ed4ac28a31b8c9663a69fcd73a151093b7b1bb59dbae21e0001f166ffe84dc88"
 
 [[files]]
+file = "config/brewery-common.toml"
+hash = "46f29d6a66d63d3a8401e89480840001c4cf095f3946619e76a58cc3e0f5f429"
+
+[[files]]
 file = "config/carryon-common.toml"
 hash = "57308ec133f82351c1c8c5f0cb4085dfa1084e34f53504bdc41423565627c463"
 
@@ -323,6 +327,10 @@ hash = "c126dafcb2d2aefdfffc99f9faf2b4da7a636335771f3bb6b124e90acfe15f4c"
 [[files]]
 file = "config/fancymenu/customization/exile_title_screen.txt"
 hash = "bfdd0756e83d3696b9afd556d6177dc2ff458b513b78ddfd159d91a79412e6ad"
+
+[[files]]
+file = "config/farm_and_charm-common.toml"
+hash = "27f3c30f70608a6ca1f130eb094194097673b2322c913c168e17ca56692a385d"
 
 [[files]]
 file = "config/farmersdelight-common.toml"
@@ -503,6 +511,10 @@ hash = "d702ec7b8a124a526ed773c9f023c496f0d2740acfc0d5e8718f1c752fb1bf72"
 [[files]]
 file = "config/vinery-common.toml"
 hash = "3216bcd010693935be80aad8f69ebe9ae726584edcd1afb7b7fe61f0536401c7"
+
+[[files]]
+file = "config/wildernature-common.toml"
+hash = "62ff532acfa0e39b8c33eae532fbbadcec9cabefed79198583c55084429a06e0"
 
 [[files]]
 file = "mods/3dskinlayers.pw.toml"
@@ -2396,4 +2408,4 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/ExileLantern.zip"
-hash = "afff095d81ec9b7052fafad98ebb8bef6e05bde30e6888c951bb1699c8e1079d"
+hash = "47e6884b8792dce693dcd6a70d8ea8c48315374adee2974a205b81f34cec4d7b"

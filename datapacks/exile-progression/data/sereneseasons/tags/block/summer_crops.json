@@ -150,6 +150,50 @@
       "required": false
     },
     {
+      "id": "farm_and_charm:barley_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:oat_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:corn_crop",
+      "required": false
+    },
+    {
+      "id": "farm_and_charm:strawberry_crop",
+      "required": false
+    },
+    {
+      "id": "brewery:hops_crop",
+      "required": false
+    },
+    {
+      "id": "brewery:hops_crop_body",
+      "required": false
+    },
+    {
+      "id": "wok_and_bowl:sticky_rice_crop",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:tea_plant",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:rooibos_plant",
+      "required": false
+    },
+    {
+      "id": "herbalbrews:yerba_mate_plant",
+      "required": false
+    },
+    {
+      "id": "wildernature:hazelnut_bush",
+      "required": false
+    },
+    {
       "id": "autumnity:foul_berry_bush",
       "required": false
     },

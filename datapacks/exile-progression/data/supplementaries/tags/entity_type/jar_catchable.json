@@ -717,6 +717,18 @@
     {
       "id": "species:stackatick",
       "required": false
+    },
+    {
+      "id": "terramity:pink_fairy",
+      "required": false
+    },
+    {
+      "id": "terramity:blue_fairy",
+      "required": false
+    },
+    {
+      "id": "terramity:green_fairy",
+      "required": false
     }
   ]
 }

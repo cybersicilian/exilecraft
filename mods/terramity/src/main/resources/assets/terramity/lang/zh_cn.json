@@ -1,6 +1,7 @@
 {
   "block.terramity.accursed_lamp": "受诅咒的灯笼",
   "block.terramity.amethyst_block": "磨制紫水晶块",
+  "block.terramity.blank_void": "虚无",
   "block.terramity.brimslag": "炉渣",
   "block.terramity.chiseled_dungeon_block": "錾制地牢块",
   "block.terramity.chiseled_igneostone": "錾制火成岩",
@@ -77,5 +78,10 @@
   "block.terramity.soul_lamp": "灵魂灯笼",
   "block.terramity.stone_tile_slab": "石头岩瓦台阶",
   "block.terramity.stone_tile_stairs": "石头岩瓦楼梯",
-  "block.terramity.stone_tiles": "石头岩瓦"
+  "block.terramity.stone_tiles": "石头岩瓦",
+  "entity.terramity.blue_fairy": "蓝色仙灵",
+  "entity.terramity.green_fairy": "绿色仙灵",
+  "entity.terramity.pink_fairy": "粉色仙灵",
+  "item.terramity.fairy_dust": "仙灵尘",
+  "subtitles.fairyambient": "仙灵噪声"
 }

@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewery"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    }
+  ],
+  "type": "brewinandchewin:keg_pouring",
+  "fluid": {
+    "amount": 250,
+    "id": "exile_core:beer_barley"
+  },
+  "container": {
+    "count": 1,
+    "id": "brewery:beer_mug"
+  },
+  "output": {
+    "count": 1,
+    "id": "brewery:beer_barley"
+  },
+  "strict": false,
+  "unit": "millibuckets"
+}

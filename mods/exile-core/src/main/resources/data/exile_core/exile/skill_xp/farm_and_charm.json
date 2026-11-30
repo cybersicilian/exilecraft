@@ -1,0 +1,69 @@
+{
+  "skill": "farming",
+  "entries": {
+    "farm_and_charm:barley_crop": {
+      "xp": 3,
+      "calories": 2
+    },
+    "farm_and_charm:corn_crop": {
+      "xp": 3,
+      "calories": 2
+    },
+    "farm_and_charm:lettuce_crop": {
+      "xp": 3,
+      "calories": 2
+    },
+    "farm_and_charm:oat_crop": {
+      "xp": 3,
+      "calories": 2
+    },
+    "farm_and_charm:strawberry_crop": {
+      "xp": 3,
+      "calories": 2
+    },
+    "farm_and_charm:wild_barley": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farm_and_charm:wild_beetroots": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farm_and_charm:wild_carrots": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farm_and_charm:wild_corn": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farm_and_charm:wild_emmer": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farm_and_charm:wild_lettuce": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farm_and_charm:wild_nettle": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farm_and_charm:wild_oat": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farm_and_charm:wild_potatoes": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farm_and_charm:wild_ribwort": {
+      "xp": 2,
+      "calories": 1
+    },
+    "farm_and_charm:wild_strawberries": {
+      "xp": 2,
+      "calories": 1
+    }
+  }
+}

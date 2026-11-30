@@ -98,14 +98,23 @@ Rulings R1-R12 that settled cross-family conflicts are in `WAVE2.md`.
    Blazing tier of that one chain with the same yields as washing. Recommend cut.
 3. **Interiors chairs beside Handcrafted chairs.** Kept because they are Create seats that ride contraptions and
    trains. Option: hide them and leave Create's plain seats for contraptions. Applied: keep.
-4. **Macaw's Paths and Pavings beside Stoneworks' pavers and Chipped's stone variants (#594).** Eleven paving
-   patterns per stone with path, slab and stairs forms, against one paver per stone. Options: keep both (different
-   patterns), or hide Macaw's pavings for Stoneworks'. Applied: keep.
-5. **Macaw's metal candle holders and chandeliers beside Supplementaries' candle holders and rope chandeliers (#594).**
-   Applied: keep both, at the forge. Option: hide Macaw's.
+4. **Macaw's Paths and Pavings beside Stoneworks' pavers (#594). Ruled by Ian, 2026-11-29: Stoneworks' pavers.**
+   A Macaw's paving (block, slab and stairs, every pattern) of a stone Stoneworks paves (andesite, blackstone,
+   deepslate, diorite, granite, sandstone, red sandstone, stone) is hidden for that stone's paver, slab or stairs
+   (`PAVING` in `gen_macaws.py`). Applied by default: pavings of stones Stoneworks lacks (brick, mud brick, cobbled
+   deepslate, mossy stone, cobblestone, mossy cobblestone, dark prismarine) and every path form stay, still looks of
+   the flagstone at the Chipped mason table, since nothing else does their job.
+5. **Macaw's metal candle holders and chandeliers beside Supplementaries' candle holders and rope chandeliers (#594).
+   Ruled by Ian, 2026-11-29: Macaw's.** Supplementaries' candle holders (every colour, soul, ender, cupric, spectacle)
+   are hidden for Macaw's iron candle holder, and its rope chandeliers for Macaw's iron chandelier; their recipes are
+   off and their furniture rows gone. Read as the whole line: Ian named the candle holders, and the line paired the
+   chandeliers with them.
 6. **Macaw's one-way glass beside FramedBlocks' one-way window, and Macaw's street lamps and ceiling lights beside the
-   Light Bulb addon's (#594).** Applied: keep. Options: hide Macaw's one-way glass and pane; hide Macaw's street lamps
-   (the addon's run on Create power).
+   Light Bulb addon's (#594). Ruled by Ian, 2026-11-29: Macaw's for both.** FramedBlocks' framed one-way window is
+   hidden for Macaw's one-way glass. The addon's street lamp and ceiling light panel are hidden for Macaw's classic
+   street lamp and ceiling lights; the rows that pointed at them (Create New Age's lamp post and street light, Create
+   Stats' lights, Oritech's industrial and hanging lights) now point at Macaw's. The addon's industrial lamp stays the
+   pack's powered lamp.
 7. **Macaw's Holidays: seasonal or gated (#570).** Applied: gated like the rest, at the station of its material, by its
    inputs' act (most of it Act 0); nothing is limited to a season.
 
@@ -959,3 +968,59 @@ pack's potions are Exile Core's brews (flasks, draughts and coatings, `BrewItem`
 6. **No Chipped or per-wood variants.** Every rack is a single block in oak planks and stripped oak, and crates are the
    per-wood storage. If per-wood racks are wanted, they come for all the racks at once.
 7. **Act 0**, from planks and sticks at the stump, as the weapon rack is: the clay cauldron makes draughts at Act 0.
+
+## letsdo: the Let's Do set (#579-#584)
+
+The 19 first-party satisfyu mods, added 2026-11-29 at Ian's request. Settled by
+`tools/progression/generators/letsdo/gen_letsdo.py` (calls as data in `rules.py`); notes in `families/letsdo.md`.
+Boot check deferred to #632.
+
+Ian's calls (question cards, 2026-11-29; the wok and cheese as recorded in food items 3 and 4, 9f5b50f5):
+
+1. **Kaleidoscope's wok is the one wok.** Wok & Bowl's wok and bamboo steamer are cut. Its 9 stir-fries become
+   Kaleidoscope wok recipes, and its 6 dumplings, buns and rice dishes become Kaleidoscope steamer recipes, so its
+   dishes stay.
+2. **Brewery's beers and whiskeys are keg recipes.** All 16 ferment in Brewin' and Chewin's keg, each as an Exile
+   Core fluid poured into the mug or a bottle. The three brewing stations (stat tiers, rule 2), brew events, the
+   breathalyzer and the Beer Elemental are cut.
+3. **Expanded Delight's casks are the one cheese.** Meadow's cheese form and rennet are cut. Its cheese wheels and
+   slices merge into the cask's: goat cheese into goat cheese, and every other milk (cow, buffalo, sheep, grain,
+   amethyst, warped) into plain cheese. Its cheese sandwich merges into Expanded Delight's. Its cheese dishes and
+   cheese rack stay.
+4. **Palms are Beachparty's.** Crabber's Delight's palm set merges into Beachparty's, and its palm trees are off.
+
+Defaults (rule 10; say if any should change):
+
+5. **One cooking pot and one board.** The pots, saucepans and roaster of Farm & Charm and Meadow are cut for Farmer's
+   Delight's, and their recipes now cook in it. Plated assemblies are shapeless crafts.
+6. **Farm & Charm keeps its new crops, husbandry, stove (baking), crafting bowl (mixing), mincer and silo (drying).**
+   Its tomato, onion, rice, meat cuts, flour, dough, soil and compost merge into Farmer's Delight's and Create's.
+   Its trough, plow, seeder, cart and fertilizer are cut for the mods that already do those jobs. The sprinkler is
+   Act 3 (#475).
+7. **HerbalBrews keeps steeping**: kettles and teas. Its coffee is Create Cafe's, and its cauldron and flasks are
+   cut for the alchemy bench. Its stove is a hook: hide it once the kettle reads Farmer's Delight heat.
+8. **WilderNature keeps only animals no other mod has.** The nine duplicates spawn at weight 0. Its bounty board,
+   trophies, loot bags and banners are cut for Exile Commons' bounties and the Ledger (rules 4 and 8), and the
+   blunderbuss is cut (rule 6).
+9. **Gear goes, as rule 6 says.** Lucky Lures' rods, nets and dynamite, Camping's backpacks, multitool and grill,
+   and Beachparty's floaties are cut. Sleeping bags and tents stay as loom crafts.
+10. **Lili's Pottery keeps its wheel and kiln for glazed decor.** Whether its kiln should yield to Exile Core's kiln
+    is open in #583. Smoker keeps its one block.
+11. **The wandering gardener is cut.** It has no config, so a spawn hook removes it.
+
+## bestiary: only the creatures this world can hold
+
+Ian (29 Nov 2026): a world's biomes are known when it is generated, so the bestiary omits anything that will never
+spawn in it. Format and rules: `docs/bestiary.md` § "Which creatures a world shows".
+
+1. **The book now lists the unstudied too, as locked rows.** It used to list only studied creatures, which left
+   nothing to omit. Studied creatures come first, then one `???` row for each other creature this world can hold,
+   and the header reads studied of total. Only the count crosses to the client, so the rows give nothing away.
+   Terraria's bestiary is the model. If the rows are too long a scroll, the header count alone can replace them.
+2. **Omit only what is certain.** A page goes only when no possible biome's spawn list or structure's spawn override
+   names the creature and every habitat id is one the game knows but the world lacks. Unknown ids and dimension ids
+   keep the page, so mobs that come from events, conversions, summons and spawners stay, as long as their habitat
+   names their dimension or structure.
+3. **Studied always shows.** A creature met through a spawn egg or a command keeps its page in a world that could
+   not spawn it.
+

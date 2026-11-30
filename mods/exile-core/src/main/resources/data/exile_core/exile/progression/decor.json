@@ -3,7 +3,7 @@
   "entries": [
     {
       "id": "alpinewhispers:fairy_lights",
-      "act": 0,
+      "act": 4,
       "change": "hide"
     },
     {
@@ -76165,10 +76165,7 @@
     {
       "id": "framedblocks:framed_one_way_window",
       "act": 0,
-      "change": "gate",
-      "skill": "construction",
-      "level": 1,
-      "station": "exile:carpentry_bench"
+      "change": "hide"
     },
     {
       "id": "framedblocks:framed_pane",
@@ -82119,34 +82116,34 @@
     {
       "id": "mcwdoors:acacia_bamboo_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_bark_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_barn_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_barn_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_beach_door",
@@ -82156,26 +82153,26 @@
     {
       "id": "mcwdoors:acacia_classic_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_cottage_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_four_panel_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_glass_door",
@@ -82185,42 +82182,42 @@
     {
       "id": "mcwdoors:acacia_japanese2_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_japanese_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_modern_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_mystic_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_nether_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_paper_door",
@@ -82230,74 +82227,74 @@
     {
       "id": "mcwdoors:acacia_stable_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_stable_head_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_swamp_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_waffle_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_western_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:acacia_whispering_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_bark_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_barn_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_barn_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_beach_door",
@@ -82307,26 +82304,26 @@
     {
       "id": "mcwdoors:bamboo_classic_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_cottage_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_four_panel_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_glass_door",
@@ -82336,42 +82333,42 @@
     {
       "id": "mcwdoors:bamboo_japanese2_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_japanese_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_modern_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_mystic_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_nether_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_paper_door",
@@ -82381,90 +82378,90 @@
     {
       "id": "mcwdoors:bamboo_stable_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_stable_head_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_swamp_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_tropical_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_waffle_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_western_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:bamboo_whispering_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_bamboo_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_bark_glass_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_barn_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_barn_glass_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_beach_door",
@@ -82474,26 +82471,26 @@
     {
       "id": "mcwdoors:birch_classic_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_cottage_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_four_panel_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_glass_door",
@@ -82503,130 +82500,130 @@
     {
       "id": "mcwdoors:birch_japanese2_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_japanese_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_modern_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_mystic_door",
-      "act": 4,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_nether_door",
-      "act": 4,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_stable_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_stable_head_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_swamp_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_tropical_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_waffle_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_western_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:birch_whispering_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_bamboo_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_bark_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_barn_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_barn_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_beach_door",
@@ -82636,26 +82633,26 @@
     {
       "id": "mcwdoors:cherry_classic_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_cottage_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_four_panel_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_glass_door",
@@ -82665,42 +82662,42 @@
     {
       "id": "mcwdoors:cherry_japanese2_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_japanese_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_modern_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_mystic_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_nether_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_paper_door",
@@ -82710,82 +82707,82 @@
     {
       "id": "mcwdoors:cherry_stable_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_stable_head_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_swamp_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_tropical_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_waffle_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_western_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:cherry_whispering_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_bamboo_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_barn_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_barn_glass_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_beach_door",
@@ -82795,26 +82792,26 @@
     {
       "id": "mcwdoors:crimson_classic_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_cottage_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_four_panel_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_glass_door",
@@ -82824,42 +82821,42 @@
     {
       "id": "mcwdoors:crimson_japanese2_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_japanese_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_modern_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_mystic_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_nether_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_paper_door",
@@ -82869,98 +82866,98 @@
     {
       "id": "mcwdoors:crimson_stable_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_stable_head_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_stem_glass_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_swamp_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_tropical_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_waffle_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_western_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:crimson_whispering_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_bamboo_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_bark_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_barn_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_barn_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_beach_door",
@@ -82970,26 +82967,26 @@
     {
       "id": "mcwdoors:dark_oak_classic_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_cottage_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_four_panel_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_glass_door",
@@ -82999,42 +82996,42 @@
     {
       "id": "mcwdoors:dark_oak_japanese2_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_japanese_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_modern_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_mystic_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_nether_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_paper_door",
@@ -83044,58 +83041,58 @@
     {
       "id": "mcwdoors:dark_oak_stable_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_stable_head_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_swamp_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_tropical_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_waffle_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_western_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:dark_oak_whispering_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:garage_black_door",
@@ -83156,58 +83153,58 @@
     {
       "id": "mcwdoors:jungle_bamboo_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_bark_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_barn_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_barn_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_classic_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_cottage_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_four_panel_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_glass_door",
@@ -83217,42 +83214,42 @@
     {
       "id": "mcwdoors:jungle_japanese2_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_japanese_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_modern_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_mystic_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_nether_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_paper_door",
@@ -83262,90 +83259,90 @@
     {
       "id": "mcwdoors:jungle_stable_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_stable_head_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_swamp_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_tropical_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_waffle_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_western_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:jungle_whispering_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_bamboo_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_bark_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_barn_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_barn_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_beach_door",
@@ -83355,26 +83352,26 @@
     {
       "id": "mcwdoors:mangrove_classic_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_cottage_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_four_panel_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_glass_door",
@@ -83384,42 +83381,42 @@
     {
       "id": "mcwdoors:mangrove_japanese2_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_japanese_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_modern_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_mystic_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_nether_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_paper_door",
@@ -83429,50 +83426,50 @@
     {
       "id": "mcwdoors:mangrove_stable_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_stable_head_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_tropical_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_waffle_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_western_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:mangrove_whispering_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:metal_door",
@@ -83516,35 +83513,35 @@
     },
     {
       "id": "mcwdoors:oak_bamboo_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_bark_glass_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_barn_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_barn_glass_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_beach_door",
@@ -83553,19 +83550,19 @@
     },
     {
       "id": "mcwdoors:oak_cottage_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_four_panel_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_glass_door",
@@ -83575,42 +83572,42 @@
     {
       "id": "mcwdoors:oak_japanese2_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_japanese_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_modern_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_mystic_door",
-      "act": 4,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_nether_door",
-      "act": 4,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_paper_door",
@@ -83619,59 +83616,59 @@
     },
     {
       "id": "mcwdoors:oak_stable_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_stable_head_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_swamp_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_tropical_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_waffle_door",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_western_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:oak_whispering_door",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:pale_oak_bamboo_door",
@@ -83885,34 +83882,34 @@
     {
       "id": "mcwdoors:spruce_bamboo_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_bark_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_barn_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_barn_glass_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_beach_door",
@@ -83922,18 +83919,18 @@
     {
       "id": "mcwdoors:spruce_classic_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_four_panel_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_glass_door",
@@ -83943,42 +83940,42 @@
     {
       "id": "mcwdoors:spruce_japanese2_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_japanese_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_modern_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_mystic_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_nether_door",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_paper_door",
@@ -83988,58 +83985,58 @@
     {
       "id": "mcwdoors:spruce_stable_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_stable_head_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_swamp_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_tropical_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_waffle_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_western_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:spruce_whispering_door",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:store_door",
@@ -84052,26 +84049,26 @@
     {
       "id": "mcwdoors:warped_bamboo_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_barn_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_barn_glass_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_beach_door",
@@ -84081,26 +84078,26 @@
     {
       "id": "mcwdoors:warped_classic_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_cottage_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_four_panel_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_glass_door",
@@ -84110,42 +84107,42 @@
     {
       "id": "mcwdoors:warped_japanese2_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_japanese_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_modern_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_mystic_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_nether_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_paper_door",
@@ -84155,66 +84152,66 @@
     {
       "id": "mcwdoors:warped_stable_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_stable_head_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_stem_glass_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_swamp_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_tropical_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_waffle_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_western_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:warped_whispering_door",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwdoors:wooden_portcullis",
@@ -84227,10 +84224,10 @@
     {
       "id": "mcwfences:acacia_curved_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:acacia_hedge",
@@ -84240,50 +84237,50 @@
     {
       "id": "mcwfences:acacia_highley_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:acacia_horse_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:acacia_picket_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:acacia_pyramid_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:acacia_stockade_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:acacia_wired_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:acorn_metal_fence",
@@ -84325,66 +84322,63 @@
     {
       "id": "mcwfences:bamboo_curved_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:bamboo_fence",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "mcwfences:bamboo_highley_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:bamboo_horse_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:bamboo_picket_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:bamboo_pyramid_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:bamboo_stockade_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:bamboo_wired_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:bastion_metal_fence",
@@ -84405,10 +84399,10 @@
     {
       "id": "mcwfences:birch_curved_gate",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:birch_hedge",
@@ -84418,50 +84412,50 @@
     {
       "id": "mcwfences:birch_highley_gate",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:birch_horse_fence",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:birch_picket_fence",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:birch_pyramid_gate",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:birch_stockade_fence",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:birch_wired_fence",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:blackstone_brick_railing_gate",
@@ -84506,10 +84500,10 @@
     {
       "id": "mcwfences:cherry_curved_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:cherry_hedge",
@@ -84519,66 +84513,66 @@
     {
       "id": "mcwfences:cherry_highley_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:cherry_horse_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:cherry_picket_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:cherry_pyramid_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:cherry_stockade_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:cherry_wired_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:crimson_curved_gate",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:crimson_highley_gate",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:crimson_horse_fence",
@@ -84599,10 +84593,10 @@
     {
       "id": "mcwfences:crimson_pyramid_gate",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:crimson_stockade_fence",
@@ -84639,10 +84633,10 @@
     {
       "id": "mcwfences:dark_oak_curved_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:dark_oak_hedge",
@@ -84652,50 +84646,50 @@
     {
       "id": "mcwfences:dark_oak_highley_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:dark_oak_horse_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:dark_oak_picket_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:dark_oak_pyramid_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:dark_oak_stockade_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:dark_oak_wired_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:deepslate_brick_grass_topped_wall",
@@ -84873,10 +84867,10 @@
     {
       "id": "mcwfences:jungle_curved_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:jungle_hedge",
@@ -84886,50 +84880,50 @@
     {
       "id": "mcwfences:jungle_highley_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:jungle_horse_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:jungle_picket_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:jungle_pyramid_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:jungle_stockade_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:jungle_wired_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:majestic_metal_fence_gate",
@@ -84942,10 +84936,10 @@
     {
       "id": "mcwfences:mangrove_curved_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:mangrove_hedge",
@@ -84955,50 +84949,50 @@
     {
       "id": "mcwfences:mangrove_highley_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:mangrove_horse_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:mangrove_picket_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:mangrove_pyramid_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:mangrove_stockade_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:mangrove_wired_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:mesh_metal_fence",
@@ -85179,10 +85173,10 @@
     {
       "id": "mcwfences:oak_curved_gate",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:oak_hedge",
@@ -85192,50 +85186,50 @@
     {
       "id": "mcwfences:oak_highley_gate",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:oak_horse_fence",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:oak_picket_fence",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:oak_pyramid_gate",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:oak_stockade_fence",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:oak_wired_fence",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:ornate_metal_fence",
@@ -85472,10 +85466,10 @@
     {
       "id": "mcwfences:spruce_curved_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:spruce_hedge",
@@ -85485,50 +85479,50 @@
     {
       "id": "mcwfences:spruce_highley_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:spruce_horse_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:spruce_picket_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:spruce_pyramid_gate",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:spruce_stockade_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:spruce_wired_fence",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:stone_brick_railing_gate",
@@ -85573,58 +85567,58 @@
     {
       "id": "mcwfences:warped_curved_gate",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:warped_highley_gate",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:warped_horse_fence",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:warped_picket_fence",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:warped_pyramid_gate",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:warped_stockade_fence",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:warped_wired_fence",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwfences:wooden_cheval_de_frise",
@@ -89680,34 +89674,34 @@
     },
     {
       "id": "mcwholidays:blue_candy_cane_block",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:blue_candy_cane_slab",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:blue_candy_cane_slim",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:blue_candy_cane_stairs",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
@@ -90184,16 +90178,13 @@
     },
     {
       "id": "mcwholidays:garland",
-      "act": 1,
-      "change": "keep",
-      "skill": "construction",
-      "level": 5,
-      "station": "exile:workbench"
+      "act": 0,
+      "change": "hide"
     },
     {
       "id": "mcwholidays:garland_blue_lights",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
       "station": "exile:workbench"
@@ -90201,7 +90192,7 @@
     {
       "id": "mcwholidays:garland_colorful_lights",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
       "station": "exile:workbench"
@@ -90209,7 +90200,7 @@
     {
       "id": "mcwholidays:garland_green_lights",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
       "station": "exile:workbench"
@@ -90217,7 +90208,7 @@
     {
       "id": "mcwholidays:garland_orange_lights",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
       "station": "exile:workbench"
@@ -90225,7 +90216,7 @@
     {
       "id": "mcwholidays:garland_purple_lights",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
       "station": "exile:workbench"
@@ -90233,7 +90224,7 @@
     {
       "id": "mcwholidays:garland_red_lights",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
       "station": "exile:workbench"
@@ -90249,7 +90240,7 @@
     {
       "id": "mcwholidays:garland_yellow_lights",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
       "station": "exile:workbench"
@@ -90328,34 +90319,34 @@
     },
     {
       "id": "mcwholidays:green_candy_cane_block",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:green_candy_cane_slab",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:green_candy_cane_slim",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:green_candy_cane_stairs",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
@@ -90709,10 +90700,10 @@
     },
     {
       "id": "mcwholidays:orn_blue_garland",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
@@ -90725,10 +90716,10 @@
     },
     {
       "id": "mcwholidays:orn_golden_garland",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
@@ -90741,10 +90732,10 @@
     },
     {
       "id": "mcwholidays:orn_red_garland",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
@@ -90757,10 +90748,10 @@
     },
     {
       "id": "mcwholidays:orn_silver_garland",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
+      "level": 1,
       "station": "exile:workbench"
     },
     {
@@ -91026,34 +91017,34 @@
     },
     {
       "id": "mcwholidays:red_candy_cane_block",
-      "act": 3,
+      "act": 5,
       "change": "recipe",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:red_candy_cane_slab",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:red_candy_cane_slim",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:red_candy_cane_stairs",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
@@ -91980,34 +91971,34 @@
     },
     {
       "id": "mcwholidays:yellow_candy_cane_block",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:yellow_candy_cane_slab",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:yellow_candy_cane_slim",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
       "id": "mcwholidays:yellow_candy_cane_stairs",
-      "act": 3,
+      "act": 5,
       "change": "keep",
       "skill": "construction",
-      "level": 15,
+      "level": 30,
       "station": "exile:workbench"
     },
     {
@@ -100214,26 +100205,26 @@
     {
       "id": "mcwstairs:acacia_bulk_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:acacia_compact_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:acacia_loft_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:acacia_platform",
@@ -100254,18 +100245,18 @@
     {
       "id": "mcwstairs:acacia_skyline_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:acacia_terrace_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:andesite_balcony",
@@ -100342,26 +100333,26 @@
     {
       "id": "mcwstairs:birch_bulk_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:birch_compact_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:birch_loft_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:birch_platform",
@@ -100382,18 +100373,18 @@
     {
       "id": "mcwstairs:birch_skyline_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:birch_terrace_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:blackstone_balcony",
@@ -100534,26 +100525,26 @@
     {
       "id": "mcwstairs:cherry_bulk_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:cherry_compact_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:cherry_loft_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:cherry_platform",
@@ -100574,18 +100565,18 @@
     {
       "id": "mcwstairs:cherry_skyline_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:cherry_terrace_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:cobbled_deepslate_balcony",
@@ -100726,26 +100717,26 @@
     {
       "id": "mcwstairs:crimson_bulk_stairs",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:crimson_compact_stairs",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:crimson_loft_stairs",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:crimson_platform",
@@ -100766,18 +100757,18 @@
     {
       "id": "mcwstairs:crimson_skyline_stairs",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:crimson_terrace_stairs",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:dark_oak_balcony",
@@ -100790,26 +100781,26 @@
     {
       "id": "mcwstairs:dark_oak_bulk_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:dark_oak_compact_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:dark_oak_loft_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:dark_oak_platform",
@@ -100830,18 +100821,18 @@
     {
       "id": "mcwstairs:dark_oak_skyline_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:dark_oak_terrace_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:deepslate_brick_balcony",
@@ -101046,26 +101037,26 @@
     {
       "id": "mcwstairs:jungle_bulk_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:jungle_compact_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:jungle_loft_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:jungle_platform",
@@ -101086,18 +101077,18 @@
     {
       "id": "mcwstairs:jungle_skyline_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:jungle_terrace_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:mangrove_balcony",
@@ -101110,26 +101101,26 @@
     {
       "id": "mcwstairs:mangrove_bulk_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:mangrove_compact_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:mangrove_loft_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:mangrove_platform",
@@ -101150,18 +101141,18 @@
     {
       "id": "mcwstairs:mangrove_skyline_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:mangrove_terrace_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:mossy_cobblestone_balcony",
@@ -101430,26 +101421,26 @@
     {
       "id": "mcwstairs:oak_bulk_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:oak_compact_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:oak_loft_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:oak_platform",
@@ -101470,18 +101461,18 @@
     {
       "id": "mcwstairs:oak_skyline_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:oak_terrace_stairs",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:prismarine_balcony",
@@ -101814,26 +101805,26 @@
     {
       "id": "mcwstairs:spruce_bulk_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:spruce_compact_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:spruce_loft_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:spruce_platform",
@@ -101854,18 +101845,18 @@
     {
       "id": "mcwstairs:spruce_skyline_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:spruce_terrace_stairs",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:stone_brick_balcony",
@@ -101942,26 +101933,26 @@
     {
       "id": "mcwstairs:warped_bulk_stairs",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:warped_compact_stairs",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:warped_loft_stairs",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:warped_platform",
@@ -101982,42 +101973,42 @@
     {
       "id": "mcwstairs:warped_skyline_stairs",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwstairs:warped_terrace_stairs",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_bamboo_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_bark_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_barn_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_barred_trapdoor",
@@ -102027,26 +102018,26 @@
     {
       "id": "mcwtrpdoors:acacia_barrel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_beach_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_blossom_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_classic_trapdoor",
@@ -102056,90 +102047,90 @@
     {
       "id": "mcwtrpdoors:acacia_cottage_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_four_panel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_glass_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_mystic_trapdoor",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_paper_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_ranch_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_swamp_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_tropical_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:acacia_whispering_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_bark_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_barn_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_barred_trapdoor",
@@ -102149,26 +102140,26 @@
     {
       "id": "mcwtrpdoors:bamboo_barrel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_beach_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_blossom_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_classic_trapdoor",
@@ -102178,98 +102169,98 @@
     {
       "id": "mcwtrpdoors:bamboo_cottage_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_four_panel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_glass_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_mystic_trapdoor",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_paper_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_swamp_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_tropical_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:bamboo_whispering_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_bamboo_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_bark_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_barn_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_barred_trapdoor",
@@ -102279,26 +102270,26 @@
     {
       "id": "mcwtrpdoors:birch_barrel_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_beach_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_blossom_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_classic_trapdoor",
@@ -102307,99 +102298,99 @@
     },
     {
       "id": "mcwtrpdoors:birch_cottage_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_four_panel_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_glass_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_mystic_trapdoor",
-      "act": 4,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_paper_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_ranch_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_swamp_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_tropical_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:birch_whispering_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_bamboo_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_bark_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_barn_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_barred_trapdoor",
@@ -102409,18 +102400,18 @@
     {
       "id": "mcwtrpdoors:cherry_barrel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_beach_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_classic_trapdoor",
@@ -102430,98 +102421,98 @@
     {
       "id": "mcwtrpdoors:cherry_cottage_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_four_panel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_glass_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_mystic_trapdoor",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_paper_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_ranch_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_swamp_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_tropical_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:cherry_whispering_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_bamboo_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_bark_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_barn_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_barred_trapdoor",
@@ -102531,26 +102522,26 @@
     {
       "id": "mcwtrpdoors:crimson_barrel_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_beach_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_blossom_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_classic_trapdoor",
@@ -102560,98 +102551,98 @@
     {
       "id": "mcwtrpdoors:crimson_cottage_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_four_panel_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_glass_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_mystic_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_paper_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_ranch_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_swamp_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_tropical_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:crimson_whispering_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_bamboo_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_bark_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_barn_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_barred_trapdoor",
@@ -102661,26 +102652,26 @@
     {
       "id": "mcwtrpdoors:dark_oak_barrel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_beach_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_blossom_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_classic_trapdoor",
@@ -102690,98 +102681,98 @@
     {
       "id": "mcwtrpdoors:dark_oak_cottage_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_four_panel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_glass_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_mystic_trapdoor",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_paper_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_ranch_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_swamp_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_tropical_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:dark_oak_whispering_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_bamboo_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_bark_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_barn_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_barred_trapdoor",
@@ -102791,26 +102782,26 @@
     {
       "id": "mcwtrpdoors:jungle_barrel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_beach_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_blossom_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_classic_trapdoor",
@@ -102820,98 +102811,98 @@
     {
       "id": "mcwtrpdoors:jungle_cottage_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_four_panel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_glass_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_mystic_trapdoor",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_paper_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_ranch_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_swamp_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_tropical_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:jungle_whispering_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_bamboo_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_bark_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_barn_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_barred_trapdoor",
@@ -102921,26 +102912,26 @@
     {
       "id": "mcwtrpdoors:mangrove_barrel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_beach_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_blossom_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_classic_trapdoor",
@@ -102950,66 +102941,66 @@
     {
       "id": "mcwtrpdoors:mangrove_cottage_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_four_panel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_glass_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_mystic_trapdoor",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_paper_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_ranch_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_tropical_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:mangrove_whispering_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:metal_full_trapdoor",
@@ -103037,27 +103028,27 @@
     },
     {
       "id": "mcwtrpdoors:oak_bamboo_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_bark_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_barn_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_barred_trapdoor",
@@ -103067,106 +103058,106 @@
     {
       "id": "mcwtrpdoors:oak_barrel_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_beach_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_blossom_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_classic_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_cottage_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_four_panel_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_glass_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_mystic_trapdoor",
-      "act": 4,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_paper_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_ranch_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_swamp_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_tropical_trapdoor",
-      "act": 1,
-      "change": "keep",
+      "act": 0,
+      "change": "recipe",
       "skill": "construction",
-      "level": 5,
-      "station": "exile:carpentry_bench"
+      "level": 1,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:oak_whispering_trapdoor",
       "act": 0,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 1,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:print_bamboo",
@@ -103267,26 +103258,26 @@
     {
       "id": "mcwtrpdoors:spruce_bamboo_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_bark_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_barn_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_barred_trapdoor",
@@ -103296,26 +103287,26 @@
     {
       "id": "mcwtrpdoors:spruce_barrel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_beach_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_blossom_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_classic_trapdoor",
@@ -103325,98 +103316,98 @@
     {
       "id": "mcwtrpdoors:spruce_cottage_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_four_panel_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_glass_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_mystic_trapdoor",
-      "act": 4,
-      "change": "keep",
+      "act": 1,
+      "change": "recipe",
       "skill": "construction",
-      "level": 22,
-      "station": "exile:carpentry_bench"
+      "level": 5,
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_paper_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_ranch_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_swamp_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_tropical_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:spruce_whispering_trapdoor",
       "act": 1,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 5,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_bamboo_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_bark_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_barn_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_barred_trapdoor",
@@ -103426,26 +103417,26 @@
     {
       "id": "mcwtrpdoors:warped_barrel_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_beach_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_blossom_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_classic_trapdoor",
@@ -103455,74 +103446,74 @@
     {
       "id": "mcwtrpdoors:warped_cottage_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_four_panel_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_glass_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_mystic_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_paper_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_ranch_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_swamp_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_tropical_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwtrpdoors:warped_whispering_trapdoor",
       "act": 4,
-      "change": "keep",
+      "change": "recipe",
       "skill": "construction",
       "level": 22,
-      "station": "exile:carpentry_bench"
+      "station": "chipped:carpenters_table"
     },
     {
       "id": "mcwwindows:acacia_blinds",
