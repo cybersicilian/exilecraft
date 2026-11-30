@@ -146,10 +146,10 @@ PAST = [
       "Smithing 5 at the forge; brass ingots and sheet (Act 1)", "exile:forge", "summoning", 5, "hook", "core-hook",
       "", "The Bard's Brass horn (combat-classes.md): calls, one blast spends Inspiration on an instant effect. "
       "Copper and iron became brass (brass's role is instruments). Hook #576; trains Performance once #547 lands"),
-    R(P_M, f"{P_M}:lute", "Lute", "item", 4, "Steel strings (Act 4), planks and a stick", "exile:carpentry_bench",
+    R(P_M, f"{P_M}:lute", "Lute", "item", 4, "Steel wire strings (Act 4), planks and a stick", "exile:carpentry_bench",
       "summoning", 22, "hook", "core-hook", "",
       "The Bard's Lute: held songs, the effect lasts while you play. String became steel (the first metal drawn to "
-      "wire; #c:nuggets/steel until a #c:wires/steel exists). Hook #576"),
+      "wire: #c:wires/steel, IE's steel wire, #858). Hook #576"),
     R(P_M, f"{P_M}:flute", "Flute", "item", 0, "A bone and sticks (Act 0)", "", "", "", "keep", "none", "",
       "Pastime instrument: plays songs, no Bard effect (design call, families/pastimes.md)"),
     R(P_M, f"{P_M}:vielle", "Vielle", "item", 0, "Logs, string and a stick (Act 0)", "", "", "", "keep", "none", "",

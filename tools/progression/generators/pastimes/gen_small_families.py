@@ -133,8 +133,8 @@ put(IM + "handpan.json", shaped(["BBB", "CCC"], {"B": BRASS, "C": T("c:plates/br
                                 "immersive_melodies:handpan"))
 put(IM + "triangle.json", shaped([" C ", "C C", "CCC"], {"C": T("c:nuggets/brass")}, "immersive_melodies:triangle"))
 # The Lute (Act 4): steel is the first metal drawn to wire, so steel strings.
-put(IM + "lute.json", shaped(["  I", "PS ", "PP "], {"I": T("c:rods/wooden"), "P": T("minecraft:planks"),
-                                                     "S": T("c:nuggets/steel")}, "immersive_melodies:lute"))
+put(IM + "lute.json", shaped(["I  ", "PS ", "PP "], {"I": I("minecraft:stick"), "P": T("minecraft:planks"),
+                                                     "S": T("c:wires/steel")}, "immersive_melodies:lute"))  # IE's steel wire (#858)
 put(IM + "didgeridoo.json", shaped(["P  ", " PL", "  P"], {"P": T("minecraft:planks"), "L": T("c:dyes/blue")},
                                    "immersive_melodies:didgeridoo"))
 

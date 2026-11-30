@@ -536,7 +536,7 @@ IE_KEEP = [
     (r"stick_aluminum$", 9, RM, "engineering", "Rolled from aluminium on the rolling mill (#797); HV wire's part, so "
      "aluminium's act (Act 9)"),
     (r"wire_steel$", 4, RM, "engineering", "Rolled from a steel plate on the rolling mill (#797); the MV coil's and "
-     "electronic component's part"),
+     "electronic component's part, and the lute's strings (#c:wires/steel, #858)"),
     (r"(hammer|wirecutter|voltmeter|screwdriver)$", 3, WB, "engineering", "IE's tools: form the kept multiblocks, "
      "cut and read wire (not gear, rule 6)"),
     (r"(wirecoil_copper(_ins)?|connector_lv(_relay)?|breaker_switch)$", 3, EB, "engineering",

@@ -106,7 +106,7 @@ lute, when they exist, use the same table.
 
 ## Requests to other families
 
-- **materials**: a `#c:wires/steel` (steel wire) item for the lute's strings and any later stringed part; until
-  then the lute takes `#c:nuggets/steel`.
+- **materials**: a `#c:wires/steel` (steel wire) item for the lute's strings and any later stringed part. Done
+  (#858): IE's steel wire, rolled at Act 4, fills the tag and the lute takes it.
 - **gear**: the trumpet and lute are Bard tools, not weapons (rule 6 doesn't cut them); when Exile Tinkers builds the
   horn and lute, say whether these merge into them.
