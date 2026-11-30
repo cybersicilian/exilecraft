@@ -1,0 +1,16 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "minecraft:armor_stand"
+    },
+    {
+      "item": "ars_nouveau:air_essence"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "arsomega:glyph_overhead"
+  },
+  "type": "ars_nouveau:glyph"
+}

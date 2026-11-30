@@ -2161,3 +2161,10 @@ with `--index` after a mod update). One call per mod; each names the mod's one v
    inscription and brass of mechanisms (material-roles.md), so Ars' own recipes are restored at those ids. The
    recipes it ships for mods the pack lacks (Ars Technica, Create Ages, Starbunclemania) are removed to keep the log
    clean.
+4. **Not Enough Glyphs (#864): glyphs only.** Verb: more glyphs for the same three books, the signature one the
+   contingency (a stored spell that fires when its condition happens). Each glyph keeps its own tier, so its act is its
+   book's (novice 3, apprentice 5, archmage 8), as Ars' glyphs are; the contingencies are held to the archmage book by
+   dragon's breath in their recipe, as Linger and Wall are. Every glyph recipe costs no XP (rule 8). Its recipes'
+   cut gear and emerald become an armour stand, an iron ingot and an item frame (rules 6 and 8). Cut: the Spell Binder
+   (a second spell book), Plow (the hoe's and Harvest's job) and its armour threads (Ars' threads are cut). The wave
+   placed it at Acts 7-8; most of its glyphs are tier I and II, so it fills Acts 3-5 as well as 8.

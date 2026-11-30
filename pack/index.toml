@@ -2148,6 +2148,11 @@ hash = "fd84fcf376910b659fdfbcc2401aa545400b0d7c65834eb2fe22bae3a3c921c2"
 metafile = true
 
 [[files]]
+file = "mods/not-enough-glyphs.pw.toml"
+hash = "f10d0014dc1418e1e2a8766ea65d9ffb21b1f9ab9873db82610b543371ebb03b"
+metafile = true
+
+[[files]]
 file = "mods/ntgl.pw.toml"
 hash = "b98f1d866865c6bf8ee30d1642bfb82cc09bb1946787c1dc7dfa632a3da2fbdb"
 metafile = true

@@ -2,6 +2,35 @@
   "family": "ars",
   "about": "Ars Nouveau's job in the Resonant Art (magic-roots.md) is composed utility: forms, effects and augments combined in a spell book to shape the world, plus the Source jar, the enchanting apparatus (the one assembly station) and the ritual brazier (the one ritual system). Fighting is Iron's, single-item infusion is Botania's pool.",
   "mods": {
+    "not_enough_glyphs": {
+      "name": "Not Enough Glyphs",
+      "subsystems": {
+        "glyphs": {
+          "name": "More glyphs for the same books: filters, propagators, Trail, Feed, Ride, contingencies",
+          "pillar": "magic",
+          "act": 3,
+          "role": "Glyphs scribed into Ars' own books by tier: target filters and propagators from Act 3, the Plane and Trail forms later, and at Act 8 contingencies, a stored spell that fires on its own when its condition happens (a fall, low health, fire, death).",
+          "takes": [
+            {
+              "from": "ars_nouveau:glyphs",
+              "via": "host",
+              "what": "scribed at the scribe's table into the novice, apprentice and archmage books"
+            },
+            {
+              "from": "ars_nouveau:source",
+              "via": "part",
+              "what": "essences in every glyph recipe"
+            },
+            {
+              "from": "minecraft:end",
+              "via": "drop",
+              "what": "dragon's breath gates the contingencies to Act 8"
+            }
+          ],
+          "leaf": "spells the player casts: a verb, not a resource"
+        }
+      }
+    },
     "createarscompact": {
       "name": "Create Ars Nouveau",
       "subsystems": {
