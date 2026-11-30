@@ -5,16 +5,20 @@ import com.cybersicilian.exile_core.data.ActXpTable;
 import com.cybersicilian.exile_core.spellcraft.FallenStars;
 import com.cybersicilian.exile_core.spellcraft.SpellBody;
 import com.cybersicilian.exile_core.spellcraft.Spellcraft;
+import com.cybersicilian.exile_core.spellcraft.StainReaders;
 import com.cybersicilian.exile_core.spellcraft.Stains;
 import io.redspace.ironsspellbooks.api.config.SpellConfigManager;
 import io.redspace.ironsspellbooks.api.events.InscribeSpellEvent;
 import io.redspace.ironsspellbooks.api.events.SpellDamageEvent;
+import io.redspace.ironsspellbooks.api.events.SpellHealEvent;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.SchoolType;
+import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.capabilities.magic.TargetEntityCastData;
 import io.redspace.ironsspellbooks.network.SyncManaPacket;
 import java.util.EnumSet;
 import java.util.Optional;
@@ -24,6 +28,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -49,6 +54,7 @@ public final class IronsSpellcraft {
         Spellcraft.body(new Body());
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onCast);
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onDamage);
+        NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onHeal);
         IronsCards.init();
         NeoForge.EVENT_BUS.addListener(IronsSpellcraft::onInscribe);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) ->
@@ -73,6 +79,7 @@ public final class IronsSpellcraft {
         Optional<School> s = school(e.getSchoolType());
         if (s.isEmpty()) return;
         Spellcraft.mark(e.getEntity(), Set.of(s.get()));
+        e.setManaCost(Math.round(e.getManaCost() * StainReaders.bloodCost(() -> aimedAt(e.getEntity()), s.get())));
         if (e.getCastSource() != CastSource.SPELLBOOK) return;
         Spellcraft.dual(e.getEntity(), Set.of(s.get())).ifPresent(d -> {
             e.setSpellLevel(e.getSpellLevel() + d.extraCircle());
@@ -84,6 +91,24 @@ public final class IronsSpellcraft {
     static void onInscribe(InscribeSpellEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) ActXpTable.award(p, INSCRIBE, null, e.getSpellData().getLevel());
     }
+
+    /** A heal from a spell: the target's stains may forbid it (a Cursed target takes no holy heal). */
+    static void onHeal(SpellHealEvent e) {
+        school(e.getSchoolType()).ifPresent(s -> StainReaders.holyHeal(e.getTargetEntity(), s));
+    }
+
+    /** The creature a caster's spell is aimed at: Iron's targeted cast data, else what the caster looks at. */
+    static LivingEntity aimedAt(LivingEntity caster) {
+        if (caster instanceof ServerPlayer p
+                && MagicData.getPlayerMagicData(p).getAdditionalCastData() instanceof TargetEntityCastData t) {
+            LivingEntity target = t.getTarget(p.serverLevel());
+            if (target != null) return target;
+        }
+        return Utils.raycastForEntity(caster.level(), caster, AIM_RANGE, true) instanceof EntityHitResult hit
+                && hit.getEntity() instanceof LivingEntity l ? l : null;
+    }
+
+    private static final float AIM_RANGE = 32f;
 
     /** A hit: mana sickness and a divided cast's strength, then the target's stains react with the spell's school. */
     static void onDamage(SpellDamageEvent e) {
@@ -114,6 +139,21 @@ public final class IronsSpellcraft {
         @Override
         public double power(LivingEntity caster, School school) {
             if (!caster.getAttributes().hasAttribute(AttributeRegistry.SPELL_POWER)) return 1;
+            if (caster instanceof ServerPlayer p && com.cybersicilian.exile_core.alchemy.AlchemyEffects.level(p, ATTUNE) > 0) {
+                double best = 0;   // the attune draught (#718): every school counts as your strongest
+                for (School s : School.values()) best = Math.max(best, schoolPower(caster, s));
+                return best;
+            }
+            double arcane = caster instanceof ServerPlayer p ? com.cybersicilian.exile_core.alchemy.AlchemyEffects.level(p, ARCANE) : 0;
+            return schoolPower(caster, school) * (1 + ARCANE_PER_GRADE * arcane);   // the arcane flask (#86)
+        }
+
+        private static final String ARCANE = "arcane";
+        private static final double ARCANE_PER_GRADE = 0.15;
+
+        private static final String ATTUNE = "attune_draught";
+
+        private static double schoolPower(LivingEntity caster, School school) {
             SchoolType t = type(school);
             return caster.getAttributeValue(AttributeRegistry.SPELL_POWER) * (t == null ? 1 : t.getPowerFor(caster));
         }

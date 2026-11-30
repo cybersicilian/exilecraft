@@ -15,14 +15,12 @@
     {
       "tag": "c:dusts/cinnamon"
     },
-    {
-      "item": "minecraft:glass_bottle"
-    },
+    [],
     []
   ],
   "result": {
-    "count": 1,
-    "id": "culturaldelights:butterbeer"
+    "amount": 250,
+    "id": "exile_core:butterbeer"
   },
   "temperature": 4,
   "unit": "millibuckets",

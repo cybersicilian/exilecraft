@@ -8,7 +8,11 @@ import com.cybersicilian.exile_tinkers.forge.ForgedTools;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
+import com.cybersicilian.exile.rules.gunsmithing.GunForm;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.Item;
@@ -26,18 +30,34 @@ import slimeknights.tconstruct.tools.stats.HeadMaterialStats;
  * the gun's numbers through {@link #scale()} ({@link GunStats}), so two guns of one kind never share their numbers.
  */
 public record GunBuild(Piece barrel, Piece lock, Piece stock, ForgeQuality fit, ForgeQuality grade) {
-    /** One part: its Tinkers material ({@code tconstruct:steel}, or a variant) and its grade. */
-    public record Piece(String material, ForgeQuality grade) {
+    /**
+     * One part: its Tinkers material ({@code tconstruct:steel}, or a variant), its grade and its form
+     * ({@link GunForms}), if it was made to one.
+     */
+    public record Piece(String material, ForgeQuality grade, Optional<ResourceLocation> form) {
         public static final Codec<Piece> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("material").forGetter(Piece::material),
-                Forged.QUALITY.fieldOf("grade").forGetter(Piece::grade)
+                Forged.QUALITY.fieldOf("grade").forGetter(Piece::grade),
+                ResourceLocation.CODEC.optionalFieldOf("form").forGetter(Piece::form)
         ).apply(i, Piece::new));
         public static final StreamCodec<ByteBuf, Piece> STREAM = StreamCodec.composite(
-                ByteBufCodecs.STRING_UTF8, Piece::material, Forged.QUALITY_STREAM, Piece::grade, Piece::new);
+                ByteBufCodecs.STRING_UTF8, Piece::material, Forged.QUALITY_STREAM, Piece::grade,
+                ByteBufCodecs.optional(ResourceLocation.STREAM_CODEC), Piece::form, Piece::new);
+
+        /** A part made to no form. */
+        public Piece(String material, ForgeQuality grade) {
+            this(material, grade, Optional.empty());
+        }
 
         static Piece of(ItemStack part) {
             return new Piece(IMaterialItem.getMaterialFromStack(part).toString(),
-                    ForgedTools.grades(List.of(part)).getFirst());
+                    ForgedTools.grades(List.of(part)).getFirst(),
+                    Optional.ofNullable(part.get(Gunsmith.GUN_FORM.get())));
+        }
+
+        /** The form's data, if the part has a form that is still loaded. */
+        public Optional<GunForms.Spec> spec() {
+            return form.flatMap(GunForms::byId);
         }
 
         public MaterialId materialId() {
@@ -73,6 +93,32 @@ public record GunBuild(Piece barrel, Piece lock, Piece stock, ForgeQuality fit, 
                 .map(h -> new GunStats.Stock(h.meleeSpeed(), h.durability()))
                 .orElse(GunStats.Stock.PLAIN);
         return GunStats.of(bore, lock.grade(), grip, grade);
+    }
+
+    /** The parts in plan order: barrel, lock, stock. */
+    public List<Piece> pieces() {
+        return List.of(barrel, lock, stock);
+    }
+
+    /** Every effect the parts' forms bring. */
+    public List<GunForm.Effect> effects() {
+        List<GunForm.Effect> out = new ArrayList<>();
+        pieces().forEach(p -> p.spec().ifPresent(s -> out.addAll(s.effects())));
+        return out;
+    }
+
+    /** The gun's maker: its lock's form, when that form is a house. */
+    public Optional<GunForms.Spec> house() {
+        return lock.spec().filter(GunForms.Spec::house);
+    }
+
+    /** The first relic part, barrel to stock. */
+    public Optional<GunForms.Spec> relic() {
+        return pieces().stream().flatMap(p -> p.spec().stream()).filter(GunForms.Spec::relic).findFirst();
+    }
+
+    public GunForm.Rarity rarity() {
+        return GunForm.Rarity.of(grade.ordinal(), relic().isPresent());
     }
 
     /** The parts a gun is built from, by the order a gun plan lays them. */

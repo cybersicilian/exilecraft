@@ -60,6 +60,7 @@ ghoul 2 m minecraft:overworld
 droul 3 m minecraft:overworld
 quake 3 m minecraft:overworld
 spectre 3 m species:spectralibur_chamber
+fracture 2 c minecraft:overworld
 wicked 2 m minecraft:overworld
 bewereager 2 m minecraft:overworld
 cliff_hanger 1 m minecraft:overworld
@@ -264,14 +265,15 @@ PLACES = [
 ]
 
 # Whole files the family replaces: (ledger id, kind, act, gate, change, replaced_by, notes, {data path: body}).
-_OFF_ORE = {"_comment": "Fauna family: limpet ore shells are a renewable ore source (finite early, rule 5; no emeralds, "
-                        "rule 8). An item from a mod that isn't loaded makes Species skip the entry.",
+_OFF_ORE = {"_comment": "Fauna family: limpet ore shells are a renewable ore source (finite early, rule 5), so every one is "
+                        "off and limpets keep plain shells (#644). An item from a mod that isn't loaded makes Species "
+                        "skip the entry.",
             "id": "species:off", "item": "exile_off:none", "block": "exile_off:none", "spawnWeight": 1}
 _LIMPET_ORES = ["amethyst/amethyst", "coal/coal_16_30", "coal/coal_16_30_mountain", "coal/coal_30_64_mountain",
                 "coal/coal_above_30", "coal/coal_above_64_mountain", "coal/coal_below_16", "diamond/diamond",
                 "emerald/emerald_16_30", "emerald/emerald_16_30_mountain", "emerald/emerald_30_64_mountain",
                 "emerald/emerald_above_64_mountain", "lapis/lapis_16_30", "lapis/lapis_16_30_mountain",
-                "lapis/lapis_30_64_mountain", "lapis/lapis_above_30", "lapis/lapis_below_16"]
+                "lapis/lapis_30_64_mountain", "lapis/lapis_above_30", "lapis/lapis_below_16", "uranium/uranium"]
 
 
 def _island(spawns, attempts=4):
@@ -281,7 +283,7 @@ def _island(spawns, attempts=4):
 
 OVERRIDES = [
     ("mechanic:species:limpet_ores", "mechanic", 1, "Limpets under the overworld", "worldgen", "",
-     "Ore shells off: limpets keep plain shells. Design call: back at Act 7 through a hook",
+     "Ore shells off for good: limpets keep plain shells. Act 7's renewable ores are Mystical Agriculture's crops (#644)",
      {f"species/gameplay/limpet_ores/{p}.json": _OFF_ORE for p in _LIMPET_ORES}),
     ("loot:spawn:blocks/unstable_heliostone", "loot", 3, "Volcano eruptions", "loot", "",
      "Raw ores and diamonds removed: sunstone offerings would make volcanoes an endless ore source",
@@ -305,9 +307,17 @@ OVERRIDES = [
 ]
 
 # Loot of these namespaces: emeralds become copper coins (rule 8), XP bottles and vanilla gear leave (rules 6 and 8).
-LOOT_SWAP_NAMESPACES = ("spawn", "species", "mobs_of_mythology")
+# Every fauna mod's own loot (mob drops, gameplay tables, rewards), wave 1's mods too (#644); structure chests are
+# structure_loot.py's.
+LOOT_SWAP_NAMESPACES = ("spawn", "species", "mobs_of_mythology", "alexsmobs", "naturalist", "friendsandfoes",
+                        "enderzoology", "endermanoverhaul", "creeperoverhaul", "variantsandventures")
+_VANILLA_GEAR = [f"minecraft:{m}_{p}" for m in ("wooden", "stone", "iron", "golden", "diamond", "netherite")
+                 for p in ("sword", "axe", "pickaxe", "shovel", "hoe")] + \
+                [f"minecraft:{m}_{p}" for m in ("leather", "chainmail", "iron", "golden", "diamond", "netherite")
+                 for p in ("helmet", "chestplate", "leggings", "boots")] + \
+                ["minecraft:bow", "minecraft:crossbow", "minecraft:trident", "minecraft:shield", "minecraft:mace"]
 LOOT_SWAP = {"minecraft:emerald": "exile_commons:copper_coin", "minecraft:experience_bottle": None,
-             "minecraft:golden_shovel": None, "minecraft:iron_shovel": None}
+             **{g: None for g in _VANILLA_GEAR}}
 
 # Food: (calories, carbs, protein, fat, vitamins, tier, group, poison), scaled to vanilla's and Farmer's Delight's rows.
 _RAW_MEAT = lambda kcal, p, f, poison=0.1: (kcal, 0, p, f, 0, "raw", "raw_meat", poison)
@@ -334,9 +344,10 @@ FOODS = {
         "roasted_sunflower_seeds": (140, 2, 4, 8, 2, "campfire", "cooked", 0),
     },
     "species": {
-        "ghoul_tongue": (80, 0, 4, 1, 0, "raw", "never", 0.8),
-        "cracked_wraptor_egg": _COOKED(300, 12, 8, 2),
-        "birtday_cake_slice": (200, 4, 1, 2, 0, "cooked", "cooked", 0),
+        "ghoul_tongue": (90, 0, 4, 1, 0, "raw", "never", 0.8),
+        "cracked_wraptor_egg": (320, 2, 14, 10, 2, "raw", "raw_meat", 0.2),
+        "birtday_cake_slice": (220, 5, 2, 2, 0, "complex", "bread", 0, {"variety": "cake_slice"}),
+        "monster_meal": (120, 0, 5, 3, 0, "raw", "never", 0.5),
     },
     "mobs_of_mythology": {
         "chupacabra_meat": _RAW_MEAT(240, 10, 5), "cooked_chupacabra_meat": _COOKED(360, 14, 7),

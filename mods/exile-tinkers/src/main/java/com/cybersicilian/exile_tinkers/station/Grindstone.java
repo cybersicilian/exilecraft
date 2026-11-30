@@ -3,10 +3,14 @@ package com.cybersicilian.exile_tinkers.station;
 import com.cybersicilian.exile.rules.Skill;
 import com.cybersicilian.exile_core.data.ExileXp;
 import com.cybersicilian.exile_core.cue.Cue;
+import com.cybersicilian.exile_core.work.Step;
+import com.cybersicilian.exile_core.work.Workable;
+import com.cybersicilian.exile_core.work.Worker;
 import com.cybersicilian.exile_core.worktop.Worktop;
 import com.cybersicilian.exile_tinkers.ExileTinkers;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,6 +39,9 @@ import slimeknights.tconstruct.library.tools.part.IToolPart;
  * {@link #CRANKS} it comes apart into its parts, each of its own material. Modifiers are lost, and a broken piece
  * loses its first part (the head, the part that broke). Trains Smithing. Sneaking with an empty hand takes the piece
  * back. The vanilla disenchanting screen never opens: enchanting is the Apothic-Tinkers bridge.
+ *
+ * <p>A townsperson works it through {@link #WORK} (docs/station-work.md, #692): a piece from its in crate onto the
+ * wheel, cranks, and the parts off the wheel into its out crate.
  */
 @EventBusSubscriber(modid = ExileTinkers.MODID)
 public final class Grindstone {
@@ -65,14 +72,52 @@ public final class Grindstone {
         if (!held.isEmpty()) {
             Bench.handBack(player, Worktop.place(level, pos, WHEEL, held.split(1), new Vector3f()));
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.8F, 0.8F);
+        } else if (Bench.gatherOutput(level, pos, player)) {
+            Cue.took(level, pos);
         } else if (Worktop.get(level, pos, WHEEL).isEmpty()) {
             if (player instanceof ServerPlayer server) Cue.no(server, pos);
         } else if (player.isSecondaryUseActive()) {
             Bench.handBack(player, Worktop.take(level, pos, WHEEL));
-        } else {
-            crank(level, pos, player);
+        } else if (player instanceof ServerPlayer server) {
+            crank(level, pos, Worker.of(server));
         }
     }
+
+    /** The grindstone's verbs for a worker: a piece onto the wheel, cranks, the parts off. */
+    static final Workable WORK = new Workable() {
+        @Override
+        public Step next(ServerLevel level, BlockPos pos) {
+            Optional<Worktop.Placed> out = Bench.output(level, pos);
+            if (out.isPresent()) return new Step.Take(out.get().stack());
+            if (Worktop.get(level, pos, WHEEL).isEmpty()) return Step.Load.of("piece", Grindstone::salvageable);
+            return Step.Stroke.bareHanded();
+        }
+
+        @Override
+        public boolean offer(ServerLevel level, BlockPos pos, ItemStack held, Worker who) {
+            if (!salvageable(held) || !Worktop.get(level, pos, WHEEL).isEmpty()) return false;
+            ItemStack one = held.copyWithCount(1);
+            if (who.spends()) held.shrink(1);
+            Worktop.place(level, pos, WHEEL, one, new Vector3f());
+            level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.8F, 0.8F);
+            return true;
+        }
+
+        @Override
+        public boolean stroke(ServerLevel level, BlockPos pos, ItemStack tool, Worker who) {
+            return crank(level, pos, who);
+        }
+
+        @Override
+        public ItemStack take(ServerLevel level, BlockPos pos, Worker who) {
+            return Bench.takeOutput(level, pos);
+        }
+
+        @Override
+        public Optional<Skill> skill() {
+            return Optional.of(Skill.SMITHING);
+        }
+    };
 
     /** A single Tinkers piece built from parts: ammo and other stacking tools would come apart into more than went in. */
     static boolean salvageable(ItemStack stack) {
@@ -98,11 +143,12 @@ public final class Grindstone {
         return out;
     }
 
-    private static void crank(ServerLevel level, BlockPos pos, Player player) {
+    /** One turn of the wheel; false when there is nothing on it. */
+    private static boolean crank(ServerLevel level, BlockPos pos, Worker who) {
         int done = Worktop.work(level, pos, WHEEL, 1);
         ItemStack piece = Worktop.get(level, pos, WHEEL);
         if (piece.isEmpty()) {
-            return;
+            return false;
         }
         double x = pos.getX() + 0.5;
         double y = pos.getY() + 1.0;
@@ -112,15 +158,14 @@ public final class Grindstone {
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 6, 0.2, 0.05, 0.2, 0.15);
         level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, piece), x, y, z, 3, 0.15, 0.05, 0.15, 0.05);
         if (done < CRANKS) {
-            if (player instanceof ServerPlayer server) Cue.glance(server, pos, Cue.Gauge.PROGRESS, (double) done / CRANKS, piece);
-            return;
+            who.cue(p -> Cue.glance(p, pos, Cue.Gauge.PROGRESS, (double) done / CRANKS, piece));
+            return true;
         }
         ItemStack taken = Worktop.take(level, pos, WHEEL);
-        salvage(taken).forEach(part -> Bench.pop(level, pos, part));
+        Bench.deliver(level, pos, who, salvage(taken));
         level.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8F, 0.9F);
         Cue.done(level, pos);
-        if (player instanceof ServerPlayer server) {
-            ExileXp.award(server, Skill.SMITHING, XP_PER_SALVAGE);
-        }
+        who.asPlayer().ifPresent(p -> ExileXp.award(p, Skill.SMITHING, XP_PER_SALVAGE));
+        return true;
     }
 }

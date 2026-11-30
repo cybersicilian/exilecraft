@@ -1,0 +1,14 @@
+{
+  "_comment": "Blocks that stop radiation three times as well as stone (RadiationDose; water counts too, by its fluid).",
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:storage_blocks/lead",
+      "required": false
+    },
+    {
+      "id": "#c:concretes",
+      "required": false
+    }
+  ]
+}

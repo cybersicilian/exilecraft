@@ -182,6 +182,8 @@ with everything except Immersive Portals, and run 9 showed Immersive Portals boo
   by `neoforge:false` overrides at their own ids in `datapacks/exile-progression` (createdeco placard, Misc and
   Things' two, Create Cafe's three, Every Compat's five Dynamic Trees hedges, Create's AE2 fluix milling), so the
   broken files are never parsed; none of them ever loaded. Our own overrides that failed then (Create's campfire bread, the two backpacks) named Exile items the
+  before parsing by `datapacks/exile-progression/data/exile_core/exile/recipe_rules/boot_errors.json`; none of them
+  ever loaded. Our own overrides that failed then (Create's campfire bread, the two backpacks) named Exile items the
   install lacked at the time. The coin errors in that log (`exile_commons:*_coin` in our loot tables, about 140) were
   the same: Commons wasn't installed. The loot tables for blocks Design n' Decor (256), Steam 'n' Rails (243),
   Connected (16), Encased (9), ExtendedAE and Better Motors (1 each) don't register stay as log noise: no such block
@@ -214,6 +216,9 @@ Rain and Sound Physics Remastered are the two to watch.
 | 3D Skin Layers | client | under 1% with up to eight friends in view | |
 | FancyMenu, Drippy Loading Screen | client | none in a world; a second or two of launch and some memory | |
 | CreativeCore, Konkrete, Melody | client | libraries | |
+| Fast Item Frames | both | a gain where frames crowd (museums, shops): a placed frame is a block with a baked model, not an entity drawn each frame | defaults |
+| Better Clouds | client | a few percent of GPU time: clouds drawn as instanced geometry, replacing vanilla's own cloud pass (Sodium's cloud renderer steps aside) | defaults: cloud distance a factor of view distance, so it shrinks with the 12-chunk budget |
+| Create: Train Perspective | client | none to speak of: one camera transform a frame while riding a train, nothing otherwise | defaults |
 
 ## Every Compat coverage (#88)
 

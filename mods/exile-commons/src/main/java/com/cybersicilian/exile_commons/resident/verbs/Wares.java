@@ -19,7 +19,7 @@ public final class Wares {
     public static ItemStack stack(ServerLevel level, ResidentDefinition.Ware ware) {
         Item item = BuiltInRegistries.ITEM.getOptional(ware.item()).orElse(Items.AIR);
         if (item == Items.AIR) return ItemStack.EMPTY;
-        ItemStack stack = new ItemStack(item, Math.max(1, ware.count()));
+        ItemStack stack = com.cybersicilian.exile_core.gear.Wares.make(item, Math.max(1, ware.count())); // made whole
         ware.components().flatMap(json -> DataComponentPatch.CODEC
                 .parse(RegistryOps.create(JsonOps.INSTANCE, level.registryAccess()), json).result())
                 .ifPresent(stack::applyComponents);

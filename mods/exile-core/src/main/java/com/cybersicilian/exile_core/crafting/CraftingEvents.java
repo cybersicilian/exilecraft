@@ -69,6 +69,7 @@ public final class CraftingEvents {
         if (sneak && !held.isEmpty()) return; // placing a block against the stump's side
         claim(event);
         if (!(player instanceof ServerPlayer sp) || !(level.getBlockEntity(pos) instanceof CraftingStumpBlockEntity stump)) return;
+        if (StumpWork.gather(sp, stump)) return;   // a worker's finished craft, waiting for its out crate
         if (!stump.result().isEmpty()) stump.craft(sp, sneak);
         else if (sneak && stump.gridEmpty() && stump.last() != null) stump.craft(sp, true); // another batch of the last recipe
         else RecipeRack.open(sp, stump);

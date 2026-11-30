@@ -164,7 +164,7 @@ EXPLICIT_OFF = [
         "potato", "cactus_and_slime/cactus_from_slime_ball", "cactus_and_slime/slime_ball_from_cactus"]],
     # endless ore before Act 8 (rule 7); emeralds are not in the pack
     "mana_infusion/conjuration/coal", "mana_infusion/conjuration/redstone", "mana_infusion/conjuration/quartz",
-    "mana_infusion/conjuration/glowstone_dust", "orechid/emerald_ore", "orechid/deepslate_emerald_ore",
+    "mana_infusion/conjuration/glowstone_dust", 
     "runic_altar/player_head",
 ]
 OFF_PREFIX = ["runic_altar/", "elven_trade/", "terrestrial_agglomeration_plate/", "brew/",

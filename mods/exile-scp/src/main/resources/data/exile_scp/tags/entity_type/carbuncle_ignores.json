@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "exile_legends:rat",
+      "required": false
+    },
+    "exile_scp:composer"
+  ]
+}

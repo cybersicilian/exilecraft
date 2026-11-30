@@ -13,6 +13,7 @@
     "createaddition:charging/electrify_gold_wire",
     "createaddition:compacting/biomass_pellet",
     "createaddition:compacting/seed_oil",
+    "createaddition:compat/ae2/charged_certus_quartz",
     "createaddition:compat/mekanism/*",
     "createaddition:compat/tconstruct/*",
     "createaddition:compat/thermal/*",

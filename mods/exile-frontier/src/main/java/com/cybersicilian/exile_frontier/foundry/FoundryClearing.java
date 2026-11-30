@@ -22,12 +22,16 @@ import org.jetbrains.annotations.Nullable;
 public final class FoundryClearing {
     /** Chunks out from the center, on either axis: 32 chunks is 512 blocks. */
     public static final int RADIUS = 32;
+    /** Keep structure starts away from the Nether landing as well. */
+    public static final int LANDING_RADIUS = 3;
     public static final TagKey<Structure> ALLOWED =
             TagKey.create(Registries.STRUCTURE, ExileFrontier.id("allowed_near_foundry"));
 
     /** The overworld's generator, recorded as the level loads (before its spawn chunks generate). */
     @Nullable
     private static volatile ChunkGenerator overworld;
+    @Nullable
+    private static volatile ChunkGenerator nether;
 
     private FoundryClearing() {
     }
@@ -36,6 +40,8 @@ public final class FoundryClearing {
     public static void levelLoaded(LevelEvent.Load event) {
         if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
             overworld = level.getChunkSource().getGenerator();
+        } else if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.NETHER) {
+            nether = level.getChunkSource().getGenerator();
         }
     }
 
@@ -43,11 +49,14 @@ public final class FoundryClearing {
     public static void levelUnloaded(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
             overworld = null;
+        } else if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.NETHER) {
+            nether = null;
         }
     }
 
     public static boolean refuses(ChunkGenerator generator, Holder<Structure> structure, ChunkPos chunk) {
-        return generator == overworld && inside(chunk) && !structure.is(ALLOWED);
+        return (generator == overworld && inside(chunk) && !structure.is(ALLOWED))
+                || (generator == nether && Math.abs(chunk.x) <= LANDING_RADIUS && Math.abs(chunk.z) <= LANDING_RADIUS);
     }
 
     static boolean inside(ChunkPos chunk) {

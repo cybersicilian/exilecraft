@@ -131,16 +131,6 @@
     "tier": "campfire",
     "group": "cooked"
   },
-  "naturalist:morsel": {
-    "calories": 60,
-    "carbs": 0,
-    "protein": 2,
-    "fat": 1,
-    "vitamins": 0,
-    "tier": "raw",
-    "group": "raw_meat",
-    "poison": 0.2
-  },
   "naturalist:cooked_duck": {
     "calories": 360,
     "carbs": 0,
@@ -244,6 +234,16 @@
     "tier": "raw",
     "group": "raw_meat",
     "poison": 0.1
+  },
+  "naturalist:morsel": {
+    "calories": 60,
+    "carbs": 0,
+    "protein": 2,
+    "fat": 1,
+    "vitamins": 0,
+    "tier": "raw",
+    "group": "raw_meat",
+    "poison": 0.2
   },
   "naturalist:piranha": {
     "calories": 140,

@@ -1,0 +1,79 @@
+{
+  "skill": "hugging",
+  "area": "odd",
+  "discovered": "New skill: Hugging. Consent confirmed. Carry on.",
+  "trained_by": "hugging another player (sneak-use, empty hand), once per pair per hour.",
+  "stations": "None",
+  "root": {
+    "name": "Hugging",
+    "text": "Free: names Hugging as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "hugging.healing_hugs",
+      "at99": 0.5,
+      "text": "healing from hugs"
+    },
+    {
+      "stat": "hugging.hugged_friend_regains",
+      "at99": 0.3,
+      "text": "a hugged friend regains stamina faster for a minute"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Warm Hug: a hug clears chill"
+    },
+    {
+      "level": 45,
+      "text": "Pat on the Back: a pat clears nausea, and Drunk drops to Tipsy"
+    },
+    {
+      "level": 70,
+      "text": "Pick Me Up: lift a downed friend and carry them"
+    },
+    {
+      "level": 99,
+      "text": "Group Hug: everyone in one hug shares the best table effect among them"
+    }
+  ],
+  "branches": [
+    {
+      "id": "embrace",
+      "name": "Embrace",
+      "nodes": [
+        {
+          "id": "bear_hug",
+          "name": "Bear Hug",
+          "text": "hug a foe and hold it for two seconds",
+          "level": 15
+        },
+        {
+          "id": "long_embrace",
+          "name": "Long Embrace",
+          "text": "a long hug heals a limb",
+          "level": 30
+        },
+        {
+          "id": "pep_talk",
+          "name": "Pep Talk",
+          "text": "a hug refills a friend's stamina",
+          "level": 50
+        },
+        {
+          "id": "shoulder_to_cry_on",
+          "name": "Shoulder to Cry On",
+          "text": "a hug clears fear and quiets a friend's wound pain for a minute",
+          "level": 70
+        },
+        {
+          "id": "don_t_let_go",
+          "name": "Don't Let Go",
+          "text": "hold a friend's hand: if one of you falls, the other catches them",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

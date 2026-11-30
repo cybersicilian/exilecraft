@@ -30,11 +30,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class GemSetting implements ItemFitter {
     public static final GemSetting INSTANCE = new GemSetting();
-    /**
-     * The skill setting and prying train and read. TODO(#548): Gemcutting is not a skill in code yet; until it is,
-     * Arcana stands in (it holds Socketwright, which #548 moves to Gemcutting). Swap this one constant.
-     */
-    public static final Skill GEMCUTTING = Skill.ARCANA;
+    /** The skill setting and prying train and read (Socketwright moved to Gemcutting, #548). */
+    public static final Skill GEMCUTTING = Skill.GEMCUTTING;
     /** The Gemcutting level from which a pried gem comes out whole: the skill's fixed unlock. */
     public static final int WHOLE_PRY_LEVEL = 20;
     /** Sockets a Sigil of Socketing can bring an item to: Apotheosis's own cap (its {@code sigil_add_sockets}). */

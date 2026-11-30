@@ -97,7 +97,8 @@ Each: title line, then what, why, where, done when.
 4. **Inscription refuses a school before its act**
    What: the inscription table won't bind a scroll whose school opens after the player's act. Why: loot boss scrolls
    (the Lich's blood spells at Act 4) can reach a player early; casting once is fine, binding is not. Where: Core hook on
-   Iron's inscription (#89). Done when an early fire scroll casts but won't bind.
+   Iron's inscription (#89). Done when an early fire scroll casts but won't bind. **Done** (#121): `CircleGate.mayBind`
+   reads the school's act against the player's act (the Ledger's leads); GameTest `ironsFireScrollWontBindBeforeItsAct`.
 5. **Channeling and Arcana XP from Iron's Spells**
    What: casting trains Channeling; writing scrolls and inscribing trains Arcana. Why: nothing trains them yet
    (docs/wiring.md). Where: Exile Core compat on Iron's cast and inscribe events (#99). Done when each action pays XP.

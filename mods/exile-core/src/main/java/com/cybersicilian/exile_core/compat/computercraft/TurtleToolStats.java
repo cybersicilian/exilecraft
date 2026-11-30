@@ -18,7 +18,8 @@ import net.minecraft.world.item.ItemStack;
  * upgrades set the multiplier to 1. CC's own upgrades (diamond tools, which the pack cuts) keep CC's numbers.
  */
 public final class TurtleToolStats {
-    /** Tools whose stats a turtle uses: data/exile_core/tags/item/turtle_tools.json, one sub-tag per job. */
+    /** Tools whose stats a turtle uses, one sub-tag per job; the exile-progression data pack fills it beside its
+     *  Tinkers turtle upgrades (tools/progression/generators/computers). Empty without the pack: CC's numbers. */
     public static final TagKey<Item> TOOLS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "turtle_tools"));
 
     private TurtleToolStats() {}

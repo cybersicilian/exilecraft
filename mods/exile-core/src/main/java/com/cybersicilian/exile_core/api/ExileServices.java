@@ -13,6 +13,7 @@ public final class ExileServices {
     private static volatile TrophyWards trophyWards = TrophyWards.NONE;
     private static volatile MultiblockAccess multiblocks = MultiblockAccess.NONE;
     private static volatile PollutionAccess pollution = PollutionAccess.NONE;
+    private static volatile CropTraits cropTraits = CropTraits.NONE;
 
     private ExileServices() {}
 
@@ -47,6 +48,14 @@ public final class ExileServices {
     /** Set by Exile Core's pollution system (#16); null turns it back to {@link PollutionAccess#NONE}. */
     public static void installPollution(PollutionAccess p) {
         pollution = p == null ? PollutionAccess.NONE : p;
+    }
+
+    /** A planted crop's own traits (#54); {@link CropTraits#NONE} until Exile Genomics installs its genes. */
+    public static CropTraits cropTraits() { return cropTraits; }
+
+    /** Exile Genomics calls this once at construction; null turns it back to {@link CropTraits#NONE}. */
+    public static void installCropTraits(CropTraits t) {
+        cropTraits = t == null ? CropTraits.NONE : t;
     }
 
     /** Sets the judge; null or {@link JudgeService#NONE} turns it off. Exile Core's JevSetup calls it on server start and stop (#62). */

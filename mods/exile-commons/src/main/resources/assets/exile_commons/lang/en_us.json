@@ -1,4 +1,5 @@
 {
+  "block.exile_commons.market_stall": "Market Stall",
   "entity.exile_commons.townsperson": "Townsperson",
   "item.exile_commons.copper_coin": "Copper Coin",
   "item.exile_commons.silver_coin": "Silver Coin",
@@ -26,6 +27,7 @@
   "command.exile_commons.updated": "Town updated.",
   "command.exile_commons.bad_value": "That isn't a known value.",
   "command.exile_commons.info.head": "%s, a %s of %s. Mood %s. Treasury %s. Free bedrooms: %s.",
+  "command.exile_commons.info.rooms": "Rooms: %s",
   "command.exile_commons.info.you": "Your account here: %s. Standing: %s.",
   "block.exile_commons.charter": "Town Charter",
   "block.exile_commons.town_ledger": "Town Hall Ledger",

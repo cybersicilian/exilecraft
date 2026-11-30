@@ -23,7 +23,7 @@ One heat ladder runs through every fire in the pack, set by the fuel table (`exi
 | --- | --- | --- | --- | --- |
 | Fire | Wood, charcoal, coal | 0 | Tin, lead, zinc, copper, silver, gold, bronze, brass, cast iron | Heated |
 | Hot | Coke, lava (finite before Act 7) | 1 | Iron | Heated |
-| Blazing | A blaze in the burner, blaze powder | 4 | Steel, cobalt, netherite, platinum, the Nether alloys | Superheated |
+| Blazing | A blaze in the burner, blaze powder; from Act 7 also Source in a Sorcerer Blaze Burner (Create Ars Nouveau: Heated on Source, Superheated with four source tubes) | 4 | Steel, cobalt, netherite, platinum, the Nether alloys | Superheated |
 | Starfire | Pyrrhium, fuel-free | 10 | The Reach exotics and space metals | Superheated |
 
 The furnace, Create's burner and Tinkers' heaters all read this ladder, so there is no separate hearth block. Forging heats a blank in whatever fire you have. One change to Create: its burner burns coal without a blaze for Heated from Act 1, so brass is possible before the Nether opens. A captured blaze makes it Superheated from Act 4, and Pyrrhium makes it Superheated with no fuel at Act 10.
@@ -53,7 +53,7 @@ Each ore block is a mineral, and its tooltip shows the formula. Processing frees
 | Crude oil | Hydrocarbons, from Oritech's oil springs | 7 | Refined fuels, plastic, CO₂ | Finite wells; they never refill |
 | Uranium | Uraninite UO₂ | 8 | U | Oritech's reactor. Moves into the ore data pack |
 | Platinum | Sperrylite PtAs₂, in the End | 8 | Pt, As | Catalysts, duratium. Moves into the ore data pack |
-| Emerald |  | none |  | Not placed; emerald trading is gone |
+| Emerald | Beryl, Be₃Al₂Si₆O₁₈ coloured by chromium | 2 | Be, Al, Si, O | A gem, never money: the Tinkers emerald modifier and reinforcement, the emerald block, and gemcutting. Mountains only |
 
 Story materials from the Frontier biomes and the Starfall, each a row the ore data pack owes:
 

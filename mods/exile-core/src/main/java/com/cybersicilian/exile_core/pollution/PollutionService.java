@@ -38,6 +38,18 @@ public final class PollutionService implements PollutionAccess {
 
     void clear() { loaded.clear(); }
 
+    public boolean isTracked(ServerLevel level, BlockPos pos) {
+        Map<Long, LevelChunk> m = loaded.get(level.dimension());
+        LevelChunk c = m == null ? null : m.get(chunk(pos));
+        return c != null && c == level.getChunkAt(pos);
+    }
+
+    /** How many loaded chunks of the level are tracked for emitters. */
+    public int tracked(ServerLevel level) {
+        Map<Long, LevelChunk> m = loaded.get(level.dimension());
+        return m == null ? 0 : m.size();
+    }
+
     /** The air each chunk's emitters add in one step (negative where scrubbers win). */
     public Map<Long, Double> emission(ServerLevel level) {
         PollutionTable table = PollutionTable.INSTANCE;

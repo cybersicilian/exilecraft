@@ -16,6 +16,10 @@
     {
       "id": "quark:ancient_sapling",
       "required": false
+    },
+    {
+      "id": "#mysticalagriculture:crops",
+      "required": false
     }
   ]
 }

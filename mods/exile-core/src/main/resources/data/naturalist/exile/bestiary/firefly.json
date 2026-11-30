@@ -14,9 +14,9 @@
     "minecraft:swamp"
   ],
   "drops": "naturalist:entities/firefly",
-  "lore": "exile_core.bestiary.naturalist.firefly.lore",
-  "behaviour": "exile_core.bestiary.naturalist.firefly.behaviour",
   "weaknesses": [
     "blunt"
-  ]
+  ],
+  "lore": "exile_core.bestiary.naturalist.firefly.lore",
+  "behaviour": "exile_core.bestiary.naturalist.firefly.behaviour"
 }

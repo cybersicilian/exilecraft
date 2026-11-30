@@ -1,0 +1,13 @@
+{
+  "exp": 0,
+  "inputs": [
+    {
+      "item": "ars_nouveau:glyph_randomize"
+    }
+  ],
+  "output": {
+    "count": 1,
+    "id": "ars_controle:glyph_filter_random"
+  },
+  "type": "ars_nouveau:glyph"
+}

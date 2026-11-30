@@ -95,14 +95,17 @@ def ing(x):
 
 
 def keg(ings, out, count=1, base=None, mb=250, temp=None):
-    """A Brewin' and Chewin' keg recipe in its own format: exactly three items and an empty fourth slot."""
-    assert len(ings) == 3, out
+    """A Brewin' and Chewin' keg recipe in its own format: up to three items, empty slots to four. A drink (an
+    exile_core fluid, #659) comes out as {mb} of fluid that the keg pours into a bottle; anything else as items.
+    base is a fluid tag ('#...') or a fluid id."""
+    assert 1 <= len(ings) <= 3, out
     r = {"type": "brewinandchewin:fermenting"}
     if base:
-        r["base_fluid"] = {"amount": mb, "ingredient": {"tag": base}, "unit": "millibuckets"}
+        r["base_fluid"] = {"amount": mb, "ingredient": {"tag": base} if base.startswith("#") else {"id": base},
+                           "unit": "millibuckets"}
     r["experience"] = 0.0
-    r["ingredients"] = [ing(i) for i in ings] + [[]]
-    r["result"] = {"count": count, "id": out}
+    r["ingredients"] = [ing(i) for i in ings] + [[]] * (4 - len(ings))
+    r["result"] = {"amount": mb, "id": out} if out.startswith(EX_FLUID) else {"count": count, "id": out}
     if temp is not None:
         r["temperature"] = temp
     if base:
@@ -111,22 +114,28 @@ def keg(ings, out, count=1, base=None, mb=250, temp=None):
     return r
 
 
+EX_FLUID = "exile_core:"   # Exile Core's drink fluids (food/Beverages.java FLUIDS)
 BOTTLE, WATER, COLD, WARM = "minecraft:glass_bottle", "#c:water", 2, 4
+# CD's own drinks: each ferments, chills or distils to an Exile Core fluid of the same name, poured into a glass
+# bottle by the keg (and filled by a spout, emptied by a drain: the beverage table, tools/beverages) (#659)
+DRINKS = ["cola", "ginger_beer", "lemonade", "tequila", "gin", "brandy", "whiskey", "lemon_liqueur", "butterbeer",
+          "mojito", "margarita"]
+F = EX_FLUID
 KEG = {
     # chilled at a cold keg (ice nearby) instead of ice in the vat
-    "aging/chilling/cola": keg(["minecraft:sugar", "#c:dusts/cinnamon", BOTTLE], CD + "cola", base=WATER, temp=COLD),
+    "aging/chilling/cola": keg(["minecraft:sugar", "#c:dusts/cinnamon"], F + "cola", base=WATER, temp=COLD),
     "aging/chilling/ice_cream": keg(["minecraft:sugar", "minecraft:snowball", "#c:eggs"], CD + "ice_cream", 2, base="#c:milk", temp=COLD),
-    "aging/chilling/margarita": keg([CD + "tequila", "#c:fruits/lemon", "#c:dusts/salt"], CD + "margarita", temp=COLD),
-    "aging/chilling/mojito": keg([CD + "mint", "#c:fruits/lemon", BOTTLE], CD + "mojito", base="#brewinandchewin:saccharine_rum", temp=COLD),
+    "aging/chilling/margarita": keg(["#c:fruits/lemon", "#c:dusts/salt"], F + "margarita", base=F + "tequila", temp=COLD),
+    "aging/chilling/mojito": keg([CD + "mint", "#c:fruits/lemon"], F + "mojito", base="#brewinandchewin:saccharine_rum", temp=COLD),
     # spirits at a warm keg (a fire under it)
-    "aging/distilling/brandy": keg(["minecraft:sweet_berries", "minecraft:apple", BOTTLE], CD + "brandy", base=WATER, temp=WARM),
-    "aging/distilling/lemon_liqueur_from_vodka": keg(["#c:fruits/lemon", "minecraft:sugar", BOTTLE], CD + "lemon_liqueur", base="#brewinandchewin:vodka", temp=WARM),
-    "aging/distilling/tequila": keg([CD + "agave", CD + "agave", BOTTLE], CD + "tequila", base=WATER, temp=WARM),
-    "aging/distilling/whiskey": keg(["#c:crops/wheat", "minecraft:sugar", BOTTLE], CD + "whiskey", base="#brewinandchewin:beer", temp=WARM),
-    "aging/fermenting/gin": keg(["#c:crops/potato", "minecraft:sweet_berries", BOTTLE], CD + "gin", base=WATER, temp=WARM),
-    "aging/fermenting/butterbeer": keg(["#c:butter", "#c:dusts/cinnamon", BOTTLE], CD + "butterbeer", base="#brewinandchewin:beer", temp=WARM),
+    "aging/distilling/brandy": keg(["minecraft:sweet_berries", "minecraft:apple"], F + "brandy", base=WATER, temp=WARM),
+    "aging/distilling/lemon_liqueur_from_vodka": keg(["#c:fruits/lemon", "minecraft:sugar"], F + "lemon_liqueur", base="#brewinandchewin:vodka", temp=WARM),
+    "aging/distilling/tequila": keg([CD + "agave", CD + "agave"], F + "tequila", base=WATER, temp=WARM),
+    "aging/distilling/whiskey": keg(["#c:crops/wheat", "minecraft:sugar"], F + "whiskey", base="#brewinandchewin:beer", temp=WARM),
+    "aging/fermenting/gin": keg(["#c:crops/potato", "minecraft:sweet_berries"], F + "gin", base=WATER, temp=WARM),
+    "aging/fermenting/butterbeer": keg(["#c:butter", "#c:dusts/cinnamon"], F + "butterbeer", base="#brewinandchewin:beer", temp=WARM),
     # plain fermenting
-    "aging/fermenting/ginger_beer": keg(["#c:crops/ginger", "minecraft:sugar", BOTTLE], CD + "ginger_beer", base=WATER),
+    "aging/fermenting/ginger_beer": keg(["#c:crops/ginger", "minecraft:sugar"], F + "ginger_beer", base=WATER),
     "aging/fermenting/vinegar": keg(["minecraft:sugar", "minecraft:brown_mushroom", BOTTLE], CD + "vinegar", base=WATER),
     "aging/fermenting/pickle": keg(["#c:crops/cucumber", "#c:crops/cucumber", CD + "vinegar"], CD + "pickle", 2),
     "aging/fermenting/pickled_egg": keg(["#c:eggs", "#c:eggs", CD + "vinegar"], CD + "pickled_egg", 2),
@@ -191,15 +200,16 @@ def worldgen_and_tags():
     T = os.path.join(DP, "tags")
     dump(os.path.join(T, "item/corn_kernels.json"),
          {"replace": False, "values": [{"id": "farm_and_charm:kernels", "required": False}]})
+    # white eggplants grow on the eggplants crop; Cultural Delights has no white_eggplants block
     seasons = {  # (blocks, items)
         "spring": (["beans", "budding_beans", "rope_beans", "stick_beans", "wild_beans", "mint"],
                    ["beans", "mint"]),
         "summer": (["beans", "budding_beans", "rope_beans", "stick_beans", "wild_beans", "cucumbers",
-                    "wild_cucumbers", "eggplants", "white_eggplants", "wild_eggplants", "mint", "agave",
+                    "wild_cucumbers", "eggplants", "wild_eggplants", "mint", "agave",
                     "avocado_sapling", "avocado_pit", "lemon_sapling"],
                    ["beans", "cucumber_seeds", "eggplant_seeds", "mint", "agave", "avocado_pit",
                     "avocado_sapling", "lemon_sapling"]),
-        "autumn": (["eggplants", "white_eggplants", "wild_eggplants", "agave"],
+        "autumn": (["eggplants", "wild_eggplants", "agave"],
                    ["eggplant_seeds", "agave"]),
     }
     for s, (blocks, items) in seasons.items():
@@ -319,10 +329,11 @@ FOODS = {
 def exile_core():
     dump(os.path.join(EX, "foods/culturaldelights.json"), {CD + k: v for k, v in FOODS.items()})
     # the kitchen bottle of the pack's one plant oil (Diesel's fluid), so a spout fills and a drain empties it
-    dump(os.path.join(EX, "beverages/culturaldelights.json"), {
-        CD + "cooking_oil": {"fluid": "createdieselgenerators:plant_oil", "mb": 250, "container": "minecraft:glass_bottle"}})
+    bev = {CD + "cooking_oil": {"fluid": "createdieselgenerators:plant_oil", "mb": 250, "container": BOTTLE}}
+    bev.update({CD + d: {"fluid": F + d, "mb": 250, "container": BOTTLE} for d in DRINKS})
+    dump(os.path.join(EX, "beverages/culturaldelights.json"), bev)
     farm = {}
-    for b in ["cucumbers", "eggplants", "white_eggplants", "beans", "rope_beans", "stick_beans"]:
+    for b in ["cucumbers", "eggplants", "beans", "rope_beans", "stick_beans"]:
         farm[CD + b] = {"xp": 3, "calories": 2}
     for b in ["wild_cucumbers", "wild_eggplants", "wild_beans"]:
         farm[CD + b] = {"xp": 2, "calories": 1}

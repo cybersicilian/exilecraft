@@ -4136,7 +4136,7 @@
       "id": "tconstruct:flint_shuriken",
       "act": 0,
       "change": "keep",
-      "skill": "polearms",
+      "skill": "throwing",
       "level": 1,
       "station": "exile:workbench"
     },
@@ -5247,13 +5247,13 @@
     },
     {
       "id": "tconstruct:molten_emerald_bucket",
-      "act": 1,
-      "change": "hide"
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_emerald_fluid",
-      "act": 1,
-      "change": "hide"
+      "act": 2,
+      "change": "keep"
     },
     {
       "id": "tconstruct:molten_ender_bucket",
@@ -6035,7 +6035,7 @@
       "id": "tconstruct:quartz_shuriken",
       "act": 4,
       "change": "keep",
-      "skill": "polearms",
+      "skill": "throwing",
       "level": 22,
       "station": "exile:workbench"
     },

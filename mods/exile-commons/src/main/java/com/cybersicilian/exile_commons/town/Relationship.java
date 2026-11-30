@@ -24,6 +24,15 @@ public final class Relationship {
         }
     }
 
+    /** A bond that keeps a townsperson's regard for a player from fading (Exile Legends: a spouse, #682). */
+    @FunctionalInterface
+    public interface Bond {
+        boolean keeps(java.util.UUID person, java.util.UUID player);
+    }
+
+    /** Set by Exile Legends; without it every feeling fades. */
+    public static volatile Bond bond = (person, player) -> false;
+
     private Relationship() {
     }
 

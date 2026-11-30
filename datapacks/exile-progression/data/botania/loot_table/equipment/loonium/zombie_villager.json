@@ -1,0 +1,800 @@
+{
+  "type": "minecraft:equipment",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": {
+            "pools": [
+              {
+                "bonus_rolls": 0.0,
+                "conditions": [
+                  {
+                    "condition": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                      "nbt": "{VillagerData:{profession:\"minecraft:armorer\"}}"
+                    }
+                  }
+                ],
+                "entries": [
+                  {
+                    "type": "minecraft:loot_table",
+                    "value": {
+                      "pools": [
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:travelers_helmet",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:leather"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:travelers_chestplate",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:leather"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:travelers_leggings",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:leather"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:travelers_boots",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:leather"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        }
+                      ]
+                    },
+                    "weight": 4
+                  },
+                  {
+                    "type": "minecraft:loot_table",
+                    "value": {
+                      "pools": [
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:plate_helmet",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:plate_chestplate",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:plate_leggings",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:plate_boots",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        }
+                      ]
+                    },
+                    "weight": 10
+                  },
+                  {
+                    "type": "minecraft:loot_table",
+                    "value": {
+                      "pools": [
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:plate_helmet",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:cobalt"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:cobalt"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:plate_chestplate",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:cobalt"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:cobalt"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:plate_leggings",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:cobalt"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:cobalt"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:plate_boots",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:cobalt"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:cobalt"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rolls": 1.0
+              },
+              {
+                "bonus_rolls": 0.0,
+                "conditions": [
+                  {
+                    "condition": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                      "nbt": "{VillagerData:{profession:\"minecraft:leatherworker\"}}"
+                    }
+                  }
+                ],
+                "entries": [
+                  {
+                    "type": "minecraft:loot_table",
+                    "value": {
+                      "pools": [
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:travelers_helmet",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:copper"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:leather"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:travelers_chestplate",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:copper"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:leather"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:travelers_leggings",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:copper"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:leather"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        },
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:travelers_boots",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:copper"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:leather"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "rolls": {
+                            "type": "minecraft:uniform",
+                            "max": 1.0,
+                            "min": 0.0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rolls": 1.0
+              },
+              {
+                "bonus_rolls": 0.0,
+                "entries": [
+                  {
+                    "type": "minecraft:loot_table",
+                    "conditions": [
+                      {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                          "nbt": "{VillagerData:{profession:\"minecraft:butcher\"}}"
+                        }
+                      }
+                    ],
+                    "value": {
+                      "pools": [
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:hand_axe",
+                              "weight": 4,
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:wood"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:wood"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:hand_axe",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:cobalt"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:wood"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:wood"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "functions": [
+                            {
+                              "conditions": [
+                                {
+                                  "chance": 0.3,
+                                  "condition": "minecraft:random_chance"
+                                }
+                              ],
+                              "function": "minecraft:enchant_randomly",
+                              "options": "#minecraft:on_random_loot"
+                            }
+                          ],
+                          "rolls": 1.0
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "minecraft:item",
+                    "conditions": [
+                      {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                          "nbt": "{VillagerData:{profession:\"minecraft:farmer\"}}"
+                        }
+                      }
+                    ],
+                    "name": "tconstruct:kama",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:wood"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:wood"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:item",
+                    "conditions": [
+                      {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                          "nbt": "{VillagerData:{profession:\"minecraft:fletcher\"}}"
+                        }
+                      }
+                    ],
+                    "name": "minecraft:bow"
+                  },
+                  {
+                    "type": "minecraft:item",
+                    "conditions": [
+                      {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                          "nbt": "{VillagerData:{profession:\"minecraft:fisherman\"}}"
+                        }
+                      }
+                    ],
+                    "name": "minecraft:fishing_rod"
+                  },
+                  {
+                    "type": "minecraft:item",
+                    "conditions": [
+                      {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                          "nbt": "{VillagerData:{profession:\"minecraft:toolsmith\"}}"
+                        }
+                      }
+                    ],
+                    "name": "tconstruct:pickaxe",
+                    "functions": [
+                      {
+                        "function": "tconstruct:add_tool_data",
+                        "materials": [
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:iron"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:wood"
+                          },
+                          {
+                            "type": "tconstruct:fixed",
+                            "material": "tconstruct:wood"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "minecraft:loot_table",
+                    "conditions": [
+                      {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                          "nbt": "{VillagerData:{profession:\"minecraft:weaponsmith\"}}"
+                        }
+                      }
+                    ],
+                    "value": {
+                      "pools": [
+                        {
+                          "bonus_rolls": 0.0,
+                          "entries": [
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:sword",
+                              "weight": 4,
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:iron"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:wood"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:wood"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "minecraft:item",
+                              "name": "tconstruct:sword",
+                              "functions": [
+                                {
+                                  "function": "tconstruct:add_tool_data",
+                                  "materials": [
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:cobalt"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:wood"
+                                    },
+                                    {
+                                      "type": "tconstruct:fixed",
+                                      "material": "tconstruct:wood"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "functions": [
+                            {
+                              "conditions": [
+                                {
+                                  "chance": 0.3,
+                                  "condition": "minecraft:random_chance"
+                                }
+                              ],
+                              "function": "minecraft:enchant_randomly",
+                              "options": "#minecraft:on_random_loot"
+                            }
+                          ],
+                          "rolls": 1.0
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "rolls": 1.0
+              }
+            ]
+          }
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

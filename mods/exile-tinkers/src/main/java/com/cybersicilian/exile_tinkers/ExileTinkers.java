@@ -33,6 +33,8 @@ public final class ExileTinkers {
         com.cybersicilian.exile_tinkers.assembly.Assembly.register(modBus);
         com.cybersicilian.exile_tinkers.gunsmith.Gunsmith.register(modBus);
         com.cybersicilian.exile_tinkers.vise.Vise.register(modBus);
+        com.cybersicilian.exile_tinkers.look.Looks.register(modBus);
+        com.cybersicilian.exile_tinkers.prefab.Prefabs.register(modBus);
         com.cybersicilian.exile_tinkers.vise.Vise.register(com.cybersicilian.exile_tinkers.bridge.GemSetting.INSTANCE);
         modBus.addListener(TinkersModifiers::register);
         modBus.addListener(AccessoryCategory::register);
@@ -40,7 +42,9 @@ public final class ExileTinkers {
         NeoForge.EVENT_BUS.register(ApothBridge.class);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.Kindling::onBurnTime);
         NeoForge.EVENT_BUS.addListener(com.cybersicilian.exile_tinkers.modifier.ThunderstrikeModifier::spareWielder);
+        com.cybersicilian.exile_tinkers.station.Worktops.register();
         BridgeTables.register(NeoForge.EVENT_BUS);
+        com.cybersicilian.exile_tinkers.compat.WeatheringTools.register(NeoForge.EVENT_BUS);
         ResonanceCosts.register(NeoForge.EVENT_BUS);
         LOGGER.info("Exile Tinkers loading");
     }
@@ -49,6 +53,7 @@ public final class ExileTinkers {
         event.enqueueWork(FoundryBreakers::hookFrontier);
         com.cybersicilian.exile_tinkers.compat.TinkersWares.register();
         com.cybersicilian.exile_tinkers.modifier.LeadLining.register();
+        com.cybersicilian.exile_tinkers.modifier.Conduction.register();
     }
 
     public static ResourceLocation id(String path) {

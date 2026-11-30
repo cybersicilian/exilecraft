@@ -21,21 +21,25 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * hurts it: the players within {@link #RADIUS} blocks are counted and its max health becomes
  * {@link Scaling#partyHealthFactor} times its own, keeping its share of health. The factor only ever rises, so a
  * friend who joins mid-fight is counted on the next hit and one who leaves changes nothing. The factor is a saved
- * attribute modifier, so it survives a reload. A boss that scales itself stays out of the tag.
+ * attribute modifier, so it survives a reload. A boss that scales itself is listed in
+ * {@code #exile_core:scales_itself}, which wins over {@code party_scaled} (a tag can't take an entry back out of
+ * {@code #c:bosses}); it may call {@link #scale} with its own count.
  */
 public final class PartyScaling {
     public static final TagKey<EntityType<?>> SCALED = TagKey.create(Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "party_scaled"));
-    static final ResourceLocation MODIFIER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "party_health");
+    public static final TagKey<EntityType<?>> SCALES_ITSELF = TagKey.create(Registries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "scales_itself"));
+    public static final ResourceLocation MODIFIER = ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "party_health");
     /** Who counts as in the fight: players this close to the boss when a player hurts it. */
-    static final double RADIUS = 48.0;
+    public static final double RADIUS = 48.0;
 
     private PartyScaling() {}
 
     static void onIncomingDamage(LivingIncomingDamageEvent event) {
         LivingEntity boss = event.getEntity();
         if (boss.level().isClientSide() || !(event.getSource().getEntity() instanceof Player)
-                || !boss.getType().is(SCALED)) {
+                || !boss.getType().is(SCALED) || boss.getType().is(SCALES_ITSELF)) {
             return;
         }
         int players = boss.level().getEntitiesOfClass(Player.class, boss.getBoundingBox().inflate(RADIUS),

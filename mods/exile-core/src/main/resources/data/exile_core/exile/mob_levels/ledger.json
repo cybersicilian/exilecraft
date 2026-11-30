@@ -527,6 +527,20 @@
       ]
     },
     {
+      "entity": "exile_frontier:slag_regent",
+      "levels": [
+        36,
+        45
+      ]
+    },
+    {
+      "entity": "exile_frontier:gale_orrery",
+      "levels": [
+        36,
+        45
+      ]
+    },
+    {
       "entity": "aquamirae:golden_moth",
       "levels": [
         20,

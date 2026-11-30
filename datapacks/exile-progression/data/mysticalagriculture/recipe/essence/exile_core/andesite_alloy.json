@@ -1,0 +1,21 @@
+{
+  "type": "cucumber:shaped_tag",
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "exile_core:andesite_alloy"
+    }
+  ],
+  "pattern": [
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:andesite_alloy_essence"
+    }
+  },
+  "result": {
+    "tag": "c:ingots/andesite_alloy",
+    "count": 8
+  }
+}

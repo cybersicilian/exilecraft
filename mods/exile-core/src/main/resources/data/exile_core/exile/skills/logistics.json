@@ -1,0 +1,79 @@
+{
+  "skill": "logistics",
+  "area": "odd",
+  "discovered": "New skill: Logistics. Things arrive. You get the credit.",
+  "trained_by": "a Create train you assembled reaching a stop on its schedule (the schedule's stop; Create keeps no schedule author or package sender, so the train's owner stands in). Engineering still trains on building.",
+  "stations": "None",
+  "root": {
+    "name": "Logistics",
+    "text": "Free: names Logistics as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "logistics.speed_trains_schedules",
+      "at99": 0.2,
+      "text": "speed for trains on schedules you wrote"
+    },
+    {
+      "stat": "logistics.package_handling_time",
+      "at99": 0.3,
+      "text": "less package handling time"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Manifest: hold a package to read where it's going and what's inside"
+    },
+    {
+      "level": 45,
+      "text": "Dispatch Board: see every train you scheduled and where it is now"
+    },
+    {
+      "level": 70,
+      "text": "Rush Order: mark a package urgent and it jumps the queue at every depot"
+    },
+    {
+      "level": 99,
+      "text": "Supply Chain: the Ledger warns you which of your stations will run short before they do"
+    }
+  ],
+  "branches": [
+    {
+      "id": "freight",
+      "name": "Freight",
+      "nodes": [
+        {
+          "id": "sealed",
+          "name": "Sealed",
+          "text": "a package you seal opens for its addressee only",
+          "level": 15
+        },
+        {
+          "id": "consolidate",
+          "name": "Consolidate",
+          "text": "merge two half-full packages bound for one place",
+          "level": 30
+        },
+        {
+          "id": "milk_run",
+          "name": "Milk Run",
+          "text": "a schedule you write stops only at stations with something waiting",
+          "level": 50
+        },
+        {
+          "id": "cross_dock",
+          "name": "Cross-Dock",
+          "text": "a package passing a station you mark is readdressed by what it holds",
+          "level": 70
+        },
+        {
+          "id": "just_in_time",
+          "name": "Just in Time",
+          "text": "a station you supply holds only what it needs, and the rest waits at the depot",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

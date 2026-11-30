@@ -236,6 +236,7 @@ public final class Houses {
         if (owner == null) return;
         setScore(owner, h.score);
         Ledger.syncHud(owner, false);
+        if (h.found()) HomeCollections.review(owner, level, h);   // Hoarding, Curating
         if (!byChange || h.changedAt == null) return;
         BlockPos at = h.changedAt;
         h.changedAt = null;

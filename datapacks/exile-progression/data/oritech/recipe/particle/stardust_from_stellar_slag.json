@@ -1,0 +1,32 @@
+{
+  "type": "oritech:particle_collision",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "celestech"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "celestech:stellar_slag"
+    },
+    {
+      "item": "ae2:charged_certus_quartz_crystal"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "celestech:stardust"
+    }
+  ],
+  "time": 3000
+}

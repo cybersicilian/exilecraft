@@ -234,6 +234,16 @@ def cgs(z, rows):
         new = swap(body, CGS_INGREDIENTS)
         if new != body:
             write_json(os.path.join(out, "recipe", path), new)
+    # CGS also ships recipes in other namespaces (charcoal crushed to its dust, gunpowder from that dust): any that
+    # makes or needs a cut CGS item is off too; fold turns these files into that namespace's rules (#850).
+    for name in sorted(z.namelist()):
+        m = re.fullmatch(r"data/([a-z0-9_.-]+)/recipe/(.+\.json)", name)
+        if not m or m.group(1) == "cgs":
+            continue
+        body = json.loads(z.read(name))
+        if (outputs(body) | ingredients(body)) & cut:
+            write_json(os.path.join(DP, m.group(1), "recipe", m.group(2)), OFF)
+            removed += 1
     for path in jar_json(z, "data/cgs/neoforge/biome_modifier/"):
         write_json(os.path.join(out, "neoforge/biome_modifier", path), NONE_MODIFIER)
     for path, body in jar_json(z, "data/cgs/weapons/").items():

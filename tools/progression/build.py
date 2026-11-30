@@ -19,6 +19,8 @@ the files (a hand merge or a ledger edit nobody regenerated). tools/progression/
 import csv, fnmatch, glob, json, os, re, sys
 from collections import defaultdict
 
+VALID_ID = re.compile(r"[a-z0-9_.-]+:[a-z0-9/._-]+")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LEDGER = os.path.join(ROOT, "docs/progression/ledger")
 README = os.path.join(ROOT, "docs/progression/README.md")
@@ -232,7 +234,9 @@ def main(argv):
         for r in rows:
             for i in expand(r["item"], idx):
                 per_id[i] = r
-        hidden = sorted(i for i, r in per_id.items() if r["change"] in HIDDEN)
+        # Only real resource locations go in the tag: one malformed id (a capital, a glob left unexpanded) makes
+        # Minecraft drop the whole tag at load, and every cut item shows in EMI again.
+        hidden = sorted(i for i, r in per_id.items() if r["change"] in HIDDEN and VALID_ID.fullmatch(i))
         write_json(os.path.join(DP, "data/c/tags/item/hidden_from_recipe_viewers.json"),
                    {"replace": False, "values": [{"id": i, "required": False} for i in hidden]})
         byfam = defaultdict(list)

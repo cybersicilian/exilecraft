@@ -311,6 +311,7 @@ public final class RoadsManager {
         BlockPos at = BlockPos.containing(t.toX, level.getSeaLevel(), t.toZ);
         List<UUID> escorts = new ArrayList<>(t.escorts());
         String escortNames = names(server, escorts);
+        com.cybersicilian.exile_core.event.NicheMods.caravanArrived(server, escorts);   // Caravaneering (#1000)
         if (t.merchant != null) return MerchantCircuits.legEnded(server, t, escorts);
         switch (t.role) {
             case PEDDLER -> {

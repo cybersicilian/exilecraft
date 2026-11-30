@@ -59,7 +59,7 @@ The pack today, one job per row, with the single choice that stays:
 | Maps | Minimaps, JourneyMap, Xaero's | The drawn map in the Ledger | No minimap mods |
 | Quests and guides | FTB Quests, Patchouli books, mod wikis in game | The Ledger | Mod guide books are folded into the Ledger |
 | Chunk loading | Mekanism, FTB Chunks, Create addons | Towns and Outpost Deeds | All other chunk loaders are cut |
-| Money | Emeralds, Numismatics | Four coins | Others are cut |
+| Money | Emerald trades, Numismatics | Four coins | Others are cut; the emerald stays as a gem |
 | Signals | Redstone, Create links, logic mods | Terraria-style wiring on a redstone carrier; Create links as wireless wiring | Redstone dust and its parts are removed |
 | Vehicles | Create contraptions and trains, vehicle mods | One vehicle family (below) | No second vehicle mod |
 
@@ -385,7 +385,7 @@ Each removal has a replacement that fits the rest of the pack, so nothing leaves
 | Mending, Bottle o' Enchanting, the grindstone's XP | Tinkers repair and Smithing perks | Mending leaves the enchantment pool. |
 | Create: Enchantment Industry's liquid XP | Liquid Resonance | Same machines; the fluid comes from Resonance machines, not from mobs. |
 | Vanilla tools, weapons and armor | Tinkers gear with Apotheosis on top | As the plan's gear rule says. |
-| Emeralds and emerald trading | Copper, silver and gold coins and diamond chips | The villages thread owns prices. Create: Numismatics leaves the roster. |
+| Emerald trading (the emerald stays as a gem) | Copper, silver and gold coins and diamond chips | The villages thread owns prices. Create: Numismatics leaves the roster. |
 | Chests holding blocks | Stockpiles and storehouses for blocks; chests for everything else | See "Storage" below. |
 | Infinite water and lava sources | Finite fluids, wells and pumps | See "Finite world" below. |
 | Free automated farms | Farms that need soil, feed, space and upkeep | See "Finite world" below. |

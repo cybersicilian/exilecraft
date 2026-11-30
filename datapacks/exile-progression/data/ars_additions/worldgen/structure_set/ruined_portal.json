@@ -1,0 +1,24 @@
+{
+  "_comment": "Ars Additions' structures are cut (#865, DESIGN-CALLS 'Mod verdicts, wave 3 mods-a'); frequency 0 keeps the set valid.",
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 30981980,
+    "separation": 15,
+    "spacing": 40,
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:ruined_portals"
+    },
+    "frequency": 0.0
+  },
+  "structures": [
+    {
+      "structure": "ars_additions:ruined_portal",
+      "weight": 1
+    },
+    {
+      "structure": "ars_additions:ruined_portal_large",
+      "weight": 1
+    }
+  ]
+}

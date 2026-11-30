@@ -1,0 +1,79 @@
+{
+  "skill": "clumsiness",
+  "area": "odd",
+  "discovered": "New skill: Clumsiness. You did that to yourself. Again.",
+  "trained_by": "hurting yourself: caught in your own blast, trap or fire, or falling off a block you placed (damage events whose source is you or a block you placed).",
+  "stations": "None",
+  "root": {
+    "name": "Clumsiness",
+    "text": "Free: names Clumsiness as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "clumsiness.self_inflicted_damage",
+      "at99": 0.5,
+      "text": "less self-inflicted damage"
+    },
+    {
+      "stat": "clumsiness.damage_foes_caught",
+      "at99": 0.3,
+      "text": "damage to foes caught in your mishaps"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Saw It Coming: your own charges and traps glow a warning at you"
+    },
+    {
+      "level": 45,
+      "text": "Practised Fall: a fall off your own build always lands you on your feet"
+    },
+    {
+      "level": 70,
+      "text": "Rubber Bones: damage you did to yourself can't break a limb"
+    },
+    {
+      "level": 99,
+      "text": "Lucky Blunder: once a day, a mistake of yours (a stray blast, a dropped block) hits a foe instead of you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "butterfingers",
+      "name": "Butterfingers",
+      "nodes": [
+        {
+          "id": "trip",
+          "name": "Trip",
+          "text": "stumble into a foe and you both fall over, it worse than you",
+          "level": 15
+        },
+        {
+          "id": "fumble",
+          "name": "Fumble",
+          "text": "a tool you fumble flies at whatever is in front of you",
+          "level": 30
+        },
+        {
+          "id": "stop_drop_and_roll",
+          "name": "Stop, Drop and Roll",
+          "text": "roll on the ground and the fire on you goes out at once",
+          "level": 50
+        },
+        {
+          "id": "chain_of_events",
+          "name": "Chain of Events",
+          "text": "a mishap of yours sets off your other traps and charges in a line",
+          "level": 70
+        },
+        {
+          "id": "disaster_magnet",
+          "name": "Disaster Magnet",
+          "text": "foes near you share in every mishap you suffer",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

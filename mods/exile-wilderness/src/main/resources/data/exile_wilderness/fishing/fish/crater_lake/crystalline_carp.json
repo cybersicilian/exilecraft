@@ -1,0 +1,44 @@
+{
+  "fish": "tide:crystalline_carp",
+  "bucket": "tide:crystalline_carp_bucket",
+  "strength": 0.7,
+  "speed": 0.9,
+  "behavior": "plateau",
+  "size": {
+    "record_high_cm": 120.0,
+    "typical_high_cm": 80.0,
+    "typical_low_cm": 40.0
+  },
+  "display_data": {
+    "entity": "tide:crystalline_carp",
+    "x": -0.06,
+    "y": -0.06
+  },
+  "parent": "tide:crystalline_carp",
+  "show_in_journal": false,
+  "conditions": [
+    {
+      "type": "tide:fluid",
+      "fluid": "water"
+    },
+    {
+      "type": "tide:freshwater"
+    },
+    {
+      "type": "tide:dimension",
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    {
+      "type": "tide:above",
+      "y": 63
+    },
+    {
+      "type": "tide:block_nearby",
+      "blocks": "exile_wilderness:fishing/crater_lake",
+      "radius": 12
+    }
+  ],
+  "selection_weight": 12
+}

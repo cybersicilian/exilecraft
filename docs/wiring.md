@@ -1,14 +1,35 @@
 # Roster wiring
 
-How each third-party mod on the roster (PR #64, NeoForge 1.21.1) feeds Exile Core, so every action trains exactly one
-skill and nothing is done two ways. Data lives in `mods/exile-core/src/main/resources/data/exile_core/`; event glue in
+How each third-party mod on the roster (PR #64, NeoForge 1.21.1) feeds Exile Core, so every action trains one core skill
+(and any distinct niche skill that shares it, [skills-niche.md](progression/skills-niche.md)) and nothing is done two ways. Data lives in `mods/exile-core/src/main/resources/data/exile_core/`; event glue in
 `com.cybersicilian.exile_core.compat`, one class per mod, each loaded only when `ModList.get().isLoaded(id)`.
 
 Tables:
 - `exile/skill_xp/<mod>.json`: XP for breaking blocks. Ids beat tags; tags beat `"fallback": true` tags (`#c:ores`,
-  `#c:stones` in `common.json`). Blocks with an `age` property pay only when fully grown.
-- `tags/item/weapons/{blades,blunt,polearms}.json` and `tags/entity_type/projectiles/polearms.json`: combat class.
-  Modded entries are `required: false`, so a missing mod never breaks a tag.
+  `#c:stones` in `common.json`). Blocks with an `age` property pay only when fully grown. A `"skill"` may be a list
+  (`["foraging", "alchemy"]`): each skill named gets the whole award. The same holds in `exile/act_xp`.
+- `exile/act_xp/<mod>.json`: XP for acts that aren't a block (a cast, a hunt, a breeding). Core's own acts
+  (`exile_core:hunt`, `breed`, `shear`, `mend`, `horn`, `charge`, `enchant`) are fired by `event/SkillActs` (#548).
+  Niche skills' acts (`exile_core:fall`, `eat`, `pet`, `dig`, `swim`, ... 69 in all, training 67 of the 76) are fired
+  by `event/NicheActs` (events) and `event/NicheTicks` (once a second: distances, darkness, storms, hunger) and paid
+  from `act_xp/niche.json`. Core systems credit theirs through `NicheActs.credit` at their own success point (landfill,
+  clay forming, kilns, the home rescan's `house/HomeCollections`, Talk, quick stack); Curios supplies worn
+  accessories (`NicheActs.provideWornAccessory`). `event/NicheMakes` covers making, reading and trading (stonecutter,
+  loom, smoker and other menus through `mixin/CraftedByActMixin`; dye crafts; books, with `NicheMakes.firstTime` for
+  "never before" lists; piglin barters, `mixin/PiglinBarterMixin`; keg and barrel batches via `Vessels.batchDone`'s
+  act). `event/NicheMods` covers other mods with no compile dependency (#1000): Lootr's looted stat, `#exile_core:hats`
+  on the head or Curios head slot, GraveStone graves (`#exile_core:niche/graves`), Lili's Pottery glaze, and entry
+  points that `@Pseudo` mixins (`MelodyPlayMixin`, `CreateTrainStopMixin`), Exile Commons' `ExposureSurveys` and
+  Exile Legends' `RoadsManager.arrive` call. Programming keeps who wrote each CC: Tweaked program in
+  `compat/computercraft/ProgramAuthors` (saved data; `mixin/compat/computercraft/FsApiMixin` on `fs.open`, `move` and
+  `copy`). Still without a hook: #1008.
+- `tags/item/weapons/{blades,blunt,polearms}.json` (all train Warrior; the kind picks Warrior's moves),
+  `tags/item/weapons/guns.json` (shots with one in hand train Gunnery), `tags/entity_type/projectiles/thrown.json`
+  (Throwing) and `projectiles/guns.json` (rounds, Gunnery): combat class. Modded entries are `required: false`, so a
+  missing mod never breaks a tag.
+- `exile/skills/<skill>.json`: a skill's table (core: `tools/skills/gen_skills_30.py`; the 76 niche skills, area
+  `odd`: `tools/skills/gen_skills_niche.py` from docs/progression/skills-niche*.md). A file whose skill id is new
+  registers that skill, so a niche skill is data only (#548).
 - `exile/furniture/<mod>.json` and `tags/block/work_blocks.json`: the room scanner. Mod rows use block ids, not tags,
   so a value never depends on file load order.
 - `exile/machine_xp/<mod>.json`: Engineering. `build` pays a player for placing the machine (once per position, the
@@ -19,14 +40,14 @@ Tables:
 |---|---|---|---|
 | Create (`create`) | Mining (zinc), Engineering (machines), furniture (seats, toolboxes, schematic table) | data: `skill_xp/create.json`, `machine_xp/create.json`, `furniture/create.json`; event: `MachineBuilding` via `CreateCompat` | Building done. First runs TODO: Create has no recipe-finished event; needs mixins into its processing block entities calling `MachineBuilding.firstRun` |
 | Ender IO (`enderio`) | Engineering (placing a wire bundle), the energy wires | data: `machine_xp/enderio.json`, `data/exile_core/enderio/conduit/*`, `recipe/wiring/*`; code: `compat/enderio` (four conduit types, facade painting) | Wires and facades done (GameTests); see docs/wiring-conduits.md. Client check open |
-| CC: Tweaked (`computercraft`) | Engineering (building computers, turtles, modems, relays, printers, drives, speakers), redstone on electricity, tool turtles on Tinkers tools | data: `machine_xp/computercraft.json`; computers, turtles and the relay in `tags/block/needs_power.json`; `tags/item/turtle_tools`. Code: `mixin/compat/computercraft/TurtleToolDamageMixin` (a turtle hits with its tool's damage) | Done (#534); in-game check is the client playtest |
+| CC: Tweaked (`computercraft`) | Engineering (building computers, turtles, modems, relays, printers, drives, speakers), redstone on electricity, tool turtles on Tinkers tools | data: `machine_xp/computercraft.json`; computers, turtles and the relay in `tags/block/needs_power.json`; the turtle tool tags are in the exile-progression data pack. Code: `mixin/compat/computercraft/TurtleToolDamageMixin` (a turtle hits with its tool's damage) | Done (#534); in-game check is the client playtest |
 | Create deployers, AE2 planes (fake players) | none | `ExileXp.award` returns 0 for a `FakePlayer` | Done |
 | AE2 (`ae2`) | Engineering (network, CPU, spatial, quantum), Mining (certus clusters) | data: `machine_xp/ae2.json`, `skill_xp/ae2.json`; event: `Ae2Compat` | Building done. Inscriber/charger first runs TODO (mixin). Assemblers and autocrafting train nothing, by design |
 | Oritech fork (`oritech`) | Engineering (controllers, cores, addons, reactor, accelerator), Mining (nickel, uranium, platinum) | data: `machine_xp/oritech.json`, `skill_xp/oritech.json`; event: `OritechCompat` | Building done. First runs TODO in mods/oritech: `MachineBlockEntity` calls `MachineBuilding.firstRun` (Core as compileOnly) |
-| Neo Tinkers' (`tconstruct`) | Blades, Blunt, Polearms, Archery; workshop furniture | data: weapon tags, `projectiles/polearms` (thrown_tool), `furniture/tconstruct.json`; `TinkersCompat` is data only | Done. Smithing XP for forge and smeltery is Exile Tinkers' |
+| Neo Tinkers' (`tconstruct`) | Warrior, Throwing, Archery; workshop furniture | data: weapon tags, `projectiles/polearms` (thrown_tool), `furniture/tconstruct.json`; `TinkersCompat` is data only | Done. Smithing XP for forge and smeltery is Exile Tinkers' |
 | Apotheosis (`apotheosis`), Apothic Enchanting | Resonance (no skill) | `XpBridge` in Core lets the bridge move XP while open; `ApotheosisCompat` warns without Exile Tinkers | Core side done. Bridge TODO in Exile Tinkers |
 | Dynamic Trees (`dynamictrees`) | Logging | data: branches are in `#minecraft:logs` already; event: `DynamicTreesCompat` pays each further branch above the cut | Done |
-| Farmer's Delight (`farmersdelight`) | Farming (crops via `#minecraft:crops`, wild crops, colonies), Blades (knives via `#c:tools/knife`), kitchen furniture | data: `skill_xp/farmersdelight.json`, blades tag, `furniture/farmersdelight.json` | Done. Cooking XP for its stations is the food system's |
+| Farmer's Delight (`farmersdelight`) | Farming (crops via `#minecraft:crops`, wild crops, colonies), Warrior (knives via `#c:tools/knife`), kitchen furniture | data: `skill_xp/farmersdelight.json`, blades tag, `furniture/farmersdelight.json` | Done. Cooking XP for its stations is the food system's |
 | Handcrafted (`handcrafted`) | Furniture | data: `furniture/handcrafted.json` (ids from its 1.21.x source) | Done |
 | Macaw's Furniture (`mcwfurnitures`) | Furniture, only pieces Handcrafted lacks | data: `furniture/mcwfurnitures.json` | Done; ids from lang keys, not source (ARR) |
 | Create: Interiors (`interiors`) | Furniture | data: `furniture/interiors.json` | Done |
@@ -40,5 +61,5 @@ Tables:
 | Create Enchantment Industry, Create experience nuggets | Resonance | orbs never spawn and XP changes are cancelled | Recipes to Liquid Resonance TODO |
 | ParCool (`parcool`) | Agility | none yet | TODO with the Agility fork |
 | Looms, tanning, sewing (vanilla loom, any cloth or leather mod) | Tailoring (the loom moved from Construction) | none yet | TODO: no Tailoring XP source exists yet |
-| Constructs and sentries (Summoning) | Summoning, only while commanded | none yet | TODO: no construct mod is wired |
+| Constructs and sentries (Summoning) | Summoning, only while commanded | none yet | TODO: constructs are Modular Golems (`modulargolems`, 2026-11-29); kills by your golems to train Summoning: #629 |
 | Carry On (`carryon`) | Construction gates what you can lift and pays a move of 8+ blocks | data: tags `exile:carry/light`, `/medium`, `/heavy` (Construction 1, 20, 40; untagged blocks by hardness, raised by the stacks they hold; rule in `CarryWeight`); event: `CarryOnCompat` cancels Carry On's lift `BreakEvent` when too heavy ("Too heavy: Construction 20") and keeps the pickup point in Carry On's carry data; `Carrying.moving` stops a lift or set-down counting as a break, a creative drop or a machine build; blacklist in `pack/config/carryon-common.toml` | Done (#298); in-game check is the client playtest |

@@ -6,7 +6,8 @@
 # Indexes the whole pack (index_pack.sh: pack-run's jars, Minecraft, NeoForge, Tide and our mods) into
 # PACK_RUN/content-index (or REGEN_INDEX), then runs build.py on it. Without --check it rewrites the generated files (the
 # hidden-from-EMI tag, exile_core/exile/progression/<family>.json, cuts.md, coverage.md, and Artifacts' loot held to
-# the acts by tools/accessories/gen_artifact_loot.py), runs fixup_datapack.py, folds removal files into recipe rules
+# the acts by tools/accessories/gen_artifact_loot.py), rebuilds cut vanilla gear in loot as Tinkers gear
+# (scrub_gear_loot.py), runs fixup_datapack.py, folds removal files into recipe rules
 # (recipe_rules.py), regenerates the shared-tag gap-fill pack (tools/tags/audit_tags.py), and confirms a second pass would change
 # nothing. With --check it writes nothing and exits 1 when any generated file differs from a
 # regeneration, which is how a hand merge of those files gets caught. PACK_RUN defaults to pack-run at the repository
@@ -35,13 +36,17 @@ if [ "$CHECK" = 1 ]; then
   python3 tools/progression/build.py --index "$IDX" --check --verify || status=1
   python3 tools/accessories/gen_artifact_loot.py --index "$IDX" --check || status=1
   python3 tools/progression/recipe_rules.py check || status=1
+  python3 tools/progression/scrub_gear_loot.py --run "$RUN" --check || status=1
+  python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN" || status=1
   python3 tools/tags/audit_tags.py --index "$IDX" --check || status=1
   exit $status
 fi
 python3 tools/progression/build.py --index "$IDX" --check --write
 python3 tools/accessories/gen_artifact_loot.py --index "$IDX"
+python3 tools/progression/scrub_gear_loot.py --run "$RUN"
 python3 tools/progression/fixup_datapack.py
 python3 tools/progression/recipe_rules.py fold --index "$IDX"
 python3 tools/tags/audit_tags.py --index "$IDX" --write
 python3 tools/progression/build.py --index "$IDX" --check --verify
+python3 tools/pack-audit/no_vanilla_gear.py --index "$IDX" --run "$RUN"
 echo "regenerated; review with git diff, then run python3 datapacks/tools/check_datapacks.py"

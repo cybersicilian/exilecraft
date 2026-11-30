@@ -1,5 +1,6 @@
 package com.cybersicilian.exile_wilderness.world.landmark;
 
+import com.cybersicilian.exile_wilderness.world.decor.DecorStyles;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
@@ -104,7 +105,9 @@ final class HollowedWatchBuilder {
         pl.loot(-R + 1, 7, -R + 1, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, pl.turn(Direction.SOUTH)),
                 BuiltInLootTables.PILLAGER_OUTPOST, rnd);
         Ruin.lectern(pl, -R + 1, TOP - 5, R - 1, Direction.EAST, LandmarkLore.hollowedCreed(piece, RandomSource.create(piece.seed)));
-        pl.set(-R + 1, 1, -R + 1, Blocks.BARREL.defaultBlockState());
+        pl.decor(DecorStyles.RUIN, "store", -R + 1, 1, -R + 1, null, rnd, Blocks.BARREL.defaultBlockState());
+        pl.furnish(DecorStyles.RUIN, "pot", R - 1, 1, -R + 1, null, rnd);
+        pl.furnish(DecorStyles.RUIN, "lamp_table", -R + 2, TOP - 5, R - 1, null, rnd);
         pl.set(0, TOP + 1, 0, Blocks.TINTED_GLASS.defaultBlockState()); // the unlit beacon
         pl.set(0, TOP + 2, 0, Blocks.CRYING_OBSIDIAN.defaultBlockState());
 

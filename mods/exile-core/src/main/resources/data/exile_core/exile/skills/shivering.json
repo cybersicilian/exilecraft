@@ -1,0 +1,79 @@
+{
+  "skill": "shivering",
+  "area": "odd",
+  "discovered": "New skill: Shivering. Your body's way of saying 'jacket'.",
+  "trained_by": "being cold (the exposure system's chill, on the stamina tick).",
+  "stations": "None",
+  "root": {
+    "name": "Shivering",
+    "text": "Free: names Shivering as a skill you're working at and opens its branch"
+  },
+  "bonuses": [
+    {
+      "stat": "shivering.chill_gained",
+      "at99": 0.5,
+      "text": "less chill gained"
+    },
+    {
+      "stat": "shivering.warmth_fires",
+      "at99": 0.3,
+      "text": "warmth from fires"
+    }
+  ],
+  "unlocks": [
+    {
+      "level": 20,
+      "text": "Goosebumps: feel a cold snap or blizzard coming an hour ahead"
+    },
+    {
+      "level": 45,
+      "text": "Huddle: standing next to a friend or an animal warms you both"
+    },
+    {
+      "level": 70,
+      "text": "Polar Plunge: a dip in icy water gives you a bracing buff instead of a chill"
+    },
+    {
+      "level": 99,
+      "text": "Thick-Blooded: cold can slow you but never hurts you"
+    }
+  ],
+  "branches": [
+    {
+      "id": "hardy",
+      "name": "Hardy",
+      "nodes": [
+        {
+          "id": "snow_angel",
+          "name": "Snow Angel",
+          "text": "lie in snow for ten seconds and whatever is hunting you loses you",
+          "level": 15
+        },
+        {
+          "id": "pity",
+          "name": "Pity",
+          "text": "a townsfolk who sees you cold gives you a hot drink",
+          "level": 30
+        },
+        {
+          "id": "frosted_breath",
+          "name": "Frosted Breath",
+          "text": "in a blizzard, foes lose sight of you sooner",
+          "level": 50
+        },
+        {
+          "id": "brain_freeze",
+          "name": "Brain Freeze",
+          "text": "a cold drink clears confusion and Drunk",
+          "level": 70
+        },
+        {
+          "id": "frostbite",
+          "name": "Frostbite",
+          "text": "while you're cold, your hits slow foes",
+          "level": 90
+        }
+      ]
+    }
+  ]
+}

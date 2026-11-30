@@ -49,6 +49,9 @@ public final class Wildfires {
 
     public static void installSeasons(Function<Level, Wildfire.Season> s) { seasons = s; }
 
+    /** The season where {@code level} is, from the seasons compat; {@code NONE} without one. */
+    public static Wildfire.Season season(Level level) { return seasons.apply(level); }
+
     static long cellKey(BlockPos pos) {
         return WeatherSaved.key(Math.floorDiv(pos.getX(), CELL), Math.floorDiv(pos.getZ(), CELL));
     }

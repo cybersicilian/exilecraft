@@ -1,10 +1,12 @@
 package com.cybersicilian.exile_tinkers.compat.irons;
 
+import com.cybersicilian.exile.rules.gunsmithing.GunForm;
 import com.cybersicilian.exile.rules.gunsmithing.GunStats;
 import com.cybersicilian.exile_tinkers.gunsmith.GunAdapter;
 import com.cybersicilian.exile_tinkers.gunsmith.GunBuild;
 import com.cybersicilian.exile_tinkers.gunsmith.GunWear;
 import com.cybersicilian.exile_tinkers.gunsmith.Gunsmith;
+import com.cybersicilian.exile_tinkers.gunsmith.ShotMemory;
 import com.cybersicilian.exile_tinkers.vise.ItemFitter;
 import com.cybersicilian.exile_tinkers.vise.Vise;
 import io.redspace.irons_artifice.api.ComposeShotEvent;
@@ -26,11 +28,16 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Iron's Arms 'n Artifice: its guns' numbers come from their {@link GunBuild} at fire time, through its public
- * {@link ComposeShotEvent} (per stack, so two guns never mix), and its modifiers are seated at the vise into the gun's
+ * {@link ComposeShotEvent} (per stack, so two guns never mix): the parts' scale, then every form effect whose
+ * condition holds for the shooter now ({@link ShotMemory}, fed by {@link GunShootEvent.Post}), and its modifiers are seated at the vise into the gun's
  * own slots ({@link GunContainer}, the container its G menu would have shown; that menu is refused by
  * {@code mixin/IronsModifierMenuMixin}). Loaded only with Iron's Arms present.
  */
 public final class IronsArms implements GunAdapter, ItemFitter {
+    /** Seating a gun's fittings trains Gunsmithing (#548). */
+    @Override
+    public com.cybersicilian.exile.rules.Skill skill() { return com.cybersicilian.exile.rules.Skill.GUNSMITHING; }
+
     private static final IronsArms INSTANCE = new IronsArms();
 
     private IronsArms() {
@@ -50,6 +57,7 @@ public final class IronsArms implements GunAdapter, ItemFitter {
                 GunWear.fired(e.getShotProfile().itemStack());
             }
         });
+        NeoForge.EVENT_BUS.addListener((GunShootEvent.Post e) -> ShotMemory.fired(e.getEntity()));
     }
 
     static void onCompose(ComposeShotEvent event) {
@@ -65,6 +73,47 @@ public final class IronsArms implements GunAdapter, ItemFitter {
         scale(shot, ShotComponents.FIRE_RATE, s.fireRate());
         scale(shot, ShotComponents.RELOAD_SPEED_MULTIPLIER, 1 / s.reload());
         scale(shot, ShotComponents.CAMERA_RECOIL_MULTIPLIER, s.recoil());
+        GunForm.Shot now = ShotMemory.shot(event.getEntity(), shot.magazineContents().count());
+        GunForm.changes(build.effects(), now).forEach((stat, change) -> apply(shot, stat, change));
+    }
+
+    /** One form stat onto Iron's shot component for it. */
+    private static void apply(ShotProfile shot, GunForm.Stat stat, GunForm.Change c) {
+        switch (stat) {
+            case DAMAGE -> change(shot, ShotComponents.DAMAGE, c);
+            case BULLET_SPEED -> change(shot, ShotComponents.BULLET_SPEED, c);
+            case SPREAD -> change(shot, ShotComponents.SPREAD, c);
+            case FIRE_RATE -> change(shot, ShotComponents.FIRE_RATE, c);
+            // RELOAD below 1 is quicker; Iron's reload speed multiplier above 1 is
+            case RELOAD -> scale(shot, ShotComponents.RELOAD_SPEED_MULTIPLIER, 1 / c.multiply());
+            case RECOIL -> change(shot, ShotComponents.CAMERA_RECOIL_MULTIPLIER, c);
+            case PROJECTILES -> change(shot, ShotComponents.PROJECTILE_COUNT, c);
+            case PIERCING -> change(shot, ShotComponents.PIERCING, c);
+            case RICOCHET -> change(shot, ShotComponents.RICOCHET, c);
+            case SEEKING -> change(shot, ShotComponents.SEEKING, c);
+            case KNOCKBACK -> change(shot, ShotComponents.KNOCKBACK, c);
+            case GRAVITY -> change(shot, ShotComponents.GRAVITY, c);
+            case BLOWBACK -> change(shot, ShotComponents.CHARACTER_BLOWBACK, c);
+            // a saved round is one not consumed: Iron's chance to consume, cut by the saved share
+            case AMMO_SAVE -> change(shot, ShotComponents.AMMO_CONSUME_CHANCE,
+                    new GunForm.Change(Math.max(0, 1 - c.add()) * c.multiply(), 0));
+            case AUTO -> {
+                if (c.add() >= 1) {
+                    shot.components().set(ShotComponents.FORCE_AUTO_FIRE, true);
+                }
+            }
+        }
+    }
+
+    /** A flat add, then a multiplier; a component the gun lacks starts at 0 when something is added to it. */
+    private static void change(ShotProfile shot, ComponentType<Value> type, GunForm.Change c) {
+        if (c.add() != 0) {
+            if (shot.peek(type) == null) {
+                shot.components().set(type, Value.of(0));
+            }
+            shot.modifyValue(type, new ValueModifier(c.add(), ValueModifier.Operation.ADD));
+        }
+        scale(shot, type, c.multiply());
     }
 
     /** Multiplies a shot's value by {@code factor} (Iron's MULTIPLY_TOTAL adds {@code factor - 1}). */

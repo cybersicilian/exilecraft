@@ -51,6 +51,7 @@ public final class DeckRuntime {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(DeckRuntime::joined);
         Follows.init();
+        CardRefill.init();
     }
 
     /** A mod's payload cards (compat/irons, compat/ars). */
@@ -67,6 +68,11 @@ public final class DeckRuntime {
             if (p.isPresent()) return Optional.of(p.get());
         }
         return Optional.empty();
+    }
+
+    /** Whether a stack is a found card (it has charges); a deck card or a card written from known words isn't. */
+    public static boolean found(ItemStack s) {
+        return sourceOf(s).map(src -> src.found(s)).orElse(false);
     }
 
     private static Optional<CardSource> sourceOf(ItemStack s) {

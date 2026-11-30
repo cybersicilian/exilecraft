@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "everycomp:tf/garnished/sepia_drying_rack"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "drying_rack",
+  "pattern": [
+    "SC",
+    "PP"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "C": {
+      "tag": "exile_core:cordage"
+    },
+    "P": {
+      "item": "garnished:sepia_planks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "everycomp:tf/garnished/sepia_drying_rack"
+  }
+}
