@@ -2537,5 +2537,8 @@
   "exile_core.bestiary.undergarden.forgotten.lore": "What is left of the people who built the catacombs: armour and bone and orders nobody gives anymore.",
   "exile_core.bestiary.undergarden.forgotten.behaviour": "Patrols the catacombs and fights to the last piece. Drops nuggets of the forgotten metal.",
   "exile_core.bestiary.undergarden.forgotten_guardian.lore": "The catacombs' great keeper, cast in the forgotten metal itself.",
-  "exile_core.bestiary.undergarden.forgotten_guardian.behaviour": "Slow and immensely strong: dodge its slams and strike when it recovers. It guards the forgotten ingot, the Undergarden's core."
+  "exile_core.bestiary.undergarden.forgotten_guardian.behaviour": "Slow and immensely strong: dodge its slams and strike when it recovers. It guards the forgotten ingot, the Undergarden's core.",
+  "block.exile_core.resonance_coil": "Resonance Coil",
+  "item_text.exile_core.resonance_coil.does": "Burns piped Liquid Resonance into power, 5 kJ a mB and up to 200 kW, pushed out of every face. Power never turns back into Resonance.",
+  "item_text.exile_core.resonance_coil.lore": "Charged certus wound round a magnetic coil: the star-charge leaves as current."
 }

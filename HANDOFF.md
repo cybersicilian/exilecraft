@@ -516,7 +516,7 @@ Leads (quests): issues and detail in [docs/handoff/open-issues.md](docs/handoff/
 - #63 Alchemy: flasks, draughts and coatings brewed on a cauldron map (Alchemy tab)
 - #68 Regenerate the Artificer's Compendium after the skill-tree rework and cryopod intro
 - #69 Draw the five embedded diagrams as Compendium plates
-- #558 Magic meets industry: eight seams for Acts 4-10 (docs/progression/magic-industry.md); 3 waits on pollution #16, 7 goes with implants #240, 8 waits on the foci #121
+- #558 Magic meets industry: eight seams for Acts 4-10 (docs/progression/magic-industry.md); 3 waits on pollution #16, 7 goes with implants #240, 8 waits on the foci #121; seam 6's accelerator is stardust's one route, from the three space finds plus charged certus (DESIGN-CALLS magic-industry 3); the AE2 and Crafts & Additions charger cut IDs were checked against the jars
 - #89 Magic items and weapons: one magic system on Iron's Spells, Channeling and Summoning (Magic tab)
 - Spellcraft after #528: [#549](https://github.com/cybersicilian/friendsgiving-mc-27/issues/549) the Scribe's words by town act, [#550](https://github.com/cybersicilian/friendsgiving-mc-27/issues/550) the Spellguard charm, [#551](https://github.com/cybersicilian/friendsgiving-mc-27/issues/551) stains as data and the blood and holy readers, [#552](https://github.com/cybersicilian/friendsgiving-mc-27/issues/552) circles and the deck runtime.
 - #90 Logical completion: family manifest, pack test and gap fill

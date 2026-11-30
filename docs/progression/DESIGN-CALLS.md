@@ -450,6 +450,26 @@ the defaults applied, are in its notes:
   the master ritual stone, Tenebrae stones and keys stay their gates. Alternative: pay those two rituals in Liquid
   Resonance from a jar (a Core hook), if a free entry feels cheap in play.
 
+## magic-industry (#558, docs/progression/magic-industry.md)
+
+1. **The Resonance Coil: keep.** Its one verb: the only way Resonance becomes power, and only that way. Copper carries
+   the power (copper plates and casing) and charged certus holds the Resonance (rule 11). Its tooltip speaks in J and
+   W (rule 7): 5 kJ a mB, up to 200 kW a coil. Applied: keep.
+2. **Charged certus by Resonance: keep.** A Create spout fills certus quartz with 100 mB of Liquid Resonance. AE2's
+   charger and Crafts & Additions' charging recipe are cut, so there is one way (rule 1), and the charge is Resonance
+   rather than power (rule 8). Applied: keep. The charger recipe's ID is unverified: boot test deferred to #632.
+3. **Accelerator stardust duplicated CelesTech's.** CelesTech's resonant pulverizer made stardust from stellar slag,
+   starlight crystal and presolar grain (`celestech:triturador/escoria`, `polvo_estelar`, `polvo_estelar_grano`; 1, 4
+   and 2 stardust), all Act 9 space finds, and stardust's only use is the condenser, also Act 9. The first seam 6
+   recipe (Resonium + charged certus) was a fourth way to the same output from Act 3 materials (rule 1). Options: (a)
+   cut seam 6, and stardust stays CelesTech's; (b) the accelerator is stardust's one source: each space find collides
+   with charged certus into the same count, and the pulverizer's three are cut, so the trip to space stays and
+   Resonance is the catalyst; (c) keep both. Recommend (b): it keeps seam 6, which Ian picked, under rule 1. Applied:
+   (b), in `oritech/recipe/particle/stardust_from_*.json`; the Resonium recipe is gone.
+4. **Amethyst counts as Resonium.** `#c:gems/resonium` holds `minecraft:amethyst_shard` beside the salts, so amethyst
+   passes wherever Resonium is asked for: a material-role collision (rule 11) for the materials family. Applied:
+   nothing yet; no #558 recipe uses the tag.
+
 ## materials
 
 1. **Foundry overlap.**
@@ -657,6 +677,12 @@ have been loaded in a game yet.
    recipe; gate binding a horse to it. Applied: binding needs Herder: Training (Farming 70), through Exile Core's
    generic `exile/perk_uses` table (an item use that needs a perk, refused with a puff of smoke); the recipe ships as
    it is, so anyone can carry and toot a horn but only a trained herder's horse answers.
+7. **AstikorCarts' reaper is cut (#335).** Options: cut it (Create's harvester is the unattended rung,
+   RightClickHarvest the hand rung); keep it with a hook so its swath harvest replants, pays Farming and depletes soil.
+   Applied: cut, since its harvest skips RightClickHarvest's replant, XP and soil rules (#101). Copper left every cart
+   (copper carries power); iron gates the Act 1 draft tier.
+8. **Carts in the pack's woods (#335).** Options: write cart entity types for redwood, rubber, palm and the rest
+   (Exile code; Every Compat has no Astikor module); vanilla woods only. Applied: vanilla woods only until asked.
 
 ## depths
 
