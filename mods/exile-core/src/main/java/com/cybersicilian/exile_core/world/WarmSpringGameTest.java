@@ -2,6 +2,7 @@ package com.cybersicilian.exile_core.world;
 
 import com.cybersicilian.exile.rules.RoomClimate;
 import com.cybersicilian.exile_core.ExileCore;
+import com.cybersicilian.exile_core.gametest.Arena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -20,9 +21,17 @@ public final class WarmSpringGameTest {
         return RoomClimate.Warmth.of(RoomClimates.outdoor(h.getLevel(), h.absolutePos(at)).tempC());
     }
 
-    @GameTest(template = "empty", batch = "warm_spring")
+    @GameTest(template = "empty", batch = "warm_spring", timeoutTicks = 1200)
     public static void warmSpringWarmsTheSnowBesideIt(GameTestHelper h) {
-        FieldWaterGameTest.inBiome(h, Biomes.SNOWY_PLAINS, () -> {
+        // Painted 16 out, so ten blocks off still reads the painted snow, not whatever lies past the box, and every
+        // chunk of the paint loaded first: the biome fill and the spring's scan both skip chunks not yet loaded (#1090).
+        Arena.whenLoaded(h, new BlockPos(-PAINT, 0, -PAINT), new BlockPos(PAINT, 0, PAINT), () -> paintedSnow(h));
+    }
+
+    private static final int PAINT = 16;
+
+    private static void paintedSnow(GameTestHelper h) {
+        FieldWaterGameTest.inBiome(h, Biomes.SNOWY_PLAINS, PAINT, () -> {
             WarmSprings.forget();
             BlockPos far = new BlockPos(0, 2, 6);
             RoomClimate.Warmth before = warmth(h, far);

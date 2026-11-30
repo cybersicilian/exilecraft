@@ -30,10 +30,17 @@ import net.minecraft.world.phys.AABB;
 public final class Arena {
     private Arena() {}
 
-    /** Force-loads every chunk the box from {@code a} to {@code b} (inclusive, relative) touches, so all of it ticks. */
+    /**
+     * Force-loads every chunk the box from {@code a} to {@code b} (inclusive, relative) touches, so all of it ticks.
+     * Each is loaded now, not left to the async loader: a server catching up runs its ticks back to back, and a test's
+     * timeout could run out before a queued chunk arrived ("chunk ... is still loading").
+     */
     public static void forceLoad(GameTestHelper helper, BlockPos a, BlockPos b) {
         ServerLevel level = helper.getLevel();
-        for (ChunkPos c : chunks(helper, a, b)) level.setChunkForced(c.x, c.z, true);
+        for (ChunkPos c : chunks(helper, a, b)) {
+            level.setChunkForced(c.x, c.z, true);
+            level.getChunk(c.x, c.z);
+        }
     }
 
     /**
