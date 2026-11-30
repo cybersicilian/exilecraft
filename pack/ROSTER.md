@@ -576,6 +576,7 @@ These have no NeoForge 1.21.1 build on Modrinth. `tools/add-curseforge.sh` adds 
 | CelesTech | `celestech` (1797008) | 0.1.10-alpha | ARR alpha; upstream jar for compat only, private fork later, never published |
 | Chisels & Bits | `chisels-bits` (231095) | 21.1.40 | |
 | Create: Advanced Electricity | `create-advanced-electricity-addon` (1743391) | 1.0.10 | Author excludes it from the CurseForge API, so its `.pw.toml` downloads from the CurseForge CDN by URL (`mediafilez.forgecdn.net/files/9482/843/...`, sha1 checked by packwiz-installer) and no install needs a hand download (#108). `packwiz update` still reads the CurseForge project |
+| MineTorio | `minetorio` (1771001, file 9862268) | 1.21.1-0.1.0-beta.112 | All Rights Reserved, closed source. Factorio in Minecraft; the pack takes what it lacks (factory-sim family, #1146): biters, spitters, worms, flyers and nests (Acts 3-8, waves through Exile Core's invasions), the biter dimension with its Queen and Overmind (7-8), numeric combinators (4), combat drone capsules (5-7), the spidertron (9), withered leaves and paving floors. Its pollution, research, tree-killing and machine-breaking are off by config; its belts, inserters, power, oil, trains, robots, armor, guns, modules and intermediates are cut or merged (`docs/progression/families/factory-sim.md`). Factorio art from an installed copy off |
 
 ## No NeoForge 1.21.1 build found
 

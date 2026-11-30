@@ -441,6 +441,14 @@ file = "config/magnumtorch-server.toml"
 hash = "d93e79f51fbef51b353161fde840bd08617099661c4ef8ce7c70e0d3d70f692e"
 
 [[files]]
+file = "config/minetorio-client.toml"
+hash = "cef91c7c32589fa571fff7b6100c4084b143a780c0bf4553915b9d42768acc1f"
+
+[[files]]
+file = "config/minetorio-server.toml"
+hash = "1273731e4ddab4d41eb6edbdbbe347d3cc9082bf7e238150e8533191c4ad46e1"
+
+[[files]]
 file = "config/modernfix-mixins.properties"
 hash = "cba8ce3da513bff078f3499f1e335c4cd77dd47fd8ddef3e8e1ccbbe121c19ad"
 
@@ -2111,6 +2119,11 @@ metafile = true
 [[files]]
 file = "mods/miners-delight.pw.toml"
 hash = "13481133d139f134bd3407983e29f86df835ff66bacb013d9d43e14f155241f4"
+metafile = true
+
+[[files]]
+file = "mods/minetorio.pw.toml"
+hash = "6d2957d5c34fd7a8fab226945b535757b49e2a94098742fc4f574e2efcaa1e7a"
 metafile = true
 
 [[files]]
