@@ -1,6 +1,9 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json,sys,collections
 f=sys.argv[1]; ns=sys.argv[2]
-d=json.load(open('/home/user/content-index/'+f))
+d=json.load(open(_IDX + '/'+f))
 def allsub(d):
     yield d
     for s in d.get('jarjar',{}).values(): yield from allsub(s)

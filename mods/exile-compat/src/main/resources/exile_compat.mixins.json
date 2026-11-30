@@ -22,7 +22,8 @@
     "tradingpost.TradingPostHallMixin",
     "undergarden.DenizenSpearGoalMixin",
     "undergarden.DenizenThrowMixin",
-    "moremobvariants.ServerPayloadsMixin"
+    "moremobvariants.ServerPayloadsMixin",
+    "ntgl.ConfigListingMixin"
   ],
   "client": [
     "SableStandupPortalMixin"

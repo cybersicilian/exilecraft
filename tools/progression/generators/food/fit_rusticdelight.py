@@ -12,13 +12,16 @@ Safe to re-run.
 Climate band (#21, until the rainfall bands land): bell peppers grow wild only in jungles, so all three pepper
 crops are hot and wet. Each crop row says so; the band moves into data when #21 gives crops one.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import csv, io, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import delights_data as D
 from delights_data import L, dish, food
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
-IDX = sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else "/home/user/content-index"
+IDX = sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else _IDX
 CORE = ROOT + "/mods/exile-core/src/main/resources/data/exile_core/exile/"
 DP = ROOT + "/datapacks/exile-progression/data/"
 LEDGER = ROOT + "/docs/progression/ledger/food.csv"

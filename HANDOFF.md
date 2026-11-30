@@ -59,6 +59,8 @@ Prior work and decisions also sit in Ian's Engineering Journal (Composite), jour
 
 ## Current state
 
+2026-11-30: **Singleplayer no longer freezes for minutes** ([#1072](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1072)): NTGL listed its config folder once per item on every datapack reload (about 8 minutes on the full pack). Exile Compat's `NTGL_CONFIG_LISTING` patch walks each folder once per reload. Waiting on a full-pack client to confirm the reload time and that guns still get their configs.
+
 **2026-11-30:** Merged local `main` into `lane3/mods-a`; later main decisions supersede the lane’s earlier Immersive Engineering outputs. Progression ledger and recipe-rule checks pass; full indexed regeneration requires the pack content index.
 
 2026-11-30: **Ship and rail mods in** (Ian's links): Create: Transcontinental (worldgen railway lines, walk from Act 0, ride at Act 5), ParcoolXSable (ParCool on Sable ships), Aeronautics Player Tilt with its required Camera Sync. Rows in the vehicles and gear ledger and matrix; calls in DESIGN-CALLS § "Ship and rail mods". Not booted yet: ids, ParCool 4.0.2.0 hooks, fall mode, and Transcontinental's `bondLength` (settle before the group's world is made) are [#1055](https://github.com/cybersicilian/friendsgiving-mc-27/issues/1055).
@@ -221,6 +223,7 @@ The older epics and backlog (59 one-line entries from #3 to #640, filed before t
 
 ## Known issues and gotchas
 
+- A client "not responding" on Singleplayer or a world load is usually a slow data reload, not a deadlock: thread-dump it (`jstack <pid>` from the game's bundled runtime) and look at the busy `Worker-ResourceReload` thread. A mod calling `ResourceManager.listResources` once per registry entry is quadratic in this pack; route it through Exile Compat's `listing/ListingCache` (#1072).
 - A built kiln's hatch in the middle of a face has only its front free for a Work Crate; set it beside an edge of the face (edges and corners aren't wall) so the edge cell takes the second crate ([docs/station-work.md](docs/station-work.md) §3).
 - Armor trims are inlaid by hand on the assembly bench (`TrimPlans.java`), not at the Tinker Station ([detail](docs/handoff/pack-state/08-moved-from-handoffmd-current-state-2026-11-29-fourth-pass.md)).
 - Mod-specific gotchas (Stockpile sorting, mock GameTest players, Apotheosis loot categories, Distant Horizons generation, perk ids, campfire burn stages): [docs/handoff/gotchas.md](docs/handoff/gotchas.md); more general ones (builds, cloud reach, progression order, ARR forks) are there too.

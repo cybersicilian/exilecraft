@@ -12,7 +12,7 @@ TREK_JAR_DIR is the unzipped trek-B0.6.2.jar. Writes, re-runnably:
 Villages stay Commons': exile-world's minecraft:villages structure set lists only the vanilla villages and, as a world
 data pack, loads above Trek's copy, so Trek's village/* structures never place. Its village chests are left alone.
 """
-import csv, fnmatch, importlib.util, io, json, os, sys
+import fnmatch, importlib.util, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
@@ -22,6 +22,7 @@ _spec = importlib.util.spec_from_file_location("gen_loot", os.path.join(HERE, "g
 gl = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(gl)
 sys.path.insert(0, os.path.join(REPO, "tools/progression"))
 from structure_tables import report, skip  # noqa: E402
+from ledger_rows import upsert  # noqa: E402
 
 ACTS = [  # (glob, act) first match wins: rarer finds sit later, other dimensions at their act
     ("village/*", None), ("end/*", 7), ("nether/*", 4), ("overworld/very_rare/*", 3), ("overworld/rare/*", 2),
@@ -58,12 +59,9 @@ def loot(jar):
 
 
 def ledger():
-    with open(LEDGER, newline="", encoding="utf-8") as f:
-        rows = list(csv.reader(f))
-    head = rows[0]
-    body = [r for r in rows[1:] if r and r[0] != "trek"]
-    blank = {c: "" for c in head}
-    new = []
+    """Trek's five summary rows, replaced in place; the per-structure rows structure_loot.py and others write under
+    mod trek stay theirs (#1040)."""
+    rows = []
     for item, name, act, gate, change, mech, notes in [
         ("structure:trek:overworld/*", "Trek's overworld structures", "1",
          "Wherever their biome is; rarer ones hold later loot", "loot", "datapack",
@@ -75,15 +73,12 @@ def ledger():
         ("structure:trek:monster_room/*", "Trek's dungeon rooms", "1", "Underground", "keep", "none",
          "Trek replaces vanilla's monster_room features; check against YUNG's Better Dungeons on the tour (#573)"),
     ]:
-        r = dict(blank, mod="trek", item=item, name=name, kind="structure", act=act, gate=gate, change=change,
-                 mechanism=mech, notes=notes)
-        new.append([r[c] for c in head])
-    out = io.StringIO()
-    csv.writer(out, lineterminator="\n").writerows([head] + body + new)
-    open(LEDGER, "w", encoding="utf-8").write(out.getvalue())
+        rows.append(dict(mod="trek", item=item, name=name, kind="structure", act=act, gate=gate, change=change,
+                         mechanism=mech, notes=notes))
+    return upsert(LEDGER, rows)
 
 
 if __name__ == "__main__":
     print(loot(sys.argv[1]), "Trek loot tables rewritten")
     report("gen_trek")
-    ledger()
+    print("ledger rows replaced, added, removed:", ledger())

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Generate docs/progression/ledger/twilight.csv (Twilight Forest). Later rows win over earlier ones."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import csv, json
 
-OUT = "/home/user/friendsgiving-mc-27/docs/progression/ledger/twilight.csv"
-IDX = json.load(open("/home/user/content-index/twilightforest-1.21.1-4.8.3345-universal.json"))
+OUT = _REPO + "/docs/progression/ledger/twilight.csv"
+IDX = json.load(open(_IDX + "/twilightforest-1.21.1-4.8.3345-universal.json"))
 LANG = IDX["lang"]
 M = "twilightforest"
 T = M + ":"

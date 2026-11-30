@@ -2,10 +2,13 @@
 """Storage family generator: ledger rows, data pack files, configs and Core data for the storage mods.
 Run: python3 tools/progression/generators/storage/gen.py  (writes the ledger, data pack and Core data; idempotent).
 Configs in pack/config are hand-written, not generated."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import csv, json, os, re, fnmatch
 
-IDX = "/home/user/content-index"
-ROOT = "/home/user/friendsgiving-mc-27"
+IDX = _IDX
+ROOT = _REPO
 DP = ROOT + "/datapacks/exile-progression/data"
 CORE = ROOT + "/mods/exile-core/src/main/resources/data/exile_core/exile"
 JARS = ["appliedenergistics2-19.2.20", "ExtendedAE-1.21-2.2.43-neoforge", "megacells-4.11.0", "ae2wtlib-19.5.1",

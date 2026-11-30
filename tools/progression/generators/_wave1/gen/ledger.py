@@ -1,5 +1,8 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 import csv, json
-OUT='/home/user/friendsgiving-mc-27/docs/progression/ledger/quark.csv'
+OUT=_REPO + '/docs/progression/ledger/quark.csv'
 COLS=['mod','item','name','kind','act','gate','station','skill','level','change','mechanism','replaced_by','notes']
 LV={0:1,1:5,2:10,3:15,4:22,5:30,6:38,7:46,8:55}
 rows=[]

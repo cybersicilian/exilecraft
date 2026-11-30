@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Bosses family: recipe removals and rewrites, and Cataclysm structure biome tags (ring placement)."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import json, os, copy
-REPO = "/home/user/friendsgiving-mc-27"
+REPO = _REPO
 DP = os.path.join(REPO, "datapacks/exile-progression/data")
-IDX = "/home/user/content-index"
+IDX = _IDX
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 out = {"off": [], "new": [], "tag": []}
 

@@ -3,12 +3,15 @@
 no XP bottles, no vanilla enchanted books or brewed potions. Writes only tables that change, into
 datapacks/exile-progression/data/minecraft/loot_table/. Run from the repo root. Structure chests, archaeology and pots
 are structure_loot.py's (#726): this skips them, and their acts live in structure_loot.json's tiers."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import copy, json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 from structure_tables import report, skip  # noqa: E402  (structure chests are structure_loot.py's, #726)
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
-IDX = "/home/user/content-index/"
+IDX = _IDX + "/"
 V = json.load(open(IDX + "server-1.21.1-20240808.144430-extra.json"))["loot_tables"]
 LTAB = json.load(open(IDX + "create_ltab-4.1.1.json"))["loot_tables"]
 OUT = os.path.join(ROOT, "datapacks/exile-progression/data/minecraft/loot_table")

@@ -1,10 +1,13 @@
 """Gear wave 3b (frameworks): run from the repo root after wave3_ledger.py. Idempotent."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import csv, glob, json, os
-ROOT = "/home/user/friendsgiving-mc-27"
+ROOT = _REPO
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 R = {}
-for f in glob.glob("/home/user/content-index/*.json"):
+for f in glob.glob(_IDX + "/*.json"):
     d = json.load(open(f))
     def walk(d):
         R.update(d.get("recipes", {}))

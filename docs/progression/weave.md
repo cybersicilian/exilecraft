@@ -80,16 +80,16 @@ Recipes whose output belongs to the row's mod and that take at least one part of
 
 | Takes from → | Create | Crafts & Additions | TFMG | Diesel Generators | Create: New Age | Oritech | AE2 | CelesTech | Cosmonautics | Create Simulated | Create Aeronautics |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Create | · |  | 8 |  |  |  | 1 |  | 1 | 8 |  |
-| Crafts & Additions | 22 | · |  |  |  |  |  |  |  |  |  |
+| Create | · |  | 4 |  |  |  | 5 |  | 1 | 8 |  |
+| Crafts & Additions | 31 | · |  |  |  |  |  |  |  |  |  |
 | TFMG | 17 |  | · |  |  |  |  |  |  |  |  |
-| Diesel Generators | 34 |  | 12 | · |  | 2 |  |  |  |  |  |
-| Create: New Age | 4 |  |  |  | · |  |  |  |  |  |  |
-| Oritech | 71 | 9 | 8 |  |  | · | 1 | 2 |  |  |  |
-| AE2 | 10 | 4 |  |  |  | 24 | · | 2 |  |  |  |
-| CelesTech | 12 |  | 4 |  |  | 12 | 4 | · |  |  |  |
-| Cosmonautics | 17 |  |  |  |  |  |  | 8 | · |  |  |
-| Create Simulated | 64 |  |  |  |  |  |  |  |  | · |  |
+| Diesel Generators | 38 | 2 | 12 | · |  | 10 |  |  |  |  |  |
+| Create: New Age | 8 |  |  |  | · |  |  |  |  |  |  |
+| Oritech | 66 | 54 | 8 |  |  | · | 26 | 2 |  |  |  |
+| AE2 | 10 | 8 |  |  |  | 36 | · | 2 |  |  |  |
+| CelesTech | 12 |  | 4 |  |  | 16 | 17 | · | 4 |  |  |
+| Cosmonautics | 23 |  |  |  |  |  | 4 | 8 | · |  |  |
+| Create Simulated | 74 |  |  |  |  |  |  |  |  | · |  |
 | Create Aeronautics | 19 |  |  |  |  |  |  |  |  | 8 | · |
 
 ## Islands
@@ -100,32 +100,35 @@ None: every industry mod takes a part from another.
 
 - AE2 ← CelesTech: `celestech:quantum_circuit`
 - AE2 ← Create: `create:mechanical_piston`, `create:mechanical_press`, `create:precision_mechanism`
-- AE2 ← Crafts & Additions: `createaddition:capacitor`
-- AE2 ← Oritech: `#c:ingots/prometheum`, `oritech:duratium_ingot`, `oritech:magnetic_coil`, `oritech:superconductor`
-- Create Aeronautics ← Create: `#c:plates/brass`, `create:andesite_alloy`, `create:brass_casing`, `create:cogwheel`, `create:electron_tube`, `create:fluid_pipe`
+- AE2 ← Crafts & Additions: `#c:wires/copper`, `createaddition:capacitor`
+- AE2 ← Oritech: `#c:ingots/prometheum`, `#c:plates/plastic`, `oritech:duratium_ingot`, `oritech:magnetic_coil`, `oritech:superconductor`
+- Create Aeronautics ← Create: `#c:plates/brass`, `#c:plates/iron`, `create:andesite_alloy`, `create:brass_casing`, `create:cogwheel`, `create:electron_tube`
 - Create Aeronautics ← Create Simulated: `simulated:gyroscopic_mechanism`
-- CelesTech ← AE2: `ae2:engineering_processor`
+- CelesTech ← AE2: `#celestech:materiales/silicio`, `ae2:charged_certus_quartz_crystal`, `ae2:engineering_processor`
 - CelesTech ← Create: `create:fluid_pipe`, `create:mechanical_piston`
-- CelesTech ← Oritech: `oritech:motor`, `oritech:superconductor`
+- CelesTech ← Oritech: `#c:plates/plastic`, `oritech:motor`, `oritech:superconductor`
+- CelesTech ← Cosmonautics: `#c:ores/titanium`, `#c:raw_materials/titanium`
 - CelesTech ← TFMG: `tfmg:fireproof_bricks`
 - Create ← AE2: `#c:gems/certus_quartz`
 - Create ← Cosmonautics: `rocketnautics:lunar_shattered_regolith`
 - Create ← Create Simulated: `simulated:incomplete_engine_assembly`, `simulated:incomplete_gyroscopic_mechanism`, `simulated:white_symmetric_sail`
-- Create ← TFMG: `tfmg:deepslate_lead_ore`, `tfmg:deepslate_nickel_ore`, `tfmg:lead_ore`, `tfmg:nickel_ore`
-- Create: New Age ← Create: `create:fluid_pipe`
-- Crafts & Additions ← Create: `#c:ingots/brass`, `#c:plates/brass`, `create:andesite_alloy`, `create:andesite_casing`, `create:brass_casing`, `create:chute`
-- Diesel Generators ← Create: `#c:plates/brass`, `#c:storage_blocks/brass`, `create:andesite_alloy`, `create:empty_blaze_burner`, `create:fluid_pipe`, `create:fluid_tank`
-- Diesel Generators ← Oritech: `oritech:still_heavy_oil_bucket`
+- Create ← TFMG: `tfmg:deepslate_lead_ore`, `tfmg:lead_ore`
+- Create: New Age ← Create: `#c:plates/copper`, `create:fluid_pipe`
+- Crafts & Additions ← Create: `#c:ingots/brass`, `#c:plates/brass`, `#c:plates/copper`, `#c:plates/gold`, `#c:plates/iron`, `create:andesite_alloy`
+- Diesel Generators ← Create: `#c:nuggets/zinc`, `#c:plates/brass`, `#c:plates/iron`, `#c:storage_blocks/brass`, `create:andesite_alloy`, `create:empty_blaze_burner`
+- Diesel Generators ← Crafts & Additions: `#c:rods/iron`
+- Diesel Generators ← Oritech: `#c:plates/plastic`, `oritech:still_heavy_oil_bucket`
 - Diesel Generators ← TFMG: `#c:plates/cast_iron`
-- Oritech ← AE2: `ae2:calculation_processor`
+- Oritech ← AE2: `#c:gems/fluix`, `#c:silicon`, `ae2:calculation_processor`
 - Oritech ← CelesTech: `celestech:containment_crystal`
-- Oritech ← Create: `#c:clumps/osmium`, `create:andesite_casing`, `create:andesite_funnel`, `create:brass_casing`, `create:cogwheel`, `create:content_observer`
-- Oritech ← Crafts & Additions: `createaddition:capacitor`, `createaddition:copper_spool`
+- Oritech ← Create: `#c:clumps/osmium`, `#c:nuggets/copper`, `#c:plates/copper`, `create:andesite_casing`, `create:andesite_funnel`, `create:brass_casing`
+- Oritech ← Crafts & Additions: `#c:ingots/electrum`, `createaddition:capacitor`, `createaddition:copper_spool`
 - Oritech ← TFMG: `tfmg:fireproof_bricks`
+- Cosmonautics ← AE2: `#c:silicon`
 - Cosmonautics ← CelesTech: `celestech:quantum_circuit`
-- Cosmonautics ← Create: `#c:plates/obsidian`, `create:andesite_alloy`, `create:copper_casing`, `create:electron_tube`, `create:shaft`
-- Create Simulated ← Create: `#c:nuggets/brass`, `#c:plates/brass`, `create:andesite_alloy`, `create:andesite_casing`, `create:brass_casing`, `create:chute`
-- TFMG ← Create: `#c:nuggets/brass`, `create:cinder_flour`, `create:crushed_raw_lead`, `create:crushed_raw_nickel`, `create:industrial_iron_block`, `create:limestone`
+- Cosmonautics ← Create: `#c:ingots/zinc`, `#c:plates/copper`, `#c:plates/gold`, `#c:plates/iron`, `#c:plates/obsidian`, `create:andesite_alloy`
+- Create Simulated ← Create: `#c:nuggets/brass`, `#c:nuggets/copper`, `#c:plates/brass`, `#c:plates/copper`, `#c:plates/gold`, `#c:plates/iron`
+- TFMG ← Create: `#c:nuggets/brass`, `#c:nuggets/copper`, `#c:nuggets/zinc`, `create:cinder_flour`, `create:industrial_iron_block`, `create:limestone`
 
 ## Open calls
 

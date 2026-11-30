@@ -1,7 +1,10 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 import json, os, copy
 S='/tmp/claude-0/-home-user/8e631c1a-66c1-558e-bfdc-5ddcc23f8b21/scratchpad'
 R=json.load(open(S+'/allrecipes.json'))
-DP='/home/user/friendsgiving-mc-27/datapacks/exile-progression/data'
+DP=_REPO + '/datapacks/exile-progression/data'
 written=[]
 def path(rid, kind='recipe'):
     ns,p=rid.split(':',1)

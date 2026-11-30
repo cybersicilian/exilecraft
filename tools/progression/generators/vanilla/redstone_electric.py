@@ -11,6 +11,9 @@ Reads the effective recipes (jars plus the data pack, via world.py), then for ea
 Plus the uncrafting of the Block of Redstone (`minecraft:redstone`), so a spent cell stays spent.
 Idempotent: a second run writes nothing. `--check` writes nothing and fails if anything would change.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -102,7 +105,7 @@ def path_of(rid):
 
 
 def main(argv):
-    idx = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
+    idx = argv[argv.index("--index") + 1] if "--index" in argv else _IDX
     changes = plan(world.load(idx))
     stale = []
     for rid, body in changes.items():

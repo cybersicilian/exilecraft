@@ -186,7 +186,7 @@ roots), warning about any `pack/mods` jar that isn't installed. `tools/progressi
 `pack-run/content-index` and regenerates (or checks) every generated progression file from it. Each
 `OUT_DIR/<jar>.json` lists that jar's mods, items, blocks, en_us names (`lang`), recipes (full JSON), loot tables (full
 JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.json`. Pass the folder to the tools as
-`--index DIR`; some older generators still default to `/home/user/content-index`. The installed default configs are in
+`--index DIR`; the others read `$CONTENT_INDEX`, else `pack-run/content-index` (`tools/progression/repo_paths.py`). The installed default configs are in
 `pack-run/server/config/`.
 
 ## Decisions since the doc copy
@@ -241,7 +241,7 @@ JSON), tags, worldgen and nested jars (`jarjar`); Minecraft's own is `1.21.1.jso
 | `undergarden` | undergarden; the deep layer below the deep mine (Act 4, its catacombs Act 5), #331 (`families/undergarden.md`) |
 | `fishing` | tide, betterfishtanks, mint_lib; Tide is our fork in mods/tide, the pack's one fishing engine (#322) |
 | `quark` | quark, zeta, supplementaries, amendments |
-| `decor` | blockrunner, handcrafted, mcwfurnitures, mcwroofs, mcwwindows, mcwfences, mcwbridges, mcwdoors, mcwstairs, mcwpaths, mcwpaintings, mcwtrpdoors, mcwholidays, mcwlights, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs, decocraft, chalk, fairylights, bannerflags, fastitemframes, mannequins |
+| `decor` | blockrunner, handcrafted, mcwfurnitures, mcwroofs, mcwwindows, mcwfences, mcwbridges, mcwdoors, mcwstairs, mcwpaths, mcwpaintings, mcwtrpdoors, mcwholidays, mcwlights, stoneworks, chipped, chiselsandbits, framedblocks, copycats, everycomp, createdeco, dndecor, dndesires, createframed, interiors, create_wooden_sails, createharmonics, bits_n_bobs, decocraft, chalk, fairylights, bannerflags, mannequins |
 | `accessories` | artifacts, simplehats; the accessory pool, combinations and affixes are Exile Core and Exile Tinkers (docs/accessories.md) |
 | `vanilla` | minecraft; every vanilla item, block, mob, structure, recipe and loot table |
 | `fauna` | alexsmobs, magnumtorch, naturalist, duckling, friendsandfoes, enderzoology, endermanoverhaul, creeperoverhaul, variantsandventures, spawn, species, codxlib, resourcefulconfig, crittersandcompanions, hybrid_birds, ribbits, moremobvariants, hapi, yet_another_config_lib_v3, animal_feeding_trough; the wild and hostile mob mods, wired into food, hides, Alchemy, jars and cages, Tinkers and the bestiary (`families/fauna.md`) |

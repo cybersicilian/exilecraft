@@ -1913,11 +1913,6 @@ hash = "52be2f8af37fa9a10f817b3a676e56c9cdf33a3632048d8e922312878244b794"
 metafile = true
 
 [[files]]
-file = "mods/krypton-fnp.pw.toml"
-hash = "5a96006110f4cdd98460a994373153909a5f0bf6cb68c5ac3a64adbda86eb302"
-metafile = true
-
-[[files]]
 file = "mods/l2library.pw.toml"
 hash = "2b8d7b374452719fd2590becfeed14004c5567dddf1561bccb00be096f6184de"
 metafile = true

@@ -1,3 +1,6 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json,sys,re
 M={"fd":"FarmersDelight-1.21.1-1.3.4.json","cc":"create-confectionery1.21.1_v1.1.3b.json","cafe":"createcafe-1.4.3.json","g":"garnished-2.1.9.2+1.21.1-neoforged.json"}
 def ing(x):
@@ -34,7 +37,7 @@ def summ(rid,r):
     return f"{rid} [{t}] {' + '.join(ins)} -> {o}{extra}"
 if __name__=='__main__':
     m=sys.argv[1]; pat=re.compile(sys.argv[2]) if len(sys.argv)>2 else None
-    d=json.load(open('/home/user/content-index/'+M[m]))
+    d=json.load(open(_IDX + '/'+M[m]))
     for rid,r in sorted(d['recipes'].items()):
         s=summ(rid,r)
         if pat is None or pat.search(s): print(s)

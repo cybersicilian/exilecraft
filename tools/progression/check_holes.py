@@ -13,6 +13,9 @@ Only recipes the data pack touched are checked for empty-tag and missing-item, u
 result (under a fluid key, or a stack with an amount) is checked against fluid tags, never as an item, and a tag may be
 written with or without its leading '#' (Brewin' and Chewin's keg: {"tag": "#c:water"}).
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import os, re, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,7 +26,7 @@ FLUID_KEYS = {"fluid", "fluids", "base_fluid", "fluid_ingredient", "fluid_input"
 
 
 def main(argv):
-    idxdir = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
+    idxdir = argv[argv.index("--index") + 1] if "--index" in argv else _IDX
     fam_only = argv[argv.index("--family") + 1] if "--family" in argv else None
     check_all = "--all" in argv
     w = world.load(idxdir)

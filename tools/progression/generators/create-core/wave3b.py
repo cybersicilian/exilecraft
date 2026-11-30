@@ -3,12 +3,15 @@
 
     python3 tools/progression/generators/create-core/wave3b.py
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import csv, glob, json, os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 DP = os.path.join(ROOT, "datapacks/exile-progression/data")
 LEDGER = os.path.join(ROOT, "docs/progression/ledger/create-core.csv")
-IDX = "/home/user/content-index/"
+IDX = _IDX + "/"
 OFF = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 COLOURS = ["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan",
            "purple", "blue", "brown", "green", "red", "black"]

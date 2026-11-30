@@ -1,3 +1,6 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import json, os
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../../../datapacks/exile-progression/data")
 n={"files":0}
@@ -7,7 +10,7 @@ def w(path,obj):
     n["files"]+=1
 OFF={"neoforge:conditions":[{"type":"neoforge:false"}]}
 CB="complicated_bees"
-idx=json.load(open("/home/user/content-index/complicated_bees-1.21.1-3.6.2.json"))
+idx=json.load(open(_IDX + "/complicated_bees-1.21.1-3.6.2.json"))
 recipes=idx["recipes"]
 # ---- removals
 remove=["centrifuge","furnace_generator","honey_generator","candle","patchouli_book",

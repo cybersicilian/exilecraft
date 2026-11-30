@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Vanilla family: writes docs/progression/ledger/vanilla.csv. Rows in order: globs first, single ids after (later
 rows win). Never writes a row that touches vanilla gear (the gear family's). Run from the repo root."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import csv, re, sys
 sys.path.insert(0, "tools/progression")
 import build
@@ -610,7 +613,7 @@ R("mechanic:tag_world_preset_normal", "World presets", "mechanic", 0, "#minecraf
 GEAR = re.compile(r"minecraft:(.*_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots|horse_armor|armor_trim_smithing_template)|"
                   r"bow|crossbow|shield|trident|mace|elytra|wolf_armor|fishing_rod|shears|flint_and_steel|turtle_helmet|arrow|"
                   r"spectral_arrow|tipped_arrow|netherite_upgrade_smithing_template)$")
-idx = build.load_index("/home/user/content-index")
+idx = build.load_index(_IDX)
 bad = [(r["item"], i) for r in rows for i in build.expand(r["item"], idx) if GEAR.match(i)]
 if bad:
     sys.exit("GEAR COLLISIONS " + repr(bad))

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Generate the decor family's ledger, data pack files, Exile Core furniture rows and configs."""
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 import csv, fnmatch, json, os, re, collections, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ix import J, load, ids, COL
 
-REPO = "/home/user/friendsgiving-mc-27"
+REPO = _REPO
 DP = REPO + "/datapacks/exile-progression/data"
 FURN = REPO + "/mods/exile-core/src/main/resources/data/exile_core/exile/furniture"
 LV = {0: 1, 1: 5, 2: 10, 3: 15, 4: 22, 5: 30, 6: 38, 7: 46, 8: 55}

@@ -11,6 +11,9 @@ DIR holds index_jars.py output for The Undergarden's jar (The_Undergarden*.json)
 Loot rewriting reuses the bosses family's rules (bosses/gen_loot.py): cut gear and out-of-act materials become the
 table's act materials, emeralds become coins, enchantments are stripped. Bestiary pages: bestiary.py next to this file.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import csv, fnmatch, importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -329,7 +332,7 @@ def foods():
     with open(FOODS, "w") as f: json.dump(out, f, indent=2); f.write("\n")
 
 def main(argv):
-    idx = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
+    idx = argv[argv.index("--index") + 1] if "--index" in argv else _IDX
     d = load(idx)
     ledger(d); report = datapack(d); foods()
     header = ["mod", "item", "name", "kind", "act", "gate", "station", "skill", "level", "change", "mechanism", "replaced_by", "notes"]

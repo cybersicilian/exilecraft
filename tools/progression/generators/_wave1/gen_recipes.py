@@ -1,7 +1,10 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import json, os, re
-IDX = json.load(open("/home/user/content-index/twilightforest-1.21.1-4.8.3345-universal.json"))
+IDX = json.load(open(_IDX + "/twilightforest-1.21.1-4.8.3345-universal.json"))
 R = IDX["recipes"]
-DP = "/home/user/friendsgiving-mc-27/datapacks/exile-progression/data/twilightforest/recipe"
+DP = _REPO + "/datapacks/exile-progression/data/twilightforest/recipe"
 FALSE = {"neoforge:conditions": [{"type": "neoforge:false"}]}
 cut = []
 for rid in sorted(R):

@@ -12,7 +12,7 @@ Ledger: `ledger/materials.csv`, 988 rows (wave 2: cut globs that later rows over
 ## What was checked
 
 - **Content index.** Every item, block, lang id, recipe (about 2,400), tag, worldgen and biome-modifier entry of the 12
-  jars. Both createbb jars were indexed separately. The installed configs in `/home/user/pack-configs/server/config`
+  jars. Both createbb jars were indexed separately. The installed configs in `pack-run/server/config`
   were read too: almostunified/*, tfmg-common, alloyed, createoreexcavation-server, create_mechanical_extruder-server
   and chemlib-common.
 - **Tag scan.** A cross-pack scan of every `c:` material tag in all jars, including jar-in-jar entries: ingots,

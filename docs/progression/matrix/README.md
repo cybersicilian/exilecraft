@@ -6,7 +6,9 @@ from something and feeds something, or says why it doesn't.
 
 - `<family>.json`: one file per ledger family (the same families as `../ledger/`), plus `exile.json` for our mods.
 - `tools/progression/check_matrix.py --index DIR` checks them against the pack's effective recipes and writes
-  `../matrix.md` (do not edit that file). It exits 1 on any problem below, so run it before committing a change here.
+  `../matrix.md` (do not edit that file; past the size limit it writes the report's sections as parts in this folder,
+  `tools/progression/split_report.py`). It exits 1 on any problem below, so run it before committing a change here;
+  `--check` reports without writing anything.
 - `../weave.json` stays the detailed part-by-part spine of the tech mods; this matrix is the whole pack at
   subsystem level and links to it.
 

@@ -5,6 +5,9 @@
 
 Writes datapacks/exile-progression/data/ars_nouveau/** (cleared first) and pack/config/ars_nouveau*.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import copy, glob, json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,7 +18,7 @@ from ars_data import (AN, APPARATUS_EDIT, BOOK_UPGRADE, GLYPHS, OFF, OFF_TYPES, 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
 DP = os.path.join(REPO, "datapacks/exile-progression/data", AN)
 CFG = os.path.join(REPO, "pack/config")
-IDX = sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else "/home/user/content-index"
+IDX = sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else _IDX
 ARS = json.load(open(os.path.join(IDX, "ars-nouveau.json")))
 R = ARS["recipes"]
 OFF_BODY = {"neoforge:conditions": [{"type": "neoforge:false"}]}

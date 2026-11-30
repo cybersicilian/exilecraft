@@ -1,5 +1,8 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
+from repo_paths import REPO as _REPO  # noqa: E402  (#1042)
 import json,re,collections
-CORE='/home/user/friendsgiving-mc-27/mods/exile-core/src/main/resources/data/exile_core/exile'
+CORE=_REPO + '/mods/exile-core/src/main/resources/data/exile_core/exile'
 ids=json.load(open('allids.json'))
 def dump(path,obj):
     with open(path,'w') as f: json.dump(obj,f,indent=2); f.write('\n')

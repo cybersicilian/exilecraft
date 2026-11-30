@@ -1,12 +1,15 @@
 # create-power generator: writes docs/progression/ledger/create-power.csv and the data pack files for the
 # eight create-power mods. Run from the repo root: python3 tools/progression/generators/create-power/gen.py
 # rows.py holds the ledger rows, rewrites.py the recipe rewrites/additions (REWRITES, EXTRA).
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX, REPO as _REPO  # noqa: E402  (#1042)
 import csv, json, os, re, fnmatch, copy, sys
 sys.path.insert(0, os.path.dirname(__file__))
 exec(open(os.path.join(os.path.dirname(__file__), "rows.py")).read())
 
-REPO = "/home/user/friendsgiving-mc-27"
-IDX = "/home/user/content-index"
+REPO = _REPO
+IDX = _IDX
 DP = f"{REPO}/datapacks/exile-progression/data"
 JARS = {
     "createaddition": "createaddition-1.7.2",

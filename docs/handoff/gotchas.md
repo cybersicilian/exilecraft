@@ -32,6 +32,7 @@ Moved from HANDOFF.md's Known issues on 2026-11-29 evening (compaction).
 - Included builds share the root Gradle and root `gradle.properties`; each mod's own `gradle.properties` sets its versions and mod metadata.
 - The cloud container and the device VM cannot reach Modrinth or CurseForge. Resolve Modrinth versions through the Mac's built-in browser (API fetch) or on the Mac; CurseForge only through packwiz on the Mac.
 - Server-only worldgen mods are `side = "both"` in the manifest: the group hosts from a client over e4mc, whose integrated server needs them.
+- e4mc rewrites the login cipher (`ServerLoginPacketListenerImpl.getCipher`) with a required mixin. A networking mod that redirects the same call (Krypton Reno did, cut 2026-11-30) breaks every singleplayer join with "failed to connect" and leaves the world "locked by another running instance". Check new networking mods against e4mc in a singleplayer world.
 - Third-party ARR mods (CelesTech, Ars Nouveau, Chipped, Sophisticated Backpacks, Macaw's) may be forked for this private pack only, never published.
 - Run dev clients in a graphical session: headless, the client crashes with SDL "No available video device".
 - The root gradle.properties turns the configuration cache on; build scripts must not read project properties inside task actions (copyToDist did; fixed 2026-11-28).

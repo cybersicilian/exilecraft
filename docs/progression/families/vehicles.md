@@ -8,7 +8,7 @@ Defense. Ledger: `ledger/vehicles.csv` (205 rows, every id of the 15 namespaces 
 ## What was checked
 
 Every item, block, recipe (about 1,500), loot table, tag, data map, world preset and installed config of the 15 jars
-(content index and `/home/user/pack-configs`), against design.md (Vehicles, Redundancy audit, Audit 2026-11-28,
+(content index and `pack-run/server/config`), against design.md (Vehicles, Redundancy audit, Audit 2026-11-28,
 Units, Finite world, Wiring), materials.md (newer copy: fuels, rubber, steel, bronze, cast iron), skills-and-perks.md,
 issue #30, #45, #106 and docs/worldgen.md. Loot: only block drops, CBC boring scrap and the conductor (0-1 andesite
 alloy); no structure loot, no gear. Worldgen: Railways Untold's track network, Simulated's two test world presets.

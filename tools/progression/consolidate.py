@@ -15,6 +15,9 @@ own), and only items the ledger still offers (not cut, hidden or merged). Writes
 Families come from the item's namespace (README Families table). Everything is a candidate list for a person or
 agent to judge, not a verdict.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import glob, json, os, re, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -37,7 +40,7 @@ def rid_from(path, base):
 
 
 def main(argv):
-    idxdir = argv[argv.index("--index") + 1] if "--index" in argv else "/home/user/content-index"
+    idxdir = argv[argv.index("--index") + 1] if "--index" in argv else _IDX
     out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(ROOT, "docs/progression/consolidate")
     names, tags, recipes, blocks, mods = {}, defaultdict(set), {}, set(), set()
 

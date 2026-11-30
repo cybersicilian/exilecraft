@@ -14,13 +14,16 @@ vitae_gen_log.json, so files other tools own there, such as gen_slots.py's curio
   - data maps: every ritual but the two dungeon rituals is unpayable and those two cost no LP, blank runes carry the size bonus;
   - the tier 5 capstone tag becomes platinum blocks; First Aid sends self-sacrifice to the arms.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../..'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import copy, csv, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
 sys.path.insert(0, os.path.join(ROOT, "tools/progression"))
 import build  # noqa: E402
 
-IDX = sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else "/home/user/content-index"
+IDX = sys.argv[sys.argv.index("--index") + 1] if "--index" in sys.argv else _IDX
 OUT = os.path.join(ROOT, "datapacks/exile-progression/data/neovitae")
 NVJ = json.load(open(os.path.join(IDX, "neovitae.json"), encoding="utf-8"))
 RECIPES = {k.split(":", 1)[1]: v for k, v in NVJ["recipes"].items()}

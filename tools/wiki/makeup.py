@@ -56,7 +56,7 @@ def merge(*lists: Iterable[str]) -> list[str]:
 class Solver:
     def __init__(self, rules: RuleSet):
         self.rules = [(re.compile(r"\b(?:" + r["re"] + ")"), r["el"].split(), bool(r.get("weak"))) for r in rules.get("rules", [])]
-        self.fixed = {k: v.split() for k, v in rules.get("fixed", {}).items()}
+        self.fixed = {k: merge(v.split()) for k, v in rules.get("fixed", {}).items()}  # each element once (#1070)
         self.breakdown = re.compile(rules.get("breakdown", r"(?!)"))
         self.skip_tags = re.compile(rules.get("skip_tags", r"(?!)"))
 
@@ -122,13 +122,16 @@ class Solver:
                     changed = True
             if not changed:
                 break
-        return {i: out[i] for i in want if out.get(i)}
+        result = {i: out[i] for i in want if out.get(i)}
+        twice = [i for i, el in result.items() if len(el) != len(set(el))]
+        assert not twice, f"makeups list an element twice: {twice[:5]}"
+        return result
 
 
 if __name__ == "__main__":  # self-check on a tiny world
     s = Solver({"rules": [{"re": r"iron", "el": "Fe"}, {"re": r"coal", "el": "C"}, {"re": r"stick|plank", "el": "C H O"},
                           {"re": r"stone", "el": "Si O"}, {"re": r"door", "el": "C H O", "weak": True}],
-                "breakdown": "crushing"})
+                "fixed": {"minecraft:piston": "C H O Si O Fe"}, "breakdown": "crushing"})
     rec: list[Recipe] = [
         {"ty": "minecraft:crafting_shaped", "in": [{"o": ["minecraft:iron_ingot"], "n": 3}, {"o": ["minecraft:stick"], "n": 2}], "out": [{"o": ["minecraft:iron_pickaxe"]}]},
         {"ty": "minecraft:crafting_shaped", "in": [{"o": ["x:steel"], "n": 1}], "out": [{"o": ["x:steel_rod"]}]},
@@ -141,4 +144,6 @@ if __name__ == "__main__":  # self-check on a tiny world
     assert m["x:widget"] == ["Fe"], m                # from what crushing it returns
     assert m["x:oak_door"] == ["C", "H", "O"], m     # a shape seed
     assert "minecraft:redstone" not in m, m          # 'stone' must not match inside 'redstone'
+    m = s.solve(["minecraft:piston"], rec, lambda i: [])
+    assert m["minecraft:piston"] == ["C", "H", "O", "Si", "Fe"], m  # a fixed makeup lists each element once (#1070)
     print("ok:", len(m), "makeups")

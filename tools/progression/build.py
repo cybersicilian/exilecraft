@@ -9,13 +9,16 @@ Reads docs/progression/ledger/*.csv (columns in docs/progression/README.md) and,
   - docs/progression/cuts.md  (every cut and merge with what replaces it)
   - mods/exile-core/src/main/resources/data/exile_core/exile/mob_levels/ledger.json  (mob rows' level bands, #671)
   - docs/progression/coverage.md  (per mod: how many of its items and blocks have a row)
-Globs and tags in the item column are expanded against the content index (default /home/user/content-index, built by
+Globs and tags in the item column are expanded against the content index (default $CONTENT_INDEX, else pack-run/content-index, built by
 index_jars.py). Without an index only cuts.md is generated (the rest needs the index) and the rows are validated.
 Only --write writes files; every other run is a report that names how many generated files a --write would change.
 --check exits non-zero on any invalid row. --coverage prints the ids no row covers (for one family, or all).
 --verify (needs --index) exits non-zero when a committed output differs from what a regeneration would write, naming
 the files (a hand merge or a ledger edit nobody regenerated). tools/progression/regen.sh runs them.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
+from repo_paths import CONTENT_INDEX as _IDX  # noqa: E402  (#1042)
 import csv, fnmatch, glob, json, os, re, sys
 from collections import defaultdict
 
@@ -218,7 +221,7 @@ def mob_level_bands(rows):
 
 
 def main(argv):
-    idx_path = "/home/user/content-index"
+    idx_path = _IDX
     if "--index" in argv:
         idx_path = argv[argv.index("--index") + 1]
     rows, errors = read_rows()
