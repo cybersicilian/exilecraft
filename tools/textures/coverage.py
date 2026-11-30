@@ -5,7 +5,7 @@
 Every block texture (not its _n/_s/_glow maps or connected-texture cuts) must be one of:
 - a member of a family in families.json (a design, or a recolour with its reason in the member);
 - matched by an `elsewhere` entry in families.json: a glob and who draws it (a generator script or a note);
-- named in a generator script under tools/textures or mods/*/tools (found by its file name).
+- named in a generator script under tools/ or mods/*/tools (found by its file name).
 Anything else is unowned: art nobody can rebuild or restyle in one place.
 """
 from __future__ import annotations
@@ -27,8 +27,8 @@ def owners() -> tuple[dict[str, str], list[str]]:
     spec = json.load(open("tools/textures/families.json"))
     members = {f"{f['root']}/assets/{f['namespace']}/textures/{m['out']}.png": "families.json:" + f["name"]
                for f in spec["families"] for m in f["members"]}
-    scripts = {p: open(p).read() for p in glob.glob("tools/textures/*.py") + glob.glob("mods/*/tools/**/*.py",
-                                                                                          recursive=True)}
+    scripts = {p: open(p).read() for p in glob.glob("tools/**/*.py", recursive=True)
+               + glob.glob("mods/*/tools/**/*.py", recursive=True)}
     found, unowned = {}, []
     for p in sorted(glob.glob("mods/exile-*/src/main/resources/assets/*/textures/block/**/*.png", recursive=True)):
         if MAPS.search(p) or "_ctm/" in p:

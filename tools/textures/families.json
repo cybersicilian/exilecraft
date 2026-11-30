@@ -49,6 +49,7 @@
   {"glob": "mods/exile-core/*/textures/block/hide_sack_*.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
   {"glob": "mods/exile-core/*/textures/block/charcoal_pile.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
   {"glob": "mods/exile-core/*/textures/block/crafting_stump_inlay.png", "by": "hand art, Act 0 art drop 1 (ad87b77d)"},
+  {"glob": "mods/exile-compat/*/textures/block/snuffed/**", "by": "tools/extinguish/gen_snuffed.py (#639): each burning block's own texture with its flame charred, so it keeps that block's UV layout"},
   {"glob": "mods/exile-frontier/*/textures/block/descent_gate_*.png", "by": "tools/textures/frontier_relics.py (#801), run by frontier_items.py"}
  ],
  "families": [
