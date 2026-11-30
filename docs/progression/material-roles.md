@@ -47,7 +47,7 @@ Status key:
 | Sand and glass | 0 | Holds and shows: flask bodies, lenses | alchemy | ok |
 | Hides and leather | 0 | Light armor that never slows you | gear | ok (and C2) |
 | Cordage, bark, rawhide | 0 | Bindings: Retwined, Stripping, Hydraulic (decided 2026-11-29) | gear | ok |
-| Copper | 0 | Carries power: every wire, spool and cable | machine | ok |
+| Copper | 0 | Carries power: every wire, spool and cable, and the Tinkers lightning rod | machine | ok |
 | Andesite alloy | 0 | Create's first kinetic tier | machine | ok |
 | Charcoal | 0 | Fire heat from wood | world | ok |
 | Iron | 1 | Vanilla's infrastructure metal: buckets, rails, chains, hoppers, anvils. Its tools are the plain baseline | world | restated |
