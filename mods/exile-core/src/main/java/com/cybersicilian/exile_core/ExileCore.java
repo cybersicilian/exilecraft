@@ -69,6 +69,7 @@ public final class ExileCore {
         com.cybersicilian.exile_core.killcam.KillCams.init(modBus);
         if (FMLEnvironment.dist == Dist.CLIENT) com.cybersicilian.exile_core.killcam.client.KillCamClient.init(modBus, container);
         com.cybersicilian.exile_core.stamina.Stamina.init(modBus);
+        com.cybersicilian.exile_core.food.SureFoot.init(modBus);
         com.cybersicilian.exile_core.inventory.ExileInventory.init(modBus);
         com.cybersicilian.exile_core.accessory.AccessoryRegistry.init(modBus);
         com.cybersicilian.exile_core.purse.Purse.init(modBus);
