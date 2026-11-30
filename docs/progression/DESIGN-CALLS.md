@@ -2960,11 +2960,12 @@ appear with their transforms." Design and trees in [forms.md](forms.md). Default
 Ian: "For each 'problem' - especially at later tiers - you should consider having multiple orthogonal ways to approach
 solving that problem for players, and ideally facilitate emergent and creative gameplay." Calls made with it:
 
-1. **Rule 1 and rule 13 split by kind.** Rule 1 ("nothing is done two ways at the same act") stays the law for recipes
-   and processing: one way to turn inputs into an output per act. Problems (hazards, places, bosses, gates) and sources
-   (mine, farm, breed, trade, loot, salvage) are rule 13's, many roads. Options: (a) this split; (b) rule 13 only from
-   Act 7, where rule 1 would otherwise apply; (c) rule 13 bends rule 1 everywhere. Applied: (a), since it is how the pack
-   already works (ore is mined, farmed from Act 7 and bought) and keeps rule 1's teeth where duplicates hurt.
+1. **Rule 13 overrides rule 1** (ruled by Ian, 2026-11-30: "Let 13 override 1"). Options were (a) split by kind, rule 1
+   for recipes and rule 13 for problems and sources (the first default); (b) rule 13 only from Act 7; (c) rule 13
+   overrides rule 1 everywhere. Ruled: (c). A second way to make an output or do a job stays when it comes from a
+   different lens with its own verb (a brew, ritual, farm, trade or salvage beside a machine), even at the same act.
+   Rule 1 still cuts same-lens, same-verb duplicates (two crushers, two copper-wire recipes), stat-only copies and
+   mods repeating another's verb. Earlier rule-1 cuts with a cross-lens replacement are reviewed under #1137.
 2. **Thresholds.** Two lenses from Act 4, three from Act 7; Acts 0 to 3 stay simple. A problem short of lenses passes
    only with a `gap` naming its issue (the matrix's convention).
 3. **Lenses** are the twelve in `check_problems.py`. Melee and ranged are one lens (fight); magic and summoning are their

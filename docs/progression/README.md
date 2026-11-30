@@ -94,11 +94,13 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
 ## Rules every family follows
 
 - **Coins can't be made** (Ian, 2026-11-29). No recipe, press, cast, mint or trade turns materials into coins, and none melts them back. Coins enter the world only from loot, mob drops, townsfolk trade and bounties, and leave through fees and prices. Any coin route found in a mod is cut.
-1. **One mod.** Nothing is done two ways at the same act. A second machine may run the same recipe faster; nothing may
-   make the same output from a different recipe, or do the same job by a different system. Record every cut in the
-   ledger with `replaced_by`. Check `tools/encyclopedia/src/design.md` "Redundancy audit" and "Audit, 2026-11-28".
-   Rule 1 governs recipes and processing jobs (how inputs become an output). It does not limit sources (mine, farm,
-   breed, trade, loot, salvage) or the roads through a problem, which rule 13 asks to be many.
+1. **One mod, unless it's a new road.** Redundancy that adds no verb is cut: a second recipe or system that does the
+   same job the same kind of way (two crushers, two mods' copper wire), a stat-only copy, a mod repeating another's
+   verb. A second machine may run the same recipe faster. Record every cut in the ledger with `replaced_by`. Check
+   `tools/encyclopedia/src/design.md` "Redundancy audit" and "Audit, 2026-11-28". **Rule 13 overrides this rule**
+   (Ian, 2026-11-30: "Let 13 override 1"): a second way from a different lens with its own verb (a farm, a brew, a
+   ritual, trade or salvage beside a machine) is a road, not a duplicate, and stays, even when it makes the same
+   output at the same act. Cuts made before the ruling are reviewed under #1137.
 2. **Verbs, not numbers.** A later tier must bring a new verb, trait or place. Pure stat-tier items (a +1 tier of the
    same machine with bigger numbers only) are cut or merged, or the ledger records the verb that justifies them.
 3. **Logical completion and congruency.** A variant exists across every family it belongs to; siblings share tags,
@@ -148,11 +150,12 @@ physical station (a Create press, a Tinkers smeltery) is its own station: use it
     overlay (`pacing.json`, below), which also moves rows the ledger placed before their own materials.
 13. **Many roads to every problem** (Ian, 2026-11-30: "For each 'problem' - especially at later tiers - you should
     consider having multiple orthogonal ways to approach solving that problem for players, and ideally facilitate
-    emergent and creative gameplay"). A problem is an obstacle or goal the player faces (a hazard to survive, a place
-    to reach, a boss to beat, a gate to open), not a production job. From Act 4 each problem has roads from at least
-    two lenses, from Act 7 three: fight, magic, summon, alchemy, tech, build, move, gear, stealth, husbandry, people,
-    knowledge. Each road uses its own system's verb, never the same item by another recipe (that is rule 1's). For
-    emergence:
+    emergent and creative gameplay"). It overrides rule 1. A problem is an obstacle or goal the player faces: a hazard
+    to survive, a place to reach, a boss to beat, a gate to open, a material to get or a job to get done. From Act 4
+    each problem has roads from at least two lenses, from Act 7 three: fight, magic, summon, alchemy, tech, build,
+    move, gear, stealth, husbandry, people, knowledge. Each road uses its own system's verb; two roads from one lens
+    with one verb are a duplicate, which rule 1 still cuts, while roads from different lenses stand even when they
+    make the same output. For emergence:
     - **Test the condition, not the key.** A hazard, gate or boss lever checks a property (heat, dose, air,
       vibration, a flue open to the air, a quantity of rotation or current delivered) through Exile Core's shared
       quantities, so any system that changes the property answers it, including ones nobody planned.

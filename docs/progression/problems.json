@@ -71,7 +71,7 @@
         {"lens": "tech", "how": "Crush the cobblestone generator's output in a Create line.", "by": ["create:processing"], "status": "built"},
         {"lens": "people", "how": "Buy ore and ingots from towns with coin.", "by": ["exile_commons:market"], "status": "built"}
       ],
-      "notes": "Sources, not recipes: rule 1 gives each recipe one way per act; where materials come from (mine, farm, trade, salvage) is many roads."
+      "notes": "Three roads to the same items from three lenses: rule 13 overrides rule 1, so all stand."
     },
     {
       "id": "end-void",
