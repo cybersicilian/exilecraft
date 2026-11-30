@@ -314,7 +314,7 @@ hash = "fd43cf23fafdb7ea39351651f31e91ae989fb0f7418a88ba32383716fb163f3d"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "324971df1e592849df545779c27a7957a19c2c595a0ed6094459ce7fca125e2f"
+hash = "af5cc4083a15b4a8a7fd561aedeab66d98dd560314fa3ed06c57ca5233b307d9"
 
 [[files]]
 file = "config/exposure-server.toml"

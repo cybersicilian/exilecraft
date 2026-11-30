@@ -111,11 +111,10 @@
 		"railways:track_tfc_narrow",
 		"railways:track_tfc_wide",
 		# unload.py end
-
 		# #1047: a Quark post has 4,374 block states; Every Compat made one and a stripped one per modded wood, 437,400
 		# states (14% of the game). The entries file's post = false never took effect. Quark's vanilla posts stay.
 		"quark:post",
-		"quark:stripped_post"
+		"quark:stripped_post",
 	]
 
 [module]
