@@ -126,12 +126,18 @@ fork").
    (`OreToNodeFeature`, 1 in `ore_replacement_chance` ore blocks, built-in nodes only) stays in the jar, off in the
    pack (`ore_replacement_enabled: false`). Resource Nodes carries no Exile dependency: the ring filter is named only in
    the pack's data, under a `mod_loaded` condition.
+8. **A harvest is mining the ore** (#1222; `ResourceNodeBlock.handlePlayerBreak`). Upstream cancels the break event of a
+   hand harvest (the block stays, as its base block), so listeners after it never saw the break: Exile Core's Mining
+   XP (`WorkEvents`, lowest priority, cancelled events skipped) paid nothing. Before a normal harvest the fork posts a
+   `BlockEvent.BreakEvent` for the node's ready block (the ore) at the node's position, the convention RightClickHarvest
+   already uses for crops: every break listener (skill XP, exposure, claims) sees mining the ore, and if one cancels it
+   the harvest does not happen. No dependency either way: Exile Core keys its Mining XP on `#c:ores`, which the ore
+   blocks carry. Removing a node (sneak, creative) is an ordinary break of the node block and posts nothing extra.
 
 ## Still to do (follow-ups)
 
 - **Done 2026-11-30:** the pressurizer's recipe (`tools/progression/big_recipes/jd_resource_nodes.json`), the ledger
   rows (`factory-sim.csv`, from `gen_minetorio.py`) and `pack/config/jd_resource_nodes.json`.
 - **Done 2026-11-30, unrun:** placement in the act rings (#1221, change 7).
-- **Mining XP on a node harvest** (#1222). Upstream cancels the break event for a harvest, so Exile Core's Mining XP on block
-  break may not fire; check and, if so, post the XP from `handlePlayerBreak`.
+- **Done 2026-11-30, unrun:** Mining XP on a node harvest (#1222 part 1, change 8).
 - **Art** for the node pressurizer (#1222) (vanilla-style original, not a recolour).

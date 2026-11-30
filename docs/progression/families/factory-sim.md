@@ -38,7 +38,8 @@ Ian: throughput "should deplete" and "can be remediated with Act 7+ technology";
   (README § Principles, open problems); the pressurizer is the first known road, and a ritual, a fertilizer or a
   contraption can be another.
 - **Ledger.** Nodes are `worldgen` (Act 0), emerald nodes `cut`, the node configurator `hide` (an operator's tool), the
-  V-key scanner off by config. Mining XP on a node harvest and the pressurizer's own art are #1222.
+  V-key scanner off by config. The pressurizer's own art is #1222. *Built 2026-11-30 (#1222), unrun:* a hand harvest
+  posts the ore's own break event, so it pays Mining XP (Exile Core's `#c:ores` row) as mining the ore does.
 - **Remediation, Act 7.** The **node pressurizer** (Satisfactory's resource well pressurizer; Engineering 46 at the engineering bench,
   a 5x3 recipe: an Oritech motor drives a Create pump, Crafts & Additions capacitors, pipes, copper wire, steel) sits beside a node or spent node and burns power to
   take strain off: at its rated draw a node holds steady at its pure rate, so a node becomes infinite only by

@@ -255,7 +255,8 @@ NODE_ROWS = [
         "Found in the world: an ore as a node, purity weights 60/30/10; mined by hand, Create drills, later the miner",
         "worldgen", mechanism="fork",
         notes="NodeStrain: reserve 64/160/400 harvests by purity, refill slows with strain, spent at the reserve (#1142); "
-              "pack ores as nodes from pack/config/jd_resource_nodes.json; placement per act ring #1221"),
+              "nodes placed per act ring by exile-ores node_* features (#1221); "
+              "harvests post a BreakEvent for the ore (Mining XP, #1222)"),
     row("jd_resource_nodes:node_*emerald_*", "Emerald node", "block", "-", "Not offered: see replaced_by", "cut",
         mechanism="config", replaced_by="none: emeralds are not a pack material (disabled_nodes_global)"),
     row("jd_resource_nodes:node_pressurizer", "Node pressurizer", "block", 7,
