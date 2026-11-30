@@ -35,6 +35,10 @@ final class ImmersivePortalsBridge implements SeeThroughPortals {
         portal.setDestination(link.destination());
         // An unturned portal keeps no rotation at all (null), as Immersive Portals' own portals do.
         if (link.turn() == Turn.FLIP) portal.setRotationTransformationD(FLIP);
+        else if (link.turn().yawDegrees() != 0) {
+            // A positive rotation about +y takes +x to -z: Turn's counter-clockwise-from-above quarter turns.
+            portal.setRotationTransformationD(DQuaternion.rotationByDegrees(new Vec3(0, 1, 0), link.turn().yawDegrees()));
+        }
         dress(portal, link);
         PortalAPI.spawnServerEntity(portal);
         List<UUID> ids = new ArrayList<>(2);

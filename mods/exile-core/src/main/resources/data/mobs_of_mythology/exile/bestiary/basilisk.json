@@ -5,5 +5,13 @@
   "level": 30,
   "habitat": [
     "#c:is_badlands"
-  ]
+  ],
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.mobs_of_mythology.basilisk.lore",
+  "behaviour": "exile_core.bestiary.mobs_of_mythology.basilisk.behaviour"
 }

@@ -38,6 +38,10 @@ public final class Settlement {
     public final Map<RoomType, Integer> rooms = new EnumMap<>(RoomType.class);
     /** Bedrooms nobody lives in yet. */
     public int freeBedrooms;
+    /** Core trades whose work site stands in town (a composter for the farmer...), reported by the world glue. */
+    public final Set<String> workSites = new java.util.TreeSet<>();
+    /** Biome tags at the town centre ("minecraft:is_ocean"), reported by the world glue, for townsfolk's likes. */
+    public final Set<String> biomes = new HashSet<>();
     /** Building features such as "mill" or "train_station", reported by the world glue. */
     public final Set<String> features = new HashSet<>();
     /** 0 to 100, from walls, light, guards, minus Dissonance, raids, deaths, pollution and garbage. */
@@ -104,7 +108,11 @@ public final class Settlement {
         return step(goods, professions, ids, () -> Optional.empty());
     }
 
-    /** Performs one arrival check as part of the daily ledger step. Specialists take precedence. */
+    /**
+     * Performs one arrival check as part of the daily ledger step, Terraria style: a specialist whose condition holds
+     * comes first, then a founder for a core trade whose work site stands in town; both need only a free bedroom.
+     * Anyone else comes only to a fed, content town.
+     */
     public DayReport step(CommodityRegistry goods, Map<String, Profession> professions, Supplier<UUID> ids,
                           Supplier<Optional<String>> specialistArrival) {
         day++;
@@ -243,7 +251,7 @@ public final class Settlement {
             }
         }
         for (Townsperson p : people) {
-            if (p.isSpecialist() || Duties.is(p.profession)) {
+            if (p.keepsRole() || Duties.is(p.profession)) {
                 continue;
             }
             Profession current = p.profession == null ? null : professions.get(p.profession);
@@ -281,7 +289,7 @@ public final class Settlement {
         int have = guards.size();
         for (int i = guards.size() - 1; i >= 0 && have > wanted; i--, have--) guards.get(i).profession = null;
         if (have >= wanted) return;
-        List<Townsperson> pool = people.stream().filter(p -> !p.isSpecialist() && !Duties.is(p.profession))
+        List<Townsperson> pool = people.stream().filter(p -> !p.keepsRole() && !Duties.is(p.profession))
                 .sorted(Comparator.comparing((Townsperson p) -> p.profession != null)
                         .thenComparingLong(p -> p.skillXp.values().stream().mapToLong(Long::longValue).sum()))
                 .toList();
@@ -293,19 +301,40 @@ public final class Settlement {
     }
 
     private Optional<UUID> grow(CommodityRegistry goods, Supplier<UUID> ids, Supplier<Optional<String>> specialistArrival) {
-        if (freeBedrooms <= 0 || averageMood() < Mood.GROW_AT_LEAST) {
+        if (freeBedrooms <= 0) {
+            return Optional.empty();
+        }
+        Optional<String> specialist = specialistArrival.get();
+        if (specialist.isPresent()) {
+            return arrive(new Townsperson(ids.get(), specialist.get()));
+        }
+        Optional<String> trade = openTrade();
+        if (trade.isPresent()) {
+            Townsperson founder = new Townsperson(ids.get(), null);
+            founder.profession = trade.get();
+            founder.founder = true;
+            return arrive(founder);
+        }
+        if (averageMood() < Mood.GROW_AT_LEAST) {
             return Optional.empty();
         }
         double foodStock = goods.all().stream().filter(Commodity::food).mapToDouble(c -> market.stock(c.id())).sum();
         if (foodStock < GROW_FOOD_DAYS * Math.max(1, population())) {
             return Optional.empty();
         }
-        String specialist = specialistArrival.get().orElse(null);
-        Townsperson born = new Townsperson(ids.get(), specialist);
-        born.spawnPending = true;
-        people.add(born);
+        return arrive(new Townsperson(ids.get(), null));
+    }
+
+    /** The first core trade (by id) whose work site stands in town and that nobody here works yet. */
+    public Optional<String> openTrade() {
+        return workSites.stream().filter(t -> people.stream().noneMatch(p -> t.equals(p.profession))).findFirst();
+    }
+
+    private Optional<UUID> arrive(Townsperson newcomer) {
+        newcomer.spawnPending = true;
+        people.add(newcomer);
         freeBedrooms--;
-        return Optional.of(born.id);
+        return Optional.of(newcomer.id);
     }
 
     private Optional<UUID> pickMigrant() {
@@ -313,7 +342,7 @@ public final class Settlement {
             return Optional.empty();
         }
         return people.stream()
-                .filter(p -> !p.isSpecialist() && p.needs.mood() < Mood.LEAVE_BELOW)
+                .filter(p -> !p.keepsRole() && p.needs.mood() < Mood.LEAVE_BELOW)
                 .min(Comparator.comparingDouble(p -> p.needs.mood()))
                 .map(p -> p.id);
     }

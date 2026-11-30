@@ -637,7 +637,7 @@ mobs_of_mythology,mobs_of_mythology:bronze_ingot,Bronze Ingot,item,3,Automatons 
 mobs_of_mythology,mobs_of_mythology:bronze_block,Bronze Block,block,3,Nine bronze ingots,,,,keep,none,,Tagged c:storage_blocks/bronze (Almost Unified)
 mobs_of_mythology,mobs_of_mythology:bronze_block_cut,,item,3,A bronze block,,,,keep,none,,Decor
 mobs_of_mythology,mobs_of_mythology:cut_bronze_block,Cut Bronze Block,block,3,A bronze block,,,,keep,none,,Decor
-mobs_of_mythology,mobs_of_mythology:gear,Automaton Gear,item,3,Automatons drop 0-2; or four bronze ingots,,,,keep,none,,The automaton's part
+mobs_of_mythology,mobs_of_mythology:gear,Automaton Gear,item,3,Automatons drop 0-2; or four bronze ingots,,,,keep,none,,Its one verb: tames an automaton (by chance) and mends a tame one
 mobs_of_mythology,mobs_of_mythology:automaton_head,Automaton Head,item,3,"Automatons, as a head",,,,keep,none,,Trophy
 mobs_of_mythology,mobs_of_mythology:basilisk_head,Basilisk Head,item,3,"Basilisks, as a head",,,,keep,none,,Trophy
 mobs_of_mythology,mobs_of_mythology:drake_egg,,item,3,Drakes in the badlands and deserts,,,,keep,none,,Hatches a tameable drake

@@ -7,5 +7,10 @@
     "#c:is_wet/overworld",
     "#c:is_swamp"
   ],
-  "drops": "mobs_of_mythology:entities/kobold_warrior"
+  "drops": "mobs_of_mythology:entities/kobold_warrior",
+  "weaknesses": [
+    "blades"
+  ],
+  "lore": "exile_core.bestiary.mobs_of_mythology.kobold_warrior.lore",
+  "behaviour": "exile_core.bestiary.mobs_of_mythology.kobold_warrior.behaviour"
 }

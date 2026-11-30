@@ -1,10 +1,13 @@
 {
-  "_comment": "Vanilla family (docs/progression/families/vanilla.md): act 3. No vanilla gear (Tinkers casts instead), no emeralds (coins), no XP bottles, no vanilla enchanted books or brewed potions; out-of-act materials swapped for this act's.",
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:chest",
+  "random_sequence": "minecraft:spawners/trial_chamber/consumables",
   "pools": [
     {
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
@@ -13,45 +16,48 @@
             }
           ],
           "name": "minecraft:cooked_chicken",
-          "type": "minecraft:item",
           "weight": 3
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:bread",
-          "type": "minecraft:item",
           "weight": 3
         },
         {
+          "type": "minecraft:item",
           "functions": [
             {
               "add": false,
               "count": {
+                "type": "minecraft:uniform",
                 "max": 3.0,
-                "min": 1.0,
-                "type": "minecraft:uniform"
+                "min": 1.0
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:baked_potato",
-          "type": "minecraft:item",
           "weight": 2
+        },
+        {
+          "type": "minecraft:empty"
+        },
+        {
+          "type": "minecraft:empty"
         }
       ],
       "rolls": 1.0
     }
-  ],
-  "random_sequence": "minecraft:spawners/trial_chamber/consumables",
-  "type": "minecraft:chest"
+  ]
 }

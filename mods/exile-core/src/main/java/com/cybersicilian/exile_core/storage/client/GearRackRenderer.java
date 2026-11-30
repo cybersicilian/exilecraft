@@ -16,8 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * What a rack holds, drawn where it is kept (#389): a weapon rack's four pieces upright side by side, blade or head
- * up, against its board; an armour rack's set down its post, head to feet, facing out; a brew shelf's places as small
- * groups of bottles on its two boards; set-down brews one bottle to a corner ({@link BrewBottles}). Other storage
+ * up, against its board; an armour rack's set down its post, head to feet, facing out; a brew shelf's places as rows of
+ * bottles on its two boards, more as they fill; set-down brews one bottle to a corner ({@link BrewBottles}). Other storage
  * boxes draw nothing here.
  */
 public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlockEntity> {
@@ -51,9 +51,11 @@ public final class GearRackRenderer implements BlockEntityRenderer<StorageBoxBlo
                     item(box, stack, pose, buffers, light, seed + i);
                 }
                 case BREWS -> {
-                    // three places across the 14-pixel inside, standing on the top board (row 0) or the bottom one
+                    // two places across the 14-pixel inside, on the top board (row 0) or the bottom one; the bottles shown grow
+                    // with the count, so a full place (16) stands six
                     pose.translate(((col + 0.5) / kind.cols - 0.5) * 14 / 16.0, row == 0 ? 8 / 16.0 : 1 / 16.0, -3.5 / 16.0);
-                    BrewBottles.group(stack, 0.55, pose, buffers, light, box.getLevel(), seed + i);
+                    int shown = (int) Math.ceil(stack.getCount() * (double) BrewBottles.MOST / kind.perPlace);
+                    BrewBottles.group(stack, shown, 0.5, pose, buffers, light, box.getLevel(), seed + i);
                 }
                 case SET_DOWN -> {
                     // one to a corner: row 0 is the front, toward the side the group faces

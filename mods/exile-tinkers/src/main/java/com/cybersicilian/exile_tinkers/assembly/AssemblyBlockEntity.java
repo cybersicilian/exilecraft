@@ -75,7 +75,7 @@ public class AssemblyBlockEntity extends BlockEntity {
 
     /** Lays another part beside the ones there; false when it won't take it (full, or the head is already seated). */
     boolean add(ServerPlayer player, ItemStack stack) {
-        if (joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack)) {
+        if (joint.seated() || parts.size() >= MAX_PARTS || !ToolPlans.canLay(stack, parts)) {
             Cue.no(player, worldPosition);
             return false;
         }

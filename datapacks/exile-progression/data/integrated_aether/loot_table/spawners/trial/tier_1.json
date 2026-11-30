@@ -1,91 +1,96 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Aether, Act 5.",
+  "type": "minecraft:chest",
   "pools": [
     {
+      "rolls": 2,
       "bonus_rolls": 0.0,
       "entries": [
         {
-          "functions": [
-            {
-              "count": {
-                "max": 5,
-                "min": 2,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
+          "type": "minecraft:empty",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
           "name": "aether:ambrosium_shard",
-          "type": "minecraft:item",
-          "weight": 9
-        },
-        {
-          "name": "aether:zanite_gemstone",
-          "type": "minecraft:item",
-          "weight": 5
-        },
-        {
+          "weight": 9,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 2,
-                "min": 1,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "aether:golden_amber",
-          "type": "minecraft:item",
-          "weight": 4
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 4,
-                "min": 1,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "create:andesite_alloy",
-          "type": "minecraft:item",
-          "weight": 6
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 5,
+                "type": "minecraft:uniform",
                 "min": 2,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "max": 5
+              }
             }
-          ],
-          "name": "aether:blue_berry",
+          ]
+        },
+        {
           "type": "minecraft:item",
+          "name": "aether:zanite_gemstone",
           "weight": 5
         },
         {
+          "type": "minecraft:item",
+          "name": "aether:golden_amber",
+          "weight": 4,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 2,
+                "type": "minecraft:uniform",
                 "min": 1,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "max": 2
+              }
             }
-          ],
-          "name": "exile_commons:gold_coin",
+          ]
+        },
+        {
           "type": "minecraft:item",
-          "weight": 4
+          "name": "create:andesite_alloy",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "aether:blue_berry",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         }
-      ],
-      "rolls": 2
+      ]
     }
-  ],
-  "type": "minecraft:chest"
+  ]
 }

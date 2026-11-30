@@ -8,6 +8,10 @@ generators/bosses/gen_loot.py (no vanilla gear, emeralds to the act's coin, ench
 items of later acts to the act's signature materials) and written to
 datapacks/exile-progression/data/NS/loot_table/PATH.json. Prints what changed in each table.
 Use it for a mod added after the index was built; gen_loot.py itself stays the record for the mods it lists.
+
+Superseded for structure tables (2026-11-29): tools/progression/structure_loot.py rebuilds every chest, archaeology,
+pot and spawner table in the installed pack by the ring or dimension it stands in. Run that instead; a table written
+here at one act would lose its ring grading until the next structure_loot.py run.
 """
 import json, os, sys
 

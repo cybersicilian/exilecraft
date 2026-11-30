@@ -1,0 +1,64 @@
+{
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:archaeology",
+  "random_sequence": "dustydecorations:archaeology/seaglass",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dustydecorations:cream_seaglass_fragments"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dustydecorations:hazel_seaglass_fragments"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dustydecorations:liquorice_seaglass_fragments"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dustydecorations:mocha_seaglass_fragments"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dustydecorations:scarlet_seaglass_fragments"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dustydecorations:honey_seaglass_fragments"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dustydecorations:teal_seaglass_fragments"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dustydecorations:mint_seaglass_fragments"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dustydecorations:cerulean_seaglass_fragments"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dustydecorations:taupe_seaglass_fragments"
+        }
+      ],
+      "functions": [
+        {
+          "add": false,
+          "count": {
+            "type": "minecraft:uniform",
+            "max": 12.0,
+            "min": 2.0
+          },
+          "function": "minecraft:set_count"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

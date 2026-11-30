@@ -161,6 +161,12 @@ the same map record. The tour then checks every one against the palette. One tha
 (block swaps) or is cut, and each one moves into its act's ring. The YUNG's jars leave the roster as their rebuilds
 pass the tour. Twilight Forest keeps its own names, because it is its own world.
 
+**Loot by place** (2026-11-29). Every structure's chests, brushable blocks, pots and spawner rewards roll the act of
+where they stand: in the overworld the ring the chest is in (the `exile_wilderness:ring` loot condition picks the
+ring's copy of the pools), in another dimension that dimension's act, with the structure's own tier held inside that
+range. One tool writes them all: `python3 tools/progression/structure_loot.py` (data in `structure_loot.json`, the
+calls in docs/progression/DESIGN-CALLS.md "structure loot by place"). Rerun it after adding a structure mod.
+
 **Artificer ruins** (ours, Acts 0 to 3): the old order's works, weathered to verdigris. They tell the story and
 point the way to the centre. One family, several sizes:
 

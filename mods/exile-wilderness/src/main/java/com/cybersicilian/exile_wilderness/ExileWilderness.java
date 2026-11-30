@@ -42,6 +42,8 @@ public final class ExileWilderness {
         WildBlocks.ITEMS.register(modBus);
         WildFeatures.FEATURES.register(modBus);
         WildBiomeSources.SOURCES.register(modBus);
+        // Structure loot rolls by the ring its chest stands in (tools/progression/structure_loot.py).
+        com.cybersicilian.exile_wilderness.world.rings.InRing.register(modBus);
         Landmarks.register(modBus);
         NeoForge.EVENT_BUS.addListener(LandmarkDiscovery::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(LandmarkCommands::register);

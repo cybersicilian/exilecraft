@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the overworld, Act 0 in every ring.",
+  "type": "minecraft:chest",
+  "random_sequence": "artifacts:inject/chests/ancient_city",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -12,6 +15,10 @@
         {
           "type": "minecraft:loot_table",
           "value": "artifacts:items/rooted_boots"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/pickaxe_heater"
         },
         {
           "type": "minecraft:loot_table",
@@ -32,11 +39,13 @@
         {
           "type": "minecraft:loot_table",
           "value": "artifacts:items/helium_flamingo"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/warp_drive"
         }
       ],
       "rolls": 1.0
     }
-  ],
-  "random_sequence": "artifacts:inject/chests/ancient_city",
-  "type": "minecraft:chest"
+  ]
 }

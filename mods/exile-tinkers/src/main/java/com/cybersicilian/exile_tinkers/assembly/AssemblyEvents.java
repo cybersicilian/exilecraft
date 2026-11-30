@@ -45,7 +45,7 @@ public final class AssemblyEvents {
             }
             return;
         }
-        if (!state.is(Assembly.BENCHES) || event.getFace() != Direction.UP || !ToolPlans.isPart(stack)) {
+        if (!state.is(Assembly.BENCHES) || event.getFace() != Direction.UP || !ToolPlans.canStart(stack)) {
             return;
         }
         BlockPos above = pos.above();

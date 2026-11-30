@@ -103,7 +103,7 @@ public final class StorageRegistry {
             p -> new GearRackBlock(GearRackBlock.Kind.ARMOUR, p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
                     .strength(1.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
     public static final DeferredItem<BlockItem> ARMOUR_RACK_ITEM = ITEMS.registerSimpleBlockItem(ARMOUR_RACK);
-    /** Brews on two boards of three places, a few bottles of one brew to a place. Act 0, planks and sticks at the stump. */
+    /** 64 brews on two boards of two places, 16 of one brew to a place. Act 0, planks and sticks at the stump. */
     public static final DeferredBlock<GearRackBlock> BREW_SHELF = BLOCKS.registerBlock("brew_shelf",
             p -> new GearRackBlock(GearRackBlock.Kind.BREWS, p), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
                     .strength(1.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava());

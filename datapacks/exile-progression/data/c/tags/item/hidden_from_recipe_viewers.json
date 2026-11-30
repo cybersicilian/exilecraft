@@ -26386,6 +26386,10 @@
       "required": false
     },
     {
+      "id": "exile_core:factory_wall",
+      "required": false
+    },
+    {
       "id": "extendedae:drive_upgrade",
       "required": false
     },

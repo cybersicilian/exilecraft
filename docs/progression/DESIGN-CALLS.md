@@ -915,6 +915,16 @@ Wired through `tools/progression/generators/fauna/fauna_wave3.py` on 2026-11-29 
    (rule 8). The mythical guide book is hidden (rule 4), and so is the unfinished Wendigo's spawn egg.
 4. **Mounts stay.** The Pegasus can be ridden and the Drake and Basilisk can be tamed, as shipped. Check the Pegasus's
    flight against the travel acts (Aeronautics and the Gale Orrery's wings) in the boot after the wave (#632).
+5. **Every mob meets the mob checklist** (`docs/bestiary.md`). Each of the eight has a Systema name, a bestiary page
+   (act, level, habitat, drops where its loot table has any), lore and behaviour lines from what the mod's code does,
+   and weaknesses from four new kingdom rules in `gen_fauna.py`: Fungi take fire (as Plantae do); Machinae take blunt
+   and resist blades; Fae take blades (cold iron); Draconia take cold and resist fire. The rules also fill the empty
+   pages of Friends&Foes' copper and tuff golems, glare and rascal, and Spawn's stranded. Hunt trophies need nothing:
+   every 50th kill drops a hunt banner drawn from the mob's spawn egg (#299). The Sporeling goes in a Supplementaries
+   cage through the Bug Collector's Bible. Chupacabra meat is a ledger food; the Mammalia (Chupacabra, Pegasus) keep no
+   weakness, like the pack's other mammals.
+6. **The Automaton Gear keeps one verb.** Offered gears, an Automaton may take you as its owner, and gears mend a tame
+   one; nothing else uses them. Kept as the Automaton's drop with that verb.
 
 ## alchemy: brews in the world, the brew shelf and set-down bottles (#686)
 
@@ -929,10 +939,14 @@ pack's potions are Exile Core's brews (flasks, draughts and coatings, `BrewItem`
 2. **Keep the brew shelf; its verb is keeping brews in sight, stacked.** Handcrafted's shelves stay the shelf for
    showing any one item. The brew shelf holds only `#exile_core:racks/brews`, and nearby storage and the recipe rack
    read it, as they read the weapon rack.
-3. **"Stackable" means bottles of one brew share a place.** A place holds up to 8 (a sensible default), capped by the
-   brew's own stack size: draughts and coatings stack to 16 already, and flasks stay one to a place because each carries
-   its own charges. The shelf draws one, two or three bottles per place. One use puts in as many as fit, an empty hand
-   takes one back, and sneaking opens the row (fewer clicks).
+3. **A shelf holds 64 brews, as a drawer does (Ian: "like armory from drawers, where it can hold up to 64 potions").**
+   Two boards of two places, 16 of one brew to a place: 16 is a draught's and a coating's own stack size, so a place is
+   one stack and 4 × 16 = 64. Flasks stay one to a place because each carries its own charges (they stack to 1). The
+   shelf is a 3D frame open at the front, and each place stands one to six small 3D bottles in the brew's colour,
+   more as it fills (Ian: "more 3D model which shows potions on the shelf"), not one bottle per brew. Quick in and out,
+   as a drawer: one use puts in the whole held stack, an empty hand takes one, a sneaking empty hand takes the place.
+   Storage Drawers is in the pack and would store draughts, but its face shows a flat icon and a count, not bottles on
+   boards, so it stays the bulk store and the brew shelf is the brew display.
 4. **Setting down: sneak-use a brew on the top of a block,** up to four to a block, one to a corner. The group has no
    item or recipe; the bottles are its drops. It can be walked through and is knocked over when the block below goes.
    The tag is the extension point: vanilla potions stay out because there is no brewing stand.

@@ -2824,6 +2824,27 @@
       "change": "keep"
     },
     {
+      "id": "exile_core:factory_controller",
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:factory_port",
+      "act": 9,
+      "change": "keep",
+      "skill": "engineering",
+      "level": 65,
+      "station": "exile:engineering_bench"
+    },
+    {
+      "id": "exile_core:factory_wall",
+      "act": 9,
+      "change": "hide"
+    },
+    {
       "id": "exile_core:munitions_rack",
       "act": 3,
       "change": "keep"

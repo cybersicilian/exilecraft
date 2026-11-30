@@ -6,11 +6,16 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 
-/** A stateless specialist definition supplied by a datapack. {@code slim}: the skin is drawn for slim (Alex) arms. */
+/**
+ * A stateless specialist definition supplied by a datapack. {@code slim}: the skin is drawn for slim (Alex) arms.
+ * {@code goods} are town commodities they sell from the town's stock; {@code wares} are their own stock, restocked each
+ * day and opened by progression flags, as a Terraria shop grows with each boss. {@code likes} and {@code dislikes} are
+ * neighbours and {@code #biome} tags ({@link com.cybersicilian.exile_commons.town.Affinities}).
+ */
 public record ResidentDefinition(String name, int order, Optional<ResourceLocation> skin, boolean slim, Optional<String> profession,
                                  String room, Optional<ResourceLocation> workBlock, Arrival arrival,
-                                 List<Service> service, List<String> goods, Dialogue dialogue,
-                                 Optional<Bound> bound) {
+                                 List<Service> service, List<String> goods, List<Ware> wares, Dialogue dialogue,
+                                 Optional<Bound> bound, List<String> likes, List<String> dislikes) {
     public static final Codec<ResidentDefinition> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.STRING.fieldOf("name").forGetter(ResidentDefinition::name),
             Codec.INT.optionalFieldOf("order", 100).forGetter(ResidentDefinition::order),
@@ -22,15 +27,34 @@ public record ResidentDefinition(String name, int order, Optional<ResourceLocati
             Arrival.CODEC.fieldOf("arrival").forGetter(ResidentDefinition::arrival),
             Service.CODEC.listOf().optionalFieldOf("service", List.of()).forGetter(ResidentDefinition::service),
             Codec.STRING.listOf().optionalFieldOf("goods", List.of()).forGetter(ResidentDefinition::goods),
+            Ware.CODEC.listOf().optionalFieldOf("wares", List.of()).forGetter(ResidentDefinition::wares),
             Dialogue.CODEC.optionalFieldOf("dialogue", new Dialogue(List.of(), List.of(), List.of())).forGetter(ResidentDefinition::dialogue),
-            Bound.CODEC.optionalFieldOf("bound").forGetter(ResidentDefinition::bound)
+            Bound.CODEC.optionalFieldOf("bound").forGetter(ResidentDefinition::bound),
+            Codec.STRING.listOf().optionalFieldOf("likes", List.of()).forGetter(ResidentDefinition::likes),
+            Codec.STRING.listOf().optionalFieldOf("dislikes", List.of()).forGetter(ResidentDefinition::dislikes)
     ).apply(i, ResidentDefinition::new));
 
-    public record Arrival(String type, List<ResourceLocation> items, Optional<String> flag) {
+    /**
+     * One thing a specialist sells from their own stock: {@code count} of {@code item} for {@code copper} (before the
+     * price level and their mood), at most {@code per_day} times a day per town, once the flag {@code after} is set.
+     */
+    public record Ware(ResourceLocation item, int count, long copper, Optional<String> after, int perDay) {
+        public static final Codec<Ware> CODEC = RecordCodecBuilder.create(i -> i.group(
+                ResourceLocation.CODEC.fieldOf("item").forGetter(Ware::item),
+                Codec.INT.optionalFieldOf("count", 1).forGetter(Ware::count),
+                Codec.LONG.fieldOf("copper").forGetter(Ware::copper),
+                Codec.STRING.optionalFieldOf("after").forGetter(Ware::after),
+                Codec.INT.optionalFieldOf("per_day", 4).forGetter(Ware::perDay)
+        ).apply(i, Ware::new));
+    }
+
+    /** How they come; {@code with}: specialists who must already live in the town (the Sapper waits for the Peddler). */
+    public record Arrival(String type, List<ResourceLocation> items, Optional<String> flag, List<ResourceLocation> with) {
         public static final Codec<Arrival> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("kind").forGetter(Arrival::type),
                 ResourceLocation.CODEC.listOf().optionalFieldOf("items", List.of()).forGetter(Arrival::items),
-                Codec.STRING.optionalFieldOf("flag").forGetter(Arrival::flag)
+                Codec.STRING.optionalFieldOf("flag").forGetter(Arrival::flag),
+                ResourceLocation.CODEC.listOf().optionalFieldOf("with", List.of()).forGetter(Arrival::with)
         ).apply(i, Arrival::new));
     }
 

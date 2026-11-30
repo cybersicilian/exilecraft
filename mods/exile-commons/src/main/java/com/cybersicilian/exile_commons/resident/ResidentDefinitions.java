@@ -30,6 +30,13 @@ public final class ResidentDefinitions extends SimpleJsonResourceReloadListener 
                 .resultOrPartial(error -> ExileCommons.LOG.error("Resident {} is invalid: {}", id, error))
                 .ifPresent(def -> loaded.put(id, def)));
         definitions = Map.copyOf(loaded);
+        Map<String, com.cybersicilian.exile_commons.town.Affinities.Affinity> likes = new LinkedHashMap<>();
+        loaded.forEach((id, def) -> {
+            var a = new com.cybersicilian.exile_commons.town.Affinities.Affinity(
+                    java.util.Set.copyOf(def.likes()), java.util.Set.copyOf(def.dislikes()));
+            if (!a.isEmpty()) likes.put(id.toString(), a);
+        });
+        com.cybersicilian.exile_commons.town.Affinities.setSpecialists(likes);
         ExileCommons.LOG.info("Loaded {} specialists", loaded.size());
     }
 

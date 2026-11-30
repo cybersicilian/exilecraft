@@ -1,0 +1,49 @@
+{
+  "name": "Angler",
+  "order": 5,
+  "arrival": {
+    "kind": "holding",
+    "items": [
+      "minecraft:cod",
+      "minecraft:salmon",
+      "minecraft:tropical_fish",
+      "minecraft:pufferfish"
+    ]
+  },
+  "room": "bedroom",
+  "dialogue": {
+    "greet": [
+      "exile_frontier.angler.greet.1",
+      "exile_frontier.angler.greet.2",
+      "exile_frontier.angler.greet.3"
+    ]
+  },
+  "goods": [],
+  "wares": [
+    {
+      "item": "tide:fishing_hook",
+      "count": 1,
+      "copper": 30
+    },
+    {
+      "item": "tide:permafrost_hook",
+      "count": 1,
+      "copper": 120,
+      "after": "boss/tolling_ring"
+    },
+    {
+      "item": "tide:lavaproof_hook",
+      "count": 1,
+      "copper": 600,
+      "after": "boss/foundry_keeper",
+      "per_day": 1
+    }
+  ],
+  "likes": [
+    "fisher",
+    "#minecraft:is_ocean"
+  ],
+  "dislikes": [
+    "exile_frontier:sapper"
+  ]
+}

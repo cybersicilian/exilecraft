@@ -1,12 +1,9 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 5.",
+  "type": "minecraft:chest",
   "pools": [
     {
-      "conditions": [
-        {
-          "chance": 0.5,
-          "condition": "minecraft:random_chance"
-        }
-      ],
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
@@ -23,9 +20,15 @@
           ]
         }
       ],
-      "rolls": 1
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.5
+        }
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:tag",
@@ -60,41 +63,44 @@
           ]
         },
         {
+          "type": "minecraft:tag",
+          "name": "c:ingots/cobalt",
+          "expand": true,
+          "weight": 2,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 15,
-                "min": 6
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
-          ],
-          "name": "minecraft:spectral_arrow",
-          "type": "minecraft:item",
-          "weight": 2
+          ]
         },
         {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 5,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 15,
-                "min": 6
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
-          ],
-          "name": "minecraft:arrow",
-          "type": "minecraft:item",
-          "weight": 5
+          ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:tag",
-          "name": "c:ingots/cobalt",
+          "name": "c:ingots/steel",
           "expand": true,
           "functions": [
             {
@@ -107,24 +113,90 @@
             }
           ]
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
-      "conditions": [
-        {
-          "chance": 0.005,
-          "condition": "minecraft:random_chance"
-        }
-      ],
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap"
+          "name": "minecraft:enchanted_golden_apple"
         }
       ],
-      "rolls": 1
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.005
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 20,
+                "max": 60
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ]
     }
-  ],
-  "type": "minecraft:chest"
+  ]
 }

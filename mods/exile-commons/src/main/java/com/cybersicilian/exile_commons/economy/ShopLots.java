@@ -124,4 +124,12 @@ public final class ShopLots {
     static long unit(Commodity c, double stock, double target) {
         return PriceLevel.apply(PriceRule.unitPrice(c.baseValue(), stock, target), Market.priceLevel());
     }
+
+    /**
+     * What a specialist's ware costs today: its base copper at the server's price level, cheaper from a happy seller
+     * and dearer from an unhappy one ({@code Mood.priceFactor}); never less than one copper.
+     */
+    public static long warePrice(long copper, double priceLevel, double moodFactor) {
+        return Math.max(1, Math.round(copper * priceLevel * moodFactor));
+    }
 }

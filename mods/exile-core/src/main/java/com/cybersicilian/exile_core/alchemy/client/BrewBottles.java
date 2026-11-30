@@ -39,23 +39,21 @@ public final class BrewBottles {
 
     static void register(ModelEvent.RegisterAdditional e) { MODELS.values().forEach(e::register); }
 
-    /** Where the bottles of a group of {@code n} stand, as (x, z) offsets in blocks: one alone, two staggered, three in a cluster. */
-    private static final double[][][] GROUPS = {
-            {{0, 0}},
-            {{-0.045, 0.06}, {0.05, -0.06}},
-            {{-0.07, 0.07}, {0.07, 0.07}, {0, -0.08}},
+    /** Where a place's bottles stand, in fill order, as (x, z) offsets in blocks: the front row, then the back row. */
+    private static final double[][] ROWS = {
+            {0, 0.09}, {-0.14, 0.09}, {0.14, 0.09}, {-0.07, -0.09}, {0.07, -0.09}, {0, -0.09},
     };
+    public static final int MOST = ROWS.length;
 
     /**
-     * One place's worth: up to three bottles of {@code stack} (more show as three), standing on the pose's origin at
-     * {@code scale} of their real size, each turned a little so the group does not look stamped.
+     * One shelf place's worth: {@code shown} bottles of {@code stack} (1 to {@link #MOST}) standing on the pose's
+     * origin at {@code scale} of their real size, front row first, each turned a little so the row does not look stamped.
      */
-    public static void group(ItemStack stack, double scale, PoseStack pose, MultiBufferSource buffers, int light, Level level, int seed) {
-        int shown = Math.min(stack.getCount(), GROUPS.length);
-        double[][] at = GROUPS[shown - 1];
-        for (int i = 0; i < shown; i++) {
+    public static void group(ItemStack stack, int shown, double scale, PoseStack pose, MultiBufferSource buffers, int light,
+                             Level level, int seed) {
+        for (int i = 0; i < Math.clamp(shown, 1, MOST); i++) {
             pose.pushPose();
-            pose.translate(at[i][0], 0, at[i][1]);
+            pose.translate(ROWS[i][0], 0, ROWS[i][1]);
             pose.mulPose(Axis.YP.rotationDegrees(((seed * 31 + i * 47) % 40) - 20));
             bottle(stack, scale, pose, buffers, light, level, seed + i);
             pose.popPose();

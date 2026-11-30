@@ -5,5 +5,7 @@
   "level": 20,
   "habitat": [
     "#c:is_mountain"
-  ]
+  ],
+  "lore": "exile_core.bestiary.mobs_of_mythology.pegasus.lore",
+  "behaviour": "exile_core.bestiary.mobs_of_mythology.pegasus.behaviour"
 }

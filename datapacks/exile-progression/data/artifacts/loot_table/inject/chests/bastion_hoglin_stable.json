@@ -1,4 +1,7 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 4.",
+  "type": "minecraft:chest",
+  "random_sequence": "artifacts:inject/chests/bastion_hoglin_stable",
   "pools": [
     {
       "bonus_rolls": 0.0,
@@ -11,7 +14,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "artifacts:exile/act_5",
+          "value": "artifacts:artifact",
           "weight": 5
         },
         {
@@ -31,13 +34,20 @@
         },
         {
           "type": "minecraft:loot_table",
+          "value": "artifacts:items/pickaxe_heater",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
           "value": "artifacts:items/withered_bracelet",
           "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "artifacts:items/everlasting_beef"
         }
       ],
       "rolls": 1.0
     }
-  ],
-  "random_sequence": "artifacts:inject/chests/bastion_hoglin_stable",
-  "type": "minecraft:chest"
+  ]
 }

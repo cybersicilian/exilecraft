@@ -15,5 +15,12 @@
       "exile_frontier.wayfinder.greet.4"
     ]
   },
-  "goods": []
+  "goods": [],
+  "likes": [
+    "exile_frontier:peddler",
+    "cartographer"
+  ],
+  "dislikes": [
+    "#c:is_underground"
+  ]
 }

@@ -80,8 +80,8 @@ public final class GearRackGameTest {
     }
 
     /**
-     * Brews (the potion shelf and set-down bottles): a shelf place takes a held stack of one brew up to eight, a second
-     * brew goes to its own place, and a sword is refused; sneak-using a brew on the ground stands it there, a second
+     * Brews (the potion shelf and set-down bottles): a shelf place takes a held stack of one brew up to sixteen, a second
+     * brew goes to its own place, a sword is refused, and a sneaking empty hand takes a whole place; sneak-using a brew on the ground stands it there, a second
      * joins it, and an empty hand takes them back until the bottles are gone.
      */
     @GameTest(template = "stockpile_ground")
@@ -97,22 +97,35 @@ public final class GearRackGameTest {
             throw new GameTestAssertException("five of one brew should share one place: " + contents(h, shelf));
         }
         use(h, p, shelf, brew("ward", 3));
-        ItemStack more = brew("calm", 10);
+        ItemStack more = brew("calm", 14);
         use(h, p, shelf, more);
         int calmPlace = -1;
-        for (int i = 0; i < box.getContainerSize(); i++) if (box.getItem(i).getCount() == 8) calmPlace = i;
-        if (count(h, shelf) != 2 || calmPlace < 0 || more.getCount() != 7) {
-            throw new GameTestAssertException("the calm place should fill to eight and the ward take its own: " + contents(h, shelf));
+        for (int i = 0; i < box.getContainerSize(); i++) if (box.getItem(i).getCount() == 16) calmPlace = i;
+        if (count(h, shelf) != 2 || calmPlace < 0 || more.getCount() != 3) {
+            throw new GameTestAssertException("the calm place should fill to sixteen and the ward take its own: " + contents(h, shelf));
         }
         use(h, p, shelf, new ItemStack(Items.IRON_SWORD));
         if (count(h, shelf) != 2) throw new GameTestAssertException("the shelf took a sword");
+        // sneaking with an empty hand takes the whole place, as a drawer gives a stack
+        p.setShiftKeyDown(true);
+        use(h, p, shelf, ItemStack.EMPTY);
+        p.setShiftKeyDown(false);
+        if (!box.getItem(calmPlace).isEmpty() || p.getInventory().countItem(AlchemyRegistry.DRAUGHT.get()) != 16) {
+            throw new GameTestAssertException("a sneaking empty hand should take all sixteen: " + contents(h, shelf));
+        }
+        p.getInventory().clearContent();
 
         BlockPos ground = new BlockPos(4, 0, 2), stood = ground.above();
+        h.setBlock(ground, net.minecraft.world.level.block.Blocks.STONE);
         p.setShiftKeyDown(true);
         ItemStack two = brew("calm", 2);
-        for (int i = 0; i < 2; i++) setDown(h, p, i == 0 ? ground : stood, two, i == 0 ? Direction.UP : Direction.NORTH);
-        if (!h.getBlockState(stood).is(StorageRegistry.SET_DOWN_BREWS.get()) || count(h, stood) != 2 || !two.isEmpty()) {
-            throw new GameTestAssertException("two sneak-uses should stand two bottles on the ground: " + h.getBlockState(stood));
+        var first = setDown(h, p, ground, two, Direction.UP);
+        if (!h.getBlockState(stood).is(StorageRegistry.SET_DOWN_BREWS.get())) {
+            throw new GameTestAssertException("a sneak-use on the ground should stand a bottle there: got " + first);
+        }
+        setDown(h, p, stood, two, Direction.NORTH);
+        if (count(h, stood) != 2 || !two.isEmpty()) {
+            throw new GameTestAssertException("a second sneak-use should join the first: " + contents(h, stood));
         }
         p.setShiftKeyDown(false);
         for (int i = 0; i < 2; i++) setDown(h, p, stood, ItemStack.EMPTY, Direction.NORTH);
@@ -130,11 +143,11 @@ public final class GearRackGameTest {
     }
 
     /** Uses {@code stack} on the top or front of the block at {@code rel}, a little off its middle. */
-    private static void setDown(GameTestHelper h, FakePlayer p, BlockPos rel, ItemStack stack, Direction face) {
+    private static net.minecraft.world.InteractionResult setDown(GameTestHelper h, FakePlayer p, BlockPos rel, ItemStack stack, Direction face) {
         p.setItemInHand(InteractionHand.MAIN_HAND, stack);
         BlockPos abs = h.absolutePos(rel);
         Vec3 at = Vec3.atLowerCornerOf(abs).add(0.3, face == Direction.UP ? 1.0 : 0.2, 0.3);
-        p.gameMode.useItemOn(p, h.getLevel(), stack, InteractionHand.MAIN_HAND, new BlockHitResult(at, face, abs, false));
+        return p.gameMode.useItemOn(p, h.getLevel(), stack, InteractionHand.MAIN_HAND, new BlockHitResult(at, face, abs, false));
     }
 
     private static FakePlayer player(GameTestHelper h) {

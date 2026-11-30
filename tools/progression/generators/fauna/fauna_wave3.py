@@ -204,7 +204,7 @@ ITEMS = [
     ("mobs_of_mythology:bronze_block", "keep", 3, "Nine bronze ingots", "", "Tagged c:storage_blocks/bronze (Almost Unified)"),
     ("mobs_of_mythology:bronze_block_cut", "keep", 3, "A bronze block", "", "Decor"),
     ("mobs_of_mythology:cut_bronze_block", "keep", 3, "A bronze block", "", "Decor"),
-    ("mobs_of_mythology:gear", "keep", 3, "Automatons drop 0-2; or four bronze ingots", "", "The automaton's part"),
+    ("mobs_of_mythology:gear", "keep", 3, "Automatons drop 0-2; or four bronze ingots", "", "Its one verb: tames an automaton (by chance) and mends a tame one"),
     ("mobs_of_mythology:automaton_head", "keep", 3, "Automatons, as a head", "", "Trophy"),
     ("mobs_of_mythology:basilisk_head", "keep", 3, "Basilisks, as a head", "", "Trophy"),
     ("mobs_of_mythology:drake_egg", "keep", 3, "Drakes in the badlands and deserts", "", "Hatches a tameable drake"),
@@ -362,7 +362,8 @@ TINKERS = {
 CRITTERS = {
     "jar": ["spawn:ant", "spawn:stickbug", "spawn:snail", "spawn:blenny", "spawn:seahorse", "species:limpet",
             "species:stackatick"],
-    "cage": ["spawn:hamster", "spawn:iguana", "spawn:booby", "spawn:dodo", "species:birt"],
+    "cage": ["spawn:hamster", "spawn:iguana", "spawn:booby", "spawn:dodo", "species:birt",
+             "mobs_of_mythology:sporeling"],
     "cage_baby": ["spawn:seal", "spawn:flukeshroom", "species:flaminco", "species:goober", "species:springling",
                   "species:wraptor"],
 }

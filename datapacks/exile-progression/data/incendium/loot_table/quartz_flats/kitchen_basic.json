@@ -1,96 +1,102 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Nether, Act 4.",
+  "type": "minecraft:chest",
   "pools": [
     {
+      "rolls": 3,
       "entries": [
         {
-          "functions": [
-            {
-              "count": {
-                "max": 18,
-                "min": 10
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
+          "type": "minecraft:item",
           "name": "minecraft:quartz",
-          "type": "minecraft:item",
-          "weight": 5
-        },
-        {
+          "weight": 5,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 20,
-                "min": 15
-              },
-              "function": "minecraft:set_count"
+                "min": 10,
+                "max": 18
+              }
             }
-          ],
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:blackstone",
-          "type": "minecraft:item",
-          "weight": 2
-        },
-        {
+          "weight": 2,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 20,
-                "min": 10
-              },
-              "function": "minecraft:set_count"
+                "min": 15,
+                "max": 20
+              }
             }
-          ],
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:smooth_quartz",
-          "type": "minecraft:item",
-          "weight": 3
-        },
-        {
+          "weight": 3,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 25,
-                "min": 10
-              },
-              "function": "minecraft:set_count"
+                "min": 10,
+                "max": 20
+              }
             }
-          ],
-          "name": "minecraft:bone",
+          ]
+        },
+        {
           "type": "minecraft:item",
-          "weight": 5
+          "name": "minecraft:bone",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 10,
+                "max": 25
+              }
+            }
+          ]
         }
-      ],
-      "rolls": 3
+      ]
     },
     {
+      "rolls": 1,
       "entries": [
         {
-          "name": "minecraft:cake",
           "type": "minecraft:item",
+          "name": "minecraft:cake",
           "weight": 1
         }
-      ],
-      "rolls": 1
+      ]
     },
     {
+      "rolls": {
+        "min": 1,
+        "max": 3
+      },
       "entries": [
         {
-          "name": "minecraft:bone_block",
           "type": "minecraft:item",
+          "name": "minecraft:bone_block",
           "weight": 3
         },
         {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 4,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 12,
-                "min": 3
-              },
-              "function": "minecraft:set_count"
+                "min": 3,
+                "max": 12
+              }
             }
-          ],
-          "name": "minecraft:iron_ingot",
-          "type": "minecraft:item",
-          "weight": 4
+          ]
         },
         {
           "type": "minecraft:item",
@@ -111,12 +117,53 @@
           "type": "minecraft:empty",
           "weight": 3
         }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 15,
+                "max": 40
+              }
+            }
+          ]
+        }
       ],
-      "rolls": {
-        "max": 3,
-        "min": 1
-      }
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ]
     }
-  ],
-  "type": "minecraft:chest"
+  ]
 }

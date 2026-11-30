@@ -47,6 +47,11 @@ public final class SpecialistArrivals {
         flags = Objects.requireNonNull(predicate);
     }
 
+    /** Is a progression flag set in this world (a boss fallen, a captive freed), by Commons or a content mod? */
+    public static boolean flag(ServerLevel level, String flag) {
+        return com.cybersicilian.exile_commons.world.BossKills.flag(level, flag) || flags.test(level, flag);
+    }
+
     /** The first specialist, in arrival order, whose every need is met; empty while the town centre is unloaded. */
     public static Optional<String> next(ServerLevel level, SettlementData.Town town) {
         if (!level.hasChunkAt(town.center)) return Optional.empty();
@@ -71,6 +76,12 @@ public final class SpecialistArrivals {
             needs.add(new Need(Component.translatable("exile_commons.arrival.away", back - town.settlement.day), false));
         }
         arrival(level, town, def.arrival()).ifPresent(needs::add);
+        for (ResourceLocation other : def.arrival().with()) {
+            ResidentDefinition them = ResidentDefinitions.get(other);
+            Component name = them == null ? Component.literal(other.getPath()) : Component.literal(them.name());
+            needs.add(new Need(Component.translatable("exile_commons.arrival.with", name),
+                    town.settlement.people.stream().anyMatch(p -> other.toString().equals(p.specialist))));
+        }
         def.workBlock().ifPresent(block -> needs.add(new Need(
                 Component.translatable("exile_commons.arrival.work_block", BuiltInRegistries.BLOCK.get(block).getName()),
                 hasBlockNear(level, town.center, block))));
@@ -88,7 +99,7 @@ public final class SpecialistArrivals {
             case "always" -> Optional.empty();
             case "flag" -> Optional.of(arrival.flag()
                     .map(flag -> new Need(Component.translatableWithFallback(
-                            "exile_commons.arrival.flag." + flag.replace('/', '.'), flag), flags.test(level, flag)))
+                            "exile_commons.arrival.flag." + flag.replace('/', '.').replace(':', '.'), flag), flag(level, flag)))
                     .orElseGet(() -> new Need(Component.translatable("exile_commons.arrival.unknown", "flag"), false)));
             case "player_has_item", "holding" -> Optional.of(new Need(
                     Component.translatable("exile_commons.arrival.holding", itemNames(arrival.items())),

@@ -20,6 +20,11 @@ public final class Townsperson {
     /** True until the corresponding world entity has been created successfully. */
     public boolean spawnPending;
     public boolean housed = true;
+    /**
+     * Came to town for their trade's work site (a core trade: farmer, fletcher, cleric...). A founder keeps that trade
+     * for good, like a Terraria townsperson: the job market, the watch and migration leave them alone.
+     */
+    public boolean founder;
     public double homeValue = 50;
     /** Distinct food commodities eaten recently, for variety. */
     public int foodVariety;
@@ -31,6 +36,16 @@ public final class Townsperson {
 
     public boolean isSpecialist() {
         return specialist != null;
+    }
+
+    /** A specialist or a founder: someone who came for a reason and stays in their role. */
+    public boolean keepsRole() {
+        return specialist != null || founder;
+    }
+
+    /** The key their likes are filed under: the specialist id, else the trade. */
+    public String likesKey() {
+        return specialist != null ? specialist : profession;
     }
 
     public int level(String skill) {

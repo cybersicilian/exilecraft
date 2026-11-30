@@ -1,156 +1,164 @@
 {
+  "_comment": "Structure loot (tools/progression/structure_loot.py): the Aether, Act 5.",
+  "type": "minecraft:chest",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "entries": [
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 5,
-                "min": 2,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "aether:ambrosium_shard",
-          "type": "minecraft:item",
-          "weight": 10
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 6,
-                "min": 2,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "aether:blue_berry",
-          "type": "minecraft:item",
-          "weight": 8
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 10,
-                "min": 4,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "aether:skyroot_planks",
-          "type": "minecraft:item",
-          "weight": 6
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 8,
-                "min": 3,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "aether:ambrosium_torch",
-          "type": "minecraft:item",
-          "weight": 6
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 3,
-                "min": 1,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:bread",
-          "type": "minecraft:item",
-          "weight": 6
-        },
-        {
-          "functions": [
-            {
-              "count": {
-                "max": 5,
-                "min": 2,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:paper",
-          "type": "minecraft:item",
-          "weight": 5
-        }
-      ],
       "rolls": {
-        "max": 5,
+        "type": "minecraft:uniform",
         "min": 3,
-        "type": "minecraft:uniform"
-      }
-    },
-    {
+        "max": 5
+      },
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "aether:ambrosium_shard",
+          "weight": 10,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 3,
-                "min": 1,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
             }
-          ],
-          "name": "aether:zanite_gemstone",
-          "type": "minecraft:item",
-          "weight": 8
+          ]
         },
         {
+          "type": "minecraft:item",
+          "name": "aether:blue_berry",
+          "weight": 8,
           "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "max": 3,
-                "min": 1,
-                "type": "minecraft:uniform"
-              },
-              "function": "minecraft:set_count"
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
             }
-          ],
-          "name": "aether:golden_amber",
-          "type": "minecraft:item",
-          "weight": 4
+          ]
         },
         {
-          "name": "aether:blue_gummy_swet",
           "type": "minecraft:item",
-          "weight": 3
+          "name": "aether:skyroot_planks",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 10
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "aether:ambrosium_torch",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
         }
-      ],
-      "rolls": {
-        "max": 1,
-        "min": 0,
-        "type": "minecraft:uniform"
-      }
+      ]
     },
     {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "aether:zanite_gemstone",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "aether:golden_amber",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "aether:blue_gummy_swet",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
       "bonus_rolls": 0.0,
       "conditions": [
         {
-          "chance": 0.12,
-          "condition": "minecraft:random_chance"
+          "condition": "minecraft:random_chance",
+          "chance": 0.12
         }
       ],
       "entries": [
@@ -158,9 +166,75 @@
           "type": "minecraft:loot_table",
           "value": "integrated_aether:maps/meridian_gold"
         }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:copper_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 20,
+                "max": 60
+              }
+            }
+          ]
+        }
       ],
-      "rolls": 1
+      "name": "exile_coins"
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:silver_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "exile_commons:gold_coin",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "name": "exile_coins",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ]
     }
-  ],
-  "type": "minecraft:chest"
+  ]
 }

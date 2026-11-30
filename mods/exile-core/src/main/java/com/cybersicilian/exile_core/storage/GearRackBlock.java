@@ -40,13 +40,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <ul>
  *   <li>A weapon rack holds four weapons or tools ({@code #exile_core:racks/weapons}) side by side.</li>
  *   <li>An armour rack holds one set ({@code #exile_core:racks/armour}), each piece at its own height, head to feet.</li>
- *   <li>A brew shelf holds brews ({@code #exile_core:racks/brews}) on two boards of three places; bottles of one brew
- *       share a place, up to {@link Kind#perPlace} of them, and show as a small group.</li>
+ *   <li>A brew shelf holds 64 brews ({@code #exile_core:racks/brews}) on two boards of two places, as a drawer does:
+ *       bottles of one brew share a place, up to {@link Kind#perPlace} of them, and the bottles standing on the board
+ *       grow from one to six as the place fills.</li>
  *   <li>Set-down brews are bottles stood on a surface (sneak-use a brew on the top of a block, {@link SetDown}): up to
  *       four, one to a corner. The block is the bottles; taking the last one takes it away.</li>
  * </ul>
- * Using a piece on it puts it in the place you point at; an empty hand takes back from the place you point at, and
- * sneaking opens a rack's or shelf's row. They are storage boxes otherwise: the contents drop when broken, and nearby
+ * Using a piece on it puts it in the place you point at (a shelf takes the whole held stack); an empty hand takes back
+ * one from the place you point at. Sneaking with an empty hand opens a rack's row, and on a shelf takes the whole place. They are storage boxes otherwise: the contents drop when broken, and nearby
  * storage and the recipe rack read them ({@code #exile_core:items_only}).
  */
 public final class GearRackBlock extends StorageBoxBlock {
@@ -56,7 +57,7 @@ public final class GearRackBlock extends StorageBoxBlock {
 
     /** A rack's grid: {@code cols} across as you face it, {@code rows} top to bottom (front to back when set down). */
     public enum Kind implements StringRepresentable {
-        WEAPONS(4, 1, 1, "weapons"), ARMOUR(1, 4, 1, "armour"), BREWS(3, 2, 8, "brews"), SET_DOWN(2, 2, 1, "brews");
+        WEAPONS(4, 1, 1, "weapons"), ARMOUR(1, 4, 1, "armour"), BREWS(2, 2, 16, "brews"), SET_DOWN(2, 2, 1, "brews");
 
         public final int cols, rows, perPlace;
         /** The {@code #exile_core:racks/<holds>} tag it takes. */
@@ -264,8 +265,9 @@ public final class GearRackBlock extends StorageBoxBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        // Sneaking opens the row; set-down bottles have none, they are only taken up.
-        if (player.isShiftKeyDown() && kind != Kind.SET_DOWN) return super.useWithoutItem(state, level, pos, player, hit);
+        boolean sneak = player.isShiftKeyDown();
+        // Sneaking opens a rack's row; on a shelf it takes the whole place, as a drawer gives a stack; set-down bottles have no row.
+        if (sneak && (kind == Kind.WEAPONS || kind == Kind.ARMOUR)) return super.useWithoutItem(state, level, pos, player, hit);
         // A held piece the rack refused falls through to here: leave the rack alone rather than hand back what hangs there.
         if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
         if (!(level.getBlockEntity(pos) instanceof StorageBoxBlockEntity rack)) return InteractionResult.PASS;
@@ -273,7 +275,7 @@ public final class GearRackBlock extends StorageBoxBlock {
         if (kind == Kind.SET_DOWN) at = nearest(rack, at);
         if (rack.getItem(at).isEmpty()) return kind == Kind.SET_DOWN ? InteractionResult.PASS : super.useWithoutItem(state, level, pos, player, hit);
         if (!level.isClientSide()) {
-            ItemStack taken = rack.removeItem(at, 1);
+            ItemStack taken = rack.removeItem(at, sneak && kind == Kind.BREWS ? rack.getItem(at).getCount() : 1);
             if (!player.addItem(taken)) player.drop(taken, false);
             level.playSound(null, pos, kind == Kind.SET_DOWN || kind == Kind.BREWS ? SoundEvents.BOTTLE_FILL
                     : SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.6f, 1.2f);

@@ -257,6 +257,10 @@
     {
       "id": "species:birt",
       "required": false
+    },
+    {
+      "id": "mobs_of_mythology:sporeling",
+      "required": false
     }
   ]
 }

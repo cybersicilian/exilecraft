@@ -1,4 +1,4 @@
-"""Bestiary lore and behaviour for fauna wave 3 (Spawn, Species): "<ns>:<path>": (lore, behaviour).
+"""Bestiary lore and behaviour for fauna wave 3 (Spawn, Species, Mobs of Mythology): "<ns>:<path>": (lore, behaviour).
 
 hostile_book.py merges this into BOOK, so gen_fauna.py points each page at the keys and book_lines.py writes them.
 Behaviour keeps to what the mod does (its own descriptions, advancements and entity code); lore is the field note.
@@ -109,4 +109,27 @@ BOOK = {
                        "Haunts a target and grants nearby monsters growth, speed or an explosive death."),
     "species:wraptor": ("A Nether raptor wrapped in feathers. Pluck too many and it remembers.",
                         "Roams the warped forest and lays eggs; shear it bare and it attacks."),
+    # --- Mobs of Mythology ----------------------------------------------------------------------------------------
+    "mobs_of_mythology:automaton": ("A bronze guardian left in its ruin by makers nobody remembers, still keeping watch.",
+                                    "Guards its mountain ruin and fights whoever comes in. Beaten, it drops bronze and "
+                                    "gears. Offered gears, one may take you as its owner; a tame one is mended with them."),
+    "mobs_of_mythology:basilisk": ("Its stare is the story; its jaws are the truth.",
+                                   "Roams the badlands and attacks on sight. It can be tamed with meat and ridden."),
+    "mobs_of_mythology:chupacabra": ("Goats found drained at dawn, and tracks no dog would leave.",
+                                     "Hunts at night across warm and temperate land and goes for whatever it can "
+                                     "reach. Its meat is edible, cooked."),
+    "mobs_of_mythology:drake": ("A dragon's small cousin, the size of a hound and as loyal once it knows you.",
+                                "Lives in the badlands and deserts and fights when crossed. One hatched from a drake "
+                                "egg follows its owner, sits when told and fights at its side."),
+    "mobs_of_mythology:kobold": ("Small, scaled and quick-handed, they pocket whatever others drop.",
+                                 "Lives in swamps and wet lowlands in bands, picks up items, and leaves you be until "
+                                 "you strike one."),
+    "mobs_of_mythology:kobold_warrior": ("The band's spear-carrier, and the first to notice you.",
+                                         "Guards a kobold band with a spear and joins any fight one of them starts. "
+                                         "It carries a few coins."),
+    "mobs_of_mythology:pegasus": ("A horse of the high passes, with wings that carry a rider.",
+                                  "Grazes the mountains. Tamed and saddled like a horse, it flies."),
+    "mobs_of_mythology:sporeling": ("A mushroom that learned to walk and never learned to be brave.",
+                                    "Wanders the swamps and runs from anything that hurts it. It drops a bowl of "
+                                    "mushroom stew."),
 }

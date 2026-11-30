@@ -6,5 +6,13 @@
   "habitat": [
     "#c:is_badlands",
     "#c:is_desert"
-  ]
+  ],
+  "weaknesses": [
+    "cold"
+  ],
+  "resistances": [
+    "fire"
+  ],
+  "lore": "exile_core.bestiary.mobs_of_mythology.drake.lore",
+  "behaviour": "exile_core.bestiary.mobs_of_mythology.drake.behaviour"
 }

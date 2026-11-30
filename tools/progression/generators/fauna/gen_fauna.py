@@ -116,13 +116,19 @@ def weaknesses(entity, taxon, lineage, habitat):
         w.append("blades"); r.append("ranged")
     elif kingdom == "Inferna":
         w.append("cold"); r.append("fire")
-    elif kingdom == "Plantae":
+    elif kingdom in ("Plantae", "Fungi"):
         w.append("fire")
+    elif kingdom == "Machinae":
+        w.append("blunt"); r.append("blades")
+    elif kingdom == "Fae":
+        w.append("blades")  # cold iron
     elif kingdom == "Animalia":
         if klass in ("Insecta", "Arachnida", "Malacostraca"):
             w.append("blunt")
         elif klass == "Reptilia":
             w.append("cold")
+        elif klass == "Draconia":
+            w.append("cold"); r.append("fire")
         elif klass == "Aves":
             w.append("ranged")
         elif klass in ("Actinopterygii", "Chondrichthyes"):

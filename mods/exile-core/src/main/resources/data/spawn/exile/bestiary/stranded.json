@@ -7,6 +7,12 @@
     "#c:is_ocean"
   ],
   "drops": "spawn:entities/stranded",
+  "weaknesses": [
+    "blunt"
+  ],
+  "resistances": [
+    "blades"
+  ],
   "lore": "exile_core.bestiary.spawn.stranded.lore",
   "behaviour": "exile_core.bestiary.spawn.stranded.behaviour"
 }

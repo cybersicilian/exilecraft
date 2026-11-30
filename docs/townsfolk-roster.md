@@ -1,0 +1,85 @@
+# Townsfolk roster: the Terraria treatment
+
+Who lives in a town, what brings each of them, and the one thing each does (Ian, 2026-11-29: "give townsfolk the
+Terraria treatment", with "a central core of common townsfolk ... like Minecraft's base professions ... available
+without any requirements"). Mechanics: `mods/exile-commons/docs/specialists.md`. Looks, days, shops and merchants:
+[townsfolk-and-merchants.md](townsfolk-and-merchants.md).
+
+## How a town fills (built)
+
+Each dawn at most one person moves into a town with a free bedroom, in this order:
+
+1. **A specialist** whose arrival condition holds (a boss fallen, a captive freed, someone in town holding the right
+   thing). Fed town or not, as in Terraria.
+2. **A founder of a core trade** whose work site stands in town and whom nobody there works yet. Nothing else is
+   asked: build a lectern into a house with a spare bed and a scribe arrives. A founder keeps the trade for good.
+3. **Anyone else**, only to a fed (two days of food a head) and content (mood 40+) town. They pick their job by pay.
+
+The Census Board is the housing query: every specialist and core trade not in town, with a tick or a cross for each
+thing they wait for. Likes and dislikes of neighbours and land move each kind's mood, and mood moves their prices.
+Specialists keep their own shop: town goods from its stock plus their own **wares**, restocked at dawn and opened by
+boss flags, so a shop grows down the ladder as Terraria's do.
+
+## The core: Minecraft's base professions
+
+No requirement but a bedroom and the work site. Every one sells its product and buys its inputs at the town market.
+
+| Trade | Work site | Sells | Likes | Dislikes |
+| --- | --- | --- | --- | --- |
+| Farmer | Composter | grain | plains, cook | desert |
+| Shepherd | Loom | wool | hills, tailor | butcher |
+| Fisher | Barrel | fish | ocean or river, cook | desert |
+| Butcher | Smoker | meat | cook, farmer | shepherd |
+| Mason | Stonecutter | stone | mountains, toolsmith | swamp |
+| Toolsmith | Smithing Table | tools | mason, armorer | scribe |
+| Armorer | Exile Core Blast Furnace | Tinkers parts | weaponsmith, toolsmith | cleric |
+| Weaponsmith | Grindstone | Tinkers parts | armorer, fletcher | scribe |
+| Tailor | Exile Core Cauldron | cloth | shepherd | butcher |
+| Fletcher | Fletching Table | tools | forest, weaponsmith | desert |
+| Scribe | Lectern | paper | cartographer, cleric | toolsmith, weaponsmith |
+| Cartographer | Cartography Table | deeds | scribe, beach | underground |
+| Cleric | Exile Core Alchemy Bench | flasks | scribe, snowy land | weaponsmith |
+
+The vanilla blast furnace, cauldron and brewing stand are cut, so the armorer, tailor and cleric work at the Exile
+Core blocks that replaced them (Commons registers them as work sites). Commons' own trades (miner, smith, herder,
+cook, mechanic, builder) aren't core: they come as ordinary hands and take the job when it pays.
+
+**Open collisions** (README rules 1 and 2, #701): toolsmith and fletcher both sell `tools`, armorer and weaponsmith
+both sell `tinkers_parts`, and Commons' herder and the butcher both make meat from grain. Default when it is taken
+up: split the Tinkers parts by kind (tool heads to the toolsmith, armour plates to the armorer, blades to the
+weaponsmith, arrow parts to the fletcher) and fold the herder into the butcher.
+
+## Specialists
+
+Named townsfolk with an arrival condition, one verb no core trade has, and wares that open by act. Built ones are
+data in `mods/exile-frontier/src/main/resources/data/exile_frontier/exile/townsfolk/`.
+
+| Specialist | Terraria cousin | Arrives when | Act | Their one verb | State |
+| --- | --- | --- | --- | --- | --- |
+| Wayfinder | Guide | always, first | 0 | Names your next step (Exile Core's hints) | in; verb #702 |
+| Peddler | Merchant | someone in town holds a coin | 0 | Sells the staples nobody in town makes | in; goods now sold |
+| Mender | Nurse | someone in town holds a flask | 0-1 | Heals your wounds for coin (First Aid) | in; verb #702 |
+| Archivist | Clothier | freed when the Foundry Keeper falls | 4 | Fills a bestiary page from a creature's drop | in; verb #702 |
+| Mechanist | Mechanic | freed in the Sunken Foundry | 4 | Sells the wiring kit (the four wire colours) | in; wares #702 |
+| Builder | (none) | someone in town holds a camera | 1 | Builds commissions from a photograph | in |
+| Gunsmith | Arms Dealer | someone in town holds a gun | 3 | Sells ammunition: nails, then steel nails and gatling rounds (Keeper), rockets (Slag Regent) | in |
+| Sapper | Demolitionist | someone holds gunpowder or TNT, and the Peddler lives there | 1 | Sells TNT, then frag grenades (Keeper) | in |
+| Herbalist | Dryad | the Tolling Ring falls | 1 | Sells seeds and saplings; reads the town's pollution | in; pollution and climate filter #724 |
+| Angler | Angler | someone in town holds a fish | 0 | Sells Tide hooks by act; asks for one fish a day | in; daily fish #724 |
+| Arcanist | Wizard | someone in town holds an Iron's scroll (stand-in for the Splinter Matriarch's fall) | 2 | Sells Iron's inks, rarer down the ladder (legendary after the Wither) | in; arrival #724 |
+| Zoologist | Zoologist | someone in town holds a jar or cage (stand-in for a museum room) | 2 | Sells jars and cages for terrariums; buys critters | in; buying and museum #724 |
+| Hexer | Witch Doctor | any Goety boss falls (`killed/goety`) | 5 | Sells the dark wand, focus bag and first foci | in |
+
+Ian kept all seven proposed specialists (2026-11-29). Arrival order (`order`): Wayfinder 0, Angler 5, Peddler 10,
+Sapper 15, Mender 20, Herbalist 25, Archivist 30, Arcanist 35, Mechanist 40, Zoologist 45, Builder 50, Gunsmith 60,
+Hexer 70. Commons now keeps its own boss flags: any `#c:bosses` creature a player kills sets `killed/<mod>` and
+`killed/<mod>:<creature>` (Goety's bosses were added to the tag), so a specialist or ware can wait on any mod's boss.
+
+## Defaults applied (DESIGN-CALLS)
+
+- Specialists and founders need only a bedroom, not a fed town: Terraria's rule. A town that can't feed them still
+  loses mood, and an unhappy specialist charges more.
+- Founders never migrate, take the watch or change jobs; ordinary hands still do.
+- Likes are per kind (4 mood a liked neighbour kind, two counted; 6 for liked land), kept small so Exile Legends'
+  personal traits and the five needs still lead.
+- Wares restock four sales a day per town by default; their coins go to the town's treasury, so no coin is made.

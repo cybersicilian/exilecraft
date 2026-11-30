@@ -58,6 +58,15 @@ has its own).
 - **Recipes** survive only when every ingredient is kept. The lamps, chthonic crystal block and one-way stones lost
   theirs to cut souls and crystals; they are structure-only until #668's wiring slice gives them pack recipes.
 
+## Decisions for the bosses (Ian, 2026-11-29)
+
+- **Optional side bosses.** Gob, the Trial Guardian, the Super Sniffer and the Ultra Sniffer sit off the main ladder:
+  no tier core, never a gate. Each gets an act band for its numbers and drops what `docs/bosses/BRIEF.md` rule 9
+  allows (a Tinkers material with one trait, a trophy, gems, coins), and is held to the brief's fair-fight rules.
+- **Aurukel's GeckoLib models and animations stay**, an exception to the brief's rule 7 (vanilla-style models).
+- Behaviour specs read from the decompiled 0.9.8 classes, with every number, timeline and upstream bug, are in
+  `specs/` (gnomes and Gob, Trial Spire and Guardian, the sniffers). Build S4-S6 from them.
+
 ## Regenerating
 
 ```bash
