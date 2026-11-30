@@ -61,6 +61,8 @@ public class GaleOrreryEntity extends Monster {
     private static final int STILL_TICKS = 60;
     private static final int AIMED_TELEGRAPH_TICKS = 15;
 
+    /** Hollow seals the fight in (#183). */
+    private final ArenaSeal seal = new ArenaSeal(32.0);
     private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(getDisplayName(),
             BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10).setDarkenScreen(true);
     private int gustTimer;
@@ -129,6 +131,7 @@ public class GaleOrreryEntity extends Monster {
     protected void customServerAiStep() {
         super.customServerAiStep();
         bossEvent.setProgress(getHealth() / getMaxHealth());
+        seal.tick(this, Resonance.hollow(level().getServer()));
         ServerLevel level = (ServerLevel) level();
 
         if (!Sky.thunderingAt(level, blockPosition())) {

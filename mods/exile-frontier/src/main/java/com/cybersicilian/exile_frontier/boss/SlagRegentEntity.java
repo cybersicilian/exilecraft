@@ -82,6 +82,8 @@ public class SlagRegentEntity extends Monster {
     private static final int HOLLOW_ABOVE_TICKS = 60;
     private static final int ERUPT_WARNING = 10;
 
+    /** Hollow seals the fight in (#183). */
+    private final ArenaSeal seal = new ArenaSeal(34.0);
     private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(getDisplayName(),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_12).setDarkenScreen(true);
     private BlockPos arena = BlockPos.ZERO;
@@ -173,6 +175,7 @@ public class SlagRegentEntity extends Monster {
     protected void customServerAiStep() {
         super.customServerAiStep();
         bossEvent.setProgress(getHealth() / getMaxHealth());
+        seal.tick(this, Resonance.hollow(level().getServer()));
         ServerLevel level = (ServerLevel) level();
         if (tickCount % 10 == 0) {
             putOutFires(level, false);

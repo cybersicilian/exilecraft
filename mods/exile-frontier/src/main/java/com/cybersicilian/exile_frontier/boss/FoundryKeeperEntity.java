@@ -68,6 +68,8 @@ public class FoundryKeeperEntity extends Monster {
     public final AnimationState throwAnimation = new AnimationState();
     public final AnimationState deathAnimation = new AnimationState();
 
+    /** Hollow seals the fight in (#183). */
+    private final ArenaSeal seal = new ArenaSeal(32.0);
     private final ServerBossEvent bossEvent = (ServerBossEvent) new ServerBossEvent(getDisplayName(),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10).setDarkenScreen(true);
     private BlockPos arena = BlockPos.ZERO;
@@ -150,6 +152,7 @@ public class FoundryKeeperEntity extends Monster {
     protected void customServerAiStep() {
         super.customServerAiStep();
         bossEvent.setProgress(getHealth() / getMaxHealth());
+        seal.tick(this, Resonance.hollow(level().getServer()));
         ServerLevel level = (ServerLevel) level();
 
         if (!arena.equals(BlockPos.ZERO) && distanceToSqr(Vec3.atBottomCenterOf(arena)) > LEASH * LEASH) {
