@@ -3,6 +3,7 @@ package com.cybersicilian.exile_core.compat.irons;
 import static com.cybersicilian.exile_core.skills.SkillsGameTest.gains;
 
 import com.cybersicilian.exile.rules.Skill;
+import com.cybersicilian.exile_core.ExileCore;
 import com.cybersicilian.exile_core.api.MockPlayers;
 import io.redspace.ironsspellbooks.api.events.SpellHealEvent;
 import net.minecraft.gametest.framework.GameTest;
@@ -19,7 +20,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class WardingHealGameTest {
     private WardingHealGameTest() {}
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", templateNamespace = ExileCore.MODID)
     public static void healingAnotherPlayerTrainsWarding(GameTestHelper helper) {
         var ally = MockPlayers.join(helper, "sk_patient");
         gains(helper, "sk_healer", Skill.WARDING, 1, p -> {
