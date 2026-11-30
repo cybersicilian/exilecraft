@@ -184,7 +184,9 @@ public final class ForgeGameTest {
         ForgeEvents.heat(iron, HeatLevel.HOT.celsius(), 400, now, 0);
         WorkpieceBlockEntity piece = lay(helper, Blocks.ANVIL.defaultBlockState(), iron, now);
         ResourceLocation plating = ResourceLocation.parse("tconstruct:helmet_plating");
-        for (int turns = 0; turns < 16; turns++) {
+        // Once round the whole wheel: the gun forms keep growing it (#1009), so no fixed turn count holds.
+        int wheel = ForgeTable.metalFor(piece.piece()).map(m -> ForgeTable.partsFor(m).size()).orElse(0);
+        for (int turns = 0; turns < wheel; turns++) {
             piece.cycle(smith, now);
             Work work = piece.piece().get(Forge.WORK.get());
             if (work != null && work.result().equals(plating)) {
