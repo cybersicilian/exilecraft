@@ -1,5 +1,7 @@
 package com.cybersicilian.exile_core.skills;
 
+import net.neoforged.fml.ModList;
+import com.cybersicilian.exile_core.compat.computercraft.ProgramAuthors;
 import net.minecraft.resources.ResourceLocation;
 import java.util.UUID;
 import java.util.Set;
@@ -162,8 +164,47 @@ public final class NicheMakesGameTest {
     }
 
     @GameTest(template = "empty")
-    public static void aWorkingTurtleTrainsProgramming(GameTestHelper helper) {
-        gains(helper, "nm_turtle", skill("programming"), 1, p -> NicheMods.turtleWorked(p.getGameProfile(), p.level()));
+    public static void runningAProgramYouWroteTrainsProgramming(GameTestHelper helper) {
+        gains(helper, "nm_prog", skill("programming"), 1, p -> {
+            ProgramAuthors.written(p.getServer(), 9001, "/hello.lua", p.getUUID());
+            ProgramAuthors.ran(p.getServer(), 9001, "hello.lua");
+        });
+    }
+
+    /** Pays once per program per day, never for another computer's file or a file nobody wrote at a terminal. */
+    @GameTest(template = "empty")
+    public static void aProgramPaysItsAuthorOncePerDay(GameTestHelper helper) {
+        ServerPlayer p = MockPlayers.join(helper, "nm_prog2");
+        Skill programming = skill("programming");
+        var server = p.getServer();
+        ProgramAuthors.written(server, 9002, "lib/turtle_dig", p.getUUID());
+        ProgramAuthors.carried(server, 9002, "lib/turtle_dig", "dig", true);
+        ProgramAuthors.ran(server, 9003, "dig");
+        ProgramAuthors.ran(server, 9002, "unwritten.lua");
+        long none = ExileXp.of(p).xp(programming);
+        ProgramAuthors.ran(server, 9002, "/dig");
+        long once = ExileXp.of(p).xp(programming);
+        ProgramAuthors.ran(server, 9002, "dig");
+        long twice = ExileXp.of(p).xp(programming);
+        MockPlayers.leave(p);
+        if (none != 0) helper.fail("paid for a file it didn't write: " + none);
+        else if (once <= 0) helper.fail("a moved program paid nothing on its run");
+        else if (twice != once) helper.fail("paid twice in a day (" + once + " -> " + twice + ")");
+        else helper.succeed();
+    }
+
+    /** With CC: Tweaked on the runtime (-PwithCC), FsApiMixin is in FSAPI; skipped without it. */
+    @GameTest(template = "empty")
+    public static void ccFileHooksAreApplied(GameTestHelper helper) {
+        if (!ModList.get().isLoaded("computercraft")) { helper.succeed(); return; }
+        try {
+            boolean hooked = java.util.Arrays.stream(Class.forName("dan200.computercraft.core.apis.FSAPI").getDeclaredMethods())
+                    .filter(m -> m.getName().contains("exile$")).count() == 3;
+            if (hooked) helper.succeed();
+            else helper.fail("FsApiMixin's three hooks aren't in FSAPI");
+        } catch (ClassNotFoundException e) {
+            helper.fail("no FSAPI: " + e);
+        }
     }
 
     @GameTest(template = "empty")

@@ -2,7 +2,7 @@
   "skill": "programming",
   "area": "odd",
   "discovered": "New skill: Programming. It works on your machine.",
-  "trained_by": "a CC: Tweaked turtle you placed at work (its commands, at most every 30 s; CC keeps no author on a program, so the turtle's owner stands in).",
+  "trained_by": "a CC: Tweaked program you wrote running on a computer, turtle or pocket computer, once per program per day (the file's open; a file written while you're at that terminal is yours, and a move or copy keeps it so).",
   "stations": "None",
   "root": {
     "name": "Programming",

@@ -64,7 +64,7 @@
   "exile_core:photo": { "skill": "photography", "xp": 2, "per_level": 4 },
   "exile_core:train_stop": { "skill": "logistics", "xp": 3 },
   "exile_core:caravan": { "skill": "caravaneering", "xp": 12 },
-  "exile_core:turtle_work": { "skill": "programming", "xp": 3 },
+  "exile_core:program": { "skill": "programming", "xp": 6 },
   "exile_core:song": { "skill": "musicianship", "xp": 3, "per_level": 6 },
   "exile_core:undertake": { "skill": "undertaking", "xp": 10 },
   "exile_core:hat": { "skill": "hats", "xp": 5 },

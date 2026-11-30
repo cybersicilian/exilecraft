@@ -19,8 +19,10 @@ Tables:
   "never before" lists; piglin barters, `mixin/PiglinBarterMixin`; keg and barrel batches via `Vessels.batchDone`'s
   act). `event/NicheMods` covers other mods with no compile dependency (#1000): Lootr's looted stat, `#exile_core:hats`
   on the head or Curios head slot, GraveStone graves (`#exile_core:niche/graves`), Lili's Pottery glaze, and entry
-  points that `@Pseudo` mixins (`MelodyPlayMixin`, `CreateTrainStopMixin`, `compat.computercraft.TurtleCommandMixin`),
-  Exile Commons' `ExposureSurveys` and Exile Legends' `RoadsManager.arrive` call. Still without a hook: #1008.
+  points that `@Pseudo` mixins (`MelodyPlayMixin`, `CreateTrainStopMixin`), Exile Commons' `ExposureSurveys` and
+  Exile Legends' `RoadsManager.arrive` call. Programming keeps who wrote each CC: Tweaked program in
+  `compat/computercraft/ProgramAuthors` (saved data; `mixin/compat/computercraft/FsApiMixin` on `fs.open`, `move` and
+  `copy`). Still without a hook: #1008.
 - `tags/item/weapons/{blades,blunt,polearms}.json` (all train Warrior; the kind picks Warrior's moves),
   `tags/item/weapons/guns.json` (shots with one in hand train Gunnery), `tags/entity_type/projectiles/thrown.json`
   (Throwing) and `projectiles/guns.json` (rounds, Gunnery): combat class. Modded entries are `required: false`, so a

@@ -8,7 +8,7 @@
     "astikor.UsePlowCriterionMixin",
     "astikor.SeedDrillPlaceCriterionMixin",
     "computercraft.TurtleToolDamageMixin",
-    "computercraft.TurtleCommandMixin",
+    "computercraft.FsApiMixin",
     "pack.BackpackOpenPayloadMixin",
     "pack.BackpackContextItemAccess",
     "pack.TransferLockedRowsMixin",

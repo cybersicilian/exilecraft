@@ -1,7 +1,6 @@
 package com.cybersicilian.exile_core.event;
 
 import com.cybersicilian.exile_core.ExileCore;
-import com.mojang.authlib.GameProfile;
 import java.util.Collection;
 import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,7 +17,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.EventPriority;
@@ -32,12 +30,12 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Niche skills trained by other mods' machines (#1000). None of those mods is a compile dependency: the hooks here read
  * vanilla events, stats and tags, call a mod's methods by name, or are called from {@code @Pseudo} mixins
- * ({@code MelodyPlayMixin}, {@code CreateTrainStopMixin}, {@code compat.computercraft.TurtleCommandMixin}) and from
- * Exile Commons (Exposure) and Exile Legends (caravans). Each is inert without its mod.
+ * ({@code MelodyPlayMixin}, {@code CreateTrainStopMixin}) and from Exile Commons (Exposure) and Exile Legends
+ * (caravans). Programming lives in {@code compat.computercraft.ProgramAuthors}, which keeps who wrote each program. Each is inert without its mod.
  */
 public final class NicheMods {
     public static final ResourceLocation RUMMAGE = act("rummage"), PHOTO = act("photo"), TRAIN_STOP = act("train_stop"),
-            CARAVAN = act("caravan"), PROGRAM = act("turtle_work"), SONG = act("song"), UNDERTAKE = act("undertake"),
+            CARAVAN = act("caravan"), PROGRAM = act("program"), SONG = act("song"), UNDERTAKE = act("undertake"),
             HAT = act("hat"), GLAZE = act("glaze");
     /** Lootr's "looted" stat: awarded once per container per player, on its first open. */
     static final ResourceLocation LOOTED = ResourceLocation.fromNamespaceAndPath("lootr", "looted_stat");
@@ -45,7 +43,7 @@ public final class NicheMods {
     public static final TagKey<Block> GRAVES = TagKey.create(Registries.BLOCK,
             ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, "niche/graves"));
     static final String GLAZE_NAMESPACE = "lilis_pottery";
-    static final long TURTLE_GAP = 600, SONG_GAP = 600, TRAIN_GAP = 200, FIGHT_TICKS = 100;
+    static final long SONG_GAP = 600, TRAIN_GAP = 200, FIGHT_TICKS = 100;
 
     private static ResourceLocation act(String name) { return ResourceLocation.fromNamespaceAndPath(ExileCore.MODID, name); }
 
@@ -123,15 +121,6 @@ public final class NicheMods {
     /** A caravan arrived with these players as its escorts (the road's company, {@code Traveler.escorts()}). */
     public static void caravanArrived(MinecraftServer server, Collection<UUID> escorts) {
         for (UUID id : escorts) NicheActs.credit(server.getPlayerList().getPlayer(id), CARAVAN, null, 0);
-    }
-
-    // ---- Programming (CC: Tweaked turtles) ------------------------------------------------------------------------
-
-    /** A turtle ran a command: its owner (who placed it) trains, at most once per {@link #TURTLE_GAP} ticks. */
-    public static void turtleWorked(@Nullable GameProfile owner, @Nullable Level level) {
-        if (owner == null || owner.getId() == null || level == null || level.getServer() == null) return;
-        ServerPlayer p = level.getServer().getPlayerList().getPlayer(owner.getId());
-        if (p != null && NicheActs.rationed(p, "turtle", TURTLE_GAP)) NicheActs.credit(p, PROGRAM, null, 0);
     }
 
     // ---- Musicianship (Immersive Melodies) ------------------------------------------------------------------------

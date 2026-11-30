@@ -178,8 +178,8 @@ already runs, and Cybernetics' daily credit rides the dawn check. Node names are
 ### Programming
 
 - **Line:** "New skill: Programming. It works on your machine."
-- **Trained by:** a CC: Tweaked turtle you placed at work (its commands, at most every 30 s; CC keeps no author on a
-  program, so the turtle's owner stands in).
+- **Trained by:** a CC: Tweaked program you wrote running on a computer, turtle or pocket computer, once per program
+  per day (the file's open; a file written while you're at that terminal is yours, and a move or copy keeps it so).
 - **Unlocks:** 20 Plain Error: when your program fails, the computer tells you the line and what went wrong, in plain
   words. 45 Field Debug: stand by a turtle and see what it's about to do next. 70 Shared Library: friends' computers
   can load a program you wrote by its name. 99 Crew: turtles running one program of yours split a job between them.
